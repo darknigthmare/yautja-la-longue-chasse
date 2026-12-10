@@ -11,7 +11,8 @@ import { hunterBodyPartPath } from "./hunterVisuals";
 import {stepHoldTogglesV112,normalizeHuntAccessibilityV112} from "./systems/huntAccessibilityV112";
 import {anatomyBodyMassV112} from "./systems/anatomyHarvestV112";
 import { effectiveArmorStats } from "./systems/arsenal";
-import { hunterMeleeWeaponFor } from "./systems/huntSystems";
+import { hunterMeleeWeaponFor, resolveHunterWeaponAttack } from "./systems/huntSystems";
+import type {GearId} from "./types";
 import type { YautjaVocalCue, YautjaVocalReceipt } from "./systems/yautjaVocalAudio";
 import { VISION_MODES, cycleVisionMode, type VisionMode } from "./visionMaterials";
 import { freshPredatorLeapState, stepPredatorLeap, suspendPredatorLeap } from "./systems/predatorLeap";
@@ -87,12 +88,15 @@ import {applyFreeHuntWeaponHitV268, atVerdantRack, prepareVerdantWeapon, createF
 import {isIslesBossSpoilKindV1, islesReputationV1, loadIslesProfileV1, saveIslesProfileV1, type IslesReadyWeapon, type IslesProfileV1, type IslesStorageV1} from "./isles/islesSaveV1";
 import {generateIslesWorldV1, type IslesWorldSourceV1} from "./isles/islesWorldGenV1";
 import {createIslesSceneV1, type IslesModelSpecV1, type IslesSceneV1, type IslesViewEntityV1} from "./isles/islesSceneV1";
-import {islesFirstPersonMoveV1} from "./isles/islesFirstPersonV1";
+import {islesFirstPersonMoveV1,islesFirstPersonRayV1} from "./isles/islesFirstPersonV1";
 import {aimIslesFpsV1,createIslesFpsControlV1,islesFpsAimViewV1,islesFpsStickLookV1,islesFpsViewV1,lookIslesFpsV1,releaseMovedIslesPostV1,selectIslesPresentationV1,type IslesPresentationV1} from "./isles/islesFpsControlsV1";
-import {drawFpsHandsV1,fpsHandsAssetPathsV1,type FpsHandsFrameV1} from "./fps/fpsHandsV1";
+import {drawFpsHandsV1,fpsHandsAssetPathsV1,resolveFpsHandsLayoutV1,projectFpsHandsPointV1,type FpsHandsFrameV1} from "./fps/fpsHandsV1";
+import {fpsArsenalAssetPathsV1,resolveFpsArsenalItemV1,type FpsActiveItemV1} from "./fps/fpsArsenalV1";
+import {stepIslesFpsPlasmaLockV1,type IslesFpsPlasmaLockV1} from "./isles/islesFpsPlasmaTargetingV1";
+import {resolveFpsTargetingPresentationV1,type FpsTargetingPoseV1} from "./fps/fpsTargetingPresentationV1";
 import {selectedProducedArsenal} from "./producedArsenal";
 import {currentHuntMeleeAttack} from "./systems/huntMeleeCombat";
-import {weaponModelChargeRatio} from "./systems/weaponModelGameplay";
+import {weaponModelChargeRatio,resolveWeaponModelAttack} from "./systems/weaponModelGameplay";
 import {drawFpsBiomaskHudV1,type FpsBiomaskHudFrameV1} from "./fps/fpsBiomaskHudV1";
 import {hunterLaserHex} from "./hunterLaserOptics";
 import cloudConfigJson from "./data/cloudAccountConfigV71.json";
@@ -307,6 +311,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
   const [presentation,setPresentation]=useState<IslesPresentationV1>("isometric");
   const presentationRef=useRef<(mode:IslesPresentationV1)=>void>(()=>{});
   const lockPointerRef=useRef<()=>void>(()=>{});
+  const [fpsHeldObject,setFpsHeldObject]=useState<"weapon"|0|1>("weapon");
+  const fpsHeldObjectRef=useRef<(slot:"weapon"|0|1)=>void>(()=>{});
   const fpsOverlayRef=useRef<HTMLCanvasElement>(null);
   const commandRef=useRef<(code:string,down:boolean,focusOnRelease?:boolean)=>void>(()=>{});
   const fieldCommandRef=useRef<(command:IslesFieldcraftCommandV268)=>void>(()=>{});
@@ -743,7 +749,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     let rotation = 0, zoom = cameraTuning.defaultZoom, yaw = viewBasisV1(0, cameraTuning).yaw, zoomShown = cameraTuning.zoomHalfHeights[zoom];
     let fpsControl=createIslesFpsControlV1(),fpsAim:ReturnType<typeof aimIslesFpsV1>|null=null,lastFpsAttack=-100,fpsReticle:{x:number;y:number}|null=null;
     let fpsHud:FpsBiomaskHudFrameV1|null=null;
-    queueMicrotask(()=>setPresentation("isometric"));
+    let fpsPlasmaLock:IslesFpsPlasmaLockV1|null=null,fpsFirePoint:{x:number;y:number;z:number}|null=null;
+    let fpsTargetingPose:FpsTargetingPoseV1|null=null,fpsHands:FpsHandsFrameV1|null=null;
+    let fpsHeldSlot:"weapon"|0|1="weapon",fpsGearReceipt:{id:GearId;startedAt:number}|null=null;
+    let fpsFiredReceipt:{id:typeof hunter.loadout.weaponIds[number];startedAt:number}|null=null;
+    queueMicrotask(()=>{setPresentation("isometric");setFpsHeldObject("weapon");});
     const lookFps=(right:number,up:number)=>{fpsControl=lookIslesFpsV1(fpsControl,right,up,canvas.clientWidth/Math.max(1,canvas.clientHeight));};
     const fpsImages=new Map<string,HTMLImageElement>();
     const fpsContext=()=>({riding:!!living?.riding,networked:!!room||!!localNetRoom,unavailable:health()<=0,placeId:inside?.placeId??null});
@@ -754,13 +764,36 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       const elapsed=!swing?0:equipment.melee.phase==="startup"?swing.startupSeconds-equipment.melee.phaseRemainingSeconds
         :equipment.melee.phase==="active"?swing.startupSeconds+swing.activeSeconds-equipment.melee.phaseRemainingSeconds:duration-equipment.melee.phaseRemainingSeconds;
       const weaponId=swing&&equipment.melee.profile?equipment.melee.profile.weaponId as typeof selected:selected;
-      const modelId=selectedProducedArsenal(hunter.appearance,weaponId)?.id;
+      const modelId=swing?equipment.melee.profile?.modelId:selectedProducedArsenal(hunter.appearance,weaponId)?.id;
+      const gearReceipt=fpsGearReceipt&&seconds-fpsGearReceipt.startedAt<.5?fpsGearReceipt:null;
+      const heldGear=!swing?(gearReceipt?.id??(fpsHeldSlot!=="weapon"?hunter.loadout.gearIds[fpsHeldSlot]:undefined)):undefined;
+      const mechanism=modelId?equipment.weaponMechanics?.models[modelId]:undefined;
+      const extension=mechanism?.deployment??1;
+      let activeItem:FpsActiveItemV1=heldGear?{kind:"gear",id:heldGear,modelId:selectedProducedArsenal(hunter.appearance,heldGear)?.id}
+        :{kind:"weapon",id:weaponId,modelId};
+      if(activeItem.kind==="weapon"){
+        const available=resolveFpsArsenalItemV1(activeItem,hunter.appearance)?.availableStates??[];
+        const fired=fpsFiredReceipt?.id===weaponId&&seconds-fpsFiredReceipt.startedAt<.5;
+        const state=weaponId==="wristblades"||weaponId==="combistick"||weaponId==="sword"?(extension<.5?"folded":"extended")
+          :weaponId==="whip"?(swing?"extended":"coiled"):weaponId==="wrist-shield"?((equipment.weaponMechanics?.shieldRemainingSeconds??0)>0?"deployed":"folded")
+          :weaponId==="wrist-gauntlet"&&fired?"deployed":undefined;
+        if(state&&available.includes(state))activeItem={...activeItem,state};
+      }
       return {appearance:hunter.appearance,weaponId,modelId,seconds,
-        attack:swing&&duration>0?Math.max(.001,Math.min(1,elapsed/duration)):seconds-lastFpsAttack<.5?Math.max(.001,(seconds-lastFpsAttack)/.5):0,
-        charge:weaponModelChargeRatio(weaponId,equipment.chargeSeconds,modelId),bladeExtension:1,cloaked:actor.cloaked,
-        held:!["combistick","smart-disc","shuriken"].includes(weaponId)||(equipment.ammo[weaponId]??1)>0};
+        attack:heldGear?gearReceipt?Math.max(.001,Math.min(1,(seconds-gearReceipt.startedAt)/.5)):0
+          :swing&&duration>0?Math.max(.001,Math.min(1,elapsed/duration)):seconds-lastFpsAttack<.5?Math.max(.001,(seconds-lastFpsAttack)/.5):0,
+        charge:heldGear?0:weaponModelChargeRatio(weaponId,equipment.chargeSeconds,modelId),bladeExtension:extension,cloaked:actor.cloaked,activeItem,
+        held:heldGear?true:!["combistick","smart-disc","shuriken"].includes(weaponId)||(equipment.ammo[weaponId]??1)>0,
+        vanishingPoint:{x:.5,y:.5}};
     };
     const fpsImage=(src:string)=>{let image=fpsImages.get(src);if(!image){image=new Image();image.decoding="async";image.src=src;fpsImages.set(src,image);}return image.complete&&image.naturalWidth>0?image:null;};
+    for(const id of hunter.loadout.gearIds)fpsArsenalAssetPathsV1({kind:"gear",id},hunter.appearance,{allStates:true}).forEach(fpsImage);
+    fpsHeldObjectRef.current=slot=>{
+      if(pausedNow||slot!=="weapon"&&!hunter.loadout.gearIds[slot])return;
+      fpsHeldSlot=slot;setFpsHeldObject(slot);fpsGearReceipt=null;fpsPlasmaLock=null;fpsFirePoint=fpsAim?.point??null;
+      equipment.chargeSeconds=0;equipment.chargeWeapon=null;keys.delete("KeyF");keys.delete("Digit9");keys.delete("Digit0");
+      mouseAttack=null;
+    };
     let lead = {x: 0, z: 0}, thermal = false, frames = 0, fps = 0, fpsAt = performance.now(), lastHud = 0;
     let acc = 0, last = performance.now(), stopped = false, seconds = 0;
     const frameSchedulerV277 = createIslesFrameSchedulerV277();
@@ -805,7 +838,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
     presentationRef.current=mode=>{
       const selected=selectIslesPresentationV1(fpsControl,mode,actor,fpsContext());
       if(selected.reason){equipment.message=selected.reason;setHud(value=>value?{...value,notice:selected.reason!}:value);return;}
-      updateFpsControl(selected.state);fpsAim=null;
+      updateFpsControl(selected.state);fpsAim=null;fpsPlasmaLock=null;fpsFirePoint=null;fpsTargetingPose=null;
+      if(selected.state.mode==="isometric"){fpsHeldSlot="weapon";fpsGearReceipt=null;setFpsHeldObject("weapon");}
       if(document.pointerLockElement===canvas)document.exitPointerLock();
       if(!pausedNow)setPause(true);
     };
@@ -857,7 +891,8 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       else zoom = Math.min(cameraTuning.zoomHalfHeights.length - 1, Math.max(0, zoom + (event.deltaY > 0 ? 1 : -1)));
     };
     let lookPointer:{id:number;x:number;y:number}|null=null,mouseAttack:string|null=null,mouseAim=false,pointerWasLocked=false;
-    const primaryCode=()=>WEAPON_BY_ID[hunter.loadout.weaponIds[equipment.selected]].attackType==="melee"?"KeyE":"KeyF";
+    const primaryCode=()=>fpsHeldSlot!=="weapon"?(fpsHeldSlot===0?"Digit9":"Digit0")
+      :WEAPON_BY_ID[hunter.loadout.weaponIds[equipment.selected]].attackType==="melee"?"KeyE":"KeyF";
     const pointerDown=(event:PointerEvent)=>{
       if(fpsControl.mode==="isometric"||pausedNow)return;
       event.preventDefault();canvas.focus({preventScroll:true});
@@ -1028,6 +1063,21 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(!maskWorn||match&&match.yautja.jammedFor>0)vision="normal";
       if(!maskWorn)fpsControl={...fpsControl,zoom:1};
       thermal=vision==="thermal";
+      const selectedGearPrimary=fpsActive&&fpsHeldSlot!=="weapon"&&first&&once("KeyF")?fpsHeldSlot:undefined;
+      const gear=first&&once("Digit9")?0:first&&once("Digit0")?1:selectedGearPrimary;
+      const gearInHand=fpsActive&&(fpsHeldSlot!=="weapon"||!!fpsGearReceipt&&seconds-fpsGearReceipt.startedAt<.5);
+      const selectedWeapon=hunter.loadout.weaponIds[equipment.selected],selectedModel=equipment.modelProfiles?.[selectedWeapon];
+      const lockAttack=selectedModel?resolveWeaponModelAttack(selectedWeapon,equipment.weapons[selectedWeapon],equipment.chargeSeconds,selectedModel.modelId)
+        :resolveHunterWeaponAttack(selectedWeapon,equipment.weapons[selectedWeapon],equipment.chargeSeconds);
+      const eye={x:(fpsControl.post??actor).x,y:(fpsControl.post??actor).y+movement.bodyHeight*.85,z:(fpsControl.post??actor).z};
+      const plasmaBusy=equipment.healRemaining>0||equipment.melee.phase!=="idle"||equipment.melee.defensePhase!=="neutral"||
+        first&&["KeyH","KeyE","KeyJ","KeyP","AltLeft","KeyU"].some(once);
+      fpsPlasmaLock=fpsAim?stepIslesFpsPlasmaLockV1(fpsPlasmaLock,{enabled:fpsActive&&!gearInHand&&gear===undefined&&selectedWeapon==="plasma-caster"&&aiming&&maskWorn&&
+        !(match&&match.yautja.jammedFor>0)&&!dueling&&!actionLocked&&!fieldBusy&&!plasmaBusy,origin:eye,aimPoint:fpsAim.point,targetId:fpsAim.targetId,
+        targets:fpsTargets,maximumRange:lockAttack.rangePx/40,deltaSeconds:dt,clear:(a,b)=>lineOfSightFreeV1(map,a,b,freeRules.perception.bushCover)}):null;
+      // Acquisition never redirects a manual shot. Only the native completed lock commits to its body point.
+      fpsFirePoint=fpsAim?(fpsPlasmaLock?.progress===1?{...fpsPlasmaLock.point}:{...fpsAim.point}):null;
+      if(fpsActive&&(gear!==undefined||gearInHand)){equipment.chargeSeconds=0;equipment.chargeWeapon=null;}
       const direction=Math.hypot(input.moveX,input.moveZ)>.05?{x:input.moveX,z:input.moveZ}:undefined;
       leapPreview=previewIslesLeapV268(actor,map,stepMovement,leap.charge,direction,fieldLoad);
       const posted=fpsControl.mode==="fps-fixed";
@@ -1039,12 +1089,16 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(leap.phase==="aim"&&!leapt.launch){input.moveX=0;input.moveZ=0;input.run=false;input.jump=false;}
       if(leapt.reason)equipment.message=leapt.reason==="landing"?leapPreview.reason:leapt.reason==="stamina"?"Endurance insuffisante pour ce bond.":"Le bond est indisponible pendant cette action.";
       equipment.energy=actor.cloakEnergy;
-      const gear=first&&once("Digit9")?0:first&&once("Digit0")?1:undefined;
       const arsenal=stepIslesEquipmentV268(equipment,{dt,actor,loadout:hunter.loadout,targets:weaponTargets(),
         clear:(a,b)=>lineOfSightFreeV1(map,a,b,freeRules.perception.bushCover),health:beforeHealth,maxHealth:armor.maxHealth,
-        melee:first&&(once("KeyE")||once("KeyJ")),firePressed:first&&once("KeyF"),fireHeld:held("KeyF"),aimPoint:fpsAim?.point??(aimTarget?{...aimTarget,y:aimTarget.y+1}:undefined),
+        melee:first&&(once("KeyE")||once("KeyJ")),firePressed:(!fpsActive||fpsHeldSlot==="weapon"&&!gearInHand&&gear===undefined)&&first&&once("KeyF"),
+        fireHeld:(!fpsActive||fpsHeldSlot==="weapon"&&!gearInHand&&gear===undefined)&&held("KeyF"),
+        aimPoint:fpsFirePoint??(aimTarget?{...aimTarget,y:aimTarget.y+1}:undefined),
+        ...(fpsActive&&fpsAim?{manualGearAim:{point:fpsAim.point,targetId:fpsAim.targetId}}:{}),
         switchWeapon:first&&once("KeyU"),gear,heal:first&&once("KeyH"),parry:first&&once("KeyP"),dodge:first&&once("AltLeft"),locked:actionLocked||fieldBusy,
         moving:Math.hypot(input.moveX,input.moveZ)>.05,rangedLocked:dueling,plasma:freeRules.player});
+      if(arsenal.acceptedGear?.length){fpsGearReceipt={id:arsenal.acceptedGear[arsenal.acceptedGear.length-1],startedAt:seconds};fpsPlasmaLock=null;fpsFirePoint=fpsAim?.point??null;}
+      if(arsenal.fired.length)fpsFiredReceipt={id:arsenal.fired[arsenal.fired.length-1],startedAt:seconds};
       const previousSupport=support.companions.map(member=>({id:member.id,x:member.x,z:member.z}));
       const supported=stepIslesHunterSupportV268(support,supportInput(dt));
       for(const member of support.companions){const before=previousSupport.find(previous=>previous.id===member.id);
@@ -1938,21 +1992,38 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(overlay&&overlayContext){
         if(overlay.width!==canvas.width||overlay.height!==canvas.height){overlay.width=canvas.width;overlay.height=canvas.height;}
         overlayContext.clearRect(0,0,overlay.width,overlay.height);
-        fpsHud=null;
+        fpsHud=null;fpsHands=null;fpsTargetingPose=null;
         if(fpsControl.mode!=="isometric"){
-          const hands=fpsFrame();fpsHandsAssetPathsV1(hands).forEach(fpsImage);drawFpsHandsV1(overlayContext,hands,fpsImage);
-          const w=overlay.width,h=overlay.height,projected=fpsAim?scene.project(fpsAim.point.x,fpsAim.point.y,fpsAim.point.z):null;
-          fpsReticle=projected?.visible?{x:projected.x,y:projected.y}:{x:canvas.clientWidth*.5,y:canvas.clientHeight*.5};
+          const w=overlay.width,h=overlay.height,physical=(point:{x:number;y:number;z:number}|null)=>{
+            if(!point)return null;const p=scene.project(point.x,point.y,point.z);
+            return {x:p.x*w/Math.max(1,canvas.clientWidth),y:p.y*h/Math.max(1,canvas.clientHeight),visible:p.visible};
+          };
+          const projected=physical(fpsAim?.point??null),shot=physical(fpsFirePoint??fpsAim?.point??null),center={x:w*.5,y:h*.5};
+          const reticle=projected?{x:projected.x,y:projected.y}:center;
+          const hands=fpsFrame(),activeItem=hands.activeItem!,heldGear=activeItem.kind==="gear";
           const hudWeapon=hunter.loadout.weaponIds[equipment.selected],hudProfile=equipment.modelProfiles?.[hudWeapon],laserColor=hunterLaserHex(hunter.appearance);
           const jammed=!!match&&match.yautja.jammedFor>0;
+          const laserActive=maskWorn&&!jammed&&aiming&&health()>0;
+          const projectedLock=!heldGear&&fpsPlasmaLock?physical(fpsPlasmaLock.point):null;
+          const plasmaLock=projectedLock?.visible&&fpsPlasmaLock?{point:{x:projectedLock.x,y:projectedLock.y},progress:fpsPlasmaLock.progress}:null;
+          const firePixels=shot?{x:shot.x,y:shot.y}:center;
+          fpsReticle={x:firePixels.x*Math.max(1,canvas.clientWidth)/w,y:firePixels.y*Math.max(1,canvas.clientHeight)/h};
+          fpsTargetingPose=resolveFpsTargetingPresentationV1({width:w,height:h,seconds,reticle,firePoint:shot&&!shot.visible?{x:NaN,y:NaN}:firePixels,
+            worn:maskWorn,jammed,laserActive,plasmaLock});
+          const cameraRay=islesFirstPersonRayV1(fpsControl.post??actor,islesFpsViewV1(fpsControl,movement.bodyHeight*.85));
+          const point=fpsFirePoint??fpsAim?.point,depth=point?(point.x-cameraRay.origin.x)*cameraRay.direction.x+(point.y-cameraRay.origin.y)*cameraRay.direction.y+(point.z-cameraRay.origin.z)*cameraRay.direction.z:80;
+          fpsHands={...hands,aim:{x:firePixels.x/w,y:firePixels.y/h,depth,locked:!heldGear&&fpsPlasmaLock?.progress===1},targetingPose:fpsTargetingPose};
+          fpsHandsAssetPathsV1(fpsHands).forEach(fpsImage);drawFpsHandsV1(overlayContext,fpsHands,fpsImage);
+          const active=resolveFpsArsenalItemV1(activeItem,hunter.appearance);
           fpsHud={width:w,height:h,insetTop:120*h/Math.max(1,canvas.clientHeight),maskId:hunter.appearance.biomaskId,worn:maskWorn,jammed,
             vision:VISION_MODES.find(v=>v.id===vision)?.label??vision,zoom:fpsControl.zoom,fixed:fpsControl.mode==="fps-fixed",
-            reticle:{x:fpsReticle.x*w/Math.max(1,canvas.clientWidth),y:fpsReticle.y*h/Math.max(1,canvas.clientHeight)},
+            reticle:firePixels,
             health:health(),maxHealth:armor.maxHealth,energy:equipment.energy,maxEnergy:equipment.maxEnergy,stamina:equipment.stamina,maxStamina:equipment.maxStamina,
-            weaponName:WEAPON_BY_ID[hudWeapon].name,ammo:equipment.ammo[hudWeapon]??null,
-            charge:hudProfile?.canCharge===false?null:weaponModelChargeRatio(hudWeapon,equipment.chargeSeconds,hudProfile?.modelId),
-            heat:hudProfile?hudProfile.heatPerUse>0?equipment.heat/100:null:hudWeapon==="plasma-caster"?equipment.heat/freeRules.player.plasmaOverheat:null,cloaked:actor.cloaked,
-            laser:{active:maskWorn&&!jammed&&aiming,colors:[laserColor,laserColor,laserColor]},plasmaLock:null,
+            weaponName:active?.label??(activeItem.kind==="gear"?GEAR_BY_ID[activeItem.id].name:WEAPON_BY_ID[activeItem.id].name),
+            ammo:activeItem.kind==="gear"?equipment.charges[activeItem.id]??0:equipment.ammo[activeItem.id]??null,
+            charge:heldGear||hudProfile?.canCharge===false?null:weaponModelChargeRatio(hudWeapon,equipment.chargeSeconds,hudProfile?.modelId),
+            heat:heldGear?null:hudProfile?hudProfile.heatPerUse>0?equipment.heat/100:null:hudWeapon==="plasma-caster"?equipment.heat/freeRules.player.plasmaOverheat:null,cloaked:actor.cloaked,
+            laser:{active:laserActive,colors:[laserColor,laserColor,laserColor]},plasmaLock,targetingPose:fpsTargetingPose,
             aimDistance:maskWorn&&!jammed&&fpsAim&&fpsAim.hit!=="range"?fpsAim.distance:null};
           drawFpsBiomaskHudV1(overlayContext,fpsHud);
         }
@@ -2008,8 +2079,15 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         firstPerson:()=>({mode:fpsControl.mode,yaw:fpsControl.yaw,pitch:fpsControl.pitch,zoom:fpsControl.zoom,post:fpsControl.post?{...fpsControl.post}:null,
           camera:{x:fpsControl.post?.x??actor.x,y:(fpsControl.post?.y??actor.y)+movement.bodyHeight*.85,z:fpsControl.post?.z??actor.z,yaw:islesFpsViewV1(fpsControl).yaw,pitch:islesFpsViewV1(fpsControl).pitch},
           reticle:fpsReticle?{...fpsReticle}:null,aimPoint:fpsAim?{...fpsAim.point}:null,targetId:fpsAim?.targetId??null,
-          rayHit:fpsAim?.hit??null,laser:fpsHud?.laser?{...fpsHud.laser}:null,plasmaLock:null,aimDistance:fpsHud?.aimDistance??null,
-          hands:{weaponId:fpsFrame().weaponId,modelId:fpsFrame().modelId??null,held:fpsFrame().held??true},assets:[...fpsImages].map(([path,img])=>({path,ready:img.complete&&img.naturalWidth>0}))}),
+          rayHit:fpsAim?.hit??null,laser:fpsHud?.laser?{...fpsHud.laser}:null,plasmaLock:fpsPlasmaLock?{...fpsPlasmaLock,point:{...fpsPlasmaLock.point}}:null,
+          firePoint:fpsFirePoint?{...fpsFirePoint}:null,targetingPose:fpsTargetingPose?structuredClone(fpsTargetingPose):null,aimDistance:fpsHud?.aimDistance??null,
+          activeItem:fpsHands?.activeItem?{...fpsHands.activeItem}:null,gearReceipt:fpsGearReceipt?{...fpsGearReceipt}:null,
+          hands:{weaponId:(fpsHands??fpsFrame()).weaponId,modelId:(fpsHands??fpsFrame()).modelId??null,held:(fpsHands??fpsFrame()).held??true,
+            aim:fpsHands?.aim?{...fpsHands.aim}:null,vanishingPoint:{x:.5,y:.5},bore:fpsHands?(()=>{
+              const layout=resolveFpsHandsLayoutV1(fpsHands,canvas.width,canvas.height);
+              return layout.items.filter(item=>item.muzzle&&item.boreRear).map(item=>({id:item.visual.id,calibrationId:item.boreCalibrationId,
+                rear:projectFpsHandsPointV1(item.boreRear!,layout.camera),muzzle:projectFpsHandsPointV1(item.muzzle!,layout.camera)}));})():[]},
+          hud:fpsHud?structuredClone(fpsHud):null,assets:[...fpsImages].map(([path,img])=>({path,ready:img.complete&&img.naturalWidth>0}))}),
         remoteAudio:()=>remoteAudio.stats(),
         kind, hunterVisuals:()=>scene.hunterVisuals(),nativeCapture:(id:string)=>scene.nativeHunterCapture(id),nativeAppearance:()=>nativeAppearance,localRoom:()=>localNet&&({id:localNet.id,status:localNet.status,view:localNet.view(ISLES_REALTIME_TIMING_V1.viewDelayMs)}),remotePresentation:()=>({slots:remoteHunters.size(),peers:(realtime?.remotes(performance.now()).map(peer=>({id:peer.id,view:realtime.presentation(peer.id)}))??localNet?.view(150).players.map(peer=>({id:peer.id,view:localNet!.presentation(peer.id)}))??[])}), equipment:()=>equipment,leap:()=>leap,vision:()=>vision,paused:()=>pausedNow,mask:()=>maskWorn,seconds:()=>seconds,
         face:()=>({cue:faceCue?.cue,audioAge:faceCue?.receipt?.time()??null,maskFlashAt,cloakChangedAt,cloakProfile}),
@@ -2091,7 +2169,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       frameSchedulerV277.dispose();
       observer.disconnect();
       pauseRef.current=()=>{};commandRef.current=()=>{};stopNetworkVocal();remoteAudio.dispose();vocals.dispose();audio.dispose();maskOptics.clear();
-      presentationRef.current=()=>{};lockPointerRef.current=()=>{};fpsImages.clear();fpsHud=null;
+      presentationRef.current=()=>{};lockPointerRef.current=()=>{};fpsHeldObjectRef.current=()=>{};fpsImages.clear();fpsHud=null;fpsHands=null;fpsTargetingPose=null;
       if(document.pointerLockElement===canvas)document.exitPointerLock();
       document.removeEventListener("visibilitychange",visibility);
       window.removeEventListener("keydown", down);
@@ -2266,6 +2344,11 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         <ul className={styles.log}>{f.log.map((line, i) => <li key={i}>{line}</li>)}</ul>
       </div> : null}
       <div className={styles.fieldControls} aria-label="Commandes de chasse">
+        {presentation!=="isometric"&&<label>Objet tenu : <select aria-label="Objet tenu en FPS" value={String(fpsHeldObject)} disabled={paused}
+          onChange={event=>fpsHeldObjectRef.current(event.target.value==="weapon"?"weapon":event.target.value==="0"?0:1)}>
+          <option value="weapon">Arme équipée</option>
+          {hunter.loadout.gearIds.map((id,index)=><option key={index} value={index}>{GEAR_BY_ID[id].name} · équipement {index+1}</option>)}
+        </select></label>}
         {[["Saut","Space"],["Bond","KeyB"],["Frappe","KeyE"],["Arme","KeyF"],["Viser","KeyK"],["Changer","KeyU"],["Camouflage","KeyC"],["Vision","KeyX"],["Masque","KeyO"],["Scan","KeyN"],["Soin","KeyH"],["Parade","KeyP"],["Esquive","AltLeft"],["Interagir","KeyG"],["Trophée","KeyT"],["Terrain","KeyI"],["Escouade","KeyQ"]].map(([label,code])=><button type="button" key={code} disabled={paused||presentation==="fps-fixed"&&["Space","KeyB"].includes(code)}
           data-isles-action={code} onPointerDown={event=>{event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);commandRef.current(code,true);}}
           onPointerUp={event=>{commandRef.current(code,false);if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);}}

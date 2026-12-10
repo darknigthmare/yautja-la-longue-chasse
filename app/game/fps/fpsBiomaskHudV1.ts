@@ -1,5 +1,6 @@
 import { REFERENCE_BIOMASKS_V62 } from "../biomaskCatalogueV62.ts";
 import { findBiomaskEdition } from "../biomaskEditions.ts";
+import { resolveFpsTargetingPresentationV1, type FpsTargetingPoseV1 } from "./fpsTargetingPresentationV1.ts";
 
 export interface FpsBiomaskLaserV1 {
   /** Resolved by the host from the actual aiming/laser state, never from mask family. */
@@ -45,6 +46,8 @@ export interface FpsBiomaskHudFrameV1 {
   cloaked: boolean;
   laser?: Readonly<FpsBiomaskLaserV1>;
   plasmaLock?: Readonly<FpsBiomaskPlasmaLockV1> | null;
+  /** Shared host-resolved pose, also supplied to the cannon. Avoids a second animation clock. */
+  targetingPose?: Readonly<FpsTargetingPoseV1>;
   /** Actual aim-ray range in metres. Explicit null clears a reading, including the legacy field. */
   aimDistance?: number | null;
   /** Only a host-confirmed visible/acquired range, in metres; null/absent = no reading. */
@@ -77,28 +80,49 @@ const palettes: Record<FpsBiomaskHudFamilyV1, { ink: string; dim: string; alert:
   feral: { ink: "#f6b967", dim: "#d19552", alert: "#ffe2a1" },
 };
 
-/** Deterministic, read-only Canvas overlay. Numeric gauges are game telemetry, not film glyph translations. */
-export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readonly<FpsBiomaskHudFrameV1>): void {
+function readoutLayoutV1(frame: Readonly<FpsBiomaskHudFrameV1>) {
   const { width, height } = frame;
-  if (!frame.worn || !finite(width) || !finite(height) || width <= 0 || height <= 0) return;
+  if (!frame.worn || !finite(width) || !finite(height) || width <= 0 || height <= 0) return null;
   const scale = Math.min(width / 390, height / 520);
   const margin = 12 * scale;
   const insetTop = frame.insetTop !== undefined && finite(frame.insetTop) ? Math.max(0, frame.insetTop) : 0;
-  const laserKnown = typeof frame.laser?.active === "boolean";
-  const laserActive = frame.laser?.active === true;
+  const laserKnown = typeof frame.laser?.active === "boolean" || frame.targetingPose !== undefined;
+  const readoutUnits = laserKnown ? 166 : 148;
+  const verticalScale = Math.min(scale, Math.max(0, height * .5 - insetTop) / readoutUnits);
+  const column = Math.min(206 * scale, (width - margin * 2 - 22 * scale) / 2);
+  return { scale, margin, insetTop, laserKnown, readoutUnits, verticalScale,
+    topMargin: 12 * verticalScale, column, right: width - margin - column };
+}
+
+/** Bottom of the reserved readout band in physical pixels, excluding the moving aim graphic.
+ * Hosts can stack alerts/rituals below this boundary without overlapping HUD values.
+ * null means no readout. Jamming retains only its short warning band.
+ */
+export function fpsBiomaskHudReadoutBottomV1(frame: Readonly<FpsBiomaskHudFrameV1>): number | null {
+  const layout = readoutLayoutV1(frame);
+  if (!layout || layout.verticalScale <= 0) return null;
+  return layout.insetTop + (frame.jammed ? 26 : layout.readoutUnits) * layout.verticalScale;
+}
+
+/** Deterministic, read-only Canvas overlay. Numeric gauges are game telemetry, not film glyph translations. */
+export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readonly<FpsBiomaskHudFrameV1>): void {
+  const layout = readoutLayoutV1(frame);
+  if (!layout) return;
+  const { width, height } = frame;
+  const { scale, margin, insetTop, laserKnown, verticalScale, topMargin, column, right } = layout;
+  const targeting = frame.targetingPose ?? resolveFpsTargetingPresentationV1({
+    width, height, seconds: 0, reticle: frame.reticle, worn: frame.worn, jammed: frame.jammed,
+    laserActive: frame.laser?.active === true, plasmaLock: frame.plasmaLock,
+  });
+  const laserActive = frame.laser ? frame.laser.active === true : targeting.phase !== "off";
   const onScreen = (p: Readonly<{ x: number; y: number }>) => finite(p.x) && finite(p.y) && p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height;
-  const lock = laserActive && frame.plasmaLock && finite(frame.plasmaLock.progress) &&
-    frame.plasmaLock.progress >= 0 && frame.plasmaLock.progress <= 1 && onScreen(frame.plasmaLock.point)
-    ? frame.plasmaLock : null;
+  const hasLock = laserActive && (targeting.phase === "acquiring" || targeting.phase === "locked") &&
+    finite(targeting.progress) && targeting.progress >= 0 && targeting.progress <= 1;
   // Keep the entire readout (including text/shadow) above the hands. Horizontal anchors
   // and reticle geometry retain their original scale when the vertical space shrinks.
-  const verticalScale = Math.min(scale, Math.max(0, height * .5 - insetTop) / (laserKnown ? 166 : 148));
-  const topMargin = 12 * verticalScale;
   const family = fpsBiomaskHudFamilyV1(frame.maskId);
   const palette = palettes[family];
   const font = 10 * verticalScale;
-  const column = Math.min(206 * scale, (width - margin * 2 - 22 * scale) / 2);
-  const right = width - margin - column;
 
   ctx.save();
   try {
@@ -199,15 +223,16 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
     }
     if (laserKnown) {
       text(laserActive ? "LASER ACTIF" : "LASER ÉTEINT", margin, status + 18 * verticalScale, column, palette.dim, 9 * verticalScale);
-      if (lock) text(lock.progress === 1 ? "VERROUILLÉ" : `ACQUISITION ${Math.floor(lock.progress * 100)} %`, right, status + 18 * verticalScale, column);
+      if (hasLock && targeting.progress !== null) text(targeting.phase === "locked" && targeting.progress === 1 ? "VERROUILLÉ" : `ACQUISITION ${Math.floor(targeting.progress * 100)} %`, right, status + 18 * verticalScale, column);
     }
     // The reticle keeps its physical size and position independently of reserved UI space.
     ctx.lineWidth = Math.max(.5, scale);
     ctx.shadowBlur = 3 * scale;
     ctx.shadowOffsetY = scale;
     // The host supplies the true aim point. Do not recenter or clamp an absent/offscreen one.
-    const { x, y } = frame.reticle;
-    if (onScreen(frame.reticle)) {
+    const reticle = laserActive && targeting.aimPixels ? targeting.aimPixels : frame.reticle;
+    const { x, y } = reticle;
+    if (onScreen(reticle)) {
       const r = 7 * scale, arm = 3 * scale;
       if (family === "feral") {
         line([[x - r, y - arm], [x - r - arm, y], [x - r, y + arm]], palette.ink, 0);
@@ -221,38 +246,28 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
         line([[x + r, y], [x + r + arm, y]], palette.ink, 0);
         line([[x, y - r - arm], [x, y - r]], palette.ink, 0);
       }
-      if (laserActive) {
-        // Three designation points, not three free rays or an inferred target hit.
-        const offsets = [[0, -4.5], [-4, 3], [4, 3]] as const;
+      if (laserActive && targeting.phase !== "off") {
+        // The exact same pose centre drives the cannon. These are three animated
+        // designation points around it, not three targets or moving aim directions.
         const strength = frame.laser?.intensity === undefined ? 1 : unit(frame.laser.intensity);
         ctx.globalAlpha = strength;
-        for (let i = 0; i < offsets.length; i++) {
+        for (let i = 0; i < targeting.points.length; i++) {
+          const point = targeting.points[i];
+          if (!finite(point.x) || !finite(point.y)) continue;
           const color = frame.laser?.colors?.[i];
           ctx.fillStyle = typeof color === "string" && /^#[\da-f]{6}$/i.test(color) ? color : "#ff2a1a";
           const dot = 1.8 * scale;
-          ctx.fillRect(x + offsets[i][0] * scale - dot / 2, y + offsets[i][1] * scale - dot / 2, dot, dot);
+          ctx.fillRect(point.x - dot / 2, point.y - dot / 2, dot, dot);
+        }
+        if (hasLock && targeting.phase === "locked" && targeting.progress === 1 && targeting.triangle) {
+          for (let i = 0; i < 3; i++) {
+            const a = targeting.triangle[i], b = targeting.triangle[(i + 1) % 3];
+            if (![a.x, a.y, b.x, b.y].every(finite)) continue;
+            const color = frame.laser?.colors?.[i];
+            line([[a.x, a.y], [b.x, b.y]], typeof color === "string" && /^#[\da-f]{6}$/i.test(color) ? color : "#ff2a1a", 0);
+          }
         }
         ctx.globalAlpha = 1;
-      }
-    }
-    if (lock) {
-      // Authored family graphics reflect one native lock. They never acquire another actor.
-      const radius = (22 - lock.progress * 8) * scale;
-      const center = lock.point;
-      const vertices = [-Math.PI / 2, Math.PI / 6, Math.PI * 5 / 6].map(angle =>
-        [center.x + Math.cos(angle) * radius, center.y + Math.sin(angle) * radius] as const);
-      const blend = (a: readonly [number, number], b: readonly [number, number], t: number) =>
-        [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] as const;
-      for (let i = 0; i < 3; i++) {
-        const p = vertices[i], previous = vertices[(i + 2) % 3], next = vertices[(i + 1) % 3];
-        if (family === "avp") {
-          line([blend(p, previous, .2), p, blend(p, next, .2)], palette.ink, 0);
-          if (lock.progress === 1) line([blend(p, next, .3), blend(p, next, .7)], palette.ink, 0);
-        } else if (family === "feral") {
-          line([blend(p, previous, .24 + lock.progress * .08), p, blend(p, next, .24 + lock.progress * .08)], palette.ink, 0);
-        } else {
-          line([p, blend(p, next, .25 + lock.progress * .75)], palette.ink, 0);
-        }
       }
     }
   } finally {

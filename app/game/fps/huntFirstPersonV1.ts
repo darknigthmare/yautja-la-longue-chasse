@@ -1,6 +1,6 @@
 import type { FpsHandsFrameV1 } from "./fpsHandsV1.ts";
 import type { WeaponDefinition } from "../types";
-import { drawFpsBiomaskHudV1, type FpsBiomaskHudFrameV1 } from "./fpsBiomaskHudV1.ts";
+import { drawFpsBiomaskHudV1, fpsBiomaskHudReadoutBottomV1, type FpsBiomaskHudFrameV1 } from "./fpsBiomaskHudV1.ts";
 
 /** A perspective presentation of the native side-view passage. X remains the
  * real longitudinal axis and Y the real height; this adds no third play axis. */
@@ -376,15 +376,17 @@ export function drawHuntFirstPersonV1(context: CanvasRenderingContext2D, frame: 
   }
   context.textAlign = "left"; context.fillText(`VITAL ${Math.ceil(frame.health)}/${frame.maxHealth}`, pad, h - pad);
   }
+  let noticesBottom = frame.hud ? fpsBiomaskHudReadoutBottomV1(frame.hud) ?? 0 : 0;
   if (frame.alerts?.length) {
     const alertFont = Math.max(10, Math.min(w, h) * .023), gap = alertFont * 1.6;
-    const top = h * .31;
+    const top = Math.max(h * .31, noticesBottom + alertFont + 4);
     context.fillStyle = '#171710dc'; context.fillRect(pad, top - alertFont, w - pad * 2, gap * frame.alerts.length + 6);
     context.font = `700 ${alertFont}px monospace`; context.textAlign = 'center'; context.fillStyle = '#ffd2a0';
     frame.alerts.forEach((alert, index) => context.fillText(alert, w / 2, top + index * gap, w - pad * 3));
+    noticesBottom = top - alertFont + gap * frame.alerts.length + 6;
   }
   if (frame.ritual) {
-    const boxWidth = Math.min(w * .7, 420), x = (w - boxWidth) / 2, y = h * .22;
+    const boxWidth = Math.min(w * .7, 420), x = (w - boxWidth) / 2, y = Math.max(h * .22, noticesBottom + font * 1.8 + 4);
     context.fillStyle = '#09140fe8'; context.fillRect(x - 12, y - font * 1.8, boxWidth + 24, font * 4.1);
     context.textAlign = 'center'; context.fillStyle = '#e9d8ae'; context.fillText(frame.ritual.label, w / 2, y - font * .4);
     context.fillStyle = '#41574b'; context.fillRect(x, y + font * .5, boxWidth, font * .7);

@@ -175,7 +175,9 @@ import presentationStyles from "./HuntCanvas.module.css";
 import { canUseHuntFixedPostV1, drawHuntFirstPersonV1, HUNT_FIXED_POST_ACTIONS_V1, huntFirstPersonAimV1,
   huntFirstPersonCameraV1, huntFirstPersonPrimaryActionV1, huntFirstPersonUnavailableV1, huntFixedPostDisplacedV1, type HuntFirstPersonModeV1, type HuntFpsActorV1,
   projectHuntFirstPersonV1, type HuntFpsFrameV1, type HuntFpsPointV1 } from "./fps/huntFirstPersonV1";
-import { drawFpsHandsV1, fpsHandsAssetPathsV1 } from "./fps/fpsHandsV1";
+import { drawFpsHandsV1, fpsHandsAssetPathsV1, resolveFpsHandsLayoutV1, projectFpsHandsPointV1, type FpsHandsFrameV1 } from "./fps/fpsHandsV1";
+import { resolveFpsTargetingPresentationV1 } from "./fps/fpsTargetingPresentationV1";
+import type { FpsActiveItemV1 } from "./fps/fpsArsenalV1";
 import { createHuntAnnouncementQueueV78, enqueueHuntAnnouncementV78, advanceHuntAnnouncementQueueV78,
   type HuntAnnouncementQueueV78, type HuntAnnouncementPriorityV78 } from "./huntAnnouncementQueueV78";
 import HuntRitesMenuV77 from './HuntRitesMenuV77';
@@ -1307,6 +1309,7 @@ interface InputHub {
   firstPersonFixedV1?: boolean;
   firstPersonTurnV1?: boolean;
   firstPersonAimV1?: Vec2;
+  firstPersonGearV1?: 0 | 1;
 }
 
 interface GameState {
@@ -8647,7 +8650,7 @@ function drawNativeHuntSensorV1(context: CanvasRenderingContext2D, sensor: GameS
 
 }
 
-interface NativeHuntFpsPresentationV1 { mode: HuntFirstPersonModeV1; pointer: Vec2 | null; zoom?: 1 | 2 | 4 }
+interface NativeHuntFpsPresentationV1 { mode: HuntFirstPersonModeV1; pointer: Vec2 | null; zoom?: 1 | 2 | 4; gearSlot?: 0 | 1 | null }
 /** Shared authored scale used by the Isles arsenal; not a canonical measurement. */
 const NATIVE_FPS_PIXELS_PER_METRE_V1 = 40;
 function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameState, mission: MissionDefinition,
@@ -8886,17 +8889,15 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
   const handsModelId = meleeWeapon ? p.melee.profile?.modelId ?? selectedProducedArsenal(appearance, handsWeapon.id)?.id : modelId;
   const equippedCharge = weaponModelChargeRatio(weapon.id,
     weapon.id === "plasma-caster" && state.energyWeaponsLocked ? 0 : p.weaponChargeSeconds, modelId);
-  const hands = { appearance, weaponId: handsWeapon.id, modelId: handsModelId, seconds: state.elapsed,
-    attack: swing && swingDuration > 0 ? clamp(elapsedSwing / swingDuration, 0, 1) : p.attackFlash > 0 ? .4 : 0,
-    charge: meleeWeapon ? 0 : equippedCharge,
-    bladeExtension: p.bladeExtension, cloaked: p.cloaked,
-    held: !(handsWeapon.id === weapon.id && ["combistick", "smart-disc", "shuriken"].includes(handsWeapon.id) &&
-      p.weaponAmmo[p.activeWeaponSlot] === 0) };
   const profile = resolveWeaponModelGameplay(weapon.id, modelId);
   const mechanism = p.weaponMechanics?.models[profile.modelId];
+  const selectedSlot = presentation.gearSlot;
+  const gearId = selectedSlot !== undefined && selectedSlot !== null ? state.arsenal.slots[selectedSlot].gearId : null;
+  const heldName = gearId ? GEAR_BY_ID[gearId].name : weapon.name;
+  const heldAmmo = gearId ? state.arsenal.slots[selectedSlot!].charges : p.weaponAmmo[p.activeWeaponSlot] < 0 ? null : p.weaponAmmo[p.activeWeaponSlot];
   const laserActive = p.aiming && p.maskOn && !!appearance.biomaskId &&
-    (weapon.id !== "plasma-caster" || !state.energyWeaponsLocked);
-  const nativeLock = laserActive && weapon.id === "plasma-caster" ? state.plasmaLock : null;
+    (!!gearId || weapon.id !== "plasma-caster" || !state.energyWeaponsLocked);
+  const nativeLock = laserActive && !gearId && weapon.id === "plasma-caster" ? state.plasmaLock : null;
   const lockTarget = nativeLock && actors.find(actor => actor.id === nativeLock.targetId && actor.alive && !actor.occluded);
   const lockProjection = lockTarget && nativeLock ? projectHuntFirstPersonV1(camera, nativeLock.point) : null;
   const lockPoint = lockProjection && lockProjection.x >= 0 && lockProjection.x <= camera.width &&
@@ -8910,6 +8911,34 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
   const aimDistance = p.maskOn && appearance.biomaskId && rangedPoint
     ? Math.hypot(rangedPoint.x - eye.x, rangedPoint.y - eye.y) / NATIVE_FPS_PIXELS_PER_METRE_V1 : null;
   const laserColor = hunterLaserHex(appearance);
+  // The actual firing endpoint remains manual until the simulation commits its lock.
+  const fireProjection = gearId ? projectHuntFirstPersonV1(camera, manualPoint)
+    : projectHuntFirstPersonV1(camera, p.aimPoint);
+  const plasmaLock = lockPoint && nativeLock ? { point: { x: lockPoint.x, y: lockPoint.y }, progress: nativeLock.progress } : null;
+  const targetingPose = resolveFpsTargetingPresentationV1({ width: camera.width, height: camera.height,
+    seconds: state.elapsed, reticle: aim, firePoint: fireProjection ?? aim,
+    worn: p.maskOn && !!appearance.biomaskId, laserActive, plasmaLock });
+  const receipt = nativeFpsGearReceiptsV1.get(state);
+  const operation = state.fieldGadgetsV1?.operation;
+  const gearAttack = gearId && operation?.gadgetId === gearId
+    ? clamp((state.fieldGadgetsV1!.elapsed - operation.startedAt) / Math.max(.001, operation.completesAt - operation.startedAt), .001, .999)
+    : gearId && receipt?.id === gearId && state.elapsed - receipt.at < .65 ? clamp((state.elapsed - receipt.at) / .65, .001, .999) : 0;
+  const stateForWeapon = (id: WeaponId): FpsActiveItemV1["state"] | undefined => id === "wristblades" ? p.bladeExtension < .5 ? "folded" : "extended"
+    : id === "wrist-shield" ? (p.weaponMechanics?.shieldRemainingSeconds ?? 0) > 0 ? "extended" : "folded"
+      : id === "whip" ? swing ? "extended" : "coiled"
+        : id === "wrist-gauntlet" ? p.gauntletOpen > .3 ? "deployed" : "default"
+          : ["combistick", "sword"].includes(id) && mechanism ? mechanism.deployment < .5 ? "folded" : "extended" : undefined;
+  const activeItem: FpsActiveItemV1 = gearId && !swing ? { kind: "gear", id: gearId }
+    : { kind: "weapon", id: handsWeapon.id, modelId: handsModelId, state: stateForWeapon(handsWeapon.id) };
+  const hands: FpsHandsFrameV1 = { appearance, weaponId: handsWeapon.id, modelId: handsModelId, seconds: state.elapsed,
+    activeItem, targetingPose, vanishingPoint: { x: .5, y: camera.horizon / camera.height },
+    aim: { ...(targetingPose.aimNormalized ?? (fireProjection ? { x: fireProjection.x / camera.width, y: fireProjection.y / camera.height } : { x: .5, y: camera.horizon / camera.height })),
+      depth: fireProjection ? fireProjection.depth / NATIVE_FPS_PIXELS_PER_METRE_V1 : 80, locked: targetingPose.phase === "locked" },
+    attack: swing && swingDuration > 0 ? clamp(elapsedSwing / swingDuration, 0, 1) : gearId ? gearAttack : p.attackFlash > 0 ? .4 : 0,
+    charge: meleeWeapon || gearId ? 0 : equippedCharge, bladeExtension: p.bladeExtension, cloaked: p.cloaked,
+    held: gearId && !swing ? !(["audio-decoy", "snare", "motion-sensor"].includes(gearId) &&
+      state.arsenal.slots[selectedSlot!].charges === 0 && !gearAttack)
+      : !(handsWeapon.id === weapon.id && ["combistick", "smart-disc", "shuriken"].includes(handsWeapon.id) && p.weaponAmmo[p.activeWeaponSlot] === 0) };
   return { camera, seconds: state.elapsed, floorY: state.world.floorY, palette: mission.palette,
     backdrop: assets.customBackdropV1 ?? assets.background, platforms: state.world.platforms, actors, segments, hands,
     projectiles: state.projectiles.filter(projectile => projectile.life > 0).map(projectile => ({ x: projectile.x, y: projectile.y,
@@ -8920,7 +8949,7 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
       ...state.regularTrophyDrops.filter(drop => !drop.collected).map(drop => ({ x: drop.x, y: drop.y, label: drop.name + ' · [E]' }))],
     aim, mode: presentation.mode, maskOn: p.maskOn && !!appearance.biomaskId,
     vision: effectiveVisionMode(getSessionVisionMode(state), p.maskOn), health: p.health, maxHealth: p.maxHealth,
-    energy: p.energy, maxEnergy: p.maxEnergy, ammo: p.weaponAmmo[p.activeWeaponSlot] < 0 ? null : p.weaponAmmo[p.activeWeaponSlot], weapon: weapon.name,
+    energy: p.energy, maxEnergy: p.maxEnergy, ammo: heldAmmo, weapon: heldName,
     objective: currentObjective(state, mission).title,
     alerts: mission.id === "volcano-bad-blood" ? [
       ...(state.energyWeaponsLocked ? ["ARMES ÉNERGÉTIQUES VERROUILLÉES"] : []),
@@ -8930,13 +8959,13 @@ function nativeHuntFpsFrameV1(context: CanvasRenderingContext2D, state: GameStat
     ].filter(Boolean) : undefined,
     hud: { width: camera.width, height: camera.height, maskId: appearance.biomaskId,
       worn: p.maskOn && !!appearance.biomaskId, vision: effectiveVisionMode(getSessionVisionMode(state), p.maskOn),
-      zoom, fixed: presentation.mode === "fixed", reticle: aim, health: p.health, maxHealth: p.maxHealth,
+      zoom, fixed: presentation.mode === "fixed", reticle: fireProjection ?? aim, health: p.health, maxHealth: p.maxHealth,
       energy: p.energy, maxEnergy: p.maxEnergy, stamina: p.stamina, maxStamina: p.maxStamina,
-      weaponName: weapon.name, ammo: p.weaponAmmo[p.activeWeaponSlot] < 0 ? null : p.weaponAmmo[p.activeWeaponSlot],
-      charge: profile.canCharge ? equippedCharge : null,
-      heat: profile.heatPerUse > 0 && mechanism ? clamp(mechanism.heat / 100, 0, 1) : null, cloaked: p.cloaked,
+      weaponName: heldName, ammo: heldAmmo,
+      charge: !gearId && profile.canCharge ? equippedCharge : null,
+      heat: !gearId && profile.heatPerUse > 0 && mechanism ? clamp(mechanism.heat / 100, 0, 1) : null, cloaked: p.cloaked,
       laser: { active: laserActive, colors: [laserColor, laserColor, laserColor] },
-      plasmaLock: lockPoint && nativeLock ? { point: { x: lockPoint.x, y: lockPoint.y }, progress: nativeLock.progress } : null,
+      plasmaLock, targetingPose,
       aimDistance },
     ritual: state.trophyRitual && state.trophyRitual.status !== "complete" ? {
       label: state.trophyRitual.phase === 'ready' ? 'RITE · OBSERVEZ LE GESTE' : 'RITE · CONFIRMEZ AU BON INSTANT',
@@ -10600,9 +10629,18 @@ function deployHuntDeviceV275(state: GameState, slotIndex: 0 | 1,
   announce(state,`${GEAR_BY_ID[kind].name} ${placement === "throw" ? "lancé" : "posé"} · ${used.state.slots[slotIndex].charges} charge(s).`,2,"routine");
 }
 
-function activateGearSlot(
+/** Read-only animation receipts; never persisted, charged, or inferred from clicks. */
+const nativeFpsGearReceiptsV1 = new WeakMap<GameState, { id: GameState["arsenal"]["slots"][number]["gearId"]; slot: 0 | 1; at: number }>();
+function activateGearSlot(state: GameState, slotIndex: 0 | 1, manualAim?: Vec2): void {
+  const before = state.arsenal.slots[slotIndex];
+  activateGearSlotResolvedV1(state, slotIndex, manualAim);
+  if (state.arsenal.slots[slotIndex].charges < before.charges)
+    nativeFpsGearReceiptsV1.set(state, { id: before.gearId, slot: slotIndex, at: state.elapsed });
+}
+function activateGearSlotResolvedV1(
   state: GameState,
   slotIndex: 0 | 1,
+  manualAim?: Vec2,
 ): void {
   if (state.paused || state.player.health <= 0 || state.phase === "dead" || state.phase === "finished") return;
   const player = state.player;
@@ -10610,12 +10648,12 @@ function activateGearSlot(
     x: player.x + player.width / 2,
     y: player.y + player.height * 0.48,
   };
-  const requestedTarget = player.aiming
+  const requestedTarget = manualAim ?? (player.aiming
     ? player.aimPoint
     : {
         x: origin.x + player.facing * 360,
         y: state.world.floorY - 18,
-      };
+      });
   const slot = state.arsenal.slots[slotIndex];
   if (slot.gearId === "audio-decoy" || slot.gearId === "snare" || slot.gearId === "motion-sensor") {
     deployHuntDeviceV275(state,slotIndex,origin,requestedTarget); return;
@@ -10638,7 +10676,7 @@ function activateGearSlot(
     return;
   }
   if (state.fieldGadgetsV1?.operation) state.fieldGadgetsV1 = { ...state.fieldGadgetsV1, operation: null };
-  const targetEnemy = nearestActiveEnemy(
+  const targetEnemy = manualAim ? null : nearestActiveEnemy(
         state,
         requestedTarget,
         Math.max(180, GEAR_BY_ID[slot.gearId].rangePx),
@@ -13343,9 +13381,10 @@ function updateAimState(
     (player.melee?.phase ?? "idle") !== "idle" ||
     (player.melee?.defensePhase ?? "neutral") !== "neutral" ||
     Boolean(player.medicompTreatment && !player.medicompTreatment.interrupted);
-  const plasmaAiming = player.aiming && plasmaSelected && !plasmaBlocked;
+  const weaponHeld = input.firstPersonGearV1 === undefined;
+  const plasmaAiming = weaponHeld && player.aiming && plasmaSelected && !plasmaBlocked;
   if (
-    player.aiming &&
+    player.aiming && weaponHeld &&
     (!energySelected || (!plasmaBlocked && !state.energyWeaponsLocked)) &&
     player.weaponCooldown <= 0 &&
     weaponModelChargeRatio(activeWeaponId, 2, activeModelId) > 0
@@ -14320,6 +14359,9 @@ function updatePlayer(
       }
     }
   }
+  // Keyboard, gamepad and touch primary must use the same held item as the mouse.
+  if (input.firstPersonGearV1 !== undefined && consume(input, "weapon"))
+    input.pressed.add(input.firstPersonGearV1 === 0 ? "gearOne" : "gearTwo");
   if (
     consume(input, "weapon") &&
     !actionLocked &&
@@ -14339,10 +14381,10 @@ function updatePlayer(
   }
   if (consume(input, "heal") && !actionLocked) playerHeal(state, medicompBusy);
   if (consume(input, "gearOne") && !actionLocked) {
-    activateGearSlot(state, 0);
+    activateGearSlot(state, 0, input.firstPersonAimV1);
   }
   if (consume(input, "gearTwo") && !actionLocked) {
-    activateGearSlot(state, 1);
+    activateGearSlot(state, 1, input.firstPersonAimV1);
   }
   if (consume(input, "cloak") && !actionLocked) {
     if (state.customLevel?.restrictions?.cloak === false) {
@@ -18622,6 +18664,7 @@ export default function HuntCanvas({
   });
   const [firstPersonModeV1, setFirstPersonModeV1] = useState<HuntFirstPersonModeV1>("classic");
   const [firstPersonZoomV1, setFirstPersonZoomV1] = useState<1 | 2 | 4>(1);
+  const [firstPersonGearV1, setFirstPersonGearV1] = useState<0 | 1 | null>(null);
   const [firstPersonNoticeV1, setFirstPersonNoticeV1] = useState("");
   const firstPersonUnavailableV1 = nativeHuntFpsUnavailableV1(mission, frozenCustomLevel, isShipBoardingHost, !!frozenNativePredationV3);
   const firstPersonPresentationRefV1 = useRef<NativeHuntFpsPresentationV1>({ mode: "classic", pointer: null });
@@ -18999,6 +19042,7 @@ export default function HuntCanvas({
     firstPersonPresentationRefV1.current = { mode: "classic", pointer: null, zoom: 1 };
     setFirstPersonModeV1("classic");
     setFirstPersonZoomV1(1);
+    setFirstPersonGearV1(null);
     let fixedPostAnchorV1: (Vec2 & { facing: -1 | 1 }) | null = null;
     const postTransitionV1 = () => game.phase === "dead" || game.phase === "finished" || game.phase === "extraction" ||
       !!game.player.canopySwing || !!game.dropShip ||
@@ -19013,10 +19057,12 @@ export default function HuntCanvas({
         setFirstPersonNoticeV1("Le poste demande un appui immobile, hors corde, monture et transition. Immobilisez-vous puis ouvrez de nouveau la pause."); return;
       }
       setFirstPersonNoticeV1("");
-      firstPersonPresentationRefV1.current = { mode, pointer: null, zoom: mode === "classic" ? 1 : firstPersonPresentationRefV1.current.zoom ?? 1 };
+      firstPersonPresentationRefV1.current = { mode, pointer: null, zoom: mode === "classic" ? 1 : firstPersonPresentationRefV1.current.zoom ?? 1,
+        gearSlot: mode === "classic" ? null : firstPersonPresentationRefV1.current.gearSlot };
       setFirstPersonZoomV1(firstPersonPresentationRefV1.current.zoom ?? 1);
+      setFirstPersonGearV1(firstPersonPresentationRefV1.current.gearSlot ?? null);
       fixedPostAnchorV1 = mode === "fixed" ? { x: game.player.x, y: game.player.y, facing: game.player.facing } : null;
-      input.firstPersonFixedV1 = mode === "fixed"; input.firstPersonAimV1 = undefined; input.firstPersonTurnV1 = false;
+      input.firstPersonFixedV1 = mode === "fixed"; input.firstPersonAimV1 = undefined; input.firstPersonGearV1 = undefined; input.firstPersonTurnV1 = false;
       input.keyboardHeld.clear(); input.gamepadHeld.clear(); input.touchHeld.clear(); input.pressed.clear(); input.pointerScreen = null;
       setFirstPersonModeV1(mode);
       // Resize is observed by the same native canvas after React applies the new class.
@@ -19036,7 +19082,7 @@ export default function HuntCanvas({
       event.preventDefault(); firstPersonOpticsRefV1.current(event.deltaY < 0 ? 1 : -1);
     };
     canvas.addEventListener("wheel", onFirstPersonWheelV1, { passive: false });
-    input.firstPersonFixedV1 = false; input.firstPersonAimV1 = undefined; input.firstPersonTurnV1 = false;
+    input.firstPersonFixedV1 = false; input.firstPersonAimV1 = undefined; input.firstPersonGearV1 = undefined; input.firstPersonTurnV1 = false;
     input.accessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     input.holdTogglesV112=stepHoldTogglesV112(undefined,{up:false,aim:false},true);
     input.ritualAssistEventV112=null;
@@ -19096,6 +19142,12 @@ export default function HuntCanvas({
     const firstPersonHandWeaponsV1 = new Set<WeaponId>([...loadout.weaponIds, "wristblades"]);
     for (const weaponId of firstPersonHandWeaponsV1) for (const path of fpsHandsAssetPathsV1({ appearance, weaponId,
       modelId: selectedProducedArsenal(appearance, weaponId)?.id, seconds: 0, attack: 0, charge: 0 })) {
+      if (Object.prototype.hasOwnProperty.call(assets.fpsHandsV1, path)) continue;
+      assets.fpsHandsV1[path] = null;
+      queueImage(path, image => { assets.fpsHandsV1![path] = image; });
+    }
+    for (const gearId of loadout.gearIds) for (const path of fpsHandsAssetPathsV1({ appearance,
+      weaponId: loadout.weaponIds[0], activeItem: { kind: "gear", id: gearId }, seconds: 0, attack: 0, charge: 0 })) {
       if (Object.prototype.hasOwnProperty.call(assets.fpsHandsV1, path)) continue;
       assets.fpsHandsV1[path] = null;
       queueImage(path, image => { assets.fpsHandsV1![path] = image; });
@@ -20196,7 +20248,11 @@ export default function HuntCanvas({
           return { mode: presentation.mode, zoom: view.hud?.zoom ?? 1, camera: { ...view.camera }, reticle: { ...view.aim },
             laser: view.hud?.laser ? { ...view.hud.laser } : null,
             plasmaLock: view.hud?.plasmaLock ? { ...view.hud.plasmaLock, point: { ...view.hud.plasmaLock.point } } : null,
-            aimDistance: view.hud?.aimDistance ?? null };
+            aimDistance: view.hud?.aimDistance ?? null, targetingPose: view.hud?.targetingPose ?? null,
+            activeItem: view.hands?.activeItem ?? null, handsAim: view.hands?.aim ?? null,
+            bore: (() => { if (!view.hands) return []; const layout = resolveFpsHandsLayoutV1(view.hands, view.camera.width, view.camera.height);
+              return layout.items.filter(item => item.boreRear && item.muzzle).map(item => ({ id: item.visual.id,
+                rear: projectFpsHandsPointV1(item.boreRear!, layout.camera), muzzle: projectFpsHandsPointV1(item.muzzle!, layout.camera) })); })() };
         };
       }
       game.reducedMotionV270 = fieldMotionPreference.matches;
@@ -20254,6 +20310,7 @@ export default function HuntCanvas({
           setFirstPersonModeV1("classic"); setFirstPersonNoticeV1("Le repérage tactique retrouve sa carte native en vue classique.");
         }
         presentationV1.pointer = input.pointerScreen;
+        input.firstPersonGearV1 = presentationV1.mode === "classic" ? undefined : presentationV1.gearSlot ?? undefined;
         if (presentationV1.mode !== "classic") {
           const fp = nativeHuntFpsFrameV1(context, game, mission, loadout, runtimeAppearance, assets, presentationV1, fieldMotionPreference.matches, encounterRun);
           input.firstPersonAimV1 = huntFirstPersonAimV1(fp.camera, fp.aim, fp.actors.filter(actor => actor.hostile));
@@ -20409,7 +20466,7 @@ export default function HuntCanvas({
       firstPersonOpticsRefV1.current = () => undefined;
       canvas.removeEventListener("wheel", onFirstPersonWheelV1);
       delete (canvas as unknown as { __huntQaFirstPerson?: () => unknown }).__huntQaFirstPerson;
-      input.firstPersonFixedV1 = false; input.firstPersonAimV1 = undefined; input.firstPersonTurnV1 = false;
+      input.firstPersonFixedV1 = false; input.firstPersonAimV1 = undefined; input.firstPersonGearV1 = undefined; input.firstPersonTurnV1 = false;
       vocalAudio?.dispose();mimicryAudioV275.dispose();clearHuntFacePerformance(game);
       mimicryPreviewV277.dispose();
       mimicryPreviewActionRefV277.current = () => undefined;
@@ -20981,6 +21038,13 @@ export default function HuntCanvas({
           {ui.paused ? "Reprendre" : "Pause · carte et sac"}
         </button>
         <span>Passage · hauteur réelle</span>
+        <label>En main <select aria-label="Objet tenu en FPS" value={firstPersonGearV1 ?? "weapon"}
+          disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished"}
+          onChange={event => { const slot = event.target.value === "weapon" ? null : Number(event.target.value) as 0 | 1;
+            firstPersonPresentationRefV1.current.gearSlot = slot; setFirstPersonGearV1(slot); }}>
+          <option value="weapon">Arme équipée</option>
+          {loadout.gearIds.map((id, index) => <option key={index} value={index}>{GEAR_BY_ID[id].name}</option>)}
+        </select></label>
         <button type="button" aria-label="Changer le grossissement du biomask"
           disabled={!ui.maskOn || !maskAvailable || ui.paused || ui.phase === 'dead' || ui.phase === 'finished'}
           onClick={event => { firstPersonOpticsRefV1.current(0); if (event.detail > 0) canvasRef.current?.focus(); }}>Optique ×{firstPersonZoomV1}</button>
@@ -21004,7 +21068,9 @@ export default function HuntCanvas({
               scoutTargetActionRefV4.current({ type: "pointer", point: inputRef.current.pointerScreen })) {
               event.preventDefault(); return;
             }
-            if (event.button === 0) pressAction(huntFirstPersonPrimaryActionV1(firstPersonModeV1, weapon.attackType, weaponGameplay.rangedPrimary));
+            if (event.button === 0) pressAction(firstPersonModeV1 !== "classic" && firstPersonGearV1 !== null
+              ? firstPersonGearV1 === 0 ? "gearOne" : "gearTwo"
+              : huntFirstPersonPrimaryActionV1(firstPersonModeV1, weapon.attackType, weaponGameplay.rangedPrimary));
             if (event.button === 2) {
               event.preventDefault();
               event.currentTarget.setPointerCapture(event.pointerId);

@@ -1,0 +1,1601 @@
+{
+  "scope": "42 produced plasma-caster main source images, original source bytes unmodified; contact sheets are diagnostic composites, not new artwork or accepted calibration",
+  "entries": [
+    {
+      "index": 1,
+      "modelId": "boar-removable-shoulder-cannon-neca",
+      "label": "Boar — canon d’épaule amovible NECA",
+      "assetId": "boar-removable-shoulder-cannon-neca",
+      "src": "/assets/produced-arsenal/boar-removable-shoulder-cannon-neca.png",
+      "width": 1536,
+      "height": 1024,
+      "pivot": {
+        "x": 1145,
+        "y": 381
+      },
+      "metadataMuzzle": null,
+      "bounds": {
+        "x": 114,
+        "y": 66,
+        "width": 1303,
+        "height": 905
+      },
+      "sha256": "8e9118c5e54ece06d75bd3fa6f11cc2d9f88e1018677781099e16ceaa08dc419",
+      "sourceUrls": [
+        "https://necaonline.com/2022/05/predator-2-7-scale-action-figure-ultimate-boar-predator/"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "rear_not_unique_or_foreshortened",
+      "bytes": 1925300,
+      "manifestSha256": "8e9118c5e54ece06d75bd3fa6f11cc2d9f88e1018677781099e16ceaa08dc419",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 2,
+      "modelId": "jungle-plasmacaster",
+      "label": "Jungle Hunter — canon d’épaule, module principal",
+      "assetId": "jungle-plasmacaster-barrel",
+      "src": "/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+      "width": 1774,
+      "height": 887,
+      "pivot": {
+        "x": 1081,
+        "y": 662
+      },
+      "metadataMuzzle": null,
+      "bounds": {
+        "x": 118,
+        "y": 123,
+        "width": 1548,
+        "height": 631
+      },
+      "sha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-restocks-of-the-ultimate-jungle-hunter-predator-1",
+        "https://store.necaonline.com/products/predator-ultimate-jungle-hunter-7-scale-action-figure"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "existing_source_calibration",
+      "bytes": 1650515,
+      "manifestSha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 3,
+      "modelId": "user-ref02-heavy-twin-cannon-weapon-1",
+      "label": "Canon rotatif dorsal · Armure mécanique sable à deux armes dorsales",
+      "assetId": "user-ref02-heavy-twin-cannon-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+      "width": 161,
+      "height": 102,
+      "pivot": {
+        "x": 99.82,
+        "y": 86.7
+      },
+      "metadataMuzzle": {
+        "x": 8.05,
+        "y": 34.68
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 160,
+        "height": 100
+      },
+      "sha256": "d292fea8371d6f836573eb9c02a196098a248b829ad31e6c5994ed59e66aa26f",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "multi_port_needs_explicit_primary",
+      "bytes": 29896,
+      "manifestSha256": "d292fea8371d6f836573eb9c02a196098a248b829ad31e6c5994ed59e66aa26f",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 4,
+      "modelId": "user-ref02-heavy-twin-cannon-weapon-2",
+      "label": "Canon rotatif et grappe de tubes rouges · Armure mécanique sable à deux armes dorsales",
+      "assetId": "user-ref02-heavy-twin-cannon-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+      "width": 211,
+      "height": 118,
+      "pivot": {
+        "x": 137.15,
+        "y": 100.3
+      },
+      "metadataMuzzle": {
+        "x": 6.33,
+        "y": 36.58
+      },
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 209,
+        "height": 118
+      },
+      "sha256": "e3e1e7e2d19af3be04347eb90d383807946f3f846631ffe0b99866c13ea24d99",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "multi_port_needs_explicit_primary",
+      "bytes": 44093,
+      "manifestSha256": "e3e1e7e2d19af3be04347eb90d383807946f3f846631ffe0b99866c13ea24d99",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 5,
+      "modelId": "user-ref03-crimson-horned-mask-weapon-2",
+      "label": "Canon d’épaule rouge · Masque à pointes et armure rouge/ardoise",
+      "assetId": "user-ref03-crimson-horned-mask-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-2.png",
+      "width": 220,
+      "height": 129,
+      "pivot": {
+        "x": 154.0,
+        "y": 109.64999999999999
+      },
+      "metadataMuzzle": {
+        "x": 4.4,
+        "y": 32.25
+      },
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 219,
+        "height": 127
+      },
+      "sha256": "cd3731bbd69586e20cb620db1e46b1d028002c47d2015953cec26f30fe0d44a6",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 42319,
+      "manifestSha256": "cd3731bbd69586e20cb620db1e46b1d028002c47d2015953cec26f30fe0d44a6",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 6,
+      "modelId": "user-ref04-grayscale-heavy-weapon-1",
+      "label": "Gros canon d’épaule gris · Armure lourde grise à grand canon",
+      "assetId": "user-ref04-grayscale-heavy-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-1.png",
+      "width": 193,
+      "height": 277,
+      "pivot": {
+        "x": 111.94,
+        "y": 116.33999999999999
+      },
+      "metadataMuzzle": {
+        "x": 185.28,
+        "y": 83.1
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 193,
+        "height": 277
+      },
+      "sha256": "a0261354657f0760a5e3862c86b6f09ea691056527feaa2bff54d50042ff319b",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "multi_port_needs_explicit_primary",
+      "bytes": 58492,
+      "manifestSha256": "a0261354657f0760a5e3862c86b6f09ea691056527feaa2bff54d50042ff319b",
+      "matchesManifestSha256": true,
+      "finding": "Closer native-grid inspection reveals distinct upper and lower ports; no primary is chosen from the silhouette."
+    },
+    {
+      "index": 7,
+      "modelId": "user-ref08-silver-bone-trophies-weapon-2",
+      "label": "Canon compact argenté · Armure argentée et trophées osseux",
+      "assetId": "user-ref08-silver-bone-trophies-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-2.png",
+      "width": 140,
+      "height": 168,
+      "pivot": {
+        "x": 65.8,
+        "y": 144.48
+      },
+      "metadataMuzzle": {
+        "x": 133.0,
+        "y": 35.28
+      },
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 138,
+        "height": 168
+      },
+      "sha256": "94a6b263b7302e10b0ec232c6dafa2f53a183f810ea01465445dd58d438c12a1",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "multi_port_needs_explicit_primary",
+      "bytes": 36703,
+      "manifestSha256": "94a6b263b7302e10b0ec232c6dafa2f53a183f810ea01465445dd58d438c12a1",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 8,
+      "modelId": "user-ref09-black-harness-hunter-weapon-2",
+      "label": "Canon compact noir · Chasseur au harnais et pantalon noirs",
+      "assetId": "user-ref09-black-harness-hunter-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-2.png",
+      "width": 126,
+      "height": 179,
+      "pivot": {
+        "x": 55.44,
+        "y": 143.20000000000002
+      },
+      "metadataMuzzle": {
+        "x": 118.44,
+        "y": 48.330000000000005
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 125,
+        "height": 178
+      },
+      "sha256": "b8ae30f0a4b757b118cf68eca88b3596a79b0cf903182465a564e97114a1fa25",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "multi_port_needs_explicit_primary",
+      "bytes": 26413,
+      "manifestSha256": "b8ae30f0a4b757b118cf68eca88b3596a79b0cf903182465a564e97114a1fa25",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 9,
+      "modelId": "user-ref10-heavy-cannon-statue-weapon-1",
+      "label": "Canon dorsal lourd à grande bouche · Chasseur découvert au très gros canon dorsal",
+      "assetId": "user-ref10-heavy-cannon-statue-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref10-heavy-cannon-statue-weapon-1.png",
+      "width": 200,
+      "height": 272,
+      "pivot": {
+        "x": 124.0,
+        "y": 176.8
+      },
+      "metadataMuzzle": {
+        "x": 46.0,
+        "y": 57.12
+      },
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 272
+      },
+      "sha256": "2f1e089dd1174f882e11c5f8541ea5d394d9e8859ab6f4d12c6363a5ff559291",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "rear_not_unique_or_foreshortened",
+      "bytes": 71404,
+      "manifestSha256": "2f1e089dd1174f882e11c5f8541ea5d394d9e8859ab6f4d12c6363a5ff559291",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 10,
+      "modelId": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "label": "Canon dorsal long · Guerrier cybernétique à couronne de pointes",
+      "assetId": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-3.png",
+      "width": 448,
+      "height": 120,
+      "pivot": {
+        "x": 385.28,
+        "y": 75.6
+      },
+      "metadataMuzzle": {
+        "x": 4.48,
+        "y": 50.4
+      },
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 447,
+        "height": 118
+      },
+      "sha256": "4fb5ef52621ef0ec721352a73129c6782bd6123b08ca8d8ed30fbbc2b077898c",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 72815,
+      "manifestSha256": "4fb5ef52621ef0ec721352a73129c6782bd6123b08ca8d8ed30fbbc2b077898c",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 11,
+      "modelId": "user-ref12-crowned-cyber-hunter-weapon-4",
+      "label": "Lanceur dorsal rectangulaire · Guerrier cybernétique à couronne de pointes",
+      "assetId": "user-ref12-crowned-cyber-hunter-weapon-4",
+      "src": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-4.png",
+      "width": 317,
+      "height": 139,
+      "pivot": {
+        "x": 110.94999999999999,
+        "y": 90.35000000000001
+      },
+      "metadataMuzzle": {
+        "x": 297.97999999999996,
+        "y": 44.480000000000004
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 316,
+        "height": 137
+      },
+      "sha256": "2fdfc8a9018b588e7f9d1aaf0ce6207edf559504f038cc0510dc081493889f56",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "multi_port_needs_explicit_primary",
+      "bytes": 56090,
+      "manifestSha256": "2fdfc8a9018b588e7f9d1aaf0ce6207edf559504f038cc0510dc081493889f56",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 12,
+      "modelId": "user-ref13-silhouette-c-weapon-1",
+      "label": "Émetteur dorsal bleu gauche · Figure ramassée à deux émetteurs bleus",
+      "assetId": "user-ref13-silhouette-c-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-c-weapon-1.png",
+      "width": 157,
+      "height": 116,
+      "pivot": {
+        "x": 117.75,
+        "y": 81.19999999999999
+      },
+      "metadataMuzzle": {
+        "x": 62.800000000000004,
+        "y": 23.200000000000003
+      },
+      "bounds": {
+        "x": 5,
+        "y": 1,
+        "width": 151,
+        "height": 114
+      },
+      "sha256": "0911d3e1c49d151a89eff9f6853c50f5c5497b5266fdf22602243389a99e5bf5",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "baked_flash_occludes_mouth",
+      "finding": "Blue blast is already painted into the source at the left mouth; not a clean rest-state calibration.",
+      "bytes": 18306,
+      "manifestSha256": "0911d3e1c49d151a89eff9f6853c50f5c5497b5266fdf22602243389a99e5bf5",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 13,
+      "modelId": "user-ref13-silhouette-c-weapon-2",
+      "label": "Émetteur dorsal bleu droit · Figure ramassée à deux émetteurs bleus",
+      "assetId": "user-ref13-silhouette-c-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-c-weapon-2.png",
+      "width": 154,
+      "height": 118,
+      "pivot": {
+        "x": 115.5,
+        "y": 82.6
+      },
+      "metadataMuzzle": {
+        "x": 61.6,
+        "y": 23.6
+      },
+      "bounds": {
+        "x": 5,
+        "y": 2,
+        "width": 149,
+        "height": 115
+      },
+      "sha256": "c910cf9aa052554883550385c1269e996723af06d1303c04e6c8ae8b27262ad1",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "baked_flash_occludes_mouth",
+      "finding": "Blue blast is already painted into the source at the left mouth; not a clean rest-state calibration.",
+      "bytes": 18035,
+      "manifestSha256": "c910cf9aa052554883550385c1269e996723af06d1303c04e6c8ae8b27262ad1",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 14,
+      "modelId": "user-ref13-silhouette-d-weapon-1",
+      "label": "Canon dorsal unique · Masque rond clair, armure verte",
+      "assetId": "user-ref13-silhouette-d-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref13-silhouette-d-weapon-1.png",
+      "width": 161,
+      "height": 150,
+      "pivot": {
+        "x": 64.4,
+        "y": 120.0
+      },
+      "metadataMuzzle": {
+        "x": 151.34,
+        "y": 33.0
+      },
+      "bounds": {
+        "x": 1,
+        "y": 2,
+        "width": 159,
+        "height": 146
+      },
+      "sha256": "f2ed66401717576ae189e69023bdd1f78242ae01cba31f0131831929c112a316",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "rear_not_unique_or_foreshortened",
+      "bytes": 28352,
+      "manifestSha256": "f2ed66401717576ae189e69023bdd1f78242ae01cba31f0131831929c112a316",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 15,
+      "modelId": "user-ref16-phantom-weapon-1",
+      "label": "Module dorsal triangulaire · Predator Phantom — titre visible dans la référence",
+      "assetId": "user-ref16-phantom-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref16-phantom-weapon-1.png",
+      "width": 65,
+      "height": 158,
+      "pivot": {
+        "x": 32.5,
+        "y": 134.29999999999998
+      },
+      "metadataMuzzle": {
+        "x": 32.5,
+        "y": 30.02
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 63,
+        "height": 156
+      },
+      "sha256": "1ae525dc7a49cc6e7f60f039a85244a5c9ba86f88add5b515e032c1826fe3aa3",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "rear_not_unique_or_foreshortened",
+      "finding": "Front triangular three-port face: longitudinal rear cannot be measured from this source plane.",
+      "bytes": 19949,
+      "manifestSha256": "1ae525dc7a49cc6e7f60f039a85244a5c9ba86f88add5b515e032c1826fe3aa3",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 16,
+      "modelId": "user-ref17-axe-cannon-statue-weapon-1",
+      "label": "Canon d'épaule massif sculpté · Chasseur découvert, hache et grand canon",
+      "assetId": "user-ref17-axe-cannon-statue-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref17-axe-cannon-statue-weapon-1.png",
+      "width": 260,
+      "height": 274,
+      "pivot": {
+        "x": 150.79999999999998,
+        "y": 205.5
+      },
+      "metadataMuzzle": {
+        "x": 15.6,
+        "y": 158.92
+      },
+      "bounds": {
+        "x": 0,
+        "y": 2,
+        "width": 259,
+        "height": 271
+      },
+      "sha256": "6b993cee733900e6e329503c7ac5ffc92215bbc0feecfb395f14029cb4647803",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 116624,
+      "manifestSha256": "6b993cee733900e6e329503c7ac5ffc92215bbc0feecfb395f14029cb4647803",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 17,
+      "modelId": "user-ref19-blooded-weapon-1",
+      "label": "Canon d’épaule compact · Blooded — légende de la planche",
+      "assetId": "user-ref19-blooded-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref19-blooded-weapon-1.png",
+      "width": 111,
+      "height": 152,
+      "pivot": {
+        "x": 51.06,
+        "y": 98.8
+      },
+      "metadataMuzzle": {
+        "x": 3.33,
+        "y": 38.0
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 109,
+        "height": 151
+      },
+      "sha256": "128469fc8d50cb376352b0393ccd383e45814a14746be542f5c33b1e0532c944",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 26832,
+      "manifestSha256": "128469fc8d50cb376352b0393ccd383e45814a14746be542f5c33b1e0532c944",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 18,
+      "modelId": "user-series02-engraved-spikes-weapon-1",
+      "label": "Canon d’épaule du casque gravé · Armure ancienne et masque gravé à pointes",
+      "assetId": "user-series02-engraved-spikes-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-engraved-spikes-weapon-1.png",
+      "width": 108,
+      "height": 162,
+      "pivot": {
+        "x": 57.24,
+        "y": 149.04000000000002
+      },
+      "metadataMuzzle": {
+        "x": 8.64,
+        "y": 32.4
+      },
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 107,
+        "height": 160
+      },
+      "sha256": "ce49bf9cc42c012e7e795d3ad056f26428044f23e6679639a10c683976840d9f",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 29445,
+      "manifestSha256": "ce49bf9cc42c012e7e795d3ad056f26428044f23e6679639a10c683976840d9f",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 19,
+      "modelId": "user-series02-bone-blue-weapon-1",
+      "label": "Canon d’épaule bronze articulé · Armure d’os aux pointes bleu nuit",
+      "assetId": "user-series02-bone-blue-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-bone-blue-weapon-1.png",
+      "width": 117,
+      "height": 165,
+      "pivot": {
+        "x": 60.84,
+        "y": 113.85
+      },
+      "metadataMuzzle": {
+        "x": 3.51,
+        "y": 49.5
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 115,
+        "height": 164
+      },
+      "sha256": "9f941f164b09c0a76b205fd9b3f3714ffd674b8669f715c2c00d0d6e1e3de3a0",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 30403,
+      "manifestSha256": "9f941f164b09c0a76b205fd9b3f3714ffd674b8669f715c2c00d0d6e1e3de3a0",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 20,
+      "modelId": "user-series03-black-panther-horned-leader-weapon-2",
+      "label": "Canon plasma d’épaule · Chef à masque cornu / cape rouge",
+      "assetId": "user-series03-black-panther-horned-leader-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-black-panther-horned-leader-weapon-2.png",
+      "width": 125,
+      "height": 149,
+      "pivot": {
+        "x": 41.25,
+        "y": 132.61
+      },
+      "metadataMuzzle": {
+        "x": 13.75,
+        "y": 43.209999999999994
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 123,
+        "height": 147
+      },
+      "sha256": "cf251158deb3225043b4a4ae096bbb7ce96d5474216c85adede993f6ed076bff",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 29122,
+      "manifestSha256": "cf251158deb3225043b4a4ae096bbb7ce96d5474216c85adede993f6ed076bff",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 21,
+      "modelId": "user-series03-cyber-jawmask-weapon-1",
+      "label": "Canon d'épaule à bouche bleue · Demi-masque mandibulaire et bras cybernétique",
+      "assetId": "user-series03-cyber-jawmask-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-1.png",
+      "width": 152,
+      "height": 185,
+      "pivot": {
+        "x": 72.96,
+        "y": 168.35
+      },
+      "metadataMuzzle": {
+        "x": 16.72,
+        "y": 75.85
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 151,
+        "height": 183
+      },
+      "sha256": "b0f7debc612cb8737474a7bf51b22ba57a667bb0281a0cfcb955f9dfa4018364",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 43388,
+      "manifestSha256": "b0f7debc612cb8737474a7bf51b22ba57a667bb0281a0cfcb955f9dfa4018364",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 22,
+      "modelId": "user-series03-flame-armored-swordsman-weapon-2",
+      "label": "Système plasma d’épaule à support complet · Chasseur à épée sortant des flammes",
+      "assetId": "user-series03-flame-armored-swordsman-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-flame-armored-swordsman-weapon-2.png",
+      "width": 172,
+      "height": 201,
+      "pivot": {
+        "x": 51.6,
+        "y": 178.89000000000001
+      },
+      "metadataMuzzle": {
+        "x": 158.24,
+        "y": 50.25
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 170,
+        "height": 199
+      },
+      "sha256": "4d3a2a683d90f4bb614a29dda27ecb356af55fec9d66d42295c2dee2b121500e",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "multi_port_needs_explicit_primary",
+      "bytes": 43987,
+      "manifestSha256": "4d3a2a683d90f4bb614a29dda27ecb356af55fec9d66d42295c2dee2b121500e",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 23,
+      "modelId": "user-series03-grey-red-chain-weapon-1",
+      "label": "Canon d'épaule gris à témoin rouge · Chasseur gris et rouge à chaîne",
+      "assetId": "user-series03-grey-red-chain-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-grey-red-chain-weapon-1.png",
+      "width": 157,
+      "height": 162,
+      "pivot": {
+        "x": 95.77,
+        "y": 137.7
+      },
+      "metadataMuzzle": {
+        "x": 17.27,
+        "y": 32.4
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 155,
+        "height": 160
+      },
+      "sha256": "ecda126ba496d15aae5903d004ee076ef5ffb55915fea95ca2b1f554e46ae5c7",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 40507,
+      "manifestSha256": "ecda126ba496d15aae5903d004ee076ef5ffb55915fea95ca2b1f554e46ae5c7",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 24,
+      "modelId": "user-series03-narin-twin-cannon-weapon-1",
+      "label": "Canon gauche de la sculpture Narin · Sculpture à double canon d’épaule",
+      "assetId": "user-series03-narin-twin-cannon-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-1.png",
+      "width": 145,
+      "height": 213,
+      "pivot": {
+        "x": 87.0,
+        "y": 195.96
+      },
+      "metadataMuzzle": {
+        "x": 129.05,
+        "y": 51.12
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 143,
+        "height": 211
+      },
+      "sha256": "4a06d463c2c0f2a3576cd4c069652e96b808a332871d9bac4febb23c0d1fbaf6",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "multi_port_needs_explicit_primary",
+      "bytes": 35309,
+      "manifestSha256": "4a06d463c2c0f2a3576cd4c069652e96b808a332871d9bac4febb23c0d1fbaf6",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 25,
+      "modelId": "user-series03-narin-twin-cannon-weapon-2",
+      "label": "Canon droit de la sculpture Narin · Sculpture à double canon d’épaule",
+      "assetId": "user-series03-narin-twin-cannon-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-2.png",
+      "width": 157,
+      "height": 206,
+      "pivot": {
+        "x": 50.24,
+        "y": 187.46
+      },
+      "metadataMuzzle": {
+        "x": 142.87,
+        "y": 37.08
+      },
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 155,
+        "height": 204
+      },
+      "sha256": "fb8359ef6917d4a6242c7ee9f2e226342c0da5bec731e743c0e199ecd4af6d78",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "multi_port_needs_explicit_primary",
+      "bytes": 34696,
+      "manifestSha256": "fb8359ef6917d4a6242c7ee9f2e226342c0da5bec731e743c0e199ecd4af6d78",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 26,
+      "modelId": "user-series03-dark-plated-red-eyes-weapon-1",
+      "label": "Canon d'épaule à lumière bleue · Armure noire à yeux rouges",
+      "assetId": "user-series03-dark-plated-red-eyes-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-dark-plated-red-eyes-weapon-1.png",
+      "width": 78,
+      "height": 140,
+      "pivot": {
+        "x": 17.16,
+        "y": 123.2
+      },
+      "metadataMuzzle": {
+        "x": 49.92,
+        "y": 36.4
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 75,
+        "height": 138
+      },
+      "sha256": "d4d2d60f673ee394628fc0ca15a59735f79884b4595502705bf33527fb17b95f",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "rear_not_unique_or_foreshortened",
+      "bytes": 13958,
+      "manifestSha256": "d4d2d60f673ee394628fc0ca15a59735f79884b4595502705bf33527fb17b95f",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 27,
+      "modelId": "user-series03-bone-crown-lineart-weapon-3",
+      "label": "Canon d’épaule arrière · Chasseur à couronne et armure d’os",
+      "assetId": "user-series03-bone-crown-lineart-weapon-3",
+      "src": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-3.png",
+      "width": 79,
+      "height": 102,
+      "pivot": {
+        "x": 52.93,
+        "y": 92.82000000000001
+      },
+      "metadataMuzzle": {
+        "x": 9.48,
+        "y": 31.62
+      },
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 78,
+        "height": 100
+      },
+      "sha256": "032198844a650c0e86c1bbd1e73f1a174680b97b15159cdd8ac2cff8d4435540",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 14462,
+      "manifestSha256": "032198844a650c0e86c1bbd1e73f1a174680b97b15159cdd8ac2cff8d4435540",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 28,
+      "modelId": "user-series03-bone-crown-lineart-weapon-4",
+      "label": "Canon d’épaule avant · Chasseur à couronne et armure d’os",
+      "assetId": "user-series03-bone-crown-lineart-weapon-4",
+      "src": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-4.png",
+      "width": 83,
+      "height": 102,
+      "pivot": {
+        "x": 26.560000000000002,
+        "y": 92.82000000000001
+      },
+      "metadataMuzzle": {
+        "x": 73.04,
+        "y": 31.62
+      },
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 82,
+        "height": 100
+      },
+      "sha256": "13b0df3bc89eca41a62ddc1755e4bb0daf81042d7df8076759a5a6610359074d",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 14407,
+      "manifestSha256": "13b0df3bc89eca41a62ddc1755e4bb0daf81042d7df8076759a5a6610359074d",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 29,
+      "modelId": "user-series03-dino-tomic-green-weapon-1",
+      "label": "Canon d’épaule argenté ouvragé · Chasseur vert, armure argent gravé",
+      "assetId": "user-series03-dino-tomic-green-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-dino-tomic-green-weapon-1.png",
+      "width": 148,
+      "height": 274,
+      "pivot": {
+        "x": 32.56,
+        "y": 249.34
+      },
+      "metadataMuzzle": {
+        "x": 130.24,
+        "y": 41.1
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 146,
+        "height": 273
+      },
+      "sha256": "0d1c29783250b6053cf78e02159ce7eccf9b9bef5068182c4921207dd70f3ed7",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 41747,
+      "manifestSha256": "0d1c29783250b6053cf78e02159ce7eccf9b9bef5068182c4921207dd70f3ed7",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 30,
+      "modelId": "user-series03-red-open-face-statue-weapon-1",
+      "label": "Canon plasma sur bras articulé · Sculpture chasseur rouge démasqué",
+      "assetId": "user-series03-red-open-face-statue-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-1.png",
+      "width": 135,
+      "height": 138,
+      "pivot": {
+        "x": 75.60000000000001,
+        "y": 107.64
+      },
+      "metadataMuzzle": {
+        "x": 8.1,
+        "y": 34.5
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 133,
+        "height": 136
+      },
+      "sha256": "f8c2370f64fd6bdac004cdd4221525c4fba1fbba5f4ba7dbb905d1378a6c2980",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "metadata_muzzle_conflict",
+      "finding": "Registered metadata points left of the visible front mouth; small source shows its apparent aperture on the right. Verify in independent review before applying any replacement.",
+      "bytes": 23222,
+      "manifestSha256": "f8c2370f64fd6bdac004cdd4221525c4fba1fbba5f4ba7dbb905d1378a6c2980",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 31,
+      "modelId": "user-series03-spiked-skull-bust-weapon-1",
+      "label": "Canon plasma crânien · Buste au masque de crâne et pointes noires",
+      "assetId": "user-series03-spiked-skull-bust-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-spiked-skull-bust-weapon-1.png",
+      "width": 90,
+      "height": 85,
+      "pivot": {
+        "x": 44.1,
+        "y": 70.55
+      },
+      "metadataMuzzle": {
+        "x": 72.0,
+        "y": 35.699999999999996
+      },
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 90,
+        "height": 84
+      },
+      "sha256": "82b8a18f3ec634c3be5dd9462fb104cb0937115e77e76e8ab9425e1aa8f57df5",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "rear_not_unique_or_foreshortened",
+      "bytes": 18900,
+      "manifestSha256": "82b8a18f3ec634c3be5dd9462fb104cb0937115e77e76e8ab9425e1aa8f57df5",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 32,
+      "modelId": "user-series03-knapp-heavy-armor-weapon-1",
+      "label": "Canon polygonal arrière · Armure lourde à deux canons",
+      "assetId": "user-series03-knapp-heavy-armor-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-1.png",
+      "width": 117,
+      "height": 122,
+      "pivot": {
+        "x": 64.35000000000001,
+        "y": 107.36
+      },
+      "metadataMuzzle": {
+        "x": 93.60000000000001,
+        "y": 51.239999999999995
+      },
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 116,
+        "height": 120
+      },
+      "sha256": "ddd9274a3ca29c07a219cd80088a0680fbf12f053a8c88ce856ae445b190d011",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "rear_not_unique_or_foreshortened",
+      "bytes": 26344,
+      "manifestSha256": "ddd9274a3ca29c07a219cd80088a0680fbf12f053a8c88ce856ae445b190d011",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 33,
+      "modelId": "user-series03-knapp-heavy-armor-weapon-2",
+      "label": "Canon polygonal avant · Armure lourde à deux canons",
+      "assetId": "user-series03-knapp-heavy-armor-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-2.png",
+      "width": 117,
+      "height": 119,
+      "pivot": {
+        "x": 52.65,
+        "y": 104.72
+      },
+      "metadataMuzzle": {
+        "x": 23.400000000000002,
+        "y": 49.98
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 115,
+        "height": 118
+      },
+      "sha256": "88c989493e24579d5feb4de15d83dd4369d9fe53e23ebac492176f9d2a8f287a",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "rear_not_unique_or_foreshortened",
+      "bytes": 25695,
+      "manifestSha256": "88c989493e24579d5feb4de15d83dd4369d9fe53e23ebac492176f9d2a8f287a",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 34,
+      "modelId": "user-series03-bronze-engraved-equipment-weapon-3",
+      "label": "Exiled — canon d’épaule · Exiled Predator — armure gravée",
+      "assetId": "user-series03-bronze-engraved-equipment-weapon-3",
+      "src": "/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-3.png",
+      "width": 226,
+      "height": 275,
+      "pivot": {
+        "x": 144.64000000000001,
+        "y": 242.0
+      },
+      "metadataMuzzle": {
+        "x": 108.47999999999999,
+        "y": 33.0
+      },
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 225,
+        "height": 273
+      },
+      "sha256": "e97101e60248f742c64a0fa8d9a3ef93688284b5210348c09d10aac3225fd72a",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "candidate_visible_axis",
+      "bytes": 85142,
+      "manifestSha256": "e97101e60248f742c64a0fa8d9a3ef93688284b5210348c09d10aac3225fd72a",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 35,
+      "modelId": "user-series03-green-chitin-warrior-equipment-weapon-1",
+      "label": "Canon d'épaule à carter de chitine · Armure chitine verte et chair rouge",
+      "assetId": "user-series03-green-chitin-warrior-equipment-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-1.png",
+      "width": 282,
+      "height": 188,
+      "pivot": {
+        "x": 155.10000000000002,
+        "y": 159.79999999999998
+      },
+      "metadataMuzzle": {
+        "x": 23.970000000000002,
+        "y": 127.84
+      },
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 281,
+        "height": 186
+      },
+      "sha256": "a04a566e37ece40fa6f15506b3897157c48e3c4ec50c05644cd256f1692c9577",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "individual native-grid visual inspection plus contact sheet",
+      "classification": "multi_port_needs_explicit_primary",
+      "bytes": 80461,
+      "manifestSha256": "a04a566e37ece40fa6f15506b3897157c48e3c4ec50c05644cd256f1692c9577",
+      "matchesManifestSha256": true,
+      "finding": "Closer native-grid inspection reveals a large main-looking mouth and a second lower tube; no primary is chosen by size alone."
+    },
+    {
+      "index": 36,
+      "modelId": "user-series03-phg-halfmask-jade-sash-weapon-2",
+      "label": "Pirate — canon plasma complet et support · Pirate Predator — demi-masque et étoffe jade",
+      "assetId": "user-series03-phg-halfmask-jade-sash-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-2.png",
+      "width": 179,
+      "height": 231,
+      "pivot": {
+        "x": 52.00000000000001,
+        "y": 206.0
+      },
+      "metadataMuzzle": {
+        "x": 29.0,
+        "y": 96.0
+      },
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 177,
+        "height": 229
+      },
+      "sha256": "06fc1adf3d9ec4cbc1da345ded7fbfc8c9b85091019af27c6f496763475b94b5",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "multi_port_needs_explicit_primary",
+      "bytes": 56668,
+      "manifestSha256": "06fc1adf3d9ec4cbc1da345ded7fbfc8c9b85091019af27c6f496763475b94b5",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 37,
+      "modelId": "city-plasma-caster",
+      "label": "City Hunter — plasmacaster",
+      "assetId": "city-plasma-caster",
+      "src": "/assets/produced-arsenal/city-plasma-caster.png",
+      "width": 1536,
+      "height": 1024,
+      "pivot": {
+        "x": 838,
+        "y": 704
+      },
+      "metadataMuzzle": {
+        "x": 1478,
+        "y": 510
+      },
+      "bounds": {
+        "x": 27,
+        "y": 276,
+        "width": 1472,
+        "height": 473
+      },
+      "sha256": "001d3efae407cb918fa20507e8386dc2707c4ddf43d85e67e6aa0c59ed98922c",
+      "sourceUrls": [
+        "https://www.sideshow.com/collectibles/predator-predator-2-plasmacaster-hollywood-collectibles-group-913348",
+        "https://animetoys.it/products/hollywood-collectibles-predator-2-model-life-size-replica-plasmacaster"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "existing_source_calibration",
+      "bytes": 1983204,
+      "manifestSha256": "001d3efae407cb918fa20507e8386dc2707c4ddf43d85e67e6aa0c59ed98922c",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 38,
+      "modelId": "wolf-plasma-caster-avpr",
+      "label": "Wolf — plasmacaster articulé",
+      "assetId": "wolf-plasma-caster-avpr",
+      "src": "/assets/produced-arsenal/wolf-plasma-caster-avpr.png",
+      "width": 1536,
+      "height": 1024,
+      "pivot": {
+        "x": 530,
+        "y": 950
+      },
+      "metadataMuzzle": {
+        "x": 1225,
+        "y": 237
+      },
+      "bounds": {
+        "x": 312,
+        "y": 33,
+        "width": 930,
+        "height": 962
+      },
+      "sha256": "030318e208986b646249b37b0d1de54f814951213d6c918b3b3459784fab8f7f",
+      "sourceUrls": [
+        "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/",
+        "https://toyhaven.blogspot.com/2017/09/hot-toys-aliens-vs-predator-requiem.html"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "candidate_visible_axis",
+      "bytes": 1685172,
+      "manifestSha256": "030318e208986b646249b37b0d1de54f814951213d6c918b3b3459784fab8f7f",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 39,
+      "modelId": "scar-plasma-caster-avp",
+      "label": "Scar — plasmacaster et bras articulé",
+      "assetId": "scar-plasma-caster-avp",
+      "src": "/assets/produced-arsenal/scar-plasma-caster-avp.png",
+      "width": 1536,
+      "height": 1024,
+      "pivot": {
+        "x": 391,
+        "y": 949
+      },
+      "metadataMuzzle": {
+        "x": 1445,
+        "y": 292
+      },
+      "bounds": {
+        "x": 113,
+        "y": 69,
+        "width": 1343,
+        "height": 894
+      },
+      "sha256": "e854b04696d84326ae7743ed44d885329f166f15889ec9898e87aba406ecee6d",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/172393927-closer-look-predators-series-14-action-figures-final"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "candidate_visible_axis",
+      "bytes": 1888201,
+      "manifestSha256": "e854b04696d84326ae7743ed44d885329f166f15889ec9898e87aba406ecee6d",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 40,
+      "modelId": "celtic-plasma-caster-avp",
+      "label": "Celtic — plasmacaster à support compact",
+      "assetId": "celtic-plasma-caster-avp",
+      "src": "/assets/produced-arsenal/celtic-plasma-caster-avp.png",
+      "width": 1536,
+      "height": 1024,
+      "pivot": {
+        "x": 553,
+        "y": 816
+      },
+      "metadataMuzzle": {
+        "x": 1387,
+        "y": 433
+      },
+      "bounds": {
+        "x": 73,
+        "y": 281,
+        "width": 1359,
+        "height": 554
+      },
+      "sha256": "a378be08fbecb7fa8f69c177d1caeda0311ac626a4da316e07d49367bfea1c24",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/172393927-closer-look-predators-series-14-action-figures-final"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "candidate_visible_axis",
+      "bytes": 1649589,
+      "manifestSha256": "a378be08fbecb7fa8f69c177d1caeda0311ac626a4da316e07d49367bfea1c24",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 41,
+      "modelId": "chopper-plasma-caster-avp",
+      "label": "Chopper — plasmacaster nervuré",
+      "assetId": "chopper-plasma-caster-avp",
+      "src": "/assets/produced-arsenal/chopper-plasma-caster-avp.png",
+      "width": 1536,
+      "height": 1024,
+      "pivot": {
+        "x": 672,
+        "y": 895
+      },
+      "metadataMuzzle": {
+        "x": 1316,
+        "y": 292
+      },
+      "bounds": {
+        "x": 283,
+        "y": 109,
+        "width": 1057,
+        "height": 815
+      },
+      "sha256": "8502b9ca51f319d40a0094ca5656d9caed1c72c749d72d36bcbff6459d1ebfba",
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/172393927-closer-look-predators-series-14-action-figures-final"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "candidate_visible_axis",
+      "bytes": 1885216,
+      "manifestSha256": "8502b9ca51f319d40a0094ca5656d9caed1c72c749d72d36bcbff6459d1ebfba",
+      "matchesManifestSha256": true
+    },
+    {
+      "index": 42,
+      "modelId": "user-observations-bone-crown-weapon-6",
+      "label": "Dispositif cylindrique d’épaule · Couronne osseuse — référence fournie",
+      "assetId": "user-observations-bone-crown-weapon-6",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-6.png",
+      "width": 88,
+      "height": 119,
+      "pivot": {
+        "x": 40.480000000000004,
+        "y": 109.48
+      },
+      "metadataMuzzle": {
+        "x": 34.32,
+        "y": 40.46
+      },
+      "bounds": {
+        "x": 1,
+        "y": 2,
+        "width": 86,
+        "height": 116
+      },
+      "sha256": "1042703ce3110b0b61d9715746bc6b3ec953b5f0bd9282b5f2178f9140a262b5",
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "inspection": "contact-sheet visual inspection; selected large sources additionally viewed individually",
+      "classification": "rear_not_unique_or_foreshortened",
+      "finding": "Low-resolution oblique mouth; metadata appears on the barrel surface rather than its opening; no rear axis accepted.",
+      "bytes": 21726,
+      "manifestSha256": "1042703ce3110b0b61d9715746bc6b3ec953b5f0bd9282b5f2178f9140a262b5",
+      "matchesManifestSha256": true
+    }
+  ],
+  "classificationCounts": {
+    "baked_flash_occludes_mouth": 2,
+    "candidate_visible_axis": 17,
+    "existing_source_calibration": 2,
+    "metadata_muzzle_conflict": 1,
+    "multi_port_needs_explicit_primary": 11,
+    "rear_not_unique_or_foreshortened": 9
+  },
+  "sourceIntegrity": {
+    "checked": 42,
+    "allMatchManifestSha256": true
+  },
+  "diagnosticFiles": [
+    {
+      "file": "celtic-plasma-caster-avp-candidate.png",
+      "sha256": "04335c4b164a011e8f5d5d34e2c4f6869c56cf65c74bbc48f6cf2ba9a7e1c134",
+      "bytes": 796243,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "chopper-plasma-caster-avp-candidate.png",
+      "sha256": "15e500b55fc738be98650a0b9c10c238f4dc01f7fccf3f63bf3c2a45554ceb25",
+      "bytes": 990887,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "contact-01.png",
+      "sha256": "cf3eb08fb5fbc8850279211fc30f83dda46bd46acda5e1984ac08c5250d2e8f9",
+      "bytes": 725106,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "contact-02.png",
+      "sha256": "c442b811640f717305e70334eeebd0e01f3fd35a0ac24af597d0ff5e17a68838",
+      "bytes": 538028,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "contact-03.png",
+      "sha256": "af3268e7756ab81e431d3613a0f684a011d4e88fe5ec4a1e523aee974e09d854",
+      "bytes": 799033,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "scar-plasma-caster-avp-candidate.png",
+      "sha256": "302bcd506d8327a78d5aaa61ef679a161d8c5ae53f078814e492b1fc3a4d3f34",
+      "bytes": 996728,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-ref03-crimson-horned-mask-weapon-2-candidate.png",
+      "sha256": "2fd5b1652bddc46f492a1634142b387347b956fb1fa50eccc6b3b842dc1e281e",
+      "bytes": 79594,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-ref03-crimson-horned-mask-weapon-2-grid.png",
+      "sha256": "520e858fe542f16edd1483d9e80c1e04fbd7fc1024d991a1295d5c6ec92035b1",
+      "bytes": 73191,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-ref04-grayscale-heavy-weapon-1-grid.png",
+      "sha256": "819fb740429a8f7013ca0deda2e282b6a6711272c61edad40241443a7e72da0c",
+      "bytes": 105984,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-ref12-crowned-cyber-hunter-weapon-3-candidate.png",
+      "sha256": "e84c48dc2083442a9e889cddfbd402d5dae20d0de6185377fc6c684d598e0bdc",
+      "bytes": 90158,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-ref12-crowned-cyber-hunter-weapon-3-grid.png",
+      "sha256": "d7d80e5fb449f3c6853c0c523c59b788ac50d0c3d0299db46228996df7af4ddf",
+      "bytes": 86769,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-ref17-axe-cannon-statue-weapon-1-candidate.png",
+      "sha256": "74a9d3f325f6f550cc1f71bbf985aba09c3d64796b00d6d36583888572dd7439",
+      "bytes": 174154,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-ref17-axe-cannon-statue-weapon-1-grid.png",
+      "sha256": "6bc368e6fee98015e1800a27629b711d55b7670fe1cf7a55113671f40c042792",
+      "bytes": 167173,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-ref19-blooded-weapon-1-candidate.png",
+      "sha256": "e7b70082e1c2590c96093c8ad39bc5e0f8f946bcc6c5a311d6f521a0060e770c",
+      "bytes": 60597,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-ref19-blooded-weapon-1-grid.png",
+      "sha256": "8d54a1940b4d2475085c64ac9f9f4b1d8476f1058db69f3fa869703533002e45",
+      "bytes": 53405,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series02-bone-blue-weapon-1-candidate.png",
+      "sha256": "66cbb0a80e895b5e72321707b8488eb529a50b4e00a1b0bb13b06c8f81f684ae",
+      "bytes": 68239,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series02-bone-blue-weapon-1-grid.png",
+      "sha256": "0d7fe9a2ea42665d7f9c7026e9c317167c6c73a6ef5156d25e196b52bd41006f",
+      "bytes": 60398,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series02-engraved-spikes-weapon-1-candidate.png",
+      "sha256": "4767c7ef9dd1153627d2f3d5625904de24181f9beec7d0fc86bc96582a1206f3",
+      "bytes": 65436,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series02-engraved-spikes-weapon-1-grid.png",
+      "sha256": "02b41450f431ca1adc2fa82e9593b12a16404761f5b425f995a32351386c9277",
+      "bytes": 58416,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-black-panther-horned-leader-weapon-2-candidate.png",
+      "sha256": "a92affb432277a1087e601ac5b7bc069c9c575f1f638e3859a331d0e2d93847b",
+      "bytes": 64577,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-black-panther-horned-leader-weapon-2-grid.png",
+      "sha256": "2984524d5625add5ec00e16aa47719afbfa22dff35bda7584ab345d2f18ff014",
+      "bytes": 56856,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-bone-crown-lineart-weapon-3-candidate.png",
+      "sha256": "09c76156d3b763fb6162884c1f115559bdea4c07c5597cb2953d2eb1efe101a4",
+      "bytes": 35593,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-bone-crown-lineart-weapon-3-grid.png",
+      "sha256": "7d5738ae6aa9d1ba283a38b38d8e574cffef0ff3486ab516f29a969d96f75064",
+      "bytes": 30116,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-bone-crown-lineart-weapon-4-candidate.png",
+      "sha256": "49bf77173b990292fdb859c0a8e2e750c759b3a22efb5eee4bea064d8143b3e7",
+      "bytes": 36371,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-bone-crown-lineart-weapon-4-grid.png",
+      "sha256": "c22d0e9f572aea51d71d6e0d4e625e52855381f4d65b733837905a4a3df750e4",
+      "bytes": 30275,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-bronze-engraved-equipment-weapon-3-candidate.png",
+      "sha256": "96513d7a9d79927ac8fa5633081830cb35e3866d8d6246c23284b389d28a3d0e",
+      "bytes": 151194,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-bronze-engraved-equipment-weapon-3-grid.png",
+      "sha256": "61e97afab05982dd9dee2b2f07a8c6f634745664a3b99b61f3561d9f9c9aa746",
+      "bytes": 142633,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-cyber-jawmask-weapon-1-candidate.png",
+      "sha256": "70c18add28296ac92052fae1e1ba29410b0760a4b5120e75fec51b4856fa9dc3",
+      "bytes": 91306,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-cyber-jawmask-weapon-1-grid.png",
+      "sha256": "b412580d0a9659d9a2258b2773ea4d0741544540584906bdd57dcb25581a039a",
+      "bytes": 82636,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-dino-tomic-green-weapon-1-candidate.png",
+      "sha256": "ea91828ee7c20da7250ceab07fe111ad96d27f09302cad067b4553a255696ee9",
+      "bytes": 89760,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-dino-tomic-green-weapon-1-grid.png",
+      "sha256": "d2d7d62cffc9db07c951ea5e1b5f140d34e84bad83e60167461427fb6096a9c2",
+      "bytes": 80811,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-green-chitin-warrior-equipment-weapon-1-grid.png",
+      "sha256": "6166038dc051a0ffdeb1385b703eef3316a578cdeb529b44222e6c5ddf8dc292",
+      "bytes": 115798,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-grey-red-chain-weapon-1-candidate.png",
+      "sha256": "d37966c573265825ba9b355591d25b9f0451299d93a89fd94eaf322af288c3b1",
+      "bytes": 85387,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-grey-red-chain-weapon-1-grid.png",
+      "sha256": "17567d2d059e947c5364ba40264a2dd0886cde0a5a4dc5d8d6d0358173318cd8",
+      "bytes": 77974,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "user-series03-red-open-face-statue-weapon-1-candidate.png",
+      "sha256": "015af3da2dc90707d9a4b5a94637e155413f473e179d45baddd98d6a959aa78c",
+      "bytes": 59518,
+      "role": "diagnostic composite, not a game asset"
+    },
+    {
+      "file": "wolf-plasma-caster-avpr-candidate.png",
+      "sha256": "6694ea1b6c4ee155ecf1f658eb398019458a3e8b86699da033d98fb9aa5e386e",
+      "bytes": 777128,
+      "role": "diagnostic composite, not a game asset"
+    }
+  ],
+  "inspectionRevision": "15 previously unmeasured sources inspected individually:13 candidate axes,2 reclassified multi-port",
+  "runtimeEditedByThisAudit": false,
+  "initialRuntimeCalibrationScope": "two produced models plus one legacy source outside these42",
+  "runtimeReviewStatus": "First five proposals independently reviewed and applied by renderer owner; new thirteen proposals submitted for independent review."
+}

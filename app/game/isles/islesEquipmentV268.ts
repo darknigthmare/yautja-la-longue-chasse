@@ -55,11 +55,15 @@ export interface IslesEquipmentInputV268 {
   melee?: boolean; firePressed?: boolean; fireHeld?: boolean; switchWeapon?: boolean; gear?: 0 | 1;
   heal?: boolean; parry?: boolean; dodge?: boolean; paused?: boolean; locked?: boolean; health: number; maxHealth: number;
   moving?: boolean; rangedLocked?: boolean; aimPoint?:IslesPointV268;
+  /** FPS ray receipt. Absence preserves the original facing-cone gear selection. */
+  manualGearAim?:{point:IslesPointV268;targetId:string|null};
   plasma?: {plasmaHeat:number;plasmaCoolPerSecond:number;plasmaOverheat:number};
 }
 export interface IslesEquipmentStepV268 {
   hits: IslesWeaponHitV268[]; events: ("slash" | "plasma" | "netgun" | "snare" | "scan" | "weapon-switch" | "medicomp" | "hit" | "objective")[];
   healed: number; noise: number; dodgeSpeed: number; fired: WeaponId[]; bounce:number;
+  /** Transient successful activations only; never written into legacy equipment state. */
+  acceptedGear?:GearId[];
 }
 const PX = ISLES_HUNT_PIXELS_PER_METRE_V268;
 const distance = (a: IslesPointV268, b: IslesPointV268) => Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
@@ -72,7 +76,8 @@ export interface IslesEquipmentOptionsV268 {
 export function createIslesEquipmentV268(loadout: Loadout,options:IslesEquipmentOptionsV268={}): IslesEquipmentV268 {
   const armor = effectiveArmorStats(loadout.armorId,options.upgrades?.armorUpgrades[loadout.armorId]??0);
   const weapons=Object.fromEntries(WEAPONS.map(w=>[w.id,effectiveWeaponStats(w.id,options.upgrades?.weaponUpgrades[w.id]??0)])) as Record<WeaponId,EffectiveWeaponStats>;
-  const gearStats=Object.fromEntries((["netgun","snare","motion-sensor","audio-decoy"] as const).map(id=>[id,effectiveGearStats(id,options.upgrades?.gearUpgrades[id]??0,options.difficultyId??"hunter")])) as Record<GearId,EffectiveGearStats>;
+  const gearIds=[...new Set<GearId>(["netgun","snare","motion-sensor","audio-decoy",...loadout.gearIds])];
+  const gearStats=Object.fromEntries(gearIds.map(id=>[id,effectiveGearStats(id,options.upgrades?.gearUpgrades[id]??0,options.difficultyId??"hunter")])) as Record<GearId,EffectiveGearStats>;
   const state:IslesEquipmentV268={time:0,sequence:0,selected:0,stamina:armor.maxStamina,maxStamina:armor.maxStamina,energy:armor.maxEnergy,maxEnergy:armor.maxEnergy,
     cooldowns:{},ammo:Object.fromEntries(Object.values(weapons).filter(w=>w.ammo!==null).map(w=>[w.id,w.ammo!])),
     charges:Object.fromEntries(loadout.gearIds.map(id=>[id,gearStats[id].maxCharges])),medicomps:armor.medicompCharges,healRemaining:0,
@@ -281,12 +286,19 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
   }
   if(input.gear!==undefined&&!rangedBusy){
     const id=input.loadout.gearIds[input.gear],g=state.gearStats[id];
-    if((state.charges[id]??0)<=0)state.message="Aucune charge disponible.";
+    if(id==="wolf-trace-syringe"||id==="wolf-cleaner")state.message="Cet outil de Wolf demande un prélèvement ou un traitement de traces ; son usage n’est pas encore disponible dans les Îles. Charge conservée.";
+    else if((state.charges[id]??0)<=0)state.message="Aucune charge disponible.";
     else if((state.gearCooldowns[id]??0)>0)state.message="Équipement en récupération.";
     else{
       state.charges[id]!--;state.gearCooldowns[id]=g.cooldownSeconds;
       if(id==="netgun"){
-        const target=input.targets.filter(t=>!t.dead&&distance(origin,{...t,y:t.y+1})<=g.rangePx/PX&&input.clear(origin,{...t,y:t.y+1}))
+        const manual=input.manualGearAim;
+        const target=manual?input.targets.find(t=>{
+          if(t.id!==manual.targetId||t.dead||t.active===false||![manual.point.x,manual.point.y,manual.point.z,t.x,t.y,t.z].every(Number.isFinite))return false;
+          const center={...t,y:t.y+1},range=distance(origin,center),aimRange=distance(origin,manual.point);
+          return range<=g.rangePx/PX&&aimRange>1e-8&&input.clear(origin,center)&&(range<.5||
+            ((center.x-origin.x)*(manual.point.x-origin.x)+(center.y-origin.y)*(manual.point.y-origin.y)+(center.z-origin.z)*(manual.point.z-origin.z))/(range*aimRange)>.8);
+        }):input.targets.filter(t=>!t.dead&&distance(origin,{...t,y:t.y+1})<=g.rangePx/PX&&input.clear(origin,{...t,y:t.y+1}))
           .filter(t=>{const d=Math.hypot(t.x-origin.x,t.z-origin.z);return d<.5||((t.x-origin.x)*fx+(t.z-origin.z)*fz)/d>.8;})
           .sort((a,b)=>distance(origin,a)-distance(origin,b))[0];
         if(target){state.restraints[target.id]=g.durationSeconds;out.hits.push({targetId:target.id,amount:0,weapon:id,melee:false,restrain:g.durationSeconds,pull:0});}
@@ -295,6 +307,7 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
         state.gadgets.push({...input.actor,id:++state.sequence,gear:id,remaining:g.durationSeconds,triggered:false});
         out.events.push(id==="snare"?"snare":id==="motion-sensor"?"scan":"objective");
       }
+      (out.acceptedGear??=[]).push(id);
     }
   }
   for(const gadget of state.gadgets){gadget.remaining-=dt;const definition=state.gearStats[gadget.gear],range=definition.rangePx/PX;

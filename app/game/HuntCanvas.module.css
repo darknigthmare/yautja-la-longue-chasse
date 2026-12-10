@@ -186,3 +186,6 @@
 .shotLocked { display:block; font-size:.72rem; font-weight:600; line-height:1.15; color:#ffcbad; }
 
 .actionButton[data-weapon-control] > kbd { justify-self:start; }
+
+.firstPersonPassageToolsV1 label { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.firstPersonPassageToolsV1 select { max-width: min(230px, 60vw); min-height: 40px; padding: 6px; color: #f0dfb8; background: #16271f; border: 1px solid #769e8e88; border-radius: 6px; }

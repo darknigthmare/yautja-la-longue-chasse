@@ -1,0 +1,5025 @@
+{
+  "commit": "fac494d65f2b5cd768976e071ce7d97ee8b5251e",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "scope": "Exact closed registry sources, Git blob plus catalogue SHA256/bytes/dimensions. No image substitute.",
+  "files": [
+    {
+      "path": "public/assets/modular-weapons/ahab-wrist-blades-three-neca/housing.png",
+      "gitBlob": "2faa57d15e47cbfd52331b605fa891a7a87a6dd6",
+      "sha256": "5439ab731d869377bd738b19cd3bfbed2b25c4c4c1f790382e64479645c13a4f",
+      "bytes": 844270,
+      "width": 1485,
+      "height": 922,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/ahab-wrist-blades-three-neca/lower-blade.png",
+      "gitBlob": "61650aa58af474198a1ad740706539f3ef888dc6",
+      "sha256": "4e5cc7fc242072bfab690e2394f7a040d30d32fcf5e25416e81b55d8ab20dd14",
+      "bytes": 73125,
+      "width": 604,
+      "height": 58,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/ahab-wrist-blades-three-neca/middle-blade.png",
+      "gitBlob": "759971be56631e27b2e99192b6d64569eac32bf1",
+      "sha256": "3b55ddc9ca0634d3273eb2d1d9913f0dfe82ca1228dff5b154af1112cfdf1ac5",
+      "bytes": 73120,
+      "width": 610,
+      "height": 58,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/ahab-wrist-blades-three-neca/upper-blade.png",
+      "gitBlob": "443393b53d73a3cf34c47f2cffcdb627120e6af8",
+      "sha256": "a89bcc8cd21c9ac724fd13202dd951c319548cdb93dadd6400824cccaef061ca",
+      "bytes": 74690,
+      "width": 598,
+      "height": 57,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/anubis-eye-of-ra-phg/energy-lens.png",
+      "gitBlob": "4d19715e20ceb8fccbc6254bd6b77b8bf3d2d93f",
+      "sha256": "4b8a107a1ac7b7592a60caa421d37fd4ec66bca4839f4dbe8a3ac8c0cb20b752",
+      "bytes": 310364,
+      "width": 364,
+      "height": 359,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/anubis-eye-of-ra-phg/muzzle.png",
+      "gitBlob": "9e75765957bd02a07e7b39245a7ea55ace481b36",
+      "sha256": "16ffb903db661b99b704f0c3a14e14b3033c82e6fc00a96f7ce40eecb4c148d6",
+      "bytes": 93759,
+      "width": 165,
+      "height": 229,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/anubis-eye-of-ra-phg/receiver.png",
+      "gitBlob": "5ba4f1f30a50b18702a921a5506998b7a0397d36",
+      "sha256": "5ff6aa0e5c773be9b976c74d3da4dcb085316a36afe363e05fd0c73c74047d4d",
+      "bytes": 1320259,
+      "width": 1764,
+      "height": 851,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/armored-lost-sword-neca/blade.png",
+      "gitBlob": "339715b65dc6dc46ee8f168441294373497e1645",
+      "sha256": "734af21253fba5211b3914b5699ddd387e126d623a881bc548b2ae22b418a021",
+      "bytes": 405153,
+      "width": 1643,
+      "height": 635,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/armored-lost-sword-neca/grip.png",
+      "gitBlob": "98bb381b83d15c2bb203092b3310b479f218154e",
+      "sha256": "7c7715304de966ee72cc3bb5863afc33995fda69f600cd8781830aa3df93773d",
+      "bytes": 91530,
+      "width": 515,
+      "height": 636,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/armored-lost-sword-neca/guard.png",
+      "gitBlob": "a6b21b1f1328a8eba98b6105e48bed2f9b81c289",
+      "sha256": "f10d3776b0919e164421274c2943f1f586404fd9896193e3c76414f75b55a5d1",
+      "bytes": 33674,
+      "width": 122,
+      "height": 149,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/assassin-wrist-cannon-neca/cannon.png",
+      "gitBlob": "1b1306ddefde59690380bdf93f41c41d23d12cb1",
+      "sha256": "70774532634635f5869023d46e4caadb3a26f2ee0ecd8cfa34eac06d05f6cb6e",
+      "bytes": 677250,
+      "width": 1096,
+      "height": 360,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/assassin-wrist-cannon-neca/mount-base.png",
+      "gitBlob": "c14acc84a8016bf1245706cc28781ad646780296",
+      "sha256": "fbb79d1815edeb9a943b1e11d9155b369810d27274a0fbb6e7a06a43b53136c9",
+      "bytes": 269382,
+      "width": 492,
+      "height": 678,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/assassin-wrist-cannon-neca/support-arm.png",
+      "gitBlob": "ac21c065148bda7fa7b51b0d76ac999a020b280c",
+      "sha256": "bd4cfd7e8e2ad63b5bf7cc7c71a3a398e9a7aee2b1734a96405ce6ab2f81f503",
+      "bytes": 119782,
+      "width": 856,
+      "height": 649,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/blade-fighter-wing-gun-a-neca/barrel.png",
+      "gitBlob": "a970843b80e3aebeeddefdda038fa888ab2c38df",
+      "sha256": "bccd253ac36df1c74033aa74ce36c71c12a300b9016439432de46fcc2cd616fd",
+      "bytes": 156190,
+      "width": 643,
+      "height": 137,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/blade-fighter-wing-gun-a-neca/body-grip.png",
+      "gitBlob": "cfe98fce7383418d8b22623fd3e1bcc26dd21507",
+      "sha256": "9f0ae6b0738659b3666e40680e21a380eeb9da780d0e995ca150dec9683df2fc",
+      "bytes": 604395,
+      "width": 1436,
+      "height": 724,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/blade-fighter-wing-gun-a-neca/front-head.png",
+      "gitBlob": "832352f27396563f9edf695c3968f962dc557f73",
+      "sha256": "b337820e4b4c443c2b234d78a11e6e5da25ebabb97fd3e815d14ffefe41ddbbb",
+      "bytes": 118250,
+      "width": 389,
+      "height": 683,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/blade-fighter-wing-gun-a-neca/rear-end.png",
+      "gitBlob": "a90a4b34a4aa7743de6711a31d12112940870ac3",
+      "sha256": "221e83e55b8b1658c23c445073933a7a8da7a6944cf7df9a91e79b2f2bd7e91e",
+      "bytes": 76451,
+      "width": 335,
+      "height": 629,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-articulated-arm-avp/mount-base.png",
+      "gitBlob": "2643b8bcc883ac317d7f53fedba2537e8eabb4a1",
+      "sha256": "9eafac72e33bab801829fcda470746c37ba5b4dcaf141552bbc3ee19ae29bbd1",
+      "bytes": 37554,
+      "width": 1413,
+      "height": 464,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-articulated-arm-avp/support-arm.png",
+      "gitBlob": "37025906edf2977bfd7ae9d6357c4ecf898d564a",
+      "sha256": "fb72becf0398977300e7e9620d7bd6df5027545520542cab3a6f10df2ee9bf8a",
+      "bytes": 117873,
+      "width": 238,
+      "height": 236,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-plasma-caster-avp/cannon.png",
+      "gitBlob": "055429704e663567e918b92ea31d88e7fcd99670",
+      "sha256": "e33c1d5d553f63bad03f63309a248af6c7a49ae566e88a60aabef5098e04a03f",
+      "bytes": 958931,
+      "width": 1524,
+      "height": 676,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-plasma-caster-avp/mount-base.png",
+      "gitBlob": "2643b8bcc883ac317d7f53fedba2537e8eabb4a1",
+      "sha256": "9eafac72e33bab801829fcda470746c37ba5b4dcaf141552bbc3ee19ae29bbd1",
+      "bytes": 37554,
+      "width": 1413,
+      "height": 464,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-plasma-caster-avp/support-arm.png",
+      "gitBlob": "37025906edf2977bfd7ae9d6357c4ecf898d564a",
+      "sha256": "fb72becf0398977300e7e9620d7bd6df5027545520542cab3a6f10df2ee9bf8a",
+      "bytes": 117873,
+      "width": 238,
+      "height": 236,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-wrist-blades-avp/housing.png",
+      "gitBlob": "8df5c4fdc426ce50b1d19421c67e7f08ddf0d9b7",
+      "sha256": "a4eb89227a56192da65fa5354eb794a7aefde4a3baa0edcd85b8fc7c0d2a16c1",
+      "bytes": 1523338,
+      "width": 1752,
+      "height": 887,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-wrist-blades-avp/lower-blade.png",
+      "gitBlob": "eef75d176dcde29fe2a2f42a37990e1cf0519492",
+      "sha256": "6a63f08dc9ff8708502ade71f9eb2cb01751a7cad150124249b2d470eb31d4da",
+      "bytes": 224573,
+      "width": 711,
+      "height": 208,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/celtic-wrist-blades-avp/upper-blade.png",
+      "gitBlob": "6730ffb3cf769fd49b85b168989b28eaa13cc088",
+      "sha256": "18b8d9187de0cfb2e2018e1d5889f9dfdc09455a653c5d2f380a91a7c06ff3e6",
+      "bytes": 222002,
+      "width": 712,
+      "height": 202,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-articulated-arm-avp/mount-base.png",
+      "gitBlob": "4ae13b5ad180c45fca6e579387181cf358c2a8f8",
+      "sha256": "1133725abc1a460a009f03fe8dcedf434cd6714c67c384b24f19ae2ba20a2985",
+      "bytes": 72396,
+      "width": 1375,
+      "height": 138,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-articulated-arm-avp/support-arm.png",
+      "gitBlob": "59246acf024c5c4d073b8d7a1a56d7738e314a07",
+      "sha256": "2623b758fdbfb0ab55b4d64f5ac947fb8a076c89b91af71d11440ccd445ae8ce",
+      "bytes": 291716,
+      "width": 1512,
+      "height": 385,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-plasma-caster-avp/cannon.png",
+      "gitBlob": "e7489a27c8fefe4280d56cf99eb652e7ca28f56c",
+      "sha256": "545214618ac84a9195b78665aed4582115aa12c2a8c36328115028fe67bef2e9",
+      "bytes": 973510,
+      "width": 1514,
+      "height": 445,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-plasma-caster-avp/mount-base.png",
+      "gitBlob": "4ae13b5ad180c45fca6e579387181cf358c2a8f8",
+      "sha256": "1133725abc1a460a009f03fe8dcedf434cd6714c67c384b24f19ae2ba20a2985",
+      "bytes": 72396,
+      "width": 1375,
+      "height": 138,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-plasma-caster-avp/support-arm.png",
+      "gitBlob": "59246acf024c5c4d073b8d7a1a56d7738e314a07",
+      "sha256": "2623b758fdbfb0ab55b4d64f5ac947fb8a076c89b91af71d11440ccd445ae8ce",
+      "bytes": 291716,
+      "width": 1512,
+      "height": 385,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-right-gauntlet-avp/housing.png",
+      "gitBlob": "136eff379fdbbc4bae95a1f6cc72543780a4e01b",
+      "sha256": "d0496ab73e83f7c8d306c632f902e05d46160d778162db3fecd288e6a33c00cb",
+      "bytes": 1126300,
+      "width": 1740,
+      "height": 865,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-right-gauntlet-avp/lower-blade.png",
+      "gitBlob": "fa7de9324e1d316287befc6cc5b2fbcbbadb8679",
+      "sha256": "7f036268baf609797ef210f34a8f0b98f22851dbbcdee89a7b28adbcc9baa4b4",
+      "bytes": 53550,
+      "width": 546,
+      "height": 73,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-right-gauntlet-avp/side-blade.png",
+      "gitBlob": "9af8a66843f0737d77012b9d747cf47d953898c2",
+      "sha256": "00dce8fca94f63c8b33cba0877192cf774fe542c40c357bdd7057cd19b931bf1",
+      "bytes": 408469,
+      "width": 1078,
+      "height": 340,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/chopper-right-gauntlet-avp/upper-blade.png",
+      "gitBlob": "651216900f4a5d34653abc38754cafee3e2cd484",
+      "sha256": "f27f291c075ff9ea3bcadb65d296e19d3cc23ca7c659dc17517c5c3ecb46a56e",
+      "bytes": 56505,
+      "width": 788,
+      "height": 73,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-combistick-collapsed/central-grip.png",
+      "gitBlob": "3a5d9196af6b6a98a0272392ea880e04373cbadd",
+      "sha256": "c3cc65e1ed5e63981fddc73d35a378383e7186c0e733dd70dc2edd1373455f76",
+      "bytes": 208163,
+      "width": 347,
+      "height": 603,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-combistick-collapsed/left-endcap.png",
+      "gitBlob": "b2c801a46997e7007cb1f95a9b5d751ec62c0fa9",
+      "sha256": "0c9ad1976c4f5a5bb1629649292f383fc764fc3b7a2b5bc67328b6fd617ed44e",
+      "bytes": 87300,
+      "width": 278,
+      "height": 625,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-combistick-collapsed/left-housing.png",
+      "gitBlob": "eedeac8d374fb169c896ce4ba246f9592b3c7c97",
+      "sha256": "69297dc1c157351831311758834704a7db25e05f8d6dea56e87b2022e1685419",
+      "bytes": 398682,
+      "width": 600,
+      "height": 657,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-combistick-collapsed/right-endcap.png",
+      "gitBlob": "6d9ccb706a1b8fac26e6be7cfc896c201355b172",
+      "sha256": "7d896992b93e9da8fc9380b39d76ca72fb2f45d671a1ab67634e1978c64feb18",
+      "bytes": 83682,
+      "width": 259,
+      "height": 586,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-combistick-collapsed/right-housing.png",
+      "gitBlob": "5bfec6b13ba834414b30761781b560dd8c7c5135",
+      "sha256": "c873f436ff0b14a3524144ec716bd51af6fbc6ea7311805026e386bc8c920a31",
+      "bytes": 457997,
+      "width": 674,
+      "height": 654,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-combistick-extended/central-grip.png",
+      "gitBlob": "b19d8ba28f8ddb43d0984f1f90dfdbbaa94697c0",
+      "sha256": "ab9859be0b79e86eebb00a7ff2b658a928cef76cbf6394a637ea2279af89d19c",
+      "bytes": 101229,
+      "width": 430,
+      "height": 526,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-combistick-extended/left-fluted-shaft.png",
+      "gitBlob": "1d0420a90c8f349e31593e955ea7921cd00ae347",
+      "sha256": "a68f75b607ffdb2ab93ccdcfe7d50065fd5b94344e71139059f6ebd466c2e00a",
+      "bytes": 82296,
+      "width": 506,
+      "height": 510,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-combistick-extended/left-tip-rod.png",
+      "gitBlob": "06773dfd63425839868475d153d79b9849e68625",
+      "sha256": "e0d3072fd35c7c9d1814470cf23bda4495c578ddc6a906d102bd03405f448014",
+      "bytes": 26386,
+      "width": 336,
+      "height": 337,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-combistick-extended/right-fluted-shaft.png",
+      "gitBlob": "a440b2112f2e47a7db4e7067034e8753ce9bdf41",
+      "sha256": "68955cdc7f45433c4dd6f7d5a1f337166b3d7e2ad54eef00d5bc0f66b4876c63",
+      "bytes": 82079,
+      "width": 501,
+      "height": 605,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-combistick-extended/right-tip-rod.png",
+      "gitBlob": "7a4885c98fabd283daf57855ca5caf2b4dd3eb2b",
+      "sha256": "6948bb43a6b7e93ce487a692b6a9e7e370c89a4f8f813c73a01a55e28f3de009",
+      "bytes": 28248,
+      "width": 356,
+      "height": 325,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-plasma-caster/housing.png",
+      "gitBlob": "68a665e8611ba733dbd944630175b521d3ad77f6",
+      "sha256": "1fe5f07a74b6189269c4f71ed4413cd56ca85c38eb91a5ec1955bb7f4efde534",
+      "bytes": 1421827,
+      "width": 1498,
+      "height": 1007,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-plasma-caster/muzzle-section.png",
+      "gitBlob": "0ee798c1d8332108dbb144a178d1719f0467e90f",
+      "sha256": "960995fac539e8516f8dfb4ef5d4514c11a5c2c5714921b75658ea0b1ebe0ca2",
+      "bytes": 354711,
+      "width": 452,
+      "height": 355,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-smart-disc-front/central-hub.png",
+      "gitBlob": "597816b0481815a2f70889e0c617f7d74aa8fa77",
+      "sha256": "e800fd506867c505f3dcbba966ac05384d12501b3d775a42ff8fbbec2e9bb905",
+      "bytes": 394507,
+      "width": 391,
+      "height": 393,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-smart-disc-front/disc-plate.png",
+      "gitBlob": "090157ab851b9463076e57f2c43e4e081f3a3e13",
+      "sha256": "3bf262d86b6be5d99ef5abe1416dd5f8c0d26ee89b70fcde306193970608c1bc",
+      "bytes": 1640617,
+      "width": 1433,
+      "height": 989,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-wrist-blades/housing.png",
+      "gitBlob": "138f09944c2f523a2f591fa6d1a4de5274e6768a",
+      "sha256": "828f3b0c6cd5691188fa7fd04c5dfc0a4dcfd560e5db95604248e2996cf9ce73",
+      "bytes": 1093980,
+      "width": 1512,
+      "height": 1024,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-wrist-blades/lower-blade.png",
+      "gitBlob": "59a0cab0e91e645420a7a75470285886d5bc5fea",
+      "sha256": "385c05bee71ae8d0a6e158e7022e221811c776f04f45ff03a73bf2cb6acfac52",
+      "bytes": 120485,
+      "width": 594,
+      "height": 137,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-wrist-blades/upper-blade.png",
+      "gitBlob": "733f49c3bf7c8d8056b9021da27151b83456d7fb",
+      "sha256": "71124c3d09ca5979292077a7d859caa10f819869c086cd21e16d16aae334f6a0",
+      "bytes": 148216,
+      "width": 712,
+      "height": 167,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-wrist-gauntlet/housing.png",
+      "gitBlob": "cbca313a4e10d47273195b7dda120d96e1f4a5d0",
+      "sha256": "f81066e428a71f92df3e82e6f4950c4e24a4e1a0c003f41af5e8e256a81c4f2a",
+      "bytes": 1975438,
+      "width": 800,
+      "height": 1298,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/city-wrist-gauntlet/lid.png",
+      "gitBlob": "4ddb0a710180bcaf17129ef3be59274569f10033",
+      "sha256": "3778925e65cc993e69ae2b3d96c07db699fe360bbeeb3ab6630865e85e838e0a",
+      "bytes": 645084,
+      "width": 383,
+      "height": 1255,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-distal.png",
+      "gitBlob": "89bfc228da2c5e988bcbcd5c6146ecd8fd67e82b",
+      "sha256": "0ca1e984208f31be87ba06cee1628dbfc4ccdd5733aacc885d872929fddb4af8",
+      "bytes": 63042,
+      "width": 249,
+      "height": 839,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-lower.png",
+      "gitBlob": "393f94dda01b42835d4d16b2c041e32bb5cb4041",
+      "sha256": "3d8d43931333413322408c8f8c5aba70f01a2bc46d7d21f964cd3cf0dfa7a633",
+      "bytes": 83400,
+      "width": 320,
+      "height": 836,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-middle.png",
+      "gitBlob": "856c972bfa33a0428253537243e4d5a457212595",
+      "sha256": "53794233cc001e5c11f8bbb4c4716165658a7564bdea109c02cb33f260b36599",
+      "bytes": 117180,
+      "width": 320,
+      "height": 830,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-root.png",
+      "gitBlob": "f2dcd01c783fc7ec0f2e5af3c01c61a724c8dd8d",
+      "sha256": "7d4c0dbb1d52796426ca9d4f9ab7d7fe7bac3aaf31ae16f5b1d19fca311dd118",
+      "bytes": 117237,
+      "width": 335,
+      "height": 776,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-upper.png",
+      "gitBlob": "28e69bc3ac70e70ed7506cd0f51c629796206dd2",
+      "sha256": "e81834c2d0bbe87afd2fe15a60a248b39cc72e37a7dbab9388cb1f1f3887af97",
+      "bytes": 104338,
+      "width": 320,
+      "height": 721,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/connector.png",
+      "gitBlob": "afc5840826b3a829fbdfeaab9b0f2ce0e7c010fe",
+      "sha256": "31b60212aeec395cfb7eab6c60cd81eb1593765cfd4ff0903ae25212b28250fd",
+      "bytes": 17013,
+      "width": 101,
+      "height": 295,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/tip.png",
+      "gitBlob": "7d3988ce4d479464baf836cbbc0e0d5d80e2485b",
+      "sha256": "0874677ce4636e1a9eb30001a8177b4a020cbc51c77158b39a1492ac4e258aea",
+      "bytes": 34983,
+      "width": 192,
+      "height": 733,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/cleopatra-ancient-disc-phg/grip.png",
+      "gitBlob": "d7f1e298242e68ff33be775b513d7da44414abd7",
+      "sha256": "f02a95d6071df74e864a9105c5d7351b3f9ca87ce5966ab1f8708441231754e3",
+      "bytes": 148147,
+      "width": 473,
+      "height": 157,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/cleopatra-ancient-disc-phg/ring.png",
+      "gitBlob": "569775099fb8b00ddf7583c54b75bff3f9f9f85d",
+      "sha256": "7276fc8ce5ac7de7edc3cbb33e7ffdc88672550c8f42bb9d649b4cfed579ac82",
+      "bytes": 1463257,
+      "width": 1479,
+      "height": 1024,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/bolt-front.png",
+      "gitBlob": "86f61c7d1e677036bb4c1f956082e5d58b443c62",
+      "sha256": "a6b5e7cc5447654ad79ea01290d076101938a558aa7d3adda6f18a86523ef3ec",
+      "bytes": 16743,
+      "width": 166,
+      "height": 57,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/bolt-rear.png",
+      "gitBlob": "5074df5043bcaf8d76165cbbf5d258abaa5d9ae3",
+      "sha256": "bf26fda4fdc5fd8a1beb3915267f807c9e5c6515136f9ad0939d5eb44b35ca49",
+      "bytes": 27313,
+      "width": 315,
+      "height": 32,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/grip.png",
+      "gitBlob": "e9b3bc7c573d23461f379130cfdbac28dab0dc58",
+      "sha256": "c2474a6a9b81ac93f02ba6818abfdd31dea2e7c44de216b108e231c38d34e29f",
+      "bytes": 129114,
+      "width": 945,
+      "height": 362,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/lower-limb.png",
+      "gitBlob": "857d4045765b6b3c103395cc93e09341c81709de",
+      "sha256": "9bffa4ed810ce4018f5dac0190fb71460d6b26116df697707638f50471d894a1",
+      "bytes": 276255,
+      "width": 933,
+      "height": 584,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/string.png",
+      "gitBlob": "9f2bbc92adf7c7b86592a98cdb98d90717111788",
+      "sha256": "89d660b930cdf638101897226faefe3d4c856c09cf6658bdc43dec74236bb73c",
+      "bytes": 119637,
+      "width": 30,
+      "height": 1279,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-bow-badlands/upper-limb.png",
+      "gitBlob": "0940add0838941498b5f4cbcb1497d31d484e0e9",
+      "sha256": "df74550759fcf4da1667bcf9409a6bbe9868098b143162954f09c09fd10a7a54",
+      "bytes": 275050,
+      "width": 979,
+      "height": 555,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-combistick-badlands/grip.png",
+      "gitBlob": "282171e35033bd8bcf90c9e81e8ca807c5f25b71",
+      "sha256": "0c566533a181ea4f86e39097523ccfb2efc4a6dc428406eb5af072ca6f99fe31",
+      "bytes": 126944,
+      "width": 518,
+      "height": 597,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-combistick-badlands/left-inner.png",
+      "gitBlob": "e491b11ece747c17071d58ffe009f696b36fe2ce",
+      "sha256": "a1592b71d9ec420af59a581da9af4721003a0e1f2bd67c0cdb155f9016e9a280",
+      "bytes": 36355,
+      "width": 296,
+      "height": 534,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-combistick-badlands/left-tip.png",
+      "gitBlob": "8288352a7e36a71d2e4a67f7805caab26aa7737b",
+      "sha256": "63ac3f7b46b062b2f64a181ca583f088876a207ce5a17b0f07ef6b39e4f77a25",
+      "bytes": 43139,
+      "width": 338,
+      "height": 345,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-combistick-badlands/right-inner.png",
+      "gitBlob": "5e70c6823bf205c237032f1050d95a5242a87f67",
+      "sha256": "eff1f8c8fca246d9092acbe46fd8f54d037cb4916d713aa6d52e5ce5ef84ab81",
+      "bytes": 40751,
+      "width": 337,
+      "height": 621,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-combistick-badlands/right-tip.png",
+      "gitBlob": "4b9dd37884e1a3357e7e12ad6d53049486c386bc",
+      "sha256": "d6eac359b9a47f8ff2992878add89ba7359f24d246e380e7064ff7315a31c1c2",
+      "bytes": 64096,
+      "width": 612,
+      "height": 412,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-sword-badlands/blade.png",
+      "gitBlob": "e89e4080f089bfc6a405a3cda30468553152b988",
+      "sha256": "f3db98292a11642948e555e224cdc6c203666275a068aea5f638a39414c7527d",
+      "bytes": 455375,
+      "width": 1530,
+      "height": 709,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-sword-badlands/hilt.png",
+      "gitBlob": "9eb3396e9b42e19657e675c6dc81b304b63fe35c",
+      "sha256": "43e85998d0c37fb51cc9760c6ff2dc2ec73ec4017f35a8ab9edaa1a886410081",
+      "bytes": 189575,
+      "width": 509,
+      "height": 665,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-training-wrist-blades/housing.png",
+      "gitBlob": "f51d2abdd7684364121be521adf9e405fa18e757",
+      "sha256": "08e1ec0eefa41bbefb568900c049d2808b0d0536e9e8f7845ebf8ac0f0feb0a0",
+      "bytes": 1071429,
+      "width": 2142,
+      "height": 724,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-training-wrist-blades/lower-blade.png",
+      "gitBlob": "7221c7cdb63bd49743ed9a6d7e41eececf143f76",
+      "sha256": "74feea8468d837ba4df5f6ea208f3dbbae024bbfeb93eb92ae8baa967357b44e",
+      "bytes": 202392,
+      "width": 1176,
+      "height": 125,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/dek-training-wrist-blades/upper-blade.png",
+      "gitBlob": "0bd758540f93e88c874401b7ffaeccd06ab630a4",
+      "sha256": "c5822d8cd8fd4b2ace0502611213cd7f1147091503efc9297a143b7b659a3ff0",
+      "bytes": 200989,
+      "width": 1169,
+      "height": 134,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/exalted-dual-swords-phg/blade.png",
+      "gitBlob": "e031628894609d66975c0ff1533b64a4420c876c",
+      "sha256": "3cd42e514c8fcc46a9f4b8c4866f32334e36caff00609d0fe09aff2a5aa77978",
+      "bytes": 360665,
+      "width": 1214,
+      "height": 319,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/exalted-dual-swords-phg/guard.png",
+      "gitBlob": "ae25427ddfeff30182fc8f72e884bb0f53fbba9a",
+      "sha256": "12669d3c0c26e43b0365cca772205668e46ffcfdc3c20d630ff4c19cc9aa7dd4",
+      "bytes": 118617,
+      "width": 325,
+      "height": 249,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/exalted-dual-swords-phg/hilt.png",
+      "gitBlob": "4df98397860f548b44074b67b313df4fe13ed7f6",
+      "sha256": "c6a40b39fd419991cac47e55d143b0090dea50d02c8b691101389f9f7c535b48",
+      "bytes": 194707,
+      "width": 1528,
+      "height": 826,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/falconer-drone/body.png",
+      "gitBlob": "adcf43b5bddf3e58288e8adc6d298b6623f0e1e3",
+      "sha256": "0c183d2dc5b8358b74e1de595f0354676bfccc3cc195cbd17be91536e94ae30a",
+      "bytes": 415871,
+      "width": 1447,
+      "height": 926,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/falconer-drone/left-wing.png",
+      "gitBlob": "815ba344e4027974a092c837a614d9f9547f266e",
+      "sha256": "d64c8abefb1f4d1b811566da182edc47241ac555742ebdcb9091b84bce5eca8d",
+      "bytes": 149614,
+      "width": 481,
+      "height": 488,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/falconer-drone/right-wing.png",
+      "gitBlob": "6054639898921278539eebefe4c54aee55809a85",
+      "sha256": "71af0b32a1d8f03bc9fe4a06cbea2161f36338b702661fbba1f708be835069a7",
+      "bytes": 148054,
+      "width": 455,
+      "height": 455,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/father-yautja-sword-phg/blade.png",
+      "gitBlob": "38bb058c8349d92e2b5d1e4cda31fd56a35f7275",
+      "sha256": "3648a2b8c0e0d30744dcdc4dd1efa12b066d1f1c02324fddc940de0b7523320c",
+      "bytes": 466432,
+      "width": 1298,
+      "height": 400,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/father-yautja-sword-phg/hilt.png",
+      "gitBlob": "23c1241482d48ddeca4822f3807aaefe4459db40",
+      "sha256": "d2e5d0f6c026e5ab5f511da6000a9575c90ca71530cb3d68d45803969145795f",
+      "bytes": 192942,
+      "width": 1737,
+      "height": 832,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-combistick-collapsed/grip.png",
+      "gitBlob": "ec10bed01bfdee7b4585860a7555ae574201d5ab",
+      "sha256": "b116ab6f03375eab4fd5cf544b2d0073bd8e6b3f7c01bdcd2edb86dbda3be458",
+      "bytes": 379061,
+      "width": 629,
+      "height": 794,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-combistick-collapsed/lower-end.png",
+      "gitBlob": "7134983bb5000cca11c89150ad67843360345c93",
+      "sha256": "9deaf7eb9b487f3ce0b4e6a7ba0a2528b2c90ac946e5004511106c6540eccfe1",
+      "bytes": 471441,
+      "width": 639,
+      "height": 810,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-combistick-collapsed/upper-blade.png",
+      "gitBlob": "a52d8e675e15e8a173b352b7aa43091d846a021e",
+      "sha256": "e76011ef5a54bc723be61c9420cb1578d8b32924b39fdeae56d90b2a64af8756",
+      "bytes": 138832,
+      "width": 592,
+      "height": 474,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-gauntlet-neca/cuff-lining.png",
+      "gitBlob": "c2a8962b0db132ae0894b4dd75a48fcad29a6958",
+      "sha256": "f98247dd6cedb8d183802b6de7ee6e7d83dcd4a756049563a2d3b64388306b29",
+      "bytes": 657673,
+      "width": 720,
+      "height": 1462,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-gauntlet-neca/inner-brace.png",
+      "gitBlob": "a37a4e957e36892841887063735605c9001bfd1f",
+      "sha256": "34c6a37b851609a1b6659372370a537ac804804fceaa0abee2da3499168ebc00",
+      "bytes": 420972,
+      "width": 239,
+      "height": 977,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-gauntlet-neca/outer-plate.png",
+      "gitBlob": "d4df3428dbdf1c29246ca35ad235dccce1846b8f",
+      "sha256": "83be317030dc189f9642f617cfe015723863c0f43133010b31dfd6ae87463dd7",
+      "bytes": 1454681,
+      "width": 607,
+      "height": 1415,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-spear-gun-neca-r2/central-block.png",
+      "gitBlob": "00afa675794622146035510deb8afbf8daec2387",
+      "sha256": "3cf678f8925ec3c28c4b005e300a16f4715dd7bd033afcf85e6acbe4a29c9b2e",
+      "bytes": 79447,
+      "width": 529,
+      "height": 232,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-spear-gun-neca-r2/handle.png",
+      "gitBlob": "50ec0b4e77061a15ece570ed9917ab975f68248f",
+      "sha256": "0408b56c86e39afce1ac3302d45da727aa6cfc50e20cb8b7c1fc764e1addbdca",
+      "bytes": 104800,
+      "width": 1003,
+      "height": 538,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-spear-gun-neca-r2/left-folded-branch.png",
+      "gitBlob": "01bed2ee525294efbf963a54ec297b1c85e4eccd",
+      "sha256": "c8a24cc26766eea6426873dd4f02f1b47162174ed8d0115baa6455c85fd448d6",
+      "bytes": 32330,
+      "width": 66,
+      "height": 268,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-spear-gun-neca-r2/right-folded-branch.png",
+      "gitBlob": "599eabd17d45ab8e7a0c6b4674e06632aa7e7ba2",
+      "sha256": "3de9f63728e70bf82a63a8b3ff71cce1b91a3f1c9885ce75f4f612d2be359653",
+      "bytes": 30672,
+      "width": 62,
+      "height": 270,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-spear-gun-neca-r2/upper-rails.png",
+      "gitBlob": "6978728665998c1f9e2048f42b0bc6d8e4b3422d",
+      "sha256": "8207c51430e59d7595c0921850b45211a73444bcf2e5e550bbaa994b8d0effc9",
+      "bytes": 166770,
+      "width": 959,
+      "height": 561,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-blades/housing.png",
+      "gitBlob": "cd6da691d40b6cdc7fb40da9926990be079d73fd",
+      "sha256": "e8277fba0cc288e8a8edc374e6c4a12a502eb4248c658bbe054edab95457d75c",
+      "bytes": 1248510,
+      "width": 2073,
+      "height": 713,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-blades/lower-blade.png",
+      "gitBlob": "bf00e3cec0d504e06a557de0814f3f598bc7dbfc",
+      "sha256": "dda1605bc631008ebd2c72385be0c83030f88dfde5b524dce4dc7cee314c72b9",
+      "bytes": 211784,
+      "width": 930,
+      "height": 159,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-blades/upper-blade.png",
+      "gitBlob": "48de2e2ab730b7f987c46f56e9dd487ca3cdc8f4",
+      "sha256": "aa8d13e0ab7b7c0e490af02ad726c7b85edf258a4672b5bd2cb8717cca97da52",
+      "bytes": 210237,
+      "width": 938,
+      "height": 165,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-shield/centre.png",
+      "gitBlob": "1aa4b1bb6f1d25f3f0665181fa53da37a86cc70f",
+      "sha256": "0ecb41f5d60880d94139c835c25fcfed8a3c47548373d0cea12913c65a972e6b",
+      "bytes": 210651,
+      "width": 313,
+      "height": 321,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/feral-wrist-shield/radial-body.png",
+      "gitBlob": "7c3f30e6de5f83cdc832660519fdb02389facf70",
+      "sha256": "1907769cbcbeb7bf0fd4d984d44a1cae1b2676af5f14bca94d1188fd69d7abf9",
+      "bytes": 2670271,
+      "width": 1236,
+      "height": 1251,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/gladiator-trident-phg/butt.png",
+      "gitBlob": "86eddeddf72006415afe39c20bb1731f2ff30c89",
+      "sha256": "fcd6351e43f1d3dd259420bc17de079f0ba65a4579ed2eaa556fff59e59f3cfa",
+      "bytes": 19473,
+      "width": 165,
+      "height": 68,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/gladiator-trident-phg/central-tine.png",
+      "gitBlob": "dddc647624558ea1f051cc86d7db68df3a899a83",
+      "sha256": "f9cd60ac442be38700ca20f108b28bca5a07ccf906a86ca2c745daf9117436e3",
+      "bytes": 70063,
+      "width": 394,
+      "height": 105,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/gladiator-trident-phg/lower-tine.png",
+      "gitBlob": "4b7f963568a668eccabffa3af81914802428f355",
+      "sha256": "16f7625598b24570652e5fb3da971ca95a9e3b03086fdff0932a3995bd1fd8d4",
+      "bytes": 82606,
+      "width": 403,
+      "height": 178,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/gladiator-trident-phg/shaft.png",
+      "gitBlob": "b442828a2bbf5cdb931e249dc999369126f27f5c",
+      "sha256": "6fa20809019757b537463d545f5ec69d7d6bb4643335f4bcb57c54077e9f3213",
+      "bytes": 258788,
+      "width": 2041,
+      "height": 708,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/gladiator-trident-phg/upper-tine.png",
+      "gitBlob": "08ca0032de322efeed73411cf5564a58a982bae1",
+      "sha256": "d9a4b834559c1a648b42dff2051bcf9d70bad816c3433613e31a7fcdf3f93356",
+      "bytes": 85226,
+      "width": 459,
+      "height": 180,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-smart-disc-neca/hub.png",
+      "gitBlob": "be15396941ae5cb36eeda2bb65ae0a10434d2c31",
+      "sha256": "db029a3179559f73c0d479483b2a63d696b44adfd032f93a1a22aa5f3199dd94",
+      "bytes": 289404,
+      "width": 356,
+      "height": 410,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-smart-disc-neca/left-half-ring.png",
+      "gitBlob": "be6a5828ad4d089ccd7f1873c6b4a1b584136c64",
+      "sha256": "be06e41f02f0d9db8b59f25b0beb440fbe9bcd6b854bd30ba458d961754affb0",
+      "bytes": 770063,
+      "width": 743,
+      "height": 945,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-smart-disc-neca/right-half-ring.png",
+      "gitBlob": "00b5ee2397c8fa1d8546b36d6c411f949acddb65",
+      "sha256": "56b205dccc86741038f66b485b636c9f6bf24f2814ec5eb0f87175bbc5189ca2",
+      "bytes": 823487,
+      "width": 732,
+      "height": 955,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-sword-r2/blade.png",
+      "gitBlob": "32486d51348585f1fc917bb5b20d14f513af1c08",
+      "sha256": "c3d59038a5611188a4260055e6bf657e132124b6398a6669ac42a0e2481d05fe",
+      "bytes": 212393,
+      "width": 663,
+      "height": 1310,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-sword-r2/grip-pommel.png",
+      "gitBlob": "db7ab600b3381f9510af52840e80d845cd1266e8",
+      "sha256": "b6a842351799d0d73a0a73c44d9b3402c2e5c02df63574f894934064e190fb6b",
+      "bytes": 75129,
+      "width": 721,
+      "height": 300,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-sword-r2/guard.png",
+      "gitBlob": "2d36454de5830c82e46ee1a81f94c09e9c4c08d1",
+      "sha256": "cb563aa0bac913090a221834194908dd1b852eb18a63c4b047810ccb14f0ae2d",
+      "bytes": 43909,
+      "width": 197,
+      "height": 137,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/crank.png",
+      "gitBlob": "2ebbfbdd5313101322f74956cbea859d95d097d7",
+      "sha256": "f72695733a959111468bcd177248c04f67b79ee0f75b3c661641913f4f3358b1",
+      "bytes": 35818,
+      "width": 151,
+      "height": 160,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/emitter-stem.png",
+      "gitBlob": "f3fedc3c506b55c955a3e093158abe7dc753f0a5",
+      "sha256": "35b8ccab7f5bed243669999a86671112b7bce76249e86c943205b5dd24584b67",
+      "bytes": 81837,
+      "width": 246,
+      "height": 170,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/housing.png",
+      "gitBlob": "e921fbbada0361a17b21605da4219dd5ca461b0b",
+      "sha256": "f3b705fe4e7bd3790652fae6ee1a53beeb7a593e44abc6a0fe6c8e294ba49f65",
+      "bytes": 1388545,
+      "width": 1473,
+      "height": 882,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/sonic-dish.png",
+      "gitBlob": "c014a7b413daf271ed1f43a02b70bb7e5e063047",
+      "sha256": "120917b72c8d726fcc8a12e97fe0a583096d1480864c803d629a31fc13bb5362",
+      "bytes": 268426,
+      "width": 184,
+      "height": 723,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-articulated-arm/base.png",
+      "gitBlob": "794d739d75d6840f749eee2a2232bb8f184b47e0",
+      "sha256": "5aef10d07c92f1dbfa420accf4aa7e4f7693dea9092a4e20e6721dab6a566cd8",
+      "bytes": 86065,
+      "width": 1251,
+      "height": 826,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-articulated-arm/support-link.png",
+      "gitBlob": "d4d967c0b38d73621482d4431331c5ad78f4fcc7",
+      "sha256": "8a132c9241f3788961f9e616ce8287b73c2817ec03aa0fe717e56b766cf89fa2",
+      "bytes": 465772,
+      "width": 775,
+      "height": 615,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-articulated-arm/upper-yoke.png",
+      "gitBlob": "c6f9a92834e6060dfd9fbbfbc643a7acb13a1274",
+      "sha256": "cf4ee9580a05273b62c2598582125754feb2e4ada31b218a50fa94c91b16c78b",
+      "bytes": 204094,
+      "width": 1173,
+      "height": 326,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-plasmacaster-barrel/barrel.png",
+      "gitBlob": "b7e931073ae3989c0769a8cff3d3212c7c17dbce",
+      "sha256": "569b00f0d498caac3647af60c49f2970f0c08cb00ac51aeddb57a7ed551abc7c",
+      "bytes": 702103,
+      "width": 965,
+      "height": 653,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-plasmacaster-barrel/housing.png",
+      "gitBlob": "bc53a8ed530f34c2358b59355b229443750e8c7e",
+      "sha256": "3eab587c7ec151bbb12efc0aa53b1834f72fa86b4bcc8afa760a00b5714e6927",
+      "bytes": 1245806,
+      "width": 1771,
+      "height": 887,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-wrist-blades/housing.png",
+      "gitBlob": "bd22694a85c3d5b7bc912afde549b839bb153106",
+      "sha256": "544d00578fd0851a5b604289596f3706cfbc7b6ec80896afcfa4570816700203",
+      "bytes": 859771,
+      "width": 1518,
+      "height": 1007,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-wrist-blades/lower-blade.png",
+      "gitBlob": "fdafb249d7baca1a4aa5df11d33bbd4f6d8b09d4",
+      "sha256": "c9085f9f7b8fdbe43ff83df864dfbdac6747f55a93da077cb67a63760174b4cc",
+      "bytes": 119104,
+      "width": 632,
+      "height": 96,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-wrist-blades/upper-blade.png",
+      "gitBlob": "53897efa6ece3a2c80dfefdc053f40954eb55d8b",
+      "sha256": "a01d67eb2ad511d2dff0b2bd2d4881d51f68e6226ddba1e6998441a59ddac604",
+      "bytes": 122637,
+      "width": 633,
+      "height": 98,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-wrist-gauntlet/cuff.png",
+      "gitBlob": "a866f51ea4d91044602fbefaef0f72cdbf9b9f5a",
+      "sha256": "8d617db2def171d6c8d8816ccb031e32e1297b0e467d80630a3906a746ad68ff",
+      "bytes": 1520222,
+      "width": 1024,
+      "height": 1536,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/jungle-wrist-gauntlet/face-plate.png",
+      "gitBlob": "6a0fab96d7cd603b0dfbfc53eb1a3100d7009d15",
+      "sha256": "407843bfca4f1279ac08841e7bda8511abc52ac2cd01790ed99853ae71c700e6",
+      "bytes": 788685,
+      "width": 376,
+      "height": 782,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/kwei-shield-badlands/left-wing.png",
+      "gitBlob": "44cb9ceabd7c3b9e09da940b07ef6d16f314f295",
+      "sha256": "d4da19b59984fe24b2b1f37f42a0287b3f7f48e66064e6deb86dedea37a7e7dd",
+      "bytes": 1009090,
+      "width": 622,
+      "height": 1254,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/kwei-shield-badlands/right-wing.png",
+      "gitBlob": "f31732734e22fac285e23b8de3e6ea78d8d4ff42",
+      "sha256": "ada42c10f339d2c5f731b7f755054923bf59c80070d86b8226ff0e9e4334f283",
+      "bytes": 1011895,
+      "width": 621,
+      "height": 1199,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/kwei-shield-badlands/spine.png",
+      "gitBlob": "9ec46722d044f1d2f1404c143c0a5a520ed81c46",
+      "sha256": "848027e8f18c54adc5bfff5a5b3fd1faff0ce0c871ae53c6a203970c3b980ee6",
+      "bytes": 56164,
+      "width": 56,
+      "height": 1209,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/cannon.png",
+      "gitBlob": "004d5a53886dc3eab8eaf6ef82db718c972c3c80",
+      "sha256": "59be7ad99050292852ae8e79b0a533e5e4281d25662c7a240d0357435a3a5abe",
+      "bytes": 1496607,
+      "width": 1502,
+      "height": 617,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/mount-base.png",
+      "gitBlob": "56b8d7cf4b96b6cd402340be1b7557f0559376c5",
+      "sha256": "f4ea66c9e8cfb3efb41465336e076ff3c53ab9dbcb572c0042ce779b0e22219b",
+      "bytes": 34514,
+      "width": 1465,
+      "height": 258,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/swivel.png",
+      "gitBlob": "003eac6fc8f34d6e5e48f7544d05411bd40998b2",
+      "sha256": "6e76aa67c65ca23760dbd7dd125c33634ebfbca436686612eca8e25854830365",
+      "bytes": 90878,
+      "width": 1518,
+      "height": 119,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/long-base.png",
+      "gitBlob": "97a098258e53b06a3aa3446c515a45226262ebcd",
+      "sha256": "5497a30e3471e5b05380d0ceacec7d8f331f0d4e058643ad2fc6df896aed9da5",
+      "bytes": 237198,
+      "width": 185,
+      "height": 480,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/long-tip.png",
+      "gitBlob": "cfab569897f08effcd15149475b7c56df680d17c",
+      "sha256": "39db76c4054ea60e95c1846437a69de5292579a533d74d5059928973d6b56adb",
+      "bytes": 92366,
+      "width": 193,
+      "height": 356,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/middle-base.png",
+      "gitBlob": "0291cfc3d7caebc9c473f74ce5c0603240438c6b",
+      "sha256": "fc182cc7d1cdee93ace68eb6577f135ea21b54a063ae9972003084dac097da94",
+      "bytes": 230225,
+      "width": 155,
+      "height": 490,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/middle-tip.png",
+      "gitBlob": "3b4eab4ac107d3afd88965fcf1b0e0b76043bc6e",
+      "sha256": "f87f872ab784ee703bfb4f99bbf4165df852e851e0edbe0d1150870e0029568d",
+      "bytes": 23544,
+      "width": 147,
+      "height": 118,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/outer-finger.png",
+      "gitBlob": "0da44ae3d6f6177a93ce438284284ee51c11de04",
+      "sha256": "e7b8f69bd4a4024620e8c0b658ab4b1cc1d32d0515ecb98db0dbb9f77816c42d",
+      "bytes": 131114,
+      "width": 166,
+      "height": 347,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/palm.png",
+      "gitBlob": "3a6e1bf9f4fd32a18f1f5052fd6d9644a8c07c35",
+      "sha256": "412461cac4e365d03c419e52ef5fb8a8ca783c23ae2e962deb0c461394086011",
+      "bytes": 304651,
+      "width": 1135,
+      "height": 1348,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/thumb-base.png",
+      "gitBlob": "5843a6680273c01fc18d22270538050312954e80",
+      "sha256": "5e1b5beb073bd40da9b5197671f4ca5cc16a285797bd03f46f1fbdc8a09b8385",
+      "bytes": 155174,
+      "width": 290,
+      "height": 275,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/thumb-tip.png",
+      "gitBlob": "0fc35a9b548a2355e668d0de3a4f6de178723595",
+      "sha256": "8888486ea1af87a7e2e18b63b60252f1fe6acd39d5f95a6edadbc96abba7ea9e",
+      "bytes": 63081,
+      "width": 132,
+      "height": 281,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-cyber-claw/wrist.png",
+      "gitBlob": "3136fd2ded1d4308040eafbd86e20e013ecd6b1f",
+      "sha256": "825f79ea0c4f60908d13a08a844b66319d98c8305155b6b34c171751efac97d1",
+      "bytes": 93700,
+      "width": 280,
+      "height": 245,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-wrist-shield-neca/emitter.png",
+      "gitBlob": "4beddef58c91ffe7bc748dec2142bde2a1890b6b",
+      "sha256": "4acfe327dee3dda5f0970c8387ed6596c7e7a8b3bda661177753938afa9f77fb",
+      "bytes": 371291,
+      "width": 581,
+      "height": 402,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-wrist-shield-neca/field.png",
+      "gitBlob": "2589a6bd021a6c24dcdf4cf5c623b9ef2e91669a",
+      "sha256": "5612dae48a6811239d1e16b07e31cffeaeef16cf2c5835f76bfd84b6bf87f1aa",
+      "bytes": 1614772,
+      "width": 1226,
+      "height": 1235,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/renegade-battle-blade-neca/axial-tip.png",
+      "gitBlob": "72880ed12549805f5d00d0fe2aabab87807335d5",
+      "sha256": "14e29c766094d200822e8a820c592146605f56b78729f563eb9cae44cc2c556e",
+      "bytes": 22317,
+      "width": 247,
+      "height": 77,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/renegade-battle-blade-neca/body.png",
+      "gitBlob": "fc444be83738ba05544ae6bda351f79de1a1640e",
+      "sha256": "fe9a6d89709f0d2f47c9389d29f265bac089b73f73c0887f39fd00f6368792f7",
+      "bytes": 279804,
+      "width": 1206,
+      "height": 601,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/renegade-battle-blade-neca/crescent-blade.png",
+      "gitBlob": "dbdb4fce46e6fe6a1df52092c8f10423f2a5e363",
+      "sha256": "3b425243c80bb50acbf1dcf5a8ed35ca6b4a48d2c7603b25d39a883efa2cfea9",
+      "bytes": 159990,
+      "width": 785,
+      "height": 374,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/renegade-battle-blade-neca/opposite-fork.png",
+      "gitBlob": "9f275a924c7bc678a17644e7a5b4e4b4cf860329",
+      "sha256": "204c4f44ee5f2efb5b8ac0a7d92551e49ef6d542c16e96b38f044a7975bf0798",
+      "bytes": 127800,
+      "width": 657,
+      "height": 556,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/renegade-battle-blade-neca/ribbed-shaft.png",
+      "gitBlob": "16c2a8056cf0d66d4bf22e870dc7e2980de57fe0",
+      "sha256": "a8a242e6d891f9bcbfa466cbd338503e6ccc692b3b6f767b08cba4eb97a8f35e",
+      "bytes": 38499,
+      "width": 276,
+      "height": 452,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/renegade-rifle-neca/body.png",
+      "gitBlob": "d79fb51d7da474d7e5923e0b128f13eb81f0454f",
+      "sha256": "b72ed9c4fdafc0b14d21f87cf9177d7060ede6150b813f7f0a7e1e4338b2eada",
+      "bytes": 1417197,
+      "width": 1766,
+      "height": 871,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/renegade-rifle-neca/grip.png",
+      "gitBlob": "400c3b239f11081351a03ac1938575f6a41e0e03",
+      "sha256": "4c4edb5a1bec67edc1507a7a36cbb79e7f85a969e3ac85d6f10ffe8c1b11a5e0",
+      "bytes": 349023,
+      "width": 500,
+      "height": 472,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/renegade-rifle-neca/lower-guard.png",
+      "gitBlob": "9f5826fd9afdcc408c4520b615464fdc41ca9587",
+      "sha256": "92aa5779ce0a423d370fd09496a6c36f1767b0e5ae90ab89ec25f96a6a83268f",
+      "bytes": 308892,
+      "width": 707,
+      "height": 445,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/renegade-rifle-neca/muzzle-block.png",
+      "gitBlob": "e12b1169c023fa1be3b6492fd913c8dd4b7759cb",
+      "sha256": "cf9791a181f36cebda26c03f546c69753d872131f45560f65c5525b905b4aab5",
+      "bytes": 169103,
+      "width": 273,
+      "height": 687,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/blade.png",
+      "gitBlob": "b23f4fd607063cd21948bbde6ca6f0a2ffbe4405",
+      "sha256": "a108746f365c9a380452bcdb3d2a79c30031913a1958d6d53778bd230fb70143",
+      "bytes": 237757,
+      "width": 1443,
+      "height": 215,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/grip.png",
+      "gitBlob": "9ae42b3bec20ad0f126f9cb0a123c2bca9fcd5cb",
+      "sha256": "6721a8979b47802162dbbb072e6a599360316f168908153d7b2fd5c259c80f87",
+      "bytes": 92354,
+      "width": 2077,
+      "height": 603,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/housing.png",
+      "gitBlob": "8b3999c1582d9778be2061598436333af276e31e",
+      "sha256": "a812f7360994eb930b0c6309e23a57a481720dea7f5f4e58888259a4538af43a",
+      "bytes": 78134,
+      "width": 356,
+      "height": 133,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-articulated-arm-avp/mount-base.png",
+      "gitBlob": "c6de6491808dc482cbed93467b5bda4372ea8568",
+      "sha256": "a71eb00a49cd1c6e48aae4fbcbcf950b66b6e0fc0244d5fae468e0a241e75061",
+      "bytes": 58705,
+      "width": 1178,
+      "height": 129,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-articulated-arm-avp/support-arm.png",
+      "gitBlob": "4ca4fb5753080b687911f2f3a71568224eabadef",
+      "sha256": "cff6ae1753ff6a16825c339b6404370a5307618d7a1096b7b9e6fd2b816740e0",
+      "bytes": 177868,
+      "width": 1510,
+      "height": 377,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-plasma-caster-avp/cannon.png",
+      "gitBlob": "ce1909a9b942dce25e1208452c66f7cce59cc879",
+      "sha256": "9d849e27575bcdfd8b5d3a6c3ddee37683c820fa1e975b1aafd934edd1459b2f",
+      "bytes": 1161358,
+      "width": 1460,
+      "height": 465,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-plasma-caster-avp/mount-base.png",
+      "gitBlob": "c6de6491808dc482cbed93467b5bda4372ea8568",
+      "sha256": "a71eb00a49cd1c6e48aae4fbcbcf950b66b6e0fc0244d5fae468e0a241e75061",
+      "bytes": 58705,
+      "width": 1178,
+      "height": 129,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-plasma-caster-avp/support-arm.png",
+      "gitBlob": "4ca4fb5753080b687911f2f3a71568224eabadef",
+      "sha256": "cff6ae1753ff6a16825c339b6404370a5307618d7a1096b7b9e6fd2b816740e0",
+      "bytes": 177868,
+      "width": 1510,
+      "height": 377,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-wrist-blades-avp/housing.png",
+      "gitBlob": "104cfa0db01086aacc0fe74fd4f5c27ea1583901",
+      "sha256": "f7bf9e16f2d28a3b1e1ee978210fa0deff92f6cfd5f2ffec28d78247967ef431",
+      "bytes": 574000,
+      "width": 2059,
+      "height": 680,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-wrist-blades-avp/lower-blade.png",
+      "gitBlob": "a0e8fa3c5ab3f27b4cda9015799eb50373cde68d",
+      "sha256": "cdffc7e7a548995329fa2972eedf336a4c51f23c33e19e59e1e985e8ba354218",
+      "bytes": 254403,
+      "width": 1474,
+      "height": 234,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scar-wrist-blades-avp/upper-blade.png",
+      "gitBlob": "7baab9c37f70bef3d049a5f3ad0e2612178ddc07",
+      "sha256": "1a193ad5c41bb48e119d8232680b8988e01544697d22553e6d83a9f37efa4b0c",
+      "bytes": 256477,
+      "width": 1459,
+      "height": 171,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scout-long-range-blaster-neca/barrel.png",
+      "gitBlob": "669e53662e2c0a6cb77e0154b93f2a9c8dc1e6f1",
+      "sha256": "f19b8c57a5f1e951c7b6809799acc96dfd6f6392a9b3feb74034a13a75e077d2",
+      "bytes": 62013,
+      "width": 383,
+      "height": 631,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scout-long-range-blaster-neca/body.png",
+      "gitBlob": "b17856733c5f81664cd5a80e7785369e79713093",
+      "sha256": "21a632ab290978aa403b34e55344f43bfbdc0834c7c982a74bfff5a21b9ce33a",
+      "bytes": 741971,
+      "width": 1353,
+      "height": 724,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scout-long-range-blaster-neca/muzzle.png",
+      "gitBlob": "fa78f55ed85d403a220d4a00fca64bbea0222d5d",
+      "sha256": "31289f1a61ab620a47c21defb946e8d7a162e2bbb0fe46678fa7a19f44fd917b",
+      "bytes": 52539,
+      "width": 203,
+      "height": 430,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scout-long-range-blaster-neca/stock.png",
+      "gitBlob": "e58b223f36866934bf6b86e9f83c47a1570f5bfb",
+      "sha256": "f920fdd130891cab636d8a874dad0b3b04ef17b1ef138304bdd791d383e4533d",
+      "bytes": 120639,
+      "width": 311,
+      "height": 547,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/scout-long-range-blaster-neca/underprojection.png",
+      "gitBlob": "4e18761c8e66a436e87167d8509f0c13315441f1",
+      "sha256": "cf1a16c6da387edc3583c07798465630d8958042cd2feac6cfec9b248f60cc0b",
+      "bytes": 35151,
+      "width": 63,
+      "height": 285,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/smart-disc-phg/grip.png",
+      "gitBlob": "8749e362b1b8ce9a75465e2ff84d71c3974a175e",
+      "sha256": "f2298ea46840e51755de339d1760a7e8e333b4702f3fd0f4d5102ea8065a4180",
+      "bytes": 82340,
+      "width": 163,
+      "height": 214,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/smart-disc-phg/left-grip-block.png",
+      "gitBlob": "606585c2192f6b09e3c0d39b69142521a25b8e98",
+      "sha256": "b43705a26ef3d9aea5e3ce9a132c3cd81b90bde03eed85018034166f28b473a9",
+      "bytes": 105705,
+      "width": 158,
+      "height": 231,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/smart-disc-phg/right-grip-block.png",
+      "gitBlob": "d0020ae2a539bffae4e7c38e07c0bc145e8ceeb4",
+      "sha256": "eda9f76c5811b67b0c621465ccc0095c89046583ba9424fca881eb7169a5896f",
+      "bytes": 100101,
+      "width": 158,
+      "height": 231,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/smart-disc-phg/ring.png",
+      "gitBlob": "65233d009754f51b0e15c56bb33c14a5e609d47f",
+      "sha256": "315d16caf6fab266f0ea3d48c61781516804593bd2a458265edc85d40082e23e",
+      "bytes": 1590565,
+      "width": 1522,
+      "height": 992,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-left-neca/housing.png",
+      "gitBlob": "1fc70ad19354a3293a07568f98b574cdf7460736",
+      "sha256": "4f945615d618301148ff8458088a0d58ff8d8f88cc1b151a1ac2a05a75413e98",
+      "bytes": 1253061,
+      "width": 1081,
+      "height": 714,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-left-neca/lower-blade.png",
+      "gitBlob": "06808eb34971b2068efc4d1a5cfd76d4a27e3208",
+      "sha256": "9dd6db918b64f1538dbc96ea63937bfb3db3fbe0e0642957c10c90977cbfa369",
+      "bytes": 317594,
+      "width": 1186,
+      "height": 325,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-left-neca/upper-blade.png",
+      "gitBlob": "f4b96e4c2b58823bab69db84b8b24ddb9c9ecc9a",
+      "sha256": "861b9bf36615860980c70c71bc63cdb311a2762d01e5fc7b61f95bd4edffdb55",
+      "bytes": 327090,
+      "width": 1170,
+      "height": 432,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-right-neca/housing.png",
+      "gitBlob": "2f46067f011bfdc5a30b762bd90c93dc385cb26b",
+      "sha256": "df0d9c794c25d1ba331dcadd84697624a138f231c1d03966f7e7e94bc4702d52",
+      "bytes": 676579,
+      "width": 764,
+      "height": 991,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-right-neca/lower-blade.png",
+      "gitBlob": "62edeecb42b23b5cd5c5a21b0821ee75d92b5685",
+      "sha256": "7a7a47e6bddcfe7c4201ffd3f1e311193cd6c7d40b3e2835037379e6eb651d6d",
+      "bytes": 182466,
+      "width": 815,
+      "height": 471,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/viper-wrist-gauntlet-right-neca/upper-blade.png",
+      "gitBlob": "bdf0bf97f502fe129d9fae4206a4a8c90274fba6",
+      "sha256": "6a2a50201c5f6f2bc86390df722e567694e04c20e2fcfd2b6de10b172a9552a4",
+      "bytes": 188296,
+      "width": 811,
+      "height": 507,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/war-club-phg/handle.png",
+      "gitBlob": "4023400f50d291961877137fe145d641329f2788",
+      "sha256": "873013e5bcf0f1864669e16837283bf2bc1764ce31b768597138e88a1df9b968",
+      "bytes": 583683,
+      "width": 1543,
+      "height": 701,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/war-club-phg/head.png",
+      "gitBlob": "8f4c69782cd90de824203083cf1b26f50675f216",
+      "sha256": "f008df15023c0fba0f0b4bac532302f376fea5dd35169d103d3564f5b39decd6",
+      "bytes": 725918,
+      "width": 796,
+      "height": 632,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/war-club-phg/pommel.png",
+      "gitBlob": "b76e6995adfa32594b73fcecd1df546c3d59f7f7",
+      "sha256": "f6deea132f913989f392c85505ac88952616d4f68c2269fe63a7e3f4d92e52b9",
+      "bytes": 25851,
+      "width": 173,
+      "height": 109,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/handle.png",
+      "gitBlob": "f10b31f2a28f2830edb2c959d0d44eddc355b8d1",
+      "sha256": "17295a64a0cce12da29bbc1bc781e8e65dc60d0affc54893b1df1918f342cc86",
+      "bytes": 174354,
+      "width": 841,
+      "height": 605,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/link-distal.png",
+      "gitBlob": "055e65f2b4fc1543322b7baf6acde025bd5a1430",
+      "sha256": "847354cce7408b4d9072e346e6206e54f3feb95bcdeb9cdbcf47f4606ade262b",
+      "bytes": 85849,
+      "width": 494,
+      "height": 273,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/link-middle-lower.png",
+      "gitBlob": "b6bc7abcf872e66450796f793507ad3415a00cec",
+      "sha256": "50c641d6b03c968208b37589fe58f8d623682d00b855d93c77b49fbd3130230a",
+      "bytes": 64660,
+      "width": 821,
+      "height": 204,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/link-middle-upper.png",
+      "gitBlob": "884d348e4ad8812695a137daba23206e331123ef",
+      "sha256": "91b1b70b4c1fe61b21bc7a509bf59dcd49b1e5c4e28b2ad9705ea7922ad1b280",
+      "bytes": 70240,
+      "width": 897,
+      "height": 407,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/link-proximal.png",
+      "gitBlob": "6551074ff5d573f9d537e39801e5875e0bc3c77f",
+      "sha256": "ef6d5028be00a21bdedc9044efa4979701a2a11ad2c6234a8da56b3ea1083b20",
+      "bytes": 71078,
+      "width": 661,
+      "height": 230,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/warrior-flail-neca-r2/spiked-head.png",
+      "gitBlob": "541e8a156f16713eafb9c401db33c87b37c3ca83",
+      "sha256": "4e3061f6885b8fda1b69aab6b567c7821957d85ea3c1988e4f40cfc26ab56f9b",
+      "bytes": 172832,
+      "width": 367,
+      "height": 305,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/body.png",
+      "gitBlob": "fa28e9ed1b3874ff40aa3c18d5a28e0bb14ee0cd",
+      "sha256": "1aa226615c87da629933f1937085a24d3f8627189b036307bb751060dac67939",
+      "bytes": 1107075,
+      "width": 1518,
+      "height": 1024,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/lower-flat-spar.png",
+      "gitBlob": "8eeafdcdc330b362f854f9760fdcd51de8d2f700",
+      "sha256": "8fef0a5b2ede0e9de7001cb3e03601a014e227f3f032c0c35d40863586b97d15",
+      "bytes": 166747,
+      "width": 706,
+      "height": 159,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/lower-long-spar.png",
+      "gitBlob": "8cf380d1815032b3fcd86ea140a8e33378b49a2a",
+      "sha256": "33480ee08703a3aa4f06f83f6e87fe11df8451b485c983e536a24fc7fb70e8ae",
+      "bytes": 114485,
+      "width": 703,
+      "height": 193,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/lower-short-spar.png",
+      "gitBlob": "622c556d291811d23cf6983e999ba84d6635077c",
+      "sha256": "0d3cbd43a0fec9ddd5ad0922b658e2347b977a5e9003cc8fb44fd33b1cda3eef",
+      "bytes": 82846,
+      "width": 487,
+      "height": 107,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/upper-flat-spar.png",
+      "gitBlob": "12e31b2f608f15416fe8f9535ad88e14e52c431c",
+      "sha256": "5e20fb21bc4a04d1b00faec176e5df7cd3e4ed2a192fcbb6faced66fa8851693",
+      "bytes": 164373,
+      "width": 686,
+      "height": 137,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/upper-long-spar.png",
+      "gitBlob": "ce5049f5013e5241613258865a1ccb79d1cd6da3",
+      "sha256": "8b2a03f4802a0350e375dabb9cd0fc88ec6cf463f8ea06e49e111428dc369b15",
+      "bytes": 116585,
+      "width": 719,
+      "height": 189,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/witch-scout-drone-phg/upper-short-spar.png",
+      "gitBlob": "276b1bab4f9eee8f33e9ea3e0d99134dedd63d3a",
+      "sha256": "b3612415eb18e4d22ac8eb493935571fdce7d7e236b526afa5ef5294eed2845c",
+      "bytes": 82452,
+      "width": 474,
+      "height": 101,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-articulated-arm/mount-base.png",
+      "gitBlob": "48f21389b757063c7df5a2014da0faa094b82249",
+      "sha256": "ed6b4bdccebd920be9804699abb05e82ee2cefbb73428eb4a34aa1fa8fc3fd25",
+      "bytes": 63065,
+      "width": 1363,
+      "height": 108,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-articulated-arm/support-arm.png",
+      "gitBlob": "d320e588f71c259939422b576394ea5d081896dd",
+      "sha256": "0ea453b0322e289b241f3961b0ed82ce666c8f8fe4dbdd72ec7280c6cf4dafb6",
+      "bytes": 285323,
+      "width": 1516,
+      "height": 514,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/chain-distal.png",
+      "gitBlob": "4b6605b367710bab4e82c1400fa1be47af1ad374",
+      "sha256": "fc70233d7422975410c6a0cf42b5872205f00d0b08b974d72151821e50894e57",
+      "bytes": 40850,
+      "width": 282,
+      "height": 314,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/chain-end.png",
+      "gitBlob": "cb83f2341279e4ac856d622e22aebcf47ac30629",
+      "sha256": "ad2b9487fc593ed3ac6f9ef281940c14db82d35c0d116f1fbfc37f5899e3fd8d",
+      "bytes": 34538,
+      "width": 301,
+      "height": 286,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/chain-mid-a.png",
+      "gitBlob": "f882a94e6e829ed749b14f8aa300e7e0ab7bd517",
+      "sha256": "62401f57d86f16ff96b328e21f256f44b14472685835ee59404f4dbb4a40ae1c",
+      "bytes": 50267,
+      "width": 280,
+      "height": 596,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/chain-mid-b.png",
+      "gitBlob": "80176faac914ea990cceca5cb5ce55e00b9a381b",
+      "sha256": "e9b2c243faa32d1bdf972ef0e7c67c50aa1e6c79582d8f15961b366d1e595b67",
+      "bytes": 49988,
+      "width": 280,
+      "height": 427,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/chain-root.png",
+      "gitBlob": "0d19bc068fa9be8891bdc5ce92bd642526c80cb1",
+      "sha256": "aa51084759259fb7b0ace6b4aecbd80e40cf278b3ebc8039a5b00f54de7560c1",
+      "bytes": 52230,
+      "width": 270,
+      "height": 540,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-chain-whip-avpr/handle.png",
+      "gitBlob": "9715e976492f4a52fa041a12b1158e643ec83732",
+      "sha256": "e7e23e88cc4b4177271246ed991e76a42cd41db9e1ed5e8af5b5a00213edd0f3",
+      "bytes": 67329,
+      "width": 306,
+      "height": 645,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/grip.png",
+      "gitBlob": "b1c7fc73ae7058f7e07cbfbf992252d543859eb0",
+      "sha256": "5795a75cca1252ef75b7294ba09851a59598692185673b17a158587d0cda39b4",
+      "bytes": 108077,
+      "width": 508,
+      "height": 606,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/left-finned-collar.png",
+      "gitBlob": "2a656b14f349c728890d98679e301b02e296db50",
+      "sha256": "6514355c428daa2272e031ce2f853d42d2b034db89a6b58be1f9b46372ccbd61",
+      "bytes": 42392,
+      "width": 166,
+      "height": 365,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/left-inner-shaft.png",
+      "gitBlob": "f6dc733009ef153305d3c53598d3ba4933a0c66a",
+      "sha256": "9cae68ea311ae92b4f9360b271e1c3f674f2b0c8dac5768dc55c4a02bd308698",
+      "bytes": 26631,
+      "width": 191,
+      "height": 477,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/left-thin-shaft.png",
+      "gitBlob": "9e7310c6c18fbce0503ca52cbe1d958f27118fa7",
+      "sha256": "f4d519031860957091e70b7aba7b9451e4922a4f40d0f0d7bbed712282a21525",
+      "bytes": 14416,
+      "width": 227,
+      "height": 427,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/left-tip.png",
+      "gitBlob": "0bca0f3857e900bbee1011315a4f464d389ccb84",
+      "sha256": "0940dc4e1edc13f8042d2631f5f35a80c29d81d73b3f023ff252477a7b44c870",
+      "bytes": 22418,
+      "width": 200,
+      "height": 377,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/right-finned-collar.png",
+      "gitBlob": "95f9881b08f46970c53c900485510d2f858b2d80",
+      "sha256": "2f7e5254c3be448e09bd53e0cc3302eab662a6fffe9d1f4de76abd9fce284bea",
+      "bytes": 41478,
+      "width": 160,
+      "height": 364,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/right-inner-shaft.png",
+      "gitBlob": "906cb8eae56d672656c5e876caa74012b5ba7332",
+      "sha256": "a10c0c367f0827c2b045b0599fce00076d6dc4863b7e08c2efe908aec87fb2d7",
+      "bytes": 27915,
+      "width": 195,
+      "height": 445,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/right-thin-shaft.png",
+      "gitBlob": "cf053a772cb48c31bfd6403fb7db6db9c590558b",
+      "sha256": "3de1a2eeba7faae684e7e0a79758a91bd1ce171910bd20f7f10705a627bd1e58",
+      "bytes": 15157,
+      "width": 235,
+      "height": 373,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-combistick-avpr/right-tip.png",
+      "gitBlob": "23dbe853d467e1ba1815e2b3e8e887255423578b",
+      "sha256": "6b2b40e9da69c177573b827b14cbd615e50913271f2dc5142305c25003b11905",
+      "bytes": 21930,
+      "width": 194,
+      "height": 414,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-plasma-caster-avpr/cannon.png",
+      "gitBlob": "b4c8ddda44748f66633f571e36fabd9bb5ed2d2d",
+      "sha256": "f104fd76814fd4b43079151ae0670506ac95f7d4aa7cdd8108f9dffa655c579f",
+      "bytes": 734220,
+      "width": 1493,
+      "height": 364,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-plasma-caster-avpr/mount-base.png",
+      "gitBlob": "48f21389b757063c7df5a2014da0faa094b82249",
+      "sha256": "ed6b4bdccebd920be9804699abb05e82ee2cefbb73428eb4a34aa1fa8fc3fd25",
+      "bytes": 63065,
+      "width": 1363,
+      "height": 108,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-plasma-caster-avpr/support-arm.png",
+      "gitBlob": "d320e588f71c259939422b576394ea5d081896dd",
+      "sha256": "0ea453b0322e289b241f3961b0ed82ce666c8f8fe4dbdd72ec7280c6cf4dafb6",
+      "bytes": 285323,
+      "width": 1516,
+      "height": 514,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-plasma-pistol-avpr/barrel.png",
+      "gitBlob": "ca19eee9c6088af1192f16831d2be7a9360350e2",
+      "sha256": "98b9432857d44a05437a79a2ee4a0f7d102582e0d6856945e7ff23d2526cbd13",
+      "bytes": 1096520,
+      "width": 1516,
+      "height": 400,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-plasma-pistol-avpr/grip.png",
+      "gitBlob": "c2fd6a7af02a3738198203d85a381295d755a722",
+      "sha256": "c09b29635018e256a9ee4a5edcfe302f2d17c9acdb1e7047faebbf4d45cf0bfd",
+      "bytes": 409656,
+      "width": 1524,
+      "height": 604,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-left.png",
+      "gitBlob": "5ece95b5303d83e726fc6b1987c6659534c2393f",
+      "sha256": "828b77c9b4b44d50efa03387cb8f12fc51f6189e55bb45a854a09c66526f36d8",
+      "bytes": 10900,
+      "width": 93,
+      "height": 83,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-lower-right.png",
+      "gitBlob": "db7f5ac46c19d3e46b08d8d774d7d32ce57ef3dc",
+      "sha256": "f7da217d9205632bacba62b1d968b128e04d0d8d41171a48b7868752e75bfb29",
+      "bytes": 14705,
+      "width": 121,
+      "height": 82,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-lower.png",
+      "gitBlob": "a191c8d1e60e821adfea65e8eb4aeb919b012acc",
+      "sha256": "8d75fa0fba0820ef5955357d4efe62b431ee3d0439565c0db002917af0bc6a90",
+      "bytes": 16397,
+      "width": 89,
+      "height": 98,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-upper-left.png",
+      "gitBlob": "9dda793d67881f7ccc2af9e5a26ca1890cbe1521",
+      "sha256": "5b1df82bfa42e79f488a1d5ff2f312bda25f2cf6c1b4b9f16d56761b76ac9b40",
+      "bytes": 14861,
+      "width": 106,
+      "height": 82,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-upper-right.png",
+      "gitBlob": "d661751bd006688d7d516fb3d9f49dd14afae14f",
+      "sha256": "2da75cac9b3252afdaf30a3da3efc53582e96bc932b2b42e836239f786cb1cdb",
+      "bytes": 17200,
+      "width": 105,
+      "height": 84,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/arm-upper.png",
+      "gitBlob": "8503351ef13524ca7c05f628216164f6b573a052",
+      "sha256": "a48090d7073ec3b6c61bc303d10a62a611d386374712c746afca88f7aed9e1b4",
+      "bytes": 17167,
+      "width": 114,
+      "height": 114,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-left.png",
+      "gitBlob": "88c24519aaec507ac05330e8c582d836568b7c8e",
+      "sha256": "4a4fec3c8c01dff98c0f2667b54bed6c32cb1466c33aafd363ddd0e50ec04c2f",
+      "bytes": 82623,
+      "width": 482,
+      "height": 278,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-lower-right.png",
+      "gitBlob": "27e9d190f2612502dcd4157465792fdb5f6bcc1f",
+      "sha256": "40361886aa57a11209463f58aef80e5f862b647609b3a905e9f6639fd0aff9aa",
+      "bytes": 96442,
+      "width": 522,
+      "height": 255,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-lower.png",
+      "gitBlob": "6c28a33b4b2c5893036f893ea8729583eef669f6",
+      "sha256": "e93c254c69411db0e72878d6482a40d3177a150b7d3bf544a1c623c42f3bb51b",
+      "bytes": 106526,
+      "width": 520,
+      "height": 342,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-upper-left.png",
+      "gitBlob": "403aa603b13195181bbab2191ea1e62025e5d85f",
+      "sha256": "ea2f5a01e73ecf956a8c6688fa0b45e87686c727e7008d5f9c8de5681063d4b8",
+      "bytes": 93712,
+      "width": 554,
+      "height": 320,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-upper-right.png",
+      "gitBlob": "dfca78cbcd5b735c5bba67f277e62b13766e6930",
+      "sha256": "a68e6b57c3e76f2760d2eae69288f68c3d42bb78674cecfb7da4c98c7a2fce39",
+      "bytes": 103315,
+      "width": 345,
+      "height": 557,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/blade-upper.png",
+      "gitBlob": "d3cc45dddbd297ad0b9e5e1bc602099ad22456a8",
+      "sha256": "12da52ed94811e390d51379d1e55f85870c4dd11a4f89edf32a499f4a32c8ba0",
+      "bytes": 101493,
+      "width": 287,
+      "height": 533,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-shuriken-avpr/hub.png",
+      "gitBlob": "1596e83d83307bf1c914c2d3e8e8a1c6984c0f13",
+      "sha256": "f46ddef1557a783e09beefe493374661686632bf77ed5bdbf264a7d757679c32",
+      "bytes": 207606,
+      "width": 1185,
+      "height": 942,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-wrist-blades-avpr/housing.png",
+      "gitBlob": "d5a1b3febea2af13c26710b216a7e07eb7ad6915",
+      "sha256": "3a7781d322aaaf585997bcbfa0430be4ea8daea39d1e9dab78ff26184e0f9628",
+      "bytes": 1272865,
+      "width": 2172,
+      "height": 724,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-wrist-blades-avpr/lower-blade.png",
+      "gitBlob": "46fd62291958f90ade08724150cb4aae350a8104",
+      "sha256": "a5fd720ef3ef43d0375168788306c1511396fde4ae0f91ff7e4a7fe29618969f",
+      "bytes": 266177,
+      "width": 1108,
+      "height": 205,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/modular-weapons/wolf-wrist-blades-avpr/upper-blade.png",
+      "gitBlob": "4837a4fffc0dc6655d432cfd95bef8b9497b10a0",
+      "sha256": "a1e52c6cf7e69f8364156ba3e9e7875c1fbecaae8c7a648674edc79dbdb8d1fb",
+      "bytes": 278779,
+      "width": 1266,
+      "height": 205,
+      "kind": "kit-part",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/ahab-engineer-gun.png",
+      "gitBlob": "890b7bd73a3ea7a5747a689100050ac684cd2811",
+      "sha256": "520e92df60f37b95c99c3e83ca6de3b7caf76dcbb99b709c689f456c52fa12c7",
+      "bytes": 968186,
+      "width": 887,
+      "height": 1774,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/ahab-spear-r2.png",
+      "gitBlob": "57bc2817b724db7977bb5272066e5512d98da7cd",
+      "sha256": "aa83482548d2b197b297cc1ca6329489373a343522607187c3de379c8644187b",
+      "bytes": 265208,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+      "gitBlob": "b653b97f526a5ff02cfdb326a7c5b0f30c51f6d7",
+      "sha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f",
+      "bytes": 758295,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/ahab-wrist-blades-three-neca.png",
+      "gitBlob": "9a5955d5418bde0539c4bee8be34c562dd6b21c2",
+      "sha256": "fd7cca6c5731d4f32f691c3fddacbc1c15fbf103bc20e4c56b88556683fd7cf8",
+      "bytes": 1584537,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/alpha-bone-shuriken.png",
+      "gitBlob": "6b7d0f676e0c219230d80dc934d103d88ffff416",
+      "sha256": "076b47a8ce61e985aabaafe8470daad40d653a8db30adf285cb8226a6083ae41",
+      "bytes": 555804,
+      "width": 1312,
+      "height": 1199,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/alpha-hook-r3.png",
+      "gitBlob": "dc08bf051c8fbe46685221c42242977c45f9392b",
+      "sha256": "83a159cf3ff14611bdbfb4461b5b380c9e0b9474d10965e0bd90f651f9935249",
+      "bytes": 1502779,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/alpha-hunting-staff.png",
+      "gitBlob": "d8b78a831013c0cf709da6bc217427a19ae9f9d6",
+      "sha256": "bd47733d8b36585f5077aca3f437bac09af5036f8daabcb85cd2080dedae5309",
+      "bytes": 347189,
+      "width": 1122,
+      "height": 1402,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/alpha-sickle-phg.png",
+      "gitBlob": "481fb869f11bf83236010ff5036ed25ff11a9863",
+      "sha256": "4212f0844acf0fd3c3d36eb62503f03ed8c67df745ad8c3bf65aebd2d4f9168c",
+      "bytes": 1092594,
+      "width": 1942,
+      "height": 809,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/alpha-wrist-blade-long-r3.png",
+      "gitBlob": "db109168b826d88fab65d1c1adebc126fe305f86",
+      "sha256": "d8858eaa9d076f32788c9b6ac7228f0d65a3260df908ed61d120409917bfba0a",
+      "bytes": 515732,
+      "width": 816,
+      "height": 1926,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/alpha-wrist-blade-short.png",
+      "gitBlob": "b925c7476ebe3b81f17bc1adc8752d1ee840a7c1",
+      "sha256": "a99af576bd5a21d893fcfcc5410cce9878d138c883a037088f45e88151bc88e5",
+      "bytes": 1083881,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/anubis-eye-of-ra-phg.png",
+      "gitBlob": "76dd4102d16c65718b748807d34f55341df6f3dc",
+      "sha256": "c62501467cdd01ff1ebbdfd820acbdbd9c89584f517bdf3f0e0edbe5de1b1a94",
+      "bytes": 1503187,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/armored-lost-sword-neca.png",
+      "gitBlob": "6a5734cad647fdecfa1684cc2bcf9956adb9ff08",
+      "sha256": "98055b5c3f3f52394c718308011e8cd58178dd1118f5ad4ebf8da2fa5eb14400",
+      "bytes": 522499,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "gitBlob": "5d6d6fdcc59a710b8642cfacac1672f654fedc9c",
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "bytes": 981622,
+      "width": 1983,
+      "height": 793,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/assassin-wristblade-neca.png",
+      "gitBlob": "ce6589ee2b8541487aff1220dbe84cf290fa78bd",
+      "sha256": "fa2e2fc7fcded65b190e93ae330074ef47660fc54e7c6a37213a40f7965fb116",
+      "bytes": 611674,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/bad-blood-deluxe-sword-neca.png",
+      "gitBlob": "d4ab4e0e95825452d3f8c522d6675a1a02c40248",
+      "sha256": "edb0dcda7910b086415b8a6845e2b980a95d2fe6f9be978ccf5ea240b7c04c6f",
+      "bytes": 693703,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/bad-blood-ultimate-spear-neca.png",
+      "gitBlob": "6704cdb5da61b6d8e9cf0012f8646d3dfe2fc44d",
+      "sha256": "8b6f8b6710eb55f9a636e173fbc6e729a217443501a91623c99887bed44f3e05",
+      "bytes": 426874,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/blade-fighter-wing-gun-a-neca.png",
+      "gitBlob": "b39661cdb5f24f967396a4bae6b7af04165fd0b9",
+      "sha256": "83c48dc3644b01bc6c7a889ee988da23f61f6f37b2bb5babf48367cf2b6ff095",
+      "bytes": 899387,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/boar-removable-shoulder-cannon-neca.png",
+      "gitBlob": "b224aed18ef08d334094ba0c46dd660e0fab77c0",
+      "sha256": "8e9118c5e54ece06d75bd3fa6f11cc2d9f88e1018677781099e16ceaa08dc419",
+      "bytes": 1925300,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/broken-tusk-double-bladed-spear-neca.png",
+      "gitBlob": "6e2f3a36ee88de20325e1d3704f54c2e875fc3ac",
+      "sha256": "bb0721821320652771b76e29b962881bac4428f93111a1ccef36acf9aedf2ca7",
+      "bytes": 265078,
+      "width": 1535,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+      "gitBlob": "783b7f42e4577c9eaff5b8875c221346371c793a",
+      "sha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab",
+      "bytes": 1765795,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/celtic-articulated-arm-avp.png",
+      "gitBlob": "c103b926aca58b0a5039f0df7a440c3f01599905",
+      "sha256": "04b2f7b8c8537fbac3c6b1305d184a3528fa0d13d9a9146a92d4eacb0ca7e1fb",
+      "bytes": 173559,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/celtic-plasma-caster-avp.png",
+      "gitBlob": "8acfd33e883f645ad1c990352bc4dd89db235484",
+      "sha256": "a378be08fbecb7fa8f69c177d1caeda0311ac626a4da316e07d49367bfea1c24",
+      "bytes": 1649589,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/celtic-wrist-blades-avp.png",
+      "gitBlob": "cb2c2c4653b1a0381cf50d9169a8afa371a1b365",
+      "sha256": "85905b71b80c1ed7adb035961f256fc8542dc0d3c767295bcc00a31355380a9e",
+      "bytes": 1889716,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/chopper-articulated-arm-avp.png",
+      "gitBlob": "55764db91a94de20639f8f49778e23f96b4dc5a9",
+      "sha256": "fe3b437fc5df352733adb3a0c6263254a419172ce6a58e336fb52c784164eb30",
+      "bytes": 369092,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/chopper-plasma-caster-avp.png",
+      "gitBlob": "b0862dff0ab8f5fb1d5eff429d0d1a120a3ee99d",
+      "sha256": "8502b9ca51f319d40a0094ca5656d9caed1c72c749d72d36bcbff6459d1ebfba",
+      "bytes": 1885216,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/chopper-right-gauntlet-avp.png",
+      "gitBlob": "95789b812100154a50f1d3523232725c63a451df",
+      "sha256": "c3882bbd4bff60aeb933806f436bdb0461953b1bef391881e0282e1320e85f17",
+      "bytes": 1583555,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-combistick-collapsed.png",
+      "gitBlob": "c60792caf3d169d9d4756c1bdf9a8b705edc0a31",
+      "sha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+      "bytes": 1105548,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-combistick-extended.png",
+      "gitBlob": "f549ab2669e0f1699a6af33579eb1a05f691dbdb",
+      "sha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437",
+      "bytes": 322563,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-net-launcher-r2.png",
+      "gitBlob": "75691352656b14668b910fd8bd54021d1af2a9e8",
+      "sha256": "dceffdc7902fa8603afdf9b168dfd9cec89e81789b06ec6823016609cf0e13c8",
+      "bytes": 1331849,
+      "width": 1961,
+      "height": 802,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-plasma-caster.png",
+      "gitBlob": "ae29809733c2684fece1e117f19e90c03a78a355",
+      "sha256": "001d3efae407cb918fa20507e8386dc2707c4ddf43d85e67e6aa0c59ed98922c",
+      "bytes": 1983204,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "already-materialized"
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-plasmacaster-blast-effect.png",
+      "gitBlob": "61d5a54c719c25a92fa535107cdf3ff57a78ddab",
+      "sha256": "6d883ed3aa2b532b8a9ef9126c85c0145aaad12f12eb6cbf826578e2f02df958",
+      "bytes": 993849,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-smart-disc-front.png",
+      "gitBlob": "6fffec617cdf34c04828fda26f0290111b489390",
+      "sha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+      "bytes": 2375238,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-wrist-blades.png",
+      "gitBlob": "f354c4aa94da3f1843088af17b2ba6ece1b2964e",
+      "sha256": "c3406756b1ea6b564d6c940574ad192e1d1b03dd7d47d2bc28b1489d323e4b43",
+      "bytes": 1729142,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-wrist-computer-open.png",
+      "gitBlob": "9252e8046e8ad53ece61c939e3ae82c2a7ecdf0e",
+      "sha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+      "bytes": 2140063,
+      "width": 1199,
+      "height": 1312,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-wrist-gauntlet.png",
+      "gitBlob": "9252e8046e8ad53ece61c939e3ae82c2a7ecdf0e",
+      "sha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+      "bytes": 2140063,
+      "width": 1199,
+      "height": 1312,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-wrist-launcher-phg.png",
+      "gitBlob": "51e8ffe16ea3627bc5ff6fe09ec1d775323aa1ac",
+      "sha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+      "bytes": 1755081,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/clan-leader-staff-neca-r2.png",
+      "gitBlob": "ad4ed9932217f10206efdd7643009d9040cd11c9",
+      "sha256": "3479ca9b799477523afdc99211060100b7aa85ffc4bc10a585bf8104c32895b3",
+      "bytes": 515556,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/clan-leader-tentacle-neca.png",
+      "gitBlob": "28fd196cfe54df94f6c08b7c8a53bcdcd8420cc5",
+      "sha256": "f0439f8f5891f038dddb8f77846816858c795936dd75df7174415fe6526fb2ae",
+      "bytes": 548637,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/clan-wing-scout-original.png",
+      "gitBlob": "8b05dbbdaed9c39d0e6ed11cd7dc05659eeff68a",
+      "sha256": "a4d36e0d4f1c897a2fdaa7f8c1967b201cb66fbea6b5ae9e581fcb7dc7afb57c",
+      "bytes": 1325879,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/cleopatra-ancient-disc-phg.png",
+      "gitBlob": "bc6a44b1cbe92aafc4bcf6e2b61a257eb8fc3d34",
+      "sha256": "03755b7a390e345da9c006074ac51cb976f8ec3148f241701e0a050d0cda5bb6",
+      "bytes": 2125482,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/dek-bow-badlands.png",
+      "gitBlob": "df87429235a6063a44d507e42d1180d8def69faa",
+      "sha256": "97271df125505ce5e352cc6466570d1800140b2755dbbac6d7d147310a8e3375",
+      "bytes": 1678845,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/dek-combistick-badlands.png",
+      "gitBlob": "abbda095419165be9a5b09a933dce1c29f3a81fd",
+      "sha256": "b001aa12431a1da18c55da175f5a25b64118ba956bd2d199861b1eb75bbd7d22",
+      "bytes": 337415,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/dek-razor-grass-whip-coiled-neca.png",
+      "gitBlob": "4b3b5b38171a37fcb3a8463546be7f23d9841f7a",
+      "sha256": "745e0672e653c8f9b002eb0220b9be3920f2acc460c856f1fa3ec5d8bb80c95f",
+      "bytes": 875153,
+      "width": 1261,
+      "height": 1247,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png",
+      "gitBlob": "0b5625130800070acf485f80e82394739f303f27",
+      "sha256": "4b16664e6012e4d67b09d3bb45ebe3b3ecc5d87e650750c22119d3a1dd2ea8ba",
+      "bytes": 1052627,
+      "width": 1372,
+      "height": 1147,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/dek-sword-badlands.png",
+      "gitBlob": "cc0eea1bbfacbb7a3f531ff4cd10ab125b3d4902",
+      "sha256": "e2950089d5992ff43e56070835419f061c5bf5212bec42e773861741ffe5228c",
+      "bytes": 1276523,
+      "width": 2048,
+      "height": 768,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/dek-training-wrist-blades.png",
+      "gitBlob": "5cf448b6737a90fc45cfd466f89809da0be58c2b",
+      "sha256": "d33c974df6db4164d937e125ec11483068a51f61d8909904c1daf202f2dd3606",
+      "bytes": 1458535,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/elder-sword-phg.png",
+      "gitBlob": "de0013c819756024cb67297323fe7313d4585c63",
+      "sha256": "8dc643606a8bd8e80e9c587d3241f2dd1683419fc19aabf8441735bd222941df",
+      "bytes": 746180,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/emissary1-rifle-packout-view-neca.png",
+      "gitBlob": "511ee697eb683958f10f68c57fe40cfff14e5189",
+      "sha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
+      "bytes": 763610,
+      "width": 887,
+      "height": 1774,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/emissary2-rifle-packout-view-neca.png",
+      "gitBlob": "a3d31eb89569dba0b7b740b3970d707b84271070",
+      "sha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
+      "bytes": 621816,
+      "width": 968,
+      "height": 1624,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/exalted-dual-swords-phg.png",
+      "gitBlob": "903487285042dec2af9b289dc116d8923c9d1ed6",
+      "sha256": "59baef8f6573f2575a5b27095686e023a2276d07e37f6d115a4d6ff780f4b684",
+      "bytes": 665445,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+      "gitBlob": "c61ae48c4f6abfee7729275decdbc38f906a0e68",
+      "sha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4",
+      "bytes": 1120800,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/falconer-drone.png",
+      "gitBlob": "cfea1c690070c1edf3e14c57c9feb250c36fd48b",
+      "sha256": "15a7b674d4517dfa3c8406ac50f222a8fd3d064f722872d289b19ec1f5927f93",
+      "bytes": 1273429,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/father-yautja-sword-phg.png",
+      "gitBlob": "bfdb0c97f9bbb4a514d7ff258b7b72548be6b54a",
+      "sha256": "a111c46a1220b1140a205ae91f2f7a9c5208faae3b98ed2c389e0f13409e7281",
+      "bytes": 623147,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-backpack-camo-r2.png",
+      "gitBlob": "2734ccb074e0e54bed105da955564df7071c9485",
+      "sha256": "d51a8e462186f275f84829fc8787f23b57539b5d5b1b4f26e622216cd586e6d7",
+      "bytes": 2510189,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-camo-medical-device.png",
+      "gitBlob": "77fafcc0d0470843200fc477ff041d8b98d93e31",
+      "sha256": "b75942cef966d533ff78bf092fc8dfcc35f79646b09bb8a4ef6bf1f8529736dd",
+      "bytes": 366505,
+      "width": 1322,
+      "height": 1190,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-combistick-blade-half-neca.png",
+      "gitBlob": "32183dd4645d4819fb116f31ceaa3c60e5a0bfb6",
+      "sha256": "b581881cbe5c036462e6276096f67f8a54796a5242157ad562422bc43d26029b",
+      "bytes": 455221,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-combistick-collapsed.png",
+      "gitBlob": "2d863e388814da19acfcf15a37cbb9fff5e92ad3",
+      "sha256": "ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f",
+      "bytes": 860406,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+      "gitBlob": "3fcae1545396bc9b1f6b3a46e6c71969946ee163",
+      "sha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
+      "bytes": 1059562,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-gauntlet-neca.png",
+      "gitBlob": "d52c5fb5ec21c9a514a8dc0c0d43d50fe112e85b",
+      "sha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "bytes": 2318251,
+      "width": 1076,
+      "height": 1462,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-shield-cuff-folded.png",
+      "gitBlob": "bd229eeaece9db49acb2ee3000193c20fa4624ec",
+      "sha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "bytes": 1324352,
+      "width": 1199,
+      "height": 1312,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-shield-deployed.png",
+      "gitBlob": "85882c8d8c23a6242f6874fdb327c4baba641dee",
+      "sha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "bytes": 2548757,
+      "width": 1254,
+      "height": 1254,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+      "gitBlob": "5cb663f57d66d823073d09eb5d33b310b9397fac",
+      "sha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
+      "bytes": 346587,
+      "width": 1122,
+      "height": 1402,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-wrist-blades.png",
+      "gitBlob": "527ef2bcbdaddd8044cdb114cd90bf9c7e761e7b",
+      "sha256": "0495fc4a4a819f75bc8cbbe19194e48f605276c3ac4653ceb85c309ffc94d3d4",
+      "bytes": 1607920,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-wrist-shield-folded.png",
+      "gitBlob": "bd229eeaece9db49acb2ee3000193c20fa4624ec",
+      "sha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "bytes": 1324352,
+      "width": 1199,
+      "height": 1312,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-wrist-shield.png",
+      "gitBlob": "85882c8d8c23a6242f6874fdb327c4baba641dee",
+      "sha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "bytes": 2548757,
+      "width": 1254,
+      "height": 1254,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/fugitive-lab-rifle-neca.png",
+      "gitBlob": "a1c13624d3e2dcf4f38a1c53926555aa88fe1c89",
+      "sha256": "78d91fec7d6d06aeaa31daff530c8f21dedbac3375c7378bc2d9aa46d08b86d4",
+      "bytes": 1199034,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/fugitive-lab-shuriken-neca.png",
+      "gitBlob": "b4dcc17ed282ef6b0384eb892e3b4ff4c73f8957",
+      "sha256": "0be904029b7a27f374b6f706e7711fd03c4ad28fd7c203bd5b6ba7f6ccb24e98",
+      "bytes": 879604,
+      "width": 1391,
+      "height": 1131,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/gladiator-trident-phg.png",
+      "gitBlob": "c8bb5258e865d739a17bb2e1790da5bff08003cf",
+      "sha256": "21f922b1ec4c129386d2c5e8ee68017b63b910e1a44766efebc0fb9cc3953978",
+      "bytes": 503823,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/golden-angel-back-scabbard.png",
+      "gitBlob": "ab40e1d3973384a92aaef26b432f98bdf18d1e7e",
+      "sha256": "95eef44dfcebcf1baadfa663369ce0c651c65d89fbb7623723a79f03d4d68b4f",
+      "bytes": 1958578,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/golden-angel-smart-disc-neca.png",
+      "gitBlob": "ab53cd2b48c2406b5f42fe3e00847fca443ee870",
+      "sha256": "3609e4b36967244208a5ba5f020df8761735885f3645bbe7610e73dea7b18ef2",
+      "bytes": 2263205,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/golden-angel-sword-r2.png",
+      "gitBlob": "d7d5fc335703a171a034d8c9256f92439cfbf56d",
+      "sha256": "35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27",
+      "bytes": 1110569,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/handheld-plasma-caster-phg.png",
+      "gitBlob": "87ac5b83cb0ef80b9dc6620b4f21a287899eb045",
+      "sha256": "be28be68edff0e5699d7e2a3ecd7df916b895c3bd8d46b127530df8433ad5948",
+      "bytes": 2369298,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/hornhead-back-sheath-neca.png",
+      "gitBlob": "153d13a2476110f02f2acb33b97cbc79e6abb028",
+      "sha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8",
+      "bytes": 1290916,
+      "width": 887,
+      "height": 1774,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/hornhead-champion-sword-neca.png",
+      "gitBlob": "166a6066ad755aa7cdfe637ee3195de1febae1ae",
+      "sha256": "2f17ceab06ac84b0b337efb8975e38e03aad39c9bf78fe49865fc049fc0e304b",
+      "bytes": 597139,
+      "width": 802,
+      "height": 1960,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/jotun-shock-gauntlet-phg.png",
+      "gitBlob": "5a3e64e6d1d979d4ae347e477a969033d5fcfbb5",
+      "sha256": "cef77865300a5151c6701a7bf3de334f57ff1bdd098448214235965835bdd67b",
+      "bytes": 1628713,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-articulated-arm.png",
+      "gitBlob": "a38229729acd58db19cfb5df55dc9ba885c4e2ae",
+      "sha256": "396bc678ca9415a6eeeb67da088d92f6b1e37aa6189f362b36d6f46b281ab275",
+      "bytes": 669084,
+      "width": 1312,
+      "height": 1199,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+      "gitBlob": "7d4388f3299f1afd4af53f90c7095f29ed3b2169",
+      "sha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "bytes": 1650515,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "already-materialized"
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-plasmacaster-blast.png",
+      "gitBlob": "2ff0a6eac86d9602a0a929b19cf988fb209918c5",
+      "sha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
+      "bytes": 981043,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-plasmacaster-support.png",
+      "gitBlob": "a38229729acd58db19cfb5df55dc9ba885c4e2ae",
+      "sha256": "396bc678ca9415a6eeeb67da088d92f6b1e37aa6189f362b36d6f46b281ab275",
+      "bytes": 669084,
+      "width": 1312,
+      "height": 1199,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-wrist-blades.png",
+      "gitBlob": "5c1a8d08b9fd41c8d5838fb490ea539dc3cb2f8c",
+      "sha256": "212203687475a6616c726188fd1c89efe298b1e9cc5c06e32d9ff372885a5303",
+      "bytes": 1658943,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-wrist-computer-closed-r2.png",
+      "gitBlob": "a31d1d9f6794b0bb020337825b8452ff59d351cc",
+      "sha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804",
+      "bytes": 2421596,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-wrist-computer-open-r2.png",
+      "gitBlob": "7a64ef7c9577050a11109d66c73e4ba61b469655",
+      "sha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e",
+      "bytes": 2592476,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-wrist-gauntlet-open.png",
+      "gitBlob": "7a64ef7c9577050a11109d66c73e4ba61b469655",
+      "sha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e",
+      "bytes": 2592476,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/jungle-wrist-gauntlet.png",
+      "gitBlob": "a31d1d9f6794b0bb020337825b8452ff59d351cc",
+      "sha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804",
+      "bytes": 2421596,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/kwei-shield-badlands.png",
+      "gitBlob": "61dd56be3b6cd8a1994b981506b4956f06a6018b",
+      "sha256": "f1a8d8bcbd2a66325b7bcdca5b415f5630ebb4177a9091345f79efe6626f799d",
+      "bytes": 1791131,
+      "width": 1254,
+      "height": 1254,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/kwei-yautja-sword-collapsed-neca.png",
+      "gitBlob": "6134312041db91aec9b59d16ff7d0458757c9cd6",
+      "sha256": "fdd1c332a4cf371d2b5fcffca3caeb3fb8c08926106d11a4e95f1e9308845dfa",
+      "bytes": 1900216,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/kwei-yautja-sword-extended-neca.png",
+      "gitBlob": "ee3769c008c4110f699d1555d2462f1ca15b819d",
+      "sha256": "e5b85bee945c375502118e4208e9fb79c4a6b5602e1e9f9bda23becca5fafe4d",
+      "bytes": 1227336,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/lasershot-assault-cannon-neca.png",
+      "gitBlob": "a48465bd1c857818a4440510a6fb711d3ab1f39b",
+      "sha256": "24e35e307a77e1ca560af95670503e7a4351ee75f04a2ee7635f948704bd3a6f",
+      "bytes": 1931918,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/lasershot-cyber-claw.png",
+      "gitBlob": "8d83d6433aeef903a94f2c9eadcb87c07a2f1aa0",
+      "sha256": "2aa60d39d32080205b86cf11f63689d95ac231ca32db28b1b5c2b3dc5f293a19",
+      "bytes": 1162895,
+      "width": 1149,
+      "height": 1369,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/lasershot-detachable-claw-neca.png",
+      "gitBlob": "924da511084d377d6f9e81905a59502c1682f263",
+      "sha256": "f0bdc36a74b2187729537eaa34ebbd5d0eecdbfd485b6a72e2d4312b1329c5be",
+      "bytes": 1058031,
+      "width": 1149,
+      "height": 1369,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/lasershot-grappling-hook-neca-r2.png",
+      "gitBlob": "cbd2705727c2757db0ec6c94cdbfa889bee0cb39",
+      "sha256": "1ee9a1824e4b91aca91b4a62c37b151532b02a4a24d176c5d82c9042f5e8829d",
+      "bytes": 275167,
+      "width": 887,
+      "height": 1774,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/lasershot-wrist-shield-neca.png",
+      "gitBlob": "ddc48963fc237fd80574a1e21462569fa9a353a7",
+      "sha256": "1c26a31eb6dcb0d25c18ba03412fc3e5f63d879e9aa45d6a27145cedb86f2c42",
+      "bytes": 1740859,
+      "width": 1254,
+      "height": 1254,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/net-gun-phg.png",
+      "gitBlob": "3a7b8c86481f3a195988d4d1f6076678d04b1ede",
+      "sha256": "811b1de87eec14b3e34dc4a4f88e94499983bc6924a23e56abd7a97feeacf5f4",
+      "bytes": 2481756,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/oni-chain-whip-phg.png",
+      "gitBlob": "9a4007f6afdf7fdd4961535df832a61b518685d9",
+      "sha256": "ae9f7910084fe926cd04f937c1525526b81d308f6e709750245e07bbfdc5a323",
+      "bytes": 1467672,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/renegade-battle-blade-neca.png",
+      "gitBlob": "9dffa767ef442743ed2cff8d06e1150e37d7876f",
+      "sha256": "db04fae85263513250b61698856c2d76269da9206571121084480cccb0d23836",
+      "bytes": 608942,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/renegade-rifle-neca.png",
+      "gitBlob": "6e2f1b8503bac5308c3d90136279f97f86eab01e",
+      "sha256": "5d413fc85ebbc1b768365b1d80c7bc5ffe705d0b2d20587e0e743afeb1c0f6eb",
+      "bytes": 1839141,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/samurai-katana-neca.png",
+      "gitBlob": "d717b2771a80485120d50b8a6a021fd1ad80adff",
+      "sha256": "481ffec430c229efe4add0c497f8dcfe0a2c45aa0e75b52ce87e2cbf516cf437",
+      "bytes": 534756,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/samurai-katana-phg.png",
+      "gitBlob": "d0d9acfa35fb3f75b966762a6408fdbbfc1a0f4f",
+      "sha256": "164382343102c70272dc19f30c2f796c0451eb7f662a9902a1b028e2c24ed629",
+      "bytes": 398348,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/scar-articulated-arm-avp.png",
+      "gitBlob": "4274ef85d9217fc892d3b2a2f13439a2403b77cd",
+      "sha256": "ec8328740451b262740dc2b1be7f9ef66d24b942b90a53123372ef48c60560c4",
+      "bytes": 242008,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/scar-plasma-caster-avp.png",
+      "gitBlob": "d76e644ff7f7b1d9b30b19cf0db6b972b40757db",
+      "sha256": "e854b04696d84326ae7743ed44d885329f166f15889ec9898e87aba406ecee6d",
+      "bytes": 1888201,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/scar-wrist-blades-avp.png",
+      "gitBlob": "6870110f535113144cbfa77aa7ac945c42de3d0f",
+      "sha256": "8036265e0d51c35c5d3636c938489bcbbf8633a8e8c07bae9d063399f56a4882",
+      "bytes": 1033480,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/scarface-maul.png",
+      "gitBlob": "916971e28fccee9f417fc2a58c517e047e1a96b2",
+      "sha256": "3e213b532a4759f0f6c0107c4a81137a729486a7d801ceb40acc8b853a43ac07",
+      "bytes": 665448,
+      "width": 887,
+      "height": 1774,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/scarface-spear-gun-r2.png",
+      "gitBlob": "28e016a3436679ddc3bcb0c9a903ed9d0fecdd57",
+      "sha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
+      "bytes": 1915215,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/scout-long-range-blaster-neca.png",
+      "gitBlob": "a0bc5f51bf9e3da381c642f1d79764dbf08a942a",
+      "sha256": "e9f07ab435dd9002e959eb456fb5699426bdf4b2c8e7629975658d0e72a039dd",
+      "bytes": 1007937,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/shaman-ritual-staff-neca-r2.png",
+      "gitBlob": "a9ab1a20970fe4238b7fb3041cba96673765f66d",
+      "sha256": "f7d16dbcc72afd326e47f17177c70550308325ec80770f74e02a93fc4f0c2d69",
+      "bytes": 272442,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/sinestro-corps-spear-neca.png",
+      "gitBlob": "7ff7cba3e02cac6f546ef6f69ad5ad5adf611e74",
+      "sha256": "d26ebe32dfb4a8c04b212160cccfb234febc6ae0765610c577820e4ab0a368a0",
+      "bytes": 206675,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/sinestro-corps-sword-neca.png",
+      "gitBlob": "0573193e4ca7f6bf84db10caa18b4c990d3b0a8f",
+      "sha256": "52ae561489354aaf63626b0451a286f2abc9e8137ce2dcf918f7e376a95c14e7",
+      "bytes": 607142,
+      "width": 724,
+      "height": 2172,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/smart-disc-phg.png",
+      "gitBlob": "484d67255e91eefb74ef5c493ae986d0722fc9ab",
+      "sha256": "62dc7c2a47e40dcc7b8eba0dc07dae186b80031ec7282c228fb5c33da44dfade",
+      "bytes": 2258556,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/snake-double-bladed-scythe-neca.png",
+      "gitBlob": "6f01056505110944201c5d9b3837db191d5069f2",
+      "sha256": "587a8fbfd8653e0070cff94a835b58660ad7418d5f94696f24560644eb3b255e",
+      "bytes": 711873,
+      "width": 1312,
+      "height": 1199,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/stone-heart-extended-blade-a-neca.png",
+      "gitBlob": "18501446e31e606b2d63479d70cbd22c05526d73",
+      "sha256": "beb97b79e5dc0e6505414d670d8f5f1d36909eea80d69309bae53f472805f4cb",
+      "bytes": 403824,
+      "width": 1122,
+      "height": 1402,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-observations-bone-crown-weapon-1.png",
+      "gitBlob": "96226e3f104ea5991358d2b0c4046a518e3c9453",
+      "sha256": "f3c6d5929515b8bdf7033d60381b50e49d21056b1a295dc70338a5c3a63e026a",
+      "bytes": 68277,
+      "width": 69,
+      "height": 722,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-observations-bone-crown-weapon-2.png",
+      "gitBlob": "f4d17831f4dc8cd94a1e79c957a0389f5f5560fc",
+      "sha256": "7b8c801f8f0cfe8f80b9bb3fc2ed3393e5ad8df31f365a6d01635c3bc5a005e7",
+      "bytes": 58669,
+      "width": 71,
+      "height": 785,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-observations-bone-crown-weapon-3.png",
+      "gitBlob": "ce573a96fc3003624833229b114e1ed9c2862cde",
+      "sha256": "cb1e5e831c834fe487951dfec39468ed50d37dd2043bf265910c96a66cd3fe7a",
+      "bytes": 44930,
+      "width": 152,
+      "height": 154,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-observations-bone-crown-weapon-4.png",
+      "gitBlob": "4c7d3ac580b367eb75cb489b1f3e569454fd6d0c",
+      "sha256": "7929a88dc5d3f2fd1fd7a4777f5a03779900108113ecf27fcc9dc288a89162da",
+      "bytes": 20635,
+      "width": 165,
+      "height": 109,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-observations-bone-crown-weapon-5.png",
+      "gitBlob": "11383e34c72b1c6a9f26b522ac4658c75286192e",
+      "sha256": "6c4642540a45e13fcee191e59bf35b74599813602fe59e545f844a93591c01ff",
+      "bytes": 20835,
+      "width": 60,
+      "height": 199,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-observations-bone-crown-weapon-6.png",
+      "gitBlob": "9768b3b1ecd6f200dc53c552c184270e485c7d22",
+      "sha256": "1042703ce3110b0b61d9715746bc6b3ec953b5f0bd9282b5f2178f9140a262b5",
+      "bytes": 21726,
+      "width": 88,
+      "height": 119,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+      "gitBlob": "a19c0cf1f0d7c1cc7da0119f84e779ac4255c010",
+      "sha256": "d292fea8371d6f836573eb9c02a196098a248b829ad31e6c5994ed59e66aa26f",
+      "bytes": 29896,
+      "width": 161,
+      "height": 102,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+      "gitBlob": "6f96869576ed97a22df8221de09e852df9955934",
+      "sha256": "e3e1e7e2d19af3be04347eb90d383807946f3f846631ffe0b99866c13ea24d99",
+      "bytes": 44093,
+      "width": 211,
+      "height": 118,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-1.png",
+      "gitBlob": "20ee3eec87dc70e69aba416ba56a86bc60fe3058",
+      "sha256": "cbb62bdda2772c3d65f941c645a737c42a435120b8d9d147654d9fce9a382428",
+      "bytes": 71852,
+      "width": 438,
+      "height": 131,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-2.png",
+      "gitBlob": "1dfe486fe6066ddb4775ae5c1a827d0ec8ef8e3a",
+      "sha256": "cd3731bbd69586e20cb620db1e46b1d028002c47d2015953cec26f30fe0d44a6",
+      "bytes": 42319,
+      "width": 220,
+      "height": 129,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-1.png",
+      "gitBlob": "e0bd4c8de6271d5fd9d11e9c28d3dab581c2dc01",
+      "sha256": "a0261354657f0760a5e3862c86b6f09ea691056527feaa2bff54d50042ff319b",
+      "bytes": 58492,
+      "width": 193,
+      "height": 277,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-2.png",
+      "gitBlob": "6be5801c8ac249186210168e4dee35559bda1649",
+      "sha256": "0b653da24be063c750c21d06077638a846d7123fa35a90380f5a6e1e3063f575",
+      "bytes": 55377,
+      "width": 486,
+      "height": 83,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-3.png",
+      "gitBlob": "0d6d6c37a4485bdd6ef38b75cd4409a5260a310f",
+      "sha256": "ee1bd3092af485eb8b30226f7aff477ff5d84d4a3ac9d7632773297625b8517b",
+      "bytes": 55586,
+      "width": 493,
+      "height": 84,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-1.png",
+      "gitBlob": "22ee768a7a2f5f21f2506c994dcdd8c2608bb033",
+      "sha256": "e6b5b2df2b96d3803286aaf4bca9325ea3c3f43e952689649f31c79599e26a98",
+      "bytes": 125173,
+      "width": 820,
+      "height": 96,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-2.png",
+      "gitBlob": "35f7d8480de6dfad9f90f66b72fb468802892ddb",
+      "sha256": "71e68c25880e797eb36f16cfe48e80232b384813c6966acf8a0b6357791d8860",
+      "bytes": 14914,
+      "width": 299,
+      "height": 37,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-3.png",
+      "gitBlob": "616264278fd9c18c242e7fa315294a65acc4aa11",
+      "sha256": "40e88c2fe41d28b41d14a7067c92b2dd4e27bbfe9ac4e5fcd68cd0733d649a0e",
+      "bytes": 15178,
+      "width": 299,
+      "height": 36,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-1.png",
+      "gitBlob": "018aea66587be3caba6b975fc2e7d25654343a23",
+      "sha256": "6bf7f7ef7b4d33754c19b1de480333a12a9df264e509cc895b2c9654302762de",
+      "bytes": 28448,
+      "width": 263,
+      "height": 189,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref06-dual-red-discs-weapon-2.png",
+      "gitBlob": "48a16423e750e493126cb719867a43f55fcdc0cc",
+      "sha256": "f0110397e11a89b8a0ddf0e3819d816ae53df01c239d5a0cbde18595bf09dc95",
+      "bytes": 28893,
+      "width": 264,
+      "height": 192,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref06-polearm-partner-weapon-1.png",
+      "gitBlob": "dfab2db2560ea92dc8a907c5c7dbbdf36c91b113",
+      "sha256": "a7ee12fec1af1586dce42822481c4d7debc9b8ee8a4bd109704988649bcb2cf3",
+      "bytes": 98129,
+      "width": 1117,
+      "height": 157,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref06-polearm-partner-weapon-2.png",
+      "gitBlob": "23af312c73285154d4108ac0d2f54d70bec31b4c",
+      "sha256": "37f79c0567b012fa9b649029c5afba5df73360bce2712ffbc2a7ccb6b6f45ada",
+      "bytes": 51901,
+      "width": 275,
+      "height": 142,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref07-blue-dreads-polearm-weapon-1.png",
+      "gitBlob": "6661f17af1bbfe8a3e4f237077c200e806c84cfd",
+      "sha256": "f9f56a625fcd21f524559a149fda1bbfb9f2815e72b9417340e583d5f50f7d03",
+      "bytes": 66399,
+      "width": 861,
+      "height": 95,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-1.png",
+      "gitBlob": "c873af65f3d3b4cfb5d7e3a427f957f30e2cf63f",
+      "sha256": "99de7abfb5d42af26d41454402995526802f28dfffd76574738876dce44300e4",
+      "bytes": 97510,
+      "width": 1150,
+      "height": 66,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-2.png",
+      "gitBlob": "db5ebd7037a3769fc94cb385317685d3b5c0d9db",
+      "sha256": "94a6b263b7302e10b0ec232c6dafa2f53a183f810ea01465445dd58d438c12a1",
+      "bytes": 36703,
+      "width": 140,
+      "height": 168,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-1.png",
+      "gitBlob": "e46cc82a8a2f467963596f90cb2bc1397eeb1d57",
+      "sha256": "991f17d3a34081fac86c63ada4ee9f20c38a3f28cd6e626a799c2ac76d396f29",
+      "bytes": 93736,
+      "width": 1264,
+      "height": 112,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-2.png",
+      "gitBlob": "3ea5e3ab507ecaa8b45781d1ff768ae8c455c629",
+      "sha256": "b8ae30f0a4b757b118cf68eca88b3596a79b0cf903182465a564e97114a1fa25",
+      "bytes": 26413,
+      "width": 126,
+      "height": 179,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-3.png",
+      "gitBlob": "70b76efba7ec19a02b3c56f1246133ec36ae2ab3",
+      "sha256": "f1d47b9b86b38e9396ca02f231e8113b67123cc3efcfd670d2c350ce6ee01f77",
+      "bytes": 6488,
+      "width": 28,
+      "height": 171,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-4.png",
+      "gitBlob": "97a78fbc57c5059b12eb1c0763a1b6f3ddd2b793",
+      "sha256": "b6fbd7eba53094951237e57fcce8465cc9633203fe2d567c8809448cc88e8001",
+      "bytes": 6596,
+      "width": 27,
+      "height": 171,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref10-heavy-cannon-statue-weapon-1.png",
+      "gitBlob": "9407ef9b4094c06a55a28ce0a2a7976c67a4f688",
+      "sha256": "2f1e089dd1174f882e11c5f8541ea5d394d9e8859ab6f4d12c6363a5ff559291",
+      "bytes": 71404,
+      "width": 200,
+      "height": 272,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-1.png",
+      "gitBlob": "8be374dd471bc42629fb0d55fc045906eda29bb2",
+      "sha256": "e60fdea27168bda0ea38dab8b42e19933f119f10b916b6ef6e1c26269d45b6e3",
+      "bytes": 25288,
+      "width": 209,
+      "height": 70,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-2.png",
+      "gitBlob": "95662b972263faae845350dd7032ebcef283f050",
+      "sha256": "7b9616ac39d08d9cc83b068547389e2a7c5a28e6c86c075ddc4d27e07ba4e257",
+      "bytes": 28109,
+      "width": 183,
+      "height": 120,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref11-silver-reference-sheet-weapon-3.png",
+      "gitBlob": "886cf4a54a4c199a589f9723686f061c4bda5790",
+      "sha256": "ee35bd23f466b8d7d37c7c4d964cd50ac1112b142c5a075be42edeb7adf9a83c",
+      "bytes": 61961,
+      "width": 927,
+      "height": 50,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-1.png",
+      "gitBlob": "76cf841f653c47e2578e860ba5945899aed02099",
+      "sha256": "aff2785c96eaa09969f7690cdca825cd54395903a5927af7057d5f0ee2022dff",
+      "bytes": 28165,
+      "width": 228,
+      "height": 119,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-2.png",
+      "gitBlob": "3c2c4c57147c8676f75213bf1f9503b458d1976a",
+      "sha256": "8148949b4c534b6c6c45464f4e6b161363dd731eb257a7aac759cbdf27559a8e",
+      "bytes": 27486,
+      "width": 217,
+      "height": 120,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-3.png",
+      "gitBlob": "97adcc779c1859e3c057ee95e1240a82a98ecb1f",
+      "sha256": "4fb5ef52621ef0ec721352a73129c6782bd6123b08ca8d8ed30fbbc2b077898c",
+      "bytes": 72815,
+      "width": 448,
+      "height": 120,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-4.png",
+      "gitBlob": "6d68a44829ceb99c7a9814dec5766b0a2f65d8e3",
+      "sha256": "2fdfc8a9018b588e7f9d1aaf0ce6207edf559504f038cc0510dc081493889f56",
+      "bytes": 56090,
+      "width": 317,
+      "height": 139,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-b-weapon-1.png",
+      "gitBlob": "c2ece7b1807a40dbf563e8d275c10cfefde88df7",
+      "sha256": "0240f8d0c8533843b60bd848857d1f4ae41819f85d6331bf268d28e8e614266b",
+      "bytes": 53768,
+      "width": 492,
+      "height": 92,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-1.png",
+      "gitBlob": "cb73354948ea391c8ef1eb45b2e98eca4d5990b6",
+      "sha256": "0911d3e1c49d151a89eff9f6853c50f5c5497b5266fdf22602243389a99e5bf5",
+      "bytes": 18306,
+      "width": 157,
+      "height": 116,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-2.png",
+      "gitBlob": "a8d588b908cc0c98546e92528ea8a2c8d563602b",
+      "sha256": "c910cf9aa052554883550385c1269e996723af06d1303c04e6c8ae8b27262ad1",
+      "bytes": 18035,
+      "width": 154,
+      "height": 118,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-3.png",
+      "gitBlob": "b070d89e9db834244e6bbf5203a251cfefe47821",
+      "sha256": "c39728b063b30ca0e26c5ffeec6d702f86428a667965e2059a9b0ec5c1479f7e",
+      "bytes": 45429,
+      "width": 454,
+      "height": 109,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-d-weapon-1.png",
+      "gitBlob": "545e0de95c5b7d93e473c087e8d635a4db04ee3e",
+      "sha256": "f2ed66401717576ae189e69023bdd1f78242ae01cba31f0131831929c112a316",
+      "bytes": 28352,
+      "width": 161,
+      "height": 150,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-d-weapon-2.png",
+      "gitBlob": "96699f3720a25491fd23d76a553d70a689092a89",
+      "sha256": "0517cc1d0e6d9d733601158aac93059ee21430d9ce03043398860b1007519e66",
+      "bytes": 10502,
+      "width": 152,
+      "height": 38,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref13-silhouette-f-weapon-1.png",
+      "gitBlob": "aa4df5f8f4bf71c8289c8a25bc701b21f730cbaa",
+      "sha256": "54b6f90940f5127534f9cb8148f210790de4bc656c10b81710bca0d3c394ebf7",
+      "bytes": 18879,
+      "width": 195,
+      "height": 72,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref15-dark-maroon-blade-weapon-1.png",
+      "gitBlob": "f9850b6dfc38ca2905e10be1ad6030b1696f7cf0",
+      "sha256": "de26427dabb258ef02e892518d6781f8837bf45296558b68dacc9aacdfd3c1da",
+      "bytes": 81799,
+      "width": 743,
+      "height": 86,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref16-phantom-weapon-1.png",
+      "gitBlob": "17419e8f728d0704169fac4d8965559f7b5f5ee7",
+      "sha256": "1ae525dc7a49cc6e7f60f039a85244a5c9ba86f88add5b515e032c1826fe3aa3",
+      "bytes": 19949,
+      "width": 65,
+      "height": 158,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref16-phantom-weapon-2.png",
+      "gitBlob": "f515aebcf9753a55dc96c25d47adce75a0b6e70a",
+      "sha256": "d9b3dd689427d1d0eedc6d278f550bbcd69e60cbcee3077551cada093393a719",
+      "bytes": 48204,
+      "width": 477,
+      "height": 63,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref17-axe-cannon-statue-weapon-1.png",
+      "gitBlob": "83f779cb323f12f19a0addf2c3549dc931724b47",
+      "sha256": "6b993cee733900e6e329503c7ac5ffc92215bbc0feecfb395f14029cb4647803",
+      "bytes": 116624,
+      "width": 260,
+      "height": 274,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref17-axe-cannon-statue-weapon-2.png",
+      "gitBlob": "665641864d238d812723b70f2016145402e558c2",
+      "sha256": "a7d3b77dc958b565fdbe2d7593872a59dfdd1e762cb577667ab3c7d953ccc35f",
+      "bytes": 130985,
+      "width": 987,
+      "height": 158,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref19-ancient-weapon-1.png",
+      "gitBlob": "e2914cfbc55fc7203105c9052cd63bd8293d51cc",
+      "sha256": "4c758f30245ae62905ef629a7f9b6c1382c7ed429fa1750fd7637db0d73d39aa",
+      "bytes": 39203,
+      "width": 370,
+      "height": 61,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref19-blooded-weapon-1.png",
+      "gitBlob": "70251b06c386c36f039eacceef7ceb60dea278ee",
+      "sha256": "128469fc8d50cb376352b0393ccd383e45814a14746be542f5c33b1e0532c944",
+      "bytes": 26832,
+      "width": 111,
+      "height": 152,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref19-blooded-weapon-2.png",
+      "gitBlob": "7a1be49e727883c49806a838393d6630d1dd2c4e",
+      "sha256": "19ce7218831b41ece1f194b22ec212c869945dd2c0fbde8fb2a4629be7fbf28a",
+      "bytes": 14111,
+      "width": 89,
+      "height": 126,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref19-clan-leader-weapon-1.png",
+      "gitBlob": "d98d80223bdf0d1cc9e60c9104b6b99d90dddf67",
+      "sha256": "b85d9e259267825e9cef19bc80a874d7afec1892c6993cb24f6a2dc60079866b",
+      "bytes": 110845,
+      "width": 109,
+      "height": 1005,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref19-clan-leader-weapon-2.png",
+      "gitBlob": "80ffabf47c54d48d21a0f9f8aebce025383655b0",
+      "sha256": "4948fee963abedeac6355b72e5cc57da682064bc6a1a5850ed76b16b5094fa9d",
+      "bytes": 62272,
+      "width": 84,
+      "height": 533,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref19-elite-weapon-1.png",
+      "gitBlob": "23e3d8e83a8afdf0aff9a2a6b33012c09d6ff529",
+      "sha256": "aa241f4df56c64d3ea0c1850f56182c298fd4656c1412e072caa95441f23f0b0",
+      "bytes": 33065,
+      "width": 422,
+      "height": 44,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref19-unblooded-weapon-1.png",
+      "gitBlob": "51607f03b0dad48ca395c46b530baaab5f85638c",
+      "sha256": "f77a522a6f85753b157f8eee2ae211f36fae35ccab37961f2d72a8ea4c81e87e",
+      "bytes": 74411,
+      "width": 889,
+      "height": 83,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-ref19-unblooded-weapon-2.png",
+      "gitBlob": "8855f4a965a988baa68fe22a329102cd09d4ab13",
+      "sha256": "e8b4d4544ae73d21b373323e71b4c189deb7e63b6f9d23f8ed018fdd57aba6e8",
+      "bytes": 9499,
+      "width": 33,
+      "height": 166,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-biomech-rider-weapon-1.png",
+      "gitBlob": "b5f72136b712c43b260641b51a9ed18f0af0ddc2",
+      "sha256": "dc8b1fda5adfb8a3f8a3304109e6ce3339cf2c6f38f78e315cde85704f3eff13",
+      "bytes": 91396,
+      "width": 116,
+      "height": 904,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-biomech-rider-weapon-2.png",
+      "gitBlob": "6b55b8427a94edfb6c216e60f637bda28a8b3748",
+      "sha256": "76d393b9f22615d36616429350c28e3d3204e06f76986db45422ba59fee9c4e4",
+      "bytes": 43491,
+      "width": 71,
+      "height": 440,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-black-red-blade-weapon-1.png",
+      "gitBlob": "a211625c982d3cd007453dffbeddc40fa77b152d",
+      "sha256": "f902ce3c51418b1700ae66d0907ae5d9848852edb0439ea44f41431fb5edb1c7",
+      "bytes": 75894,
+      "width": 101,
+      "height": 729,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-black-red-blade-weapon-2.png",
+      "gitBlob": "59a5b8a41f15425ef7bf7f11832086ea207b7d26",
+      "sha256": "6b8f58ff85498b1dad2b54751f0e2222c8a5692a575c51b411aed46058be665b",
+      "bytes": 35386,
+      "width": 102,
+      "height": 499,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-bone-blue-weapon-1.png",
+      "gitBlob": "fd433c0a6f75cbe250ce3382c451f59558d08484",
+      "sha256": "9f941f164b09c0a76b205fd9b3f3714ffd674b8669f715c2c00d0d6e1e3de3a0",
+      "bytes": 30403,
+      "width": 117,
+      "height": 165,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-bone-blue-weapon-2.png",
+      "gitBlob": "40bd4424445804eae79d8849c653e81d389cac8b",
+      "sha256": "30b53ed3d3025084d8cce0d1f40f5eb751a499cb5c3cec7d5aa103f60bbd8b1a",
+      "bytes": 28322,
+      "width": 94,
+      "height": 213,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-bronze-archer-weapon-1.png",
+      "gitBlob": "7e43dc17026bab1f50710f9d05716beeb2f1073f",
+      "sha256": "9abae520c178cc3ddd69ef6a7574b1a856e7de3ed3ad1ca7903fb3f11d7aa070",
+      "bytes": 83097,
+      "width": 605,
+      "height": 196,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-crescent-axe-weapon-1.png",
+      "gitBlob": "55df0f50364b595175c3e3d39026962def32844f",
+      "sha256": "e23ebe2308e6e431edfb8ca524bde923345f29a10030030ed28b36f8b666e526",
+      "bytes": 85315,
+      "width": 604,
+      "height": 195,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-dark-mantle-weapon-1.png",
+      "gitBlob": "17958ce01cad9947fc0ce8363de1f048c59c9333",
+      "sha256": "12e390c343488d3e26fb3a3f1ca8295bf4284589f1750375656177228740234e",
+      "bytes": 13284,
+      "width": 50,
+      "height": 169,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-engraved-spikes-weapon-1.png",
+      "gitBlob": "178b37aa4664b3d1e6249024b9b657b6fb4d8ef1",
+      "sha256": "ce49bf9cc42c012e7e795d3ad056f26428044f23e6679639a10c683976840d9f",
+      "bytes": 29445,
+      "width": 108,
+      "height": 162,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-gold-skull-weapon-1.png",
+      "gitBlob": "46d46a271f9ccb483eef05f36dd6b87e784c64d5",
+      "sha256": "776a627c5059bb4eb8b4afda2cbef62a012e554c6c237de0f0fd9f9deb202aa1",
+      "bytes": 39913,
+      "width": 82,
+      "height": 415,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-1.png",
+      "gitBlob": "4d0813e46d396776d0b5daed407582e551c69753",
+      "sha256": "9e03fa82952f27be4ab31c3023a5a451b8f52150ef17a4e0ceffdbe78741a507",
+      "bytes": 51657,
+      "width": 143,
+      "height": 474,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-prey-bladed-weapon-2.png",
+      "gitBlob": "db32d04de203d0be3e45d2da7681baaf53b54e2c",
+      "sha256": "94a5c6c4a1d24cb5d4606c58d463be7bd37c554c75f3880a432a87572ff65d2f",
+      "bytes": 40215,
+      "width": 137,
+      "height": 289,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-prey-cloaked-weapon-1.png",
+      "gitBlob": "2579a5be2fedd6c622c7babd21901cdcc2930e97",
+      "sha256": "76b5867279020c4f32ca46affd71e0ab8412488580e6adf43c0251ab50cfb024",
+      "bytes": 13372,
+      "width": 213,
+      "height": 61,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-radiant-equipment-weapon-1.png",
+      "gitBlob": "47e1bb2ebd7ecbca7af5ea25f8695a79846e315c",
+      "sha256": "ff7f4117c5756273740f68d2c551d2a179534a095575bba5f9d2a9345a3d0590",
+      "bytes": 62125,
+      "width": 43,
+      "height": 910,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-radiant-equipment-weapon-2.png",
+      "gitBlob": "c081d8b9afe9048d7d7da12d982aad672f6d71b1",
+      "sha256": "24eb9cd075ad6d47e8b5f7d0f886c4897b9f864c6310a906be5ab951dd385b7b",
+      "bytes": 15253,
+      "width": 61,
+      "height": 140,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-red-marked-blades-weapon-1.png",
+      "gitBlob": "9a85d6cc26b324339576e53bfbb8109f6265c5a4",
+      "sha256": "abfc38c783bde1f1b8ae3155ac906cde4fb71d794f08c00f7cdbb9ce7430ab07",
+      "bytes": 72536,
+      "width": 573,
+      "height": 177,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-red-marked-blades-weapon-2.png",
+      "gitBlob": "55d6dec8ab52086712ea8f023805054898a86da4",
+      "sha256": "6861481a91ca8814948e91f1872f0edbc0ce5b8e74f4c5d5477a50be02f8ce0b",
+      "bytes": 36219,
+      "width": 233,
+      "height": 159,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-rhino-rider-weapon-1.png",
+      "gitBlob": "03a5f17653ffe20f38004ce14a1bde56a3eacf6a",
+      "sha256": "12ba2a06b1896a60a6bc95b571aedb8f1a507523faec94889a3a10e7433e8c09",
+      "bytes": 74741,
+      "width": 69,
+      "height": 955,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series02-savanna-boneblade-weapon-1.png",
+      "gitBlob": "cc2c61c273949e2986d488088a054528563a1f79",
+      "sha256": "95a32d365538c0dea7dd50e616eae40b690588f23d7f7335e1a385c92281cdf4",
+      "bytes": 145529,
+      "width": 110,
+      "height": 938,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-black-panther-horned-leader-weapon-1.png",
+      "gitBlob": "ee930d5165d59585c380a9c63091112bbe793cd0",
+      "sha256": "c3ec89b977b3106e3c3043adc6372a368d8011cb95b7c285ac9df6e7027e7250",
+      "bytes": 106774,
+      "width": 154,
+      "height": 778,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-black-panther-horned-leader-weapon-2.png",
+      "gitBlob": "629c71f1fff97eaaaa76a66e4c7c814fee455e16",
+      "sha256": "cf251158deb3225043b4a4ae096bbb7ce96d5474216c85adede993f6ed076bff",
+      "bytes": 29122,
+      "width": 125,
+      "height": 149,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-1.png",
+      "gitBlob": "6f2629a089e4dc2f2e892983da9edfe57f22ef6b",
+      "sha256": "a0dcbb87c60ad6dfdccbb0fed97dfaaa44f8d9e6f1c49cfc2ef858a14061294b",
+      "bytes": 46280,
+      "width": 80,
+      "height": 477,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-2.png",
+      "gitBlob": "7f4270c796258d247c35d0eed054807125552dde",
+      "sha256": "6410d462540db81c9f6ada6999886c710dd5999ea2f3e86cc9526d56f311eb85",
+      "bytes": 22578,
+      "width": 65,
+      "height": 205,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-3.png",
+      "gitBlob": "1605b4a2209d6fc4f6bc2e2a58c6eaf1e06dfed4",
+      "sha256": "032198844a650c0e86c1bbd1e73f1a174680b97b15159cdd8ac2cff8d4435540",
+      "bytes": 14462,
+      "width": 79,
+      "height": 102,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-4.png",
+      "gitBlob": "136900065d9ad41007ec82c835cd120e97cdb5bd",
+      "sha256": "13b0df3bc89eca41a62ddc1755e4bb0daf81042d7df8076759a5a6610359074d",
+      "bytes": 14407,
+      "width": 83,
+      "height": 102,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-bone-shield-spear-weapon-1.png",
+      "gitBlob": "146ea52e9a9af31f2e1a09f6af593a1a6469d075",
+      "sha256": "b8aa0009b09a9609fcdec8a17faea72b643355950d3dbb0513750c8a27984dec",
+      "bytes": 105332,
+      "width": 93,
+      "height": 979,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-1.png",
+      "gitBlob": "c45263ac1f2e31062725432d6e906811b2e26d90",
+      "sha256": "84a60d3098f5b9d0f01ad48c698224271738c70053b714ebe960951eb302cef9",
+      "bytes": 96536,
+      "width": 348,
+      "height": 231,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-2.png",
+      "gitBlob": "81de4f3a8ccd764f76fe4ae5f497a2f9821f12bf",
+      "sha256": "cc24214e5f418cd1f7b3d48bc2752d306c1846186db42f18e57247428743f3d4",
+      "bytes": 22570,
+      "width": 66,
+      "height": 209,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-3.png",
+      "gitBlob": "eaf058c4dc52fefd3c81b08da6d5f27f37033360",
+      "sha256": "e97101e60248f742c64a0fa8d9a3ef93688284b5210348c09d10aac3225fd72a",
+      "bytes": 85142,
+      "width": 226,
+      "height": 275,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-1.png",
+      "gitBlob": "22c157c40a72be8d2666c9c23da53bd4804c41de",
+      "sha256": "4be4c4634672cb09e8b29241f331536ec1231e52bef1324b94e62a85bf80a37c",
+      "bytes": 14797,
+      "width": 55,
+      "height": 150,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-crescent-crown-turquoise-weapon-2.png",
+      "gitBlob": "84a484f5a4ad668ef153bf76ecb03abbd6443fee",
+      "sha256": "496af6226d482d67a4d4bfcf957bf8908d372ad72d22dd17bca265354a1abccc",
+      "bytes": 16241,
+      "width": 58,
+      "height": 144,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-1.png",
+      "gitBlob": "f01f12a0113e16eb921eafdc74a64b88abc34067",
+      "sha256": "b0f7debc612cb8737474a7bf51b22ba57a667bb0281a0cfcb955f9dfa4018364",
+      "bytes": 43388,
+      "width": 152,
+      "height": 185,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-2.png",
+      "gitBlob": "8471002ca958f355ae8036d8946f4b4dafb7f10e",
+      "sha256": "c69cab65c83d00f2477ba6971ffa1481b0a23e482292822bb667ab859366d092",
+      "bytes": 14688,
+      "width": 53,
+      "height": 220,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-dark-plated-red-eyes-weapon-1.png",
+      "gitBlob": "5a86cac3b7c7e47461a521beb766e30aa1c8183f",
+      "sha256": "d4d2d60f673ee394628fc0ca15a59735f79884b4595502705bf33527fb17b95f",
+      "bytes": 13958,
+      "width": 78,
+      "height": 140,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-dark-plated-red-eyes-weapon-2.png",
+      "gitBlob": "4cbef1f745273d938a52bdfb07ed617044cbcac7",
+      "sha256": "046799f2d5a7a4c20531ecda2aa09558ce971ef482a66215c7d9aca405009491",
+      "bytes": 33653,
+      "width": 39,
+      "height": 811,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-dino-tomic-green-weapon-1.png",
+      "gitBlob": "c0c8eff5a5eeb2cd4d3cd7c135acbe6fa90a2e48",
+      "sha256": "0d1c29783250b6053cf78e02159ce7eccf9b9bef5068182c4921207dd70f3ed7",
+      "bytes": 41747,
+      "width": 148,
+      "height": 274,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-1.png",
+      "gitBlob": "60a3781746be9f1fbf1a5d4d3c716378a4ea2df3",
+      "sha256": "7f6b2e8840aefeaef2ab4adc996635d22a444807903f222eeeb3da20751171fa",
+      "bytes": 96017,
+      "width": 86,
+      "height": 667,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-2.png",
+      "gitBlob": "3ed564f3617b66c527b33c8a4164fbd789f20140",
+      "sha256": "d63164f99cbbd6f391241d689eda963d3a12bb9f8c00d5ce290cf9c3f8377cf0",
+      "bytes": 14788,
+      "width": 61,
+      "height": 145,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-doomlabs-halfmask-weapon-3.png",
+      "gitBlob": "1bae1957d418c3fbccb0e9f037291792a3132875",
+      "sha256": "951778061591393bd4554cbe6e47e28dc1861c0a1da41bafa83196606b5458eb",
+      "bytes": 22683,
+      "width": 37,
+      "height": 304,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-feather-crown-warrior-weapon-1.png",
+      "gitBlob": "47fa6608dbae12dc90c228f525337b0ac2360975",
+      "sha256": "bb1ad612b07f6d2dd91ea316e6c83a83badc608f09074c19d5005c8e48641847",
+      "bytes": 58881,
+      "width": 40,
+      "height": 797,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-feather-crown-warrior-weapon-2.png",
+      "gitBlob": "297432ab794e409dbe639f5c995bc9b724704aa7",
+      "sha256": "55e1aae176207ed6c607aae2476acccd9793adee5cd27543d66fbba532a88ed3",
+      "bytes": 25273,
+      "width": 103,
+      "height": 185,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-flame-armored-swordsman-weapon-1.png",
+      "gitBlob": "6b55fe410147f79f2bf80fd48dbbb19eac48e558",
+      "sha256": "c1492cd7e95f518b52d909b0b0b5d751be4ff9dd46c5fd16b75c7fd8639487c3",
+      "bytes": 45461,
+      "width": 103,
+      "height": 631,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-flame-armored-swordsman-weapon-2.png",
+      "gitBlob": "8a2cfc910b94cdc14aa1b1cfc07d941f73ddbf1d",
+      "sha256": "4d3a2a683d90f4bb614a29dda27ecb356af55fec9d66d42295c2dee2b121500e",
+      "bytes": 43987,
+      "width": 172,
+      "height": 201,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-gold-trophy-red-cape-weapon-1.png",
+      "gitBlob": "c93cdb291614088014f9d14fdb981d0beab24c32",
+      "sha256": "3a5da441512d210e9212fcd080ed1c1159b2bcf3c7372d36fb729b5c933aad57",
+      "bytes": 94410,
+      "width": 74,
+      "height": 1001,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-green-axe-warrior-weapon-1.png",
+      "gitBlob": "3ea31350d12216445bc3f6d8097d2116e710081b",
+      "sha256": "e2ebd7f7c0446c00f277b1aa0a2f144351f2dbaf31fbf77d5955c6b40b25f041",
+      "bytes": 118748,
+      "width": 208,
+      "height": 585,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-1.png",
+      "gitBlob": "3a3490887f32bd2085b6219c873aaf3a308434d7",
+      "sha256": "a04a566e37ece40fa6f15506b3897157c48e3c4ec50c05644cd256f1692c9577",
+      "bytes": 80461,
+      "width": 282,
+      "height": 188,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-2.png",
+      "gitBlob": "fc0d25f5343eecc4038e49f627a30f661f859bba",
+      "sha256": "a4cf725617ce1e3818f7b112a0e147bbfc624dc3ca4c2f418d5f888d37089266",
+      "bytes": 39924,
+      "width": 242,
+      "height": 235,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-3.png",
+      "gitBlob": "d7ff729dcd89ea0a76854efe0f526c3fa32c96d1",
+      "sha256": "17f3181c9376e293950dfdcebc6953feb74aa02c2f8d0865ad767248b0325b0c",
+      "bytes": 46967,
+      "width": 275,
+      "height": 253,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-grey-red-chain-weapon-1.png",
+      "gitBlob": "904c523ae360131880e410bb4ababf24657de6c2",
+      "sha256": "ecda126ba496d15aae5903d004ee076ef5ffb55915fea95ca2b1f554e46ae5c7",
+      "bytes": 40507,
+      "width": 157,
+      "height": 162,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-grey-red-chain-weapon-2.png",
+      "gitBlob": "7a27a44196283e2dcca7bc5e1d6674d2089a78ea",
+      "sha256": "842d9073759aeff965b97d3e022e533161f17853286dda7f9f567d6e58d32334",
+      "bytes": 45101,
+      "width": 116,
+      "height": 290,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-ivory-mask-red-slits-weapon-1.png",
+      "gitBlob": "dd7a8ff50d7c403297dd1c31b16539de25ba4cb2",
+      "sha256": "878e622420496b3575db4266973d3e7557cf7e6929b3063177010f1d8aebec72",
+      "bytes": 22673,
+      "width": 54,
+      "height": 268,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-jade-skull-hunter-weapon-1.png",
+      "gitBlob": "a51fc1335aa636bdf96fe6a2c342862779898b6b",
+      "sha256": "6b35426181d131dee0b79363ba40f3e6c78238232728a6841a5734a5e6cf98f4",
+      "bytes": 24596,
+      "width": 95,
+      "height": 220,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-1.png",
+      "gitBlob": "c06429a720aad0c3373911f2d30d24c21f09291e",
+      "sha256": "ddd9274a3ca29c07a219cd80088a0680fbf12f053a8c88ce856ae445b190d011",
+      "bytes": 26344,
+      "width": 117,
+      "height": 122,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-2.png",
+      "gitBlob": "5a69eb66a6441b4710b91bd5419fec50c0b533c4",
+      "sha256": "88c989493e24579d5feb4de15d83dd4369d9fe53e23ebac492176f9d2a8f287a",
+      "bytes": 25695,
+      "width": 117,
+      "height": 119,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-knapp-heavy-armor-weapon-3.png",
+      "gitBlob": "253d7584d7e2c2ec4f32a71c6bd76f4fc650897f",
+      "sha256": "4c617d5c53a1bf793b9c5f9c897017d8557a1114f511d7c51587688759371dee",
+      "bytes": 24573,
+      "width": 80,
+      "height": 241,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-1.png",
+      "gitBlob": "ddc641f731eed71ede29f5c5a51e597adaa08efc",
+      "sha256": "4a06d463c2c0f2a3576cd4c069652e96b808a332871d9bac4febb23c0d1fbaf6",
+      "bytes": 35309,
+      "width": 145,
+      "height": 213,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-2.png",
+      "gitBlob": "7e2be8d3a345e45e6988d20f7225a06e737a0a7c",
+      "sha256": "fb8359ef6917d4a6242c7ee9f2e226342c0da5bec731e743c0e199ecd4af6d78",
+      "bytes": 34696,
+      "width": 157,
+      "height": 206,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-narin-twin-cannon-weapon-3.png",
+      "gitBlob": "4a98dec0977583761d3a8d1aa9b964e24d884c3a",
+      "sha256": "e7f1831467af97e4a225f1c8727319b104042938b1da4f7ce7fa78bef343498e",
+      "bytes": 23277,
+      "width": 91,
+      "height": 255,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-1.png",
+      "gitBlob": "3db3861df600c055d11f84e2c2286d6ffcab7bdc",
+      "sha256": "1c1c9afbf1de96ff74b73be42d1371a0c8d802167f8b002dc520d8ec2f0063f5",
+      "bytes": 25999,
+      "width": 77,
+      "height": 252,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-2.png",
+      "gitBlob": "02118edb0ea783f3b01b3b5b014fd767360c9751",
+      "sha256": "06fc1adf3d9ec4cbc1da345ded7fbfc8c9b85091019af27c6f496763475b94b5",
+      "bytes": 56668,
+      "width": 179,
+      "height": 231,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-1.png",
+      "gitBlob": "787592052dcdb2aa01fae5edcd1a422391bf6086",
+      "sha256": "f8c2370f64fd6bdac004cdd4221525c4fba1fbba5f4ba7dbb905d1378a6c2980",
+      "bytes": 23222,
+      "width": 135,
+      "height": 138,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-2.png",
+      "gitBlob": "c84e6dfe9c2e97260fd4aefe08bbd2c258f80f62",
+      "sha256": "c781e34e2a02c0fc095c230e3034bab110b5950b6c9d679dc24a5270f2141cc1",
+      "bytes": 20050,
+      "width": 73,
+      "height": 180,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-spiked-skull-bust-weapon-1.png",
+      "gitBlob": "02a6d0397f21c1e0caf19a5530ac92e2c2d06bfc",
+      "sha256": "82b8a18f3ec634c3be5dd9462fb104cb0937115e77e76e8ab9425e1aa8f57df5",
+      "bytes": 18900,
+      "width": 90,
+      "height": 85,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-1.png",
+      "gitBlob": "162f9699eab54fd940586271cabd38ccc9aac17a",
+      "sha256": "2cda3b76ba7825ca56a85019f35b423c1fc663af8dd702f2b102972b77533358",
+      "bytes": 54708,
+      "width": 34,
+      "height": 882,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-2.png",
+      "gitBlob": "c3be0e6ce589be5c6fd9385a8d7420ed55720286",
+      "sha256": "5ef9f34707d9c10ff97ca8f67a050ace44f5f0dda027554fa995835dfbc43fcd",
+      "bytes": 12227,
+      "width": 50,
+      "height": 157,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-spotted-ivory-gold-statue-weapon-3.png",
+      "gitBlob": "91a9b4f2298031fb1165249bafa5ed767c627c7e",
+      "sha256": "0c6b7fe1af0c81ecf78968e14dfe0c1d142b46311abf71f1c06c0cd3b0ef76d5",
+      "bytes": 12440,
+      "width": 40,
+      "height": 176,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-sun-crown-dual-pistols-weapon-1.png",
+      "gitBlob": "92dd543f00ae60fb28dbdd00c4027c61dae0bb82",
+      "sha256": "6e58095b2b45f5724abe32fb98369a8232ca8bf06b02d6e25c71600b110924d3",
+      "bytes": 31871,
+      "width": 190,
+      "height": 110,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-sun-crown-dual-pistols-weapon-2.png",
+      "gitBlob": "bf67bfd5c82a8cb54b175a46d5db2d6c1d2c55ef",
+      "sha256": "f66c39229329c60a92778115fcd781f7dc7ade24d5bfc9b929fb70ccdc1fa77e",
+      "bytes": 31312,
+      "width": 186,
+      "height": 110,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-throne-elder-red-rune-weapon-1.png",
+      "gitBlob": "362035e53f7e123cc98f82d6260a0a7efcd4a7a4",
+      "sha256": "03848adfdb35ae6887dde433972acb40c19981b47400488220da4d3706c8e657",
+      "bytes": 32515,
+      "width": 411,
+      "height": 56,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-1.png",
+      "gitBlob": "8472eff06319315f643106b3c75c1b727f79b49e",
+      "sha256": "5e755e47e3dcd84a34a09c6f6f7dec017568df383597ee455256f86ba8e99e8b",
+      "bytes": 12708,
+      "width": 54,
+      "height": 155,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-2.png",
+      "gitBlob": "4cdf3dd8725dcdc4f9f5ee5d07f33e93bebaa806",
+      "sha256": "5773fd76f20d2ebd109fe81644e4683bd203317e34bd73a75699b588afb1845d",
+      "bytes": 12709,
+      "width": 55,
+      "height": 156,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/valkyrie-norse-hammer-phg.png",
+      "gitBlob": "fa3b631ded084776851b4f1265786df5224b4749",
+      "sha256": "84aecfb905002b10fb653b8107f0b928b9d523e2b338973f3d1b7ef22ce64941",
+      "bytes": 1496020,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/viking-battle-axe-phg.png",
+      "gitBlob": "0da8c7b02f024f0ad0e7d23af51a44cc58a199f2",
+      "sha256": "1fa144ae51363f4071764bfcbd76daa43bdb00e5f15974ab15a2c4835d275778",
+      "bytes": 684910,
+      "width": 1025,
+      "height": 1535,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/viper-wrist-gauntlet-left-neca.png",
+      "gitBlob": "7f430468e9dd00bf1f6f58f2c799dcc398edff9a",
+      "sha256": "310d5bdfb20e3b54f203215b17347ba31800956288506eeb15f55c40283e8807",
+      "bytes": 1796742,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/viper-wrist-gauntlet-right-neca.png",
+      "gitBlob": "a144374105cdf7c4e0d9257938372f64de46885b",
+      "sha256": "7b8937ed679ad58b471a634a1b7619d6ed15d4f3ce1b0026576e3bb075026792",
+      "bytes": 1558673,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/war-club-phg.png",
+      "gitBlob": "ac336274fd0454dd263c5fc24d811e426ac4ff39",
+      "sha256": "635aec24fe2ca5727d5db2c1d3fedf1e5acd1af493cda8a6c5a81111d3bf92ac",
+      "bytes": 1194521,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/warrior-battle-axe-neca.png",
+      "gitBlob": "bc7c173c54ed6b753b009d307551cb711dc73006",
+      "sha256": "32e69589e7098899ebe93e9353c8d2130b8cc0bb53c46b05313c45294eb81bae",
+      "bytes": 1318851,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/warrior-flail-neca-r2.png",
+      "gitBlob": "30f48d1853390844b5e7eb5b2560b9a85fce6a59",
+      "sha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+      "bytes": 1310970,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/witch-scout-drone-phg.png",
+      "gitBlob": "13cbc8a510318a15cb287af09a905aa7219c0ea6",
+      "sha256": "48ef97d55742870cb66dde981d0e572d6dbd28333b59753f09432a8e72c3dd94",
+      "bytes": 2327668,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/wolf-articulated-arm.png",
+      "gitBlob": "1d381417a3aba7ff9cf097e003752cc5653572b4",
+      "sha256": "cb9d301ed4117fd8d04112b1062e59aa77da2b5b66e30173713763737608cb35",
+      "bytes": 353369,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/wolf-chain-whip-avpr.png",
+      "gitBlob": "9e9c02adde80dec4a4f7cc3d80d4eabf4e02d3c7",
+      "sha256": "c4097671a39704dcdd4320c2721976fe3892a72cef7f3fc0c9bcace410cf604e",
+      "bytes": 342794,
+      "width": 1774,
+      "height": 887,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/wolf-cleaner.png",
+      "gitBlob": "6394f5c82a2bd6d459c5016ac3e5059d39d0cb40",
+      "sha256": "f7d6e25f12bc98a9050b5813270ea38f7cb179a09d92f4035e2d32bc4fb7e86e",
+      "bytes": 950320,
+      "width": 887,
+      "height": 1774,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/wolf-combistick-avpr.png",
+      "gitBlob": "5d2dcc5b826b1c04d3bd7e640cf1ad4f2b4ec39d",
+      "sha256": "ab2074896bfe9d24d3c73a070fbed78f9a09aa12d6e836765b1d3f0ac25c39cc",
+      "bytes": 349255,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/wolf-plasma-caster-avpr.png",
+      "gitBlob": "3be8ae3294736f824b6ae144a5ad1036e3bed652",
+      "sha256": "030318e208986b646249b37b0d1de54f814951213d6c918b3b3459784fab8f7f",
+      "bytes": 1685172,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/wolf-plasma-pistol-avpr.png",
+      "gitBlob": "22f8bca7de7ca09bbe39fe4c8d5acb6dfdce59d9",
+      "sha256": "db044473d493e97a9ba8e85becd049ba6dcff5373d12220d5b4c4472daa76199",
+      "bytes": 1994219,
+      "width": 1536,
+      "height": 1024,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/wolf-shuriken-avpr.png",
+      "gitBlob": "05b9af0b9bc1cd0f5bd8702f5917c0944a65eec3",
+      "sha256": "cf34306e2f34d24f2ef2a6c3d2e7a4c381d04c6f5d8ea5dd03f304f647410182",
+      "bytes": 878685,
+      "width": 1254,
+      "height": 1254,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/wolf-trace-syringe.png",
+      "gitBlob": "871f2a3b1ea567fb2f9bf7370b82fa782ab8e345",
+      "sha256": "b3925a1cb217f0841f3b980dad6a7f95af6978f1f4902982d76821d088262eb8",
+      "bytes": 896719,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/wolf-wrist-blades-avpr.png",
+      "gitBlob": "72bf5abf4b00ff1dc6a344d36c7613de548ef380",
+      "sha256": "512412580825387cf77c2557db19eafb8eafaebb54c91ac2929b83dda27fece6",
+      "bytes": 1730891,
+      "width": 2172,
+      "height": 724,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/assets/produced-arsenal/yautja-bow-phg.png",
+      "gitBlob": "7633d22440f4de1292f9631cb0fb36076db5dac1",
+      "sha256": "0a32fda2e5bc702afa4410ea7c4706ce525fc9bb3bc37879cfd369f92983db52",
+      "bytes": 1489658,
+      "width": 1024,
+      "height": 1536,
+      "kind": "produced-master",
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/game/assets/v2/actors/yautja/hunter/equipment/plasma-caster.webp",
+      "gitBlob": "8c999d05ba290a4e5fb9111dae296ba058585ee5",
+      "sha256": "bb68b4d536247be418ecc6e081005de1f67338202fca57003f69dd639b266cfd",
+      "bytes": 86590,
+      "width": 263,
+      "height": 394,
+      "kind": "legacy-item",
+      "transport": "already-materialized"
+    },
+    {
+      "path": "public/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp",
+      "gitBlob": "09823d51ccd27cb0f7e48db8760f1b4b66450ba7",
+      "sha256": "b35a6168927ecb896dee024ec6f53e8d7dcfc613f48ca2b71dedde238b03a064",
+      "bytes": 74820,
+      "width": 357,
+      "height": 290,
+      "kind": "legacy-item",
+      "transport": "already-materialized"
+    },
+    {
+      "path": "public/game/assets/v2/actors/yautja/hunter/equipment/wristblades-retracted.webp",
+      "gitBlob": "46de86d8fc9ef2ac5509cac9314a312008c9031e",
+      "sha256": "ab2c0a416e36279e038e5034f49307e5067061763d1dab99db5232e6fb147812",
+      "bytes": 54174,
+      "width": 250,
+      "height": 194,
+      "kind": "legacy-item",
+      "transport": "already-materialized"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+      "gitBlob": "8dedf0904a50a916b601cca3cf17f662bd963596",
+      "sha256": "b72fc4cd8ebe57b369f72d326eb030080ba130b02acf30424334698fa2d56b9d",
+      "bytes": 3916,
+      "width": 256,
+      "height": 384,
+      "kind": "legacy-item",
+      "transport": "already-materialized"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+      "gitBlob": "f6edcbb0fe3596d60097781eef351457d3dd76a2",
+      "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d",
+      "bytes": 2598,
+      "width": 256,
+      "height": 384,
+      "kind": "legacy-item",
+      "transport": "already-materialized"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/netgun.webp",
+      "gitBlob": "c06f2b4502a5c58a3b6cef798f814914052bfb0f",
+      "sha256": "bfa774c3256b06a24def682a4bf9a85334288e7b06595960b0eec1a1e28b0bac",
+      "bytes": 6826,
+      "width": 256,
+      "height": 384,
+      "kind": "legacy-item",
+      "transport": "old-checkout-copy-with-identical-git-blob"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp",
+      "gitBlob": "9d04ce90298e09868a1ddf6fd8d2ee7c58c92ab3",
+      "sha256": "82e0f7aae6f5a0de5eed09899d2462196708def7e764f11a6680858cb788d452",
+      "bytes": 7760,
+      "width": 256,
+      "height": 384,
+      "kind": "legacy-item",
+      "transport": "old-checkout-copy-with-identical-git-blob"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/arrow.webp",
+      "gitBlob": "fe64b014eb304dd79f6de0431fd0a021f2d70924",
+      "sha256": "6937c8dd8d5661506a3cbd8f65b281d096f3951828cfe24640b5c548dec5e16d",
+      "bytes": 3102,
+      "width": 256,
+      "height": 384,
+      "kind": "native-bow-arrow-auxiliary",
+      "transport": "old-checkout-copy-with-identical-git-blob"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp",
+      "gitBlob": "7f6048766da0d059c0df5b52566eb6bb9d54fba6",
+      "sha256": "0d98337262f5a5efb59dfefd213774b526636d8843548c4dd94aca29daf73b8e",
+      "bytes": 4700,
+      "width": 256,
+      "height": 384,
+      "kind": "legacy-item",
+      "transport": "already-materialized"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+      "gitBlob": "60b011d2ff3a100405378a936a2169909228b767",
+      "sha256": "ec02e3ad7cf7f8360283582825e7cea26d5ff83399c918ff95d595cb4551e297",
+      "bytes": 5364,
+      "width": 256,
+      "height": 384,
+      "kind": "legacy-item",
+      "transport": "already-materialized"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/smart-disc.webp",
+      "gitBlob": "ebea9d931707e2174a2c004a9b16d3c5eec93157",
+      "sha256": "0eb9855f821e24bb589fa6d54d30caffbeb02605779442afd867a25f90359b4d",
+      "bytes": 6022,
+      "width": 256,
+      "height": 384,
+      "kind": "legacy-item",
+      "transport": "old-checkout-copy-with-identical-git-blob"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/yautja-bow.webp",
+      "gitBlob": "f0aecba41681dffeafd84e1146d9584eb33e1858",
+      "sha256": "cec0eaa159704d196ed382c1dca811714954123af8b10aea5eaf7066d698d0a6",
+      "bytes": 8194,
+      "width": 256,
+      "height": 384,
+      "kind": "legacy-item",
+      "transport": "old-checkout-copy-with-identical-git-blob"
+    },
+    {
+      "path": "public/game/hud/field/target-acquiring.webp",
+      "gitBlob": "6f27ee01a2634ced07a512761d4d8a84cc8c09e4",
+      "sha256": "954f1cdebd2119fbfc75b7a0cd4398419b0b37589b68e3a2db61a2655be115de",
+      "bytes": 3098,
+      "kind": null,
+      "transport": "raw-github-pinned-commit"
+    },
+    {
+      "path": "public/game/hud/field/target-locked.webp",
+      "gitBlob": "0d14abf61629c4650893186669ac3cf5a362432f",
+      "sha256": "865774312323a160281bd931ce360a3e10835f73075f25646ee38d3fde49bff6",
+      "bytes": 4704,
+      "kind": null,
+      "transport": "raw-github-pinned-commit"
+    }
+  ],
+  "errors": [],
+  "completedAt": "2026-12-10T20:07:53.793Z"
+}

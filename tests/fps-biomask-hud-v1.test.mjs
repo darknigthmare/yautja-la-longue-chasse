@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  drawFpsBiomaskHudV1, fpsBiomaskHudFamilyV1, FPS_BIOMASK_HUD_PROVENANCE_V1,
+  drawFpsBiomaskHudV1, fpsBiomaskHudFamilyV1, fpsBiomaskHudReadoutBottomV1, FPS_BIOMASK_HUD_PROVENANCE_V1,
 } from "../app/game/fps/fpsBiomaskHudV1.ts";
+import { resolveFpsTargetingPresentationV1 } from "../app/game/fps/fpsTargetingPresentationV1.ts";
 
 const base = (patch = {}) => ({
   width: 1278, height: 640, maskId: "jungle", worn: true, jammed: false,
@@ -184,13 +185,16 @@ test("Réserve saturée ou invalide : pas de débordement ; masque, brouillage e
 test("Le tri-point exige le laser natif actif et respecte ses trois couleurs, intensité et vrai point", () => {
   const reticle = { x: 800, y: 470 };
   const laser = Object.freeze({ active: true, colors: Object.freeze(["#112233", "#445566", "#778899"]), intensity: .35 });
-  const frame = Object.freeze(base({ reticle: Object.freeze(reticle), laser }));
+  const targetingPose = resolveFpsTargetingPresentationV1({ width: 1278, height: 640, seconds: 1.2, reticle, worn: true, laserActive: true });
+  const frame = Object.freeze(base({ reticle: Object.freeze(reticle), laser, targetingPose }));
   const r = paint(frame), dots = r.calls.filter(c => c.kind === "rect" && c.y > 320);
   assert.equal(dots.length, 3);
   assert.deepEqual(dots.map(c => c.ink), [...laser.colors]);
   assert.ok(dots.every(c => c.alpha === .35 && c.width === c.height));
-  const meanX = dots.reduce((sum, c) => sum + c.x + c.width / 2, 0) / 3;
-  assert.ok(Math.abs(meanX - reticle.x) < 1e-8);
+  for (let i = 0; i < 3; i++) {
+    assert.ok(Math.abs(dots[i].x + dots[i].width / 2 - targetingPose.points[i].x) < 1e-8);
+    assert.ok(Math.abs(dots[i].y + dots[i].height / 2 - targetingPose.points[i].y) < 1e-8);
+  }
   for (const active of [false, undefined]) {
     const absent = paint(base({ reticle, laser: active === undefined ? undefined : { ...laser, active } }));
     assert.equal(absent.calls.filter(c => c.kind === "rect" && c.y > 320).length, 0);
@@ -210,8 +214,11 @@ test("Le triangle et les glyphes reflètent uniquement une acquisition native va
     assert.ok(labels(locked).includes("VERROUILLÉ"));
     assert.notDeepEqual(acquiring.calls, locked.calls);
     assert.deepEqual(paint(frame).calls, acquiring.calls, "a repeated frame never advances acquisition");
-    const lockPaths = acquiring.calls.filter(c => c.kind === "stroke" && c.path.some(([, x]) => x > 750));
-    assert.equal(lockPaths.length, 3, `${maskId}: three corners/sides of one source lock`);
+    const edges = r => r.calls.filter(c => c.kind === "stroke" && c.ink === "#ff2a1a");
+    assert.equal(edges(acquiring).length, 0, `${maskId}: no connected acquisition triangle`);
+    assert.equal(edges(locked).length, 3, `${maskId}: one closed triangle only at native progress1`);
+    const vertices = edges(locked).map(c => c.path[0].slice(1));
+    for (let i = 0; i < 3; i++) assert.deepEqual(edges(locked)[i].path[1].slice(1), vertices[(i + 1) % 3]);
     assert.deepEqual(point, { x: 800, y: 470 });
   }
   const point = { x: 800, y: 470 };
@@ -263,4 +270,56 @@ test("Les nouvelles lectures respectent insetTop et les mains, sans déplacer r�
   assert.throws(() => drawFpsBiomaskHudV1(r.ctx, frame), /context unavailable/);
   assert.deepEqual(frame, before);
   assert.deepEqual(r.state(), r.initial);
+});
+
+test("Le HUD consomme la même pose figée que le canon sans recalculer centre ou animation", () => {
+  const input = { width: 1278, height: 640, seconds: 2, worn: true, laserActive: true,
+    reticle: { x: 500, y: 380 }, plasmaLock: { point: { x: 800, y: 470 }, progress: .4 } };
+  const pose = resolveFpsTargetingPresentationV1(input);
+  const frame = base({ reticle: input.reticle, targetingPose: pose, laser: { active: true } });
+  const before = structuredClone(pose), r = paint(frame);
+  assert.ok(labels(r).includes("ACQUISITION 40 %"));
+  const dots = r.calls.filter(c => c.kind === "rect" && c.y > 320);
+  assert.equal(dots.length, 3);
+  for (let i = 0; i < 3; i++) {
+    assert.ok(Math.abs(dots[i].x + dots[i].width / 2 - pose.points[i].x) < 1e-8);
+    assert.ok(Math.abs(dots[i].y + dots[i].height / 2 - pose.points[i].y) < 1e-8);
+  }
+  const aimPaths = r.calls.filter(c => c.kind === "stroke" && c.path.every(p => p[2] > 320));
+  assert.ok(aimPaths.every(c => c.path.every(([, x]) => x > 750)), "HUD reticle follows the shared cannon centre, not the old manual point");
+  assert.deepEqual(pose, before);
+  assert.deepEqual(paint(frame).calls, r.calls, "a paused host frame paints the exact same points");
+  assert.deepEqual(paint({ ...frame, worn: false }).calls, []);
+  assert.deepEqual(labels(paint({ ...frame, jammed: true })), ["BIOMASK · SIGNAL BROUILLÉ"]);
+  const disabled = paint({ ...frame, laser: { active: false } });
+  assert.equal(disabled.calls.some(c => c.kind === "rect" && c.y > 320), false);
+  assert.equal(labels(disabled).some(t => /ACQUISITION|VERROUILLÉ/.test(t)), false);
+});
+
+test("La frontière de lecture partagée contient les valeurs réelles et laisse empiler les alertes", () => {
+  for (const [width, height, insetTop] of [[1278, 640, 0], [390, 480, 0], [390, 844, 120], [780, 1688, 240], [390, 270, 120]]) {
+    for (const laser of [undefined, { active: true }]) for (const jammed of [false, true]) {
+      const frame = Object.freeze(base({ width, height, insetTop, laser, jammed }));
+      const before = structuredClone(frame), bottom = fpsBiomaskHudReadoutBottomV1(frame), r = paint(frame);
+      assert.deepEqual(frame, before);
+      assert.ok(Number.isFinite(bottom) && bottom > insetTop && bottom <= height * .5);
+      for (const c of r.calls) {
+        if (c.kind === "text") {
+          const font = Number(c.font.match(/([\d.]+)px/)?.[1]);
+          assert.ok(c.y + font + c.blur + c.shadowY <= bottom + .001, `${width}: ${c.text} inside shared band`);
+        }
+        if (c.kind === "rect" && c.width > c.height * 3) assert.ok(c.y + c.height < bottom, "readout gauges exclude moving designation dots");
+      }
+      if (laser && !jammed) {
+        const scale = Math.min(width / 390, height / 520, (height * .5 - insetTop) / 166);
+        assert.equal(bottom, insetTop + 166 * scale);
+      }
+      if (jammed) assert.ok(bottom < fpsBiomaskHudReadoutBottomV1({ ...frame, jammed: false }), "jamming reserves only its real warning");
+      const alertFont = Math.max(10, Math.min(width, height) * .023);
+      const oldBackgroundTop = height * .31 - alertFont;
+      const safeBackgroundTop = Math.max(oldBackgroundTop, bottom + 4);
+      assert.ok(safeBackgroundTop > bottom, "host can place its alert background after the exact readout band");
+    }
+  }
+  for (const patch of [{ worn: false }, { width: 0 }, { height: NaN }, { insetTop: 9999 }]) assert.equal(fpsBiomaskHudReadoutBottomV1(base(patch)), null);
 });

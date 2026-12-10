@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { build } from "esbuild";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
-const bundle=await build({stdin:{contents:`export * from './app/game/fps/fpsHandsV1.ts'; export * from './app/game/fps/fpsHandAssetsV1.ts'; export {PRODUCED_ARSENAL,PRODUCED_ARSENAL_ASSETS} from './app/game/producedArsenal.ts'; export {MODULAR_WEAPON_KITS,modularWeaponKit} from './app/game/modularWeapons.ts';`,resolveDir:root,loader:"ts"},bundle:true,format:"esm",platform:"node",target:"es2022",write:false,logLevel:"silent"});
+const bundle=await build({stdin:{contents:`export * from './app/game/fps/fpsHandsV1.ts'; export * from './app/game/fps/fpsHandAssetsV1.ts'; export * from './app/game/fps/fpsTargetingPresentationV1.ts'; export * from './app/game/fps/fpsBoreCalibrationV1.ts'; export {PRODUCED_ARSENAL,PRODUCED_ARSENAL_ASSETS} from './app/game/producedArsenal.ts'; export {MODULAR_WEAPON_KITS,modularWeaponKit} from './app/game/modularWeapons.ts';`,resolveDir:root,loader:"ts"},bundle:true,format:"esm",platform:"node",target:"es2022",write:false,logLevel:"silent"});
 const m=await import("data:text/javascript;base64,"+Buffer.from(bundle.outputFiles[0].text).toString("base64"));
 const appearance={bodyMorphId:"classic",armorStyleId:"classic",presetId:"jungle-hunter"};
 const frame=(weaponId="wristblades",modelId=null)=>({appearance,weaponId,modelId,seconds:0,attack:0,charge:0,bladeExtension:1});
@@ -35,15 +36,108 @@ test("closed model IDs cannot import a different weapon family, URL or ability",
   for(const bad of ["https://example.org/private.png","../../secret","nonexistent"]){const paths=m.fpsHandsAssetPathsV1({...f,modelId:bad});assert.ok(paths.every(p=>p.startsWith("/game/")||p.startsWith("/assets/")));assert.ok(!paths.some(p=>p.includes(bad)));}
   assert.equal(JSON.stringify(f),before);
 });
-test("the shoulder presents a visible three-quarter native surface with its muzzle and pivot on the same transform",()=>{
-  for(const [w,h] of [[1280,720],[390,844]]){
-    const rig=m.resolveFpsHandsLayoutV1(frame("plasma-caster"),w,h),model=rig.items[0],p=model.visual.pivot,mu=model.visual.muzzle;
-    const a=m.projectFpsHandsPointV1(model.origin,rig.camera),b=m.projectFpsHandsPointV1(model.sourcePoint(p.x+(mu.x-p.x)*.5,p.y+(mu.y-p.y)*.5),rig.camera),c=m.projectFpsHandsPointV1(model.sourcePoint(p.x-(mu.y-p.y)*.3,p.y+(mu.x-p.x)*.3),rig.camera);
-    const ax=b.x-a.x,ay=b.y-a.y,bx=c.x-a.x,by=c.y-a.y;
-    assert.ok(Math.abs(ax*by-ay*bx)/(Math.hypot(ax,ay)*Math.hypot(bx,by))>.65,"the source transverse axis cannot collapse into the barrel axis on screen");
-    const muzzle=m.projectFpsHandsPointV1(model.muzzle,rig.camera);assert.ok(muzzle.x>0&&muzzle.x<w&&muzzle.y>0&&muzzle.y<h);
-    assert.ok(a.x<0||a.x>w||a.y>h,"the actual native mounting pivot must meet the offscreen shoulder rather than float as a detached whole object");
+test("inspected shoulder tubes retain visible native opaque surface and an inset mouth in native and Isles viewports",async()=>{
+  for(const [modelId,region] of [[null,[15,5,235,160]],["jungle-plasmacaster",[118,300,850,340]],["city-plasma-caster",[200,280,1298,350]]]){
+    const source=m.resolveFpsHandsLayoutV1(frame("plasma-caster",modelId),1280,720).items[0].visual;
+    const {data,info}=await sharp(root+"public"+source.src).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+    for(const [w,h] of [[1280,720],[390,650],[390,844]])for(const aim of [{x:.5,y:.44},{x:.5,y:.5},{x:.72,y:.39}]){
+      const rig=m.resolveFpsHandsLayoutV1({...frame("plasma-caster",modelId),aim},w,h),model=rig.items[0],mouth=m.projectFpsHandsPointV1(model.muzzle,rig.camera),pivot=m.projectFpsHandsPointV1(model.origin,rig.camera);
+      assert.ok(mouth&&mouth.x>w*.075&&mouth.x<w*.45&&mouth.y>h*.15&&mouth.y<h*.62,`${source.id}/${w}×${h}: mouth must be visible above the hands, not a cut-off sliver`);
+      assert.ok(pivot.x<0||pivot.x>w||pivot.y>h,"the mounting pivot must meet the offscreen shoulder");
+      let area=0;
+      for(let y=region[1];y<region[1]+region[3];y+=3)for(let x=region[0];x<region[0]+region[2];x+=3){
+        if(data[(y*info.width+x)*4+3]<128)continue;
+        const [p,q,s]=[[x,y],[x+3,y],[x,y+3]].map(([u,v])=>m.projectFpsHandsPointV1(model.sourcePoint(u,v),rig.camera));
+        if([p,q,s].every(p=>p&&p.x>=0&&p.x<w&&p.y>=0&&p.y<h))area+=Math.abs((q.x-p.x)*(s.y-p.y)-(q.y-p.y)*(s.x-p.x));
+      }
+      assert.ok(area>w*h*.002,`${source.id}/${w}×${h}: the real opaque tube must occupy readable area (${area.toFixed(1)}px²), not merely request an image`);
+    }
   }
+});
+test("measured tube lines reach the exact shared aim or native vanishing point without moving/scaling hands",()=>{
+  // Independent image-review fixtures: do not derive the oracle from the
+  // returned calibration (a housing diagonal would otherwise test itself).
+  const measured={"legacy-caster":[[60,82],[234,138]],"jungle-plasmacaster-barrel":[[935,410],[184,510]],"city-plasma-caster":[[200,520],[1478,510]],"wolf-plasma-caster-avpr":[[414,224],[1225,237]],"scar-plasma-caster-avp":[[250,280],[1430,292]],"celtic-plasma-caster-avp":[[540,445],[1387,433]],"chopper-plasma-caster-avp":[[565,292],[1316,292]],"user-series03-red-open-face-statue-weapon-1":[[50,36],[125,35]],"user-ref03-crimson-horned-mask-weapon-2":[[170,30],[5,32]],"user-ref12-crowned-cyber-hunter-weapon-3":[[330,51],[11,51]],"user-ref17-axe-cannon-statue-weapon-1":[[119,132],[28,160]],"user-ref19-blooded-weapon-1":[[89,25],[16,37]],"user-series02-engraved-spikes-weapon-1":[[89,23],[13,31]],"user-series02-bone-blue-weapon-1":[[93,26],[16,54]],"user-series03-black-panther-horned-leader-weapon-2":[[102,25],[15,51]],"user-series03-cyber-jawmask-weapon-1":[[95,50],[17,82]],"user-series03-grey-red-chain-weapon-1":[[79,30],[15,23]],"user-series03-bone-crown-lineart-weapon-3":[[61,24],[16,31]],"user-series03-bone-crown-lineart-weapon-4":[[19,24],[67,31]],"user-series03-dino-tomic-green-weapon-1":[[32,52],[127,19]],"user-series03-bronze-engraved-equipment-weapon-3":[[190,36],[108,33]]};
+  for(const modelId of Object.keys(measured).map(id=>id==="legacy-caster"?null:id==="jungle-plasmacaster-barrel"?"jungle-plasmacaster":id))for(const [w,h] of [[1280,720],[390,844]]){
+    let hands,unit;
+    for(const vp of [{x:.5,y:.44},{x:.5,y:.5}])for(const aim of [undefined,{x:.35,y:.27,depth:4},{x:.75,y:.66,depth:25},{x:1.2,y:-.1,depth:80}]){
+      const f={...frame("plasma-caster",modelId),vanishingPoint:vp,...(aim?{aim}:{})},r=m.resolveFpsHandsLayoutV1(f,w,h),i=r.items[0];
+      assert.ok(i.boreCalibrationId&&i.boreRear&&i.muzzle,"only actually inspected source views receive measured bore diagnostics");
+      const fixture=measured[i.visual.id],actualRear=i.sourcePoint(...fixture[0]),actualMuzzle=i.sourcePoint(...fixture[1]);
+      assert.ok(dist(actualRear,i.boreRear)<1e-10&&dist(actualMuzzle,i.muzzle)<1e-10,"diagnostics must represent the inspected tube points, not relabel the housing as a bore");
+      // The line identity also applies when an extreme offscreen aim clips a
+      // rear cap. Actual visible pixels are tested separately above.
+      const project=p=>({x:w*.5+p.x*r.camera.focal/p.z,y:h*.53-p.y*r.camera.focal/p.z});
+      const a=project(actualRear),b=project(actualMuzzle),target={x:r.aimScreenNormalized.x*w,y:r.aimScreenNormalized.y*h},dx=b.x-a.x,dy=b.y-a.y;
+      assert.ok(Math.abs((target.x-a.x)*dy-(target.y-a.y)*dx)/Math.hypot(dx,dy)<1e-6,"the actual rear-to-mouth ray must reach the shared screen point, not just the housing diagonal");
+      assert.ok((actualMuzzle.x-actualRear.x)*(r.aimPoint3D.x-actualMuzzle.x)+(actualMuzzle.y-actualRear.y)*(r.aimPoint3D.y-actualMuzzle.y)+(actualMuzzle.z-actualRear.z)*(r.aimPoint3D.z-actualMuzzle.z)>0,"the tube points toward the target rather than backward along its line");
+      assert.ok(dist(i.sourcePoint(i.visual.pivot.x,i.visual.pivot.y),i.origin)<1e-10,"mounting pivot remains anatomically fixed");
+      const current=dist(i.sourcePoint(i.visual.pivot.x+10,i.visual.pivot.y),i.origin)/10;
+      if(unit===undefined)unit=current;else assert.ok(Math.abs(unit-current)<1e-10,"aiming cannot enlarge the native source unit");
+      if(!hands)hands={left:r.left,right:r.right};else assert.deepEqual({left:r.left,right:r.right},hands,"retargeting/zoom may not magnify or move the free hands");
+    }
+  }
+});
+test("the inspected low-resolution caster uses its actual right opening without rewriting native metadata",()=>{
+  const modelId="user-series03-red-open-face-statue-weapon-1",before=JSON.stringify(m.PRODUCED_ARSENAL_ASSETS.find(v=>v.id===modelId));
+  const r=m.resolveFpsHandsLayoutV1(frame("plasma-caster",modelId),1280,720),i=r.items[0];
+  assert.ok(i.visual.muzzle.x<20,"the source fixture retains the old opposite-side metadata, so this is not a self-confirming registration test");
+  assert.ok(dist(i.muzzle,i.sourcePoint(125,35))<1e-10&&dist(i.muzzle,i.sourcePoint(i.visual.muzzle.x,i.visual.muzzle.y))>.05,"the correction must use the inspected opening, not inherit the opposite cap");
+  assert.equal(JSON.stringify(m.PRODUCED_ARSENAL_ASSETS.find(v=>v.id===modelId)),before);
+  const uninspected=m.PRODUCED_ARSENAL.find(e=>e.binding.id==="plasma-caster"&&!m.fpsBoreCalibrationV1(e.defaultAssetId));
+  assert.ok(uninspected);const other=m.resolveFpsHandsLayoutV1(frame("plasma-caster",uninspected.id),1280,720).items[0];
+  assert.equal(other.boreCalibrationId,null);assert.equal(other.boreRear,null,"an uninspected source may not silently acquire a measured bore claim");
+});
+test("acquisition animation never becomes an independent cannon target and a disabled laser preserves actual manual aim",()=>{
+  const w=1280,h=720,reticle={x:850,y:460},locked={x:490,y:220};
+  for(const progress of [0,.45,1])for(const seconds of [.1,2.4,8]){
+    const firePoint=progress===1?locked:reticle,pose=m.resolveFpsTargetingPresentationV1({width:w,height:h,seconds,reticle,firePoint,worn:true,laserActive:true,plasmaLock:{point:locked,progress}});
+    const r=m.resolveFpsHandsLayoutV1({...frame("plasma-caster"),seconds,targetingPose:pose,aim:{x:.1,y:.1},vanishingPoint:{x:.5,y:.44}},w,h);
+    assert.deepEqual(r.aimScreenNormalized,pose.aimNormalized,"the cannon consumes exactly the authoritative HUD/firing centre");
+    assert.equal(r.aimScreenNormalized.x,firePoint.x/w,"acquiring may not pre-aim at an uncommitted lock");
+  }
+  const off=m.resolveFpsTargetingPresentationV1({width:w,height:h,seconds:0,reticle,worn:false,laserActive:true});
+  assert.deepEqual(m.resolveFpsHandsLayoutV1({...frame("plasma-caster"),targetingPose:off,aim:{x:.1,y:.1},vanishingPoint:{x:.5,y:.44}},w,h).aimScreenNormalized,{x:.1,y:.1},"turning off a targeting display cannot move the real shot");
+  assert.deepEqual(m.resolveFpsHandsLayoutV1({...frame("plasma-caster"),targetingPose:off,aim:{x:1.2,y:-.1},vanishingPoint:{x:.5,y:.44}},w,h).aimScreenNormalized,{x:1.2,y:-.1},"a real offscreen aim must not be silently clamped to the viewport edge");
+  assert.deepEqual(m.resolveFpsHandsLayoutV1({...frame("plasma-caster"),targetingPose:off,vanishingPoint:{x:.5,y:.44}},w,h).aimScreenNormalized,{x:.5,y:.44},"without an actual aim the cannon returns to the native vanishing point");
+});
+test("active native gear uses its own hand-held source and every available state is requested from the closed resolver",()=>{
+  for(const id of ["netgun","motion-sensor","audio-decoy","snare","wolf-trace-syringe","wolf-cleaner"]){
+    const f={...frame("plasma-caster"),activeItem:{kind:"gear",id}},r=m.resolveFpsHandsLayoutV1(f,1280,720),record=recorder();
+    assert.ok(r.items.length,id);assert.equal(r.right.pose,"grip");
+    for(const i of r.items){assert.equal(i.mount,"hand-grip");assert.ok(dist(i.origin,r.right.grip)<1e-10,"actively held gear cannot float on the passive hip mount");}
+    m.drawFpsHandsV1(record.ctx,f,record.imageFor);const paths=new Set(m.fpsHandsAssetPathsV1(f));assert.ok(r.items.every(i=>paths.has(i.visual.src)));assert.ok(!paths.has("/game/assets/v2/actors/yautja/hunter/equipment/plasma-caster.webp"),"active gear does not silently retain the carried weapon picture");
+  }
+});
+test("palm tools, held discs and melee silhouettes preserve a readable native surface instead of becoming an aimed edge",async()=>{
+  const weapons=["smart-disc","shuriken","sword","heavy-melee","hook","grappling-hook","whip"];
+  for(const id of ["motion-sensor","audio-decoy","snare","wolf-trace-syringe","wolf-cleaner",...weapons]){
+    const activeItem={kind:weapons.includes(id)?"weapon":"gear",id};
+    const f={...frame("plasma-caster"),activeItem},source=m.resolveFpsHandsLayoutV1(f,1280,720).items[0].visual;
+    const {data,info}=await sharp(root+"public"+source.src).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+    for(const [w,h] of [[1280,720],[390,650]]){
+      const r=m.resolveFpsHandsLayoutV1({...f,aim:{x:.5,y:.44}},w,h),i=r.items[0],other=m.resolveFpsHandsLayoutV1({...f,aim:{x:.8,y:.2}},w,h);
+      assert.deepEqual(i.quad,other.items[0].quad,"a non-ballistic held surface cannot pivot edge-on with the reticle");
+      assert.deepEqual(r.right,other.right,"readable object fitting cannot magnify or move the hand");
+      const b=source.bounds,step=Math.max(1,Math.floor(Math.max(b.width,b.height)/130)),grip=m.projectFpsHandsPointV1(r.right.grip,r.camera);let area=0,distal=0,raised=0;
+      for(let y=b.y;y<b.y+b.height;y+=step)for(let x=b.x;x<b.x+b.width;x+=step){
+        if(data[(y*info.width+x)*4+3]<128)continue;
+        const [p,q,s]=[[x,y],[x+step,y],[x,y+step]].map(([u,v])=>m.projectFpsHandsPointV1(i.sourcePoint(u,v),r.camera));
+        if([p,q,s].every(p=>p&&p.x>=0&&p.x<w&&p.y>=0&&p.y<h)){
+          const a=Math.abs((q.x-p.x)*(s.y-p.y)-(q.y-p.y)*(s.x-p.x));area+=a;
+          if(Math.hypot(x-source.pivot.x,y-source.pivot.y)>Math.max(b.width,b.height)*.25){distal+=a;if(p.y<grip.y)raised+=a;}
+        }
+      }
+      assert.ok(area>Math.min(w,h)**2*.0007,`${id}: real opaque native pixels must form an identifiable face, not a one-dimensional strip`);
+      if(activeItem.kind==="gear")assert.ok(Math.max(dist(i.quad[0],i.quad[1]),dist(i.quad[1],i.quad[2]))<.45*r.right.fitScale,"a palm tool cannot inherit the generic full-size melee fit");
+      if(["sword","heavy-melee","hook","grappling-hook","whip"].includes(id))assert.ok(distal>100&&raised/distal>.55,`${id}: its real distal opaque silhouette must rise from the grip, not disappear below the frame`);
+    }
+  }
+});
+test("a partly unloaded articulated kit uses one complete native master fallback instead of a partial assembly plus duplicate",()=>{
+  const entry=m.PRODUCED_ARSENAL.find(e=>e.binding.id==="rifle"&&m.modularWeaponKit(e.defaultAssetId)),kit=m.modularWeaponKit(entry.defaultAssetId),r=recorder(),original=r.imageFor;
+  m.drawFpsHandsV1(r.ctx,frame("rifle",entry.id),src=>src===kit.parts[0].src?null:original(src));
+  assert.ok(r.draws.some(d=>d.src===kit.masterSrc));assert.ok(!r.draws.some(d=>kit.parts.some(p=>p.src===d.src)),"fallback is exclusive, not duplicated behind partially loaded parts");
 });
 test("host-owned held=false hides only a thrown hand object, leaves empty hands open and preserves worn hardware",()=>{
   for(const weapon of ["combistick","smart-disc","shuriken"]){const f={...frame(weapon),held:false},rig=m.resolveFpsHandsLayoutV1(f,1280,720),r=recorder();assert.ok(!rig.items.some(i=>i.mount==="hand-grip"));assert.equal(rig.right.pose,"open");m.drawFpsHandsV1(r.ctx,f,r.imageFor);assert.ok(r.draws.some(d=>d.src.includes("/hands-v1/")),"the continuous arms remain drawn");}
