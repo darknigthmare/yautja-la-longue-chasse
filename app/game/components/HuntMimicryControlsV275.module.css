@@ -24,14 +24,19 @@
 .voiceRow { display: grid; gap: 6px; }
 .voiceRow > label, .label { font-size: .7rem; font-weight: 700; color: #c6d9cd; }
 .voiceSelect { display: flex; align-items: stretch; gap: 6px; }
-.voiceSelect select { width: 100%; min-width: 0; min-height: 40px; padding: 7px 8px; border: 1px solid #6c957c; border-radius: 3px; background: #0c2118; color: #eef4e9; font: inherit; font-size: .76rem; }
+.voiceSelect select { width: 100%; min-width: 0; min-height: 44px; padding: 7px 8px; border: 1px solid #6c957c; border-radius: 3px; background: #0c2118; color: #eef4e9; font: inherit; font-size: .76rem; }
 .voiceSelect option:disabled { color: #88948b; }
+.voiceCycle { display: flex; gap: 6px; }
+.voiceCycle button { flex: 1 1 0; min-height: 44px; padding: 6px 8px; border: 1px solid #6c957c; border-radius: 3px; background: #143427; color: #edf4e9; cursor: pointer; font: inherit; font-size: .66rem; }
+.voiceCycle button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px #cadbb3; }
+.voiceAnnouncement { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.previewStatus { margin: -4px 0 14px; color: #b7c9bc; font-size: .66rem; line-height: 1.45; }
 .captureHint { color: #9eb4a6; font-size: .64rem; line-height: 1.4; }
-.preview { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; min-width: 48px; min-height: 40px; padding: 3px 6px; border: 1px solid #6c957c; border-radius: 3px; background: #143427; color: #edf4e9; cursor: pointer; font: inherit; font-size: .6rem; }
+.preview { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; min-width: 48px; min-height: 44px; padding: 3px 6px; border: 1px solid #6c957c; border-radius: 3px; background: #143427; color: #edf4e9; cursor: pointer; font: inherit; font-size: .6rem; }
 .preview > span:first-child { font-size: 1rem; }
 .controlGroup { display: grid; gap: 7px; margin-block-start: 13px; }
 .segments { display: flex; gap: 4px; flex-wrap: wrap; }
-.segments button { flex: 1 1 70px; min-height: 38px; padding: 6px 5px; border: 1px solid #496651; border-radius: 3px; background: #10251a; color: #c2d7c6; cursor: pointer; font: inherit; font-size: .66rem; line-height: 1.25; }
+.segments button { flex: 1 1 70px; min-height: 44px; padding: 6px 5px; border: 1px solid #496651; border-radius: 3px; background: #10251a; color: #c2d7c6; cursor: pointer; font: inherit; font-size: .66rem; line-height: 1.25; }
 .segments button[aria-pressed="true"] { border-color: #b4c58e; background: #b4c58e; color: #152014; font-weight: 700; }
 .segments button:hover:not(:disabled), .preview:hover:not(:disabled) { box-shadow: inset 0 0 0 1px #cadbb3; }
 .modeDetail { min-height: 2.7em; margin: 0; color: #b8c8bc; font-size: .66rem; line-height: 1.4; }
@@ -51,19 +56,19 @@
 .deviceActions { display: flex; flex-wrap: wrap; gap: 6px; }
 .deviceActions button, .persistenceActions button { flex: 1 1 110px; min-height: 44px; padding: 6px 8px; border: 1px solid #6c957c; border-radius: 3px; background: #143427; color: #edf4e9; cursor: pointer; font: inherit; font-size: .66rem; line-height: 1.3; }
 .deviceActions button:hover:not(:disabled), .persistenceActions button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px #cadbb3; }
-.panel :is(button, select):focus-visible { outline: 2px solid #efda93; outline-offset: 3px; }
+.panel :is(button, select, h4):focus-visible { outline: 2px solid #efda93; outline-offset: 3px; }
 .panel :is(button, select):disabled { cursor: default; opacity: .58; }
 @media (max-width: 560px) {
   .devices { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .modeDetail { min-height: 0; }
-  .segments button { min-height: 42px; }
+  .segments button { min-height: 44px; }
   .deployedList { grid-template-columns: minmax(0, 1fr); }
 }
 @media (forced-colors: active) {
   .panel, .device, .deployedDevice { border-color: CanvasText; background: Canvas; color: CanvasText; }
   .panel :is(p, span, label, legend) { color: CanvasText; }
-  .segments button, .voiceSelect select, .preview, .deviceActions button, .persistenceActions button { border-color: ButtonText; background: ButtonFace; color: ButtonText; }
+  .segments button, .voiceCycle button, .voiceSelect select, .preview, .deviceActions button, .persistenceActions button { border-color: ButtonText; background: ButtonFace; color: ButtonText; }
   .segments button[aria-pressed="true"] { border: 3px solid Highlight; background: Highlight; color: HighlightText; }
   .statusLight { background: CanvasText; }
-  .panel :is(button, select):focus-visible { outline-color: Highlight; }
+  .panel :is(button, select, h4):focus-visible { outline-color: Highlight; }
 }

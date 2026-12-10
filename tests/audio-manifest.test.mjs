@@ -74,3 +74,82 @@ test("development watcher updates added and deleted audio without rewriting its 
     assert.equal((await fs.stat(path.join(root, "manifest.json"))).mtimeMs, stat.mtimeMs);
   } finally { close(); }
 }));
+
+
+test("atomic manifest publication preserves a complete snapshot during a paused partial write", async () => fixture(async root => {
+  const folder = path.join(root, "sfx/plasma"); await fs.mkdir(folder, { recursive: true });
+  const first = await buildAudioManifest({ root, slots });
+  const output = path.join(root, "manifest.json");
+  const previous = await fs.readFile(output, "utf8");
+  await fs.writeFile(path.join(folder, "new.wav"), "fixture");
+
+  const originalWrite = fs.writeFile;
+  let partialWritten, releaseWrite;
+  const partial = new Promise(resolve => { partialWritten = resolve; });
+  const release = new Promise(resolve => { releaseWrite = resolve; });
+  let intercepted = false, writeTarget = null;
+  fs.writeFile = async (file, text, options) => {
+    if (intercepted || path.dirname(String(file)) !== root) return originalWrite(file, text, options);
+    intercepted = true; writeTarget = String(file);
+    assert.equal(typeof text, "string");
+    const split = Math.floor(text.length / 2);
+    await originalWrite(file, text.slice(0, split), options);
+    partialWritten();
+    await release;
+    await fs.appendFile(file, text.slice(split));
+  };
+  const publishing = buildAudioManifest({ root, slots });
+  let published;
+  try {
+    await Promise.race([
+      partial,
+      publishing.then(() => { throw new Error("Publication completed without reaching the partial-write barrier"); }),
+    ]);
+    const during = await fs.readFile(output, "utf8");
+    assert.deepEqual(JSON.parse(during), first.manifest, "a reader must never observe a partial next version");
+    assert.equal(during, previous, "the published bytes remain unchanged before publication");
+  } finally {
+    releaseWrite();
+    fs.writeFile = originalWrite;
+    published = await publishing;
+  }
+  assert.equal(published.changed, true);
+  const after = await fs.readFile(output, "utf8");
+  assert.deepEqual(JSON.parse(after), published.manifest);
+  assert.equal(after, JSON.stringify(published.manifest, null, 2) + "\n");
+  assert.equal(published.manifest.entries[0].sources.length, 1);
+  assert.notEqual(after, previous);
+  assert.equal(path.dirname(writeTarget), root);
+  assert.match(path.basename(writeTarget), /\.tmp$/);
+  assert.notEqual(writeTarget, output);
+  assert.equal((await fs.readdir(root)).some(name => name.endsWith(".tmp")), false);
+}));
+
+test("atomic manifest publication keeps the old file and removes temporary bytes when rename fails", async () => fixture(async root => {
+  const folder = path.join(root, "sfx/plasma"); await fs.mkdir(folder, { recursive: true });
+  await buildAudioManifest({ root, slots });
+  const output = path.join(root, "manifest.json");
+  const previous = await fs.readFile(output, "utf8");
+  const previousStat = await fs.stat(output);
+  await fs.writeFile(path.join(folder, "new.wav"), "fixture");
+  const previousEntries = (await fs.readdir(root)).sort();
+  const originalRename = fs.rename;
+  const denied = Object.assign(new Error("publication refused by the controlled filesystem boundary"), { code: "EACCES" });
+  let attempts = 0;
+  fs.rename = async (from, to) => {
+    if (String(to) !== output) return originalRename(from, to);
+    attempts++;
+    assert.equal(path.dirname(String(from)), root);
+    assert.match(path.basename(String(from)), /\.tmp$/);
+    throw denied;
+  };
+  try {
+    await assert.rejects(buildAudioManifest({ root, slots }), error => error === denied);
+  } finally {
+    fs.rename = originalRename;
+  }
+  assert.equal(attempts, 1);
+  assert.equal(await fs.readFile(output, "utf8"), previous);
+  assert.equal((await fs.stat(output)).mtimeMs, previousStat.mtimeMs);
+  assert.deepEqual((await fs.readdir(root)).sort(), previousEntries, "failed publication must leave no temporary file");
+}));

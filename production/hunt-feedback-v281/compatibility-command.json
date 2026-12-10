@@ -1,0 +1,65 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=640",
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern=flaying keeps legacy timing and matches quick/careful previews",
+    "tests/hunt-accessibility-v112.test.mjs"
+  ],
+  "environment": {
+    "GOMAXPROCS": "2"
+  },
+  "commit": "4d4fe9352896df78bb26d2557717ba36241d60b0",
+  "workingTreeChanges": [
+    "app/game/isles/islesFieldcraftV268.ts",
+    "tests/hunt-accessibility-v112.test.mjs",
+    "tests/isles-fieldcraft-v268.test.mjs"
+  ],
+  "sourceSha256": {
+    "app/game/isles/islesFieldcraftV268.ts": "8454acd627fc1400337ed5477a17b840cfe65aec1987ea44b175ce42002f9011",
+    "tests/hunt-accessibility-v112.test.mjs": "6a44bba82464d670b8f8fe8c111154a63f7dc955dd34bcb25516a53ee49a130b",
+    "tests/isles-fieldcraft-v268.test.mjs": "f97396fd9da3faf0cd202dd56d82aa92028f10e0fc5323893ded457124e21984"
+  },
+  "startedAt": "2026-12-09T22:30:39.167233+00:00",
+  "node": "v24.22.3",
+  "log": "production/hunt-feedback-v281/compatibility-tests.tap",
+  "scope": "Selected flaying timing scenario: legacy, quick and careful for tool conditions 100, 40 and 0, plus default Quick button SSR.",
+  "previousAttempts": [
+    {
+      "command": "production/hunt-feedback-v281/compatibility-first-attempt-command.json",
+      "log": "production/hunt-feedback-v281/compatibility-first-attempt.tap"
+    },
+    {
+      "command": "production/hunt-feedback-v281/compatibility-bounded-heap-attempt-command.json",
+      "log": "production/hunt-feedback-v281/compatibility-bounded-heap-attempt.tap"
+    }
+  ],
+  "suiteLimitation": "Both full targeted-file attempts received SIGKILL in hunt-accessibility-v112 after 15 completed tests, before the modified timing scenario. All 19 Isles tests passed in both attempts. The full accessibility file is not locally validated.",
+  "exitCode": 0,
+  "completedAt": "2026-12-09T22:30:45.242890+00:00",
+  "lint": {
+    "command": [
+      "node",
+      "--max-old-space-size=512",
+      "node_modules/eslint/bin/eslint.js",
+      "app/game/isles/islesFieldcraftV268.ts",
+      "tests/hunt-accessibility-v112.test.mjs",
+      "tests/isles-fieldcraft-v268.test.mjs"
+    ],
+    "environment": {
+      "GOMAXPROCS": "2"
+    },
+    "log": "production/hunt-feedback-v281/compatibility-lint.txt",
+    "exitCode": 0,
+    "completedAt": "2026-12-09T22:31:07.450898+00:00"
+  },
+  "verified": {
+    "selectedAccessibilityTests": 1,
+    "timingCombinations": 9,
+    "islesTests": 19,
+    "fullAccessibilityFile": "Not completed locally: SIGKILL before the modified scenario in both full-file attempts.",
+    "lint": "Passed without diagnostics on all three changed files."
+  }
+}

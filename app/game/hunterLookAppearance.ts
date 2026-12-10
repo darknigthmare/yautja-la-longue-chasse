@@ -21,6 +21,7 @@ export type HunterLookField =
   | "dreadTintId"
   | "skinId"
   | "biomaskId"
+  | "biomaskFitsV1"
   | "armorStyleId"
   | "armorTintId";
 

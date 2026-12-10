@@ -16,8 +16,74 @@ import {installIslesRuntimeObserverV272} from './qa-isles-runtime-observer-v272.
 import {awaitRecentIslesUpdateV272,captureIslesPNGWithCostV272} from './qa-isles-browser-barrier-v272.mjs';
 import {createPinnedNativePublicServerV94} from './qa-native-public-server-v94-20261203.mjs';
 import {createPinnedNativeAudioServer20261208} from './qa-native-audio-server-20261208.mjs';
-import {createIslesRoomServerV1} from './serve-isles-room-v1.mjs';
+import {createIslesRoomServerV1,decodeFramesV1} from './serve-isles-room-v1.mjs';
 import {attachIslesRealtimeRelayV269} from './qa-isles-realtime-relay-v269.mjs';
+
+function installLocalTransportDiagnostics374(){
+  if(new URLSearchParams(location.search).get('transport')!=='local')return;
+  const trace={schema:1,url:location.href,timeOrigin:performance.timeOrigin,limit:96,events:[],dropped:0,sockets:0};
+  Object.defineProperty(window,'__islesLocalTransportDiagnostics374',{value:trace,configurable:true});
+  const note=(socket,event,detail={})=>{try{
+    const row={socket,event,at:Date.now(),nowMs:performance.now(),phase:window.__islesV1?'local-runtime':'local-document',...detail};
+    if(trace.events.length>=trace.limit){trace.events.splice(32,1);trace.dropped++;}trace.events.push(row);
+  }catch{}};
+  const NativeSocket=window.WebSocket;
+  let messagePrototype=NativeSocket.prototype,messageDescriptor;
+  while(messagePrototype&&!messageDescriptor){messageDescriptor=Object.getOwnPropertyDescriptor(messagePrototype,'onmessage');messagePrototype=Object.getPrototypeOf(messagePrototype);}
+  window.WebSocket=class extends NativeSocket{
+    get onmessage(){return messageDescriptor.get.call(this);}
+    set onmessage(value){messageDescriptor.set.call(this,value);}
+    constructor(...args){
+      super(...args);const id=++trace.sockets;let messages=0;
+      note(id,'constructed',{url:this.url});
+      this.addEventListener('open',()=>note(id,'open',{readyState:this.readyState}));
+      this.addEventListener('message',event=>{try{
+        const ordinal=++messages;if(typeof event.data!=='string'||event.data.length>65536)return;
+        const message=JSON.parse(event.data),type=typeof message?.t==='string'?message.t:'unknown';
+        if(ordinal>8&&!['welcome','full','error'].includes(type))return;
+        note(id,'received',{ordinal,type,bytes:event.data.length,id:message.id??null,protocol:message.protocol??null,maxPlayers:message.maxPlayers??null});
+      }catch{}});
+      this.addEventListener('close',event=>note(id,'close',{code:event.code,reason:event.reason.slice(0,160),wasClean:event.wasClean,readyState:this.readyState}));
+      this.addEventListener('error',()=>note(id,'error',{readyState:this.readyState}));
+    }
+  };
+}
+function observeLocalService374(service,report){
+  const diagnostic={schema:1,limit:16,eventLimit:96,sockets:[],droppedSockets:0,observerErrors:[]};
+  report.localServiceDiagnostics=diagnostic;
+  const fault=error=>{if(diagnostic.observerErrors.length<8)diagnostic.observerErrors.push(String(error?.message??error).slice(0,160));};
+  service.server.on('upgrade',(request,socket,head)=>{try{
+    if(diagnostic.sockets.length>=diagnostic.limit){diagnostic.droppedSockets++;return;}
+    const row={socket:diagnostic.sockets.length+1,url:request.url,origin:request.headers.origin??null,remotePort:socket.remotePort,
+      at:Date.now(),nowMs:performance.now(),events:[],dropped:0,receivedBytes:0,receivedFrames:0,counts:{},firstHello:null,lastInput:null};
+    diagnostic.sockets.push(row);let buffer=Buffer.alloc(0);
+    const note=(event,detail={})=>{const item={event,at:Date.now(),nowMs:performance.now(),...detail};
+      if(row.events.length>=diagnostic.eventLimit){row.events.splice(32,1);row.dropped++;}row.events.push(item);};
+    note('upgrade',{headBytes:head.length});
+    const observe=chunk=>{try{
+      row.receivedBytes+=chunk.length;
+      if(buffer.length+chunk.length>65536){note('observer-buffer-limit',{bytes:buffer.length+chunk.length});buffer=Buffer.alloc(0);return;}
+      buffer=Buffer.concat([buffer,chunk]);const decoded=decodeFramesV1(buffer);buffer=decoded.rest;
+      if(decoded.error)note('frame-decode-error',{error:decoded.error});
+      for(const frame of decoded.frames){
+        row.receivedFrames++;
+        if(frame.opcode===8){note('received-close-frame',{code:frame.payload.length>=2?frame.payload.readUInt16BE(0):null,reason:frame.payload.subarray(2).toString('utf8').slice(0,160)});continue;}
+        if(frame.opcode!==1)continue;
+        let message;try{message=JSON.parse(frame.payload.toString('utf8'));}catch{note('received-invalid-json');continue;}
+        const type=['hello','input','strike','appearance','presentation','vocal'].includes(message?.t)?message.t:'other';
+        row.counts[type]=(row.counts[type]??0)+1;
+        if(type==='hello'){row.firstHello??={at:Date.now(),nowMs:performance.now()};note('received-hello',{protocol:message.protocol??null});}
+        if(type==='input')row.lastInput={at:Date.now(),nowMs:performance.now(),seq:message.seq??null};
+        if(row.receivedFrames<=8&&type!=='hello')note('received-message',{type,seq:message.seq??null});
+      }
+    }catch(error){fault(error);}};
+    socket.on('data',observe);
+    socket.on('end',()=>{try{note('end');}catch(error){fault(error);}});
+    socket.on('close',hadError=>{try{note('close',{hadError,destroyed:socket.destroyed,bytesRead:socket.bytesRead,bytesWritten:socket.bytesWritten,roomSize:service.room.size()});}catch(error){fault(error);}});
+    socket.on('error',error=>{try{note('error',{code:error.code??null,message:error.message.slice(0,160)});}catch(caught){fault(caught);}});
+    if(head.length)observe(Buffer.from(head));
+  }catch(error){fault(error);}});
+}
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const out=resolve(root,process.env.ISLES_MULTICLIENT_REPORT_DIR??'production/continuity-20261208-v272/isles-multiclient');
@@ -48,6 +114,9 @@ const report={schema:2,createdAt:new Date().toISOString(),scope:'Two complete pr
   arrangements:['Two explicit distinct equipped campaign fixtures exist before joining; no outcomes or equipment grants are injected during play.',
     'Realtime actors are placed near the same dry spawn for deterministic mutual visibility. All move, mask, voice, flash, cloak, vision and leap outcomes use public input and production reducers.',
     'The native remote-roar image is captured after the temporal overlap assertion; it is not an atomic image of that assertion.',
+    'Two-client voice overlap is armed before public vocal input and latched only after a completed native render with actual local and remote playback. Start bounds require positively observed playback, never audio positions that include catch-up offsets; later readback is recorded separately.',
+    'The isolated remote roar is checked before any local growl and ends naturally on both clients. Its received stop precedes a separately armed scenario with a second public roar and a public growl issued together; no stop or replay is injected.',
+    'Each freshly mounted local WS scene receives an actual public canvas click to activate its audio through the normal gesture path; focus alone does not unlock the new GameAudio.',
     'Pulse observation latches telemetry after a completed production render without PNG encoding; captures are separate and timed. Every public transient after a capture waits for newly completed production renders.',
     'The relay replays an actual earlier clock packet from the current eldest to verify backwards world-time correction; it never mutates simulation state.'],
   limitations:['Native avatars are depth-tested 2D modular CanvasTextures in the existing Three world.',
@@ -73,6 +142,7 @@ try{
   localService=await createIslesRoomServerV1({allowedOrigins:[origin]});
   await new Promise((ok,fail)=>{localService.server.once('error',fail);localService.server.listen(0,'127.0.0.1',ok);});
   const localUrl='ws://127.0.0.1:'+localService.server.address().port+'/isles';
+  observeLocalService374(localService,report);
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH??'/tmp/chromium',headless:true,
     args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required','--in-process-gpu','--no-zygote',
       '--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding','--disable-background-timer-throttling']});
@@ -84,6 +154,7 @@ try{
   const pending=new Map();let lastNative=Date.now();
   for(const id of ['a','b']){
     const context=await browser.newContext({viewport:{width:1100,height:800},deviceScaleFactor:1});
+    await context.addInitScript(installLocalTransportDiagnostics374);
     await context.addInitScript(installIslesRuntimeObserverV272,{label:id});const page=await context.newPage();pages.push(page);page.setDefaultTimeout(45000);
     page.on('crash',()=>report.crashes.push({at:new Date().toISOString(),page:id,event:'page-crash'}));
     await page.addInitScript(()=>{window.__islesDualSceneDiagnosticsV271=[];for(const event of ['webglcontextlost','webglcontextrestored'])document.addEventListener(event,e=>window.__islesDualSceneDiagnosticsV271.push({event,at:performance.now(),message:e.statusMessage??''}),true);});
@@ -145,17 +216,34 @@ try{
   check('manual network flash reaches the optical layer while the native peer remains camouflaged',{visual:optics.visual,pulseObservedAt:optics.state,scope:'Active optical telemetry latched after a real update; the separately timed scene capture may follow the pulse. Not an isolated pixel-difference certification.'});
   await focus(b);await key(b,'press','KeyX');await b.waitForFunction(()=>window.__islesV1.vision()==='thermal');
   assert.equal((await state(a)).vision,'normal');await shot(b,'08-cloaked-hunter-in-observer-thermal');await shot(b,'09-native-thermal-pieces',(await peerA()).id);
-  for(let i=0;i<3;i++)await key(b,'press','KeyX');await b.waitForFunction(()=>window.__islesV1.vision()==='normal');
+  // Public edge inputs are consumed once per simulation update. Wait for each
+  // observed mode so three automated presses cannot coalesce into one edge.
+  for(const mode of ['electro','predtech','normal']){await key(b,'press','KeyX');await b.waitForFunction(mode=>window.__islesV1.vision()===mode,mode);}
   await key(a,'press','KeyC');check('optical cloak and per-piece spectral response belong to each observer');
   await key(b,'press','KeyO');await a.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.maskWorn===false));
   await shot(a,'10-native-bare-feral',(await peerB()).id);await audioReady(a);await audioReady(b);
   await key(b,'press','Backslash');await voiceActive(a,'roar');
   const aVoice=await state(a);assert.notEqual(aVoice.face.cue,'roar');assert.equal(aVoice.audio.active,1);
   check('a public roar from a complete client plays remotely and drives its native face',{audio:aVoice.audio});
-  await key(a,'press','Quote');await voiceActive(b,'growl');
-  const both=await Promise.all(pages.map(state));assert.equal(both[0].face.cue,'growl');assert.equal(both[1].face.cue,'roar');
+  // Preserve the remote-only check, then let that first public roar finish naturally.
+  const isolatedRoar=aVoice.audio.peers.find(peer=>peer.cue==='roar'&&peer.age!==null);
+  await Promise.all(pages.map(page=>page.waitForFunction(()=>window.__islesV1.face().audioAge===null&&window.__islesV1.remoteAudio().active===0)));
+  await a.waitForFunction(({id,session,sequence})=>window.__islesV1.remoteAudio().peers.some(peer=>peer.id===id&&peer.session===session&&peer.sequence===sequence+1&&peer.cue===null&&peer.age===null),isolatedRoar);
+  await captureBarrier();
+  const voiceWitness='two-client-voices';
+  assert.deepEqual(await Promise.all([[a,'growl','roar'],[b,'roar','growl']].map(([page,localCue,remoteCue])=>page.evaluate(({name,localCue,remoteCue})=>window.__islesRuntimeTraceV272.armVoices(name,localCue,remoteCue),{name:voiceWitness,localCue,remoteCue}))),[true,true]);
+  // This is a second, distinct public roar, paired with growl before any readback.
+  await Promise.all([key(b,'press','Backslash'),key(a,'press','Quote')]);
+  await Promise.all(pages.map(page=>page.waitForFunction(name=>window.__islesRuntimeTraceV272.observedVoices().includes(name),voiceWitness)));
+  const voiceReadbacks=await Promise.all(pages.map(page=>page.evaluate(name=>({readbackEpochMs:performance.timeOrigin+performance.now(),observation:window.__islesRuntimeTraceV272.voiceObservations().find(item=>item.name===name)}),voiceWitness)));
+  const voiceObservations=voiceReadbacks.map(item=>item.observation),both=voiceObservations.map(item=>item.state);
+  const overlap={fromEpochMs:Math.max(...voiceObservations.map(item=>item.playbackSpan.fromEpochMs)),throughEpochMs:Math.min(...voiceObservations.map(item=>item.playbackSpan.throughEpochMs))};
+  report.simultaneousVoices={readbacks:voiceReadbacks,overlap};
+  assert.equal(both[0].face.cue,'growl');assert.equal(both[1].face.cue,'roar');
   assert.ok(both.every(s=>s.face.audioAge!==null&&s.audio.active===1));
-  check('simultaneous two-client voices preserve independent local and remote playback',{voices:both.map(s=>({local:s.face,remote:s.audio}))});
+  for(const [sender,receiver]of [[0,1],[1,0]])for(const field of ['from','session','revision','sequence','cue'])assert.equal(voiceObservations[sender].localVoice[field],voiceObservations[receiver].remoteVoice[field]);
+  assert.ok(overlap.throughEpochMs>overlap.fromEpochMs,'all four real audio receipts must share a past playback interval');
+  check('simultaneous two-client voices preserve independent local and remote playback',{voices:both.map(s=>({local:s.face,remote:s.audio})),overlapMs:overlap.throughEpochMs-overlap.fromEpochMs});
   await shot(a,'11-native-remote-roar',(await peerB()).id);
   await focus(a);await key(a,'down','KeyB');
   await a.waitForFunction(()=>window.__islesV1.leap().phase==='aim'&&window.__islesV1.leap().charge>.7);
@@ -200,6 +288,9 @@ try{
     await page.goto(origin+'/?hunter='+(['a','b'][index])+'&transport=local&localUrl='+encodeURIComponent(localUrl),{timeout:240000});
     await page.locator('[data-isles-start="view"]').click();
     await page.waitForFunction(()=>window.__islesV1?.stats().hunterReady&&window.__islesV1.localRoom()?.status==='open',null,{timeout:240000});await focus(page);
+    // The entry click precedes mounting GameAudio. Activate the new scene using
+    // its public pointer gesture before asking it to receive a remote voice.
+    await page.locator('[data-isles-play-v1] > canvas').click();
   }
   await waitPeer(a);await waitPeer(b);await settle();
   check('real local WS service renders both native owned profiles through the same mode');
@@ -233,8 +324,9 @@ try{
   report.changedDuringRun=[];for(const [file,hash]of Object.entries(hashes))if(sha(await readFile(resolve(root,file)))!==hash)report.changedDuringRun.push(file);
   assert.deepEqual(report.changedDuringRun,[],'proof must match sources at end of run');native.assertSuccessful();audio.assertSuccessful();assert.deepEqual(report.errors,[]);assert.deepEqual(report.warnings,[],"WebGL warnings are not accepted as a visual pass");
   for(const [index,page]of pages.entries())report.contextEvents.push({page:index,events:await page.evaluate(()=>window.__islesDualSceneDiagnosticsV271)});assert.ok(report.contextEvents.every(p=>p.events.length===0));assert.deepEqual(report.crashes,[]);
-}catch(error){failure=error;report.failure=error.stack??String(error);console.error(report.failure);report.failureStates=[];for(const [i,page]of pages.entries())try{report.failureStates.push(await page.evaluate(()=>{const q=window.__islesV1;return q?{actor:q.actor(),paused:q.paused(),stats:q.stats(),visuals:q.hunterVisuals(),peers:q.remotePresentation(),seconds:q.seconds(),face:q.face(),equipment:q.equipment(),audio:q.remoteAudio(),timing:q.timing(),now:performance.now(),hidden:document.hidden}:null;}));await page.screenshot({path:resolve(out,'failure-'+i+'.png')});}catch{}}
+}catch(error){failure=error;report.failure=error.stack??String(error);console.error(report.failure);report.failureStates=[];for(const [i,page]of pages.entries())try{report.failureStates.push(await page.evaluate(()=>{const q=window.__islesV1;return q?{actor:q.actor(),paused:q.paused(),stats:q.stats(),visuals:q.hunterVisuals(),peers:q.remotePresentation(),seconds:q.seconds(),face:q.face(),equipment:q.equipment(),audio:q.remoteAudio(),timing:q.timing(),now:performance.now(),hidden:document.hidden,localRoom:q.localRoom?.()??null,url:location.href,phase:window.__islesRuntimeTraceV272?.report()?.phase??null,transportDiagnostics:window.__islesLocalTransportDiagnostics374??null}:{url:location.href,phase:'runtime-unavailable',localRoom:null,transportDiagnostics:window.__islesLocalTransportDiagnostics374??null};}));await page.screenshot({path:resolve(out,'failure-'+i+'.png')});}catch{}}
 finally{
+  report.localTransportDiagnostics=[];for(const page of pages)try{report.localTransportDiagnostics.push(await page.evaluate(()=>({url:location.href,localRoom:window.__islesV1?.localRoom?.()??null,trace:window.__islesLocalTransportDiagnostics374??null})));}catch(error){report.localTransportDiagnosticFailure=String(error);}
   clearInterval(diagnosticTimer);await sampleProcesses();report.runtimeTraces=[];for(const page of pages)try{report.runtimeTraces.push(await page.evaluate(()=>window.__islesRuntimeTraceV272.report()));}catch(error){report.traceFailure=String(error);}report.finishedAt=new Date().toISOString();
   report.processSummary={samples:report.processSamples.length,peakSummedRssKiB:Math.max(0,...report.processSamples.map(s=>s.processes.reduce((sum,p)=>sum+p.rssKiB,0))),minimumAvailableKiB:Math.min(...report.processSamples.map(s=>s.availableKiB)),scope:'CDP-listed browser processes; summed RSS can double-count shared pages. Not GPU bytes or a target-device performance benchmark.'};
   report.nativeAssets=native.evidence();report.nativeAudio=audio.evidence();report.status=failure?'FAIL':'PASS';

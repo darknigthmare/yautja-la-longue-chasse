@@ -30,7 +30,7 @@ export {huntRetreatCheckpointValidV1} from "./systems/huntRetreatV1";
 export {restoredHoundFieldV147,updateHoundV147};
 export {restoreHoundMarkV147} from "./systems/huntingHoundsV147";
 export {cloneHuntInsertion,restoreHuntInsertion,samePlanetInsertion,insertionCheckpointConsistent,updateHuntInsertionCompanions,updateHuntPodRecovery};
-export {fieldSupplyCheckpointMatchesV3,huntSupportCheckpointMatchesV2};
+export {fieldSupplyCheckpointMatchesV3,huntSupportCheckpointMatchesV2,nativePredationCheckpointMatchesV3};
 export {isValidSerializedWeaponBleed,updateWeaponBleeding};
 export {isValidSerializedWeaponAmmoV275,isValidSerializedWeaponBurnV275,isValidSerializedNetCaptureV275};
 export {isValidSerializedLaserMineNetwork,updateLaserMines,recoverPlayerLaserMine};

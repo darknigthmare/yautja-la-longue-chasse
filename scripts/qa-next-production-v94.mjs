@@ -32,17 +32,26 @@ child.on('error',error=>{spawnError=error;});
 for(const stream of [child.stdout,child.stderr])stream.on('data',bytes=>{output=(output+bytes.toString()).slice(-24_000);});
 const origin=`http://127.0.0.1:${port}`;
 try {
-  let page=null;
+  let page=null,html=null;
   const deadline=Date.now()+30_000;
   while(Date.now()<deadline&&!page){
     if(spawnError)throw spawnError;
     if(exited)throw Error(`Next exited before readiness. ${output}`);
-    try {page=await fetch(origin,{redirect:'manual',signal:AbortSignal.timeout(2_000)});} catch {await delay(100);}
+    try {
+      const response=await fetch(origin,{redirect:'manual',signal:AbortSignal.timeout(2_000)});
+      // Keep invalid HTTP responses fail-fast; readiness requires the complete HTML body.
+      if(response.status!==200||!/text\/html/.test(response.headers.get('content-type')??'')){
+        page=response;
+        break;
+      }
+      const completeHtml=await response.text();
+      page=response;
+      html=completeHtml;
+    } catch {await delay(100);}
   }
   assert.ok(page,`Next did not become ready. ${output}`);
   assert.equal(page.status,200,`Homepage status. ${output}`);
   assert.match(page.headers.get('content-type')??'',/text\/html/);
-  const html=await page.text();
   assert.match(html,/Yautja/,'The compiled game shell must be served');
   assert.match(html,new RegExp('<title>Yautja : La Longue Chasse · v'+releasePattern+'</title>'),'The page title identifies this release');
   assert.match(html,new RegExp('data-game-version="'+releasePattern+'"'),'The main menu renders the release before hydration');

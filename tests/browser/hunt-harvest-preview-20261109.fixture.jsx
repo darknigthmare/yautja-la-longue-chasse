@@ -56,7 +56,7 @@ function Fixture(){
   const f=current.current;if(!f)return;
   r.flushCorpseRiteGamepadV112(f.game,f.input,document.querySelector('main'),publish,()=>canvas.current?.focus());
  },[snapshot,publish]);
- const act=action=>{const f=current.current;__runHarvestPreviewRite(f.game,f.mission,action);publish();};
+ const act=(action,method)=>{const f=current.current;__runHarvestPreviewRite(f.game,f.mission,action,method);publish();};
  return <main><h1>Prélèvement · recette navigateur du 9 novembre</h1>
   <p>Composant et moteur réels, état initial de contrôle déclaré. Ce cadre ne représente pas une chasse complète ni une revue artistique.</p>
   <div style={{position:'relative',height:780,border:'1px solid #53635b',background:'#16231d'}}>

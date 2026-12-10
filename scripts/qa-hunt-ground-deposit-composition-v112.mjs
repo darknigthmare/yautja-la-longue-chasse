@@ -17,14 +17,18 @@ const source=await readFile(root+"app/game/HuntCanvas.tsx","utf8");
 const clientSource=await readFile(root+"app/game/GameClient.tsx","utf8");
 const ast=ts.createSourceFile("HuntCanvas.tsx",source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 const clientAst=ts.createSourceFile("GameClient.tsx",clientSource,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-let packHandler,riteHandler,configurationFunction;
+let packHandler,configurationFunction;
+const riteHandlers=[];
 const visit=node=>{
  if(ts.isBinaryExpression(node)&&ts.isArrowFunction(node.right)){
   if(node.left.getText(ast)==="fieldPackActionRefV112.current"&&node.right.parameters.length===2)packHandler=node.right;
-  if(node.left.getText(ast)==="riteMenuActionRef.current"&&node.right.parameters.length===1)riteHandler=node.right;
+  if(node.left.getText(ast)==="riteMenuActionRef.current"&&node.right.parameters[0]?.name.getText(ast)==="action")riteHandlers.push(node.right);
  }
  ts.forEachChild(node,visit);
 };visit(ast);
+assert.equal(riteHandlers.length,1,"one native ritual action callback, excluding its cleanup assignment");
+const riteHandler=riteHandlers[0];
+assert.deepEqual(riteHandler.parameters.map(parameter=>parameter.name.getText(ast)),["action","method"]);
 for(const node of clientAst.statements)if(ts.isFunctionDeclaration(node)&&node.name?.text==="huntConfiguration")configurationFunction=node;
 assert.ok(packHandler&&riteHandler&&configurationFunction);
 const append=String.raw`
@@ -42,9 +46,9 @@ export function nativePackUnit(game,mission,action,id,observe){
  const setUi=ui=>observe.ui=ui;const emitPersistence=()=>observe.emissions++;
  const persistHuntRef={current:null};const handler=`+packHandler.getText(ast)+String.raw`;handler(action,id);
 }
-export function nativeRiteMenuUnit(game,mission,action){
+export function nativeRiteMenuUnit(game,mission,action,method){
  const setUi=()=>{};const emitPersistence=()=>{};const persistHuntRef={current:null};
- const handler=`+riteHandler.getText(ast)+String.raw`;handler(action);
+ const handler=`+riteHandler.getText(ast)+String.raw`;handler(action,method);
 }
 `+configurationFunction.getText(clientAst)+"\nexport {huntConfiguration};";
 const compiled=await build({stdin:{contents:source+append,resolveDir:root+"app/game",sourcefile:root+"app/game/HuntCanvas.tsx",loader:"tsx"},bundle:true,write:false,format:"cjs",platform:"node",jsx:"automatic",loader:{".module.css":"empty"},external:["react","react/jsx-runtime","react-dom"],logLevel:"silent"});

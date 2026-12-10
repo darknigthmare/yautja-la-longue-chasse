@@ -1,11 +1,13 @@
 import type { FieldSpecimenV112 } from "./harvestInventoryV112";
+import { defaultHuntRiteMethodV281, selectHuntRiteTechniqueV281, type HuntRiteMethodV281 } from "./huntRiteMethodsV281.ts";
 
 /** Original project balancing. Parts are explicit per species; there is no
  * universal human, synthetic, plant or unknown-actor anatomy fallback. */
-export type AnatomyActionV112 = "harvest-hide" | "harvest-tissue" | "harvest-bone" | "harvest-skull";
+export type AnatomyActionV112 = "harvest-hide" | "harvest-tissue" | "harvest-bone" | "harvest-skull" | "harvest-head" | "harvest-spine" | "harvest-limb";
 export interface AnatomyPartV112 {
   action: AnatomyActionV112; partId: string; label: string; massKg: number;
   volumeUnits: number; seconds: number; requiresFlay: boolean; fragility: number;
+  requiresWorthyHuman?: true;
 }
 const hide = (label:string, massKg=2.4):AnatomyPartV112 => ({action:"harvest-hide",partId:"hide",label,massKg,volumeUnits:3,seconds:3.8,requiresFlay:true,fragility:1});
 const tissue = (label:string):AnatomyPartV112 => ({action:"harvest-tissue",partId:"tissue",label,massKg:.4,volumeUnits:1,seconds:2.6,requiresFlay:false,fragility:1.3});
@@ -32,9 +34,19 @@ export const HUMAN_SKULL_PREY_IDS_V270 = Object.freeze([
   "common--colonial-patrol",
 ] as const);
 const humanSkull:AnatomyPartV112 = {action:"harvest-skull",partId:"skull",label:"Crâne et colonne",
-  massKg:2.4,volumeUnits:3,seconds:4.2,requiresFlay:false,fragility:.55};
+  massKg:2.4,volumeUnits:3,seconds:4.2,requiresFlay:false,fragility:.55,requiresWorthyHuman:true};
+/** Local gameplay adaptations: a whole head is a heavier unfinished take, a
+ * separate spine shares the existing skull claim's anatomy, and one selected
+ * forearm can become a trophy. Explicit combatant entries only; these choices do
+ * not claim a universal clan custom or give unknown species human skeletons. */
+const humanHead:AnatomyPartV112 = {action:"harvest-head",partId:"head",label:"Tête brute",
+  massKg:4.8,volumeUnits:4.5,seconds:3.2,requiresFlay:false,fragility:.65,requiresWorthyHuman:true};
+const humanSpine:AnatomyPartV112 = {action:"harvest-spine",partId:"spine",label:"Colonne vertébrale",
+  massKg:1.2,volumeUnits:2.2,seconds:4.6,requiresFlay:false,fragility:.7,requiresWorthyHuman:true};
+const humanLimb:AnatomyPartV112 = {action:"harvest-limb",partId:"limb",label:"Avant-bras de trophée",
+  massKg:1.6,volumeUnits:2.2,seconds:3.8,requiresFlay:false,fragility:.75,requiresWorthyHuman:true};
 const entries:readonly [readonly string[], readonly AnatomyPartV112[]][] = [
-  [HUMAN_SKULL_PREY_IDS_V270,[humanSkull]],
+  [HUMAN_SKULL_PREY_IDS_V270,[humanSkull,humanHead,humanSpine,humanLimb]],
   [["hell-hound-stalker","cinder-12--hell-hound-stalker"],[hide("Cuir de chien de chasse"),tissue("Tendon de poursuite")]],
   [["razorback-grazer","nivalis-k--razorback-grazer"],[hide("Peau de brouteur",3.8),bone("Côte dorsale")]],
   [["oseris-iv--vineback-grazer"],[hide("Peau à fibres végétales",3.2),tissue("Ligament dorsal")]],
@@ -103,12 +115,21 @@ export function anatomyPartsV112(speciesId:string):readonly AnatomyPartV112[] {
 export function anatomyPartV112(speciesId:string, action:string):AnatomyPartV112|null {
   return anatomyPartsV112(speciesId).find(part=>part.action===action) ?? null;
 }
-/** Additional admission for the explicit human skull. All historical fauna
- * parts keep their existing contract; a protected or unworthy human gets no
- * skull action, even if a caller requests it directly or alters a checkpoint. */
+/** All historical fauna parts keep their existing contract. Human trophy
+ * anatomy also requires the real, worthy and unprotected combatant proof. */
 export function anatomyPartEligibleV112(part:AnatomyPartV112,
   prey:{kind:string;worthy:boolean;protectedPrey:boolean}):boolean {
-  return part.action!=="harvest-skull" || prey.kind==="human"&&prey.worthy===true&&prey.protectedPrey===false;
+  return !part.requiresWorthyHuman || prey.kind==="human"&&prey.worthy===true&&prey.protectedPrey===false;
+}
+export function isStrictAnatomyPartV281(partId:string):boolean {
+  return ['skull','head','spine','limb'].includes(partId);
+}
+/** The historical "skull" receipt already represents head AND spine. Separate
+ * head and spine remain possible, but neither can coexist with that combined
+ * take. This resource relation survives deposits, delivery and save reloads. */
+export function anatomyPartsConflictV281(firstPartId:string,secondPartId:string):boolean {
+  return firstPartId===secondPartId || firstPartId==='skull'&&['head','spine'].includes(secondPartId)
+    || secondPartId==='skull'&&['head','spine'].includes(firstPartId);
 }
 export function anatomyIntegrityV112(loss:unknown):number {
   return typeof loss==="number" && Number.isFinite(loss) ? Math.round(Math.max(0,Math.min(100,100-loss))) : 100;
@@ -120,13 +141,26 @@ export function applyAnatomyDamageV112(loss:number|undefined,damage:number,remai
   const ratio=damage/maxHealth,overkill=Math.max(0,damage-Math.max(0,remainingHealth))/maxHealth;
   return Math.min(100,Math.max(0,loss??0)+ratio*(source==="weapon"?28:9)+overkill*45);
 }
-export function specimenQualityV112(integrity:number,part:AnatomyPartV112,analyzed:boolean):number {
-  return Math.round(Math.max(0,Math.min(100,100-(100-integrity)*part.fragility-(analyzed?0:12))));
+export function specimenQualityV112(integrity:number,part:AnatomyPartV112,analyzed:boolean,
+  methodV281?:HuntRiteMethodV281,flayMethodV281?:HuntRiteMethodV281):number {
+  const intact=Number.isFinite(integrity)?Math.max(0,Math.min(100,integrity)):0;
+  const ceiling=Math.max(0,Math.min(100,100-(100-intact)*part.fragility-(part.requiresFlay&&flayMethodV281==='quick'?10:0)));
+  const baseline=ceiling-(analyzed?0:12);
+  // Extra care reduces avoidable handling loss. It never restores damage from
+  // the fight or from a prior quick flay; later conservation preserves quality.
+  const quality=methodV281==='quick'?baseline-16:methodV281==='careful'?Math.min(ceiling,baseline+8):baseline;
+  return Math.round(Math.max(0,Math.min(100,quality)));
 }
-export function makeAnatomySpecimenV112(runId:string,corpseId:string,speciesId:string,action:string,integrity:number,analyzed:boolean):FieldSpecimenV112|null {
+export function makeAnatomySpecimenV112(runId:string,corpseId:string,speciesId:string,action:string,integrity:number,analyzed:boolean,
+  methodV281?:HuntRiteMethodV281,flayMethodV281?:HuntRiteMethodV281):FieldSpecimenV112|null {
   const part=anatomyPartV112(speciesId,action); if(!part)return null;
-  return {id:runId+":"+corpseId+":"+part.partId,sourceId:runId+":"+corpseId,speciesId,partId:part.partId,label:part.label,
-    quality:specimenQualityV112(integrity,part,analyzed),massKg:part.massKg,volumeUnits:part.volumeUnits,stage:"raw"};
+  const sourceId=runId+":"+corpseId,method=methodV281??defaultHuntRiteMethodV281(action);
+  const technique=method?selectHuntRiteTechniqueV281(sourceId,action,method):null;
+  return {id:sourceId+":"+part.partId,sourceId,speciesId,partId:part.partId,label:part.label,
+    quality:specimenQualityV112(integrity,part,analyzed,method,flayMethodV281),massKg:part.massKg,volumeUnits:part.volumeUnits,stage:"raw",
+    ...(method&&technique?{methodV281:method,techniqueV281:technique}:{}),
+    ...(part.requiresFlay&&flayMethodV281?{flayMethodV281}:{}),
+  };
 }
 export function anatomyBodyMassV112(_speciesId:string,width:number,height:number):number {
   return Math.round(Math.max(12,Math.min(300,width*height/60)));
@@ -134,4 +168,7 @@ export function anatomyBodyMassV112(_speciesId:string,width:number,height:number
 export const ANATOMY_ACTION_LABELS_V112 = Object.freeze({
   "harvest-hide":"Prélever la peau","harvest-tissue":"Prélever le tissu","harvest-bone":"Prélever l'os secondaire",
   "harvest-skull":"Prélever le crâne et la colonne",
+  "harvest-head":"Séparer la tête pour préparation ultérieure",
+  "harvest-spine":"Prélever la colonne seule",
+  "harvest-limb":"Prélever un avant-bras de trophée",
 });

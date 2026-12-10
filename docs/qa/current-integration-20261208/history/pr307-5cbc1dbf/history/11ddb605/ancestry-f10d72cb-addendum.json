@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-09",
+  "reviewer": "independent subagent /root/protheses_lore",
+  "status": "CONFIRMED_PUBLISHED_PRODUCTION_DELTA_ALREADY_PRESENT",
+  "sourceCommit": "1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1",
+  "sourceTree": "70a657e55b6998a7d56b8c379fd4665a9a6a7471",
+  "previousPublishedHead": "22e58da314d0621ce5165ef22e4e1cbd7e0afbb4",
+  "newPublishedHead": "f10d72cb06e7c9e42d7ba8edee81cf3c0d1553f8",
+  "previousHeadIsAncestorOfNewHead": true,
+  "previousHeadIsAncestorOfCandidate": true,
+  "newHeadIsAlreadyAncestorOfCandidate": false,
+  "delta": {
+    "files": 723,
+    "statuses": {
+      "added": 723
+    },
+    "allPathsUnderProduction": true,
+    "appScriptOrTestPathsChanged": false,
+    "all723PublishedBlobModeAndTypeTriplesExactlyPresentInCandidate": true,
+    "firstPaths": [
+      "production/continuity-20261208-v272/checks-attempt01/command.log",
+      "production/continuity-20261208-v272/checks-attempt01/node-tests.txt",
+      "production/continuity-20261208-v272/checks-attempt01/typescript-details.json"
+    ],
+    "lastPaths": [
+      "production/continuity-20261209-v273/render-profile-baseline-v272/instrumentation.json",
+      "production/continuity-20261209-v273/render-profile-baseline-v272/runner.log",
+      "production/continuity-20261209-v273/render-profile-baseline-v272/verification.json"
+    ]
+  },
+  "mainReviewUnmodified": {
+    "path": "/tmp/runtime-candidate-1e3f-independent-review/independent-review.json",
+    "bytes": 14252,
+    "sha256": "d571775dbfaec6ab4a9682888c4771c0d45ac81dbdfe36c408d67fabeef1f26b"
+  },
+  "judgment": "The newly published head adds ancestry to content already byte-for-byte present in the official source tree. Adding it as a parent of a later admission junction does not require changing the generated candidate or its source identity, provided the admission itself preserves the reviewed runtime bytes. This note verifies local Git objects and does not create that junction.",
+  "scope": "Read-only Git delta, modes, object identity and ancestry verification. No admission, candidate rewriting, branch mutation or test execution.",
+  "reviewedRowsSha256": "23e892d3c415031b030249ae4fa0f40cdb3525c6eb1bd1acd176956d017601a2"
+}

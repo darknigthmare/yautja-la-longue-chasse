@@ -1,0 +1,50 @@
+{
+  "status": "PASS_INDEPENDENT_GIT_BYTES_AND_SCOPE",
+  "sourceCommit": "1e3f1ed4c25e6006af1d6437fb15a64265ee9ed1",
+  "sourceTree": "70a657e55b6998a7d56b8c379fd4665a9a6a7471",
+  "priorGenerationCommit": "8b177415d661cca53073d1ec717e96ab036472a1",
+  "candidateFiles": 5958,
+  "allCandidateEntriesAreRegularGitBlobs": true,
+  "unchangedRowsAndExactGitObjects": 5798,
+  "directlyRehashedAddedOrChanged": 160,
+  "added": 79,
+  "changed": 81,
+  "removed": 0,
+  "appFiles": 2728,
+  "allCurrentAppFilesCovered": true,
+  "declaredSourceInputs": 2412,
+  "allDeclaredSourcesCovered": true,
+  "addedSourceDeclarations": [
+    "tests/hunt-blood-motion-preference-v277.test.mjs",
+    "tests/hunt-carcass-transport-v277.test.mjs",
+    "tests/hunt-ritual-visibility-v277.test.mjs",
+    "tests/isles-optics-clock-v272.test.mjs",
+    "tests/isles-presentation-v269.test.mjs",
+    "tests/isles-remote-audio-dispatch-v272.test.mjs",
+    "tests/isles-remote-hunter-v269.test.mjs",
+    "tests/isles-shadow-reuse-v274.test.mjs",
+    "tests/isles-vision-render-v272.test.mjs",
+    "tests/isles-vocal-onset-v272.test.mjs"
+  ],
+  "removedSourceDeclarations": [],
+  "historicalNativeRowsUnchanged": 2649,
+  "historicalNativeBytesUnchanged": 2328091363,
+  "historicalProductionDocumentRowsAlsoUnchanged": 77,
+  "uniqueExplicitNativePinsVerified": 782,
+  "explicitNativePinBytes": 1053659461,
+  "currentSourceFingerprint": {
+    "files": 6097,
+    "bytes": 198795653,
+    "inventorySha256": "961d6a4034f6f4ba97f461e560b281ec45c186660689abd23e8200ff3fdf9fb7",
+    "verifiedAgainstActualGitBlobs": true
+  },
+  "totalUniqueGitBlobsRehashed": 6130,
+  "totalGitBytesStreamed": 211224675,
+  "candidateRowsCoveredByIndependentRehashIncludingSourceFingerprint": 3197,
+  "historicalAdmissionTreesUnchanged": {
+    "docs/qa/current-integration-20261208": "6b5f88ff3901fec99e12dd4a946c343d4597fb49",
+    "docs/qa/current-integration-20261103": "938ab6c0835b2364371929d3e38afaf741af3d74"
+  },
+  "admittedInventorySelfReference": false,
+  "admissionPerformed": false
+}

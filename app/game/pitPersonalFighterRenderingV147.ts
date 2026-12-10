@@ -344,7 +344,7 @@ export function drawPitPersonalFighterV147(
     // Only the native masks have measured optic sockets. Modular references
     // retain their actual illustrated lights until they supply their own rig.
     if (!bank.plan.variantId && a.biomaskId) {
-      const ports = hunterLaserEmitter(pose.frame, a.biomaskId, a.bodyMorphId, a.headStyleId);
+      const ports = hunterLaserEmitter(pose.frame, a.biomaskId, a.bodyMorphId, a.headStyleId, a.biomaskFitsV1);
       if (ports) {
         context.save(); context.fillStyle = hunterLaserHex(a); context.globalAlpha *= .65;
         for (const point of ports) { context.beginPath(); context.arc(point.x, point.y, 1.1, 0, Math.PI * 2); context.fill(); }

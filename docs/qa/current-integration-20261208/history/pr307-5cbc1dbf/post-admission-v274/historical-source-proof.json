@@ -1,0 +1,11 @@
+{
+  "status": "PASS_ALL_RECORDED_SOURCES_PROVEN",
+  "publicationWitnessCommit": "089f652b295b6d31a51a6a0d1b3d8297b5ba5ec7",
+  "publicationWitnessTree": "5e4afeab32f88076b89dc6a3b2ad97d557311f6a",
+  "trackedPathsVerified": 733,
+  "nodeDependencyPathsVerified": 14,
+  "missingGitBlobsFetched": 91,
+  "beforeSceneCommit": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+  "afterSceneSha256": "97086f9af7e445b9a1f083239b2e0fc5eacf6bc50dd542cba10b070d0f909a77",
+  "qualification": "089f is an immutable publication witness whose blobs match recorded sources, not a claim that captures executed at that publication commit."
+}

@@ -46,6 +46,12 @@ const bundle = await build({
     export * from "./app/game/systems/medicompPresentationV270.ts";
     export * from "./app/game/systems/huntFieldPresentationV112.ts";
     export * from "./app/game/systems/huntFieldworkPresentationV272.ts";
+    export * from "./app/game/systems/huntFieldworkPresentationV281.ts";
+    export * from "./app/game/systems/huntCarcassCarryPresentationV278.ts";
+    export { describeSuspendedCorpseV270 } from "./app/game/systems/huntRitualPresentationV270.ts";
+    export { huntBloodProfileV270 } from "./app/game/systems/huntBloodV270.ts";
+    export { ecologyV8EnemyForId } from "./app/game/ecologyV8.ts";
+    export { enemyV7ForId } from "./app/game/enemyRosterV7.ts";
     export * from "./app/game/systems/huntSuspensionPresentationV271.ts";
     export { carcassSupportsForWorldV112 } from "./app/game/systems/carcassSupportsV112.ts";
     export { buildHuntFieldGadgetContextV1 } from "./app/game/huntFieldGadgetBridgeV1.ts";
@@ -82,7 +88,7 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalHunterFrames", "clamp", "selectedHandWeapon", "equippedWeapon",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterWeaponMechanisms",
-  "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntFieldGadgetWorkV1", "huntCloakDisturbance", "disturbCloak",
+  "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "currentHuntFieldGadgetWorkV1", "huntCloakDisturbance", "disturbCloak",
   "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||

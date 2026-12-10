@@ -27,6 +27,9 @@ const CUTS: Readonly<Record<WorkAction, readonly Cut[]>> = {
   'harvest-tissue': [{ start: .22, end: .38 }, { start: .52, end: .72 }],
   'harvest-bone': [{ start: .18, end: .30 }, { start: .40, end: .52 }, { start: .64, end: .78 }],
   'harvest-skull': [{ start: .15, end: .22 }, { start: .25, end: .31 }],
+  'harvest-head': [{ start: .15, end: .22 }, { start: .25, end: .31 }],
+  'harvest-spine': [{ start: .18, end: .30 }, { start: .40, end: .52 }, { start: .64, end: .78 }],
+  'harvest-limb': [{ start: .18, end: .30 }, { start: .40, end: .52 }, { start: .64, end: .78 }],
 };
 const clamp = (n: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
 const smooth = (n: number) => { const t = clamp(n); return t * t * (3 - 2 * t); };
@@ -118,7 +121,7 @@ export function huntFieldWorkCutEventsV272(before: HuntFieldWorkObservationV272 
 /** The production hand owns the tool. Flecks occur only on a visible cut,
  * not during approach, reset, skull lift or tool withdrawal. */
 export function drawHuntFieldWorkV272(context: CanvasRenderingContext2D, work: HuntFieldWorkV272,
-  frame: HunterRigFrame, options: { reducedMotion?: boolean } = {},
+  frame: HunterRigFrame, options: { reducedMotion?: boolean; suppressIncision?: boolean } = {},
 ): void {
   const hand = frame.anchors.handGrip;
   const angle = Math.atan2(work.workPoint.y - hand.y, work.workPoint.x - hand.x);
@@ -129,7 +132,7 @@ export function drawHuntFieldWorkV272(context: CanvasRenderingContext2D, work: H
   context.fillStyle = '#dce0cb'; context.beginPath(); context.moveTo(3, -2); context.lineTo(HUNT_FIELD_TOOL_LENGTH_V112, -1);
   context.lineTo(HUNT_FIELD_TOOL_LENGTH_V112 - 3, 2); context.lineTo(3, 2); context.closePath(); context.fill();
   context.restore();
-  if (work.action === 'harvest-skull' && work.progress >= .38) return;
+  if (options.suppressIncision ?? (work.action === 'harvest-skull' && work.progress >= .38)) return;
   context.save(); context.globalAlpha *= work.settle;
   context.strokeStyle = '#eed6a3'; context.lineWidth = 1.3;
   const span = 4 + work.progress * 10;

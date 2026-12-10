@@ -4,8 +4,8 @@
 export function installIslesRuntimeObserverV272({label}) {
   const limits={updates:1200,network:4096,events:256,marks:128,errors:32};
   const trace={label,timeOrigin:performance.timeOrigin,limits,updates:[],network:[],events:[],marks:[],errors:[],dropped:{},overhead:{}};
-  let serial=0,lastUpdate=-Infinity,lastRender=-Infinity,lastGame=null,renderGeneration=0,renderIndex=0,phase='loading',opticsArm=null;
-  const observations=new Map();
+  let serial=0,lastUpdate=-Infinity,lastRender=-Infinity,lastGame=null,renderGeneration=0,renderIndex=0,phase='loading',opticsArm=null,voicesArm=null;
+  const observations=new Map(),voiceObservations=new Map();
   const push=(kind,value)=>{const list=trace[kind];list.push({index:++serial,...value});if(list.length>limits[kind]){list.shift();trace.dropped[kind]=(trace.dropped[kind]??0)+1;}};
   const measure=(kind,start)=>{const ms=performance.now()-start,v=trace.overhead[kind]??{count:0,totalMs:0,maxMs:0};v.count++;v.totalMs+=ms;v.maxMs=Math.max(v.maxMs,ms);trace.overhead[kind]=v;};
   const clock=()=>{const now=performance.now();return{nowMs:now,epochMs:performance.timeOrigin+now,wallMs:Date.now()};};
@@ -21,7 +21,7 @@ export function installIslesRuntimeObserverV272({label}) {
       views:views(game),native:game.hunterVisuals().map(v=>({id:v.id,native:v.native,key:v.key,maskWorn:v.maskWorn,maskFlashAt:v.maskFlashAt,cloaked:v.cloaked,optics:v.optics,opticsTexture:v.opticsTexture,vocalCue:v.vocalCue,vocalAge:v.vocalAge})),
       audio:{lastUpdateMs:audio.lastUpdateMs,started:audio.started,active:audio.active,channels:audio.channels,creating:audio.creating,suppressed:audio.suppressed,expired:audio.expired,failures:audio.failures,closed:audio.closed,peers:audio.peers}};
   };
-  const bridge=()=>{const game=window.__islesV1;if(!game)return null;return{...clock(),simulationSeconds:game.seconds(),paused:game.paused(),maskFlashAt:game.face().maskFlashAt,views:views(game),audio:game.remoteAudio()};};
+  const bridge=()=>{const game=window.__islesV1;if(!game)return null;const audio=game.remoteAudio(),face=game.face();return{...clock(),simulationSeconds:game.seconds(),paused:game.paused(),maskFlashAt:face.maskFlashAt,face:{cue:face.cue??null,audioAge:face.audioAge},views:views(game),audio};};
   const fault=error=>push('errors',{...clock(),error:String(error?.stack??error)});
   const decode=data=>{if(typeof data!=='string'||data.length>65536)return null;try{const raw=JSON.parse(data),body=raw?.payload;if(raw?.event!=='broadcast')return null;
     const from=body?.payload?.from,event=body?.event,packet=body?.payload?.packet;
@@ -61,6 +61,40 @@ export function installIslesRuntimeObserverV272({label}) {
             observations.set(opticsArm.name,{name:opticsArm.name,state:current,visual:v});opticsArm=null;
           }
         }
+        if(voicesArm&&!voiceObservations.has(voicesArm.name)){
+          const age=value=>Number.isFinite(value)&&value>=0;
+          const remote=current.audio.peers.find(peer=>peer.ready&&peer.cue===voicesArm.remoteCue&&age(peer.age));
+          const visual=remote&&current.native.find(item=>item.id==='remote:'+remote.id&&item.native&&item.vocalCue===voicesArm.remoteCue&&age(item.vocalAge));
+          const events=trace.network.filter(item=>item.index>voicesArm.afterIndex&&item.event==='vocal');
+          const localEvents=events.filter(item=>item.direction==='sent');
+          const remoteEvents=events.filter(item=>item.direction==='received'&&item.from===remote?.id);
+          const localStart=localEvents[0],remoteStart=remoteEvents[0];
+          // A single actual start in each direction excludes stop/replay between
+          // arming and this completed image. Receipt ages include catch-up offsets:
+          // only positive playback observations may bound the played interval.
+          if(!current.paused&&current.face.cue===voicesArm.localCue&&age(current.face.audioAge)&&current.audio.active===1&&current.audio.channels>=1&&current.audio.started===voicesArm.remoteStarted+1&&visual&&
+            localEvents.length===1&&remoteEvents.length===1&&localStart.packet.action==='start'&&localStart.packet.cue===voicesArm.localCue&&
+            remoteStart.packet.action==='start'&&remoteStart.packet.cue===voicesArm.remoteCue&&remoteStart.packet.session===remote.session&&remoteStart.packet.seq===remote.sequence){
+            const localAccepted=localStart.local;
+            if(!voicesArm.localObserved&&localAccepted&&!localAccepted.paused&&Number.isFinite(localAccepted.epochMs)&&localAccepted.face?.cue===voicesArm.localCue&&age(localAccepted.face.audioAge))
+              voicesArm.localObserved={epochMs:localAccepted.epochMs,source:'active-local-after-send',audioPositionSeconds:localAccepted.face.audioAge};
+            const remoteAccepted=remoteStart.after,acceptedPeer=remoteAccepted?.audio?.peers.find(peer=>peer.id===remote.id&&peer.session===remote.session&&peer.sequence===remote.sequence&&peer.ready&&peer.cue===voicesArm.remoteCue&&age(peer.age));
+            if(!voicesArm.remoteObserved&&remoteAccepted&&!remoteAccepted.paused&&Number.isFinite(remoteAccepted.epochMs)&&remoteAccepted.audio.active===1&&remoteAccepted.audio.channels>=1&&remoteAccepted.audio.started===voicesArm.remoteStarted+1&&acceptedPeer)
+              voicesArm.remoteObserved={epochMs:remoteAccepted.epochMs,source:'active-remote-after-receive',audioPositionSeconds:acceptedPeer.age};
+            // An asynchronous channel may not be active in the network bridge.
+            // Its first active native frame is only a start bound, never a span.
+            voicesArm.localObserved??={epochMs:current.epochMs,source:'first-active-native-render',audioPositionSeconds:current.face.audioAge};
+            voicesArm.remoteObserved??={epochMs:current.epochMs,source:'first-active-native-render',audioPositionSeconds:remote.age};
+            const fromEpochMs=Math.max(voicesArm.localObserved.epochMs,voicesArm.remoteObserved.epochMs);
+            if(current.epochMs>fromEpochMs){
+              const identity=event=>({from:event.from,session:event.packet.session,revision:event.packet.revision,sequence:event.packet.seq,cue:event.packet.cue,eventIndex:event.index,epochMs:event.epochMs});
+              voiceObservations.set(voicesArm.name,{name:voicesArm.name,armedAt:voicesArm.armedAt,state:current,visual,remote,
+                localVoice:identity(localStart),remoteVoice:identity(remoteStart),
+                playbackStarts:{local:voicesArm.localObserved,remote:voicesArm.remoteObserved},playbackSpan:{fromEpochMs,throughEpochMs:current.epochMs}});
+              voicesArm=null;
+            }
+          }
+        }
       }}catch(error){fault(error);}measure('postUpdateObservation',start);
     }
   });};
@@ -69,8 +103,11 @@ export function installIslesRuntimeObserverV272({label}) {
   window.__islesRuntimeTraceV272={
     mark(name,detail={}){phase=name;push('marks',{...clock(),name,detail,state:state()});return{phase,...clock()};},
     armOptics(name,target){if(observations.size>=2)return false;const v=state()?.native.find(item=>target==='local'?item.id==='me':item.id.startsWith('remote:'));opticsArm={name,target,previousFlashAt:v?.maskFlashAt??-100};return true;},
+    armVoices(name,localCue,remoteCue){const current=state();if(!current||voiceObservations.size>=2||voiceObservations.has(name))return false;voicesArm={name,localCue,remoteCue,afterIndex:serial,remoteStarted:current.audio.started,armedAt:clock()};return true;},
     observedOptics:()=>[...observations.keys()],
-    report:()=>({...trace,phase,lastUpdate,lastRender,renderGeneration,renderIndex,optics:[...observations.values()]}),
+    observedVoices:()=>[...voiceObservations.keys()],
+    voiceObservations:()=>[...voiceObservations.values()],
+    report:()=>({...trace,phase,lastUpdate,lastRender,renderGeneration,renderIndex,optics:[...observations.values()],voices:[...voiceObservations.values()]}),
     lastObservedUpdate:()=>trace.updates.at(-1)??null,
     observations:()=>[...observations.values()],
     snapshot:state,

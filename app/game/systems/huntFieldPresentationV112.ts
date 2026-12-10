@@ -41,6 +41,9 @@ const labels = {
   'harvest-tissue': 'Isoler le tissu',
   'harvest-bone': 'Dégager l’os secondaire',
   'harvest-skull': 'Extraire le crâne et la colonne',
+  'harvest-head': 'Prélever la tête',
+  'harvest-spine': 'Prélever la colonne',
+  'harvest-limb': 'Prélever l’avant-bras',
 } as const;
 
 export function describeHuntFieldWorkV112(input: HuntFieldWorkInputV112): HuntFieldWorkV112 | null {
@@ -93,6 +96,14 @@ export interface HuntFieldWorkRigOptionsV112 {
   /** A tool can reach farther than a bare supporting hand. A body outside
    * natural palm reach keeps that arm in its authored relaxed pose. */
   allowFreeHand?: boolean;
+  /** Authored stance, in the same canonical coordinates as the loaded rig.
+   * Foot contacts and segment lengths are still solved from that anatomy. */
+  bodyPose?: { rootX: number; rootY: number; pelvis: number; torso: number; head: number };
+  /** The existing hand grip can replace the blade contact while carrying a
+   * newly detached part. This never changes the tool's actual length. */
+  frontGripTarget?: RigPoint;
+  /** Stable body-rim reference when the support hand subsequently releases. */
+  supportReference?: RigPoint;
 }
 
 /** The original articulated body, armor, dreadlocks and equipment all consume
@@ -108,18 +119,20 @@ export function solveHuntFieldWorkRigV112(input: HunterRigInput, work: HuntField
     aimAngle: undefined, handAimAngle: undefined, wristAimAngle: undefined, recoil: 0, jointRotations: undefined,
     rootOffset: undefined, rootRotation: 0 };
   const standing = solve(base);
+  const posture = supportHand?.bodyPose ?? { rootX: 12, rootY: 60, pelvis: -.06, torso: .42, head: .12 };
   const localPoint = (bone: keyof HunterRigFrame['bones']): RigPoint => ({
     x: standing.localMatrices[bone].e, y: standing.localMatrices[bone].f,
   });
   const kneel = work.settle * (1 - (work.pull ?? 0) * .62);
   const joints: NonNullable<HunterRigInput['jointRotations']> = {
-    pelvis: -.06 * kneel, torso: .42 * kneel, head: .12 * kneel,
+    pelvis: posture.pelvis * kneel, torso: posture.torso * kneel, head: posture.head * kneel,
   };
-  const posed: HunterRigInput = { ...base, rootOffset: { x: 12 * kneel, y: 60 * kneel }, jointRotations: joints };
+  const posed: HunterRigInput = { ...base, rootOffset: { x: posture.rootX * kneel, y: posture.rootY * kneel }, jointRotations: joints };
   const pull = work.pull ?? 0;
   // The blade occupies its real 13 world units between grip and work site.
   // During skull lifting the front hand itself becomes the attachment point.
-  const frontTarget = { x: work.workPoint.x - work.facing * HUNT_FIELD_TOOL_LENGTH_V112 * .76 * (1 - pull),
+  const frontTarget = supportHand?.frontGripTarget ?? {
+    x: work.workPoint.x - work.facing * HUNT_FIELD_TOOL_LENGTH_V112 * .76 * (1 - pull),
     y: work.workPoint.y - 2 * (1 - pull) };
   const backTarget = supportHand?.backPalmTarget ?? { x: work.workPoint.x - work.facing * 6, y: work.workPoint.y + 1 };
   let body = solve(posed);
@@ -144,25 +157,26 @@ export function solveHuntFieldWorkRigV112(input: HunterRigInput, work: HuntField
       // Choose the support from the fully settled incision pose, independently
       // of entry, stroke and skull lift. The hand cannot abruptly switch between
       // supported and free as the same operation stands up or resumes.
-      const braceBody = kneel === 1 ? body : solve({ ...base, rootOffset: { x: 12, y: 60 },
-        jointRotations: { pelvis: -.06, torso: .42, head: .12 } });
+      const braceBody = kneel === 1 ? body : solve({ ...base, rootOffset: { x: posture.rootX, y: posture.rootY },
+        jointRotations: { pelvis: posture.pelvis, torso: posture.torso, head: posture.head } });
       const referenceShoulder = at(braceBody, 'armBackUpper');
-      const horizontalReach = Math.abs(backTarget.x - referenceShoulder.x);
+      const referenceTarget = supportHand.supportReference ?? backTarget;
+      const horizontalReach = Math.abs(referenceTarget.x - referenceShoulder.x);
       const minimumLowering = horizontalReach < backReach
-        ? (backTarget.y - Math.sqrt(backReach * backReach - horizontalReach * horizontalReach) - referenceShoulder.y) / scale
+        ? (referenceTarget.y - Math.sqrt(backReach * backReach - horizontalReach * horizontalReach) - referenceShoulder.y) / scale
         : Infinity;
       freeSupportHand = minimumLowering > 80;
       if (!freeSupportHand) {
         // A two-bone arm also has a minimum radius: a high body very close to
         // the elbow cannot be forced into contact by folding the forearm away.
         const referenceDistance = Math.hypot(horizontalReach,
-          backTarget.y - referenceShoulder.y - Math.max(0, minimumLowering) * scale);
+          referenceTarget.y - referenceShoulder.y - Math.max(0, minimumLowering) * scale);
         const minimumReach = Math.abs(Math.hypot(upper.x, upper.y) - Math.hypot(palm.x, palm.y)) * scale;
         freeSupportHand = referenceDistance < minimumReach + 1e-6;
       }
       if (!freeSupportHand && minimumLowering > 30) {
-        const crouched = solve({ ...base, rootOffset: { x: 12, y: 60 + minimumLowering },
-          jointRotations: { pelvis: -.06, torso: .42, head: .12 } });
+        const crouched = solve({ ...base, rootOffset: { x: posture.rootX, y: posture.rootY + minimumLowering },
+          jointRotations: { pelvis: posture.pelvis, torso: posture.torso, head: posture.head } });
         const inverse = invertAffine(crouched.bones.pelvis);
         // A shorter leg can reach its folding limit before the rear arm reaches
         // the body. Prefer a free hand over lifting either planted foot.
@@ -186,7 +200,7 @@ export function solveHuntFieldWorkRigV112(input: HunterRigInput, work: HuntField
     }
   }
   if (lowerBy > 0) {
-    posed.rootOffset = { x: 12 * kneel, y: (60 + clamp(lowerBy, 0, supportHand && !freeSupportHand ? 80 : 30)) * kneel };
+    posed.rootOffset = { x: posture.rootX * kneel, y: (posture.rootY + clamp(lowerBy, 0, supportHand && !freeSupportHand ? 80 : 30)) * kneel };
     body = solve(posed);
   }
   const pelvisInverse = invertAffine(body.bones.pelvis);

@@ -5,9 +5,9 @@ import { inspectCompanionResidence, companionResidenceAvailability } from './com
 import { APPRENTICE_MISSION_IDS_V2, APPRENTICE_ROSTER_V2, APPRENTICE_TEACHING_STYLES_V2, apprenticeProfileV2, apprenticeFieldReportLabelV2,
   type ApprenticeProfileV2, type ApprenticeTeachingStyleV2 } from './apprenticeRosterV2';
 
-/** Local learning camps are separate from ship recruitment. Only the two older
- * cadets already own residence/expedition records. The new learners never gain
- * a berth or claim to have accompanied the mentor's native hunt. */
+/** Local learning camps are separate from ship recruitment. Completing camp
+ * exercises grants no berth or field receipt. The V3 supervised departure has
+ * its own agreement and real native return, after these three teachings. */
 export const APPRENTICE_FIELD_ACTIONS_V2 = ['up', 'down', 'left', 'right', 'call', 'observe', 'guide', 'cover', 'rest', 'extract'] as const;
 export type ApprenticeFieldActionV2 = typeof APPRENTICE_FIELD_ACTIONS_V2[number];
 export const APPRENTICE_FIELD_LIMIT_V2 = 160;
@@ -219,16 +219,16 @@ function teachingReasons(save: SaveGame) {
   if (closed(save)) reasons.push('Cette vie de chasseur est close ; les apprentissages restent consultables.');
   if (!chronicleRankAtLeast(rank, 'blooded')) reasons.push('Fais reconnaître ton rite Blooded avant de prendre un apprenti.');
   if (!standing.clanTrainingAllowed) reasons.push(...standing.reasons);
-  if (save.lifePathsV1?.active || save.badBloodPredationV2?.active || save.spaceRoutesV159?.trip || save.planetArrivalRun || save.reserveHuntV1?.active)
+  if (save.lifePathsV1?.active || save.badBloodPredationV2?.active || save.badBloodNativeV3?.active || save.spaceRoutesV159?.trip || save.planetArrivalRun || save.reserveHuntV1?.active)
     reasons.push('Termine la sortie ou l’opération engagée avant de rejoindre le cercle.');
   return [...new Set(reasons)];
 }
 function cadetReasons(save: SaveGame, profile: ApprenticeProfileV2) {
-  if (!profile.legacyCadet) return [];
   const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
   if (residence.status === 'future-version' || residence.status === 'invalid-save') return ['Le registre des compagnons doit être récupéré avant la formation.'];
-  const member = residence.state?.members.find(m => m.id === profile.legacyCadet), training = residence.state?.trainingV23?.find(t => t.id === profile.legacyCadet);
-  if (!member || member.relation !== 'active') return ['Cet ancien cadet doit d’abord maintenir l’accord acquis dans le réseau des compagnons.'];
+  const member = residence.state?.members.find(m => m.id === (profile.legacyCadet ?? profile.id)), training = residence.state?.trainingV23?.find(t => t.id === profile.legacyCadet);
+  if (!profile.legacyCadet && !member) return [];
+  if (!member || member.relation !== 'active') return ['Cet apprenti doit d’abord maintenir l’accord acquis dans le réseau des compagnons.'];
   const availability = companionResidenceAvailability(save, member);
   if (availability !== 'ready') return [availability === 'recovering' ? 'L’apprenti doit achever ses soins avant de reprendre l’exercice.'
     : availability === 'dead' ? 'Cet apprenti est mort ; son dossier demeure dans la mémoire du clan.' : 'Cet apprenti n’est pas actuellement disponible au cercle.'];
@@ -310,6 +310,9 @@ export function actApprenticeMentorshipV2(save: SaveGame, command: ApprenticeMen
   }
   if (command.type === 'release') {
     if (!prior?.activeId || prior.active) return refuse(prior?.active ? 'Ramenez les deux participants avant de suspendre l’accord.' : 'Aucun accord actif.');
+    const deployed = inspectCompanionResidence(save.companionResidence, save.createdAt).state?.members.find(m => m.id === prior.activeId)?.deployment;
+    if (deployed || save.planetArrival?.insertion?.memberIds?.some(id => id === prior.activeId))
+      return refuse('Confirme le retour de la sortie supervisée avant de suspendre cet accord.');
     next.activeId = null; return done('L’apprenti conserve son histoire et ses exercices. Il pourra accepter de reprendre cette formation ; aucun rang ne lui a été acheté.');
   }
   const reasons = teachingReasons(save); if (reasons.length) return refuse(reasons[0]);

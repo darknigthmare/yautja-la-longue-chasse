@@ -196,3 +196,63 @@ test('the completion tolerance only absorbs sub-microsecond floating-point diffe
  await refuses('analyze',time=>observation('analyze',{time,complete:true,elapsed:1.4-2e-6,riteElapsed:1.4}),
   'native-duration-not-covered',{clickDelayMs:5600});
 });
+
+
+// Explicit boundary observations for the two native methods. The selected
+// method changes real simulation time; operation.elapsed still uses base work.
+function methodObservation(action,method,simulationSeconds,options={}){
+ const sample=observation(action,options);
+ sample.timing={...sample.timing,simulationSeconds,methodV281:method};
+ if(sample.operation)Object.assign(sample.operation,{methodV281:method,techniqueV281:(action==='flay'?'flay':'hide')+'-'+method+'-0'});
+ if(action==='flay'&&sample.corpse.flayed)sample.corpse.flayMethodV281=method;
+ for(const specimen of sample.harvested)specimen.methodV281=method;
+ return sample;
+}
+const methodDurations=[
+ ['flay','quick',1.984],['flay','careful',5.44],
+ ['harvest-hide','quick',2.43257],['harvest-hide','careful',6.66995],
+];
+for(const [action,method,simulationSeconds]of methodDurations)test(action+' '+method+' preserves base-work progress and checks the selected simulation duration',async()=>{
+ const initial=methodObservation(action,method,simulationSeconds),baseSeconds=initial.timing.baseSeconds;
+ const diagnostic=await drive(action,time=>methodObservation(action,method,simulationSeconds,{
+  time,elapsed:time/20000*simulationSeconds,riteElapsed:time/20000*simulationSeconds,
+  work:time<20000?time/20000*baseSeconds:null,complete:time>=20000,
+ }),{initial}).execution;
+ assert.equal(diagnostic.status,'PASS');
+ assert.equal(diagnostic.initial.timing.baseSeconds,baseSeconds);
+ assert.equal(diagnostic.firstOperation.operation.methodV281,method);
+ assert.equal(diagnostic.completionTiming.simulationSeconds,simulationSeconds);
+ assert.equal(diagnostic.final.events.filter(event=>event===action+':'+corpseId).length,1);
+});
+
+test('a selected method or its technique cannot change during native work',async()=>{
+ const initial=methodObservation('flay','quick',1.984);
+ await refuses('flay',time=>{
+  const sample=methodObservation('flay','quick',1.984,{time,work:time/1000});
+  if(time>=250)sample.operation.methodV281='careful';return sample;
+ },'operation-method-changed',{initial});
+ await refuses('flay',time=>{
+  const sample=methodObservation('flay','quick',1.984,{time,work:time/1000});
+  if(time>=250)sample.operation.techniqueV281='flay-quick-1';return sample;
+ },'operation-changed',{initial});
+});
+
+test('completion without an operation sample must still carry the publicly selected method',async()=>{
+ for(const [action,reason]of [['flay','completed-method-mismatch'],['harvest-hide','physical-specimen-mismatch']]){
+  const initial=methodObservation(action,'quick',1.984);
+  await refuses(action,time=>{
+   const sample=methodObservation(action,'quick',1.984,{time,complete:true,elapsed:2,riteElapsed:2});
+   if(action==='flay')sample.corpse.flayMethodV281='careful';else sample.harvested[0].methodV281='careful';
+   return sample;
+  },reason,{initial,clickDelayMs:8000});
+ }
+});
+
+test('quick and careful completion both retain the strict native-duration floor',async()=>{
+ for(const [method,simulationSeconds]of [['quick',1.984],['careful',5.44]]){
+  const initial=methodObservation('flay',method,simulationSeconds);
+  await refuses('flay',time=>methodObservation('flay',method,simulationSeconds,{
+   time,complete:true,elapsed:simulationSeconds-2e-6,riteElapsed:simulationSeconds,
+  }),'native-duration-not-covered',{initial,clickDelayMs:8000});
+ }
+});

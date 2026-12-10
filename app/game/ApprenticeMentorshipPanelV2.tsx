@@ -7,6 +7,8 @@ import { APPRENTICE_ROSTER_V2, APPRENTICE_STYLE_LABELS_V2, APPRENTICE_TEACHING_S
 import { APPRENTICE_FIELD_ACTIONS_V2, APPRENTICE_FIELD_LIMIT_V2, getApprenticeMentorshipViewV2, stepApprenticeFieldV2,
   type ApprenticeFieldActionV2, type ApprenticeMentorshipCommandV2 } from './systems/apprenticeMentorshipV2';
 import styles from './ApprenticeMentorshipPanelV2.module.css';
+import { apprenticeFieldDossierV3 } from './systems/apprenticeFieldDossierV3';
+import { MISSION_BY_ID } from './data';
 
 export interface ApprenticeMentorshipPanelV2Props {
   save: SaveGame; onAction: (command: ApprenticeMentorshipCommandV2) => boolean;
@@ -87,6 +89,7 @@ export default function ApprenticeMentorshipPanelV2({ save, onAction, disabled =
   };
   const choose = (id: string) => { if (view.active) return; setSelected(id); setRelease(false); setNotice(''); };
   const selectedIsActive = view.state?.activeId === profile.id;
+  const fieldDossier = apprenticeFieldDossierV3(save, profile.id);
   return <section className={styles.panel} aria-labelledby={`${uid}-title`} data-apprentice-panel>
     <header className={styles.header}><div><p className={styles.eyebrow}>Les voix du cercle</p><h2 id={`${uid}-title`}>Vingt apprentis, vingt engagements</h2><p>Rencontrer, choisir une méthode, puis enseigner par les gestes.</p></div>{onClose && <button type="button" onClick={onClose} disabled={!!view.active}>Fermer le dossier</button>}</header>
     <p className={styles.scope}>Un accord personnel à la fois. Chacun garde son clan, son histoire et ses propres épreuves. Les apprentis de ces camps sont de jeunes adultes Unblooded.</p>
@@ -113,6 +116,19 @@ export default function ApprenticeMentorshipPanelV2({ save, onAction, disabled =
       </div>
     </div>
     <ol className={styles.chapters}>{profile.chapters.map((chapter, i) => <li key={chapter} data-completed={(candidate.record?.lessons.length ?? 0) > i}><b>{i + 1}</b><span>{chapter}</span><small>{(candidate.record?.lessons.length ?? 0) > i ? 'Enseignement consigné' : 'À accomplir'}</small></li>)}</ol>
+    {fieldDossier && !view.active && <section className={styles.agreement} data-apprentice-native-dossier={profile.id}>
+      <h3>Sa place dans la chasse</h3>
+      <p>Après les trois enseignements, prépare avec {profile.name} une reconnaissance récente, un accord de terrain et son alcôve. Il pourra rejoindre la triade sous ton encadrement avec son apparence et son équipement personnels. Il reste Unblooded.</p>
+      <p><strong>État :</strong> {fieldDossier.protected ? 'Registre à récupérer' : fieldDossier.deployed ? 'Sortie en cours · retour à confirmer'
+        : ({ camp: 'Au camp', ready: fieldDossier.installed ? 'Installé et disponible' : 'Accord de terrain accepté · alcôve à préparer', recovering: 'Convalescence · soins nécessaires', missing: 'Disparu · rapatriement nécessaire', suspended: 'Accord de bord suspendu', dead: 'Décès enregistré' })[fieldDossier.availability]}.</p>
+      <p className={styles.keyHelp}>Santé de terrain : {fieldDossier.profile.health} · Force du coup : {fieldDossier.profile.attack.damage} · Intervalle entre frappes : {fieldDossier.profile.attack.cooldown.toFixed(2)} s. L’endurance, le sang-froid et l’agilité individuels fixent ces valeurs de départ ; les acquis de terrain viennent des retours vérifiés.</p>
+      {fieldDossier.gate && <p className={styles.lockReason}>{fieldDossier.gate}</p>}
+      {(fieldDossier.recruited || !fieldDossier.gate) && onOpenCompanions && <button type="button" disabled={blocked || fieldDossier.protected} onClick={onOpenCompanions}>{fieldDossier.recruited ? 'Rejoindre ses quartiers et les soins' : 'Rejoindre son accord et son quartier de terrain'}</button>}
+      {fieldDossier.recruited && !fieldDossier.gate && onPrepareHunt && <div className={styles.prepareHunt}><button type="button" disabled={blocked || fieldDossier.protected || fieldDossier.deployed || fieldDossier.availability !== 'ready'} onClick={() => onPrepareHunt(profile.missionId)}>Ouvrir le briefing de sa route de chasse</button><p className={styles.keyHelp}>Choisis {profile.name} dans l’un des deux emplacements de la triade. L’embarquement vérifie son accord, son alcôve sur cette coque et son état réel.</p></div>}
+      <p><strong>Retours vivants vérifiés :</strong> {fieldDossier.mastery.hunts} · Maîtrise de terrain {fieldDossier.mastery.level} · {fieldDossier.mastery.xp} XP propres.</p>
+      {fieldDossier.receipts.length === 0 ? <p>Aucune chasse de terrain accomplie et revenue avec cet apprenti n’est encore consignée.</p>
+        : <ol>{fieldDossier.receipts.slice(-5).map(receipt => <li key={receipt.runId}>{MISSION_BY_ID[receipt.missionId].title} · rencontre {receipt.encounterRun + 1} · retour du {receipt.completedAt.slice(0, 10)} · {receipt.scans} relevés. Référence : {receipt.runId}.</li>)}</ol>}
+    </section>}
     {!view.active && !selectedIsActive && <div className={styles.agreement}>
       <label htmlFor={`${uid}-style`}>Méthode proposée</label><select id={`${uid}-style`} value={method} disabled={!!candidate.record || blocked} onChange={event => setStyle(event.target.value as ApprenticeTeachingStyleV2)}>{APPRENTICE_TEACHING_STYLES_V2.map(option => <option key={option} value={option}>{APPRENTICE_STYLE_LABELS_V2[option]}</option>)}</select>
       <p>Préférence de {profile.name} : {APPRENTICE_STYLE_LABELS_V2[profile.preferredStyle].toLowerCase()}. Une autre méthode reste possible ; elle commence avec une confiance plus prudente.</p>

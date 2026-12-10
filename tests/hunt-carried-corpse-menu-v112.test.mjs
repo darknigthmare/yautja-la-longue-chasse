@@ -15,16 +15,19 @@ import ts from "typescript";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const source=await readFile(root+"app/game/HuntCanvas.tsx","utf8");
 const ast=ts.createSourceFile("HuntCanvas.tsx",source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-let handler;
-const visit=node=>{if(ts.isBinaryExpression(node)&&node.left.getText(ast)==="riteMenuActionRef.current"&&ts.isArrowFunction(node.right)&&node.right.parameters.length===1)handler=node.right;ts.forEachChild(node,visit);};visit(ast);
+const handlers=[];
+const visit=node=>{if(ts.isBinaryExpression(node)&&node.left.getText(ast)==="riteMenuActionRef.current"&&ts.isArrowFunction(node.right)&&node.right.parameters[0]?.name.getText(ast)==="action")handlers.push(node.right);ts.forEachChild(node,visit);};visit(ast);
+assert.equal(handlers.length,1,"one native ritual action callback, excluding its cleanup assignment");
+const handler=handlers[0];
 assert.ok(handler);
+assert.deepEqual(handler.parameters.map(parameter=>parameter.name.getText(ast)),["action","method"]);
 const appended=String.raw`
 export {makeGameState,makeEnemy,damageEnemy,updateRegularEnemy,updateHuntRitesV77,riteContextV77,startHuntRiteV77,snapshot,huntRiteMenuSnapshotV77,captureCheckpoint,restoreRitesRuntimeV77,riteSourceLabelV77};
 export {defaultSave} from "./save";export {MISSION_BY_ID} from "./data";
 export {default as NativeRiteMenu} from "./HuntRitesMenuV77";
-export function nativeRiteCallbackUnit(game,mission,action,observed){
+export function nativeRiteCallbackUnit(game,mission,action,observed,method){
  const setUi=ui=>observed.ui=ui;const emitPersistence=()=>observed.emissions++;
- const persistHuntRef={current:null};const handler=`+handler.getText(ast)+`;handler(action);}`;
+ const persistHuntRef={current:null};const handler=`+handler.getText(ast)+`;handler(action,method);}`;
 const bundle=await build({stdin:{contents:source+appended,resolveDir:root+"app/game",sourcefile:root+"app/game/HuntCanvas.tsx",loader:"tsx"},bundle:true,write:false,format:"cjs",platform:"node",jsx:"automatic",loader:{".module.css":"empty"},external:["react","react/jsx-runtime","react-dom"],logLevel:"silent"});
 const mod={exports:{}};runInNewContext(bundle.outputFiles[0].text,{module:mod,exports:mod.exports,require:createRequire(import.meta.url)});
 const r=mod.exports,plain=value=>JSON.parse(JSON.stringify(value)),records=[];
@@ -96,7 +99,9 @@ const cases=[
  ["erased carried body",state=>state.corpses[0].erased=true,"unit-nearer-body"],
  ["supported carried body",state=>{state.corpses[0].supportId="unit-hook";state.corpses[0].hangingAt={x:0,y:0};},"unit-nearer-body"],
  ["inconsistent hanging anchor",state=>state.corpses[0].hangingAt={x:0,y:0},"unit-nearer-body"],
- ["unflayed carried body",state=>state.corpses[0].flayed=false,"unit-nearer-body"],
+ // V281 admits hauling before skinning; the real carried identity still owns
+ // the drop action, while all physical mass, reach and support guards below remain.
+ ["unflayed carried body retains its drop action",state=>state.corpses[0].flayed=false,"unit-carried-body"],
  ["overweight carried body",state=>state.corpses[0].massKg=171,"unit-nearer-body"],
  ["nonphysical carried mass",state=>state.corpses[0].massKg=0,"unit-nearer-body"],
  ["nonfinite carried mass",state=>state.corpses[0].massKg=Infinity,"unit-nearer-body"],

@@ -2,6 +2,8 @@ import { maskOriginForCustomizationV135, normalizeHunterChromaticsV113 } from ".
 import { normalizeHexV146 } from "./hunterPiecesV146.ts";
 import { relativeBoneMatrix, solveHunterRig, transformPoint, type HunterRigFrame, type RigPoint } from "./hunterRig.ts";
 import socketData from "./data/biomaskSocket.json" with { type: "json" };
+import { hunterMaskFitV1 } from "./hunterVisuals.ts";
+import type { BiomaskFitProfilesV1 } from "./biomaskFitProfilesV1.ts";
 import type { BiomaskId, HunterBodyMorphId, HunterAppearance, LaserColorId } from "./types";
 
 export const HUNTER_LASER_SPECTRA = [
@@ -78,6 +80,7 @@ const fittedEmitters: Partial<Record<BiomaskId, readonly number[]>> = socketData
 export function hunterLaserEmitter(
   frame: HunterRigFrame, maskId: BiomaskId, morphId?: HunterBodyMorphId,
   headStyleId: "reference" | "legacy-clan" = "reference",
+  profiles?: BiomaskFitProfilesV1,
 ): LaserPorts {
   const socket = MASK_LASER_SOCKETS[maskId] ?? { x: 126, y: 56 };
   const head = relativeBoneMatrix(frame, BIND_FRAME, "head");
@@ -86,10 +89,15 @@ export function hunterLaserEmitter(
   const [baseX, baseY] = socketData.reference.classic;
   const [targetX, targetY, scale] = morphId ? socketSet[morphId] : socketData.reference.classic;
   const origin = morphId && mark ? { x: mark[0], y: mark[1] } : socket;
-  const port = ({ x, y }: RigPoint) => transformPoint(head, {
-    x: targetX + (origin.x + x - baseX) * scale,
-    y: targetY + (origin.y + y - baseY) * scale,
-  });
+  const fit = morphId ? hunterMaskFitV1({ biomaskId: maskId, bodyMorphId: morphId,
+    headStyleId, biomaskFitsV1: profiles }).matrix : null;
+  const port = ({ x, y }: RigPoint) => {
+    const point = {
+      x: targetX + (origin.x + x - baseX) * scale,
+      y: targetY + (origin.y + y - baseY) * scale,
+    };
+    return transformPoint(head, fit ? transformPoint(fit, point) : point);
+  };
   return [port(PORT_OFFSETS[0]), port(PORT_OFFSETS[1]), port(PORT_OFFSETS[2])];
 }
 

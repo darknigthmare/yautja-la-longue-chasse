@@ -13,6 +13,7 @@ export * from './app/game/systems/ritesOfHuntV77';
 export * from './app/game/systems/huntRitesRuntimeV77';
 export * from './app/game/systems/harvestInventoryV112';
 export * from './app/game/systems/anatomyHarvestV112';
+export * from './app/game/systems/huntRiteMethodsV281';
 export {default as Menu} from './app/game/HuntRitesMenuV77';
 `,resolveDir:process.cwd(),loader:'tsx'},bundle:true,write:false,platform:'node',format:'cjs',jsx:'automatic',
   loader:{'.module.css':'empty'},external:['react','react/jsx-runtime','react-dom'],logLevel:'silent'});
@@ -35,7 +36,7 @@ function scene(condition=100,species='hell-hound-stalker'){
   const context=()=>({runId:state.runId,missionId:state.missionId,actor:{x:120,y:600},health:100,suspended:false,
     prey:[proof],...options()});
   const registered=api.registerRitePreyV77(state,proof,context());assert.equal(registered.accepted,true);state=registered.state;
-  const start=action=>{const result=api.startHuntRiteV77(state,'body',action,context(),{supportId:'hook'});state=result.state;return result;};
+  const start=(action,methodV281)=>{const result=api.startHuntRiteV77(state,'body',action,context(),{supportId:'hook',methodV281});state=result.state;return result;};
   const tick=(seconds=.05)=>{const result=api.stepHuntRiteV77(state,seconds,context());state=result.state;return result;};
   const complete=action=>{const result=start(action);assert.equal(result.accepted,true,result.message);
     for(let i=0;i<1000&&state.operation;i++)tick(.02);
@@ -120,13 +121,19 @@ test('tool contact gates preparation and extraction without reducing analysis or
 });
 
 test('tool preview and remaining operation time follow actual sharp, worn and blunt work duration',()=>{
-  for(const condition of [100,40,0])for(const action of ['flay','harvest-tissue']){
+  for(const condition of [100,40,0])for(const action of ['flay','harvest-tissue'])for(const method of [undefined,...api.HUNT_RITE_METHODS_V281]){
     const f=scene(condition),before=f.menu();
     assert.equal(before.tool.condition,condition);assert.equal(before.tool.wearPerCompletion,5);
     assert.equal(before.tool.conditionAfterCompletion,Math.max(0,condition-5));
-    assert.equal(f.start(action).accepted,true,'a blunt tool remains usable');
+    assert.equal(f.start(action,method).accepted,true,'a blunt tool remains usable');
+    assert.equal(f.state.operation.methodV281,method,'the chosen method is saved by native admission');
     let time=0;for(let i=0;i<20;i++){f.tick(.02);time+=.02;}
-    const menu=f.menu(),expected=api.RITE_DURATIONS_V77[action]*api.flayingToolWorkMultiplierV112(condition);
+    const menu=f.menu(),legacy=api.RITE_DURATIONS_V77[action]*api.flayingToolWorkMultiplierV112(condition);
+    const expected=legacy*(method===undefined?1:api.HUNT_RITE_METHOD_TIME_V281[method]);
+    const preview=action==='flay'
+      ?method===undefined?{seconds:before.flaySeconds}:before.flayMethodsV281.find(entry=>entry.method===method)
+      :method===undefined?before.parts.find(part=>part.action===action):before.parts.find(part=>part.action===action).methodsV281.find(entry=>entry.method===method);
+    assert.equal(preview.seconds,expected,'preview uses the same selected method as the saved operation');
     assert.ok(Math.abs(menu.operation.secondsTotal-expected)<1e-9);
     assert.ok(Math.abs(menu.operation.secondsRemaining-(expected-time))<1e-9);
     assert.ok(Math.abs(menu.operation.progress-time/expected)<1e-9);
@@ -152,14 +159,20 @@ test('analysis and suspension timers never inherit the worn-tool multiplier or c
 });
 
 test('every species part shares its catalogue work clock across preview, saved progress and actual completion',()=>{
-  for(const [species,parts] of Object.entries(api.ANATOMY_CATALOGUE_V112))for(const part of parts){
+  for(const [species,parts] of Object.entries(api.ANATOMY_CATALOGUE_V112))for(const part of parts)for(const selectedMethod of [undefined,...api.HUNT_RITE_METHODS_V281]){
     const f=scene(40,species);
     if(part.requiresFlay)f.complete('flay');
     const condition=f.menu().tool.condition,multiplier=api.flayingToolWorkMultiplierV112(condition);
-    const expected=part.seconds*multiplier;
-    assert.equal(api.riteOperationSecondsV77(part.action,species,multiplier),expected);
-    assert.equal(f.menu().parts.find(value=>value.action===part.action).seconds,expected);
-    assert.equal(f.start(part.action).accepted,true);f.tick(.02);
+    const legacy=part.seconds*multiplier;
+    assert.equal(api.riteOperationSecondsV77(part.action,species,multiplier),legacy,'the historical catalogue clock stays unchanged');
+    const method=selectedMethod??api.defaultHuntRiteMethodV281(part.action);
+    const expected=legacy*(method===undefined?1:api.HUNT_RITE_METHOD_TIME_V281[method]);
+    const partPreview=f.menu().parts.find(value=>value.action===part.action);
+    const preview=selectedMethod===undefined?partPreview:partPreview.methodsV281.find(entry=>entry.method===selectedMethod);
+    assert.equal(preview.seconds,expected);
+    assert.equal(f.start(part.action,selectedMethod).accepted,true);
+    assert.equal(f.state.operation.methodV281,method,'new anatomy records its native default; historical actions keep optional legacy timing');
+    f.tick(.02);
     assert.equal(f.menu().operation.secondsTotal,expected);
     assert.ok(api.normalizeRitesOfHuntV77(plain(f.state),f.state.runId,f.state.missionId),'saved in-progress anatomy retains its catalogue clock');
     let elapsed=.02;
@@ -193,7 +206,7 @@ test('the actual menu exposes physical refusals, tool cost, stock and a named pr
   const markup=renderToStaticMarkup(createElement(api.Menu,{menu:f.menu(),onOpen(){},onClose(){},onAction(){}}));
   assert.match(markup,/data-rite-worksite-v112/);assert.match(markup,/Un obstacle sépare la proie/);
   assert.match(markup,/data-rite-tool-preview-v112/);assert.match(markup,/État : 40\/100/);
-  assert.match(markup,/35\/100/);assert.match(markup,/Parties encore sur cette proie : 2 \/ 2/);
+  assert.match(markup,/35\/100/);assert.match(markup,/data-rite-stock-v112="true">Choix de prélèvement restants : 2 \/ 2/);
   const flay=/<button\b[^>]*data-rite-action-v112="flay"[^>]*>/.exec(markup)?.[0];
   assert.ok(flay);assert.match(flay,/disabled/);
   const described=/aria-describedby="([^"]+)"/.exec(flay)?.[1].split(' ');

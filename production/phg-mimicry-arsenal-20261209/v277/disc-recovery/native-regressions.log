@@ -1,0 +1,42 @@
+✔ PHG, City and Ancient discs deposit a harmless physical weapon when a wall blocks their return (144.544735ms)
+✔ the final return segment must clear solid walls and protective covers before a disc can be caught (13.852339ms)
+✔ return grace only lets a disc leave its last cover face, never turn back through that cover (6.462189ms)
+✔ a return whose lifetime expires deposits at its last reachable point instead of completing a coarse catch (3.392592ms)
+✔ the final return segment can strike an actual mimicry device without remotely refunding the disc (5.752031ms)
+✔ a downward outbound disc meets the world floor and can still return on an unobstructed route (3.363169ms)
+✔ a dropped disc cannot be collected through a thin wall even when pickup and actor rectangles overlap (2.977184ms)
+✔ deposited Smart Discs survive native checkpoint resume, pause and retry with exactly one owned copy (34.260023ms)
+✔ the separate cabled grappling hook retains its historical blocked-return safety recovery (4.06971ms)
+✔ the actual hunt checkpoint encoder and decoder preserve heat, magazines, reload and deployed drone without aliasing (208.590752ms)
+✔ real checkpoint validation rejects impossible weapon states and still accepts legacy snapshots (60.086315ms)
+✔ the actual katana contact inflicts one wound per swing; a miss, throw or invulnerable hit does not (25.687324ms)
+✔ native bleed damage stops during pause and terminal phases, survives weapon switches, and credits a death once (6.982496ms)
+✔ the actual simulation loop advances inflicted wounds and a bleeding boss follows the normal victory path (35.457653ms)
+✔ a Hydra wound stays on the struck head, preserves the selected target, and ends when that head dies (47.358404ms)
+✔ bleeding checkpoints own independent timers and reject unsupported effects without invalidating old saves (54.360756ms)
+✔ real recoverable weapon families fall to the first solid, one-way or protective-cover support below impact (237.725196ms)
+✔ a coarse falling step cannot skip a thin first support or land on a platform above the deposit (7.00839ms)
+✔ a real side-face impact drops beside the wall and never climbs onto its higher top (3.076195ms)
+✔ an expired throw falls through open space and a downward throw meets the global floor without an upward snap (6.210037ms)
+✔ a removed platform or destroyed cover releases its pickup onto the next surviving support (6.009382ms)
+✔ falling pickups survive real resume serialization while retry refunds once and clears the projectile (26.749668ms)
+✔ a protective cover stops native whip contact, restraint and pull before any enemy state changes (153.922162ms)
+✔ native blades cannot apply wounds through cover; open, soft and destroyed cover retain real contact (23.241996ms)
+✔ every delivered melee kit, including both Combisticks, waits for an unobstructed actual contact (100.262868ms)
+ℹ 28 real modular melee models checked against protective cover and an open path
+✔ real newly launched modular projectiles cannot bypass a nearby cover or structural wall during their launch grace (112.622322ms)
+ℹ 24 real modular models fired into both cover and structural walls
+✔ launch grace permits leaving the containing cover but never skips a second obstacle (4.682722ms)
+✔ structural launch overlap stays blocked while a disc can physically leave the wall it has just hit (7.700697ms)
+✔ every delivered Smart Disc shares one contact budget across outbound flight and return (26.298888ms)
+✔ a blocked or expired disc return preserves one physical copy until local recovery (5.111201ms)
+✔ real Jotun knockback stops regular prey and bosses at structural walls while open and one-way paths stay free (58.575128ms)
+✔ new hostile shots respect the same immediate cover protection (6.086079ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15830.808528

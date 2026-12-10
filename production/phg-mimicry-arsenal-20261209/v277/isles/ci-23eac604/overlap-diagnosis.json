@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "head": "23eac60471f9ecd7cf9cbea5b546ed083bd89162",
+  "run": 48417844893,
+  "job": 148710697353,
+  "artifact": 16339273963,
+  "artifactSha256": "1827ae1c44e75c94dba6091b12d2d35bfc0c606c1519f60e4bc87c2087c19c3c",
+  "reportSha256": "e7f81e9625619645d51da53089f9ad331b0e2d8d3435328c6fd9a948aa50848b",
+  "nativeStatus": "FAIL",
+  "passed": 6,
+  "expected": 21,
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(both.every(s=>s.face.audioAge!==null&&s.audio.active===1))\n\n    at file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/qa-isles-multiclient-v272.mjs:159:10\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)",
+  "firstOverlaps": [
+    {
+      "client": 0,
+      "firstObservedCompletedRender": 95,
+      "observedEpochMs": 1796854569717.7998,
+      "local": {
+        "maskFlashAt": -100,
+        "cloakChangedAt": 21.23333333333341,
+        "cloakProfile": "classic-1987",
+        "cue": "growl",
+        "audioAge": 0.26993197278911296
+      },
+      "remote": {
+        "id": "f520f5f2-974e-4de6-bed2-787b01141a26",
+        "session": "c521e116-e160-4b4b-ae44-25e10eb98dc6",
+        "sequence": 1,
+        "ready": true,
+        "cue": "roar",
+        "age": 1.322434920634937,
+        "gain": 0.5398143989387049,
+        "pan": 0.3688101693501542,
+        "pending": false
+      },
+      "failureSnapshotEpochMs": 1796854571105.5999,
+      "failureLocalAudioAge": null,
+      "failureRemoteActive": 0,
+      "rejectedMediaPositionBackdating": {
+        "fromEpochMs": 1796854569447.868,
+        "throughEpochMs": 1796854569717.7998
+      }
+    },
+    {
+      "client": 1,
+      "firstObservedCompletedRender": 43,
+      "observedEpochMs": 1796854570089.9,
+      "local": {
+        "maskFlashAt": -100,
+        "cloakChangedAt": -100,
+        "cloakProfile": "feral-2022",
+        "cue": "roar",
+        "audioAge": 1.7095691609977326
+      },
+      "remote": {
+        "id": "422b1ef5-3387-4f15-9dae-2d5fa4a9b0a8",
+        "session": "fbb0d7a6-4dd6-463b-9078-ab11c2091723",
+        "sequence": 1,
+        "ready": true,
+        "cue": "growl",
+        "age": 0.6395487528344669,
+        "gain": 0.3267466650005571,
+        "pan": -0.3688101693501542,
+        "pending": false
+      },
+      "failureSnapshotEpochMs": 1796854573064.4,
+      "failureLocalAudioAge": null,
+      "failureRemoteActive": 0,
+      "rejectedMediaPositionBackdating": {
+        "fromEpochMs": 1796854569450.351,
+        "throughEpochMs": 1796854570089.9
+      }
+    }
+  ],
+  "readbackLimitation": "The original failing assertion did not serialize its two state() readbacks. Their exact times are unavailable. Later failure snapshots are retained separately and are not represented as the assertion readbacks.",
+  "correction": "Require conservative start bounds actually observed after native playback starts, matched packet ownership and completed render witnesses. Media position, including network catch-up offset, must not be used as elapsed playback.",
+  "verification": {
+    "command": "node --test scripts/qa-isles-runtime-observer-v277.test.mjs",
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "nativeBrowserRetested": false,
+    "scope": "Initial8 unit checks passed but did not cover network catch-up offset. This witness was rejected in independent review; these results do not validate the corrected method."
+  },
+  "limits": [
+    "The original 6/21 native failure remains unchanged.",
+    "No voice duration, network gate, clock, scene, frame quality or product runtime is modified by this QA correction.",
+    "No target-device FPS improvement is claimed."
+  ],
+  "reviewStatus": "REJECTED_CALCULATION_REMOTE_AGE_INCLUDES_CATCHUP_OFFSET",
+  "reviewCorrection": "The remote receipt time is media position including catch-up offset. Subtracting it from observation epoch can predate actual playback. The calculated267.4487ms intersection is not a valid proof of simultaneous playback on all4 channels. Original native reports remain unchanged; each local/remote pair was observed active.",
+  "rejectedInitialCalculation": {
+    "interval": {
+      "fromEpochMs": 1796854569450.351,
+      "throughEpochMs": 1796854569717.7998,
+      "durationMs": 267.44873046875
+    },
+    "reason": "Remote receipt age is media position including catch-up offset; it cannot establish local elapsed playback."
+  }
+}

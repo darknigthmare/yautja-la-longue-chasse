@@ -33,17 +33,46 @@ function graft(targetId, sourceId) {
   return appearance;
 }
 
-test('all complete source kits retain exactly their previous transforms in both directions', () => {
+test('complete source kits retain their owner registration and linked shoulder contacts in both directions', () => {
+  const sourceFrames = new Map(m.USER_HUNTER_VARIANTS.map(variant =>
+    [variant.id, m.retargetUserHunterRigFrame(selected(variant.id), bind)]));
+  const collections = new Set(m.USER_HUNTER_ACCESSORY_COLLECTIONS.map(collection => collection.id));
+  let linkedContacts = 0, collectionParts = 0;
   for (const variant of m.USER_HUNTER_VARIANTS) {
     const appearance = selected(variant.id);
-    const source = m.retargetUserHunterRigFrame(appearance, bind);
     for (const facing of [-1, 1]) for (const pose of ['idle', 'walk', 'run', 'climb']) {
       const input = m.solveHunterRig({ pose, facing, phase: .37, speed: 170, scale: .8 });
       const frame = m.retargetUserHunterRigFrame(appearance, input);
-      for (const layer of m.userHunterVariantLayers(appearance, input))
-        assert.deepEqual(layer.matrix, m.relativeBoneMatrix(frame, source, layer.part.bone), variant.id + ':' + layer.part.slot);
+      for (const layer of m.userHunterVariantLayers(appearance, input)) {
+        // A linked equipment collection has the historical source rig, not
+        // the recipient body's measured bind. Keep each part's real owner.
+        const source = sourceFrames.get(layer.part.variantId) ?? bind;
+        const label = variant.id + ':' + layer.part.slot;
+        if (!sourceFrames.has(layer.part.variantId)) {
+          assert.ok(collections.has(layer.part.variantId), label + ': admitted equipment owner');
+          collectionParts++;
+        }
+        const registration = m.relativeBoneMatrix(frame, source, layer.part.bone);
+        const anchor = layer.part.variantId === variant.equipmentCollectionId
+          ? variant.linkedEquipmentAnchors?.[layer.part.id] : undefined;
+        if (!anchor) {
+          assert.deepEqual(layer.matrix, registration, label);
+          continue;
+        }
+        // A carried cannon retains its torso orientation/scale while its
+        // authored attachment point follows the active shoulder. Verify that
+        // geometric constraint instead of duplicating the offset formula.
+        for (const key of ['a', 'b', 'c', 'd']) assert.equal(layer.matrix[key], registration[key], label + '.' + key);
+        const attachment = m.HUNTER_RIG_BIND_POINTS[anchor];
+        const local = m.transformPoint(m.invertAffine(source.bones[anchor]), attachment);
+        const shoulder = m.transformPoint(frame.bones[anchor], local);
+        assert.ok(distance(m.transformPoint(layer.matrix, attachment), shoulder) < 1e-8, label + ': shoulder contact');
+        linkedContacts++;
+      }
     }
   }
+  assert.ok(collectionParts > 0, 'The fixture includes equipment authored independently of its recipient body.');
+  assert.ok(linkedContacts > 0, 'The fixture exercises explicit shoulder attachments.');
 });
 
 test('borrowed limbs reach both recipient joints through locomotion, airborne poses and mirrored world scaling', () => {

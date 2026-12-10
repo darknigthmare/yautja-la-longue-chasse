@@ -1,0 +1,50 @@
+{
+  "status": "INDEPENDENT_RECOVERY_EVIDENCE_ATTACHED_BYTE_FOR_BYTE",
+  "admissionCommit": "1f8dbb14a7aa664f2ac884259ef5f349d30a3d1b",
+  "sourceCommit": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+  "recoveryRunId": 48400276828,
+  "recoveryRunUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48400276828",
+  "artifactId": 16332774920,
+  "zipBytes": 2020833,
+  "zipSha256": "214d6c6c06c1d9ec6fafafa163b91105fb500952b7e5de893216380a6f470c34",
+  "files": [
+    {
+      "path": "secondary-source-inputs.json.gz",
+      "bytes": 341499,
+      "sha256": "e6609b8c1004ca66afdfd098f0be388b7f72cf18f0f357d1026068e0e7b832c0",
+      "gitBlob": "f2a4c98a6fd5927c7dac2fc5381aca2f2886f177"
+    },
+    {
+      "path": "secondary-delta-git-byte-checks.json",
+      "bytes": 501,
+      "sha256": "1ffb5a9490008d1c6689b5c7c56ab5ec89e2b7d534b37807728d64b4cd917b53",
+      "gitBlob": "ac2f7fbabbe75f29d9b43ef87ec9a0653ca1c1fc"
+    },
+    {
+      "path": "secondary-generator-receipt.json",
+      "bytes": 1437,
+      "sha256": "22765c75a610a16defe72827d48f43d64536f6ca2aa61c0462f682bffb5ea644",
+      "gitBlob": "c55e12f831cee19a0e4dc71c0da09cbc888c8a2f"
+    },
+    {
+      "path": "secondary-current-source-check.log",
+      "bytes": 300,
+      "sha256": "a1f8ef624929146a8ce06bf551be17d14f8727b1b54c3488fe39541e94942971",
+      "gitBlob": "5bc031ece2d157880ae034cf616d11c721be7389"
+    },
+    {
+      "path": "secondary-runtime-reproduction.log",
+      "bytes": 184,
+      "sha256": "ef19c72ab462f6b47ba274e03787852cccde82c5002a059cc641831d5d706360",
+      "gitBlob": "40695cfc8caa51bdea01dcb66c84e8db4795498d"
+    },
+    {
+      "path": "recovery-published-admission.json",
+      "bytes": 618,
+      "sha256": "58679f0dd93d21b091b8a9f1168f25142921c7863184bc001d502c03eed3a61e",
+      "gitBlob": "e30865c16755bbf4b8ac963b6d24431cd261954f"
+    }
+  ],
+  "rawAdmissionAndReviewsUnchanged": true,
+  "applicationQualification": "PENDING"
+}

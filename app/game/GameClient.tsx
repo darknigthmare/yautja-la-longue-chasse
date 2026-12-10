@@ -109,6 +109,7 @@ import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
+import { preserveBiomaskFitsV1 } from "./biomaskFitProfilesV1";
 import { hunterAppearanceHasMask } from "./userHunterVariants";
 import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS,
@@ -510,6 +511,7 @@ import { actLifePathV1, lifePathRetiredV1, type LifePathCommandV1 } from "./syst
 import { activeLifeActivityV2 } from "./systems/lifeActivitiesV2";
 import { actApprenticeMentorshipV2, type ApprenticeMentorshipCommandV2 } from "./systems/apprenticeMentorshipV2";
 import { actBadBloodPredationV2, type BadBloodPredationCommandV2 } from "./systems/badBloodPredationV2";
+import { actBadBloodNativeV3, type BadBloodNativeCommandV3 } from "./systems/badBloodNativeV3";
 
 import { normalizeHomeworldExpeditionProof, type HomeworldExpeditionProof } from "./systems/homeworldExpedition";
 import { useHunterGauntletV133 } from "./systems/useHunterGauntletV133";
@@ -527,6 +529,7 @@ const ClanChroniclePanel = React.lazy(() => import("./ClanChroniclePanel"));
 const LifePathsPanelV1 = React.lazy(() => import("./LifePathsPanelV1"));
 const ApprenticeMentorshipPanelV2 = React.lazy(() => import("./ApprenticeMentorshipPanelV2"));
 const BadBloodPredationPanelV2 = React.lazy(() => import("./BadBloodPredationPanelV2"));
+const BadBloodNativeHuntV3 = React.lazy(() => import("./BadBloodNativeHuntV3"));
 const LifeChronicleClosedV1 = React.lazy(() => import("./LifeChronicleClosedV1"));
 const ClanWarPanelV85 = React.lazy(() => import("./ClanWarPanelV85"));
 const WarpEpochsPanelV165 = React.lazy(() => import("./WarpEpochsPanelV165"));
@@ -2685,7 +2688,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // City choices are acknowledged only after durable storage confirms the write.
   // A failed write must not announce a completed investigation or apply a reward.
-  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "lifePathsV1" | "apprenticeMentorshipV2" | "badBloodPredationV2" | "codex" | "badlandsNativeV1" | "amengiCampaignV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "customizationV146" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "reserveCaptureExpeditionV2" | "reserveCaptureIntakeV2" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
+  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "lifePathsV1" | "apprenticeMentorshipV2" | "badBloodPredationV2" | "badBloodNativeV3" | "codex" | "badlandsNativeV1" | "amengiCampaignV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "customizationV146" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "reserveCaptureExpeditionV2" | "reserveCaptureIntakeV2" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     if (current.amengiCampaignV1?.activeRun && update.amengiCampaignV1 === undefined) {
@@ -2698,7 +2701,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Termine la sauvegarde du résultat de chasse avant de poursuivre le dossier.");
       return false;
     }
-    const updateSerialized = JSON.stringify({ lifePathsV1: update.lifePathsV1, apprenticeMentorshipV2: update.apprenticeMentorshipV2, badBloodPredationV2: update.badBloodPredationV2, codex: update.codex, badlandsNativeV1: update.badlandsNativeV1, amengiCampaignV1: update.amengiCampaignV1, supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, customizationV146: update.customizationV146, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, reserveCaptureExpeditionV2: update.reserveCaptureExpeditionV2, reserveCaptureIntakeV2: update.reserveCaptureIntakeV2, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
+    const updateSerialized = JSON.stringify({ lifePathsV1: update.lifePathsV1, apprenticeMentorshipV2: update.apprenticeMentorshipV2, badBloodPredationV2: update.badBloodPredationV2, badBloodNativeV3: update.badBloodNativeV3, codex: update.codex, badlandsNativeV1: update.badlandsNativeV1, amengiCampaignV1: update.amengiCampaignV1, supportFacilitiesV2: update.supportFacilitiesV2, fieldSupplyV3: update.fieldSupplyV3, loadout: update.loadout, appearance: update.appearance, customizationV146: update.customizationV146, prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, reserveCaptureExpeditionV2: update.reserveCaptureExpeditionV2, reserveCaptureIntakeV2: update.reserveCaptureIntakeV2, lastLooks: update.lastLooks, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, homeworldHuntsV242: update.homeworldHuntsV242, homeworldHuntContentV243: update.homeworldHuntContentV243, homeworldQuestsV244: update.homeworldQuestsV244, homeworldQuestsV245: update.homeworldQuestsV245, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, spaceBoardingJournalV2: update.spaceBoardingJournalV2, spaceBoardingResumeV4: update.spaceBoardingResumeV4, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, prostheticsV1: update.prostheticsV1, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
     const pending = pendingSocialWriteRef.current;
     if (reserveCapturePendingUpdateRefV1.current !== null && reserveCapturePendingUpdateRefV1.current !== updateSerialized) {
       setToast("Le geste de capture attend sa confirmation. Réessaie son enregistrement avant une autre action.");
@@ -3000,6 +3003,16 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return { ok: false, message: "Le geste n’a pas été confirmé. La dernière position enregistrée est conservée." };
     }
     return { ok: true, message: outcome.message };
+  }, [elderRiteAvailable, lifePathsOpen, persistSocialProgress]);
+
+  const onBadBloodNativeCommandV3 = useCallback((command: BadBloodNativeCommandV3): boolean => {
+    if (!lifePathsOpen || !elderRiteAvailable(true)) return false;
+    const outcome = actBadBloodNativeV3(saveRef.current, command);
+    if (!outcome.ok) { setToast(outcome.message); return false; }
+    if (!persistSocialProgress({ badBloodNativeV3: outcome.save.badBloodNativeV3,
+      justice: outcome.save.justice, profile: outcome.save.profile, hardcoreV155: outcome.save.hardcoreV155 })) return false;
+    if (command.type !== "checkpoint") setToast(outcome.message);
+    return true;
   }, [elderRiteAvailable, lifePathsOpen, persistSocialProgress]);
 
   const onEliteRecognitionCommandV174 = useCallback((command: EliteRecognitionCommand) => {
@@ -6796,7 +6809,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       appearance: applyHunterLookChoice(current.appearance, field, appearance[field]),
     }), "Apparence enregistrée.")) {
       setSelectedCatalogueEntryId(null);
-      if (field === "userVariant") setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
+      if (field === "userVariant" || field === "biomaskFitsV1") {
+        setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
+        if (field === "biomaskFitsV1") setPreviewViewV180(current => current === "rear" ? "right" : current);
+      }
     }
   }, [commitCustomizationV146, equipBiomask, updateAppearance]);
 
@@ -6870,7 +6886,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const applyShipLoadout = useCallback(
     (loadout: Loadout, appearance: HunterAppearance) => {
       setSelectedCatalogueEntryId(null);
-      const persisted = persist({ ...save, loadout, appearance });
+      const persisted = persist({ ...save, loadout, appearance: preserveBiomaskFitsV1(save.appearance, appearance) });
       setPreviewMaskWorn(hunterAppearanceHasMask(persisted.appearance));
       setToast(
         persisted.appearance.presetId === appearance.presetId
@@ -6886,7 +6902,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     (presetId: HunterLorePresetId) => {
       const preset = HUNTER_PRESETS.find((entry) => entry.id === presetId);
       if (!preset) return;
-      const appearance = appearanceForPreset(presetId);
+      const appearance = preserveBiomaskFitsV1(save.appearance, appearanceForPreset(presetId));
       const loadout = loadoutForPreset(presetId);
 
       setSelectedCatalogueEntryId(null);
@@ -6923,7 +6939,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         return;
       }
       setSelectedCatalogueEntryId(entry.id);
-      const appearance: HunterAppearance = {
+      const appearance: HunterAppearance = preserveBiomaskFitsV1(save.appearance, {
         ...selection,
         laserColorId: save.appearance.laserColorId ?? "crimson",
         trophyAdornmentId:
@@ -6931,7 +6947,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           save.trophies.length === 0
             ? "none"
             : selection.trophyAdornmentId,
-      };
+      });
       const referencePresetId = referencePresetForCatalogueEntry(entry);
       const referencePreset = HUNTER_PRESET_BY_ID[referencePresetId];
       const referenceLoadout = loadoutForPreset(referencePresetId);
@@ -8151,10 +8167,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   onOpenCompanions={() => {
                     if (!elderRiteAvailable()) return;
                     go(saveRef.current.clanShipDocking?.status === "aboard" ? "clan-ship" : "deck",
-                      "Rejoins le registre des compagnons puis le cercle d’entraînement de la coque où ton cadet est installé. Son accord, son alcôve et son état restent nécessaires.");
+                      "Rejoins les archives pour son accord de terrain, puis le quai pour son alcôve. Ton apprenti reste accompagné ; son état et ses exercices comptent avant le départ.");
                   }}
                   disabled={settingsOpen || temporalDecisionOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !gameFocusedV89} />}
                 badBloodPanel={<BadBloodPredationPanelV2 save={save} onCommand={onBadBloodPredationCommandV2}
+                  nativePanel={<BadBloodNativeHuntV3 save={save} onCommand={onBadBloodNativeCommandV3}
+                    disabled={settingsOpen || temporalDecisionOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !gameFocusedV89} />}
                   disabled={settingsOpen || temporalDecisionOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !gameFocusedV89} />}
                 disabled={settingsOpen || temporalDecisionOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !gameFocusedV89}
                 onClose={() => {
@@ -9643,6 +9661,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 key={save.createdAt + ":pieces:" + JSON.stringify([save.appearance.piecesV146 ?? null, save.appearance.lightsV146 ?? null, save.appearance.marksV146 ?? null, save.appearance.skinPatternIdV146 ?? null])}
                 save={save}
                 onPreview={setDraftAppearanceV146}
+                onInspectMask={appearance => {
+                  setPreviewMaskWorn(hunterAppearanceHasMask(appearance));
+                  setPreviewViewV180(current => current === "rear" ? "right" : current);
+                }}
                 disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
                 allowEquipmentUpgrades={!newGamePhase && chromaticFacilityV115 !== "lab"}
                 onToolUpgrade={!newGamePhase && chromaticFacilityV115 !== "lab" && !resumableHunt ? (apply, confirmation) => {

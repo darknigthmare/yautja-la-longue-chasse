@@ -1,0 +1,30 @@
+{
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "tests/hunt-accessibility-v112.test.mjs",
+    "tests/isles-fieldcraft-v268.test.mjs"
+  ],
+  "environment": {
+    "GOMAXPROCS": "2"
+  },
+  "commit": "4d4fe9352896df78bb26d2557717ba36241d60b0",
+  "workingTreeChanges": [
+    "app/game/isles/islesFieldcraftV268.ts",
+    "tests/hunt-accessibility-v112.test.mjs",
+    "tests/isles-fieldcraft-v268.test.mjs"
+  ],
+  "sourceSha256": {
+    "app/game/isles/islesFieldcraftV268.ts": "8454acd627fc1400337ed5477a17b840cfe65aec1987ea44b175ce42002f9011",
+    "tests/hunt-accessibility-v112.test.mjs": "6a44bba82464d670b8f8fe8c111154a63f7dc955dd34bcb25516a53ee49a130b",
+    "tests/isles-fieldcraft-v268.test.mjs": "f97396fd9da3faf0cd202dd56d82aa92028f10e0fc5323893ded457124e21984"
+  },
+  "startedAt": "2026-12-09T22:28:56.726332+00:00",
+  "node": "v24.22.3",
+  "log": "production/hunt-feedback-v281/compatibility-tests.tap",
+  "exitCode": 1,
+  "completedAt": "2026-12-09T22:29:07.362903+00:00"
+}

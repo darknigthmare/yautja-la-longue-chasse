@@ -21,7 +21,7 @@ function act(f,action,options={}){
   assert.equal(f.state.operation,null);
 }
 test("anatomical tables are species-specific and never invent universal human or synthetic meat",()=>{
-  assert.deepEqual(a.anatomyPartsV112("colonial-marine").map(p=>p.action),["harvest-skull"]);
+  assert.deepEqual(a.anatomyPartsV112("colonial-marine").map(p=>p.action),["harvest-skull","harvest-head","harvest-spine","harvest-limb"]);
   assert.equal(a.anatomyPartsV112("unknown-human").length,0);
   assert.equal(a.anatomyPartsV112("weyland-synth").length,0);
   assert.equal(a.anatomyPartsV112("unknown-species").length,0);
@@ -32,7 +32,7 @@ test("anatomical tables are species-specific and never invent universal human or
 test("the explicit human skull stock admits only the allowlisted worthy combatant and rejects protected or mismatched proof",()=>{
   for(const species of a.HUMAN_SKULL_PREY_IDS_V270){
     const f=scene(species,"human"),parts=a.huntRiteMenuSnapshotV77(f.state,f.context().actor,"body",true,f.options).parts;
-    assert.deepEqual(parts.map(p=>p.action),["harvest-skull"]);
+    assert.deepEqual(parts.map(p=>p.action),["harvest-skull","harvest-head","harvest-spine","harvest-limb"]);
     assert.equal(parts[0].label,"Crâne et colonne");assert.equal(parts[0].seconds,4.2);
     assert.equal(a.startHuntRiteV77(f.state,"body","harvest-skull",f.context()).accepted,true);
   }

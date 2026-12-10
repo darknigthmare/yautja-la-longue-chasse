@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+  "priorQualifiedCommit": "23eac60471f9ecd7cf9cbea5b546ed083bd89162",
+  "nativeUiReport": "production/phg-mimicry-arsenal-20261209/v277/native-mimicry-ci-23eac604/native-ui-report.json",
+  "appTree": "5dac880884c0a15ea839caed7f9024a2bf9d01af",
+  "applicationTreeIdentical": true,
+  "all19NativeUiSourcesIdentical": true,
+  "sourceChecks": [
+    {
+      "path": "scripts/qa-hunt-mimicry-management-v276.mjs",
+      "sha256": "a3fc45ef7e082378716d4eefe8c6e11839c43054af40404706f9e58254cd5664",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "tests/fixtures/phg-native-assets-v276.json",
+      "sha256": "820f21afff4d88bd53abc2ea09f04f911605c818b374de18567e7761a89fca51",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "sha256": "4dd8371c74580d1de8e168781216b8aacfd9b9f7a7a2a77de9f3896c28d69aeb",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "tests/browser/hunt-mimicry-management-v276.fixture.jsx",
+      "sha256": "8dd757d531d92d73a1cadaafe4c5c2306a066ce9557f60576f3c8c511d5f2d9d",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "c3935694ccabf60ceaf63d0cdb3c60aa664b6171b9c04a5690424d0d108428e9",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/globals.css",
+      "sha256": "4838ee6cb0c9389101991b15eb5097a4f624f5dde540f9f7f279a0a93a74eb0d",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/systems/mimicrySaveReferencesV276.ts",
+      "sha256": "14315d4f9cd5bdcc2b9055466d78d39c03763818d7742cd5e980c79b5a296994",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/systems/mimicryProfileV276.ts",
+      "sha256": "f8f01669d0632b8c5484f9bb6f14e2516a92ab1d163d26345a69c681cd05eb4f",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/systems/mimicryCapturedGoalsV276.ts",
+      "sha256": "fa3457ca6b4bb93c7f15fdd83d5c2bc0902f490dab30142a6cc227820c9a9396",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/systems/mimicryTrapsV275.ts",
+      "sha256": "63a227649796db2bfab134ff3f83439669130f37f89d23a55610c625842d1f4e",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/systems/mimicryProgramV275.ts",
+      "sha256": "89effab3edcc55bee81dccc10f28a973c7e044109eb32e7210a6f7d70dda8243",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/systems/mimicryCapturedGoalsV275.ts",
+      "sha256": "1fe17e3c2a5c231d087671547a981f47e91aa53589537e947a5b44824d7e8fc2",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/systems/huntDeviceRecoveryV276.ts",
+      "sha256": "993b8ceccb01a8827cb52b4789504b03826d045cd4a1464be2ddaddfea2b49e5",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/components/HuntMimicryControlsV275.tsx",
+      "sha256": "819a563f76650d35d704bbb51c30bfc99ee1a48c2a3125abeb7bea0d72b709d3",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/systems/mimicryAudioV275.ts",
+      "sha256": "29d6437541cc3537d7ab689b606acd1cc88e581dd4185dd5f0e13b7d7189779d",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/systems/mimicryPreviewV277.ts",
+      "sha256": "409422b4054924d685bb44299b1f920cd47f67f75e68872f68e7d41279cb0271",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/systems/mimicryPlacementV275.ts",
+      "sha256": "74a64e1688af469f8b803ed03ea21001414ebd2889a710d8d797daae5cf89c79",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/HuntCanvas.module.css",
+      "sha256": "aef29e0a485e2c7b981827a7f3c25f1d28dfdf9b85d65a7ac65a0dc32e429c62",
+      "matchesH1ObservedSource": true
+    },
+    {
+      "path": "app/game/components/HuntMimicryControlsV275.module.css",
+      "sha256": "fc151739fbf4a08f9723a8b45e9418acef24d445d3328c5049511d6e77af26b0",
+      "matchesH1ObservedSource": true
+    }
+  ],
+  "scope": "Exact byte identity with the prior 16/16 native UI run, not a claim that the queued H2 rerun has executed."
+}

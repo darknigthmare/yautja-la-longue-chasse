@@ -1,7 +1,7 @@
 /** Canvas adapter for the same registered anatomy, outfits, pigments and selected cutouts as the editor. */
 import { solveHunterRig, relativeBoneMatrix, multiplyAffine, type HunterRigFrame, type HunterRigBoneId, type AffineMatrix } from './hunterRig';
 import { hunterBodyPartPath, hunterBodyPartPlacement, hunterBodyPartHasNet, hunterNetPartPath,
-  hunterArmorPlate, hunterMaskRigPath, hunterMaskRigPlacement, hunterDreadPath, HUNTER_BODY_PART_BONES,
+  hunterArmorPlate, hunterMaskRigPath, hunterMaskRigPlacement, hunterMaskFitV1, hunterMaskMatrixV1, hunterDreadPath, HUNTER_BODY_PART_BONES,
   HUNTER_GEAR_V3, HUNTER_TROPHIES_V3, type HunterBodyPartId } from './hunterVisuals';
 import { hunterBodyPartClipV62, hunterBodyPartColorV62, type HunterLayerPlacement } from './hunterHeadArtV62';
 import { hunterNativeArmorAsset } from './hunterNativeOutfits';
@@ -123,8 +123,8 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
       layers.push({ id: 'dread-side-' + index, src: dreads, bone: 'head', matrix: strand.matrix, z: 66,
         channel: 'dreads', piece: 'dreads', filter: HUNTER_DREAD_FILTERS_V114[a.dreadTintId] });
     if (a.biomaskId) layers.push({ id: 'biomask', src: hunterMaskRigPath(a.biomaskId),
-      placement: hunterMaskRigPlacement(a.biomaskId, a.bodyMorphId, a.headStyleId), bone: 'head', matrix: bone('head'),
-      z: 70, channel: 'biomask', piece: 'biomask', decal: 'biomask' });
+      placement: hunterMaskRigPlacement(a.biomaskId, a.bodyMorphId, a.headStyleId), bone: 'head', matrix: hunterMaskMatrixV1(a, bone('head')),
+      z: 70 + hunterMaskFitV1(a).settings.depthOffset, channel: 'biomask', piece: 'biomask', decal: 'biomask' });
   }
   const accessory = (key: HunterNativeAccessoryKey, z: number, piece: HunterPieceIdV146) => {
     const asset = hunterNativeAccessoryAsset(a.bodyMorphId, key);

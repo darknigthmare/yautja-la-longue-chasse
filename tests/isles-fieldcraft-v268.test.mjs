@@ -98,6 +98,29 @@ test("anatomy remains species-specific and real accumulated damage reduces harve
   const human=fixture([subject({kind:"human",speciesId:"braconnier"})]);assert.equal(rite(human,"harvest-bone").accepted,false);
 });
 
+test("all human trophy choices require catalogued worthy human anatomy in the Isles menu and commands",()=>{
+  const humanActions=["harvest-skull","harvest-head","harvest-spine","harvest-limb"];
+  for(const proof of [subject(),subject({kind:"human",speciesId:"braconnier"}),
+    subject({kind:"human",speciesId:"weyland-synthetic"}),subject({kind:"beast",speciesId:"colonial-marine"}),
+    subject({kind:"human",speciesId:"colonial-marine",worthy:false}),
+    subject({kind:"human",speciesId:"colonial-marine",protectedPrey:true})]){
+    const f=fixture([proof]);
+    assert.ok(view(f).nearest,"the anatomy filter must be exercised on a registered body");
+    for(const action of humanActions){
+      assert.equal(view(f).actions.some(choice=>choice.action===action),false,`${action} must be hidden for ${proof.speciesId}/${proof.kind}`);
+      assert.equal(rite(f,action).accepted,false,`${action} must also be refused by the real command`);
+    }
+    assert.equal(f.state.rites.operation,null);assert.equal(view(f).items.length,0);assert.equal(f.state.persistent.toolCondition,100);
+  }
+  assert.equal(view(fixture()).actions.find(choice=>choice.action==="harvest-tissue").enabled,true,"eligible fauna parts stay available");
+  const human=fixture([subject({kind:"human",speciesId:"colonial-marine"})]);
+  const choices=view(human).actions.filter(choice=>humanActions.includes(choice.action));
+  assert.deepEqual(choices.map(choice=>choice.action),humanActions);
+  assert.deepEqual(choices.map(choice=>choice.label),["Prélever le crâne et la colonne","Séparer la tête pour préparation ultérieure",
+    "Prélever la colonne seule","Prélever un avant-bras de trophée"]);
+  assert.ok(choices.every(choice=>choice.enabled),"all four choices retain their existing admission for an eligible body");
+});
+
 test("work has real duration, pauses exactly, and damage interrupts without item or tool wear",()=>{
   const f=fixture();assert.equal(rite(f,"flay").accepted,true);tick(f,10);
   assert.equal(f.state.persistent.toolCondition,100);assert.equal(view(f).nearest!==null,true);

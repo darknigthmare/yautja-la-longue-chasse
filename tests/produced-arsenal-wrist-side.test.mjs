@@ -32,6 +32,12 @@ const bundle = await build({
     export * from "./app/game/huntFacePerformance.ts";
     export * from "./app/game/systems/medicompPresentationV270.ts";
     export * from "./app/game/systems/huntFieldworkPresentationV272.ts";
+    export * from "./app/game/systems/huntFieldworkPresentationV281.ts";
+    export * from "./app/game/systems/huntCarcassCarryPresentationV278.ts";
+    export { describeSuspendedCorpseV270 } from "./app/game/systems/huntRitualPresentationV270.ts";
+    export { huntBloodProfileV270 } from "./app/game/systems/huntBloodV270.ts";
+    export { ecologyV8EnemyForId } from "./app/game/ecologyV8.ts";
+    export { enemyV7ForId } from "./app/game/enemyRosterV7.ts";
     export * from "./app/game/systems/huntSuspensionPresentationV271.ts";
     export { carcassSupportsForWorldV112 } from "./app/game/systems/carcassSupportsV112.ts";
     export { flayingToolWorkMultiplierV112, toolConditionAfterUsesV112 } from "./app/game/systems/harvestInventoryV112.ts";
@@ -50,7 +56,7 @@ const rawCatalogue = JSON.parse(await readFile(root + "app/game/data/producedArs
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS", "clamp",
-  "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112", "currentHuntSuspensionV271",
+  "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin"];
 const code = names.map(name => {

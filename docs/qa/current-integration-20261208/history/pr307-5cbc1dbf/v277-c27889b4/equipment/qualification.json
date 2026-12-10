@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "c27889b431a0376da9ab78cd122c22ac49ad5066",
+  "runId": 48422038724,
+  "jobId": 148725789227,
+  "jobConclusion": "success",
+  "artifact": {
+    "id": 16344528055,
+    "name": "asset-raccords-native-c27889b431a0376da9ab78cd122c22ac49ad5066",
+    "size_in_bytes": 15399887,
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16344528055",
+    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16344528055/zip",
+    "expired": false,
+    "created_at": "2026-12-09T23:14:19Z",
+    "expires_at": "2027-01-08T23:14:18Z",
+    "updated_at": "2026-12-09T23:14:19Z",
+    "digest": "sha256:77bbfef1c6c4905ffe666c1f0661a1dbbf99a33fbe9b38424177576ac3436c6f",
+    "workflow_run": {
+      "id": 48422038724,
+      "repository_id": 1305104232,
+      "head_repository_id": 1305104232,
+      "head_branch": "feat/phg-vocalisations-continuation-v277-20261209",
+      "head_sha": "c27889b431a0376da9ab78cd122c22ac49ad5066"
+    }
+  },
+  "zipBytes": 15399887,
+  "zipDigestVerified": true,
+  "zipCrcVerified": true,
+  "productionBuild": "PASS",
+  "nativeGameClient": {
+    "passed": true,
+    "checks": 12,
+    "journeys": 2,
+    "captures": 14,
+    "assets": 190,
+    "errors": 0,
+    "assetFailures": 0,
+    "scope": "Two native GameClient outings and return/resume using production code; not a full campaign."
+  },
+  "nextHttpAssets": {
+    "passed": true,
+    "assets": 4
+  },
+  "boundedEnvironmentCanvas": {
+    "passed": true,
+    "checks": 8,
+    "nativeGameClient": false,
+    "humanArtReview": false
+  },
+  "preservedReports": "preserved-reports.json"
+}

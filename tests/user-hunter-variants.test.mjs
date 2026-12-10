@@ -60,6 +60,10 @@ const bundle = await build({
     export * from "./app/game/producedArsenal.ts";
     export { modularWeaponKit } from "./app/game/modularWeapons.ts";
     export { sampleMedicompV270 } from "./app/game/systems/medicompPresentationV270.ts";
+    export * from "./app/game/systems/huntCarcassCarryPresentationV278.ts";
+    export { huntBloodProfileV270 } from "./app/game/systems/huntBloodV270.ts";
+    export { ecologyV8EnemyForId } from "./app/game/ecologyV8.ts";
+    export { enemyV7ForId } from "./app/game/enemyRosterV7.ts";
     export { markVisionImageImmutable } from "./app/game/visionCanvas.ts";
     export { userHunterSlotVisionV269, withHunterVisionPartV269 } from "./app/game/hunterVisionV269.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
@@ -533,10 +537,20 @@ test("the actual GameClient previews, mask controls and restored inspection stat
     return attribute ? [{ name, expression: attribute.initializer.expression.getText(gameAst) }] : [];
   });
   assert.equal(controls.length, 4, "the armory and customization each have a preview and a mask control");
-  const resets = gameNodes.filter(node => ts.isCallExpression(node) && node.expression.getText(gameAst) === "setPreviewMaskWorn")
+  const inspectionAttributes = gameNodes.filter(node => ts.isJsxAttribute(node)
+    && node.name.getText(gameAst) === "onInspectMask"
+    && node.parent.parent.tagName.getText(gameAst) === "HunterPieceForgeV146");
+  assert.equal(inspectionAttributes.length, 1, "the native piece forge owns one mask-inspection callback");
+  const inspection = inspectionAttributes[0].initializer.expression;
+  assert.ok(ts.isArrowFunction(inspection));
+  const allResets = gameNodes.filter(node => ts.isCallExpression(node) && node.expression.getText(gameAst) === "setPreviewMaskWorn")
     .map(node => node.arguments[0]).filter(node => !ts.isArrowFunction(node)
       && node.kind !== ts.SyntaxKind.FalseKeyword && node.kind !== ts.SyntaxKind.TrueKeyword);
+  const inspectionResets = allResets.filter(node => node.pos >= inspection.pos && node.end <= inspection.end);
+  const resets = allResets.filter(node => !inspectionResets.includes(node));
   assert.equal(resets.length, 6, "all confirmed appearance and loadout resets remain covered");
+  assert.equal(inspectionResets.length, 1, "the added preview-only inspection follows the selected mask once");
+  assert.equal(allResets.length, 7, "six confirmed resets and one explicit inspection are covered");
   const native = { ...chosen(), biomaskId: null };
   const removed = { ...m.selectUserHunterPart(chosen(), "mask", null), biomaskId: "jungle" };
   for (const [appearance, expected] of [[native, true], [removed, false],
@@ -547,6 +561,18 @@ test("the actual GameClient previews, mask controls and restored inspection stat
         expected && (control.name === "maskAvailable" || previewMaskWorn), control.expression);
     }
     for (const reset of resets) assert.equal(evaluateGameExpression(reset.getText(gameAst), scope), expected, reset.getText(gameAst));
+    for (const previousView of ["rear", "left", "right"]) {
+      const maskStates = [];
+      const views = [];
+      const inspect = evaluateGameExpression(inspection.getText(gameAst), {
+        setPreviewMaskWorn(value) { maskStates.push(value); },
+        setPreviewViewV180(update) { views.push(update(previousView)); },
+      });
+      inspect(appearance);
+      assert.deepEqual(maskStates, [expected], "inspection uses the equipped native or modular mask");
+      assert.deepEqual(views, [previousView === "rear" ? "right" : previousView],
+        "inspection leaves either profile intact and brings only the rear view to the mask");
+    }
   }
   for (const [index, control] of controls.entries()) {
     assert.equal(evaluateGameExpression(control.expression, { save: { appearance: removed },
@@ -585,7 +611,7 @@ test("the actual GameClient confirmation wears a new native mask and removes it 
 
 const huntSource = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", huntSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "currentHuntSuspensionV271", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
+const names = ["queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
 const extracted = names.map(name => ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name).getText(ast));
 const nativeCode = ts.transpileModule(extracted.join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 const bindFrame = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });

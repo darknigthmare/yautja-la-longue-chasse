@@ -1,0 +1,34 @@
+PASS Native textures loaded and production modules mounted
+PASS Click and keyboard method selection change displayed duration and quality
+PASS Mobile active work is compact, labelled and keyboard accessible
+REPORT /tmp/gore-v281-final-ui/report.json
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Target crashed
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Déposer · Tête brute', exact: true })[22m
+[2m    - locator resolved to <button type="button">Déposer · Tête brute</button>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+
+    at /workspace/scratch/ca73ac7f3d23/yautja-gore-v281/scripts/qa-hunt-trophy-methods-v281.mjs:146:86
+    at async check (/workspace/scratch/ca73ac7f3d23/yautja-gore-v281/scripts/qa-hunt-trophy-methods-v281.mjs:29:26)
+    at async file:///workspace/scratch/ca73ac7f3d23/yautja-gore-v281/scripts/qa-hunt-trophy-methods-v281.mjs:140:3 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Déposer · Tête brute', exact: true })",
+    '    - locator resolved to <button type="button">Déposer · Tête brute</button>',
+    '  - attempting click action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.22.3

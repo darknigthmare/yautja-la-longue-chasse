@@ -31,10 +31,12 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-ha
   builder.onResolve({filter:/^harvest-preview-native-runtime$/},()=>({path:'actual-harvest-native-runtime',namespace:'harvest-native'}));
   builder.onLoad({filter:/.*/,namespace:'harvest-native'},async()=>{
    const source=await fs.readFile(path.join(root,'app/game/HuntCanvas.tsx'),'utf8'),ast=ts.createSourceFile('HuntCanvas.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-   let arrow;const visit=node=>{if(!arrow&&ts.isBinaryExpression(node)&&node.left.getText(ast)==='riteMenuActionRef.current'&&ts.isArrowFunction(node.right)&&node.right.parameters.length===1)arrow=node.right;ts.forEachChild(node,visit);};visit(ast);
-   assert.ok(arrow,'The production menu callback must remain the exercised callback.');
+   const handlers=[];const visit=node=>{if(ts.isBinaryExpression(node)&&node.left.getText(ast)==='riteMenuActionRef.current'&&ts.isArrowFunction(node.right)&&node.right.parameters[0]?.name.getText(ast)==='action')handlers.push(node.right);ts.forEachChild(node,visit);};visit(ast);
+   assert.equal(handlers.length,1,'one native ritual action callback, excluding its cleanup assignment');
+   const arrow=handlers[0];assert.ok(arrow,'The production menu callback must remain the exercised callback.');
+   assert.deepEqual(arrow.parameters.map(parameter=>parameter.name.getText(ast)),['action','method']);
    report.productionCallbackSha256=digest(arrow.getText(ast));
-   return{loader:'tsx',resolveDir:path.join(root,'app/game'),contents:source+'\nexport const __harvestPreviewRuntime={makeGameState,makeEnemy,damageEnemy,riteContextV77,huntRiteMenuSnapshotV77,riteRuntimeOptionsV112,updateHuntRitesV77,pollGamepad,stepGame,flushCorpseRiteGamepadV112};\nimport {MISSION_BY_ID as __missions} from "./data";Object.assign(__harvestPreviewRuntime,{MISSION_BY_ID:__missions});\nexport function __runHarvestPreviewRite(game,mission,action){const setUi=()=>{};const emitPersistence=()=>{};const persistHuntRef={current:null};const handler='+arrow.getText(ast)+';return handler(action);}\n'};
+   return{loader:'tsx',resolveDir:path.join(root,'app/game'),contents:source+'\nexport const __harvestPreviewRuntime={makeGameState,makeEnemy,damageEnemy,riteContextV77,huntRiteMenuSnapshotV77,riteRuntimeOptionsV112,updateHuntRitesV77,pollGamepad,stepGame,flushCorpseRiteGamepadV112};\nimport {MISSION_BY_ID as __missions} from "./data";Object.assign(__harvestPreviewRuntime,{MISSION_BY_ID:__missions});\nexport function __runHarvestPreviewRite(game,mission,action,method){const setUi=()=>{};const emitPersistence=()=>{};const persistHuntRef={current:null};const handler='+arrow.getText(ast)+';return handler(action,method);}\n'};
   });
  }}]});
 const js=bundle.outputFiles.find(file=>file.path.endsWith('.js')),css=bundle.outputFiles.find(file=>file.path.endsWith('.css'));assert.ok(js);
@@ -80,13 +82,20 @@ try{
   const hide=(await state()).menu.parts.find(part=>part.action==='harvest-hide');assert.equal(hide.massKg,2.4);assert.equal(hide.volumeUnits,3);assert.equal(hide.projectedLoad.massKg,2.4);assert.equal(hide.projectedLoad.volumeUnits,3);
   const preview=action('harvest-hide').locator('..').locator('[data-harvest-preview-v112]');await preview.scrollIntoViewIfNeeded();assert.match(await preview.innerText(),/2[,.]4\s*kg/);assert.match(await preview.innerText(),/3\s*volume/i);assert.equal(await action('harvest-hide').isEnabled(),true);assert.ok((await action('harvest-hide').getAttribute('aria-describedby')).split(/\s+/).includes(await preview.getAttribute('id')));
   check('catalogue mass, volume and real bag projection are visible before harvesting',{preview:await preview.innerText()});await capture('available-preview');
-  const quality=hide.quality;await click(action('harvest-hide'));await invoke('tick',1500);let after=await state();assert.equal(after.rites.specimensV112.length,1);assert.equal(after.rites.specimensV112[0].quality,quality);assert.equal(after.menu.canAnalyze,false);assert.match(after.menu.analysisLockedReason,/analys|prélèvement/i);assert.equal(await action('analyze').isDisabled(),true);
+  const activeMethod=page.locator('[data-rite-method-v281][aria-pressed="true"]');
+  assert.equal(await activeMethod.count(),1,'exactly one native harvesting method must be selected');
+  const selectedMethod=await activeMethod.getAttribute('data-rite-method-v281');
+  const methodPreviews=hide.methodsV281?.filter(choice=>choice.method===selectedMethod);
+  assert.equal(methodPreviews?.length,1,'the selected native method must have its exact quality preview');
+  const quality=methodPreviews[0].quality;assert.equal(Number.isFinite(quality),true);
+  assert.ok((await action('harvest-hide').innerText()).includes('qualité '+quality+'/100'));
+  await click(action('harvest-hide'));await invoke('tick',1500);let after=await state();assert.equal(after.rites.specimensV112.length,1);assert.equal(after.rites.specimensV112[0].quality,quality);assert.equal(after.rites.specimensV112[0].methodV281,selectedMethod);assert.equal(after.menu.canAnalyze,false);assert.match(after.menu.analysisLockedReason,/analys|prélèvement/i);assert.equal(await action('analyze').isDisabled(),true);
   const reason=page.locator('[data-rite-analysis-reason-v112]');await reason.scrollIntoViewIfNeeded();assert.ok((await reason.innerText()).length>15);const reasonId=await reason.getAttribute('id');assert.ok(reasonId);assert.ok((await action('analyze').getAttribute('aria-describedby')).split(/\s+/).includes(reasonId));
   check('first real harvest locks analysis with a visible accessible reason and preserves assigned quality',{quality,reason:await reason.innerText()});await capture('analysis-locked');
   await page.getByLabel('Entrée native du menu de prélèvement',{exact:true}).focus();await invoke('nativeTick',1);
   const focused=[];
   for(let i=0;i<12;i++){await invoke('pad','down',true);await invoke('nativeTick',1);await invoke('pad','down',false);await invoke('nativeTick',1);focused.push(await page.evaluate(()=>({action:document.activeElement?.getAttribute('data-rite-action-v112'),disabled:!!document.activeElement?.disabled})));}
-  assert.ok(focused.some(item=>item.action));assert.ok(focused.every(item=>item.action!=='analyze'&&!item.disabled));assert.equal((await state()).rites.specimensV112[0].quality,quality);
+  assert.ok(focused.some(item=>item.action));assert.ok(focused.every(item=>item.action!=='analyze'&&!item.disabled));assert.equal((await state()).rites.specimensV112[0].quality,quality);assert.equal((await state()).rites.specimensV112[0].methodV281,selectedMethod);
   check('native gamepad polling skips unavailable analysis rather than focusing a disabled action',{focused});
   for(const scenario of ['mass','volume','depot']){
    await open(scenario);await flay();const snapshot=(await state()).menu,part=snapshot.parts.find(item=>item.action==='harvest-hide');assert.equal(part.available,false);assert.equal(await action('harvest-hide').isDisabled(),true);assert.ok(part.reason);

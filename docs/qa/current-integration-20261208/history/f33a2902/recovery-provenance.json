@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+  "sourceTree": "10ce62940cfa596d709a130ead817e1a6b0f513a",
+  "recoveryWorkflowCommit": "82f5892301215acad3aca2cd63f05471d00ff5e5",
+  "recoveryRunId": "48400276828",
+  "recoveryRunUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48400276828",
+  "targetBranch": "integration/reserve-qualification-5995d718-20261209",
+  "expectedPreviousHead": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+  "reason": "Local executor became unavailable. The official candidate and two independent reviews run against the identical frozen source on a GitHub runner.",
+  "applicationSourcesChanged": false,
+  "testsDisabled": false,
+  "artApprovalGranted": false,
+  "rawCandidateReceiptPreserved": true,
+  "fullPullRequestQualification": "PENDING"
+}

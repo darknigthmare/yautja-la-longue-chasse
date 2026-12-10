@@ -61,6 +61,8 @@ import {
   hunterDreadPath,
   hunterMaskRigPath,
   hunterMaskRigPlacement,
+  hunterMaskFitV1,
+  hunterMaskMatrixV1,
   hunterNetPartPath,
   hunterWristbladeRegistrationMatrix,
   type HunterBodyPartId,
@@ -771,10 +773,18 @@ export function HunterRigPreview({
   const wornMask = maskWorn ? appearance.biomaskId : null;
   const faceCovered = maskWorn && hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId, wornMask) !== hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId);
   const maskPlacement = hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId);
-  const ports = !userVariantActive && maskWorn && appearance.biomaskId ? hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId) : null;
+  const maskFit = hunterMaskFitV1(appearance);
+  const maskMatrix = hunterMaskMatrixV1(appearance, boneMatrix("head"));
+  const maskDepthOffset = maskFit.settings.depthOffset;
+  // A moved shell and its overlays share one stacking context. Keep the
+  // original DOM/layer order when no depth adjustment was requested.
+  const maskLayerDepth = (original: number) => maskDepthOffset === 0 ? original : original - 70;
+  const maskStack = (children: React.ReactNode) => maskDepthOffset === 0 ? children
+    : <span data-biomask-depth-v1 style={{ ...fullCanvasImage, zIndex: 70 + maskDepthOffset }}>{children}</span>;
+  const ports = !userVariantActive && maskWorn && appearance.biomaskId ? hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId, appearance.biomaskFitsV1) : null;
   const laserRays = ports && aiming && showsCaster ? hunterLaserRays(ports, reticle) : null;
   if (framing === "contain") {
-    if (!userVariantActive && maskWorn && appearance.biomaskId) includeFrameLayer(boneMatrix("head"), maskPlacement);
+    if (!userVariantActive && maskWorn && appearance.biomaskId) includeFrameLayer(maskMatrix, maskPlacement);
     for (const point of ports ?? []) includeFrameLayer(translation(0, 0), { x: point.x - 3, y: point.y - 3, width: 6, height: 6 });
     // Include the reticle's pulse and glow, as well as the ray endpoint.
     if (aiming && showsCaster) includeFrameLayer(translation(0, 0), { x: reticle.x - 25, y: reticle.y - 25, width: 50, height: 50 });
@@ -993,30 +1003,30 @@ export function HunterRigPreview({
               "drop-shadow(0 2px 2px rgb(0 0 0 / .85))")}</span>;
       })}
 
-      {!userVariantActive && hunterMountedBoneVisible("head", layerVisibility) && maskWorn && appearance.biomaskId && <>
+      {!userVariantActive && hunterMountedBoneVisible("head", layerVisibility) && maskWorn && appearance.biomaskId && maskStack(<>
         <ChromaticSurfaceV113
           appearance={{ chromaticsV113: maskChromaticsForAppearanceV131(appearance), piecesV146: appearance.piecesV146 }}
           channel="biomask" piece="biomask" maskPath={hunterMaskRigPath(appearance.biomaskId)}
           placement={maskPlacement}
-          style={{ ...fullCanvasImage, zIndex: 71, transform: cssMatrix(boneMatrix("head")) }}
-          zoneStyle={{ ...fullCanvasImage, zIndex: 70, transform: cssMatrix(boneMatrix("head")) }}
+          style={{ ...fullCanvasImage, zIndex: maskLayerDepth(71), transform: cssMatrix(maskMatrix) }}
+          zoneStyle={{ ...fullCanvasImage, zIndex: maskLayerDepth(70), transform: cssMatrix(maskMatrix) }}
           slot={`mask-${appearance.biomaskId}`} baseFilter="drop-shadow(0 2px 2px rgb(0 0 0 / .9))"
-          base={registeredLayerBase(hunterMaskRigPath(appearance.biomaskId), boneMatrix("head"), 70, `mask-${appearance.biomaskId}`,
+          base={registeredLayerBase(hunterMaskRigPath(appearance.biomaskId), maskMatrix, maskLayerDepth(70), `mask-${appearance.biomaskId}`,
             "drop-shadow(0 2px 2px rgb(0 0 0 / .9))", undefined, maskPlacement)} />
         <HunterMaskEyeOverlay appearance={appearance} placement={maskPlacement} aiming={aiming}
-          style={{ ...fullCanvasImage, zIndex: 73, transform: cssMatrix(boneMatrix("head")) }} />
+          style={{ ...fullCanvasImage, zIndex: maskLayerDepth(73), transform: cssMatrix(maskMatrix) }} />
         {!!heavyWearV146?.biomask && <HunterArmorWearLayerV172 src={hunterMaskRigPath(appearance.biomaskId)}
           piece="biomask" level={heavyWearV146.biomask} placement={maskPlacement}
-          style={{ ...fullCanvasImage, zIndex: 70, transform: cssMatrix(boneMatrix("head")) }} />}
-        <span data-rig-biomask-pigment-v131 aria-hidden="true"
-          style={{ ...fullCanvasImage, zIndex: 71, transform: cssMatrix(boneMatrix("head")) }}>
+          style={{ ...fullCanvasImage, zIndex: maskLayerDepth(70), transform: cssMatrix(maskMatrix) }} />}
+        <span data-rig-biomask-pigment-v131 data-biomask-fit-key={maskFit.key} aria-hidden="true"
+          style={{ ...fullCanvasImage, zIndex: maskLayerDepth(71), transform: cssMatrix(maskMatrix) }}>
           <DecalSurfaceV133 appearance={appearance} zone="biomask"
             maskPath={hunterMaskRigPath(appearance.biomaskId)}
             placement={maskPlacement} style={fullCanvasImage} />
           <HunterMarksOverlayV146 appearance={appearance} layer="biomask"
             anchor={maskPlacement} />
         </span>
-      </>}
+      </>)}
       {/* V146 skin marks (duel scars) follow the head; they show under the mask. */}
       {!userVariantActive && (appearance.headStyleId === "legacy-clan" || faceCovered) && hunterMountedBoneVisible("head", layerVisibility) && <span data-rig-skin-marks-v146 aria-hidden="true"
         style={{ ...fullCanvasImage, zIndex: 37, transform: cssMatrix(boneMatrix("head")) }}>

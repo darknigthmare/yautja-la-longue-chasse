@@ -17,6 +17,8 @@ const tests = [
   "tests/mimicry-campaign-write-v276.test.mjs",
   "tests/hunt-weapon-effects-v276.test.mjs",
   "tests/hunt-weapon-effects-native-v276.test.mjs",
+  "tests/mimicry-preview-v277.test.mjs",
+  "tests/phg-disc-recovery-native-v277.test.mjs",
   "tests/game-client-ship-flow.test.mjs",
 ];
 const result = spawnSync(process.execPath, ["--test", "--test-reporter=spec", "--test-concurrency=1", ...tests], {

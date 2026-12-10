@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "status": "ROOT_INDEPENDENT_BYTE_REVIEW_PASS",
+  "sourceCommit": "bb237ada04ec487bbfd3c4ae2b380582a8cbe180",
+  "sourceTree": "809f98079d904b01c96e2d32f57757434eb156ed",
+  "workflowRunId": "48451057365",
+  "zip": {
+    "bytes": 1309425,
+    "sha256": "300388bc1f4d4c0b2901e8c603ba744b55478bf9a8837c2fc904e80985d918e9",
+    "crc": "PASS"
+  },
+  "candidate": {
+    "bytes": 1296109,
+    "sha256": "6821de4020be8be47744b230dc04e816c34eda5f2a13ca4c45de24f4c7930fd0",
+    "gitBlob": "82214be25d72772bf2465b3ae6f44e98005a984f",
+    "files": 6685,
+    "entryBytes": 2760812236
+  },
+  "baselineSourceCommit": "5397f06e086169b02e9b349dd8a7f0ddd514940f",
+  "unchangedRowsAndGitObjects": 6684,
+  "added": 0,
+  "changed": 1,
+  "removed": 0,
+  "directlyHashed": 1,
+  "hashedBytes": 32367,
+  "historicalFilesUnchanged": 556,
+  "nativeChanged": [],
+  "nativeAdded": [],
+  "allAppFilesCovered": 2813,
+  "declaredInputsCovered": 3036,
+  "sourceHeads": [
+    {
+      "number": 231,
+      "head": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 252,
+      "head": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 264,
+      "head": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 265,
+      "head": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 266,
+      "head": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 267,
+      "head": "6dba1779ac733f1c1893a4b5de2642891e1ae2e4",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 268,
+      "head": "582cfbdae292e6f0556a55760891b437371b55db",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 269,
+      "head": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 270,
+      "head": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 278,
+      "head": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 279,
+      "head": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 280,
+      "head": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 281,
+      "head": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 282,
+      "head": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 283,
+      "head": "33220c2076147dc45b5c0e594bf39873a42279b7",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 284,
+      "head": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 285,
+      "head": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 287,
+      "head": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 288,
+      "head": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 289,
+      "head": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 290,
+      "head": "8d82b8977787bfda693502f35849f412cec5a3fe",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 292,
+      "head": "f42716b0187e5d555828020953809e407c070e6e",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 293,
+      "head": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 294,
+      "head": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 295,
+      "head": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 296,
+      "head": "d1931effbb491a6f3a667d66b6941ddc9a29f1ef",
+      "retainedInAncestry": true,
+      "gitExit": 0
+    },
+    {
+      "number": 298,
+      "head": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 299,
+      "head": "a17400c39c648524de5febb160fbd6954a6adaec",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 300,
+      "head": "512abc8f8fb072610d182e327ba7a9e9fa10116c",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 301,
+      "head": "bc371ce5ec9a05b6293bc98e5fa6ba38ea2733fd",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 302,
+      "head": "c3857b55ffa144aaa92fe68a828ddac14988471d",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 303,
+      "head": "5995d718ede15852bba072e5a8230fa580f45224",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 304,
+      "head": "2ff5cdd226b0d27cb380e76ebdfc54437954aeaf",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 307,
+      "head": "5cbc1dbfab3122d64bb184c08f475cfc627c8bc4",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 308,
+      "head": "636432384922ca3858512948148b37dfa4bb7f83",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 309,
+      "head": "07b90735663adae2a94fa65cdc34b1321772ec35",
+      "retainedInAncestry": true
+    },
+    {
+      "number": 310,
+      "head": "4424afec33262f5b02f1e099a0a2cae6e0196885",
+      "retainedInAncestry": true
+    }
+  ],
+  "receiptPreservedRaw": true,
+  "scope": "Official declared-input artifact and source ancestry only. Full application CI, native journeys, deployment and human art approval remain separate.",
+  "sourceCheckLog": "{\"result\":\"PASS_CURRENT_SOURCE_INPUTS\",\"sourceRef\":\"bb237ada04ec487bbfd3c4ae2b380582a8cbe180\",\"files\":6317,\"bytes\":202332010,\"inventorySha256\":\"ac11f8225664d3ebc1624a9919effc8c2a989df1b353931f92ef6b2438a93cfe\",\"currentSourceCovered\":true,\"runtimeExecuted\":false,\"historicalInventoryRewritten\":false}\n",
+  "consolidationSummary": ".18512ms)\n\u2714 a fresh public onset after stalled pose publication reaches the real receiver with its current pose first (6.403365ms)\n\u2714 a recent pose rejected by the unchanged 75ms send cadence does not suppress the new voice (4.038111ms)\n\u2714 a stop remains immediate with an old pose and cannot invoke a frame sampler (1.945161ms)\n\u2714 a stopped or absent transport owns no deferred onset and cannot replay it after reopening (1.763016ms)\n\u2714 the 81-slot publication is tied to its exact PR parent, producer and three unchanged native Congo captures (33.979559ms)\n\u2714 the actual GameClient workflow preflight binds HEAD to 81 slots and all 41 original or copied recordings (1159.619507ms)\n\u2714 both exact producers reproduce 78 and 81 slots while the 56/57-slot receipts remain verified (284.948219ms)\n\u2714 the new admission rejects stale HEAD, changed manifest bytes and either changed producer source (2.258001ms)\n\u2714 a missing or byte-corrupted Congo copy cannot reproduce the admitted manifest (372.831669ms)\n\u2714 the additive transition still rejects corruption in any of the original 38 recordings (276.494918ms)\n\u2139 tests 82\n\u2139 suites 0\n\u2139 pass 82\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 14363.392571\n"
+}

@@ -54,6 +54,9 @@ import { hunterMorphologyVariantV250 } from "./hunterMorphologyAssetsV250";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
 import UserHunterVariantEditor from "./UserHunterVariantEditor";
+import { hunterAppearanceHasMask } from "./userHunterVariants";
+import BiomaskFitEditorV1 from "./BiomaskFitEditorV1";
+import { preserveBiomaskFitsV1 } from "./biomaskFitProfilesV1";
 import ProducedBodyStudy from "./ProducedBodyStudy";
 import HunterOfficialVariantArchiveV181, { OFFICIAL_SLOT_LABELS_V181 } from "./HunterOfficialVariantArchiveV181";
 import { applyHunterOfficialVariantV181 } from "./hunterOfficialVariantsV181";
@@ -91,13 +94,15 @@ function earnedForSave(save: SaveGame) {
 export type CustomizationApplyV146 = (save: SaveGame) => SaveGame | null;
 
 export default function HunterPieceForgeV146({
-  save, disabled = false, allowEquipmentUpgrades = false, onPreview, onCommit, onToolUpgrade, onOpenGauntletLocker,
+  save, disabled = false, allowEquipmentUpgrades = false, onPreview, onInspectMask, onCommit, onToolUpgrade, onOpenGauntletLocker,
 }: {
   save: SaveGame;
   disabled?: boolean;
   allowEquipmentUpgrades?: boolean;
   /** Draft appearance for the preview; null restores the saved one. */
   onPreview?: (appearance: HunterAppearance | null) => void;
+  /** Show the equipped draft mask when opening or changing its fit controls. */
+  onInspectMask?: (appearance: HunterAppearance) => void;
   /** Durable change; returns true once the campaign write is confirmed. */
   onCommit: (apply: CustomizationApplyV146, confirmation: string) => boolean;
   onToolUpgrade?: (apply: CustomizationApplyV146, confirmation: string) => boolean;
@@ -149,6 +154,9 @@ export default function HunterPieceForgeV146({
   const activeMorphologyVariantV250 = morphologyVariantV250?.id === draft.userVariant?.variantId
     ? morphologyVariantV250 : null;
   const coverage = useMemo(() => hunterCustomizationCoverageV249(), []);
+  const inspectMask = (appearance: HunterAppearance = draft) => {
+    if (!disabled && hunterAppearanceHasMask(appearance)) onInspectMask?.(appearance);
+  };
 
   const setPieceColor = (zone: keyof PieceColorsV146, value: string | null) => setDraft(current => {
     if (zone !== "light" && zone !== "finish" && value) return applyHunterPigmentToPiece(current, pieceId, zone, value);
@@ -222,7 +230,10 @@ export default function HunterPieceForgeV146({
     </header>
     <div className={styles.tabs} role="tablist">
       {TABS.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id}
-        className={tab === id ? styles.active : undefined} onClick={() => setTab(id)}>{label}</button>)}
+        className={tab === id ? styles.active : undefined} onClick={() => {
+          setTab(id);
+          if (id === "pieces" && pieceId === "biomask") inspectMask();
+        }}>{label}</button>)}
     </div>
 
     {tab === "anatomy" && <div className={styles.panel} data-hunter-anatomy-v178>
@@ -295,6 +306,8 @@ export default function HunterPieceForgeV146({
           </select>
         </label>
         {draft.biomaskId !== null && <p className={styles.note}>{MASK_OPTIONS.find(item => item.id === draft.biomaskId)?.detail ?? "Masque de référence existant"}</p>}
+        <button type="button" className={styles.link} disabled={disabled}
+          onClick={() => { setPieceId("biomask"); setTab("pieces"); inspectMask(); }}>Ajuster le biomask sur cette tête</button>
       </fieldset>
       <fieldset className={styles.group}>
         <legend>Peau et predlocks</legend>
@@ -457,7 +470,10 @@ export default function HunterPieceForgeV146({
     {tab === "pieces" && <div className={styles.panel}>
       <ul className={styles.pieceList}>
         {HUNTER_PIECES_V146.map(item => <li key={item.id}>
-          <button type="button" aria-pressed={item.id === pieceId} onClick={() => setPieceId(item.id)}
+          <button type="button" aria-pressed={item.id === pieceId} onClick={() => {
+            setPieceId(item.id);
+            if (item.id === "biomask") inspectMask();
+          }}
             className={item.id === pieceId ? styles.active : undefined}>
             <span className={styles.swatch} style={{ background: draft.piecesV146?.[item.id]?.primary ?? effectivePrimaryV146(draft, item.id) ?? "transparent" }} />
             {item.label}
@@ -467,6 +483,8 @@ export default function HunterPieceForgeV146({
       <fieldset className={styles.editor} disabled={disabled || (Boolean(draft.userVariant) && NATIVE_ONLY_PIECES_V250.has(pieceId))}
         style={{ border: 0, minWidth: 0, margin: 0 }}>
         <h3>{piece.label}</h3>
+        {pieceId === "biomask" && <BiomaskFitEditorV1 appearance={draft} disabled={disabled}
+          onChange={next => { if (!disabled) { setDraft(next); inspectMask(next); } }} />}
         {draft.userVariant && NATIVE_ONLY_PIECES_V250.has(pieceId) && <p className={styles.note}>
           Ce réglage utilise les calques des gabarits natifs. Cette pièce du corps modulaire n’a pas encore de calque indépendant ; ses couleurs se modifient avec la peau ou les dreadlocks.
         </p>}
@@ -723,7 +741,8 @@ export default function HunterPieceForgeV146({
               }),
               "Tenue enregistrée.")}>Enregistrer ici</button>
             {outfit && <button type="button" disabled={disabled}
-              onClick={() => setDraft(normalizeHunterAppearanceV146(outfit.appearance))}>Essayer</button>}
+              onClick={() => setDraft(current => preserveBiomaskFitsV1(current,
+                normalizeHunterAppearanceV146(outfit.appearance)))}>Essayer</button>}
             {outfit && <button type="button" disabled={disabled} onClick={() => commit(
               withCustomization(state => deleteOutfitV146(state, slot)), "Tenue supprimée.")}>Supprimer</button>}
           </li>;
@@ -751,7 +770,7 @@ export default function HunterPieceForgeV146({
           const decoded = decodeOutfitShareCodeV146(shareInput, raw =>
             normalizeHunterAppearanceV146(raw), earned);
           if (!decoded.ok) { setMessage(decoded.reason === "version" ? "Code d'une version plus récente." : "Code illisible."); return; }
-          setDraft(normalizeHunterAppearanceV146(decoded.appearance));
+          setDraft(current => preserveBiomaskFitsV1(current, normalizeHunterAppearanceV146(decoded.appearance)));
           setMessage(decoded.replaced.length
             ? `Tenue chargée. Éléments indisponibles remplacés ou retirés : ${decoded.replaced.join(", ")}.`
             : "Tenue chargée dans l'aperçu. Confirme pour l'enregistrer.");
