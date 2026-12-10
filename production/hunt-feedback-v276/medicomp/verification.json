@@ -1,0 +1,34 @@
+{
+  "scope": "Node simulation of accepted or refused medicomp admission after real movement; actor position and world-space foot matrices. No browser-rendering or artistic certification.",
+  "baseCommit": "34d2ba95c69ac680d1edefac4ed8ccd5594cb528",
+  "command": "node --experimental-strip-types --test --test-concurrency=1 tests/medicomp-footing-v276.test.mjs",
+  "baseline": {
+    "exitCode": 1,
+    "tests": 3,
+    "pass": 1,
+    "fail": 2,
+    "log": "baseline-node.log",
+    "xAtRunEnd": 388.5153891584497,
+    "xAtAdmissionTick": 390.5324976161861,
+    "xAfter15AdditionalTicks": 395.1210296371509,
+    "driftIn16Ticks": 6.6056404787012
+  },
+  "corrected": {
+    "exitCode": 0,
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "durationMs": 4602.731554
+  },
+  "lint": {
+    "command": "./node_modules/.bin/eslint tests/medicomp-footing-v276.test.mjs",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "sourceHashScope": "The changed production entry point and the regression test only; not a transitive dependency manifest.",
+  "sourceHashes": {
+    "app/game/HuntCanvas.tsx": "f7f41f838afb237b573f3b7015f05730870adefddabd99894b4f57f3ba0a8ec3",
+    "tests/medicomp-footing-v276.test.mjs": "1844b6e520b80363b15f18842b24ad90ffa518f945228e3de53a29407d75787e"
+  }
+}

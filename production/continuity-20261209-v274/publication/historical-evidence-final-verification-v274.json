@@ -1,0 +1,4771 @@
+{
+  "schema": 1,
+  "verifiedAt": "2026-12-09T11:24:09.032688+00:00",
+  "status": "PASS",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "feat/yautja-face-stealth-audio-20261207",
+  "initialHead": "85bee1344bf3c63d9c4b41519ce747ab6cfb8e39",
+  "finalHead": "f10d72cb06e7c9e42d7ba8edee81cf3c0d1553f8",
+  "finalTree": "b07f55ea8e0da6bc22c79dd92b56baba73f94a02",
+  "sourceCommit": "140c0a8873b95b6241c02d0fb33c09c3d48b7599",
+  "manifestSha256": "25e7c69d9d467d5d87dfd3564a1f3e67147b32ed4372786563e614ec8ac4530b",
+  "gitReadMode": "Final commit fetched explicitly with --filter=blob:none --no-tags --no-write-fetch-head. All verification subprocesses use GIT_NO_LAZY_FETCH=1; no blob hydration or working-tree/index read.",
+  "historical": {
+    "count": 724,
+    "allPathsModesBlobsMatch": true,
+    "records": [
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt01/command.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0694323287b90a5c3b4bfa596885b0392a934955"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt01/node-tests.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5938618ff2ea6c9cced4a95a69c50c0db2f4d5e9"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt01/typescript-details.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b718dc4b400493e1803fb6c93381fbbb6cdbad4b"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt01/typescript.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "98174ae0c4e6953358aac21f388b54e17c001672"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt01/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4387f45efe761105f0c0cb90aebf2954bdd24f47"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt02/command.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3da92ee7df3ddfff02e4503a94f410c88fa828e7"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt02/node-tests.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "466e2160e276a5aff761d2180864188504e45f07"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt02/typescript-details.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3cc359c62be71168046d4f0cea57c1b69aaadb1e"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt02/typescript.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "98174ae0c4e6953358aac21f388b54e17c001672"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt02/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0361dd8b186e61776701003834105bd50317ada8"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt03/command.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d33eedc971bed3f6d3778b741c4a4c3d402c75d3"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt03/node-tests.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "47626453f93a0b69a78c72f4d6abe0dcdcd89c8e"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt03/typescript.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d4c1591be79d965e234546c57236430c18b7fc90"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt03/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ebf6f85a95cd3e97ae8c397e003085eee3bd493d"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt04/command.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ee99ea173215fd89b1359bedde6404c66c3cf33c"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt04/node-tests.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "47626453f93a0b69a78c72f4d6abe0dcdcd89c8e"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt04/typescript.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a008d71cc462528feb03afa7ff522fc4fdebb8b2"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt04/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5110e683cbdd1c2730bfbe160e7dce208ece9665"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt05/command.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4594365d333c58a272422bd13f42589e816f75fc"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt05/node-tests.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "47626453f93a0b69a78c72f4d6abe0dcdcd89c8e"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt05/typescript.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "58993c9d0792754057f3306f5bafdcdb2b1a6e37"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-attempt05/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fc4a59e0119b7c7d90c21bfdfd05fc7c683b4fdf"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-write-failure/command.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-write-failure/node-tests.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-write-failure/verification.truncated.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks-write-failure/write-failure.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cd296c03efeb6f37c6ddf9fd0f142c635f673579"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks/command.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f10cad295d7db8be325a416d5fff9be6e4ced2d4"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks/node-reuse-provenance.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c9dfb8529d8b1386ce0fe5ac1ce5e748581b9374"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks/node-tests.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "47626453f93a0b69a78c72f4d6abe0dcdcd89c8e"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks/retry-resource-context.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "76428858131a13ee5e227fcf671d825ca3b08995"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks/typescript-details.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8f0d8ad1f87352e15fee081c2a9879f5cf6a8768"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks/typescript.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "98174ae0c4e6953358aac21f388b54e17c001672"
+      },
+      {
+        "path": "production/continuity-20261208-v272/checks/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7b3763b9db26fbdfc7535a1219621f7e7c1f7f59"
+      },
+      {
+        "path": "production/continuity-20261208-v272/cue-timing-diagnostic/command.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "70ceb59c1ff84d672cb42fee60af678675dd7234"
+      },
+      {
+        "path": "production/continuity-20261208-v272/cue-timing-diagnostic/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b690c1a91d4e2bc08c9fcee9fc6dcf70e9476b88"
+      },
+      {
+        "path": "production/continuity-20261208-v272/evidence-consistency.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5d764fde789583adbbd17a42ed5c495cf4973958"
+      },
+      {
+        "path": "production/continuity-20261208-v272/hunt/01-natural-hunt.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "97b10830d1b8321bf58d22ee5b7a8301dd81a2bd"
+      },
+      {
+        "path": "production/continuity-20261208-v272/hunt/02-thermal-hunt.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cd50a6471f6783ba0d256940a5add8df5fdd2ad5"
+      },
+      {
+        "path": "production/continuity-20261208-v272/hunt/03-leap-preview.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "84f9baaf450a9eeae1499b5b399cad1c99b63ec8"
+      },
+      {
+        "path": "production/continuity-20261208-v272/hunt/04-leap-flight.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "82d5298f7778040148147a43aaf35d0839691b13"
+      },
+      {
+        "path": "production/continuity-20261208-v272/hunt/05-cloak-transition.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e81d4717eafaf11c212ea40d1f1f54554a45e912"
+      },
+      {
+        "path": "production/continuity-20261208-v272/hunt/06-roar-open-face.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9d0c3de7122e769085632305902a2f4d7a10cbfd"
+      },
+      {
+        "path": "production/continuity-20261208-v272/hunt/command.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9129961233a97f8d3835d5f5d1c89fdcccec42e9"
+      },
+      {
+        "path": "production/continuity-20261208-v272/hunt/requested-assets.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6a8c14140f607e83b649d81a2acf7560264ae3f2"
+      },
+      {
+        "path": "production/continuity-20261208-v272/hunt/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "58b269c52f57b12abe7364802d840bbe6a520c99"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles-multiclient/executed-scripts/qa-isles-browser-barrier-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "378268c1c67056d8c6bd374c19684b896a61f4fa"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles-multiclient/executed-scripts/qa-isles-multiclient-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2f4b5113b08b7b61cd216965792b2882ae88618b"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles-multiclient/executed-scripts/qa-isles-runtime-observer-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "07a918fbed5a1c554689063d6b326f865dac6865"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles-multiclient/failure-1.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4a361305dcd28ac39eb05dec3bed4f33c057a159"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles-multiclient/run.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bae0f1ad55931d73bd5adf831d9edbb7e5e8d161"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles-multiclient/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5c1a808cc49cea0659c587c1ae78beca969382ae"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/01-native-feral-rest.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2f8e1a63e8b47573314b15122bff18ec125479f7"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt01/01-native-feral-rest.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "176926b09d99d25bc4327c9e5fd2cde0a0de9f4d"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt01/02-native-feral-speaking.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d6dfd82d9c29331c9a670731aab49e29205f6e6e"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt01/executed-scripts/qa-isles-admission-coordinator-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1bf28ade0cca11186f7bcb7401bb93c5fbacbf9b"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt01/executed-scripts/qa-isles-browser-barrier-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cb015d8d855eaee664c5bced1d927bb718eba288"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt01/executed-scripts/qa-isles-runtime-observer-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ad0ab9cebfc012ca40d93e9906e52e8ecac9f737"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt01/executed-scripts/qa-isles-vocal-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8fd9ac1a8a3860647a92a7e5be90e2e1bda91431"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt01/failure.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dce2f69e97754cc41df9ae7efffb0429d47f603f"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt01/run.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ce3c29074a47df47746f50fc7e600219e8a08ee0"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt01/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4a1418b2b3c79f26c685692f04a2c5e8d0aec143"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt02/01-native-feral-rest.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2f8e1a63e8b47573314b15122bff18ec125479f7"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt02/executed-scripts/qa-isles-admission-coordinator-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "63c86768c7159b188235bc262e99466d9143f2cd"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt02/executed-scripts/qa-isles-browser-barrier-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "378268c1c67056d8c6bd374c19684b896a61f4fa"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt02/executed-scripts/qa-isles-runtime-observer-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "07a918fbed5a1c554689063d6b326f865dac6865"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt02/executed-scripts/qa-isles-vocal-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3d5473165e1d2aec88aeb73e849c73d59335e6f3"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt02/failure.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "665fd36f70c21d64cb00c5ba5af07c581ca1e46b"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt02/run.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2cb8739da4a605a1de1a70c8a4354289ee6bead4"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/attempt02/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "49939f53d8aaa5c9e4fbace3481b684b82b18179"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/failure.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "665fd36f70c21d64cb00c5ba5af07c581ca1e46b"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/restore-attempt02-integrity.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1f9052399facab091bd0e898e37d2c6c37caef42"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/run.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2cb8739da4a605a1de1a70c8a4354289ee6bead4"
+      },
+      {
+        "path": "production/continuity-20261208-v272/isles/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "49939f53d8aaa5c9e4fbace3481b684b82b18179"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/command.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b48dc69d7ec197491744d32a488634270944646d"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/isles-city-cloak-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c2681666d8f66260c92ea8eb74f864ce5f532849"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/isles-city-cloak-no-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "928925b3198568f80a2331dd6a973f97459dbc48"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/isles-feral-cloak-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e73975399e6f94567dee68782575f64bdabe79fc"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/isles-feral-cloak-no-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e73975399e6f94567dee68782575f64bdabe79fc"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/isles-jungle-cloak-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "620931fed67ee9233ff248f8060221696db0a5be"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/isles-jungle-cloak-no-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a8c5be59205ceee194bbc9beb50c0441b81934d4"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/isles-jungle-electro.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ace4f681813e635ce7c2456ca96e18c659427045"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/isles-jungle-predtech.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4e926e6b424a99dcd3b30cd59998f96ceb7c9ae8"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/isles-jungle-thermal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d54d2daec3fca249c14f8d9b1f8c5c27b74d2f3c"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/native-city-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "27a27bb2226ec5e287d4a9f8e5e3c14c92b0810d"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/native-face-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e949598e4d6a1a39f43b1a14524d7220fa820d95"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/native-face-revived-new-voice.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7feee1a6ab1d4fd89063b3df644ce70629f5982a"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/native-face-speaking.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "429e7f3d195243ea95e4da74ae59ce59f74f3efb"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/native-feral-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/native-jungle-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261208-v272/native/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0e8d695fa46e6c40a9141876f2238983a64f7831"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/01-native-coalesced-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "12d1ca6748a644c77e901bbf702f00fde541c61a"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/02-native-new-flash-after-slow-step.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d5c76f127101f3238b696ad969d86dd114fa0f3e"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/03-native-expired-source-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/attempt01/01-native-coalesced-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "12d1ca6748a644c77e901bbf702f00fde541c61a"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/attempt01/02-native-new-flash-after-slow-step.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1fda2d422c103a8473ba55d764975e4bfa69c022"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/attempt01/03-native-expired-source-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/attempt01/command.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0f74e8be8c26f9955f5d5a0e020f1bdf9f94c1a8"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/attempt01/isles-optics-clock-v272.fixture.tsx",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2420386ecfb3e89a79424f37ae5ac5bea057f961"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/attempt01/preserved-files.sha256.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7e38de168cd59addb8f209ed3e51a28884382ab0"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/attempt01/qa-isles-optics-clock-v272.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "00c6b281c697d0dacaaf767144c3252c25712938"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/attempt01/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f32b1155c3f474708bfba80b451091e7e5a8c2d1"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/command.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "192207f9d16fcf8c6114acf80a3be77958b2e9e2"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-clock/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "451e43c75cc8c659854e74718b25d3135c894142"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/01-classic-observes-feral.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "84dfffd7e927cef138ed1d799a1ef4cc7c24e761"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/02-feral-observes-classic.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e1b9768704c589569319c6197813acf7f89804d6"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/03-native-feral.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "89fe4f833418555b2d3c49612b2f30699faf382e"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/04-native-classic.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "224edbf2b450ad59de74e44f7787921928c0ddca"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/05-remote-running.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a3872e8a42a15130296838e6f7da386129283eb5"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/06-first-aim-and-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d11fb0e5866ac794c47f697f2e8a07ebebf11cf9"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/07-before-second-flash.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "13250f21eda3713a957566a2da2c09c298c59285"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/08-source-cloaked-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9293d4fcbb4c539ec4b88dfd5176d55a3b795974"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/09-observer-cloaked-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1af9561b1194c4685eb86630c54ec1d2c3825d9c"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/10-final-source.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1e93ef11c397fab8f3618a065ac8d87b9c6d11c1"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/11-final-observer.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c9067f3bd7eb072250170f7b770ea35ea87fae6c"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/run.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2d38e542eb87bd313dbb9b387d832ec0ce0e06f8"
+      },
+      {
+        "path": "production/continuity-20261208-v272/optics-diagnostic/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f75ac8f514e23c3cb8e51c420e900137b8b19a8d"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/adjacent-source-stability.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "20c955ccaa62b9d6a4d851afdf5da2f334cce106"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/attempt01/adjacent-source-stability.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f7dbb4fcaeb1c299c85945dcfb469f5465baa5b9"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/attempt01/failure.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "95c5e0496c62ddda60eade96f6413703de00b90d"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/attempt01/isles-vision-render-v272.fixture.ts.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1d5811edfee5df5bbb99c6334ddebb7643c9bf51"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/attempt01/qa-isles-vision-render-v272.mjs.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c44becb905ebc14775fb4d8c58a988a6dc3a6c31"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/attempt01/runner.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d2409cf315bb8b12cb482d9bafc432ed18fb5c20"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/attempt01/scene-materials.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "95c5e0496c62ddda60eade96f6413703de00b90d"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/attempt01/source-snapshots.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d5f9f530ef9aa5ea495f29173e92c7eef096269f"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/attempt01/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "47567483d456a8c5df240f88979d6440c1e54a56"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/runner.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2581212ada5f42d140c7a0f85a6c84506c268863"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/scene-materials.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "95c5e0496c62ddda60eade96f6413703de00b90d"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vision-render/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b6d967540f51375b20e93aa86afc7f960e2f813f"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vocal-delivery-diagnostic/run.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cc95267bfeac1b1c0d725ee76b39ece7e7d678f5"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vocal-delivery-diagnostic/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17cdd03126c642de15fa5a77f2bab76f93d3272e"
+      },
+      {
+        "path": "production/continuity-20261208-v272/vocal-onset-diagnostic/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5b291332139f0e4ad2955982978e936f152f5787"
+      },
+      {
+        "path": "production/continuity-20261209-v273/checks/node-tests.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ca09b0d09ec628be24013437900a0d6b61a7d1e9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/checks/typescript-details.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d5e089cfe8ae9d6c71dfcd0f274524e517f43c6c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/checks/typescript.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b2e43ea6b255feaf99ab5de8018b784eeab5a72e"
+      },
+      {
+        "path": "production/continuity-20261209-v273/checks/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "289990fc335c2b44dbbb2889a0ce0568c80c967c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/evidence-consistency.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4aff3a7f8a44b6a3ac000ee59c7c7d2d7b805fbb"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-multiclient21-after/01-realtime-classic-observes-feral.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4bbd38c0cb9f84d492362f20e247c8799c549642"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-multiclient21-after/02-realtime-feral-observes-classic.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "07ba238b4df01177ccc358593c18e0c72e26d060"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-multiclient21-after/03-native-feral.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a699a1da447da8df1dbc66202e643ebf36787d43"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-multiclient21-after/04-native-classic.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a80257e46c978c063cae374572f66fdbedb74cf0"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-multiclient21-after/05-remote-running.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7a60679a68c34056c207194e600342f7a24f6a33"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-multiclient21-after/06-remote-aim-and-lens.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d9888b1e6d3b604574db28f1b858fb6be71b28ba"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-multiclient21-after/07-remote-optical-cloak.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f7099f9c875e37fb40bd06ef1a57be49be2b445e"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-multiclient21-after/failure-0.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "06260afe821c89d56b5ef622dc823c54e1c797d2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-multiclient21-after/failure-1.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c0331a0eca79e12a1ebc52f1a35ddedeecd1b419"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-multiclient21-after/flash-timing-analysis.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2a36f37d155d46ebe096ac4a200583a67a1e9b9a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-multiclient21-after/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b7e1eea97358ee90fd849d3681e6b860e871118f"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-receiver13-after/01-native-feral-rest.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "102c6d65e9228a7169f7a9a2eb0ec180bbe122bf"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-receiver13-after/failure.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "355809295be5b1142cab2ad813210e8e18feac36"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-receiver13-after/runner.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ca07b983b3e4177a010b391296acb3fa911cb7a4"
+      },
+      {
+        "path": "production/continuity-20261209-v273/isles-receiver13-after/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f78fb416e9628fee2df1648430a10066e5cc2e65"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a4c2802ee2c821d91375cbb36040f7db71f8ae2a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "233ebf7e483718842c69222b605783e4d8a521b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ae363dfd02e484df3256a88d747382dc83492654"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "af9261f7f656e1b71ffdce39be7881468db25ed5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d38b662bd201d0687f5957a9641427830f4f8f44"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ea60b4a8b9123348a029c36cf8ac985c82dfc975"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "233ebf7e483718842c69222b605783e4d8a521b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "48cd0aedef4baf61d96c660bbe9080bcf99ca974"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "48cd0aedef4baf61d96c660bbe9080bcf99ca974"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "924461d02eb9bd10d9b3c19e7566d938f8f5e6c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4bb3c652fb2c2e911b0e35dfee6409c48f9465e9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4bb3c652fb2c2e911b0e35dfee6409c48f9465e9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "705f04177e645db1d82c0785bd7888c49d5fe0db"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a386c7237b6757a0ad388e486ed93e4a47160240"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "965a63ec3fa93672f5909c3aa5952fe27ee25842"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f8085e915a420de2fec28267aae80cc0c9da7939"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e0872aece3cc1cc0e30f4135e1672ba048840ecb"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b0fcd571ae069a95cd6f39b2bab9bcccfa57bf01"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a3ceb588274135b751e7e0e13f93b0786c48780"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2c78e14bee33b8ccbda343f61e75da310b5ebb90"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b687fde32be40cd8e033a40b99f2de40266fc5ac"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "27a27bb2226ec5e287d4a9f8e5e3c14c92b0810d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b687fde32be40cd8e033a40b99f2de40266fc5ac"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fb2d51c48ddad543c5610e4bf782d05e6c6feaad"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c022bb3707e268a385801466fecbe2458acc8eff"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2153235613bdf957b057c35ae21447d6e58d3e6b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "159d8ef1a98f773e4fcc22b251697d01959abf60"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0659d4c5b789d431f5d5f84198b3a0e7ce070d1a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9ee291a724e557817a18cb9e0d8c3e234ff2178"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6542ae30f7d6ab826329ddedcf3b6ad7371a4c73"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0f5761298679f046f2baf565decb50260cde5e5a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9eacf3f8f897d3a158521dae062b1f0c35ec59d6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0dc7da061a3ffa06a6dccd8f7f2cb0fedbc555fe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d08419a87e4fcae6da1f1f194af5248685b73e4e"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a3ceb588274135b751e7e0e13f93b0786c48780"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "27a27bb2226ec5e287d4a9f8e5e3c14c92b0810d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dd115d0023afc29a1733988876198137ea61e4ee"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d622279466431aaca5ab59c87d3a6f361c6559ec"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3e3f10759880a25e1af7053a2a5f1462cff33015"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "49c5aea2f314b0476c3ea7c7e9d15abe7917a291"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "14b599e0b5f9172d0319f10ebd35fbc7289d873e"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9b1020eaf3a8a749af79fe4bd667d3874b3fbad9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/city-local-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b2885ef499474f2693f3e5155aef35949813887b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a23aeac5fcf2c05b203344415c50e2a7487d444d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1e41386226975c62c9fbd064f33481ce2db8c3d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "00d5f6e05d37269ea55628a79827176b625e49da"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "262eda7d27a520cb75527e3a623c6fd6b4154152"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ac89e086462da57c5ab3441867143b480813feca"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0063c0aee89e9285050ee236fc6cf1adf4d19679"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0063c0aee89e9285050ee236fc6cf1adf4d19679"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b817c2d42b34375005fbbaa1db807342935c9da9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b95603aef57679a59671c666ff0d8fc13d126974"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "eec0c08c810d108ea0706fc0896bb18d9d964f1d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "af9ed67b4a582b264591f2a0c8c637a1eeb2200c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "396268b200aaca424bce4a413cd60c11a6634b46"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "95efda4dbee7f72319d7f946d9ce5e6c70b50c9d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "44558b762bc8e2a9bc94567098347b6d36613d70"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "650f10d4f597d564f6868bf1f5fff763cd25d0e0"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "895578f61b153bb3e741c500cd644d8418517abc"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "546de973eb3c1d926caa3be13c4dc5bb80ce3e85"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9444d210d89ebd2cc2401ccfc06d64075e3a8dd1"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "add798628091a80b6a40e5e055eee6269ca9dde9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bf3530ff746230f7257ff1112e5efe0196411ce5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fd0abeb273a504fe50200144fbbf8934cb5cfaa6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2cc1e1a57743c66315970136404018d221a4996c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e54f1dbd3c02ee1c1368d0ba0c946af432b20b94"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "55db9e7911e0a224bfa6be1258cbf2a870d3321d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15a8bf81a1762beb6b80e590bc66d4d3ceeff1e"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dc0cde06d26708409ed448800ee46eb19ffa6573"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6355d3ca524c1ae920f3f4bae9b425a07ccaa60b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4b9cea6d3390971ad3fa9183bcdef39b06ce7717"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "663b22da86c5a3a57c20979b3337d47f7bcc6c83"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7400c1eb6712306aa7cfce3b7bc750ff4bcc1d76"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7400c1eb6712306aa7cfce3b7bc750ff4bcc1d76"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/feral-local-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35115b36d871ce5c69d610c052edee63a58a5203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ade7dfb9c679bd781f91ac983d83d13819867a2c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e98c6e78cf6286bd8cc5490170e59463b5de4696"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8c550fc19f913f18f42b8aa682218538054f6818"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e0546ec11d95a9e24c6d4e5449275f6edd7047be"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fb802751297ed72b77bb84f230109c176574fc40"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "05b0301463b59c0fa398d92d416e941e413e382b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d2293e4112754ca6ce127e06686c9b1060aff218"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3ea6319edee1b6b3250feb85d31cf181b44003c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "86cf81a7f1dd0a9570b9c5a3c78c38cf34250d6b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bed33805851c44646a21c68c2f960406e5a64b98"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b98d36b1cfa50ac1165cc27ce78279916d87f5ba"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35ea6d5208378aa456434ad37f3b4f399141512f"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "80e1c22531b6c6af5c50f43227b9bfc6999bf435"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6709cfc5a486b43c1dfb83a0308327d63503df12"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4f94225c7a7f30fd80d6723e659de52397fd9a89"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bc6932c92fc4ec3cf2c49d39e9e5b63bcf2f380b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7d40639666bda74fa57d9a7128dbc8dd3a0d00c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "33f7230f67947488beb5241dbd6c9c878773b338"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "df3749d748e4c73114aa4a874b53ecd69ebf42e7"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0b555bccd35b08eb81aa28dd4eda3f99d3255912"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0f5761298679f046f2baf565decb50260cde5e5a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9eacf3f8f897d3a158521dae062b1f0c35ec59d6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8b9d387149376bd977dd14b969f67b4ad40cafb4"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "526a27e69b84adf4c0ca8ca8350f987a53c737c2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35186d6605b57f2519b7da93e61f3f4a247ae542"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "283877ea061f7c9832bf2294e0834897ae428aa2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "828bc4df4b21b820d41398ef74b141ee1367a357"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d877c46a317421fcc05704e341ae138a03d484b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9065a463f6be5956135b7792e93ccf3f3dad0e15"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5088758b11861a3611c47187c038c31f45a942c3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-local-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7653772939e8ee7ef6de9664ef95a9a0e6ca603d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ade7dfb9c679bd781f91ac983d83d13819867a2c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e98c6e78cf6286bd8cc5490170e59463b5de4696"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8c550fc19f913f18f42b8aa682218538054f6818"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e0546ec11d95a9e24c6d4e5449275f6edd7047be"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fb802751297ed72b77bb84f230109c176574fc40"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "05b0301463b59c0fa398d92d416e941e413e382b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d2293e4112754ca6ce127e06686c9b1060aff218"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3ea6319edee1b6b3250feb85d31cf181b44003c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "86cf81a7f1dd0a9570b9c5a3c78c38cf34250d6b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bed33805851c44646a21c68c2f960406e5a64b98"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b98d36b1cfa50ac1165cc27ce78279916d87f5ba"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35ea6d5208378aa456434ad37f3b4f399141512f"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "80e1c22531b6c6af5c50f43227b9bfc6999bf435"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6709cfc5a486b43c1dfb83a0308327d63503df12"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4f94225c7a7f30fd80d6723e659de52397fd9a89"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bc6932c92fc4ec3cf2c49d39e9e5b63bcf2f380b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7d40639666bda74fa57d9a7128dbc8dd3a0d00c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "33f7230f67947488beb5241dbd6c9c878773b338"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "df3749d748e4c73114aa4a874b53ecd69ebf42e7"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0b555bccd35b08eb81aa28dd4eda3f99d3255912"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0f5761298679f046f2baf565decb50260cde5e5a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9eacf3f8f897d3a158521dae062b1f0c35ec59d6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8b9d387149376bd977dd14b969f67b4ad40cafb4"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "526a27e69b84adf4c0ca8ca8350f987a53c737c2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35186d6605b57f2519b7da93e61f3f4a247ae542"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "283877ea061f7c9832bf2294e0834897ae428aa2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "828bc4df4b21b820d41398ef74b141ee1367a357"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d877c46a317421fcc05704e341ae138a03d484b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9065a463f6be5956135b7792e93ccf3f3dad0e15"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5088758b11861a3611c47187c038c31f45a942c3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/jungle-remote-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7653772939e8ee7ef6de9664ef95a9a0e6ca603d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/observer.js",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "858cedc277ed1b85601afcf35a2a03041fb944ef"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e41df022dd3306c715b335bc69806d95ceea3daa"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/after-01/verification.partial.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "612541c9e28c1004c26cdec517aa136b66d6668f"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a4c2802ee2c821d91375cbb36040f7db71f8ae2a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "233ebf7e483718842c69222b605783e4d8a521b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ae363dfd02e484df3256a88d747382dc83492654"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "af9261f7f656e1b71ffdce39be7881468db25ed5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d38b662bd201d0687f5957a9641427830f4f8f44"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ea60b4a8b9123348a029c36cf8ac985c82dfc975"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "233ebf7e483718842c69222b605783e4d8a521b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "48cd0aedef4baf61d96c660bbe9080bcf99ca974"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "48cd0aedef4baf61d96c660bbe9080bcf99ca974"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "924461d02eb9bd10d9b3c19e7566d938f8f5e6c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4bb3c652fb2c2e911b0e35dfee6409c48f9465e9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4bb3c652fb2c2e911b0e35dfee6409c48f9465e9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "705f04177e645db1d82c0785bd7888c49d5fe0db"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a386c7237b6757a0ad388e486ed93e4a47160240"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "965a63ec3fa93672f5909c3aa5952fe27ee25842"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f8085e915a420de2fec28267aae80cc0c9da7939"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e0872aece3cc1cc0e30f4135e1672ba048840ecb"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b0fcd571ae069a95cd6f39b2bab9bcccfa57bf01"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a3ceb588274135b751e7e0e13f93b0786c48780"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2c78e14bee33b8ccbda343f61e75da310b5ebb90"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b687fde32be40cd8e033a40b99f2de40266fc5ac"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "27a27bb2226ec5e287d4a9f8e5e3c14c92b0810d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b687fde32be40cd8e033a40b99f2de40266fc5ac"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fb2d51c48ddad543c5610e4bf782d05e6c6feaad"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c022bb3707e268a385801466fecbe2458acc8eff"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2153235613bdf957b057c35ae21447d6e58d3e6b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "159d8ef1a98f773e4fcc22b251697d01959abf60"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0659d4c5b789d431f5d5f84198b3a0e7ce070d1a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9ee291a724e557817a18cb9e0d8c3e234ff2178"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6542ae30f7d6ab826329ddedcf3b6ad7371a4c73"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0f5761298679f046f2baf565decb50260cde5e5a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9eacf3f8f897d3a158521dae062b1f0c35ec59d6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0dc7da061a3ffa06a6dccd8f7f2cb0fedbc555fe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d08419a87e4fcae6da1f1f194af5248685b73e4e"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a3ceb588274135b751e7e0e13f93b0786c48780"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "27a27bb2226ec5e287d4a9f8e5e3c14c92b0810d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dd115d0023afc29a1733988876198137ea61e4ee"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d622279466431aaca5ab59c87d3a6f361c6559ec"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3e3f10759880a25e1af7053a2a5f1462cff33015"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "49c5aea2f314b0476c3ea7c7e9d15abe7917a291"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "14b599e0b5f9172d0319f10ebd35fbc7289d873e"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9b1020eaf3a8a749af79fe4bd667d3874b3fbad9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/city-local-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b2885ef499474f2693f3e5155aef35949813887b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/executed-fixture.ts.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bb32a60421007887a8ca21cbe2ce98c01657b34a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/executed-runner.mjs.txt",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "37626813be090b16258b9eee3884920a3fb2a013"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/failure.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2112c2a5c89e135d18da772866b9e9ecad1cf411"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a23aeac5fcf2c05b203344415c50e2a7487d444d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1e41386226975c62c9fbd064f33481ce2db8c3d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "00d5f6e05d37269ea55628a79827176b625e49da"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "262eda7d27a520cb75527e3a623c6fd6b4154152"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ac89e086462da57c5ab3441867143b480813feca"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0063c0aee89e9285050ee236fc6cf1adf4d19679"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0063c0aee89e9285050ee236fc6cf1adf4d19679"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b817c2d42b34375005fbbaa1db807342935c9da9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b95603aef57679a59671c666ff0d8fc13d126974"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "eec0c08c810d108ea0706fc0896bb18d9d964f1d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "af9ed67b4a582b264591f2a0c8c637a1eeb2200c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "396268b200aaca424bce4a413cd60c11a6634b46"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "95efda4dbee7f72319d7f946d9ce5e6c70b50c9d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "44558b762bc8e2a9bc94567098347b6d36613d70"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "650f10d4f597d564f6868bf1f5fff763cd25d0e0"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "895578f61b153bb3e741c500cd644d8418517abc"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "546de973eb3c1d926caa3be13c4dc5bb80ce3e85"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9444d210d89ebd2cc2401ccfc06d64075e3a8dd1"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "add798628091a80b6a40e5e055eee6269ca9dde9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bf3530ff746230f7257ff1112e5efe0196411ce5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fd0abeb273a504fe50200144fbbf8934cb5cfaa6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2cc1e1a57743c66315970136404018d221a4996c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e54f1dbd3c02ee1c1368d0ba0c946af432b20b94"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "55db9e7911e0a224bfa6be1258cbf2a870d3321d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15a8bf81a1762beb6b80e590bc66d4d3ceeff1e"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dc0cde06d26708409ed448800ee46eb19ffa6573"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6355d3ca524c1ae920f3f4bae9b425a07ccaa60b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4b9cea6d3390971ad3fa9183bcdef39b06ce7717"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "663b22da86c5a3a57c20979b3337d47f7bcc6c83"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7400c1eb6712306aa7cfce3b7bc750ff4bcc1d76"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7400c1eb6712306aa7cfce3b7bc750ff4bcc1d76"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/feral-local-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35115b36d871ce5c69d610c052edee63a58a5203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ade7dfb9c679bd781f91ac983d83d13819867a2c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e98c6e78cf6286bd8cc5490170e59463b5de4696"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8c550fc19f913f18f42b8aa682218538054f6818"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e0546ec11d95a9e24c6d4e5449275f6edd7047be"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fb802751297ed72b77bb84f230109c176574fc40"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "05b0301463b59c0fa398d92d416e941e413e382b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d2293e4112754ca6ce127e06686c9b1060aff218"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3ea6319edee1b6b3250feb85d31cf181b44003c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "86cf81a7f1dd0a9570b9c5a3c78c38cf34250d6b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bed33805851c44646a21c68c2f960406e5a64b98"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b98d36b1cfa50ac1165cc27ce78279916d87f5ba"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35ea6d5208378aa456434ad37f3b4f399141512f"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "80e1c22531b6c6af5c50f43227b9bfc6999bf435"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6709cfc5a486b43c1dfb83a0308327d63503df12"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4f94225c7a7f30fd80d6723e659de52397fd9a89"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bc6932c92fc4ec3cf2c49d39e9e5b63bcf2f380b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7d40639666bda74fa57d9a7128dbc8dd3a0d00c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "33f7230f67947488beb5241dbd6c9c878773b338"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "df3749d748e4c73114aa4a874b53ecd69ebf42e7"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0b555bccd35b08eb81aa28dd4eda3f99d3255912"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0f5761298679f046f2baf565decb50260cde5e5a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9eacf3f8f897d3a158521dae062b1f0c35ec59d6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8b9d387149376bd977dd14b969f67b4ad40cafb4"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "526a27e69b84adf4c0ca8ca8350f987a53c737c2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35186d6605b57f2519b7da93e61f3f4a247ae542"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "283877ea061f7c9832bf2294e0834897ae428aa2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "828bc4df4b21b820d41398ef74b141ee1367a357"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d877c46a317421fcc05704e341ae138a03d484b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9065a463f6be5956135b7792e93ccf3f3dad0e15"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5088758b11861a3611c47187c038c31f45a942c3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-local-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7653772939e8ee7ef6de9664ef95a9a0e6ca603d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ade7dfb9c679bd781f91ac983d83d13819867a2c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e98c6e78cf6286bd8cc5490170e59463b5de4696"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8c550fc19f913f18f42b8aa682218538054f6818"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e0546ec11d95a9e24c6d4e5449275f6edd7047be"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fb802751297ed72b77bb84f230109c176574fc40"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "05b0301463b59c0fa398d92d416e941e413e382b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d2293e4112754ca6ce127e06686c9b1060aff218"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3ea6319edee1b6b3250feb85d31cf181b44003c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "86cf81a7f1dd0a9570b9c5a3c78c38cf34250d6b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bed33805851c44646a21c68c2f960406e5a64b98"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b98d36b1cfa50ac1165cc27ce78279916d87f5ba"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35ea6d5208378aa456434ad37f3b4f399141512f"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "80e1c22531b6c6af5c50f43227b9bfc6999bf435"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6709cfc5a486b43c1dfb83a0308327d63503df12"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4f94225c7a7f30fd80d6723e659de52397fd9a89"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bc6932c92fc4ec3cf2c49d39e9e5b63bcf2f380b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7d40639666bda74fa57d9a7128dbc8dd3a0d00c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "33f7230f67947488beb5241dbd6c9c878773b338"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "df3749d748e4c73114aa4a874b53ecd69ebf42e7"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0b555bccd35b08eb81aa28dd4eda3f99d3255912"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0f5761298679f046f2baf565decb50260cde5e5a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9eacf3f8f897d3a158521dae062b1f0c35ec59d6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8b9d387149376bd977dd14b969f67b4ad40cafb4"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "526a27e69b84adf4c0ca8ca8350f987a53c737c2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35186d6605b57f2519b7da93e61f3f4a247ae542"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "283877ea061f7c9832bf2294e0834897ae428aa2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "828bc4df4b21b820d41398ef74b141ee1367a357"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d877c46a317421fcc05704e341ae138a03d484b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9065a463f6be5956135b7792e93ccf3f3dad0e15"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5088758b11861a3611c47187c038c31f45a942c3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/jungle-remote-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7653772939e8ee7ef6de9664ef95a9a0e6ca603d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/observer.js",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "858cedc277ed1b85601afcf35a2a03041fb944ef"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/qa-isolation-correction.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a918fd4b70e6ac6b4b84cbbea8881fe28ade7ee9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "67866e361a656f1c0e8598977759526d5953faeb"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-01/verification.partial.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f1f7342474f280ef7a5e95817a0f0596f2a69e9c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a4c2802ee2c821d91375cbb36040f7db71f8ae2a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "233ebf7e483718842c69222b605783e4d8a521b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ae363dfd02e484df3256a88d747382dc83492654"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "af9261f7f656e1b71ffdce39be7881468db25ed5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d38b662bd201d0687f5957a9641427830f4f8f44"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ea60b4a8b9123348a029c36cf8ac985c82dfc975"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "233ebf7e483718842c69222b605783e4d8a521b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "48cd0aedef4baf61d96c660bbe9080bcf99ca974"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "48cd0aedef4baf61d96c660bbe9080bcf99ca974"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "924461d02eb9bd10d9b3c19e7566d938f8f5e6c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4bb3c652fb2c2e911b0e35dfee6409c48f9465e9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4bb3c652fb2c2e911b0e35dfee6409c48f9465e9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "705f04177e645db1d82c0785bd7888c49d5fe0db"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a386c7237b6757a0ad388e486ed93e4a47160240"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "965a63ec3fa93672f5909c3aa5952fe27ee25842"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f8085e915a420de2fec28267aae80cc0c9da7939"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e0872aece3cc1cc0e30f4135e1672ba048840ecb"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b0fcd571ae069a95cd6f39b2bab9bcccfa57bf01"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a3ceb588274135b751e7e0e13f93b0786c48780"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2c78e14bee33b8ccbda343f61e75da310b5ebb90"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b687fde32be40cd8e033a40b99f2de40266fc5ac"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "27a27bb2226ec5e287d4a9f8e5e3c14c92b0810d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b687fde32be40cd8e033a40b99f2de40266fc5ac"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fb2d51c48ddad543c5610e4bf782d05e6c6feaad"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "c022bb3707e268a385801466fecbe2458acc8eff"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2153235613bdf957b057c35ae21447d6e58d3e6b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "159d8ef1a98f773e4fcc22b251697d01959abf60"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0659d4c5b789d431f5d5f84198b3a0e7ce070d1a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9ee291a724e557817a18cb9e0d8c3e234ff2178"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6542ae30f7d6ab826329ddedcf3b6ad7371a4c73"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0f5761298679f046f2baf565decb50260cde5e5a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9eacf3f8f897d3a158521dae062b1f0c35ec59d6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0dc7da061a3ffa06a6dccd8f7f2cb0fedbc555fe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d08419a87e4fcae6da1f1f194af5248685b73e4e"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5a3ceb588274135b751e7e0e13f93b0786c48780"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "27a27bb2226ec5e287d4a9f8e5e3c14c92b0810d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dd115d0023afc29a1733988876198137ea61e4ee"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d622279466431aaca5ab59c87d3a6f361c6559ec"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3e3f10759880a25e1af7053a2a5f1462cff33015"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "49c5aea2f314b0476c3ea7c7e9d15abe7917a291"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "14b599e0b5f9172d0319f10ebd35fbc7289d873e"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9b1020eaf3a8a749af79fe4bd667d3874b3fbad9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/city-local-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b2885ef499474f2693f3e5155aef35949813887b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "a23aeac5fcf2c05b203344415c50e2a7487d444d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "1e41386226975c62c9fbd064f33481ce2db8c3d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "00d5f6e05d37269ea55628a79827176b625e49da"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "262eda7d27a520cb75527e3a623c6fd6b4154152"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ac89e086462da57c5ab3441867143b480813feca"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0063c0aee89e9285050ee236fc6cf1adf4d19679"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0063c0aee89e9285050ee236fc6cf1adf4d19679"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b817c2d42b34375005fbbaa1db807342935c9da9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b95603aef57679a59671c666ff0d8fc13d126974"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "eec0c08c810d108ea0706fc0896bb18d9d964f1d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "af9ed67b4a582b264591f2a0c8c637a1eeb2200c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "396268b200aaca424bce4a413cd60c11a6634b46"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "95efda4dbee7f72319d7f946d9ce5e6c70b50c9d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "44558b762bc8e2a9bc94567098347b6d36613d70"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "650f10d4f597d564f6868bf1f5fff763cd25d0e0"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fec9688b1e4855fbc6387578d2228219f8722647"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "895578f61b153bb3e741c500cd644d8418517abc"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "546de973eb3c1d926caa3be13c4dc5bb80ce3e85"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9444d210d89ebd2cc2401ccfc06d64075e3a8dd1"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "add798628091a80b6a40e5e055eee6269ca9dde9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bf3530ff746230f7257ff1112e5efe0196411ce5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fd0abeb273a504fe50200144fbbf8934cb5cfaa6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "2cc1e1a57743c66315970136404018d221a4996c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e54f1dbd3c02ee1c1368d0ba0c946af432b20b94"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "55db9e7911e0a224bfa6be1258cbf2a870d3321d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15a8bf81a1762beb6b80e590bc66d4d3ceeff1e"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "cff0ea33ecc5253696f571f5e05b68d5b6d8d2d3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "dc0cde06d26708409ed448800ee46eb19ffa6573"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6355d3ca524c1ae920f3f4bae9b425a07ccaa60b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4b9cea6d3390971ad3fa9183bcdef39b06ce7717"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "663b22da86c5a3a57c20979b3337d47f7bcc6c83"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7400c1eb6712306aa7cfce3b7bc750ff4bcc1d76"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7400c1eb6712306aa7cfce3b7bc750ff4bcc1d76"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/feral-local-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35115b36d871ce5c69d610c052edee63a58a5203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ade7dfb9c679bd781f91ac983d83d13819867a2c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e98c6e78cf6286bd8cc5490170e59463b5de4696"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8c550fc19f913f18f42b8aa682218538054f6818"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e0546ec11d95a9e24c6d4e5449275f6edd7047be"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fb802751297ed72b77bb84f230109c176574fc40"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "05b0301463b59c0fa398d92d416e941e413e382b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d2293e4112754ca6ce127e06686c9b1060aff218"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3ea6319edee1b6b3250feb85d31cf181b44003c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "86cf81a7f1dd0a9570b9c5a3c78c38cf34250d6b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bed33805851c44646a21c68c2f960406e5a64b98"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b98d36b1cfa50ac1165cc27ce78279916d87f5ba"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35ea6d5208378aa456434ad37f3b4f399141512f"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "80e1c22531b6c6af5c50f43227b9bfc6999bf435"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6709cfc5a486b43c1dfb83a0308327d63503df12"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4f94225c7a7f30fd80d6723e659de52397fd9a89"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bc6932c92fc4ec3cf2c49d39e9e5b63bcf2f380b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7d40639666bda74fa57d9a7128dbc8dd3a0d00c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "33f7230f67947488beb5241dbd6c9c878773b338"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "df3749d748e4c73114aa4a874b53ecd69ebf42e7"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0b555bccd35b08eb81aa28dd4eda3f99d3255912"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0f5761298679f046f2baf565decb50260cde5e5a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9eacf3f8f897d3a158521dae062b1f0c35ec59d6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8b9d387149376bd977dd14b969f67b4ad40cafb4"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "526a27e69b84adf4c0ca8ca8350f987a53c737c2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35186d6605b57f2519b7da93e61f3f4a247ae542"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "283877ea061f7c9832bf2294e0834897ae428aa2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "828bc4df4b21b820d41398ef74b141ee1367a357"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d877c46a317421fcc05704e341ae138a03d484b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9065a463f6be5956135b7792e93ccf3f3dad0e15"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5088758b11861a3611c47187c038c31f45a942c3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-local-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7653772939e8ee7ef6de9664ef95a9a0e6ca603d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-cloaked-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "ade7dfb9c679bd781f91ac983d83d13819867a2c"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-dead-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-dead-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-dead-settled.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e98c6e78cf6286bd8cc5490170e59463b5de4696"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-dead.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8c550fc19f913f18f42b8aa682218538054f6818"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-electro-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e0546ec11d95a9e24c6d4e5449275f6edd7047be"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-electro-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "fb802751297ed72b77bb84f230109c176574fc40"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-expired-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6b10fd847334175bbea707890c85e0107132b4d5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-expired-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-expired-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "17eb000369eb21f8169b0633758ac6eb93cb6115"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-fresh-after-expiry.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "05b0301463b59c0fa398d92d416e941e413e382b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-idle-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-idle.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8aac1fd9293d117b3f8d732f45ec2bb6dd593d6a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-normal-fresh.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d2293e4112754ca6ce127e06686c9b1060aff218"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-observer-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "3ea6319edee1b6b3250feb85d31cf181b44003c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-observer-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "86cf81a7f1dd0a9570b9c5a3c78c38cf34250d6b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bed33805851c44646a21c68c2f960406e5a64b98"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-predtech-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b98d36b1cfa50ac1165cc27ce78279916d87f5ba"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-predtech-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35ea6d5208378aa456434ad37f3b4f399141512f"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-pulse-decay.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "80e1c22531b6c6af5c50f43227b9bfc6999bf435"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-pulse-held.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b15449c33ef263247ed0cded71ddd0d7fcf76fbe"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-received-paused.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6709cfc5a486b43c1dfb83a0308327d63503df12"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-relocated-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "4f94225c7a7f30fd80d6723e659de52397fd9a89"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-relocated-pulse-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "bc6932c92fc4ec3cf2c49d39e9e5b63bcf2f380b"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-relocated-pulse-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7d40639666bda74fa57d9a7128dbc8dd3a0d00c6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-relocated-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "33f7230f67947488beb5241dbd6c9c878773b338"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-remasked-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "df3749d748e4c73114aa4a874b53ecd69ebf42e7"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-remasked-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0b555bccd35b08eb81aa28dd4eda3f99d3255912"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-removed-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "0f5761298679f046f2baf565decb50260cde5e5a"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-removed-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "73898202a8de94a372c135ac70c590da060fd522"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-removed.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9eacf3f8f897d3a158521dae062b1f0c35ec59d6"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-resumed-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8b9d387149376bd977dd14b969f67b4ad40cafb4"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-resumed-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "526a27e69b84adf4c0ca8ca8350f987a53c737c2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-revived-new-body.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "b9e30a921eab6a548d7669d0862a8ad0c80ae062"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-revived-new-optics.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9da7b3a339e065b80825861065a760363be3a203"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-revived-new.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "35186d6605b57f2519b7da93e61f3f4a247ae542"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-revived-old.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "283877ea061f7c9832bf2294e0834897ae428aa2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-thermal-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "828bc4df4b21b820d41398ef74b141ee1367a357"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-thermal-return-normal.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "d877c46a317421fcc05704e341ae138a03d484b2"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-visible-expired.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9065a463f6be5956135b7792e93ccf3f3dad0e15"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-visible-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5088758b11861a3611c47187c038c31f45a942c3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/jungle-remote-voice-pulse.png",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "7653772939e8ee7ef6de9664ef95a9a0e6ca603d"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/observer.js",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "858cedc277ed1b85601afcf35a2a03041fb944ef"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f7936054b80d9f1d8643ad9ad68049fe06f31cd9"
+      },
+      {
+        "path": "production/continuity-20261209-v273/optics-upload/baseline-02/verification.partial.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6bdc0c8ca4c362563ed354686b08b0e77d013be3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/recovery/publication-v272.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "edb345b508abd311f0b6e6dc6998f0927bdd78db"
+      },
+      {
+        "path": "production/continuity-20261209-v273/recovery/v272-objects.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "85bbe7dec259c9666188fbe5aa248f5aa1ff764f"
+      },
+      {
+        "path": "production/continuity-20261209-v273/render-profile-after-v273/instrumentation.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8f9fa95dc441b23e341cce1ccaf06d73e7639384"
+      },
+      {
+        "path": "production/continuity-20261209-v273/render-profile-after-v273/runner.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "854fa565e54b47e810be3926c52f06658b997ddc"
+      },
+      {
+        "path": "production/continuity-20261209-v273/render-profile-after-v273/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9adc2caf026c90575c770617522d68fa762a66f5"
+      },
+      {
+        "path": "production/continuity-20261209-v273/render-profile-baseline-v272/instrumentation.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "486a4d8a892b1d7a40f153621f3fd6eebd3bd7bc"
+      },
+      {
+        "path": "production/continuity-20261209-v273/render-profile-baseline-v272/runner.log",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "53adea17397b7d1d39bebc8e242fb340142ab2b3"
+      },
+      {
+        "path": "production/continuity-20261209-v273/render-profile-baseline-v272/verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "5104b5065691c4544cfe642ca775b3c09d89b2a0"
+      }
+    ]
+  },
+  "exactDelta": {
+    "count": 724,
+    "onlyManifestPathsChanged": true,
+    "rawDeltaSha256": "705a4cf51cd9643257b04ab8f29f797b63b310f6a03541f7e05a00f5b6bbae5f"
+  },
+  "application": {
+    "count": 10,
+    "allExpectedBlobsMatch": true,
+    "records": [
+      {
+        "path": "app/game/HuntCanvas.tsx",
+        "expectedBlob": "98dc88720dfd02c270824ac0115117a7b34ba5b1",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "98dc88720dfd02c270824ac0115117a7b34ba5b1"
+      },
+      {
+        "path": "app/game/IslesModeV1.tsx",
+        "expectedBlob": "e0348c605d2f7ace7a943444639b3851d334cce7",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e0348c605d2f7ace7a943444639b3851d334cce7"
+      },
+      {
+        "path": "app/game/huntFacePerformance.ts",
+        "expectedBlob": "083356ac02c3c1af2a9a682510539a904d3a4eed",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "083356ac02c3c1af2a9a682510539a904d3a4eed"
+      },
+      {
+        "path": "app/game/isles/islesHunterPresentationV269.ts",
+        "expectedBlob": "8dd3211e548f583e38cb3d533325488c2f17c5b1",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8dd3211e548f583e38cb3d533325488c2f17c5b1"
+      },
+      {
+        "path": "app/game/isles/islesNetClientV1.ts",
+        "expectedBlob": "f11ef06c844e4459625f57634b74660cb6b345e0",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "f11ef06c844e4459625f57634b74660cb6b345e0"
+      },
+      {
+        "path": "app/game/isles/islesRealtimeV1.ts",
+        "expectedBlob": "e16399f60f948856ec69b29fa0a19953e41fec2c",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "e16399f60f948856ec69b29fa0a19953e41fec2c"
+      },
+      {
+        "path": "app/game/isles/islesRemoteHunterV269.ts",
+        "expectedBlob": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "8c34475ea6bdec6a40b6bdbfd02542c3c5184796"
+      },
+      {
+        "path": "app/game/isles/islesSceneV1.ts",
+        "expectedBlob": "6c30258abed59b4babbf362c0dc87882127de656",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "6c30258abed59b4babbf362c0dc87882127de656"
+      },
+      {
+        "path": "app/game/isles/islesVisionV268.ts",
+        "expectedBlob": "9c5d240cee93d89d6305c0657377eb917d1de096",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "9c5d240cee93d89d6305c0657377eb917d1de096"
+      },
+      {
+        "path": "app/game/isles/islesVocalOnsetV272.ts",
+        "expectedBlob": "155c28406f7e06ff26cb4ca6aed35a0cac884556",
+        "mode": "100644",
+        "type": "blob",
+        "blob": "155c28406f7e06ff26cb4ca6aed35a0cac884556"
+      }
+    ]
+  },
+  "productionSubtree": {
+    "final": "d65c42e397fd3bdcb0f3353009388bc98c831adc",
+    "source140c": "d65c42e397fd3bdcb0f3353009388bc98c831adc",
+    "identical": true
+  },
+  "commitChain": {
+    "count": 51,
+    "singleParentChainAndRawCommitHashesVerified": true,
+    "records": [
+      {
+        "sha": "22e58da314d0621ce5165ef22e4e1cbd7e0afbb4",
+        "tree": "40ccd3f2a7843a29b96dbc494ec58b5045b428e8",
+        "parent": "85bee1344bf3c63d9c4b41519ce747ab6cfb8e39",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "ffe0b3d3cd1f6ea018e9a1fd8350a0bd900f7e4f",
+        "tree": "5d66873c59f6b2b3fcc102f6809f41e1eebc8ab0",
+        "parent": "22e58da314d0621ce5165ef22e4e1cbd7e0afbb4",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "eba71e461a449a39beb98e2c8c8aa7d5c19003c0",
+        "tree": "7f432c2706f868616762e3dfb75aed3a397b84bf",
+        "parent": "ffe0b3d3cd1f6ea018e9a1fd8350a0bd900f7e4f",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "2d71523de1e55f408505d7130ef8ae4131395fd0",
+        "tree": "95ee157d934be06afeb1bebfc6ce5a04eca18ecc",
+        "parent": "eba71e461a449a39beb98e2c8c8aa7d5c19003c0",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "6db3c48bf629a080bd026c3cec1e8aa8104dad75",
+        "tree": "6b4d97f25705d273e25aaed61418c09367639981",
+        "parent": "2d71523de1e55f408505d7130ef8ae4131395fd0",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "c087bf1dc9daf920b66afd340f8ecb1fb25f885f",
+        "tree": "55278db60d6bde537b6b0cdfd792e1fa2206b6e0",
+        "parent": "6db3c48bf629a080bd026c3cec1e8aa8104dad75",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "35932e904362a5c6fe178c869a7da469fc1254db",
+        "tree": "d5f49a598357f4649c80b4bd2f7a5a00949f9a3f",
+        "parent": "c087bf1dc9daf920b66afd340f8ecb1fb25f885f",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "714e6b24b3a14a97cb62b15a2fb18093f8ad7a00",
+        "tree": "2679e1c9ef89226c1ed8a5a614459258fb95b417",
+        "parent": "35932e904362a5c6fe178c869a7da469fc1254db",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "680e108b3073349bbb424b276fa2c707a07c9b9e",
+        "tree": "57cd152b50a8ba291252758a690e52888561031e",
+        "parent": "714e6b24b3a14a97cb62b15a2fb18093f8ad7a00",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "620ce8e50943894369480528502d62815a9dc46e",
+        "tree": "b534092021b04607210a6c359ffb556caa71894e",
+        "parent": "680e108b3073349bbb424b276fa2c707a07c9b9e",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "60d7d39141d87d18c234cdf3eafff30735db7890",
+        "tree": "72ded131fbce2eb16e507eb48f6036f8df62f75e",
+        "parent": "620ce8e50943894369480528502d62815a9dc46e",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "d541d62dc679357079a6efe50a3035dc5913fdbc",
+        "tree": "3c0f8ae49f3d9248c2a40509d5906ecec7357b89",
+        "parent": "60d7d39141d87d18c234cdf3eafff30735db7890",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "933a2e8233b232bf785ed0eb12093b175b0ab929",
+        "tree": "93d9e5bfbb224d6d6ace8213bd03305e1d8fd7da",
+        "parent": "d541d62dc679357079a6efe50a3035dc5913fdbc",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "4c7d4ea56ff9b2a33cf03279d043d363a7c2059a",
+        "tree": "e1aa312af48da291b4aef6f5c21ebf72855557e1",
+        "parent": "933a2e8233b232bf785ed0eb12093b175b0ab929",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "195b18902156d0a1019ac9107d37b47ccd023602",
+        "tree": "d0742524a8d1642f1acefc09efebe201c527cbb4",
+        "parent": "4c7d4ea56ff9b2a33cf03279d043d363a7c2059a",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "f2522026dfcac2549fdf8c2b940742e937d6011c",
+        "tree": "d0a7988b55d530dacc5bba69b559c20e1b2abd2f",
+        "parent": "195b18902156d0a1019ac9107d37b47ccd023602",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "7ed2b0bec34fcb65413d3ea9babe819c25ffcd8e",
+        "tree": "e31db49ac903e245391b465746bad9f81b038ecf",
+        "parent": "f2522026dfcac2549fdf8c2b940742e937d6011c",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "5cc2236771fefbf37dd2a3bb18c932c8154d7a08",
+        "tree": "18af427d11939fbb4578d1e2364d3531c4195abe",
+        "parent": "7ed2b0bec34fcb65413d3ea9babe819c25ffcd8e",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "7cd0598179442753d1c65580cc16e55a1e44e6fa",
+        "tree": "d6f7cadd0ca03c9bd0f64999b8f08763fece5bf3",
+        "parent": "5cc2236771fefbf37dd2a3bb18c932c8154d7a08",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "3510dd2d5381c368fd96a476b581e2fac3784fda",
+        "tree": "30331aa0122c4ab4a464fcc995cbf325635ca449",
+        "parent": "7cd0598179442753d1c65580cc16e55a1e44e6fa",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "e230ac6026caaefac2bf3dbb04f0059f59f490ae",
+        "tree": "e69de2cad1b26f290f890b77aebf2c24b98d6e91",
+        "parent": "3510dd2d5381c368fd96a476b581e2fac3784fda",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "0de843db8bb804a9818e0746e933d833193a707a",
+        "tree": "70f49c5868706d549f0d0b8270f3a68b36c2c523",
+        "parent": "e230ac6026caaefac2bf3dbb04f0059f59f490ae",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "b6023b66248560c435d5aed49e8cc7851dd163a3",
+        "tree": "fe59e7a0410e358c540f5c14b9c1bda705607043",
+        "parent": "0de843db8bb804a9818e0746e933d833193a707a",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "6a7a18c39ed4983b4b0e8f8a0a61cc2d2ac9b434",
+        "tree": "8600a6b53d33302ebcbbcd6fb2a5d367b05566d7",
+        "parent": "b6023b66248560c435d5aed49e8cc7851dd163a3",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "91c627ee6efb2fa83ab1960e738e54dd672206ab",
+        "tree": "364b4a54f984d19376ab5c7743b4519c5031dcf2",
+        "parent": "6a7a18c39ed4983b4b0e8f8a0a61cc2d2ac9b434",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "0a38fdc2af86c98eec95ec406b9c20a560d5764f",
+        "tree": "aa76053bfdace9cffb874505ce3455388a9f3002",
+        "parent": "91c627ee6efb2fa83ab1960e738e54dd672206ab",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "074f0008e29d6a98801c32da3e96994d22868090",
+        "tree": "80d66376b56cf8496e08e515ce1f7a6a286aac20",
+        "parent": "0a38fdc2af86c98eec95ec406b9c20a560d5764f",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "ce965c6b5c1e5807d127dbb57ee38ba91f377c6b",
+        "tree": "c7e8108ee0070ac7fcfdd1eaac10261c40e3f7a7",
+        "parent": "074f0008e29d6a98801c32da3e96994d22868090",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "469a6f4a51a6d64cfbb5713df736ed59e180975b",
+        "tree": "fac7bbeab9ef7b19874f8dc6cbd427ba03fc3946",
+        "parent": "ce965c6b5c1e5807d127dbb57ee38ba91f377c6b",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "b3a799f95509141ccdc8dff314fef347b572f464",
+        "tree": "b7129ea5b749e21da733a4afae153b7a48ab302b",
+        "parent": "469a6f4a51a6d64cfbb5713df736ed59e180975b",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "89c88804e45aa92abede9010ef279b6ea5858ed8",
+        "tree": "5905afddb67ec709ffc2f95b55d303ae251bab55",
+        "parent": "b3a799f95509141ccdc8dff314fef347b572f464",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "83abc47f810e92889c42ecd0405aef3cf0bcec99",
+        "tree": "e20e923bf5e562b186e7d07f7662a90582b932bc",
+        "parent": "89c88804e45aa92abede9010ef279b6ea5858ed8",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "178b66b93b70aa91b77c318fc5e041038b886923",
+        "tree": "e0a436e0959af5e7afc6aa57250e3d813c39c393",
+        "parent": "83abc47f810e92889c42ecd0405aef3cf0bcec99",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "9a256e53d57c5146011f721bd00bb2cf0f66d7f6",
+        "tree": "6678029c43245b7bdccc6abbe43145ef22df621e",
+        "parent": "178b66b93b70aa91b77c318fc5e041038b886923",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "5a2dee13d850d38451e5e769ca6f9e41d21f2dda",
+        "tree": "49a5ec0c2a1ee6f1edf2e6826a4eee818546a92f",
+        "parent": "9a256e53d57c5146011f721bd00bb2cf0f66d7f6",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "55b14152dec2188c74f0a5ce8b89dc1501e34e04",
+        "tree": "76ec553aeaecaa226d42c2ecd73d30e66994df76",
+        "parent": "5a2dee13d850d38451e5e769ca6f9e41d21f2dda",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "dc475380f6d5bab970844284846b26e2427bce24",
+        "tree": "4af6e6fd09c35e07dffa8bfb696dfabc92481a31",
+        "parent": "55b14152dec2188c74f0a5ce8b89dc1501e34e04",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "6bc7b3c1ad7efc1576b0b4c9ecb3237576fb36d5",
+        "tree": "763d4b5f105e6e64c61a15f0263b76a8f0eaaa13",
+        "parent": "dc475380f6d5bab970844284846b26e2427bce24",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "4a55d2270d983303ba76cd7ab94275113a9d1c57",
+        "tree": "feda69d7144618a0d93faa82fe33caae97e4591e",
+        "parent": "6bc7b3c1ad7efc1576b0b4c9ecb3237576fb36d5",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "3cb3604a7ffe625e5d910e2007ee2478c36032c7",
+        "tree": "7e60c23ac6edcde22a1eb6ad276c52fa51d083e1",
+        "parent": "4a55d2270d983303ba76cd7ab94275113a9d1c57",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "1a54102d4ab58adb0864fdfb2b37f4366df7bef3",
+        "tree": "5ed6ebf888338fb78f63dad893382003a0cf22b2",
+        "parent": "3cb3604a7ffe625e5d910e2007ee2478c36032c7",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "eb8b11ccc7fcbcc869c766b7bec8aa19ee3178ef",
+        "tree": "0daff4f706484b8970d6495ba34f0af23d5199b8",
+        "parent": "1a54102d4ab58adb0864fdfb2b37f4366df7bef3",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "18c0faf4430b677a157059c71c4e1373c1a7fe68",
+        "tree": "19df33e09ef7712b6812a6ae17d2cec155e5b5a7",
+        "parent": "eb8b11ccc7fcbcc869c766b7bec8aa19ee3178ef",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "3a9d374c89f02b07df9c9487ca2b3563821a7354",
+        "tree": "d66044ff345aecc0dea7606353e1684cc40b6276",
+        "parent": "18c0faf4430b677a157059c71c4e1373c1a7fe68",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "a58e64cd8b21592d4dae486b118457bf9475ddc9",
+        "tree": "c770359369124d483581db12e898e56b5003892e",
+        "parent": "3a9d374c89f02b07df9c9487ca2b3563821a7354",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "5b4d7ed26043438e2cdf9c7245c3c8aca2bf649a",
+        "tree": "cde7e87fb2f05444095edab0e0c76832f8bb387e",
+        "parent": "a58e64cd8b21592d4dae486b118457bf9475ddc9",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "70745aae8fd24242a1c41cfc92b463043ec1f275",
+        "tree": "5ee483f65f0defbf2c767033e71f25c8ee0b32af",
+        "parent": "5b4d7ed26043438e2cdf9c7245c3c8aca2bf649a",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "beb4cd96c5b77b554f5443b59f94808bcd2214df",
+        "tree": "ea738422ab2f25c5eba7a9e2e38c3f18e45ec4e3",
+        "parent": "70745aae8fd24242a1c41cfc92b463043ec1f275",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "f40ccc08a246785059ef8af9fcebe7c6588bad58",
+        "tree": "38a475b1c34974e760e3fc201fc91e90eab10735",
+        "parent": "beb4cd96c5b77b554f5443b59f94808bcd2214df",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "1d14f14ea2ec07f3711e356e4f8f03d6d6cc47d6",
+        "tree": "364ed7af16733fed06de5cd9027a730398327a15",
+        "parent": "f40ccc08a246785059ef8af9fcebe7c6588bad58",
+        "rawSha1Verified": true
+      },
+      {
+        "sha": "f10d72cb06e7c9e42d7ba8edee81cf3c0d1553f8",
+        "tree": "b07f55ea8e0da6bc22c79dd92b56baba73f94a02",
+        "parent": "1d14f14ea2ec07f3711e356e4f8f03d6d6cc47d6",
+        "rawSha1Verified": true
+      }
+    ]
+  },
+  "wholeTreeDifferenceFrom140c": {
+    "paths": [
+      "app/game/isles/islesSceneV1.ts"
+    ],
+    "onlyAuthorizedSceneV274Differs": true
+  },
+  "limitations": [
+    "This validates publication and exact Git object identity; no new gameplay, artistic or performance result is asserted.",
+    "V274 core recipes/proofs and the final ancestry-preserving merge are delegated separately to root."
+  ]
+}

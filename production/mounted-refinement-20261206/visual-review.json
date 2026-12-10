@@ -1,0 +1,47 @@
+{
+  "review": "Independent parent review of final captured pixels",
+  "status": "REVIEWED-with-artistic-limits",
+  "artStatus": "generated-unvalidated",
+  "certifiedOneToOne": false,
+  "captures": [
+    {
+      "path": "production/mounted-refinement-20261206/pose/final/series02-rhino-rider-selected-right.png",
+      "sha256": "f026dc86881796f6aec0b295b0e95e70915ee652e8133a518674c4a206d9bbc1",
+      "observation": "Mains fermées raccordées aux poignets et au pommeau ; tibia proche descendant sur le flanc ; jambe éloignée occultée."
+    },
+    {
+      "path": "production/mounted-refinement-20261206/pose/final/series02-rhino-rider-attack-clearance.png",
+      "sha256": "917b2115e39dbdc06c7eb2dd957448ad8aa8051881b29329a8820b57bb508df8",
+      "observation": "Au pic d’attaque : aucun fragment isolé de genouillère éloignée ; deux prises lisibles et canon dégagé."
+    },
+    {
+      "path": "production/mounted-refinement-20261206/pose/final/series02-biomech-rider-hurt-clearance.png",
+      "sha256": "f315280167456fb53dbd3c0cb3301b499babf2c3958aed0920f5e7a9ff812969",
+      "observation": "Réaction et miroir : canon au-dessus du cou, doigts en prise, jambe proche reliée à sa hanche."
+    },
+    {
+      "path": "production/mounted-refinement-20261206/carry/browser/rhino-carry-right.png",
+      "sha256": "d5caaacb8de9fec9992c7d040e8af47732ac872a71e9de61dc6b7cfab9df9e1d",
+      "observation": "Lance sélectionnée au dos, canon dégagé, mains au pommeau et silhouette cadrée."
+    },
+    {
+      "path": "production/mounted-refinement-20261206/carry/browser/biomech-carry-right.png",
+      "sha256": "74f326ca2d6903053d41c6a581559e07ddf0eafbd05f38b4e418e94cd63d4665",
+      "observation": "Deux armes sélectionnées visibles au dos ; mains fermées et appui proche dans l’étrier."
+    },
+    {
+      "path": "production/mounted-refinement-20261206/falmer/browser/biomech-frame-7.png",
+      "sha256": "ac1786cde5802db1a7a6e062009880a62420b46de5a0b081a33ceee799c5822c",
+      "observation": "Personnage entier visible et masque ouvert porté ; agrandissement cohérent avec l’état original."
+    },
+    {
+      "path": "production/mounted-refinement-20261206/grip-hands/browser/hands-dark-background.png",
+      "sha256": "5ec5987e12b5ed55b28bba9f0daccb4c0958cd7fea159880ba8ebdb4b9e0ded5",
+      "observation": "Seize contours de mains visibles sans rectangle ni halo coloré sur le fond du navigateur."
+    }
+  ],
+  "limits": [
+    "Static sampled review; sequence sampling and complete geometric sweep are recorded separately by the pose workstream.",
+    "Source torso perspective remains frontal; no claim of newly drawn side-view anatomy."
+  ]
+}

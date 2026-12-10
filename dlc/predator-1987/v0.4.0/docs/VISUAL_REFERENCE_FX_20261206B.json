@@ -1,0 +1,374 @@
+{
+  "id": "predator1987-fx-reference-20261206b",
+  "film": "Predator (1987)",
+  "createdAt": "2026-12-06",
+  "referenceGallery": "https://www.avpgalaxy.net/predator-movies/predator/gallery/blu-ray-captures/",
+  "methodFr": "Captures consultées visuellement ; nouvelles ressources générées séparément et copies natives contrôlées par SHA-256. Les JPEG de référence restent hors du dépôt. Les liens, empreintes et observations permettent de retrouver les plans.",
+  "references": [
+    {
+      "frame": 8,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-008.jpg",
+      "sha256": "741b978f8caa8eafcfaa523bffd49789a49c886a8affd6cd23b4da84ad6c56bc",
+      "observationFr": "Huey en approche basse ; voile gris de rotor au ras du sol, sans mur de poussière brun.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 9,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-009.jpg",
+      "sha256": "07f5d413eb81a07e81cf64b8e8000792fd1e9f348de6191b433bf6a73516f811",
+      "observationFr": "Base côtière, plusieurs appareils et silhouettes ; la traînée pâle suit le niveau du sol.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 488,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-488.jpg",
+      "sha256": "39c85a57332849e26f07bbbce6fb4fd5910a1aed97825b0c4061abd760a283fe",
+      "observationFr": "Dutch tombe devant la cascade ; cette image guide la chronologie, pas la forme du nouvel embrun.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 489,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-489.jpg",
+      "sha256": "763464ac5f56fd803510fb5544fd3a9ce1713d01363082430b5ca8593b3eb48f",
+      "observationFr": "Bassin au pied de la cascade : eau blanche et brume, sans couronne d’impact de Dutch isolable.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 490,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-490.jpg",
+      "sha256": "a1b209a1fc57f0c39e1a0cce7067c20066aaaa4097edc2f291ccf42059923aac",
+      "observationFr": "Dutch est vu sous l’eau ; ce plan ne justifie pas un sprite de chute debout dans le bassin.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 504,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-504.jpg",
+      "sha256": "8e9af4009b67c6f3ce5a0bb2a480c643cd171837b346eaa53fc460868022119e",
+      "observationFr": "Silhouette du Hunter partiellement camouflée derrière les racines, avec plusieurs petits éclats bleus.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 505,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-505.jpg",
+      "sha256": "38aa51e2cfa8ef9d3379d803d2ba81e5fa9029c874707640b823ab66ea97b11f",
+      "observationFr": "Hunter rapproché avec arcs bleus sur l’armure et le masque ; les arcs varient entre plans.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 506,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-506.jpg",
+      "sha256": "b4a4fdc2651f654197210623253078a370e6b73ef39683dbb59d0fee5d112b74",
+      "observationFr": "Plusieurs filaments bleus brillants sur le masque, le torse et le bras.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 507,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-507.jpg",
+      "sha256": "f91ff20781de35695e73e74912615723bf3eda1b414f4f05f6fe3dcd04e64f2c",
+      "observationFr": "Autre phase de la défaillance : petites taches bleues dispersées et affichage rouge du poignet.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 536,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-536.jpg",
+      "sha256": "e2e2e3885875e59e7e04ce76a3d5e2e163fe45d0108a155e563fc8e1d567dade",
+      "observationFr": "Dutch prépare un petit foyer partiellement masqué près des racines ; aucune géométrie complète de grand bûcher.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 542,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-542.jpg",
+      "sha256": "1b7799451a038f150cb3eadc9aaadc1d9b69e1a35eb28e292e05776aa1752e3a",
+      "observationFr": "Dutch éclairé par une flamme proche du bas du cadre ; plan insuffisant pour mesurer un feu autonome.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 543,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-543.jpg",
+      "sha256": "5e83d40d6bcb2f69161f831947e4aefc00731e60a09e423bcc9143efa2175ce8",
+      "observationFr": "Dutch brandit une torche en hauteur ; ce plan ne prouve pas un grand feu de camp au sol.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 546,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-546.jpg",
+      "sha256": "8ee3b21ecdf388ffbde6e34626f663677a4bddc0972642f009fdc4a68c6b8779",
+      "observationFr": "Points rouges et faisceaux de visée dans la brume ; aucun nouveau dessin n’est produit ici.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 556,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-556.jpg",
+      "sha256": "6cc5ca1ebd0689c1b7aef835a24729856abb6d530d0059dd5d476eb67df2116a",
+      "observationFr": "Impact nocturne avec flammes claires, braises et fumée autour de troncs.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 557,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-557.jpg",
+      "sha256": "2280fcc891addd6a1907f29e9ce44ff415aff3680babd2782902d7cf2e36b7d6",
+      "observationFr": "Hunter devant les flammes et arcs de camouflage ; non utilisé pour régénérer son corps.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 558,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-558.jpg",
+      "sha256": "ac9d45146dc65836e39235396deb40c9e6cf6d107d402433ce3b3fe2fb1fac70",
+      "observationFr": "Éclairage très intense de la végétation durant un tir ; ce n’est pas le flash de l’autodestruction.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 559,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-559.jpg",
+      "sha256": "6594ed77e0a41a43937505703903ce8584f29a28a313c8f972c80936f6cacee6",
+      "observationFr": "Éclat au niveau du canon d’épaule ; ne pas assimiler ce gros plan aux débris près des troncs.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 560,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-560.jpg",
+      "sha256": "c8b6bcc9210a2ace13c0e817a830444cf158d7fa39c93c60318fda6546c541bc",
+      "observationFr": "Étincelles chaudes descendant près de troncs de la jungle nocturne.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 630,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-630.jpg",
+      "sha256": "7c5ffa56d02117959da68cfdd241fc709e48a23ef4066ab47db885ee1a73ae59",
+      "observationFr": "Gros plan du compteur rouge du poignet ; déjà couvert par une ressource existante.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 631,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-631.jpg",
+      "sha256": "b87ac80d0c6bc9193cf080f14180d8f7ef0fc243681d657b6f502ca555283b60",
+      "observationFr": "Gros plan de la face du Hunter ; non utilisé pour cette série d’effets.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 632,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-632.jpg",
+      "sha256": "ac6bcb15da049417ea206cdb41da1d43b485c22fd5ed285e69121ccdcb920cd1",
+      "observationFr": "Dutch s’éloigne dans la jungle tandis que la zone arrière s’illumine en bleu.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 633,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-633.jpg",
+      "sha256": "9431de1a4e618f81241d1100d6e567de8c2d406edd7f27d09c078ff4405db12b",
+      "observationFr": "Pilote de l’extraction vu en cabine ; ne pas confondre avec le pilote vu de dos lors de l’insertion.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 634,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-634.jpg",
+      "sha256": "9627dfdbbc0fabfbf337339b9897e797395a82c26bbdbda3b3f0ed4742ea6f4c",
+      "observationFr": "Gros plan de Phillips en cabine.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 635,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-635.jpg",
+      "sha256": "23031c1a57d7b3a32b775309e5134cafe31e065d779918e7f2e25f3c8991533a",
+      "observationFr": "Panorama du champignon de fumée vu à travers le pare-brise : montant supérieur, droit et bas visibles.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 636,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-636.jpg",
+      "sha256": "c3973025fd57312368544779734ffc9b14589f83625ef9cbfb1ed450ab40cf33",
+      "observationFr": "Dutch devant la zone dévastée, couvert de poussière.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    },
+    {
+      "frame": 637,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-637.jpg",
+      "sha256": "3e1ce4edbed40ecbcb31386e4afd8933aadbc65a7c26fb772d7d47eea2bab080",
+      "observationFr": "Zone dévastée avec fumée ; ce plan fixe ne permet pas de mesurer une onde de choc en propagation.",
+      "inspection": "assistant-visual",
+      "humanValidated": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "cloak-malfunction-arcs",
+      "file": "assets/cloak-malfunction-arcs.png",
+      "provenance": "art-source/cloak-malfunction-arcs.json",
+      "sha256": "e46dc8b7cefef34c9585f95f7bb5809f346ed69dab32ff8fe17873d4f4064237",
+      "width": 1024,
+      "height": 1536,
+      "alphaExtrema": [
+        0,
+        252
+      ],
+      "referenceFrames": [
+        506,
+        507
+      ],
+      "limitations": [
+        "Effet isolé adapté depuis les arcs bleus visibles sur le Hunter ; le dessin et la succession temporelle ne sont pas une extraction image par image du film.",
+        "Un seul patch fixe réutilisé à plusieurs points d’attache. Le scintillement calculé par le moteur ne constitue pas un cycle dessiné.",
+        "Aucun nouveau corps du Hunter n’est généré : sa silhouette existante reste inchangée."
+      ],
+      "pixelEdits": [],
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "rotor-dust",
+      "file": "assets/rotor-dust.png",
+      "provenance": "art-source/rotor-dust.json",
+      "sha256": "98ac383f514c7e4e25784aa0ffe7f75a6f3161a0e998bf13b98c4cbeb8970d79",
+      "width": 2172,
+      "height": 724,
+      "alphaExtrema": [
+        0,
+        253
+      ],
+      "referenceFrames": [
+        8,
+        9
+      ],
+      "limitations": [
+        "Texture guidée par la brume grise basse sous le Huey des captures008/009 ; contours complets reconstruits.",
+        "La sortie native est plus dense que le voile du film : l’opacité d’affichage doit rester faible. Aucun pixel natif n’est retouché.",
+        "Un seul dessin fixe ; sa dérive ou variation d’opacité ne constitue pas un cycle dessiné de poussière."
+      ],
+      "pixelEdits": [],
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "waterfall-spray",
+      "file": "assets/waterfall-spray.png",
+      "provenance": "art-source/waterfall-spray.json",
+      "sha256": "ad853a1ddbf4219c3cc567fca2d67f5c7fa1d6bb233ad47a36e85e6d9fa24188",
+      "width": 2172,
+      "height": 724,
+      "alphaExtrema": [
+        0,
+        253
+      ],
+      "referenceFrames": [
+        489
+      ],
+      "limitations": [
+        "La capture489 atteste l’écume et les embruns au pied de la cascade ; elle ne permet pas d’isoler exactement la couronne produite par la chute de Dutch.",
+        "Forme isolée reconstruite pour masquer le raccord de la silhouette avec la surface. Le plan du film n’est pas reproduit au pixel près.",
+        "Un seul dessin fixe ; apparition, fondu et déplacement éventuels calculés par le moteur."
+      ],
+      "pixelEdits": [],
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "extraction-cockpit-overlay",
+      "file": "assets/extraction-cockpit-overlay.png",
+      "provenance": "art-source/extraction-cockpit-overlay.json",
+      "sha256": "72506ef724c6ac11f1043add754a0cd172736de2511221049aeae6b901e14abf",
+      "width": 1672,
+      "height": 941,
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "referenceFrames": [
+        635
+      ],
+      "limitations": [
+        "Cadre de pare-brise guidé par635 ; épaisseur, texture et perspective adaptées au panorama du jeu, sans métrique de cockpit certifiée.",
+        "La fenêtre centrale est transparente pour conserver le panorama existant. Aucun nouveau paysage ni effet d’explosion n’est peint dans cette ressource.",
+        "Un seul état fixe de premier plan ; aucune trajectoire aérienne ou animation du cockpit."
+      ],
+      "pixelEdits": [],
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "impact-sparks",
+      "file": "assets/impact-sparks.png",
+      "provenance": "art-source/impact-sparks.json",
+      "sha256": "481b4c957b5b537f204eee667cde207cf1e9b58c435205ee656cca9c671afbb3",
+      "width": 1024,
+      "height": 1536,
+      "alphaExtrema": [
+        0,
+        242
+      ],
+      "referenceFrames": [
+        560
+      ],
+      "limitations": [
+        "La capture560 guide couleur, taille relative et pluie de fragments ; le nuage isolé et ses positions sont reconstruits.",
+        "La sortie présente un léger halo chaud plus visible que les fragments lointains du film. Affichage bref à faible échelle, avec fondu.",
+        "Un seul dessin fixe déclenché par un impact réel dans le jeu ; aucun cycle dessiné ou physique de fragments."
+      ],
+      "pixelEdits": [],
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    },
+    {
+      "id": "night-impact-fire",
+      "file": "assets/night-impact-fire.png",
+      "provenance": "art-source/night-impact-fire.json",
+      "sha256": "97179369f51cdf645cd046d5e92c8f6b16ac53995580408f144263b1f235ff94",
+      "width": 1774,
+      "height": 887,
+      "alphaExtrema": [
+        0,
+        253
+      ],
+      "referenceFrames": [
+        556
+      ],
+      "limitations": [
+        "Flammes d’impact guidées par556, avec cœur jaune clair et fumée chaude. L’effet est isolé et sa silhouette complète reconstruite.",
+        "Cette ressource représente un impact de la chasse nocturne ; elle ne prouve pas l’existence du grand feu de préparation répertorié dans l’ancien inventaire.",
+        "Un seul dessin fixe ; apparition et extinction calculées par le moteur, sans cycle de combustion dessiné."
+      ],
+      "pixelEdits": [],
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false
+    }
+  ],
+  "decisionsFr": [
+    "Ne pas générer de nouveau corps du Hunter : conserver la silhouette déjà présente et ajouter seulement un petit effet électrique autonome.",
+    "Ne pas transformer le concept ancien bonfire en une fausse preuve : les nouveaux feux nocturnes viennent de l’impact556 et ne sont pas déclarés comme un grand feu de préparation.",
+    "Ne pas inventer d’anneau d’onde de choc à partir d’un plan de fumée fixe ; shockwave et nuclear_flash restent des concepts ouverts.",
+    "Le cadre de cockpit est un premier plan transparent sur le panorama existant ; aucun fond en double.",
+    "Les six sorties sont des dessins fixes, même lorsque le moteur les fait apparaître, s’estomper ou suivre un point d’attache."
+  ],
+  "humanValidated": false,
+  "canonical1to1Validated": false
+}

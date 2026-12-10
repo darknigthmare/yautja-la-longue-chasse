@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "browser": "158.0.8127.0",
+  "failure": "AssertionError [ERR_ASSERTION]: jungle-articulated-arm posed exploded frame including pivots\n+ actual - expected\n\n+ [\n+   'source-scale'\n+ ]\n- []\n",
+  "models": 0,
+  "results": [],
+  "errors": [],
+  "missing": [],
+  "scope": "Production inspector, native-coordinate framing, actual keyboard/click controls, cycle pause, model switching, reduced-motion changes and 390px mobile. Not a campaign or artistic certification."
+}

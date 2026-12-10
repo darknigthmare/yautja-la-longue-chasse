@@ -1,0 +1,67 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "green-blood-leaf",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: ONE independent transparent 2D game clue prop from Predator (1987), the leaf marked with fluorescent green blood after the team’s jungle barrage. Image 1 is the direct film reference. Reconstruct only the big broad dark green jungle leaf across the lower foreground in front of Anna: elongated oval tropical leaf, strong midrib, fine parallel side veins, waxy wet surface, a softly curled up tip at upper left and a few irregular splits or worn edge notches. Preserve the observed vivid yellow-lime green fluid smear and thin downward trailing streaks on its central/lower surface; saturated wet fluorescent-looking paint-like alien blood, not red, not a neon halo and not a glowing magical aura. The leaf itself remains subdued deep green, with brighter underside where it curls. Image 2 controls ONLY realistic hand-painted game materials and edge treatment, not palm leaf shape. One complete leaf with its short stem, broadside/slightly tilted face readable in a side-scrolling jungle, lying gently diagonally from upper left to lower right. Full silhouette with 8 percent clear transparent margin. Genuine alpha background, no Anna, Dillon, hands, other plants, ground, water, splashes floating outside the leaf, text, frame or sheet. Reconstruct the crop-obscured lower tip and stem conservatively; the exact entire leaf contour is not visible in the source.",
+  "reference_images": [
+    "predator1-bluray-330.jpg",
+    "camp-palm-screen.png"
+  ],
+  "reference_role": "First image is an inspected film frame identifying the prop or vegetation morphology; the existing game PNG controls rendering style only. Occluded construction and isolated grouping are identified in inferences.",
+  "generated_source": "/workspace/scratch/f267b197b658/generated_images/exec-155a63c6-13f5-4d1d-9d13-d907cc3926dc.png",
+  "output": "assets/green-blood-leaf.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "The source directly shows fluorescent yellow-green fluid on a large broad leaf after the barrage, with Anna and Dillon behind it.",
+    "The full lower leaf contour and stem are outside or obscured in the shot and reconstructed for the isolated prop.",
+    "The blood pattern is a drawn adaptation of the observed smear, not a pixel-identical film frame or an animated fluid simulation."
+  ],
+  "scene_context": "After the jungle barrage, during Anna's discovery of the wounded Hunter's green blood; before the overnight camp and net-trap build.",
+  "file_verification": {
+    "id": "green-blood-leaf",
+    "pixelSize": [
+      1774,
+      887
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      255
+    ],
+    "visibleBBoxAlphaGt16": [
+      74,
+      17,
+      1699,
+      861
+    ],
+    "sha256": "06fb51bfede98a523e2aae59cf724439ac16ad16b3c29546fef95d2f4ed7d11c",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  },
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-330.jpg"
+  ],
+  "reference_files": [
+    {
+      "path": "/workspace/scratch/0d37993f2377/reference_research/predator1-bluray-330.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-330.jpg",
+      "sha256": "f537ad95c5432a21d5d4909fe65b564dd5411a6d2e3a767e21ba4ca1e81542f3",
+      "role": "inspected film reference"
+    },
+    {
+      "path": "/workspace/scratch/10018636996b/yautja/dlc/predator-1987/v0.4.0/assets/camp-palm-screen.png",
+      "url": null,
+      "sha256": "c22a48980c07bc8219fbaacd4d115ef62bc85a0418f5b7a376fa4353f6f84d4d",
+      "role": "existing game art rendering style only"
+    }
+  ],
+  "assistant_visual_inspection": {
+    "completed": true,
+    "notes": "Single complete prop inspected after generation. No person, labels, sprite sheet or scene background. Visible alpha bounds remain within canvas. This does not establish exact measurements or concealed film details."
+  }
+}

@@ -1,0 +1,8 @@
+.root{min-width:0;color:#e8d9b9}
+.root .header{display:flex;align-items:center;gap:14px;border-block:1px solid #75604460;padding-block:12px;margin-bottom:10px;min-width:0}
+.root .fixture{inline-size:100px;max-inline-size:100px;block-size:70px;max-block-size:70px;flex:none;opacity:.82;overflow:hidden;margin:0}
+.root .fixture img{inline-size:100%;block-size:70px;max-block-size:70px;object-fit:contain}
+.heading{flex:1;min-width:0}.root .heading h3{font-size:clamp(1.1rem,1.8vw,1.4rem);font-weight:550;margin:4px 0;color:#f0dec0}.root .heading p{font-size:.72rem;line-height:1.6;margin:4px 0;color:#ad9b7d}.root .heading p:first-child{color:#d5ad73;font-size:.6rem;letter-spacing:.11em}
+.root .submenu{gap:8px;margin-bottom:12px}.root .submenu>p{font-size:.7rem;line-height:1.6;color:#ad9b7d}
+@media(max-width:760px){.root .header{gap:9px;flex-wrap:wrap;padding-block:10px}.root .fixture{inline-size:62px;max-inline-size:62px;block-size:56px;max-block-size:56px}.root .fixture img{block-size:56px;max-block-size:56px}.root .heading h3{font-size:1.05rem}.root .heading p{font-size:.65rem}.root .header>div:last-child:not(.heading){width:100%;justify-content:flex-end}.root .submenu>p{font-size:.68rem}}
+@media(prefers-contrast:more){.root .header{border-color:#e6b572}.root .heading p,.root .submenu>p{color:#e8d9b9}}

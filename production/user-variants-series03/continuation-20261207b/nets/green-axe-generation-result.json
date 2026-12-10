@@ -1,0 +1,88 @@
+{
+  "status": "generated",
+  "tool": "image_gen.imagegen",
+  "outputPath": "production/user-variants-series03/generated/series03-green-axe-warrior-net-20261207b.png",
+  "nativeSha256": "28cea2b2b0ee7a539738058eb39403839e6fabafadf443db983b58701e722179",
+  "size": [
+    1536,
+    1024
+  ],
+  "nativeAlphaRange": [
+    0,
+    254
+  ],
+  "nativeTransparentPixels": 974007,
+  "cleanedTransparentPixels": 1331808,
+  "components": [
+    {
+      "pixels": 95155,
+      "crop": [
+        71,
+        85,
+        575,
+        844
+      ]
+    },
+    {
+      "pixels": 13655,
+      "crop": [
+        1144,
+        105,
+        256,
+        225
+      ]
+    },
+    {
+      "pixels": 13685,
+      "crop": [
+        765,
+        108,
+        260,
+        222
+      ]
+    },
+    {
+      "pixels": 40064,
+      "crop": [
+        672,
+        430,
+        374,
+        520
+      ]
+    },
+    {
+      "pixels": 40434,
+      "crop": [
+        1105,
+        430,
+        382,
+        520
+      ]
+    }
+  ],
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "scope": "five independent empty garment panels; no wearer or skin; torso, upper arms and thighs visible in original reference",
+  "prompt": {
+    "path": "production/user-variants-series03/continuation-20261207b/nets/green-axe-prompt.txt",
+    "bytes": 1559,
+    "sha256": "afe3e1f22e0d3a06d589e448a16442d82830f3508894dd072a2bb05a96ea238b"
+  },
+  "references": [
+    {
+      "role": "original design reference",
+      "path": "production/user-variants-series03/source/2ec8242138bf8d37b2d2f1c0318b915b.webp",
+      "bytes": 113214,
+      "sha256": "718acd9d813182d11fb9620561c637029d46695a1d5150240101ffa170a4ce84"
+    },
+    {
+      "role": "existing neutral body proportions only, not wearer in output",
+      "path": "public/assets/user-variants/series03-green-axe-warrior/body-source.png",
+      "bytes": 420154,
+      "sha256": "7eed9d2bcd268c58b31b2e4b55fb908a2452cad478abfedeec80406f014d252f"
+    }
+  ],
+  "toolOptions": {
+    "transparent_background": true
+  }
+}

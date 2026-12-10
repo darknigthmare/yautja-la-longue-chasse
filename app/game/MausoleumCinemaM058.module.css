@@ -1,0 +1,51 @@
+.player { display: grid; gap: 0.85rem; }
+.player p, .player h2, .player h3 { margin: 0; }
+.chapter { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.4rem; }
+.chapter span { color: #b8cba8; }
+.field { border: 1px solid #787859; padding: clamp(0.36rem, 1.7vw, 0.9rem); background: #101d1d; }
+.route { display: grid; gap: 0.6rem; }
+.lane { display: grid; gap: 0.24rem; }
+.laneLabel, .legend { font-size: 0.78rem; color: #d3d4ae; }
+.cells { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0.16rem; }
+.cell { display: grid; place-items: center; min-width: 0; min-height: 2.2rem; font-size: clamp(0.6rem, 1.75vw, 0.9rem); background: #49432e; border: 1px solid #726b53; color: #f2e9ba; }
+.lane[data-lane="ridge"] .cell { background: #2a4044; }
+.lane .cell[data-site="signal"], .lane .cell[data-site="mark"] { border-color: #f0b875; }
+.lane .cell[data-site="exit"] { border-color: #a7c7db; }
+.lane .cell[data-site="danger"] { background: repeating-linear-gradient(130deg, #8a4931 0 5px, #5c2e24 5px 10px); }
+.lane .cell[data-scout="true"] { background: #476558; }
+.lane .cell[data-player="true"] { background: #e1d9a2; color: #172521; border-color: #fff0bf; }
+.legend, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem 0.75rem; }
+.legend { margin-top: 0.7rem; }
+.actions button { min-height: 2.75rem; }
+.player [tabindex="0"]:focus-visible { outline: 2px solid #efe0a0; outline-offset: 3px; }
+
+.chronicleHeader {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(7.5rem, 19vw, 12rem);
+  overflow: hidden;
+  padding: clamp(.65rem, 2vw, 1.4rem);
+  border: 1px solid #9b7655;
+  background: linear-gradient(0deg, #10110ef2, transparent 63%),
+    center 56% / cover url('/game/interface/korthas/passe-des-cendres.webp'), #312c24;
+}
+.chronicleHeader h2 { position: relative; z-index: 1; color: #fff0c9; text-shadow: 0 1px 4px #15120d; }
+.chronicleHeader[data-reading="true"]::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: center / 128px 128px url('/game/interface/korthas/grain.png');
+  animation: archiveDevelop .48s ease-out;
+}
+@keyframes archiveDevelop { from { opacity: .7; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chronicleHeader[data-reading="true"]::before { animation: none; } }
+.cell { position: relative; overflow: hidden; }
+.cell[data-closed="true"] { opacity: .36; }
+.cell[data-site="danger"] { color: #fff2cd; }
+.glyph { display: block; width: 100%; height: 100%; fill: currentColor; }
+.actors, .siteSign { display: flex; align-items: center; justify-content: center; width: 85%; max-width: 28px; }
+.actors { z-index: 1; }
+.actors[data-pair="true"] { max-width: 37px; width: 100%; }
+.actors[data-pair="true"] .glyph { width: 50%; }
+.siteSign[data-occupied="true"] { position: absolute; width: 30%; max-width: 13px; right: 0; bottom: 0; }
+.legend span { display: inline-flex; gap: .22rem; align-items: center; }
+.legend .glyph { width: 1rem; height: 1rem; }

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "status": "verified-for-draft-pull-request",
+  "baseCommit": "d351b99fe70e43692714ef9e720a93b8c1b62eca",
+  "recoveredCommit": "f44b26a74efe45d42ee5ea1231395a3feaa2feb5",
+  "branch": "feat/user-reference-variants-lot16-20261205",
+  "baseBranch": "feat/customisation-arsenal-lot08",
+  "counts": {
+    "references": 19,
+    "variants": 29,
+    "anatomicalParts": 435,
+    "equipmentParts": 404,
+    "characterParts": 839,
+    "associatedWeapons": 49,
+    "arsenalEntries": 94,
+    "arsenalImages": 113
+  },
+  "checks": {
+    "runtime": {
+      "passed": true,
+      "tests": 170,
+      "files": 19,
+      "report": "runtime-verification.json"
+    },
+    "browser": {
+      "passed": true,
+      "scenarios": 10,
+      "poseAndDirectionCombinations": 120,
+      "errors": 0,
+      "missingAssets": 0,
+      "report": "browser/verification.json"
+    },
+    "targetedTypeScript": {
+      "passed": true,
+      "semanticRoots": 11,
+      "loadedSources": 2673,
+      "diagnostics": 0,
+      "report": "targeted-typescript.json"
+    },
+    "eslint": {
+      "passed": true,
+      "files": 22,
+      "report": "code-verification.json"
+    },
+    "preservation": {
+      "passed": true,
+      "report": "preservation.json"
+    },
+    "arsenal": {
+      "passed": true,
+      "images": 113,
+      "report": "arsenal-verification.json"
+    }
+  },
+  "inputSha256": {
+    "app/game/data/userHunterVariants.json": "2cc71c1646096adc282133434f31d12b6184ade1b7aebe430301753e4b515d8f",
+    "app/game/data/producedArsenal.json": "089eee7c8e7080db7d5b3cd3b343252d1a3b297937e4b1669c89ad0aac08ae3c",
+    "app/game/HuntCanvas.tsx": "86859ac71fe357ba30e04204d106a142cc8e4d3b2126d723d11dda79d7a7f94b",
+    "app/game/HunterRigPreview.tsx": "ff43ada788e5ab923386bc3b6784ba4ab470acb0454056b0789a5487eb2fd8c0",
+    "scripts/build-user-variants-20261205.py": "bb5e9f0b7ab35c4c9cbd5ece4cd7980ed8ca2da3f11de7b0a1371541659a3e58",
+    "scripts/qa-user-hunter-variants.mjs": "db73e940af87ddb0bfb59c8d3098421c6dfbd8941499677442c4aec08a7cac5c"
+  },
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "limitations": [
+    "Semantic TypeScript checks cover the eleven named roots, not all imported function bodies. The broader attempt was stopped by memory limits.",
+    "Existing frontal rig and its locomotion remain in use; no new locomotion animation frames are claimed.",
+    "Fixed-frame Canvas comparison can clip broad jumps; the contain DOM preview shows the entire actor.",
+    "No complete campaign playthrough, full Next build, deployment or human artistic 1:1 validation is claimed."
+  ],
+  "passed": true
+}

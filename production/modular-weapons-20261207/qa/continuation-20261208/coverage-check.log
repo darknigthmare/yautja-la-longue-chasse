@@ -1,0 +1,20 @@
+{
+  "countsByStatus": {
+    "kit_modulaire_disponible": 40,
+    "reference_insuffisante": 49,
+    "moderation_bloquee": 4,
+    "couverture_partielle": 1,
+    "modele_existant_a_comparer": 9
+  },
+  "uniqueCandidates": 103,
+  "originalOccurrences": 104,
+  "catalogueEntries": 220,
+  "catalogueAssets": 241,
+  "kits": 61,
+  "parts": 224,
+  "extraOrScopedModels": 20,
+  "outputs": [
+    "/workspace/scratch/f1260f7d1a8f/yautja/production/modular-weapons-20261207/research/continuation-coverage.json",
+    "/workspace/scratch/f1260f7d1a8f/yautja/production/modular-weapons-20261207/research/continuation-coverage.md"
+  ]
+}

@@ -1,0 +1,13 @@
+✔ LOT16 the native bow preview nocks the existing arrow only while aiming on both facings (134.096125ms)
+✔ LOT16 Canvas draws the native bow and existing arrow under the same hand aim without scaling the arrow as a PNG bow (3.111984ms)
+✔ LOT16 produced and legacy bows use the same aiming, cooldown and in-flight arrow visibility gates (4.5775ms)
+✔ LOT16 the actual HuntCanvas preload keeps the arrow when a native bow replaces only the bow body (3.024192ms)
+✔ LOT16 the legacy bow and arrow retain their original two-sided aim transforms in both renderers (47.872634ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2072.494855

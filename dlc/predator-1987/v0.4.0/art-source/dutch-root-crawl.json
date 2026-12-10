@@ -1,0 +1,63 @@
+{
+  "id": "dutch-root-crawl",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "prompt": "Create ONE isolated full-body 2D game character sprite of Arnold Schwarzenegger as Dutch crawling low toward shelter under jungle roots during the final night duel of Predator (1987). The first attached film frame602 shows the low posture with head forward close to the ground and an extended hand; the next frames610 and595 establish his wet bare torso and original recognizable face. Use the last attached existing game sprite only for consistent hand-painted semi-realistic style, human proportions, olive trousers, belt and worn combat boots. Reconstruct the partly occluded limbs conservatively as a single anatomically plausible low crawl: body horizontal facing screen right in near side view, bare chest close to ground level, one forearm bracing and the other hand extended forward, head lifted slightly to look ahead, one knee tucked under his hips and the opposite leg extended behind. Full figure from fingertips to toes visible inside generous transparent margins; show two arms and two legs without duplicate limbs. Short wet dark hair, patchy wet mud and small superficial scrapes, dirty olive military trousers, original belt and combat boots. No shirt or vest. Cool muted night skin tones with restrained highlights. No root, trunk, foliage, ground, obstacle, weapon, shadow patch or other character; this cutout will be composited beneath an existing root shelter in the game. Fine texture and crisp silhouette, true transparent alpha with no vignette, halo or painted background. No text, panels, animation frames or alternate poses. Exactly one static crawling pose.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "filename": "predator1-bluray-602.jpg",
+      "sha256": "86e42248a29b2f91a3c52d5655556aa23e0d3027404fba1d89a5bfa93e30ab5a",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-602.jpg"
+    },
+    {
+      "role": "film-screencap",
+      "filename": "predator1-bluray-610.jpg",
+      "sha256": "22e95ff3a808552371c487074cfe9139db3aeca2127786dd01ad60268a7c2769",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-610.jpg"
+    },
+    {
+      "role": "film-screencap",
+      "filename": "predator1-bluray-595.jpg",
+      "sha256": "5b5fe0fb2acb9e3b21d5de1b4bcc6b2c7a06ca6c570af4f0b788b29dd0dbfab8",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-595.jpg"
+    },
+    {
+      "role": "existing-game-style",
+      "filename": "dutch-extraction.png",
+      "sha256": "5f6a81b780e117f2221cb1b72581a2dc437dfff0978e6a0906f69110ce8d360f",
+      "file": "assets/dutch-extraction.png"
+    }
+  ],
+  "file": "assets/dutch-root-crawl.png",
+  "generatedSourceBasename": "exec-6c4f17f1-5c8f-42ce-9bd5-9df552ea9cfb.png",
+  "sha256": "33af3137f5cd9546be2c3d2e1bc44a16815cc32c0dc7c09f9770d9a8916158c5",
+  "width": 2172,
+  "height": 724,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 10,
+    "y": 46,
+    "width": 2157,
+    "height": 633
+  },
+  "boundsThreshold": "alpha > 16",
+  "rawAlphaBounds": [
+    0,
+    9,
+    2172,
+    724
+  ],
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Le plan602 montre une posture basse partiellement masquée et610 le torse près des racines. Les membres cachés et leur articulation sont reconstruits ; cette pose de ramper complète ne constitue pas une copie exacte d’un photogramme. Elle est réservée à la zone du refuge et reste statique."
+  ]
+}

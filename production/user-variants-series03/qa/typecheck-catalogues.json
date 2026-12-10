@@ -1,0 +1,21 @@
+{
+  "status": "NOT_QUALIFIED",
+  "scope": "An ad hoc TypeScript program was attempted; it is not a project typecheck result.",
+  "typescript": "5.9.3",
+  "roots": [
+    "app/game/producedArsenal.ts",
+    "app/game/userHunterVariants.ts"
+  ],
+  "reason": "The ad hoc invocation did not load project compiler options, and this isolated QA dependency set has no React declaration package or ESLint. A whole-app check with the repository lockfile has not been completed.",
+  "discardedDiagnosticCountsByCode": {
+    "2550": 2,
+    "7006": 5,
+    "5097": 58,
+    "2339": 160,
+    "7053": 2,
+    "6142": 10,
+    "2353": 2,
+    "2322": 1
+  },
+  "countedAsPassingGate": false
+}

@@ -1,0 +1,226 @@
+TAP version 13
+# Subtest: a genuine canopy kill, input rite and collection keep one source and one claim
+ok 1 - a genuine canopy kill, input rite and collection keep one source and one claim
+  ---
+  duration_ms: 139.5634
+  type: 'test'
+  ...
+# Subtest: an old floor anchor is refreshed from its real source before selection
+ok 2 - an old floor anchor is refreshed from its real source before selection
+  ---
+  duration_ms: 4.170054
+  type: 'test'
+  ...
+# Subtest: native harvest interrupts without collection when player leaves the corpse
+ok 3 - native harvest interrupts without collection when player leaves the corpse
+  ---
+  duration_ms: 3.930517
+  type: 'test'
+  ...
+# Subtest: native harvest interrupts without collection when player loses footing
+ok 4 - native harvest interrupts without collection when player loses footing
+  ---
+  duration_ms: 3.531692
+  type: 'test'
+  ...
+# Subtest: native harvest interrupts without collection when player catches a climbing support
+ok 5 - native harvest interrupts without collection when player catches a climbing support
+  ---
+  duration_ms: 3.428828
+  type: 'test'
+  ...
+# Subtest: native harvest interrupts without collection when a solid wall separates the source
+ok 6 - native harvest interrupts without collection when a solid wall separates the source
+  ---
+  duration_ms: 3.437504
+  type: 'test'
+  ...
+# Subtest: native harvest interrupts without collection when source moves to another level
+ok 7 - native harvest interrupts without collection when source moves to another level
+  ---
+  duration_ms: 3.072361
+  type: 'test'
+  ...
+# Subtest: native harvest interrupts without collection when source is no longer defeated
+ok 8 - native harvest interrupts without collection when source is no longer defeated
+  ---
+  duration_ms: 3.047151
+  type: 'test'
+  ...
+# Subtest: native harvest interrupts without collection when source becomes inactive
+ok 9 - native harvest interrupts without collection when source becomes inactive
+  ---
+  duration_ms: 3.791017
+  type: 'test'
+  ...
+# Subtest: native harvest interrupts without collection when claim no longer matches its source
+ok 10 - native harvest interrupts without collection when claim no longer matches its source
+  ---
+  duration_ms: 3.793546
+  type: 'test'
+  ...
+# Subtest: real damage interrupts the active collection and preserves the uncollected source
+ok 11 - real damage interrupts the active collection and preserves the uncollected source
+  ---
+  duration_ms: 3.020365
+  type: 'test'
+  ...
+# Subtest: the final production collection rechecks its target after the last domain gesture
+ok 12 - the final production collection rechecks its target after the last domain gesture
+  ---
+  duration_ms: 2.663964
+  type: 'test'
+  ...
+# Subtest: a real Apex death in the air falls onto its actual ledge and remains collectible there
+ok 13 - a real Apex death in the air falls onto its actual ledge and remains collectible there
+  ---
+  duration_ms: 136.729545
+  type: 'test'
+  ...
+# Subtest: the actual corpse menu requires ownership and completes one native flay without granting a trophy
+ok 14 - the actual corpse menu requires ownership and completes one native flay without granting a trophy
+  ---
+  duration_ms: 600.801962
+  type: 'test'
+  ...
+# Subtest: the actual corpse menu forwards the chosen method and keeps its gesture through native flaying
+ok 15 - the actual corpse menu forwards the chosen method and keeps its gesture through native flaying
+  ---
+  duration_ms: 255.775557
+  type: 'test'
+  ...
+# Subtest: native flay interrupts after departure without a completed event
+ok 16 - native flay interrupts after departure without a completed event
+  ---
+  duration_ms: 33.700365
+  type: 'test'
+  ...
+# Subtest: native flay interrupts after fall without a completed event
+ok 17 - native flay interrupts after fall without a completed event
+  ---
+  duration_ms: 33.902421
+  type: 'test'
+  ...
+# Subtest: native flay interrupts after solid obstacle without a completed event
+ok 18 - native flay interrupts after solid obstacle without a completed event
+  ---
+  duration_ms: 31.499047
+  type: 'test'
+  ...
+# Subtest: native flay interrupts after loss of tool without a completed event
+ok 19 - native flay interrupts after loss of tool without a completed event
+  ---
+  duration_ms: 31.412217
+  type: 'test'
+  ...
+# Subtest: native flay interrupts after source removed without a completed event
+ok 20 - native flay interrupts after source removed without a completed event
+  ---
+  duration_ms: 34.812154
+  type: 'test'
+  ...
+# Subtest: native flay interrupts after damage followed by healing without a completed event
+ok 21 - native flay interrupts after damage followed by healing without a completed event
+  ---
+  duration_ms: 32.675995
+  type: 'test'
+  ...
+# Subtest: a flayed native checkpoint passes structural preflight but final restore still requires actual ownership
+ok 22 - a flayed native checkpoint passes structural preflight but final restore still requires actual ownership
+  ---
+  duration_ms: 349.289859
+  type: 'test'
+  ...
+# Subtest: real player melee cancels flaying before executing with its ordinary costs exactly once
+ok 23 - real player melee cancels flaying before executing with its ordinary costs exactly once
+  ---
+  duration_ms: 46.047964
+  type: 'test'
+  ...
+# Subtest: real player weapon trigger cancels flaying before executing with its ordinary costs exactly once
+ok 24 - real player weapon trigger cancels flaying before executing with its ordinary costs exactly once
+  ---
+  duration_ms: 37.650795
+  type: 'test'
+  ...
+# Subtest: real player held weapon charge cancels flaying before executing with its ordinary costs exactly once
+ok 25 - real player held weapon charge cancels flaying before executing with its ordinary costs exactly once
+  ---
+  duration_ms: 34.274078
+  type: 'test'
+  ...
+# Subtest: real player heal cancels flaying before executing with its ordinary costs exactly once
+ok 26 - real player heal cancels flaying before executing with its ordinary costs exactly once
+  ---
+  duration_ms: 31.680541
+  type: 'test'
+  ...
+# Subtest: real player gear cancels flaying before executing with its ordinary costs exactly once
+ok 27 - real player gear cancels flaying before executing with its ordinary costs exactly once
+  ---
+  duration_ms: 33.112047
+  type: 'test'
+  ...
+# Subtest: real player cloak cancels flaying before executing with its ordinary costs exactly once
+ok 28 - real player cloak cancels flaying before executing with its ordinary costs exactly once
+  ---
+  duration_ms: 37.153749
+  type: 'test'
+  ...
+# Subtest: real player mask cancels flaying before executing with its ordinary costs exactly once
+ok 29 - real player mask cancels flaying before executing with its ordinary costs exactly once
+  ---
+  duration_ms: 30.046694
+  type: 'test'
+  ...
+# Subtest: real player scan cancels flaying before executing with its ordinary costs exactly once
+ok 30 - real player scan cancels flaying before executing with its ordinary costs exactly once
+  ---
+  duration_ms: 33.951881
+  type: 'test'
+  ...
+# Subtest: real player interact cancels flaying before executing with its ordinary costs exactly once
+ok 31 - real player interact cancels flaying before executing with its ordinary costs exactly once
+  ---
+  duration_ms: 33.84407
+  type: 'test'
+  ...
+# Subtest: real player jump cancels flaying before executing with its ordinary costs exactly once
+ok 32 - real player jump cancels flaying before executing with its ordinary costs exactly once
+  ---
+  duration_ms: 29.87129
+  type: 'test'
+  ...
+# Subtest: real player movement cancels flaying before executing with its ordinary costs exactly once
+ok 33 - real player movement cancels flaying before executing with its ordinary costs exactly once
+  ---
+  duration_ms: 31.055153
+  type: 'test'
+  ...
+# Subtest: a quiet production player frame preserves flaying and its following simulation tick advances the gesture
+ok 34 - a quiet production player frame preserves flaying and its following simulation tick advances the gesture
+  ---
+  duration_ms: 31.593348
+  type: 'test'
+  ...
+# Subtest: an accepted flay reveals the hunter while analysis and marking preserve their earlier cloak rules
+ok 35 - an accepted flay reveals the hunter while analysis and marking preserve their earlier cloak rules
+  ---
+  duration_ms: 107.396358
+  type: 'test'
+  ...
+# Subtest: the native corpse menu can advance through overlapping prey without interrupting work
+ok 36 - the native corpse menu can advance through overlapping prey without interrupting work
+  ---
+  duration_ms: 37.761771
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6669.838818

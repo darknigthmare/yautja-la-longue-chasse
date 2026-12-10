@@ -1,0 +1,87 @@
+.contract {
+  display: grid;
+  gap: .55rem;
+  margin-block: .85rem;
+}
+
+.contract h4, .contract p {
+  margin: 0;
+}
+
+.board {
+  display: grid;
+  gap: .45rem;
+  padding: .55rem;
+  border: 1px solid #638183;
+  border-radius: .3rem;
+  background: #152c37;
+  color: #f6f5ea;
+}
+
+.board[data-branch="W-04"] {
+  background: #353626;
+}
+
+.board:focus-visible {
+  outline: 2px solid #baedff;
+  outline-offset: 2px;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: minmax(5rem, max-content) minmax(0, 1fr);
+  gap: .35rem;
+  align-items: center;
+}
+
+.laneName, .state {
+  font-size: .9rem;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: .15rem;
+}
+
+.cell {
+  min-height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid #95aaae65;
+  background: #111d23a6;
+  color: #eaf8fb;
+  font-weight: 650;
+}
+
+.cell[data-cover="true"] {
+  background: #375039;
+}
+
+.cell[data-danger="true"] {
+  border-color: #ffad80;
+  color: #ffd8b9;
+}
+
+.cell[data-blocked="true"] {
+  background: #161719;
+  color: #9da6aa;
+}
+
+.cell[data-occupied="true"] {
+  background: #ceeef0;
+  color: #142826;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+@media (max-width: 460px) {
+  .lane {
+    grid-template-columns: 1fr;
+    gap: .1rem;
+  }
+}

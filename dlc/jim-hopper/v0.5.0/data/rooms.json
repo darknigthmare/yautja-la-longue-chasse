@@ -1,0 +1,2179 @@
+[
+  {
+    "id": "r01",
+    "index": 1,
+    "name": "LZ fantôme",
+    "zone": "Insertion nord",
+    "zoneIndex": 0,
+    "type": "DEPTH",
+    "mood": "insertion",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 0,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r02"
+    }
+  },
+  {
+    "id": "r02",
+    "index": 2,
+    "name": "Talus nord",
+    "zone": "Insertion nord",
+    "zoneIndex": 0,
+    "type": "HYBRID",
+    "mood": "insertion",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 0,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r01",
+      "right": "r03"
+    }
+  },
+  {
+    "id": "r03",
+    "index": 3,
+    "name": "Fougères hautes",
+    "zone": "Insertion nord",
+    "zoneIndex": 0,
+    "type": "SIDE",
+    "mood": "insertion",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 0,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r02",
+      "right": "r04"
+    }
+  },
+  {
+    "id": "r04",
+    "index": 4,
+    "name": "Couloir de bambous",
+    "zone": "Insertion nord",
+    "zoneIndex": 0,
+    "type": "DEPTH",
+    "mood": "insertion",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 0,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r03",
+      "right": "r05"
+    },
+    "depthLink": "r15"
+  },
+  {
+    "id": "r05",
+    "index": 5,
+    "name": "Selle rocheuse",
+    "zone": "Insertion nord",
+    "zoneIndex": 0,
+    "type": "HYBRID",
+    "mood": "insertion",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 0,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r04",
+      "right": "r06"
+    }
+  },
+  {
+    "id": "r06",
+    "index": 6,
+    "name": "Descente silencieuse",
+    "zone": "Insertion nord",
+    "zoneIndex": 0,
+    "type": "SIDE",
+    "mood": "insertion",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 0,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r05",
+      "right": "r07"
+    }
+  },
+  {
+    "id": "r07",
+    "index": 7,
+    "name": "Ravin des pales",
+    "zone": "Bassin du crash",
+    "zoneIndex": 1,
+    "type": "HYBRID",
+    "mood": "wreck",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 1,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r08",
+      "left": "r06"
+    }
+  },
+  {
+    "id": "r08",
+    "index": 8,
+    "name": "Fuselage nord",
+    "zone": "Bassin du crash",
+    "zoneIndex": 1,
+    "type": "SIDE",
+    "mood": "wreck",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 1,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r07",
+      "right": "r09"
+    }
+  },
+  {
+    "id": "r09",
+    "index": 9,
+    "name": "Arbre de l’épave",
+    "zone": "Bassin du crash",
+    "zoneIndex": 1,
+    "type": "DEPTH",
+    "mood": "wreck",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 1,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r08",
+      "right": "r10"
+    }
+  },
+  {
+    "id": "r10",
+    "index": 10,
+    "name": "Soute éventrée",
+    "zone": "Bassin du crash",
+    "zoneIndex": 1,
+    "type": "HYBRID",
+    "mood": "wreck",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 1,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r09",
+      "right": "r11"
+    },
+    "depthLink": "r21"
+  },
+  {
+    "id": "r11",
+    "index": 11,
+    "name": "Trace de traînée",
+    "zone": "Bassin du crash",
+    "zoneIndex": 1,
+    "type": "SIDE",
+    "mood": "wreck",
+    "canon": "canon-anchor",
+    "x": 4,
+    "y": 1,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r10",
+      "right": "r12"
+    }
+  },
+  {
+    "id": "r12",
+    "index": 12,
+    "name": "Sortie du bassin",
+    "zone": "Bassin du crash",
+    "zoneIndex": 1,
+    "type": "DEPTH",
+    "mood": "wreck",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 1,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r11",
+      "right": "r13"
+    }
+  },
+  {
+    "id": "r13",
+    "index": 13,
+    "name": "Bottes dans la boue",
+    "zone": "Piste des captifs",
+    "zoneIndex": 2,
+    "type": "SIDE",
+    "mood": "track",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 2,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r14",
+      "left": "r12"
+    }
+  },
+  {
+    "id": "r14",
+    "index": 14,
+    "name": "Piste double",
+    "zone": "Piste des captifs",
+    "zoneIndex": 2,
+    "type": "DEPTH",
+    "mood": "track",
+    "canon": "canon-anchor",
+    "x": 1,
+    "y": 2,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r13",
+      "right": "r15"
+    }
+  },
+  {
+    "id": "r15",
+    "index": 15,
+    "name": "Coude des captifs",
+    "zone": "Piste des captifs",
+    "zoneIndex": 2,
+    "type": "HYBRID",
+    "mood": "track",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 2,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r14",
+      "right": "r16"
+    },
+    "depthLink": "r04"
+  },
+  {
+    "id": "r16",
+    "index": 16,
+    "name": "Talweg des douze",
+    "zone": "Piste des captifs",
+    "zoneIndex": 2,
+    "type": "SIDE",
+    "mood": "track",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 2,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r15",
+      "right": "r17"
+    },
+    "depthLink": "r29"
+  },
+  {
+    "id": "r17",
+    "index": 17,
+    "name": "Liane coupée",
+    "zone": "Piste des captifs",
+    "zoneIndex": 2,
+    "type": "DEPTH",
+    "mood": "track",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 2,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r16",
+      "right": "r18"
+    }
+  },
+  {
+    "id": "r18",
+    "index": 18,
+    "name": "Pente du sud",
+    "zone": "Piste des captifs",
+    "zoneIndex": 2,
+    "type": "HYBRID",
+    "mood": "track",
+    "canon": "canon-anchor",
+    "x": 5,
+    "y": 2,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r17",
+      "right": "r19"
+    }
+  },
+  {
+    "id": "r19",
+    "index": 19,
+    "name": "Poste d’écoute",
+    "zone": "Lisière des guérilleros",
+    "zoneIndex": 3,
+    "type": "DEPTH",
+    "mood": "guerrilla",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 3,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r20",
+      "left": "r18"
+    }
+  },
+  {
+    "id": "r20",
+    "index": 20,
+    "name": "Ravine des sentinelles",
+    "zone": "Lisière des guérilleros",
+    "zoneIndex": 3,
+    "type": "HYBRID",
+    "mood": "guerrilla",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 3,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r19",
+      "right": "r21"
+    },
+    "encounter": "guerrilla-patrol"
+  },
+  {
+    "id": "r21",
+    "index": 21,
+    "name": "Lisière des palmes",
+    "zone": "Lisière des guérilleros",
+    "zoneIndex": 3,
+    "type": "SIDE",
+    "mood": "guerrilla",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 3,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r20",
+      "right": "r22"
+    },
+    "depthLink": "r10",
+    "encounter": "guerrilla-patrol"
+  },
+  {
+    "id": "r22",
+    "index": 22,
+    "name": "Vue sur le camp",
+    "zone": "Lisière des guérilleros",
+    "zoneIndex": 3,
+    "type": "DEPTH",
+    "mood": "guerrilla",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 3,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r21",
+      "right": "r23"
+    },
+    "depthLink": "r34"
+  },
+  {
+    "id": "r23",
+    "index": 23,
+    "name": "Chemin de ravitaillement",
+    "zone": "Lisière des guérilleros",
+    "zoneIndex": 3,
+    "type": "HYBRID",
+    "mood": "guerrilla",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 3,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r22",
+      "right": "r24"
+    },
+    "encounter": "guerrilla-patrol"
+  },
+  {
+    "id": "r24",
+    "index": 24,
+    "name": "Contournement ouest",
+    "zone": "Lisière des guérilleros",
+    "zoneIndex": 3,
+    "type": "SIDE",
+    "mood": "guerrilla",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 3,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r23",
+      "right": "r25"
+    },
+    "encounter": "guerrilla-patrol"
+  },
+  {
+    "id": "r25",
+    "index": 25,
+    "name": "Sous-bois étouffé",
+    "zone": "Jungle haute",
+    "zoneIndex": 4,
+    "type": "HYBRID",
+    "mood": "deep",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 4,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r26",
+      "left": "r24"
+    }
+  },
+  {
+    "id": "r26",
+    "index": 26,
+    "name": "Arbres sans oiseaux",
+    "zone": "Jungle haute",
+    "zoneIndex": 4,
+    "type": "SIDE",
+    "mood": "deep",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 4,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r25",
+      "right": "r27"
+    }
+  },
+  {
+    "id": "r27",
+    "index": 27,
+    "name": "Mur de racines",
+    "zone": "Jungle haute",
+    "zoneIndex": 4,
+    "type": "DEPTH",
+    "mood": "deep",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 4,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r26",
+      "right": "r28"
+    },
+    "canopyLink": "r49",
+    "threat": "predator-stalk"
+  },
+  {
+    "id": "r28",
+    "index": 28,
+    "name": "Couloir vert",
+    "zone": "Jungle haute",
+    "zoneIndex": 4,
+    "type": "HYBRID",
+    "mood": "deep",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 4,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r27",
+      "right": "r29"
+    },
+    "depthLink": "r39"
+  },
+  {
+    "id": "r29",
+    "index": 29,
+    "name": "Kapok fendu",
+    "zone": "Jungle haute",
+    "zoneIndex": 4,
+    "type": "SIDE",
+    "mood": "deep",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 4,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r28",
+      "right": "r30"
+    },
+    "depthLink": "r16"
+  },
+  {
+    "id": "r30",
+    "index": 30,
+    "name": "Promontoire humide",
+    "zone": "Jungle haute",
+    "zoneIndex": 4,
+    "type": "DEPTH",
+    "mood": "deep",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 4,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r29",
+      "right": "r31"
+    },
+    "threat": "predator-stalk"
+  },
+  {
+    "id": "r31",
+    "index": 31,
+    "name": "Lit de rivière",
+    "zone": "Ravin thermique",
+    "zoneIndex": 5,
+    "type": "SIDE",
+    "mood": "river",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 5,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r32",
+      "left": "r30"
+    },
+    "canopyLink": "r50"
+  },
+  {
+    "id": "r32",
+    "index": 32,
+    "name": "Bassin peu profond",
+    "zone": "Ravin thermique",
+    "zoneIndex": 5,
+    "type": "DEPTH",
+    "mood": "river",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 5,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r31",
+      "right": "r33"
+    }
+  },
+  {
+    "id": "r33",
+    "index": 33,
+    "name": "Roches chaudes",
+    "zone": "Ravin thermique",
+    "zoneIndex": 5,
+    "type": "HYBRID",
+    "mood": "river",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 5,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r32",
+      "right": "r34"
+    },
+    "threat": "predator-stalk",
+    "water": true
+  },
+  {
+    "id": "r34",
+    "index": 34,
+    "name": "Chute basse",
+    "zone": "Ravin thermique",
+    "zoneIndex": 5,
+    "type": "SIDE",
+    "mood": "river",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 5,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r33",
+      "right": "r35"
+    },
+    "depthLink": "r22",
+    "water": true
+  },
+  {
+    "id": "r35",
+    "index": 35,
+    "name": "Gué des reflets",
+    "zone": "Ravin thermique",
+    "zoneIndex": 5,
+    "type": "DEPTH",
+    "mood": "river",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 5,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r34",
+      "right": "r36"
+    },
+    "depthLink": "r45",
+    "water": true
+  },
+  {
+    "id": "r36",
+    "index": 36,
+    "name": "Rive sans trace",
+    "zone": "Ravin thermique",
+    "zoneIndex": 5,
+    "type": "HYBRID",
+    "mood": "river",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 5,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r35",
+      "right": "r37"
+    },
+    "canopyLink": "r51",
+    "threat": "predator-stalk",
+    "water": true
+  },
+  {
+    "id": "r37",
+    "index": 37,
+    "name": "Premier angle mort",
+    "zone": "Zone de contact",
+    "zoneIndex": 6,
+    "type": "DEPTH",
+    "mood": "contact",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 6,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r38",
+      "left": "r36"
+    }
+  },
+  {
+    "id": "r38",
+    "index": 38,
+    "name": "Ligne de tir",
+    "zone": "Zone de contact",
+    "zoneIndex": 6,
+    "type": "HYBRID",
+    "mood": "contact",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 6,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r37",
+      "right": "r39"
+    },
+    "canopyLink": "r52",
+    "threat": "predator-stalk"
+  },
+  {
+    "id": "r39",
+    "index": 39,
+    "name": "Fougères déchirées",
+    "zone": "Zone de contact",
+    "zoneIndex": 6,
+    "type": "SIDE",
+    "mood": "contact",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 6,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r38",
+      "right": "r40"
+    },
+    "depthLink": "r28"
+  },
+  {
+    "id": "r40",
+    "index": 40,
+    "name": "Cercle de douilles",
+    "zone": "Zone de contact",
+    "zoneIndex": 6,
+    "type": "DEPTH",
+    "mood": "contact",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 6,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r39",
+      "right": "r41"
+    }
+  },
+  {
+    "id": "r41",
+    "index": 41,
+    "name": "Tronc éclaté",
+    "zone": "Zone de contact",
+    "zoneIndex": 6,
+    "type": "HYBRID",
+    "mood": "contact",
+    "canon": "canon-anchor",
+    "x": 4,
+    "y": 6,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r40",
+      "right": "r42"
+    },
+    "canopyLink": "r53",
+    "threat": "predator-stalk"
+  },
+  {
+    "id": "r42",
+    "index": 42,
+    "name": "Repli forcé",
+    "zone": "Zone de contact",
+    "zoneIndex": 6,
+    "type": "SIDE",
+    "mood": "contact",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 6,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r41",
+      "right": "r43"
+    },
+    "depthLink": "r56"
+  },
+  {
+    "id": "r43",
+    "index": 43,
+    "name": "Racines croisées",
+    "zone": "Labyrinthe de kapokiers",
+    "zoneIndex": 7,
+    "type": "HYBRID",
+    "mood": "kapok",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 7,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r44",
+      "left": "r42"
+    }
+  },
+  {
+    "id": "r44",
+    "index": 44,
+    "name": "Galerie d’arbres",
+    "zone": "Labyrinthe de kapokiers",
+    "zoneIndex": 7,
+    "type": "SIDE",
+    "mood": "kapok",
+    "canon": "canon-anchor",
+    "x": 1,
+    "y": 7,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r43",
+      "right": "r45"
+    },
+    "canopyLink": "r54",
+    "threat": "predator-stalk"
+  },
+  {
+    "id": "r45",
+    "index": 45,
+    "name": "Nœud de kapok",
+    "zone": "Labyrinthe de kapokiers",
+    "zoneIndex": 7,
+    "type": "DEPTH",
+    "mood": "kapok",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 7,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r44",
+      "right": "r46"
+    },
+    "depthLink": "r35"
+  },
+  {
+    "id": "r46",
+    "index": 46,
+    "name": "Sol brouillé",
+    "zone": "Labyrinthe de kapokiers",
+    "zoneIndex": 7,
+    "type": "HYBRID",
+    "mood": "kapok",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 7,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r45",
+      "right": "r47"
+    }
+  },
+  {
+    "id": "r47",
+    "index": 47,
+    "name": "Couloir fermé",
+    "zone": "Labyrinthe de kapokiers",
+    "zoneIndex": 7,
+    "type": "SIDE",
+    "mood": "kapok",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 7,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r46",
+      "right": "r48"
+    },
+    "depthLink": "r60",
+    "threat": "predator-stalk"
+  },
+  {
+    "id": "r48",
+    "index": 48,
+    "name": "Dernier couvert haut",
+    "zone": "Labyrinthe de kapokiers",
+    "zoneIndex": 7,
+    "type": "DEPTH",
+    "mood": "kapok",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 7,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r47",
+      "right": "r73"
+    }
+  },
+  {
+    "id": "r49",
+    "index": 49,
+    "name": "Branche de portage",
+    "zone": "Canopée des disparus",
+    "zoneIndex": 8,
+    "type": "SIDE",
+    "mood": "canopy",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 8,
+    "predatorOnly": true,
+    "neighbors": {
+      "right": "r50"
+    },
+    "groundLink": "r27"
+  },
+  {
+    "id": "r50",
+    "index": 50,
+    "name": "Passerelle de lianes",
+    "zone": "Canopée des disparus",
+    "zoneIndex": 8,
+    "type": "DEPTH",
+    "mood": "canopy",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 8,
+    "predatorOnly": true,
+    "neighbors": {
+      "left": "r49",
+      "right": "r51"
+    },
+    "groundLink": "r31"
+  },
+  {
+    "id": "r51",
+    "index": 51,
+    "name": "Plateforme naturelle",
+    "zone": "Canopée des disparus",
+    "zoneIndex": 8,
+    "type": "HYBRID",
+    "mood": "canopy",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 8,
+    "predatorOnly": true,
+    "neighbors": {
+      "left": "r50",
+      "right": "r52"
+    },
+    "groundLink": "r36"
+  },
+  {
+    "id": "r52",
+    "index": 52,
+    "name": "Cache haute",
+    "zone": "Canopée des disparus",
+    "zoneIndex": 8,
+    "type": "SIDE",
+    "mood": "canopy",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 8,
+    "predatorOnly": true,
+    "neighbors": {
+      "left": "r51",
+      "right": "r53"
+    },
+    "groundLink": "r38"
+  },
+  {
+    "id": "r53",
+    "index": 53,
+    "name": "Fourche morte",
+    "zone": "Canopée des disparus",
+    "zoneIndex": 8,
+    "type": "DEPTH",
+    "mood": "canopy",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 8,
+    "predatorOnly": true,
+    "neighbors": {
+      "left": "r52",
+      "right": "r54"
+    },
+    "groundLink": "r41"
+  },
+  {
+    "id": "r54",
+    "index": 54,
+    "name": "Route des trophées",
+    "zone": "Canopée des disparus",
+    "zoneIndex": 8,
+    "type": "HYBRID",
+    "mood": "canopy",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 8,
+    "predatorOnly": true,
+    "neighbors": {
+      "left": "r53"
+    },
+    "groundLink": "r44"
+  },
+  {
+    "id": "r73",
+    "index": 55,
+    "name": "Pente des parasites",
+    "zone": "Crête radio",
+    "zoneIndex": 9,
+    "type": "DEPTH",
+    "mood": "radio",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 9,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r48",
+      "right": "r74"
+    },
+    "threat": "predator-stalk",
+    "encounter": "radio-static"
+  },
+  {
+    "id": "r74",
+    "index": 56,
+    "name": "Crête des éclairs",
+    "zone": "Crête radio",
+    "zoneIndex": 9,
+    "type": "HYBRID",
+    "mood": "radio",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 9,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r73",
+      "right": "r75"
+    },
+    "depthLink": "r81",
+    "encounter": "radio-static"
+  },
+  {
+    "id": "r75",
+    "index": 57,
+    "name": "Antenne improvisée",
+    "zone": "Crête radio",
+    "zoneIndex": 9,
+    "type": "SIDE",
+    "mood": "radio",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 9,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r74",
+      "right": "r76"
+    },
+    "threat": "predator-stalk",
+    "encounter": "radio-static"
+  },
+  {
+    "id": "r76",
+    "index": 58,
+    "name": "Fenêtre de transmission",
+    "zone": "Crête radio",
+    "zoneIndex": 9,
+    "type": "DEPTH",
+    "mood": "radio",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 9,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r75",
+      "right": "r77"
+    },
+    "encounter": "radio-static"
+  },
+  {
+    "id": "r77",
+    "index": 59,
+    "name": "Écho sans réponse",
+    "zone": "Crête radio",
+    "zoneIndex": 9,
+    "type": "HYBRID",
+    "mood": "radio",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 9,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r76",
+      "right": "r78"
+    },
+    "depthLink": "r86",
+    "encounter": "radio-static"
+  },
+  {
+    "id": "r78",
+    "index": 60,
+    "name": "Descente du signal",
+    "zone": "Crête radio",
+    "zoneIndex": 9,
+    "type": "SIDE",
+    "mood": "radio",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 9,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r77",
+      "right": "r79"
+    },
+    "threat": "predator-stalk",
+    "encounter": "radio-static"
+  },
+  {
+    "id": "r79",
+    "index": 61,
+    "name": "Boucle nord",
+    "zone": "Spirale de chasse",
+    "zoneIndex": 10,
+    "type": "DEPTH",
+    "mood": "spiral",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 10,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r78",
+      "right": "r80"
+    },
+    "threat": "predator-stalk",
+    "encounter": "hunt-spiral"
+  },
+  {
+    "id": "r80",
+    "index": 62,
+    "name": "Arbre marqué deux fois",
+    "zone": "Spirale de chasse",
+    "zoneIndex": 10,
+    "type": "HYBRID",
+    "mood": "spiral",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 10,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r79",
+      "right": "r81"
+    },
+    "encounter": "hunt-spiral"
+  },
+  {
+    "id": "r81",
+    "index": 63,
+    "name": "Couloir retourné",
+    "zone": "Spirale de chasse",
+    "zoneIndex": 10,
+    "type": "SIDE",
+    "mood": "spiral",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 10,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r80",
+      "right": "r82"
+    },
+    "depthLink": "r74",
+    "threat": "predator-stalk",
+    "encounter": "hunt-spiral"
+  },
+  {
+    "id": "r82",
+    "index": 64,
+    "name": "Centre de la spirale",
+    "zone": "Spirale de chasse",
+    "zoneIndex": 10,
+    "type": "DEPTH",
+    "mood": "spiral",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 10,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r81",
+      "right": "r83"
+    },
+    "depthLink": "r89",
+    "encounter": "hunt-spiral"
+  },
+  {
+    "id": "r83",
+    "index": 65,
+    "name": "Fausse sortie",
+    "zone": "Spirale de chasse",
+    "zoneIndex": 10,
+    "type": "HYBRID",
+    "mood": "spiral",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 10,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r82",
+      "right": "r84"
+    },
+    "encounter": "hunt-spiral"
+  },
+  {
+    "id": "r84",
+    "index": 66,
+    "name": "Retour sur les mêmes pas",
+    "zone": "Spirale de chasse",
+    "zoneIndex": 10,
+    "type": "SIDE",
+    "mood": "spiral",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 10,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r83",
+      "right": "r85"
+    },
+    "threat": "predator-stalk",
+    "encounter": "hunt-spiral"
+  },
+  {
+    "id": "r85",
+    "index": 67,
+    "name": "Ravin étroit",
+    "zone": "Ravin des blessures",
+    "zoneIndex": 11,
+    "type": "DEPTH",
+    "mood": "triage",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 11,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r84",
+      "right": "r86"
+    },
+    "threat": "predator-stalk",
+    "encounter": "triage-zone"
+  },
+  {
+    "id": "r86",
+    "index": 68,
+    "name": "Abri de racines",
+    "zone": "Ravin des blessures",
+    "zoneIndex": 11,
+    "type": "HYBRID",
+    "mood": "triage",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 11,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r85",
+      "right": "r87"
+    },
+    "depthLink": "r77",
+    "encounter": "triage-zone"
+  },
+  {
+    "id": "r87",
+    "index": 69,
+    "name": "Point de triage",
+    "zone": "Ravin des blessures",
+    "zoneIndex": 11,
+    "type": "SIDE",
+    "mood": "triage",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 11,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r86",
+      "right": "r88"
+    },
+    "threat": "predator-stalk",
+    "encounter": "triage-zone"
+  },
+  {
+    "id": "r88",
+    "index": 70,
+    "name": "Bande de sang",
+    "zone": "Ravin des blessures",
+    "zoneIndex": 11,
+    "type": "DEPTH",
+    "mood": "triage",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 11,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r87",
+      "right": "r89"
+    },
+    "depthLink": "r94",
+    "encounter": "triage-zone"
+  },
+  {
+    "id": "r89",
+    "index": 71,
+    "name": "Pente des blessés",
+    "zone": "Ravin des blessures",
+    "zoneIndex": 11,
+    "type": "HYBRID",
+    "mood": "triage",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 11,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r88",
+      "right": "r90"
+    },
+    "depthLink": "r82",
+    "encounter": "triage-zone"
+  },
+  {
+    "id": "r90",
+    "index": 72,
+    "name": "Dernier soin possible",
+    "zone": "Ravin des blessures",
+    "zoneIndex": 11,
+    "type": "SIDE",
+    "mood": "triage",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 11,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r89",
+      "right": "r91"
+    },
+    "threat": "predator-stalk",
+    "encounter": "triage-zone"
+  },
+  {
+    "id": "r91",
+    "index": 73,
+    "name": "Premier repli",
+    "zone": "Périmètre mobile",
+    "zoneIndex": 12,
+    "type": "DEPTH",
+    "mood": "mobile",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 12,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r90",
+      "right": "r92"
+    },
+    "threat": "predator-stalk",
+    "encounter": "mobile-perimeter"
+  },
+  {
+    "id": "r92",
+    "index": 74,
+    "name": "Couvert roulant",
+    "zone": "Périmètre mobile",
+    "zoneIndex": 12,
+    "type": "HYBRID",
+    "mood": "mobile",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 12,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r91",
+      "right": "r93"
+    },
+    "encounter": "mobile-perimeter"
+  },
+  {
+    "id": "r93",
+    "index": 75,
+    "name": "Ligne de feu basse",
+    "zone": "Périmètre mobile",
+    "zoneIndex": 12,
+    "type": "SIDE",
+    "mood": "mobile",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 12,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r92",
+      "right": "r94"
+    },
+    "threat": "predator-stalk",
+    "encounter": "mobile-perimeter"
+  },
+  {
+    "id": "r94",
+    "index": 76,
+    "name": "Angle mort déplacé",
+    "zone": "Périmètre mobile",
+    "zoneIndex": 12,
+    "type": "DEPTH",
+    "mood": "mobile",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 12,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r93",
+      "right": "r95"
+    },
+    "depthLink": "r88",
+    "encounter": "mobile-perimeter"
+  },
+  {
+    "id": "r95",
+    "index": 77,
+    "name": "Dernier bond",
+    "zone": "Périmètre mobile",
+    "zoneIndex": 12,
+    "type": "HYBRID",
+    "mood": "mobile",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 12,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r94",
+      "right": "r96"
+    },
+    "encounter": "mobile-perimeter"
+  },
+  {
+    "id": "r96",
+    "index": 78,
+    "name": "Porte vers le périmètre brisé",
+    "zone": "Périmètre mobile",
+    "zoneIndex": 12,
+    "type": "SIDE",
+    "mood": "mobile",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 12,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r95",
+      "right": "r97"
+    },
+    "threat": "predator-stalk",
+    "encounter": "mobile-perimeter"
+  },
+  {
+    "id": "r97",
+    "index": 79,
+    "name": "Faille résonnante",
+    "zone": "Couloir des échos",
+    "zoneIndex": 13,
+    "type": "SIDE",
+    "mood": "echo",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 13,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r98",
+      "left": "r96"
+    },
+    "encounter": "acoustic-echo"
+  },
+  {
+    "id": "r98",
+    "index": 80,
+    "name": "Tronc creux",
+    "zone": "Couloir des échos",
+    "zoneIndex": 13,
+    "type": "DEPTH",
+    "mood": "echo",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 13,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r97",
+      "right": "r99"
+    },
+    "threat": "predator-stalk",
+    "encounter": "acoustic-echo"
+  },
+  {
+    "id": "r99",
+    "index": 81,
+    "name": "Mur d’échos",
+    "zone": "Couloir des échos",
+    "zoneIndex": 13,
+    "type": "HYBRID",
+    "mood": "echo",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 13,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r98",
+      "right": "r100"
+    },
+    "depthLink": "r111",
+    "threat": "predator-stalk",
+    "encounter": "acoustic-echo"
+  },
+  {
+    "id": "r100",
+    "index": 82,
+    "name": "Feuilles inversées",
+    "zone": "Couloir des échos",
+    "zoneIndex": 13,
+    "type": "SIDE",
+    "mood": "echo",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 13,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r99",
+      "right": "r101"
+    },
+    "encounter": "acoustic-echo"
+  },
+  {
+    "id": "r101",
+    "index": 83,
+    "name": "Coude sourd",
+    "zone": "Couloir des échos",
+    "zoneIndex": 13,
+    "type": "DEPTH",
+    "mood": "echo",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 13,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r100",
+      "right": "r102"
+    },
+    "encounter": "acoustic-echo"
+  },
+  {
+    "id": "r102",
+    "index": 84,
+    "name": "Sortie des voix",
+    "zone": "Couloir des échos",
+    "zoneIndex": 13,
+    "type": "HYBRID",
+    "mood": "echo",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 13,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r101",
+      "right": "r103"
+    },
+    "threat": "predator-stalk",
+    "encounter": "acoustic-echo"
+  },
+  {
+    "id": "r103",
+    "index": 85,
+    "name": "Premières gouttes",
+    "zone": "Rideau de pluie",
+    "zoneIndex": 14,
+    "type": "SIDE",
+    "mood": "rain",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 14,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r104",
+      "left": "r102"
+    },
+    "encounter": "rain-cloak"
+  },
+  {
+    "id": "r104",
+    "index": 86,
+    "name": "Racines ruisselantes",
+    "zone": "Rideau de pluie",
+    "zoneIndex": 14,
+    "type": "DEPTH",
+    "mood": "rain",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 14,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r103",
+      "right": "r105"
+    },
+    "depthLink": "r116",
+    "threat": "predator-stalk",
+    "water": true,
+    "encounter": "rain-cloak"
+  },
+  {
+    "id": "r105",
+    "index": 87,
+    "name": "Bassin de pluie",
+    "zone": "Rideau de pluie",
+    "zoneIndex": 14,
+    "type": "HYBRID",
+    "mood": "rain",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 14,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r104",
+      "right": "r106"
+    },
+    "water": true,
+    "encounter": "rain-cloak"
+  },
+  {
+    "id": "r106",
+    "index": 88,
+    "name": "Rideau blanc",
+    "zone": "Rideau de pluie",
+    "zoneIndex": 14,
+    "type": "SIDE",
+    "mood": "rain",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 14,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r105",
+      "right": "r107"
+    },
+    "threat": "predator-stalk",
+    "water": true,
+    "encounter": "rain-cloak"
+  },
+  {
+    "id": "r107",
+    "index": 89,
+    "name": "Rocher noyé",
+    "zone": "Rideau de pluie",
+    "zoneIndex": 14,
+    "type": "DEPTH",
+    "mood": "rain",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 14,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r106",
+      "right": "r108"
+    },
+    "water": true,
+    "encounter": "rain-cloak"
+  },
+  {
+    "id": "r108",
+    "index": 90,
+    "name": "Ligne de ruissellement",
+    "zone": "Rideau de pluie",
+    "zoneIndex": 14,
+    "type": "HYBRID",
+    "mood": "rain",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 14,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r107",
+      "right": "r109"
+    },
+    "threat": "predator-stalk",
+    "water": true,
+    "encounter": "rain-cloak"
+  },
+  {
+    "id": "r109",
+    "index": 91,
+    "name": "Premier arc",
+    "zone": "Anneau de rabattage",
+    "zoneIndex": 15,
+    "type": "SIDE",
+    "mood": "ring",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 15,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r110",
+      "left": "r108"
+    },
+    "encounter": "ring-herd"
+  },
+  {
+    "id": "r110",
+    "index": 92,
+    "name": "Couloir contraint",
+    "zone": "Anneau de rabattage",
+    "zoneIndex": 15,
+    "type": "DEPTH",
+    "mood": "ring",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 15,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r109",
+      "right": "r111"
+    },
+    "threat": "predator-stalk",
+    "encounter": "ring-herd"
+  },
+  {
+    "id": "r111",
+    "index": 93,
+    "name": "Centre de rabattage",
+    "zone": "Anneau de rabattage",
+    "zoneIndex": 15,
+    "type": "HYBRID",
+    "mood": "ring",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 15,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r110",
+      "right": "r112"
+    },
+    "depthLink": "r99",
+    "threat": "predator-stalk",
+    "encounter": "ring-herd"
+  },
+  {
+    "id": "r112",
+    "index": 94,
+    "name": "Brèche nord",
+    "zone": "Anneau de rabattage",
+    "zoneIndex": 15,
+    "type": "SIDE",
+    "mood": "ring",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 15,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r111",
+      "right": "r113"
+    },
+    "encounter": "ring-herd"
+  },
+  {
+    "id": "r113",
+    "index": 95,
+    "name": "Arc fermé",
+    "zone": "Anneau de rabattage",
+    "zoneIndex": 15,
+    "type": "DEPTH",
+    "mood": "ring",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 15,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r112",
+      "right": "r114"
+    },
+    "encounter": "ring-herd"
+  },
+  {
+    "id": "r114",
+    "index": 96,
+    "name": "Dernier regroupement",
+    "zone": "Anneau de rabattage",
+    "zoneIndex": 15,
+    "type": "HYBRID",
+    "mood": "ring",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 15,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r113",
+      "right": "r115"
+    },
+    "threat": "predator-stalk",
+    "encounter": "ring-herd"
+  },
+  {
+    "id": "r115",
+    "index": 97,
+    "name": "Sentier silencieux",
+    "zone": "Marche des trophées",
+    "zoneIndex": 16,
+    "type": "SIDE",
+    "mood": "trophy",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 16,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r116",
+      "left": "r114"
+    },
+    "encounter": "trophy-march"
+  },
+  {
+    "id": "r116",
+    "index": 98,
+    "name": "Arbre marqué",
+    "zone": "Marche des trophées",
+    "zoneIndex": 16,
+    "type": "DEPTH",
+    "mood": "trophy",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 16,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r115",
+      "right": "r117"
+    },
+    "depthLink": "r104",
+    "threat": "predator-stalk",
+    "encounter": "trophy-march"
+  },
+  {
+    "id": "r117",
+    "index": 99,
+    "name": "Corniche des prises",
+    "zone": "Marche des trophées",
+    "zoneIndex": 16,
+    "type": "HYBRID",
+    "mood": "trophy",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 16,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r116",
+      "right": "r118"
+    },
+    "encounter": "trophy-march"
+  },
+  {
+    "id": "r118",
+    "index": 100,
+    "name": "Passage haut",
+    "zone": "Marche des trophées",
+    "zoneIndex": 16,
+    "type": "SIDE",
+    "mood": "trophy",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 16,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r117",
+      "right": "r119"
+    },
+    "threat": "predator-stalk",
+    "encounter": "trophy-march"
+  },
+  {
+    "id": "r119",
+    "index": 101,
+    "name": "Seuil du dernier trio",
+    "zone": "Marche des trophées",
+    "zoneIndex": 16,
+    "type": "DEPTH",
+    "mood": "trophy",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 16,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r118",
+      "right": "r120"
+    },
+    "encounter": "trophy-march"
+  },
+  {
+    "id": "r120",
+    "index": 102,
+    "name": "Retour au périmètre brisé",
+    "zone": "Marche des trophées",
+    "zoneIndex": 16,
+    "type": "HYBRID",
+    "mood": "trophy",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 16,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r119",
+      "right": "r55"
+    },
+    "threat": "predator-stalk",
+    "encounter": "trophy-march"
+  },
+  {
+    "id": "r55",
+    "index": 103,
+    "name": "Bivouac abandonné",
+    "zone": "Périmètre brisé",
+    "zoneIndex": 17,
+    "type": "DEPTH",
+    "mood": "last",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 17,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r56",
+      "left": "r120"
+    }
+  },
+  {
+    "id": "r56",
+    "index": 104,
+    "name": "Couloir de repli",
+    "zone": "Périmètre brisé",
+    "zoneIndex": 17,
+    "type": "HYBRID",
+    "mood": "last",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 17,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r55",
+      "right": "r57"
+    },
+    "depthLink": "r42",
+    "threat": "predator-stalk"
+  },
+  {
+    "id": "r57",
+    "index": 105,
+    "name": "Paroi végétale",
+    "zone": "Périmètre brisé",
+    "zoneIndex": 17,
+    "type": "SIDE",
+    "mood": "last",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 17,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r56",
+      "right": "r58"
+    }
+  },
+  {
+    "id": "r58",
+    "index": 106,
+    "name": "Terrain brisé",
+    "zone": "Périmètre brisé",
+    "zoneIndex": 17,
+    "type": "DEPTH",
+    "mood": "last",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 17,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r57",
+      "right": "r59"
+    },
+    "depthLink": "r64"
+  },
+  {
+    "id": "r59",
+    "index": 107,
+    "name": "Anneau défensif",
+    "zone": "Périmètre brisé",
+    "zoneIndex": 17,
+    "type": "HYBRID",
+    "mood": "last",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 17,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r58",
+      "right": "r60"
+    },
+    "threat": "predator-stalk"
+  },
+  {
+    "id": "r60",
+    "index": 108,
+    "name": "Issue coupée",
+    "zone": "Périmètre brisé",
+    "zoneIndex": 17,
+    "type": "SIDE",
+    "mood": "last",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 17,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r59",
+      "right": "r61"
+    },
+    "depthLink": "r47"
+  },
+  {
+    "id": "r61",
+    "index": 109,
+    "name": "Bassin de boue",
+    "zone": "Bassin du dernier combat",
+    "zoneIndex": 18,
+    "type": "HYBRID",
+    "mood": "last2",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 18,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r62",
+      "left": "r60"
+    }
+  },
+  {
+    "id": "r62",
+    "index": 110,
+    "name": "Pierres rouges",
+    "zone": "Bassin du dernier combat",
+    "zoneIndex": 18,
+    "type": "SIDE",
+    "mood": "last2",
+    "canon": "interpretation",
+    "x": 1,
+    "y": 18,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r61",
+      "right": "r63"
+    },
+    "threat": "predator-stalk"
+  },
+  {
+    "id": "r63",
+    "index": 111,
+    "name": "Roncier ouvert",
+    "zone": "Bassin du dernier combat",
+    "zoneIndex": 18,
+    "type": "DEPTH",
+    "mood": "last2",
+    "canon": "interpretation",
+    "x": 2,
+    "y": 18,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r62",
+      "right": "r64"
+    },
+    "depthLink": "r68"
+  },
+  {
+    "id": "r64",
+    "index": 112,
+    "name": "Deux derniers angles",
+    "zone": "Bassin du dernier combat",
+    "zoneIndex": 18,
+    "type": "HYBRID",
+    "mood": "last2",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 18,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r63",
+      "right": "r65"
+    },
+    "depthLink": "r58"
+  },
+  {
+    "id": "r65",
+    "index": 113,
+    "name": "Face-à-face",
+    "zone": "Bassin du dernier combat",
+    "zoneIndex": 18,
+    "type": "SIDE",
+    "mood": "last2",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 18,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r64",
+      "right": "r66"
+    },
+    "threat": "predator-stalk"
+  },
+  {
+    "id": "r66",
+    "index": 114,
+    "name": "Pente de Hopper",
+    "zone": "Bassin du dernier combat",
+    "zoneIndex": 18,
+    "type": "DEPTH",
+    "mood": "last2",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 18,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r65",
+      "right": "r67"
+    }
+  },
+  {
+    "id": "r67",
+    "index": 115,
+    "name": "Approche de la clairière",
+    "zone": "Clairière des corps",
+    "zoneIndex": 19,
+    "type": "SIDE",
+    "mood": "bodygrove",
+    "canon": "interpretation",
+    "x": 0,
+    "y": 19,
+    "predatorOnly": false,
+    "neighbors": {
+      "right": "r68",
+      "left": "r66"
+    }
+  },
+  {
+    "id": "r68",
+    "index": 116,
+    "name": "Arbre des trois corps",
+    "zone": "Clairière des corps",
+    "zoneIndex": 19,
+    "type": "DEPTH",
+    "mood": "bodygrove",
+    "canon": "canon-anchor",
+    "x": 1,
+    "y": 19,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r67",
+      "right": "r69"
+    },
+    "depthLink": "r63"
+  },
+  {
+    "id": "r69",
+    "index": 117,
+    "name": "Sol criblé",
+    "zone": "Clairière des corps",
+    "zoneIndex": 19,
+    "type": "HYBRID",
+    "mood": "bodygrove",
+    "canon": "canon-anchor",
+    "x": 2,
+    "y": 19,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r68",
+      "right": "r70"
+    }
+  },
+  {
+    "id": "r70",
+    "index": 118,
+    "name": "Silence des charognards",
+    "zone": "Clairière des corps",
+    "zoneIndex": 19,
+    "type": "SIDE",
+    "mood": "bodygrove",
+    "canon": "interpretation",
+    "x": 3,
+    "y": 19,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r69",
+      "right": "r71"
+    }
+  },
+  {
+    "id": "r71",
+    "index": 119,
+    "name": "Bord sud",
+    "zone": "Clairière des corps",
+    "zoneIndex": 19,
+    "type": "DEPTH",
+    "mood": "bodygrove",
+    "canon": "interpretation",
+    "x": 4,
+    "y": 19,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r70",
+      "right": "r72"
+    }
+  },
+  {
+    "id": "r72",
+    "index": 120,
+    "name": "Sortie vers la mission Dutch",
+    "zone": "Clairière des corps",
+    "zoneIndex": 19,
+    "type": "HYBRID",
+    "mood": "bodygrove",
+    "canon": "interpretation",
+    "x": 5,
+    "y": 19,
+    "predatorOnly": false,
+    "neighbors": {
+      "left": "r71"
+    }
+  }
+]

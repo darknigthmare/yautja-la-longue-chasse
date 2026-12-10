@@ -1,0 +1,426 @@
+{
+  "schema": 1,
+  "date": "2026-12-06",
+  "renderer": "Chromium headless, WebGL2 via SwiftShader (software)",
+  "transport": "local loopback Realtime hub in Node (no network)",
+  "steps": [
+    {
+      "step": "profil neuf : étape 1 du cordon",
+      "closed": 22,
+      "points": {
+        "south-buoys": {
+          "x": 30767,
+          "z": 46473
+        },
+        "dam-relay": {
+          "x": 10835,
+          "z": 19853
+        }
+      }
+    },
+    {
+      "step": "carte : îles fermées marquées",
+      "closedMarks": [
+        "Grayhaven · fermée (cordon)",
+        "Redmesa · fermée (cordon)",
+        "Hollowpine · fermée (cordon)",
+        "Ember · fermée (cordon)",
+        "Calder · fermée (cordon)",
+        "Steelwater · fermée (cordon)",
+        "Eastbank · fermée (cordon)",
+        "Highland Isle · fermée (cordon)",
+        "Halcyon Cay · fermée (cordon)",
+        "Solana · fermée (cordon)",
+        "Frost Isle · fermée (cordon)",
+        "Ironhook · fermée (cordon)",
+        "Blackrock · fermée (cordon)"
+      ]
+    },
+    {
+      "step": "Calder (fermée) : alerte 4",
+      "hud": {
+        "place": "Calder · métropole · 4.1 Downtown, le centre d’affaires",
+        "cordon": "Cordon d’ARGOS · étape 1/6 · île fermée : l’armée répond (alerte 4) · Prochaine ouverture (Redmesa, Hollowpine, Solana) : réputation 3 + saboter les bouées sonar du sud (The Shallows)",
+        "hunt": "Vie 100 % · honneur 0 · réputation 1 · alerte 4 · 53 personnes · 40 animaux · 3 véhicules · Renforts : 6 (armee)"
+      },
+      "log": [
+        "Renforts : 3 (armee)",
+        "Renforts : 5 (armee)",
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)"
+      ]
+    },
+    {
+      "step": "bouées du sud sabotées : étape 2",
+      "midway": "Maintenir G : couper le relais des bouées sonar du sud ",
+      "hud": "Cordon d’ARGOS · étape 2/6 · Prochaine ouverture (Calder, Eastbank, Steelwater, Ember…) : réputation 5 + saboter le relais du barrage (Hollowpine)",
+      "log": [
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)",
+        "Sabotage : le relais des bouées sonar du sud se tait. Une brèche dans le cordon (réputation 3 pour passer).",
+        "Le cordon d'ARGOS recule : Redmesa, Hollowpine, Solana s'ouvrent."
+      ],
+      "saved": {
+        "stage": 2,
+        "sabotages": [
+          "south-buoys"
+        ],
+        "flags": []
+      }
+    },
+    {
+      "step": "siège : arrivée au chantier naval (I.2)",
+      "mission": {
+        "id": "I-SG-01",
+        "step": 1,
+        "seconds": 0,
+        "anchor": {
+          "x": 44079,
+          "y": 0,
+          "z": 17639
+        },
+        "lost": [],
+        "spared": false
+      },
+      "alert": 4,
+      "place": "Ironhook · militaire · I.2 Chantier naval et abri de sous-marins"
+    },
+    {
+      "step": "siège : radars de la piste (I.4) maintenus",
+      "mission": {
+        "id": "I-SG-01",
+        "step": 2,
+        "seconds": 0,
+        "anchor": {
+          "x": 44079,
+          "y": 0,
+          "z": 17639
+        },
+        "lost": [],
+        "spared": false
+      },
+      "alert": 5,
+      "hud": {
+        "place": "Ironhook · militaire · I.4 Piste d’Ironhook",
+        "cordon": "Cordon d’ARGOS · étape 6/6 · Tout l'archipel est ouvert.",
+        "hunt": "Vie 100 % · honneur 1500 · réputation 3 · alerte 5 · 36 personnes · 0 animaux · 0 véhicules · Renforts : 5 (armee)",
+        "mission": "Mission I-SG-01 Le siège d’Ironhook · Laboratoire d'ARGOS : prendre les archives (G). · 2094 m"
+      }
+    },
+    {
+      "step": "siège : archives du laboratoire (I.3)",
+      "mission": {
+        "id": "I-SG-01",
+        "step": 3,
+        "seconds": 0,
+        "anchor": {
+          "x": 44079,
+          "y": 0,
+          "z": 17639
+        },
+        "lost": [],
+        "spared": false
+      },
+      "log": [
+        "Renforts : 6 (armee)",
+        "Renforts : 6 (armee)",
+        "Des dossiers sous scellés : « Visiteurs, 1997–2026 ». Des relevés de signatures thermiques, des plans de pièges, un nom en tête de chaque page : Commandante Ilse Varenne. Une alarme retentit dans la base.",
+        "Base d'Ironhook : la commandante Varenne vous attend sur la place d'armes."
+      ]
+    },
+    {
+      "step": "siège : la commandante Varenne à la base (I.1)",
+      "boss": {
+        "boss": "varenne",
+        "health": 700,
+        "phase": 0,
+        "status": "fighting"
+      },
+      "hud": {
+        "place": "Ironhook · militaire · I.1 Base d’Ironhook",
+        "cordon": "Cordon d’ARGOS · étape 6/6 · Tout l'archipel est ouvert.",
+        "hunt": "Vie 100 % · honneur 1500 · réputation 3 · alerte 4 · 36 personnes · 0 animaux · 0 véhicules · Renforts : 6 (armee)",
+        "mission": "Mission I-SG-01 Le siège d’Ironhook · Base d'Ironhook : la commandante Varenne vous attend sur la place d'armes. · 12 m",
+        "boss": "Commandante Ilse Varenne · Le brouilleur · 100 % · le brouilleur dorsal 120"
+      },
+      "alert": 4
+    },
+    {
+      "step": "salle locale PYKV9S : deux chasseurs",
+      "hunters": [
+        "Alpha",
+        "Bravo"
+      ]
+    },
+    {
+      "step": "coop : vague d’hélicoptère, mêmes soldats chez les deux",
+      "alpha": {
+        "siege": {
+          "step": 1,
+          "seconds": 22.05000000000003,
+          "choppers": [
+            {
+              "id": "siege:1:0",
+              "x": 42547.994250210984,
+              "z": 17565.404406117534,
+              "until": 40.09999999999957
+            }
+          ],
+          "hunters": 2,
+          "bossHealth": 700,
+          "zones": {
+            "I.1": {
+              "x": 42961,
+              "z": 16561
+            },
+            "I.2": {
+              "x": 44081,
+              "z": 17641
+            },
+            "I.3": {
+              "x": 44001,
+              "z": 15961
+            },
+            "I.4": {
+              "x": 42561,
+              "z": 17481
+            }
+          }
+        },
+        "soldiers": [
+          "siege:1:0:0",
+          "siege:1:0:1",
+          "siege:1:0:2"
+        ],
+        "log": [
+          "Signalé : alerte 5",
+          "Hélicoptère de la garnison : 3 soldats déposés près de l'objectif.",
+          "Signalé : alerte 5",
+          "Signalé : alerte 5"
+        ]
+      },
+      "bravo": {
+        "soldiers": [
+          "siege:1:0:0",
+          "siege:1:0:1",
+          "siege:1:0:2"
+        ],
+        "choppers": [
+          {
+            "id": "siege:1:0",
+            "x": 42547.994250210984,
+            "z": 17565.404406117534,
+            "until": 59.54999999999847
+          }
+        ]
+      }
+    },
+    {
+      "step": "coop : la commandante pour deux chasseurs",
+      "bosses": [
+        {
+          "boss": {
+            "health": 1120,
+            "status": "fighting",
+            "x": 42961,
+            "z": 16561
+          },
+          "max": 1120
+        },
+        {
+          "boss": {
+            "health": 1120,
+            "status": "fighting",
+            "x": 42961,
+            "z": 16561
+          },
+          "max": 1120
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "01-carte-iles-fermees.png",
+      "sha256": "3d97b36472f060fe6b48c9778338fc513ece44f3579dde440e80d11bac52ff4a"
+    },
+    {
+      "file": "02-ile-fermee-alerte-4.png",
+      "sha256": "ccac329e5f2a41839c2c6e7f3f9a1d36cc1331771f141bddd660e6844d3183aa"
+    },
+    {
+      "file": "03-sabotage-bouees-etape-2.png",
+      "sha256": "71d671975d678cdcd0198a39adc5ed12b229007758b3686e9adf13ba757db9a8"
+    },
+    {
+      "file": "04-siege-piste-radars.png",
+      "sha256": "c36a098f11a21d46feb1f9189df69cc2305e268628ddd8f434df933343c99e04"
+    },
+    {
+      "file": "05-siege-commandante-varenne.png",
+      "sha256": "48dd31564264ef0e0a777763b27fdac8a42120f5a3767a785576cb8e24c62147"
+    },
+    {
+      "file": "06-coop-alpha-vague-helicoptere.png",
+      "sha256": "9b57a53146acfae8e715b4fd16095c7c3e2df1c4814038348d7065c56b6c5b26"
+    },
+    {
+      "file": "07-coop-bravo-commandante.png",
+      "sha256": "3bb35cc278cff6693781d3afb13b8656a32968e0365c11dba38be7b7bab1bead"
+    }
+  ],
+  "solo": {
+    "mission": {
+      "id": "I-SG-01",
+      "step": 3,
+      "seconds": 0,
+      "anchor": {
+        "x": 44079,
+        "y": 0,
+        "z": 17639
+      },
+      "lost": [],
+      "spared": false
+    },
+    "siege": {
+      "step": 3,
+      "seconds": 10.250000000000089,
+      "choppers": [],
+      "hunters": 1,
+      "bossHealth": 700,
+      "zones": {
+        "I.1": {
+          "x": 42961,
+          "z": 16561
+        },
+        "I.2": {
+          "x": 44081,
+          "z": 17641
+        },
+        "I.3": {
+          "x": 44001,
+          "z": 15961
+        },
+        "I.4": {
+          "x": 42561,
+          "z": 17481
+        }
+      }
+    }
+  },
+  "coop": {
+    "waves": [
+      {
+        "siege": {
+          "step": 1,
+          "seconds": 22.05000000000003,
+          "choppers": [
+            {
+              "id": "siege:1:0",
+              "x": 42547.994250210984,
+              "z": 17565.404406117534,
+              "until": 40.09999999999957
+            }
+          ],
+          "hunters": 2,
+          "bossHealth": 700,
+          "zones": {
+            "I.1": {
+              "x": 42961,
+              "z": 16561
+            },
+            "I.2": {
+              "x": 44081,
+              "z": 17641
+            },
+            "I.3": {
+              "x": 44001,
+              "z": 15961
+            },
+            "I.4": {
+              "x": 42561,
+              "z": 17481
+            }
+          }
+        },
+        "soldiers": [
+          "siege:1:0:0",
+          "siege:1:0:1",
+          "siege:1:0:2"
+        ],
+        "log": [
+          "Signalé : alerte 5",
+          "Hélicoptère de la garnison : 3 soldats déposés près de l'objectif.",
+          "Signalé : alerte 5",
+          "Signalé : alerte 5"
+        ]
+      },
+      {
+        "siege": {
+          "step": 1,
+          "seconds": 21.73333333333338,
+          "choppers": [
+            {
+              "id": "siege:1:0",
+              "x": 42547.994250210984,
+              "z": 17565.404406117534,
+              "until": 59.54999999999847
+            }
+          ],
+          "hunters": 2,
+          "bossHealth": 700,
+          "zones": {
+            "I.1": {
+              "x": 42961,
+              "z": 16561
+            },
+            "I.2": {
+              "x": 44081,
+              "z": 17641
+            },
+            "I.3": {
+              "x": 44001,
+              "z": 15961
+            },
+            "I.4": {
+              "x": 42561,
+              "z": 17481
+            }
+          }
+        },
+        "soldiers": [
+          "siege:1:0:0",
+          "siege:1:0:1",
+          "siege:1:0:2"
+        ],
+        "log": [
+          "Renforts : 5 (armee)",
+          "Signalé : alerte 5",
+          "Hélicoptère de la garnison : 3 soldats déposés près de l'objectif.",
+          "Signalé : alerte 5"
+        ]
+      }
+    ],
+    "bosses": [
+      {
+        "boss": {
+          "health": 1120,
+          "status": "fighting",
+          "x": 42961,
+          "z": 16561
+        },
+        "max": 1120
+      },
+      {
+        "boss": {
+          "health": 1120,
+          "status": "fighting",
+          "x": 42961,
+          "z": 16561
+        },
+        "max": 1120
+      }
+    ]
+  },
+  "errors": []
+}

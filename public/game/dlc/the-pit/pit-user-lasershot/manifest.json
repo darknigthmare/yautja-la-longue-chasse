@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-lasershot",
+  "fighterId": "user-lasershot",
+  "title": "Lasershot Predator — Fonderie Zéro",
+  "stageIds": [
+    "arena-dlc-user-lasershot-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1784,
+      "sha256": "07252b3845cdbc5d8e2c12ebd808d58c4aab91a5c0215b1704a191533afe36d0"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 31802,
+      "sha256": "1eb46c541f43b0c51263619d89f64208c5cf80033e0eb3dcd81e92853ce42f7f"
+    }
+  ],
+  "content": {
+    "id": "pit-user-lasershot",
+    "fighterId": "user-lasershot",
+    "title": "Lasershot Predator — Fonderie Zéro",
+    "sourceWork": "Kenner — adaptations NECA",
+    "sourceUrls": [
+      "https://necaonline.com/2019/05/predator-7-scale-action-figure-ultimate-lasershot-predator/",
+      "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2019/05/515611.jpg"
+    ],
+    "continuityNote": "Atelier original du projet, non lieu natal ou événement biographique déduit de l’armement. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Lasershot Predator entre en lice sur le terrain « Fonderie Zéro ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-lasershot-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-lasershot-duel",
+        "slug": "duel",
+        "name": "Fonderie Zéro · Lasershot Predator",
+        "setting": "Ligne industrielle arrêtée pour le duel",
+        "sector": 0,
+        "visualTheme": "Fonderie Zéro",
+        "landmarks": [],
+        "canonicalStatus": "Atelier original du projet, non lieu natal ou événement biographique déduit de l’armement. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-040-fonderie-zero",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-lasershot-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Lasershot Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-lasershot",
+        "role": "play-fighter",
+        "cosmeticReward": "user-lasershot-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-lasershot-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-lasershot-title-duel",
+        "type": "title",
+        "label": "Lasershot Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Fonderie Zéro.",
+        "exclusiveToPack": "user-lasershot"
+      }
+    ]
+  }
+}

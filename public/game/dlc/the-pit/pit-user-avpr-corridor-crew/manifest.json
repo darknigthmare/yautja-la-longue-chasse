@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-avpr-corridor-crew",
+  "fighterId": "user-avpr-corridor-crew",
+  "title": "Equipier anonyme du couloir AVPR — Forêt du crash",
+  "stageIds": [
+    "arena-dlc-user-avpr-corridor-crew-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1898,
+      "sha256": "9bfd0844510a6da25ded2e376d20124ac3440600305cc9857c6be685ce59a86b"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 24072,
+      "sha256": "7fb9b2d1ca2bd621d60eb1a880e8ecde6287d5582db67b87f1ff0494ae34ec6c"
+    }
+  ],
+  "content": {
+    "id": "pit-user-avpr-corridor-crew",
+    "fighterId": "user-avpr-corridor-crew",
+    "title": "Equipier anonyme du couloir AVPR — Forêt du crash",
+    "sourceWork": "Films — compléments",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/aliens-vs-predator-requiem",
+      "https://www.20thcenturystudios.jp/movies/avp2",
+      "https://www.avpcentral.com/bull-predator",
+      "https://www.avpgalaxy.net/website/interviews/ian-feuer/"
+    ],
+    "continuityNote": "Cadre AVPR existant ; recommandation d’œuvre, pas lieu personnel propre aux silhouettes d’équipage. Le nom ou l’identité du modèle importé ne sont pas certifiés par la seule source du lieu.",
+    "intro": "Equipier anonyme du couloir AVPR entre en lice sur le terrain « Forêt du crash ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-avpr-corridor-crew-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-avpr-corridor-crew-duel",
+        "slug": "duel",
+        "name": "Forêt du crash · Equipier anonyme du couloir AVPR",
+        "setting": "Épave du vaisseau dans les bois",
+        "sector": 0,
+        "visualTheme": "Forêt du crash",
+        "landmarks": [],
+        "canonicalStatus": "Cadre AVPR existant ; recommandation d’œuvre, pas lieu personnel propre aux silhouettes d’équipage. Le nom ou l’identité du modèle importé ne sont pas certifiés par la seule source du lieu.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-127-avpr-2007-forest-crash",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-avpr-corridor-crew-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Equipier anonyme du couloir AVPR dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-avpr-corridor-crew",
+        "role": "play-fighter",
+        "cosmeticReward": "user-avpr-corridor-crew-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-avpr-corridor-crew-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-avpr-corridor-crew-title-duel",
+        "type": "title",
+        "label": "Equipier anonyme du couloir AVPR · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Forêt du crash.",
+        "exclusiveToPack": "user-avpr-corridor-crew"
+      }
+    ]
+  }
+}

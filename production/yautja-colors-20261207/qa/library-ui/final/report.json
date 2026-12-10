@@ -1,0 +1,1033 @@
+{
+  "status": "pass",
+  "browserVersion": "158.0.8127.0",
+  "checkedAt": "2026-12-07T10:22:51.835Z",
+  "scope": "Production colour components and durable campaign serializer on an isolated fixture; two installed variants, not a complete campaign run or human artistic validation.",
+  "fixture": "tests/browser/hunter-color-library.fixture.tsx",
+  "variants": [
+    "series03-black-panther-horned-leader",
+    "series03-ivory-mask-red-slits"
+  ],
+  "paletteCount": 751,
+  "scenarios": [
+    {
+      "name": "Hydra, Waves and comic references are searchable in the real catalogue",
+      "status": "pass",
+      "evidence": {
+        "hydra": "archive-skin_raptor_swatch05",
+        "waves": [
+          "material-phg-study-v129-gator_waves_skin",
+          "archive-skin_gator_swatch05"
+        ],
+        "comic": "preset-ahab"
+      }
+    },
+    {
+      "name": "a skin reference pigment paints the three armour zones and keeps geometry and alpha",
+      "status": "pass",
+      "evidence": {
+        "applied": {
+          "primary": "#a0acb1",
+          "secondary": "#273243",
+          "accent": "#b6c2c8"
+        },
+        "source": {
+          "width": 208,
+          "height": 221,
+          "rgba": "d91ee1ab86da331194128aabb91404ffd17800196866e21d5b757d8df8c52b75",
+          "alpha": "284042511c2fb03e26a63306abff45c60b2a5cf34cdf61e69bedcdfd8899ec18",
+          "rect": {
+            "width": 94.3017578125,
+            "height": 100.190185546875
+          }
+        },
+        "painted": {
+          "width": 208,
+          "height": 221,
+          "rgba": "5d740ec7b53aabd7106d88d3b188019f4daf56f3f981300e9594cfc6a62631fd",
+          "alpha": "284042511c2fb03e26a63306abff45c60b2a5cf34cdf61e69bedcdfd8899ec18",
+          "rect": {
+            "width": 94.3017578125,
+            "height": 100.190185546875
+          }
+        }
+      }
+    },
+    {
+      "name": "a complete palette borrows colours without selecting its source character",
+      "status": "pass",
+      "evidence": {
+        "sourcePalette": "user-series03-ivory-mask-red-slits",
+        "characterStillSelected": "series03-black-panther-horned-leader"
+      }
+    },
+    {
+      "name": "local slot pigments and original colours remain when harmonisation is unchecked",
+      "status": "pass",
+      "evidence": {
+        "preserved": {
+          "mask": null,
+          "chest": {
+            "primary": "#b6c2c8",
+            "secondary": "#13100f",
+            "accent": "#807673"
+          }
+        }
+      }
+    },
+    {
+      "name": "harmonisation clears targeted local exceptions and visibly repaints the mask",
+      "status": "pass",
+      "evidence": {
+        "before": {
+          "width": 136,
+          "height": 171,
+          "rgba": "8932073aa400f3b8b4680e7ab7941acf2d883439d984bd78f4048be6b65eaa4f",
+          "alpha": "be1b80150e9f90b91a3cc3ee196026e9af017ca4dfe434f2e73a51e08b8972f8",
+          "rect": {
+            "width": 61.66552734375,
+            "height": 77.52734375
+          }
+        },
+        "after": {
+          "width": 136,
+          "height": 171,
+          "rgba": "48bc25053ca1df352ca662460b205de59ba05aa352d388c0be74bd1d1449215f",
+          "alpha": "be1b80150e9f90b91a3cc3ee196026e9af017ca4dfe434f2e73a51e08b8972f8",
+          "rect": {
+            "width": 61.66552734375,
+            "height": 77.52734375
+          }
+        }
+      }
+    },
+    {
+      "name": "the real save writer and reload preserve the complete coloured appearance",
+      "status": "pass"
+    },
+    {
+      "name": "reset restores the original pigment pixels while preserving the chosen character and loadout",
+      "status": "pass",
+      "evidence": {
+        "originalChestRestored": "d91ee1ab86da331194128aabb91404ffd17800196866e21d5b757d8df8c52b75"
+      }
+    },
+    {
+      "name": "an archival reference pigment paints one mask zone without applying a body preset",
+      "status": "pass",
+      "evidence": {
+        "paletteId": "historical-falconer",
+        "sampleId": "falconer-avec-casque-f5618ed362",
+        "pigment": "#483926",
+        "before": {
+          "width": 136,
+          "height": 171,
+          "rgba": "8932073aa400f3b8b4680e7ab7941acf2d883439d984bd78f4048be6b65eaa4f",
+          "alpha": "be1b80150e9f90b91a3cc3ee196026e9af017ca4dfe434f2e73a51e08b8972f8",
+          "rect": {
+            "width": 61.66552734375,
+            "height": 77.52734375
+          }
+        },
+        "after": {
+          "width": 136,
+          "height": 171,
+          "rgba": "8e4402ae6f0c6fbb24f2b28cf8d5960a1517ed932abe0172874c1924c63b9df9",
+          "alpha": "be1b80150e9f90b91a3cc3ee196026e9af017ca4dfe434f2e73a51e08b8972f8",
+          "rect": {
+            "width": 61.66552734375,
+            "height": 77.52734375
+          }
+        }
+      }
+    },
+    {
+      "name": "a produced weapon alternate-state pigment is reusable on one armour zone",
+      "status": "pass",
+      "evidence": {
+        "paletteId": "arsenal-city-combistick",
+        "sampleId": "city-combistick-collapsed",
+        "pigment": "#ddcbb8",
+        "before": {
+          "width": 208,
+          "height": 221,
+          "rgba": "d91ee1ab86da331194128aabb91404ffd17800196866e21d5b757d8df8c52b75",
+          "alpha": "284042511c2fb03e26a63306abff45c60b2a5cf34cdf61e69bedcdfd8899ec18",
+          "rect": {
+            "width": 94.3017578125,
+            "height": 100.190185546875
+          }
+        },
+        "after": {
+          "width": 208,
+          "height": 221,
+          "rgba": "437604024234820839a49a376eccae39f496fc81175ccb975d2b5bba42920553",
+          "alpha": "284042511c2fb03e26a63306abff45c60b2a5cf34cdf61e69bedcdfd8899ec18",
+          "rect": {
+            "width": 94.3017578125,
+            "height": 100.190185546875
+          }
+        }
+      }
+    },
+    {
+      "name": "a second installed variant receives the same skin palette on its own anatomy",
+      "status": "pass",
+      "evidence": {
+        "variantId": "series03-ivory-mask-red-slits",
+        "before": {
+          "width": 237,
+          "height": 311,
+          "rgba": "e59b06997b790292c7388044653da03c9f9588172c0d83e79d3b2d88d64668fc",
+          "alpha": "26ea90b34db4172a5da5d7188b7db62f0b90f4e4660a522af84aa18876f1feb2",
+          "rect": {
+            "width": 122.1142578125,
+            "height": 160.247802734375
+          }
+        },
+        "after": {
+          "width": 237,
+          "height": 311,
+          "rgba": "d9cd23eb203dd0c90bf12cbb58b01597df9fefc05d865fd978f01fa135986c2e",
+          "alpha": "26ea90b34db4172a5da5d7188b7db62f0b90f4e4660a522af84aa18876f1feb2",
+          "rect": {
+            "width": 122.1142578125,
+            "height": 160.247802734375
+          }
+        }
+      }
+    },
+    {
+      "name": "keyboard activation applies a pigment and keeps a visible focus ring",
+      "status": "pass",
+      "evidence": {
+        "appliedByKeyboard": "#a0acb1"
+      }
+    },
+    {
+      "name": "disabled catalogue and local controls block all writes while filters remain usable",
+      "status": "pass"
+    },
+    {
+      "name": "390px layout remains within the viewport with catalogue, selected pigments and local editor",
+      "status": "pass",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scrollWidth": 390
+      }
+    }
+  ],
+  "error": null,
+  "browserErrors": [],
+  "consoleErrors": [],
+  "missingAssets": [],
+  "assets": {
+    "public/assets/user-variants/series03-black-panther-horned-leader/cape.png": {
+      "sha256": "854a3b6f5eb5b12a40068ae2c17803d3aa65babed1fab1653c87fb31a2a15e50",
+      "bytes": 127283
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/thigh-back.png": {
+      "sha256": "eba85e1b2f73aeea5408cfabb732dd233f31b925e52fecb771e64ff11ae68ff5",
+      "bytes": 42205
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/torso.png": {
+      "sha256": "9454d8f9c84253aad864b7978544825623c31a2f75a67f4c2170da487a12a1ff",
+      "bytes": 115549
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/shin-back.png": {
+      "sha256": "ed237501a03dc2270ff4abd1f9d632d7f8c082679c50789e110dba7f6cf54e1b",
+      "bytes": 42462
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/thigh-front.png": {
+      "sha256": "1748073ccac30b3709cb292b47adb9fe8e36b3547de47e395600a34abf60bd0c",
+      "bytes": 42384
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/pelvis.png": {
+      "sha256": "27614d9bf6963677117bcf6c9de9f0ad439e92e645348f6f6df8dd6d5b5dc2bf",
+      "bytes": 54333
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/foot-back.png": {
+      "sha256": "542fecf61402af239ac0b7b30ceac2100a82c14dd436f02833f96a8e0543b02c",
+      "bytes": 16717
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/foot-front.png": {
+      "sha256": "b77b2baf8942321cea21ef610ec50e65bb2850423b50858bed14ebd993c37534",
+      "bytes": 18215
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/upper-arm-front.png": {
+      "sha256": "5d67f3a54f2ccc90b66a59f1e8706758dca766a8341b5a3d6ccf829a46c0a1de",
+      "bytes": 26184
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/shin-front.png": {
+      "sha256": "52762a41d20cb5a932788391943d2bcafc80c65c59b84e40fb31d47fbf22d855",
+      "bytes": 42828
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/upper-arm-back.png": {
+      "sha256": "f815a8ad89e265fe0e40183e2a9b2d5cc157d7610105b3a9bc25ee2844a23272",
+      "bytes": 27210
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/forearm-back.png": {
+      "sha256": "d7dcc92d83de12772427a48dbd99950d114242e963d66e2ac03f6e27271b48ea",
+      "bytes": 21511
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/thigh-armor-back.png": {
+      "sha256": "d7693e86ddb7a96e168f5caf4f00849bcc241aad6059991192d27367c370acfe",
+      "bytes": 14363
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/forearm-front.png": {
+      "sha256": "1101035fd54a18a35e8bbfe26a9c46d37c8948d87384d1f2011d4c1d16b15903",
+      "bytes": 21670
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/thigh-armor-front.png": {
+      "sha256": "6f72b090977d328d3e330716a6ca7ec9cf74f7796248beb87fa5a8bd6cb5f972",
+      "bytes": 24338
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/knee-back.png": {
+      "sha256": "e14472bb8431dcc692de35e2f005eb2b98778d2e8ed65fc243dca29bbf53c83b",
+      "bytes": 18072
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/greave-back.png": {
+      "sha256": "2d89415fdf2b7ed336566316a46508e8449e9b73a4b4a7368c8da051b42c0a1f",
+      "bytes": 48368
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/head.png": {
+      "sha256": "7b864f35730cf3b9ec8db2a1d392891259685c51cac980725ad3451faaf8ba19",
+      "bytes": 56261
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/greave-front.png": {
+      "sha256": "673e729f1cceb0fa70ae29280fcd6fc65a8fa518d78b78085c41ad71210265e5",
+      "bytes": 48115
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/knee-front.png": {
+      "sha256": "d7e8c888b76d0e15f8e3c5899d74525716da552e149ba1c9439b24a4018c2b00",
+      "bytes": 18000
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/shoulder-back.png": {
+      "sha256": "f63f03200df76c209f910ce7c40957c2c3b7350bd7643ea6cce737deea0c3fb0",
+      "bytes": 43187
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/chest.png": {
+      "sha256": "ed77271b544f43ae4a80297b60b16acf650d12c2c66d4a24608c0f44826eb3d5",
+      "bytes": 84821
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/hand-front.png": {
+      "sha256": "047902d5835391cef468990f142e9f6cfb096fb8761c96b648e5f48063a4a1c0",
+      "bytes": 13916
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/shoulder-front.png": {
+      "sha256": "4216b6bc3ed38d478a8e0a7eef940b2c97016094c4df171247ee3434ee85c8bf",
+      "bytes": 29639
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/gauntlet-back.png": {
+      "sha256": "34e3cb736114ddfabfb58c9f5102ccde25a2c6597028df994fbf1c3bc0df39d2",
+      "bytes": 29055
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/gauntlet-front.png": {
+      "sha256": "0a962d8c100b9ecbabc0d3f9569510ba20fdae98aa83740a9420d9e070e7ac12",
+      "bytes": 29383
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/hand-back.png": {
+      "sha256": "483f37b2fce819395bb5dabcd46ea47f7492a7cf62f203c0d2b88998e9b8bc77",
+      "bytes": 14136
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/loincloth.png": {
+      "sha256": "23277fa0fda38c0156c39bfc1e2b320bb7231e2babdae7a34eff1677b8fc84df",
+      "bytes": 53677
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/mask.png": {
+      "sha256": "48e98b8bf1d1b31d0af074e79524bd510fa1d6c822f45d60c55f7d366c00f9e0",
+      "bytes": 51452
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/dreads.png": {
+      "sha256": "ab138769cc92108032843c59bd60b1335ba97706acd2c62083abf5d575e62884",
+      "bytes": 90768
+    },
+    "public/assets/user-variants/series03-black-panther-horned-leader/belt.png": {
+      "sha256": "e70160927e7972484ad285fd70e091aff4ce8602c9f14d122ea23ad46da374bf",
+      "bytes": 42714
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/thigh-back.png": {
+      "sha256": "489db328a3409dcf373e418082a4ce8ead13acd5beaf8a96b75457cd477ff7ba",
+      "bytes": 32362
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/shin-back.png": {
+      "sha256": "d1f9d686d96f9b8a13f1cb779ef4d66ea2208bfa7c11c0160d7f3255a454d721",
+      "bytes": 29442
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/foot-back.png": {
+      "sha256": "64dfddd990d125c88b26a574caf1ffd0685c95d3f5a94adcc3fc1d4fa6a4d688",
+      "bytes": 10612
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/upper-arm-back.png": {
+      "sha256": "61685bb81833ad437e0a4878771d16369fb07e14551c99df5eb089df0e7af136",
+      "bytes": 20965
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/forearm-back.png": {
+      "sha256": "9657777261c952038863b236885af8ddbc3ac70e2d18458a2b5a13a2faefa113",
+      "bytes": 18100
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/torso.png": {
+      "sha256": "7f9d71231c9beed5dd8e4c5f5cf87e6555e70c813c34dc187f62021bfedcfa4c",
+      "bytes": 96429
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/dreads.png": {
+      "sha256": "5932cd1182dd6aa20f80e1141228b46cdf1a7fcbc72943c7b2555832cff4bf0d",
+      "bytes": 91653
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/pelvis.png": {
+      "sha256": "dc629744be542fb307a36338c94145cd45def726f7e8253ac304dc3e85d90fc9",
+      "bytes": 44472
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/greave-back.png": {
+      "sha256": "05f09e0771c819f46ef84b1d733d03bd94a163e519dae325086cafc7ec32c542",
+      "bytes": 27777
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/chest.png": {
+      "sha256": "dd2ab499af27b9ff2a57055a5480fe882cdf106da516bf024e79669f214c5ef6",
+      "bytes": 103107
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/shin-front.png": {
+      "sha256": "cea470018700c16e69a63d933da14ca438e07ed0acd8f6ffbd8cb607e649592d",
+      "bytes": 29307
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/mask.png": {
+      "sha256": "aa1ef18d745876ebb6c2e8ea7e38a629eccff3f1db4227ea73901567f84815ff",
+      "bytes": 54264
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/thigh-front.png": {
+      "sha256": "12a90665e66748dbcd348a9ab2e811cca86a4f461a41250d872d97aed6ae760a",
+      "bytes": 33020
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/greave-front.png": {
+      "sha256": "82a9b5acc0dad7e9ff06b88c0208f0ddf3276e47e16a3478213b324e11b13ada",
+      "bytes": 28288
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/forearm-front.png": {
+      "sha256": "eddd6239338cfdecf73320647469390f1cf44b6097e448d695c4b87bfecf94b9",
+      "bytes": 17918
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/thigh-armor-front.png": {
+      "sha256": "acd16caceb2a96095fc830c08b3ca093b935ee0ae38551bb0b4f9088562f2931",
+      "bytes": 26730
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/gauntlet-back.png": {
+      "sha256": "c2e8d01e382d3b120815f311824c6a0cb9663fc3cb388ffef885ca227802132e",
+      "bytes": 27161
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/belt.png": {
+      "sha256": "928a105498af12ad7b2c58aa42f07d04512a153a1e7f4bdb3c5b5c48822e59d3",
+      "bytes": 35216
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/upper-arm-front.png": {
+      "sha256": "2404afc80603d7ba6672a7c49c4f3219862cd6bc874ffce034a4073a14c48204",
+      "bytes": 20975
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/shoulder-front.png": {
+      "sha256": "a315d9c392f1f2b8b40526e07f39630c73c3dab47422ff4a27349bef8972620b",
+      "bytes": 35859
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/shoulder-back.png": {
+      "sha256": "fc671cabef2c7ebe656c8ef20b592261552f59bff0a20836dcc1da1925fdc438",
+      "bytes": 35675
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/foot-front.png": {
+      "sha256": "92624bd87fd2a0c22ebd2ec347633a470ea10bbaf78f93e408aae307da77c208",
+      "bytes": 11086
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/glove-back.png": {
+      "sha256": "f0d24e5487365509015ff7924c944e1d0dfd1434869f84170d72a009b01a7cae",
+      "bytes": 9981
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/hand-front.png": {
+      "sha256": "0c6d7d4b3fdf848ec3e094735ae08cc8ed36e2ec7a5014ab75c82503ac7939c1",
+      "bytes": 8584
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/head.png": {
+      "sha256": "6056550eb63285ca131588f47b111b66df7c062ca459a187bebbb6019610b496",
+      "bytes": 50390
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/thigh-armor-back.png": {
+      "sha256": "c77567a3b9e58f5bb515141b1fd327454d35085b5f508ce7356a55d903a174df",
+      "bytes": 25126
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/gauntlet-front.png": {
+      "sha256": "24dc814b481334491f55f2c945073d1fa17fa910fd4f2458918f5bd28f7cf550",
+      "bytes": 26657
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/glove-front.png": {
+      "sha256": "ca45fe5a9a52ca888f131f740a57df0aee04977b5342802e36c55c7755d8851a",
+      "bytes": 10027
+    },
+    "public/assets/user-variants/series03-ivory-mask-red-slits/hand-back.png": {
+      "sha256": "33dd225f7d8c0a6adfcc4be8961c078026ee6fa87d9d631f48ecdb8c723c5e6d",
+      "bytes": 8736
+    }
+  },
+  "sources": {
+    "app/game/hunterMaterialsV113.ts": "5349e6cded5287ca3ccded1b2a1935767152e651e7d1388c9595e2dcc81c5531",
+    "app/game/data/phgRecentV126Catalog.json": "6d1e2b5e5930ee384a52e2a69663aeefd5b3d2e744ca795f16ad978de18be9e7",
+    "app/game/data/phgRecentV126Installed.json": "2d212ba3b24e253675c4b480c1382fc051e9b64aec39b3e6b05948ab7b10ab59",
+    "app/game/phgRecentMaterialsV126.ts": "cff95e2b5a506f09d7da72c8b9f804b3240236fc2a613c84c2d85278d3c8d4dc",
+    "app/game/phgHistoricalMaterialsV127.ts": "c7aebba801e5e74b2cc48f072ca62a1603bcf27d86fb3f88e9f256c21bf6d999",
+    "app/game/phgPlatformStudiesV128.ts": "f0e271430f87b0975609fa1ff65814548ad5df6076e98c28ff2dd9174b3e5c89",
+    "app/game/data/phgPatchV129References.json": "3982538a2582241b68eef0e7f309431c51f34ddc118cd7894f786a519b06af25",
+    "app/game/phgPatchStudiesV129.ts": "22f7c329322412ca1f54b4cde9e20dfe990afb5973a3866418cd10d1d618f063",
+    "app/game/phgBiomaskTintsV131.ts": "ccb01eef1230fc2c2d24d3645272f82010a608f3a3c38c27409835b48ca8c4bb",
+    "app/game/data/phgBiomaskV132Catalog.json": "15be8e3a86cc4ecb94d654f427eb7ef5e46871ee30d02d18e637ea8b08f02c81",
+    "app/game/data/phgBiomaskV132Installed.json": "af3296695e42490273a109be97d9daf4f0b72bfb4077cc2ccb3825cfbecb6dc8",
+    "app/game/data/conceptBiomasksV133.json": "6c827ff1ad772883c74cffc3158f5558feec8a42f12ec1ddbaea34a15b5c040b",
+    "app/game/conceptBiomasksV133.ts": "0604a2a5d9572c2b5eb448a82150005e4972a7548885e284d525b3ab933c2d60",
+    "app/game/phgBiomaskStudiesV132.ts": "e250e4a9d49607b5351e941c3aca4618e82d1072e192bee5f48873efc196141e",
+    "app/game/data/decalCatalogV133.json": "96e234f6d88e067aecb1543d0db56d1dcc88c94e3b7830164a26eb945ead886e",
+    "app/game/yautjaDecalsV133.ts": "42721b8ece6aec3047b9f9803847bebe0ce6725d005924ab1ced3ec091335f40",
+    "app/game/data/phgDriveV120Catalog.json": "57e2c6adc17e632287600392aabbcd6e477dd5ec39eda33ff4fb24bf54ad5e0f",
+    "app/game/data/phgDriveV120Installed.json": "cdce8eb35001650de1739e6c275f3f121ed333dcdadb169fd48b982c4e4541eb",
+    "app/game/hunterChromaticsV113.ts": "de376a5e48991493ef462cba96446bec2f80670e6265a591df4d5cb09d0be0d4",
+    "app/game/hunterPiecesV146.ts": "d1684d19ac5061983c3609d6309a475f1627dbb28b4e82efbab32b38fec872a7",
+    "app/game/data/yautjaColorLibrary.json": "ab8d80d24f9fa6e2c35d68ea1392919870094f04ec49a880f801e5232b16ada8",
+    "app/game/data/yautjaArsenalColorPalettes.json": "8c99ccb790648fd0467e5eef01bf73bb26bf75b4d91b2f28f7d4c41a1f223870",
+    "app/game/data/yautjaArchiveColorPalettes.json": "90a9ac8b2db9f16b1c385013ffc92d853009d6b91d00d8d4c178dcd959c11365",
+    "app/game/data/yautjaColorSources.json": "1a9afff0784ff627a2a76994d24ef68e453a74e46322b1e824a614959c3fd1a3",
+    "app/game/data/yautjaColorReferenceLinks.json": "09291fd5c81a6091c6e27e6b32d598a22e393057e8e1c04fa1eda4370c8a515a",
+    "app/game/hunterLore.ts": "3d2a9bb8b60f52a61dee828ec8e5c03d0b1fcdbbf9338968ac014704df990f65",
+    "app/game/hunterSkinTones.ts": "cc4142a6aa570a13564e3f5eec793128756ec4a61129caaaf01f4d02e85f5f26",
+    "app/game/hunterDreadColorsV145.ts": "13133c7568a4caf86270cd2c324a158ebee2e3e2188fb45efb386ed92381c3ea",
+    "app/game/hunterPieceZonesV148.ts": "cb58a9a6b7435db9444ccb5bbdbb7e8b32cc8fb27dd734097e33ef5b5ab4d09a",
+    "app/game/hunterNativeColorCanvas.ts": "f7912557f9fab047a5ad38ffa4e3dc2497b3ee16c402b48a4a5093adcdff3919",
+    "app/game/data/userHunterVariants.json": "48dcc8c11e2cbf0cf3f56d4eb86721b4fdd7bb03607f277563307ed7607a5bc0",
+    "app/game/hunterRig.ts": "9bede1fc6d1773ca5e473a3b70f2197168e8300f5ba2d6e7be6f888a8b8b8e74",
+    "app/game/userHunterVariants.ts": "e2bb881d17fe48488dba4614b9eb0a67e420f0b8a45dda6396c774248b695079",
+    "app/game/userHunterColors.ts": "ed6510cab35471139f83cf1018402414c009b0a3cb00febc73b6d8cf1c14d379",
+    "app/game/hunterColorCatalog.ts": "67b98ebcb0dbc5e00fa62ae993c8c4307f06dd1cdc5f972c8c9ad10e4b5a7ae5",
+    "app/game/HunterColorLibrary.module.css": "3d550bdf7bcdb40ec3a849e52d99aa244cf9bc90edb5893a21516eda496ae312",
+    "app/game/HunterColorLibrary.tsx": "d26357b31942e850ceb99306c6b1598a7fa28f0e126b3726e2bd0874e0d5dd86",
+    "app/game/UserHunterColorLayer.tsx": "5d588fcd8f43beaebba305d6a500902a607ffddbc2632fec306b1ec18256bd10",
+    "app/game/hunterRigPreviewFraming.ts": "c5de5d1b2043c33df0b51543277c1e459269b7304fa2184bad4711f6f6af8ffe",
+    "app/game/data/producedArsenal.json": "6b9a8066bde96ee904c93791a8381365c30994a54cb59b821d43b9e3504b04a2",
+    "app/game/data.ts": "ebc3def34d224322cbed7ef1ccc52c0b1cf9d117d7bdc5fdce075e09c6ae692f",
+    "app/game/data/clanWarGauntletCatalogV132.json": "575a678a1d3f9e954b976638922d9b29b40036a029c04bc767113b2d1ffcfcd6",
+    "app/game/systems/clanWarGauntletCatalogV132.ts": "6092d66c8745dc1137fa03880ff47ded0e62527f765b143d66bc879543de96a4",
+    "app/game/gauntletRigArtV139.ts": "c81c77fbbbac2e945d650ac3169f3ed765ec26464528c14d8390e1c8bc6725dc",
+    "app/game/systems/gauntletRigSpritesV139.ts": "c3efc9436b5593f22278a5981a7a3992470bd0969a7ae99b40e67cd38216904b",
+    "app/game/producedArsenal.ts": "73fbc46bdc3606004b083fff96972aa8dd3ceb4fc4a88a2951398739c69ff387",
+    "app/game/systems/huntSystems.ts": "7766ca7eb62921aa6a778b7b0bf1b2c5e01f559a34e16e769a170f9649a428a1",
+    "app/game/hunterChromaticCanvasV113.ts": "4cd63fb47fbcb02974ed89349c5a84dda1c2f2696a3ade55db00450caeb97073",
+    "app/game/PieceZoneLayerV148.tsx": "4d86fe645b1e51ee7a3b03209d32bab46aab327d81cf4506503de14ed71ab1db",
+    "app/game/HunterEquipmentColorLayer.tsx": "9c9b7e9f4f462bc60626859926a1ec2d4d97a9771070fc9974ad5dd0678d966e",
+    "app/game/hunterEquipmentColors.ts": "576779bb78405f4104629fc6c8cb4773883124e392f815b3728b4aa3759e3233",
+    "app/game/hunterArmorWearV172.ts": "24879352792a5eafa59fefffb2cac13c136623d368415a09b8849d30ba651818",
+    "app/game/HunterArmorWearLayerV172.tsx": "7e38992e84d4fddafb18b4bd77b8dce896aeddd2ab73edfa5303c6e4e221b8b7",
+    "app/game/hunterAssembliesV188.ts": "d5589fe390fdc7d84e1fec3e519b693d4ccd2d387998f8f05821161bfe799a27",
+    "app/game/hunterCasterColorsV188.ts": "8ae0fcee49d0f5d6987e6ec855dfa2d515e080a6dc3aec73907bd6aaee82b44e",
+    "app/game/ChromaticSurfaceV113.tsx": "11c0ebc115c6bcf96e062da71a5067caf219d3228d0e0538bd7bf53cc77a05f1",
+    "app/game/data/biomaskSocket.json": "f5309c1aaaef1e6001332badbba9b107db1191a31fe3e738a8cca3d9866f6840",
+    "app/game/hunterLaserOptics.ts": "643e00600957b81d3a45ec38211e413814a12db9200a7d3dbda7d7d028feda98",
+    "app/game/systems/hunterCustomizationV146.ts": "de83ba70ee304e5ec229cf7fcf8984974b131a2e26b476546aef419c29e5c916",
+    "app/game/hunterMarksArtV146.ts": "478a7b2701301c18c2c3c726a2be39cb1328d4309e456e40cefc6bad3ae2e275",
+    "app/game/hunterSkinPatterns.ts": "c034473470b076ca370932d2a43000fbc6b981807c92e545a6edce298ff6c9d3",
+    "app/game/HunterCosmeticOverlaysV146.tsx": "55081a6e7cf9bfa4f16acabf14f2e2103f214d3697ad8e773a355a474f6883ec",
+    "app/game/DecalSurfaceV133.tsx": "e8854cd498c2e4d6629ac84e693d41817814fabadc3673483374120958b7e270",
+    "app/game/hunterPaletteFiltersV114.ts": "e2f6162926a0256b83b034978fe1b3201f59549673e2b53da808b0d72501b49a",
+    "app/game/data/biomaskEditions.json": "b45049490cae09d6f4690e5b971edd3a45190005fbdcb7fc6256d52eaba70ead",
+    "app/game/data/biomaskEditionsArchives.json": "86eaffc6e7a6c65a82132a0b7e7343f46f9676331a465448f0f60ee4f87ad61a",
+    "app/game/biomaskEditions.ts": "3334ce3d51846a571e7ad29874116d0f61620d24cd5b7ebdacf5fa9e760e8041",
+    "app/game/biomaskCatalogueV62.ts": "f3f32609f9eb67d92ab1f1cccfacedd8c06dcb530cafcb3bb80b5d6440b8359b",
+    "app/game/conceptMaskFitV137.ts": "cd93ef3e19eb8d78b91bd06d0d2cd9b015f3ba57f7362f16caeb5cf1c737afc3",
+    "app/game/hunterHeadArtV62.ts": "5b95ab1ce256b7ccac9f3576c8f4b15751c982dbc8863d029475eac1a94c28bf",
+    "app/game/hunterVisuals.ts": "dbbbc337738bf21b2761bdf193bc3cd139d85d1778b4b8a0603248a8a58670b4",
+    "app/game/data/hunterDreadProfilesV63.json": "e57a24dfcb29ae9b19417c69951846ca938d0398331b9e2c816491832d88b14a",
+    "app/game/hunterDreadsV63.ts": "e8307b5505bd7bd3f011494fbd00d5ced06ebff86ddf98d2f2c06016ccae4b2f",
+    "app/game/hunterCustomizationV180.ts": "44ae7da63ce972cb28a78f1cc3c5475c2f607581fcbf913cfe48323e533d6a80",
+    "app/game/hunterRigBodyBuildV186.ts": "4e201e1dfb39ddd014baef00b4f76f2ff72ae666324ef178e2c05bbc917e2491",
+    "app/game/hunterNativeOutfitData.json": "bd5f120b26de0867c14febb432ba5ee777ce0da208f89c7b3e71ad4cfc8d9701",
+    "app/game/hunterNativeOutfits.ts": "4f0adcd39903f2739cb8d46382167f268c72fca3107e6c2ac1d8f357a22f0656",
+    "app/game/data/mountedHunterContactOffsets.json": "bf1d655594230f2d10452d6c8931e0b6c7abe59fc5e6c2e2f1780400177622c1",
+    "app/game/data/mountedHunterGripHands.json": "b037cab184bf99afe45124791af2e3b057033b2dad87a2b11bade507870aaa7a",
+    "app/game/mountedGripHands.ts": "ea718379f34f2be8f15b43c3ac3bf3b4eaa61a341ea5b3199850a7dd400ff3dc",
+    "app/game/data/mountedHunterBodyProfiles.json": "ec0a576de92df41301c0683bd415a73ee835fcb900f1ce0cf52ff2ed89cb4270",
+    "app/game/mountedBodyProfiles.ts": "c8101e17db93ba3bce181e6541d65b2f9572862c5c0e7e34a168504bdad718ae",
+    "app/game/hunterMountedPose.ts": "99572d47b0b3717b4f90d76911695a73e3e8b4f01939d115f72c2c93e8335607",
+    "app/game/hunterNativeAccessoryData.json": "7e37f97364fea85e0e5bd1f61b1ea9bd7e8b6f9e2c55c37d3bc426880e1aac7e",
+    "app/game/hunterNativeAccessories.ts": "0f46157197fd6e98f5e11e1e5b08d4f45accf0e718af730f5a881e51dda5ae1a",
+    "app/game/hunterMountedCarry.ts": "bd766d2a2c48d0a72d7efa0dba2f60790f16f41191a02178c16a3753cbf12319",
+    "app/game/HunterRigPreview.tsx": "5b291b87dfd606e9cf79786b1a3857e6f85f9fb5b2e34770b8c29da0fa61e977",
+    "app/game/data/userHunterMountAnimations.json": "b00ff87ec82089f76c2f7401dcbe828fd6091d124e439b7b3b5629ce8e25eef6",
+    "app/game/userHunterMountAnimations.ts": "20de2f2f9fe15d5a37817b34176d4d1afc70c51293e36c8ace619c56a2ac9c89",
+    "app/game/MountedHunterPreview.module.css": "43cfd07acbb2fe8e4fa5ea9e5cabdefb41ba5a455ce19f26a80fad1bb6688c5d",
+    "app/game/MountedHunterPreview.tsx": "4260ab99841c626fcf62ff88d1b37070951683e8f703264b3b6d5659292700c3",
+    "app/game/hunterMorphologyProfilesV186.ts": "d1a3654856b96c84f1bdbfad686003897cbbefd0688b0497530c524ba260a184",
+    "app/game/hunterMorphologyProfilesV185.ts": "9d96318601b3638b7f992cf04ac71ab4be9eea24d0f7a0c3fd24610777712e61",
+    "app/game/hunterAppearanceControlsV178.ts": "66e09194beaf709bd7bbaec43e022df31b51d4c234b2d9f8e2fa66b9b56d7268",
+    "app/game/UserMountedAnimationWorkbench.tsx": "b1775bed80689e096854cb3e25bb70047af030a5dbbd455b4332f04cb4eb6ef7",
+    "app/game/data/userFalmerMaskAnimation.json": "0b88d0e6600778c9c10bd64713912231fee2b1a60ef2b770b84575db41d6ba4e",
+    "app/game/userFalmerMaskAnimation.ts": "d1555982d0f287391ea152455a755b4eb7a626f8cd996fc9abdf740506a2b1bc",
+    "app/game/UserFalmerAnimationWorkbench.module.css": "64837cbc7c7a78b7dd5cc350d0949c0f6ea2c05f8948abd81c9567a043523092",
+    "app/game/UserFalmerAnimationWorkbench.tsx": "277d824765cb1c9c245f1fa08f3ddb8dcee4156c13981c27e273f556d447322c",
+    "app/game/data/userHunterMountParts.json": "79c5b5192542c94cc246bb437736473861d5d4d196da7ff4cc85783d59d76ea4",
+    "app/game/userHunterMountParts.ts": "ef1cf0ad59d68bfbe68516909a7b4b78345e9b9437bd6df1770972f41b782a38",
+    "app/game/UserHunterVariantEditor.module.css": "36e3d96913d25d5318c811ee830d050d0d1440199e644f36b51abc3c1581feec",
+    "app/game/UserHunterVariantEditor.tsx": "9c2d4f39a625b016148e6f9ec69f5b9f404ce9cd6a710a7fb1fc18aa2fe1cf7f",
+    "app/game/systems/lastLooks.ts": "7ae3d479e4371c5731b648a445b516305c18bdc838eb654bd1b377df9d726968",
+    "app/game/systems/earthExtractionWindows.ts": "8a70d0658a27dd9562aadc3c76c145f897d1f1f1c2ba6d76562b3646704281d1",
+    "app/game/phgCustomizationReferencesV177.ts": "d00e89acc10d5cc27fc0da729cecc59e3e756bc4932682bdf25346a75c9bc14e",
+    "app/game/systems/honorProgressionV166.ts": "9bb98855728e305dec02e5a10a38ce4960638c8e1cc3ea0d14a1428d7a551518",
+    "app/game/systems/archiveTransferGuard.ts": "2829fc1239366d7d8ced986031e917bca573cf14dc76c8ae3182c4358f1c0fa0",
+    "app/game/systems/activeHuntSave.ts": "ed8e5bfbe5d1c3c0c099d765f24fddf90b350529b7bda4fb6d8a55268f7b7d38",
+    "app/game/systems/anatomyHarvestV112.ts": "ab5c45ae031c2e37bc44a32658410bf0cc8f0823f1dca67554fc9b2a48ef67c1",
+    "app/game/systems/harvestInventoryV112.ts": "8fbce82f0a54e042a7a1a92eebcbbf11edbf60747655716f96676e7c8030828f",
+    "app/game/systems/earthWarriorGifts.ts": "36376f50e9e14754a12cd52a63ae66bf56e8905e57bf9c9b8e113382bad9a085",
+    "app/game/shipCatalogue.ts": "be2238f785d100b4f10b6cf450f943553ed7468d684361c5713e7d6e0d8cf8a5",
+    "app/game/systems/clanChronicle.ts": "a225d66eb02ac0a47b6bedce95f119f3969019a677c337e9e5b740ab9a3e0bd2",
+    "app/game/systems/platformCollision.ts": "226a07c2b61d3300205cb986837214fc9bdda043aff09c478b1e50b5a4094d40",
+    "app/game/systems/jumpAssist.ts": "f5ab72e81eddd2c3438deb0e050f39e2c76e08ca0ec34e6fc1ca4925be6118c5",
+    "app/game/systems/buriedCradle.ts": "a96e52be10e1d8502b7cc527e00163c43fbb4a2805cd229db02d1a3bd48c067d",
+    "app/game/systems/buriedCradleSnapshot.ts": "6c44e9ad0d00bd7329a75d3c6cdf2393f110d176248f55a55861b2a00779f487",
+    "app/game/systems/buriedCradleApproach.ts": "ccbc740ef68f0d7cad191750a223b5fcb74873aef48e4beeacf9461a863b29e6",
+    "app/game/systems/homeworldGeometryV64.ts": "2ba2b827f2b541e3cc276825de339bcd9a51e9c723bd6116c7a5b0ab419ccbf3",
+    "app/game/systems/shipInterior25d.ts": "3b01f103a599ebd2152c47700be7f2f838c0403adfb2c7534d0b3cafc9f9a9c1",
+    "app/game/systems/buriedCradleReturn.ts": "e02a0c37b648d16d0e2523032465fe939f7232842d6766210ce6e55391afa97f",
+    "app/game/systems/buriedCradleCampaign.ts": "8d376dd2407783fa595866cad3793e57a4327d9238df440d92aa9c35c944bf5c",
+    "app/game/systems/clanShipCharterV209.ts": "40f64b203704ae8afb0a5f36c3b4deae1fd18e4dce3cc216b97010d0ac2553aa",
+    "app/game/systems/clanShipCrewNames.ts": "4178cdc021b4abde0a45e9611fb3e7b9fa08e0600c61101b25b259256acca037",
+    "app/game/systems/elderNarrativeRank.ts": "0086a0c5e8fedd79dab77c650cb8a8a555b167c123b6ab44d125a79871e1b66f",
+    "app/game/systems/clanShipSpaceEncounter.ts": "fc83b432bf63fb6ce006ae5b6460c67b389ec4ce113c72d527c9e749a6b0f3a0",
+    "app/game/systems/clanShipDocking.ts": "adcd1bee2a92f8893e8fb31ee1df32a2b009fbaa416db66900a868dac84076cb",
+    "app/game/systems/honorTribunalV147.ts": "769ba30024f1c4c42c6d9d5a32e6ee520c52f3705747395fd35f9bdcceaf4fe5",
+    "app/game/data/shipAcquisitionSourceV89.json": "7db6ac73fdace045ed24b8dc9724db3e1104268bf0aab886e77f9f5c15c62fd8",
+    "app/game/systems/shipAcquisitionV89.ts": "d074e3ccc516cfd64b211ffc99181dba4b7acbae1848e8624ab7582986cb6266",
+    "app/game/systems/clanHullExteriorV172.ts": "e1679ff49bfb94b50039f4c9c59cdb166b71594d14c22f53ef59b1c701c850f4",
+    "app/game/systems/clanHullProjectV171.ts": "59483a6f1b1cbb0fee88bee2f5216ac352f3f6235995e606c698941810b62945",
+    "app/game/systems/warReturnR2M047.ts": "44819225470b9ad4f0a685d37b83100ffbf17c0c64bb6458a5409014926f443a",
+    "app/game/systems/elderPassageJudgmentV168.ts": "73b60b7c836a3ee55118a5471665b8cbd836513e24f2fb40764a795aac4ba978",
+    "app/game/systems/elderMentoringV168.ts": "cb64e20f6070d859afcdf6fb6be4f3dbd41280868be1a62a50fd3fcaa94f8c09",
+    "app/game/systems/elderAssemblyV168.ts": "b9b7dee29a8710e5a4a64e6489d143d2d207420a0c3c368cffd7d3fed0ead63a",
+    "app/game/systems/canopyTraversalV112.ts": "36bb5a753d6b2a5ecf04d793acfe5ac4a036808196f266c6aa4e2289f5c6ed01",
+    "app/game/systems/huntLevelCoherenceV157.ts": "9e3f50ed47108e37c84ae6b8070f748a81fd9fc9c926ff13b52a0d33b1191d75",
+    "app/game/systems/huntExpansionLayoutsV157.ts": "701e9dc4cc200f6a612aa68642e66e4fb4f0d71bf70b17c416c5715a9f2ea46e",
+    "app/game/worldScreens.ts": "04854a87a575630fedcc6b0ac641de942c7f04e87e448da0767ef558e930d495",
+    "app/game/systems/worldBlueprints.ts": "fad66470ab32867c01926ddb6d655950fa596e8e63be8afdd3fc7074fbeafc46",
+    "app/game/systems/oserisReturnR2M053.ts": "bdd86622e30246826cfbb944e5076feaca5c74402e8e9bfa051f750531d320b3",
+    "app/game/systems/successorTrialR2M054.ts": "0492862f690fa25bbdbefeb81610aa73987ffe3f5ab9ea5dbf6d8012e2dcc56f",
+    "app/game/systems/elderWorkshopRecordV172.ts": "23bf3808c5046c7df3d45850e55554420093e4b861ced9678f18b22f12a14905",
+    "app/game/systems/longMemoryR2M055.ts": "005e1fbe267f95f503f2124bc7abc4f3b5316e63ee0f75e43e76c6407942edf8",
+    "app/game/systems/ancientHearingR2M056.ts": "f87505fc57fe03d850c40eebb83223b619033cece190506d1ea613be571a50d6",
+    "app/game/data/warCommandSourceR2M036.json": "498db42cb9647d1aa5f17c3c4ae454af164ff4f56338d99c118048d843231884",
+    "app/game/systems/clanWarSourceMapsV128.ts": "5c1c2fb50e50b6780e78ea55fff8a1e3d7e6637e7fa9d5cdb534f5e880fe85ab",
+    "app/game/systems/clanWarRtsSourceMissionsV129.ts": "1e141b7198a8a0dbd12300bc94b50144b259a2cfb5666c4710f60742f4fb92d1",
+    "app/game/systems/clanWarRtsSquadsV133.ts": "b3967eb878e31d1f1814067e634bf3ae59d98c4c4c17c4eba4593fae2786b046",
+    "app/game/systems/warCommandIntroR2M036.ts": "3c4f4a556a56c97042430f845f2f87965bea2da03ef8248a3d6afba3dc2cc69f",
+    "app/game/systems/clanShipOperations.ts": "a25da84539a3216301d2a5309a575c22bdf5e315e9e7e9e157030ad11a3cdf85",
+    "app/game/data/homeworldInteriorEnvelopesV64.json": "1e46ed32bb057e6cee9bcaa0e54d117bbe39815760e2895b8b65877a2761c484",
+    "app/game/data/homeworldBrazierV69.json": "58a7cc0739614a2094d6d34dd70729f2a00740b6cfae3eb591a73490145760fd",
+    "app/game/systems/homeworldArtV64.ts": "a2a6e9609b65d4cdd99f69390459ca9795d48dd7d4372ed2d1b448072be294ac",
+    "app/game/systems/homeworldFunctionalInteriorsV72.ts": "f8abb35a4ba91255e1cee1af60a6b08a4cc8b25ba695bcd1524441eff449a21f",
+    "app/game/data/homeworldFurnitureArtV72.json": "598c1341ad686700aeaab01f4c2164db84f36943356df731e7075e7eaa62607e",
+    "app/game/systems/homeworldFurnitureV72.ts": "7359ac65fa8e04f80be1814521ace58442ae99c353c8bfedcf5d98d6e89e1ee5",
+    "app/game/systems/homeworldSecondaryInteriorsV74.ts": "0d26417c3aaeb32112dab093bba31a59a8d62ba6fc98c0172b3579abd9dda213",
+    "app/game/data/homeworldInteriorDecorArtV76.json": "51458d942501f3ef2abd7a980c6fd1fa771e76b1b8b5dcb7edcbbbe242bcdaaa",
+    "app/game/data/homeworldInteriorDecorPlacementsV76.json": "194a7c29cc757d6a4946e13ced1492a78f882ed1d083e32b16505ffda1f54b94",
+    "app/game/systems/homeworldInteriorDecorV76.ts": "1978fefd63205b5ee7b7d7929f6cd1335ee3fb99d86875779726ddee269c10a9",
+    "app/game/data/homeworldIdentityArtV72.json": "52b44e3a1ef4a0e38985eba465a1428fd498027648e390a62755e4af184d07b0",
+    "app/game/data/homeworldNpcCastV84.json": "0d6346b6b0a9f44898d8a837f3da8be090e8664d7b08912a7121218e793955d8",
+    "app/game/systems/homeworldIdentityV72.ts": "8d6b95e433ce8d8dd7f5bd97a45f9a766b50652a12d974343370c607f6b2d05f",
+    "app/game/systems/homeworldCntlipPhysicalV77.ts": "0a19fa44e79e8a6d4216642c64f6e87ee8e0ef1d9fa6fdf26c26d8958e83d36a",
+    "app/game/data/homeworldNpcAdditionsV84.json": "7bbb19d2d539137dd96cbb7b77d175a8af5d11bb01bdf19eb10e2fdfe70b5897",
+    "app/game/systems/homeworldMonumentInteriorsV81.ts": "50699b828c3a6efd574776c2060ca3f331403815335fc7ac4411f4c225ca8e91",
+    "app/game/systems/homeworldPublicFittingsV82.ts": "e4dc1ee79a45d101c185396491d69ee5b347eaa93b3b824ed3dd67235a811829",
+    "app/game/data/homeworldStreetDecorSourcesV83.json": "b2eb6adb1c19983e914c9a2543cda0441a2d156aa30162c49194a6a312f5055d",
+    "app/game/data/homeworldStreetDecorPlacementV83.json": "d1e53d433dfbcd61fba3aeb875fc5e6e404119b006c971c01dd9f57d1932edd3",
+    "app/game/systems/homeworldStreetDecorV83.ts": "037de6dfc2b40c84685fb4a37b3968d181143eb0780d983a6f11d6777e92f6c4",
+    "app/game/systems/homeworldCivicPublicComplexV83.ts": "cf37919407881ea2f2850dd3dcf293789402ab98f7b897d0d938290f7bb0f8bf",
+    "app/game/data/homeworldStreetDecorSourcesV84.json": "1715fa8c86c0dd2e414d01d3a6936f97b433616db89d2c8d1c0e9c489a601fdb",
+    "app/game/data/homeworldStreetDecorPlacementV84.json": "cfa2254ecc8e434e122a1818ba85f085b6319337730906a11557712dfa7cd7c3",
+    "app/game/systems/homeworldStreetDecorV84.ts": "de6d2a980db1084eb605f2114c96de4fbe21bf13cce88207bffbe7ba3a0b8c52",
+    "app/game/systems/homeworldPortPublicComplexV84.ts": "ff0e5f29b1b5196018806bd0d0ef82a5dab0f8421c5eddd24deefbaaa4ac4c3a",
+    "app/game/systems/homeworldInteriorsV64.ts": "7a536e7f5873b893de4f9f2d12f4ac91c9e982932316f99a5e9a3b60f7f682c8",
+    "app/game/data/homeworldResidentNames.json": "a5a6cb66a4c8362dd3ed0c6b0fcc795d783091644eb79f6e64982f72ab9a89c2",
+    "app/game/systems/nurseryOpening.ts": "e936c5b47d2d65a450fdc7e4c471e030883506de455256bdbcc8fb3417bc8a70",
+    "app/game/systems/nurseryCohortV172.ts": "ddbd23d14b207ba92586bf535b08b0b5a864ca024799baf112b2d586ac27d853",
+    "app/game/systems/nurseryContinuityV72.ts": "f0a204e399413e883f9606ecdbb8a83b848a00980c75ba9dab1c23ca4d8f732a",
+    "app/game/systems/nurseryPrologue.ts": "d1837beac2b1f8b9da523f3b6e30b9dc7419daa5635645d0dc14814653743048",
+    "app/game/systems/originFirstShockO6.ts": "562ee2a77711a35fe01a65348f2fd62c9a316349dda8c49129d6619e632f3a8c",
+    "app/game/systems/nurseryCampaign.ts": "03de7dcfa60431e5bf6e0c2075b5d31da9a17b3dc82b551c21a819951175ad2f",
+    "app/game/systems/firstHuntSoloV67.ts": "89d6ff7bc20da877be489a970b7a719b26507165a929ffe00b7657bc0251655e",
+    "app/game/systems/campaignSoloV67.ts": "beeb0b3017fca6d633bc98b9183819d07913ef880616d7ae10d46960158cdf5c",
+    "app/game/systems/youthCage.ts": "285aac13aecb54212ec141f6cd7079285a159ba1c56e9d716c0972d126620a92",
+    "app/game/systems/youthPatrol.ts": "f4eed03d3528ab8775ea7074a80b009a5efcb697c7285cd0109522d0305da69c",
+    "app/game/systems/youthMedicompV172.ts": "b9bfcebf1a5264334c310416f162d61eff1caf1a01fb269e06679dc6f22df023",
+    "app/game/systems/youthWorkshopV174.ts": "968804c251696bda3ebde22ffacac36661af4d0d30f439422eed97f9550d0d6c",
+    "app/game/systems/youthTraining.ts": "e00fbd92c3f4b36d31b97577e01c3e3655a8872c4bf6d49466652eaf3c3f9fde",
+    "app/game/systems/youthCityErrandV172.ts": "3e4b8fc595ed00dcbfdd851f91d0284b1e2959d0ea92e0449eee1e0ca2125891",
+    "app/game/systems/homeworldChildhoodV175.ts": "5d4321b3504d9cdd1d7d8150db9191e0ae7db2903db787afd05e616984dcd469",
+    "app/game/systems/youthCampaign.ts": "7009c18815552e677591639c378f205c48c500e1545882fd51ea866a6a981f88",
+    "app/game/systems/firstHuntSoloV68.ts": "3b34b8e6bbcbe5576b8290e65ea832a683f3bfb5c058691cdf445700d8bf3e56",
+    "app/game/systems/campaignSoloV68.ts": "80bd041cd8f2873c6e958d5af813352e2a7befd1a505bb06f6775732b91dcb83",
+    "app/game/systems/firstTracksSoloV66.ts": "12c0468b62dc9aac7edec31c9bbafd2d4a546aca4907d1ce76a4708db97d5cd2",
+    "app/game/systems/campaignSoloV66.ts": "0de02063c6dff27b259e0be69fb576d5601f7270b71c0ee9aea568367c1cbf2a",
+    "app/game/systems/homeworldAccessV69.ts": "7c10f37c8631e04e254f554ba44d262822d9af626c9d72a62f504e60ccdfa709",
+    "public/game/assets/v15/trophies/manifest.json": "45270df58a616cf97b9e078e6ce0222c9ba864493083d88f36d7b2c1068b54b7",
+    "app/game/trophyVisualRegistry.ts": "124ce045983dd982edaa73f2437d3c2bee3628d734facb6b2e2565b54f241305",
+    "app/game/shipInteriorKit.ts": "b208843fe445af3ceb21504586685645631c4dc58a599b10a5f69bcbfc63d68c",
+    "app/game/shipInteriorV22.ts": "57c6374f77f60408a7274ab03cfbb80d6b6f685a05284e5437fb90772d83d00b",
+    "app/game/systems/homeworldCityArtV54.ts": "b2b6334d45b4907da51e1536e9914c409502f1de1d13563763477fde56adedb4",
+    "app/game/data/homeworldResidencesV64.json": "467ffb2831b8e53c228839c523bd44bd79a3bb81213748b322eea7fe74565de7",
+    "app/game/data/homeworldLifeV68.json": "28b7c337554a9f4295a20d15da4b76803c94f885f6de03de220fd1533b98d210",
+    "app/game/data/homeworldLifeV69.json": "5dce14579d5b684236ead530b93528b0696d05518461edff5a7677933e708dbe",
+    "app/game/data/homeworldArchitectureArtV75.json": "40f18e871d68b9237c20ca381086ee0aacf10b7cc985839d091828800e6271af",
+    "app/game/systems/homeworldArchitectureArtV75.ts": "5a472acbb59b47d0e487233170f0733445013a2bcb06f329a29cd4f86c6cec11",
+    "app/game/data/homeworldArchitectureArtV76.json": "36799820350fad4847f457de56655d741a81d4967850b9431f8f22ea3d51e5ab",
+    "app/game/systems/homeworldArchitectureArtV76.ts": "d6da61eda4f230f5c1330fdd25ca10d4f6f04425bfa589ddf738f6a6acff52d6",
+    "app/game/data/homeworldNativeArchitectureV81.json": "6f24ee3298c5962c2f1a9ece431f0353821e43eadc59dbe151271c405b797f90",
+    "app/game/systems/homeworldNativeArchitectureV81.ts": "81c02df5feeca8f018d4c1c6762bf2bcad2e693005d8a22f3fd8e5b456a69855",
+    "app/game/systems/homeworldBuildingPlacementsV76.ts": "48844047a33c2db5ef25fbafbfe6d44046aba13e46f4058c0d4fe6d54bfdc969",
+    "app/game/systems/homeworldFrontagePlacementsV76.ts": "798028cd1a43ef6fa0c32b0ca23df28c4c1753136934b5f8445f9b52bfc13690",
+    "app/game/data/homeworldExteriorArtV76.json": "0abde1837561836ff2d1179872a3d208415ff937fa57c935bad8a62d2395f9f0",
+    "app/game/data/homeworldExteriorDecorV76.json": "922d0bfc1fe09116870194ed323e43fefc7a17bb2659d1c7b6f7dc800323404f",
+    "app/game/systems/homeworldExteriorDecorV76.ts": "a624dfdc2d6de4b5986e000adb88181acacd1954bec44e02af0ff6457c86d2fa",
+    "app/game/systems/homeworldForecourtsV76.ts": "7dc204ae4ae51c0d3d3c2503250ac39b2a4001fdc08a66a4f0e351806ac5d363",
+    "app/game/data/homeworldRegionConnectionsV72.json": "13796be5cf5bc32803bf3259d9b2a5263533cd799c97257d95014e92a79aacad",
+    "app/game/data/homeworldGatewayArtV72.json": "320a27eb15864d8472f1e7d8bbfe0368b2940474ba0c33caac03db36676c7e5b",
+    "app/game/systems/homeworldRegionConnectionsV72.ts": "4e3e074e73257093bdb6ec9db19d7e997578d1649c8598ac475d619c05f33fa9",
+    "app/game/systems/homeworldCity.ts": "e1dd6fad296039ddbbcea2835177556ec9e14342b0deacbeaaa21f8819ddecd0",
+    "app/game/systems/homeworldPassageV67.ts": "bedd50b9b65d5cc350c74141f8a781ede9c1022c6c460d0fe47b9f935041ea18",
+    "app/game/systems/homeworldSkiffProofW3S09.ts": "ff6f5ab47ae17a0f43d989c27ab195ee6efbc2cc92d56f5b929c8a0255d48b93",
+    "app/game/systems/homeworldRegionsV68.ts": "c85b2853aa505579f1323c2bbf4adfe50f55fc89a5e571b7fc2ed63411f0e723",
+    "app/game/systems/homeworldContractChainsV69.ts": "bdcba4a64f5a85204b93de168ccabcb3f3ffbdf5d0095d92de24214bb832294e",
+    "app/game/systems/homeworldContractsV68.ts": "4708bd535288f87b1adef81328cb86522d340dd195d865455e53418e30f31f63",
+    "app/game/systems/homeworldExpedition.ts": "7c8a5b182c2dc356fafb96f771d820fb7b42c63eb875a2acd53052a6a9c667cd",
+    "app/game/systems/glassDesert.ts": "65df204f73b175855ee3f89ea2a69161c69ae46d2523cd4315fb69afd6e3560f",
+    "app/game/systems/homeworldNpcMissionsV66.ts": "d7e1afd9fad30c3f37f0c7167759877eedb123d49a02fc06ef0319a2efd7018c",
+    "app/game/systems/homeworldSideStoryV66.ts": "85713f71dc9b88e7f0fd772198fd01096797a4a3cdf98622ab2818d9dffd58ea",
+    "app/game/systems/honorSourcesV169.ts": "21931f919060ec48d314c1c9199845e3251b59611e0cc76a85e35e366822c925",
+    "app/game/systems/campaignCoopRewards.ts": "bce93cc1207131d9f99d6f3b857505575a27cbe41872e0894c6ab95d4a6959eb",
+    "app/game/systems/mobility/catalogue-source/01-10.json": "2a83efcea80b6e51f304ea2705e15081143defbf9c1218708ec7d64c2ab80322",
+    "app/game/systems/mobility/source-art-20261202.json": "21926c93698eef8a4e3fbe7c7a3c4c3a99ea3ac2ecf27f74887db8819f9281bb",
+    "app/game/systems/mobility/sourceArt.ts": "3abf516ce66acb6b744a9c0c4d8b478391b123dcb62ef3d74f01c4867adcda39",
+    "app/game/systems/mobility/catalogue-source/11-20.json": "934b3b6e920a552349cf5fbfb5e7807b0a893ac25caa4fe6751270af30e138f8",
+    "app/game/systems/mobility/catalogue-source/21-30.json": "e91cae57934b3f89a27f8f3a33289a157c4c84094e29df9fbb8c839b479c3e50",
+    "app/game/systems/mobility/catalogue-source/31-40.json": "556c142a1c6eb475f6415fe3b5b998f2ef3586d534c459521cd1c39dfcd01e75",
+    "app/game/systems/mobility/catalogue-source/41-50.json": "76d16086bfc9515701b5525519459ad87aeea62e05a2676a74d56306cc83d9ed",
+    "app/game/systems/mobility/catalogue.ts": "a1771d8d332b278e780292454188aba8609b37b9cdc8f9ac9ae5e557017a7e36",
+    "app/game/systems/mobility/course.ts": "818af5a76918c08c73a5aeecbff16c5c47a1905fd6d57953d94c7f7b37a8b7ff",
+    "app/game/systems/animalAppearance.ts": "69979a96353e133484881deaf1948f0bf64c70d914fb1632b44cf5edf4510a9d",
+    "app/game/systems/huntingHoundsV147.ts": "255d0fcf9fe5148059d0092274155104a7980ecd0c4b96b482ea6bb7658ab020",
+    "app/game/systems/openWorldLifeV227.ts": "7d854b6c0bb45df1e25567c7b1140ee6cc4b86097a899806a25b0978aebfa4aa",
+    "app/game/systems/homeworldTerrainV231.ts": "5d4779f11c94dbd591ba238a86d1e2c840b2bb1fd1bffaaf60a78090f3ce42e3",
+    "app/game/systems/homeworldExplorationV232.ts": "05530c4cf7ee4774761f151adabcb87070e6a6ef71e021054ad4d7185608aeba",
+    "app/game/systems/homeworldRoadNetworkV237.ts": "61ab5edc55261ad1f91c248c85d73d37b731bfcdc00f4317f9847a8a62c44989",
+    "app/game/systems/homeworldTraversalParkingV238.ts": "d3d308281d4a5098c506405cca0a33f927fadc94cb3939c5b0316cdb4fe4dec3",
+    "app/game/systems/homeworldLandmarkLayoutV241.ts": "aeb2ff5bbae7693e79c7ebbf44aea02e8a7cae90d0996643d991c17048c55e33",
+    "app/game/systems/homeworldEliteZonesV242.ts": "231a0efe4dc2ddd516a70fbd61644d376e64e43c85f7f26792cf0dfe71e1c9cd",
+    "app/game/systems/homeworldRegionalCombatV243.ts": "7ac7fa80d3c5d03ed7fa4e7827ff3711cfaf3ca5b5f31293ba69df8cf5720b18",
+    "app/game/systems/homeworldHuntsV242.ts": "2ce9505a582654ab58e7dd28b9ac4ee6f2119be796b1f53fc42b2c20b08f9d0b",
+    "app/game/systems/homeworldInstanceNavigationV241.ts": "8942a83fb9dfabe3c79343ba0540934010aa26276744b70d7c43009e9a6201be",
+    "app/game/data/quests-v244/ash-marches.json": "d3a51f22730584fd98da1ebae3d983599748a7d66ce77301da1a706d7af3a653",
+    "app/game/data/quests-v244/glass-desert.json": "86bce1e07ae35cfbd9b42d39bba0e17333fbb7d4ac32f14382163f27783181e3",
+    "app/game/data/quests-v244/pillar-jungle.json": "770bfc47b60b7f3f7a1a1872856069d30340c2cbe9f5b8a98b287783b55435dc",
+    "app/game/data/quests-v244/luminous-marshes.json": "b540ce95a32006e78fc98378498d32f0fc205c24457e36eaad4ae4c549aa63a2",
+    "app/game/data/quests-v244/storm-chain.json": "284d23f599cb17bb9f662cdfd40d99bb7830df7039424a77baaf2da9cb71021d",
+    "app/game/data/quests-v244/leviathan-coast.json": "0e5c869409cefac605be5716835c59716599bf897451cf090e9f93c8844d294c",
+    "app/game/data/quests-v244/thermal-caves.json": "63f50383eec3ec177e5243215c7b5024b80f1400482bfa9a721fd7d85e1e5502",
+    "app/game/data/quests-v244/cold-crown.json": "6ec459de7ffd3cde77a2868e7441d49b3e6cdc893f57e986b30039db6fed1aa9",
+    "app/game/data/quests-v244/first-city-ruins.json": "2129d67127111b38cd63da9e3e48edead645a792019a53d1a748af1c8c3d58a0",
+    "app/game/data/quests-v244/forbidden-reserve.json": "d4b795bb21011243bd400e1e5bf6ad6056f6c3d44886533ee29fbfd63150048a",
+    "app/game/systems/homeworldQuestCatalogueV244.ts": "63e695cfcf336b66c5476411cf848a292a01374cdb467320def52d684e513c52",
+    "app/game/systems/homeworldQuestsV244.ts": "bff0b1efa4d3017974b4d7f370df2b7ab60e91b6f9b9712717a5942cdbc56673",
+    "app/game/data/quests-v245/ash-marches.json": "1db6f60a3039551f1c15f138c5ae7a2ce2c19de15f3057f6c4595519affc192b",
+    "app/game/data/quests-v245/glass-desert.json": "7d06cbee8bf46f4b95ef8d78632dd397ea8cbfa33f9c97c32ff1158b54ae8912",
+    "app/game/data/quests-v245/pillar-jungle.json": "66c565920d0d3648a0832bfddb217ad40c5a9730986de31b2c23c6b62e0fc7b6",
+    "app/game/data/quests-v245/luminous-marshes.json": "86d90701ee78e3f15e2453ccb3734ee5450e43ced356adb6414745c7f0be4057",
+    "app/game/data/quests-v245/storm-chain.json": "04bbd68a89ed3002d952d8acacb2af17a0dc422a8ba0d0d0bb2d7fe08cd79867",
+    "app/game/data/quests-v245/leviathan-coast.json": "f4494eda9e6df640b594662c885a49138eac79b7093c94b9de8bf342ed479770",
+    "app/game/data/quests-v245/thermal-caves.json": "4f69117c5187bd725d9df5d67bd02d86af3a515a35370cb2375e47f1b79b95a6",
+    "app/game/data/quests-v245/cold-crown.json": "f75e0b120512bb04c86a55f2d804ee00f1608fc65d8da25ad7c8c9c618a4a550",
+    "app/game/data/quests-v245/first-city-ruins.json": "80237dd74c213d513de336162019753d573a78fb6a0bf76bb84d848c5599c41f",
+    "app/game/data/quests-v245/forbidden-reserve.json": "98c479ec85a4ba36ff335d44794258184b92171d4d47e3b0a9e1e5cff92167ed",
+    "app/game/systems/homeworldQuestCatalogueV245.ts": "c2ffa4e8a39dd447ed4627cd50f58b9de4521ef509676606c2aaa6e9365164b1",
+    "app/game/systems/homeworldQuestsV245.ts": "89908915d43e8b3c0e89ed6a1f3dd669024acb31813eaeabfe6d1de8114fe536",
+    "app/game/systems/homeworldHuntIntegrationV242.ts": "d061ff60d8408d78e1d1cab34997f22407817f3d2d47768d5a70f93ad58e9681",
+    "app/game/systems/homeworldHuntDiscoveryV243.ts": "32ad63500cc7d00c4edf2b9d4726084ce6f2b74b95b0ee6ac3b99b6f9f14f648",
+    "app/game/systems/homeworldHuntContentIntegrationV243.ts": "a38966438ba9bf5e11a0cb726f43d83bf0c5e10b0c7b5f7f88823f1e141546f7",
+    "app/game/systems/homeworldInstancesV241.ts": "2e7cd9f2ce996f31275d9b5bd47985cd105d3fa1349a04e23282fdb22d8960c8",
+    "app/game/data/homeworldInstanceArtV241.json": "e8ca54c9a4c44df19ff3b7405fe397c8c901234761762d6cb736f3b25001e7a8",
+    "app/game/systems/homeworldLandmarkAssembliesV241.ts": "76794b97061f1ef07240c5b3fe87293740c6f3f0e69c7506190ff6f4c6001b3b",
+    "app/game/systems/homeworldOpenWorldV225.ts": "371cca364c4901d3315a495935c132c3121ba7c8276a4c0ff2cd009a3c64121f",
+    "app/game/systems/mobility/ledger.ts": "45d5af51a9a920b888d4bd162541384b97012f71d17f81ea3c055621b72d9d98",
+    "app/game/data/residencesV149.json": "e78693c158f3da37ff6b55bae32f1b6d1e513739df9eb10e79618152acd75964",
+    "app/game/systems/residenceV149.ts": "4a55682c92383b96db099c5ba5fbc5e746f53a9ffee526f678953109a2d575e6",
+    "app/game/systems/residenceLifeV150.ts": "0d4c2441ee3c3fff40b38fe1b0e033863a7290814585109d68959752721db756",
+    "app/game/systems/residenceScenesV154.ts": "9f2b0f83da79d3cf241437e4f3761a8eff04df609285758024120e083197b84b",
+    "app/game/data/originsV151.json": "88b33e7239b6a4712f8fb0e5ad6a35e16fff80f585cd7ebfcda8dbba24fba533",
+    "app/game/systems/originTrainingYardO6.ts": "1323b60c8fb40ab473730aca4058f7b55fb796b358f84ee1d7305f0b6b8c0e65",
+    "app/game/systems/originPracticeO6.ts": "d3b8632d9d7cb4a98959ee982394e55a537be069ec6bf2179c4caeb266b8a4b3",
+    "app/game/systems/trainingDrill.ts": "a64f0713a62331eaebaa690874cf2b5a0b46b5d25910219aba437ec3b4c97e82",
+    "app/game/systems/eliteClanRitesV175.ts": "f60dc8f96163ac9088259f57ea54dfc46519155134d25365ad19da4e87148fd2",
+    "app/game/systems/originContinuationO6.ts": "758757db9d78c5d32428a67815a8dbd6a04ff63aa65cbdb7b219699afb386b00",
+    "app/game/systems/eliteMasteryV170.ts": "9c213eb8760ecade6b5fc03627f5b3e529cf14efdd7e1243df347d7262e1561e",
+    "app/game/data/campaignTrainingSourceV90.json": "3c61283b69c98d71be9515ae96862f816f4130b3bee630a5fe3ac4857a206e00",
+    "app/game/systems/firstHuntSoloV69.ts": "3bb06ab96be0667a397da97651bef1b485a642a4178e849c822c3f2aa323810e",
+    "app/game/systems/campaignSoloV69.ts": "5e95990df9c39f3c339a1f3d7c001afa09d756537d66701dcdaa891f525f69c2",
+    "app/game/systems/firstHuntSoloV90.ts": "5d652a6b4db409f5d737f6819050eb0d479a4df8a77c874062ab3c9e3e154ced",
+    "app/game/systems/campaignSoloV90Progress.ts": "f76be7b3601bc605fd71a6a8c61ebe38f651fd22de4af9561615bff821038435",
+    "app/game/systems/firstHuntSoloV70DepthsM017.ts": "8affc71ac94e72d3dfa7ca57185186341a3a06c6d53cf8f4b7b813863d14218c",
+    "app/game/systems/firstHuntSoloV70.ts": "ec69e047a8c8ed779ebd4a240267292d9d8c16cf4575edeb2eee96e46ac9d1b1",
+    "app/game/systems/campaignSoloV70.ts": "25ae6d38c9226643036b636d6943a5b8b73f8660a46c41c1091ec8b9a4a137b4",
+    "app/game/systems/homeworldTriadM016.ts": "097c8d22454430e6cb2230acfc2ceba7228db86bfc6e33ef243d282d9602a907",
+    "app/game/systems/campaignSoloV90.ts": "f6e3790c07d8c08af18421c521af536c4db2375cf283cff907bf185a4dd84f7b",
+    "app/game/systems/quatzaRij.ts": "3fc47d779c54407f46d42064ed9dee4e0ffcddf8fe939a7294b0f51d75bebec1",
+    "app/game/systems/eliteRecognitionV174.ts": "5d2b8f3f905f3e39adaba223631ea355959638f846d0f5f90905618f72c42bb5",
+    "app/game/systems/originSoloReturnO6.ts": "67f489194d742f9757c93130c5922c6c56528c7777d4f1cf44438bb3abbc0f49",
+    "app/game/systems/cohortRaceCourseO6.ts": "b955375d39231498876be9b3ce57044e66c5efa877bc1ac36bde5fd5e540a60e",
+    "app/game/systems/originCohortRaceO6.ts": "a6e7b6bfa89ab4c7051df0524fc5f95644dcf43399e636bd8b5e563fc983a94a",
+    "app/game/systems/homeworldCheckpointV77.ts": "3f36eae7d3def363d3b7c4be76378b2597a4546aa5e387211b82bd995a8cf9ad",
+    "app/game/systems/originTownBellO6.ts": "0781c6b3d6f9cd4763fd19f3dd4f1beba271aa116be27facf22167be8e4e601a",
+    "app/game/data/homeworldNativeDecorV80.json": "4d5098edfb2bf3f08945618438c58027a58d23d12f1faf0b0adbfe8b194109f8",
+    "app/game/data/bibleArchiveSceneV106.json": "1460ecc3362a9ba4da794762e64dc36a110fade7233298808eafb23e8f6857f4",
+    "app/game/systems/homeworldArchiveDefinitionV106.ts": "00abbffa9464bac97a74d78b9047cb11350302d1e04f60eb870fa3e3adb6842d",
+    "app/game/systems/homeworldArchiveComparisonDefinitionV107.ts": "c23c654897fc91f43054615d88ce8ded3bab40e0242bf0c4b07722c3733e7342",
+    "app/game/systems/homeworldArchiveComparisonSolidsV107.ts": "11f514cffdf685a756b052369543267371174887e56a86890e3e0d908a025a40",
+    "app/game/data/bibleCartographySceneV104.json": "8e35c55896f875a5802def0766dbc3b7532a0117c9381c1f79e07f69c641ef10",
+    "app/game/systems/homeworldCartographyDefinitionV104.ts": "c5d3e4b7e0e34239810384984885cf6b2bf55aa096b1623481ae4adaad0d64f1",
+    "app/game/systems/homeworldCartographyLedgerV104.ts": "b57fb3ea503ad5f5ce78d39fe3796ac820d9595352c1b59e48b5674e02987148",
+    "app/game/systems/homeworldCartographyDefinitionV105.ts": "d0fcc4cd2a61edb68cf9e09926b85fcf8d75f05cc5b206092d3c281ed30f0e04",
+    "app/game/systems/homeworldCartographyLedgerV105.ts": "4951875f851a27e9763ebe8ba570c64078c7a447f02f942725ff354aadf921cd",
+    "app/game/systems/homeworldArchiveLedgerV106.ts": "cbd307cbe7374b542a16c1a6597ef65087f65da2b0f7d5df362be080da6ae6df",
+    "app/game/systems/homeworldArchiveComparisonLedgerV107.ts": "c0a5a799fe951cf4850eff4a61136222b396a7030e73f1042491ea301daf6b1e",
+    "app/game/data/bibleCargoSceneV108.json": "d25634089d480d9ce9260c0bca04baea7e8a4109179b9fa5cee08a7a63be87fc",
+    "app/game/systems/homeworldCargoDefinitionV108.ts": "ff8b6ef6a2dfd416ed039f16d1601b051f46a508487481e47a46e80e387c3d32",
+    "app/game/systems/homeworldCargoLedgerV108.ts": "5ace5c6c1e606a74fe9353278e6281179123b9e052ad8b621435a96b83d31451",
+    "app/game/data/homeworldArchivePlaqueArtV109.json": "2335dfc4586fac84f22fe18c6073fd46887d552ee80ef30338123d8516be9ec1",
+    "app/game/systems/homeworldArchivePlaqueDefinitionV109.ts": "271d4b3cba7a61dcfca6ea702a16b72493a7184cab5a324d47068a32860b597f",
+    "app/game/systems/homeworldArchivePlaqueLedgerV109.ts": "0b9fa5793fdace1d3b45ade89882480da55c03f5c4f3c7a59477f29f4e061bf5",
+    "app/game/systems/homeworldArchiveContinuationDefinitionV111.ts": "f67d0719735f3c4ee4bf13e71c31a0ddf062f1aa964f75031cd2de114a446230",
+    "app/game/systems/homeworldArchiveContinuationLedgerV111.ts": "2028aceeba7b223428c7f873ebf0e93442aa62fb750cc3c68bdcd83c0ee046a8",
+    "app/game/systems/homeworldArrivalRecoveryLedgerV111.ts": "5afa5a9c88b898fedf08a1d70a970d6de9dc06f65578b8149588bb2e82c3f84d",
+    "app/game/systems/homeworldReturnM039.ts": "c4aae86757d04b5ee6bf472a345efc17ebd1c646457853f876ff39e9b28f2bf2",
+    "app/game/systems/homeworldCoordinationM028.ts": "da204d68dc78a9d853aea17e40d744994e640206e0794a42fde964066bba1606",
+    "app/game/galaxyRegistry.ts": "21db0d9a687214aeabfe8640442e4633a261fbbb9d3595f0ad3e04f3479abec7",
+    "app/game/systems/shipReceiptV161.ts": "682aad133a60d4b73b5dfeaf7e3f3e7d7f9f568f55215fbbdf71635db8494115",
+    "app/game/data/shipFlightSourceV87.json": "fa1623343d5693f54c9f84e73383dde2d79402fee5a975546d5be122a1019a10",
+    "app/game/systems/shipFlightV87.ts": "5983d8047a80b23e76a43e0033068b7463d8be5399c16c5ece0fe70741f27ee3",
+    "app/game/data/spaceRoutesSourceV159.json": "33b93a14e721c08a22a76d7dcd79090e02663b786f53506da924b4e3eace201a",
+    "app/game/systems/w3S18RoutePost.ts": "cfd37e5b4339114956147d749c7f0f8d6a29a9e63c432d3bc6f119d2a9989705",
+    "app/game/galaxyFlight.ts": "730979e6d7bdcfde32734a9e8660a0490c156c12aad350e0a4b464e5d57b2bec",
+    "app/game/systems/orbitalSignalsV175.ts": "c5c3b7f387c56b9d495b193c1cafa7425e9d4fc966e61751bdb29b5cb6f719cf",
+    "app/game/systems/spaceRoutesV159.ts": "2f1fe9be993834b4b4c9162945d8b9f2d1e828d38b1d07f96c8a6f090091b93d",
+    "app/game/systems/firstInterstellarV173.ts": "741f3d2d3b8353c647c1bc88bd0018d8e4181947fa3eb0b6940e635786bd0775",
+    "app/game/systems/homeworldRouteM034.ts": "70a684c5bd3e0b7834f30e07bb80f102b61708ffa4b3e030bfca68a803cf304d",
+    "app/game/systems/homeworldRegionalLoopM014.ts": "8c243f4c1520a8987668b3a151df49e4485bdcc456aa3a9fbc24a67a173fa3c2",
+    "app/game/systems/homeworldPackTrialM029.ts": "7520a569e661aad4e3872a695a2d96f89faa314070f9754de18314843c1fe389",
+    "app/game/systems/earthPackOuting.ts": "b8b77c8e555d4ddc0bd066a21f721ed4d3cdf10179db1d7e8a871740e53e8b44",
+    "app/game/systems/earthHiveContainment.ts": "d1c507685a5e0a2f1d8e2b203a026d3a37a13cc1f653e2d1d2e612950677252a",
+    "app/game/earthArchiveSitesV211.json": "fb9cc97f485d82de9e7088f960c3a665b12f0f40d1ee80a84a0aeaf38e308861",
+    "app/game/systems/earthAncientRegister.ts": "2e00915816a1837a03d1f6753401cb8abe3465c4cb7d43278ba95c8b2818eb6b",
+    "app/game/systems/earthFieldTraces.ts": "0ea282faa0ef12a488d38d7e37e158f391df4a92f3c433b0466a965fd3443ee9",
+    "app/game/systems/earthTargetMarks.ts": "df939fa924f2480acb05caccb06eb6562c2f44c6c81ddf70295bae85a410a391",
+    "app/game/systems/earthFieldBlooded.ts": "29014ccf449fd0a3056975ad6a62711f5d6456808e7041ff7a73cdf2df84035b",
+    "app/game/systems/earthCongoVoice.ts": "00526627f962c3fe3dd3878a2b5bd74468d0d136a3ff5c105418350396fbee94",
+    "app/game/systems/earthFieldAdjutant.ts": "2065415c5d62acf24c675f2c88a76cd2fd86bab47e411fc4889dd82b06d64967",
+    "app/game/systems/earthFieldElite.ts": "99245d6409d933a0c064bca1eff4520c10429f4f43130b627da3245735d648de",
+    "app/game/systems/earthFieldHuntsFichesV208.ts": "980d7fbc06406fa666589d87dda9b390eb674e105fdf07f18abf75e182deaa82",
+    "app/game/systems/earthFieldHunts.ts": "3b2be9005c4a3f42c86e5961902857b34cce72956faf89972f7e9134d3c245cf",
+    "app/game/systems/earthFieldContracts.ts": "9e9d848ee8fe4d034335049651d11e43a9a1c540e43699e5518a12cb3012c8fc",
+    "app/game/systems/earthArgosEscape.ts": "849441566a16dd8c3e0ecba4d4630b883a254a1059deb74eccd1ccd51f5989b8",
+    "app/game/systems/earthFieldTharKesh.ts": "a84678725c952f059ad26cca4c84141dbc659399cccd89885c226291351a14ae",
+    "app/game/systems/earthFieldElder.ts": "f21bc089a29b2cb9f97b8199bc454f316331f462749818ed863e42a50ab15c1d",
+    "app/game/systems/earthPatientDossier.ts": "9742d6e34f6185f5c17e83d22aace14bc8be8b3a14a10dc47985515022045be9",
+    "app/game/systems/earthFieldJournal.ts": "1890a175f63999b85df2a5a85fe6a024ff35159889955f7460cf42abb83428e1",
+    "app/game/systems/earthLionSurveyV174.ts": "faa8e152b763aab251f60dd7ca4844c8f216b88141543e2118cd303b9c434cb6",
+    "app/game/systems/earthSundarbans.ts": "b8095dcc97489e42fd62470e31f13d854780e17d68cd87a1f3a26626fb587e2d",
+    "app/game/systems/earthPantanal.ts": "f3fc43f3c1fc07dc761b3fccc3a1cc4c468b681c3b9d6946ec8d0f726724d182",
+    "app/game/systems/earthOkavangoV171.ts": "9ae65b9798d42ff06325f956bb82b6dd9d57f65a45a7be8d2ec85b80ea612488",
+    "app/game/systems/homeworldAdjutantM029.ts": "6300f8e1d58c879bdca6e51af1a6e5f6a45aefa1151e62c987f7eb0bcc4cc92b",
+    "app/game/systems/cntlipV77.ts": "52ae87b7c086a37e6115bd2a9b293c6656572a4fbef3483504474ee46cad9606",
+    "app/game/systems/cntlipLedgerV77.ts": "827322f140494b6dc401ffab2ecd6652c6d929a35f807ddfa930ab8d5590e943",
+    "app/game/data/bibleSceneCulturalV86.json": "97f97edc8d7daaabc5accf47b516e59f62ecbdcd52132a21fd73f1275fd6786f",
+    "app/game/systems/bibleSourceV85.ts": "684dd9fcbc887650f536ff9989e0d6c85a02f53dc12478416f40f6100a9ae9f1",
+    "app/game/systems/bibleSceneCulturalV86.ts": "1c96295b0c505fb00dbc58f4d28ffd6dec46d03ddd617d40c0f624a04ade0bc3",
+    "app/game/systems/mausoleumCinemaM058.ts": "a470fcc53ed80c2d27b1c80a0541a107dd2d60edb2baf3eb358fe8d8794fe528",
+    "app/game/data/archiveDlcCatalogue.json": "9ae784b8b0241453cb1b3868b4b87e355c9a766391f615782ae23d49f1d467c2",
+    "app/game/systems/archiveDlcMausoleum.ts": "9effbf2a263e670a159e42d6c92eccac053829b1385a2c1f93978ba99e32505e",
+    "app/game/systems/mausoleum.ts": "fdc3169e8d4e260010c9d9e98cca5e5e97ee7820a791cd8a75adc31c396648a3",
+    "app/game/systems/homeworldInquiry.ts": "f67760dec078f1c9464d3e23ae204df3771590d902b455fdb676cec78abfef28",
+    "app/game/systems/homeworld.ts": "8d190b3b5ae42184c628ce816b428d4fa45baa568d5d3fd7030a3aec77205b34",
+    "app/game/systems/homeworldLifeV68.ts": "d6651bb03ff3185194f36fa664c202a2522d1e1a218ac3bcbf5ba520ba82be81",
+    "app/game/systems/homeworldLifeV69.ts": "23f7f7b4fd037d8754923c8b597c5c3fc71a34c926a544dbf4d8f633c4dc90c7",
+    "app/game/systems/homeworldCivilianRoutinesV84.ts": "222261902a3fb2c270ca77b63915d42ef5ce09459044a98ead3df1588a01ce9e",
+    "app/game/systems/homeworldArchitectureV75.ts": "1455e625950f4a4906629adcd360743528a9c93602b186112689a0797e9c2450",
+    "app/game/data/homeworldConnectorArtV77.json": "64786d93a3486226f24e12edc0826794904d69c3b82cf2c419ca9d8a284109e9",
+    "app/game/systems/homeworldConnectorArtV77.ts": "ad41fa3c5026977c938710aa838637329e9d87876ed38977caadf752aa86c232",
+    "app/game/data/homeworldConnectorArtV82.json": "5972806415cf6113bc5f4ef60b71990ba3327750437006e3dee6d5b3a32f72c6",
+    "app/game/systems/homeworldConnectorSupportsV82.ts": "b64105986d32abf2b5fe68fc9d218caa352e220d86d4428560d5716d3ffc0214",
+    "app/game/data/homeworldLavaArtV77.json": "70b1e9a6af757263262bdb16c6212cc8989e96dcc6bcc5acbef8b197790b6630",
+    "app/game/systems/homeworldLavaPlacementV77.ts": "f51b81a2b87b12b7e2ab8c46b9c7cab9f633a7561088b84dd8f27b7699da09dd",
+    "app/game/systems/homeworldResidentPlacementsV81.ts": "66dfdbcbc9aa65584417f4e0a2b8453fc704cad7540cfaa19bf41511dee4a4a2",
+    "app/game/systems/homeworldLegacyPlacementsV81.ts": "368f190f47e44c20054710d9694b09888bfaf78c98c1361893b0b20d935335cc",
+    "app/game/systems/homeworldRetainingAssembliesV82.ts": "d8ad6e047c97d49387401613840cffc707f5f24c4ed3fbf88684fcb6752ed9d2",
+    "app/game/systems/homeworldTransitJourneyV82.ts": "bb9d977c5a1f1eba50be4663b4e6dd1b26615a063b13c48e07aecf53942b1e5c",
+    "app/game/data/homeworldStreetCompositionsV92.json": "71336faf17412d3b6c43ecb97394904c920bf135f97546631af074a305f2fdea",
+    "app/game/systems/homeworldStreetCompositionV92.ts": "f08028d263087d8183b8f579804b57c65e54e9891e98ab45387391e74b68a592",
+    "app/game/systems/homeworldAuthoredLotsV81.ts": "77866537fafd5ccf2082c97addb6330dec3ecb5ba0854d8217ce5b3502e3a893",
+    "app/game/systems/homeworldUrbanFacadePlansV83.ts": "4f324a8434e1600e3c2192c767f662130ca218bee67d3ff258905c8d945e3788",
+    "app/game/systems/homeworldUrbanLayoutV78.ts": "7e3c3e53daf0dbdc1640a165228dc1a2395ec1e3a3f802be4c79fc13501c1558",
+    "app/game/systems/homeworldFoundationSupportsV112.ts": "664ba5d21646f317f7892f18deb5e70a71899d2da3b8beee53b305c7c4688f28",
+    "app/game/systems/homeworldGroundJointsV112.ts": "99aedb32f5ceebd1d39e32eb787747f031620fdeb4c37f312691547a8fbb5040",
+    "app/game/systems/homeworldMarshGroundJointsV113.ts": "8f2fb324502bed8221373da485f0b07500820ba0f7fbd22bdb8fec94f34eed21",
+    "app/game/data/homeworldPublicPlacesV112.json": "0f69fb122bbb8e98baf725e98f677e110d90b0d9665267f5f00584af42127027",
+    "app/game/systems/homeworldPublicPlacesV112.ts": "31b3710e8ec31d3d163df7e79aa16e6bd8ce8fc2d692c9f8ed588122228b60da",
+    "app/game/data/homeworldDressingV113.json": "53ed303bbd770c9bb69f0df9cf86d2b0f7be4b826672b65ebba1013e7786d01e",
+    "app/game/systems/homeworldCourtArtV80.ts": "47bdc7fc91f660c68928ebd9e7555c360a0ba9a534a070dcbdebeaa2b059c57a",
+    "app/game/systems/homeworldDressingV113.ts": "9ab14073126612a8bb3163b4d8a7a1b562635bad36ffdede99c6d4110619f802",
+    "app/game/systems/homeworldWorldV77.ts": "d86a4790b7d9bcb723f96b7ac0dee614af1f55fbc584a31f48b9265551a6877c",
+    "app/game/systems/homeworldUrbanFacadesV78.ts": "30209bb00d9bb524702904313bc2d332a7d1058635ec44f8cc9bc27754136359",
+    "app/game/data/homeworldCityGeneratedProvenanceV78.json": "f6914e3c6cc4504f2c2570daedbd24bfeb5ea3f18d3978610cbfccafd941c925",
+    "app/game/systems/homeworldCityNativeArtV78.ts": "2f267e48d70ede10315391571fbf48fa45c670834c53a4d777e9243e55771e67",
+    "app/game/systems/homeworldUsageEnvelopesV81.ts": "7a25ae23e32a6e2d3d942b84d00ad5274131392ba15365bfc436138cfe0da5fe",
+    "app/game/systems/homeworldCityNativePlacementV78.ts": "ab8a4030d76c228395adb25a18dec2bc9a521ecf8437340cfc2e0e2eba157e43",
+    "app/game/systems/homeworldStreetModulesV78.ts": "a2d366a5bc6c370a34a7241fa5a9fdbce4e8cdd4b329dd2c280d95292270b1ba",
+    "app/game/systems/homeworldCapitalPopulationV115.ts": "84cedb539e24ddffe7231eb01322bdda0766af109b3f6d6dc8b779229cbd0f7a",
+    "app/game/systems/homeworldUrbanPopulationV78.ts": "28eba86f82df775244db839f74fb913bfa0d1878deabbfb0562c4e88138819d3",
+    "app/game/systems/homeworldCivicDecorV80.ts": "0df98ed2bb30e7e1149a8379c1e7146e1821a174016cf7c3702002e7791b048e",
+    "app/game/systems/homeworldArchiveSolidsV106.ts": "fa00c983c41a8c4e236c574c8fb4f5ecc08101a33f695a19f86df8cd77cf7a88",
+    "app/game/systems/homeworldCargoSolidsV108.ts": "73b6d14139685afe6f78e17b0827f11a1251350aa10e05c61cbda8fd6fdbb96b",
+    "app/game/systems/homeworldStreetDecorMountV84.ts": "e77515d840b6174669b705576c42ff74afdf25beb7fcbbd749ad829e8f197895",
+    "app/game/systems/homeworldStreetCompositionMountV92.ts": "afd4bc89b7aefcfa92ad91127833a6f50329a82bd1155b793cb9f740c99a2748",
+    "app/game/systems/homeworldActivityAccessV112.ts": "5ea84d43b84aea7c1c181317fa901bf45bab30434cc660c17b088d2c08b624c0",
+    "app/game/systems/homeworldPublicPlacesMountV112.ts": "33bbf3ef9d0c51b823b9fe76d0cbb365bd2bf70a59e4fc688b4aa05b9c0cad82",
+    "app/game/systems/homeworldDressingMountV113.ts": "405a1ff2150a88eb91e165166a8ae64742c0abea95fed47f6439fbd32cac71d8",
+    "app/game/systems/homeworldCivicWorldV80.ts": "d194ceefb57b1263c757fac6e8cf4bdd753852766b0dcd83f51d7b4fe556ee7a",
+    "app/game/systems/homeworldNavigationV77.ts": "372896bc10acc6389af30234e0ae2934fa8efedf6a624df17a4514961a2ff078",
+    "app/game/systems/homeworldResidentVisibilityV100.ts": "1fab57d6e11a825b96f12e26429314ff4663d825ef01cdc5e7497042732cde1f",
+    "app/game/systems/homeworldCargoV108.ts": "1be8191cd2e4760d268acf04086093bcf1357dcded8faa54141e49ea604fa33b",
+    "app/game/systems/homeworldNavigationV99.ts": "709fdaf1c2fe5cd040f9bcb0e6ef465ae6cb402131988299979509cdf76a45fd",
+    "app/game/systems/homeworldNavigationV109.ts": "8203bed6ba14ae3b15d6eb6b1834eb884ff4804438b079bc6eb7d90bb86863f9",
+    "app/game/systems/homeworldResidentConversationsV75.ts": "063588160b5a7a529cc9e66764bd3a1e6fd2355b12ed0747ac2bf1571990d76e",
+    "app/game/systems/homeworldStreetContactsV100.ts": "38aa91a834c3d3ef62bd399a7402fabb5b3a6e4a2a69479f10be84f4376593b5",
+    "app/game/systems/youthCityGuideM003.ts": "268df6415e4467965832145fb743a2ea493fd8325ba90ac56c3ddedc9f5855dc",
+    "app/game/systems/youthCityStreetM003.ts": "064bb48c6a41b2e0de28110a46f3bcca8e9347910250aad7725a7ca1087f0bd7",
+    "app/game/systems/homeworldArrivalV67.ts": "c6405cb5093c48618ba266357f796829b8430c46034450be190ce0eea4339d7c",
+    "app/game/systems/homeworldAtlasRoutesV70.ts": "8a188c947064fdb756198881e44c1a0e939535a4edecdbb87655f966021b8342",
+    "app/game/systems/homeworldSpatialCodex.ts": "1fe8ec78e78012689f30ec24edb8e77b712fb8ec0aa92dfba49209fa20885a03",
+    "app/game/systems/homeworldWayfindingV75.ts": "90a746c7e964d9430ab89d5e4bfa0196660fcbb2b5db32fbc8b5c3ee8eaf906d",
+    "app/game/systems/originTownBellPlacesO6.ts": "d31e355da2d1deb8c0bdd18136d5cc21d61ab6d0d22761ee260c37cf2eadc977",
+    "app/game/systems/originRivalRacePlaceO6.ts": "ba979e9e295e2799b88b64efb1cff4f4daabacc3b91b0592a345b4b8105549a4",
+    "app/game/systems/rivalRaceCourseO6.ts": "115fa416f2f6c2ad64f7e7069baf9c23dac9d6564bffa43c618addcf37674261",
+    "app/game/systems/originRivalRaceO6.ts": "8e9ad5776d6b7d2e5bc957cdc085d3b73d6c97ef5522054c2e890f39ea3cc89b",
+    "app/game/systems/littleTrailRouteO6.ts": "488dca7445da18d157207823e2f5c64f231f502b5507b132c304bdbd99561eb8",
+    "app/game/systems/originLittleTrailO6.ts": "40589920995d27c89131089b0616f1bdca3c61e89c1340a1ae8132823d1559ab",
+    "app/game/systems/originTwilightReturnO6.ts": "8eda8315e0ebb0625cc4cfb6d075e3c4cec00c45a3f2bea38fe672f882570d9f",
+    "app/game/systems/originCompanionsO6M27.ts": "99c261f87aec26e34fbdf23e604d84b5f44906f7fb142612dc167007c8bcbe51",
+    "app/game/systems/originHorizonsO6.ts": "954e02d851c29f56a4149604c8cf4a852f5064356b6e451dd4c592835376a84e",
+    "app/game/systems/originsV151.ts": "bbdcc5f47b2d4aa447200dd50ae932777030eed1e67d1c8eb0c035c42fe4341c",
+    "app/game/data/pathObjectsV158.json": "98cecafef7fcc7fb7dc81bc280531549d965428d18865048b458c0f2264298d6",
+    "app/game/systems/originTrophyV157.ts": "62f07d6e99a71f4dca06fbf9e37924e926325a6e872a357ee60bfdea529c1732",
+    "app/game/systems/pathObjectsV158.ts": "6936fd5ce68586d6a1b63c1c488fec2714bd87b7084e0b45560d89677139636d",
+    "app/game/v6Visuals.ts": "ede34f4c092842cf6e148ac5fe1187923469759d336a2894529f9b1f4e2f3bd4",
+    "app/game/systems/heritageV152.ts": "bb38fb917e769ddef8fac98ebfe399ca8f49b14b780bc8557603695e8098f3e6",
+    "app/game/systems/hardcoreV155.ts": "14cbc9efe95dba83ece8e0cd46f884caf4a6c58127b2e9645cb27b5b85d4b2ad",
+    "app/game/systems/blackGodV162.ts": "9435ef976577c05e69f36f9f4bc4554510c17a4ec8e5c769c5e5a09fda87e6c6",
+    "app/game/systems/mobility/mountExpeditionsXVII.ts": "71819192e4a2256055c1526892335ab57d6162475ae85aedea44e72731f5d718",
+    "app/game/systems/mobility/mountExpeditionsV153.ts": "1c846aa8c1a06827af42091b8743bbfe0a0c15871a61aa9ee36a5c0cf9e2cb5d",
+    "app/game/systems/mobility/mountTournamentV156.ts": "cd6a297a9e68615b4b62e935f1c5a73598f0e88a40af91e2b6bd88a570f4f52c",
+    "app/game/systems/mobility/mountsV153.ts": "3e0f15972960981c94d4864ff03d244809ad13f35cca0b33237cfca75cca2830",
+    "app/game/systems/mobility/mountTerrainXVIII.ts": "d78d734e909e7cc140c4743c4fe785f85a291fd194c48807c030b5fc5ab66ce8",
+    "app/game/systems/mobility/mountRidingV156.ts": "fd65bfab6e8e6acb2aba039a982ceb4351b28263d786ffe756c0b9b5cf3f7cc5",
+    "app/game/systems/trophyTutorialV6.ts": "749b167facdf4b4eed079d84ea8c35ad2470d5b5ab6aeb8f2e4c20e3c9f8ffc9",
+    "app/game/systems/huntAccessibilityV112.ts": "9366222085caa424a2cf6ed4ba8b9a1c681663b433e61e49ce1526d7794db992",
+    "app/game/systems/fieldToolsV111.ts": "91d56bd815dedc2daf993b1dd4a53e7df072f69c1105e05f622c78b666d30c6d",
+    "app/game/systems/youthCityPlacesM003.ts": "82f1935afaa1902753c8c4fee52c634943744808faabb6e17d5f2c0f31447a31",
+    "app/game/systems/justice.ts": "83be712c776cf47d64aba9102276d00eb9868e7d21b578d136c1bd30ff3a35ac",
+    "app/game/systems/bloodedTempleV174.ts": "cf230ad83c33aa08664a06ebe26a38aa707443b088f6459e28892e58b509b388",
+    "app/game/systems/gameReserveExpeditionV108.ts": "cfcd30874769d77a52e877daf09d3f9581a6610f5ecbe4c54356d4be17de333f",
+    "app/game/systems/gameReserveLookoutV104.ts": "2e6efc742c1f15011a52422b24898f48b6d70d9127b9c715c403bf8ff4c28234",
+    "app/game/systems/gameReserveExpeditionV107.ts": "c8b91c6eee5d277e08e4df021643ba640e88c9a7314a35084561a159b1c81266",
+    "app/game/systems/gameReserveGrandHuntData.ts": "69e55ecc18ab5905a582080826e1db68f5d28b3f7a66b9449836080a467e9771",
+    "app/game/systems/gameReserveGrandHunt.ts": "9d3cd4567ced37fa04f275119920e8324d26215f82981955ca33f31ec6cfcf99",
+    "app/game/systems/gameReserveExpeditionV109.ts": "a1ee985c606ea416cd06324c413c071db46bb1f9d822a989b57c4cf2edb601ef",
+    "app/game/systems/gameReserveV66.ts": "37f65e2034b61c21877ee1168c5468daf4d49e1ae2f39ae6580c55da81d36fa8",
+    "app/game/systems/reserveSurvey.ts": "e8405f3ab5f507c4e9ad637fa8be1f303f93eea765084dac9fb3ae6f248e1655",
+    "app/game/data/shipPreparationSourceV88.json": "3d69f8084e31f23ee73110fc9e108b411fbc21c3cfdcd15ecbd429d2ea36e6ef",
+    "app/game/systems/shipLevelLayout.ts": "620c91e73ed49d74363f6dc567811d71cca0e4759616238c7d0cc9e5fd99d680",
+    "app/game/systems/physicalShipMotion.ts": "3bb4e581ceef7910e2f281a7d5b2632a1e90ddddf713c1b0104d454b5d1a5242",
+    "app/game/systems/progression.ts": "cf7709212f8c3c782d5d77fec43db751e5c05cfc6d5d2d1e573a356948864c09",
+    "app/game/systems/shipPreparationV88.ts": "51801ebe89b1fc54817030cce77bcc4658032f592ff5ba52da3118805ab7a1e6",
+    "app/game/systems/huntMeleeCombat.ts": "7233a5fc350a265b3e8b74042686bd2a2be497a187302170b5c64b530abf5866",
+    "app/game/systems/wolfCastleCombat.ts": "ff6b4346e3bab763198b5e5b11c4ea519cce49564b40831956aaab57ed4dff8e",
+    "app/game/systems/wolfCastleDungeon.ts": "614fc3dfc87e635b2259fabfbe11c3ab6946f9402a2ee08e68f8f3f8ec48b62b",
+    "app/game/systems/wolfCastle.ts": "51147485dabf373165406efa691c83e452b72a366e069594632074ed3ff3bac7",
+    "app/game/systems/clanShipInterior.ts": "ba70ff9a5279b62b2cf3f67d753c1f9d664a13e5fda537bbf9ece774e0699165",
+    "app/game/systems/planetInsertion.ts": "bce901d9045493f5bbc36b70f0decb00ea083baffe32d4369b1f1a2f315eca9a",
+    "app/game/systems/companionResidence.ts": "16d5acb91884618afe26f4cea7decae7f937e5335b0220d9fc00f3aac25f999b",
+    "app/game/systems/elderWorkshopV172.ts": "da7761aba5ecd93201e212f41a60fb334efb8efffa2c427b3379d2f649d4c6e7",
+    "app/game/systems/clanShipTrophyCase.ts": "9531adfa477208423320f40efe39ccd541b4cc58b1fe9c1d244006e7abc34c00",
+    "app/game/systems/clanShipTrophyHearing.ts": "43012e17f797eb0d0fc63746e56678fffa05e18c68db230610de34b53b98323b",
+    "app/game/systems/clanShipIncidents.ts": "c2f52265dd043d1b6402a0353e4d181d7cdbef829a3cca500e6aa80d3d51e65d",
+    "app/game/systems/clanShipReturnEscort.ts": "fb3b3b2d11ff580e4701924c9857723f32ec6d9c253535f8367377495a81128d",
+    "app/game/galaxyNavigation.ts": "722bc71b282bb0c5014967e1cbadb6b5c2c6b2c14135d0632375bce2f59e95cc",
+    "app/game/galaxyVisuals.ts": "ce5d74e47eb0f0a196ca1ac7e7ff9a4e60073b7bdb85e9b77803f93d34d6f018",
+    "app/game/systems/wolfCastleRuntimeArt.ts": "865c47962ceb740722fff66c0817a8b516e627e9ab0cc9a378bc0ee1e527ad31",
+    "app/game/systems/planetArrivalGroundArt.ts": "d0d7f257757c458b8944a8ddd95dc9bea9cc250083899918fc6f5ccaab421e22",
+    "app/game/systems/planetArrivalVfxArt.ts": "65a5c4ccaa2b554dfa95465bcec7c544c9d04982837d3ce2ec2d20dabde7ecab",
+    "app/game/systems/planetArrivalArt.ts": "dbb5cef3c6b86aa5c736c408303132224975684b4681994880ad2967df130041",
+    "app/game/systems/planetArrivalPodArt.ts": "d056258f7aef9421f8a6c777e6c657c1d3917be7d691bbbfe00a97a56889f5c7",
+    "app/game/systems/planetArrival.ts": "5c1fd9cc0fd8cafea2a80a547113b9252b044d8cc0ae6a4e99f7504cbbf66521",
+    "app/game/systems/planetArrivalRun.ts": "81fde7e75834779c9cde9b57836de6260aa1db24fe3b5671bb36950db2251bd4",
+    "app/game/systems/shipInsertionEnergy.ts": "00e9a554acee76c3f0e186ad376dc87bf46b4f0bc8b5999815716109080380ca",
+    "app/game/systems/shipAppearance.ts": "5860d08d3f59efa154054653e38b6b539247f8f65617ced13ee78418c99f5e09",
+    "app/game/systems/playerAnchorage.ts": "e4daa3ec7bd50040a8b0c81d68a02a88c2ab0d65de5e341ed5390c5b471e85e3",
+    "app/game/systems/queenDescent.ts": "1e40cbee0c0eff39910e2624418f1ce62fcd5c48ec7710e208557be0581750c4",
+    "app/game/systems/clanLeaderV212.ts": "949f34356b57777d76a1b9ec56be1dcf5ea953327fb624a326a0b896726f03a8",
+    "app/game/systems/endgameV213.ts": "786efa1ce599aef4c8786c0d8fa6741949857b5f9286bebb2b1fa0d5eca53a39",
+    "app/game/systems/homeworldWildsV229.ts": "f794a4c6b76621e0b74ca529b30598f33c42ac3e87540e9d7dabcfde846f71a9",
+    "app/game/systems/gauntletCampaignV134.ts": "165bbb3199fbd39689c305ce439551df3da567a97dd370fa85c4cb44c6c66976",
+    "app/game/systems/minorArcsV160.ts": "4048430e598257af1dee924b3c715902e8b99f730acc1a9b8a20eb747ecc820e",
+    "app/game/systems/queenHuntV163.ts": "881e953042b5b96414db952d02dfc1833760f27a49bbbffc8f9d5c6e7d6986e0",
+    "app/game/systems/mainMenuModesV81.ts": "03a17054d87f8fccf392a91cb3e583234982f6f9b31e2ab5c4a4dd31d0fbfd45",
+    "app/game/systems/warpFjordW01.ts": "8aca40ec37ea62a49258193be00f097a615184680533264b09e556100b01702b",
+    "app/game/systems/warpFortressW01.ts": "fb3c2283eb4ce1684f5e90779fe01ff53f0ea7e3d7077293f7d1dcff7f25fe0c",
+    "app/game/systems/warpCliffW01.ts": "306bb06ff6dbe1fb479b415bac7c9dbca08d93f50e9860aea7ca290744332153",
+    "app/game/systems/warpVillageR2M048.ts": "c150f53cc5525e0448911ab36c72071d17a37b2126aa1e35e428303cf5b5a714",
+    "app/game/systems/warpCommonRouteR2.ts": "db37e31e706829315dbdfe4ec147915e5def434424502c6ab6059ea31d5d08cd",
+    "app/game/systems/warpHarborW03.ts": "ecbf610b181f9e8f0f852ce8c026ae6ac3c9bb4b5121ed9489c718dd3e9ce140",
+    "app/game/systems/warpPlainsW04.ts": "aecdd2d70dc14d1688681720df28a5a6dfe05c730183f5a0e14963eddb37f470",
+    "app/game/systems/warpAirfieldW05.ts": "512f24d8647277b6d8181f12a7a86d365f253c5ec95c8d124500842d849028d7",
+    "app/game/systems/warpGreybackWGB.ts": "4925721fc0be49704db1cf4cfaa14156df81223e4b1df8f748e8ed24d01c11b3",
+    "app/game/systems/warpFieldJournalV165.ts": "b62f325d8927c106b5e582b7e635ae08f2ba2d0c1ae6a413eca72dff1afeea0c",
+    "app/game/systems/warpBranchEncounterV165.ts": "b7e0faf768de0273944edc2d56f03d679ce68797c2a4bbbb69c1fcad3611378b",
+    "app/game/systems/warpContractsR2.ts": "c8ac58d096fdb88180050507fdd9f61c681340250ce86884d3429527a2973430",
+    "app/game/systems/warpEpochsV165.ts": "eaa506d2936e237dbf9c9eb72fe18ef95d66a1b20b18fa2849d6a44681483608",
+    "app/game/systems/originDepartureO6.ts": "659fc80eb97a375409fdde66b1f05a09d4f4770eb12616f2971c4b5c5e2cd171",
+    "app/game/systems/legacyFinaleR2.ts": "75693a1d602c6c35a5b5f086fd194f6024ac25c802e9c7a2e1744c5e86ced291",
+    "app/game/systems/tantalusV164.ts": "2ba19a07aa8f7ad94ae2b19ceeff601b57fbc398bf7834e116fef5cffb15503a",
+    "app/game/enemyRosterV7.ts": "44de9574e73e2c11fd84ffe286e01434ffbe0e4eede1c77512b1fdf8d6cedffa",
+    "app/game/hunterArmorAppearance.ts": "ed9c5a047ac1d0f6d5955ef2bd2f194ea492ee81ee1ad88dc6fbf5c398288fa4",
+    "app/game/hunterOfficialAdditionsV182.ts": "eff18983836617106094b2d9b9f2fe5b066ae8b14daa5546065e953213f17dd1",
+    "app/game/hunterOfficialAdditionsV183.ts": "2ca0b9126d8629755ce6e00285fa38553d95bedd58c4d527c95a00c9d5ea9f82",
+    "app/game/hunterOfficialAdditionsV184.ts": "d069e6b3d493f0aa07b9e128cc683ea622226afe3e930fbc7cc5301950b058b1",
+    "app/game/hunterOfficialAdditionsV185.ts": "dd2e8110d55db897a49530e0b3127e46c3a003bd6b2436e8505b9e1b983df03e",
+    "app/game/hunterOfficialAdditionsV186.ts": "1cb25cdd8e841537d0621875262acb09e42d182c1f126a33418b729e3adae4b7",
+    "app/game/hunterOfficialVariantsV181.ts": "8686e7bb262dc3f45259b4b988b15f51bf9469bc60a3007a3e9a350b8a402d32",
+    "app/game/systems/trophyDisplayPresentationV147.ts": "4872b7bf5ab146ab5c634d80bfabfed17ca45fb97a125d52f559afd54e973e24",
+    "app/game/systems/trophyIntroductionR2M038.ts": "3ef89a70bebac9075430e728eb49d7ac50cbe47e0887eef01f3936472d9aab3b",
+    "app/game/systems/trophyUsagesV147.ts": "d20df9854579c9e1b84066e8f99f0bde1e5679bd5bbe9dfd44b3baf6686fb8a2",
+    "app/game/systems/warNarrativeR2M035.ts": "443482c9dfad17180cfc2e1ecccf526b84f56091ad624d1de4b79f451fb7acb7",
+    "app/game/systems/clanWarCanyonPathM037.ts": "571e28d837c5f9f004d70976c9250a2315d29715e1c71ce0e1717a62dde12e49",
+    "app/game/systems/warConquestR2M037.ts": "2320645c02c65e5aa2fd8f3a2592cd04856b475ddbb0860ccf9d569f47df4a87",
+    "app/game/ecologyV8.ts": "010b4a5bf56c688689f7e70f1ddb8cd5b91f0ad16069d4fa87f09291fcc24ebf",
+    "app/game/systems/controlBindings.ts": "8a221fc52b64f101318d26d40d3d7fda52aad4b49d873a7d865bfb5b3cf2d6b5",
+    "app/game/systems/explorationProgress.ts": "8c53f0c6295ab468231ab267bad6c0e71639d331c77c45a403d46b69164f5bd5",
+    "app/game/save.ts": "675775a607da70f78a82fd07428cd51f3337c00d35c9b16e0826ce74b414bc11",
+    "tests/browser/hunter-color-library.fixture.tsx": "5b158ac23ddd5038c99ccd483a03bd0ce9cc94fef7baa96d4d48cee7bb5d625f",
+    "scripts/qa-hunter-color-library.mjs": "d83b933679fdcd4e841030c8956af9163f96acb042e8d6e31e9f7180995886c4"
+  },
+  "changedDuringRun": [],
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.63.0"
+  }
+}

@@ -1,0 +1,30 @@
+✔ incomplete anatomy, duplicate identities and wrong bone attachments cannot become selectable presets (3.105683ms)
+✔ an accessory collection adds equipment without becoming a selectable body or admitting anatomy (2.591708ms)
+✔ an independent mask survives the real campaign writer and removes only its equipment layer (28.694918ms)
+✔ mount study metadata is available to inspect without entering the biped layers (5.775598ms)
+✔ extra torso pieces and upper-arm armour detach and persist without replacing the other equipment (7.975366ms)
+✔ whole-character selection preserves existing identity controls and weapon choices (1.513662ms)
+✔ a replacement changes only its own slot; body removal and cross-slot injection are rejected (0.620856ms)
+✔ real campaign normalizer and durable writer preserve complete selection and removed equipment (1.589567ms)
+✔ kneepads, gloves, dorsal support and loincloth remain independent removable equipment on their own joints (3.810245ms)
+✔ source bind pose reconstructs exactly; retargeted weapon grip moves with the new hand (0.829161ms)
+✔ DOM and Canvas use identical parts, order, affine matrices and native placements through six poses (31.856185ms)
+✔ the real Homeworld actor keeps the selected parts, removable mask and equipped native weapons (7.463213ms)
+✔ Homeworld ground placement uses the selected anatomy with one scale instead of the hidden legacy morph (0.643831ms)
+✔ the actual DOM retains a produced rifle and paired wristblades on a modular character (3.325544ms)
+✔ mask inspection removes only the independent mask, and the original source is available for comparison (5.324518ms)
+✔ the actual GameClient previews, mask controls and restored inspection state use the selected native mask (419.936135ms)
+✔ the actual GameClient confirmation wears a new native mask and removes it only after a successful appearance write (39.815817ms)
+✔ a new hunt follows the selected mask even when the underlying historical hunter was unmasked (1.231587ms)
+✔ mission loads the equipped components only, rejects empty images and falls back without drawing partial anatomy (1.57852ms)
+✔ a failed component restores the legacy body and shot anchors together without rewriting the saved selection (1.044355ms)
+✔ produced firearm launch point uses the very same retargeted hand as the model (0.475688ms)
+✔ an underlying legacy body morph cannot shift the custom character's wrist weapons or muzzle (20.317586ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2165.73609

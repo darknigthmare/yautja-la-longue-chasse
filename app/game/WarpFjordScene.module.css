@@ -1,0 +1,151 @@
+.scene {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.scene h4, .scene p { margin: 0; }
+
+.terrain {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(12rem, 30vw, 20rem);
+  overflow: hidden;
+  border: 1px solid #76939a;
+  border-radius: 0.5rem;
+  background: #15262f center 63% / cover no-repeat;
+}
+
+.terrain:focus-visible { outline: 3px solid #c0e4eb; outline-offset: 3px; }
+
+.terrain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(0deg, #102733be, #132d3510 65%);
+}
+
+.scene[data-fjord-route="grotte"] .terrain::before {
+  background: radial-gradient(ellipse at 73% 49%, #111d2230, #0b1419ea 75%);
+}
+
+.scene[data-fjord-route="falaise"] .terrain { background-position: center 28%; }
+
+.track {
+  position: absolute;
+  height: 3px;
+  background: #bad8dc;
+  box-shadow: 0 2px 8px 2px #15232c;
+  pointer-events: none;
+}
+
+.landmark {
+  position: absolute;
+  z-index: 2;
+  max-width: min(27%, 9rem);
+  padding: 0.19rem 0.38rem;
+  transform: translate(-50%, -68%);
+  border: 1px solid #9bb7bd;
+  border-radius: 0.28rem;
+  background: #14252e;
+  color: #eff9f9;
+  font-size: clamp(0.69rem, 1.55vw, 0.84rem);
+  line-height: 1.25;
+  text-align: center;
+  pointer-events: none;
+}
+
+.landmark[data-near="true"] {
+  border-color: #e1f6f6;
+  background: #cde6ea;
+  color: #15252d;
+}
+
+.winch {
+  position: absolute;
+  width: clamp(3rem, 11vw, 7rem);
+  height: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 4px #0e1b21);
+  pointer-events: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cliffTerrain {
+  width: min(100%, 54rem);
+  min-height: 0;
+  aspect-ratio: 3 / 2;
+  margin-inline: auto;
+  box-sizing: border-box;
+  background-position: center bottom;
+}
+
+.cliffTerrain::before {
+  background: linear-gradient(0deg, #10273391, transparent 38%);
+}
+
+.cliffTerrain .landmark { max-width: 17%; overflow-wrap: anywhere; }
+
+.cliffChampion {
+  position: absolute;
+  z-index: 1;
+  bottom: 16%;
+  width: clamp(6rem, 20%, 11rem);
+  aspect-ratio: 400 / 304;
+  translate: -50% 2.63%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px #102430bd);
+}
+
+.cliffChampionPose {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: center / contain no-repeat;
+  transform-origin: 50% 97.37%;
+  animation: cliff-ready 3.2s ease-in-out infinite;
+}
+
+.cliffChampionPose[data-cliff-champion="guard"] {
+  animation: cliff-guard 0.38s ease-out both;
+}
+
+.cliffChampionPose[data-cliff-champion="lunge"] {
+  animation: cliff-lunge 0.65s ease-out both;
+}
+
+.cliffChampionPose[data-cliff-champion="off-balance"] {
+  animation: cliff-off-balance 0.62s ease-out both;
+}
+
+@keyframes cliff-ready {
+  0%, 100% { transform: none; }
+  50% { transform: rotate(-1.5deg); }
+}
+
+@keyframes cliff-guard {
+  from { transform: scaleY(0.93) rotate(2deg); }
+  to { transform: none; }
+}
+
+@keyframes cliff-lunge {
+  0% { transform: translateX(7%) rotate(2deg); }
+  48% { transform: translateX(-15%) rotate(-2deg); }
+  100% { transform: translateX(-5%); }
+}
+
+@keyframes cliff-off-balance {
+  0% { transform: rotate(-2deg); }
+  44% { transform: translateX(12%) rotate(7deg); }
+  100% { transform: translateX(6%) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cliffChampionPose[data-cliff-champion] { animation: none; }
+}

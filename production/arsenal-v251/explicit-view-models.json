@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Explicit cosmetic view choices on already retained complete weapon images. Historical model identities, image bytes, source groups, stats and unlocks remain unchanged.",
+  "models": [
+    {
+      "id": "emissary2-neca-rifle-view",
+      "label": "Emissary #2 — fusil, vue NECA",
+      "character": "emissary2",
+      "sourceEntryId": "emissary-neca-rifle",
+      "sourceAssetId": "emissary2-rifle-packout-view-neca",
+      "sourceReferenceId": "v183-emissary2-arme-emissary-2-rifle",
+      "sourceAssetSha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
+      "sourcePivot": { "x": 390, "y": 1233 },
+      "sourceMuzzle": { "x": 548, "y": 32 },
+      "sourceForwardAxis": { "x": 0, "y": -1 },
+      "note": "Choix cosmétique explicite de la vue du fusil fournie avec Emissary #2. Le groupe historique #1/#2 conserve son image #1 et sa vue alternative #2 ; ce choix ne déclare pas une arme physique différente, ne crée aucune famille d’inventaire et conserve le déblocage ainsi que les statistiques du rifle existant. Placement de travail, fidélité 1:1 non certifiée.",
+      "inspection": {
+        "status": "model-assisted-native-pixel-inspection",
+        "sourceDimensions": [968, 1624],
+        "sourceMuzzleRgba": [110, 109, 114, 250],
+        "sourcePivotRgba": [73, 72, 72, 252],
+        "barrelTopAlpha128": { "y": 29, "minX": 541, "maxX": 556 },
+        "registrationPreserved": { "longSideRigPx": 140, "rotationDegrees": 90, "rigPivot": { "x": 218, "y": 229 } },
+        "notes": [
+          "Le PNG natif montre une arme complète, crosse et poignée comprises. Son ancien rôle alternate vient du regroupement provisoire de deux vues publiées dans LOT06, pas d’une qualification de composant incomplet.",
+          "Point de bouche placé au centre de la lèvre supérieure visible du canon vertical. La poignée déjà enregistrée est conservée ; les deux points sont sur des pixels opaques du PNG.",
+          "L’axe vertical montant devient +X après la rotation native existante de 90 degrés. La transformation réelle du rig et la projection du projectile utilisent le même point de bouche.",
+          "Les coordonnées sont des pixels d’image pour le rendu. Elles ne constituent ni mesures physiques de l’arme ni validation artistique humaine."
+        ],
+        "primarySource": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-emissary-predator-3",
+        "primarySourceFinding": "La fiche NECA du 24 juin 2019 confirme le rifle accessoire d’Emissary #2 ; elle ne permet pas de déclarer une arme physique différente de celle d’Emissary #1."
+      }
+    }
+  ]
+}

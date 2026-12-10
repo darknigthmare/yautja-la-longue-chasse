@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "greve",
+    "name": "Grève des drakkars",
+    "setting": "Rivage nordique original, époque des raids évoqués par la biographie.",
+    "visualTheme": "Galets mouillés, coques de navires nordiques tirées sur la rive, brume froide et ciel gris ; aucun décor mythologique littéral.",
+    "landmarks": [
+      "Proue de drakkar en retrait",
+      "Boucliers ronds empilés",
+      "Poteaux d’amarrage et cordages",
+      "Sentier en madriers menant au hall"
+    ],
+    "canonicalStatus": "Création originale fondée sur la biographie officielle ; aucun lieu nordique précis attesté.",
+    "palette": {
+      "sky": "#203341",
+      "ground": "#4b5553",
+      "accent": "#a5c8ce"
+    },
+    "id": "arena-dlc-valkyrie-01",
+    "sector": 0
+  },
+  {
+    "slug": "hall",
+    "name": "Parvis du grand hall",
+    "setting": "Parvis d’un hall de bois relié à la grève par le même chemin.",
+    "visualTheme": "Poutres sombres, torchères, toit de bois et boucliers ; chaleur orange sur fond froid, entrée en profondeur.",
+    "landmarks": [
+      "Grand porche de bois",
+      "Marteau nordique déposé en décor secondaire",
+      "Banc de rassemblement",
+      "Traces humides de la grève sur les madriers"
+    ],
+    "canonicalStatus": "Lieu et décoration originaux ; le marteau rappelle un équipement officiel.",
+    "palette": {
+      "sky": "#273039",
+      "ground": "#564a3c",
+      "accent": "#d4ad67"
+    },
+    "id": "arena-dlc-valkyrie-02",
+    "sector": 1
+  }
+]

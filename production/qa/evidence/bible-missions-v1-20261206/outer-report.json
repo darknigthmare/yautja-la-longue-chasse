@@ -1,0 +1,169 @@
+{
+  "mission": "Outer Ops · sortie menée en personne (CLAN-WAR-OUTER-REALTIME-V115)",
+  "staging": [
+    "Fixture: production/crew-dialogue-20261109/qa/native/attempt-1/initial-agreement.json (historical Blooded profile, clan ship aboard) seeded at yautja-long-hunt.save; no V115 archive.",
+    "Browser clock: page.clock installed; paused (pauseAt) between the order dispatch and the lead click, resumed for the hunt, fast-forwarded past dueAt at the end.",
+    "Sortie closed by a real retreat: Escape → pause menu « Abandonner la chasse » inside the field action; no hunt state is edited."
+  ],
+  "finding": "Run 1 (2026-12-06): Escape inside the sortie reached GameClient's clan-war back handler (document listener) before the hunt pause (window listener): the player left clan war and the sortie was dropped, the order kept its timer. Fixed in app/game/GameClient.tsx (the back handler yields while [data-war-realtime-run] is mounted); this script is the re-run.",
+  "target": "W3-K02",
+  "shotDpr": 2,
+  "checks": [
+    {
+      "name": "GameClient reaches V115 operations through Continue and the clan-ship council",
+      "passed": true,
+      "detail": {
+        "screen": "clan-war"
+      }
+    },
+    {
+      "name": "One outer order dispatched, 40 s to its report",
+      "passed": true,
+      "detail": {
+        "id": "W115-OPS-0001",
+        "focus": "recon",
+        "targetId": "W3-K02",
+        "teamIds": [
+          "W115-TEAM-01"
+        ],
+        "startedAt": 1796567583253,
+        "dueAt": 1796567623253,
+        "reportsBefore": 0
+      }
+    },
+    {
+      "name": "Dossier offers « Mener la sortie en personne »",
+      "passed": true,
+      "detail": "Mener la sortie en personne Le chasseur prend la tête du détachement sur le terrain ; le délai de transmission s'arrête et ce mandat ne sera pas résolu à distance."
+    },
+    {
+      "name": "Sortie mounts in [data-war-realtime-run=field]",
+      "passed": true,
+      "detail": {
+        "ledAt": 1796567583438,
+        "dueAt": 1796567623253
+      }
+    },
+    {
+      "name": "Timer stopped during the sortie: order still open, no report",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "outer.length === 0",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "Exactly one report with the order id",
+      "passed": true,
+      "detail": 1
+    },
+    {
+      "name": "Report source includes CLAN-WAR-OUTER-REALTIME-V115",
+      "passed": true,
+      "detail": [
+        "W3-V6",
+        "V115-EXERCISE",
+        "CLAN-WAR-OUTER-REALTIME-V115"
+      ]
+    },
+    {
+      "name": "Archive byte-identical after the clock passes dueAt",
+      "passed": true,
+      "detail": {
+        "nowBefore": 1796567600281,
+        "nowAfter": 1796567631253,
+        "dueAt": 1796567623253,
+        "fastForwardMs": 27972
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "outer-01-dossier-mener-en-personne.png",
+      "note": "Transmissions : dossier de l'ordre extérieur avec le bouton « Mener la sortie en personne ».",
+      "now": 1796567583438,
+      "dueAt": 1796567623253
+    },
+    {
+      "file": "outer-02-briefing-sortie.png",
+      "note": "Briefing de l'action de terrain ouverte par la sortie (type stealth)."
+    },
+    {
+      "file": "outer-03-sortie-en-cours.png",
+      "note": "Sortie en cours dans le moteur de chasse (chasseur déplacé par D)."
+    },
+    {
+      "file": "outer-04-debrief-repli.png",
+      "note": "Débrief de la sortie : « retreat », bouton « Consigner à la table de guerre »."
+    },
+    {
+      "file": "outer-05-compte-rendu.png",
+      "note": "Comptes rendus : rapport de la sortie menée en personne (repli)."
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "order": {
+    "id": "W115-OPS-0001",
+    "focus": "recon",
+    "targetId": "W3-K02",
+    "teamIds": [
+      "W115-TEAM-01"
+    ],
+    "startedAt": 1796567583253,
+    "dueAt": 1796567623253,
+    "reportsBefore": 0
+  },
+  "ledAt": 1796567583438,
+  "fieldKind": "stealth",
+  "huntText": "TRAQUE\nInfiltration du relais Escalier des Lames\nGuerre de clan · Escalier des Lames\nIntégrité\n160/160\nEndurance\n100/100\nÉnergie\n100/100\nⅡ\nEmport 0.0 / 36 kg · 0.0 / 24 volumes · Outil 100/100\nWristcomp · Journal de terrain\nOBJECTIF ACTIF\nRepérer les veilleurs\n0/3 signatures — approche puis utilise le scan [V / LB].\nDétails · 00:00\nL'approche commence. Localise les signatures.\n◀\n⇧\n▶\n⇩\n⤒\nLames\nJ\nPlasma\nK\nScan\nV\nInteragir\nE\nÉquipement et techniques\nCommandes clavier et manette",
+  "escapeProbe": {
+    "before": {
+      "screen": "clan-war",
+      "active": "SECTION.screen hunt-screen",
+      "opsRoot": false
+    },
+    "log": [
+      "window:capture prevented=false",
+      "document:capture prevented=false",
+      "document:bubble prevented=false",
+      "window:bubble prevented=true"
+    ],
+    "after": {
+      "screen": "clan-war",
+      "field": true
+    }
+  },
+  "pauseText": "TRAQUE\nInfiltration du relais Escalier des Lames\nGuerre de clan · Escalier des Lames\nIntégrité\n160/160\nEndurance\n100/100\nÉnergie\n100/100\n▶\nEmport 0.0 / 36 kg · 0.0 / 24 volumes · Outil 100/100\nOBJECTIF ACTIF\nRepérer les veilleurs\n0/3 signatures — approche puis utilise le scan [V / LB].\nDétails · 00:01\nChasse en pause.\n◀\n⇧\n▶\n⇩\n⤒\nLames\nJ\nPlasma\nK\nScan\nV\nInteragir\nE\nÉquipement et techniques\nCommandes clavier et manette",
+  "debriefOutcome": "retreat",
+  "settledReport": {
+    "id": "W115-OPS-0001",
+    "mode": "outer",
+    "focus": "recon",
+    "targetId": "W3-K02",
+    "outcome": "retreat",
+    "clock": 1,
+    "teamIds": [
+      "W115-TEAM-01"
+    ],
+    "woundedIds": [],
+    "sourceIds": [
+      "W3-V6",
+      "V115-EXERCISE",
+      "CLAN-WAR-OUTER-REALTIME-V115"
+    ],
+    "summary": "Sortie menée en personne : repli ordonné, aucun renseignement ni gain d'XP.",
+    "engagementLog": [
+      "Mandat délégué repris en personne à 1796567583438 ms (échéance prévue à 1796567623253 ms) : délai arrêté."
+    ]
+  },
+  "reportsText": "CHRONIQUE DE GUERRE\n\nComptes rendus\n×\nÉCHAP\nChronique de guerre et conséquences enregistrées\n\nRenseignements : 0 · relais sabotés : 0 · itinéraires escortés : 0. La pression n'est pas une annexion : il faut encore les ordres de conquête et une garnison dans le moteur stratégique.\n\nConseil des clans V146 — dossiers de fin de mission · 1\n\nV144 — bilans vérifiables et candidats territoriaux V85 en lecture seule. La victoire dans cet exercice ne déclenche aucune conquête de campagne.\n\nW115-OPS-0001 · Repli\nReconnaissance · W3-K02 · vacation 1\n\nSortie menée en personne : repli ordonné, aucun renseignement ni gain d'XP.\n\nJournal opérationnel · 1 phases\nÉquipes : W115-TEAM-01 · Blessés : aucun déclaré · Source : W3-V6, V115-EXERCISE, CLAN-WAR-OUTER-REALTIME-V115\nConseil V147 · outer · preuves partielles\nContrat V144 : V115:W115-OPS-0001 · secteur source Escalier des Lames· cible V85 non appariée· preuves 1 · campagne NON modifiée, liaison sécurisée à développer.",
+  "clock": {
+    "nowBefore": 1796567600281,
+    "nowAfter": 1796567631253,
+    "dueAt": 1796567623253,
+    "fastForwardMs": 27972
+  }
+}

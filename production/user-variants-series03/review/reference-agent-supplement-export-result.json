@@ -1,0 +1,27 @@
+[
+  {
+    "id": "series03-doomlabs-halfmask",
+    "exitCode": 0,
+    "output": "{\"built\": [\"series03-doomlabs-halfmask\"], \"cataloguesModified\": false}\n"
+  },
+  {
+    "id": "series03-knapp-heavy-armor",
+    "exitCode": 0,
+    "output": "{\"built\": [\"series03-knapp-heavy-armor\"], \"cataloguesModified\": false}\n"
+  },
+  {
+    "id": "series03-bone-shield-spear",
+    "exitCode": 0,
+    "output": "{\"built\": [\"series03-bone-shield-spear\"], \"cataloguesModified\": false}\n"
+  },
+  {
+    "id": "series03-gold-trophy-red-cape",
+    "exitCode": 0,
+    "output": "{\"built\": [\"series03-gold-trophy-red-cape\"], \"cataloguesModified\": false}\n"
+  },
+  {
+    "id": "series03-wide-bone-hat",
+    "exitCode": 0,
+    "output": "{\"built\": [\"series03-wide-bone-hat\"], \"cataloguesModified\": false}\n"
+  }
+]

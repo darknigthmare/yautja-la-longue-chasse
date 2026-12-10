@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-guest-amengi-female",
+  "fighterId": "guest-amengi-female",
+  "title": "Amengi female — Cercle Obsidienne",
+  "stageIds": [
+    "arena-dlc-guest-amengi-female-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 912,
+      "sha256": "958209bc6914ab53e34241f07317839827e9c6a71e0345eb6cc488bf5e2563f0"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 9292,
+      "sha256": "c8ac74c7594d8d518e3866e64ef436338ff8f3f9a4ea24589c49fdadd839955f"
+    }
+  ],
+  "content": {
+    "id": "pit-guest-amengi-female",
+    "fighterId": "guest-amengi-female",
+    "title": "Amengi female — Cercle Obsidienne",
+    "sourceWork": "Pack utilisateur V56 · Amengi female.png · attribution utilisateur, design non certifié",
+    "sourceUrls": [],
+    "continuityNote": "Cercle Obsidienne : terrain de duel original partagé. La sélection Amengi vient du nom fourni ; ce cadre ne prouve ni origine, captivité, époque, ni rencontre canonique.",
+    "intro": "Amengi female entre en lice sur le terrain « Cercle Obsidienne ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-guest-amengi-female-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-guest-amengi-female-duel",
+        "slug": "duel",
+        "name": "Cercle Obsidienne · Amengi female",
+        "setting": "Sol noir mat, deux piliers et aucune interaction compétitive",
+        "sector": 0,
+        "visualTheme": "Cercle Obsidienne",
+        "landmarks": [],
+        "canonicalStatus": "Cercle Obsidienne : terrain de duel original partagé. La sélection Amengi vient du nom fourni ; ce cadre ne prouve ni origine, captivité, époque, ni rencontre canonique.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-081-cercle-obsidienne",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "guest-amengi-female-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Amengi female dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "guest-amengi-female",
+        "role": "play-fighter",
+        "cosmeticReward": "guest-amengi-female-title-duel"
+      }
+    ],
+    "rewards": [
+      "guest-amengi-female-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "guest-amengi-female-title-duel",
+        "type": "title",
+        "label": "Amengi female · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cercle Obsidienne.",
+        "exclusiveToPack": "guest-amengi-female"
+      }
+    ]
+  }
+}

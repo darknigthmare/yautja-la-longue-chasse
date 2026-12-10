@@ -1,0 +1,1690 @@
+{
+  "schema": "yautja.clan-war-art-audit.v241",
+  "sourceCommit": "41812772155fceaf19361b7bde4d9d44cf45b472",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "pixelProcessing": "geometric-crops-only",
+  "generatedOn": "2026-12-04",
+  "generator": "image_gen.imagegen built-in",
+  "mirrored": false,
+  "meaningfulAlphaThreshold": 16,
+  "cropPadding": 8,
+  "pivotMethod": "Nominal cell horizontal centre; the lowest opaque foot/contact pixel anchors each pose to the same ground point. All four tower states share the active source canvas anchor. Raster samples unchanged.",
+  "scaleMethod": "Largest silhouette height per unit sheet; all poses keep one scale without enlarging bent postures. All four tower states use the intact active tower source height.",
+  "retainedOriginals": 11,
+  "runtimeFrames": 29,
+  "unitFrames": 24,
+  "missionProps": 5,
+  "pixelMismatches": 0,
+  "sources": [
+    {
+      "file": "art-source/clan-war-v241/sources/u20-work-right.png",
+      "jobId": "u20-work-right",
+      "bytes": 1365631,
+      "sha256": "93965b04a8d636dd058222a8efed730b9ecd6c3f3d9672f1c8136f87279dc006",
+      "gitBlobSha1": "597241f1567c6d63a43d60096ff05a45fdd60b59",
+      "width": 1110,
+      "height": 1417,
+      "fullyTransparentPixels": 1105950,
+      "sourceMatchesToolOutput": true,
+      "toolOutput": "/workspace/scratch/53960599b34b/generated_images/exec-251a4399-fea2-434c-afcc-34bb11514a13.png",
+      "references": [
+        {
+          "path": "public/game/clan-war/v235/units/u20/right/walk-00.png",
+          "sha256": "3a8b4f621c5da5df930d62baea1b09d24493f41caf18975b3c0a0d1ca0848a3c"
+        }
+      ],
+      "referenceBodyHeight": 629,
+      "nominalAnchor": {
+        "x": 277.5,
+        "medianGroundY": 662.5
+      },
+      "perFrameGroundAnchors": true,
+      "visualReview": {
+        "identity": "Masked V235 artisan identity, tools/apron/armour retained.",
+        "view": "right lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "file": "art-source/clan-war-v241/sources/u20-work-left.png",
+      "jobId": "u20-work-left",
+      "bytes": 1277702,
+      "sha256": "b0dd94ec78aadfdc49859c7671e619a0df85d79af92c92a95412820a0b2f947e",
+      "gitBlobSha1": "fe0af4bd1fdb9cba3465b2262ee7d6c04655b36f",
+      "width": 1123,
+      "height": 1400,
+      "fullyTransparentPixels": 1071164,
+      "sourceMatchesToolOutput": true,
+      "toolOutput": "/workspace/scratch/53960599b34b/generated_images/exec-9d163a05-8e58-4f62-a10f-d4ae0eb86a18.png",
+      "references": [
+        {
+          "path": "public/game/clan-war/v235/units/u20/left/walk-00.png",
+          "sha256": "3e6b9194408345fab84d46e83b7f4015dc6dbe22265941d0c964e97529647def"
+        }
+      ],
+      "referenceBodyHeight": 624,
+      "nominalAnchor": {
+        "x": 280.75,
+        "medianGroundY": 637
+      },
+      "perFrameGroundAnchors": true,
+      "visualReview": {
+        "identity": "Masked V235 artisan identity, tools/apron/armour retained.",
+        "view": "left lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "file": "art-source/clan-war-v241/sources/u19-carry-right.png",
+      "jobId": "u19-carry-right",
+      "bytes": 1338435,
+      "sha256": "982b3b9015471fa9cd3e5321d6ef73ed7d4fd4bf8f1a721ab36cda7def52a5d0",
+      "gitBlobSha1": "57ed35db98fbc3eb0772eecf805d0ff31fe67f79",
+      "width": 1199,
+      "height": 1312,
+      "fullyTransparentPixels": 1109099,
+      "sourceMatchesToolOutput": true,
+      "toolOutput": "/workspace/scratch/53960599b34b/generated_images/exec-29c5ea54-3592-47fd-b516-94914613b7a0.png",
+      "references": [
+        {
+          "path": "public/game/clan-war/v236/units/u19/right/walk-00.png",
+          "sha256": "df12e6c251c8f753fc1328e25d98b126187b1c21a1a5fabb3cc15a4b670015d9"
+        }
+      ],
+      "referenceBodyHeight": 586,
+      "nominalAnchor": {
+        "x": 299.75,
+        "medianGroundY": 602
+      },
+      "perFrameGroundAnchors": true,
+      "visualReview": {
+        "identity": "Unmasked V236 cargo retriever, backpack/bedroll/harness retained.",
+        "view": "right lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "file": "art-source/clan-war-v241/sources/u19-carry-left.png",
+      "jobId": "u19-carry-left",
+      "bytes": 1211299,
+      "sha256": "b4306436b5eac5cc7f49d2f6d23ff6fc9e1ff285785229feb9e5bb6795dfe7a3",
+      "gitBlobSha1": "c3520dfb361551b8cc59854d1d1a7220e4fe71da",
+      "width": 1199,
+      "height": 1312,
+      "fullyTransparentPixels": 1145175,
+      "sourceMatchesToolOutput": true,
+      "toolOutput": "/workspace/scratch/53960599b34b/generated_images/exec-69e3690a-dd4c-4ac3-a9ea-42cbc94e391f.png",
+      "references": [
+        {
+          "path": "public/game/clan-war/v236/units/u19/left/walk-00.png",
+          "sha256": "bc1466d508af8087b06c2d74d596474f1e4c9195e6668de360a9368a3a8f2db9"
+        }
+      ],
+      "referenceBodyHeight": 569,
+      "nominalAnchor": {
+        "x": 299.75,
+        "medianGroundY": 584
+      },
+      "perFrameGroundAnchors": true,
+      "visualReview": {
+        "identity": "Unmasked V236 cargo retriever, backpack/bedroll/harness retained.",
+        "view": "left lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "file": "art-source/clan-war-v241/sources/u19-work-right.png",
+      "jobId": "u19-work-right",
+      "bytes": 1234325,
+      "sha256": "df4e56f4e7e5bee65325049ef6785e8fc91d26523bd9d79ce8737d2f3559af06",
+      "gitBlobSha1": "49e1d763410028824ae21cab0b74a73081e3e08d",
+      "width": 1312,
+      "height": 1199,
+      "fullyTransparentPixels": 1151135,
+      "sourceMatchesToolOutput": true,
+      "toolOutput": "/workspace/scratch/53960599b34b/generated_images/exec-77e4cf7b-e60d-4cdf-a413-56a1b7a71b8c.png",
+      "references": [
+        {
+          "path": "public/game/clan-war/v236/units/u19/right/walk-00.png",
+          "sha256": "df12e6c251c8f753fc1328e25d98b126187b1c21a1a5fabb3cc15a4b670015d9"
+        }
+      ],
+      "referenceBodyHeight": 527,
+      "nominalAnchor": {
+        "x": 328,
+        "medianGroundY": 563.5
+      },
+      "perFrameGroundAnchors": true,
+      "visualReview": {
+        "identity": "Unmasked V236 cargo retriever, backpack/bedroll/harness retained.",
+        "view": "right lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "file": "art-source/clan-war-v241/sources/u19-work-left.png",
+      "jobId": "u19-work-left",
+      "bytes": 1293830,
+      "sha256": "e5c4664e79ac2034621f6f8f9a86795f091a5fd49ef7c6cff431b93c3f818fef",
+      "gitBlobSha1": "2f72dae7c127754e1e1813824708b346ce64e744",
+      "width": 1312,
+      "height": 1199,
+      "fullyTransparentPixels": 1108484,
+      "sourceMatchesToolOutput": true,
+      "toolOutput": "/workspace/scratch/53960599b34b/generated_images/exec-0ecae08b-36a0-41b9-9781-ce953259e0fb.png",
+      "references": [
+        {
+          "path": "public/game/clan-war/v236/units/u19/left/walk-00.png",
+          "sha256": "bc1466d508af8087b06c2d74d596474f1e4c9195e6668de360a9368a3a8f2db9"
+        }
+      ],
+      "referenceBodyHeight": 531,
+      "nominalAnchor": {
+        "x": 328,
+        "medianGroundY": 556.5
+      },
+      "perFrameGroundAnchors": true,
+      "visualReview": {
+        "identity": "Unmasked V236 cargo retriever, backpack/bedroll/harness retained.",
+        "view": "left lateral, four distinct poses",
+        "objects": "No crate, mechanism or hauling line embedded; physical objects drawn independently.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "file": "art-source/clan-war-v241/sources/beacon-tower-active.png",
+      "jobId": "beacon-tower-active",
+      "bytes": 937186,
+      "sha256": "f68a2b7857b5ad381c5ebdcb079a5c2998403dd909c788c5a2d68898c45652cf",
+      "gitBlobSha1": "0a8386ac10ad2670a583b0370ed88647ade15f51",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentPixels": 1215443,
+      "sourceMatchesToolOutput": true,
+      "toolOutput": "/workspace/scratch/53960599b34b/generated_images/exec-20395bec-6a30-4dbd-afd6-516b14de5ca5.png",
+      "references": [
+        {
+          "path": "public/game/clan-war/v237/terrain/mission-portable-beacon.png",
+          "sha256": "3cb9ce9e75f229465379ac06c29eeef98f1dc45f19d613665117ff93be68c486"
+        },
+        {
+          "path": "public/game/clan-war/v238/terrain/mission-relay-panel-intact.png",
+          "sha256": "7629121ca9ab4b3069fdb4c74684ef5157f8f7049124c89927fe3d71443e8d58"
+        }
+      ],
+      "referenceBodyHeight": 1156,
+      "nominalAnchor": {
+        "x": 627,
+        "medianGroundY": 1196
+      },
+      "perFrameGroundAnchors": true,
+      "visualReview": {
+        "shape": "Same three-foot bronze tower and camera; optical state changed only above upper socket.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "file": "art-source/clan-war-v241/sources/beacon-tower-off.png",
+      "jobId": "beacon-tower-off",
+      "bytes": 896304,
+      "sha256": "91adb072156819464b4fed66af883f38b600eebe1cb283904fc8ddd5fc4af081",
+      "gitBlobSha1": "573e632feea7377f88fedf015a8b97db7b57a16f",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentPixels": 1211057,
+      "sourceMatchesToolOutput": true,
+      "toolOutput": "/workspace/scratch/53960599b34b/generated_images/exec-a93b8b67-5643-4674-b340-8054fb3a4994.png",
+      "references": [
+        {
+          "path": "art-source/clan-war-v241/sources/beacon-tower-active.png",
+          "sha256": "f68a2b7857b5ad381c5ebdcb079a5c2998403dd909c788c5a2d68898c45652cf"
+        }
+      ],
+      "referenceBodyHeight": 1156,
+      "nominalAnchor": {
+        "x": 627,
+        "medianGroundY": 1197
+      },
+      "perFrameGroundAnchors": true,
+      "visualReview": {
+        "shape": "Same three-foot bronze tower and camera; optical state changed only above upper socket.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "file": "art-source/clan-war-v241/sources/beacon-tower-damaged.png",
+      "jobId": "beacon-tower-damaged",
+      "bytes": 888146,
+      "sha256": "65ba7623e87b939785c3cacacf9bfa87b71024cfd7916e0160b713ae71a91e11",
+      "gitBlobSha1": "cdc1904ad26d0b4b9cac8f9629fca402ba66451b",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentPixels": 1211641,
+      "sourceMatchesToolOutput": true,
+      "toolOutput": "/workspace/scratch/53960599b34b/generated_images/exec-10f1b360-fb71-4acb-9b19-8ac7617bbb8c.png",
+      "references": [
+        {
+          "path": "art-source/clan-war-v241/sources/beacon-tower-active.png",
+          "sha256": "f68a2b7857b5ad381c5ebdcb079a5c2998403dd909c788c5a2d68898c45652cf"
+        }
+      ],
+      "referenceBodyHeight": 1156,
+      "nominalAnchor": {
+        "x": 627,
+        "medianGroundY": 1197
+      },
+      "perFrameGroundAnchors": true,
+      "visualReview": {
+        "shape": "Same three-foot bronze tower and camera; optical state changed only above upper socket.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "file": "art-source/clan-war-v241/sources/beacon-tower-empty.png",
+      "jobId": "beacon-tower-empty",
+      "bytes": 733048,
+      "sha256": "5c359111372997b9b54f9333adc263f6ebfa29bdaabf9359f0facc23913733e1",
+      "gitBlobSha1": "5ee5dbb38e2ff808b6d7a5a0cd592d0abb0344e7",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentPixels": 1279515,
+      "sourceMatchesToolOutput": true,
+      "toolOutput": "/workspace/scratch/53960599b34b/generated_images/exec-0f3a606d-c12f-4476-8bb3-6400e715a94f.png",
+      "references": [
+        {
+          "path": "art-source/clan-war-v241/sources/beacon-tower-active.png",
+          "sha256": "f68a2b7857b5ad381c5ebdcb079a5c2998403dd909c788c5a2d68898c45652cf"
+        }
+      ],
+      "referenceBodyHeight": 1156,
+      "nominalAnchor": {
+        "x": 627,
+        "medianGroundY": 1197
+      },
+      "perFrameGroundAnchors": true,
+      "visualReview": {
+        "shape": "Same three-foot bronze tower and camera; optical state changed only above upper socket.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    },
+    {
+      "file": "art-source/clan-war-v241/sources/beacon-lens.png",
+      "jobId": "beacon-lens",
+      "bytes": 1597741,
+      "sha256": "63e4902e3acb7b9d451c584a2cdbee6c28500b2ea4b8372e020f079c3c15c967",
+      "gitBlobSha1": "beac23dc54508c4a45a3c62cc04891ffd10d9352",
+      "width": 1254,
+      "height": 1254,
+      "fullyTransparentPixels": 864585,
+      "sourceMatchesToolOutput": true,
+      "toolOutput": "/workspace/scratch/53960599b34b/generated_images/exec-216e512d-dc87-4873-87c4-d154278851af.png",
+      "references": [
+        {
+          "path": "art-source/clan-war-v241/sources/beacon-tower-active.png",
+          "sha256": "f68a2b7857b5ad381c5ebdcb079a5c2998403dd909c788c5a2d68898c45652cf"
+        }
+      ],
+      "referenceBodyHeight": 1049,
+      "nominalAnchor": {
+        "x": 627,
+        "medianGroundY": 1124
+      },
+      "perFrameGroundAnchors": true,
+      "visualReview": {
+        "shape": "Same three-foot bronze tower and camera; optical state changed only above upper socket.",
+        "humanArtValidated": false,
+        "canonCertified": false
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "public/game/clan-war/v241/units/u20/right/work-00.png",
+      "source": "art-source/clan-war-v241/sources/u20-work-right.png",
+      "jobId": "u20-work-right",
+      "frameIndex": 0,
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "work",
+      "sourceRect": [
+        141,
+        6,
+        297,
+        645
+      ],
+      "sourceCell": [
+        0,
+        0,
+        548,
+        694
+      ],
+      "sourcePivot": [
+        277.5,
+        641
+      ],
+      "meaningfulSourceBounds": [
+        149,
+        14,
+        430,
+        643
+      ],
+      "width": 297,
+      "height": 645,
+      "pivot": [
+        136.5,
+        635
+      ],
+      "referenceBodyHeight": 629,
+      "meaningfulPixels": 99205,
+      "bytes": 357696,
+      "sha256": "9832d8d168c958589bf75aa2b056a081769d12b88c827b6d3cc83531cd91c54f",
+      "gitBlobSha1": "7f260974d43c23f775318feedbf06831b19f83ee",
+      "rawPixelSha256": "63ff39080cca8fa811a7ea30b346fa921c2af0463664f37000d42a97b45f7c11",
+      "fullyTransparentPixels": 80868,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u20/right/work-01.png",
+      "source": "art-source/clan-war-v241/sources/u20-work-right.png",
+      "jobId": "u20-work-right",
+      "frameIndex": 1,
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "work",
+      "sourceRect": [
+        658,
+        21,
+        379,
+        631
+      ],
+      "sourceCell": [
+        548,
+        0,
+        1110,
+        694
+      ],
+      "sourcePivot": [
+        832.5,
+        642
+      ],
+      "meaningfulSourceBounds": [
+        666,
+        29,
+        1029,
+        644
+      ],
+      "width": 379,
+      "height": 631,
+      "pivot": [
+        174.5,
+        621
+      ],
+      "referenceBodyHeight": 629,
+      "meaningfulPixels": 105605,
+      "bytes": 386371,
+      "sha256": "50e3081b6048fac421e812edb52569b4c63ec15e2b46a5e38fecd3b8f1521ddb",
+      "gitBlobSha1": "fff0643ece7146cabd7b918d31852363de2d10f0",
+      "rawPixelSha256": "0eff6edcb3c364dd8bf8af1fe657efb81412b22b0266d3ab884aa5e0d59562b3",
+      "fullyTransparentPixels": 121435,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u20/right/work-02.png",
+      "source": "art-source/clan-war-v241/sources/u20-work-right.png",
+      "jobId": "u20-work-right",
+      "frameIndex": 2,
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "work",
+      "sourceRect": [
+        106,
+        762,
+        430,
+        619
+      ],
+      "sourceCell": [
+        0,
+        694,
+        603,
+        1417
+      ],
+      "sourcePivot": [
+        277.5,
+        1371
+      ],
+      "meaningfulSourceBounds": [
+        114,
+        770,
+        528,
+        1373
+      ],
+      "width": 430,
+      "height": 619,
+      "pivot": [
+        171.5,
+        609
+      ],
+      "referenceBodyHeight": 629,
+      "meaningfulPixels": 109933,
+      "bytes": 401571,
+      "sha256": "1e3635506110a12e5d295278341634f98fe6f75a43c4cd51c55c4c094a94aaec",
+      "gitBlobSha1": "612b190971739a88f5ac02c4516fd4d332418171",
+      "rawPixelSha256": "beae0ae7197ba28f24ae7a9589cbc63987acc08d60eee9710c526e587da46481",
+      "fullyTransparentPixels": 143313,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u20/right/work-03.png",
+      "source": "art-source/clan-war-v241/sources/u20-work-right.png",
+      "jobId": "u20-work-right",
+      "frameIndex": 3,
+      "unitId": "W3-U20",
+      "facing": "right",
+      "motion": "work",
+      "sourceRect": [
+        671,
+        737,
+        311,
+        645
+      ],
+      "sourceCell": [
+        603,
+        694,
+        1110,
+        1417
+      ],
+      "sourcePivot": [
+        832.5,
+        1372
+      ],
+      "meaningfulSourceBounds": [
+        679,
+        745,
+        974,
+        1374
+      ],
+      "width": 311,
+      "height": 645,
+      "pivot": [
+        161.5,
+        635
+      ],
+      "referenceBodyHeight": 629,
+      "meaningfulPixels": 100918,
+      "bytes": 364226,
+      "sha256": "985545800dcf31bee5e4efac81fd7a6c534560a8b55780a958f7b3cda9545a80",
+      "gitBlobSha1": "29774caf1d86e2baca6bfc324b763b0c86ea0fa4",
+      "rawPixelSha256": "0a7b48032e0ea36909f40b24fa7d01233f0e22964862b697e7560827d6c0baeb",
+      "fullyTransparentPixels": 89438,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u20/left/work-00.png",
+      "source": "art-source/clan-war-v241/sources/u20-work-left.png",
+      "jobId": "u20-work-left",
+      "frameIndex": 0,
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "work",
+      "sourceRect": [
+        144,
+        6,
+        281,
+        640
+      ],
+      "sourceCell": [
+        0,
+        0,
+        524,
+        679
+      ],
+      "sourcePivot": [
+        280.75,
+        636
+      ],
+      "meaningfulSourceBounds": [
+        152,
+        14,
+        417,
+        638
+      ],
+      "width": 281,
+      "height": 640,
+      "pivot": [
+        136.75,
+        630
+      ],
+      "referenceBodyHeight": 624,
+      "meaningfulPixels": 92095,
+      "bytes": 323950,
+      "sha256": "38d9fa962e6d97b6de44efe1823fba1e124e2a082a3a0bbf22def7a935b14769",
+      "gitBlobSha1": "c035a4a4408e0f6846f3af7e2d9f09e6f247caeb",
+      "rawPixelSha256": "e0b7e097b5d226c045399965549513f8b11139cb0cb7497a2d454bdf1d8c276f",
+      "fullyTransparentPixels": 74665,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u20/left/work-01.png",
+      "source": "art-source/clan-war-v241/sources/u20-work-left.png",
+      "jobId": "u20-work-left",
+      "frameIndex": 1,
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "work",
+      "sourceRect": [
+        623,
+        27,
+        345,
+        617
+      ],
+      "sourceCell": [
+        524,
+        0,
+        1123,
+        679
+      ],
+      "sourcePivot": [
+        842.25,
+        634
+      ],
+      "meaningfulSourceBounds": [
+        631,
+        35,
+        960,
+        636
+      ],
+      "width": 345,
+      "height": 617,
+      "pivot": [
+        219.25,
+        607
+      ],
+      "referenceBodyHeight": 624,
+      "meaningfulPixels": 99738,
+      "bytes": 355682,
+      "sha256": "6148161c65d5a56cd02a203ccb432ad846b4d8b98f4d0f84b0823274d77fed98",
+      "gitBlobSha1": "f3fd6dcb728df3401f0b372d2f431066ee6b7bdb",
+      "rawPixelSha256": "dddab7d7a3013749b3cea342c0b9b4d637881c83cdfaedf19e2416bc42b50919",
+      "fullyTransparentPixels": 98113,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u20/left/work-02.png",
+      "source": "art-source/clan-war-v241/sources/u20-work-left.png",
+      "jobId": "u20-work-left",
+      "frameIndex": 2,
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "work",
+      "sourceRect": [
+        54,
+        767,
+        438,
+        580
+      ],
+      "sourceCell": [
+        0,
+        679,
+        568,
+        1400
+      ],
+      "sourcePivot": [
+        280.75,
+        1337
+      ],
+      "meaningfulSourceBounds": [
+        62,
+        775,
+        484,
+        1339
+      ],
+      "width": 438,
+      "height": 580,
+      "pivot": [
+        226.75,
+        570
+      ],
+      "referenceBodyHeight": 624,
+      "meaningfulPixels": 113385,
+      "bytes": 411538,
+      "sha256": "e5f3d37232a9d9c3435eb3f44a764c8b9e39e8b51638fd38218bd8c46b77df61",
+      "gitBlobSha1": "474e598d77b25a9fef9c1cd8102a162fba91522d",
+      "rawPixelSha256": "ab61c9ae26e68ea7d82a1a5325ca9d30aa1a94a0d3764672778ccb016fd3f3f0",
+      "fullyTransparentPixels": 112925,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u20/left/work-03.png",
+      "source": "art-source/clan-war-v241/sources/u20-work-left.png",
+      "jobId": "u20-work-left",
+      "frameIndex": 3,
+      "unitId": "W3-U20",
+      "facing": "left",
+      "motion": "work",
+      "sourceRect": [
+        645,
+        713,
+        303,
+        637
+      ],
+      "sourceCell": [
+        568,
+        679,
+        1123,
+        1400
+      ],
+      "sourcePivot": [
+        842.25,
+        1340
+      ],
+      "meaningfulSourceBounds": [
+        653,
+        721,
+        940,
+        1342
+      ],
+      "width": 303,
+      "height": 637,
+      "pivot": [
+        197.25,
+        627
+      ],
+      "referenceBodyHeight": 624,
+      "meaningfulPixels": 94766,
+      "bytes": 337385,
+      "sha256": "e098f03ffedb4f37528066fad3a61f05d75272e514b4dd7d67d518573269fec7",
+      "gitBlobSha1": "ab893b313eb792f3f391abd606f2f49f93fb441d",
+      "rawPixelSha256": "56ec674e2a10bd85a31a3a6327eb7fb638edc8658affe13454dee8cf57eb573e",
+      "fullyTransparentPixels": 82017,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/right/carry-00.png",
+      "source": "art-source/clan-war-v241/sources/u19-carry-right.png",
+      "jobId": "u19-carry-right",
+      "frameIndex": 0,
+      "unitId": "W3-U19",
+      "facing": "right",
+      "motion": "carry",
+      "sourceRect": [
+        86,
+        8,
+        413,
+        591
+      ],
+      "sourceCell": [
+        0,
+        0,
+        610,
+        633
+      ],
+      "sourcePivot": [
+        299.75,
+        590
+      ],
+      "meaningfulSourceBounds": [
+        94,
+        16,
+        491,
+        591
+      ],
+      "width": 413,
+      "height": 591,
+      "pivot": [
+        213.75,
+        582
+      ],
+      "referenceBodyHeight": 586,
+      "meaningfulPixels": 105814,
+      "bytes": 379465,
+      "sha256": "43b8024ad473f25bbd352e71a726cfa371ffabc5a0aae22426e6c021733e4d54",
+      "gitBlobSha1": "5c2130e054b767bb35439d59be88b1ae0a8e17df",
+      "rawPixelSha256": "f33452b4f138de7c80aa4c4e0b1fc22fdcf9bbd0be41c35b5d3652c5eb2d1628",
+      "fullyTransparentPixels": 124838,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/right/carry-01.png",
+      "source": "art-source/clan-war-v241/sources/u19-carry-right.png",
+      "jobId": "u19-carry-right",
+      "frameIndex": 1,
+      "unitId": "W3-U19",
+      "facing": "right",
+      "motion": "carry",
+      "sourceRect": [
+        721,
+        8,
+        361,
+        592
+      ],
+      "sourceCell": [
+        610,
+        0,
+        1199,
+        633
+      ],
+      "sourcePivot": [
+        899.25,
+        591
+      ],
+      "meaningfulSourceBounds": [
+        729,
+        16,
+        1074,
+        592
+      ],
+      "width": 361,
+      "height": 592,
+      "pivot": [
+        178.25,
+        583
+      ],
+      "referenceBodyHeight": 586,
+      "meaningfulPixels": 99412,
+      "bytes": 352719,
+      "sha256": "86c982556698df2acdbb25c089791c635bf4f614b5d4013d13582763b295ded9",
+      "gitBlobSha1": "0902606373e97f737f71e2f3cee48ff34978ba02",
+      "rawPixelSha256": "d4a6d9a7cdff683ce3796a74c9f8aef503227e8a5665263c8b30e6bcd01b868a",
+      "fullyTransparentPixels": 103050,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/right/carry-02.png",
+      "source": "art-source/clan-war-v241/sources/u19-carry-right.png",
+      "jobId": "u19-carry-right",
+      "frameIndex": 2,
+      "unitId": "W3-U19",
+      "facing": "right",
+      "motion": "carry",
+      "sourceRect": [
+        89,
+        667,
+        425,
+        601
+      ],
+      "sourceCell": [
+        0,
+        633,
+        617,
+        1312
+      ],
+      "sourcePivot": [
+        299.75,
+        1258
+      ],
+      "meaningfulSourceBounds": [
+        97,
+        675,
+        506,
+        1260
+      ],
+      "width": 425,
+      "height": 601,
+      "pivot": [
+        210.75,
+        591
+      ],
+      "referenceBodyHeight": 586,
+      "meaningfulPixels": 107546,
+      "bytes": 386508,
+      "sha256": "8c1ea9cc4da1798b7531659f24b4b767f245d7db78b1cabddb2decb594287ba0",
+      "gitBlobSha1": "24a16e80e6c6c810a8dae61baf1b71081cdc966d",
+      "rawPixelSha256": "c52ce071ce7f56ea9228ac47970b082d57a0434078b205d4bd10d157abbdafb7",
+      "fullyTransparentPixels": 134734,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/right/carry-03.png",
+      "source": "art-source/clan-war-v241/sources/u19-carry-right.png",
+      "jobId": "u19-carry-right",
+      "frameIndex": 3,
+      "unitId": "W3-U19",
+      "facing": "right",
+      "motion": "carry",
+      "sourceRect": [
+        721,
+        667,
+        368,
+        602
+      ],
+      "sourceCell": [
+        617,
+        633,
+        1199,
+        1312
+      ],
+      "sourcePivot": [
+        899.25,
+        1259
+      ],
+      "meaningfulSourceBounds": [
+        729,
+        675,
+        1081,
+        1261
+      ],
+      "width": 368,
+      "height": 602,
+      "pivot": [
+        178.25,
+        592
+      ],
+      "referenceBodyHeight": 586,
+      "meaningfulPixels": 99685,
+      "bytes": 356080,
+      "sha256": "8f578d0f126ca64adb44860be229e99e84c6d56b19bd427e2348b9da6c86d3f1",
+      "gitBlobSha1": "86fe61f17d1abbcc0a3ae983c3930937e0f1388d",
+      "rawPixelSha256": "a91776d1e96b97a83c96b4330b1d19bc9a09abc21d500bcfcbf3bd12993c20fd",
+      "fullyTransparentPixels": 110740,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/left/carry-00.png",
+      "source": "art-source/clan-war-v241/sources/u19-carry-left.png",
+      "jobId": "u19-carry-left",
+      "frameIndex": 0,
+      "unitId": "W3-U19",
+      "facing": "left",
+      "motion": "carry",
+      "sourceRect": [
+        98,
+        8,
+        408,
+        581
+      ],
+      "sourceCell": [
+        0,
+        0,
+        612,
+        628
+      ],
+      "sourcePivot": [
+        299.75,
+        580
+      ],
+      "meaningfulSourceBounds": [
+        106,
+        16,
+        498,
+        581
+      ],
+      "width": 408,
+      "height": 581,
+      "pivot": [
+        201.75,
+        572
+      ],
+      "referenceBodyHeight": 569,
+      "meaningfulPixels": 97814,
+      "bytes": 349799,
+      "sha256": "755ed6048174b9293e4b5d6b24f3bdf651f91f5dedcb0087472661cfe47cccd0",
+      "gitBlobSha1": "1c7a8ee086370c62dd1f7c204c331fb3484caec0",
+      "rawPixelSha256": "332f26caa548ca09a1d9e5c69b289c6f351a600abb4dae44c3e8d811965cfe02",
+      "fullyTransparentPixels": 129083,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/left/carry-01.png",
+      "source": "art-source/clan-war-v241/sources/u19-carry-left.png",
+      "jobId": "u19-carry-left",
+      "frameIndex": 1,
+      "unitId": "W3-U19",
+      "facing": "left",
+      "motion": "carry",
+      "sourceRect": [
+        719,
+        10,
+        332,
+        581
+      ],
+      "sourceCell": [
+        612,
+        0,
+        1199,
+        628
+      ],
+      "sourcePivot": [
+        899.25,
+        581
+      ],
+      "meaningfulSourceBounds": [
+        727,
+        18,
+        1043,
+        583
+      ],
+      "width": 332,
+      "height": 581,
+      "pivot": [
+        180.25,
+        571
+      ],
+      "referenceBodyHeight": 569,
+      "meaningfulPixels": 93283,
+      "bytes": 331560,
+      "sha256": "1061c41154616fccf8eda8df74753ba5379a20ff4454fcbbd273fb8b77025bf5",
+      "gitBlobSha1": "66bc44680ad223bb17cf46a2f993ba03c9c08947",
+      "rawPixelSha256": "d9906a89b28447a3f4a742668a86cfe7c46b12c744c79c10ef16beb9b323cdb9",
+      "fullyTransparentPixels": 89279,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/left/carry-02.png",
+      "source": "art-source/clan-war-v241/sources/u19-carry-left.png",
+      "jobId": "u19-carry-left",
+      "frameIndex": 2,
+      "unitId": "W3-U19",
+      "facing": "left",
+      "motion": "carry",
+      "sourceRect": [
+        111,
+        665,
+        416,
+        585
+      ],
+      "sourceCell": [
+        0,
+        628,
+        623,
+        1312
+      ],
+      "sourcePivot": [
+        299.75,
+        1240
+      ],
+      "meaningfulSourceBounds": [
+        119,
+        673,
+        519,
+        1242
+      ],
+      "width": 416,
+      "height": 585,
+      "pivot": [
+        188.75,
+        575
+      ],
+      "referenceBodyHeight": 569,
+      "meaningfulPixels": 96073,
+      "bytes": 346107,
+      "sha256": "7d2a877d701b7a53130308e576e89306f61baab3e218e50a0fd9e1c01ac37820",
+      "gitBlobSha1": "60bc6aa4ba95699c93b8c3812a45d575fb176a48",
+      "rawPixelSha256": "4e6fb9b3ea560c856a57a14d20796cdb889e4db74ff1ae9008f550ac1ecbdc34",
+      "fullyTransparentPixels": 134254,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/left/carry-03.png",
+      "source": "art-source/clan-war-v241/sources/u19-carry-left.png",
+      "jobId": "u19-carry-left",
+      "frameIndex": 3,
+      "unitId": "W3-U19",
+      "facing": "left",
+      "motion": "carry",
+      "sourceRect": [
+        719,
+        665,
+        335,
+        585
+      ],
+      "sourceCell": [
+        623,
+        628,
+        1199,
+        1312
+      ],
+      "sourcePivot": [
+        899.25,
+        1240
+      ],
+      "meaningfulSourceBounds": [
+        727,
+        673,
+        1046,
+        1242
+      ],
+      "width": 335,
+      "height": 585,
+      "pivot": [
+        180.25,
+        575
+      ],
+      "referenceBodyHeight": 569,
+      "meaningfulPixels": 89648,
+      "bytes": 319623,
+      "sha256": "19de9140d2ad884527ffa8a7495347da2a687a05892ea565d8e6671454db78de",
+      "gitBlobSha1": "abdca81cfe67e53ae2470eb675393c90859d788f",
+      "rawPixelSha256": "0c727dda5b2cfe0765c7c335160a1b147c1a9cd938cf3b3a135cdf706bee8e59",
+      "fullyTransparentPixels": 95864,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/right/work-00.png",
+      "source": "art-source/clan-war-v241/sources/u19-work-right.png",
+      "jobId": "u19-work-right",
+      "frameIndex": 0,
+      "unitId": "W3-U19",
+      "facing": "right",
+      "motion": "work",
+      "sourceRect": [
+        106,
+        20,
+        498,
+        540
+      ],
+      "sourceCell": [
+        0,
+        0,
+        674,
+        595
+      ],
+      "sourcePivot": [
+        328,
+        550
+      ],
+      "meaningfulSourceBounds": [
+        114,
+        28,
+        596,
+        552
+      ],
+      "width": 498,
+      "height": 540,
+      "pivot": [
+        222,
+        530
+      ],
+      "referenceBodyHeight": 527,
+      "meaningfulPixels": 97014,
+      "bytes": 345495,
+      "sha256": "fcff2b204cb3a2641d3437fc89525e8fd5b1511ca61292caaf6c2191efddffda",
+      "gitBlobSha1": "0df7caa57de49ba508c96adb29c947aa3791c72e",
+      "rawPixelSha256": "fa8dc856ef1a270fa10c435e28f9c9305536bf1796962439a6b09055e675a271",
+      "fullyTransparentPixels": 162539,
+      "borderMaxAlpha": 0,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/right/work-01.png",
+      "source": "art-source/clan-war-v241/sources/u19-work-right.png",
+      "jobId": "u19-work-right",
+      "frameIndex": 1,
+      "unitId": "W3-U19",
+      "facing": "right",
+      "motion": "work",
+      "sourceRect": [
+        745,
+        16,
+        435,
+        543
+      ],
+      "sourceCell": [
+        674,
+        0,
+        1312,
+        595
+      ],
+      "sourcePivot": [
+        984,
+        550
+      ],
+      "meaningfulSourceBounds": [
+        753,
+        24,
+        1172,
+        551
+      ],
+      "width": 435,
+      "height": 543,
+      "pivot": [
+        239,
+        534
+      ],
+      "referenceBodyHeight": 527,
+      "meaningfulPixels": 93043,
+      "bytes": 330849,
+      "sha256": "822df253b0d139e778e45d2eeddf876c66b49cf3cc5991853fcf644dc8cf8f0a",
+      "gitBlobSha1": "77e0c19b6abc3b051ea39f1a23bbd0aa2ec6ed45",
+      "rawPixelSha256": "3a043506272711536d02f3146398ace8263ecdfff50f467e403bb806e29cb8ad",
+      "fullyTransparentPixels": 134790,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/right/work-02.png",
+      "source": "art-source/clan-war-v241/sources/u19-work-right.png",
+      "jobId": "u19-work-right",
+      "frameIndex": 2,
+      "unitId": "W3-U19",
+      "facing": "right",
+      "motion": "work",
+      "sourceRect": [
+        106,
+        631,
+        433,
+        542
+      ],
+      "sourceCell": [
+        0,
+        595,
+        640,
+        1199
+      ],
+      "sourcePivot": [
+        328,
+        1163
+      ],
+      "meaningfulSourceBounds": [
+        114,
+        639,
+        531,
+        1165
+      ],
+      "width": 433,
+      "height": 542,
+      "pivot": [
+        222,
+        532
+      ],
+      "referenceBodyHeight": 527,
+      "meaningfulPixels": 95586,
+      "bytes": 339311,
+      "sha256": "f589145abd2f8b232095c9a82239b8b97fa2c142ae438f04259c50a89aee1ba4",
+      "gitBlobSha1": "87a6b5699737254a2524b0838c72ab08c387670f",
+      "rawPixelSha256": "e882cd3b736f0cfed646c67e232898769eb7598a5578de5b7fa6e30419f84bfa",
+      "fullyTransparentPixels": 128096,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/right/work-03.png",
+      "source": "art-source/clan-war-v241/sources/u19-work-right.png",
+      "jobId": "u19-work-right",
+      "frameIndex": 3,
+      "unitId": "W3-U19",
+      "facing": "right",
+      "motion": "work",
+      "sourceRect": [
+        742,
+        635,
+        437,
+        538
+      ],
+      "sourceCell": [
+        640,
+        595,
+        1312,
+        1199
+      ],
+      "sourcePivot": [
+        984,
+        1164
+      ],
+      "meaningfulSourceBounds": [
+        750,
+        643,
+        1171,
+        1165
+      ],
+      "width": 437,
+      "height": 538,
+      "pivot": [
+        242,
+        529
+      ],
+      "referenceBodyHeight": 527,
+      "meaningfulPixels": 96506,
+      "bytes": 342411,
+      "sha256": "110b31b432cabce16ac270228f9774d98e966905eff0188e95f0f4e4ed59d185",
+      "gitBlobSha1": "f9c1217d0110e3abfe51e7feabd4a7010d5b4907",
+      "rawPixelSha256": "4dcf3501b655e1193f91e33aeae65d28291daeea7d236f5eae9206410cc7beef",
+      "fullyTransparentPixels": 129269,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/left/work-00.png",
+      "source": "art-source/clan-war-v241/sources/u19-work-left.png",
+      "jobId": "u19-work-left",
+      "frameIndex": 0,
+      "unitId": "W3-U19",
+      "facing": "left",
+      "motion": "work",
+      "sourceRect": [
+        114,
+        3,
+        434,
+        547
+      ],
+      "sourceCell": [
+        0,
+        0,
+        648,
+        588
+      ],
+      "sourcePivot": [
+        328,
+        540
+      ],
+      "meaningfulSourceBounds": [
+        122,
+        11,
+        540,
+        542
+      ],
+      "width": 434,
+      "height": 547,
+      "pivot": [
+        214,
+        537
+      ],
+      "referenceBodyHeight": 531,
+      "meaningfulPixels": 97664,
+      "bytes": 354548,
+      "sha256": "1e2e20177c9070e2c890b4e69ee09b7ff45683569b15c268dd0276173bee1aa5",
+      "gitBlobSha1": "3cb5886978572bb822220a3e65b311353adb8e4f",
+      "rawPixelSha256": "560c597b62863ff05afcdabd456e02e79d3ff26e06081852e82ec21d8e4ad484",
+      "fullyTransparentPixels": 124214,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/left/work-01.png",
+      "source": "art-source/clan-war-v241/sources/u19-work-left.png",
+      "jobId": "u19-work-left",
+      "frameIndex": 1,
+      "unitId": "W3-U19",
+      "facing": "left",
+      "motion": "work",
+      "sourceRect": [
+        748,
+        9,
+        424,
+        543
+      ],
+      "sourceCell": [
+        648,
+        0,
+        1312,
+        588
+      ],
+      "sourcePivot": [
+        984,
+        542
+      ],
+      "meaningfulSourceBounds": [
+        756,
+        17,
+        1164,
+        544
+      ],
+      "width": 424,
+      "height": 543,
+      "pivot": [
+        236,
+        533
+      ],
+      "referenceBodyHeight": 531,
+      "meaningfulPixels": 92707,
+      "bytes": 337146,
+      "sha256": "7e0bcdb434aa1f35960dbdae41efccf7c3737f26a59682eeacc2fbb9a11c7c9a",
+      "gitBlobSha1": "c8dcfdbfe242ca4861a7549caa1a02899d43ac7b",
+      "rawPixelSha256": "8970b17bad0d09c958a77a3135e7da7f52117de0e08179508d1e5778af023bce",
+      "fullyTransparentPixels": 122393,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/left/work-02.png",
+      "source": "art-source/clan-war-v241/sources/u19-work-left.png",
+      "jobId": "u19-work-left",
+      "frameIndex": 2,
+      "unitId": "W3-U19",
+      "facing": "left",
+      "motion": "work",
+      "sourceRect": [
+        105,
+        625,
+        436,
+        542
+      ],
+      "sourceCell": [
+        0,
+        588,
+        642,
+        1199
+      ],
+      "sourcePivot": [
+        328,
+        1157
+      ],
+      "meaningfulSourceBounds": [
+        113,
+        633,
+        533,
+        1159
+      ],
+      "width": 436,
+      "height": 542,
+      "pivot": [
+        223,
+        532
+      ],
+      "referenceBodyHeight": 531,
+      "meaningfulPixels": 92689,
+      "bytes": 337792,
+      "sha256": "89d33da49e09e16f6a5b14dc44f970eb4a28680376c25f6aa809d03704e2b550",
+      "gitBlobSha1": "b9ec1f7095aa9723932313021f5d7db48c9cf480",
+      "rawPixelSha256": "dca1c4a9a9733d57aa9cfa15d10f273486719f0d170f69525d9c80ee2d639733",
+      "fullyTransparentPixels": 126104,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/units/u19/left/work-03.png",
+      "source": "art-source/clan-war-v241/sources/u19-work-left.png",
+      "jobId": "u19-work-left",
+      "frameIndex": 3,
+      "unitId": "W3-U19",
+      "facing": "left",
+      "motion": "work",
+      "sourceRect": [
+        744,
+        624,
+        437,
+        541
+      ],
+      "sourceCell": [
+        642,
+        588,
+        1312,
+        1199
+      ],
+      "sourcePivot": [
+        984,
+        1156
+      ],
+      "meaningfulSourceBounds": [
+        752,
+        632,
+        1173,
+        1157
+      ],
+      "width": 437,
+      "height": 541,
+      "pivot": [
+        240,
+        532
+      ],
+      "referenceBodyHeight": 531,
+      "meaningfulPixels": 96727,
+      "bytes": 352867,
+      "sha256": "eab8a9ec7e52d93e3431c987074dd2a72a0319040f312faa7f14ec2025feb3a3",
+      "gitBlobSha1": "68aa339ead655bfba8d53916035910bc24206bab",
+      "rawPixelSha256": "6c3243eef2418848828d1aaaecf66c0dc0784e47410fdd0d6fc9ae72b70ac153",
+      "fullyTransparentPixels": 123827,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/terrain/mission-beacon-tower-active.png",
+      "source": "art-source/clan-war-v241/sources/beacon-tower-active.png",
+      "jobId": "beacon-tower-active",
+      "frameIndex": 0,
+      "id": "mission-beacon-tower-active",
+      "sourceRect": [
+        265,
+        33,
+        684,
+        1172
+      ],
+      "sourceCell": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        627,
+        1196
+      ],
+      "meaningfulSourceBounds": [
+        273,
+        41,
+        941,
+        1197
+      ],
+      "width": 684,
+      "height": 1172,
+      "pivot": [
+        362,
+        1163
+      ],
+      "referenceBodyHeight": 1156,
+      "meaningfulPixels": 339694,
+      "bytes": 1137554,
+      "sha256": "a10326466dd223cbfb57af0b1a83edbdc06a6cdfcf768bb2b2b07fddf56ba09d",
+      "gitBlobSha1": "95c552d020a0b7295f07c426d7663d75ce769b55",
+      "rawPixelSha256": "9b481e21a3b97333313ade9acb8c92a65c1044d908f99900d120b1db67f51d24",
+      "fullyTransparentPixels": 445367,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/terrain/mission-beacon-tower-off.png",
+      "source": "art-source/clan-war-v241/sources/beacon-tower-off.png",
+      "jobId": "beacon-tower-off",
+      "frameIndex": 0,
+      "id": "mission-beacon-tower-off",
+      "sourceRect": [
+        265,
+        32,
+        686,
+        1174
+      ],
+      "sourceCell": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        627,
+        1196
+      ],
+      "meaningfulSourceBounds": [
+        273,
+        40,
+        943,
+        1198
+      ],
+      "width": 686,
+      "height": 1174,
+      "pivot": [
+        362,
+        1164
+      ],
+      "referenceBodyHeight": 1156,
+      "meaningfulPixels": 344559,
+      "bytes": 1128636,
+      "sha256": "a99800301fccb6e849ae8a4bc883727c9ff93b081a190611e608d9c04d1e154a",
+      "gitBlobSha1": "a9659889eadde09a01f9cb0d47ebb8f6a0c6eb49",
+      "rawPixelSha256": "fae50c256ba79f76c8bf48637de9811898720a5f88b9dd390f4dc5bd4eb6be57",
+      "fullyTransparentPixels": 444214,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/terrain/mission-beacon-tower-damaged.png",
+      "source": "art-source/clan-war-v241/sources/beacon-tower-damaged.png",
+      "jobId": "beacon-tower-damaged",
+      "frameIndex": 0,
+      "id": "mission-beacon-tower-damaged",
+      "sourceRect": [
+        265,
+        31,
+        686,
+        1175
+      ],
+      "sourceCell": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        627,
+        1196
+      ],
+      "meaningfulSourceBounds": [
+        273,
+        39,
+        943,
+        1198
+      ],
+      "width": 686,
+      "height": 1175,
+      "pivot": [
+        362,
+        1165
+      ],
+      "referenceBodyHeight": 1156,
+      "meaningfulPixels": 345718,
+      "bytes": 1106438,
+      "sha256": "50749fcff1cbfecfd4488c486c1f3bf4b6b2e9a84b0b8e9316e4a40e3d36fe5d",
+      "gitBlobSha1": "1b87167dea94aa5b0ca9c64c6a1a2b9690e88497",
+      "rawPixelSha256": "60105cd8355f539e173b043890113b7e7802994e4f128b2d9fa82be2b838fae9",
+      "fullyTransparentPixels": 445612,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/terrain/mission-beacon-tower-empty.png",
+      "source": "art-source/clan-war-v241/sources/beacon-tower-empty.png",
+      "jobId": "beacon-tower-empty",
+      "frameIndex": 0,
+      "id": "mission-beacon-tower-empty",
+      "sourceRect": [
+        265,
+        287,
+        686,
+        919
+      ],
+      "sourceCell": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        627,
+        1196
+      ],
+      "meaningfulSourceBounds": [
+        273,
+        295,
+        943,
+        1198
+      ],
+      "width": 686,
+      "height": 919,
+      "pivot": [
+        362,
+        909
+      ],
+      "referenceBodyHeight": 1156,
+      "meaningfulPixels": 278678,
+      "bytes": 904542,
+      "sha256": "14a65a5bbe668ac242fa2f9eeb74990353101ee7d40d8eae6876f6878a590b93",
+      "gitBlobSha1": "77722d29e42a3dac4b46834d555fc7250947606c",
+      "rawPixelSha256": "fc7ff328f1868d096dc6445d81697ab456526abdbd591a91fd85d390876a27c1",
+      "fullyTransparentPixels": 337892,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    },
+    {
+      "file": "public/game/clan-war/v241/terrain/mission-beacon-lens.png",
+      "source": "art-source/clan-war-v241/sources/beacon-lens.png",
+      "jobId": "beacon-lens",
+      "frameIndex": 0,
+      "id": "mission-beacon-lens",
+      "sourceRect": [
+        178,
+        69,
+        897,
+        1065
+      ],
+      "sourceCell": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "sourcePivot": [
+        627,
+        1124
+      ],
+      "meaningfulSourceBounds": [
+        186,
+        77,
+        1067,
+        1126
+      ],
+      "width": 897,
+      "height": 1065,
+      "pivot": [
+        449,
+        1055
+      ],
+      "referenceBodyHeight": 1049,
+      "meaningfulPixels": 674906,
+      "bytes": 2057348,
+      "sha256": "c28143698d2fcee842a25e0cfb501a1f528383ad182f321d4a558225f710cb06",
+      "gitBlobSha1": "6146d093959ab7e26b4598490b9c5d184714169c",
+      "rawPixelSha256": "7073a2321d3b3e944558d01c774b6144db2cff776eeb598b2838f4e2caec4f6c",
+      "fullyTransparentPixels": 260155,
+      "borderMaxAlpha": 1,
+      "pixelMismatches": 0
+    }
+  ],
+  "rejectedGenerations": [],
+  "unselectedGenerations": [],
+  "limits": [
+    "Generated original project roles/props; no named film character or 1:1 canon certification.",
+    "No human art approval implied.",
+    "U01 grip transition and other attack/injury/fall cycles are not supplied by this pack.",
+    "Technical extraction does not establish browser visibility or performance."
+  ]
+}

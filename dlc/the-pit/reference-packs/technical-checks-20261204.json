@@ -1,0 +1,233 @@
+{
+  "checkedOn": "2026-12-04",
+  "checks": [
+    {
+      "src": "public/game/dlc/the-pit/pit-jungle-hunter/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-city-hunter/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-scar/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-celtic/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-wolf/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-feral-hunter/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-berserker/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-falconer/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-scarface/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-valkyrie/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-witch/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-enforcer/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-tracker/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-greyback/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-theta/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-machiko-noguchi/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-kok-warlord/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/pit-stone-heart/assets/stages/panorama.png",
+      "width": 2172,
+      "height": 724,
+      "decoded": true
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/01_Preda_Concept_L1C1_Lancier.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/02_Preda_Concept_L1C2_Doubles_Crochets.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/03_Preda_Concept_L1C3_Gantelet_Complexe.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/04_Preda_Concept_L1C4_Pectoral_Bouclier.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/05_Preda_Concept_L2C1_Masque_Ivoire.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/06_Preda_Concept_L2C2_Resille_Nacre.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/07_Preda_Concept_L2C3_Armure_Menthe.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/08_Preda_Concept_L2C4_Acier_Bleu.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/09_Portrait_Tete_Ocre_Corps_Reconstitue.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/10_Prey_Concept_Cape_Lame.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/11_Concept_Armure_Verte_Casque_Grille.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "src": "public/game/dlc/the-pit/reference-packs/v1/PNG/12_Dek_Concept_Lame_Courbe.png",
+      "width": 1024,
+      "height": 1536,
+      "decoded": true,
+      "alphaRange": [
+        0,
+        254
+      ]
+    }
+  ]
+}

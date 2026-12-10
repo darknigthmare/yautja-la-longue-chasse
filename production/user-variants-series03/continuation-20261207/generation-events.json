@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "scope": "Nouvelles demandes de figures entièrement équipées, équipements seuls et détourage d’un kit habillé existant.",
+  "counts": {
+    "operations": 7,
+    "nativeOutputsProduced": 5,
+    "refusedOperations": 2,
+    "newAnatomicalBaseRequests": 0
+  },
+  "events": [
+    {
+      "id": "series03-bronze-engraved-fully-equipped-static-study",
+      "subjectId": "series03-bronze-engraved",
+      "operation": "fully-equipped-static-study",
+      "date": "2026-12-07",
+      "tool": "image_gen.imagegen",
+      "mode": "builtin",
+      "status": "output-generated",
+      "requestId": null,
+      "timestamp": null,
+      "transparentBackgroundRequested": true,
+      "prompt": {
+        "path": "production/user-variants-series03/continuation-20261207/generation-prompts.json",
+        "jsonPointer": "/fullCharacterStudies/0/prompt"
+      },
+      "outputs": [
+        {
+          "path": "production/user-variants-series03/generated/series03-bronze-engraved-equipped-20261207.png",
+          "sha256": "553b1a500e943aaef89408310d369242574696f7d8afd8219e28503d1cf49e32",
+          "bytes": 2368512,
+          "width": 1024,
+          "height": 1536,
+          "mode": "RGBA"
+        }
+      ],
+      "referencePaths": [
+        "production/user-variants-series03/source/4156ba5630cbb37075c28df2b51f7034.webp",
+        "production/user-variants-series03/generated/series03-grey-red-chain-kit.png"
+      ],
+      "newAnatomicalBaseGenerated": false,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "evidence": [],
+      "metadataNote": "Les identifiants de requête et horaires précis de ces sorties réussies ne sont pas présents dans les reçus disponibles."
+    },
+    {
+      "id": "series03-bronze-engraved-empty-equipment-sheet",
+      "subjectId": "series03-bronze-engraved",
+      "operation": "empty-equipment-sheet",
+      "date": "2026-12-07",
+      "tool": "image_gen.imagegen",
+      "mode": "builtin",
+      "status": "output-generated",
+      "requestId": null,
+      "timestamp": null,
+      "transparentBackgroundRequested": true,
+      "prompt": {
+        "path": "production/user-variants-series03/continuation-20261207/generation-prompts.json",
+        "jsonPointer": "/exiledEquipment"
+      },
+      "outputs": [
+        {
+          "path": "production/user-variants-series03/generated/series03-bronze-engraved-gear-only-20261207.png",
+          "sha256": "6d0406c35363d8fd93fd4c9ac1ab29c834434ab3c94e05fb94494196ef208a44",
+          "bytes": 1967464,
+          "width": 1448,
+          "height": 1086,
+          "mode": "RGBA"
+        }
+      ],
+      "referencePaths": [
+        "production/user-variants-series03/source/4156ba5630cbb37075c28df2b51f7034.webp",
+        "production/user-variants-series03/generated/series03-bronze-engraved-equipped-20261207.png",
+        "production/user-variants-series03/continuation-20261207/references/exiled-illfonic-official.png"
+      ],
+      "newAnatomicalBaseGenerated": false,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "evidence": [],
+      "metadataNote": "Les identifiants de requête et horaires précis de ces sorties réussies ne sont pas présents dans les reçus disponibles."
+    },
+    {
+      "id": "series03-white-mask-red-streaks-native-background-extraction",
+      "subjectId": "series03-white-mask-red-streaks",
+      "operation": "native-background-extraction",
+      "date": "2026-12-07",
+      "tool": "image_gen.imagegen",
+      "mode": "builtin",
+      "status": "output-generated",
+      "requestId": null,
+      "timestamp": null,
+      "transparentBackgroundRequested": true,
+      "prompt": {
+        "text": "Use case: background-extraction. Edit target: the supplied completed game sprite asset sheet. Remove only the gray-black gradient background and its diffuse external shadows, replacing them with genuine transparent alpha. Preserve all existing subjects exactly: the fully armored figure on the left, the fully clothed technical character in its closed black protective suit in the middle, and every detached armor piece on the right. Keep the existing clothing, faces, designs, layout, scale, colors, pose and fine details; do not remove, add, or redesign any character clothing or anatomy. There must be transparent space between all silhouettes and in the empty gaps. Keep the same wide landscape sheet and every object complete inside the frame. No checkerboard, no new text, no scenery. This is purely a clean transparent-background export of the existing fully clothed sprite sheet."
+      },
+      "outputs": [
+        {
+          "path": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit-v3-background-extracted.png",
+          "sha256": "ffe3c9911d6c3f25807d2b5712bbccd360133af8bba52843283a9bdc1f478a19",
+          "bytes": 2301874,
+          "width": 1536,
+          "height": 1024,
+          "mode": "RGBA"
+        }
+      ],
+      "referencePaths": [
+        "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit-v2-rejected.png"
+      ],
+      "newAnatomicalBaseGenerated": false,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "evidence": [
+        "production/user-variants-series03/review/series03-white-mask-red-streaks-continuation-20261207/source-receipt.json"
+      ],
+      "metadataNote": "Les identifiants de requête et horaires précis de ces sorties réussies ne sont pas présents dans les reçus disponibles.",
+      "oldBodyRefusalRetried": false,
+      "clothingRemoved": false,
+      "pixelIdentityWithPreviousMaster": false,
+      "activeKit": {
+        "path": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit.png",
+        "sha256": "ffe3c9911d6c3f25807d2b5712bbccd360133af8bba52843283a9bdc1f478a19",
+        "bytes": 2301874
+      },
+      "sourceBeforeExtraction": {
+        "path": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit-v2-rejected.png",
+        "sha256": "ae6a630e1f7137a16ab6b1234e80298dde174ac4678f585bc348b0ef492d8d09",
+        "bytes": 2412048
+      },
+      "originalFirstKit": {
+        "path": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit-v1.png",
+        "sha256": "7dceeab979b4978fdc3bebf01be0083fb4add100a60132bc02f8df5bae35d760",
+        "bytes": 2306247
+      }
+    },
+    {
+      "id": "series03-green-chitin-warrior-fully-equipped-static-study",
+      "subjectId": "series03-green-chitin-warrior",
+      "operation": "fully-equipped-static-study",
+      "date": "2026-12-07",
+      "tool": "image_gen.imagegen",
+      "mode": "builtin",
+      "status": "output-generated",
+      "requestId": null,
+      "timestamp": null,
+      "transparentBackgroundRequested": true,
+      "prompt": {
+        "path": "production/user-variants-series03/continuation-20261207/series03-green-chitin-warrior/equipped-prompt.txt"
+      },
+      "outputs": [
+        {
+          "path": "production/user-variants-series03/generated/series03-green-chitin-warrior-equipped-20261207.png",
+          "sha256": "e5564fbc05f5455c1b58e639d70f55450a10ea848c9e320c74d410b21602ecd7",
+          "bytes": 2521962,
+          "width": 1024,
+          "height": 1536,
+          "mode": "RGBA"
+        }
+      ],
+      "referencePaths": [
+        "production/user-variants-series03/source/3dd93bfd7fe59b6c532c3ba083d7aa5c.webp",
+        "production/user-variants-series03/generated/series03-grey-red-chain-kit.png"
+      ],
+      "newAnatomicalBaseGenerated": false,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "evidence": [
+        "production/user-variants-series03/continuation-20261207/series03-green-chitin-warrior/generation-result.json"
+      ],
+      "metadataNote": "Les identifiants de requête et horaires précis de ces sorties réussies ne sont pas présents dans les reçus disponibles."
+    },
+    {
+      "id": "series03-green-chitin-warrior-empty-equipment-sheet",
+      "subjectId": "series03-green-chitin-warrior",
+      "operation": "empty-equipment-sheet",
+      "date": "2026-12-07",
+      "tool": "image_gen.imagegen",
+      "mode": "builtin",
+      "status": "output-generated",
+      "requestId": null,
+      "timestamp": null,
+      "transparentBackgroundRequested": true,
+      "prompt": {
+        "path": "production/user-variants-series03/continuation-20261207/series03-green-chitin-warrior/gear-only-prompt.txt"
+      },
+      "outputs": [
+        {
+          "path": "production/user-variants-series03/generated/series03-green-chitin-warrior-gear-only-20261207.png",
+          "sha256": "751ca163ae1e91d2955a15feef608f77e7c517024484ebad0b92af6420bd2dea",
+          "bytes": 1456597,
+          "width": 1448,
+          "height": 1086,
+          "mode": "RGBA"
+        }
+      ],
+      "referencePaths": [
+        "production/user-variants-series03/generated/series03-green-chitin-warrior-equipped-20261207.png",
+        "production/user-variants-series03/source/3dd93bfd7fe59b6c532c3ba083d7aa5c.webp"
+      ],
+      "newAnatomicalBaseGenerated": false,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "evidence": [
+        "production/user-variants-series03/continuation-20261207/series03-green-chitin-warrior/generation-result.json"
+      ],
+      "metadataNote": "Les identifiants de requête et horaires précis de ces sorties réussies ne sont pas présents dans les reçus disponibles."
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-fully-equipped-static-study",
+      "subjectId": "series03-phg-halfmask-jade-sash",
+      "operation": "new-fully-equipped-character",
+      "date": "2026-12-07",
+      "timestamp": null,
+      "tool": "image_gen.imagegen",
+      "mode": "builtin",
+      "status": "refused",
+      "requestId": "4bf042a3-19ad-40d2-9c8e-7b403cf8287c",
+      "toolResult": {
+        "code": "moderation_blocked",
+        "stage": "output",
+        "categories": [
+          "other"
+        ]
+      },
+      "causeBeyondReportedCategory": null,
+      "prompt": {
+        "path": "production/user-variants-series03/continuation-20261207/generation-prompts.json",
+        "jsonPointer": "/fullCharacterStudies/1/prompt"
+      },
+      "referencePaths": [
+        "production/user-variants-series03/source/c8fd96240f174c8db0053a95bfc324c1.webp",
+        "production/user-variants-series03/generated/series03-grey-red-chain-kit.png"
+      ],
+      "outputs": [],
+      "attemptsForThisDistinctOperation": 1,
+      "retriedAfterThisRefusal": false,
+      "historicalAnatomicalRequestRepeated": false,
+      "evidence": [],
+      "metadataNote": "Résultat et identifiant de requête transmis par l’agent racine; aucun reçu brut supplémentaire disponible."
+    },
+    {
+      "id": "series03-green-axe-warrior-fully-equipped-static-study",
+      "subjectId": "series03-green-axe-warrior",
+      "operation": "new-fully-equipped-character",
+      "date": "2026-12-07",
+      "timestamp": null,
+      "tool": "image_gen.imagegen",
+      "mode": "builtin",
+      "status": "refused",
+      "requestId": "b26e2763-b692-495d-a1bf-e181953410df",
+      "toolResult": {
+        "code": "moderation_blocked",
+        "stage": "output",
+        "categories": [
+          "other"
+        ]
+      },
+      "causeBeyondReportedCategory": null,
+      "prompt": {
+        "path": "production/user-variants-series03/continuation-20261207/series03-green-axe-warrior/equipped-prompt.txt"
+      },
+      "referencePaths": [
+        "production/user-variants-series03/source/2ec8242138bf8d37b2d2f1c0318b915b.webp",
+        "production/user-variants-series03/generated/series03-grey-red-chain-kit.png"
+      ],
+      "outputs": [],
+      "attemptsForThisDistinctOperation": 1,
+      "retriedAfterThisRefusal": false,
+      "historicalAnatomicalRequestRepeated": false,
+      "evidence": [
+        "production/user-variants-series03/continuation-20261207/series03-green-axe-warrior/equipped-result.json"
+      ],
+      "metadataNote": "Reçu brut conservé au chemin indiqué."
+    }
+  ],
+  "historicalEvidencePreserved": [
+    "production/user-variants-series03/review/series03-bronze-engraved.json",
+    "production/user-variants-series03/review/series03-phg-halfmask-jade-sash.json",
+    "production/user-variants-series03/review/series03-green-chitin-warrior.json",
+    "production/user-variants-series03/review/series03-green-axe-warrior-status.json",
+    "production/user-variants-series03/review/series03-white-mask-red-streaks.json",
+    "production/user-variants-series03/review/pending/series03-white-mask-red-streaks/layout-rejected.json"
+  ],
+  "notes": [
+    "Les demandes actuelles ne sont pas les anciennes demandes de corps. Les refus antérieurs restent dans leurs reçus et dans le registre des manquants.",
+    "Aucune répétition de la demande Pirate ou hache après son nouveau refus.",
+    "La catégorie other ne permet pas de déduire une cause précise.",
+    "La v3 du sujet9 est une nouvelle sortie native, sans revendication d’identité pixel à pixel avec la v2; la v2 rejetée est archivée avec son empreinte.",
+    "Les exports de pièces et normalisations alpha sont des dérivés techniques, pas des générations supplémentaires.",
+    "Réussite d’un outil et admission technique ne constituent pas une validation artistique 1:1."
+  ]
+}

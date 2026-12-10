@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "scope": "First qualification evidence retained verbatim; references inside copied reports name their original output locations. Final results replace those original locations and are recorded separately.",
+  "firstSharedTests": {
+    "tests": 204,
+    "pass": 202,
+    "fail": 2,
+    "inputsStable": true,
+    "failures": [
+      {
+        "test": "tests/produced-arsenal-pipeline.test.mjs",
+        "reason": "Old fixed expected count of seven rendered firearm models; the newly integrated handheld caster makes eight. Count updated, invalid-muzzle checks preserved."
+      },
+      {
+        "test": "tests/produced-body-studies.test.mjs",
+        "reason": "Old unavailable-study example used Cleopatra, which now has a real native study. It now uses the still-unreceived Samurai with every empty-state assertion preserved."
+      }
+    ]
+  },
+  "firstBrowserRun": {
+    "status": "FAIL",
+    "inputsStable": true,
+    "resultsRecorded": 21,
+    "reason": "The fixture queried Handheld, which does not match the real product label Hand Held Plasma Caster. Both queries now use Plasma Caster. No product search code was changed.",
+    "screenshot": "production/customisation-lot16/intermediate/browser-initial-failure.png"
+  },
+  "files": [
+    {
+      "path": "production/customisation-lot16/intermediate/browser-initial-failure.png",
+      "bytes": 433672,
+      "sha256": "a6739e6ac214d4d132bb4ce03f15b7a756b7a4ab09681b77531418eb47e3d062"
+    },
+    {
+      "path": "production/customisation-lot16/intermediate/browser-initial-run.log",
+      "bytes": 2474,
+      "sha256": "ae53de88ed932ff3a9c370606fa14b41652efcc6304216c688ba00981b835d53"
+    },
+    {
+      "path": "production/customisation-lot16/intermediate/browser-initial-tested-inputs.json",
+      "bytes": 4298,
+      "sha256": "b99e349ea78635b7bbf73f5e7617f474a83c87aa66f44687717f5f8444621af6"
+    },
+    {
+      "path": "production/customisation-lot16/intermediate/browser-initial-verification.json",
+      "bytes": 28340,
+      "sha256": "f0237cb4e0454c6c135d4cee449c3555ee56d9c5363f9d734f4ebc5b2821d2fd"
+    },
+    {
+      "path": "production/customisation-lot16/intermediate/initial-verification-tests.json",
+      "bytes": 6872,
+      "sha256": "1a7abe91970fdca2fd3efbd38169b79c709e28681dc328e230472c394592e26b"
+    },
+    {
+      "path": "production/customisation-lot16/intermediate/initial-verification-tests.log",
+      "bytes": 55088,
+      "sha256": "e23cfdaf450b2392e37060086eb82b5f9e76e51e5a2b1f42d09b824ec54b7279"
+    },
+    {
+      "path": "production/customisation-lot16/intermediate/browser-context-close-run.log",
+      "bytes": 2919,
+      "sha256": "daac23a91d79480d3831a23e4fd7cb3dab8cfc1e8af48b0348ff2d67dac64ca7"
+    },
+    {
+      "path": "production/customisation-lot16/intermediate/browser-context-close-tested-inputs.json",
+      "bytes": 4298,
+      "sha256": "d87deb783969528a390ce6f454396cefc6908b1fd9a2473de48ebc50f7c865f0"
+    },
+    {
+      "path": "production/customisation-lot16/intermediate/browser-context-close-verification.json",
+      "bytes": 87689,
+      "sha256": "ab8ec7c112f85c0990343935863668b7a9b188cc84b3500488c102fa645f1c44"
+    }
+  ],
+  "secondBrowserRun": {
+    "status": "FAIL_AFTER_FUNCTIONAL_CHECKS",
+    "functionalScenariosPassed": 25,
+    "framingMeasurementsPassed": 61,
+    "bowNockMeasurementsPassed": 4,
+    "maximumNockDistanceCssPixels": 0.027568709195248873,
+    "javascriptErrors": 0,
+    "missingAssets": 0,
+    "inputsStable": true,
+    "reason": "After the first native alpha board, closing its isolated context also closed the available single-process Chromium. The next browser.newPage failed. The runner now reuses the already completed fixture page for all native boards; product sources and fixture remain unchanged.",
+    "finalNativeCompositingClaimed": false
+  }
+}

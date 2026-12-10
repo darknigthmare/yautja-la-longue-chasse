@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "renegade-battle-blade-neca",
+      "src": "/assets/produced-arsenal/renegade-battle-blade-neca.png",
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 26,
+        "y": 215,
+        "width": 2120,
+        "height": 387
+      },
+      "pivot": {
+        "x": 810,
+        "y": 296
+      },
+      "pivotStatus": "inspected-master-pixel-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 210,
+        "rotationDegrees": -70,
+        "status": "working-placement"
+      },
+      "sha256": "db04fae85263513250b61698856c2d76269da9206571121084480cccb0d23836",
+      "bytes": 608942,
+      "referenceIds": [
+        "renegade-039",
+        "renegade-044"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/tru-exclusives/172397959-toys-r-us-exclusive-pre-order-alien-vs-predator-action-figure-2-pack-with-mini-comic",
+        "https://www.toyark.com/2015/08/25/toyark-first-look-alien-vs-predator-toys-r-us-exclusive-kenner-style-2-pack-by-neca-174021",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-039-scaled.jpg",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-044-scaled.jpg"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "renegade-rifle-neca",
+      "src": "/assets/produced-arsenal/renegade-rifle-neca.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 127,
+        "y": 17,
+        "width": 1611,
+        "height": 833
+      },
+      "pivot": {
+        "x": 277,
+        "y": 611
+      },
+      "muzzle": {
+        "x": 1726,
+        "y": 343
+      },
+      "pivotStatus": "inspected-master-pixel-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 145,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "5d413fc85ebbc1b768365b1d80c7bc5ffe705d0b2d20587e0e743afeb1c0f6eb",
+      "bytes": 1839141,
+      "referenceIds": [
+        "renegade-046",
+        "renegade-039"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/tru-exclusives/172397959-toys-r-us-exclusive-pre-order-alien-vs-predator-action-figure-2-pack-with-mini-comic",
+        "https://www.toyark.com/2015/08/25/toyark-first-look-alien-vs-predator-toys-r-us-exclusive-kenner-style-2-pack-by-neca-174021",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-046-scaled.jpg",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-039-scaled.jpg"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "golden-angel-smart-disc-neca",
+      "src": "/assets/produced-arsenal/golden-angel-smart-disc-neca.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 288,
+        "y": 53,
+        "width": 948,
+        "height": 920
+      },
+      "pivot": {
+        "x": 769,
+        "y": 507
+      },
+      "pivotStatus": "inspected-master-pixel-registration",
+      "projectileRotationDegrees": 0,
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 85,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "3609e4b36967244208a5ba5f020df8761735885f3645bbe7610e73dea7b18ef2",
+      "bytes": 2263205,
+      "referenceIds": [
+        "golden-034",
+        "golden-035"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2018/02/predator-2-7-scale-action-figure-ultimate-elder-the-golden-angel/",
+        "https://www.toyark.com/2019/01/30/elder-predator-the-golden-angel-ultimate-figure-by-neca-exclusive-1st-look-photo-shoot-330751",
+        "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-034.jpg",
+        "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-035.jpg"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "entries": [
+    {
+      "id": "renegade-battle-blade-neca",
+      "label": "Renegade — Battle Blade (NECA TRU 2015)",
+      "family": "polearm",
+      "character": "Renegade",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "renegade-039",
+        "renegade-044"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/tru-exclusives/172397959-toys-r-us-exclusive-pre-order-alien-vs-predator-action-figure-2-pack-with-mini-comic",
+        "https://www.toyark.com/2015/08/25/toyark-first-look-alien-vs-predator-toys-r-us-exclusive-kenner-style-2-pack-by-neca-174021",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-039-scaled.jpg",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-044-scaled.jpg"
+      ],
+      "defaultAssetId": "renegade-battle-blade-neca",
+      "visuals": [
+        {
+          "assetId": "renegade-battle-blade-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Arme distincte ; les pièces articulées partagent son identité et son échelle.",
+      "note": "Version brune du coffret NECA Toys R Us 2015. Cinq pièces natives à la même échelle : corps brun, hampe nervurée de prise, fourche opposée, grande lame courbe et pointe axiale. Toutes sont fixes. Le pivot de jeu utilise la prise au tube annelé, visible sur la photo 044 à deux mains ; la photo 039 documente aussi une prise plus proche de la grande lame. Les photos ne démontrent ni télescopage, ni charnière, ni lame amovible ; la petite portion de prise masquée par les doigts a été reconstruite par le master généré. Les détails et proportions restent non certifiés 1:1, et le placement sur le chasseur est provisoire.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "renegade-rifle-neca",
+      "label": "Renegade — fusil (NECA TRU 2015)",
+      "family": "rifle",
+      "character": "Renegade",
+      "binding": {
+        "kind": "weapon",
+        "id": "rifle"
+      },
+      "referenceIds": [
+        "renegade-046",
+        "renegade-039"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/tru-exclusives/172397959-toys-r-us-exclusive-pre-order-alien-vs-predator-action-figure-2-pack-with-mini-comic",
+        "https://www.toyark.com/2015/08/25/toyark-first-look-alien-vs-predator-toys-r-us-exclusive-kenner-style-2-pack-by-neca-174021",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-046-scaled.jpg",
+        "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-039-scaled.jpg"
+      ],
+      "defaultAssetId": "renegade-rifle-neca",
+      "visuals": [
+        {
+          "assetId": "renegade-rifle-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Arme distincte ; les pièces articulées partagent son identité et son échelle.",
+      "note": "Fusil brun/argent du coffret NECA Toys R Us 2015, distinct des autres éditions. Quatre pièces natives fixes : corps avec plaque supérieure et détente, poignée arrière, grande boucle inférieure de protection et bloc avant. La boucle et les reliefs argentés restent des éléments fixes ; aucun chargeur, recul mécanique ou mode de rechargement canonique n’est inventé. La poignée partiellement masquée et la face opposée demandent une validation ultérieure. L’énergie et la cadence des tirs relèvent uniquement du gameplay du projet.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "golden-angel-smart-disc-neca",
+      "label": "Golden Angel — Smart Disc ouvert (NECA Ultimate)",
+      "family": "smart-disc",
+      "character": "Golden Angel",
+      "binding": {
+        "kind": "weapon",
+        "id": "smart-disc"
+      },
+      "referenceIds": [
+        "golden-034",
+        "golden-035"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2018/02/predator-2-7-scale-action-figure-ultimate-elder-the-golden-angel/",
+        "https://www.toyark.com/2019/01/30/elder-predator-the-golden-angel-ultimate-figure-by-neca-exclusive-1st-look-photo-shoot-330751",
+        "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-034.jpg",
+        "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-035.jpg"
+      ],
+      "defaultAssetId": "golden-angel-smart-disc-neca",
+      "visuals": [
+        {
+          "assetId": "golden-angel-smart-disc-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Arme distincte ; les pièces articulées partagent son identité et son échelle.",
+      "note": "Disque ouvert de NECA Ultimate Elder The Golden Angel, édition livrée en 2019. Le master V2 conserve quatre ouvertures du moyeu et les ajours des deux demi-couronnes. Trois pièces natives fixes : moyeu central et demi-couronnes gauche/droite. Les photos montrent deux accessoires distincts ouverts et fermés ; elles ne prouvent pas un mécanisme continu de coulissement ou de charnière. Aucun repli complet n’est donc simulé. La séparation de l’inspecteur sert à examiner les découpes, sans prétendre révéler des surfaces cachées. Projection et dimensions physiques non certifiées 1:1.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ]
+}

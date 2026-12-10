@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "id": "series03-green-chitin-warrior",
+  "reviewScope": "local segmentation only; no shared compiler, catalogue or public assets written",
+  "nativeMasterSha256": "ec13f462900504c6fcf9bd04e948768ff96370bcd29719cb171026928892b4c7",
+  "layoutSha256": "06f64dab380311c5b8f2141d29ee2d89df119b61fbb07ea96a74d8218b472f67",
+  "nativeSize": [
+    1024,
+    1536
+  ],
+  "nativeAlphaExtrema": [
+    0,
+    254
+  ],
+  "transparentPixels": 961665,
+  "visibleAbove16Pixels": 545840,
+  "lowAlphaResiduePixels": 65170,
+  "alphaCleanup": {
+    "discardBelow": 16,
+    "makeOpaqueAbove": 240,
+    "nativeMasterModified": false
+  },
+  "cleanBodyBounds": [
+    28,
+    11,
+    996,
+    1526
+  ],
+  "cleanBodySize": [
+    968,
+    1515
+  ],
+  "widthHeightRatio": 0.638943894389439,
+  "figureWithinCanvas": true,
+  "edgePixelsAbove16": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+  },
+  "bodyPartCount": 15,
+  "bodyReconstructionMaxRGBAError": 0,
+  "sameSourceBindPointsUsedForJointCapsAndRuntime": true,
+  "sourceJointCapRadii": {
+    "head": 0.025
+  },
+  "sourcePivotsPixelsInCleanBody": {
+    "root": {
+      "x": 128,
+      "y": 366
+    },
+    "pelvis": {
+      "x": 484.0,
+      "y": 643.875
+    },
+    "torso": {
+      "x": 484.0,
+      "y": 643.875
+    },
+    "head": {
+      "x": 484.0,
+      "y": 313.60499999999996
+    },
+    "armBackUpper": {
+      "x": 286.9999968,
+      "y": 348.45
+    },
+    "armBackLower": {
+      "x": 197.0000032,
+      "y": 552.975
+    },
+    "handBack": {
+      "x": 112.00002,
+      "y": 757.5
+    },
+    "armFrontUpper": {
+      "x": 681.0000032,
+      "y": 348.45
+    },
+    "armFrontLower": {
+      "x": 770.9999968,
+      "y": 552.975
+    },
+    "handFront": {
+      "x": 855.9999799999999,
+      "y": 757.5
+    },
+    "legBackUpper": {
+      "x": 367.84000000000003,
+      "y": 757.5
+    },
+    "legBackLower": {
+      "x": 340.9999736,
+      "y": 1060.5
+    },
+    "footBack": {
+      "x": 304.0000128,
+      "y": 1408.95
+    },
+    "legFrontUpper": {
+      "x": 600.16,
+      "y": 757.5
+    },
+    "legFrontLower": {
+      "x": 627.0000264,
+      "y": 1060.5
+    },
+    "footFront": {
+      "x": 663.9999872,
+      "y": 1408.95
+    }
+  },
+  "headEyeChecks": [
+    {
+      "region": "left-eye",
+      "nativeRectangle": [
+        432,
+        179,
+        505,
+        207
+      ],
+      "allVisiblePixelsRemainOnHead": true
+    },
+    {
+      "region": "right-eye",
+      "nativeRectangle": [
+        522,
+        179,
+        595,
+        207
+      ],
+      "allVisiblePixelsRemainOnHead": true
+    }
+  ],
+  "mouthExclusivityCheck": {
+    "nativeRectangle": [
+      438,
+      215,
+      587,
+      300
+    ],
+    "mouthPixelsCopiedToTorso": 0
+  },
+  "parts": [
+    {
+      "slot": "head",
+      "bone": "head",
+      "cropInCleanBody": [
+        361,
+        0,
+        607,
+        338
+      ],
+      "cropInNativeMaster": [
+        389,
+        11,
+        635,
+        349
+      ],
+      "width": 246,
+      "height": 338,
+      "visiblePixels": 57002,
+      "sourcePivotNormalized": {
+        "x": 0.5,
+        "y": 0.207
+      }
+    },
+    {
+      "slot": "torso",
+      "bone": "torso",
+      "cropInCleanBody": [
+        220,
+        241,
+        748,
+        744
+      ],
+      "cropInNativeMaster": [
+        248,
+        252,
+        776,
+        755
+      ],
+      "width": 528,
+      "height": 503,
+      "visiblePixels": 157304,
+      "sourcePivotNormalized": {
+        "x": 0.5,
+        "y": 0.425
+      }
+    },
+    {
+      "slot": "pelvis",
+      "bone": "pelvis",
+      "cropInCleanBody": [
+        293,
+        519,
+        675,
+        1037
+      ],
+      "cropInNativeMaster": [
+        321,
+        530,
+        703,
+        1048
+      ],
+      "width": 382,
+      "height": 518,
+      "visiblePixels": 116311,
+      "sourcePivotNormalized": {
+        "x": 0.5,
+        "y": 0.425
+      }
+    },
+    {
+      "slot": "upper-arm-back",
+      "bone": "armBackUpper",
+      "cropInCleanBody": [
+        135,
+        281,
+        360,
+        616
+      ],
+      "cropInNativeMaster": [
+        163,
+        292,
+        388,
+        627
+      ],
+      "width": 225,
+      "height": 335,
+      "visiblePixels": 30040,
+      "sourcePivotNormalized": {
+        "x": 0.2964876,
+        "y": 0.23
+      }
+    },
+    {
+      "slot": "upper-arm-front",
+      "bone": "armFrontUpper",
+      "cropInCleanBody": [
+        609,
+        281,
+        834,
+        616
+      ],
+      "cropInNativeMaster": [
+        637,
+        292,
+        862,
+        627
+      ],
+      "width": 225,
+      "height": 335,
+      "visiblePixels": 29973,
+      "sourcePivotNormalized": {
+        "x": 0.7035124,
+        "y": 0.23
+      }
+    },
+    {
+      "slot": "forearm-back",
+      "bone": "armBackLower",
+      "cropInCleanBody": [
+        39,
+        491,
+        247,
+        802
+      ],
+      "cropInNativeMaster": [
+        67,
+        502,
+        275,
+        813
+      ],
+      "width": 208,
+      "height": 311,
+      "visiblePixels": 27942,
+      "sourcePivotNormalized": {
+        "x": 0.2035124,
+        "y": 0.365
+      }
+    },
+    {
+      "slot": "forearm-front",
+      "bone": "armFrontLower",
+      "cropInCleanBody": [
+        721,
+        491,
+        930,
+        802
+      ],
+      "cropInNativeMaster": [
+        749,
+        502,
+        958,
+        813
+      ],
+      "width": 209,
+      "height": 311,
+      "visiblePixels": 27946,
+      "sourcePivotNormalized": {
+        "x": 0.7964876,
+        "y": 0.365
+      }
+    },
+    {
+      "slot": "hand-back",
+      "bone": "handBack",
+      "cropInCleanBody": [
+        0,
+        714,
+        175,
+        956
+      ],
+      "cropInNativeMaster": [
+        28,
+        725,
+        203,
+        967
+      ],
+      "width": 175,
+      "height": 242,
+      "visiblePixels": 21808,
+      "sourcePivotNormalized": {
+        "x": 0.1157025,
+        "y": 0.5
+      }
+    },
+    {
+      "slot": "hand-front",
+      "bone": "handFront",
+      "cropInCleanBody": [
+        794,
+        714,
+        968,
+        956
+      ],
+      "cropInNativeMaster": [
+        822,
+        725,
+        996,
+        967
+      ],
+      "width": 174,
+      "height": 242,
+      "visiblePixels": 21804,
+      "sourcePivotNormalized": {
+        "x": 0.8842975,
+        "y": 0.5
+      }
+    },
+    {
+      "slot": "thigh-back",
+      "bone": "legBackUpper",
+      "cropInCleanBody": [
+        270,
+        682,
+        407,
+        1138
+      ],
+      "cropInNativeMaster": [
+        298,
+        693,
+        435,
+        1149
+      ],
+      "width": 137,
+      "height": 456,
+      "visiblePixels": 49905,
+      "sourcePivotNormalized": {
+        "x": 0.38,
+        "y": 0.5
+      }
+    },
+    {
+      "slot": "thigh-front",
+      "bone": "legFrontUpper",
+      "cropInCleanBody": [
+        561,
+        682,
+        697,
+        1138
+      ],
+      "cropInNativeMaster": [
+        589,
+        693,
+        725,
+        1149
+      ],
+      "width": 136,
+      "height": 456,
+      "visiblePixels": 49850,
+      "sourcePivotNormalized": {
+        "x": 0.62,
+        "y": 0.5
+      }
+    },
+    {
+      "slot": "shin-back",
+      "bone": "legBackLower",
+      "cropInCleanBody": [
+        252,
+        984,
+        407,
+        1463
+      ],
+      "cropInNativeMaster": [
+        280,
+        995,
+        435,
+        1474
+      ],
+      "width": 155,
+      "height": 479,
+      "visiblePixels": 49368,
+      "sourcePivotNormalized": {
+        "x": 0.3522727,
+        "y": 0.7
+      }
+    },
+    {
+      "slot": "shin-front",
+      "bone": "legFrontLower",
+      "cropInCleanBody": [
+        561,
+        984,
+        717,
+        1463
+      ],
+      "cropInNativeMaster": [
+        589,
+        995,
+        745,
+        1474
+      ],
+      "width": 156,
+      "height": 479,
+      "visiblePixels": 49274,
+      "sourcePivotNormalized": {
+        "x": 0.6477273,
+        "y": 0.7
+      }
+    },
+    {
+      "slot": "foot-back",
+      "bone": "footBack",
+      "cropInCleanBody": [
+        195,
+        1356,
+        371,
+        1515
+      ],
+      "cropInNativeMaster": [
+        223,
+        1367,
+        399,
+        1526
+      ],
+      "width": 176,
+      "height": 159,
+      "visiblePixels": 17546,
+      "sourcePivotNormalized": {
+        "x": 0.3140496,
+        "y": 0.93
+      }
+    },
+    {
+      "slot": "foot-front",
+      "bone": "footFront",
+      "cropInCleanBody": [
+        597,
+        1356,
+        774,
+        1515
+      ],
+      "cropInNativeMaster": [
+        625,
+        1367,
+        802,
+        1526
+      ],
+      "width": 177,
+      "height": 159,
+      "visiblePixels": 17487,
+      "sourcePivotNormalized": {
+        "x": 0.6859504,
+        "y": 0.93
+      }
+    }
+  ],
+  "limits": [
+    "Les parties cachées par les armures de la référence sont reconstruites ; aucun corps canonique 1:1 n’est établi.",
+    "Le large pagne permanent conserve des bords sur les segments de cuisse ; le contrôle de reconstruction au repos ne certifie pas la continuité en animation.",
+    "La tête garde sa plaque biologique et ses deux yeux. La coiffe head-crown d’adaptation reste exclue des pièces par défaut.",
+    "L’atlas réduit les pièces pour lecture ; il ne constitue pas un nouveau master artistique.",
+    "Aucun test visuel en jeu ni cycle nouveau n’est déclaré dans ce diagnostic."
+  ],
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1"
+}

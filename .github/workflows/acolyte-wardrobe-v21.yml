@@ -1,0 +1,164 @@
+name: Yautja V21 Acolyte Individual Wardrobe QA
+
+on:
+  pull_request:
+    branches:
+      - docs/ownership-customization-alignment-20261207
+    paths:
+      - 'app/game/systems/companionWardrobeV21.ts'
+      - 'app/game/systems/companionArmorDyesV22.ts'
+      - 'app/game/systems/companionArmorDetailsV23.ts'
+      - 'app/game/systems/companionBracerV24.ts'
+      - 'app/game/systems/companionResidence.ts'
+      - 'app/game/CompanionWardrobePanelV21.tsx'
+      - 'app/game/CompanionResidencePanel.tsx'
+      - 'app/game/CompanionQuartersScene.tsx'
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/GameClient.tsx'
+      - 'tests/companion-wardrobe-v21.test.mjs'
+      - 'tests/companion-armor-dyes-v22.test.mjs'
+      - 'tests/companion-armor-details-v23.test.mjs'
+      - 'tests/companion-bracer-v24.test.mjs'
+      - 'tests/companion-bracer-maintenance-v25.test.mjs'
+      - 'tests/companion-residence.test.mjs'
+      - '.github/workflows/acolyte-wardrobe-v21.yml'
+  push:
+    branches: [feature/acolyte-modular-wardrobe-v21-20261208]
+    paths:
+      - 'app/game/systems/companionWardrobeV21.ts'
+      - 'app/game/systems/companionArmorDyesV22.ts'
+      - 'app/game/systems/companionArmorDetailsV23.ts'
+      - 'app/game/systems/companionBracerV24.ts'
+      - 'app/game/systems/companionResidence.ts'
+      - 'app/game/CompanionWardrobePanelV21.tsx'
+      - 'app/game/CompanionResidencePanel.tsx'
+      - 'app/game/CompanionQuartersScene.tsx'
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/GameClient.tsx'
+      - 'tests/companion-wardrobe-v21.test.mjs'
+      - 'tests/companion-armor-dyes-v22.test.mjs'
+      - 'tests/companion-armor-details-v23.test.mjs'
+      - 'tests/companion-bracer-v24.test.mjs'
+      - 'tests/companion-bracer-maintenance-v25.test.mjs'
+      - 'tests/companion-residence.test.mjs'
+      - '.github/workflows/acolyte-wardrobe-v21.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acolyte-wardrobe-v21-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wardrobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: '1'
+    steps:
+      - name: Checkout sources without multi-gigabyte art packs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /next.config.*
+            /eslint.config.*
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+      - name: Use Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked game packages
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test real wardrobe validation and companion save/recruitment contracts
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/companion-wardrobe-v21.test.mjs
+          tests/companion-armor-dyes-v22.test.mjs
+          tests/companion-armor-details-v23.test.mjs
+          tests/companion-bracer-v24.test.mjs
+          tests/companion-bracer-maintenance-v25.test.mjs
+          tests/companion-residence.test.mjs
+      - name: ESLint modified wardrobe and panel
+        run: >-
+          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          app/game/systems/companionWardrobeV21.ts
+          app/game/systems/companionArmorDyesV22.ts
+          app/game/systems/companionArmorDetailsV23.ts
+          app/game/systems/companionBracerV24.ts
+          app/game/CompanionWardrobePanelV21.tsx
+          app/game/CompanionResidencePanel.tsx
+          app/game/CompanionQuartersScene.tsx
+
+  repository-typecheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: '1'
+    steps:
+      - name: Checkout TypeScript sources and project manifests
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /build/
+            /.openai/
+            /content/the-pit/les-masques-brises/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /next.config.*
+            /eslint.config.*
+            /vite.config.*
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+      - name: Use Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked game packages
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Generate project types
+        run: node node_modules/next/dist/bin/next typegen
+      - name: Check TypeScript compilation
+        run: npm run typecheck

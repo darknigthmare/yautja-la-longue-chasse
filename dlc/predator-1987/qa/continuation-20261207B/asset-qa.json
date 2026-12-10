@@ -1,0 +1,85 @@
+{
+  "ok": true,
+  "assets": [
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/dutch-duel-strike-sheet.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1137563,
+      "color_count": ">65535",
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1137717,
+      "content_bounds": [
+        0,
+        9,
+        1238,
+        1254
+      ],
+      "problems": []
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-hunter-duel-strike-sheet.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 1365073,
+      "color_count": ">65535",
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1045464,
+      "content_bounds": [
+        0,
+        0,
+        1244,
+        1254
+      ],
+      "problems": []
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/jungle-hunter-fallen.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2142661,
+      "color_count": ">65535",
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "transparent_pixels": 936367,
+      "content_bounds": [
+        0,
+        9,
+        1524,
+        1024
+      ],
+      "problems": []
+    },
+    {
+      "path": "dlc/predator-1987/v0.4.0/assets/forest-hit-splinters.png",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 441579,
+      "color_count": ">65535",
+      "has_alpha": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "transparent_pixels": 1460022,
+      "content_bounds": [
+        9,
+        31,
+        1214,
+        1208
+      ],
+      "problems": []
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "kind": "READ_ONLY_EXTRACT_OF_PUBLISHED_V274_EVIDENCE",
+  "notNewExecution": true,
+  "references": [
+    {
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/b365b59cfc6bc5b2a423d6acf3612ae5c9d09800/production/continuity-20261209-v274/isles-receiver13-after-01/timing-analysis.json",
+      "sourceGitBlob": "762b734c715867c19aa344a7bba85ebe9440479f",
+      "sourceCommit": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+      "kind": "receiver13-timing",
+      "status": "FAIL",
+      "thresholdsUnchanged": {
+        "voiceStartAgeMs": 250,
+        "poseFreshMs": 750,
+        "maskFlashDurationMs": 560
+      },
+      "metrics": {
+        "requestToSourceSendMs": 2.10009765625,
+        "sourceSendToObserverCallbackMs": 541.2998046875,
+        "mappedVocalAgeMs": 517.2000000011176,
+        "poseAgeAtAdmissionMs": 611.5,
+        "poseFreshAtAdmission": true,
+        "callbackToAudioRefreshMs": 0.599999999627471,
+        "callbackToNextCompletedFrameMs": 269.19999999925494,
+        "previousCompletedFrameToCallbackMs": 1.800000000745058,
+        "startedAfterCallback": 0,
+        "activeAfterCallback": 0,
+        "channelsAfterCallback": 0,
+        "creatingAfterCallback": 0
+      },
+      "findings": [
+        "The only vocal start reached the observer already older than the unchanged 250ms admission window.",
+        "The presentation remained fresh under 750ms.",
+        "The remote audio update ran synchronously within the receipt callback; no source or channel was created for the rejected event.",
+        "The voice sequence was consumed and no later replay was observed.",
+        "The application-exit cleanup gate was not reached. Browser teardown is not a PASS of that gate."
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/b365b59cfc6bc5b2a423d6acf3612ae5c9d09800/production/continuity-20261209-v274/isles-multiclient21-after-01/flash-timing-analysis.json",
+      "sourceGitBlob": "23b629045558c73d8ab15699e389482cd348462d",
+      "sourceCommit": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+      "kind": "multiclient21-flash-timing",
+      "status": "FAIL",
+      "thresholdsUnchanged": {
+        "voiceStartAgeMs": 250,
+        "poseFreshMs": 750,
+        "maskFlashDurationMs": 560
+      },
+      "metrics": {
+        "inputToFirstSendMs": 2.700000001117587,
+        "firstSendToObserverCallbackMs": 612.300048828125,
+        "observerMappedAgeAfterCallbackMs": 611.5,
+        "poseFreshAfterCallback": true,
+        "opticalLifetimeAlreadyExceededAtCallback": true,
+        "callbackToAudioRefreshMs": 0.09999999962747097,
+        "callbackToNextCompletedFrameMs": 264.09999999962747,
+        "localPositiveFrames": 2,
+        "remotePositiveFramesWithinTwoSeconds": 0
+      },
+      "findings": [
+        "Trusted non-repeated KeyL reached a focused canvas with a living masked, cloaked source in normal vision.",
+        "The source submitted presentation 114 carrying flash sequence 2 after 2.7ms and rendered positive native optics in two actual frames.",
+        "The observer received the first event with a still-fresh 611.5ms pose, but its source optical anchor was already older than the 560ms pulse lifetime.",
+        "Following presentations 115 and 116 repeat flash sequence 2 and preserve the original source anchor; they do not restart that expired pulse.",
+        "The next completed observer frame retains the cloaked native peer with maskFlashAt=-100 and zero optical emission.",
+        "The application cleanup gates were not reached. Browser teardown is not a PASS of those gates."
+      ]
+    },
+    {
+      "sourceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/b365b59cfc6bc5b2a423d6acf3612ae5c9d09800/production/continuity-20261209-v274/three-cost-after-v274-visible/verification.json",
+      "sourceGitBlob": "a278c4b573d6e0d14d47b7f539bd89f20bdcb3da",
+      "sourceCommit": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+      "kind": "visible-three-profile",
+      "status": "DIAGNOSTIC_COMPLETE",
+      "samples": 6,
+      "mainThreadOccupancy": {
+        "transparentMs": {
+          "count": 6,
+          "min": 153.5,
+          "median": 176.74999999906868,
+          "p95": 238.09999999962747,
+          "max": 238.09999999962747,
+          "mean": 183.34999999931702,
+          "total": 1100.0999999959022
+        },
+        "textureUpload": {
+          "phase": "color.transparent",
+          "method": "texSubImage2D",
+          "count": 12,
+          "ms": 1093.3999999966472,
+          "maxMs": 140.5
+        }
+      },
+      "scope": "Full IslesMode scene and real lightweight Realtime peer; actual Three shadows, color phases and GL calls. Product sources unchanged by this diagnostic.",
+      "limitations": [
+        "Durations measure synchronous main-thread occupancy around original calls. They are not isolated GPU durations or display/presentation latency.",
+        "Texture.version deltas count needsUpdate requests in native blocks. onUpdate callbacks count Three update paths, not GPU completion or transferred bytes.",
+        "The native texture onUpdate wrapper forwards any original callback with its original this, arguments, result and exception.",
+        "Three0.186.1 resets renderer.info BEFORE shadowMap.render; pass counters include shadows plus color work. Shadow counter deltas are recorded separately.",
+        "scene.stream is nested within scene.prepare; painter measurements are nested within scene.entities. Those nested durations must not be added again to their parents.",
+        "Controls retain additive no-op probe calls and frame accounting. Recorder self-time is a lower bound excluding call-site/return/clock-entry costs and JIT effects.",
+        "The detailed-window difference from bracketing controls is observational: simulation progression, scheduling and GPU work can also cause that difference. No overhead subtraction is applied.",
+        "Warmup is predetermined: 2 completed production renders then 6 samples in each of 3 windows; no selection or retries. Short windows preserve public cloak energy.",
+        "No screenshots, PNG encoding, readPixels, gl.finish, network vocal event or additional animation loop is used during the profile. A setup screenshot is taken before it.",
+        "WebGL methods are forwarded with original this, arguments, result and exception. No additional GL command is inserted. Extension entry points are not wrapped.",
+        "GL call times are synchronous CPU occupancy and may include driver/GPU waits; they are not isolated GPU durations. Timing overhead and GPU queue boundaries prevent causal overhead subtraction.",
+        "Three substage probes and GL wrappers add overhead during detailed samples. Short fixed samples establish attribution and repeated work, not stable hardware FPS.",
+        "This diagnostic does not establish hardware FPS, visual fidelity, multiplayer gameplay acceptance or total end-to-end voice latency."
+      ]
+    }
+  ]
+}

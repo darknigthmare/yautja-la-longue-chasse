@@ -1,0 +1,361 @@
+{
+  "status": "PASS",
+  "newPublicAssets": [
+    {
+      "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-1.png",
+      "bytes": 96536,
+      "sha256": "84a60d3098f5b9d0f01ad48c698224271738c70053b714ebe960951eb302cef9"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-2.png",
+      "bytes": 22570,
+      "sha256": "cc24214e5f418cd1f7b3d48bc2752d306c1846186db42f18e57247428743f3d4"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-3.png",
+      "bytes": 85142,
+      "sha256": "e97101e60248f742c64a0fa8d9a3ef93688284b5210348c09d10aac3225fd72a"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-1.png",
+      "bytes": 80461,
+      "sha256": "a04a566e37ece40fa6f15506b3897157c48e3c4ec50c05644cd256f1692c9577"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-2.png",
+      "bytes": 39924,
+      "sha256": "a4cf725617ce1e3818f7b112a0e147bbfc624dc3ca4c2f418d5f888d37089266"
+    },
+    {
+      "path": "public/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-3.png",
+      "bytes": 46967,
+      "sha256": "17f3181c9376e293950dfdcebc6953feb74aa02c2f8d0865ad767248b0325b0c"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/backpack.png",
+      "bytes": 85498,
+      "sha256": "5ac32e0b404f86f7fb0ed5f1d209c2172874d4ad7c5071c3eef0034bbbe35536"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/belt.png",
+      "bytes": 86203,
+      "sha256": "0560b5162c55556aa4f41f0eed59f879eed294335fccc7b73a09c8488295f12a"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/chest.png",
+      "bytes": 130581,
+      "sha256": "19347f17b626241c1761e8c5617dba1c0580ea933418455e95719583de91eddd"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/dreads.png",
+      "bytes": 132175,
+      "sha256": "9aa35783861d97c8e6e6fcb3341459ba03f36b9116055d536b5211281bae2eec"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/equipped-study.png",
+      "bytes": 2368512,
+      "sha256": "553b1a500e943aaef89408310d369242574696f7d8afd8219e28503d1cf49e32"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/gauntlet-back.png",
+      "bytes": 79266,
+      "sha256": "1407c34360f394690d74a058f12dd7dde7f3600a9b0d30d69b46db55d8731022"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/gauntlet-front.png",
+      "bytes": 72525,
+      "sha256": "758a0c9e765927306804b733d0ad1a76a964a7f8f05871897d25f06ab3a67df9"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/greave-back.png",
+      "bytes": 66545,
+      "sha256": "1c222508beeb9a3f603734d1741e92c6da7c70c09ff075807802c2ba86dfc36e"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/greave-front.png",
+      "bytes": 64554,
+      "sha256": "9dfcfb2cf10254f27f8238d5645a8525c65d2518a4c2feb608b04ca5dc7bb8ed"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/loincloth.png",
+      "bytes": 106484,
+      "sha256": "802d79d634a4c6e98a27ea7bca16f030e8f2c91fc9d324bb73b96f6407671dd8"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/mask.png",
+      "bytes": 129384,
+      "sha256": "7abb9a782e7cc4ec1665b8e015a07e3979cebb0e7992db176f6fbcb68f647f8a"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/shoulder-back.png",
+      "bytes": 83123,
+      "sha256": "75157f803ee706151d2e0147d1b2512128dab78fbd8c1ea5cff4790d72ee0774"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/shoulder-front.png",
+      "bytes": 88650,
+      "sha256": "4656c31a4db7fb2284c11808ed9a430c9b65fbb0335a9efabe1ae021574e3192"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/thigh-armor-back.png",
+      "bytes": 92603,
+      "sha256": "c64ff9dee6bc7b8c9c03a751f38b41d99296036116ab7674b5bcf6e315fdf77f"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-equipment/thigh-armor-front.png",
+      "bytes": 94344,
+      "sha256": "254ccbaf1735b68cfaf939b77b3ad505b81cd9b75cd4cf02fa25d64b3027687d"
+    },
+    {
+      "path": "public/assets/user-variants/series03-bronze-engraved-ref.webp",
+      "bytes": 65250,
+      "sha256": "d1cef11d910a6496910fb39646ce2cd80c6c522aef732f0fe3e0e5cf2c059cc2"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/belt.png",
+      "bytes": 64255,
+      "sha256": "fe0ef30c0d7477717d2797939f2a2bedf40798076433c4bfc61e33288f4e15f2"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/chest.png",
+      "bytes": 118690,
+      "sha256": "046573a26644a2225dcafb50afbe6249af427e61902e921703f5f97f7ef5273a"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/dreads.png",
+      "bytes": 97581,
+      "sha256": "51c9392592ca370c283ab0882075d69a808da336564d0ae3f59d54e5acde291b"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/equipped-study.png",
+      "bytes": 2521962,
+      "sha256": "e5564fbc05f5455c1b58e639d70f55450a10ea848c9e320c74d410b21602ecd7"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/gauntlet-back.png",
+      "bytes": 48907,
+      "sha256": "b0b7241bb662e1cb139fa3945139293dcbd3eabaea30e1faaa572878b4df5f41"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/gauntlet-front.png",
+      "bytes": 53578,
+      "sha256": "abfe0e882f5e2543583aeb75d6a101f3db36bbccfead28543ee71b4cc0b8cfc0"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/greave-back.png",
+      "bytes": 57040,
+      "sha256": "9379276c5a94e112fcf379a43aa7545cccef15fa2cc08ec0085f36ba74cd0dd9"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/greave-front.png",
+      "bytes": 60151,
+      "sha256": "5b7b49ce65b9a3081632b430bf48e9a422d3c76783b9dc543f78093ee5f185fc"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/head-crown.png",
+      "bytes": 108758,
+      "sha256": "2eb7c6778cae701be54dd278f20314d69182aec1ed8e0a80ceafff0569d3e16c"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/loincloth.png",
+      "bytes": 50567,
+      "sha256": "9b0c27a7b1d19846a7c5871ac4fb88f6d69c4e3eb5dceb1d32bfa0980ba9cc4f"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/shoulder-back.png",
+      "bytes": 92869,
+      "sha256": "73a384ad041912e7f469de9b62464cb05170a965bf4bc4ebbd16c82feb2f460a"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/shoulder-front.png",
+      "bytes": 97815,
+      "sha256": "bc580928c117813c171011318033bd75eb362795692741e586dde706f8fe98d3"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/thigh-armor-back.png",
+      "bytes": 62753,
+      "sha256": "86ed63bcba108e936a3bd1e07f222ffd76ff8dec8b7d08ff83b36e6dbf32ac9c"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-equipment/thigh-armor-front.png",
+      "bytes": 63683,
+      "sha256": "6f7e0cba1b1642590c51c55004d2fc49672d70ce72a062bbe9994e960c5bbc35"
+    },
+    {
+      "path": "public/assets/user-variants/series03-green-chitin-warrior-ref.webp",
+      "bytes": 174818,
+      "sha256": "4c1f179016b220401f58850fbc25f9eca758bf23dba5cb222c63033c996a6ae4"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks-ref.webp",
+      "bytes": 56270,
+      "sha256": "dc42e52a43d2401924562bb19225f0e4950922a1fefb459d550dff9eb6326e37"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/belt.png",
+      "bytes": 34215,
+      "sha256": "d3b9cf1f689b81225fc819173d1e7171c7f5f252aff672fc5ea77be75d41493a"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/body-source.png",
+      "bytes": 356943,
+      "sha256": "b85639339b4e32110f72944725944eaa4e5edda94a29ee726b4e568ea5f1ef1a"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/chest.png",
+      "bytes": 107481,
+      "sha256": "19d338b082a1e1a647b8915620a78c989b63b053b4e055025fd5eebf60898dea"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/dreads.png",
+      "bytes": 73008,
+      "sha256": "4f14b8afcb7c13944e642f1ec644ed530c65ec9f4751e8aaf3ac391c7a0bc7ae"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/equipped-source.png",
+      "bytes": 485876,
+      "sha256": "b8c78e133200c3cf54dcb3d0fe2713df5e7b352d8935732dca3d28a47c65bf36"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/foot-back.png",
+      "bytes": 10988,
+      "sha256": "9355bd57a5f395b306e008486df28f4047855bf0159961a3585d5e5160338637"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/foot-front.png",
+      "bytes": 12046,
+      "sha256": "7a9698ad9417adb157e465652794382bef14fd96f6f871bcc5b2110fa691230c"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/forearm-back.png",
+      "bytes": 17562,
+      "sha256": "2107e70eaf2fc47ba4b37854d4e22295f3d90210a498054bc04ab5b9fe6de274"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/forearm-front.png",
+      "bytes": 17705,
+      "sha256": "6d02ec6b6a225234e34b3730c2ebc93ae0eb34a495068bcb364dc7ab287a4ec1"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/full.png",
+      "bytes": 938398,
+      "sha256": "4f4d761617da99378add5fd76ec5a586bfa8841f99bdecb6e3195c3ba0ca7626"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/gauntlet-back.png",
+      "bytes": 28921,
+      "sha256": "defdee852e29b1b845e07ecc9800a3d3e528800ac83d737140d56e24071f5dc7"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/gauntlet-front.png",
+      "bytes": 29342,
+      "sha256": "9d609977e11ea0f2f8aefa495d377c77bd336a698282a311168cf081f4b451a9"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/greave-back.png",
+      "bytes": 31356,
+      "sha256": "6ec6aa69bd181d8f17dbde02ffc3a538a5fd3195e444bee11065a256d6c400e4"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/greave-front.png",
+      "bytes": 31671,
+      "sha256": "b985b0bb890d6d73a2ed68fdcb4b105324fe65705acb1de380e22cd325588f11"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/hand-back.png",
+      "bytes": 10577,
+      "sha256": "a313d70a1eecb9ba068410196123240ec5af4e4c153886dc61ffe02352ce4232"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/hand-front.png",
+      "bytes": 10769,
+      "sha256": "86478d2026e01e0a056965d90129a15ff14ce4b85b494a2eee778b1840beca88"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/head.png",
+      "bytes": 49961,
+      "sha256": "2289a498194810626932c2347d8ef7b36680d52ac6ebc5383563305b421744aa"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/knee-back.png",
+      "bytes": 8837,
+      "sha256": "9a01638f4b7b67c1d0b666cead9cc7ae97e93dfccb19330d3996f57a9f30bfec"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/knee-front.png",
+      "bytes": 9520,
+      "sha256": "ec080b5fe066952ff03118654d64f00531feab17062e825f77b35a0e16eeae48"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/mask.png",
+      "bytes": 60934,
+      "sha256": "d71fcf74951b7ce7b1e7fef75e20877f6514a1719affefd6e64e284fb6c341fe"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/pelvis.png",
+      "bytes": 41582,
+      "sha256": "12affafdf3bd02e794c072011073468479ea3d4e4680f6ec6b2816830d9be623"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/shin-back.png",
+      "bytes": 29835,
+      "sha256": "1ff2ba970aa04488a0c577c2099e6070352167fa892ac6f3fcae99d50cd35541"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/shin-front.png",
+      "bytes": 30270,
+      "sha256": "9c4ad131062db24943edc1159bc052f7752ce454497b17468b94b2a39aa31715"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/shoulder-back.png",
+      "bytes": 38841,
+      "sha256": "13babb0e0b8b388bad45df3513ebec54bb2d3dd6eccefb1e56a61309b2546e1c"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/shoulder-front.png",
+      "bytes": 40156,
+      "sha256": "db70902a4ebf30075650a0e86cd026fcfb14d4a2a0b4441dc21789087bac9893"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-armor-back.png",
+      "bytes": 31387,
+      "sha256": "813053f0ce7bba6d635cb261496043a24b7d19c1104887549bb2ac1bac99105d"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-armor-front.png",
+      "bytes": 31340,
+      "sha256": "7276606262fde39f125c9cc1be2c56a3bd4acb119b9b3fd1aabe4fac62f8fafb"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-back.png",
+      "bytes": 32922,
+      "sha256": "b4f1b39e7b2b1ac5f38718637a114f39b3064b0815bf0b36adef1ee82a51d9fc"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/thigh-front.png",
+      "bytes": 32921,
+      "sha256": "0a966bf3aecdc86ddc330570c27d8b3a2af3f05ecda7dd27f678c33d36f26ad7"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/torso.png",
+      "bytes": 95249,
+      "sha256": "abafefbb662fa1dcbfd0d3e4a309e089def7795386d2a49b0d255a54e0a00118"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/upper-arm-back.png",
+      "bytes": 20560,
+      "sha256": "0f5bcb8b6af2f031c8ae0086f1a1e5a4ab4842bcf0e33d17ac4df357aae0a978"
+    },
+    {
+      "path": "public/assets/user-variants/series03-white-mask-red-streaks/upper-arm-front.png",
+      "bytes": 18879,
+      "sha256": "4a75fa1c93b942b737beabc35f0df59eb8653d5e0ff1d8949bec807d2923d496"
+    }
+  ],
+  "newPublicAssetCount": 70,
+  "series03PublicExpected": 1089,
+  "series03PublicPresent": 1089,
+  "missing": [],
+  "unexpected": [],
+  "auxiliaryDefinition": "Per-character reference plus body-source.png and equipped-source.png are normal compiler outputs, not additional selectable parts."
+}

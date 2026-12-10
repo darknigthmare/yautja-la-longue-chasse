@@ -1,0 +1,6 @@
+Use case: stylized-concept.
+Asset type: ONE transparent fire and ember VFX sprite for a side-scrolling dark science-fiction ship interior.
+Primary request: isolated cluster of several realistic upward orange flames with amber tongues, a pale yellow hot core near the lower center, a small amount of translucent soot curling above, and a few scattered embers. A broad low base with flame tongues rising irregularly. Fire only, with no burning logs, no fuel can, pipe, floor, wall or solid device. Not an explosion and not a magic aura. One complete soft-edged isolated VFX sample intended for subtle looping movement of layers in Canvas 2D, no sprite sheet or grid.
+Art direction: detailed hand-painted realistic cinematic VFX cutout with rich amber/orange against transparent alpha, readable at a small in-game scale. Keep upper smoke translucent and details sparse.
+Composition/technical output: 1024x1024 square, whole flame cluster enclosed within inner 80 percent, ample fully transparent margin around edges and below base. No clipping; true alpha with soft semitransparent flame/smoke edges.
+Exclude: black white or checkerboard background, typography logos watermarks border frame scenery people weapons objects and huge flash.

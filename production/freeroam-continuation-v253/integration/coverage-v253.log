@@ -1,0 +1,20 @@
+{
+  "slots": 34,
+  "profiles": 25,
+  "modularVariants": 49,
+  "modularPartRecords": 1446,
+  "accessoryCollections": 2,
+  "totals": {
+    "referenceCount": 406,
+    "runtimeModuleCount": 72,
+    "modularReferenceCount": 6,
+    "arsenalReferenceCount": 44,
+    "accessoryReferenceCount": 1,
+    "tintStudyCount": 13,
+    "materialStudyCount": 15,
+    "referenceOnlyCount": 255,
+    "producedStudyCount": 5,
+    "missingArtCount": 250
+  },
+  "note": "Source catalog records; modularReferenceCount, arsenalReferenceCount and accessoryReferenceCount count exact live links once per source, including multi-part kits or multiple models. Accessories retain their own body attachments without becoming weapon models. producedStudyCount counts only remaining unlinked studies. No human 1:1 validation is inferred. Unlinked art is not proof that no asset exists in another catalog."
+}

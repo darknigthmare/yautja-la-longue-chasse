@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "baselineCommit": "bf2f02d3065eff26a3b18f3d08935a9fa339530e",
+  "catalogue": {
+    "entries": {
+      "prior": 219,
+      "current": 220,
+      "retainedExactly": 219
+    },
+    "assets": {
+      "prior": 240,
+      "current": 241,
+      "retainedExactly": 240
+    }
+  },
+  "kits": {
+    "prior": 53,
+    "current": 61,
+    "retainedExactly": 53
+  },
+  "nativeFilesChecked": 436,
+  "oldMasters": 240,
+  "oldParts": 196,
+  "errors": []
+}

@@ -1,0 +1,59 @@
+{
+  "status": "FAIL",
+  "startedAt": "2026-12-08T17:59:33.731Z",
+  "baselineCommit": "8cf71f8a",
+  "scope": "interactions",
+  "stage": "current:arsenal-interactions: inspect, filter and equip",
+  "failure": "locator.selectOption: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Famille', { exact: true })\u001b[22m\n\n    at /workspace/scratch/656a90189f5f/yautja-source/scripts/qa-bounded-gallery-v252.mjs:217:55",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "launchArgs": [
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--no-zygote",
+    "--single-process",
+    "--disable-gpu"
+  ],
+  "sourceSha256": {
+    "app/game/ProducedArsenalSection.tsx": "460eb7d1e3bbcf5b3606e4197f9dabf80b15c42abeff087dac262c15f5265f53",
+    "app/game/ProducedArsenalSection.module.css": "e799f6100af8c490528de265c7f3b625b80f1606077e393a55edb37764907400",
+    "app/game/HunterOfficialVariantArchiveV181.tsx": "d9237dcc04248b962ada680575cb6335054c48b9b4d9cb1382521cc47e126850",
+    "app/game/HunterOfficialVariantArchiveV181.module.css": "ac4e5451d905224c4038a6d994fc6370337539d056f431b46c09e7404fea7f45",
+    "app/game/HunterOfficialArsenalChoicesV251.tsx": "e13cfecd9e811d70e34ecadec140e6c921eaec2938902ca5e347756634b30781",
+    "app/game/hunterOfficialArsenalLinksV251.ts": "032ed783e8728596a5e458a51a54d137056cd4213659e034a123e71b1eaf8a3c",
+    "app/game/data/producedArsenal.json": "a400503209f6f6c060baca6e3ff037ed0bf84b99544318ff8ed07e1f2e420980",
+    "tests/browser/bounded-gallery-v252.fixture.tsx": "715b99c0d856e97fca9c20163b86606822852b5d742cd0ebbeeb57470e8a791f",
+    "scripts/qa-bounded-gallery-v252.mjs": "a731cd1d83f50c1ee29fe7feeb611435f01115b0100f5e7e5735a06f42f0e42f",
+    "scripts/lib/read-public-asset-v252.mjs": "e0bee2837c1a8349ef22244cff759c8134ee874adf66bb518a032c1239286b05"
+  },
+  "runs": [
+    {
+      "id": "current:archive-interactions",
+      "mode": "current",
+      "scenario": "archive-interactions",
+      "samples": [],
+      "closed": true,
+      "browserVersion": "158.0.8127.0"
+    },
+    {
+      "id": "current:arsenal-interactions",
+      "mode": "current",
+      "scenario": "arsenal-interactions",
+      "samples": [],
+      "closed": true,
+      "browserVersion": "158.0.8127.0"
+    }
+  ],
+  "results": [
+    "Archive filters reset pagination and remove former previews; draft selection survives filtering, cancel restores saved appearance, confirmation survives durable reload without changing inventory"
+  ],
+  "errors": [],
+  "cleanupErrors": [],
+  "missingLocalAssets": [],
+  "baselineScope": "Historical gallery TSX/CSS only; both variants use the same current production catalogues, image bytes, save code and fixture. Each compared gallery starts in a fresh sequential Chromium process.",
+  "series": "Measurements, archive interactions and arsenal interactions have separate browser lifetimes. Exhaustive arsenal coverage is partitioned by real family filter, with a fresh browser for each family. No continuous full-catalogue cache stress pass is claimed.",
+  "measurements": "DOM images/nodes and decoded dimensions belong only to the mounted gallery. RGBA is width*height*4 per distinct decoded source, an estimate of one backing copy, not browser memory. RSS is sampled separately from Linux /proc for the Chromium process IDs. Response body bytes count image payloads served, not encoded wire overhead or browser memory.",
+  "limits": "Constrained gallery/component experiment with native images. No FPS or full-game performance measurement, and no operating-system cause attributed to V251 crashes. Browser caches may retain decoded images after DOM removal; unmounting removes the gallery's references, not a promise of immediate browser cache eviction. Earlier pre-outage reports are lost and are not recreated here."
+}

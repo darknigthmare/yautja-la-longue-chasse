@@ -1,0 +1,194 @@
+{
+  "schema": "yautja.film-visual-recovery.validation.v1",
+  "date": "2026-12-04",
+  "baseline": "c40bdb3f29091e286aed4bd9f493af529ef93307",
+  "status": "PASS",
+  "scope": "Targeted source recovery and prepared film-reader rendering. No final campaign playthrough or artistic film-fidelity certification.",
+  "tests": {
+    "command": "node --test --test-concurrency=1 tests/archive-film-visuals-20261204.test.mjs tests/archive-dlc-runtime.test.mjs tests/archive-dlc-mausoleum.test.mjs tests/mausoleum-dlc-packaging-20261203.test.mjs",
+    "pass": 23,
+    "fail": 0,
+    "skipped": 0,
+    "log": "film-tests.log",
+    "logDigest": {
+      "bytes": 2562,
+      "sha256": "e6693fae5d8e05b1d641fff97a9604345b91df4233d19bd0d80adcca6b97eb38"
+    }
+  },
+  "lint": {
+    "exitCode": 0,
+    "sourceWarnings": 0,
+    "environmentNotice": "npm Unknown env config http-proxy; no source lint warning",
+    "log": "film-lint.log",
+    "logDigest": {
+      "bytes": 150,
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+    }
+  },
+  "gitDiffCheck": {
+    "exitCode": 0,
+    "output": ""
+  },
+  "browser": {
+    "report": "browser-film-visuals-final/report.json",
+    "digest": {
+      "bytes": 79745,
+      "sha256": "07875ba3dff301d4af28d8036d243d8335bd6b9e2841f29ab7a10ff6c4b4a136"
+    },
+    "checks": 17,
+    "javascriptErrors": 0,
+    "httpErrors": 0,
+    "verifiedInputs": 387,
+    "inputMismatches": [],
+    "scope": "Real prepared Predator 2 V0.3, Killer of Killers V0.5 and AVP V0.5 players under desktop CSP. Real start/codex/buttons and movement; native drawImage calls observed. Later chapters/rooms use existing QA state access, not a campaign playthrough. Bridge owner storage/pause checked. Does not certify completed campaigns, film fidelity, or new artistic animation quality."
+  },
+  "imageInspection": {
+    "reviewer": "assistant visual inspection; not human artistic approval",
+    "predator2": "Original procedural scene preserved. Recovered inventory card appears in the HUD; the source gallery labels its 46 schematic images.",
+    "kok": "Native sheets render Grendel and Back Biter, with Back Biter facing the player. Cryo portraits remain stills. The 56-file source gallery clearly labels 28 studies and the repeated pictograms. Existing block-like art and original UI overlaps are not new film-fidelity work.",
+    "avp": "The actual Codex opens its source section with visible thumbnails and wording identifying 68 provisional source studies.",
+    "captures": [
+      {
+        "path": "browser-film-visuals-final/avp-recovered-source-gallery.png",
+        "bytes": 243517,
+        "sha256": "741bf1923cba3b95fe8c0a20918f4d0313cfe7244c9810f0bfbb20681f622822"
+      },
+      {
+        "path": "browser-film-visuals-final/kok-backbiter-existing-art.png",
+        "bytes": 193388,
+        "sha256": "6591f8df0b6d5337d3b83209ed41de92fab22e29bb5ba0c8bb002f8ff531596f"
+      },
+      {
+        "path": "browser-film-visuals-final/kok-cryo-existing-portraits.png",
+        "bytes": 185881,
+        "sha256": "b5c0cfd03b758dd8ce3606c7ce380f7b3c580df747c310c723534aa65bafa726"
+      },
+      {
+        "path": "browser-film-visuals-final/kok-grendel-existing-art.png",
+        "bytes": 187174,
+        "sha256": "fc59750e21372f44ed1836d77fa4effb2f04f2096facda20e27ecd522a58326a"
+      },
+      {
+        "path": "browser-film-visuals-final/kok-recovered-source-gallery.png",
+        "bytes": 184823,
+        "sha256": "8e783fd077b1ed73e24b8592d4956210c214fc57bfcfc51f1f4262aaa19deeb8"
+      },
+      {
+        "path": "browser-film-visuals-final/predator2-native-scene-inventory-card.png",
+        "bytes": 61841,
+        "sha256": "beb7446272bdcb9bbbd53f7b84363082308b46b406d24379dea49c51daa22c46"
+      },
+      {
+        "path": "browser-film-visuals-final/predator2-recovered-source-gallery.png",
+        "bytes": 283537,
+        "sha256": "68751076f4186e920c00ae7ce0b310ae0f9c27f77d2fb80b5047239f735459c2"
+      }
+    ]
+  },
+  "recovery": {
+    "predator2": {
+      "files": 28,
+      "latestEngine": "0.3.0",
+      "sourceArchive": "0.2.0",
+      "overwriteOfLatestImages": false
+    },
+    "kok": {
+      "candidateFiles": 139,
+      "selectedFiles": 56,
+      "selectedSubjects": 28,
+      "excludedFiles": 83,
+      "latestEngine": "0.5.0",
+      "selection": "Conservative subject comparison, aliases, UI and scene successors; detailed evidence in semantic-selection.json. Some successor links are semantic inferences, not exact image equivalence."
+    },
+    "wholeHeadExactDuplicateCheck": {
+      "head": "c40bdb3f29091e286aed4bd9f493af529ef93307",
+      "comparisons": 84,
+      "duplicateMatches": {
+        "kok": [],
+        "predator2": []
+      }
+    }
+  },
+  "safetyAndCompatibility": {
+    "archiveProgramsExecuted": false,
+    "overlayImagesOnly": true,
+    "latestPathOverwriteRejected": true,
+    "overlaySymlinksRejected": true,
+    "ownerSaveIsolationAndPauseChecked": true,
+    "gameplaySimulationPreservedByVisualAdapters": true,
+    "desktopSourceStampIncludesRecipesSourcesAndOverlays": true
+  },
+  "sourceInputs": [
+    {
+      "path": "app/game/data/archiveDlcCatalogue.json",
+      "bytes": 1650,
+      "sha256": "0f841d8cf734a37508e9156a1e7c42d4d97d05de2c2627378d907428b0c42ebc"
+    },
+    {
+      "path": "scripts/prepare-archive-dlc-runtime.mjs",
+      "bytes": 18357,
+      "sha256": "95f0acc966250ec89d66d67ac92d27fcf157ebf3ce3e244b7b04f5ae1698f855"
+    },
+    {
+      "path": "scripts/stamp-desktop-build.mjs",
+      "bytes": 4186,
+      "sha256": "90720488df5e1589cbc14edabb232efb89adf1a3e56e9da276291f434dfc75cf"
+    },
+    {
+      "path": "scripts/lib/archive-film-visuals-20261204.mjs",
+      "bytes": 21344,
+      "sha256": "39bcc575c79109989c116bdcfb53905b46369fc04e65a611765a60e5c326fe90"
+    },
+    {
+      "path": "scripts/lib/avp-film-visuals-20261204.mjs",
+      "bytes": 9311,
+      "sha256": "a337a13671cdaea4c1e413499a72599c7d6e87a78f8d33febfc261a8afa3d5f9"
+    },
+    {
+      "path": "scripts/qa-film-visuals-20261204.mjs",
+      "bytes": 13283,
+      "sha256": "11d9a4d7cbf50f61f861815f21bf38281b150bbc509cfe4a0f77da0ba0eb2389"
+    },
+    {
+      "path": "tests/archive-film-visuals-20261204.test.mjs",
+      "bytes": 11123,
+      "sha256": "302c288ce5a10e80a2498f0f338c6404176022b2c2fd1c0b963c3254fbc65060"
+    },
+    {
+      "path": "tests/archive-dlc-runtime.test.mjs",
+      "bytes": 10734,
+      "sha256": "d66b5f193550770d2449ed09f7f67fe62223c4ba3812d9603fd54761f219cb5e"
+    },
+    {
+      "path": "tests/archive-dlc-mausoleum.test.mjs",
+      "bytes": 2877,
+      "sha256": "87f3195a40ea6efa5159e6718a8b1d1130f9eb0e9442d58fc431c00b131d2e24"
+    },
+    {
+      "path": "tests/mausoleum-dlc-packaging-20261203.test.mjs",
+      "bytes": 5336,
+      "sha256": "d37253603eb04861e444c9b5303454ec1b66a00acf4cc22c4ce31dc280b27dc2"
+    },
+    {
+      "path": "dlc/predator-2-1990/recovered-art-v0.2.0/provenance.json",
+      "bytes": 18932,
+      "sha256": "a7cfbf7d4d4273d56580a2babbeb6c11e00685a53591852f0e2bb0dfd5048942"
+    },
+    {
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/provenance.json",
+      "bytes": 76381,
+      "sha256": "2d5693660f6a97fabedd30ebb805a9361d73cd0050a5e0d0a7198d1d4462fad6"
+    },
+    {
+      "path": "dlc/killer-of-killers/recovered-art-through-v0.4.0/semantic-selection.json",
+      "bytes": 62510,
+      "sha256": "75f0b85642a6c38cc1ba83a0bfaa24a44e0fb9f08d03844efe3c6ab5ff6473a5"
+    }
+  ],
+  "limits": [
+    "Later KOK rooms are positioned through the existing QA state access; they are not reached by a full playthrough.",
+    "The isolated real readers run with the desktop document CSP; this recipe does not re-test the full Mausoleum host navigation.",
+    "Recovered bytes are verified exactly. No new art or animation was generated in this work and no film frame-for-frame visual certification is claimed.",
+    "Global typecheck/build and final publication are managed by the parent task."
+  ]
+}

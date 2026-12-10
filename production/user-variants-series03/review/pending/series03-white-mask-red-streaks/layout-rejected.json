@@ -1,0 +1,230 @@
+{
+  "id": "series03-white-mask-red-streaks",
+  "full": [
+    34,
+    12,
+    413,
+    987
+  ],
+  "body": [
+    459,
+    13,
+    399,
+    984
+  ],
+  "alphaCutoff": 16,
+  "bodyHandSideBoundary": 0.19,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Masque blanc à deux ouvertures et stries rouges",
+      "crop": [
+        949,
+        10,
+        187,
+        207
+      ],
+      "target": [
+        0.32,
+        -0.007,
+        0.36,
+        0.16158797
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks sombres segmentées",
+      "crop": [
+        1210,
+        10,
+        220,
+        269
+      ],
+      "target": [
+        0.23,
+        0.04,
+        0.54,
+        0.26773254
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron sombre aux témoins rouges",
+      "crop": [
+        1061,
+        230,
+        221,
+        294
+      ],
+      "target": [
+        0.27,
+        0.2,
+        0.46,
+        0.24813652
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche à étages pointus",
+      "crop": [
+        872,
+        247,
+        165,
+        181
+      ],
+      "target": [
+        0.095,
+        0.18,
+        0.26,
+        0.11565004
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière droite à étages pointus",
+      "crop": [
+        1306,
+        246,
+        154,
+        181
+      ],
+      "target": [
+        0.645,
+        0.18,
+        0.26,
+        0.12391075
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche à barre rouge",
+      "crop": [
+        904,
+        442,
+        93,
+        180
+      ],
+      "target": [
+        0.02,
+        0.36,
+        0.2,
+        0.15696302
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit à barre rouge",
+      "crop": [
+        1345,
+        441,
+        101,
+        181
+      ],
+      "target": [
+        0.78,
+        0.36,
+        0.2,
+        0.14533325
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture à boîtiers",
+      "crop": [
+        1057,
+        524,
+        240,
+        83
+      ],
+      "target": [
+        0.26,
+        0.42,
+        0.48,
+        0.06731098
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard gauche à strie rouge",
+      "crop": [
+        1019,
+        610,
+        113,
+        172
+      ],
+      "target": [
+        0.19,
+        0.47,
+        0.25,
+        0.15430067
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Cuissard droit à strie rouge",
+      "crop": [
+        1230,
+        610,
+        110,
+        171
+      ],
+      "target": [
+        0.56,
+        0.47,
+        0.25,
+        0.15758731
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière gauche noire et rouge",
+      "crop": [
+        1017,
+        785,
+        89,
+        208
+      ],
+      "target": [
+        0.18,
+        0.73,
+        0.23,
+        0.21796109
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière droite noire et rouge",
+      "crop": [
+        1238,
+        784,
+        91,
+        210
+      ],
+      "target": [
+        0.59,
+        0.73,
+        0.23,
+        0.21522045
+      ],
+      "rotationDegrees": 0
+    }
+  ],
+  "weapons": [],
+  "notes": [
+    "Génération native depuis le portrait utilisateur; l'édition ciblée retire les dreadlocks de la base pour permettre leur remplacement.",
+    "Sous-combinaison noire opaque et bottes simples permanentes. Le visage sous le masque, les jambes et les pieds hors cadre sont reconstruits; proportions inférieures proposées pour un corps utilisable.",
+    "Aucune arme indépendante ajoutée: aucune arme tenue n'est visible dans la référence.",
+    "Fidélité 1:1 non certifiée; détails de casque, matériaux et proportions nécessitent validation artistique. Ratios des silhouettes d'équipement conservés à l'export."
+  ]
+}

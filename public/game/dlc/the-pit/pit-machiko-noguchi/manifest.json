@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-machiko-noguchi",
+  "fighterId": "machiko-noguchi",
+  "title": "Machiko Noguchi — Aux portes de Ryushi",
+  "stageIds": [
+    "arena-dlc-machiko-noguchi-01",
+    "arena-dlc-machiko-noguchi-02"
+  ],
+  "files": [
+    {
+      "path": "assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-crouch-v34.png",
+      "size": 1861082,
+      "sha256": "68f1271e63b08765ec35a7515047b148fcb329bf3cd9ce3ae4bea83fedbc6022"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-heavy-v34.png",
+      "size": 1884847,
+      "sha256": "a468147d2677c6a28278da8541e9ba5a356e99d6a0b6c8d728601009ab903037"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-hurt-v34.png",
+      "size": 1889095,
+      "sha256": "f561c9010676b2fa3c6da141de6bafe0906d2d8fbea3c0cc8f34fa2b36124dd5"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-light-v34.png",
+      "size": 1775690,
+      "sha256": "c5cff0205e757f54a61c97622d9fa6e81844d775bbcfee77eb5369b7cb37c141"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-medium-v34.png",
+      "size": 1827985,
+      "sha256": "ce8c95535416e6182fe3349e40b377f861d64e7854ee14fd60bb4e9d7d983895"
+    },
+    {
+      "path": "assets/game/sprites/v34/pit/machiko-noguchi/machiko-noguchi-repair-idle-cannon-v34.png",
+      "size": 1813441,
+      "sha256": "c9a288ba1dc97c8463922afe73363ccfa93fe9b21eabfc783f62f2ebe6f94e56"
+    },
+    {
+      "path": "assets/game/sprites/v40/pit/machiko-noguchi/high-guard.png",
+      "size": 1586420,
+      "sha256": "cb1039609eb409aa1237cd1e59dd7f36e8a322ca9fe553cf37ec0d661267a51b"
+    },
+    {
+      "path": "assets/stages/panorama.png",
+      "size": 2697861,
+      "sha256": "7f120271bc4146ac2c2476941e72ecdc7bc6f7e57504606ff9c99b670a858de5"
+    },
+    {
+      "path": "assets/data/fighter.json",
+      "size": 3355,
+      "sha256": "495ab47ee1d361179c7821c718c1feb057fddd303d8b5f5b70322b4359725461"
+    },
+    {
+      "path": "assets/data/animations.json",
+      "size": 25880,
+      "sha256": "b70bb83a40d01d4885a6f141cbf4d7ae5784d50e4e350e3b2ad5031a832b90ed"
+    },
+    {
+      "path": "assets/data/stages.json",
+      "size": 1404,
+      "sha256": "1c1736f2569cabddfe18749e24dacb8e697b0df3c6ac2f2fdcd428f733150f8e"
+    },
+    {
+      "path": "assets/data/challenges.json",
+      "size": 2406,
+      "sha256": "68fb9674bd9144dc079f3b0044de25b5744850f0488a456403b8594dbebbf17d"
+    }
+  ],
+  "content": {
+    "fighterId": "machiko-noguchi",
+    "title": "Machiko Noguchi — Aux portes de Ryushi",
+    "sourceWork": "Aliens vs. Predator — comics Dark Horse",
+    "sourceUrls": [
+      "https://digital.darkhorse.com/books/9bb496a44e944fcda26662b44db247be/aliens-vs-predator-the-essential-comics-volume-1",
+      "https://digital.darkhorse.com/books/47483ce0aec5466783599e38c9d0ac47/aliens-vs-predator-the-original-comics-series-30th-anniversary-edition"
+    ],
+    "sourceVerification": [
+      {
+        "url": "https://digital.darkhorse.com/books/9bb496a44e944fcda26662b44db247be/aliens-vs-predator-the-essential-comics-volume-1",
+        "status": "read",
+        "scope": "Dark Horse confirme la trilogie de Machiko Noguchi : série AVP originale, War et Three World War. Le synopsis ne donne pas le plan exact de Ryushi."
+      },
+      {
+        "url": "https://digital.darkhorse.com/books/47483ce0aec5466783599e38c9d0ac47/aliens-vs-predator-the-original-comics-series-30th-anniversary-edition",
+        "status": "read",
+        "scope": "Recueil officiel de la série originale, scénario Randy Stradley, dessins Phill Norwood et Chris Warner."
+      }
+    ],
+    "continuityNote": "Machiko des comics Dark Horse, distincte de Lex et de Theta. Ryushi et sa colonie servent d’ancrage au premier récit AVP ; les enclos et le quai sont recomposés. Les synopsis éditeur consultés confirment le personnage et ses œuvres, sans fournir les dimensions des installations.",
+    "intro": "Le quai attend encore un départ. Machiko s’interpose dans l’enclos vide : elle connaît le prix d’une chasse qui traverse une colonie.",
+    "ending": "Les portes tiennent et la voie du quai est libre. Machiko garde son choix : porter une marque n’oblige pas à abandonner les siens.",
+    "lore": [
+      "Dark Horse rassemble son parcours dans la série AVP originale, War et Three World War.",
+      "Son intégration à la chasse Yautja ne change pas son identité humaine.",
+      "La colonie sèche et agricole de Ryushi se distingue de la pyramide antarctique du film AVP."
+    ],
+    "narrativeStatus": "Scénario d’exhibition original, sans modification de la fin de l’œuvre source.",
+    "selectable": true,
+    "stages": [
+      {
+        "slug": "enclos",
+        "name": "Enclos de Ryushi",
+        "setting": "Colonie de Ryushi ; aire d’élevage recomposée et désertée.",
+        "visualTheme": "Poussière ocre, barrières agricoles, hangar colonial utilitaire et soleil sec ; aucun animal dans la zone du duel.",
+        "landmarks": [
+          "Barrières de chargement",
+          "Abreuvoir vide reculé",
+          "Hangar de tôle claire",
+          "Passage large vers le quai"
+        ],
+        "canonicalStatus": "Lieu de l’œuvre adapté ; enclos et mesures originaux.",
+        "palette": {
+          "sky": "#795b3c",
+          "ground": "#806648",
+          "accent": "#d3b67d"
+        },
+        "id": "arena-dlc-machiko-noguchi-01",
+        "sector": 0
+      },
+      {
+        "slug": "quai",
+        "name": "Quai colonial",
+        "setting": "Quai de transfert voisin des installations agricoles.",
+        "visualTheme": "Plateforme logistique, conteneurs, conduites et structures d’atterrissage ; même poussière et même lumière que l’enclos.",
+        "landmarks": [
+          "Petite grue de fret arrêtée",
+          "Conteneurs agricoles",
+          "Passerelle vers le hangar",
+          "Conduites reliant les installations"
+        ],
+        "canonicalStatus": "Quai original cohérent avec la colonie ; non reproduction case par case.",
+        "palette": {
+          "sky": "#6c5846",
+          "ground": "#72664f",
+          "accent": "#b7c1b2"
+        },
+        "id": "arena-dlc-machiko-noguchi-02",
+        "sector": 1
+      }
+    ],
+    "connection": {
+      "fromStage": "enclos",
+      "toStage": "quai",
+      "description": "Le portail d’élevage ouvre sur le quai de transfert ; clôture, hangar et conduites restent continus dans le panorama.",
+      "canonicalStatus": "Jonction et distances adaptées pour le jeu de combat latéral.",
+      "competitiveRule": "Aucun dégât de décor ; traversée commune aux deux combattants."
+    },
+    "challenges": [
+      {
+        "id": "machiko-noguchi-challenge-1",
+        "title": "Tenir le passage",
+        "objective": "Remporter un match complet avec Machiko Noguchi.",
+        "kind": "victory",
+        "target": 1,
+        "cosmeticReward": "machiko-noguchi-cosmetic-1",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "enclos",
+          "quai"
+        ],
+        "playerFighterId": "machiko-noguchi",
+        "role": "play-fighter"
+      },
+      {
+        "id": "machiko-noguchi-challenge-2",
+        "title": "Riposte humaine",
+        "objective": "Remporter le match complet après trois contres de technique confirmés.",
+        "kind": "parries",
+        "target": 3,
+        "cosmeticReward": "machiko-noguchi-cosmetic-2",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "enclos",
+          "quai"
+        ],
+        "playerFighterId": "machiko-noguchi",
+        "role": "play-fighter"
+      },
+      {
+        "id": "machiko-noguchi-challenge-3",
+        "title": "Évacuation rapide",
+        "objective": "Remporter le match entier en 100 secondes actives de simulation ou moins, toutes manches comprises.",
+        "kind": "time-limit",
+        "target": 100,
+        "cosmeticReward": "machiko-noguchi-cosmetic-3",
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "enclos",
+          "quai"
+        ],
+        "playerFighterId": "machiko-noguchi",
+        "role": "play-fighter"
+      }
+    ],
+    "rewards": [
+      "machiko-noguchi-cosmetic-1",
+      "machiko-noguchi-cosmetic-2",
+      "machiko-noguchi-cosmetic-3"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "machiko-noguchi-cosmetic-1",
+        "type": "title",
+        "label": "Marque choisie",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "machiko-noguchi"
+      },
+      {
+        "id": "machiko-noguchi-cosmetic-2",
+        "type": "banner",
+        "label": "Poussière de Ryushi",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "machiko-noguchi"
+      },
+      {
+        "id": "machiko-noguchi-cosmetic-3",
+        "type": "profile-frame",
+        "label": "Alliance de la chasse",
+        "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+        "exclusiveToPack": "machiko-noguchi"
+      }
+    ],
+    "rewardPolicy": "Cosmétiques THE PIT uniquement ; progression conservée si le pack est retiré, cosmétiques masqués tant que le pack est absent.",
+    "id": "pit-machiko-noguchi",
+    "stageIds": [
+      "arena-dlc-machiko-noguchi-01",
+      "arena-dlc-machiko-noguchi-02"
+    ],
+    "silhouetteKind": "human",
+    "role": "fighter",
+    "artStatus": "generated",
+    "panorama": {
+      "width": 2172,
+      "height": 724,
+      "groundRatio": 0.8,
+      "viewportWidthRatio": 0.6,
+      "sectorOffsets": [
+        0,
+        0.4
+      ]
+    }
+  }
+}

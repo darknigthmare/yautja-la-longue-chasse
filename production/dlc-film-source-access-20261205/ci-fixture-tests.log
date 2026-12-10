@@ -1,0 +1,30 @@
+✔ the five published portrait records retain their values and order without duplicating Ursa or Harrigan (2.461079ms)
+✔ the new Fugitive consultation reuses its current manifest identity, exact PNG and published provenance (10.150977ms)
+✔ the 2018 adapter inserts only a DOM consultation in its newly attached native Codex box (5.237633ms)
+✔ the 2018 adapter rejects changed or duplicate native insertion points (4.79144ms)
+✔ prepared readers receive only their own candidates without copying portraits or altering native sources (151.405962ms)
+✔ the shared consultation helper leaves absent or already illustrated panels alone (0.764081ms)
+✔ the three fixed portraits reuse the exact current sources and preserve their existing provenance (16.25147ms)
+✔ prepared readers receive only their own fixed portraits while every KOK animation retains its native bytes (132.226419ms)
+✔ Predator 2 restores all 28 omitted images byte-for-byte, overlays no old engine and retains all 18 V0.3 props (25.851888ms)
+✔ image overlays cannot replace current art, introduce scripts, or follow a symlink (13.006159ms)
+✔ KOK recovers only the 56 selected sources and leaves newer creature, event and UI art authoritative (87.625228ms)
+✔ Predator 2 shows recovered equipment as inventory cards without changing actors or simulation (1.124965ms)
+✔ KOK draws only named enemies with existing art, retaining generic enemies and one shared canonical opponent (1.529424ms)
+✔ KOK uses native six-frame and four-frame bounds, action states, and reduced-motion stills (0.739144ms)
+✔ KOK uses still portraits in cryostasis and resolves the actual delivered room backgrounds (0.635107ms)
+✔ the Back Biter's delivered side view faces its actual opponent on either side (0.509308ms)
+✔ Ursa uses the already integrated native candidate and exactly its two existing references (13.752675ms)
+✔ Oni and Warlord keep the exact historical descriptors, pixels and provenance fallback (6.475589ms)
+✔ the prepared KOK reader preserves every native animation and the delivered source script (146.970818ms)
+✔ the Ursa adapter is scoped to the authored KOK profile contract and fails on a changed contract (4.031796ms)
+✔ Harrigan Codex descriptor matches the native candidate and its single film reference without inventing a Git revision (10.401275ms)
+✔ the prepared P2 reader adds Harrigan only as a Codex source while all native and recovered art remains unchanged (39.969452ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1055.357241

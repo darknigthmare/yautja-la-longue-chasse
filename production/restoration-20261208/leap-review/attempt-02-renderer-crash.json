@@ -1,0 +1,1302 @@
+{
+  "status": "FAIL",
+  "sourceHashes": {
+    "app/game/systems/predatorLeap.ts": "b316b7fb0711500c7b196b7d7cb9d96e9a0fcf70e181ebfc911f7a0a9bce8489",
+    "app/game/systems/predatorLeapHunt.ts": "4bc999bebb8ff620ef7fce2197ddb9c623fa905548acba74c17987f4fb8c7bb7",
+    "app/game/hunterLeapPose.ts": "db81ec539d575a064e6f44eb002c8e8521b411aa8d32a38d08bf2bcfa013bbf4",
+    "app/game/HunterRigPreview.tsx": "3fdd4b27095607d91c0b58c6d0e2facb5ad460d11ba791798e9ae2e5203e3762",
+    "app/game/hunterRig.ts": "9bede1fc6d1773ca5e473a3b70f2197168e8300f5ba2d6e7be6f888a8b8b8e74",
+    "tests/browser/predator-leap.fixture.tsx": "aca3bd187d97d9b2ab071c76e946dce943c4f8b6f40b2c02be371ceae2e92adc",
+    "scripts/qa-predator-leap.mjs": "ca38a48625b98b612748021debf9def94552858877b9f7d10877739ac5cdd521"
+  },
+  "viewport": {
+    "width": 1380,
+    "height": 680
+  },
+  "results": [
+    {
+      "morph": "classic",
+      "facing": 1,
+      "phases": 5,
+      "nativePiecesPresent": true,
+      "torsoTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(0.926798, -0.375559, 0.375559, 0.926798, -63.2578, 87.4607)",
+        "matrix(0.894445, -0.447178, 0.447178, 0.894445, -98.4647, 79.6659)",
+        "matrix(0.862976, -0.505244, 0.505244, 0.862976, -105.999, 91.3072)",
+        "matrix(0.948868, -0.315673, 0.315673, 0.948868, -43.7165, 77.7984)"
+      ]
+    },
+    {
+      "morph": "classic",
+      "facing": -1,
+      "phases": 5,
+      "nativePiecesPresent": true,
+      "torsoTransforms": [
+        "matrix(-1, 0, 0, 1, 256, 0)",
+        "matrix(-0.926798, -0.375559, -0.375559, 0.926798, 319.258, 87.4607)",
+        "matrix(-0.894445, -0.447178, -0.447178, 0.894445, 354.465, 79.6659)",
+        "matrix(-0.862976, -0.505244, -0.505244, 0.862976, 361.999, 91.3072)",
+        "matrix(-0.948868, -0.315673, -0.315673, 0.948868, 299.717, 77.7984)"
+      ]
+    },
+    {
+      "morph": "elder",
+      "facing": 1,
+      "phases": 5,
+      "nativePiecesPresent": true,
+      "torsoTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(0.926798, -0.375559, 0.375559, 0.926798, -63.2578, 87.4607)",
+        "matrix(0.894445, -0.447178, 0.447178, 0.894445, -98.4647, 79.6659)",
+        "matrix(0.862976, -0.505244, 0.505244, 0.862976, -105.999, 91.3072)",
+        "matrix(0.948868, -0.315673, 0.315673, 0.948868, -43.7165, 77.7984)"
+      ]
+    },
+    {
+      "morph": "elder",
+      "facing": -1,
+      "phases": 5,
+      "nativePiecesPresent": true,
+      "torsoTransforms": [
+        "matrix(-1, 0, 0, 1, 256, 0)",
+        "matrix(-0.926798, -0.375559, -0.375559, 0.926798, 319.258, 87.4607)",
+        "matrix(-0.894445, -0.447178, -0.447178, 0.894445, 354.465, 79.6659)",
+        "matrix(-0.862976, -0.505244, -0.505244, 0.862976, 361.999, 91.3072)",
+        "matrix(-0.948868, -0.315673, -0.315673, 0.948868, 299.717, 77.7984)"
+      ]
+    }
+  ],
+  "captures": [
+    "classic-right.png",
+    "classic-left.png",
+    "elder-right.png",
+    "elder-left.png"
+  ],
+  "errors": [],
+  "failure": "locator.click: Target crashed \nCall log:\n\u001b[2m  - waiting for locator('[data-leap-facing]')\u001b[22m\n\u001b[2m    - locator resolved to <button data-leap-facing=\"true\">Changer de côté</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n    at /tmp/yautja-restoration-20261208/scripts/qa-predator-leap.mjs:72:140",
+  "native": {
+    "sourceCommit": "724eb64e0c5a7c599b137a4f3057201c80e282df",
+    "publicPrefixes": [
+      "/game/"
+    ],
+    "scope": "Exact committed public bytes served from Git; no visual fidelity or full campaign certification",
+    "assets": [
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+        "mode": "100644",
+        "bytes": 6490,
+        "gitBlob": "2e936b61e9f5635ee06e43d0d115e6a4d78942d7",
+        "sha256": "af57e5c656a0df4297c6a73f5f460ecf9ea43068b952b7042221b80dfbb3fa3a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+        "mode": "100644",
+        "bytes": 5694,
+        "gitBlob": "33f23f18242ff7df706d185437c03b6beb4ae8cd",
+        "sha256": "ac103c84c6adb451e4779ff4c28ca6965cd4484cc96213d90a68fe0a34d75064",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+        "mode": "100644",
+        "bytes": 7344,
+        "gitBlob": "db20ddcaf50deaac88669159bc55894c9fbc7090",
+        "sha256": "7874125aee86e72da4b8013c449b1c4ef0dc77256319a03a7a3dfa6dd8c39959",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+        "mode": "100644",
+        "bytes": 6632,
+        "gitBlob": "dc367abc3f7856dae13b58598fdf5837e4a89ff1",
+        "sha256": "cd92f0deefe6c15deebc0429bc000ecd8985c2f87ef72e7b833f5152d4097aee",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+        "mode": "100644",
+        "bytes": 6838,
+        "gitBlob": "31b3b1528ad48caf949558a06597a334206dcdba",
+        "sha256": "15d09331c50d9dc59828c69dc44de5a6cebff322a6107911555cbcb1eb5492d1",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+        "mode": "100644",
+        "bytes": 9576,
+        "gitBlob": "ea7a5352b3096f3e09a77dd4aa48b7c5612936d3",
+        "sha256": "0d34e7d21f68366fbc0159395e66798452cea56a731b591b62c4f001a79af681",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+        "mode": "100644",
+        "bytes": 6560,
+        "gitBlob": "60c024775abc16a842e0996f082c348056b42dfa",
+        "sha256": "aad6b53951e97f8cff9c2390a5f7836cd471f0b40491fa6772888e2bc06769cc",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+        "mode": "100644",
+        "bytes": 10728,
+        "gitBlob": "f0045219395fb6cfa1918bba94438d62581ede53",
+        "sha256": "6e3a5ea3ee41a3edc7c1e96e136ee0579eed09b12d7deab3dce1fc311e18fee7",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+        "mode": "100644",
+        "bytes": 6562,
+        "gitBlob": "2256707151db47455f938897b5b84d42f511cde0",
+        "sha256": "c8e43e27fb057de7048346b3f3b176029860b32a3c8ce2fec365fe6ea77fe4e4",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+        "mode": "100644",
+        "bytes": 9632,
+        "gitBlob": "ba86131e09a33dc1fdaee4a95bf8669f0e212032",
+        "sha256": "a530fcb2b93dadd0753e7a2ce325cd2d77aca2a3f997e9786d65b501671411ac",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+        "mode": "100644",
+        "bytes": 8984,
+        "gitBlob": "a3189c590236896291526475f17f16439818dec4",
+        "sha256": "5729bb2d559caa2eb14ad100e28973e41e97245b253705a2b3b893dfecaca55b",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+        "mode": "100644",
+        "bytes": 2970,
+        "gitBlob": "da389f92f0b47b7b9523ace10012f36463f544f4",
+        "sha256": "412becddc6cd2b4bf78f61f848fe847afff6ad682850eb430672a498e54ec544",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+        "mode": "100644",
+        "bytes": 6402,
+        "gitBlob": "598dae7e5d22f32098e15efc04d2ecd907577a8e",
+        "sha256": "7d3a8803e0877655c455914f07dd01738c9d40ef4a7fb2051a660b5d89cdee0e",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+        "mode": "100644",
+        "bytes": 5770,
+        "gitBlob": "082f74ab5a3ba5c3da1606332fd91f805069b204",
+        "sha256": "ebdb67e2130b46c3892552d3b77103c2e9c387cbf6616313b1e10c70fbc148de",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+        "mode": "100644",
+        "bytes": 2770,
+        "gitBlob": "25bc5a09cb2bbe0acf5fe9bebaf6737408253097",
+        "sha256": "91ab8f6afadcc6b2fc7577673b976153aa6b7085ee76ee72e57333d9a9d29040",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+        "mode": "100644",
+        "bytes": 3212,
+        "gitBlob": "91cd6993c65b61310d173de21e359bbf2d33656d",
+        "sha256": "b29809aeb1f77aa3a4686eaaaca350535d84dba89f1aab18c478c7edf8f26fc3",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+        "mode": "100644",
+        "bytes": 2906,
+        "gitBlob": "2e651826b4dfdf4abcc4d2c136a4c56d9fa8835c",
+        "sha256": "27545f03f48de88c5f64634f7372e36fd503c0077f6ad39413c4035a0d8b2435",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+        "mode": "100644",
+        "bytes": 4094,
+        "gitBlob": "988de8bfc083eaf9364cc52f0850d525e979a230",
+        "sha256": "b0386958f84f0cd05b76529a3dfbfb8b6989fbc4885a54ff1a76ab93de6706cb",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+        "mode": "100644",
+        "bytes": 4900,
+        "gitBlob": "f524641c70c8ae96a263f596ae13e7096e2ccbfd",
+        "sha256": "df94bf95aa47f8ecba7f6b7756cc576a3b56872041135ad6df0378ae6c8cf2e1",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+        "mode": "100644",
+        "bytes": 6364,
+        "gitBlob": "51bb49a4335b774a5ecc8877ac3308de97fffd0d",
+        "sha256": "4ebbab85960059eee93d4f64f246fab27c6ace6f041dfb20368fa1512777f92a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+        "mode": "100644",
+        "bytes": 5454,
+        "gitBlob": "8afd4fa9bca4b076852b8cc7c25a36a8aeda0164",
+        "sha256": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+        "mode": "100644",
+        "bytes": 8871,
+        "gitBlob": "0f03a181a99ef33b1d844ae7a971f00adf6bb049",
+        "sha256": "06d537a507e7e3d63069d63a7dbf428fdf8b3be414a8c178640e441ee2eeb896",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+        "mode": "100644",
+        "bytes": 11273,
+        "gitBlob": "854dbe8fa6823db29b8a219391d6a0c8fccb1fe6",
+        "sha256": "247c046c81934731abff885e6e7e83d624a065b6f5b20f4da213dd2794d430a9",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+        "mode": "100644",
+        "bytes": 4622,
+        "gitBlob": "74dc7951aa406e9d230466f32c3c045b6973c550",
+        "sha256": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+        "mode": "100644",
+        "bytes": 4315,
+        "gitBlob": "0d9a8864c9330060aa4154eaf5a76446b90f2dfc",
+        "sha256": "6b386b2263aebbe61984c26eb6070d63aaf59a405703bce950c0bd215296a42a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+        "mode": "100644",
+        "bytes": 3037,
+        "gitBlob": "bd7968f85c3b1e97a206390bf5626d27d1666617",
+        "sha256": "b87586db5aaa9edf9a5556cf71b08310beeac932850bbce97db20969df17e245",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+        "mode": "100644",
+        "bytes": 3150,
+        "gitBlob": "0be12efe725dc6d02dff876ab49d64564a8b7983",
+        "sha256": "e79e9bc224421ee36dd780773688b32ab34c6b9f25fa70aa54160acb0be31627",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+        "mode": "100644",
+        "bytes": 2430,
+        "gitBlob": "8ccf54ece7293b333f9f32ae3d382b5af804e1ad",
+        "sha256": "212c859f7d045cc5e77d14728a9d4bdb947b2e4d01cc6509bdb35f7d85940ea7",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+        "mode": "100644",
+        "bytes": 2761,
+        "gitBlob": "ba18f2df0e1e956d8aa49e1bc05d415357f63416",
+        "sha256": "b826703215672156dff05207f990060f354f116b0dc43dd1a544b4a1d0a38272",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+        "mode": "100644",
+        "bytes": 1015,
+        "gitBlob": "2f94f78ddf35703320e0b4c7c390307269bf334d",
+        "sha256": "c14bde01224d96354327256b1fdfb124004b2c65d1db34f32ad98e48992731d9",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+        "mode": "100644",
+        "bytes": 2462,
+        "gitBlob": "e9db04a05b6b7d90ea91f43cbbf00920709439a4",
+        "sha256": "ea30cb687a1e6eb28762dec97495e39951dc655179d8a9270c1b95cffa8ad1b9",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+        "mode": "100644",
+        "bytes": 7340,
+        "gitBlob": "95e1872d5ade5b236fac3bdbfa2484f0c3614af0",
+        "sha256": "d3fdf2267dcd60047cc6d86a56e9fb0531f8540d4c0d9b355f320a4d7ff555cc",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+        "mode": "100644",
+        "bytes": 6088,
+        "gitBlob": "a6c3a028fd0db0600e7fd6fc9805cc80ea733008",
+        "sha256": "30b643e0a6893edfb749262407bff0355ab0dadb782b5d9dc9917ec99764edde",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+        "mode": "100644",
+        "bytes": 2598,
+        "gitBlob": "f6edcbb0fe3596d60097781eef351457d3dd76a2",
+        "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+        "mode": "100644",
+        "bytes": 5364,
+        "gitBlob": "60b011d2ff3a100405378a936a2169909228b767",
+        "sha256": "ec02e3ad7cf7f8360283582825e7cea26d5ff83399c918ff95d595cb4551e297",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+        "mode": "100644",
+        "bytes": 19905,
+        "gitBlob": "f7e08de846e84603e52dbcb26822d7dcb08320f1",
+        "sha256": "06bce0d0732e02ee8bb7a2266ee7bc5a26c3460187252e97c42adbbcf14ecb10",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/sprites/v62/masks/jungle.png",
+        "mode": "100644",
+        "bytes": 2624929,
+        "gitBlob": "1b8a159cc88b2b34fe5aa1ae3e5e1c2452f539dd",
+        "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+        "mode": "100644",
+        "bytes": 4994,
+        "gitBlob": "7ab0a39cc8847087078e54a46d07408f4e9e5cdb",
+        "sha256": "9a685a8edb77c5e4aa451f8afbf1e0661a54e515e3e04aa63fa02775f4efbd60",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+        "mode": "100644",
+        "bytes": 3445,
+        "gitBlob": "cc264cdda28c84822d7613e12c6c3e0f1b4dde7d",
+        "sha256": "66c0f18786f285149ce1926bc36e3c2f2aa06cb16c9ceeb643291e96d3667f47",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+        "mode": "100644",
+        "bytes": 3834,
+        "gitBlob": "b6e478f804781820aba77f812243df1bec334374",
+        "sha256": "fda2af229ced15fe2dd1e00392c0c8a04d149e81ac6a80132e72b8873afb0c46",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+        "mode": "100644",
+        "bytes": 3428,
+        "gitBlob": "598a2c1af4e41dd12e6004d2492f6565cc8d55fd",
+        "sha256": "c984560b64789c115aea2e71a6762252321ec9c45ba590d7383417b0c944b12d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+        "mode": "100644",
+        "bytes": 3345,
+        "gitBlob": "65df2b3d6e4e437a7419bd1798cf503c50e7f714",
+        "sha256": "6a7084386b2675c756099398f7b1d5286a6fc46bb8e32370e785ff1ac513cf5c",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+        "mode": "100644",
+        "bytes": 3314,
+        "gitBlob": "a1451d9fc6c5d9b6a7bb90830a85be1fa8df4a34",
+        "sha256": "5b4b5dafaa6bef4af66fa122570c4a48f91a9b865d921705ba0104203d095a3b",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+        "mode": "100644",
+        "bytes": 1613,
+        "gitBlob": "2ccfe772ecf73d5e3db126babf43eb9dd573ff6e",
+        "sha256": "19562eb1ff7d3b5e3e5b6b11481f4739bb54a0253dad210d2f8e5ef0faeeddb0",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+        "mode": "100644",
+        "bytes": 5729,
+        "gitBlob": "ab145dce975fd3eec5e5f224ca22d46c58e1c9f7",
+        "sha256": "39c224915183c5a2c9cb3d7e53fab87c1570bc5d1e540d3c0d519a0422b7e5d8",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+        "mode": "100644",
+        "bytes": 3254,
+        "gitBlob": "4dd940d96757255106ba8f0da035b2ad63a56721",
+        "sha256": "ed15b7d86f64e7894536ad7b553513dc7a17b7aef57dbc81f8c492186c97b7bf",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+        "mode": "100644",
+        "bytes": 14142,
+        "gitBlob": "a3f9c2dd309561d4b58a1ccdb096ee6e19aa9d25",
+        "sha256": "a7e6741ff184bde8af00b25867c675b1c10835935004f32308dc049c5f50297e",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+        "mode": "100644",
+        "bytes": 4568,
+        "gitBlob": "345949c4aa8e279bcf84407e03783fb066e66a42",
+        "sha256": "394635bb8c9644f78dfd37e14e13dd02fb4bdbd2029ea45563381fc4e6303b4a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+        "mode": "100644",
+        "bytes": 15080,
+        "gitBlob": "bbe19ffc0df9620974205b282e73b71b963744c2",
+        "sha256": "6f6d4ca67e52451c2f824c10dc36bbf5c774340b0d3346b408440dae02019503",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+        "mode": "100644",
+        "bytes": 560,
+        "gitBlob": "ff3783edc5940b53b2c4093cf1cd6d4037e70995",
+        "sha256": "c3cf5fa1829e0068fc7ed7515d6bf697f9aa5959b126f58eb01865de30190a7d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+        "mode": "100644",
+        "bytes": 751,
+        "gitBlob": "9d88653954a813bce4fa376e6202e0fc086bbba7",
+        "sha256": "57468a051bf160e9318360232713fe07421815b253e20c0287a26da04204a11d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/customisation/biomasks/rig-heads/classic-reference.webp",
+        "mode": "100644",
+        "bytes": 905282,
+        "gitBlob": "9ce410ea16c825d2ca11d181c0324839f81f90c7",
+        "sha256": "be437baf62b45a8485339d746537316a82ea6a06a37953d5e20577d0801c0206",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+        "mode": "100644",
+        "bytes": 5052,
+        "gitBlob": "6c1679a95425d704064262de34387122e4b44d8c",
+        "sha256": "e022dac9ef539ea5528bf9ffdd4616dc5fdb51cfb5d75afc72b9eca25de37194",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+        "mode": "100644",
+        "bytes": 4622,
+        "gitBlob": "a3220dbae6cce002618bab5eca6ed7b9cd9f7a5d",
+        "sha256": "81c16340186e56ded7499a9a69ac32a0d1ff1c726a940aba99d2b68aac8e65b1",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+        "mode": "100644",
+        "bytes": 4950,
+        "gitBlob": "09cd5f43fbdd91227300475edd255d38fb124cfe",
+        "sha256": "01cb41c0e0439028151e54a9d0b2dee65d0fd89c19680141bd9effe8415f6fa3",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/thigh-back.webp",
+        "mode": "100644",
+        "bytes": 6606,
+        "gitBlob": "e8e9d6ad7d299044dc964a240fcda84bd10f6021",
+        "sha256": "d4dc9e5cafe7e206f977cf414ec9af1af4569b06b3c88245cb24ed7ea3bdae0e",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/thigh-back.webp",
+        "mode": "100644",
+        "bytes": 1018,
+        "gitBlob": "5eb5ebadf97cdaae643f7b137d9330e9db59c68f",
+        "sha256": "2beb2903e3c8e0926b5d3d13ce6acfaa7d96e4152c0dd802a8fbe4703f5bb240",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-front.webp",
+        "mode": "100644",
+        "bytes": 5350,
+        "gitBlob": "e46292e96211cb1d6b59d75a758cbe9706e86379",
+        "sha256": "9b4cc3715f8d1aab0e848092a58090699457e55b772e1859657ee807addcd0e5",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/shin-back.webp",
+        "mode": "100644",
+        "bytes": 5670,
+        "gitBlob": "639cac3c8e9e7e3c0f2a30aba9d7094e74cb92b8",
+        "sha256": "831e7352b2f1445795d0885d72622535e6500888a2620ce591b1f9d7ca1f92fc",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/customisation/biomasks/rig-heads/elder-reference.webp",
+        "mode": "100644",
+        "bytes": 941830,
+        "gitBlob": "8bb31a2a017132b8d07f8d039d40920431d99cfa",
+        "sha256": "10d157b53786b42ca0a1823a5ea81fed03a726b05e1623a5a09394af5f5c0ab4",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/shin-front.png",
+        "mode": "100644",
+        "bytes": 4994,
+        "gitBlob": "7ab0a39cc8847087078e54a46d07408f4e9e5cdb",
+        "sha256": "9a685a8edb77c5e4aa451f8afbf1e0661a54e515e3e04aa63fa02775f4efbd60",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/pelvis.webp",
+        "mode": "100644",
+        "bytes": 5128,
+        "gitBlob": "8bdb931c82843b27f4d81cb4a2d8082fa302f4f9",
+        "sha256": "7ebc1666d6549d8f74845b8ced85f75dcd67697143743275887ec818d0401105",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/shin-back.webp",
+        "mode": "100644",
+        "bytes": 832,
+        "gitBlob": "66461abccda1e1e7014e63fb31f7a3579cbbd45c",
+        "sha256": "3db09f4f76671bdbb1f0900aed6e543247a80e01b3d07727ba569bced1ffd866",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/caster-muzzle.png",
+        "mode": "100644",
+        "bytes": 751,
+        "gitBlob": "9d88653954a813bce4fa376e6202e0fc086bbba7",
+        "sha256": "57468a051bf160e9318360232713fe07421815b253e20c0287a26da04204a11d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/shin-front.webp",
+        "mode": "100644",
+        "bytes": 6512,
+        "gitBlob": "7a00b8a606f6b84a2d5b81f1b4e4b4fc705aeceb",
+        "sha256": "bc5be303a37d9fc022bfdc34e3395caf2cbfef65aa46129f33934512afe34d59",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/thigh-front.webp",
+        "mode": "100644",
+        "bytes": 2086,
+        "gitBlob": "148e6b3445c04c089d15bdf2604d62bfe12653e1",
+        "sha256": "230c99e4bec554d7b42a277a65ec8aac820d8b32105bc3d1f442d49fa06c8187",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/hand-front.webp",
+        "mode": "100644",
+        "bytes": 468,
+        "gitBlob": "5149f87ba843d21b1f31259079558b8046ad7fee",
+        "sha256": "69ef6928938c4abd00866e3cb94923e6428a1c022a2c774006328bddc680687b",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/foot-back.webp",
+        "mode": "100644",
+        "bytes": 2964,
+        "gitBlob": "cd6f160f5d67876de860f50046e338af4b8efb54",
+        "sha256": "3fed8ffb627f3b82db450e65a3630a1e521bd9b1e95df108a6445ef5dab27e7f",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/thigh-front.webp",
+        "mode": "100644",
+        "bytes": 6678,
+        "gitBlob": "d79b71e968d28f4ecaf2ed136d3458024c06e58e",
+        "sha256": "db8e4723d1fcab57a1f830a143123bba09406a151d8ca76e23572dc134057e4e",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/pelvis.webp",
+        "mode": "100644",
+        "bytes": 9060,
+        "gitBlob": "3cceaeaba1d77c842a1ef758761a44773460c74f",
+        "sha256": "9ed00a1d27fb0b529c7ab9148a9d8c62675c572b3772176473c656d0043ff557",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/foot-front.webp",
+        "mode": "100644",
+        "bytes": 2392,
+        "gitBlob": "2d51eb8c197e0f6c6aa198aa2dc786cadc08e06c",
+        "sha256": "67619a739e949378c70aff7e3b1c78a9c37f25fb35add9c3e52569235314255a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/torso.webp",
+        "mode": "100644",
+        "bytes": 14356,
+        "gitBlob": "fc27b84c5a09887c115a8cf3d4fb60805b4848f1",
+        "sha256": "15c7303dbd9ad9b9b0b34e264b984f47b77a55078be670f126533cb7372fcd28",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/lower-arm-front.webp",
+        "mode": "100644",
+        "bytes": 1960,
+        "gitBlob": "3755edc401fc7e88e261037103bb2c47f6424800",
+        "sha256": "12e20609b03b2e6dea6833e15fea0f6d67e9dfd20274f0c3a0cfef14b31350b2",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-back.webp",
+        "mode": "100644",
+        "bytes": 10186,
+        "gitBlob": "782b8acf7d3a93428bb1904b8aad1d54ffe124d9",
+        "sha256": "7968d9427ab8d533256dc680e0fc722ede1751bbc18673091d602962c244c790",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/hand-back.webp",
+        "mode": "100644",
+        "bytes": 328,
+        "gitBlob": "2abc10e6ac3aae368bbb18f6bd453e1615d347ff",
+        "sha256": "55e2ba77c5f0861877325f26e4ae71d92c76d05e3c15a98deb2109e1a84b0c92",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/hand-back.webp",
+        "mode": "100644",
+        "bytes": 3132,
+        "gitBlob": "1aae863d53915b7d811a9962a4d83024f6684c75",
+        "sha256": "9fd939384b34601a0dc380d2956f474e5dec3e3181cf6d07c840d420aaf5230b",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/chest-classic.png",
+        "mode": "100644",
+        "bytes": 21312,
+        "gitBlob": "d1e149b09b932fc8d5d6f75f3e4426ffb2b68862",
+        "sha256": "1641d5bdcb44bffb573edc15896ec4b89bea0294c64911004558cc036a148f0f",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/shin-back.png",
+        "mode": "100644",
+        "bytes": 4999,
+        "gitBlob": "7d1d8fc3192110cabe75f41cd6c28746e87c99d3",
+        "sha256": "d915cf2c685fda33a92be7d04f8ade5de6c87ba203c3c381380256abbff1d187",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/thigh.png",
+        "mode": "100644",
+        "bytes": 5370,
+        "gitBlob": "b931a9117fcf3661fea527ea545f859eca35b227",
+        "sha256": "33334774f4c162eda22909d3acb8fd5b8e5145b5c0627e0721c9bbca08f96b43",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/caster-mount.png",
+        "mode": "100644",
+        "bytes": 4950,
+        "gitBlob": "09cd5f43fbdd91227300475edd255d38fb124cfe",
+        "sha256": "01cb41c0e0439028151e54a9d0b2dee65d0fd89c19680141bd9effe8415f6fa3",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/bracer.png",
+        "mode": "100644",
+        "bytes": 6927,
+        "gitBlob": "a800d4bc946c978e15ab82b06977cd20b875574c",
+        "sha256": "f5992505bb501c6bae0c0762315722a8dd4f7e839133eb23b223298b480a4a4d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/caster-cannon.png",
+        "mode": "100644",
+        "bytes": 4315,
+        "gitBlob": "0d9a8864c9330060aa4154eaf5a76446b90f2dfc",
+        "sha256": "6b386b2263aebbe61984c26eb6070d63aaf59a405703bce950c0bd215296a42a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/blade-housing.png",
+        "mode": "100644",
+        "bytes": 3345,
+        "gitBlob": "36715974896893668e4fbc80637fbdabf66777b7",
+        "sha256": "e157d83b22c8e39d28d8aa26021cf5f136eff18f39339c80666d30c0acd4489e",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/thigh-lower-front.png",
+        "mode": "100644",
+        "bytes": 3428,
+        "gitBlob": "598a2c1af4e41dd12e6004d2492f6565cc8d55fd",
+        "sha256": "c984560b64789c115aea2e71a6762252321ec9c45ba590d7383417b0c944b12d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/blades.png",
+        "mode": "100644",
+        "bytes": 3312,
+        "gitBlob": "3ec7caf8b3d1629ad66732f29845cdea93c17a84",
+        "sha256": "a2152e87ac4590bb00554e265ea07eedd2b7fdf068c1dbbb575dcdec3c58274d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/caster-yoke.png",
+        "mode": "100644",
+        "bytes": 2761,
+        "gitBlob": "ba18f2df0e1e956d8aa49e1bc05d415357f63416",
+        "sha256": "b826703215672156dff05207f990060f354f116b0dc43dd1a544b4a1d0a38272",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/caster-barrel.png",
+        "mode": "100644",
+        "bytes": 1613,
+        "gitBlob": "2ccfe772ecf73d5e3db126babf43eb9dd573ff6e",
+        "sha256": "19562eb1ff7d3b5e3e5b6b11481f4739bb54a0253dad210d2f8e5ef0faeeddb0",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/gauntlet-factory-lid.png",
+        "mode": "100644",
+        "bytes": 1061,
+        "gitBlob": "9ce0d9e7a8efb86f3750f6842935f32907bd2af6",
+        "sha256": "432834d37a87a56c7331a0bfe39eb022216aad0ca2933546cd421c15acaf0ac1",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/shin-front.webp",
+        "mode": "100644",
+        "bytes": 906,
+        "gitBlob": "8b464d79bfa5375f63dd7ff32f0eea52df060c0c",
+        "sha256": "5719a212ea4da676a9f6ad469b49ce5f39d3739f21b31d59bd2355d162b5cf98",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/lower-arm-back.webp",
+        "mode": "100644",
+        "bytes": 6984,
+        "gitBlob": "b5692855f3319375e23e8acc738f0992bacce06a",
+        "sha256": "ebc1dd5ccd67edc945c0b0a71828c05bc095d8d80ceb5f4a69f2423a227a60e4",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/caster-lowerArm.png",
+        "mode": "100644",
+        "bytes": 2430,
+        "gitBlob": "8ccf54ece7293b333f9f32ae3d382b5af804e1ad",
+        "sha256": "212c859f7d045cc5e77d14728a9d4bdb947b2e4d01cc6509bdb35f7d85940ea7",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/upper-arm-back.webp",
+        "mode": "100644",
+        "bytes": 1814,
+        "gitBlob": "d27f39a3d14d45bd47bd27659830e8bd0418a067",
+        "sha256": "f97bf2b1c35dbcc9f1ab9a3aa804b79e3d8c7e9d5e09da46d62f119adc2ea3ae",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/lower-arm-back.webp",
+        "mode": "100644",
+        "bytes": 1264,
+        "gitBlob": "63da47c9b158865f5bd6c8c9cb6cf3f3ccff1ba1",
+        "sha256": "e0cfbae7a3bae9d1176bd9c2f08ed741e97075a518ab4986104748a72f6c6ee0",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/upper-arm-front.webp",
+        "mode": "100644",
+        "bytes": 1494,
+        "gitBlob": "32b12173db5f0d5aee3e8ee043b11de09fa8ab0f",
+        "sha256": "7851193d7ef5f69f2bdc89c33b433635527a236edf6a7fec7db4941ca00c6dfa",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/lower-arm-front.webp",
+        "mode": "100644",
+        "bytes": 5370,
+        "gitBlob": "5ef9650696f48461a124de5d4c20965f4200e4d9",
+        "sha256": "3579c5b6df057707085ed67767b96d0c2b16ee0e10703455fc42048674c63836",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/hand-front.webp",
+        "mode": "100644",
+        "bytes": 3410,
+        "gitBlob": "af973e8d83a406c07168b682a66b2debd2afc71a",
+        "sha256": "a5328b461cd2582374a304a90a22c12a1718ae2f0087e443c1c6f867fb5b5f0c",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/torso.webp",
+        "mode": "100644",
+        "bytes": 5442,
+        "gitBlob": "cf0df5a3369edbbc572f692594d895ec814167fb",
+        "sha256": "8e5a0d88bd7b40427c3b87343348afa14b31140cf835346b4bfeff3bf454a725",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/shoulder-classic.png",
+        "mode": "100644",
+        "bytes": 8156,
+        "gitBlob": "46317d1bdf785220ef87a5b051f2bc475748e00c",
+        "sha256": "823254a3a118cd1bc8a203728b004b88a733135ad9f9e7bcb7d0f324ee38f8a0",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/belt.png",
+        "mode": "100644",
+        "bytes": 11626,
+        "gitBlob": "4df6b320c90431302b0b7d6895a457aa393af49f",
+        "sha256": "e3060657bf25c2b9c4e38b3d48dd5bd4c576779d9b40ca93df2dc38ce35a5b1c",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/caster-upperArm.png",
+        "mode": "100644",
+        "bytes": 3150,
+        "gitBlob": "0be12efe725dc6d02dff876ab49d64564a8b7983",
+        "sha256": "e79e9bc224421ee36dd780773688b32ab34c6b9f25fa70aa54160acb0be31627",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/thigh-lower-back.png",
+        "mode": "100644",
+        "bytes": 3483,
+        "gitBlob": "27904a1c6d241e5415c2109437e0c210dd67f7e7",
+        "sha256": "0b1206273131b5aaaa97556818ad915993c4805ea5c57bd3eed02b91e7265d27",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/elder/knee.png",
+        "mode": "100644",
+        "bytes": 4652,
+        "gitBlob": "dc0cbac562d85b1d7f815b573ffa1b82f16ebab2",
+        "sha256": "869681892908248c6fbafefd62d3bb681d954d9ce247846e7308574924096177",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/elder/gauntlet-factory-base.png",
+        "mode": "100644",
+        "bytes": 3042,
+        "gitBlob": "409a33ef2e9733cce8628f454c8ee5880f918a60",
+        "sha256": "78b910920f8fb0906916e49d9ed5db27f06c113c0cbabe68a5e295d0d4f872cc",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+        "mode": "100644",
+        "bytes": 6664,
+        "gitBlob": "30f56e60c9ae885296fe8f3abd66457e5d6e70d4",
+        "sha256": "35f9cd0404c217046b0e3f9f71b089d9b1c4b229947cb738c2620a52c10099cd",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-back.webp",
+        "mode": "100644",
+        "bytes": 1712,
+        "gitBlob": "3d0990197bf9dac941ecde73b4a0dca65cbc6ac0",
+        "sha256": "519dc201a2f1d2884e699d674386ca2ba91086ad4e9dbfc3a5ae2ab6a44cbe9c",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+        "mode": "100644",
+        "bytes": 3514,
+        "gitBlob": "5aee757f5db1562b118e80a7a7a388eec8bb4aa7",
+        "sha256": "f8b761ee11d88e170eda7b93d85b05723e99b77b837b3d105308af1fe9f16d99",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-front.webp",
+        "mode": "100644",
+        "bytes": 3830,
+        "gitBlob": "cc3dc3eb4392a2e4c827520d20afb7a38b4f0d73",
+        "sha256": "db585a4ccf4c7fb508f351e7b0489f680ee3097fe9fcd5c298dc11f663516ad5",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+        "mode": "100644",
+        "bytes": 5710,
+        "gitBlob": "fb43818f52e527e910197297220d9b96068fb41d",
+        "sha256": "ba66532112beb58663dc860b80e8241887d720de2068ed35216d33a6f71a82a2",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh-lower-back.png",
+        "mode": "100644",
+        "bytes": 3503,
+        "gitBlob": "a93b1c89ae4207d80088bad4b11e8714be0e173f",
+        "sha256": "850fc06ebed7d158268b86f0eaf743ca194016afc31cc2dc36e31b52f733b17c",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+        "mode": "100644",
+        "bytes": 6756,
+        "gitBlob": "6639a2d4ad0e73f70d0fdd37483ad0711b945795",
+        "sha256": "f7399c729ae833497af231eda02e658d98c8bce0eff9069baeeac9b92aa21e42",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+        "mode": "100644",
+        "bytes": 5392,
+        "gitBlob": "44cf85afee6f08064216d9e0f2a23cdc7fbcf1cd",
+        "sha256": "1656861f1ea89ca8d0649112364535f36f01c8bfc30fd62e7a45a181494c9b49",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-back.webp",
+        "mode": "100644",
+        "bytes": 1374,
+        "gitBlob": "bc3cb226fdf82621c5e12c8b3562404b91af8841",
+        "sha256": "6f84c24a602ba8520780c040cb7e81776957bb1143dcabc6bbc3782ed4f6b3d4",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/thigh-front.webp",
+        "mode": "100644",
+        "bytes": 2846,
+        "gitBlob": "ed41af10c502451d21e6fd4ffa8ee5d0b24f378a",
+        "sha256": "346ca6d4a77c17d3123f315721c2c28442d94de3c64b387962495deb456857af",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+        "mode": "100644",
+        "bytes": 5642,
+        "gitBlob": "48964a1968973286845d3466400f82d70a579bce",
+        "sha256": "a3ebfff4bac56eb182e9e3eb48d307633b5e09a13259e5b9ba15101aac4dfca2",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+        "mode": "100644",
+        "bytes": 3374,
+        "gitBlob": "c9390321817a3cc4f6ed717f1b16780f46c484f5",
+        "sha256": "0561f9040e7cef83b92d39d31d4bf253807c232f42eaba934a30065159b06f79",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-front.webp",
+        "mode": "100644",
+        "bytes": 1198,
+        "gitBlob": "6539294eaf9f8710859da0038dc3ef0d143c09ba",
+        "sha256": "caf7ead6513ca79f82adf79422c31c456de2258fad0d433223eacde673e9f029",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+        "mode": "100644",
+        "bytes": 2888,
+        "gitBlob": "8be38ce1c737ce3b98678672b156fdf4161c650e",
+        "sha256": "fd354e5af0c2f387e33da69b43c74f6783710f81e013062279cb0aee643cd3b4",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/shin-front.webp",
+        "mode": "100644",
+        "bytes": 1246,
+        "gitBlob": "1f03e57e3459b156e3cf31d721930fd0176f4d94",
+        "sha256": "76bba290f7322e23c19f9d67d888116058ca412e90a7abd82317e8431426b26b",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+        "mode": "100644",
+        "bytes": 2326,
+        "gitBlob": "a18e7fbefc40b262b71c40974e8d9d3ad15d5529",
+        "sha256": "468bdb32873f0fb7b398d6827ab26f9ef9be87729c982ef50711e4116385ea56",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/chest-classic.png",
+        "mode": "100644",
+        "bytes": 23627,
+        "gitBlob": "c12dc2c3d0b42d87d28f8b4b6d674d7fff48f24e",
+        "sha256": "65a1c99ce1bdfd0d3ebb9320a1a1eeb92ff457cd8c2bd9992af348d61e67a169",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/customisation/biomasks/rig-heads/super-reference.webp",
+        "mode": "100644",
+        "bytes": 942392,
+        "gitBlob": "c8e828982665c04052c942e9f3131af8bc1e8954",
+        "sha256": "bc2e6a696fa9278a1780206edc67906450ab10cb48b4dd1269d3bfe4f9a7df15",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+        "mode": "100644",
+        "bytes": 10750,
+        "gitBlob": "6abcc542eb916c50f55492ba0064473113fb8fa0",
+        "sha256": "524b2d6730f7075ccb05ee0364bc3844da5803d0887e78c88764e9621f389d25",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/bracer.png",
+        "mode": "100644",
+        "bytes": 8343,
+        "gitBlob": "c1264a6142e08f7cbfac6fb25fe30886fe4824a8",
+        "sha256": "8892554299988a807513e3746b0b1155963841192154b05cc05cad444e8ade9c",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-mount.png",
+        "mode": "100644",
+        "bytes": 4950,
+        "gitBlob": "09cd5f43fbdd91227300475edd255d38fb124cfe",
+        "sha256": "01cb41c0e0439028151e54a9d0b2dee65d0fd89c19680141bd9effe8415f6fa3",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-cannon.png",
+        "mode": "100644",
+        "bytes": 4315,
+        "gitBlob": "0d9a8864c9330060aa4154eaf5a76446b90f2dfc",
+        "sha256": "6b386b2263aebbe61984c26eb6070d63aaf59a405703bce950c0bd215296a42a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/blade-housing.png",
+        "mode": "100644",
+        "bytes": 3345,
+        "gitBlob": "65df2b3d6e4e437a7419bd1798cf503c50e7f714",
+        "sha256": "6a7084386b2675c756099398f7b1d5286a6fc46bb8e32370e785ff1ac513cf5c",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh-lower-front.png",
+        "mode": "100644",
+        "bytes": 3428,
+        "gitBlob": "598a2c1af4e41dd12e6004d2492f6565cc8d55fd",
+        "sha256": "c984560b64789c115aea2e71a6762252321ec9c45ba590d7383417b0c944b12d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shin-front.png",
+        "mode": "100644",
+        "bytes": 4994,
+        "gitBlob": "7ab0a39cc8847087078e54a46d07408f4e9e5cdb",
+        "sha256": "9a685a8edb77c5e4aa451f8afbf1e0661a54e515e3e04aa63fa02775f4efbd60",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-lowerArm.png",
+        "mode": "100644",
+        "bytes": 2430,
+        "gitBlob": "8ccf54ece7293b333f9f32ae3d382b5af804e1ad",
+        "sha256": "212c859f7d045cc5e77d14728a9d4bdb947b2e4d01cc6509bdb35f7d85940ea7",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/gauntlet-factory-base.png",
+        "mode": "100644",
+        "bytes": 3058,
+        "gitBlob": "ec121095388b761a17a3bfe4f3be8785ed316f0b",
+        "sha256": "03c1f2cefcccb1e472ddf0c660e1705b5ab95483742ed1bad3ca0c39075821e4",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-muzzle.png",
+        "mode": "100644",
+        "bytes": 751,
+        "gitBlob": "9d88653954a813bce4fa376e6202e0fc086bbba7",
+        "sha256": "57468a051bf160e9318360232713fe07421815b253e20c0287a26da04204a11d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/gauntlet-factory-lid.png",
+        "mode": "100644",
+        "bytes": 1050,
+        "gitBlob": "6e3f8532f0f5cdaa3bc36b16513d5f683fba6971",
+        "sha256": "3692526a696814508907bccc3bbdc25217e5fe8eb9330d0364b9ebf2022086fb",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+        "mode": "100644",
+        "bytes": 7558,
+        "gitBlob": "7896bb0a89e8a5f6bf18b54212d7c113862ea1e2",
+        "sha256": "e896561eb3d3f90850eeb8abb344b428262cdbc8b2c6710b0f5597805a860f04",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-back.webp",
+        "mode": "100644",
+        "bytes": 318,
+        "gitBlob": "09acfa81f489119df9d331d65c9c523d3cddd47e",
+        "sha256": "c4f3c54720791185879de4f118ae975a878573da416ed0bd7939fb279d47ef86",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-front.webp",
+        "mode": "100644",
+        "bytes": 3194,
+        "gitBlob": "ea53536eddb7b25674a84b6786274a9897e8c914",
+        "sha256": "adc08623f528852f0378d87f20915f048b82f330e817c4f161af90f4f051146d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/lower-arm-back.webp",
+        "mode": "100644",
+        "bytes": 1608,
+        "gitBlob": "cfb2895c7ea9d90253b6be931ae76555a8d9f243",
+        "sha256": "5a9726a8d2511932cd732f8401690e4af21325305d10719a9dcbff33d9dc77cc",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+        "mode": "100644",
+        "bytes": 9304,
+        "gitBlob": "12582bb20612fa8ab96b93b786e9fcb78c40b346",
+        "sha256": "33ceaf45be04aec72cf9dffa10bcc7bc926d5c8cc78b70cbb35db87a9abafa1b",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/upper-arm-back.webp",
+        "mode": "100644",
+        "bytes": 2336,
+        "gitBlob": "180dd7f9c7a3854731da7831c8f054e52b351d84",
+        "sha256": "f934e647854c00bb4b4c0009d6ebd95dad3a2c016dd10ee8ed1f04d8b502dc94",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/torso.webp",
+        "mode": "100644",
+        "bytes": 6838,
+        "gitBlob": "5468386340caaa21d9598d9adf18ff2be62ba0d6",
+        "sha256": "bedcdbac851d463b6c3f080ced53af06cf828e9d41df9c654d65405ea2cc344b",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+        "mode": "100644",
+        "bytes": 14662,
+        "gitBlob": "904c283f8a5e6de8667f785ca6d24c5a52d3abae",
+        "sha256": "0613a4b390845add9c1c555e9a748b5e4ded352598bd871d1a7ac0be79b8ce3e",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/pelvis.webp",
+        "mode": "100644",
+        "bytes": 5526,
+        "gitBlob": "df619c9e4923c8891ce49da6ff8344f35ff92360",
+        "sha256": "a5943324c0f0e03219037f1dc8088452c015f9f131ae697fb6edf8eed396b446",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shoulder-classic.png",
+        "mode": "100644",
+        "bytes": 8871,
+        "gitBlob": "0f03a181a99ef33b1d844ae7a971f00adf6bb049",
+        "sha256": "06d537a507e7e3d63069d63a7dbf428fdf8b3be414a8c178640e441ee2eeb896",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/belt.png",
+        "mode": "100644",
+        "bytes": 12467,
+        "gitBlob": "f3093cbe9efdf5dd6b3e9d8704f6d3a90dcb8383",
+        "sha256": "8a900550cefb5c88826db64f0f879a747e9a4854a9576284a749a36954fb6b3e",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/thigh.png",
+        "mode": "100644",
+        "bytes": 6059,
+        "gitBlob": "25a3f73d149da41c30fafb7a1d15e26565691170",
+        "sha256": "ef8a81a7b7e96f5b21c83dd0462b0fcd63eedc6a8c9b36927effa575b9bb1e40",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+        "mode": "100644",
+        "bytes": 6972,
+        "gitBlob": "39241579cc1c16f6d3bf5132e43f4bcb727f6d09",
+        "sha256": "062138a3a779a98d2c008e23419b93d8661ec1216c4874941fbf1412efa4cb8a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shin-back.png",
+        "mode": "100644",
+        "bytes": 4997,
+        "gitBlob": "c0abb31441d4880215894834bc8d14102d1e8196",
+        "sha256": "a81f32e7e14c10b0aa3bd0c1ace389a9543ebe89319feb3c3845807fe7e0163a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-upperArm.png",
+        "mode": "100644",
+        "bytes": 3150,
+        "gitBlob": "0be12efe725dc6d02dff876ab49d64564a8b7983",
+        "sha256": "e79e9bc224421ee36dd780773688b32ab34c6b9f25fa70aa54160acb0be31627",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/blades.png",
+        "mode": "100644",
+        "bytes": 3314,
+        "gitBlob": "a1451d9fc6c5d9b6a7bb90830a85be1fa8df4a34",
+        "sha256": "5b4b5dafaa6bef4af66fa122570c4a48f91a9b865d921705ba0104203d095a3b",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-yoke.png",
+        "mode": "100644",
+        "bytes": 2761,
+        "gitBlob": "ba18f2df0e1e956d8aa49e1bc05d415357f63416",
+        "sha256": "b826703215672156dff05207f990060f354f116b0dc43dd1a544b4a1d0a38272",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/knee.png",
+        "mode": "100644",
+        "bytes": 4622,
+        "gitBlob": "74dc7951aa406e9d230466f32c3c045b6973c550",
+        "sha256": "4387b1f8d4ab35c990e85a48f18b174da6cfd73e8c0ea2cf86b501ca95d93a08",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-barrel.png",
+        "mode": "100644",
+        "bytes": 1613,
+        "gitBlob": "2ccfe772ecf73d5e3db126babf43eb9dd573ff6e",
+        "sha256": "19562eb1ff7d3b5e3e5b6b11481f4739bb54a0253dad210d2f8e5ef0faeeddb0",
+        "transport": "immutable-git-blob"
+      }
+    ],
+    "serverErrors": [],
+    "httpErrors": []
+  },
+  "limits": [
+    "Native modular poses inspected; gameplay is covered separately by real Hunt runtime/browser checks",
+    "PHG-inspired authored animation, no frame-by-frame 1:1 validation",
+    "No gamepad leap binding is added; keyboard and pointer/touch hold are supported"
+  ]
+}

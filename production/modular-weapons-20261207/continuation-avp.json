@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "baselineCommit": "f9fb7f86ee45877d10f5a42f78f4a0a06a4960d1",
+  "scope": "Six previously generated AVP masters connected; three pixel-exact extracted independent support arms. Snapshot before further continuation.",
+  "newlyGeneratedImages": 0,
+  "integratedMasterIds": [
+    "scar-plasma-caster-avp",
+    "celtic-plasma-caster-avp",
+    "chopper-plasma-caster-avp",
+    "scar-wrist-blades-avp",
+    "celtic-wrist-blades-avp",
+    "chopper-right-gauntlet-avp"
+  ],
+  "extractedSupportIds": [
+    "scar-articulated-arm-avp",
+    "celtic-articulated-arm-avp",
+    "chopper-articulated-arm-avp"
+  ],
+  "counts": {
+    "kitsBefore": 32,
+    "kitsAfter": 41,
+    "partsBefore": 112,
+    "partsAfter": 137,
+    "arsenalEntriesBefore": 195,
+    "arsenalEntriesAfter": 204,
+    "arsenalAssetsBefore": 216,
+    "arsenalAssetsAfter": 225,
+    "weaponModelsAfter": 202
+  },
+  "masterPreservation": [
+    {
+      "id": "scar-plasma-caster-avp",
+      "sha256": "e854b04696d84326ae7743ed44d885329f166f15889ec9898e87aba406ecee6d",
+      "identicalToBaseline": true
+    },
+    {
+      "id": "celtic-plasma-caster-avp",
+      "sha256": "a378be08fbecb7fa8f69c177d1caeda0311ac626a4da316e07d49367bfea1c24",
+      "identicalToBaseline": true
+    },
+    {
+      "id": "chopper-plasma-caster-avp",
+      "sha256": "8502b9ca51f319d40a0094ca5656d9caed1c72c749d72d36bcbff6459d1ebfba",
+      "identicalToBaseline": true
+    },
+    {
+      "id": "scar-wrist-blades-avp",
+      "sha256": "8036265e0d51c35c5d3636c938489bcbbf8633a8e8c07bae9d063399f56a4882",
+      "identicalToBaseline": true
+    },
+    {
+      "id": "celtic-wrist-blades-avp",
+      "sha256": "85905b71b80c1ed7adb035961f256fc8542dc0d3c767295bcc00a31355380a9e",
+      "identicalToBaseline": true
+    },
+    {
+      "id": "chopper-right-gauntlet-avp",
+      "sha256": "c3882bbd4bff60aeb933806f436bdb0461953b1bef391881e0282e1320e85f17",
+      "identicalToBaseline": true
+    }
+  ],
+  "retention": {
+    "entries": {
+      "retainedIdentically": 195,
+      "expected": 195,
+      "orderPreserved": true
+    },
+    "assets": {
+      "retainedIdentically": 216,
+      "expected": 216,
+      "orderPreserved": true
+    }
+  },
+  "supportScale": [
+    {
+      "id": "scar-articulated-arm-avp",
+      "sourceMasterId": "scar-plasma-caster-avp",
+      "sourceScale": 1,
+      "rigScaleError": 0.0
+    },
+    {
+      "id": "celtic-articulated-arm-avp",
+      "sourceMasterId": "celtic-plasma-caster-avp",
+      "sourceScale": 1,
+      "rigScaleError": 0.0
+    },
+    {
+      "id": "chopper-articulated-arm-avp",
+      "sourceMasterId": "chopper-plasma-caster-avp",
+      "sourceScale": 1,
+      "rigScaleError": 0.0
+    }
+  ],
+  "verification": {
+    "compiler": {
+      "command": "node scripts/build-modular-weapons.mjs --check",
+      "exitCode": 0,
+      "result": {
+        "checked": true,
+        "weapons": 41,
+        "kits": 41,
+        "parts": 137
+      },
+      "log": "continuation-avp-build-check.log"
+    },
+    "tests": {
+      "command": "node --test tests/modular-weapons.test.mjs",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": "continuation-avp-modular-tests.log"
+    },
+    "profileExport": {
+      "command": "node production/modular-weapons-20261207/gameplay/export-profiles.mjs",
+      "installedWeaponModels": 202,
+      "batchWeaponModels": 41,
+      "rejectedIds": []
+    }
+  },
+  "artReview": {
+    "inspected": [
+      "all six AVP native images",
+      "City Hunter native cannon",
+      "Celtic extracted cannon and support",
+      "Scar extracted support"
+    ],
+    "celticCorrection": "Replaced flat horizontal boundary with inspected polygons so the entire rear circular cap stays on the cannon and the bracket retains its left rim. No source pixels changed.",
+    "status": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "limitations": [
+      "Source projection, surface details and physical dimensions remain generated interpretations.",
+      "Low-alpha fringe/halo present in native source remains retained; no post-generation removal or repainting.",
+      "Newly exposed faces behind cannon/support junctions are absent, not synthesized.",
+      "City Hunter native cannon has no articulated support visible, so no support asset can be extracted from it.",
+      "No complete mission, browser traversal or artistic human approval claimed by this report."
+    ]
+  },
+  "unfulfilled": [
+    {
+      "id": "city-articulated-arm",
+      "status": "missing-reference-and-native-master",
+      "reason": "City caster master depicts only cannon housing and muzzle section; articulated arm is absent."
+    }
+  ],
+  "restoredCheckoutInputs": [
+    {
+      "path": "public/game/assets/v15/trophies/manifest.json",
+      "source": "HEAD",
+      "bytes": 13990,
+      "reason": "Required by save.ts dependency graph in modular tests; restored byte-identically."
+    }
+  ],
+  "sourceHashes": {
+    "production/modular-weapons-20261207/spec.json": "afaa0c03ec0504de5c64bd3d1e8f5dc998372b7808b4d43cc2b15c9c2fc2e491",
+    "production/modular-weapons-20261207/compiled-arsenal.json": "f0480bd715ac500b9772eac4a8babbe233f38bc1e20d76106f399d474fc30831",
+    "app/game/data/modularWeaponKits.json": "3fc7cf8c356ab7d1e5ea74513e97af76059304e8cb3f006d8f59e30885ea38b0",
+    "app/game/data/producedArsenal.json": "ce1230e7120e25b9b5a5c4c6d481cc6de4114a2106a7da8f5199917905f3a9dc"
+  }
+}

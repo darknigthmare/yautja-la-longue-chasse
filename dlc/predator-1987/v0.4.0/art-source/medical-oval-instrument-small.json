@@ -1,0 +1,58 @@
+{
+  "assetId": "medical-oval-instrument-small",
+  "engine": "built-in image_gen.imagegen",
+  "date": "2026-12-07",
+  "prompt": "Use case: style-transfer. Asset type: a single isolated transparent game-prop sprite matching Yautja The Long Hunt's Predator (1987) medical assets. Render ONLY the small round-oval instrument in the upper RIGHT portion of the medical-kit lid in reference 1. It is the smaller metal oval disk above and behind the angular clamp, NOT the large spoon-shaped curved instrument beside the hinge. Reference 1 is the primary shape; reference 2 is the existing hand-painted semi-realistic metallic art direction. Match the small smooth slightly oblique oval silver-gray disk and its thin dark straight cylindrical stem. The head has a soft metallic bevel and restrained silver reflection; the stem appears blackened steel. Show this one object alone upright with the disk at top, and a simple slender handle continuing down. Reconstruct the short part hidden behind the clamp conservatively, without added controls or ornamental mechanisms. Keep total stem length about three head-heights and head width about twice stem's thickest grip, no oversized hook, no invented green liquid. Complete silhouette fully visible within transparent padding, sharp sprite edges, muted dark steel, subtle wear. Preserve film shape and proportions as far as seen. True alpha background, no checkerboard, no floor, no case, no other instruments, no hands or characters, no text, no glow.",
+  "references": [
+    {
+      "role": "film geometry",
+      "path": "/workspace/scratch/c4a5c7de4410/film-completion/refs-medical-vehicle/predator1-bluray-345.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-345.jpg",
+      "sha256": "811fc6a5097ccb3a79261fbf663bd2bff60528f8f9254fce7973dc6e65df0cb6"
+    },
+    {
+      "role": "existing art direction",
+      "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/medical-kit-open.png",
+      "sha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b"
+    }
+  ],
+  "humanFilmReview": false,
+  "filmFidelity": "Reference-guided; unverified 1:1, partially occluded surfaces conservatively reconstructed",
+  "transparentBackgroundRequested": true,
+  "postProcessing": "None. Native PNG byte-for-byte copy.",
+  "selectedNativeSource": "/workspace/scratch/c4a5c7de4410/generated_images/exec-f4fce679-249e-4f91-9406-820a7fdaaef7.png",
+  "output": {
+    "path": "/workspace/scratch/c4a5c7de4410/film-completion/generated-medical-vehicle/medical-oval-instrument-small.png",
+    "sha256": "2d9b23e6b9984c0dde870becdf3a5a076087d63d7f17f78db6dda56e1f32ba8f",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "bytes": 1037647
+  },
+  "review": {
+    "generated": true,
+    "nativeAlphaVerified": true,
+    "visualInspected": true,
+    "integrated": false,
+    "testedInGame": false,
+    "humanFilmReview": false
+  },
+  "id": "medical-oval-instrument-small",
+  "file": "assets/medical-oval-instrument-small.png",
+  "sha256": "2d9b23e6b9984c0dde870becdf3a5a076087d63d7f17f78db6dda56e1f32ba8f",
+  "frames": 1,
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "label": "Petit instrument ovale du médicomp",
+  "limitations": [
+    "Forme guidée par les instruments visibles en345/348 et la fourche visible en350 ; petites surfaces et parties masquées reconstruites."
+  ],
+  "runtimeUsage": "scene",
+  "runtimeIntegrated": true
+}

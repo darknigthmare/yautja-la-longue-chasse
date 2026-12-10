@@ -1,0 +1,130 @@
+{
+  "taskDate": "2026-12-06",
+  "status": "PASS_TARGETED_CHECKS",
+  "artisticStatus": "generated-unvalidated",
+  "nativeBodies": 6,
+  "publishedCutouts": 78,
+  "uniquePngHashes": 33,
+  "newDrawings": 0,
+  "exportCheck": {
+    "outputs": 80,
+    "changed": 0,
+    "status": "PASS"
+  },
+  "tests": [
+    {
+      "files": [
+        "tests/produced-arsenal-aim.test.mjs",
+        "tests/hunter-caster-colors-lot14.test.mjs",
+        "tests/produced-bow-nocking-lot16.test.mjs",
+        "tests/rig-equipment-forearm-fit.test.mjs",
+        "tests/hunter-native-outfits.test.mjs",
+        "tests/homeworld-hunter-armor-v114.test.mjs"
+      ],
+      "passed": 43,
+      "failed": 0,
+      "stage": "accessory and Homeworld integration before optional dreadAngles forwarding"
+    },
+    {
+      "files": [
+        "tests/hunter-native-accessories.test.mjs",
+        "tests/gauntlet-mission-v141.test.mjs"
+      ],
+      "passed": 8,
+      "failed": 0,
+      "stage": "final pass including explicit Homeworld dread angles"
+    }
+  ],
+  "actualCanvasGeometryCases": 2808,
+  "lint": {
+    "status": "PASS",
+    "note": "Targeted 11-file lint; informational Babel large-file notice for HuntCanvas only."
+  },
+  "browser": {
+    "report": "production/mounted-perspective-20261206/native-accessories/browser/report.json",
+    "sha256": "d189337b97abf1b287843d5986bda5a55f5f04ccb5c672ccdd53e98d588af033",
+    "status": "PASS",
+    "observations": 14,
+    "captures": 11,
+    "sourceChangesDuringRun": [],
+    "maximumFootFrameDifference": 0,
+    "zoneAlphaMismatches": 0,
+    "forcedFallbacks": 1
+  },
+  "manualVisualReview": {
+    "reviewed": [
+      "classic-native-idle",
+      "elder-native-idle",
+      "super-native-idle",
+      "feral-native-idle",
+      "huntress-native-idle",
+      "young-native-idle",
+      "classic-running-left-open",
+      "classic-climbing-left-retracted",
+      "super-wolf-custom-colors",
+      "super-failed-cut-original-open-lid"
+    ],
+    "findings": [
+      "Six static/native-equipped frames and feet agree.",
+      "Wrist housings stay on their forearms and the caster remains articulated.",
+      "Wolf custom colors and the selected shell are preserved.",
+      "The isolated Canvas panel exposes accessory motion; it is not a full campaign scene.",
+      "The climbing pose extends beyond this fixed diagnostic frame. No cinematic 1:1 approval is claimed."
+    ]
+  },
+  "sourceHashes": {
+    "app/game/hunterNativeAccessories.ts": "0f46157197fd6e98f5e11e1e5b08d4f45accf0e718af730f5a881e51dda5ae1a",
+    "app/game/hunterNativeAccessoryData.json": "7e37f97364fea85e0e5bd1f61b1ea9bd7e8b6f9e2c55c37d3bc426880e1aac7e",
+    "app/game/HomeworldModularHunter.tsx": "749854d93e7b8fc18fb40e007220445afb400c6725b23906c57933c52572a37d",
+    "app/game/HuntCanvas.tsx": "ebb05a79d73198b219d30d3f8657f2268d186b7e1fcf0c8a0fa93636ca6366ca",
+    "scripts/export-native-accessories.mjs": "421ba2ac5c2e72b4b3c49581d6bb38ccfed176b246bcd1a3b2799070571fa407",
+    "scripts/qa-native-accessories.mjs": "f316dcb481b9d77edd5850aee4ce8d8050ef3f11f457a9e4a9abccf295862c4e",
+    "tests/browser/native-accessories.fixture.tsx": "d2b98578dff50dfcc93ca9b9d99d122b1729161b4cdc20633a0acf79c5a3135f",
+    "tests/produced-arsenal-aim.test.mjs": "0e86345caa68c0ee4505c0886def68c280d01266f346d0b376ffe5fc1f795027",
+    "tests/hunter-caster-colors-lot14.test.mjs": "7eedffea1287a08aaad4ec6ad39ece6afa15eb2a99acf212697c9319ca4f0024",
+    "tests/produced-bow-nocking-lot16.test.mjs": "a531eb636287c88c50d906bb9ff4e953dfcf2f61a7555df4197b1b5d0366c778",
+    "tests/rig-equipment-forearm-fit.test.mjs": "7d29f53234f7b066870b17a577c1aa7100448fcb3f4eea5112a276c885e88e79",
+    "tests/hunter-native-outfits.test.mjs": "dddf0e00cafaaf6f23ce0c50e9b7d4cba5468fba878a563b3405e07f5bc6914b",
+    "tests/homeworld-hunter-armor-v114.test.mjs": "779e57c9b93c71e93184b2865411e398ded27a94403b1cde388aa06897aa4651",
+    "tests/hunter-native-accessories.test.mjs": "59ce3e0e3ef964bbdc3f487882de786752aba76747ddf9e1a88a1856e8df08a1",
+    "tests/gauntlet-mission-v141.test.mjs": "cd65f74a3547911c7dab2b02bb82cf57c3e086dbc705bb1580198b61246487b6"
+  },
+  "intermediateAttempts": [
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "status": "RESOURCE_LIMIT",
+      "exitCode": 134,
+      "heapLimitMiB": 2048,
+      "diagnostic": "Ineffective mark-compacts near heap limit; JavaScript heap out of memory. No TypeScript result.",
+      "nextGate": "Parent owns combined typecheck with increased heap after final freeze."
+    },
+    {
+      "command": "browser fixture initial development passes",
+      "status": "CORRECTED_HARNESS",
+      "diagnostic": "Resolved provider through build/index.js; scoped select[data-pose] to avoid matching production data-pose markers. No product change was required for these fixture failures."
+    }
+  ],
+  "sharedComponentRecheck": {
+    "reason": "Rerun after isolated profile crossfade correction in HunterRigPreview",
+    "status": "PASS",
+    "previousBrowserProof": "production/mounted-perspective-20261206/native-accessories/browser-before-profile-crossfade/report.json",
+    "captureCount": 11,
+    "changedCapturesComparedWithPrevious": [
+      "classic-native-idle.png",
+      "classic-climbing-left-retracted.png"
+    ],
+    "sourceHashes": {
+      "app/game/HunterRigPreview.tsx": "e32a986578a66909f6c06175f710c4b6e559178a93d06090d64a49925d74f1ee",
+      "app/game/HomeworldModularHunter.tsx": "749854d93e7b8fc18fb40e007220445afb400c6725b23906c57933c52572a37d",
+      "app/game/HuntCanvas.tsx": "ebb05a79d73198b219d30d3f8657f2268d186b7e1fcf0c8a0fa93636ca6366ca",
+      "app/game/hunterNativeAccessories.ts": "0f46157197fd6e98f5e11e1e5b08d4f45accf0e718af730f5a881e51dda5ae1a",
+      "app/game/hunterNativeAccessoryData.json": "7e37f97364fea85e0e5bd1f61b1ea9bd7e8b6f9e2c55c37d3bc426880e1aac7e",
+      "app/game/hunterRig.ts": "9bede1fc6d1773ca5e473a3b70f2197168e8300f5ba2d6e7be6f888a8b8b8e74",
+      "app/game/hunterPieceZonesV148.ts": "cb58a9a6b7435db9444ccb5bbdbb7e8b32cc8fb27dd734097e33ef5b5ab4d09a",
+      "app/game/hunterCasterColorsV188.ts": "8ae0fcee49d0f5d6987e6ec855dfa2d515e080a6dc3aec73907bd6aaee82b44e",
+      "app/game/systems/gauntletRigSpritesV139.ts": "c3efc9436b5593f22278a5981a7a3992470bd0969a7ae99b40e67cd38216904b",
+      "tests/browser/native-accessories.fixture.tsx": "d2b98578dff50dfcc93ca9b9d99d122b1729161b4cdc20633a0acf79c5a3135f",
+      "scripts/qa-native-accessories.mjs": "f316dcb481b9d77edd5850aee4ce8d8050ef3f11f457a9e4a9abccf295862c4e"
+    }
+  }
+}

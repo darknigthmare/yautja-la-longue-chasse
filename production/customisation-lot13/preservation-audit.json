@@ -1,0 +1,1778 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "auditor": "body_sources_lot13",
+  "baseCommit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+  "gitHeadAtAudit": "6198593cf9357e267ae1f0a8d03ce7171a7dd69a",
+  "startedAtUtc": "2026-12-05T01:51:26.534451+00:00",
+  "completedAtUtc": "2026-12-05T01:51:27.459232+00:00",
+  "readOnlyAudit": true,
+  "outputOnly": "production/customisation-lot13/preservation-audit.json",
+  "scope": [
+    "25 PNG corps historiques : égalité des bytes, SHA256 et identifiant blob Git.",
+    "57 PNG arsenal historiques : égalité des bytes, SHA256 et identifiant blob Git.",
+    "25 anciennes lignes de corps et 7 politiques : objets JSON complets inchangés, identifiants et ordre relatif conservés.",
+    "57 anciennes lignes d’actifs arsenal : objets complets inchangés, y compris bounds, pivot, muzzle et registration.",
+    "38 anciennes entrées arsenal : objets complets, identités, groupements et références visuelles inchangés.",
+    "Seuls les nouveaux actifs Alpha, Viking Battle Axe et Valkyrie Norse Hammer du LOT13 sont admis comme ajouts."
+  ],
+  "exclusions": [
+    "Modifications intentionnelles de logique anatomique, de lames et de rendu runtime : hors périmètre de cet audit de données/bytes.",
+    "Les preuves historiques ne sont pas réécrites par cet audit.",
+    "Cet audit ne constitue pas une validation artistique ou une certification1:1."
+  ],
+  "method": "PNG : comparaison directe des bytes du blob immuable avec le fichier worktree. Lignes JSON : égalité profonde et SHA256 de JSON canonique UTF-8, clés triées et sans espaces. Les hashes complets des catalogues peuvent changer avec les ajouts explicites.",
+  "catalogueSnapshotStableDuringAudit": true,
+  "historicalPngExpected": 82,
+  "historicalPngUnchanged": 82,
+  "imageGroups": [
+    {
+      "prefix": "public/assets/produced-bodies",
+      "expectedHistoricalCount": 25,
+      "baseCount": 25,
+      "unchangedCount": 25,
+      "worktreeCount": 26,
+      "addedPaths": [
+        "public/assets/produced-bodies/classic-balanced-alpha-equipped-front-lot13.png"
+      ],
+      "unexpectedAddedPaths": [],
+      "historicalAssets": [
+        {
+          "path": "public/assets/produced-bodies/berserker-neca-equipped-front-lot12.png",
+          "baseBytes": 2140956,
+          "baseSha256": "c6684e2f6ac9ace33384e784f522c195e10bb19528ba0c6416aee04f90685323",
+          "baseGitBlobSha": "049cff834e547235c7d76632c8123270438dd984",
+          "worktreeBytes": 2140956,
+          "worktreeSha256": "c6684e2f6ac9ace33384e784f522c195e10bb19528ba0c6416aee04f90685323",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/classic-balanced-city-reference-body.png",
+          "baseBytes": 2100673,
+          "baseSha256": "313b2dcb7351ac37c991a37f57f9e8abb10a75280bc4d033838b9bf3f5177c20",
+          "baseGitBlobSha": "26e56b5051dbe58bcb5e839d1556482e81784e7a",
+          "worktreeBytes": 2100673,
+          "worktreeSha256": "313b2dcb7351ac37c991a37f57f9e8abb10a75280bc4d033838b9bf3f5177c20",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/elder-balanced-greyback-equipped-front-lot12.png",
+          "baseBytes": 2247718,
+          "baseSha256": "efd70a0717091b8b4d4f2fcb853a46f068d9a195ea5f5b39695713fcf34e0ae4",
+          "baseGitBlobSha": "c14b36f1df294913ed04e494e7759e8814f70c3c",
+          "worktreeBytes": 2247718,
+          "worktreeSha256": "efd70a0717091b8b4d4f2fcb853a46f068d9a195ea5f5b39695713fcf34e0ae4",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/elder-balanced-greyback-reference-body-lot08.png",
+          "baseBytes": 2327667,
+          "baseSha256": "f0a5497143581b11d954fe500848b942de2996fe86330bcdb6949a1ff0852870",
+          "baseGitBlobSha": "604423dd31065a1e7659a5e750f8773ed2a2b8e0",
+          "worktreeBytes": 2327667,
+          "worktreeSha256": "f0a5497143581b11d954fe500848b942de2996fe86330bcdb6949a1ff0852870",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/elder-balanced-training-front-lot09.png",
+          "baseBytes": 845698,
+          "baseSha256": "1ef7fdb2f18d9fac881628dfbc3ded7fedb10604dab296cc106de71d18e48da0",
+          "baseGitBlobSha": "aa545779343e950fcb193b45087dda160ef4e526",
+          "worktreeBytes": 845698,
+          "worktreeSha256": "1ef7fdb2f18d9fac881628dfbc3ded7fedb10604dab296cc106de71d18e48da0",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/elder-balanced-training-profile-left-lot10.png",
+          "baseBytes": 546576,
+          "baseSha256": "b53e6078c02e197f88d7c01bf98386ec804a2affd8fd0dc157faaa13e7811685",
+          "baseGitBlobSha": "7f985f0e94d46c8156549046533504aa86046de6",
+          "worktreeBytes": 546576,
+          "worktreeSha256": "b53e6078c02e197f88d7c01bf98386ec804a2affd8fd0dc157faaa13e7811685",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/elder-balanced-training-profile-right-lot10.png",
+          "baseBytes": 517110,
+          "baseSha256": "80b4b19b4fa2c667c5cc524eca7e0a8292da5328ea67577e7915c6277e71e29f",
+          "baseGitBlobSha": "42161f1ac8767db988a3bd9acd240df4499e840f",
+          "worktreeBytes": 517110,
+          "worktreeSha256": "80b4b19b4fa2c667c5cc524eca7e0a8292da5328ea67577e7915c6277e71e29f",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/elder-balanced-training-rear-lot10.png",
+          "baseBytes": 866617,
+          "baseSha256": "11fc62357aad40106bb8e413df989b2b60a24eb47767d7964c61542cf3807eb1",
+          "baseGitBlobSha": "063be856230156dda2644ec1012a37ec67697c27",
+          "worktreeBytes": 866617,
+          "worktreeSha256": "11fc62357aad40106bb8e413df989b2b60a24eb47767d7964c61542cf3807eb1",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/elder-powerful-training-front-lot09.png",
+          "baseBytes": 984219,
+          "baseSha256": "0a6d5ac56b3e306e27e7f2ecf0b027e700403bf051c4946d3c0677d43e481cb2",
+          "baseGitBlobSha": "e07776b3e5f0166cd610754a43317b50d1dd24cf",
+          "worktreeBytes": 984219,
+          "worktreeSha256": "0a6d5ac56b3e306e27e7f2ecf0b027e700403bf051c4946d3c0677d43e481cb2",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/elder-powerful-training-profile-left-lot11.png",
+          "baseBytes": 618091,
+          "baseSha256": "1341ade4a501685e6614a716b7d7d76a1129a28063723fa37e9225c2789331a6",
+          "baseGitBlobSha": "4950a7595dc4b012f609ac5ed065d537b47846c2",
+          "worktreeBytes": 618091,
+          "worktreeSha256": "1341ade4a501685e6614a716b7d7d76a1129a28063723fa37e9225c2789331a6",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/elder-powerful-training-profile-right-lot11.png",
+          "baseBytes": 623301,
+          "baseSha256": "02bf962b4f7f10f518e5da404c164a9bb0618cc55d77e63043897101f92767f4",
+          "baseGitBlobSha": "4988b67d8e75af2e87c41dc08403746588d9b18a",
+          "worktreeBytes": 623301,
+          "worktreeSha256": "02bf962b4f7f10f518e5da404c164a9bb0618cc55d77e63043897101f92767f4",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/elder-powerful-training-rear-lot11.png",
+          "baseBytes": 977666,
+          "baseSha256": "7a4fb157dbdda0669ba21fe840fe6f6eea96fbd4d032c88537f94ae2cb2a6ac9",
+          "baseGitBlobSha": "4e596ea823a805fae1b357a4607603f9417573b7",
+          "worktreeBytes": 977666,
+          "worktreeSha256": "7a4fb157dbdda0669ba21fe840fe6f6eea96fbd4d032c88537f94ae2cb2a6ac9",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/huntress-balanced-training-front-lot09.png",
+          "baseBytes": 1504823,
+          "baseSha256": "3d12283a8f4ae928187c2cd16c0951588df04e6842ba2bb3330741de78f0760e",
+          "baseGitBlobSha": "e1cb4607431941fcefb7e5bbc1d2ad1f2f10c613",
+          "worktreeBytes": 1504823,
+          "worktreeSha256": "3d12283a8f4ae928187c2cd16c0951588df04e6842ba2bb3330741de78f0760e",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/huntress-balanced-training-profile-left-lot10.png",
+          "baseBytes": 1217995,
+          "baseSha256": "e2fb89c274dddb64449477033c9bb724186be74457aad438d675d4216d9da8e4",
+          "baseGitBlobSha": "40e2e371ce0396694d854a7f5f02c55798646679",
+          "worktreeBytes": 1217995,
+          "worktreeSha256": "e2fb89c274dddb64449477033c9bb724186be74457aad438d675d4216d9da8e4",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/huntress-balanced-training-profile-right-lot10.png",
+          "baseBytes": 1216682,
+          "baseSha256": "9f89f6559f2c5779a3d4bc2a4b39a4c98f351770ba403ce9a1b320787d199d71",
+          "baseGitBlobSha": "71cb2ac25dd000412e99ec4c333b7a55f6170ed8",
+          "worktreeBytes": 1216682,
+          "worktreeSha256": "9f89f6559f2c5779a3d4bc2a4b39a4c98f351770ba403ce9a1b320787d199d71",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/huntress-lean-training-front-lot09.png",
+          "baseBytes": 1469854,
+          "baseSha256": "872f20732bdf99d0d15332db22d624bc0e9c88d2f0ed2427ab754f84b545b081",
+          "baseGitBlobSha": "b2a6ec871bd16349bb45932c119598a8b911406e",
+          "worktreeBytes": 1469854,
+          "worktreeSha256": "872f20732bdf99d0d15332db22d624bc0e9c88d2f0ed2427ab754f84b545b081",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/huntress-lean-training-profile-left-lot11.png",
+          "baseBytes": 1370011,
+          "baseSha256": "e0008a2279892fad4d5ad1fb755f37f7c1addb5bfd05228ad9ad90cdf5c1d423",
+          "baseGitBlobSha": "484acd38a5ec00ddd34bb55c54e969dc731c8b55",
+          "worktreeBytes": 1370011,
+          "worktreeSha256": "e0008a2279892fad4d5ad1fb755f37f7c1addb5bfd05228ad9ad90cdf5c1d423",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/huntress-lean-training-profile-right-lot11.png",
+          "baseBytes": 1223249,
+          "baseSha256": "9bc521fc792de47b9c6a88d3a8d2e23cfdb597bc31004696f081100fea6de53b",
+          "baseGitBlobSha": "f6ffcae53d2ef71211ea57c190ec8ddb7388b3d4",
+          "worktreeBytes": 1223249,
+          "worktreeSha256": "9bc521fc792de47b9c6a88d3a8d2e23cfdb597bc31004696f081100fea6de53b",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/super-balanced-berserker-reference-body.png",
+          "baseBytes": 2097604,
+          "baseSha256": "ccf70a94e59f8cd4198b0f24caad153fd146e8116cc81031ea303f8f7760667a",
+          "baseGitBlobSha": "950713032156fe4b32f1b4fc4c357181f2ad0e58",
+          "worktreeBytes": 2097604,
+          "worktreeSha256": "ccf70a94e59f8cd4198b0f24caad153fd146e8116cc81031ea303f8f7760667a",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/super-balanced-neutral-working-template-front-lot08.png",
+          "baseBytes": 1737725,
+          "baseSha256": "6908ef93116214d2356eb26440b5f694aab88a248cf5acd7b76f278de94638c4",
+          "baseGitBlobSha": "27f76aec3b08e5016cf68dbc58a75ce38c5a3fc6",
+          "worktreeBytes": 1737725,
+          "worktreeSha256": "6908ef93116214d2356eb26440b5f694aab88a248cf5acd7b76f278de94638c4",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/super-balanced-training-profile-left-lot11.png",
+          "baseBytes": 1401281,
+          "baseSha256": "5339cd51cbd25fd164371c40bb0fb32b607ac8fbbfafd76fbfa9e79bb0832739",
+          "baseGitBlobSha": "2cc2278ccdac699599ece2a5462761802dddfdf6",
+          "worktreeBytes": 1401281,
+          "worktreeSha256": "5339cd51cbd25fd164371c40bb0fb32b607ac8fbbfafd76fbfa9e79bb0832739",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/young-lean-training-front-lot09.png",
+          "baseBytes": 1564562,
+          "baseSha256": "a3905d09542304c698bf200d1da5b1ae542ee7a0a70ef6d729ea4a965eec04b1",
+          "baseGitBlobSha": "667c496147ef0809bff8ca7b8281b33db3e73c0b",
+          "worktreeBytes": 1564562,
+          "worktreeSha256": "a3905d09542304c698bf200d1da5b1ae542ee7a0a70ef6d729ea4a965eec04b1",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/young-lean-training-profile-left-lot10.png",
+          "baseBytes": 1271173,
+          "baseSha256": "e474bd8da01b50e217bb77bbc6177c3896102b0eebaff2dd755ab6a6d2dbebe6",
+          "baseGitBlobSha": "b0ab8ed3fc410817d32befc1ae0b69e112f5e8c9",
+          "worktreeBytes": 1271173,
+          "worktreeSha256": "e474bd8da01b50e217bb77bbc6177c3896102b0eebaff2dd755ab6a6d2dbebe6",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/young-lean-training-profile-right-lot10.png",
+          "baseBytes": 1275421,
+          "baseSha256": "397f568a00cbc6a45abd5ecfa4ee0f27120eef1893ddf069f3d343f6425d7b14",
+          "baseGitBlobSha": "38826ed279de6680ff6e25d2ef32cce373e7d2e9",
+          "worktreeBytes": 1275421,
+          "worktreeSha256": "397f568a00cbc6a45abd5ecfa4ee0f27120eef1893ddf069f3d343f6425d7b14",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-bodies/young-lean-training-rear-lot10.png",
+          "baseBytes": 1603179,
+          "baseSha256": "34dce57c8cf243ffb3a2767f2931aaa68e16f2e1a5473cad1984b3e72dfcd820",
+          "baseGitBlobSha": "a3b5a538a7b08efb782d426f82aa19961855bd78",
+          "worktreeBytes": 1603179,
+          "worktreeSha256": "34dce57c8cf243ffb3a2767f2931aaa68e16f2e1a5473cad1984b3e72dfcd820",
+          "unchangedBytes": true
+        }
+      ]
+    },
+    {
+      "prefix": "public/assets/produced-arsenal",
+      "expectedHistoricalCount": 57,
+      "baseCount": 57,
+      "unchangedCount": 57,
+      "worktreeCount": 59,
+      "addedPaths": [
+        "public/assets/produced-arsenal/valkyrie-norse-hammer-phg.png",
+        "public/assets/produced-arsenal/viking-battle-axe-phg.png"
+      ],
+      "unexpectedAddedPaths": [],
+      "historicalAssets": [
+        {
+          "path": "public/assets/produced-arsenal/ahab-engineer-gun.png",
+          "baseBytes": 968186,
+          "baseSha256": "520e92df60f37b95c99c3e83ca6de3b7caf76dcbb99b709c689f456c52fa12c7",
+          "baseGitBlobSha": "890b7bd73a3ea7a5747a689100050ac684cd2811",
+          "worktreeBytes": 968186,
+          "worktreeSha256": "520e92df60f37b95c99c3e83ca6de3b7caf76dcbb99b709c689f456c52fa12c7",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/ahab-spear-r2.png",
+          "baseBytes": 265208,
+          "baseSha256": "aa83482548d2b197b297cc1ca6329489373a343522607187c3de379c8644187b",
+          "baseGitBlobSha": "57bc2817b724db7977bb5272066e5512d98da7cd",
+          "worktreeBytes": 265208,
+          "worktreeSha256": "aa83482548d2b197b297cc1ca6329489373a343522607187c3de379c8644187b",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/ahab-wrist-blades-neca.png",
+          "baseBytes": 758295,
+          "baseSha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f",
+          "baseGitBlobSha": "b653b97f526a5ff02cfdb326a7c5b0f30c51f6d7",
+          "worktreeBytes": 758295,
+          "worktreeSha256": "346ec6eb804bdba8040e458760b259dfebcece97308dd134835b61fceeb6e65f",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/alpha-bone-shuriken.png",
+          "baseBytes": 555804,
+          "baseSha256": "076b47a8ce61e985aabaafe8470daad40d653a8db30adf285cb8226a6083ae41",
+          "baseGitBlobSha": "6b7d0f676e0c219230d80dc934d103d88ffff416",
+          "worktreeBytes": 555804,
+          "worktreeSha256": "076b47a8ce61e985aabaafe8470daad40d653a8db30adf285cb8226a6083ae41",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/alpha-hook-r3.png",
+          "baseBytes": 1502779,
+          "baseSha256": "83a159cf3ff14611bdbfb4461b5b380c9e0b9474d10965e0bd90f651f9935249",
+          "baseGitBlobSha": "dc08bf051c8fbe46685221c42242977c45f9392b",
+          "worktreeBytes": 1502779,
+          "worktreeSha256": "83a159cf3ff14611bdbfb4461b5b380c9e0b9474d10965e0bd90f651f9935249",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/alpha-hunting-staff.png",
+          "baseBytes": 347189,
+          "baseSha256": "bd47733d8b36585f5077aca3f437bac09af5036f8daabcb85cd2080dedae5309",
+          "baseGitBlobSha": "d8b78a831013c0cf709da6bc217427a19ae9f9d6",
+          "worktreeBytes": 347189,
+          "worktreeSha256": "bd47733d8b36585f5077aca3f437bac09af5036f8daabcb85cd2080dedae5309",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/alpha-wrist-blade-long-r3.png",
+          "baseBytes": 515732,
+          "baseSha256": "d8858eaa9d076f32788c9b6ac7228f0d65a3260df908ed61d120409917bfba0a",
+          "baseGitBlobSha": "db109168b826d88fab65d1c1adebc126fe305f86",
+          "worktreeBytes": 515732,
+          "worktreeSha256": "d8858eaa9d076f32788c9b6ac7228f0d65a3260df908ed61d120409917bfba0a",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/alpha-wrist-blade-short.png",
+          "baseBytes": 1083881,
+          "baseSha256": "a99af576bd5a21d893fcfcc5410cce9878d138c883a037088f45e88151bc88e5",
+          "baseGitBlobSha": "b925c7476ebe3b81f17bc1adc8752d1ee840a7c1",
+          "worktreeBytes": 1083881,
+          "worktreeSha256": "a99af576bd5a21d893fcfcc5410cce9878d138c883a037088f45e88151bc88e5",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+          "baseBytes": 981622,
+          "baseSha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+          "baseGitBlobSha": "5d6d6fdcc59a710b8642cfacac1672f654fedc9c",
+          "worktreeBytes": 981622,
+          "worktreeSha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/assassin-wristblade-neca.png",
+          "baseBytes": 611674,
+          "baseSha256": "fa2e2fc7fcded65b190e93ae330074ef47660fc54e7c6a37213a40f7965fb116",
+          "baseGitBlobSha": "ce6589ee2b8541487aff1220dbe84cf290fa78bd",
+          "worktreeBytes": 611674,
+          "worktreeSha256": "fa2e2fc7fcded65b190e93ae330074ef47660fc54e7c6a37213a40f7965fb116",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/boar-removable-shoulder-cannon-neca.png",
+          "baseBytes": 1925300,
+          "baseSha256": "8e9118c5e54ece06d75bd3fa6f11cc2d9f88e1018677781099e16ceaa08dc419",
+          "baseGitBlobSha": "b224aed18ef08d334094ba0c46dd660e0fab77c0",
+          "worktreeBytes": 1925300,
+          "worktreeSha256": "8e9118c5e54ece06d75bd3fa6f11cc2d9f88e1018677781099e16ceaa08dc419",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/broken-tusk-double-bladed-spear-neca.png",
+          "baseBytes": 265078,
+          "baseSha256": "bb0721821320652771b76e29b962881bac4428f93111a1ccef36acf9aedf2ca7",
+          "baseGitBlobSha": "6e2f3a36ee88de20325e1d3704f54c2e875fc3ac",
+          "worktreeBytes": 265078,
+          "worktreeSha256": "bb0721821320652771b76e29b962881bac4428f93111a1ccef36acf9aedf2ca7",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/broken-tusk-rifle-neca.png",
+          "baseBytes": 1765795,
+          "baseSha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab",
+          "baseGitBlobSha": "783b7f42e4577c9eaff5b8875c221346371c793a",
+          "worktreeBytes": 1765795,
+          "worktreeSha256": "93fd143db8a7b368f81b0815aeb612cf35e6a43a3305f9085e36ff6279bcadab",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/city-combistick-collapsed.png",
+          "baseBytes": 1105548,
+          "baseSha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+          "baseGitBlobSha": "c60792caf3d169d9d4756c1bdf9a8b705edc0a31",
+          "worktreeBytes": 1105548,
+          "worktreeSha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/city-combistick-extended.png",
+          "baseBytes": 322563,
+          "baseSha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437",
+          "baseGitBlobSha": "f549ab2669e0f1699a6af33579eb1a05f691dbdb",
+          "worktreeBytes": 322563,
+          "worktreeSha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/city-net-launcher-r2.png",
+          "baseBytes": 1331849,
+          "baseSha256": "dceffdc7902fa8603afdf9b168dfd9cec89e81789b06ec6823016609cf0e13c8",
+          "baseGitBlobSha": "75691352656b14668b910fd8bd54021d1af2a9e8",
+          "worktreeBytes": 1331849,
+          "worktreeSha256": "dceffdc7902fa8603afdf9b168dfd9cec89e81789b06ec6823016609cf0e13c8",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/city-plasmacaster-blast-effect.png",
+          "baseBytes": 993849,
+          "baseSha256": "6d883ed3aa2b532b8a9ef9126c85c0145aaad12f12eb6cbf826578e2f02df958",
+          "baseGitBlobSha": "61d5a54c719c25a92fa535107cdf3ff57a78ddab",
+          "worktreeBytes": 993849,
+          "worktreeSha256": "6d883ed3aa2b532b8a9ef9126c85c0145aaad12f12eb6cbf826578e2f02df958",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/city-smart-disc-front.png",
+          "baseBytes": 2375238,
+          "baseSha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+          "baseGitBlobSha": "6fffec617cdf34c04828fda26f0290111b489390",
+          "worktreeBytes": 2375238,
+          "worktreeSha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/city-wrist-computer-open.png",
+          "baseBytes": 2140063,
+          "baseSha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+          "baseGitBlobSha": "9252e8046e8ad53ece61c939e3ae82c2a7ecdf0e",
+          "worktreeBytes": 2140063,
+          "worktreeSha256": "a2ef7dbda5f5214d8c2a5e6dece8e398e79fc77021418bbd0d5bd779e920a679",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/clan-leader-staff-neca-r2.png",
+          "baseBytes": 515556,
+          "baseSha256": "3479ca9b799477523afdc99211060100b7aa85ffc4bc10a585bf8104c32895b3",
+          "baseGitBlobSha": "ad4ed9932217f10206efdd7643009d9040cd11c9",
+          "worktreeBytes": 515556,
+          "worktreeSha256": "3479ca9b799477523afdc99211060100b7aa85ffc4bc10a585bf8104c32895b3",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/dek-razor-grass-whip-coiled-neca.png",
+          "baseBytes": 875153,
+          "baseSha256": "745e0672e653c8f9b002eb0220b9be3920f2acc460c856f1fa3ec5d8bb80c95f",
+          "baseGitBlobSha": "4b3b5b38171a37fcb3a8463546be7f23d9841f7a",
+          "worktreeBytes": 875153,
+          "worktreeSha256": "745e0672e653c8f9b002eb0220b9be3920f2acc460c856f1fa3ec5d8bb80c95f",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png",
+          "baseBytes": 1052627,
+          "baseSha256": "4b16664e6012e4d67b09d3bb45ebe3b3ecc5d87e650750c22119d3a1dd2ea8ba",
+          "baseGitBlobSha": "0b5625130800070acf485f80e82394739f303f27",
+          "worktreeBytes": 1052627,
+          "worktreeSha256": "4b16664e6012e4d67b09d3bb45ebe3b3ecc5d87e650750c22119d3a1dd2ea8ba",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/emissary1-rifle-packout-view-neca.png",
+          "baseBytes": 763610,
+          "baseSha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
+          "baseGitBlobSha": "511ee697eb683958f10f68c57fe40cfff14e5189",
+          "worktreeBytes": 763610,
+          "worktreeSha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/emissary2-rifle-packout-view-neca.png",
+          "baseBytes": 621816,
+          "baseSha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
+          "baseGitBlobSha": "a3d31eb89569dba0b7b740b3970d707b84271070",
+          "worktreeBytes": 621816,
+          "worktreeSha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/exiled-hook-war-club-phg.png",
+          "baseBytes": 1120800,
+          "baseSha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4",
+          "baseGitBlobSha": "c61ae48c4f6abfee7729275decdbc38f906a0e68",
+          "worktreeBytes": 1120800,
+          "worktreeSha256": "13f1f3393fd7f87fadda0056e6115149da63ee2f7d5f4a7d45f472cda55f83e4",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/feral-backpack-camo-r2.png",
+          "baseBytes": 2510189,
+          "baseSha256": "d51a8e462186f275f84829fc8787f23b57539b5d5b1b4f26e622216cd586e6d7",
+          "baseGitBlobSha": "2734ccb074e0e54bed105da955564df7071c9485",
+          "worktreeBytes": 2510189,
+          "worktreeSha256": "d51a8e462186f275f84829fc8787f23b57539b5d5b1b4f26e622216cd586e6d7",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/feral-camo-medical-device.png",
+          "baseBytes": 366505,
+          "baseSha256": "b75942cef966d533ff78bf092fc8dfcc35f79646b09bb8a4ef6bf1f8529736dd",
+          "baseGitBlobSha": "77fafcc0d0470843200fc477ff041d8b98d93e31",
+          "worktreeBytes": 366505,
+          "worktreeSha256": "b75942cef966d533ff78bf092fc8dfcc35f79646b09bb8a4ef6bf1f8529736dd",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/feral-combistick-blade-half-neca.png",
+          "baseBytes": 455221,
+          "baseSha256": "b581881cbe5c036462e6276096f67f8a54796a5242157ad562422bc43d26029b",
+          "baseGitBlobSha": "32183dd4645d4819fb116f31ceaa3c60e5a0bfb6",
+          "worktreeBytes": 455221,
+          "worktreeSha256": "b581881cbe5c036462e6276096f67f8a54796a5242157ad562422bc43d26029b",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/feral-combistick-collapsed.png",
+          "baseBytes": 860406,
+          "baseSha256": "ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f",
+          "baseGitBlobSha": "2d863e388814da19acfcf15a37cbb9fff5e92ad3",
+          "worktreeBytes": 860406,
+          "worktreeSha256": "ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/feral-shield-cuff-folded.png",
+          "baseBytes": 1324352,
+          "baseSha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+          "baseGitBlobSha": "bd229eeaece9db49acb2ee3000193c20fa4624ec",
+          "worktreeBytes": 1324352,
+          "worktreeSha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/feral-shield-deployed.png",
+          "baseBytes": 2548757,
+          "baseSha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+          "baseGitBlobSha": "85882c8d8c23a6242f6874fdb327c4baba641dee",
+          "worktreeBytes": 2548757,
+          "worktreeSha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+          "baseBytes": 346587,
+          "baseSha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
+          "baseGitBlobSha": "5cb663f57d66d823073d09eb5d33b310b9397fac",
+          "worktreeBytes": 346587,
+          "worktreeSha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/fugitive-lab-rifle-neca.png",
+          "baseBytes": 1199034,
+          "baseSha256": "78d91fec7d6d06aeaa31daff530c8f21dedbac3375c7378bc2d9aa46d08b86d4",
+          "baseGitBlobSha": "a1c13624d3e2dcf4f38a1c53926555aa88fe1c89",
+          "worktreeBytes": 1199034,
+          "worktreeSha256": "78d91fec7d6d06aeaa31daff530c8f21dedbac3375c7378bc2d9aa46d08b86d4",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/fugitive-lab-shuriken-neca.png",
+          "baseBytes": 879604,
+          "baseSha256": "0be904029b7a27f374b6f706e7711fd03c4ad28fd7c203bd5b6ba7f6ccb24e98",
+          "baseGitBlobSha": "b4dcc17ed282ef6b0384eb892e3b4ff4c73f8957",
+          "worktreeBytes": 879604,
+          "worktreeSha256": "0be904029b7a27f374b6f706e7711fd03c4ad28fd7c203bd5b6ba7f6ccb24e98",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/golden-angel-back-scabbard.png",
+          "baseBytes": 1958578,
+          "baseSha256": "95eef44dfcebcf1baadfa663369ce0c651c65d89fbb7623723a79f03d4d68b4f",
+          "baseGitBlobSha": "ab40e1d3973384a92aaef26b432f98bdf18d1e7e",
+          "worktreeBytes": 1958578,
+          "worktreeSha256": "95eef44dfcebcf1baadfa663369ce0c651c65d89fbb7623723a79f03d4d68b4f",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/golden-angel-sword-r2.png",
+          "baseBytes": 1110569,
+          "baseSha256": "35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27",
+          "baseGitBlobSha": "d7d5fc335703a171a034d8c9256f92439cfbf56d",
+          "worktreeBytes": 1110569,
+          "worktreeSha256": "35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/hornhead-back-sheath-neca.png",
+          "baseBytes": 1290916,
+          "baseSha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8",
+          "baseGitBlobSha": "153d13a2476110f02f2acb33b97cbc79e6abb028",
+          "worktreeBytes": 1290916,
+          "worktreeSha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/hornhead-champion-sword-neca.png",
+          "baseBytes": 597139,
+          "baseSha256": "2f17ceab06ac84b0b337efb8975e38e03aad39c9bf78fe49865fc049fc0e304b",
+          "baseGitBlobSha": "166a6066ad755aa7cdfe637ee3195de1febae1ae",
+          "worktreeBytes": 597139,
+          "worktreeSha256": "2f17ceab06ac84b0b337efb8975e38e03aad39c9bf78fe49865fc049fc0e304b",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+          "baseBytes": 1650515,
+          "baseSha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+          "baseGitBlobSha": "7d4388f3299f1afd4af53f90c7095f29ed3b2169",
+          "worktreeBytes": 1650515,
+          "worktreeSha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/jungle-plasmacaster-blast.png",
+          "baseBytes": 981043,
+          "baseSha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
+          "baseGitBlobSha": "2ff0a6eac86d9602a0a929b19cf988fb209918c5",
+          "worktreeBytes": 981043,
+          "worktreeSha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/jungle-plasmacaster-support.png",
+          "baseBytes": 669084,
+          "baseSha256": "396bc678ca9415a6eeeb67da088d92f6b1e37aa6189f362b36d6f46b281ab275",
+          "baseGitBlobSha": "a38229729acd58db19cfb5df55dc9ba885c4e2ae",
+          "worktreeBytes": 669084,
+          "worktreeSha256": "396bc678ca9415a6eeeb67da088d92f6b1e37aa6189f362b36d6f46b281ab275",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/jungle-wrist-computer-closed-r2.png",
+          "baseBytes": 2421596,
+          "baseSha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804",
+          "baseGitBlobSha": "a31d1d9f6794b0bb020337825b8452ff59d351cc",
+          "worktreeBytes": 2421596,
+          "worktreeSha256": "3a0e9de4ff9627cef538b4a907225657f10fea0e36fe365900451704d8ad5804",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/jungle-wrist-computer-open-r2.png",
+          "baseBytes": 2592476,
+          "baseSha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e",
+          "baseGitBlobSha": "7a64ef7c9577050a11109d66c73e4ba61b469655",
+          "worktreeBytes": 2592476,
+          "worktreeSha256": "0ba6d777d070b4c4a961395d1469370e700d0cbbd1f2a69728c05d1034a7238e",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/kwei-yautja-sword-collapsed-neca.png",
+          "baseBytes": 1900216,
+          "baseSha256": "fdd1c332a4cf371d2b5fcffca3caeb3fb8c08926106d11a4e95f1e9308845dfa",
+          "baseGitBlobSha": "6134312041db91aec9b59d16ff7d0458757c9cd6",
+          "worktreeBytes": 1900216,
+          "worktreeSha256": "fdd1c332a4cf371d2b5fcffca3caeb3fb8c08926106d11a4e95f1e9308845dfa",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/kwei-yautja-sword-extended-neca.png",
+          "baseBytes": 1227336,
+          "baseSha256": "e5b85bee945c375502118e4208e9fb79c4a6b5602e1e9f9bda23becca5fafe4d",
+          "baseGitBlobSha": "ee3769c008c4110f699d1555d2462f1ca15b819d",
+          "worktreeBytes": 1227336,
+          "worktreeSha256": "e5b85bee945c375502118e4208e9fb79c4a6b5602e1e9f9bda23becca5fafe4d",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/lasershot-detachable-claw-neca.png",
+          "baseBytes": 1058031,
+          "baseSha256": "f0bdc36a74b2187729537eaa34ebbd5d0eecdbfd485b6a72e2d4312b1329c5be",
+          "baseGitBlobSha": "924da511084d377d6f9e81905a59502c1682f263",
+          "worktreeBytes": 1058031,
+          "worktreeSha256": "f0bdc36a74b2187729537eaa34ebbd5d0eecdbfd485b6a72e2d4312b1329c5be",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/lasershot-grappling-hook-neca-r2.png",
+          "baseBytes": 275167,
+          "baseSha256": "1ee9a1824e4b91aca91b4a62c37b151532b02a4a24d176c5d82c9042f5e8829d",
+          "baseGitBlobSha": "cbd2705727c2757db0ec6c94cdbfa889bee0cb39",
+          "worktreeBytes": 275167,
+          "worktreeSha256": "1ee9a1824e4b91aca91b4a62c37b151532b02a4a24d176c5d82c9042f5e8829d",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/samurai-katana-neca.png",
+          "baseBytes": 534756,
+          "baseSha256": "481ffec430c229efe4add0c497f8dcfe0a2c45aa0e75b52ce87e2cbf516cf437",
+          "baseGitBlobSha": "d717b2771a80485120d50b8a6a021fd1ad80adff",
+          "worktreeBytes": 534756,
+          "worktreeSha256": "481ffec430c229efe4add0c497f8dcfe0a2c45aa0e75b52ce87e2cbf516cf437",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/scarface-maul.png",
+          "baseBytes": 665448,
+          "baseSha256": "3e213b532a4759f0f6c0107c4a81137a729486a7d801ceb40acc8b853a43ac07",
+          "baseGitBlobSha": "916971e28fccee9f417fc2a58c517e047e1a96b2",
+          "worktreeBytes": 665448,
+          "worktreeSha256": "3e213b532a4759f0f6c0107c4a81137a729486a7d801ceb40acc8b853a43ac07",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/scarface-spear-gun-r2.png",
+          "baseBytes": 1915215,
+          "baseSha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
+          "baseGitBlobSha": "28e016a3436679ddc3bcb0c9a903ed9d0fecdd57",
+          "worktreeBytes": 1915215,
+          "worktreeSha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/shaman-ritual-staff-neca-r2.png",
+          "baseBytes": 272442,
+          "baseSha256": "f7d16dbcc72afd326e47f17177c70550308325ec80770f74e02a93fc4f0c2d69",
+          "baseGitBlobSha": "a9ab1a20970fe4238b7fb3041cba96673765f66d",
+          "worktreeBytes": 272442,
+          "worktreeSha256": "f7d16dbcc72afd326e47f17177c70550308325ec80770f74e02a93fc4f0c2d69",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/sinestro-corps-spear-neca.png",
+          "baseBytes": 206675,
+          "baseSha256": "d26ebe32dfb4a8c04b212160cccfb234febc6ae0765610c577820e4ab0a368a0",
+          "baseGitBlobSha": "7ff7cba3e02cac6f546ef6f69ad5ad5adf611e74",
+          "worktreeBytes": 206675,
+          "worktreeSha256": "d26ebe32dfb4a8c04b212160cccfb234febc6ae0765610c577820e4ab0a368a0",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/sinestro-corps-sword-neca.png",
+          "baseBytes": 607142,
+          "baseSha256": "52ae561489354aaf63626b0451a286f2abc9e8137ce2dcf918f7e376a95c14e7",
+          "baseGitBlobSha": "0573193e4ca7f6bf84db10caa18b4c990d3b0a8f",
+          "worktreeBytes": 607142,
+          "worktreeSha256": "52ae561489354aaf63626b0451a286f2abc9e8137ce2dcf918f7e376a95c14e7",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/snake-double-bladed-scythe-neca.png",
+          "baseBytes": 711873,
+          "baseSha256": "587a8fbfd8653e0070cff94a835b58660ad7418d5f94696f24560644eb3b255e",
+          "baseGitBlobSha": "6f01056505110944201c5d9b3837db191d5069f2",
+          "worktreeBytes": 711873,
+          "worktreeSha256": "587a8fbfd8653e0070cff94a835b58660ad7418d5f94696f24560644eb3b255e",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/stone-heart-extended-blade-a-neca.png",
+          "baseBytes": 403824,
+          "baseSha256": "beb97b79e5dc0e6505414d670d8f5f1d36909eea80d69309bae53f472805f4cb",
+          "baseGitBlobSha": "18501446e31e606b2d63479d70cbd22c05526d73",
+          "worktreeBytes": 403824,
+          "worktreeSha256": "beb97b79e5dc0e6505414d670d8f5f1d36909eea80d69309bae53f472805f4cb",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/warrior-battle-axe-neca.png",
+          "baseBytes": 1318851,
+          "baseSha256": "32e69589e7098899ebe93e9353c8d2130b8cc0bb53c46b05313c45294eb81bae",
+          "baseGitBlobSha": "bc7c173c54ed6b753b009d307551cb711dc73006",
+          "worktreeBytes": 1318851,
+          "worktreeSha256": "32e69589e7098899ebe93e9353c8d2130b8cc0bb53c46b05313c45294eb81bae",
+          "unchangedBytes": true
+        },
+        {
+          "path": "public/assets/produced-arsenal/warrior-flail-neca-r2.png",
+          "baseBytes": 1310970,
+          "baseSha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+          "baseGitBlobSha": "30f48d1853390844b5e7eb5b2560b9a85fce6a59",
+          "worktreeBytes": 1310970,
+          "worktreeSha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+          "unchangedBytes": true
+        }
+      ]
+    }
+  ],
+  "manifests": [
+    {
+      "path": "app/game/data/producedBodyStudies.json",
+      "baseFileSha256": "e9585296c9c5ef2ca952d64b01455fa8f58ae8aa0a483292428c57e4039fd8ec",
+      "worktreeFileSha256": "98583eba34f0ebb345e4d4b6cc448273e268eb4f07931076640dff6b0fe7344a",
+      "sections": [
+        {
+          "section": "assets",
+          "identityKey": "id",
+          "expectedHistoricalCount": 25,
+          "baseCount": 25,
+          "worktreeCount": 26,
+          "unchangedHistoricalCount": 25,
+          "addedIds": [
+            "classic-balanced-alpha-equipped-front-lot13"
+          ],
+          "unexpectedAddedIds": [],
+          "removedIds": [],
+          "duplicateIds": [],
+          "historicalRelativeOrderPreserved": true,
+          "baseHistoricalRowsCanonicalSha256": "ba3b8cc10c90c1112e0ea835ff34c890b4472fd351c3188b26078f1c64fcb7cd",
+          "worktreeHistoricalRowsCanonicalSha256": "ba3b8cc10c90c1112e0ea835ff34c890b4472fd351c3188b26078f1c64fcb7cd",
+          "historicalRecords": [
+            {
+              "id": "classic-balanced-city-reference-body",
+              "baseCanonicalSha256": "a33aadb622d4c50c8d8da75c07dadd496ee4d5a2484f22054af209e9e7a17dfb",
+              "worktreeCanonicalSha256": "a33aadb622d4c50c8d8da75c07dadd496ee4d5a2484f22054af209e9e7a17dfb",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "super-balanced-berserker-reference-body",
+              "baseCanonicalSha256": "9a53e1caa1b0db7816aca538b4fe42290feb396f29e4dae676d866dc56cc13a1",
+              "worktreeCanonicalSha256": "9a53e1caa1b0db7816aca538b4fe42290feb396f29e4dae676d866dc56cc13a1",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-balanced-greyback-reference-body-lot08",
+              "baseCanonicalSha256": "3064d3230800b43d855395cfc226ae4fb9cd15494bdbcda315b9304a00950ad1",
+              "worktreeCanonicalSha256": "3064d3230800b43d855395cfc226ae4fb9cd15494bdbcda315b9304a00950ad1",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "super-balanced-neutral-working-template-front-lot08",
+              "baseCanonicalSha256": "7070c62be5a3accf363abd70f9066390aba6714fb0e22899d887006099fe10e7",
+              "worktreeCanonicalSha256": "7070c62be5a3accf363abd70f9066390aba6714fb0e22899d887006099fe10e7",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "huntress-balanced-training-front-lot09",
+              "baseCanonicalSha256": "85455e83faf7c6456b51468a66341eda1b851dc1a7afe2b9d1a96b235e546971",
+              "worktreeCanonicalSha256": "85455e83faf7c6456b51468a66341eda1b851dc1a7afe2b9d1a96b235e546971",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "huntress-lean-training-front-lot09",
+              "baseCanonicalSha256": "8a60e319d9d90351f45c1512c4e3dfe87661788420d318364863244b635ac5fc",
+              "worktreeCanonicalSha256": "8a60e319d9d90351f45c1512c4e3dfe87661788420d318364863244b635ac5fc",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-balanced-training-front-lot09",
+              "baseCanonicalSha256": "656f180d1b085fb3673018dd3f95e710975a444bbecede07dde41d4fa5be7d76",
+              "worktreeCanonicalSha256": "656f180d1b085fb3673018dd3f95e710975a444bbecede07dde41d4fa5be7d76",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-powerful-training-front-lot09",
+              "baseCanonicalSha256": "fe2fa355304afc1600248a8f7f88c477ef579126e3e584ceee731796e35f39ad",
+              "worktreeCanonicalSha256": "fe2fa355304afc1600248a8f7f88c477ef579126e3e584ceee731796e35f39ad",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "young-lean-training-front-lot09",
+              "baseCanonicalSha256": "c2aabc7ab01056e7f3446caed7e9c0fdf6572075495ce869adcc15a0abde0e7f",
+              "worktreeCanonicalSha256": "c2aabc7ab01056e7f3446caed7e9c0fdf6572075495ce869adcc15a0abde0e7f",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-balanced-training-profile-left-lot10",
+              "baseCanonicalSha256": "6c9208df67882741460bf7d3155e8dca6e884e83f794d890e56e3f69ecda567e",
+              "worktreeCanonicalSha256": "6c9208df67882741460bf7d3155e8dca6e884e83f794d890e56e3f69ecda567e",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-balanced-training-profile-right-lot10",
+              "baseCanonicalSha256": "16f4857dad847f76553c54b38bb0614012a040c68600def4e2546a669b3d681c",
+              "worktreeCanonicalSha256": "16f4857dad847f76553c54b38bb0614012a040c68600def4e2546a669b3d681c",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-balanced-training-rear-lot10",
+              "baseCanonicalSha256": "2c3feb772c60cfc0e12fb1fd942a3f4e004a89eab37762bbffe470bd97895143",
+              "worktreeCanonicalSha256": "2c3feb772c60cfc0e12fb1fd942a3f4e004a89eab37762bbffe470bd97895143",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "huntress-balanced-training-profile-left-lot10",
+              "baseCanonicalSha256": "a47c50b625f031bd2d77fe3444e7a1ef3dbf8811ffd344cbe49ccca2f8367adc",
+              "worktreeCanonicalSha256": "a47c50b625f031bd2d77fe3444e7a1ef3dbf8811ffd344cbe49ccca2f8367adc",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "huntress-balanced-training-profile-right-lot10",
+              "baseCanonicalSha256": "8bf87b7d70e7b0fc666cf0ded05cb11325e72ce163377feec947a385d7a0310f",
+              "worktreeCanonicalSha256": "8bf87b7d70e7b0fc666cf0ded05cb11325e72ce163377feec947a385d7a0310f",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "young-lean-training-profile-left-lot10",
+              "baseCanonicalSha256": "6c05644371e4e1f31ce8d17b0a66740e9c5fbc6285606375802e0e1325abfff9",
+              "worktreeCanonicalSha256": "6c05644371e4e1f31ce8d17b0a66740e9c5fbc6285606375802e0e1325abfff9",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "young-lean-training-profile-right-lot10",
+              "baseCanonicalSha256": "7bbf679d0dccf442d79af5e7bb2bbb89bc627c0c22a03c430a92a64d6af82a88",
+              "worktreeCanonicalSha256": "7bbf679d0dccf442d79af5e7bb2bbb89bc627c0c22a03c430a92a64d6af82a88",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "young-lean-training-rear-lot10",
+              "baseCanonicalSha256": "c17fdff9fb9056ecd53a84c62f71372822bbeb2a00a37c1e689042aaccc4e31b",
+              "worktreeCanonicalSha256": "c17fdff9fb9056ecd53a84c62f71372822bbeb2a00a37c1e689042aaccc4e31b",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-powerful-training-profile-left-lot11",
+              "baseCanonicalSha256": "e4f075b18bb58cc7afdae05f4aea9a126f5b3cebff8a18bb614c78a3eda7014e",
+              "worktreeCanonicalSha256": "e4f075b18bb58cc7afdae05f4aea9a126f5b3cebff8a18bb614c78a3eda7014e",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-powerful-training-profile-right-lot11",
+              "baseCanonicalSha256": "17daa9ecb99b4013c8b16b3d4a14ce5f461e21ad2239bf1e17df0b3601435ad5",
+              "worktreeCanonicalSha256": "17daa9ecb99b4013c8b16b3d4a14ce5f461e21ad2239bf1e17df0b3601435ad5",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-powerful-training-rear-lot11",
+              "baseCanonicalSha256": "1cb3b8ccda6c311d0383cf0f50737393fbd6d1b231062abfeb02d26815b4331f",
+              "worktreeCanonicalSha256": "1cb3b8ccda6c311d0383cf0f50737393fbd6d1b231062abfeb02d26815b4331f",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "huntress-lean-training-profile-left-lot11",
+              "baseCanonicalSha256": "32d0bfb532f105de965f0228a534c17aed7e8561abafdd0b1c4bed4bc4f71536",
+              "worktreeCanonicalSha256": "32d0bfb532f105de965f0228a534c17aed7e8561abafdd0b1c4bed4bc4f71536",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "huntress-lean-training-profile-right-lot11",
+              "baseCanonicalSha256": "6917662f41f8c86c8467dadd3504219f27b7026a743d7926fb2bfcf750e688bf",
+              "worktreeCanonicalSha256": "6917662f41f8c86c8467dadd3504219f27b7026a743d7926fb2bfcf750e688bf",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "super-balanced-training-profile-left-lot11",
+              "baseCanonicalSha256": "1943e1eb65c56fe9f74b77985c6477f28095479f5cf5ea5adb7994d3437f777b",
+              "worktreeCanonicalSha256": "1943e1eb65c56fe9f74b77985c6477f28095479f5cf5ea5adb7994d3437f777b",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-balanced-greyback-equipped-front-lot12",
+              "baseCanonicalSha256": "aa24fbd08addd86029bf8510804ec972d3858d02e11ab8147c6f7e980ae51a6b",
+              "worktreeCanonicalSha256": "aa24fbd08addd86029bf8510804ec972d3858d02e11ab8147c6f7e980ae51a6b",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "berserker-neca-equipped-front-lot12",
+              "baseCanonicalSha256": "090909e324fe32978e949d7f741ec8b1649b7ffe025a035a103934cf88d307cc",
+              "worktreeCanonicalSha256": "090909e324fe32978e949d7f741ec8b1649b7ffe025a035a103934cf88d307cc",
+              "unchanged": true,
+              "changedFields": []
+            }
+          ]
+        },
+        {
+          "section": "studyPolicies",
+          "identityKey": "studyId",
+          "expectedHistoricalCount": 7,
+          "baseCount": 7,
+          "worktreeCount": 7,
+          "unchangedHistoricalCount": 7,
+          "addedIds": [],
+          "unexpectedAddedIds": [],
+          "removedIds": [],
+          "duplicateIds": [],
+          "historicalRelativeOrderPreserved": true,
+          "baseHistoricalRowsCanonicalSha256": "410b4c52ad2f3193a1bde632bdd41fd57fd7a5940ef6bebb384c7df40d8c7f4f",
+          "worktreeHistoricalRowsCanonicalSha256": "410b4c52ad2f3193a1bde632bdd41fd57fd7a5940ef6bebb384c7df40d8c7f4f",
+          "historicalRecords": [
+            {
+              "id": "super-balanced-training",
+              "baseCanonicalSha256": "dd81bc425965ccfcf02b57bcf6b8239a11a0408f9fd7b17b674a5f5a6104f180",
+              "worktreeCanonicalSha256": "dd81bc425965ccfcf02b57bcf6b8239a11a0408f9fd7b17b674a5f5a6104f180",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "huntress-balanced-training",
+              "baseCanonicalSha256": "9d9fe7e40269937349a9dfdbec347539ffa7ae40ccdf949313df4562c474ca1d",
+              "worktreeCanonicalSha256": "9d9fe7e40269937349a9dfdbec347539ffa7ae40ccdf949313df4562c474ca1d",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "huntress-lean-training",
+              "baseCanonicalSha256": "bfd32a71265663a0af0cb1c04183611b3f9ce00fd8875145457c91dc0b5706ef",
+              "worktreeCanonicalSha256": "bfd32a71265663a0af0cb1c04183611b3f9ce00fd8875145457c91dc0b5706ef",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-balanced-training",
+              "baseCanonicalSha256": "3aeee9bdf5518d8fb0f94db53e01188fdd3e0ded3e62cc99748abf08ff0ef1d5",
+              "worktreeCanonicalSha256": "3aeee9bdf5518d8fb0f94db53e01188fdd3e0ded3e62cc99748abf08ff0ef1d5",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "elder-powerful-training",
+              "baseCanonicalSha256": "70c568167b89e04cdf2ee02a7393d5e4c65b9829cf456f46aeb3b3684008ca82",
+              "worktreeCanonicalSha256": "70c568167b89e04cdf2ee02a7393d5e4c65b9829cf456f46aeb3b3684008ca82",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "young-lean-training",
+              "baseCanonicalSha256": "f348f32f22117e90e2fb90b70a77ee304c127048ed94cd17f4f7e03f395da23f",
+              "worktreeCanonicalSha256": "f348f32f22117e90e2fb90b70a77ee304c127048ed94cd17f4f7e03f395da23f",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "berserker-neca-equipped-lot12",
+              "baseCanonicalSha256": "f729800cced23921ba89781896796997e03e61beb53c3b3d5608836418cf1382",
+              "worktreeCanonicalSha256": "f729800cced23921ba89781896796997e03e61beb53c3b3d5608836418cf1382",
+              "unchanged": true,
+              "changedFields": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "app/game/data/producedArsenal.json",
+      "baseFileSha256": "18847b3c105cfe89885aed2826626f284ef8c5baca56ad244b5faca362ae2959",
+      "worktreeFileSha256": "41163db541b945afd9ef40755899b57c7f59d75b0ceaa8f4807caead6d06f738",
+      "sections": [
+        {
+          "section": "assets",
+          "identityKey": "id",
+          "expectedHistoricalCount": 57,
+          "baseCount": 57,
+          "worktreeCount": 59,
+          "unchangedHistoricalCount": 57,
+          "addedIds": [
+            "valkyrie-norse-hammer-phg",
+            "viking-battle-axe-phg"
+          ],
+          "unexpectedAddedIds": [],
+          "removedIds": [],
+          "duplicateIds": [],
+          "historicalRelativeOrderPreserved": true,
+          "baseHistoricalRowsCanonicalSha256": "edca5afd2b8c5afc471e001787074032016ae486fa7907e69b4580741e78a4c9",
+          "worktreeHistoricalRowsCanonicalSha256": "edca5afd2b8c5afc471e001787074032016ae486fa7907e69b4580741e78a4c9",
+          "historicalRecords": [
+            {
+              "id": "ahab-engineer-gun",
+              "baseCanonicalSha256": "a3dd206774ea4e56f379e24cd9976c65ecfc0a9849bf7e91085ddb5c2830ffee",
+              "worktreeCanonicalSha256": "a3dd206774ea4e56f379e24cd9976c65ecfc0a9849bf7e91085ddb5c2830ffee",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "ahab-spear-r2",
+              "baseCanonicalSha256": "0359732d5226a985fc68eb736817343ef7126b4480a638d7ac5739689052de26",
+              "worktreeCanonicalSha256": "0359732d5226a985fc68eb736817343ef7126b4480a638d7ac5739689052de26",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "ahab-wrist-blades-neca",
+              "baseCanonicalSha256": "f9bdae18e41c9ae11d6b8f305a84c5c2728e9d97c330ddc941444a4af4723af9",
+              "worktreeCanonicalSha256": "f9bdae18e41c9ae11d6b8f305a84c5c2728e9d97c330ddc941444a4af4723af9",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "alpha-bone-shuriken",
+              "baseCanonicalSha256": "47abafd8d64b4fe2f1587125affa802e69b252cca5ccc567bf32a3ead3cf11ff",
+              "worktreeCanonicalSha256": "47abafd8d64b4fe2f1587125affa802e69b252cca5ccc567bf32a3ead3cf11ff",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "alpha-hook-r3",
+              "baseCanonicalSha256": "272df25fc3001a3aed8e5f2591ac0652ba6b498904172bf3676647dccb1a455a",
+              "worktreeCanonicalSha256": "272df25fc3001a3aed8e5f2591ac0652ba6b498904172bf3676647dccb1a455a",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "alpha-hunting-staff",
+              "baseCanonicalSha256": "104a7e4d240866b3d6d608a9fcc42d9e0214a601f03d361933c7762f7552adf0",
+              "worktreeCanonicalSha256": "104a7e4d240866b3d6d608a9fcc42d9e0214a601f03d361933c7762f7552adf0",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "alpha-wrist-blade-long-r3",
+              "baseCanonicalSha256": "6a159dcab03628156240f5ebf262ec661fd7b95a654882316b5155dc4a861836",
+              "worktreeCanonicalSha256": "6a159dcab03628156240f5ebf262ec661fd7b95a654882316b5155dc4a861836",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "alpha-wrist-blade-short",
+              "baseCanonicalSha256": "a512abaa60140cbfff69f23d86127eac531238141a2fbf4bf48050a5e4a4f28a",
+              "worktreeCanonicalSha256": "a512abaa60140cbfff69f23d86127eac531238141a2fbf4bf48050a5e4a4f28a",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "assassin-wrist-cannon-neca",
+              "baseCanonicalSha256": "6430287383b87b3ec060a9baaa2c874e87cce9efe76f839e3fd3454ed562e513",
+              "worktreeCanonicalSha256": "6430287383b87b3ec060a9baaa2c874e87cce9efe76f839e3fd3454ed562e513",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "assassin-wristblade-neca",
+              "baseCanonicalSha256": "951f977438b0583cd04f27c37731338ca5c6b71753ce806931d182cf2b86c9e5",
+              "worktreeCanonicalSha256": "951f977438b0583cd04f27c37731338ca5c6b71753ce806931d182cf2b86c9e5",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "boar-removable-shoulder-cannon-neca",
+              "baseCanonicalSha256": "36ba83934444bc2310e7f8fa4f748d9a17f42e91ac1ede4a276171b2e9abd0d2",
+              "worktreeCanonicalSha256": "36ba83934444bc2310e7f8fa4f748d9a17f42e91ac1ede4a276171b2e9abd0d2",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "broken-tusk-double-bladed-spear-neca",
+              "baseCanonicalSha256": "f22c9d23fbc5676434e342d96815a5cd0810c029857380bbdab9f1ff7fba23a5",
+              "worktreeCanonicalSha256": "f22c9d23fbc5676434e342d96815a5cd0810c029857380bbdab9f1ff7fba23a5",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "broken-tusk-rifle-neca",
+              "baseCanonicalSha256": "6f0d5d7f96edf58f4c332559694be4a7caeb8b850592594310c058d1bc17a6b5",
+              "worktreeCanonicalSha256": "6f0d5d7f96edf58f4c332559694be4a7caeb8b850592594310c058d1bc17a6b5",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "city-combistick-collapsed",
+              "baseCanonicalSha256": "a45618b570757ad79cef94edbacbcacabdd10175c83a775b7ea9bed44f33d218",
+              "worktreeCanonicalSha256": "a45618b570757ad79cef94edbacbcacabdd10175c83a775b7ea9bed44f33d218",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "city-combistick-extended",
+              "baseCanonicalSha256": "aa2d0a341336ad53e5b294d8e8783087c7a482fd373a06dc7abad4a718be9f81",
+              "worktreeCanonicalSha256": "aa2d0a341336ad53e5b294d8e8783087c7a482fd373a06dc7abad4a718be9f81",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "city-net-launcher-r2",
+              "baseCanonicalSha256": "14b8fea9c004264639aa0bfc283a11db008de48766271a1039218b30207f3938",
+              "worktreeCanonicalSha256": "14b8fea9c004264639aa0bfc283a11db008de48766271a1039218b30207f3938",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "city-plasmacaster-blast-effect",
+              "baseCanonicalSha256": "8ed41e8b8b5bdc41e152cdf3eb7b2e8fc84db88a2b1ac9468eb76f6b54f6b8bf",
+              "worktreeCanonicalSha256": "8ed41e8b8b5bdc41e152cdf3eb7b2e8fc84db88a2b1ac9468eb76f6b54f6b8bf",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "city-smart-disc-front",
+              "baseCanonicalSha256": "8b5b6dc1319cf36d8245fc59d1f3ce6b1113d3823774d0978ec9b7e186c48fd8",
+              "worktreeCanonicalSha256": "8b5b6dc1319cf36d8245fc59d1f3ce6b1113d3823774d0978ec9b7e186c48fd8",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "city-wrist-computer-open",
+              "baseCanonicalSha256": "c5bc99d4a450b2d776e9bb1a057f373c2fb7bb5597d12234e552023ba062a0d1",
+              "worktreeCanonicalSha256": "c5bc99d4a450b2d776e9bb1a057f373c2fb7bb5597d12234e552023ba062a0d1",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "clan-leader-staff-neca-r2",
+              "baseCanonicalSha256": "b24d88d4598ffa274ad1fb47ee1edc890a04fdbc693635e8f7ea5e48787cc6cf",
+              "worktreeCanonicalSha256": "b24d88d4598ffa274ad1fb47ee1edc890a04fdbc693635e8f7ea5e48787cc6cf",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "dek-razor-grass-whip-coiled-neca",
+              "baseCanonicalSha256": "f808bd762bbe2a142e215908f556d444f81ac89b3cfd8d5cdaaaf24edd777dd1",
+              "worktreeCanonicalSha256": "f808bd762bbe2a142e215908f556d444f81ac89b3cfd8d5cdaaaf24edd777dd1",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "dek-razor-grass-whip-extended-neca",
+              "baseCanonicalSha256": "a528f10548695b65f75983e0d553b33941f8bd89dba021182dd478557185cbfe",
+              "worktreeCanonicalSha256": "a528f10548695b65f75983e0d553b33941f8bd89dba021182dd478557185cbfe",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "emissary1-rifle-packout-view-neca",
+              "baseCanonicalSha256": "1b067094acaee14d1469254be54118614a0c0e6e50a7f2ddca08c20a624638fd",
+              "worktreeCanonicalSha256": "1b067094acaee14d1469254be54118614a0c0e6e50a7f2ddca08c20a624638fd",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "emissary2-rifle-packout-view-neca",
+              "baseCanonicalSha256": "3b845ac5865aeafc0a2c231df2082d6ce3b9a568dbed7dbc75c90439cd1d3a19",
+              "worktreeCanonicalSha256": "3b845ac5865aeafc0a2c231df2082d6ce3b9a568dbed7dbc75c90439cd1d3a19",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "exiled-hook-war-club-phg",
+              "baseCanonicalSha256": "a0842cf50a0789699703c23b46a7f6bdbbdea7c783644990d86997181bdd919f",
+              "worktreeCanonicalSha256": "a0842cf50a0789699703c23b46a7f6bdbbdea7c783644990d86997181bdd919f",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "feral-backpack-camo-r2",
+              "baseCanonicalSha256": "9d2c91e14994061b38751196b428529247e8ab194683bca1da804e9d9d7aaf56",
+              "worktreeCanonicalSha256": "9d2c91e14994061b38751196b428529247e8ab194683bca1da804e9d9d7aaf56",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "feral-camo-medical-device",
+              "baseCanonicalSha256": "4194849f5b629041236b91421e663130ce873dd214809fe15c34f19a91dae91e",
+              "worktreeCanonicalSha256": "4194849f5b629041236b91421e663130ce873dd214809fe15c34f19a91dae91e",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "feral-combistick-blade-half-neca",
+              "baseCanonicalSha256": "225bdd1d92cfb501624ad025f9881a4e5ebd721bcbef00bb7086683ad0898cb9",
+              "worktreeCanonicalSha256": "225bdd1d92cfb501624ad025f9881a4e5ebd721bcbef00bb7086683ad0898cb9",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "feral-combistick-collapsed",
+              "baseCanonicalSha256": "3398fb3fd83efda5df4153e2b02c640e5f56df29e4fbef9e5275deebad9c7533",
+              "worktreeCanonicalSha256": "3398fb3fd83efda5df4153e2b02c640e5f56df29e4fbef9e5275deebad9c7533",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "feral-shield-cuff-folded",
+              "baseCanonicalSha256": "8dacae9d84ce69bbb4508195ab92342001a3ec2fe7d06f4f1c378d3a1fe3a6f0",
+              "worktreeCanonicalSha256": "8dacae9d84ce69bbb4508195ab92342001a3ec2fe7d06f4f1c378d3a1fe3a6f0",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "feral-shield-deployed",
+              "baseCanonicalSha256": "ad75f1140ceb5ab8a96bb3e587c1ce228d9961344e72debf48dba443d6887bd3",
+              "worktreeCanonicalSha256": "ad75f1140ceb5ab8a96bb3e587c1ce228d9961344e72debf48dba443d6887bd3",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "feral-spear-gun-neca-r2",
+              "baseCanonicalSha256": "009639f6a6bebf4579034982696dea4ca3bfa758f1e58768ddee10ee9b59c7ac",
+              "worktreeCanonicalSha256": "009639f6a6bebf4579034982696dea4ca3bfa758f1e58768ddee10ee9b59c7ac",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "fugitive-lab-rifle-neca",
+              "baseCanonicalSha256": "0fa6ceeed3c0b50ee9b32e98a1ada696ffd0181b9245d6dc2037f5fa2566d90c",
+              "worktreeCanonicalSha256": "0fa6ceeed3c0b50ee9b32e98a1ada696ffd0181b9245d6dc2037f5fa2566d90c",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "fugitive-lab-shuriken-neca",
+              "baseCanonicalSha256": "92dfdb68ca12367d02dee60dd8daa71ab75a9fc64f2a29d708b099b5c619fcfd",
+              "worktreeCanonicalSha256": "92dfdb68ca12367d02dee60dd8daa71ab75a9fc64f2a29d708b099b5c619fcfd",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "golden-angel-back-scabbard",
+              "baseCanonicalSha256": "ed9d73883adbe8c9d85291973d6c5302c8c156a4c8e134560effa67d211c982e",
+              "worktreeCanonicalSha256": "ed9d73883adbe8c9d85291973d6c5302c8c156a4c8e134560effa67d211c982e",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "golden-angel-sword-r2",
+              "baseCanonicalSha256": "cba6793a90b430df0d90274d79fd891df442f548788dba44012984c9a379c605",
+              "worktreeCanonicalSha256": "cba6793a90b430df0d90274d79fd891df442f548788dba44012984c9a379c605",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "hornhead-back-sheath-neca",
+              "baseCanonicalSha256": "5374f3ba5ac4e91451c14cf336e800757bb463dd0b6075cef80cc2fad6d6013b",
+              "worktreeCanonicalSha256": "5374f3ba5ac4e91451c14cf336e800757bb463dd0b6075cef80cc2fad6d6013b",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "hornhead-champion-sword-neca",
+              "baseCanonicalSha256": "9adc2550acdfa0a90748ace4435a12fa2d330dd3dbe3bf212c30b6e259fdc834",
+              "worktreeCanonicalSha256": "9adc2550acdfa0a90748ace4435a12fa2d330dd3dbe3bf212c30b6e259fdc834",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "jungle-plasmacaster-barrel",
+              "baseCanonicalSha256": "dfd3ea71f9076a8c3afe429bffdee1575645ea6ff06da87d9e32d1914aea1f0c",
+              "worktreeCanonicalSha256": "dfd3ea71f9076a8c3afe429bffdee1575645ea6ff06da87d9e32d1914aea1f0c",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "jungle-plasmacaster-blast",
+              "baseCanonicalSha256": "0a7781994989a51f41003876ef2ac17acca1a124eb4fe423ada69caaf14d613a",
+              "worktreeCanonicalSha256": "0a7781994989a51f41003876ef2ac17acca1a124eb4fe423ada69caaf14d613a",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "jungle-plasmacaster-support",
+              "baseCanonicalSha256": "a3d70925a92cd6c81c269e481e88c0f225519d0d2e3281fd597c45283559c14f",
+              "worktreeCanonicalSha256": "a3d70925a92cd6c81c269e481e88c0f225519d0d2e3281fd597c45283559c14f",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "jungle-wrist-computer-closed-r2",
+              "baseCanonicalSha256": "ce1ad32418025758b1349cbcebc1b0cbc1862cbc9a7805b4995ac59dffa89914",
+              "worktreeCanonicalSha256": "ce1ad32418025758b1349cbcebc1b0cbc1862cbc9a7805b4995ac59dffa89914",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "jungle-wrist-computer-open-r2",
+              "baseCanonicalSha256": "dac5238a1974fa810e8a005b913740ec66b8032411b3a6673936e6202f935edd",
+              "worktreeCanonicalSha256": "dac5238a1974fa810e8a005b913740ec66b8032411b3a6673936e6202f935edd",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "kwei-yautja-sword-collapsed-neca",
+              "baseCanonicalSha256": "329d53f0390f7328d91753ef6da47f8c012f59b3dede5f0ee6fa6cd9aa774125",
+              "worktreeCanonicalSha256": "329d53f0390f7328d91753ef6da47f8c012f59b3dede5f0ee6fa6cd9aa774125",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "kwei-yautja-sword-extended-neca",
+              "baseCanonicalSha256": "e3327d419ac3571d21ba4f57f3949163a40491618f5d5c1a0d6c0c34f047b51b",
+              "worktreeCanonicalSha256": "e3327d419ac3571d21ba4f57f3949163a40491618f5d5c1a0d6c0c34f047b51b",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "lasershot-detachable-claw-neca",
+              "baseCanonicalSha256": "f0de11e7c2f3483a34c2355715d27750067b94463b818d4ffaefdde2363c214e",
+              "worktreeCanonicalSha256": "f0de11e7c2f3483a34c2355715d27750067b94463b818d4ffaefdde2363c214e",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "lasershot-grappling-hook-neca-r2",
+              "baseCanonicalSha256": "1bd7260589b049017cb17f6c41c28756a496ec824e8ab448b867b26be4bba940",
+              "worktreeCanonicalSha256": "1bd7260589b049017cb17f6c41c28756a496ec824e8ab448b867b26be4bba940",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "samurai-katana-neca",
+              "baseCanonicalSha256": "29572c2beb0ff338cbb15d27719835dae118e66bff1a6eb008e281a13181504c",
+              "worktreeCanonicalSha256": "29572c2beb0ff338cbb15d27719835dae118e66bff1a6eb008e281a13181504c",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "scarface-maul",
+              "baseCanonicalSha256": "b98b9141cd019975e2020fa6fde3fa85b0626c68c6126afdd91410b5862ac26c",
+              "worktreeCanonicalSha256": "b98b9141cd019975e2020fa6fde3fa85b0626c68c6126afdd91410b5862ac26c",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "scarface-spear-gun-r2",
+              "baseCanonicalSha256": "5e8f17d14abdeb33dfe1bcf960353b5b04352fe7bc5e6acfbf6240b73bcbfc06",
+              "worktreeCanonicalSha256": "5e8f17d14abdeb33dfe1bcf960353b5b04352fe7bc5e6acfbf6240b73bcbfc06",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "shaman-ritual-staff-neca-r2",
+              "baseCanonicalSha256": "15c390a4b5c580ae6cc47b1e52865c1c7f68ace03fa638d1d96f74ebc133b617",
+              "worktreeCanonicalSha256": "15c390a4b5c580ae6cc47b1e52865c1c7f68ace03fa638d1d96f74ebc133b617",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "sinestro-corps-spear-neca",
+              "baseCanonicalSha256": "f8a8bbca6dafed8b46db554d174dcb360fae5be5b5e053ff64342f7d26484807",
+              "worktreeCanonicalSha256": "f8a8bbca6dafed8b46db554d174dcb360fae5be5b5e053ff64342f7d26484807",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "sinestro-corps-sword-neca",
+              "baseCanonicalSha256": "517e851464bec620ab35df6f0ea7999090df6a081baff425e36addd72a106eb4",
+              "worktreeCanonicalSha256": "517e851464bec620ab35df6f0ea7999090df6a081baff425e36addd72a106eb4",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "snake-double-bladed-scythe-neca",
+              "baseCanonicalSha256": "3d41afb498e1b3fc50ea684c65612923cf830be1004d14a9d8efd27125aed41f",
+              "worktreeCanonicalSha256": "3d41afb498e1b3fc50ea684c65612923cf830be1004d14a9d8efd27125aed41f",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "stone-heart-extended-blade-a-neca",
+              "baseCanonicalSha256": "073666870840bcbd17433f40ad9243ece7a3d7928e87266786dd1d13ad933262",
+              "worktreeCanonicalSha256": "073666870840bcbd17433f40ad9243ece7a3d7928e87266786dd1d13ad933262",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "warrior-battle-axe-neca",
+              "baseCanonicalSha256": "ad6dc32c60bed0d8e6ef168eaab33b6809711c48316b2b51cb5a6c8b09a2d987",
+              "worktreeCanonicalSha256": "ad6dc32c60bed0d8e6ef168eaab33b6809711c48316b2b51cb5a6c8b09a2d987",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "warrior-flail-neca-r2",
+              "baseCanonicalSha256": "d90631f0bd1f8589bebfcd83d76e6167fa0d3ece344d1ae0ded9da0e352ad16a",
+              "worktreeCanonicalSha256": "d90631f0bd1f8589bebfcd83d76e6167fa0d3ece344d1ae0ded9da0e352ad16a",
+              "unchanged": true,
+              "changedFields": []
+            }
+          ]
+        },
+        {
+          "section": "entries",
+          "identityKey": "id",
+          "expectedHistoricalCount": 38,
+          "baseCount": 38,
+          "worktreeCount": 40,
+          "unchangedHistoricalCount": 38,
+          "addedIds": [
+            "valkyrie-norse-hammer-phg",
+            "viking-battle-axe-phg"
+          ],
+          "unexpectedAddedIds": [],
+          "removedIds": [],
+          "duplicateIds": [],
+          "historicalRelativeOrderPreserved": true,
+          "baseHistoricalRowsCanonicalSha256": "2eee34de84440dba135e36230e4edc83d6cbf9520a635da87626c3c118ff7cad",
+          "worktreeHistoricalRowsCanonicalSha256": "2eee34de84440dba135e36230e4edc83d6cbf9520a635da87626c3c118ff7cad",
+          "historicalRecords": [
+            {
+              "id": "ahab-engineer-gun",
+              "baseCanonicalSha256": "b9fa0dc61f70ded2514161cae3d9ebc3b07f314db9902227d63a819376125b0e",
+              "worktreeCanonicalSha256": "b9fa0dc61f70ded2514161cae3d9ebc3b07f314db9902227d63a819376125b0e",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "ahab-spear",
+              "baseCanonicalSha256": "8f80ab9d7054ef833e7616bb9d32e57421dff2b875a181288069a8afd1c140ed",
+              "worktreeCanonicalSha256": "8f80ab9d7054ef833e7616bb9d32e57421dff2b875a181288069a8afd1c140ed",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "ahab-wrist-blades-neca",
+              "baseCanonicalSha256": "c0bdd1ee20671a097aa04cd698a06196d9ee8c986fd95c3dfbb75d47b618cd2b",
+              "worktreeCanonicalSha256": "c0bdd1ee20671a097aa04cd698a06196d9ee8c986fd95c3dfbb75d47b618cd2b",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "alpha-bone-shuriken",
+              "baseCanonicalSha256": "d3c1e71399973b7f43b3f767352080f62558793cf6d0bc8007f194f69e50a44b",
+              "worktreeCanonicalSha256": "d3c1e71399973b7f43b3f767352080f62558793cf6d0bc8007f194f69e50a44b",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "alpha-hook",
+              "baseCanonicalSha256": "16b216868613b3875952e90512a5a4b95b78df3df189f248f25a43c6a16b0e62",
+              "worktreeCanonicalSha256": "16b216868613b3875952e90512a5a4b95b78df3df189f248f25a43c6a16b0e62",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "alpha-hunting-staff",
+              "baseCanonicalSha256": "17c60478550337423b33010bf9476e9cf41de4bc8600283a5e74538627484d60",
+              "worktreeCanonicalSha256": "17c60478550337423b33010bf9476e9cf41de4bc8600283a5e74538627484d60",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "alpha-wrist-blades",
+              "baseCanonicalSha256": "25d0b22dcdaff87e0736b71d1b5dd793ab77b593c7393ae6bc4d7e1923531d94",
+              "worktreeCanonicalSha256": "25d0b22dcdaff87e0736b71d1b5dd793ab77b593c7393ae6bc4d7e1923531d94",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "assassin-wrist-cannon-neca",
+              "baseCanonicalSha256": "dbb174c3ee7fe51e99fd7a0ee6b2686da2e941de7a1f9694c87a9191d4930197",
+              "worktreeCanonicalSha256": "dbb174c3ee7fe51e99fd7a0ee6b2686da2e941de7a1f9694c87a9191d4930197",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "assassin-wristblade-neca",
+              "baseCanonicalSha256": "5a7005b4abf860f8c4dc6c4deb01c9ed31e78cd1273ac7cd41c8d583e5bac32c",
+              "worktreeCanonicalSha256": "5a7005b4abf860f8c4dc6c4deb01c9ed31e78cd1273ac7cd41c8d583e5bac32c",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "boar-removable-shoulder-cannon-neca",
+              "baseCanonicalSha256": "392cc2f5d74309d47ec64e49abe289608824a40e6858c9a9ea4bcb1bc2d25ccf",
+              "worktreeCanonicalSha256": "392cc2f5d74309d47ec64e49abe289608824a40e6858c9a9ea4bcb1bc2d25ccf",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "broken-tusk-double-bladed-spear-neca",
+              "baseCanonicalSha256": "b56dee1d0e02d558f6154bb469f53b49ffa9659028b4ed6583214309f107504c",
+              "worktreeCanonicalSha256": "b56dee1d0e02d558f6154bb469f53b49ffa9659028b4ed6583214309f107504c",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "broken-tusk-rifle-neca",
+              "baseCanonicalSha256": "dc6d225ce4320ac4f4025ae557ea63b4ea7c16a1ea0c67510b1e331d2fdd9041",
+              "worktreeCanonicalSha256": "dc6d225ce4320ac4f4025ae557ea63b4ea7c16a1ea0c67510b1e331d2fdd9041",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "city-combistick",
+              "baseCanonicalSha256": "8163d39c2bd67252f808b314e30b246b25cb72873fd4dddd034b048ec938543e",
+              "worktreeCanonicalSha256": "8163d39c2bd67252f808b314e30b246b25cb72873fd4dddd034b048ec938543e",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "city-net-launcher",
+              "baseCanonicalSha256": "4910aab9f975ded061a62af927ee367c8cd9ffcfe0ef56ef00365d40d6941750",
+              "worktreeCanonicalSha256": "4910aab9f975ded061a62af927ee367c8cd9ffcfe0ef56ef00365d40d6941750",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "city-smart-disc",
+              "baseCanonicalSha256": "64f5c099b6b78e8fd1dadc2234e86f3371b41493c72b3c1ac037fc5d2762de63",
+              "worktreeCanonicalSha256": "64f5c099b6b78e8fd1dadc2234e86f3371b41493c72b3c1ac037fc5d2762de63",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "clan-leader-staff-neca",
+              "baseCanonicalSha256": "42f12ccb8136afc878c92c9bf80b3d427a1f4ccd1b52cc1efbf02611af14058f",
+              "worktreeCanonicalSha256": "42f12ccb8136afc878c92c9bf80b3d427a1f4ccd1b52cc1efbf02611af14058f",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "dek-whip-neca",
+              "baseCanonicalSha256": "670fd9f357c716a553e19d85f9f702f94115c954f100e8b31e90ddca628cf7cb",
+              "worktreeCanonicalSha256": "670fd9f357c716a553e19d85f9f702f94115c954f100e8b31e90ddca628cf7cb",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "emissary-neca-rifle",
+              "baseCanonicalSha256": "0e7224efed1124dcfecf803aa8c7582e441e1330873b9cfb3cbc52dafbb2f74e",
+              "worktreeCanonicalSha256": "0e7224efed1124dcfecf803aa8c7582e441e1330873b9cfb3cbc52dafbb2f74e",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "exiled-hook-war-club-phg",
+              "baseCanonicalSha256": "861fe71c895759c7450aceb343bfa62d4fb4f8f3a74c6b2261f71a09367d2ded",
+              "worktreeCanonicalSha256": "861fe71c895759c7450aceb343bfa62d4fb4f8f3a74c6b2261f71a09367d2ded",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "feral-combistick",
+              "baseCanonicalSha256": "d1314138888797c930aa0e1edb4e91d350a058830cf4924b1dc5815d6e3c4b91",
+              "worktreeCanonicalSha256": "d1314138888797c930aa0e1edb4e91d350a058830cf4924b1dc5815d6e3c4b91",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "feral-spear-gun-neca",
+              "baseCanonicalSha256": "daa75e372999d23cbc7b987b72c58f8544f7067339b1aadfed7e44e8b8156ce7",
+              "worktreeCanonicalSha256": "daa75e372999d23cbc7b987b72c58f8544f7067339b1aadfed7e44e8b8156ce7",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "fugitive-lab-rifle-neca",
+              "baseCanonicalSha256": "e35adaffa8ed8f39eb3bf615843e7b07580121778456bb9e6ded9830f516553d",
+              "worktreeCanonicalSha256": "e35adaffa8ed8f39eb3bf615843e7b07580121778456bb9e6ded9830f516553d",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "fugitive-lab-shuriken-neca",
+              "baseCanonicalSha256": "7d8bf5ecaa5818beb455c00841e5b4e77ff4a92f3f9f0ffaf0169fab319ce59a",
+              "worktreeCanonicalSha256": "7d8bf5ecaa5818beb455c00841e5b4e77ff4a92f3f9f0ffaf0169fab319ce59a",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "golden-angel-sword",
+              "baseCanonicalSha256": "75602705cf8049119fb7725360c906f29df19eb51f078b4e5df06266c87e25b1",
+              "worktreeCanonicalSha256": "75602705cf8049119fb7725360c906f29df19eb51f078b4e5df06266c87e25b1",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "hornhead-champion-sword-neca",
+              "baseCanonicalSha256": "a30096cbb762e78afedf462d7215be704a1e7a6479ab40c280d2d5979b1849c4",
+              "worktreeCanonicalSha256": "a30096cbb762e78afedf462d7215be704a1e7a6479ab40c280d2d5979b1849c4",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "jungle-plasmacaster",
+              "baseCanonicalSha256": "b5af06a7b0a19020211366c28b360380a967b3218aad84dc9376ccdb8ef4997b",
+              "worktreeCanonicalSha256": "b5af06a7b0a19020211366c28b360380a967b3218aad84dc9376ccdb8ef4997b",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "kwei-combi-sword-neca",
+              "baseCanonicalSha256": "20a5fd1acc01f7f4ac0e3b6abe723927572a9c9a55f7777a90a210597357311c",
+              "worktreeCanonicalSha256": "20a5fd1acc01f7f4ac0e3b6abe723927572a9c9a55f7777a90a210597357311c",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "lasershot-grappling-hook-neca",
+              "baseCanonicalSha256": "730c521ea0e59770ef9aef451a05b06a9f1e703b1b0dcbde161af8623e1b1eb9",
+              "worktreeCanonicalSha256": "730c521ea0e59770ef9aef451a05b06a9f1e703b1b0dcbde161af8623e1b1eb9",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "samurai-katana-neca",
+              "baseCanonicalSha256": "2492505ceb5e35fe80eab79020c9d140fcd40892276a8b77d8e2757458ba178e",
+              "worktreeCanonicalSha256": "2492505ceb5e35fe80eab79020c9d140fcd40892276a8b77d8e2757458ba178e",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "scarface-maul",
+              "baseCanonicalSha256": "cfb861a11ebed327307c81bd3fb3b31b62319bad9095ba59a018d40dc0d88102",
+              "worktreeCanonicalSha256": "cfb861a11ebed327307c81bd3fb3b31b62319bad9095ba59a018d40dc0d88102",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "scarface-spear-gun",
+              "baseCanonicalSha256": "d38be0cf23b99e30e41b63df654ed008a909398eae913ff8c643601ae4ee777a",
+              "worktreeCanonicalSha256": "d38be0cf23b99e30e41b63df654ed008a909398eae913ff8c643601ae4ee777a",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "shaman-ritual-staff-neca",
+              "baseCanonicalSha256": "c5839ca2b543f9a27d759debba9e0e2f50eb13793ecb7c80ee4f08de33633a10",
+              "worktreeCanonicalSha256": "c5839ca2b543f9a27d759debba9e0e2f50eb13793ecb7c80ee4f08de33633a10",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "sinestro-corps-spear-neca",
+              "baseCanonicalSha256": "d216c3aea6b7d1abe21a9ce26c617c127c66aa67a5a08c180cd538dd59be4ab8",
+              "worktreeCanonicalSha256": "d216c3aea6b7d1abe21a9ce26c617c127c66aa67a5a08c180cd538dd59be4ab8",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "sinestro-corps-sword-neca",
+              "baseCanonicalSha256": "fcfb9ba0b458db96b27d928da27f90565577f7ecc4b3be003ddb148b86405acc",
+              "worktreeCanonicalSha256": "fcfb9ba0b458db96b27d928da27f90565577f7ecc4b3be003ddb148b86405acc",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "snake-double-bladed-scythe-neca",
+              "baseCanonicalSha256": "0e13f5be5be14dcafb648b6637026ebecec0a642e71ccfa430703ac95f423586",
+              "worktreeCanonicalSha256": "0e13f5be5be14dcafb648b6637026ebecec0a642e71ccfa430703ac95f423586",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "stone-heart-wrist-blades",
+              "baseCanonicalSha256": "c4775bdc1ac1c7cb1469984312daab42581c4843fc4c19177550b17c26334227",
+              "worktreeCanonicalSha256": "c4775bdc1ac1c7cb1469984312daab42581c4843fc4c19177550b17c26334227",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "warrior-battle-axe-neca",
+              "baseCanonicalSha256": "c0cb281cc87dc429dd58e7f2d99694eb20760168debb12fc217ec9d7c1d2c906",
+              "worktreeCanonicalSha256": "c0cb281cc87dc429dd58e7f2d99694eb20760168debb12fc217ec9d7c1d2c906",
+              "unchanged": true,
+              "changedFields": []
+            },
+            {
+              "id": "warrior-flail-neca",
+              "baseCanonicalSha256": "6716b8341e0fd9d99a8224609fa9d3c21262d1ad246fe47cfda93660ff2c18b4",
+              "worktreeCanonicalSha256": "6716b8341e0fd9d99a8224609fa9d3c21262d1ad246fe47cfda93660ff2c18b4",
+              "unchanged": true,
+              "changedFields": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "passed": true
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-yautja-masque-en-garde-defensive",
+  "fighterId": "user-yautja-masque-en-garde-defensive",
+  "title": "Yautja masqué en garde défensive — Cercle Obsidienne",
+  "stageIds": [
+    "arena-dlc-user-yautja-masque-en-garde-defensive-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1385,
+      "sha256": "4aeecddbe9885fffdd5d880f4eb671803cfa8bb3588bedc3c8446a1c8492cc8b"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 27572,
+      "sha256": "6303caa227b5ee7182dddea1d84eccc09062b29f601ba232ef7cdb13938c9d15"
+    }
+  ],
+  "content": {
+    "id": "pit-user-yautja-masque-en-garde-defensive",
+    "fighterId": "user-yautja-masque-en-garde-defensive",
+    "title": "Yautja masqué en garde défensive — Cercle Obsidienne",
+    "sourceWork": "Images fournies",
+    "sourceUrls": [],
+    "continuityNote": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Yautja masqué en garde défensive entre en lice sur le terrain « Cercle Obsidienne ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-yautja-masque-en-garde-defensive-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-yautja-masque-en-garde-defensive-duel",
+        "slug": "duel",
+        "name": "Cercle Obsidienne · Yautja masqué en garde défensive",
+        "setting": "Sol noir mat, deux piliers et aucune interaction compétitive",
+        "sector": 0,
+        "visualTheme": "Cercle Obsidienne",
+        "landmarks": [],
+        "canonicalStatus": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-081-cercle-obsidienne",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-yautja-masque-en-garde-defensive-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Yautja masqué en garde défensive dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-yautja-masque-en-garde-defensive",
+        "role": "play-fighter",
+        "cosmeticReward": "user-yautja-masque-en-garde-defensive-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-yautja-masque-en-garde-defensive-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-yautja-masque-en-garde-defensive-title-duel",
+        "type": "title",
+        "label": "Yautja masqué en garde défensive · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cercle Obsidienne.",
+        "exclusiveToPack": "user-yautja-masque-en-garde-defensive"
+      }
+    ]
+  }
+}

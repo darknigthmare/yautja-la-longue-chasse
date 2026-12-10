@@ -1,0 +1,90 @@
+{
+  "scope": "Production Congo bank + native reducer; real MP3 decoder and server-held response. Not a full campaign walkthrough.",
+  "createdAt": "2026-12-09T09:14:04.443Z",
+  "bundleSha256": "3d8d16be1737357cc969fcba32d5410b370c519dfd7153cb302749672cdb1492",
+  "sourceSha256": {
+    "app/game/systems/earthHiveContainment.ts": "d1c507685a5e0a2f1d8e2b203a026d3a37a13cc1f653e2d1d2e612950677252a",
+    "app/game/systems/earthPackOuting.ts": "b8b77c8e555d4ddc0bd066a21f721ed4d3cdf10179db1d7e8a871740e53e8b44",
+    "app/game/systems/earthFieldTraces.ts": "0ea282faa0ef12a488d38d7e37e158f391df4a92f3c433b0466a965fd3443ee9",
+    "app/game/systems/earthTargetMarks.ts": "df939fa924f2480acb05caccb06eb6562c2f44c6c81ddf70295bae85a410a391",
+    "app/game/systems/earthFieldBlooded.ts": "29014ccf449fd0a3056975ad6a62711f5d6456808e7041ff7a73cdf2df84035b",
+    "app/game/systems/earthCongoVoice.ts": "66d31d72ed9497a2813f8d5dec9ac593a4c54162fd7e999e9be0d73d4db5defe",
+    "app/game/systems/earthFieldAdjutant.ts": "2065415c5d62acf24c675f2c88a76cd2fd86bab47e411fc4889dd82b06d64967",
+    "app/game/systems/earthFieldElite.ts": "99245d6409d933a0c064bca1eff4520c10429f4f43130b627da3245735d648de",
+    "app/game/systems/earthFieldHuntsFichesV208.ts": "980d7fbc06406fa666589d87dda9b390eb674e105fdf07f18abf75e182deaa82",
+    "app/game/systems/earthFieldHunts.ts": "3b2be9005c4a3f42c86e5961902857b34cce72956faf89972f7e9134d3c245cf",
+    "app/game/systems/earthFieldContracts.ts": "9e9d848ee8fe4d034335049651d11e43a9a1c540e43699e5518a12cb3012c8fc",
+    "app/game/EarthFieldPanel.module.css": "e98d1af689dccdceb7e65a15a140ce4058da135b16c1bb8128ec5716b6abec97",
+    "app/game/EarthInstrumentsV210.tsx": "370607a5543b84c448cd1f86d83f51024cb8e291bffe8ba3bce3924c49da6b7b",
+    "app/game/systems/biomaskAudioCaptureV270.ts": "adba75a4204134f38a8b2904c60b78f2044ed0c934d6d5dc7e073a7053a7c44c",
+    "app/game/BiomaskAudioCaptureHudV270.module.css": "4e6e27c30b49eb2d16c23a220bbdbb71a4343649cb8f6788bea52b3616a268bd",
+    "app/game/BiomaskAudioCaptureHudV270.tsx": "91fe3fcb09b17a62ffdd0ac9307d4bee8b1416539ea5b8ccda850ab40e4c8004",
+    "app/game/EarthCongoVoiceBank.module.css": "0914fd0f9db0bdb65c4591c7b3cc0e2f6d3caebd8e9959312678a73ab56f46d4",
+    "app/game/EarthCongoVoiceBank.tsx": "9d1e9ba69b1d9b32cc0f9ce9c207b74e1aa02dd6d58402330a190ce8d28ac164",
+    "tests/browser/biomask-audio-v270.fixture.tsx": "eec961c99fc310154935b141c6d68605b72e2bc50f02cdb658f0d497edfa5b37",
+    "scripts/qa-biomask-audio-v274.mjs": "be42d6ca44fa07973eb0f6902be9829e1a64a9c9cc8fb7c34a248a59eb1d9543"
+  },
+  "checks": [
+    "A real playback HTTP failure is recoverable: retry clears the unavailable clip, decodes the same original MP3 and finishes without changing recorded memory.",
+    "Failure of the final B clip retains both native recordings, empties only its missing waveform, and can replay its restored original radio source without stale unavailable state.",
+    "Switching from a genuinely stalled A stream into B rejects old bytes and envelope completion; pausing B stays frozen after A is released, then explicit resume completes both B clips."
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "stalledRequests": [
+    {
+      "path": "/game/interface/v212/terre-voix/releve-radio.mp3",
+      "start": 0,
+      "end": 37483,
+      "sent": 35609,
+      "resource": "empty"
+    },
+    {
+      "path": "/game/interface/v212/terre-voix/releve-radio.mp3",
+      "start": 0,
+      "end": 37483,
+      "sent": 35609,
+      "resource": "audio"
+    }
+  ],
+  "passed": true,
+  "browserVersion": "158.0.8127.0",
+  "assets": {
+    "/game/interface/v210/earth-interface/voix.webp": {
+      "bytes": 1526,
+      "sha256": "08fcd06394a7e3c9a35df85d27b9b59403dd379ff996a897bb37ff9e4f3133c8"
+    },
+    "/game/interface/v212/terre-voix/verrou.webp": {
+      "bytes": 646,
+      "sha256": "4ba5e16d3a727f0ae9af7b944f90cd1958b93407f96f425aed5d2b8d73762248"
+    },
+    "/game/interface/v212/terre-voix/releve-radio.mp3": {
+      "bytes": 37484,
+      "sha256": "612b93de7b0cc7c45a4243b19140e4d2dd7609bd218e4e1cc91bad3f1affad33"
+    },
+    "/game/interface/v212/terre-voix/releve.webp": {
+      "bytes": 18318,
+      "sha256": "9e26496824accb5769c28f8a777e26ae4a1bf14738c7eaefc0e89913811534d2"
+    },
+    "/game/interface/v212/terre-voix/releve-voix.mp3": {
+      "bytes": 34676,
+      "sha256": "1d3b871f7b555d61742db125f571f806a2e2ff02069248bf112fef724c71c6a1"
+    },
+    "/game/interface/v212/terre-voix/pirogue-radio.mp3": {
+      "bytes": 30572,
+      "sha256": "1c22bdf112e47f65aa63485bd8723d7398a270c12259df64fe29619cc4aaca10"
+    },
+    "/game/interface/v212/terre-voix/pirogue.webp": {
+      "bytes": 17780,
+      "sha256": "53ebac44e80b78d40b9740227b61f8620f0bac314d74af7c222b31744357b4fd"
+    },
+    "/game/interface/v212/terre-voix/guetteur.webp": {
+      "bytes": 16654,
+      "sha256": "2b5433263d7aaed4f7825fb49b8ff16234c3ed626c50765c47f6651edaa11493"
+    },
+    "/game/interface/v212/terre-voix/guetteur-radio.mp3": {
+      "bytes": 31892,
+      "sha256": "6df2b35c963db7960578eee8e9d1e70b63db5702787a79615948e5b2e444a5f6"
+    }
+  }
+}

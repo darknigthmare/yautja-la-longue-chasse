@@ -1,0 +1,43 @@
+{
+  "id": "dillon-wounded-r2",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Revise the first transparent game sprite to correct the arm continuity of Dillon's late scene in Predator (1987), observed in film reference 2. Keep the existing character likeness, cap, olive utility vest, boots, legs, twisting posture, realistic painted finish and framing. The previous image accidentally shows his anatomical right arm intact and holding the gun. Correct this: the right arm, which is the prominent foreground arm at the right side of the canvas, should end just below the biceps; hide its end behind the edge of the vest and torso so no wound or anatomical detail is visible. There must be no right forearm or right hand in that foreground position. The one compact MP5 is instead held by his surviving LEFT hand, on the farther side of his body, with the barrel visible below and behind the torso; only that one hand should be present. No blood, injury close-up, detached limb, bandage or prosthesis. The result is a non-graphic single full-body character state with the correct silhouette; the injury is occluded. Transparent background unchanged, no shadow or scene, all extremities and weapon within the frame.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/dillon-wounded.png",
+      "sha256": "7ccdb1e7d099e754e5b116bed08bdb6caf34c8418a6add4e0e527f7b85b6510e"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-465.jpg",
+      "sha256": "701e9fe27163f27a3a82144bbfe4b448c7858a3f229642ce72a13214f2718b4d"
+    }
+  ],
+  "file": "assets/dillon-wounded-r2.png",
+  "generatedSourceBasename": "exec-b402fee7-1819-4a70-a4ea-eb74645eccaa.png",
+  "sha256": "2cc6eed611d651a5f12a5ff33f75e21573cfc6d6e510096fd3484fa832edf64f",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 47,
+    "y": 19,
+    "width": 729,
+    "height": 1505
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Silhouette corrigée pour le bras droit; occultation et absence de détail de blessure sont une adaptation non graphique, pas une copie 1:1 du plan.",
+    "Bas du corps reconstruit, pose fixe et cadrage miroir éventuel à contrôler en scène."
+  ],
+  "label": "Dillon — confrontation finale, adaptation non graphique"
+}

@@ -1,0 +1,420 @@
+{
+  "date": "2026-12-07",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "technicalOperations": [
+    "source crop",
+    "standard alpha cutoff 16",
+    "uniform registration",
+    "limb rotation"
+  ],
+  "characters": [
+    {
+      "id": "series03-bone-crown-lineart",
+      "newPanelCount": 5,
+      "priorGearCount": 18,
+      "nativeSourceSha256": "3f1e203bf4f810a00ec221789d8abdc46e30fbb0436fd4347f648f02142837f3",
+      "panels": [
+        {
+          "slot": "torso-net",
+          "sourceFile": "generated/series03-bone-crown-lineart-net-20261207b.png",
+          "nativeCroppedSize": [
+            607,
+            986
+          ],
+          "target": [
+            0.325,
+            0.15,
+            0.35,
+            0.26393471
+          ],
+          "rotationDegrees": 0,
+          "uniformScaleBeforeRotation": 0.19835255354200987,
+          "widthHeightScaleDifferenceBeforeRotation": 2.350485084345877e-09,
+          "fullyTransparentPixels": 450085,
+          "enclosedTransparentHolesAtLeast20px": 146,
+          "enclosedTransparentHolePixels": 320163,
+          "publicAsset": "/assets/user-variants/series03-bone-crown-lineart/torso-net.png"
+        },
+        {
+          "slot": "upper-arm-net-back",
+          "sourceFile": "generated/series03-bone-crown-lineart-net-20261207b.png",
+          "nativeCroppedSize": [
+            215,
+            306
+          ],
+          "target": [
+            0.1942716,
+            0.24,
+            0.1214568,
+            0.08025
+          ],
+          "rotationDegrees": -20,
+          "uniformScaleBeforeRotation": 0.19433087999999998,
+          "widthHeightScaleDifferenceBeforeRotation": 2.3529412029876795e-09,
+          "fullyTransparentPixels": 43548,
+          "enclosedTransparentHolesAtLeast20px": 21,
+          "enclosedTransparentHolePixels": 30557,
+          "publicAsset": "/assets/user-variants/series03-bone-crown-lineart/upper-arm-net-back.png"
+        },
+        {
+          "slot": "upper-arm-net-front",
+          "sourceFile": "generated/series03-bone-crown-lineart-net-20261207b.png",
+          "nativeCroppedSize": [
+            215,
+            304
+          ],
+          "target": [
+            0.69387207,
+            0.24,
+            0.12225586,
+            0.08025
+          ],
+          "rotationDegrees": 20,
+          "uniformScaleBeforeRotation": 0.195609376,
+          "widthHeightScaleDifferenceBeforeRotation": 9.999999994736442e-10,
+          "fullyTransparentPixels": 43059,
+          "enclosedTransparentHolesAtLeast20px": 23,
+          "enclosedTransparentHolePixels": 30544,
+          "publicAsset": "/assets/user-variants/series03-bone-crown-lineart/upper-arm-net-front.png"
+        },
+        {
+          "slot": "thigh-net-back",
+          "sourceFile": "generated/series03-bone-crown-lineart-net-20261207b.png",
+          "nativeCroppedSize": [
+            352,
+            562
+          ],
+          "target": [
+            0.25746321,
+            0.5,
+            0.20507357,
+            0.152
+          ],
+          "rotationDegrees": -8,
+          "uniformScaleBeforeRotation": 0.20041280704545453,
+          "widthHeightScaleDifferenceBeforeRotation": 4.342445819593976e-09,
+          "fullyTransparentPixels": 146232,
+          "enclosedTransparentHolesAtLeast20px": 53,
+          "enclosedTransparentHolePixels": 101329,
+          "publicAsset": "/assets/user-variants/series03-bone-crown-lineart/thigh-net-back.png"
+        },
+        {
+          "slot": "thigh-net-front",
+          "sourceFile": "generated/series03-bone-crown-lineart-net-20261207b.png",
+          "nativeCroppedSize": [
+            354,
+            562
+          ],
+          "target": [
+            0.53688062,
+            0.5,
+            0.20623877,
+            0.152
+          ],
+          "rotationDegrees": 8,
+          "uniformScaleBeforeRotation": 0.20041281604519773,
+          "widthHeightScaleDifferenceBeforeRotation": 4.657297381083225e-09,
+          "fullyTransparentPixels": 147276,
+          "enclosedTransparentHolesAtLeast20px": 51,
+          "enclosedTransparentHolePixels": 102769,
+          "publicAsset": "/assets/user-variants/series03-bone-crown-lineart/thigh-net-front.png"
+        }
+      ],
+      "registrationPreview": "production/user-variants-series03/continuation-20261207b/nets/bone-crown-registration-review.png",
+      "preservation": {
+        "existingPartRecordsUnchanged": 33,
+        "existingNativeFilesUnchanged": 37,
+        "weaponsUnchanged": 4,
+        "bodyReconstructionMaxRGBAError": 0
+      }
+    },
+    {
+      "id": "series03-gold-trophy-red-cape",
+      "newPanelCount": 3,
+      "priorGearCount": 15,
+      "nativeSourceSha256": "ea01af2e1e32d616d70c6ad2a456e63cb60489fbae404e46eaa93f516e2a1afc",
+      "panels": [
+        {
+          "slot": "torso-net",
+          "sourceFile": "generated/series03-gold-trophy-red-cape-net-20261207b.png",
+          "nativeCroppedSize": [
+            623,
+            917
+          ],
+          "target": [
+            0.3,
+            0.17,
+            0.4,
+            0.26205834
+          ],
+          "rotationDegrees": 0,
+          "uniformScaleBeforeRotation": 0.5335473515248796,
+          "widthHeightScaleDifferenceBeforeRotation": 6.19754247921378e-10,
+          "fullyTransparentPixels": 407310,
+          "enclosedTransparentHolesAtLeast20px": 134,
+          "enclosedTransparentHolePixels": 277306,
+          "publicAsset": "/assets/user-variants/series03-gold-trophy-red-cape/torso-net.png"
+        },
+        {
+          "slot": "thigh-net-back",
+          "sourceFile": "generated/series03-gold-trophy-red-cape-net-20261207b.png",
+          "nativeCroppedSize": [
+            372,
+            540
+          ],
+          "target": [
+            0.23779028,
+            0.52,
+            0.22441944,
+            0.145
+          ],
+          "rotationDegrees": -7,
+          "uniformScaleBeforeRotation": 0.5013240716129033,
+          "widthHeightScaleDifferenceBeforeRotation": 2.461170711676175e-09,
+          "fullyTransparentPixels": 140075,
+          "enclosedTransparentHolesAtLeast20px": 56,
+          "enclosedTransparentHolePixels": 85158,
+          "publicAsset": "/assets/user-variants/series03-gold-trophy-red-cape/thigh-net-back.png"
+        },
+        {
+          "slot": "thigh-net-front",
+          "sourceFile": "generated/series03-gold-trophy-red-cape-net-20261207b.png",
+          "nativeCroppedSize": [
+            372,
+            541
+          ],
+          "target": [
+            0.53799769,
+            0.52,
+            0.22400462,
+            0.145
+          ],
+          "rotationDegrees": 7,
+          "uniformScaleBeforeRotation": 0.5003974172580644,
+          "widthHeightScaleDifferenceBeforeRotation": 5.058434116023136e-09,
+          "fullyTransparentPixels": 140168,
+          "enclosedTransparentHolesAtLeast20px": 55,
+          "enclosedTransparentHolePixels": 84962,
+          "publicAsset": "/assets/user-variants/series03-gold-trophy-red-cape/thigh-net-front.png"
+        }
+      ],
+      "registrationPreview": "production/user-variants-series03/continuation-20261207b/nets/gold-registration-review.png",
+      "preservation": {
+        "existingPartRecordsUnchanged": 30,
+        "existingNativeFilesUnchanged": 31,
+        "weaponsUnchanged": 1,
+        "bodyReconstructionMaxRGBAError": 0
+      }
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid",
+      "newPanelCount": 3,
+      "priorGearCount": 13,
+      "nativeSourceSha256": "622cb31b412c45ab7765a66a0e223f85fd6bedf39061f6eadcff23f14dabbdcf",
+      "panels": [
+        {
+          "slot": "torso-net",
+          "sourceFile": "generated/series03-xeno-ribbed-hybrid-net-20261207b.png",
+          "nativeCroppedSize": [
+            487,
+            997
+          ],
+          "target": [
+            0.375,
+            0.225,
+            0.25,
+            0.21402837
+          ],
+          "rotationDegrees": 0,
+          "uniformScaleBeforeRotation": 0.41324435318275154,
+          "widthHeightScaleDifferenceBeforeRotation": 7.896893972070274e-09,
+          "fullyTransparentPixels": 390187,
+          "enclosedTransparentHolesAtLeast20px": 114,
+          "enclosedTransparentHolePixels": 260506,
+          "publicAsset": "/assets/user-variants/series03-xeno-ribbed-hybrid/torso-net.png"
+        },
+        {
+          "slot": "upper-arm-net-back",
+          "sourceFile": "generated/series03-xeno-ribbed-hybrid-net-20261207b.png",
+          "nativeCroppedSize": [
+            213,
+            445
+          ],
+          "target": [
+            0.20563141,
+            0.27,
+            0.10873718,
+            0.095
+          ],
+          "rotationDegrees": -18,
+          "uniformScaleBeforeRotation": 0.41095506995305164,
+          "widthHeightScaleDifferenceBeforeRotation": 1.3773276352768704e-08,
+          "fullyTransparentPixels": 70820,
+          "enclosedTransparentHolesAtLeast20px": 32,
+          "enclosedTransparentHolePixels": 43579,
+          "publicAsset": "/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-net-back.png"
+        },
+        {
+          "slot": "upper-arm-net-front",
+          "sourceFile": "generated/series03-xeno-ribbed-hybrid-net-20261207b.png",
+          "nativeCroppedSize": [
+            212,
+            443
+          ],
+          "target": [
+            0.68564236,
+            0.27,
+            0.10871528,
+            0.095
+          ],
+          "rotationDegrees": 18,
+          "uniformScaleBeforeRotation": 0.412810379245283,
+          "widthHeightScaleDifferenceBeforeRotation": 4.5018953009901e-09,
+          "fullyTransparentPixels": 70247,
+          "enclosedTransparentHolesAtLeast20px": 32,
+          "enclosedTransparentHolePixels": 43928,
+          "publicAsset": "/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-net-front.png"
+        }
+      ],
+      "registrationPreview": "production/user-variants-series03/continuation-20261207b/nets/xeno-registration-review.png",
+      "preservation": {
+        "existingPartRecordsUnchanged": 28,
+        "existingNativeFilesUnchanged": 30,
+        "weaponsUnchanged": 2,
+        "bodyReconstructionMaxRGBAError": 0
+      }
+    },
+    {
+      "id": "series03-green-axe-warrior",
+      "newPanelCount": 5,
+      "priorGearCount": 14,
+      "baselineScope": "Earlier export in this continuation, before native net panels",
+      "nativeSourceSha256": "28cea2b2b0ee7a539738058eb39403839e6fabafadf443db983b58701e722179",
+      "panels": [
+        {
+          "slot": "torso-net",
+          "sourceFile": "generated/series03-green-axe-warrior-net-20261207b.png",
+          "nativeCroppedSize": [
+            575,
+            846
+          ],
+          "target": [
+            0.325,
+            0.14,
+            0.35,
+            0.25898398
+          ],
+          "rotationDegrees": 0,
+          "uniformScaleBeforeRotation": 0.2617391304347826,
+          "widthHeightScaleDifferenceBeforeRotation": 1.7113783168376528e-09,
+          "fullyTransparentPixels": 373735,
+          "enclosedTransparentHolesAtLeast20px": 187,
+          "enclosedTransparentHolePixels": 264804,
+          "publicAsset": "/assets/user-variants/series03-green-axe-warrior/torso-net.png"
+        },
+        {
+          "slot": "upper-arm-net-back",
+          "sourceFile": "generated/series03-green-axe-warrior-net-20261207b.png",
+          "nativeCroppedSize": [
+            261,
+            224
+          ],
+          "target": [
+            0.1925,
+            0.25,
+            0.115,
+            0.04963725
+          ],
+          "rotationDegrees": -27,
+          "uniformScaleBeforeRotation": 0.18946360153256706,
+          "widthHeightScaleDifferenceBeforeRotation": 8.958504382761134e-09,
+          "fullyTransparentPixels": 42215,
+          "enclosedTransparentHolesAtLeast20px": 30,
+          "enclosedTransparentHolePixels": 28228,
+          "publicAsset": "/assets/user-variants/series03-green-axe-warrior/upper-arm-net-back.png"
+        },
+        {
+          "slot": "upper-arm-net-front",
+          "sourceFile": "generated/series03-green-axe-warrior-net-20261207b.png",
+          "nativeCroppedSize": [
+            256,
+            226
+          ],
+          "target": [
+            0.6925,
+            0.25,
+            0.115,
+            0.05105857
+          ],
+          "rotationDegrees": 27,
+          "uniformScaleBeforeRotation": 0.1931640625,
+          "widthHeightScaleDifferenceBeforeRotation": 3.429203560001426e-09,
+          "fullyTransparentPixels": 41662,
+          "enclosedTransparentHolesAtLeast20px": 29,
+          "enclosedTransparentHolePixels": 28346,
+          "publicAsset": "/assets/user-variants/series03-green-axe-warrior/upper-arm-net-front.png"
+        },
+        {
+          "slot": "thigh-net-back",
+          "sourceFile": "generated/series03-green-axe-warrior-net-20261207b.png",
+          "nativeCroppedSize": [
+            375,
+            522
+          ],
+          "target": [
+            0.265,
+            0.565,
+            0.17,
+            0.11901193
+          ],
+          "rotationDegrees": -9,
+          "uniformScaleBeforeRotation": 0.19493333333333335,
+          "widthHeightScaleDifferenceBeforeRotation": 2.8735633317289455e-10,
+          "fullyTransparentPixels": 148117,
+          "enclosedTransparentHolesAtLeast20px": 76,
+          "enclosedTransparentHolePixels": 108488,
+          "publicAsset": "/assets/user-variants/series03-green-axe-warrior/thigh-net-back.png"
+        },
+        {
+          "slot": "thigh-net-front",
+          "sourceFile": "generated/series03-green-axe-warrior-net-20261207b.png",
+          "nativeCroppedSize": [
+            384,
+            522
+          ],
+          "target": [
+            0.565,
+            0.565,
+            0.17,
+            0.11622259
+          ],
+          "rotationDegrees": 9,
+          "uniformScaleBeforeRotation": 0.19036458333333336,
+          "widthHeightScaleDifferenceBeforeRotation": 3.7356321369586e-09,
+          "fullyTransparentPixels": 152244,
+          "enclosedTransparentHolesAtLeast20px": 78,
+          "enclosedTransparentHolePixels": 110534,
+          "publicAsset": "/assets/user-variants/series03-green-axe-warrior/thigh-net-front.png"
+        }
+      ],
+      "preservation": {
+        "existingPartRecordsUnchanged": 29,
+        "existingNativeFilesUnchanged": 30,
+        "weaponsUnchanged": 1,
+        "bodyReconstructionMaxRGBAError": 0,
+        "checkpoint": "Before subsequent torso/upper-arm segmentation; exact preservation here describes panel addition only."
+      },
+      "registrationPreview": "production/user-variants-series03/continuation-20261207b/nets/green-axe-registration-review.png",
+      "subsequentBodySegmentation": {
+        "compiledFile": "production/user-variants-series03/compiled/series03-green-axe-warrior.json",
+        "receipt": "production/user-variants-series03/continuation-20261207b/green-axe/export-review-final.json",
+        "bodySourceReconstructionMaxRGBAError": 0,
+        "netNativePixelsChanged": false
+      }
+    }
+  ],
+  "status": "PASS",
+  "scope": "Native transparent panels, uniform registration before limb rotation. Conservation is measured at each panel-addition checkpoint. Subsequent torso/upper-arm segmentation on the new green-axe character is a separate, documented pixel-ownership correction; no 1:1 art certification.",
+  "totalPanels": 16
+}

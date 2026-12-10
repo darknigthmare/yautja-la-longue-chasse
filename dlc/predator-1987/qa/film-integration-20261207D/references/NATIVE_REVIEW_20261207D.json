@@ -1,0 +1,914 @@
+{
+  "schemaVersion": 1,
+  "phase": "D",
+  "scope": "six new native PNGs only; read-only project inspection",
+  "sourceManifestSha256": "2ee10b1fcf2a67642cb8495eaa8e25b85fa6a012e27842d23d6484b31da8f191",
+  "assets": [
+    {
+      "id": "briefing-modular-background",
+      "kind": "background",
+      "pngPath": "dlc/predator-1987/v0.4.0/assets/briefing-modular-background.png",
+      "provenancePath": "dlc/predator-1987/v0.4.0/art-source/briefing-modular-background.json",
+      "provenanceSha256": "f02dc8a9167da86dabf8ba01d97129ae4d69db25963a7bb76df0ecb18be4b93d",
+      "sha256": "9d52a90cf8a2febf1fcd9751e9dbfe40e2c99cca32b5737e43e1e6896ecd4b55",
+      "nativeSha256": "9d52a90cf8a2febf1fcd9751e9dbfe40e2c99cca32b5737e43e1e6896ecd4b55",
+      "nativeBytesEqual": true,
+      "bytes": 2101289,
+      "mode": "RGB",
+      "width": 1672,
+      "height": 941,
+      "hasStoredAlphaChannel": false,
+      "alpha": {
+        "min": 255,
+        "max": 255,
+        "fullyTransparentPixels": 0,
+        "fullyOpaquePixels": 1573352,
+        "partiallyTransparentPixels": 0,
+        "nearOpaquePixels250to255": 1573352,
+        "totalPixels": 1573352,
+        "boundsByStrictThreshold": {
+          "0": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941
+          },
+          "1": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941
+          },
+          "8": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941
+          },
+          "15": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941
+          },
+          "16": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941
+          },
+          "24": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941
+          },
+          "32": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941
+          },
+          "63": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941
+          },
+          "64": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941
+          },
+          "127": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941
+          },
+          "128": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941
+          }
+        },
+        "maximumAlphaOnCanvasEdge": 255,
+        "edgePixelsAbove15": 5226
+      },
+      "manifest": {
+        "sha256": "9d52a90cf8a2febf1fcd9751e9dbfe40e2c99cca32b5737e43e1e6896ecd4b55",
+        "dimensions": [
+          1672,
+          941
+        ],
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1672,
+          "height": 941
+        },
+        "sha256Matches": true,
+        "dimensionsMatch": true,
+        "boundsMatchingStrictThresholds": [
+          0,
+          1,
+          8,
+          15,
+          16,
+          24,
+          32,
+          63,
+          64,
+          127,
+          128
+        ]
+      },
+      "referenceHashChecks": [
+        {
+          "declaredSha256": "5c9313ab14863f9fe2228ae29bd0a50105264a08e66d8f8a2ac28fcae4f6982e",
+          "actualSha256": "5c9313ab14863f9fe2228ae29bd0a50105264a08e66d8f8a2ac28fcae4f6982e",
+          "sha256Matches": true,
+          "existsAtAudit": true,
+          "sourceType": "repository-asset",
+          "repositoryPath": "dlc/predator-1987/v0.4.0/assets/briefing-interior-background.png"
+        }
+      ],
+      "pixelEditsDeclared": [],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "Édition native visant la séparation des couches ; contours cachés et surfaces dégagées reconstruits.",
+        "La fidélité métrique 1:1 au film ne découle pas de cette séparation ; validation artistique humaine non acquise."
+      ],
+      "nativeOutputFilename": "exec-66c22bcf-db12-40b5-997d-7fe316ccd121.png"
+    },
+    {
+      "id": "command-desk-empty",
+      "kind": "sprite",
+      "pngPath": "dlc/predator-1987/v0.4.0/assets/command-desk-empty.png",
+      "provenancePath": "dlc/predator-1987/v0.4.0/art-source/command-desk-empty.json",
+      "provenanceSha256": "7918a59e7e1b7ad8e8d0128d1d167012d191fdf2e141a16573b8a35346176472",
+      "sha256": "2e4df1f76407b79109300c04383a1922625fba145376e4542a326243a107ab81",
+      "nativeSha256": "2e4df1f76407b79109300c04383a1922625fba145376e4542a326243a107ab81",
+      "nativeBytesEqual": true,
+      "bytes": 1421765,
+      "mode": "RGBA",
+      "width": 1536,
+      "height": 1024,
+      "hasStoredAlphaChannel": true,
+      "alpha": {
+        "min": 0,
+        "max": 254,
+        "fullyTransparentPixels": 1228161,
+        "fullyOpaquePixels": 0,
+        "partiallyTransparentPixels": 344703,
+        "nearOpaquePixels250to255": 316320,
+        "totalPixels": 1572864,
+        "boundsByStrictThreshold": {
+          "0": {
+            "x": 178,
+            "y": 165,
+            "width": 1336,
+            "height": 846
+          },
+          "1": {
+            "x": 181,
+            "y": 334,
+            "width": 1174,
+            "height": 676
+          },
+          "8": {
+            "x": 183,
+            "y": 336,
+            "width": 1170,
+            "height": 673
+          },
+          "15": {
+            "x": 183,
+            "y": 336,
+            "width": 1170,
+            "height": 673
+          },
+          "16": {
+            "x": 183,
+            "y": 336,
+            "width": 1170,
+            "height": 673
+          },
+          "24": {
+            "x": 183,
+            "y": 336,
+            "width": 1170,
+            "height": 673
+          },
+          "32": {
+            "x": 183,
+            "y": 336,
+            "width": 1169,
+            "height": 673
+          },
+          "63": {
+            "x": 184,
+            "y": 336,
+            "width": 1168,
+            "height": 673
+          },
+          "64": {
+            "x": 184,
+            "y": 336,
+            "width": 1168,
+            "height": 673
+          },
+          "127": {
+            "x": 184,
+            "y": 337,
+            "width": 1168,
+            "height": 671
+          },
+          "128": {
+            "x": 184,
+            "y": 337,
+            "width": 1168,
+            "height": 671
+          }
+        },
+        "maximumAlphaOnCanvasEdge": 0,
+        "edgePixelsAbove15": 0
+      },
+      "manifest": {
+        "sha256": "2e4df1f76407b79109300c04383a1922625fba145376e4542a326243a107ab81",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "bounds": {
+          "x": 183,
+          "y": 336,
+          "width": 1170,
+          "height": 673
+        },
+        "sha256Matches": true,
+        "dimensionsMatch": true,
+        "boundsMatchingStrictThresholds": [
+          8,
+          15,
+          16,
+          24
+        ]
+      },
+      "referenceHashChecks": [
+        {
+          "declaredSha256": "d453e56d9aa043be9cf30cd15a856b036cf6fce8835c4b300fba756c396f45d0",
+          "actualSha256": "d453e56d9aa043be9cf30cd15a856b036cf6fce8835c4b300fba756c396f45d0",
+          "sha256Matches": true,
+          "existsAtAudit": true,
+          "sourceType": "repository-asset",
+          "repositoryPath": "dlc/predator-1987/v0.4.0/assets/command-desk.png"
+        }
+      ],
+      "pixelEditsDeclared": [],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "Édition native visant la séparation des couches ; contours cachés et surfaces dégagées reconstruits.",
+        "La fidélité métrique 1:1 au film ne découle pas de cette séparation ; validation artistique humaine non acquise."
+      ],
+      "nativeOutputFilename": "exec-0953095d-a7fc-4523-9673-6a484511a81d.png"
+    },
+    {
+      "id": "medical-kit-empty",
+      "kind": "sprite",
+      "pngPath": "dlc/predator-1987/v0.4.0/assets/medical-kit-empty.png",
+      "provenancePath": "dlc/predator-1987/v0.4.0/art-source/medical-kit-empty.json",
+      "provenanceSha256": "d828980074f11518a4b1edd781931f64706771031dca36cf6d28c109f56afa8f",
+      "sha256": "5aa36be722b0f352d924900830509273abc51a537ee9b49810a4f29986e34220",
+      "nativeSha256": "5aa36be722b0f352d924900830509273abc51a537ee9b49810a4f29986e34220",
+      "nativeBytesEqual": true,
+      "bytes": 1826792,
+      "mode": "RGBA",
+      "width": 1713,
+      "height": 918,
+      "hasStoredAlphaChannel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "fullyTransparentPixels": 573290,
+        "fullyOpaquePixels": 697,
+        "partiallyTransparentPixels": 998547,
+        "nearOpaquePixels250to255": 978805,
+        "totalPixels": 1572534,
+        "boundsByStrictThreshold": {
+          "0": {
+            "x": 31,
+            "y": 16,
+            "width": 1649,
+            "height": 886
+          },
+          "1": {
+            "x": 32,
+            "y": 17,
+            "width": 1647,
+            "height": 881
+          },
+          "8": {
+            "x": 34,
+            "y": 19,
+            "width": 1643,
+            "height": 877
+          },
+          "15": {
+            "x": 34,
+            "y": 19,
+            "width": 1643,
+            "height": 877
+          },
+          "16": {
+            "x": 34,
+            "y": 19,
+            "width": 1643,
+            "height": 877
+          },
+          "24": {
+            "x": 34,
+            "y": 19,
+            "width": 1643,
+            "height": 877
+          },
+          "32": {
+            "x": 35,
+            "y": 19,
+            "width": 1642,
+            "height": 877
+          },
+          "63": {
+            "x": 35,
+            "y": 20,
+            "width": 1642,
+            "height": 875
+          },
+          "64": {
+            "x": 35,
+            "y": 20,
+            "width": 1642,
+            "height": 875
+          },
+          "127": {
+            "x": 35,
+            "y": 20,
+            "width": 1641,
+            "height": 875
+          },
+          "128": {
+            "x": 35,
+            "y": 20,
+            "width": 1641,
+            "height": 875
+          }
+        },
+        "maximumAlphaOnCanvasEdge": 0,
+        "edgePixelsAbove15": 0
+      },
+      "manifest": {
+        "sha256": "5aa36be722b0f352d924900830509273abc51a537ee9b49810a4f29986e34220",
+        "dimensions": [
+          1713,
+          918
+        ],
+        "bounds": {
+          "x": 34,
+          "y": 19,
+          "width": 1643,
+          "height": 877
+        },
+        "sha256Matches": true,
+        "dimensionsMatch": true,
+        "boundsMatchingStrictThresholds": [
+          8,
+          15,
+          16,
+          24
+        ]
+      },
+      "referenceHashChecks": [
+        {
+          "declaredSha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b",
+          "actualSha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b",
+          "sha256Matches": true,
+          "existsAtAudit": true,
+          "sourceType": "repository-asset",
+          "repositoryPath": "dlc/predator-1987/v0.4.0/assets/medical-kit-open.png"
+        }
+      ],
+      "pixelEditsDeclared": [],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "Édition native visant la séparation des couches ; contours cachés et surfaces dégagées reconstruits.",
+        "La fidélité métrique 1:1 au film ne découle pas de cette séparation ; validation artistique humaine non acquise."
+      ],
+      "nativeOutputFilename": "exec-a6fc0aed-a3a7-435f-b36c-2c9b3e6ff611.png"
+    },
+    {
+      "id": "camp-straw-hat-resting",
+      "kind": "sprite",
+      "pngPath": "dlc/predator-1987/v0.4.0/assets/camp-straw-hat-resting.png",
+      "provenancePath": "dlc/predator-1987/v0.4.0/art-source/camp-straw-hat-resting.json",
+      "provenanceSha256": "7410a644b1c77f10bee077d33b3d72af2a5da18ef5e484538b198632bd917e08",
+      "sha256": "29a050da688ad0e99732f2b6a2922934678f0e7b6dd1b59984c99187158047a7",
+      "nativeSha256": "29a050da688ad0e99732f2b6a2922934678f0e7b6dd1b59984c99187158047a7",
+      "nativeBytesEqual": true,
+      "bytes": 2996010,
+      "mode": "RGBA",
+      "width": 1536,
+      "height": 1024,
+      "hasStoredAlphaChannel": true,
+      "alpha": {
+        "min": 0,
+        "max": 254,
+        "fullyTransparentPixels": 629417,
+        "fullyOpaquePixels": 0,
+        "partiallyTransparentPixels": 943447,
+        "nearOpaquePixels250to255": 910724,
+        "totalPixels": 1572864,
+        "boundsByStrictThreshold": {
+          "0": {
+            "x": 0,
+            "y": 21,
+            "width": 1512,
+            "height": 993
+          },
+          "1": {
+            "x": 149,
+            "y": 27,
+            "width": 1239,
+            "height": 984
+          },
+          "8": {
+            "x": 151,
+            "y": 29,
+            "width": 1235,
+            "height": 981
+          },
+          "15": {
+            "x": 151,
+            "y": 29,
+            "width": 1234,
+            "height": 980
+          },
+          "16": {
+            "x": 151,
+            "y": 29,
+            "width": 1234,
+            "height": 980
+          },
+          "24": {
+            "x": 151,
+            "y": 29,
+            "width": 1234,
+            "height": 980
+          },
+          "32": {
+            "x": 151,
+            "y": 29,
+            "width": 1234,
+            "height": 980
+          },
+          "63": {
+            "x": 152,
+            "y": 29,
+            "width": 1233,
+            "height": 980
+          },
+          "64": {
+            "x": 152,
+            "y": 29,
+            "width": 1233,
+            "height": 980
+          },
+          "127": {
+            "x": 154,
+            "y": 30,
+            "width": 1230,
+            "height": 979
+          },
+          "128": {
+            "x": 154,
+            "y": 30,
+            "width": 1230,
+            "height": 979
+          }
+        },
+        "maximumAlphaOnCanvasEdge": 1,
+        "edgePixelsAbove15": 0
+      },
+      "manifest": {
+        "sha256": "29a050da688ad0e99732f2b6a2922934678f0e7b6dd1b59984c99187158047a7",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "bounds": {
+          "x": 151,
+          "y": 29,
+          "width": 1234,
+          "height": 980
+        },
+        "sha256Matches": true,
+        "dimensionsMatch": true,
+        "boundsMatchingStrictThresholds": [
+          15,
+          16,
+          24,
+          32
+        ]
+      },
+      "referenceHashChecks": [
+        {
+          "declaredSha256": "b48bc20a2820db48c278d638b97fef7e7ab5a365c1f876a6d35333ba378dce2a",
+          "actualSha256": "b48bc20a2820db48c278d638b97fef7e7ab5a365c1f876a6d35333ba378dce2a",
+          "sha256Matches": true,
+          "existsAtAudit": true,
+          "sourceType": "film-reference-url",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-2641.jpg?ssl=1"
+        },
+        {
+          "declaredSha256": "a9c259cdd6e28cd911e5d874f1c84a470b9c42ae24ef8b0ee7ae5440fec2e327",
+          "actualSha256": "a9c259cdd6e28cd911e5d874f1c84a470b9c42ae24ef8b0ee7ae5440fec2e327",
+          "sha256Matches": true,
+          "existsAtAudit": true,
+          "sourceType": "repository-asset",
+          "repositoryPath": "dlc/predator-1987/v0.4.0/assets/camp-woven-basket.png"
+        }
+      ],
+      "pixelEditsDeclared": [],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "Adaptation générée à partir d'une capture du film, et non extraction des pixels originaux.",
+        "Le tressage fin, la hauteur du sommet et la déchirure ne sont pas certifiés au pixel près ; la déchirure du candidat paraît un peu plus large que dans la capture.",
+        "Le dessous du chapeau n'est pas visible dans la référence.",
+        "Alpha natif maximal 254 et faibles franges conservés exactement ; aucun détourage ou recoloriage effectué.",
+        "Fidélité 1:1 et validation humaine non certifiées."
+      ],
+      "nativeOutputFilename": "exec-29fefb2d-0d59-4587-9bd5-f060f0075381.png"
+    },
+    {
+      "id": "guerrilla-bearded-leader",
+      "kind": "sprite",
+      "pngPath": "dlc/predator-1987/v0.4.0/assets/guerrilla-bearded-leader.png",
+      "provenancePath": "dlc/predator-1987/v0.4.0/art-source/guerrilla-bearded-leader.json",
+      "provenanceSha256": "99eb137c3efc5e3497666c3fb777ca5da2a6187692b09d951c6ca2c9e116872a",
+      "sha256": "a10eab90c56c00b72417fd2867bd79fef80d0b3c4b3e3c378675ece0e3ff0c75",
+      "nativeSha256": "a10eab90c56c00b72417fd2867bd79fef80d0b3c4b3e3c378675ece0e3ff0c75",
+      "nativeBytesEqual": true,
+      "bytes": 1811842,
+      "mode": "RGBA",
+      "width": 1024,
+      "height": 1536,
+      "hasStoredAlphaChannel": true,
+      "alpha": {
+        "min": 0,
+        "max": 254,
+        "fullyTransparentPixels": 1061218,
+        "fullyOpaquePixels": 0,
+        "partiallyTransparentPixels": 511646,
+        "nearOpaquePixels250to255": 477366,
+        "totalPixels": 1572864,
+        "boundsByStrictThreshold": {
+          "0": {
+            "x": 0,
+            "y": 10,
+            "width": 1004,
+            "height": 1526
+          },
+          "1": {
+            "x": 152,
+            "y": 10,
+            "width": 681,
+            "height": 1526
+          },
+          "8": {
+            "x": 154,
+            "y": 12,
+            "width": 678,
+            "height": 1515
+          },
+          "15": {
+            "x": 154,
+            "y": 12,
+            "width": 677,
+            "height": 1515
+          },
+          "16": {
+            "x": 154,
+            "y": 12,
+            "width": 677,
+            "height": 1515
+          },
+          "24": {
+            "x": 154,
+            "y": 12,
+            "width": 677,
+            "height": 1515
+          },
+          "32": {
+            "x": 154,
+            "y": 13,
+            "width": 677,
+            "height": 1514
+          },
+          "63": {
+            "x": 154,
+            "y": 13,
+            "width": 677,
+            "height": 1514
+          },
+          "64": {
+            "x": 154,
+            "y": 13,
+            "width": 677,
+            "height": 1514
+          },
+          "127": {
+            "x": 155,
+            "y": 13,
+            "width": 676,
+            "height": 1514
+          },
+          "128": {
+            "x": 155,
+            "y": 13,
+            "width": 676,
+            "height": 1514
+          }
+        },
+        "maximumAlphaOnCanvasEdge": 2,
+        "edgePixelsAbove15": 0
+      },
+      "manifest": {
+        "sha256": "a10eab90c56c00b72417fd2867bd79fef80d0b3c4b3e3c378675ece0e3ff0c75",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "bounds": {
+          "x": 154,
+          "y": 12,
+          "width": 677,
+          "height": 1515
+        },
+        "sha256Matches": true,
+        "dimensionsMatch": true,
+        "boundsMatchingStrictThresholds": [
+          15,
+          16,
+          24
+        ]
+      },
+      "referenceHashChecks": [
+        {
+          "declaredSha256": "2fba9488f35016f9cf82c1de0d7ca7c2fcf428c2c1910a7cc18247f882a2679b",
+          "actualSha256": "2fba9488f35016f9cf82c1de0d7ca7c2fcf428c2c1910a7cc18247f882a2679b",
+          "sha256Matches": true,
+          "existsAtAudit": true,
+          "sourceType": "film-reference-url",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-2426.jpg?ssl=1"
+        },
+        {
+          "declaredSha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c",
+          "actualSha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c",
+          "sha256Matches": true,
+          "existsAtAudit": true,
+          "sourceType": "repository-asset",
+          "repositoryPath": "dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png"
+        }
+      ],
+      "pixelEditsDeclared": [],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "Les vues voisines montrent le pantalon jusqu'aux cuisses ; le bas des jambes et les chaussures restent hors cadre ou occultés.",
+        "Les jambes basses et bottes sombres sont reconstruites sobrement pour obtenir un sprite entier utilisable.",
+        "Le visage, la distribution précise des poches, le camouflage, les plis et la pose sont une adaptation générée, non une extraction exacte du film.",
+        "Le personnage ne doit pas recevoir un fusil non observé dans cette référence.",
+        "Alpha natif maximal 254 et faibles franges conservés exactement ; aucun détourage ni retouche.",
+        "Fidélité 1:1 et validation humaine non certifiées."
+      ],
+      "nativeOutputFilename": "exec-52aa8f26-d441-434c-96a8-b067b0ef73f5.png"
+    },
+    {
+      "id": "medical-kit-panel-closed",
+      "kind": "sprite",
+      "pngPath": "dlc/predator-1987/v0.4.0/assets/medical-kit-panel-closed.png",
+      "provenancePath": "dlc/predator-1987/v0.4.0/art-source/medical-kit-panel-closed.json",
+      "provenanceSha256": "741769a5b44e97a0a608e36fb85c1a00e513c452d4da620b3c5f9370641eb1a0",
+      "sha256": "58c173ac03c31fb92583de2cf2ced4f8946563dd1aea75eecf51aae49039b41b",
+      "nativeSha256": "58c173ac03c31fb92583de2cf2ced4f8946563dd1aea75eecf51aae49039b41b",
+      "nativeBytesEqual": true,
+      "bytes": 1881631,
+      "mode": "RGBA",
+      "width": 1703,
+      "height": 924,
+      "hasStoredAlphaChannel": true,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "fullyTransparentPixels": 742798,
+        "fullyOpaquePixels": 494,
+        "partiallyTransparentPixels": 830280,
+        "nearOpaquePixels250to255": 808890,
+        "totalPixels": 1573572,
+        "boundsByStrictThreshold": {
+          "0": {
+            "x": 221,
+            "y": 0,
+            "width": 1420,
+            "height": 924
+          },
+          "1": {
+            "x": 222,
+            "y": 9,
+            "width": 1254,
+            "height": 904
+          },
+          "8": {
+            "x": 223,
+            "y": 13,
+            "width": 1251,
+            "height": 898
+          },
+          "15": {
+            "x": 224,
+            "y": 13,
+            "width": 1249,
+            "height": 898
+          },
+          "16": {
+            "x": 224,
+            "y": 13,
+            "width": 1249,
+            "height": 898
+          },
+          "24": {
+            "x": 224,
+            "y": 13,
+            "width": 1249,
+            "height": 898
+          },
+          "32": {
+            "x": 224,
+            "y": 13,
+            "width": 1248,
+            "height": 898
+          },
+          "63": {
+            "x": 224,
+            "y": 13,
+            "width": 1248,
+            "height": 898
+          },
+          "64": {
+            "x": 224,
+            "y": 13,
+            "width": 1248,
+            "height": 898
+          },
+          "127": {
+            "x": 224,
+            "y": 14,
+            "width": 1248,
+            "height": 897
+          },
+          "128": {
+            "x": 224,
+            "y": 14,
+            "width": 1248,
+            "height": 897
+          }
+        },
+        "maximumAlphaOnCanvasEdge": 1,
+        "edgePixelsAbove15": 0
+      },
+      "manifest": {
+        "sha256": "58c173ac03c31fb92583de2cf2ced4f8946563dd1aea75eecf51aae49039b41b",
+        "dimensions": [
+          1703,
+          924
+        ],
+        "bounds": {
+          "x": 224,
+          "y": 13,
+          "width": 1249,
+          "height": 898
+        },
+        "sha256Matches": true,
+        "dimensionsMatch": true,
+        "boundsMatchingStrictThresholds": [
+          15,
+          16,
+          24
+        ]
+      },
+      "referenceHashChecks": [
+        {
+          "declaredSha256": "597bbb461754d26128c7a21eb45aa2fdad308f07b808f8ce5c4da38415eb31d4",
+          "actualSha256": "597bbb461754d26128c7a21eb45aa2fdad308f07b808f8ce5c4da38415eb31d4",
+          "sha256Matches": true,
+          "existsAtAudit": true,
+          "sourceType": "film-reference-url",
+          "url": "https://i0.wp.com/imgs.screencaps.us/198/7-predator/full/predator-movie-screencaps.com-6270.jpg?ssl=1"
+        },
+        {
+          "declaredSha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b",
+          "actualSha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b",
+          "sha256Matches": true,
+          "existsAtAudit": true,
+          "sourceType": "repository-asset",
+          "repositoryPath": "dlc/predator-1987/v0.4.0/assets/medical-kit-open.png"
+        }
+      ],
+      "pixelEditsDeclared": [],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "limitations": [
+        "Cet état n'est pas une valise entièrement fermée.",
+        "Le côté gauche partiellement masqué par la main dans le film est reconstruit dans la continuité du bord observé.",
+        "Détails d'usure, éclairage, géométrie des petites attaches et face cachée non certifiés au pixel près.",
+        "PNG natif RGBA préservé exactement, sans détourage ni retouche.",
+        "Fidélité 1:1 et validation humaine non certifiées."
+      ],
+      "nativeOutputFilename": "exec-30f54d88-5b04-4caa-bc83-9b8730689b7e.png"
+    }
+  ],
+  "totalAssets": 6,
+  "totalBytes": 12039329,
+  "nativeCopiesVerified": 6,
+  "manifestHashesVerified": 6,
+  "allReferenceHashesVerified": true,
+  "contactSheet": {
+    "path": "six-native-assets-contact-sheet.jpg",
+    "sha256": "0af26c80014e65d266ab86f855424f4057d1829121f4dd872e35109715b6f628",
+    "purpose": "diagnostic preview only; source pixels untouched"
+  },
+  "visualInspection": {
+    "reviewerType": "assistant",
+    "reviewDate": "2026-12-07",
+    "humanValidated": false,
+    "canonical1to1Validated": false,
+    "contactSheetInspected": "six-native-assets-contact-sheet.jpg",
+    "summary": "Les six sujets ont été inspectés sur une planche à damier. Les trois couches techniques ont aussi été ouvertes en taille native ; les trois nouveaux sprites ont été inspectés à leur génération. Aucun défaut bloquant constaté.",
+    "notes": [
+      {
+        "id": "briefing-modular-background",
+        "sha256": "9d52a90cf8a2febf1fcd9751e9dbfe40e2c99cca32b5737e43e1e6896ecd4b55",
+        "inspection": "native+contact-sheet+comparison-to-target",
+        "finding": "Ventilateur, moteur et tige absents. Toiture continue, porte, urne, panneaux, extincteur et disposition générale conservés à l'inspection.",
+        "limitation": "Surface précédemment cachée reconstruite ; aucune identité pixel à pixel avec le fond antérieur ni métrique 1:1 du décor revendiquée."
+      },
+      {
+        "id": "command-desk-empty",
+        "sha256": "2e4df1f76407b79109300c04383a1922625fba145376e4542a326243a107ab81",
+        "inspection": "native+contact-sheet",
+        "finding": "Table entière et quatre pieds visibles, plateau vide. Plus de lanterne, bouteille, verre ou papiers déjà peints sur cette couche.",
+        "limitation": "Bois et zones du plateau sous les anciens objets reconstruits. Des marges transparentes importantes existent au-dessus de la table ; les bornes du manifeste servent à l'ancrage."
+      },
+      {
+        "id": "medical-kit-empty",
+        "sha256": "5aa36be722b0f352d924900830509273abc51a537ee9b49810a4f29986e34220",
+        "inspection": "native+contact-sheet+comparison-to-open-kit",
+        "finding": "Quatre outils amovibles retirés ; poignées, moyeu et corps de l'injecteur absents. Logements vides, deux tiges simples et tuyau annelé conservés.",
+        "limitation": "Une première sortie incomplète a été écartée, puis corrigée avec imagegen ; la sortie finale est native. Fonds de logements reconstruits, aucune retouche hors imagegen."
+      },
+      {
+        "id": "camp-straw-hat-resting",
+        "sha256": "29a050da688ad0e99732f2b6a2922934678f0e7b6dd1b59984c99187158047a7",
+        "inspection": "generated-native+contact-sheet+film-reference",
+        "finding": "Chapeau entier, tressage concentrique et petite ouverture de couronne présents, aucun accessoire parasite.",
+        "limitation": "Déchirure un peu plus large et sommet de couronne interprétés ; dessous non observé. Adaptation, pas validation 1:1."
+      },
+      {
+        "id": "guerrilla-bearded-leader",
+        "sha256": "a10eab90c56c00b72417fd2867bd79fef80d0b3c4b3e3c378675ece0e3ff0c75",
+        "inspection": "generated-native+contact-sheet+film-reference",
+        "finding": "Chef entier nu-tête et barbu, chemise olive, foulard rouge, ceinturon clair, camouflage ; mains vides.",
+        "limitation": "Bas des jambes et bottes reconstruits car non visibles dans les plans examinés. Visage, poches et motif précis du camouflage interprétés."
+      },
+      {
+        "id": "medical-kit-panel-closed",
+        "sha256": "58c173ac03c31fb92583de2cf2ced4f8946563dd1aea75eecf51aae49039b41b",
+        "inspection": "generated-native+contact-sheet+film-reference",
+        "finding": "Grand panneau fermé et volet supérieur relevé, état distinct de la trousse ouverte ; aucune main ni outil extérieur.",
+        "limitation": "Partie gauche occultée dans le film reconstruite. Ne pas décrire ce sprite comme une valise entièrement fermée."
+      }
+    ]
+  },
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "edition": "portable-native-review",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "repositoryPathsRelativeTo": "repository root",
+  "sourceManifestPath": "dlc/predator-1987/v0.4.0/src/art-manifest.json",
+  "nativeOutputNote": "Native output filenames and SHA-256 preserve the generation identity. Original absolute local paths remain in the unchanged local audit and the existing pack provenances. No production PNG is duplicated in this portable report set."
+}

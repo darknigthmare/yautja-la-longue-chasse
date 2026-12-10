@@ -1,0 +1,87 @@
+{
+  "historicalSharedInputs": {
+    "path": "outputs/qa-vm-history-inputs-20261203/manifest.json",
+    "status": "PASS",
+    "files": 1219,
+    "totalInputBytes": 1170161908,
+    "manifest": {
+      "bytes": 343966,
+      "sha256": "9c753a7f7978b678046c6f484fb4f0c487351ee6d35af10cc1a06f2eea8b8c41",
+      "gitBlob": "988b036c0368c8191e8c229cd2913312bd5e8c52"
+    },
+    "capsules": [
+      {
+        "file": "tests/fixtures/excel-history-v110-homeworld-v111.json",
+        "sha256": "59837fbfdfb6f6e64ef00a1e07d4676bddd1090fc8106718ed16f698200b5bdf",
+        "sourceCommit": "59bcc32929b1d3f6ee6e967da8cab8c561ca6f1d",
+        "release": "V110"
+      },
+      {
+        "file": "tests/fixtures/excel-history-v111-homeworld-v112.json",
+        "sha256": "d4bf56b2e785959bc2c0217bfd308d321707a9ecb5bc52b22dd70a1b6154572a",
+        "sourceCommit": "def899ad07fea582053c5c204e4e578d8e0d7f9b",
+        "release": "V111"
+      }
+    ],
+    "scope": "Summary only. Full unchanged historical input rows remain in the standard Actions artifact; they are not appended to the bounded provenance transport."
+  },
+  "currentDecorInputs": {
+    "receipt": {
+      "path": "outputs/qa-asset-raccords-20261120/current-catalogue-inputs-20261203.json",
+      "bytes": 641565,
+      "sha256": "d8c80847ca269761f35a58c78f787a08dabf5c0d73756ac7e573e74d9959d015",
+      "gitBlob": "9b2dae4daf310b6ba4035d4e2743b6d8bc006bcb"
+    },
+    "status": "PASS",
+    "declaredPairs": 800,
+    "declaredPairFiles": 1600,
+    "currentCatalogueInputs": 1859,
+    "originalPngFiles": 258,
+    "files": 1880,
+    "totalInputBytes": 1070393678,
+    "scope": "Summary of current HEAD catalogue materialization. Full regular-Git-leaf entries and immutable PNG/source pins remain only in the standard Actions artifact."
+  },
+  "biomeDecorAudits": {
+    "receipt": {
+      "path": "outputs/qa-biome-decor-20261203/audit-receipt.json",
+      "bytes": 4303,
+      "sha256": "2c2d9fa6f4127bbad0509a1ff0edc66ffcef4075d16d8f2afdf89a962da76314",
+      "gitBlob": "7362a997d1b57a4ab9498419cfba14af303e40a8"
+    },
+    "status": "PASS",
+    "pairs": 800,
+    "originalPng": 258,
+    "contactSheets": 8,
+    "reports": [
+      {
+        "path": "outputs/qa-biome-decor-20261203/full-audit.json",
+        "bytes": 955998,
+        "sha256": "52130a344841d9bf4266ad79a05b5ff6b9194381aa9038492d811b614dd270a7",
+        "gitBlob": "f933837e60264736c9722ec84fe9711eed8d2851"
+      },
+      {
+        "path": "outputs/qa-biome-decor-20261203/batch-audit.json",
+        "bytes": 460858,
+        "sha256": "2ebec88f8c42a18dd4aaf6986f11c62f5f973198da42db326de59ea7e99e2942",
+        "gitBlob": "6c47585d062583b0a1d27adee3ca994d30e9b761"
+      }
+    ],
+    "humanArtValidated": false,
+    "canonCertified": false,
+    "scope": "Executed full image audit and original-PNG framing audit. Complete entries/contact sheets stay in the standard artifact; artistic/canonical certification remains ungranted."
+  },
+  "sourceCommit": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+  "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+  "sourceRootTree": "3a071f8120c36615e558a4bd49447684574bab48",
+  "baseCommit": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "workflowRef": "darknigthmare/yautja-la-longue-chasse/.github/workflows/bible-consolidation-20261203.yml@refs/pull/253/merge",
+  "workflowCommit": "63ffa277f47c7219c3d3e84eaa4bf5ad624dbc57",
+  "runner": {
+    "os": "Linux",
+    "arch": "X64",
+    "imageOS": "ubuntu26",
+    "imageVersion": "20261129.15.1",
+    "osRelease": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n"
+  },
+  "scope": "Exact immutable source; generated Prey runtime and sparse materialization are separately recorded."
+}

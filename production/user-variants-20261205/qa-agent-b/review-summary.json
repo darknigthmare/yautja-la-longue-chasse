@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-05",
+  "agent": "variant_kits_b",
+  "subjects": [
+    "ref11-silver-reference-sheet",
+    "ref12-crowned-cyber-hunter",
+    "ref13-silhouette-a",
+    "ref13-silhouette-b",
+    "ref13-silhouette-c",
+    "ref13-silhouette-d",
+    "ref13-silhouette-e",
+    "ref13-silhouette-f",
+    "ref14-blue-black-ornate",
+    "ref15-dark-maroon-blade",
+    "ref16-phantom",
+    "ref17-axe-cannon-statue",
+    "ref18-gold-blue-skull-belt"
+  ],
+  "generatedSheets": 13,
+  "layoutFiles": 13,
+  "gearCrops": 180,
+  "weaponCrops": 19,
+  "canvas": [
+    1536,
+    1024
+  ],
+  "outputMode": "RGBA",
+  "validation": {
+    "allOriginalSourcesViewed": true,
+    "allGeneratedSheetsViewed": true,
+    "allCropsInBounds": true,
+    "noEmptyCrops": true,
+    "all190CropsExecutedThroughProductionCropFunction": true,
+    "all13CleanCropContactSheetsVisuallyInspected": true,
+    "neighborFragmentsRemovedByPrimaryConnectedComponentAndOptionalPolygons": true
+  },
+  "limitations": [
+    "No certified 1:1 fidelity for hidden anatomy, cropped portions or low-resolution microdetails.",
+    "Ref12 used completely enclosed mechanical base after first generation output refusal; original failed attempt produced no file.",
+    "Ref15 skull kneecaps grouped with greaves.",
+    "Ref17/18 foot armour crops include underlying toes/skin.",
+    "Some trophies, netting, hip plates, gloves and blue emitters remain grouped with their immediate equipment supports.",
+    "Ref13-c face reconstructed; ref13-f green object's nature unresolved.",
+    "Source13 is six depicted silhouettes, not evidence of six canonically distinct identities.",
+    "Ref11 foot armour not independently isolated; ref14 knee surfaces reviewed as continuous skin, not removable plates."
+  ],
+  "runtimeEdits": false,
+  "gitOperations": false,
+  "postAssemblyReview": "assembly-review.json"
+}

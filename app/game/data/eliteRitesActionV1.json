@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "note": "Rites du clan joués en temps réel (V1) : version continue du plateau à cases des rites L‑06 (eliteClanRitesV175). Le plan de l’arène, les postes et les règles de réussite restent ceux du plateau et des exercices (trainingDrill) ; seules les valeurs de marche et de présentation ci-dessous sont proposées.",
+  "tileSize": 96,
+  "walkSpeed": 250,
+  "bodyHalfSize": 22,
+  "maxStepSeconds": 0.1,
+  "countdownSeconds": 2.4,
+  "landmarks": {
+    "c": "Chef du clan", "v": "Vétéran", "l": "Râtelier des lames", "p": "Pas de tir au plasma", "h": "Cercle holographique", "e": "Vestibule"
+  },
+  "trials": {
+    "blades": { "giver": "Vétéran", "intro": "Le vétéran lève ses lames. Réponds à chaque geste qu’il annonce : pas, frappe ou parade.", "criteria": "Réussis huit gestes sur dix. Montre une frappe et une parade." },
+    "plasma": { "giver": "Vétéran", "intro": "Les cibles d’exercice glissent devant le pas de tir. Recentre, tire sur la cible alignée, retiens le tir devant une silhouette protégée.", "criteria": "Réussis huit gestes sur dix. Tire sur une cible et retiens le tir devant une silhouette protégée." },
+    "hunt": { "giver": "Chef du clan", "intro": "Le cercle holographique s’allume : piste, corps à corps, puis plasma.", "criteria": "Réussis trois gestes par phase. Montre les lames, le tir et sa retenue." }
+  },
+  "text": {
+    "title": "L’arène des rites",
+    "walkHint": "Marche jusqu’au poste marqué, puis appuie sur {interact} pour commencer l’épreuve.",
+    "retry": "Épreuve à reprendre : reviens au poste quand tu es prêt.",
+    "done": "Les trois épreuves sont consignées. Le chef t’attend au seuil du cercle."
+  }
+}

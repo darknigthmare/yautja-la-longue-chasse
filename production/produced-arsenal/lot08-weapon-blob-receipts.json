@@ -1,0 +1,27 @@
+{
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "operation": "create_blob_only",
+  "date": "2026-12-04",
+  "branch_modified": false,
+  "records": [
+    {
+      "id": "warrior-flail-neca-r2",
+      "path": "public/assets/produced-arsenal/warrior-flail-neca-r2.png",
+      "sha": "30f48d1853390844b5e7eb5b2560b9a85fce6a59",
+      "expected_sha_matches": true
+    },
+    {
+      "id": "feral-combistick-blade-half-neca",
+      "path": "public/assets/produced-arsenal/feral-combistick-blade-half-neca.png",
+      "sha": "32183dd4645d4819fb116f31ceaa3c60e5a0bfb6",
+      "expected_sha_matches": true
+    },
+    {
+      "id": "city-hand-open-r2",
+      "scope": "customisation-component-preview-only",
+      "produced_source_path": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-82675c89-a58a-425d-bff2-60a5db253317.png",
+      "sha": "81d252ac56a2cc5a72a0efa475780ee984169a98",
+      "expected_sha_matches": true
+    }
+  ]
+}

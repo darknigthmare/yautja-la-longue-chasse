@@ -1,0 +1,62 @@
+{
+  "assetId": "vulture-perched",
+  "generator": "OpenAI image_gen builtin",
+  "generatedAt": "2026-12-07",
+  "prompt": "Use case: stylized-concept. Asset type: one isolated bird sprite for the Predator 1987 jungle game DLC. Reference images1 and2 are movie frames used ONLY to observe the birds. In image1 use the perched bird at the LOWER RIGHT; image2 confirms the other birds' wing and head appearance. Do not reproduce any human, corpse, remains, blood or scene from these source images. Image3 is style reference ONLY. Primary request: create ONE living vulture standing calmly, full body isolated in shallow three-quarter side view facing right. Faithfully preserve the bird visible in the movie: dark charcoal brown-black layered plumage, broad folded wings, slightly hunched shoulders, small BARE pink-red head and upper neck, pale ivory hooked beak, dark eye, sturdy dull gray legs and long curved toes. Natural adult vulture proportions; small unfeathered head above a large elongated feathered body, no feathered crow head, no eagle head, no white neck ruff, no decorative invented markings. Wings folded against the body, two feet visible, complete tail. Restrained realistically hand-painted 2D game rendering compatible with image3, fine feather texture, muted natural film colors, readable silhouette. Real transparent RGBA canvas, generous clean margin, no branch, ground, carcass, human, injury, blood, food, background scenery, smoke, cast shadow, halo, glow, frame, text, label, logo or extra bird. Only the intact ordinary living bird.",
+  "references": [
+    {
+      "type": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-093.jpg",
+      "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-093.jpg",
+      "sha256": "069f36e1bf38c6fa1c2c05f7bef06603fa8cf60560ba373c6232beb5c63ed717"
+    },
+    {
+      "type": "film-frame",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-092.jpg",
+      "localPath": "/workspace/scratch/c4a5c7de4410/film-completion/refs-fauna-enemies/predator1-bluray-092.jpg",
+      "sha256": "43deef47257a7186f966cd2bd7caf89b0c2038b38fc7cf18b921c945fcc07bf5"
+    },
+    {
+      "type": "game-style-only",
+      "localPath": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/guerrilla-rifle.png",
+      "sha256": "84c61c905edf36c5fd81d2c9f953a77e357c724e5c638df8fcaea11bb5eab62c"
+    }
+  ],
+  "generatedSourcePath": "/workspace/scratch/c4a5c7de4410/generated_images/exec-6715ce67-554e-4156-b938-81ad9da4ed9a.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "limitations": [
+    "Vautour attesté dans la découverte de Hopper, captures92/93 ; espèce zoologique non attribuée.",
+    "Pose isolée et détails masqués par végétation reconstruits ; référence93 le montre au coin inférieur droit.",
+    "Seul l'oiseau est représenté, aucun corps ni détail graphique.",
+    "Candidat guidé par référence ; fidélité1:1 à valider."
+  ],
+  "generatedSourceBasename": "exec-6715ce67-554e-4156-b938-81ad9da4ed9a.png",
+  "output": {
+    "path": "/workspace/scratch/c4a5c7de4410/film-completion/generated-fauna-enemies/vulture-perched.png",
+    "fileName": "vulture-perched.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA",
+    "sha256": "923250dac0983cf998742d47e8419e29b0380e06bfcfb37a48239413e60c0703",
+    "sizeBytes": 1599052,
+    "alphaMin": 0,
+    "alphaMax": 254,
+    "transparentPixels": 1153115,
+    "alphaBBox": [
+      41,
+      28,
+      1504,
+      1008
+    ]
+  },
+  "unchangedNativePng": true,
+  "id": "vulture-perched",
+  "file": "assets/vulture-perched.png",
+  "sha256": "923250dac0983cf998742d47e8419e29b0380e06bfcfb37a48239413e60c0703",
+  "canonical1to1Validated": false,
+  "label": "vulture perched",
+  "runtimeUsage": "scene",
+  "runtimeIntegrated": true
+}

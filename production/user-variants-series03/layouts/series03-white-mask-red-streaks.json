@@ -1,0 +1,382 @@
+{
+  "id": "series03-white-mask-red-streaks",
+  "full": [
+    39,
+    18,
+    402,
+    976
+  ],
+  "body": [
+    463,
+    18,
+    392,
+    975
+  ],
+  "alphaCutoff": 16,
+  "bodyHandSideBoundary": 0.19,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Masque blanc à deux ouvertures et stries rouges",
+      "crop": [
+        958,
+        14,
+        173,
+        199
+      ],
+      "target": [
+        0.272959184,
+        -0.003076923,
+        0.4325,
+        0.200020513
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks sombres segmentées",
+      "crop": [
+        1216,
+        17,
+        199,
+        261
+      ],
+      "target": [
+        0.227040816,
+        -0.004102564,
+        0.538112245,
+        0.283753846
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron sombre aux témoins rouges",
+      "crop": [
+        1067,
+        235,
+        211,
+        284
+      ],
+      "target": [
+        0.280612245,
+        0.182564103,
+        0.468290816,
+        0.253415385
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche à étages pointus",
+      "crop": [
+        874,
+        252,
+        157,
+        175
+      ],
+      "target": [
+        0.079081633,
+        0.169230769,
+        0.324413265,
+        0.145384615
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière droite à étages pointus",
+      "crop": [
+        1315,
+        253,
+        157,
+        173
+      ],
+      "target": [
+        0.640306122,
+        0.169230769,
+        0.324413265,
+        0.143723077
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche à barre rouge",
+      "crop": [
+        912,
+        449,
+        83,
+        170
+      ],
+      "target": [
+        0.032844388,
+        0.38025641,
+        0.15880102,
+        0.130769231
+      ],
+      "rotationDegrees": -8
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit à barre rouge",
+      "crop": [
+        1354,
+        448,
+        84,
+        171
+      ],
+      "target": [
+        0.808673469,
+        0.378846154,
+        0.160714286,
+        0.131538462
+      ],
+      "rotationDegrees": 8
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture à boîtiers",
+      "crop": [
+        1061,
+        528,
+        231,
+        73
+      ],
+      "target": [
+        0.257653061,
+        0.405128205,
+        0.483214286,
+        0.061394872
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard gauche à strie rouge",
+      "crop": [
+        1023,
+        614,
+        93,
+        165
+      ],
+      "target": [
+        0.196339286,
+        0.465461538,
+        0.234872449,
+        0.167538462
+      ],
+      "rotationDegrees": 8
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Cuissard droit à strie rouge",
+      "crop": [
+        1237,
+        614,
+        92,
+        166
+      ],
+      "target": [
+        0.577295918,
+        0.466307692,
+        0.222959184,
+        0.16174359
+      ],
+      "rotationDegrees": -8
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière gauche noire et rouge",
+      "crop": [
+        1019,
+        791,
+        84,
+        200
+      ],
+      "target": [
+        0.14994898,
+        0.754358974,
+        0.195,
+        0.186666667
+      ],
+      "rotationDegrees": -8
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière droite noire et rouge",
+      "crop": [
+        1242,
+        791,
+        84,
+        200
+      ],
+      "target": [
+        0.639336735,
+        0.759487179,
+        0.190714286,
+        0.182564103
+      ],
+      "rotationDegrees": 8
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère gauche extraite du personnage équipé",
+      "crop": [
+        138,
+        661,
+        59,
+        75
+      ],
+      "polygon": [
+        [
+          153,
+          663
+        ],
+        [
+          168,
+          661
+        ],
+        [
+          181,
+          665
+        ],
+        [
+          191,
+          675
+        ],
+        [
+          196,
+          688
+        ],
+        [
+          196,
+          700
+        ],
+        [
+          188,
+          718
+        ],
+        [
+          179,
+          731
+        ],
+        [
+          164,
+          735
+        ],
+        [
+          152,
+          728
+        ],
+        [
+          142,
+          715
+        ],
+        [
+          138,
+          700
+        ],
+        [
+          140,
+          686
+        ],
+        [
+          145,
+          675
+        ]
+      ],
+      "target": [
+        0.239795918,
+        0.659487179,
+        0.150510204,
+        0.076923077
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère droite extraite du personnage équipé",
+      "crop": [
+        280,
+        662,
+        63,
+        76
+      ],
+      "polygon": [
+        [
+          305,
+          663
+        ],
+        [
+          318,
+          662
+        ],
+        [
+          330,
+          668
+        ],
+        [
+          339,
+          681
+        ],
+        [
+          342,
+          698
+        ],
+        [
+          335,
+          715
+        ],
+        [
+          322,
+          734
+        ],
+        [
+          308,
+          737
+        ],
+        [
+          295,
+          729
+        ],
+        [
+          284,
+          717
+        ],
+        [
+          280,
+          701
+        ],
+        [
+          280,
+          687
+        ],
+        [
+          288,
+          675
+        ]
+      ],
+      "target": [
+        0.602040816,
+        0.660512821,
+        0.160714286,
+        0.077948718
+      ],
+      "rotationDegrees": 0
+    }
+  ],
+  "weapons": [],
+  "notes": [
+    "Reprise du 7 décembre : nouvelle édition native demandée uniquement pour détourer le fond du kit habillé antérieur. Les deux masters antérieurs sont conservés sans modification; aucun nouvel essai du prompt de corps refusé.",
+    "Sous-combinaison noire opaque et bottes simples permanentes. Ce vêtement reste porté après retrait des quatorze pièces; aucune anatomie sous la tenue ne se trouve dans ce lot.",
+    "Quinze segments corporels articulés extraits de la base habillée entière. Masque, dreadlocks, plastron, deux épaulières, deux gantelets, ceinture, deux cuissards, deux genouillères et deux jambières sont indépendants.",
+    "Aucune arme indépendante ajoutée : aucune arme tenue complète ne figure dans la référence.",
+    "L’origine exacte du portrait reste non vérifiée. Le visage sous le masque, les jambes et les pieds hors cadre, la pose neutre et les surfaces cachées sont des reconstructions.",
+    "Normalisation technique native : alpha inférieur à 16 mis à zéro, alpha supérieur à 240 rendu opaque; recadrages des silhouettes sans repeindre le contenu.",
+    "Ratios des équipements conservés à l’export avec une échelle uniforme. Fidélité 1:1 non certifiée; statut generated-unvalidated.",
+    "Calage revu sur le personnage équipé du même master; les pièces ne sont pas des découpes de la photo utilisateur. La forme du visage reconstruit impose un masque légèrement agrandi pour couvrir les mandibules.",
+    "Les deux coques de genou sont découpées par contours natifs sur la silhouette équipée du kit reçu : aucune peinture, aucun fragment de peau ou de sous-combinaison extérieur aux coques ajouté."
+  ]
+}

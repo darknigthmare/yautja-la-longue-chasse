@@ -1,0 +1,46 @@
+{
+  "id": "impact-sparks",
+  "label": "Chasse nocturne — étincelles d’impact",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Create ONE isolated native RGBA transparent VFX sprite for a 2D game: the small hot fragments and sparks falling beside the struck tree trunks in the supplied night-jungle film capture. Draw only the effect: an irregular sparse vertical shower of warm white pinpoints, a few pale gold short streaks and tiny orange embers with faint short-lived glow. Motion direction mostly downward with a slight outward fan near the upper middle; no symmetrical starburst or continuous cone. Leave abundant fully transparent space between sparks and at every border. No tree, no bark, no projectile, no weapon, no character, no ground, no grey or black backdrop. Keep the fragments delicate and realistic, restrained luminance, with a handful of bright core points and soft alpha halo. One static patch to appear briefly at an impact location; not a grid or sprite sheet. No text or watermark.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-560.jpg",
+      "sha256": "c8b6bcc9210a2ace13c0e817a830444cf158d7fa39c93c60318fda6546c541bc",
+      "frame": 560
+    }
+  ],
+  "file": "assets/impact-sparks.png",
+  "generatedSourceBasename": "exec-62ea17af-137c-43db-9f6f-b428a905329c.png",
+  "sha256": "481b4c957b5b537f204eee667cde207cf1e9b58c435205ee656cca9c671afbb3",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    242
+  ],
+  "bounds": {
+    "x": 335,
+    "y": 182,
+    "width": 434,
+    "height": 1180
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "La capture560 guide couleur, taille relative et pluie de fragments ; le nuage isolé et ses positions sont reconstruits.",
+    "La sortie présente un léger halo chaud plus visible que les fragments lointains du film. Affichage bref à faible échelle, avec fondu.",
+    "Un seul dessin fixe déclenché par un impact réel dans le jeu ; aucun cycle dessiné ou physique de fragments."
+  ],
+  "visualReview": {
+    "reviewer": "assistant",
+    "observations": "Petits points blanc chaud, traces courtes orange et halo doux sur alpha ; pas de tronc ni d’arme peints.",
+    "humanReview": false
+  }
+}

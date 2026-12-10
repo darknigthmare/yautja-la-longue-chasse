@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-sinestro-corps-predator",
+  "arenaId": "arena-dlc-user-sinestro-corps-predator-duel",
+  "runtimeArenaId": "arena-156-sinestro-earth",
+  "association": "existing-work-setting",
+  "sourceStatus": "primary-limited",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/e2af588c6e8544fd451a57a0e6ea7b3c357faadf45a4381a4d17805545d938c0.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/e2af588c6e8544fd451a57a0e6ea7b3c357faadf45a4381a4d17805545d938c0.png",
+    "stanceSha256": "e2af588c6e8544fd451a57a0e6ea7b3c357faadf45a4381a4d17805545d938c0",
+    "defaultVariantId": "sinestro-corps-predator-avec-casque-e2af588c6e"
+  },
+  "variants": [
+    {
+      "id": "sinestro-corps-predator-avec-casque-e2af588c6e",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/e2af588c6e8544fd451a57a0e6ea7b3c357faadf45a4381a4d17805545d938c0.png",
+      "sha256": "e2af588c6e8544fd451a57a0e6ea7b3c357faadf45a4381a4d17805545d938c0"
+    },
+    {
+      "id": "sinestro-corps-predator-sans-casque-8bb15c6815",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/8bb15c68159d28bd13a56ac0f408582c1709ac05bd82c9f6eb559b01dcefe0fc.png",
+      "sha256": "8bb15c68159d28bd13a56ac0f408582c1709ac05bd82c9f6eb559b01dcefe0fc"
+    },
+    {
+      "id": "yautja-sinestro-en-posture-de-combat-pose-f76478d643",
+      "name": "Pose alternative fournie",
+      "sprite": "/game/sprites/v44/user-hunters/f76478d6435c7dc66f136e82896ae65de393e58a14798b532a03896579caf1a0.png",
+      "sha256": "f76478d6435c7dc66f136e82896ae65de393e58a14798b532a03896579caf1a0"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/news/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details-1",
+    "https://necaonline.com/2019/08/nycc-2019-convention-exclusives-complete-roundup-and-pre-sale-details/"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema": "yautja.bounded-producer-audit.reader-wiring.v1",
+  "baselineCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+  "method": "Static reading at the pinned baseline. These entries are evidence of call paths, not a browser or gameplay test.",
+  "files": [
+    {
+      "path": "app/game/data/archiveDlcCatalogue.json",
+      "gitBlob": "c1ea08f74e233ca874b27ab1cf380dacaf5e1533"
+    },
+    {
+      "path": "app/game/systems/archiveDlcMausoleum.ts",
+      "gitBlob": "551b85186cd26bbaeae03551d4287dd8054fdfe3"
+    },
+    {
+      "path": "app/game/systems/preyMausoleum.ts",
+      "gitBlob": "1486d004d33d6fc49933b3333c1bc463cd010f7c"
+    },
+    {
+      "path": "app/game/systems/mausoleum.ts",
+      "gitBlob": "51838c8b88b04c52d25af0cdb10c51ef442d7cbf"
+    },
+    {
+      "path": "app/game/Mausoleum.tsx",
+      "gitBlob": "02bb9bc1e7f6c4362b190a1d651b8f5d3e45c5a2"
+    },
+    {
+      "path": "scripts/prepare-installed-dlc.mjs",
+      "gitBlob": "e67ae73d8c7115eb69d30962aa0af33f78f311a7"
+    },
+    {
+      "path": "app/game/InterlocutorFrameV200.tsx",
+      "gitBlob": "66399610c0559dae46efb4aeae7e44c00c28afb8"
+    },
+    {
+      "path": "app/game/LastLooksPanel.tsx",
+      "gitBlob": "347bfb594d099b51ac98702040d848d6c5bd6453"
+    },
+    {
+      "path": "app/game/EarthFieldPanel.tsx",
+      "gitBlob": "8d3e39121761f502fb7f93f8d556910aa18888ec"
+    },
+    {
+      "path": "app/game/HomeworldRegionV68.tsx",
+      "gitBlob": "21c56b376aca7cd7169a89941933faed00c7749a"
+    },
+    {
+      "path": "app/pit-lab/expansion/PitMasksBrokenPosePreview.tsx",
+      "gitBlob": "aa54f7a746bf8beb5b021ff46203f27158cea425"
+    },
+    {
+      "path": "art-source/v200/portraits/README.md",
+      "gitBlob": "fa894bcb4f30b31846a446d7fe6ee4939e81cf97"
+    }
+  ],
+  "findings": [
+    {
+      "subject": "KOK and P2",
+      "existingPath": [
+        "app/game/data/archiveDlcCatalogue.json",
+        "app/game/systems/archiveDlcMausoleum.ts",
+        "app/game/Mausoleum.tsx"
+      ],
+      "observation": "Generic archive adapters already launch selected KOK 0.5.0 and Predator 2 0.3.0 after checking installed.json; the absent producer-specific killerOfKillersDlc.ts is not a missing selected reader."
+    },
+    {
+      "subject": "Prey",
+      "existingPath": [
+        "scripts/prepare-installed-dlc.mjs",
+        "app/game/systems/preyMausoleum.ts",
+        "app/game/Mausoleum.tsx"
+      ],
+      "observation": "Preparation and installation inspection connect Prey 0.6.0; local campaign players remain intentionally excluded from hosted preparation."
+    },
+    {
+      "subject": "Badlands",
+      "existingPath": [
+        "app/game/systems/mausoleum.ts",
+        "public/game/dlc/predator-badlands/index.html"
+      ],
+      "observation": "Existing Badlands adapter launches the same public index blob with owner parameter."
+    },
+    {
+      "subject": "V200 portraits",
+      "existingPath": [
+        "app/game/InterlocutorFrameV200.tsx",
+        "art-source/v200/portraits/README.md"
+      ],
+      "observation": "Portraits resolve by stable IDs; baseline README documents eight city and five ship redrawn portraits."
+    },
+    {
+      "subject": "Derniers Regards",
+      "existingPath": [
+        "app/game/LastLooksPanel.tsx",
+        "app/game/EarthFieldPanel.tsx",
+        "app/game/HomeworldRegionV68.tsx"
+      ],
+      "observation": "The reader loads illustrated WebP frames; Earth and Homeworld access points are present."
+    },
+    {
+      "subject": "Masques Brisés",
+      "existingPath": [
+        "content/the-pit/les-masques-brises/poses.v209.json",
+        "app/pit-lab/expansion/PitMasksBrokenPosePreview.tsx"
+      ],
+      "observation": "Pose viewer uses the existing 99-frame manifest. PR236 still describes combat integration as pending; this audit does not certify combat use."
+    }
+  ]
+}

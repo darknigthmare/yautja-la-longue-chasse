@@ -1,0 +1,158 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "id": "briefing-hanging-cable",
+  "asset_id": "briefing-hanging-cable",
+  "labelFr": "Câble suspendu du poste de commandement",
+  "created_on": "2026-12-07",
+  "createdAt": "2026-12-07",
+  "continuation": "20261207",
+  "generator": "image_gen.imagegen",
+  "source": {
+    "kind": "generated",
+    "tool": "OpenAI image_gen builtin",
+    "modelVersion": "not exposed by tool",
+    "referencePixelsRedistributed": false
+  },
+  "license": {
+    "record": "Generated game-art candidate; no separate film licence inferred from public reference availability.",
+    "referenceUse": "Film-frame study only; original screen-capture bytes are not included in this DLC.",
+    "commercialFilmRightsEstablished": false
+  },
+  "transparentRequested": true,
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: ONE isolated thin hanging cord/cable environment sprite for the opening command-post interior of Predator (1987). Image 1 is the inspected film reference: use only the slender dark cable descending at the upper RIGHT of the wall, above and beside the leaning wall panel. Image 2 is the existing briefing-interior-background game art and controls restrained painterly realism, material density and dim neutral light only. Reconstruct one long slender dark charcoal cable segment, hanging mostly vertically with the gentle irregular slack curve seen at the upper-right of Image 1. Its upper stretch is close to vertical, then softly bows to the right; the lower stretch is relaxed and slightly bent. It must read as a thin modest utility cable/cord, not a thick rope, vine, hose, elaborate coil or bundle. A subtle narrow grey worn highlight gives a round cross-section, with muted nearly black material. Do not invent its hidden attachments or fittings: plain connector-free ends intended to disappear behind the game's ceiling beam and wall panel. Show the complete visible segment with 8 percent transparent space above and below, no opaque architectural surfaces. Side-on view on the same lateral plane as a 2D game wall. Detailed realistic hand-painted 2D sprite, no heavy outline, no dramatic light, no cast shadow. TRUE transparent alpha everywhere except the cable itself. No plug, hook, socket, connector, knots, clamps, mechanical hardware, fraying, room, wall, floor, beam, tree, foliage, people, text, frame, sheet or second object.",
+  "reference_images": [
+    "predator1-bluray-010.jpg",
+    "briefing-interior-background.png"
+  ],
+  "references": [
+    {
+      "file": "predator1-bluray-010.jpg",
+      "role": "inspected-film-frame-object-reference",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-010.jpg",
+      "sha256": "5f13edc7cac8ec0c622fe6bc1f3f45c253983726233d021d01bcfec5caab51b7"
+    },
+    {
+      "file": "briefing-interior-background.png",
+      "role": "existing-dlc-art-direction-reference",
+      "repositoryPath": "dlc/predator-1987/v0.4.0/assets/briefing-interior-background.png",
+      "sha256": "5c9313ab14863f9fe2228ae29bd0a50105264a08e66d8f8a2ac28fcae4f6982e"
+    }
+  ],
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-010.jpg"
+  ],
+  "source_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-010.jpg"
+  ],
+  "generatedSourceBasename": "exec-1b830757-2cf8-4f19-a119-fbbb16d29412.png",
+  "generated_source": "/workspace/scratch/f267b197b658/generated_images/exec-1b830757-2cf8-4f19-a119-fbbb16d29412.png",
+  "file": "assets/briefing-hanging-cable.png",
+  "output": "assets/briefing-hanging-cable.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "sha256": "52360121e6fdfd5062b8ef359cea31e38185c8a061a71160f7b87cb5e82ba61d",
+  "width": 1024,
+  "height": 1536,
+  "bytes": 717651,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 459,
+    "y": 91,
+    "width": 144,
+    "height": 1351
+  },
+  "boundsAlphaThreshold": 16,
+  "frames": 1,
+  "pixelEdits": [],
+  "nativePngUnmodified": true,
+  "humanValidated": false,
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "status": "generated-candidate",
+  "reviewStatus": "reference-guided-candidate",
+  "technical_checks_passed": true,
+  "technicalReport": "docs/QA_ENVIRONMENT_ASSETS_20261207.json",
+  "limitations": [
+    "Le plan 010 montre un cordon/câble sombre fin descendant en courbe au haut droit du poste de commandement ; cette référence concerne le briefing, pas l'épave.",
+    "Le matériau exact, les fixations et les extrémités sont masqués ou hors champ. Le sprite ne rajoute ni prise, ni connecteur, ni attache mécanique.",
+    "La portion basse et la longueur totale du câble sont reconstruites ; ses extrémités doivent être masquées par l'architecture dans le rendu.",
+    "L'objet est volontairement fin. Sa lisibilité dépend de l'échelle et du contraste mural ; l'inspection de la planche QA ne constitue pas un contrôle en jeu.",
+    "L'alpha maximal natif vaut 254. La silhouette et ses faibles franges sont conservées sans retouche."
+  ],
+  "inferences": [
+    "Le plan 010 montre un cordon/câble sombre fin descendant en courbe au haut droit du poste de commandement ; cette référence concerne le briefing, pas l'épave.",
+    "Le matériau exact, les fixations et les extrémités sont masqués ou hors champ. Le sprite ne rajoute ni prise, ni connecteur, ni attache mécanique.",
+    "La portion basse et la longueur totale du câble sont reconstruites ; ses extrémités doivent être masquées par l'architecture dans le rendu.",
+    "L'objet est volontairement fin. Sa lisibilité dépend de l'échelle et du contraste mural ; l'inspection de la planche QA ne constitue pas un contrôle en jeu.",
+    "L'alpha maximal natif vaut 254. La silhouette et ses faibles franges sont conservées sans retouche."
+  ],
+  "suggestedIntegration": {
+    "filmScenes": [
+      "p87_04_briefing"
+    ],
+    "concept": "hanging_cables",
+    "type": "wall-detail",
+    "layer": "briefing-wall",
+    "anchor": "top-visible-cable",
+    "supportPointPx": [
+      466.5,
+      91
+    ],
+    "supportPointWithinBounds": {
+      "u": 0.052083333333333336,
+      "v": 0
+    },
+    "lowerEndPx": [
+      538,
+      1441
+    ],
+    "placementFr": "À droite du poste de commandement, départ raccordé ou masqué par une poutre supérieure, extrémité basse masquée derrière un panneau architectural.",
+    "sceneRestriction": "Do not reuse this briefing evidence as a wreck cable."
+  },
+  "assistant_visual_inspection": {
+    "completed": true,
+    "reviewedViews": [
+      "Native generated output",
+      "Transparent checkerboard contact sheet"
+    ],
+    "notes": "Aucune validation artistique humaine ni preuve de comportement en jeu n'est déduite de ce contrôle."
+  },
+  "file_verification": {
+    "id": "briefing-hanging-cable",
+    "source": "/workspace/scratch/f267b197b658/generated_images/exec-1b830757-2cf8-4f19-a119-fbbb16d29412.png",
+    "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/briefing-hanging-cable.png",
+    "bytes": 717651,
+    "pixelSize": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "visibleBBoxAlphaGt16": [
+      459,
+      91,
+      603,
+      1442
+    ],
+    "rawAlphaBBox": [
+      81,
+      45,
+      908,
+      1444
+    ],
+    "sha256": "52360121e6fdfd5062b8ef359cea31e38185c8a061a71160f7b87cb5e82ba61d",
+    "byteIdenticalToGeneratedSource": true,
+    "transparentPixelCount": 1546945,
+    "nearTransparentPixelCountAlpha1To16": 11404,
+    "semiTransparentPixelCountAlpha1To254": 25919,
+    "opaquePixelCountAlpha255": 0,
+    "allContentWithinCanvas": true,
+    "visibleContentHasClearMarginAtAlphaGt16": true
+  }
+}

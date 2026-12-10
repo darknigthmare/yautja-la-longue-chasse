@@ -1,0 +1,45 @@
+✔ a valid fresh pose in a queued batch immediately repairs the clock before any view call (4.519612ms)
+✔ coalescing does not invent a fresh timestamp for an old or aged baseline pose (0.445059ms)
+✔ the 25ms cue budget consumes throttled IDs without replay or replacing an existing cue anchor (0.476826ms)
+✔ a stale event ID in a delayed batch cannot acquire the newer pose timestamp (0.325662ms)
+✖ reordered sequence/source time, wrong identity and backwards receipt time cannot alter the current snapshot (1.840164ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 620.936518
+
+✖ failing tests:
+
+test at tests/isles-presentation-burst-v271.test.mjs:52:1
+✖ reordered sequence/source time, wrong identity and backwards receipt time cannot alter the current snapshot (1.840164ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   offsetMs: -9199.5,
+  +   receivedAt: 1100.5,
+  -   offsetMs: -9099,
+  -   receivedAt: 1101,
+      revision: 1,
+      session: 'native-burst-v271'
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/da24e726fdf1/yautja-continuity-v271/tests/isles-presentation-burst-v271.test.mjs:56:66)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { session: 'native-burst-v271', revision: 1, offsetMs: -9199.5, receivedAt: 1100.5 },
+    expected: { session: 'native-burst-v271', revision: 1, offsetMs: -9099, receivedAt: 1101 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

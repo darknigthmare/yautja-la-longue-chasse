@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "requests": 2,
+  "nativeImagesReceived": 2,
+  "retries": 0,
+  "blockedRequests": 0,
+  "softwarePixelEdits": 0,
+  "nativeBytes": 3849426,
+  "humanArtValidated": false,
+  "assets": [
+    {
+      "id": "huntress-balanced-valkyrie-equipped-three-quarter-lot14",
+      "studyId": "valkyrie-phg-equipped-lot14",
+      "label": "Valkyrie · étude équipée PHG",
+      "bodyMorphId": "huntress",
+      "buildId": "balanced",
+      "profileIds": [],
+      "phgReferenceIds": [
+        "valkyrie"
+      ],
+      "matchWithoutProfile": false,
+      "view": "three-quarter",
+      "bodyRole": "equipped-study",
+      "assetPath": "public/assets/produced-bodies/huntress-balanced-valkyrie-equipped-three-quarter-lot14.png",
+      "sourceUrls": [
+        "https://headhoppersstudios.artstation.com/projects/L3Wxev"
+      ],
+      "sourceImage": {
+        "path": "/tmp/lot14-body-sources/hex-hoppers-studios-predatorvalkyrie-tex-1.jpg",
+        "url": "https://cdna.artstation.com/p/assets/images/images/035/094/114/large/hex-hoppers-studios-predatorvalkyrie-tex-1.jpg?1614092192",
+        "bytes": 399352,
+        "size": [
+          1920,
+          1168
+        ],
+        "sha256": "2e7449f0f71d20e5419c25a980a4ba2ed8faf83be89eb897df31bb419f4a881c"
+      },
+      "sourceReferences": [
+        "/tmp/lot14-body-sources/hex-hoppers-studios-predatorvalkyrie-tex-1.jpg"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: one individual equipped character reference study for Yautja: The Long Hunt, detailed realistic game illustration on genuine transparent alpha.\nReference image: the official Head Hoppers/IllFonic final Game-res Valkyrie production render, predatorvalkyrie-tex-1. Recreate ONLY THE LEFT-HAND FIGURE in that sheet. The right-hand figure is an alternate reference view and must not appear in the output.\nPreserve the complete observed near-frontal three-quarter pose, proportions, slim athletic alien build, head size, arm positions, long legs, stance and foot positions of that left-hand figure. Keep the hammer resting down alongside the character's anatomical left leg (image right), held near the top of its shaft by the left hand. Preserve its visible head, shaft and hand contact without adding a second weapon.\nPreserve the exact silver and gold winged bio-mask silhouette, paired swept metal wing ornaments, covered eyes and visible alien lower mandibles. Keep dark segmented dreadlocks and their metallic bands. The helmet wings and shoulder/back wing-shaped plates are worn metal equipment, not biological wings or horns. Preserve the observed folded shoulder/back plates, exposed mottled gray-pink Yautja skin at the abdomen and limbs, fine black mesh on the limbs, the documented small chainmail chest garment, ornamental chest clasp, and the separate chainmail hip panels and three narrow front hanging bands. These documented metal mesh pieces are part of this specific official costume; do not turn them into a sweater or a continuous fabric bodysuit.\nKeep the engraved gold-edged belt, separate asymmetric wrist gauntlets, the single visible curved blade at the right wrist (image left), leg wraps, decorated shin plates and clawed feet. Preserve all equipment placement and asymmetric details. Do not enlarge shoulders, chest, head or muscles, and do not invent extra ornaments, trophies, weapons or armor. Maintain the source's white-silver, charcoal and muted-gold materials, with neutral diffuse illumination and crisp readable surfaces, without colored rim-light haze.\nExactly ONE complete character, two arms and two legs, with the entire held hammer. One portrait canvas, whole silhouette and every blade, fingertip, toe and helmet wing inside the frame, with at least 8 percent clear padding on every side. Keep the same observed view; do not invent a rear or side turnaround.\nBackground: actual transparent RGBA outside the figure and inside all gaps between limbs and equipment. No black studio backdrop, floor, platform, cast shadow, vignette, haze, glow, checkerboard, additional views, captions, logos, packaging or watermark. No human face, modern shirt, sweater, trousers or newly invented under-suit. No separate accessory panel.",
+      "result": "native-image-received",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "native": {
+        "id": "huntress-balanced-valkyrie-equipped-three-quarter-lot14",
+        "studyId": "valkyrie-phg-equipped-lot14",
+        "originalPath": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-fadbcf8c-7c00-4241-a16a-f09333d456cf.png",
+        "assetPath": "public/assets/produced-bodies/huntress-balanced-valkyrie-equipped-three-quarter-lot14.png",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "bytes": 2450165,
+        "sha256": "9bffd2c7475baee1f56a1f7292a0794e068fac05ffd09d30a61f0de0493c3e4e",
+        "gitBlobSha": "b4a3e7cc56f7c4074e5a6e61a7fb5c61f215f43d",
+        "alphaExtrema": [
+          0,
+          254
+        ],
+        "alphaZeroPixels": 1011515,
+        "alphaNonzeroPixels": 561349,
+        "alphaCorePixels": 496290,
+        "borderAlphaMax": 1,
+        "boundsAtAlphaThreshold": {
+          "1": [
+            0,
+            13,
+            1004,
+            1502
+          ],
+          "8": [
+            132,
+            15,
+            889,
+            1494
+          ],
+          "128": [
+            133,
+            16,
+            888,
+            1493
+          ],
+          "250": [
+            135,
+            24,
+            887,
+            1492
+          ]
+        },
+        "nativePixelsModified": false,
+        "originalBytesEqual": true,
+        "rgbaProbes": [
+          {
+            "point": [
+              0,
+              0
+            ],
+            "rgba": [
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "point": [
+              512,
+              0
+            ],
+            "rgba": [
+              108,
+              100,
+              87,
+              0
+            ]
+          },
+          {
+            "point": [
+              30,
+              768
+            ],
+            "rgba": [
+              40,
+              40,
+              40,
+              0
+            ]
+          },
+          {
+            "point": [
+              994,
+              768
+            ],
+            "rgba": [
+              26,
+              22,
+              21,
+              0
+            ]
+          },
+          {
+            "point": [
+              512,
+              1526
+            ],
+            "rgba": [
+              34,
+              31,
+              28,
+              0
+            ]
+          }
+        ]
+      },
+      "recommendedDisposition": "active-pending-parent-integration-and-browser-check",
+      "nativePixelsModified": false,
+      "softwarePixelEdits": 0,
+      "reviewNote": "Étude équipée de Valkyrie guidée par la figure gauche du rendu final Game-res Head Hoppers/IllFonic. Vue trois-quarts proche face ; masque ailé, dreadlocks, maille de poitrine et panneaux de hanches documentés, gantelets asymétriques, pieds et marteau entiers. Casque et ornements latéraux amplifiés ; maille épaissie/régularisée, genouillères, gravures et microtextures recomposées. Marge supérieure courte ; RGB sous alpha nul et résidus alpha 1 natifs conservés. Référence limitée à PHG valkyrie et huntress-balanced, sans association générique ni profil film/NECA. Aucune animation, vue opposée ou fidélité 1:1 validée."
+    },
+    {
+      "id": "feral-balanced-prey-equipped-front-lot14",
+      "studyId": "feral-neca-equipped-lot14",
+      "label": "Feral · étude équipée masquée",
+      "bodyMorphId": "feral",
+      "buildId": "balanced",
+      "profileIds": [
+        "feral-prey-screen"
+      ],
+      "phgReferenceIds": [],
+      "matchWithoutProfile": false,
+      "view": "front",
+      "bodyRole": "equipped-study",
+      "assetPath": "public/assets/produced-bodies/feral-balanced-prey-equipped-front-lot14.png",
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+      ],
+      "sourceImage": {
+        "path": "/tmp/lot14-body-sources/Prey-FeralPredator2.jpg",
+        "url": "https://store.necaonline.com/cdn/shop/files/Prey-FeralPredator2.jpg?v=1722014153&width=1500",
+        "bytes": 393926,
+        "size": [
+          1500,
+          1875
+        ],
+        "sha256": "bc307043196408a05145cbd9b53313c7ff7f0d1535155c6c5d480224ecdeb38e"
+      },
+      "sourceReferences": [
+        "/tmp/lot14-body-sources/Prey-FeralPredator2.jpg"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: one individual equipped character reference study for Yautja: The Long Hunt, detailed realistic game illustration on genuine transparent alpha.\nReference image: the official NECA Ultimate Feral Predator full-body photograph Prey-FeralPredator2.jpg is the sole design, pose and proportion reference.\nRecreate the ONE complete masked Feral Predator from that photograph, retaining its exact near-frontal grounded stance, arm positions and natural long-legged proportions. Keep the bony asymmetrical skull mask at its observed size and orientation, the visible dark red alien lower mandibles and the long thin black dreadlocks. Preserve the broad exposed mottled ochre-brown torso, the dark reddish patterned chest, black spotting, pale marks, slim waist, and the source's arm and leg shapes without increasing the head, shoulders, chest or hands.\nPreserve the raised anatomical right forearm at image left, its dark engraved wrist housing and TWO curved wrist blades extending along the back of the hand. Those blades are attached to the forearm mechanism, never to the fingers or knuckles. Preserve the anatomical left arm at image right, its distinct wrist gauntlet and the open radial fan shield on the outside of that forearm. Keep the visible open left hand and claws. Retain the shield's source placement, full contour, radial segments and material; do not replace it with a round human shield.\nKeep the narrow dark metal belt, stacked horizontal segmented front loin armor and its bottom cords, side hip pieces, exposed thighs and calves, short dark ankle wraps, and both clawed feet. These are separate worn equipment pieces over the creature. There is no chest armor, shoulder cannon, new full-body mesh, or human clothing in this reference; do not add them. Preserve the precise visible costume and gear rather than redesigning them.\nUse realistic weathered materials and skin texture under neutral diffuse studio lighting, consistent with a realistic game character study. Remove the photographic forest and photographic haze while retaining the complete observed figure and equipment. Exactly one head, two arms and two legs.\nComposition: one portrait canvas with the entire figure, full skull mask, dreadlocks, both wrist-blade tips, shield, fingers and both feet, plus at least 8 percent clear padding around the complete silhouette. Preserve the pose and view shown, without inventing a turnaround.\nBackground: genuine transparent RGBA outside the character and through all gaps. No forest, scenery, floor, stand, cast shadow, vignette, haze, glow, colored halo, checkerboard, text, logo, alternate head or detached accessories. Exclude sweaters, shirts, trousers, tunics, invented under-suits, extra limbs, new weapons and extra characters.",
+      "result": "native-image-received",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "native": {
+        "id": "feral-balanced-prey-equipped-front-lot14",
+        "studyId": "feral-neca-equipped-lot14",
+        "originalPath": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-79c60a9d-6379-4d6c-a92d-33d9c068072f.png",
+        "assetPath": "public/assets/produced-bodies/feral-balanced-prey-equipped-front-lot14.png",
+        "width": 1121,
+        "height": 1403,
+        "mode": "RGBA",
+        "bytes": 1399261,
+        "sha256": "d18eacdc59917f4b1dbe97a0a0df574f7ee2ba601711551e6ea0f96c1395de96",
+        "gitBlobSha": "3e26e77abd86774fc047f3a9e61445e0f30d2708",
+        "alphaExtrema": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 1076438,
+        "alphaNonzeroPixels": 496325,
+        "alphaCorePixels": 457925,
+        "borderAlphaMax": 1,
+        "boundsAtAlphaThreshold": {
+          "1": [
+            0,
+            17,
+            1093,
+            1403
+          ],
+          "8": [
+            158,
+            22,
+            957,
+            1377
+          ],
+          "128": [
+            159,
+            23,
+            954,
+            1376
+          ],
+          "250": [
+            160,
+            24,
+            953,
+            1373
+          ]
+        },
+        "nativePixelsModified": false,
+        "originalBytesEqual": true,
+        "rgbaProbes": [
+          {
+            "point": [
+              0,
+              0
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "point": [
+              560,
+              0
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "point": [
+              30,
+              701
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "point": [
+              1091,
+              701
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "point": [
+              560,
+              1393
+            ],
+            "rgba": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "recommendedDisposition": "active-pending-parent-integration-and-browser-check",
+      "nativePixelsModified": false,
+      "softwarePixelEdits": 0,
+      "reviewNote": "Étude frontale équipée de Feral masqué depuis la photographie complète NECA Ultimate Feral Predator. Masque osseux, fines dreadlocks, torse exposé, gantelet droit et deux lames, bouclier radial gauche, protection segmentée de bassin et pieds entiers. Saturation et microtextures recomposées, contours du masque et gravures simplifiés ; lignes d’articulation de la figurine encore visibles. Marges haute et basse courtes ; résidus alpha 1 natifs conservés. Référence individuelle limitée à feral-prey-screen et feral-balanced, sans équivalence au modèle PHG ou à tous les Feral. Aucune animation, vue latérale/arrière ou fidélité 1:1 validée."
+    }
+  ]
+}

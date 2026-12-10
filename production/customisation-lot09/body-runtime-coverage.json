@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "project": "Yautja — La Longue Chasse",
+  "scope": "Produced body studies: runtime identity and native image metrology",
+  "manifest": "app/game/data/producedBodyStudies.json",
+  "manifestSha256": "b4d2cb2c52fe36861a30c4f023509b40039452a4ae47a7b161a8b0ae77025b0c",
+  "summary": {
+    "assets": 9,
+    "studies": 9,
+    "declaredArchetypes": 17,
+    "archetypesWithAnyStudy": 7,
+    "archetypesWithWorkingTemplate": 6,
+    "completeWorkingTemplateStudies": 0,
+    "missingArchetypes": [
+      "classic-lean",
+      "classic-powerful",
+      "elder-lean",
+      "super-powerful",
+      "super-colossal",
+      "feral-lean",
+      "feral-balanced",
+      "feral-powerful",
+      "huntress-powerful",
+      "young-balanced"
+    ]
+  },
+  "countingRules": [
+    "A new view is a new image, not a new archetype or animation.",
+    "Equipped studies and working templates are counted separately.",
+    "A complete angle set requires front, left profile, right profile and rear in the same study; three-quarter does not replace them.",
+    "A complete angle set does not establish a rig, animation or human artistic validation."
+  ],
+  "assets": [
+    {
+      "id": "classic-balanced-city-reference-body",
+      "studyId": "city-hunter-equipped-archive",
+      "bodyMorphId": "classic",
+      "buildId": "balanced",
+      "bodyRole": "equipped-study",
+      "view": "three-quarter",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "src": "/assets/produced-bodies/classic-balanced-city-reference-body.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2100673,
+      "sha256": "313b2dcb7351ac37c991a37f57f9e8abb10a75280bc4d033838b9bf3f5177c20",
+      "alphaZeroPixels": 1100119,
+      "alphaCorePixels": 433426,
+      "nativePixelsModified": false
+    },
+    {
+      "id": "super-balanced-berserker-reference-body",
+      "studyId": "berserker-equipped-archive",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "bodyRole": "equipped-study",
+      "view": "front",
+      "profileIds": [
+        "super-berserker-screen"
+      ],
+      "matchWithoutProfile": true,
+      "src": "/assets/produced-bodies/super-balanced-berserker-reference-body.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2097604,
+      "sha256": "ccf70a94e59f8cd4198b0f24caad153fd146e8116cc81031ea303f8f7760667a",
+      "alphaZeroPixels": 1076152,
+      "alphaCorePixels": 453881,
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-balanced-greyback-reference-body-lot08",
+      "studyId": "elder-greyback-reference",
+      "bodyMorphId": "elder",
+      "buildId": "balanced",
+      "bodyRole": "equipped-study",
+      "view": "front",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "src": "/assets/produced-bodies/elder-balanced-greyback-reference-body-lot08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 2327667,
+      "sha256": "f0a5497143581b11d954fe500848b942de2996fe86330bcdb6949a1ff0852870",
+      "alphaZeroPixels": 999117,
+      "alphaCorePixels": 531987,
+      "nativePixelsModified": false
+    },
+    {
+      "id": "super-balanced-neutral-working-template-front-lot08",
+      "studyId": "super-balanced-training",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "bodyRole": "neutral-working-template",
+      "view": "front",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "src": "/assets/produced-bodies/super-balanced-neutral-working-template-front-lot08.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1737725,
+      "sha256": "6908ef93116214d2356eb26440b5f694aab88a248cf5acd7b76f278de94638c4",
+      "alphaZeroPixels": 1096640,
+      "alphaCorePixels": 443417,
+      "nativePixelsModified": false
+    },
+    {
+      "id": "huntress-balanced-training-front-lot09",
+      "studyId": "huntress-balanced-training",
+      "bodyMorphId": "huntress",
+      "buildId": "balanced",
+      "bodyRole": "neutral-working-template",
+      "view": "front",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "src": "/assets/produced-bodies/huntress-balanced-training-front-lot09.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1504823,
+      "sha256": "3d12283a8f4ae928187c2cd16c0951588df04e6842ba2bb3330741de78f0760e",
+      "alphaZeroPixels": 1146047,
+      "alphaCorePixels": 393435,
+      "nativePixelsModified": false
+    },
+    {
+      "id": "huntress-lean-training-front-lot09",
+      "studyId": "huntress-lean-training",
+      "bodyMorphId": "huntress",
+      "buildId": "lean",
+      "bodyRole": "neutral-working-template",
+      "view": "front",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "src": "/assets/produced-bodies/huntress-lean-training-front-lot09.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1469854,
+      "sha256": "872f20732bdf99d0d15332db22d624bc0e9c88d2f0ed2427ab754f84b545b081",
+      "alphaZeroPixels": 1188035,
+      "alphaCorePixels": 352680,
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-balanced-training-front-lot09",
+      "studyId": "elder-balanced-training",
+      "bodyMorphId": "elder",
+      "buildId": "balanced",
+      "bodyRole": "neutral-working-template",
+      "view": "front",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "src": "/assets/produced-bodies/elder-balanced-training-front-lot09.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 845698,
+      "sha256": "1ef7fdb2f18d9fac881628dfbc3ded7fedb10604dab296cc106de71d18e48da0",
+      "alphaZeroPixels": 1167135,
+      "alphaCorePixels": 380204,
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-powerful-training-front-lot09",
+      "studyId": "elder-powerful-training",
+      "bodyMorphId": "elder",
+      "buildId": "powerful",
+      "bodyRole": "neutral-working-template",
+      "view": "front",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "src": "/assets/produced-bodies/elder-powerful-training-front-lot09.png",
+      "width": 1121,
+      "height": 1403,
+      "bytes": 984219,
+      "sha256": "0a6d5ac56b3e306e27e7f2ecf0b027e700403bf051c4946d3c0677d43e481cb2",
+      "alphaZeroPixels": 1114774,
+      "alphaCorePixels": 426260,
+      "nativePixelsModified": false
+    },
+    {
+      "id": "young-lean-training-front-lot09",
+      "studyId": "young-lean-training",
+      "bodyMorphId": "young",
+      "buildId": "lean",
+      "bodyRole": "neutral-working-template",
+      "view": "front",
+      "profileIds": [],
+      "matchWithoutProfile": true,
+      "src": "/assets/produced-bodies/young-lean-training-front-lot09.png",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 1564562,
+      "sha256": "a3905d09542304c698bf200d1da5b1ae542ee7a0a70ef6d729ea4a965eec04b1",
+      "alphaZeroPixels": 1142481,
+      "alphaCorePixels": 397877,
+      "nativePixelsModified": false
+    }
+  ],
+  "archetypes": [
+    {
+      "key": "classic-lean",
+      "bodyMorphId": "classic",
+      "buildId": "lean",
+      "hasAnyStudy": false,
+      "assetCount": 0,
+      "genericStudyIds": [],
+      "studies": [],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 0,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "classic-balanced",
+      "bodyMorphId": "classic",
+      "buildId": "balanced",
+      "hasAnyStudy": true,
+      "assetCount": 1,
+      "genericStudyIds": [
+        "city-hunter-equipped-archive"
+      ],
+      "studies": [
+        {
+          "id": "city-hunter-equipped-archive",
+          "bodyRole": "equipped-study",
+          "views": [
+            "three-quarter"
+          ],
+          "assetIds": [
+            "classic-balanced-city-reference-body"
+          ],
+          "fullDirectionalSet": false
+        }
+      ],
+      "equippedStudyCount": 1,
+      "workingTemplateCount": 0,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "classic-powerful",
+      "bodyMorphId": "classic",
+      "buildId": "powerful",
+      "hasAnyStudy": false,
+      "assetCount": 0,
+      "genericStudyIds": [],
+      "studies": [],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 0,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "elder-lean",
+      "bodyMorphId": "elder",
+      "buildId": "lean",
+      "hasAnyStudy": false,
+      "assetCount": 0,
+      "genericStudyIds": [],
+      "studies": [],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 0,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "elder-balanced",
+      "bodyMorphId": "elder",
+      "buildId": "balanced",
+      "hasAnyStudy": true,
+      "assetCount": 2,
+      "genericStudyIds": [
+        "elder-balanced-training",
+        "elder-greyback-reference"
+      ],
+      "studies": [
+        {
+          "id": "elder-greyback-reference",
+          "bodyRole": "equipped-study",
+          "views": [
+            "front"
+          ],
+          "assetIds": [
+            "elder-balanced-greyback-reference-body-lot08"
+          ],
+          "fullDirectionalSet": false
+        },
+        {
+          "id": "elder-balanced-training",
+          "bodyRole": "neutral-working-template",
+          "views": [
+            "front"
+          ],
+          "assetIds": [
+            "elder-balanced-training-front-lot09"
+          ],
+          "fullDirectionalSet": false
+        }
+      ],
+      "equippedStudyCount": 1,
+      "workingTemplateCount": 1,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "elder-powerful",
+      "bodyMorphId": "elder",
+      "buildId": "powerful",
+      "hasAnyStudy": true,
+      "assetCount": 1,
+      "genericStudyIds": [
+        "elder-powerful-training"
+      ],
+      "studies": [
+        {
+          "id": "elder-powerful-training",
+          "bodyRole": "neutral-working-template",
+          "views": [
+            "front"
+          ],
+          "assetIds": [
+            "elder-powerful-training-front-lot09"
+          ],
+          "fullDirectionalSet": false
+        }
+      ],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 1,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "super-balanced",
+      "bodyMorphId": "super",
+      "buildId": "balanced",
+      "hasAnyStudy": true,
+      "assetCount": 2,
+      "genericStudyIds": [
+        "super-balanced-training",
+        "berserker-equipped-archive"
+      ],
+      "studies": [
+        {
+          "id": "berserker-equipped-archive",
+          "bodyRole": "equipped-study",
+          "views": [
+            "front"
+          ],
+          "assetIds": [
+            "super-balanced-berserker-reference-body"
+          ],
+          "fullDirectionalSet": false
+        },
+        {
+          "id": "super-balanced-training",
+          "bodyRole": "neutral-working-template",
+          "views": [
+            "front"
+          ],
+          "assetIds": [
+            "super-balanced-neutral-working-template-front-lot08"
+          ],
+          "fullDirectionalSet": false
+        }
+      ],
+      "equippedStudyCount": 1,
+      "workingTemplateCount": 1,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "super-powerful",
+      "bodyMorphId": "super",
+      "buildId": "powerful",
+      "hasAnyStudy": false,
+      "assetCount": 0,
+      "genericStudyIds": [],
+      "studies": [],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 0,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "super-colossal",
+      "bodyMorphId": "super",
+      "buildId": "colossal",
+      "hasAnyStudy": false,
+      "assetCount": 0,
+      "genericStudyIds": [],
+      "studies": [],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 0,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "feral-lean",
+      "bodyMorphId": "feral",
+      "buildId": "lean",
+      "hasAnyStudy": false,
+      "assetCount": 0,
+      "genericStudyIds": [],
+      "studies": [],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 0,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "feral-balanced",
+      "bodyMorphId": "feral",
+      "buildId": "balanced",
+      "hasAnyStudy": false,
+      "assetCount": 0,
+      "genericStudyIds": [],
+      "studies": [],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 0,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "feral-powerful",
+      "bodyMorphId": "feral",
+      "buildId": "powerful",
+      "hasAnyStudy": false,
+      "assetCount": 0,
+      "genericStudyIds": [],
+      "studies": [],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 0,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "huntress-lean",
+      "bodyMorphId": "huntress",
+      "buildId": "lean",
+      "hasAnyStudy": true,
+      "assetCount": 1,
+      "genericStudyIds": [
+        "huntress-lean-training"
+      ],
+      "studies": [
+        {
+          "id": "huntress-lean-training",
+          "bodyRole": "neutral-working-template",
+          "views": [
+            "front"
+          ],
+          "assetIds": [
+            "huntress-lean-training-front-lot09"
+          ],
+          "fullDirectionalSet": false
+        }
+      ],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 1,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "huntress-balanced",
+      "bodyMorphId": "huntress",
+      "buildId": "balanced",
+      "hasAnyStudy": true,
+      "assetCount": 1,
+      "genericStudyIds": [
+        "huntress-balanced-training"
+      ],
+      "studies": [
+        {
+          "id": "huntress-balanced-training",
+          "bodyRole": "neutral-working-template",
+          "views": [
+            "front"
+          ],
+          "assetIds": [
+            "huntress-balanced-training-front-lot09"
+          ],
+          "fullDirectionalSet": false
+        }
+      ],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 1,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "huntress-powerful",
+      "bodyMorphId": "huntress",
+      "buildId": "powerful",
+      "hasAnyStudy": false,
+      "assetCount": 0,
+      "genericStudyIds": [],
+      "studies": [],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 0,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "young-lean",
+      "bodyMorphId": "young",
+      "buildId": "lean",
+      "hasAnyStudy": true,
+      "assetCount": 1,
+      "genericStudyIds": [
+        "young-lean-training"
+      ],
+      "studies": [
+        {
+          "id": "young-lean-training",
+          "bodyRole": "neutral-working-template",
+          "views": [
+            "front"
+          ],
+          "assetIds": [
+            "young-lean-training-front-lot09"
+          ],
+          "fullDirectionalSet": false
+        }
+      ],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 1,
+      "completeWorkingTemplateStudyCount": 0
+    },
+    {
+      "key": "young-balanced",
+      "bodyMorphId": "young",
+      "buildId": "balanced",
+      "hasAnyStudy": false,
+      "assetCount": 0,
+      "genericStudyIds": [],
+      "studies": [],
+      "equippedStudyCount": 0,
+      "workingTemplateCount": 0,
+      "completeWorkingTemplateStudyCount": 0
+    }
+  ],
+  "humanArtValidated": false,
+  "canonicalFidelity": "not-certified-1-to-1",
+  "gameplayRigModified": false
+}

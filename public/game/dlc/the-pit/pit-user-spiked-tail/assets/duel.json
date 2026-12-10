@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-spiked-tail",
+  "arenaId": "arena-dlc-user-spiked-tail-duel",
+  "runtimeArenaId": "arena-089-cercle-eclipse",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/824cdfaf469d27acfd51c5ad6f9a30dce35e96f090003c4bdea972a207d8b0ed.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/824cdfaf469d27acfd51c5ad6f9a30dce35e96f090003c4bdea972a207d8b0ed.png",
+    "stanceSha256": "824cdfaf469d27acfd51c5ad6f9a30dce35e96f090003c4bdea972a207d8b0ed",
+    "defaultVariantId": "spiked-tail-avec-casque-824cdfaf46"
+  },
+  "variants": [
+    {
+      "id": "spiked-tail-avec-casque-824cdfaf46",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/824cdfaf469d27acfd51c5ad6f9a30dce35e96f090003c4bdea972a207d8b0ed.png",
+      "sha256": "824cdfaf469d27acfd51c5ad6f9a30dce35e96f090003c4bdea972a207d8b0ed"
+    },
+    {
+      "id": "spiked-tail-sans-casque-bcf29e4d68",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/bcf29e4d68d4151b12b903952bb7b218313874c99e3ca2ba01734cc8c5f9d936.png",
+      "sha256": "bcf29e4d68d4151b12b903952bb7b218313874c99e3ca2ba01734cc8c5f9d936"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://necaonline.com/2016/02/predator-7-scale-action-figures-series-16-assortment/",
+    "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2016/02/590x-Predator-Series-16-NEW-GROUP.jpg"
+  ]
+}

@@ -1,0 +1,3 @@
+$ python3 scripts/build-produced-arsenal-manifest.py --check
+
+{"entries": 91, "assets": 110, "boundVisuals": 101, "auxiliaryAssets": 9, "checked": true, "verifiedPngFiles": 110, "nativeBytes": 66623723, "generationReviewFiles": 6, "retainedGenerationImagesVerified": 12, "output": "/workspace/scratch/64c95c4496d8/yautja/app/game/data/producedArsenal.json"}

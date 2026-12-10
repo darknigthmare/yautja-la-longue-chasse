@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "strict": true,
+  "typescript": "5.9.3",
+  "base": "1d5e4a0c57c3e64aa663874d6f4449a9d4a3b65f",
+  "targets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/IslesModeV1.tsx",
+    "app/game/facialMixerV269.ts",
+    "app/game/huntFacePerformance.ts",
+    "app/game/isles/islesSceneV1.ts",
+    "app/game/visionCanvas.ts",
+    "app/game/visionPaintV271.ts",
+    "tests/browser/vision-paint-v271.fixture.ts",
+    "tests/browser/yautja-native-continuity-v271.fixture.tsx"
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "84bfbc477b3b340f3603ab8fe769cc6587d07e348c33cd794ec4ebd49c47986d",
+    "app/game/IslesModeV1.tsx": "fbf15279b75e26b6ee024a34d4164b5189e27760eb1401350b1b43eec6d91c9d",
+    "app/game/facialMixerV269.ts": "2962babf512c7443704539e275c47fd787baa4c1e4517bbe0f930bd80763f925",
+    "app/game/huntFacePerformance.ts": "473f0bb1cc86156529918e575d48e5cad4eb561eebe1d05947481602f57d78d6",
+    "app/game/isles/islesSceneV1.ts": "9ec453a6f5baa42db5a094e1b2d678da123b4c6357760fc965f15dd9c1a664dc",
+    "app/game/visionCanvas.ts": "0d31026a06b5ae01a52a7a1652e21e5ca80b28271c6b16311b54bd090027ec97",
+    "app/game/visionPaintV271.ts": "7adfcd3dac7a16696a1cae2b12577b6dd8786f726032df586b6f7007320ccfbf",
+    "tests/browser/vision-paint-v271.fixture.ts": "c779c96990b9c201d6385b48d65fad676169c25db16f2c945c92b9dd392aaf3d",
+    "tests/browser/yautja-native-continuity-v271.fixture.tsx": "6aad2c855c91ce12f3865f1d25d4a9bda580654f1063f1114b9d0159d5279db8"
+  },
+  "changedDuringCheck": [],
+  "sourceFiles": 1464,
+  "diagnostics": [],
+  "scope": "Strict syntactic and semantic diagnostics of every app/browser-fixture TypeScript file changed since the recorded base, including untracked files and resolving real dependencies. Not a full repository tsc or production build."
+}

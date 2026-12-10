@@ -1,0 +1,100 @@
+{
+  "ownerId": "series02-biomech-rider",
+  "baseline": "6233a9b",
+  "artStatus": "generated-unvalidated",
+  "sources": [
+    {
+      "path": "production/user-variants-series02/source/97326b26b90e0ace3653e8ff3de516f7.webp",
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "sha256": "ee7e6259c401f0cc224f7bff4a7c80a209b6e185ee50cc98e9ffd6b02b5db21b",
+      "observed": true
+    },
+    {
+      "path": "public/assets/user-variants/series02-biomech-rider/body-source.png",
+      "dimensions": [
+        393,
+        948
+      ],
+      "sha256": "672a0d1df1e08b7e56e4612cfb33e7da9563b8883c07c514048f6dc42005f882",
+      "observed": true
+    },
+    {
+      "path": "public/assets/user-variants/series02-biomech-rider/equipped-source.png",
+      "dimensions": [
+        392,
+        948
+      ],
+      "sha256": "dd407d5d806e69bd33f592f2d3a2e0d8228ea4b6fd28ff659f58bf818c12d0f0",
+      "observed": true
+    },
+    {
+      "path": "public/assets/user-variants/series02-biomech-rider/full.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "sha256": "3285631ee24844424e34abca512ebb86e7ea863a432b3b34f0852c795550dfaf",
+      "observed": true
+    },
+    {
+      "path": "public/assets/user-variants/series02-biomech-rider/mount-study.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "d4ef583b03a1c3156a61dadac62a1c975116814c0be16617cd96840ba4a4f603",
+      "observed": true
+    },
+    {
+      "path": "public/assets/user-variants/series02-biomech-rider/mount-animations/idle/frame-01.png",
+      "dimensions": [
+        640,
+        768
+      ],
+      "sha256": "e8c40915dcb6836e14c02aa11bff82c2e9affadd9cfa56f6e72b1b859355058e",
+      "observed": true
+    }
+  ],
+  "contract": {
+    "view": "right-three-quarter",
+    "sourcePose": "standing-low-a",
+    "masterWidth": 1024,
+    "masterHeight": 1536,
+    "rigWidth": 256,
+    "rigHeight": 384,
+    "referenceScale": 4,
+    "fixedPelvisBind": {
+      "x": 128,
+      "y": 177.9
+    },
+    "minimumSlots": [
+      "torso",
+      "pelvis",
+      "head",
+      "dreads",
+      "chest",
+      "belt",
+      "shoulder-back",
+      "shoulder-front"
+    ],
+    "existingLimbsPreserved": true,
+    "borrowedEquipmentPreserved": true
+  },
+  "registration": {
+    "measuredRatherThanAssumed": true,
+    "sourceToRigUniformScale": 0.235,
+    "translation": {
+      "x": 1.1,
+      "y": 9.64
+    },
+    "sourcePelvis": {
+      "x": 540,
+      "y": 716
+    },
+    "equippedMasterSkinPixelIdentity": false,
+    "anatomyExtractedFromBaseOnly": true
+  }
+}

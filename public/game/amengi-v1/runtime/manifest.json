@@ -1,0 +1,934 @@
+{
+  "schema": "yautja.amengi-runtime-art.v1",
+  "sourceManifest": "art-source/amengi/20261209/generation.json",
+  "appearanceFamilies": [
+    {
+      "id": "badlands-statues",
+      "label": "Silhouettes issues des statues",
+      "count": 12,
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "imageIds": [
+        "yard-statues-concept-2"
+      ],
+      "features": [
+        "Port de tête dressé ; crâne étroit à crête développé dans les adaptations internes.",
+        "Thorax rythmé, épaules organiques, traces des drapés cérémoniels.",
+        "Corps vivant articulé et pieds lisibles reconstruits pour le jeu."
+      ],
+      "certainty": {
+        "statueIdentity": "director-attested",
+        "composition": "production-concept-observed",
+        "fineFaceDetails": "project-reconstruction",
+        "livingBody": "project-reconstruction"
+      },
+      "forbiddenClaims": [
+        "Une statue à grande échelle prouve la taille biologique.",
+        "La crête interne est une anatomie de film résolue à 1:1."
+      ],
+      "imageIdsRole": "audited-morphology-evidence",
+      "generationReferenceImageIds": [],
+      "shortLabel": "Statues Badlands",
+      "description": "Port dressé et construction thoracique issus des statues du projet, rapprochées des concepts de Badlands. Les détails du vivant sont reconstruits."
+    },
+    {
+      "id": "boss-films-1987",
+      "label": "Silhouettes issues du costume Boss Films",
+      "count": 4,
+      "sourceIds": [
+        "amengi-boss-steve-johnson-2014",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "imageIds": [
+        "boss-maquette",
+        "boss-costume-set",
+        "boss-head"
+      ],
+      "features": [
+        "Crâne ovoïde déporté en avant du thorax.",
+        "Grandes masses oculaires latérales, jonction de cou développée.",
+        "Thorax étroit à structures costales et membres allongés."
+      ],
+      "certainty": {
+        "historicalDesign": "primary-making-of-observed",
+        "necaDesignLineage": "creator-attested",
+        "livingAmengiAdaptation": "project-invention"
+      },
+      "forbiddenClaims": [
+        "Ce costume apparaît comme le Predator final en 1987.",
+        "Il était déjà nommé Amengi pendant le tournage de 1987.",
+        "Le rouge du vêtement d’effets est la couleur canonique."
+      ],
+      "imageIdsRole": "audited-morphology-evidence",
+      "generationReferenceImageIds": [
+        "boss-maquette",
+        "boss-head"
+      ],
+      "shortLabel": "Boss Films 1987",
+      "description": "Tête ovoïde avancée, grands yeux latéraux, cou développé et thorax étroit issus du costume abandonné de Boss Films. Adaptation vivante originale pour le jeu."
+    },
+    {
+      "id": "alpha-neca-remains",
+      "label": "Silhouettes issues de la carapace et du masque Alpha",
+      "count": 4,
+      "sourceIds": [
+        "amengi-neca-alpha-product-2020",
+        "amengi-neca-alpha-insert",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "imageIds": [
+        "neca-alpha-1",
+        "neca-alpha-2",
+        "neca-alpha-5",
+        "neca-alpha-10"
+      ],
+      "features": [
+        "Grandes surfaces oculaires en amande et forte nervure médiane.",
+        "Arcs de carapace thoracique brun rouge/noir.",
+        "Tête naturelle et tissus vivants reconstruits sans casque trophée porté."
+      ],
+      "certainty": {
+        "externalShellMotifs": "licensed-figure-observed",
+        "trophyOrigin": "licensed-insert-attested",
+        "missingLivingTissues": "project-reconstruction",
+        "fullAmengiAnatomy": "not-certified"
+      },
+      "forbiddenClaims": [
+        "La peau blanche et les dreadlocks d’Alpha sont de l’anatomie Amengi.",
+        "Les ouvertures entre plaques sont des trous dans un corps vivant.",
+        "Le masque seul prouve toute l’anatomie originelle."
+      ],
+      "imageIdsRole": "audited-morphology-evidence",
+      "generationReferenceImageIds": [
+        "neca-alpha-2",
+        "neca-alpha-1"
+      ],
+      "shortLabel": "Restes Alpha NECA",
+      "description": "Nervure médiane, yeux en amande et arches de carapace d’après les restes portés par Alpha NECA. Les tissus vivants absents de la référence sont reconstruits."
+    }
+  ],
+  "assets": [
+    {
+      "id": "AME-P01",
+      "name": "Éclaireur des cendres",
+      "era": "present",
+      "disposition": "hostile",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-P01.webp",
+      "master": "/game/amengi-v1/AME-P01.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "31f3575824cad2c029585a14baffd5b5d23733377c2a00f54a1e58a3b17aaefe",
+      "bytes": 177412,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 1092634,
+        "visiblePixels": 430352,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          133,
+          39,
+          888,
+          1506
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-P02",
+      "name": "Sentinelle des failles",
+      "era": "present",
+      "disposition": "hostile",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-P02.webp",
+      "master": "/game/amengi-v1/AME-P02.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "127237c9a76e99e721000487d5541a8687087bd3bd6ff3e5de4b2f409dc84530",
+      "bytes": 209664,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 1064664,
+        "visiblePixels": 464541,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          172,
+          5,
+          886,
+          1523
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-P03",
+      "name": "Récupérateur de reliques",
+      "era": "present",
+      "disposition": "hostile",
+      "appearanceFamily": "boss-films-1987",
+      "appearanceFamilyLabel": "Silhouettes issues du costume Boss Films",
+      "appearanceFamilyShortLabel": "Boss Films 1987",
+      "sourceIds": [
+        "amengi-boss-steve-johnson-2014",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "previous": {
+        "label": "Première interprétation statuaire",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-P03.png",
+        "masterSha256": "398d8c9a74078b510f2e04d368f260687a7b0fd05e65706c1a8475df11a9f35e",
+        "src": "/game/amengi-v1/history/statue-first-pass/AME-P03.webp",
+        "sha256": "3e86ebe065c96a690c6ee9b65b6615db3d475830c21446d086e80d0c05c241f4",
+        "superseded": true
+      },
+      "src": "/game/amengi-v1/runtime/AME-P03.webp",
+      "master": "/game/amengi-v1/AME-P03.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "b6fdaee8221a9ad4b04a0ff2274c43783e25d4f0f0708da8fd1225f669bf2d99",
+      "bytes": 304936,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 823053,
+        "visiblePixels": 689398,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          22,
+          38,
+          992,
+          1512
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-P04",
+      "name": "Sapeur des citernes",
+      "era": "present",
+      "disposition": "hostile",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-P04.webp",
+      "master": "/game/amengi-v1/AME-P04.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "8fdb2f63503fb1af9bf248977072fb7b5bf063aee6feb33aa0ceaad1baa3d70c",
+      "bytes": 206612,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 1029076,
+        "visiblePixels": 498809,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          114,
+          38,
+          882,
+          1508
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-P05",
+      "name": "Porte-carapace",
+      "era": "present",
+      "disposition": "hostile",
+      "appearanceFamily": "alpha-neca-remains",
+      "appearanceFamilyLabel": "Silhouettes issues de la carapace et du masque Alpha",
+      "appearanceFamilyShortLabel": "Restes Alpha NECA",
+      "sourceIds": [
+        "amengi-neca-alpha-product-2020",
+        "amengi-neca-alpha-insert",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "previous": {
+        "label": "Première interprétation statuaire",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-P05.png",
+        "masterSha256": "37477ac2e25913f296252528ecb238de09d86234992be985a9b174d3c7b73739",
+        "src": "/game/amengi-v1/history/statue-first-pass/AME-P05.webp",
+        "sha256": "8ef8bec9432424ccb3fd66d4aadd46a7224302903aa6f2a8d2902bd890457329",
+        "superseded": true
+      },
+      "src": "/game/amengi-v1/runtime/AME-P05.webp",
+      "master": "/game/amengi-v1/AME-P05.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "1b4d9d7e1d22bc46f248a0bc387b1e6752d91539e0daa86a82de6d68450f5ee3",
+      "bytes": 277248,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 784936,
+        "visiblePixels": 743798,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          58,
+          56,
+          969,
+          1508
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-P06",
+      "name": "Guetteur voilé",
+      "era": "present",
+      "disposition": "hostile",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-P06.webp",
+      "master": "/game/amengi-v1/AME-P06.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "93780c0a0f7656bfb7faf4c90f6a5c2bfda0b0120989c90ce856681b55d61949",
+      "bytes": 229882,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 960785,
+        "visiblePixels": 568688,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          114,
+          32,
+          932,
+          1515
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-P07",
+      "name": "Soigne-mue",
+      "era": "present",
+      "disposition": "defensive",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-P07.webp",
+      "master": "/game/amengi-v1/AME-P07.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "a921162462c7f02642c1488b7f2bd7528d306a53bd96105308211299cb2bb6ba",
+      "bytes": 217942,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 1000822,
+        "visiblePixels": 535215,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          162,
+          56,
+          961,
+          1507
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-P08",
+      "name": "Maître des tunnels",
+      "era": "present",
+      "disposition": "hostile",
+      "appearanceFamily": "boss-films-1987",
+      "appearanceFamilyLabel": "Silhouettes issues du costume Boss Films",
+      "appearanceFamilyShortLabel": "Boss Films 1987",
+      "sourceIds": [
+        "amengi-boss-steve-johnson-2014",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "previous": {
+        "label": "Première interprétation statuaire",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-P08.png",
+        "masterSha256": "5a2252183189baadcd12806fbe0f3f644cd048076cb67edb2b082900397edb72",
+        "src": "/game/amengi-v1/history/statue-first-pass/AME-P08.webp",
+        "sha256": "c9a6d43cb672e3c89d29d3dc73a7fb66efdce6c4a7218f35b7f0067c8729cd60",
+        "superseded": true
+      },
+      "src": "/game/amengi-v1/runtime/AME-P08.webp",
+      "master": "/game/amengi-v1/AME-P08.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "eb2e98a8619fbea143de2808777409d495eeb3aed69f5237fb0438719e9339d2",
+      "bytes": 293640,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 849301,
+        "visiblePixels": 630055,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          38,
+          75,
+          972,
+          1498
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-P09",
+      "name": "Archiviste dissident",
+      "era": "present",
+      "disposition": "neutral",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-P09.webp",
+      "master": "/game/amengi-v1/AME-P09.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "2584f65d76d8337a5ebe36a487ebaa12ffb5ca49204191c449827effd9f3b7ae",
+      "bytes": 211434,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 942091,
+        "visiblePixels": 602270,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          131,
+          34,
+          828,
+          1516
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-P10",
+      "name": "Prétendant de cendre",
+      "era": "present",
+      "disposition": "hostile",
+      "appearanceFamily": "alpha-neca-remains",
+      "appearanceFamilyLabel": "Silhouettes issues de la carapace et du masque Alpha",
+      "appearanceFamilyShortLabel": "Restes Alpha NECA",
+      "sourceIds": [
+        "amengi-neca-alpha-product-2020",
+        "amengi-neca-alpha-insert",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "previous": {
+        "label": "Première interprétation statuaire",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-P10.png",
+        "masterSha256": "925708daeda72bd24d4424e38f74469a9711219d133cd6ff8cd7c6c482b70f25",
+        "src": "/game/amengi-v1/history/statue-first-pass/AME-P10.webp",
+        "sha256": "229e888f940efd662d537e80f0bd9f9c1285ef4649eeae00333c1eff8b5c5fb6",
+        "superseded": true
+      },
+      "src": "/game/amengi-v1/runtime/AME-P10.webp",
+      "master": "/game/amengi-v1/AME-P10.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "a254d75e1600d8956c53f283c98c6f62d8d7dd4957705ff27d4762286c7bc504",
+      "bytes": 286802,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 791552,
+        "visiblePixels": 723010,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          43,
+          82,
+          992,
+          1515
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-I01",
+      "name": "Garde de procession",
+      "era": "ancestral",
+      "disposition": "hostile",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-I01.webp",
+      "master": "/game/amengi-v1/AME-I01.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "7a01924608883b9ac0e3c481a90d0ea31f34fbd894abdc8ceb4d183f32c50477",
+      "bytes": 187808,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 963854,
+        "visiblePixels": 570508,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          159,
+          79,
+          859,
+          1492
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-I02",
+      "name": "Lancier des fosses",
+      "era": "ancestral",
+      "disposition": "hostile",
+      "appearanceFamily": "boss-films-1987",
+      "appearanceFamilyLabel": "Silhouettes issues du costume Boss Films",
+      "appearanceFamilyShortLabel": "Boss Films 1987",
+      "sourceIds": [
+        "amengi-boss-steve-johnson-2014",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "previous": {
+        "label": "Première interprétation statuaire",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-I02.png",
+        "masterSha256": "91e25580d58c90ca7601dd5d26d5ac734a64a3e83e1ff476c22985af7cdf8370",
+        "src": "/game/amengi-v1/history/statue-first-pass/AME-I02.webp",
+        "sha256": "fdbba6852a58037131472dcdd81c3027c18d72c0ecb559ad26ab063d6e10a6ca",
+        "superseded": true
+      },
+      "src": "/game/amengi-v1/runtime/AME-I02.webp",
+      "master": "/game/amengi-v1/AME-I02.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "ac95f8be9e06ddd80e34775fcd6482403c7971748f5779da700c7a032a6ca34e",
+      "bytes": 221456,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 1043315,
+        "visiblePixels": 447194,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          8,
+          66,
+          992,
+          1506
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-I03",
+      "name": "Vigile à faisceau",
+      "era": "ancestral",
+      "disposition": "hostile",
+      "appearanceFamily": "boss-films-1987",
+      "appearanceFamilyLabel": "Silhouettes issues du costume Boss Films",
+      "appearanceFamilyShortLabel": "Boss Films 1987",
+      "sourceIds": [
+        "amengi-boss-steve-johnson-2014",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "previous": {
+        "label": "Première interprétation statuaire",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-I03.png",
+        "masterSha256": "82e61b2571580444869b97074c52cedebca5c81b12ae8f60ee476745f050e486",
+        "src": "/game/amengi-v1/history/statue-first-pass/AME-I03.webp",
+        "sha256": "65fd684f2cb40405bf8587b0fe089bd79b2d3d69c2da9856c1ba9003fb0502a1",
+        "superseded": true
+      },
+      "src": "/game/amengi-v1/runtime/AME-I03.webp",
+      "master": "/game/amengi-v1/AME-I03.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "68ac5c87bc6450009a1219a91bcf28f3ff71a24f1aa219a8b6bc69a335add8b5",
+      "bytes": 161586,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 1159003,
+        "visiblePixels": 374838,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          129,
+          43,
+          885,
+          1505
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-I04",
+      "name": "Rabatteur d'arène",
+      "era": "ancestral",
+      "disposition": "hostile",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-I04.webp",
+      "master": "/game/amengi-v1/AME-I04.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "bda39b75e2fcc88020856d0ff144761956d53e201698ec9d79b2efc2bfc9e88b",
+      "bytes": 203804,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 1058837,
+        "visiblePixels": 453986,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          70,
+          92,
+          959,
+          1457
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-I05",
+      "name": "Maître des entraves",
+      "era": "ancestral",
+      "disposition": "hostile",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-I05.webp",
+      "master": "/game/amengi-v1/AME-I05.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "1700095705e563299e6d6a20ed1756e1ece0b732ef7c0ebbc65c315f0e6c9b6d",
+      "bytes": 181780,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 934283,
+        "visiblePixels": 609340,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          155,
+          44,
+          917,
+          1507
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-I06",
+      "name": "Technicien des forges",
+      "era": "ancestral",
+      "disposition": "hostile",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-I06.webp",
+      "master": "/game/amengi-v1/AME-I06.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "ce25fecc308a18d11f480f63fbaee2d4f4220d37c0436fc496010d475645aec0",
+      "bytes": 186016,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 984868,
+        "visiblePixels": 564583,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          169,
+          27,
+          967,
+          1506
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-I07",
+      "name": "Assaillant de carapace",
+      "era": "ancestral",
+      "disposition": "hostile",
+      "appearanceFamily": "alpha-neca-remains",
+      "appearanceFamilyLabel": "Silhouettes issues de la carapace et du masque Alpha",
+      "appearanceFamilyShortLabel": "Restes Alpha NECA",
+      "sourceIds": [
+        "amengi-neca-alpha-product-2020",
+        "amengi-neca-alpha-insert",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "previous": {
+        "label": "Première interprétation statuaire",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-I07.png",
+        "masterSha256": "f96e39ca0d62619e6079805c758c9a915fa75e26d6c375dff78ca0d6a6798dfc",
+        "src": "/game/amengi-v1/history/statue-first-pass/AME-I07.webp",
+        "sha256": "c156bdada6538c7244d95899047cbb1e4b3149eb00b7e11d99a32f54659f8362",
+        "superseded": true
+      },
+      "src": "/game/amengi-v1/runtime/AME-I07.webp",
+      "master": "/game/amengi-v1/AME-I07.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "8017d9cc561314d948aebea4da536ba0a22696602902c74ec4cec8a178681372",
+      "bytes": 224038,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 929483,
+        "visiblePixels": 609540,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          68,
+          63,
+          936,
+          1488
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-I08",
+      "name": "Champion de la cour",
+      "era": "ancestral",
+      "disposition": "hostile",
+      "appearanceFamily": "alpha-neca-remains",
+      "appearanceFamilyLabel": "Silhouettes issues de la carapace et du masque Alpha",
+      "appearanceFamilyShortLabel": "Restes Alpha NECA",
+      "sourceIds": [
+        "amengi-neca-alpha-product-2020",
+        "amengi-neca-alpha-insert",
+        "amengi-neca-randy-falk-2020"
+      ],
+      "previous": {
+        "label": "Première interprétation statuaire",
+        "master": "art-source/amengi/20261209/statue-first-pass/AME-I08.png",
+        "masterSha256": "aab71725dabae966cab501a8a9041bb5c02bf53878ac8ac44151d6106624f0f7",
+        "src": "/game/amengi-v1/history/statue-first-pass/AME-I08.webp",
+        "sha256": "51643ae16cc22035b09a4482f382e0451244c162e79b16ba5ac78dcb92e44d8a",
+        "superseded": true
+      },
+      "src": "/game/amengi-v1/runtime/AME-I08.webp",
+      "master": "/game/amengi-v1/AME-I08.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "7ca32483541ea19c47370d51254bab66c997e39b17eab76722d85f3c340ecb8a",
+      "bytes": 193980,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 1100716,
+        "visiblePixels": 412809,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          48,
+          73,
+          976,
+          1486
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-I09",
+      "name": "Prélat des registres",
+      "era": "ancestral",
+      "disposition": "hostile",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-I09.webp",
+      "master": "/game/amengi-v1/AME-I09.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "5c30ade433f10407b9288b1e5cae09a0b971009d6c5da1147918f08d955502d4",
+      "bytes": 176286,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 990779,
+        "visiblePixels": 553853,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          172,
+          56,
+          888,
+          1491
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    },
+    {
+      "id": "AME-I10",
+      "name": "Régent de la fosse",
+      "era": "ancestral",
+      "disposition": "hostile",
+      "appearanceFamily": "badlands-statues",
+      "appearanceFamilyLabel": "Silhouettes issues des statues",
+      "appearanceFamilyShortLabel": "Statues Badlands",
+      "sourceIds": [
+        "amengi-dan-ama-2025",
+        "amengi-yard-environments-2026"
+      ],
+      "previous": null,
+      "src": "/game/amengi-v1/runtime/AME-I10.webp",
+      "master": "/game/amengi-v1/AME-I10.png",
+      "width": 768,
+      "height": 1152,
+      "sha256": "ab2213e14f684dd16f37e9bd590c358a34584d35fb5eaceff5af346ccec79596",
+      "bytes": 220042,
+      "inspection": {
+        "width": 1024,
+        "height": 1536,
+        "transparentPixels": 748672,
+        "visiblePixels": 791147,
+        "opaqueBorderPixelsAlphaAbove16": 0,
+        "visibleBounds": [
+          32,
+          18,
+          988,
+          1498
+        ],
+        "borderReviewRequired": false
+      },
+      "status": "generated-review-pending",
+      "animationStatus": "single-pose-static",
+      "humanArtValidated": false,
+      "fidelityValidated": false
+    }
+  ]
+}

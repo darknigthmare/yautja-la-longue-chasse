@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "startedAt": "2026-12-09T08:28:16.319Z",
+  "finishedAt": "2026-12-09T08:28:21.082Z",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "tests/feral-backpack-v253.test.mjs"
+  ],
+  "sourceHashes": {
+    "tests/feral-backpack-v253.test.mjs": "ecd9405ef60e23e9cef423f8102117511191bc2655d9f6f6075a4337ec9a9553"
+  }
+}

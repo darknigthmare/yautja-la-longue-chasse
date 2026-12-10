@@ -1,0 +1,10 @@
+{
+  "reviewDate": "2026-12-08",
+  "result": "pass",
+  "command": "node_modules/.bin/eslint app/game/HunterRigPreview.tsx app/game/HuntCanvas.tsx app/game/homeworldTraversalAvatarV246.ts app/game/hunterOfficialArsenalLinksV251.ts app/game/HunterOfficialArsenalChoicesV251.tsx tests/hunter-official-arsenal-v251.test.mjs tests/produced-arsenal-hunt-runtime.test.mjs tests/user-hunter-part-paint-v251.test.mjs",
+  "exitCode": 0,
+  "notes": [
+    "Babel reported its normal >500KB code formatting notice for HuntCanvas.tsx; no ESLint diagnostics."
+  ],
+  "scope": "Eight central integration files at the end of that command. Later test changes receive a separate check."
+}

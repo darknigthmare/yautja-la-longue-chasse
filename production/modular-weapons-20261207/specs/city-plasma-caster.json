@@ -1,0 +1,96 @@
+{
+  "id": "city-plasma-caster",
+  "label": "City Hunter — plasmacaster",
+  "family": "plasma-caster",
+  "character": "City Hunter",
+  "binding": "plasma-caster",
+  "source": "production/modular-weapons-20261207/generated/city-plasma-caster.png",
+  "sourceUrls": [
+    "https://www.sideshow.com/collectibles/predator-predator-2-plasmacaster-hollywood-collectibles-group-913348",
+    "https://animetoys.it/products/hollywood-collectibles-predator-2-model-life-size-replica-plasmacaster"
+  ],
+  "pivot": {
+    "x": 838,
+    "y": 704
+  },
+  "muzzle": {
+    "x": 1478,
+    "y": 510
+  },
+  "registration": {
+    "anchor": "shoulder-cannon",
+    "rigPivot": {
+      "x": 151,
+      "y": 32
+    },
+    "longSideRigPx": 95,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Canon complet basé sur photos HCG ; socle de présentation exclu. Le support articulé n’est pas montré dans cette référence et reste à documenter. Découpe corps/avant à joint fixe, aucun mouvement interne caché revendiqué. Profil et dimensions canoniques non certifiés.",
+  "includesMount": false,
+  "parts": [
+    {
+      "id": "housing",
+      "label": "Corps bronze et carénage",
+      "pivot": {
+        "x": 838,
+        "y": 704
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 0
+    },
+    {
+      "id": "muzzle-section",
+      "label": "Avant du canon et bouche auxiliaire",
+      "parentId": "housing",
+      "pivot": {
+        "x": 1127,
+        "y": 561
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            1118,
+            393
+          ],
+          [
+            1536,
+            393
+          ],
+          [
+            1536,
+            756
+          ],
+          [
+            1052,
+            756
+          ],
+          [
+            1052,
+            638
+          ],
+          [
+            1091,
+            592
+          ],
+          [
+            1118,
+            469
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "barrel",
+      "z": 1
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "camp-water-pump-opaque-study",
+  "status": "rejected-visual-study",
+  "runtimeIntegrated": false,
+  "reason": "Ancien essai de pompe avec fond/halo opaque; remplacé par assets/camp-water-pump.png. Conservé pour ne pas perdre la sortie locale, non chargé par le manifeste.",
+  "sha256": "a390269646680e38f35bd6b77011d63fc63b057feeb77b9721579e9029b9d224",
+  "bytes": 2439537,
+  "sourceBasename": "exec-5e944768-4332-434e-8fb8-cf3ceb65001f.png",
+  "pixelEdits": []
+}

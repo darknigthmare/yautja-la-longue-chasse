@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "scope": "ship-boarding-v16-static-deck-navigation",
+  "recordedOn": "2026-12-08",
+  "userTimeZone": "Europe/Paris",
+  "documentationPassStartedAtUtc": "2026-12-08T18:22:46Z",
+  "baselineCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+  "checkoutCommitAtRecord": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+  "branch": "feature/ship-boarding-sabotage-escape-v2-20261207",
+  "pr": 270,
+  "node": "v24.22.3",
+  "typescript": "5.9.3",
+  "esbuild": "0.28.1",
+  "tests": {
+    "v16": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "files": 1,
+      "durationMs": 3444.718459,
+      "log": "node-tests-v16.log"
+    },
+    "neighbors": {
+      "passed": 75,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "files": 5,
+      "durationMs": 6000.559455,
+      "log": "node-tests-neighbors.log"
+    },
+    "totalPassed": 87,
+    "execution": "sequential groups; no rerun for the documentation pass"
+  },
+  "eslint": {
+    "exitCode": 0,
+    "passedFiles": 5,
+    "maxWarnings": 0,
+    "log": "eslint.log",
+    "logBytes": 0
+  },
+  "diffCheck": {
+    "exitCode": 0,
+    "scope": "the five owned source/test paths"
+  },
+  "typecheck": {
+    "fullProjectLocal": "not-run-for-this-navigation-lot",
+    "reason": "session memory constraint; separate global V16/CI qualification"
+  },
+  "browser": {
+    "executedForThisNavigationEvidence": false,
+    "scope": "Node movement and archive proof; separate global V16 browser evidence"
+  },
+  "sourceSha256": {
+    "app/game/systems/shipBoardingDeckNavigationV16.ts": "b1f49b36afbb60a76a10d82abd737e20487e18b983e88f4b63cd776daf37c796",
+    "app/game/systems/shipBoardingFollowerNavigationV12.ts": "d35f35b8ea0314c15a04723bbe0ce383538b89288939270bf61925bae1c65e02",
+    "app/game/systems/huntInsertion.ts": "d1b92b04044ae2d7092569fea153debaf6c431c3b0d04fde756cfbf1c6acea65",
+    "app/game/systems/shipBoardingCaptivesV10.ts": "1f03c10a807002268e249f989bbb44a9ffc70799e527f29e0566a3737d54cb19",
+    "tests/ship-boarding-deck-navigation-v16.test.mjs": "045562c78af68050347a75a993c64978e518af24d327d3836d2d3c92773681a2"
+  },
+  "neighborTestSourceSha256": {
+    "tests/ship-boarding-crew-physics-v8.test.mjs": "e09d5f4d8de43f89b2ab2b390a95b459546d74bbedfe1984b09649fd62717fde",
+    "tests/ship-boarding-captives-v10.test.mjs": "7c3b5a3b0878bf95b921896be99c30a5ebf2eb3a53b5ae62a11d465661e187b6",
+    "tests/ship-boarding-captives-v11.test.mjs": "5c85e6dec41e85a39daef90db7ea4ed5d6c6f757e3c3931018fbe90536c84e11",
+    "tests/ship-boarding-captive-combat-v12.test.mjs": "b3acb9e154959af5b4668b7bcbaf61fd468e97cb985c1c852ad8f7f3fe8736f7",
+    "tests/hunt-insertion.test.mjs": "5ac939038a082aa63d96dc6c24b23ecc1092d5226886b0ceff0d1aa1153061ae"
+  },
+  "selectedDependencySourceSha256": {
+    "app/game/systems/shipBoardingCrewPhysicsV8.ts": "86cac04cc43c18dcca0b53e75b19a6562e6d79cf95b473c1b0bfe61e0d1e0383",
+    "app/game/systems/shipBoardingCaptiveNavigationV11.ts": "99cd4e5e281acd46bcaee0e44efdfbbc8c98b478dc155af0d6f50c099376101e",
+    "app/game/systems/shipBoardingReturnPhysicsV7.ts": "4944e3a682ca7d6c1147b00f840cbefeff00abda080ce142b74c54f4ce9832d1",
+    "app/game/systems/platformCollision.ts": "cb5fd6a618a68c6b96765b1f32b0766267212acfc5bfdcdb687d6e1e0972394c",
+    "app/game/systems/platformMotionTraceV13.ts": "6412ff345f23cca68987280066effb3f5173b668cf235ad946d35f4e500d26dd",
+    "app/game/systems/shipBoardingV1.ts": "5b1ef6030f6a43aaa6e4a2995b168a1cf46dde905a4c308f9f4ab7c69d9a074c",
+    "app/game/data/shipBoardingV1.json": "e1bcba501c52371e3701e13ee269870879ad072cfeec679d88ec557ddd2ea359",
+    "app/game/systems/shipBoardingNativeResumeV14.ts": "0f833fd71f979214ab8995b844f3e01408058e4f19b8029678032f6f982e5d0a",
+    "app/game/systems/shipBoardingNativeSessionV13.ts": "a704d27e8a24b3874cae7e8be4c33269922057bd9470835073203d3318d8fbd3",
+    "app/game/systems/shipBoardingNativeSystemsV13.ts": "c21b8ac81f6835c8fa6737d15dc28b7fe1c08d2788c646a2d3c9115258056115",
+    "app/game/systems/shipBoardingResolutionV2.ts": "c7f0784c2c77b9b1b75cd8d397944e06932cb3a76ab2fcc664354102bcc0fb9a"
+  },
+  "integration": {
+    "file": "app/game/HuntCanvas.tsx",
+    "wholeFileObservedSha256": "8c1a9402510fb3d398a5811c29af22d6e91bfcc8d42f572f9e95c1cef09e80a1",
+    "wholeFileHashScope": "Observed during documentation; the file also has concurrent V16 art changes. This is not a recorded whole-file test-start hash.",
+    "testedFunction": "updateHuntInsertionCompanions",
+    "snapshot": "huntcanvas-companion-integration.txt",
+    "snapshotSha256": "31fe7f5c02931af007ea39afd1653797fd2a90a9a8d8fcd8d63fde33b925aa0a",
+    "sourceByteStartInclusive": 83124,
+    "sourceByteEndExclusive": 84803,
+    "contract": "Pass GameState.insertionRunId as boardingRunIdV16 only for ship-boarding custom levels; HuntInsertionState.runId remains the native rites identity."
+  },
+  "hashTiming": "Recorded after successful runs. The five owned source/test files were unchanged between their last relevant pass and this record. The Canvas companion-call integration is recorded separately from concurrent renderer work.",
+  "reportSha256": {
+    "docs/ship-boarding-v16-navigation-20261208.md": "1bcfe32b1a49c4654c37fe89ebbacd9b59cbec7df44908bb7171c1ebbc9a30e6"
+  },
+  "artifactsSha256": {
+    "README.md": "c5ac8cb13fbf3ac3fd7bad0dabe1099c04ff5e61999140b3c1cbadb5abf37f11",
+    "commands.json": "253b93b2695efdc83568c6f4ae14a8d7b55fee7be0298ac1e51d2cdd66d2fa35",
+    "eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "huntcanvas-companion-integration.txt": "31fe7f5c02931af007ea39afd1653797fd2a90a9a8d8fcd8d63fde33b925aa0a",
+    "node-tests-neighbors.log": "e9eb7073da8c21d16d17949c93f686ea0ee7a00c3ff37c5fd0ce9dd1c7982533",
+    "node-tests-v16.log": "a1247319cc654c0ac3f968b3d1c9b915a3e2365c6eb271fa4b3aab32ce9cb226"
+  },
+  "limitations": [
+    "Controlled initial passenger positions and hunter goals; every passenger displacement uses production bodies and swept solvers.",
+    "Static authored supports and ladders/chains only; no dynamic lifts, moving-platform schedules or temporal transport planner.",
+    "The geometric route does not predict hazard cycles or enemy movement; existing local jumping, combat and damage remain active.",
+    "Native crew routing is boarding-scoped. Ordinary planetary hunts retain their local implementation.",
+    "Generated-hull proof explicitly uses barge-ecorcheuse seed19; bounded three-deck and obstruction cases use controlled geometry.",
+    "No new archive fields or schema version. Version3 native capture/decoder/restore are exercised; the final campaign transaction remains covered separately by V15.",
+    "This package does not claim browser interaction, visual certification, full local typechecking or measured rendering performance."
+  ]
+}

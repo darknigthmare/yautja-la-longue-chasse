@@ -1,0 +1,52 @@
+{
+  "id": "extraction-cockpit-overlay",
+  "label": "Extraction — cadre intérieur du pare-brise",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Create ONE native RGBA transparent foreground overlay for a 2D cinematic, guided by the supplied film frame showing the distant explosion through a helicopter cockpit windshield. Render ONLY the dark interior rim of that window, viewed from the same interior angle. Wide landscape 16:9 composition. A thin dark olive-black slightly curved upper rail across the top; a slanted thicker right window pillar leaning slightly toward the center near the bottom; a narrow dark lower sill visible mainly toward the right. The left edge remains largely open, as in the reference. Include subtle worn painted metal and restrained inner edge highlights; preserve the subdued shadow exposure. The large window opening must be completely transparent, with NO glass tint, NO landscape, NO sky, NO explosion, NO reflections, NO person, NO gauges, NO invented riveted central divider. This is a viewport overlay: the metal frame may touch the outer top/right/bottom canvas edges naturally, while at least seventy-five percent of the central image remains alpha zero. Do not draw a complete detached object with outside margins. One single static foreground border, no labels, no text, no watermark.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-635.jpg",
+      "sha256": "23031c1a57d7b3a32b775309e5134cafe31e065d779918e7f2e25f3c8991533a",
+      "frame": 635
+    }
+  ],
+  "file": "assets/extraction-cockpit-overlay.png",
+  "generatedSourceBasename": "exec-7c33384f-456a-4e76-bd33-d5560d39e755.png",
+  "sha256": "72506ef724c6ac11f1043add754a0cd172736de2511221049aeae6b901e14abf",
+  "width": 1672,
+  "height": 941,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1672,
+    "height": 941
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Cadre de pare-brise guidé par635 ; épaisseur, texture et perspective adaptées au panorama du jeu, sans métrique de cockpit certifiée.",
+    "La fenêtre centrale est transparente pour conserver le panorama existant. Aucun nouveau paysage ni effet d’explosion n’est peint dans cette ressource.",
+    "Un seul état fixe de premier plan ; aucune trajectoire aérienne ou animation du cockpit."
+  ],
+  "visualReview": {
+    "reviewer": "assistant",
+    "observations": "Rail supérieur incurvé, montant droit incliné, mince bas à droite et grande ouverture alpha centrale ; image au format1672×941.",
+    "humanReview": false
+  },
+  "displayBounds": {
+    "x": 0,
+    "y": 0,
+    "width": 1672,
+    "height": 941
+  }
+}

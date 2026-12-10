@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-04T14:24:17.067247+00:00",
+  "status": "passed",
+  "selectedDeliveryFrozen": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+  "archive": {
+    "sha256": "fa12248bf8d36baf07c056ee1d64f3f77908a98bfbc67b88a833d65977d032eb",
+    "bytes": 294257702,
+    "noticeHashMatched": true,
+    "sourcePreparedAt": "2026-12-04T15:12:43+01:00",
+    "completeLocalDelivery": true,
+    "libraryIdentity": null,
+    "libraryIdentityNote": "The lot 07 exact-title search returned no indexed result. This integration uses the complete locally delivered archive and matching delivery notice.",
+    "members": 382,
+    "crcCheckPassed": true,
+    "nativePngHashesVerified": 114
+  },
+  "previousLot06Verified": {
+    "archive": "YAUTJA_CUSTOMISATION_LOT06_20261204.zip",
+    "sha256": "f67b0f50e993b4df1034771f5e5eaa253ab1851d12df42459a8a2dde720ded3a",
+    "bytes": 276219307,
+    "matchesDeliveryNotice": true,
+    "libraryFileId": "libfile_82114aee37048191bed54b04b11df36f",
+    "libraryMetadataSizeMatches": true,
+    "includedInLot07": true,
+    "all106PngHashesUnchangedInLot07": true
+  },
+  "currentSelection": {
+    "pngs": 88,
+    "equipmentComponentsOrStates": 86,
+    "costumedBodyStudies": 2,
+    "excludedRevisions": 26,
+    "bytes": 111084462,
+    "retainedPriorSources": 65,
+    "newSelectedPngs": 23,
+    "newSelectedBytes": 25728559,
+    "newComponentsOrStates": 22,
+    "explicitReplacements": 1,
+    "publishedDirectoryPngs": 88,
+    "allNativeBytesPreserved": true,
+    "homeworldRecordsUnchanged": true,
+    "sourceLibraryRecordsIncludingTrophiesAndPit": 378,
+    "customisationAndHomeworldBytes": 386912149
+  },
+  "supersededWorkingCopy": {
+    "id": "feral-hand-pose-a-neca",
+    "sha256": "259b0e3db103c359a779134251947228a056af72df23e0189315477d3cc01508",
+    "previousSrc": "/game/imports/archive-recovery-20261204/customisation-lot05/feral-hand-pose-a-neca.png",
+    "replacedBy": "feral-hand-pose-a-neca-r3",
+    "reason": "Uncommitted lot 05 working copy has no live runtime reference and is omitted from the final import; original bytes remain in the cumulative source archive and historical receipt.",
+    "removedFromWorkingImport": true,
+    "trackedAtRemoval": false,
+    "liveReferencesAtRemoval": 0,
+    "historicalReceiptsPreserved": true
+  },
+  "tests": {
+    "command": "node --experimental-strip-types --test tests/archive-recovery-20261204.test.mjs",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "runnerSyntaxChecked": true,
+    "importerIdempotent": true
+  },
+  "browser": {
+    "status": "passed",
+    "checks": [
+      "customisation-lot07-filter-88-native-image-loaded",
+      "feral-r3-selected-rejected-r2-absent-even-with-history",
+      "lot07-snake-group-two-sources",
+      "all-23-added-selected-pngs-decode-at-native-dimensions",
+      "homeworld-filter-150",
+      "kennels-sector-50",
+      "pagination-next",
+      "identity-search",
+      "shortcut-clears-previous-filters",
+      "trophy-gallery-128-native-small-png",
+      "pit-12-static-references-native-png",
+      "escape-closes-panel"
+    ],
+    "pageErrors": [],
+    "httpErrors": [],
+    "addedNativePngsDecoded": [
+      {
+        "id": "stone-heart-hand-lower-neca",
+        "width": 1086,
+        "height": 1448
+      },
+      {
+        "id": "stone-heart-mandible-module-a-neca",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "id": "stone-heart-mandible-module-b-neca",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "id": "emissary1-rifle-packout-view-neca",
+        "width": 887,
+        "height": 1774
+      },
+      {
+        "id": "emissary2-rifle-packout-view-neca",
+        "width": 968,
+        "height": 1624
+      },
+      {
+        "id": "warrior-battle-axe-neca",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "id": "boar-removable-chest-armor-neca",
+        "width": 1334,
+        "height": 1179
+      },
+      {
+        "id": "boar-removable-shoulder-cannon-neca",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "id": "stone-heart-hand-upper-neca-r2",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "id": "feral-hand-pose-a-neca-r3",
+        "width": 940,
+        "height": 1672
+      },
+      {
+        "id": "fugitive-lab-hand-grip-neca",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "id": "fugitive-lab-hand-fist-upper-left-neca",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "id": "fugitive-lab-hand-fist-lower-right-neca",
+        "width": 1086,
+        "height": 1448
+      },
+      {
+        "id": "lasershot-detachable-claw-neca",
+        "width": 1149,
+        "height": 1369
+      },
+      {
+        "id": "shaman-ritual-staff-neca-r2",
+        "width": 724,
+        "height": 2172
+      },
+      {
+        "id": "snake-double-bladed-scythe-neca",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "snake-skull-spine-neca",
+        "width": 724,
+        "height": 2172
+      },
+      {
+        "id": "sinestro-hand-pose-a-neca",
+        "width": 1402,
+        "height": 1122
+      },
+      {
+        "id": "sinestro-hand-pose-b-neca",
+        "width": 1082,
+        "height": 1453
+      },
+      {
+        "id": "kwei-yautja-sword-collapsed-neca",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "id": "kwei-yautja-sword-extended-neca",
+        "width": 1024,
+        "height": 1536
+      },
+      {
+        "id": "dek-razor-grass-whip-coiled-neca",
+        "width": 1261,
+        "height": 1247
+      },
+      {
+        "id": "dek-razor-grass-whip-extended-neca",
+        "width": 1372,
+        "height": 1147
+      }
+    ],
+    "scope": "Actual existing library component and selected public PNGs in an isolated browser harness; full game navigation not exercised.",
+    "viewport": {
+      "width": 1440,
+      "height": 1100
+    },
+    "runner": "scripts/qa-archive-recovery-gallery-20261204.mjs",
+    "command": "CHROMIUM_EXECUTABLE=/tmp/chromium node scripts/qa-archive-recovery-gallery-20261204.mjs <isolated-output-directory>",
+    "capturesInspected": [
+      "customisation-feral-r3.png",
+      "customisation-snake.png"
+    ],
+    "screenshotsCommitted": false
+  },
+  "scope": {
+    "runtime": "Existing source-library component and filters; no new gameplay equipment binding.",
+    "humanArtValidated": false,
+    "rigReady": false,
+    "animationReady": false,
+    "canonicalFidelity": "not-certified-1-to-1",
+    "historicalQaReceiptUnchanged": true
+  }
+}

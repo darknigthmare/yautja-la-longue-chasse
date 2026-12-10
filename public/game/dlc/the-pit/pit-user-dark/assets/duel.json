@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-dark",
+  "arenaId": "arena-dlc-user-dark-duel",
+  "runtimeArenaId": "arena-131-avp-2010-freyas-prospect",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/422778d3d11917c71c233af8b685d40ea12b1a892f769a3533df1fe6a63292ff.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/422778d3d11917c71c233af8b685d40ea12b1a892f769a3533df1fe6a63292ff.png",
+    "stanceSha256": "422778d3d11917c71c233af8b685d40ea12b1a892f769a3533df1fe6a63292ff",
+    "defaultVariantId": "dark-avec-casque-422778d3d1"
+  },
+  "variants": [
+    {
+      "id": "dark-avec-casque-422778d3d1",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/422778d3d11917c71c233af8b685d40ea12b1a892f769a3533df1fe6a63292ff.png",
+      "sha256": "422778d3d11917c71c233af8b685d40ea12b1a892f769a3533df1fe6a63292ff"
+    },
+    {
+      "id": "dark-sans-casque-6884f10007",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/6884f10007881ba453f75dd34a6d85b5db95669b4612fd4c42671a50da4cd9f5.png",
+      "sha256": "6884f10007881ba453f75dd34a6d85b5db95669b4612fd4c42671a50da4cd9f5"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://store.steampowered.com/app/10680/?cc=uk&l=english",
+    "https://www.avpcentral.com/dark-predator-elite-clan-yautja"
+  ]
+}

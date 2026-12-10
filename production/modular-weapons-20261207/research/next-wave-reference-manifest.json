@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "references": [
+    {
+      "id": "scout-profile",
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/515871.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/scout-official-515871.jpg",
+      "sha256": "790946371014861bf0fac541aaa5f2d59e718a20f63c37ea092edc185fbf037a"
+    },
+    {
+      "id": "scout-folded",
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/5158715.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/scout-official-5158715.jpg",
+      "sha256": "77fa933b08efac074f225d5a9c1212edbb181be9122452e2d2aa3331b7f5a5b4"
+    },
+    {
+      "id": "lost-sword-profile",
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/515851.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/armored-lost-official-515851.jpg",
+      "sha256": "35e5bfa36ed8aac0158fd49494deb66a285c384918a2c6c3d97924501f31a39e"
+    },
+    {
+      "id": "renegade-039",
+      "url": "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-039-scaled.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/renegade-tru-039.jpg",
+      "sha256": "b52a4228bc6e8f851c9d83b1dccfc8abd35ccb42f0b588e6ae5d7df65ce5b41c"
+    },
+    {
+      "id": "renegade-044",
+      "url": "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-044-scaled.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/renegade-tru-044.jpg",
+      "sha256": "d81057ed70acf598b7fe31b7375932a51f5ad7297667450d911831b647aaf9dc"
+    },
+    {
+      "id": "renegade-046",
+      "url": "https://www.toyark.com/wp-content/uploads/2015/08/TRU-Alien-vs-Predaator-Exclusive-046-scaled.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/renegade-tru-046.jpg",
+      "sha256": "1f499645e15dd3e1ca31e1def5421018a5cf37ffa12c72133beeb45d953b9f7e"
+    },
+    {
+      "id": "golden-011",
+      "url": "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-011.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/golden-toyark-011.jpg",
+      "sha256": "41a737e592589a3824b24b565cfc6f7c497d763785dfd234b4feb907f46da3d8"
+    },
+    {
+      "id": "golden-019",
+      "url": "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-019.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/golden-toyark-019.jpg",
+      "sha256": "9bf2b1ee7b490ec05a612ea18c952a3e6dd9585a6086e3c77b5d3553fca2719f"
+    },
+    {
+      "id": "golden-034",
+      "url": "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-034.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/golden-toyark-034.jpg",
+      "sha256": "86abd774a0308bb86afc3b63978e83d120acfba1fa840035f83223d12a25d014"
+    },
+    {
+      "id": "golden-035",
+      "url": "https://www.toyark.com/wp-content/uploads/2019/01/Elder-The-Golden-Angel-Predator-NECA-035.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/golden-toyark-035.jpg",
+      "sha256": "286bde2f1c50c7d97eaaa8a2458fa68b63bf5738972851b6dde4f91a63873fd2"
+    },
+    {
+      "id": "blade-plan",
+      "url": "http://necaonline.com/wp-content/uploads/2014/11/blade-fighter-final-design-copy2-1300x.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/blade-fighter-blade-fighter-final-design-copy2-1300x.jpg",
+      "sha256": "396175c949ce53c22a4a7fd38c1c7b327a7e834dde344666614815d64097508b"
+    },
+    {
+      "id": "blade-photo-1",
+      "url": "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter1-1300x.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/blade-fighter-Blade-Fighter1-1300x.jpg",
+      "sha256": "c541ffd4554a40395f8886f83c9f024747f40dbbd31a05885a4412222792a306"
+    },
+    {
+      "id": "blade-photo-2",
+      "url": "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter2-1300x.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/blade-fighter-Blade-Fighter2-1300x.jpg",
+      "sha256": "38a3d9faddf3d0998e6d743ef3408680e5f423661bb1c545eaf7d6b6fb8792c1"
+    },
+    {
+      "id": "blade-photo-3",
+      "url": "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter3-1300x.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/blade-fighter-Blade-Fighter3-1300x.jpg",
+      "sha256": "7ba71613851870219f5a3b99f06e91f065de084b35b596b481bc797076fd6e03"
+    },
+    {
+      "id": "scout-official-5158711.jpg",
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/5158711.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/scout-official-5158711.jpg",
+      "sha256": "6b74b650a62d735deaf80ede47b9072f97a71d2afd7d1dcd06da0eb54683ea42"
+    },
+    {
+      "id": "armored-lost-official-5158513.jpg",
+      "url": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/5158513.jpg",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/armored-lost-official-5158513.jpg",
+      "sha256": "68407332bbc750a879ec02efaf9894edc5a97307f7167b71dd04d2e2b4a97f7b"
+    },
+    {
+      "id": "blade-wing-guns-reference-enlarged-nearest.png",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/blade-wing-guns-reference-enlarged-nearest.png",
+      "sourceReferenceId": "blade-plan",
+      "cropXYWH": [
+        232,
+        918,
+        251,
+        136
+      ],
+      "nearestNeighbourScaleForInspectionOnly": 6,
+      "notDeliveredGameSprite": true,
+      "sha256": "6731ce09ad501567371c7d45d369da4e8d63a6ec306de62bbd61cae7ab088d1c"
+    },
+    {
+      "id": "blade-spear-gun-ls-reference-enlarged-nearest.png",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/blade-spear-gun-ls-reference-enlarged-nearest.png",
+      "sourceReferenceId": "blade-plan",
+      "cropXYWH": [
+        841,
+        860,
+        57,
+        221
+      ],
+      "nearestNeighbourScaleForInspectionOnly": 6,
+      "notDeliveredGameSprite": true,
+      "sha256": "e6c5be9c466990f18140d29196a41b68fa3e130794f79abf2477514312cebdd2"
+    },
+    {
+      "id": "blade-spear-gun-reference-enlarged-nearest.png",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/blade-spear-gun-reference-enlarged-nearest.png",
+      "sourceReferenceId": "blade-plan",
+      "cropXYWH": [
+        697,
+        862,
+        212,
+        229
+      ],
+      "nearestNeighbourScaleForInspectionOnly": 5,
+      "notDeliveredGameSprite": true,
+      "sha256": "3030e2e00acfb0b642f2c1ffe1fb08bad76785db51ea08bd3235697b49ebf38b"
+    },
+    {
+      "id": "blade-fighter-Blade-Fighter_pkg8-1300x",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/blade-fighter-Blade-Fighter_pkg8-1300x.jpg",
+      "sha256": "af32c639ff7a4161d4c8f956656227e9bcc1bd4baaa5d62dd59f80c0b792a6c6",
+      "readinessCandidate": "blade-fighter-capture-jaw-neca",
+      "url": "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter_pkg8-1300x.jpg"
+    },
+    {
+      "id": "blade-large-blades-reference-control",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/blade-large-blades-reference-control.png",
+      "sha256": "76a37030e112d471093b8eaa07fd9ff1a9721f95f0f284e5726fe421531f9e0f",
+      "readinessCandidate": "blade-fighter-capture-jaw-neca",
+      "inspectionControlOnly": true,
+      "notDeliveredGameSprite": true,
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-blade-fighter-vehicle-and-packaging",
+        "http://necaonline.com/wp-content/uploads/2014/11/blade-fighter-final-design-copy2-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter1-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter3-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter_pkg8-1300x.jpg"
+      ]
+    },
+    {
+      "id": "blade-instructions-reference-control",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/blade-instructions-reference-control.png",
+      "sha256": "4b6872a88ee8551d93333187f4bef25583d24bcb65d260579dbef4740a9c57d1",
+      "readinessCandidate": "blade-fighter-capture-jaw-neca",
+      "inspectionControlOnly": true,
+      "notDeliveredGameSprite": true,
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-blade-fighter-vehicle-and-packaging",
+        "http://necaonline.com/wp-content/uploads/2014/11/blade-fighter-final-design-copy2-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter1-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter3-1300x.jpg",
+        "http://necaonline.com/wp-content/uploads/2014/11/Blade-Fighter_pkg8-1300x.jpg"
+      ]
+    },
+    {
+      "id": "golden-hype-07",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/golden-hype-07.jpg",
+      "sha256": "a9637f2e71ea8dcd26bb2347ba5a1de9fa64cec027f19c9f199431044d9336df",
+      "readinessCandidate": "golden-angel-plasma-caster-neca",
+      "url": "https://necaonline.com/2018/02/predator-2-7-scale-action-figure-ultimate-elder-the-golden-angel/"
+    },
+    {
+      "id": "golden-hype-43",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/golden-hype-43.jpg",
+      "sha256": "00edc2d7210cb25efd7d21d76937d2ec3555798865dc6131be463c68f160bc79",
+      "readinessCandidate": "golden-angel-plasma-caster-neca",
+      "url": "https://necaonline.com/2018/02/predator-2-7-scale-action-figure-ultimate-elder-the-golden-angel/"
+    },
+    {
+      "id": "golden-cannon-packaged-reference-control",
+      "path": "production/modular-weapons-20261207/research/next-wave-references/golden-cannon-packaged-reference-control.png",
+      "sha256": "d34bb8a617b4a88a687fd7bde93188ae6b1c9b88404c1e9148115bdb9c190987",
+      "readinessCandidate": "golden-angel-plasma-caster-neca",
+      "url": "https://necaonline.com/2018/02/predator-2-7-scale-action-figure-ultimate-elder-the-golden-angel/"
+    }
+  ]
+}

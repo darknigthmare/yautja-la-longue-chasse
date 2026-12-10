@@ -1,0 +1,1190 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-07",
+  "officialColorCertification": false,
+  "resolutions": [
+    {
+      "referenceId": "phg-skin-classic-pebbles",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_classic_base",
+        "skin_classic_blood",
+        "skin_classic_swatch02",
+        "skin_classic_swatch03",
+        "skin_classic_swatch04",
+        "skin_classic_swatch05",
+        "skin_classic_swatch07",
+        "skin_classic_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-classic-lavender",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA",
+        "https://forum.predator.illfonic.com/t/wake-up/25559/32"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée. La comparaison avec une figurine NECA dans Wake up reste une description textuelle, sans sélection du menu associée.",
+      "availableArchiveStudies": [
+        "skin_classic_base",
+        "skin_classic_blood",
+        "skin_classic_swatch02",
+        "skin_classic_swatch03",
+        "skin_classic_swatch04",
+        "skin_classic_swatch05",
+        "skin_classic_swatch07",
+        "skin_classic_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-classic-crimson",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_classic_base",
+        "skin_classic_blood",
+        "skin_classic_swatch02",
+        "skin_classic_swatch03",
+        "skin_classic_swatch04",
+        "skin_classic_swatch05",
+        "skin_classic_swatch07",
+        "skin_classic_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-classic-swamp",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_classic_base",
+        "skin_classic_blood",
+        "skin_classic_swatch02",
+        "skin_classic_swatch03",
+        "skin_classic_swatch04",
+        "skin_classic_swatch05",
+        "skin_classic_swatch07",
+        "skin_classic_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-classic-bruise",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_classic_base",
+        "skin_classic_blood",
+        "skin_classic_swatch02",
+        "skin_classic_swatch03",
+        "skin_classic_swatch04",
+        "skin_classic_swatch05",
+        "skin_classic_swatch07",
+        "skin_classic_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-pulse",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-seafoam",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-brush",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-ivy",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA",
+        "https://forum.predator.illfonic.com/t/melon-predators/19888/7"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée. Le message Melon Predators parle d’une ancienne apparence puis d’une modification vers Ivy ; il ne valide pas à lui seul la teinte de l’image présentée.",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-cell",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-default-grave",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_default_swatch01",
+        "skin_default_swatch02",
+        "skin_default_swatch03",
+        "skin_default_swatch04",
+        "skin_default_swatch05",
+        "skin_default_swatch06",
+        "skin_default_swatch07",
+        "skin_default_swatch08",
+        "skin_default_swatch09",
+        "skin_default_swatch10",
+        "skin_default_swatch11",
+        "skin_default_steam_exclusive"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-gator-aquatic",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA",
+        "https://www.reddit.com/r/HuntingGrounds/comments/g9mpb5"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Une recette publiée pour « Aqua Lizard » nomme Gator/Aquatic, Scout féminin et Phoenix/Marine, mais l’image liée au post n’a pas pu être récupérée et inspectée (accès public HTTP 403). La recette seule ne justifie aucun prélèvement. Les études Gator anonymes restent disponibles séparément.",
+      "availableArchiveStudies": [
+        "skin_gator_swatch01",
+        "skin_gator_swatch02",
+        "skin_gator_swatch03",
+        "skin_gator_swatch04",
+        "skin_gator_swatch05",
+        "skin_gator_swatch06",
+        "skin_gator_swatch07",
+        "skin_gator_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-gator-parched",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_gator_swatch01",
+        "skin_gator_swatch02",
+        "skin_gator_swatch03",
+        "skin_gator_swatch04",
+        "skin_gator_swatch05",
+        "skin_gator_swatch06",
+        "skin_gator_swatch07",
+        "skin_gator_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-gator-moss",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_gator_swatch01",
+        "skin_gator_swatch02",
+        "skin_gator_swatch03",
+        "skin_gator_swatch04",
+        "skin_gator_swatch05",
+        "skin_gator_swatch06",
+        "skin_gator_swatch07",
+        "skin_gator_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-gator-tension",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_gator_swatch01",
+        "skin_gator_swatch02",
+        "skin_gator_swatch03",
+        "skin_gator_swatch04",
+        "skin_gator_swatch05",
+        "skin_gator_swatch06",
+        "skin_gator_swatch07",
+        "skin_gator_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-marsh",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-chestnut",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-twilight",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-buried",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA",
+        "https://forum.predator.illfonic.com/t/just-noticed-this-darth-vader-easter-egg/20958"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée. La recette Darth Vader décrit une construction envisagée et n’apporte pas de nouvelle capture correspondant à Buried.",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-raptor-sand",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_raptor_fierce",
+        "skin_raptor_nuke",
+        "skin_raptor_swatch01",
+        "skin_raptor_swatch02",
+        "skin_raptor_swatch04",
+        "skin_raptor_swatch05",
+        "skin_raptor_swatch07",
+        "skin_raptor_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-raptor-algae",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_raptor_fierce",
+        "skin_raptor_nuke",
+        "skin_raptor_swatch01",
+        "skin_raptor_swatch02",
+        "skin_raptor_swatch04",
+        "skin_raptor_swatch05",
+        "skin_raptor_swatch07",
+        "skin_raptor_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-shatter-fracture",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_shatter_swatch01",
+        "skin_shatter_swatch02",
+        "skin_shatter_swatch03",
+        "skin_shatter_swatch04",
+        "skin_shatter_swatch05",
+        "skin_shatter_swatch06",
+        "skin_shatter_swatch07",
+        "skin_shatter_swatch08",
+        "skin_shatter_tsunami"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-shatter-lush",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_shatter_swatch01",
+        "skin_shatter_swatch02",
+        "skin_shatter_swatch03",
+        "skin_shatter_swatch04",
+        "skin_shatter_swatch05",
+        "skin_shatter_swatch06",
+        "skin_shatter_swatch07",
+        "skin_shatter_swatch08",
+        "skin_shatter_tsunami"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-shatter-cinnamon",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_shatter_swatch01",
+        "skin_shatter_swatch02",
+        "skin_shatter_swatch03",
+        "skin_shatter_swatch04",
+        "skin_shatter_swatch05",
+        "skin_shatter_swatch06",
+        "skin_shatter_swatch07",
+        "skin_shatter_swatch08",
+        "skin_shatter_tsunami"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-shatter-menace",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_shatter_swatch01",
+        "skin_shatter_swatch02",
+        "skin_shatter_swatch03",
+        "skin_shatter_swatch04",
+        "skin_shatter_swatch05",
+        "skin_shatter_swatch06",
+        "skin_shatter_swatch07",
+        "skin_shatter_swatch08",
+        "skin_shatter_tsunami"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-ash",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-05/14947",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-raptor-putrid",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-05/14947",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_raptor_fierce",
+        "skin_raptor_nuke",
+        "skin_raptor_swatch01",
+        "skin_raptor_swatch02",
+        "skin_raptor_swatch04",
+        "skin_raptor_swatch05",
+        "skin_raptor_swatch07",
+        "skin_raptor_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-shatter-bleak",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-05/14947",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_shatter_swatch01",
+        "skin_shatter_swatch02",
+        "skin_shatter_swatch03",
+        "skin_shatter_swatch04",
+        "skin_shatter_swatch05",
+        "skin_shatter_swatch06",
+        "skin_shatter_swatch07",
+        "skin_shatter_swatch08",
+        "skin_shatter_tsunami"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-skin-mottle-grape",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-08/15883",
+        "https://www.youtube.com/watch?v=VwwtSLpZJUA"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-shader-image-unavailable",
+      "reason": "Le nom de teinte est attesté. Des pigments des études de cette famille sont déjà disponibles, mais les numéros de swatches des archives ne prouvent pas leur correspondance à ce nom. La vidéo publique repérée ne fournit pas de flux récupérable (HTTP 403) ; aucune sélection lisible nommant cette teinte n’a été mesurée.",
+      "availableArchiveStudies": [
+        "skin_mottle_swatch01",
+        "skin_mottle_swatch02",
+        "skin_mottle_swatch03",
+        "skin_mottle_swatch04",
+        "skin_mottle_swatch05",
+        "skin_mottle_swatch06",
+        "skin_mottle_swatch07",
+        "skin_mottle_swatch08"
+      ],
+      "nextEvidenceNeeded": "Capture lisible montrant cette famille et cette teinte sélectionnées, avec une surface de peau visible."
+    },
+    {
+      "referenceId": "phg-mask-vanadium",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-crimson",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-olive",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I",
+        "https://forum.predator.illfonic.com/t/feral-predator-in-phg/28617/7"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés. La combinaison proposée dans Feral Predator est au conditionnel et n’est pas reliée aux images du premier post.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-sage",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-apostle",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-marine",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I",
+        "https://www.reddit.com/r/HuntingGrounds/comments/g9mpb5"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés. La recette Aqua Lizard cite Phoenix/Marine, mais l’image publique demeure inaccessible pour prélèvement.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-obsidian",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-platinum",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I",
+        "https://forum.predator.illfonic.com/t/just-noticed-this-darth-vader-easter-egg/20958"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés. La recette Darth Vader est une construction envisagée, sans nouvelle image nommée Platinum.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-bronze",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-2-0-part-ii/13552",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-talus",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I",
+        "https://forum.predator.illfonic.com/t/feral-predator-in-phg/28617/7"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés. La combinaison proposée dans Feral Predator est au conditionnel et n’est pas reliée aux images du premier post.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-radius",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-sacrum",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-mandible",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-scaphoid",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-zygomatic",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-ulnar",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-trochlea",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-alpha-fissure",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-imperial",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-dragon",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-ghost",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-shadow",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-pyre",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-wraith",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-azure",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-honor",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-samurai-royal",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-mask-city-hunter-gray",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/the-shader-kings-mask-shader-review/20757",
+        "https://www.youtube.com/watch?v=9NRNOn9vC2I"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-mask-shader-image-unavailable",
+      "reason": "Le nom est documenté et décrit dans la revue communautaire, sans couleur numérique certifiée. La vidéo des masques est identifiée, mais son flux renvoie HTTP 403 et ses storyboards publics de 160×90 pixels par vignette ne permettent pas de lire les noms des teintes. Aucun lien n’est établi par position d’une case. Les pigments de matériaux déjà disponibles ne sont pas rebaptisés.",
+      "nextEvidenceNeeded": "Capture lisible du masque, du nom de la teinte sélectionnée et de sa surface sans peinture qui la recouvre."
+    },
+    {
+      "referenceId": "phg-dreads-exiled",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-39/27316"
+      ],
+      "status": "unresolved-official-name-and-image",
+      "blocker": "new-exiled-tint-not-named",
+      "reason": "La mise à jour 2.39 annonce une teinte supplémentaire pour les Predlocks Exiled sans nom exploitable dans les sources consultées. Les captures historiques Brown/Silver et Marbled/Bronze montrent Exiled survolé, avec Elder encore coché ; elles ne prouvent pas l’identité de cette teinte ajoutée.",
+      "nextEvidenceNeeded": "Capture après la mise à jour 2.39 avec Exiled effectivement équipé et la nouvelle teinte nommée et sélectionnée."
+    },
+    {
+      "referenceId": "phg-weapon-obsidian",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://blog.playstation.com/2020/06/12/june-free-update-now-live-in-predator-hunting-grounds/",
+        "https://forum.predator.illfonic.com/t/the-shader-kings-predator-weapons-shader-review/20663",
+        "https://forum.predator.illfonic.com/t/just-noticed-this-darth-vader-easter-egg/20958"
+      ],
+      "status": "unresolved-name-image-link",
+      "blocker": "named-weapon-shader-image-unavailable",
+      "reason": "Obsidian est attesté pour les armes. La revue décrit la teinte, et le post Darth Vader propose Obsidian sur Katana sans image nouvelle reliée à cette sélection. Les pixels d’armures ou de masques appelés Obsidian ne prouvent pas le rendu d’une arme.",
+      "nextEvidenceNeeded": "Capture d’une arme avec Obsidian sélectionné et des surfaces suffisamment visibles pour un prélèvement."
+    },
+    {
+      "referenceId": "phg-warpaint-ire",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-05/14947"
+      ],
+      "status": "unresolved-pattern-and-pigment-reference",
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-fury",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-05/14947"
+      ],
+      "status": "unresolved-pattern-and-pigment-reference",
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-rise",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-08/15883"
+      ],
+      "status": "unresolved-pattern-and-pigment-reference",
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-waves",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+        "https://forum.predator.illfonic.com/t/feral-predator-in-phg/28617/7"
+      ],
+      "status": "unresolved-pattern-and-pigment-reference",
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif. Les suggestions Feral Predator ne relient pas ces noms à une capture correspondante.",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-sun",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975"
+      ],
+      "status": "unresolved-pattern-and-pigment-reference",
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-erode",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975"
+      ],
+      "status": "unresolved-pattern-and-pigment-reference",
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-cortex",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975"
+      ],
+      "status": "unresolved-pattern-and-pigment-reference",
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-retch",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975"
+      ],
+      "status": "unresolved-pattern-and-pigment-reference",
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif.",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    },
+    {
+      "referenceId": "phg-warpaint-attend",
+      "officialColorCertification": false,
+      "sourceUrls": [
+        "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975",
+        "https://forum.predator.illfonic.com/t/feral-predator-in-phg/28617/7"
+      ],
+      "status": "unresolved-pattern-and-pigment-reference",
+      "blocker": "warpaint-is-pattern-without-reviewed-source-pixels",
+      "reason": "Ce nom désigne un motif de warpaint, pas une valeur RGB intrinsèque. Les patch notes attestent son ajout, sans planche nommée permettant ici de mesurer la peinture. Les 48 décals originaux du projet sont explicitement des créations inspirées, sans pixels PHG authentifiés ; ils ne sont pas réétiquetés comme ce motif. Les suggestions Feral Predator ne relient pas ces noms à une capture correspondante.",
+      "nextEvidenceNeeded": "Capture nommant le motif et la couleur appliquée, ou planche authentifiée du motif ; mesurer la peinture séparément de la teinte du masque.",
+      "localEvidence": "app/game/yautjaDecalsV133.ts: PHG_WARPAINT_EVIDENCE_V133.actualPixelsInOriginalStudies=false"
+    }
+  ],
+  "links": [],
+  "rejectedMappings": [
+    {
+      "sourceUrl": "https://forum.predator.illfonic.com/t/feral-predator-in-phg/28617/7",
+      "referenceIds": [
+        "phg-mask-alpha-talus",
+        "phg-mask-olive",
+        "phg-warpaint-waves",
+        "phg-warpaint-attend"
+      ],
+      "reason": "Projet de combinaison au conditionnel ; les images d’un autre post ne portent pas ces sélections."
+    },
+    {
+      "sourceUrl": "https://forum.predator.illfonic.com/t/just-noticed-this-darth-vader-easter-egg/20958",
+      "referenceIds": [
+        "phg-mask-platinum",
+        "phg-skin-mottle-buried",
+        "phg-weapon-obsidian"
+      ],
+      "reason": "Recette envisagée après les images de comparaison ; absence de capture de la nouvelle sélection."
+    },
+    {
+      "sourceUrl": "https://www.reddit.com/r/HuntingGrounds/comments/g9mpb5",
+      "referenceIds": [
+        "phg-dreads-blue-banded-silver"
+      ],
+      "reason": "L’auteur précise que les dreadlocks de la capture étaient restées en Default ; le nom annoncé ne décrit pas l’image."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-hornhead",
+  "arenaId": "arena-dlc-user-hornhead-duel",
+  "runtimeArenaId": "arena-154-life-death-tartarus",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/02c6c272c04536b6ccbe9a74180e992b4ce5596ecca0ab09e616358ccf2a5338.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/02c6c272c04536b6ccbe9a74180e992b4ce5596ecca0ab09e616358ccf2a5338.png",
+    "stanceSha256": "02c6c272c04536b6ccbe9a74180e992b4ce5596ecca0ab09e616358ccf2a5338",
+    "defaultVariantId": "hornhead-avec-casque-02c6c272c0"
+  },
+  "variants": [
+    {
+      "id": "hornhead-avec-casque-02c6c272c0",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/02c6c272c04536b6ccbe9a74180e992b4ce5596ecca0ab09e616358ccf2a5338.png",
+      "sha256": "02c6c272c04536b6ccbe9a74180e992b4ce5596ecca0ab09e616358ccf2a5338"
+    },
+    {
+      "id": "hornhead-sans-casque-393af404d8",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/393af404d8847f8c7a2a7580d73a5e4b58fd149082cbaa35595d0c49c4bb7f9d.png",
+      "sha256": "393af404d8847f8c7a2a7580d73a5e4b58fd149082cbaa35595d0c49c4bb7f9d"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1",
+    "https://books.google.com/books/about/Predator_Life_and_Death.html?id=mW27DAAAQBAJ",
+    "https://necaonline.com/2017/06/predator-7-scale-action-figures-series-18-assortment/"
+  ]
+}

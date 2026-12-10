@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "actor": "body_sources_lot13",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "assetId": "classic-balanced-alpha-equipped-front-lot13",
+  "assetPath": "public/assets/produced-bodies/classic-balanced-alpha-equipped-front-lot13.png",
+  "generatedOriginal": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-07383fd3-8dd5-40b0-8364-c6c4fa64cee8.png",
+  "nativePngSha256": "e620d169ecc70f2ef4c51294d2fd2b6b669c08f3391bc1b035d138063487fb3a",
+  "nativeBytes": 2371695,
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "mode": "RGBA",
+  "tool": "mcp__codex_apps__github_create_blob",
+  "encoding": "base64",
+  "contentSource": "functions.store:lot13AlphaNativeBase64",
+  "base64Characters": 3162260,
+  "nativeGitBlobSha": "a88c75bb5450a151a05a08b762d87f458fed3b18",
+  "verificationCommand": "git hash-object public/assets/produced-bodies/classic-balanced-alpha-equipped-front-lot13.png",
+  "verificationCommandOutput": "a88c75bb5450a151a05a08b762d87f458fed3b18",
+  "githubBlobSha": "a88c75bb5450a151a05a08b762d87f458fed3b18",
+  "matchesNativeGitBlob": true,
+  "toolResponse": {
+    "sha": "a88c75bb5450a151a05a08b762d87f458fed3b18"
+  },
+  "result": "immutable-blob-available",
+  "attempts": 1,
+  "retries": 0,
+  "nativePixelsModified": false,
+  "softwarePixelEdits": 0,
+  "createdTree": false,
+  "createdCommit": false,
+  "updatedRef": false,
+  "changedPullRequest": false,
+  "publicationScope": "Le blob immuable seul est disponible. Aucune publication ou modification de branche par cette tâche."
+}

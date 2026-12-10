@@ -1,0 +1,3439 @@
+[
+  {
+    "id": "pillar-jungle-q01",
+    "regionId": "pillar-jungle",
+    "number": 1,
+    "title": "Les griffes sur le treuil",
+    "tier": "surface",
+    "arc": {
+      "id": "pillar-jungle-arc-a",
+      "title": "La hauteur disputée",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des griffures fraîches traversent les marques d’entretien du treuil."
+    },
+    "premise": "Tek’va veut reprendre le calibre d’un treuil délaissé après plusieurs attaques. Deux chasseurs préfèrent s’accuser d’avoir attiré les proies. Elle te demande de mener ta chasse autour de l’ouvrage et de lui rendre son outil avant de choisir leur querelle.",
+    "giver": {
+      "name": "Tek’va",
+      "role": "Artisane des balises",
+      "motive": "Reprendre son matériel sans céder l’ouvrage à la rivalité de ses utilisateurs.",
+      "limitedKnowledge": "Elle connaît les réparations du câble, pas les attaques vécues par les chasseurs."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le câble et la griffe",
+        "objective": "Examiner le pied du treuil abandonné.",
+        "revelation": "Les griffures coupent une usure plus ancienne du câble.",
+        "commentary": "Leur querelle était déjà là. Les griffes sont venues après.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le premier détenteur",
+        "objective": "Affronter le Traqueur des racines installé sous l’appui du treuil.",
+        "revelation": "L’adulte utilise la place laissée par les chasseurs.",
+        "commentary": "Le treuil n’a pas choisi son nouveau voisin.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le calibre tombé",
+        "objective": "Récupérer le calibre retenu sous le dernier appui du câble.",
+        "revelation": "Le calibre a été lâché pendant une reprise de charge.",
+        "commentary": "Tek’va n’a pas travaillé pour le laisser pourrir ici.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu reprends",
+        "objective": "Choisir la priorité de ton retour autour du treuil.",
+        "revelation": "Le calibre et les appuis permettent de distinguer entretien et usage de chasse.",
+        "commentary": "Je peux leur rendre l’outil sans prendre parti pour leur colère.",
+        "choices": [
+          {
+            "label": "Garder l’usage du treuil",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’appui qui sépare le portage des postes de chasse.",
+            "consequence": "Tu défends le maintien d’un usage partagé de l’ouvrage.",
+            "nextCommentary": "Le câble portait aussi ceux qui ne chassaient pas ici.",
+            "id": "a",
+            "flag": "pillar-jungle-q01:a"
+          },
+          {
+            "label": "Garder la responsabilité des chasseurs",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux postes qui convergent sous le treuil.",
+            "consequence": "Tu demanderas aux utilisateurs de répondre de leurs approches.",
+            "nextCommentary": "Chacun regardait sa bonne place et oubliait l’autre.",
+            "id": "b",
+            "flag": "pillar-jungle-q01:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Les deux dessous",
+        "objective": "Atteindre les retraits situés derrière l’appui du câble.",
+        "revelation": "Deux adultes occupent les approches que les chasseurs confondaient dans leur dispute.",
+        "commentary": "La querelle leur avait donné deux dos à regarder.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La place sous leurs regards",
+        "objective": "Vaincre les deux Traqueurs des racines des retraits du câble.",
+        "revelation": "Trois prises actuelles répondent à l’occupation de l’ouvrage.",
+        "commentary": "L’outil pourra rentrer. Leurs mots devront encore trouver leur cible.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre le calibre",
+        "objective": "Remettre le calibre à Tek’va.",
+        "revelation": "Tek’va annonce que Vesh’len veut reprendre l’un des passages sous le câble.",
+        "commentary": "Elle récupère son outil sans donner le treuil au plus bruyant.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Lequel des deux les a attirés ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je n’ai vu ni l’un ni l’autre le faire. J’ai affronté ceux qui tenaient leur place."
+          },
+          {
+            "speaker": "contact",
+            "text": "Vesh’len veut y retourner."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors qu’il parle de son passage, pas du câble entier."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Tek’va reprend son calibre et laisse Vesh’len répondre de son passage sous le câble.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 47,
+      "recognition": "Tek’va reconnaît ton engagement dans « Les griffes sur le treuil »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : l’ouvrage de Tek’va sert plusieurs usages et ne se gagne pas par une dispute de chasse.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tek’va fait pivoter le câble sans cacher les marques.",
+      "line": "Leur querelle était déjà là. Les griffes sont venues après.",
+      "environmentalCue": "Des griffures fraîches traversent les marques d’entretien du treuil."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Tek’va",
+      "role": "Artisane des balises",
+      "visualRole": "artisan"
+    }
+  },
+  {
+    "id": "pillar-jungle-q02",
+    "regionId": "pillar-jungle",
+    "number": 2,
+    "title": "Le passage sous le câble",
+    "tier": "surface",
+    "arc": {
+      "id": "pillar-jungle-arc-a",
+      "title": "La hauteur disputée",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q01"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Vesh’len montre au hall un repère de câble sans indiquer d’abord le second passage."
+    },
+    "premise": "Vesh’len veut reprendre la route qu’il cachait à son rival. Il la confie au chasseur à condition de ne pas publier tous ses angles. Deux groupes d’adultes l’occupent ; la chasse révélera que sa place favorite laissait un autre regard sans réponse.",
+    "giver": {
+      "name": "Vesh’len",
+      "role": "Chasseur de retour",
+      "motive": "Reprendre une initiative de chasse en conservant une part de sa méthode.",
+      "limitedKnowledge": "Il connaît son ancien poste, pas le groupe établi plus bas depuis son départ."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Ce que le rival ne saura pas",
+        "objective": "Entendre Vesh’len sur son passage réservé.",
+        "revelation": "Il cède l’engagement actuel, pas tous les détails de sa méthode.",
+        "commentary": "Il veut mon risque sans donner tout son regard.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu peux prendre ce qui tient mon passage."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Et ne rien en dire ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Dis tes prises. Garde mon angle."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je choisirai ce que je peux taire après l’avoir vu."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux du passage haut",
+        "objective": "Vaincre les deux Traqueurs des racines du passage sous le câble.",
+        "revelation": "Le premier groupe tient les retraits que Vesh’len utilisait pour sa chasse.",
+        "commentary": "Sa bonne place demandait déjà deux réponses.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le regard d’en dessous",
+        "objective": "Examiner le passage depuis le niveau inférieur.",
+        "revelation": "Un autre poste voit une approche invisible depuis le sien.",
+        "commentary": "Son rival n’avait peut-être pas seulement une grande bouche.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "La part à transmettre",
+        "objective": "Choisir ce que tu retiens du regard inférieur.",
+        "revelation": "Les deux positions décrivent des risques différents du même passage.",
+        "commentary": "Je n’ai promis de mentir à personne.",
+        "choices": [
+          {
+            "label": "Garder l’angle, signaler le risque",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’approche masquée sans relever tout le poste inférieur.",
+            "consequence": "Tu conserves sa méthode tout en nommant ce qu’elle laisse ouvert.",
+            "nextCommentary": "Je peux lui rendre un avertissement sans lui prendre son secret.",
+            "id": "a",
+            "flag": "pillar-jungle-q02:a"
+          },
+          {
+            "label": "Reconnaître le second regard",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’appui qui permet au second poste de voir la voie basse.",
+            "consequence": "Tu reconnais la contribution distincte d’un autre observateur.",
+            "nextCommentary": "Ce poste mérite mieux qu’une insulte.",
+            "id": "b",
+            "flag": "pillar-jungle-q02:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Les deux de la voie basse",
+        "objective": "Rejoindre le territoire situé derrière les deux postes.",
+        "revelation": "Deux autres adultes utilisent la voie qui échappait au premier regard.",
+        "commentary": "Cette moitié de la chasse ne lui appartenait même pas dans ses yeux.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Ce que son poste manquait",
+        "objective": "Vaincre les deux Traqueurs des racines de la voie basse.",
+        "revelation": "Le chasseur termine quatre prises à partir de deux lectures distinctes.",
+        "commentary": "Quatre prises. Aucun poste ne m’en a donné toutes les faces.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le secret ne couvre pas tout",
+        "objective": "Rapporter à Vesh’len la part choisie du second regard.",
+        "revelation": "Il accepte que Sha’ra arbitre la transmission des deux positions, sans duel entre rivaux.",
+        "commentary": "Il garde son angle. Il ne peut plus prétendre qu’il suffit.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as gardé mon passage ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai gardé ce que j’ai choisi de ne pas raconter. Il te reste un angle mort."
+          },
+          {
+            "speaker": "contact",
+            "text": "Sha’ra voudra m’en parler."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Écoute-la avant de répondre au rival."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Vesh’len conserve la part de secret que tu as respectée et devra entendre Sha’ra sur son angle mort.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 49,
+      "recognition": "Vesh’len reconnaît ton engagement dans « Le passage sous le câble »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Vesh’len peut garder une méthode sans posséder toutes les observations du territoire.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vesh’len tourne seulement la visière vers le poste voisin.",
+      "line": "Tu peux prendre ce qui tient mon passage.",
+      "environmentalCue": "Vesh’len montre au hall un repère de câble sans indiquer d’abord le second passage."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vesh’len",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "pillar-jungle-q03",
+    "regionId": "pillar-jungle",
+    "number": 3,
+    "title": "Deux regards pour une traque",
+    "tier": "surface",
+    "arc": {
+      "id": "pillar-jungle-arc-a",
+      "title": "La hauteur disputée",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q02"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les deux repères de poste désignent des directions qui se séparent dès le premier retrait."
+    },
+    "premise": "Sha’ra propose au chasseur une chasse complète à travers les trois territoires que les deux postes ne voient jamais ensemble. Les rivaux veulent chacun s’attribuer la meilleure lecture. Le chasseur devra choisir ce qu’il reconnaît après cinq prises qui n’appartiendront qu’à lui.",
+    "giver": {
+      "name": "Sha’ra",
+      "role": "Pisteur du clan",
+      "motive": "Faire transmettre des contributions réelles sans offrir aux témoins les coups du chasseur.",
+      "limitedKnowledge": "Elle connaît les postes, pas les décisions des adultes pendant la sortie."
+    },
+    "estimatedMinutes": [
+      50,
+      70
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Les directions séparées",
+        "objective": "Examiner les repères laissés pour les deux postes.",
+        "revelation": "Aucun repère ne décrit l’ensemble de la boucle de chasse.",
+        "commentary": "Ils ont chacun dessiné ce qui leur donnait raison.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "La première lecture",
+        "objective": "Affronter le Traqueur des racines du premier territoire.",
+        "revelation": "La première prise confirme l’utilité limitée du poste supérieur.",
+        "commentary": "Son regard m’a servi ici. Il ne m’a pas encore ramené.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le relais de regard",
+        "objective": "Observer le territoire suivant depuis l’appui inférieur.",
+        "revelation": "Deux adultes utilisent des retraits que le poste haut ne montre pas.",
+        "commentary": "Il me faut laisser le premier regard derrière moi.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux sous le poste",
+        "objective": "Vaincre les deux Traqueurs des racines du territoire inférieur.",
+        "revelation": "Le second regard devient utile après le premier engagement.",
+        "commentary": "Je peux reconnaître leur place sans leur donner ma victoire.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Qui reçoit ta méthode",
+        "objective": "Choisir ce que tu transmettras des deux postes après cette chasse.",
+        "revelation": "La boucle continue vers un troisième territoire sans observateur privilégié.",
+        "commentary": "Le prochain passage ne leur donnera raison à aucun des deux.",
+        "choices": [
+          {
+            "label": "Transmettre le relais entre les postes",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le point où les deux vues cessent de se recouvrir.",
+            "consequence": "Tu défends une transmission qui distingue les deux contributions.",
+            "nextCommentary": "Je leur montrerai où chacun doit cesser de parler.",
+            "id": "a",
+            "flag": "pillar-jungle-q03:a"
+          },
+          {
+            "label": "Garder ton passage indépendant",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la voie qui quitte les deux champs de vue.",
+            "consequence": "Tu défends ton autonomie au-delà des postes.",
+            "nextCommentary": "Je prends maintenant un regard qui n’appartient à aucun poste.",
+            "id": "b",
+            "flag": "pillar-jungle-q03:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Hors de leurs vues",
+        "objective": "Atteindre le troisième territoire de la boucle.",
+        "revelation": "Deux adultes tiennent la partie que les deux postes laissent hors champ.",
+        "commentary": "Cette dernière paire n’a pas de témoin qui veuille me guider.",
+        "id": "s6"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "La chasse qui est tienne",
+        "objective": "Vaincre les deux Traqueurs des racines du troisième territoire.",
+        "revelation": "Cinq prises terminent une chasse que les deux regards n’auraient pas suffi à conduire seuls.",
+        "commentary": "Je peux rentrer avec leurs apports et mes cinq combats.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s7"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Les repères rendus",
+        "objective": "Reprendre les repères des deux postes au point de départ.",
+        "revelation": "Les repères peuvent revenir à leurs détenteurs sans porter les trophées du chasseur.",
+        "commentary": "Ils auront leurs signes. Ils devront me laisser mes coups.",
+        "id": "s8"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Reconnaître sans céder",
+        "objective": "Présenter à Sha’ra ta chasse et ta décision de transmission.",
+        "revelation": "Elle reconnaît cinq prises du chasseur et la part précise donnée aux deux regards.",
+        "commentary": "Elle nomme les appuis avant de nommer les personnes.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Qui t’a donné cette chasse ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ils m’ont donné deux regards. J’ai conduit le reste."
+          },
+          {
+            "speaker": "contact",
+            "text": "Que dois-je leur transmettre ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ce que j’ai choisi de reconnaître, pas une victoire à partager."
+          }
+        ],
+        "id": "s9"
+      }
+    ],
+    "delayedConsequence": "Sha’ra transmettra la part choisie des deux regards en laissant les cinq prises à ton récit.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 51,
+      "recognition": "Sha’ra reconnaît ton engagement dans « Deux regards pour une traque »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : reconnaître un témoin ou une préparation ne transfère pas automatiquement les prises.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Sha’ra place ses mains à deux hauteurs puis laisse un intervalle.",
+      "line": "Ils ont chacun dessiné ce qui leur donnait raison.",
+      "environmentalCue": "Les deux repères de poste désignent des directions qui se séparent dès le premier retrait."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Sha’ra",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "pillar-jungle-q04",
+    "regionId": "pillar-jungle",
+    "number": 4,
+    "title": "L’appel au-dessus du vide",
+    "tier": "surface",
+    "arc": {
+      "id": "pillar-jungle-arc-c",
+      "title": "L’appel que le vent retourne",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une lamelle vibrante renvoie un appel bref au pied du poste."
+    },
+    "premise": "Nesh’kesh a répondu à un appel familier depuis un poste déserté. Les adultes qui utilisent ses approches font de chaque vérification une chasse. Il te confie le passage pour reprendre son repère et décider ensuite s’il répond encore à cette voix.",
+    "giver": {
+      "name": "Nesh’kesh",
+      "role": "Veilleur",
+      "motive": "Reprendre sa veille sans continuer de tendre son regard vers une présence incertaine.",
+      "limitedKnowledge": "Il reconnaît le fragment entendu, pas son origine actuelle."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "La réponse trop proche",
+        "objective": "Observer le poste depuis l’endroit où Nesh’kesh entendait l’appel.",
+        "revelation": "Le son revient d’un angle qui ne montre aucun occupant.",
+        "commentary": "Une voix connue n’est pas encore une main qui me fait signe.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le pied de l’appel",
+        "objective": "Affronter le Traqueur des racines sous le poste déserté.",
+        "revelation": "L’adulte tient l’approche empruntée par ceux qui viennent écouter.",
+        "commentary": "Lui n’a pas besoin de me parler pour me vouloir ici.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Reprendre le poste",
+        "objective": "Choisir ce que tu privilégies dans la reprise du poste.",
+        "revelation": "Le repère et le support sonore se trouvent sur deux parties du même ouvrage.",
+        "commentary": "Je n’irai pas mettre ma gorge sous une réponse.",
+        "choices": [
+          {
+            "label": "Reprendre le repère de veille",
+            "nextActivity": "recover",
+            "nextObjective": "Récupérer le repère tombé au pied du support.",
+            "consequence": "Tu privilégies le geste actuel de Nesh’kesh.",
+            "nextCommentary": "Son prochain regard aura besoin d’un endroit précis.",
+            "id": "a",
+            "flag": "pillar-jungle-q04:a"
+          },
+          {
+            "label": "Lire le support du son",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la lamelle et les pièces attachées au support.",
+            "consequence": "Tu privilégies la source matérielle de la réponse.",
+            "nextCommentary": "Le bois garde quelque chose qu’un souffle suffit à réveiller.",
+            "id": "b",
+            "flag": "pillar-jungle-q04:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La gorge du poste",
+        "objective": "Atteindre la cavité qui prolonge le son sous l’ouvrage.",
+        "revelation": "Le support transmet un fragment enregistré vers deux retraits occupés.",
+        "commentary": "Le vieux fragment traverse un territoire bien vivant.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux sous la réponse",
+        "objective": "Vaincre les deux Traqueurs des racines des retraits de la cavité.",
+        "revelation": "Les trois prises appartiennent à la présence animale actuelle.",
+        "commentary": "La voix n’a plus à porter leurs pas.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le fragment repris",
+        "objective": "Récupérer le fragment sonore accessible sur le support.",
+        "revelation": "Un enregistrement abîmé subsiste sans identifier une présence vivante.",
+        "commentary": "Je peux rendre la voix sans promettre son porteur.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Répondre à ce qui est là",
+        "objective": "Rapporter le fragment à Nesh’kesh.",
+        "revelation": "Il demande de suivre le relais de la voix avant de réutiliser le signal.",
+        "commentary": "Il écoute le fragment une dernière fois avant de le poser.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Il m’appelait encore ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Un enregistrement répondait. Trois adultes tenaient ses approches."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je veux savoir où ce relais portait ma voix."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Nous pouvons suivre un relais sans poursuivre un fantôme."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Nesh’kesh garde le fragment rendu et veut maintenant suivre le relais matériel de sa voix.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 53,
+      "recognition": "Nesh’kesh reconnaît ton engagement dans « L’appel au-dessus du vide »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Nesh’kesh distingue une voix conservée d’une présence actuelle avant de lui répondre.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nesh’kesh lève la visière puis regarde sous ses pieds.",
+      "line": "Une voix connue n’est pas encore une main qui me fait signe.",
+      "environmentalCue": "Une lamelle vibrante renvoie un appel bref au pied du poste."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Nesh’kesh",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "pillar-jungle-q05",
+    "regionId": "pillar-jungle",
+    "number": 5,
+    "title": "La marque trop haute de Ruk’ra",
+    "tier": "surface",
+    "arc": {
+      "id": "pillar-jungle-arc-d",
+      "title": "La griffe de l’apprentie",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Sha’ra pose au hall le petit repère revenu de l’exercice."
+    },
+    "premise": "Sha’ra veut garder l’initiative de Ruk’ra sans attribuer à l’apprentie l’appui qu’un autre avait préparé. Le chasseur parcourt les lieux de l’exercice accompagné, puis choisit comment l’instructrice nommera les deux gestes au village.",
+    "giver": {
+      "name": "Sha’ra",
+      "role": "Pisteur du clan",
+      "motive": "Laisser à Ruk’ra son choix sans effacer le travail d’un prédécesseur.",
+      "limitedKnowledge": "Elle connaît la montée racontée, pas l’origine du support ancien."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Sa marque, son appui",
+        "objective": "Écouter Sha’ra sur l’exercice de Ruk’ra.",
+        "revelation": "L’apprentie a choisi un appui ancien sans en connaître le préparateur.",
+        "commentary": "Elle a fait son geste sur celui d’un autre.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Elle veut garder sa marque là-haut."
+          },
+          {
+            "speaker": "hunter",
+            "text": "L’a-t-elle gagnée dans son exercice ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Elle a choisi. Mais quelqu’un avait rendu ce choix possible."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je regarderai ce que tu dois nommer avec elle."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "L’appui antérieur",
+        "objective": "Examiner le support utilisé pendant l’exercice accompagné.",
+        "revelation": "Des traces de charge plus anciennes précèdent les marques légères.",
+        "commentary": "L’appui avait porté plus lourd avant son premier essai.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le repère de charge",
+        "objective": "Récupérer le repère abandonné près du support.",
+        "revelation": "Le repère correspond à un portage adulte adapté à une autre taille.",
+        "commentary": "Il ne lui avait pas préparé une leçon. Elle y a trouvé un usage.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que la leçon reconnaît",
+        "objective": "Choisir ce que Sha’ra devra souligner devant Ruk’ra.",
+        "revelation": "Le choix de l’apprentie et la préparation ancienne peuvent être nommés séparément.",
+        "commentary": "Elle peut garder sa fierté avec un nom de plus.",
+        "choices": [
+          {
+            "label": "Nommer d’abord son initiative",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les appuis parmi lesquels Ruk’ra a choisi.",
+            "consequence": "Tu défends la valeur de son choix personnel.",
+            "nextCommentary": "Elle avait plusieurs gestes possibles. Elle n’a pas seulement suivi.",
+            "id": "a",
+            "flag": "pillar-jungle-q05:a"
+          },
+          {
+            "label": "Nommer d’abord l’héritage matériel",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’effort antérieur visible sur le support.",
+            "consequence": "Tu défends la reconnaissance du préparateur.",
+            "nextCommentary": "Quelqu’un a laissé une possibilité qu’elle ne voyait pas encore.",
+            "id": "b",
+            "flag": "pillar-jungle-q05:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "surface",
+        "activity": "recover",
+        "title": "Le repère rendu à l’exercice",
+        "objective": "Reprendre le repère léger laissé au départ de la montée.",
+        "revelation": "Les deux repères peuvent être présentés ensemble au village.",
+        "commentary": "Le jeune repère n’a pas besoin de couvrir l’ancien.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une marque avec deux gestes",
+        "objective": "Présenter à Sha’ra le choix de transmission.",
+        "revelation": "Elle prépare une reprise accompagnée qui reconnaît Ruk’ra et l’appui ancien.",
+        "commentary": "Elle ne retire pas sa marque. Elle lui donne une histoire plus grande.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Dois-je la lui faire enlever ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Non. Fais-lui regarder ce qui tient dessous."
+          },
+          {
+            "speaker": "contact",
+            "text": "Khe’va reconnaîtra peut-être le premier support."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors commence par lui demander avant d’inventer le préparateur."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Sha’ra demandera à Khe’va de nommer l’appui ancien avant de reprendre l’exercice accompagné de Ruk’ra.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Sha’ra reconnaît ton engagement dans « La marque trop haute de Ruk’ra »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : cet exercice accompagné reconnaît initiative et préparation sans attribuer une chasse à Ruk’ra.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Sha’ra pose le repère de Ruk’ra à côté de la marque adulte.",
+      "line": "Elle veut garder sa marque là-haut.",
+      "environmentalCue": "Sha’ra pose au hall le petit repère revenu de l’exercice."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Sha’ra",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "pillar-jungle-q06",
+    "regionId": "pillar-jungle",
+    "number": 6,
+    "title": "Le camouflage couvert de pollen",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Du pollen dessine les appuis d’un poste que le chasseur croyait caché."
+    },
+    "premise": "Or’rak a été repérée depuis un poste qu’elle croyait discret. Elle refuse d’accuser son équipement avant de reprendre une chasse sur deux terrains chargés de pollen. Elle veut ton récit de quatre prises, puis te dira ce qu’elle gardera de sa propre approche.",
+    "giver": {
+      "name": "Or’rak",
+      "role": "Chasseuse",
+      "motive": "Reprendre une méthode choisie sans réclamer une invisibilité que le terrain ne promet pas.",
+      "limitedKnowledge": "Elle ignore quel signe précis a alerté la proie de sa sortie passée."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La forme laissée",
+        "objective": "Examiner les dépôts de pollen autour du poste d’Or’rak.",
+        "revelation": "Le passage a déplacé le pollen même lorsque la silhouette restait difficile à voir.",
+        "commentary": "Se cacher ne retire pas mon poids du monde.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux du premier couvert",
+        "objective": "Vaincre les deux Traqueurs des racines au-delà du poste marqué.",
+        "revelation": "Les adultes répondent à une approche réelle, sans exiger une explication unique de leur perception.",
+        "commentary": "Ils m’ont répondu. Je n’ai pas besoin de leur inventer un œil parfait.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le couvert différent",
+        "objective": "Observer le second terrain depuis un appui moins chargé de pollen.",
+        "revelation": "Le second couvert réduit un signe visible mais laisse d’autres approches ouvertes.",
+        "commentary": "J’ai laissé une trace derrière moi. Je n’ai pas quitté tous les regards.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu prépares",
+        "objective": "Choisir ce que tu privilégies pour la seconde rencontre.",
+        "revelation": "Le terrain propose un regard sur les proies ou une lecture des appuis.",
+        "commentary": "Je peux préparer mon pas sans croire qu’il disparaît.",
+        "choices": [
+          {
+            "label": "Lire les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les supports qui portent le moins de dépôts meubles.",
+            "consequence": "Tu privilégies le contact de ton corps avec le terrain.",
+            "nextCommentary": "Mes pieds doivent savoir ce que mes yeux oublient.",
+            "id": "a",
+            "flag": "pillar-jungle-q06:a"
+          },
+          {
+            "label": "Lire les proies",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux retraits utilisés par les adultes du fond.",
+            "consequence": "Tu privilégies les possibilités des proies avant les tiennes.",
+            "nextCommentary": "Je préfère savoir où ils répondent que croire qu’ils ne me verront pas.",
+            "id": "b",
+            "flag": "pillar-jungle-q06:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Les deux du second couvert",
+        "objective": "Atteindre l’approche du second groupe.",
+        "revelation": "Deux adultes occupent des retraits séparés derrière le couvert différent.",
+        "commentary": "Un couvert nouveau ne me donne pas des adversaires endormis.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "La chasse malgré les traces",
+        "objective": "Vaincre les deux Traqueurs des racines du second terrain.",
+        "revelation": "Les quatre prises ont laissé leurs marques sur les deux terrains traversés.",
+        "commentary": "Le terrain a gardé mes pas. J’ai gardé ma chasse.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le regard qu’elle reprend",
+        "objective": "Rapporter à Or’rak les limites éprouvées.",
+        "revelation": "Or’rak garde ton choix de préparation sans déclarer son camouflage infaillible ou inutile.",
+        "commentary": "Elle brosse le pollen sans demander qu’il efface le récit.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu condamnes mon camouflage ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je condamne l’idée qu’il porte tout ton corps hors du terrain."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je peux travailler avec cela."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors garde le bon outil et reprends le reste de ton geste."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Or’rak conserve la préparation des appuis ou la lecture des retraits que tu as privilégiée pendant la chasse.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 57,
+      "recognition": "Or’rak reconnaît ton engagement dans « Le camouflage couvert de pollen »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Or’rak peut conserver une technique utile en reconnaissant les traces qu’elle ne supprime pas.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Or’rak passe deux doigts sur l’épaule puis les écarte.",
+      "line": "Se cacher ne retire pas mon poids du monde.",
+      "environmentalCue": "Du pollen dessine les appuis d’un poste que le chasseur croyait caché."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Or’rak",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "pillar-jungle-q07",
+    "regionId": "pillar-jungle",
+    "number": 7,
+    "title": "Le fruit au milieu de la piste",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Des fruits écrasés ponctuent une piste qui longe plusieurs retraits."
+    },
+    "premise": "Sha’ra veut reprendre une piste qu’un rival vante comme une chasse toute préparée. Des fruits tombés y font regarder les chasseurs au sol alors que les adultes occupent les retraits voisins. Le chasseur doit choisir s’il transmet l’approche utile ou la limite de cette prétendue facilité.",
+    "giver": {
+      "name": "Sha’ra",
+      "role": "Pisteur du clan",
+      "motive": "Empêcher qu’un parcours soit vendu comme une victoire déjà faite.",
+      "limitedKnowledge": "Elle a vu les fruits et une piste ; elle ignore si quelqu’un les a déplacés volontairement."
+    },
+    "estimatedMinutes": [
+      50,
+      70
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le regard baissé",
+        "objective": "Observer la piste depuis son départ sous les branches.",
+        "revelation": "Les fruits attirent l’attention vers le sol au bord d’une approche latérale.",
+        "commentary": "La piste me montre où regarder. Je peux refuser.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Le bord de la piste",
+        "objective": "Affronter le Traqueur des racines du premier retrait latéral.",
+        "revelation": "L’adulte utilise le bord que la piste fait facilement oublier.",
+        "commentary": "La première facilité avait une mâchoire sur le côté.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce que tu suis",
+        "objective": "Choisir comment poursuivre au-delà du premier retrait.",
+        "revelation": "Les marques de passage et l’état des fruits conduisent vers le même terrain.",
+        "commentary": "Je ne dois pas décider trop tôt qui a préparé quoi.",
+        "choices": [
+          {
+            "label": "Suivre les passages",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les marques qui quittent la ligne des fruits.",
+            "consequence": "Tu privilégies les proies actuelles plutôt qu’une intention supposée.",
+            "nextCommentary": "Les corps ont laissé leur voie à côté du beau dessin.",
+            "id": "a",
+            "flag": "pillar-jungle-q07:a"
+          },
+          {
+            "label": "Lire la chute des fruits",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les branches et les dépôts au-dessus de la piste.",
+            "consequence": "Tu refuses de transformer une régularité en appât certain.",
+            "nextCommentary": "Le terrain peut aussi arranger ce qui flatte un chasseur.",
+            "id": "b",
+            "flag": "pillar-jungle-q07:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le terrain derrière la ligne",
+        "objective": "Atteindre les retraits qui prolongent la piste.",
+        "revelation": "Deux adultes tiennent l’autre côté du passage proposé aux chasseurs.",
+        "commentary": "La route facile leur donnait encore deux approches.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux derrière la promesse",
+        "objective": "Vaincre les deux Traqueurs des racines au-delà de la ligne des fruits.",
+        "revelation": "Le chasseur accomplit les prises que la piste ne pouvait garantir.",
+        "commentary": "Je ne vendrai pas ces coups avec un panier de fruits.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le repère vanté",
+        "objective": "Reprendre le repère qui annonçait la piste comme préparée.",
+        "revelation": "La revendication du rival peut être discutée sans identifier un poseur de fruits.",
+        "commentary": "Il pourra défendre ses mots. Je n’ai pas à lui inventer des mains.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une piste ne gagne pas la chasse",
+        "objective": "Présenter à Sha’ra le parcours et sa limite.",
+        "revelation": "Elle reconnaît ta chasse sans certifier un appât ou une capture préparée.",
+        "commentary": "Le repère a l’air moins assuré une fois posé à plat.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Alors, une chasse offerte ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Une route vers trois adultes capables de la reprendre."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je le ferai dire au prochain qui la vante."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Qu’il commence par rentrer."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Sha’ra rappellera que le parcours vanté mène à des adversaires que chacun doit encore affronter.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 59,
+      "recognition": "Sha’ra reconnaît ton engagement dans « Le fruit au milieu de la piste »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Sha’ra distingue une approche utile d’une victoire que personne ne peut vendre à l’avance.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Sha’ra laisse le fruit où il repose et montre la pente.",
+      "line": "La piste me montre où regarder. Je peux refuser.",
+      "environmentalCue": "Des fruits écrasés ponctuent une piste qui longe plusieurs retraits."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Sha’ra",
+      "role": "Pisteur du clan",
+      "visualRole": "guide"
+    }
+  },
+  {
+    "id": "pillar-jungle-q08",
+    "regionId": "pillar-jungle",
+    "number": 8,
+    "title": "La corde du rival sous la vôtre",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Une vieille corde apparaît sous les attaches entretenues par Va’nor."
+    },
+    "premise": "Va’nor découvre que son meilleur point de retour repose sur une corde ancienne posée par un rival qu’il dénigre. Il veut la reprendre sans prononcer son nom. Tu dois choisir ce que tu défendras une fois la charge passée de main en main.",
+    "giver": {
+      "name": "Va’nor",
+      "role": "Porteur",
+      "motive": "Conserver le mérite de son entretien sans continuer de nier la préparation héritée.",
+      "limitedKnowledge": "Il connaît ses réparations récentes, pas le premier montage."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Un nom qu’il ne veut pas dire",
+        "objective": "Écouter Va’nor sur la corde découverte.",
+        "revelation": "Le montage ancien précède son entretien récent.",
+        "commentary": "Il a porté dessus avant de vouloir effacer le porteur.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "J’ai tenu cette corde pendant des saisons."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Tu ne l’as pas posée."
+          },
+          {
+            "speaker": "contact",
+            "text": "Cela rend mon travail plus petit ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Cela lui donne un dessous."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "L’attache dessous",
+        "objective": "Examiner l’attache ancienne sous les reprises de Va’nor.",
+        "revelation": "Le premier montage conservait un appui encore utilisé.",
+        "commentary": "Il n’a pas entretenu du vide.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La boucle d’origine",
+        "objective": "Récupérer la boucle détachée de l’ancien montage.",
+        "revelation": "La boucle porte une marque distincte de celles ajoutées depuis.",
+        "commentary": "Un autre nom tient encore dans sa main.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "La dette que tu nommes",
+        "objective": "Choisir la réponse que tu défendras devant Va’nor.",
+        "revelation": "Reconnaître l’origine n’efface pas l’entretien accompli.",
+        "commentary": "Je ne lui demande pas d’aimer celui qui a noué avant lui.",
+        "choices": [
+          {
+            "label": "Nommer les deux travaux",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les reprises qui distinguent pose et entretien.",
+            "consequence": "Tu défends deux mérites séparés.",
+            "nextCommentary": "Deux travaux ont empêché la même chute.",
+            "id": "a",
+            "flag": "pillar-jungle-q08:a"
+          },
+          {
+            "label": "Rendre la boucle sans réclamer d’amitié",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le point de retour que les deux montages desservaient.",
+            "consequence": "Tu défends une restitution concrète sans réconciliation imposée.",
+            "nextCommentary": "Ils peuvent se devoir une corde et garder leurs dents.",
+            "id": "b",
+            "flag": "pillar-jungle-q08:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "surface",
+        "activity": "recover",
+        "title": "La pièce à rendre",
+        "objective": "Reprendre la petite pièce d’origine restée hors de l’attache active.",
+        "revelation": "La restitution peut concerner un objet précis sans démonter le poste.",
+        "commentary": "Je rends une pièce. Je ne coupe pas leur retour.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le nom sous son travail",
+        "objective": "Présenter la pièce et ton choix à Va’nor.",
+        "revelation": "Il accepte de nommer l’origine avec les limites que le chasseur a défendues.",
+        "commentary": "Il prononce enfin le nom sans baisser la tête.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Je ne le remercierai pas pour mes propres réparations."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Personne ne te le demande."
+          },
+          {
+            "speaker": "contact",
+            "text": "Je lui rendrai sa boucle. Il saura que je l’ai reconnue."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Et tu pourras continuer d’entretenir sans prétendre avoir commencé."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Va’nor rendra la pièce d’origine avec la part de reconnaissance que tu as défendue.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Va’nor reconnaît ton engagement dans « La corde du rival sous la vôtre »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Va’nor peut reconnaître une dette matérielle sans déclarer une amitié ou céder ses réparations.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Va’nor écarte sa corde neuve pour laisser voir l’ancienne.",
+      "line": "J’ai tenu cette corde pendant des saisons.",
+      "environmentalCue": "Une vieille corde apparaît sous les attaches entretenues par Va’nor."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Va’nor",
+      "role": "Porteur",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "pillar-jungle-q09",
+    "regionId": "pillar-jungle",
+    "number": 9,
+    "title": "Le pouls des racines creuses",
+    "tier": "depths",
+    "arc": {
+      "id": "pillar-jungle-arc-b",
+      "title": "Le vivant dans les racines",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une racine creuse renvoie des chocs décalés entre deux appuis."
+    },
+    "premise": "Tek’kar a renoncé à une veille basse quand les racines ont commencé à vibrer sous ses appuis. Le chasseur doit reprendre le trajet occupé par des adultes et retrouver son repère, puis décider comment il parlera du mouvement qu’il a réellement affronté.",
+    "giver": {
+      "name": "Tek’kar",
+      "role": "Veilleuse",
+      "motive": "Reprendre une veille utilisable sans attribuer toute vibration à une menace invisible.",
+      "limitedKnowledge": "Elle connaît les appuis qui vibrent, pas les corps qui les sollicitent."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le premier appui",
+        "objective": "Examiner la racine au point quitté par Tek’kar.",
+        "revelation": "La vibration est transmise depuis plusieurs contacts plus bas.",
+        "commentary": "Une seule racine peut me faire entendre plusieurs places.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le premier poids",
+        "objective": "Affronter le Traqueur des racines installé sous le premier appui.",
+        "revelation": "Le premier adulte explique une partie des chocs sans épuiser le territoire.",
+        "commentary": "Un corps est tombé. Le reste du bois n’est pas devenu vide.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le repère bas",
+        "objective": "Récupérer le repère de Tek’kar dans la cavité profonde.",
+        "revelation": "Une peau détachée s’est prise derrière son attache.",
+        "commentary": "Elle a perdu son repère au bord d’un autre passage.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Continuer le pouls",
+        "objective": "Choisir ce que tu privilégies avant les autres adultes.",
+        "revelation": "Les contacts du bois et les marques de proies convergent vers deux retraits.",
+        "commentary": "Je veux une place à regarder, pas un bruit à craindre.",
+        "choices": [
+          {
+            "label": "Lire les contacts du bois",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les points où la cavité transmet les mouvements.",
+            "consequence": "Tu rapporteras une limite précise de la veille.",
+            "nextCommentary": "Cette racine prête une voix à ce qu’elle touche.",
+            "id": "a",
+            "flag": "pillar-jungle-q09:a"
+          },
+          {
+            "label": "Lire les traces vivantes",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux retraits par leurs ouvertures directes.",
+            "consequence": "Tu privilégies le regard sur les proies avant l’explication de la vibration.",
+            "nextCommentary": "Les voir suffit pour choisir ma prochaine distance.",
+            "id": "b",
+            "flag": "pillar-jungle-q09:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Les deux contacts du fond",
+        "objective": "Atteindre les retraits liés à la cavité.",
+        "revelation": "Deux adultes occupent des contacts distincts du réseau de racines.",
+        "commentary": "Le pouls avait deux réponses qui se croisaient.",
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux derniers poids",
+        "objective": "Vaincre les deux Traqueurs des racines des retraits reliés.",
+        "revelation": "Le chasseur reprend le parcours de veille après trois prises présentes.",
+        "commentary": "Je peux rendre son repère sans lui promettre le silence.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Rendre une veille située",
+        "objective": "Rapporter le repère et la peau à Tek’kar.",
+        "revelation": "Elle demande que Kre’len examine la peau avant de reprendre un récit de blessure.",
+        "commentary": "Elle reprend sa place avec une question moins grande.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Le dessous est-il vide ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai pris trois adultes. Le bois peut encore transmettre d’autres pas."
+          },
+          {
+            "speaker": "contact",
+            "text": "Et cette peau ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Kre’len nous dira ce qu’on peut en demander."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Tek’kar reprend son repère et confie à Kre’len la peau trouvée dans la cavité.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 63,
+      "recognition": "Tek’kar reconnaît ton engagement dans « Le pouls des racines creuses »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Tek’kar peut reprendre sa veille sans exiger une garantie sur tout le dessous du territoire.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tek’kar retire sa main au premier choc, la repose au second.",
+      "line": "Une seule racine peut me faire entendre plusieurs places.",
+      "environmentalCue": "Une racine creuse renvoie des chocs décalés entre deux appuis."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Tek’kar",
+      "role": "Veilleuse",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "pillar-jungle-q10",
+    "regionId": "pillar-jungle",
+    "number": 10,
+    "title": "La peau laissée aux racines",
+    "tier": "depths",
+    "arc": {
+      "id": "pillar-jungle-arc-b",
+      "title": "Le vivant dans les racines",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q09"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Le fragment ancien se sépare proprement près de certaines plaques."
+    },
+    "premise": "Kre’len refuse que la peau trouvée serve à raconter une proie affaiblie. Elle veut la comparer à des prises actuelles sur deux retraits du même territoire. Tu choisiras ce que tu rapportes des corps affrontés, puis elle reprendra son examen au hall.",
+    "giver": {
+      "name": "Kre’len",
+      "role": "Soigneuse",
+      "motive": "Empêcher une revendication facile fondée sur une faiblesse supposée.",
+      "limitedKnowledge": "Elle connaît les signes qu’une peau peut conserver, pas l’animal qui l’a laissée."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le fragment tenu",
+        "objective": "Examiner les bords conservés de la peau ancienne.",
+        "revelation": "Le fragment peut être une mue ; il ne décrit pas l’état actuel de son ancien porteur.",
+        "commentary": "Je n’ai pas trouvé un adversaire diminué dans un morceau de peau.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les adultes du premier retrait",
+        "objective": "Vaincre les deux Traqueurs des racines du retrait supérieur.",
+        "revelation": "Les adultes rencontrés sont capables de défendre leurs appuis.",
+        "commentary": "Le premier fragment ne leur a retiré aucun effort.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Les plaques fraîches",
+        "objective": "Récupérer les plaques détachées retenues au passage des racines basses.",
+        "revelation": "Des plaques récentes se sont accrochées aux supports, distinctes de la peau ancienne.",
+        "commentary": "Du matériau récent. Pas encore le nom de celui qui l’a laissé.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu rapportes du vivant",
+        "objective": "Choisir la part de la comparaison que tu privilégies.",
+        "revelation": "Les corps et les supports offrent des informations différentes.",
+        "commentary": "Kre’len pourra travailler avec une limite exacte.",
+        "choices": [
+          {
+            "label": "Lire les plaques",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les bords des plaques détachées retrouvées près des supports.",
+            "consequence": "Tu privilégies la comparaison du matériau vivant et détaché.",
+            "nextCommentary": "Je lui garde ce que les coups n’ont pas effacé.",
+            "id": "a",
+            "flag": "pillar-jungle-q10:a"
+          },
+          {
+            "label": "Lire les passages",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les supports qui ont frotté les plaques des adultes.",
+            "consequence": "Tu privilégies l’effet du terrain sur les fragments retrouvés.",
+            "nextCommentary": "Le bois a aussi travaillé ces surfaces.",
+            "id": "b",
+            "flag": "pillar-jungle-q10:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le second retrait",
+        "objective": "Atteindre le territoire situé derrière la racine qui gardait la peau.",
+        "revelation": "Deux autres adultes utilisent les appuis du second retrait.",
+        "commentary": "Le fragment ancien ne rendait pas cette route docile.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les adultes derrière la mue",
+        "objective": "Vaincre les deux Traqueurs des racines du retrait profond.",
+        "revelation": "Quatre prises actuelles accompagnent la comparaison sans annoncer une proie malade.",
+        "commentary": "Je peux rentrer sans offrir une faiblesse que je n’ai jamais affrontée.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une peau n’est pas un destin",
+        "objective": "Présenter les fragments à Kre’len.",
+        "revelation": "Elle distingue la mue probable et les blessures actuelles, puis situe le couloir suivant pour Vesh’len.",
+        "commentary": "Elle garde ses mots aussi précis que ses outils.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "T’ont-ils semblé faciles à prendre ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ils m’ont demandé quatre vrais combats."
+          },
+          {
+            "speaker": "contact",
+            "text": "Alors personne ne parlera d’un territoire affaibli à partir de cette peau."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Vesh’len devra encore y choisir sa chasse."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Kre’len remet la mue en perspective avant que Vesh’len ne reprenne le couloir au-delà des racines.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Kre’len reconnaît ton engagement dans « La peau laissée aux racines »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Kre’len limite ce qu’un reste peut dire sans retirer leur valeur aux prises actuelles.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Kre’len rapproche les fragments sans forcer leur jonction.",
+      "line": "Je n’ai pas trouvé un adversaire diminué dans un morceau de peau.",
+      "environmentalCue": "Le fragment ancien se sépare proprement près de certaines plaques."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Kre’len",
+      "role": "Soigneuse",
+      "visualRole": "healer"
+    }
+  },
+  {
+    "id": "pillar-jungle-q11",
+    "regionId": "pillar-jungle",
+    "number": 11,
+    "title": "La tanière sans gardien",
+    "tier": "depths",
+    "arc": {
+      "id": "pillar-jungle-arc-b",
+      "title": "Le vivant dans les racines",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q10"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Trois passages de tailles voisines quittent la cavité prise pour une seule tanière."
+    },
+    "premise": "Vesh’len voulait assiéger une tanière unique. Le parcours des racines montre plutôt trois territoires reliés. Il cède au chasseur la chasse entière, mais attend au hall que le récit lui dise où son idée de gardien unique s’est brisée.",
+    "giver": {
+      "name": "Vesh’len",
+      "role": "Chasseur de retour",
+      "motive": "Accepter une chasse différente de celle qu’il avait imaginée sans en perdre le désir.",
+      "limitedKnowledge": "Il n’a vu que l’entrée du premier retrait."
+    },
+    "estimatedMinutes": [
+      50,
+      70
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "La tanière qui s’ouvre",
+        "objective": "Observer les passages qui quittent la première cavité.",
+        "revelation": "Le lieu donne accès à trois territoires plutôt qu’à une chambre fermée.",
+        "commentary": "Il voulait attendre une gueule devant trois chemins.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux de l’entrée",
+        "objective": "Vaincre les deux Traqueurs des racines de la première cavité.",
+        "revelation": "Le premier territoire est tenu par deux adultes.",
+        "commentary": "Le gardien unique était déjà deux.",
+        "id": "s2",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        }
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le passage utilisé",
+        "objective": "Examiner les marques au départ du second territoire.",
+        "revelation": "Les passages sont fréquentés sans constituer un siège autour d’une seule proie.",
+        "commentary": "La route leur sert. Elle ne les rassemble pas pour moi.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le solitaire du passage",
+        "objective": "Affronter le Traqueur des racines du second territoire.",
+        "revelation": "Le solitaire tient son propre appui entre les deux ensembles de retraits.",
+        "commentary": "Celui-ci n’avait besoin d’aucune tanière royale.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Comment finir la boucle",
+        "objective": "Choisir la lecture de la dernière partie du territoire.",
+        "revelation": "Le retour supérieur rejoint un autre couple d’adultes.",
+        "commentary": "Je dois finir la boucle, pas revenir à l’idée du premier poste.",
+        "choices": [
+          {
+            "label": "Lire le retour supérieur",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les accès qui rejoignent le dernier territoire.",
+            "consequence": "Tu privilégies une chasse menée jusqu’au retour.",
+            "nextCommentary": "Le dernier engagement se place sur ma route, pas dans leur légende.",
+            "id": "a",
+            "flag": "pillar-jungle-q11:a"
+          },
+          {
+            "label": "Reprendre le repère de Vesh’len",
+            "nextActivity": "recover",
+            "nextObjective": "Récupérer le repère abandonné au départ de la boucle finale.",
+            "consequence": "Tu lui rendras le signe de son attente erronée.",
+            "nextCommentary": "Il pourra le poser ailleurs la prochaine fois.",
+            "id": "b",
+            "flag": "pillar-jungle-q11:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le troisième territoire",
+        "objective": "Atteindre les retraits du retour supérieur.",
+        "revelation": "Deux adultes occupent la partie que Vesh’len n’avait jamais atteinte.",
+        "commentary": "Le bout de sa pensée se trouvait avant le bout de ma chasse.",
+        "id": "s6"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux de la sortie",
+        "objective": "Vaincre les deux Traqueurs des racines du troisième territoire.",
+        "revelation": "Cinq prises terminent la boucle réelle des trois territoires.",
+        "commentary": "Cinq corps distincts. Aucune cour autour d’un seul gardien.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s7"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le signe repris",
+        "objective": "Reprendre le signe accessible au point de sortie de la boucle.",
+        "revelation": "Le parcours peut être rendu à Vesh’len sans lui attribuer les prises.",
+        "commentary": "Son prochain départ pourra commencer par une route entière.",
+        "id": "s8"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une chasse plus large que l’idée",
+        "objective": "Rapporter à Vesh’len les trois territoires affrontés.",
+        "revelation": "Il reconnaît les prises personnelles du chasseur et abandonne la tanière unique.",
+        "commentary": "Il a perdu une belle attente et trouvé plusieurs départs.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Ton gardien ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Cinq adultes sur trois territoires."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu sais défaire une idée avec patience."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Ils ont surtout répondu quand je suis arrivé."
+          }
+        ],
+        "id": "s9"
+      }
+    ],
+    "delayedConsequence": "Vesh’len abandonne l’idée d’un gardien unique et conserve les trois territoires que tu as réellement parcourus.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 67,
+      "recognition": "Vesh’len reconnaît ton engagement dans « La tanière sans gardien »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Vesh’len peut reprendre une ambition de chasse après avoir abandonné son explication du lieu.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vesh’len baisse son regard du fond vers les deux sorties.",
+      "line": "Il voulait attendre une gueule devant trois chemins.",
+      "environmentalCue": "Trois passages de tailles voisines quittent la cavité prise pour une seule tanière."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vesh’len",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "pillar-jungle-q12",
+    "regionId": "pillar-jungle",
+    "number": 12,
+    "title": "L’angle qui vole la voix",
+    "tier": "depths",
+    "arc": {
+      "id": "pillar-jungle-arc-c",
+      "title": "L’appel que le vent retourne",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q04"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Le fragment sonore change de direction apparente entre deux appuis."
+    },
+    "premise": "Nesh’kesh a repris l’enregistrement du poste, mais sa voix semble encore répondre depuis une autre hauteur. Il veut comprendre le relais avant d’en faire un signal de retour. Le chasseur choisira quelle limite un futur chasseur doit entendre avec le message.",
+    "giver": {
+      "name": "Nesh’kesh",
+      "role": "Veilleur",
+      "motive": "Conserver une communication utile sans laisser croire qu’elle décrit une présence actuelle.",
+      "limitedKnowledge": "Il connaît les mots enregistrés, pas tous les angles de leur propagation."
+    },
+    "estimatedMinutes": [
+      20,
+      40
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "La voix déplacée",
+        "objective": "Écouter le fragment depuis les deux appuis accessibles.",
+        "revelation": "La cavité fait paraître le son plus proche d’un côté que de l’autre.",
+        "commentary": "La voix me donne une direction qu’aucun pied n’a prise.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le relais dans le bois",
+        "objective": "Examiner la surface qui renvoie le fragment.",
+        "revelation": "Un support travaillé prolonge le signal sans conserver l’intention du locuteur.",
+        "commentary": "Le bois porte les mots. Il ne sait plus à qui ils parlaient.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que le signal dira encore",
+        "objective": "Choisir la limite à transmettre avec le fragment.",
+        "revelation": "Le relais peut servir à identifier un poste sans certifier une personne vivante.",
+        "commentary": "Un appel peut aider si l’on sait ce qu’il ne promet pas.",
+        "choices": [
+          {
+            "label": "Nommer le poste",
+            "nextActivity": "recover",
+            "nextObjective": "Reprendre le repère qui situe le support du relais.",
+            "consequence": "Tu privilégies un signal attaché à un lieu précis.",
+            "nextCommentary": "Qu’ils entendent d’abord une place, pas un compagnon.",
+            "id": "a",
+            "flag": "pillar-jungle-q12:a"
+          },
+          {
+            "label": "Nommer la répétition",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’intervalle entre deux renvois du fragment.",
+            "consequence": "Tu privilégies la reconnaissance d’un enregistrement.",
+            "nextCommentary": "La répétition leur dira qu’aucune bouche n’attend leur réponse.",
+            "id": "b",
+            "flag": "pillar-jungle-q12:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le bruit distinct",
+        "objective": "Distinguer le frottement irrégulier du fragment répété.",
+        "revelation": "Le frottement ne complète aucun mot et sa source reste non identifiée.",
+        "commentary": "Tout ce qui sonne ici n’est pas la même voix.",
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le support rendu",
+        "objective": "Reprendre la pièce accessible du relais pour Nesh’kesh.",
+        "revelation": "Le relais peut être étudié sans envoyer un chasseur répondre à un absent.",
+        "commentary": "Je lui rends une portée, pas un compagnon.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une voix avec sa limite",
+        "objective": "Présenter le relais et ton choix à Nesh’kesh.",
+        "revelation": "Il prépare la lecture du poste Élite où les anciennes réponses cessent.",
+        "commentary": "Il remet le fragment à plat avant de parler de la crête.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Puis-je encore m’en servir ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Pour nommer un poste, avec sa limite. Pas pour promettre quelqu’un."
+          },
+          {
+            "speaker": "contact",
+            "text": "Plus haut, le même signal se tait."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors nous chercherons ce que le poste permet encore, pas une voix obligée de répondre."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Nesh’kesh garde la limite choisie du relais avant de te proposer le poste muet de la crête.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Nesh’kesh reconnaît ton engagement dans « L’angle qui vole la voix »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : le fragment enregistré reste attaché à un dispositif et ne devient pas une parole omnisciente.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nesh’kesh interrompt son appel au milieu de la reprise.",
+      "line": "La voix me donne une direction qu’aucun pied n’a prise.",
+      "environmentalCue": "Le fragment sonore change de direction apparente entre deux appuis."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Nesh’kesh",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "pillar-jungle-q13",
+    "regionId": "pillar-jungle",
+    "number": 13,
+    "title": "L’appui du précédent",
+    "tier": "depths",
+    "arc": {
+      "id": "pillar-jungle-arc-d",
+      "title": "La griffe de l’apprentie",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q05"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Khe’va montre au hall les marques de deux charges différentes sur un même repère."
+    },
+    "premise": "Khe’va reconnaît le support utilisé bien plus tard par Ruk’ra. Elle l’avait préparé pour un portage adulte au milieu de territoires de chasse. Elle invite le chasseur à reprendre cette route chargée de ses propres prises, sans imiter le corps pour lequel l’appui avait été conçu.",
+    "giver": {
+      "name": "Khe’va",
+      "role": "Convoyeuse",
+      "motive": "Transmettre un usage adaptable plutôt qu’un geste unique imposé à chaque chasseur.",
+      "limitedKnowledge": "Elle connaît le support ancien, pas tous les appuis actuels des proies."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Le corps qui avait porté",
+        "objective": "Entendre Khe’va sur l’origine du support.",
+        "revelation": "Il avait été pensé pour un porteur plus massif, puis réutilisé autrement.",
+        "commentary": "L’appui a déjà appris à servir plusieurs corps.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Elle y a posé le pied là où je passais une charge."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Cela te retire ton travail ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Cela lui donne une autre vie. Mais ne lui enseignez pas mon ancien poids."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je reprendrai la route avec mon propre retour."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "L’appui bas",
+        "objective": "Affronter le Traqueur des racines sous le premier support de portage.",
+        "revelation": "Le support ancien reste dans un territoire occupé.",
+        "commentary": "Il faut encore gagner sa place avant d’en parler comme d’un héritage.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La place de la charge",
+        "objective": "Examiner l’appui du porteur massif au niveau inférieur.",
+        "revelation": "Une autre position permet d’y répartir un poids différent.",
+        "commentary": "Je n’ai pas à devenir son corps pour utiliser sa pierre.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu adaptes",
+        "objective": "Choisir la part de l’appui que tu veux transmettre.",
+        "revelation": "Le support offre un geste de portage et une possibilité d’observation distincte.",
+        "commentary": "Le suivant pourra encore en faire autre chose.",
+        "choices": [
+          {
+            "label": "Lire le poids à porter",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les surfaces qui répartissaient la charge.",
+            "consequence": "Tu privilégies une adaptation du portage.",
+            "nextCommentary": "Mon retour demandera autre chose que son ancienne charge.",
+            "id": "a",
+            "flag": "pillar-jungle-q13:a"
+          },
+          {
+            "label": "Lire le regard offert",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les retraits depuis l’appui réutilisé.",
+            "consequence": "Tu privilégies la possibilité de chasse ouverte par le support.",
+            "nextCommentary": "Là où elle portait, je peux aussi voir.",
+            "id": "b",
+            "flag": "pillar-jungle-q13:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le territoire derrière l’appui",
+        "objective": "Atteindre les deux retraits au-delà du support.",
+        "revelation": "Deux adultes occupent la voie qui mène vers l’ancienne marque haute.",
+        "commentary": "La marque n’a pas gardé le passage vide.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Les deux du passage ancien",
+        "objective": "Vaincre les deux Traqueurs des racines derrière l’appui.",
+        "revelation": "Le chasseur termine sa propre chasse sur une préparation héritée.",
+        "commentary": "Je peux nommer son appui sans lui donner mes prises.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Un usage qui continue",
+        "objective": "Présenter à Khe’va l’adaptation choisie.",
+        "revelation": "Elle situe une dernière marque adulte dans le territoire Élite.",
+        "commentary": "Elle me montre la suite sans me demander de porter comme elle.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "As-tu fait mon ancien geste ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "J’ai utilisé ce qui pouvait porter le mien."
+          },
+          {
+            "speaker": "contact",
+            "text": "La marque haute demandera encore une autre lecture."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors je n’y monterai pas avec une réponse déjà fixée."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Khe’va situe la marque haute avec l’adaptation que tu as choisie sur les appuis inférieurs.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 71,
+      "recognition": "Khe’va reconnaît ton engagement dans « L’appui du précédent »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Khe’va transmet un support réutilisable sans exiger le même corps ni le même geste.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Khe’va déplace le nœud le long de la corde.",
+      "line": "Elle y a posé le pied là où je passais une charge.",
+      "environmentalCue": "Khe’va montre au hall les marques de deux charges différentes sur un même repère."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Khe’va",
+      "role": "Convoyeuse",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "pillar-jungle-q14",
+    "regionId": "pillar-jungle",
+    "number": 14,
+    "title": "Le bras qui ne montait plus",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un ancien appui de bras est barré au-dessus d’une voie latérale."
+    },
+    "premise": "Or’rak refuse qu’un ancien mouvement impossible aujourd’hui décide de toute sa réputation. Elle a préparé une approche différente que le chasseur éprouvera contre trois adultes. Elle veut entendre où sa méthode aide, pas recevoir un hommage à sa blessure.",
+    "giver": {
+      "name": "Or’rak",
+      "role": "Chasseuse",
+      "motive": "Faire reconnaître une adaptation choisie et encore contestable.",
+      "limitedKnowledge": "Elle a préparé les appuis, mais n’a pas vécu la sortie du chasseur."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’appui refusé",
+        "objective": "Examiner le support que la chasseuse a volontairement cessé d’utiliser.",
+        "revelation": "La nouvelle voie commence sans demander le geste de bras ancien.",
+        "commentary": "Elle a changé le départ au lieu de demander pardon à son corps.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "La première voie",
+        "objective": "Affronter le Traqueur des racines sur l’approche latérale.",
+        "revelation": "L’adulte répond à une approche qui ne reproduit pas l’ancien mouvement.",
+        "commentary": "Le détour ne m’a pas privé d’adversaire.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Prendre la méthode ou la refaire",
+        "objective": "Choisir la part de l’approche que tu éprouves ensuite.",
+        "revelation": "La route proposée laisse deux lectures possibles du second territoire.",
+        "commentary": "Elle m’a donné une méthode, pas un ordre.",
+        "choices": [
+          {
+            "label": "Garder ses appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis bas choisis par Or’rak.",
+            "consequence": "Tu éprouves la cohérence de son adaptation.",
+            "nextCommentary": "Je veux voir jusqu’où son nouveau geste tient.",
+            "id": "a",
+            "flag": "pillar-jungle-q14:a"
+          },
+          {
+            "label": "Choisir ton propre regard",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux retraits depuis un point latéral différent.",
+            "consequence": "Tu assumes une variation personnelle de l’approche.",
+            "nextCommentary": "Ma taille me donne une autre place ; je peux l’assumer.",
+            "id": "b",
+            "flag": "pillar-jungle-q14:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Les deux réponses du fond",
+        "objective": "Atteindre le second territoire par l’approche choisie.",
+        "revelation": "Deux adultes utilisent les retraits que la voie latérale rend accessibles.",
+        "commentary": "La nouvelle route exige encore mes deux mains.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "L’épreuve de la nouvelle voie",
+        "objective": "Vaincre les deux Traqueurs des racines du fond.",
+        "revelation": "Les trois prises mettent à l’épreuve les appuis actuels de la méthode d’Or’rak.",
+        "commentary": "La méthode a traversé mes combats. Son corps ne me doit rien.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le repère neuf",
+        "objective": "Reprendre le repère laissé sur la nouvelle approche.",
+        "revelation": "Le repère appartient à une méthode actuelle plutôt qu’à un monument de blessure.",
+        "commentary": "Je lui rends son travail présent.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Parler du geste actuel",
+        "objective": "Rapporter à Or’rak ce que son approche permet.",
+        "revelation": "Or’rak reconnaît le choix d’approche et attend que tu lui décrives précisément les appuis éprouvés.",
+        "commentary": "Elle me coupe avant mon premier mot de trop.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Ne me parle pas de courage. Parle de l’appui."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il m’a donné une approche sans ton ancien mouvement."
+          },
+          {
+            "speaker": "contact",
+            "text": "Et il a tenu ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "À condition de continuer à regarder les proies."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Or’rak défendra son geste actuel en gardant ton choix de suivre ses appuis ou de varier l’approche.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 73,
+      "recognition": "Or’rak reconnaît ton engagement dans « Le bras qui ne montait plus »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Or’rak revendique une adaptation concrète sans faire de son état une règle pour les autres.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Or’rak montre d’abord l’issue, puis son ancien appui.",
+      "line": "Elle a changé le départ au lieu de demander pardon à son corps.",
+      "environmentalCue": "Un ancien appui de bras est barré au-dessus d’une voie latérale."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Or’rak",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "pillar-jungle-q15",
+    "regionId": "pillar-jungle",
+    "number": 15,
+    "title": "L’odeur après le soin",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Une bande de nettoyage pend au bord d’un passage fréquenté."
+    },
+    "premise": "Kre’len a laissé son paquet de nettoyage sur une route de retour. Des chasseurs affirment qu’il attire toutes les proies. Elle demande de reprendre le matériel à travers deux territoires occupés, puis de lui rendre un récit qui ne transforme pas quatre prises en loi de la faune.",
+    "giver": {
+      "name": "Kre’len",
+      "role": "Soigneuse",
+      "motive": "Reprendre son matériel sans laisser une rumeur condamner tous ses gestes de soin.",
+      "limitedKnowledge": "Elle connaît le mélange utilisé, pas ce qui a conduit les adultes sur cette route."
+    },
+    "estimatedMinutes": [
+      50,
+      70
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La bande au passage",
+        "objective": "Examiner les marques autour de la bande abandonnée.",
+        "revelation": "Le passage était utilisé avant l’arrivée du paquet de nettoyage.",
+        "commentary": "Ils ont commencé leur histoire après les premières traces.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "hunt",
+        "title": "Les deux du passage ancien",
+        "objective": "Vaincre les deux Traqueurs des racines du premier territoire.",
+        "revelation": "Les adultes tiennent une route déjà utilisée avant le dépôt.",
+        "commentary": "Leur place n’a pas commencé avec son odeur.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le paquet oublié",
+        "objective": "Récupérer le paquet fermé dans le retrait de retour.",
+        "revelation": "La fermeture est intacte ; seule une bande extérieure a été perdue.",
+        "commentary": "Elle n’a pas vidé son atelier dans la jungle.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le récit que tu refuses",
+        "objective": "Choisir ce que tu veux rendre visible dans la seconde moitié du parcours.",
+        "revelation": "Les dépôts du soin et les anciens passages peuvent être distingués.",
+        "commentary": "Quatre prises ne me donneront pas le droit de tout expliquer.",
+        "choices": [
+          {
+            "label": "Lire les passages antérieurs",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les marques anciennes au-delà du paquet.",
+            "consequence": "Tu privilégies l’occupation déjà ancienne du territoire.",
+            "nextCommentary": "Ils pourront au moins cesser de faire commencer la piste avec Kre’len.",
+            "id": "a",
+            "flag": "pillar-jungle-q15:a"
+          },
+          {
+            "label": "Lire la limite du dépôt",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la séparation entre le paquet et les retraits plus lointains.",
+            "consequence": "Tu privilégies la portée limitée du matériel abandonné.",
+            "nextCommentary": "Le fond est plus loin que l’histoire qu’ils répètent.",
+            "id": "b",
+            "flag": "pillar-jungle-q15:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Les deux du fond",
+        "objective": "Atteindre le second territoire derrière le dépôt.",
+        "revelation": "Deux adultes utilisent des retraits distincts de l’abri du paquet.",
+        "commentary": "Ils défendent leur place sans me devoir une cause simple.",
+        "id": "s5"
+      },
+      {
+        "location": "deep",
+        "activity": "hunt",
+        "title": "Le reste de la route",
+        "objective": "Vaincre les deux Traqueurs des racines du second territoire.",
+        "revelation": "Le chasseur termine quatre prises et la récupération du matériel.",
+        "commentary": "J’ai gagné ma sortie. Pas une loi sur leurs narines.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le paquet et la rumeur",
+        "objective": "Rendre le matériel à Kre’len.",
+        "revelation": "Elle reprend son paquet avec les limites du récit choisi.",
+        "commentary": "Elle vérifie la fermeture avant d’écouter les chasseurs absents.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Toutes ces prises à cause de mon paquet ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "La piste était là avant. J’ai affronté quatre adultes sur deux territoires."
+          },
+          {
+            "speaker": "contact",
+            "text": "Ils voudront tout de même une réponse simple."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Qu’ils viennent la chercher dans leurs propres pas."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Kre’len reprend son paquet avec l’ancienneté du passage ou la limite du dépôt que tu as choisi de décrire.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 75,
+      "recognition": "Kre’len reconnaît ton engagement dans « L’odeur après le soin »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Kre’len répond de son matériel sans accepter une causalité que les chasseurs n’ont pas observée.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Kre’len éloigne le tissu de la trace qu’on lui montre.",
+      "line": "Ils ont commencé leur histoire après les premières traces.",
+      "environmentalCue": "Une bande de nettoyage pend au bord d’un passage fréquenté."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Kre’len",
+      "role": "Soigneuse",
+      "visualRole": "healer"
+    }
+  },
+  {
+    "id": "pillar-jungle-q16",
+    "regionId": "pillar-jungle",
+    "number": 16,
+    "title": "La prise vue par-dessous",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Deux repères de témoignage se font face de part et d’autre d’une racine épaisse."
+    },
+    "premise": "Sha’en doit transmettre une chasse disputée par deux témoins placés à des niveaux différents. Aucun ne réclame la même scène. Le chasseur reprend leurs positions et choisit la limite qu’il demandera aux vivants de reconnaître.",
+    "giver": {
+      "name": "Sha’en",
+      "role": "Gardienne des récits",
+      "motive": "Préserver la chasse racontée sans donner aux témoins plus qu’ils n’ont vu.",
+      "limitedKnowledge": "Elle a entendu leurs récits, mais n’était présente à aucun des deux postes."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le regard du haut",
+        "objective": "Observer le passage depuis la première position.",
+        "revelation": "Une partie de l’approche disparaît derrière la racine.",
+        "commentary": "Il pouvait voir le coup et manquer ce qui le préparait.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le regard du dessous",
+        "objective": "Observer le même passage depuis le poste inférieur.",
+        "revelation": "La direction apparente du mouvement change avec le niveau.",
+        "commentary": "Il a vu une autre face sans forcément voir une autre chasse.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Ce que tu demandes aux témoins",
+        "objective": "Choisir la limite que tu défendras devant Sha’en.",
+        "revelation": "Les deux vues gardent des manques différents.",
+        "commentary": "Je ne vais pas les rendre aveugles pour sauver un seul récit.",
+        "choices": [
+          {
+            "label": "Séparer ce que chacun a vu",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le masque de terrain qui coupe chaque vue.",
+            "consequence": "Tu défends deux témoignages délimités.",
+            "nextCommentary": "Qu’ils disent où leur regard s’est arrêté.",
+            "id": "a",
+            "flag": "pillar-jungle-q16:a"
+          },
+          {
+            "label": "Garder le geste commun",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la portion réellement visible depuis les deux niveaux.",
+            "consequence": "Tu privilégies le minimum partagé par les deux témoins.",
+            "nextCommentary": "Ce morceau-là leur appartient à tous deux.",
+            "id": "b",
+            "flag": "pillar-jungle-q16:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le coup hors du regard",
+        "objective": "Examiner l’appui qui reste invisible depuis les deux postes.",
+        "revelation": "Un moment de la chasse échappe aux deux témoignages.",
+        "commentary": "Le chasseur a vécu une part que ses témoins n’ont pas eue.",
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Les repères séparés",
+        "objective": "Reprendre les repères des deux positions.",
+        "revelation": "Les places peuvent être nommées sans fusionner leurs vues.",
+        "commentary": "Je rends deux repères. Pas un œil impossible.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Laisser le chasseur finir",
+        "objective": "Présenter ton choix à Sha’en.",
+        "revelation": "Elle gardera une place pour la parole du chasseur entre les limites des témoins.",
+        "commentary": "Elle ne demande plus aux deux postes de gagner la chasse à sa place.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Lequel doit céder ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Chacun doit céder ce qu’il n’a pas vu."
+          },
+          {
+            "speaker": "contact",
+            "text": "Et le chasseur ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Il pourra enfin parler de la part qu’ils lui ont prise en racontant."
+          }
+        ],
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Sha’en demandera aux témoins de respecter les limites de regard que tu as défendues.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Sha’en reconnaît ton engagement dans « La prise vue par-dessous »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : les témoins peuvent soutenir une prise sans posséder tout le récit de son auteur.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Sha’en décale une plaque devant l’autre sans les réunir.",
+      "line": "Il pouvait voir le coup et manquer ce qui le préparait.",
+      "environmentalCue": "Deux repères de témoignage se font face de part et d’autre d’une racine épaisse."
+    },
+    "actionProfile": "respite",
+    "contact": {
+      "name": "Sha’en",
+      "role": "Gardienne des récits",
+      "visualRole": "archivist"
+    }
+  },
+  {
+    "id": "pillar-jungle-q17",
+    "regionId": "pillar-jungle",
+    "number": 17,
+    "title": "Le silence des hautes branches",
+    "tier": "elite",
+    "arc": {
+      "id": "pillar-jungle-arc-c",
+      "title": "L’appel que le vent retourne",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q12"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Le support du relais reste visible sur la crête sans renvoyer le fragment du dessous."
+    },
+    "premise": "Nesh’kesh veut reprendre la pièce terminale du relais sonore sur une crête Élite où les anciens appels cessent. Trois territoires d’adultes coupent le parcours. Le silence devient le cadre d’une chasse en six prises, pas le signe d’une présence surnaturelle.",
+    "giver": {
+      "name": "Nesh’kesh",
+      "role": "Veilleur",
+      "motive": "Reprendre un matériel de veille sans continuer d’attendre une réponse impossible.",
+      "limitedKnowledge": "Il connaît le trajet ancien du relais, pas les occupants des trois territoires actuels."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le relais muet",
+        "objective": "Examiner le premier support du relais Élite.",
+        "revelation": "Une portée de bois s’est rompue entre les deux niveaux du signal.",
+        "commentary": "Le silence a commencé dans le bois. Ma chasse commence dans les passages.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux de l’entrée haute",
+        "objective": "Vaincre les deux Traqueurs des racines du premier territoire Élite.",
+        "revelation": "Le premier territoire occupe les appuis qui entouraient l’arrivée du signal.",
+        "commentary": "Personne n’a crié pour me les annoncer.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "La pièce intermédiaire",
+        "objective": "Récupérer la pièce détachée du relais au-delà du premier territoire.",
+        "revelation": "Le dernier support se trouve encore plus loin que la rupture.",
+        "commentary": "La pièce cassée n’est pas encore le terme de sa voix.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux du passage central",
+        "objective": "Vaincre les deux Traqueurs des racines du deuxième territoire.",
+        "revelation": "Le passage central exige une chasse distincte de la reprise du premier support.",
+        "commentary": "Quatre prises. Le relais continue, lui aussi.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "La fin que tu lui rends",
+        "objective": "Choisir ce que tu rapporteras du support terminal.",
+        "revelation": "Le relais peut être décrit par son usage encore lisible ou par sa limite désormais nette.",
+        "commentary": "Je ne veux pas lui rapporter une nouvelle attente vide.",
+        "choices": [
+          {
+            "label": "Garder l’ancien usage",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le dernier support pour retrouver la direction qu’il desservait.",
+            "consequence": "Tu transmets la portée autrefois choisie par le veilleur.",
+            "nextCommentary": "Sa voix allait à une place précise.",
+            "id": "a",
+            "flag": "pillar-jungle-q17:a"
+          },
+          {
+            "label": "Garder la rupture définitive de cette portée",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le vide entre les deux derniers appuis du relais.",
+            "consequence": "Tu transmets la fin actuelle de cette liaison matérielle.",
+            "nextCommentary": "Ce silence-là n’attend pas une réponse.",
+            "id": "b",
+            "flag": "pillar-jungle-q17:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le territoire terminal",
+        "objective": "Atteindre le dernier support du relais.",
+        "revelation": "Deux adultes occupent les retraits autour du support final.",
+        "commentary": "Le silence n’a jamais signifié que j’étais seul.",
+        "id": "s6"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux du dernier support",
+        "objective": "Vaincre les deux Traqueurs des racines du troisième territoire.",
+        "revelation": "Six prises terminent la chasse autour de la portée matérielle du relais.",
+        "commentary": "Six adultes m’ont répondu sans un mot du vieux signal.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s7"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "La pièce terminale",
+        "objective": "Reprendre la pièce accessible du dernier support.",
+        "revelation": "Le relais peut revenir à Nesh’kesh avec son terme effectivement atteint.",
+        "commentary": "Je lui ramène ce qui devait finir là-haut.",
+        "id": "s8"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Reprendre la voix au hall",
+        "objective": "Rendre les pièces terminales à Nesh’kesh.",
+        "revelation": "Il reconnaît les six prises et la limite choisie du relais.",
+        "commentary": "Il me parle devant moi. C’est une voix à laquelle je peux répondre.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Plus haut, quelqu’un répondait-il ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Trois territoires occupés. Aucun porteur de ton fragment."
+          },
+          {
+            "speaker": "contact",
+            "text": "Alors le relais a vraiment trouvé son terme."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je te l’ai ramené. Le prochain signal demandera un autre ouvrage."
+          }
+        ],
+        "id": "s9"
+      }
+    ],
+    "delayedConsequence": "Nesh’kesh garde les pièces terminales et cesse d’attendre une réponse sur cette ancienne portée.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 79,
+      "recognition": "Nesh’kesh reconnaît ton engagement dans « Le silence des hautes branches »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Nesh’kesh peut clore une liaison ancienne sans prêter une intention au silence.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nesh’kesh incline la visière vers le bas au lieu d’appeler plus fort.",
+      "line": "Le silence a commencé dans le bois. Ma chasse commence dans les passages.",
+      "environmentalCue": "Le support du relais reste visible sur la crête sans renvoyer le fragment du dessous."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Nesh’kesh",
+      "role": "Veilleur",
+      "visualRole": "guard"
+    }
+  },
+  {
+    "id": "pillar-jungle-q18",
+    "regionId": "pillar-jungle",
+    "number": 18,
+    "title": "Une marque à ton niveau",
+    "tier": "elite",
+    "arc": {
+      "id": "pillar-jungle-arc-d",
+      "title": "La griffe de l’apprentie",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q13"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "La marque adulte de Khe’va est visible sur un repère revenu de la crête."
+    },
+    "premise": "Khe’va montre le terme adulte de l’appui jadis réutilisé par Ruk’ra. Trois territoires séparent le chasseur de la dernière marque. Il doit y mener sa propre chasse, puis choisir ce qu’un successeur pourra reprendre de ses passages sans devenir son imitateur.",
+    "giver": {
+      "name": "Khe’va",
+      "role": "Convoyeuse",
+      "motive": "Transmettre une préparation ouverte à d’autres corps sans promettre un trajet facile.",
+      "limitedKnowledge": "Elle connaît la marque haute, pas le prix actuel de ses trois territoires."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "La marque n’attend pas un enfant",
+        "objective": "Entendre Khe’va sur le parcours Élite adulte.",
+        "revelation": "La suite du portage appartient à une chasse d’adulte distincte de l’exercice de Ruk’ra.",
+        "commentary": "Je ne monte pas pour lui gagner une marque à l’avance.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Ce que l’apprentie a vu n’était que le premier appui."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Le reste ne lui est pas demandé."
+          },
+          {
+            "speaker": "contact",
+            "text": "Non. Le reste est ton choix."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors la marque que j’y rapporte devra être la mienne."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Le premier poids vivant",
+        "objective": "Affronter le Traqueur des racines au premier appui Élite.",
+        "revelation": "Le premier adulte exige une vraie prise avant de reprendre le portage ancien.",
+        "commentary": "L’appui ne m’a pas reconnu comme héritier.",
+        "encounter": {
+          "role": "guard",
+          "count": 1
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le support trop large",
+        "objective": "Examiner le support prévu pour une charge plus massive.",
+        "revelation": "Son usage actuel demande une adaptation plutôt qu’une imitation.",
+        "commentary": "Je peux utiliser sa force sans porter son ancien poids.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux du second appui",
+        "objective": "Vaincre les deux Traqueurs des racines qui tiennent le deuxième territoire.",
+        "revelation": "Le chasseur mène la seconde rencontre avec son propre corps et son équipement actuel.",
+        "commentary": "Trois prises sur un appui qui n’avait pas mes épaules.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Ce que tu laisses à comprendre",
+        "objective": "Choisir la part de ton passage que tu veux transmettre.",
+        "revelation": "La marque haute peut conserver un usage sans devenir un modèle obligatoire.",
+        "commentary": "Le suivant ne me devra pas mes gestes.",
+        "choices": [
+          {
+            "label": "Montrer l’adaptation",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la place qui permet de reprendre le support autrement.",
+            "consequence": "Tu défends une marque qui ouvre plusieurs usages.",
+            "nextCommentary": "Qu’il voie qu’un autre corps peut prendre une autre place.",
+            "id": "a",
+            "flag": "pillar-jungle-q18:a"
+          },
+          {
+            "label": "Montrer la limite",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le retrait que le support ne permet pas de surveiller.",
+            "consequence": "Tu défends une transmission qui nomme ce qu’elle laisse découvert.",
+            "nextCommentary": "Qu’il sache au moins ce que je n’ai pas pu couvrir.",
+            "id": "b",
+            "flag": "pillar-jungle-q18:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le dernier appui vivant",
+        "objective": "Atteindre les deux retraits proches de la marque haute.",
+        "revelation": "Deux adultes gardent la dernière portion du parcours.",
+        "commentary": "La marque me reste au-dessus de deux vraies réponses.",
+        "id": "s6"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux de la marque haute",
+        "objective": "Vaincre les deux Traqueurs des racines du dernier territoire.",
+        "revelation": "Cinq prises donnent au chasseur sa propre expérience de la voie adulte.",
+        "commentary": "Je peux maintenant parler de mon passage sans emprunter son poids.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une marque qui ne commande pas",
+        "objective": "Présenter à Khe’va le terme de ta chasse.",
+        "revelation": "Elle reconnaît la méthode choisie sans faire de la marque du chasseur une exigence pour l’apprentie.",
+        "commentary": "Elle garde l’exercice en bas et mes prises dans leur propre récit.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "À qui servira ta marque ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "À celui qui saura y chercher une possibilité, pas un ordre."
+          },
+          {
+            "speaker": "contact",
+            "text": "Ruk’ra la verra peut-être un jour."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Alors qu’elle puisse encore décider ce qu’elle en fait."
+          }
+        ],
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "Khe’va transmettra l’usage ou la limite de ta marque sans demander à Ruk’ra de reprendre ta chasse.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 81,
+      "recognition": "Khe’va reconnaît ton engagement dans « Une marque à ton niveau »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Khe’va distingue exercice accompagné et engagement adulte, puis laisse ouverte la reprise des appuis.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Khe’va pose plusieurs doigts à des hauteurs différentes.",
+      "line": "Ce que l’apprentie a vu n’était que le premier appui.",
+      "environmentalCue": "La marque adulte de Khe’va est visible sur un repère revenu de la crête."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Khe’va",
+      "role": "Convoyeuse",
+      "visualRole": "porter"
+    }
+  },
+  {
+    "id": "pillar-jungle-q19",
+    "regionId": "pillar-jungle",
+    "number": 19,
+    "title": "Le poste qui regarde les deux chasses",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Deux pistes se séparent sous un poste qui les domine toutes deux."
+    },
+    "premise": "Vesh’len veut garder un poste qui lui donne vue sur deux territoires. Il t’offre de les reprendre à sa place, puis de lui dire ce que son regard dominant perd au moment de rentrer. La chasse compte quatre prises et une décision sur ce qui mérite d’être gardé privé.",
+    "giver": {
+      "name": "Vesh’len",
+      "role": "Chasseur de retour",
+      "motive": "Conserver sa place favorite sans nier son coût au retour.",
+      "limitedKnowledge": "Il connaît les deux vues, pas les retraits actuels des adultes."
+    },
+    "estimatedMinutes": [
+      50,
+      70
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le meilleur regard",
+        "objective": "Observer les deux territoires depuis le poste de Vesh’len.",
+        "revelation": "Le poste voit les premières approches mais cache une partie de la remontée.",
+        "commentary": "Il a choisi de voir deux chasses avant de voir son retour.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux du premier regard",
+        "objective": "Vaincre les deux Traqueurs des racines du premier territoire.",
+        "revelation": "La première rencontre utilise le regard que Vesh’len vantait.",
+        "commentary": "Sa place était bonne pour ceux-là.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Garder la place ou son secret",
+        "objective": "Choisir ce que tu privilégies avant le second territoire.",
+        "revelation": "Le regard et le retour demandent deux positions différentes.",
+        "commentary": "Je ne peux pas tenir sa hauteur et mon retour dans le même pas.",
+        "choices": [
+          {
+            "label": "Lire le retour découvert",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis de remontée que le poste ne montre pas.",
+            "consequence": "Tu défends la responsabilité du retour avant la réputation du poste.",
+            "nextCommentary": "Je veux rentrer avec ma prise, pas seulement la voir tomber.",
+            "id": "a",
+            "flag": "pillar-jungle-q19:a"
+          },
+          {
+            "label": "Lire le second territoire",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les retraits de la deuxième chasse depuis le poste.",
+            "consequence": "Tu assumes de poursuivre l’avantage offensif de la place.",
+            "nextCommentary": "J’utiliserai encore son regard avant de payer ma remontée.",
+            "id": "b",
+            "flag": "pillar-jungle-q19:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "L’autre moitié de la place",
+        "objective": "Atteindre le second territoire sous le poste.",
+        "revelation": "Deux adultes utilisent des retraits différents de la première paire.",
+        "commentary": "Le même poste ne me donne pas les mêmes corps.",
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux du second regard",
+        "objective": "Vaincre les deux Traqueurs des racines du second territoire.",
+        "revelation": "Quatre prises achèvent les deux chasses visibles depuis le poste.",
+        "commentary": "Je peux lui dire ce qu’il voit. Il devra encore entendre ce qu’il manque.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le signe de remontée",
+        "objective": "Reprendre le repère qui marque la sortie commune des deux territoires.",
+        "revelation": "Le retour se décrit depuis un point que le poste ne dominait pas.",
+        "commentary": "La meilleure vue ne m’a pas dispensé de descendre.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La place entière",
+        "objective": "Présenter à Vesh’len l’avantage et le coût de son poste.",
+        "revelation": "Il reconnaît les quatre prises et le choix fait entre second regard et retour.",
+        "commentary": "Il défend encore sa place. Il cesse d’en faire tout le territoire.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu me la laisserais ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Elle ne m’appartient pas. Je te rends seulement ce qu’elle coûte."
+          },
+          {
+            "speaker": "contact",
+            "text": "Tu sais gâcher une belle hauteur."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je sais qu’il faut en revenir."
+          }
+        ],
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Vesh’len garde ses deux regards, mais devra aussi entendre la priorité que tu as donnée au retour.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 83,
+      "recognition": "Vesh’len reconnaît ton engagement dans « Le poste qui regarde les deux chasses »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Vesh’len peut défendre une position favorable en reconnaissant ce qu’elle laisse hors de son regard.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vesh’len regarde derrière son poste avant de regarder la piste.",
+      "line": "Il a choisi de voir deux chasses avant de voir son retour.",
+      "environmentalCue": "Deux pistes se séparent sous un poste qui les domine toutes deux."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Vesh’len",
+      "role": "Chasseur de retour",
+      "visualRole": "hunter"
+    }
+  },
+  {
+    "id": "pillar-jungle-q20",
+    "regionId": "pillar-jungle",
+    "number": 20,
+    "title": "Le poste qu’Or’rak te laisse",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Or’rak présente au hall le repère du poste qu’elle cesse d’attendre."
+    },
+    "premise": "Or’rak renonce à recommencer son ancienne attente depuis le même appui. Elle te cède une chasse sur trois territoires reliés, avec six adultes à affronter. Après les deux premières rencontres, tu choisiras ce que tu acceptes de lui transmettre de ta méthode avant d’achever la dernière.",
+    "giver": {
+      "name": "Or’rak",
+      "role": "Chasseuse",
+      "motive": "Obtenir un regard neuf sans prendre les victoires de celui qui l’apporte.",
+      "limitedKnowledge": "Elle connaît l’ancienne attente et ses deux échecs, pas les décisions du chasseur."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "hall",
+        "activity": "talk",
+        "title": "Le poste, pas la prise",
+        "objective": "Entendre Or’rak sur la chasse qu’elle laisse au chasseur.",
+        "revelation": "Elle cède l’engagement actuel et demande une part de lecture en retour.",
+        "commentary": "Elle veut savoir ce qui lui a échappé sans prendre mes mains.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Je te laisse le poste. La prise sera tienne."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Et ce que j’y apprends ?"
+          },
+          {
+            "speaker": "contact",
+            "text": "Je veux savoir pourquoi mon attente n’y vaut plus rien."
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je te répondrai avec ce que j’accepterai de montrer."
+          }
+        ],
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux sous l’attente",
+        "objective": "Vaincre les deux Traqueurs des racines du premier territoire.",
+        "revelation": "La première rencontre engage l’ancien poste sans finir le parcours.",
+        "commentary": "Attendre ici avait un prix. Commencer aussi.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le support changé",
+        "objective": "Observer l’appui qui rendait l’ancienne attente favorable.",
+        "revelation": "Le couvert ne masque plus la même partie de l’approche.",
+        "commentary": "Elle attendait le retour d’une bonne place qui avait déjà changé.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux du passage ouvert",
+        "objective": "Vaincre les deux Traqueurs des racines du deuxième territoire.",
+        "revelation": "Le chasseur mène une seconde rencontre dans l’ouverture que l’ancien couvert masquait.",
+        "commentary": "Je ne peux pas lui rendre son ancien couvert. Je peux choisir le mien.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "La part de ta méthode",
+        "objective": "Choisir ce qu’Or’rak recevra de ta chasse.",
+        "revelation": "Le dernier territoire peut être atteint par une lecture indépendante de son ancien poste.",
+        "commentary": "Elle m’a laissé sa place. Je ne lui dois pas tout mon regard.",
+        "choices": [
+          {
+            "label": "Partager ton nouvel angle",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’approche que tu acceptes de décrire à Or’rak.",
+            "consequence": "Tu transmets une part précise de ta méthode personnelle.",
+            "nextCommentary": "Elle pourra y placer son propre corps, pas copier le mien.",
+            "id": "a",
+            "flag": "pillar-jungle-q20:a"
+          },
+          {
+            "label": "Partager seulement la limite du poste",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le bord de couvert qui ne masque plus son ancienne approche.",
+            "consequence": "Tu gardes ton angle en lui donnant la cause matérielle de sa limite.",
+            "nextCommentary": "Elle saura ce qui a changé. Je garde ce que j’en ai fait.",
+            "id": "b",
+            "flag": "pillar-jungle-q20:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le territoire à toi",
+        "objective": "Atteindre les deux retraits au-delà du poste d’Or’rak.",
+        "revelation": "La dernière rencontre se tient hors de l’ancienne attente.",
+        "commentary": "Je finis là où son poste ne me donne plus rien.",
+        "id": "s6"
+      },
+      {
+        "location": "elite",
+        "activity": "hunt",
+        "title": "Les deux dernières prises",
+        "objective": "Vaincre les deux Traqueurs des racines du troisième territoire.",
+        "revelation": "Six prises terminent une chasse que le chasseur a conduite au-delà du poste reçu.",
+        "commentary": "Six prises. Une place reçue n’en possède aucune.",
+        "encounter": {
+          "role": "guard",
+          "count": 2
+        },
+        "id": "s7"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le repère rendu",
+        "objective": "Reprendre le repère de l’ancien poste sur le chemin du retour.",
+        "revelation": "Le repère peut être rendu à Or’rak avec la limite de transmission choisie.",
+        "commentary": "Je peux lui rendre son attente sans lui rendre mes pas.",
+        "id": "s8"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Deux chasseurs au même hall",
+        "objective": "Rapporter la chasse à Or’rak et assumer la part transmise.",
+        "revelation": "Elle reconnaît tes six prises et la limite personnelle de ton récit.",
+        "commentary": "Elle ne cherche pas à reprendre ce qu’elle m’avait laissé.",
+        "dialogue": [
+          {
+            "speaker": "contact",
+            "text": "Tu as compris mon attente ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Le couvert avait changé. Ta place regardait encore l’ancien terrain."
+          },
+          {
+            "speaker": "contact",
+            "text": "Et ton approche ?"
+          },
+          {
+            "speaker": "hunter",
+            "text": "Je t’ai choisi une part à entendre. Elle ne te ment pas."
+          }
+        ],
+        "id": "s9"
+      }
+    ],
+    "delayedConsequence": "Or’rak reçoit la part de méthode que tu as choisie et reconnaît les six prises comme les tiennes.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Or’rak reconnaît ton engagement dans « Le poste qu’Or’rak te laisse »."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : Or’rak peut céder une chasse et demander un retour d’expérience sans posséder toute la méthode du chasseur.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor",
+        "rpg-new-vegas"
+      ]
+    },
+    "presentation": {
+      "gesture": "Or’rak retire sa main d’un ancien repère et touche la racine humide.",
+      "line": "Je te laisse le poste. La prise sera tienne.",
+      "environmentalCue": "Or’rak présente au hall le repère du poste qu’elle cesse d’attendre."
+    },
+    "actionProfile": "hunt",
+    "contact": {
+      "name": "Or’rak",
+      "role": "Chasseuse",
+      "visualRole": "hunter"
+    }
+  }
+]

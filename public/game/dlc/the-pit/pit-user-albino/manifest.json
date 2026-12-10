@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-albino",
+  "fighterId": "user-albino",
+  "title": "Albino Predator — Dead End — Dead End — impasse sous la pluie",
+  "stageIds": [
+    "arena-dlc-user-albino-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2134,
+      "sha256": "6e140b981325a2534a628dee1a5eea1b0155eb6a58be1abc2a34bb43300bd83c"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 27644,
+      "sha256": "62d61f91b1250db78d4158e11a0668e7dfc5b8bdd5141a2cd058ce34080d83d6"
+    }
+  ],
+  "content": {
+    "id": "pit-user-albino",
+    "fighterId": "user-albino",
+    "title": "Albino Predator — Dead End — Dead End — impasse sous la pluie",
+    "sourceWork": "Comics et jeux — figurines NECA",
+    "sourceUrls": [
+      "https://store.necaonline.com/blogs/news/closer-look-predators-series-7-big-red-predator-action-figure",
+      "https://store.necaonline.com/blogs/san-diego-comic-con/sdcc-2013-exclusive-meet-the-albino-predator-action-figure",
+      "https://store.necaonline.com/blogs/news/174239303-shipping-predators-series-11-a-new-pacific-rim-action-figure-2-pack-and-tf2-blu-soldier-and-heavy",
+      "https://mediamikes.com/2011/02/interview-with-sandy-collora/",
+      "https://necaonline.com/2013/05/sdcc-2013-exclusive-meet-the-albino-predator-action-figure/"
+    ],
+    "continuityNote": "Même fan-film et même famille de lieu ; un décor commun, trois associations. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Albino Predator — Dead End entre en lice sur le terrain « Dead End — impasse sous la pluie ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-albino-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-albino-duel",
+        "slug": "duel",
+        "name": "Dead End — impasse sous la pluie · Albino Predator — Dead End",
+        "setting": "Impasse urbaine nocturne du fan-film, adaptation originale pour Big Red et les chasseurs associés.",
+        "sector": 0,
+        "visualTheme": "Dead End — impasse sous la pluie",
+        "landmarks": [],
+        "canonicalStatus": "Même fan-film et même famille de lieu ; un décor commun, trois associations. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#25313d",
+          "ground": "#494841",
+          "accent": "#bea57c"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-142-dead-end-alley",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-albino-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Albino Predator — Dead End dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-albino",
+        "role": "play-fighter",
+        "cosmeticReward": "user-albino-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-albino-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-albino-title-duel",
+        "type": "title",
+        "label": "Albino Predator — Dead End · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Dead End — impasse sous la pluie.",
+        "exclusiveToPack": "user-albino"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+.preparation, .flight { color: #e4e9dc; background: #102127; border: 1px solid #6d8d79; border-radius: 10px; padding: clamp(14px, 2.4vw, 24px); margin: 18px 0; min-width: 0; }
+.preparation *, .flight * { box-sizing: border-box; }
+.preparation h3, .flight h2 { color: #efe7c9; margin: 7px 0 14px; font-size: clamp(1.15rem, 3vw, 1.65rem); }
+.preparation p, .flight p { line-height: 1.65; font-size: .94rem; }
+.eyebrow { color: #9cc8b0; font-size: .73rem !important; letter-spacing: .1em; margin: 0; font-weight: 700; }
+.preparation button, .flight button { font: inherit; color: #f0edd3; background: #2b493c; border: 1px solid #aebd8a; border-radius: 6px; min-height: 44px; min-width: 44px; padding: 11px 16px; max-width: 100%; line-height: 1.4; cursor: pointer; touch-action: manipulation; }
+.preparation button:disabled, .flight button:disabled { opacity: .5; cursor: default; }
+.preparation button:focus-visible, .flight button:focus-visible { outline: 3px solid #e8d59b; outline-offset: 3px; }
+.preparation button:not(:disabled):hover, .flight button:not(:disabled):hover { background: #395f4e; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.notice { background: #3b2b21; border-left: 3px solid #c6a674; padding: 10px 12px; }
+.status { border-top: 1px solid #527562; padding-top: 12px; overflow-wrap: anywhere; }
+.flightView { display: block; width: 100%; height: auto; max-height: 350px; margin: 20px 0; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0; }
+.metrics div { border-left: 2px solid #779b7c; padding: 5px 12px; }
+.metrics dt { color: #b6c4b8; font-size: .8rem; }
+.metrics dd { margin: 6px 0 0; color: #eee8cd; font-weight: 650; }
+.note { font-size: .8rem !important; color: #b5c5b7; }
+@media (max-width: 600px) { .actions { display: grid; } .preparation button, .flight button { width: 100%; } .metrics { grid-template-columns: 1fr 1fr; gap: 10px; } .metrics div { padding-left: 9px; } }
+@media (prefers-contrast: more) { .preparation, .flight, .preparation button, .flight button { border-color: #d7e4c2; } .eyebrow, .metrics dt, .note { color: #e0ead8; } }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "scope": "Only two immutable native generated PNG Git blobs; no tree, commit, ref or pull request update.",
+  "tool": "github_create_blob",
+  "encoding": "base64",
+  "transport": "Original built-in image_gen data URL stored in functions.store; base64 decoded length matches native file size. Local git hash-object verified before and after the API calls.",
+  "blobs": [
+    {
+      "id": "valkyrie",
+      "path": "public/assets/produced-bodies/huntress-balanced-valkyrie-equipped-three-quarter-lot14.png",
+      "bytes": 2450165,
+      "sha": "b4a3e7cc56f7c4074e5a6e61a7fb5c61f215f43d",
+      "expectedGitBlobSha": "b4a3e7cc56f7c4074e5a6e61a7fb5c61f215f43d",
+      "verified": true
+    },
+    {
+      "id": "feral",
+      "path": "public/assets/produced-bodies/feral-balanced-prey-equipped-front-lot14.png",
+      "bytes": 1399261,
+      "sha": "3e26e77abd86774fc047f3a9e61445e0f30d2708",
+      "expectedGitBlobSha": "3e26e77abd86774fc047f3a9e61445e0f30d2708",
+      "verified": true
+    }
+  ],
+  "blobCount": 2,
+  "totalBytes": 3849426,
+  "nativePixelsModified": false,
+  "originalFilesModified": false,
+  "treesCreated": false,
+  "commitsCreated": false,
+  "refsModified": false,
+  "pullRequestsModified": false
+}

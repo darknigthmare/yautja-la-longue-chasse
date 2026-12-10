@@ -1,0 +1,132 @@
+[
+  {
+    "id": "ref11-silver-reference-sheet",
+    "calibratedGear": 14,
+    "bodyBounds": [
+      407,
+      906
+    ],
+    "sourceCenter": 242,
+    "baselineOffset": 0
+  },
+  {
+    "id": "ref12-crowned-cyber-hunter",
+    "calibratedGear": 15,
+    "bodyBounds": [
+      429,
+      816
+    ],
+    "sourceCenter": 260,
+    "baselineOffset": 3
+  },
+  {
+    "id": "ref13-silhouette-a",
+    "calibratedGear": 14,
+    "bodyBounds": [
+      451,
+      948
+    ],
+    "sourceCenter": 261,
+    "baselineOffset": 5
+  },
+  {
+    "id": "ref13-silhouette-b",
+    "calibratedGear": 12,
+    "bodyBounds": [
+      433,
+      873
+    ],
+    "sourceCenter": 241,
+    "baselineOffset": 1
+  },
+  {
+    "id": "ref13-silhouette-c",
+    "calibratedGear": 13,
+    "bodyBounds": [
+      416,
+      846
+    ],
+    "sourceCenter": 294,
+    "baselineOffset": 4
+  },
+  {
+    "id": "ref13-silhouette-d",
+    "calibratedGear": 15,
+    "bodyBounds": [
+      435,
+      892
+    ],
+    "sourceCenter": 258,
+    "baselineOffset": 7
+  },
+  {
+    "id": "ref13-silhouette-e",
+    "calibratedGear": 12,
+    "bodyBounds": [
+      445,
+      907
+    ],
+    "sourceCenter": 256,
+    "baselineOffset": 1
+  },
+  {
+    "id": "ref13-silhouette-f",
+    "calibratedGear": 12,
+    "bodyBounds": [
+      450,
+      919
+    ],
+    "sourceCenter": 263,
+    "baselineOffset": 3
+  },
+  {
+    "id": "ref14-blue-black-ornate",
+    "calibratedGear": 12,
+    "bodyBounds": [
+      436,
+      933
+    ],
+    "sourceCenter": 245,
+    "baselineOffset": 3
+  },
+  {
+    "id": "ref15-dark-maroon-blade",
+    "calibratedGear": 14,
+    "bodyBounds": [
+      427,
+      921
+    ],
+    "sourceCenter": 245,
+    "baselineOffset": 3
+  },
+  {
+    "id": "ref16-phantom",
+    "calibratedGear": 16,
+    "bodyBounds": [
+      426,
+      932
+    ],
+    "sourceCenter": 245,
+    "baselineOffset": 4
+  },
+  {
+    "id": "ref17-axe-cannon-statue",
+    "calibratedGear": 15,
+    "bodyBounds": [
+      421,
+      854
+    ],
+    "sourceCenter": 236,
+    "baselineOffset": 4
+  },
+  {
+    "id": "ref18-gold-blue-skull-belt",
+    "calibratedGear": 16,
+    "bodyBounds": [
+      445,
+      944
+    ],
+    "sourceCenter": 265,
+    "baselineOffset": 6
+  }
+]

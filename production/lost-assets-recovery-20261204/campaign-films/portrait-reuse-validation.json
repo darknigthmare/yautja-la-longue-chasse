@@ -1,0 +1,80 @@
+{
+  "schema": "yautja.film-static-portrait-reuse.validation.v1",
+  "date": "2026-12-04",
+  "baselineCommit": "55814456bd4751b6a36c6f98aca3b09566f3b978",
+  "status": "PASS",
+  "inputs": [
+    {
+      "path": "scripts/lib/archive-film-visuals-20261204.mjs",
+      "bytes": 26883,
+      "sha256": "92f9d79e59f64209bd47a60eecc549b1e5ffe1d266f2b6eb5dc05a940e65fa70"
+    },
+    {
+      "path": "scripts/qa-film-visuals-20261204.mjs",
+      "bytes": 17631,
+      "sha256": "35632b642b11937acc41de1773e73e58b96a9b2c46eabf69ceaa3535bef58269"
+    },
+    {
+      "path": "tests/archive-film-visuals-20261204.test.mjs",
+      "bytes": 14125,
+      "sha256": "0ea3f4fbdb8f6644e6b10e740c803f0a229b2a3cff752e68b28c12a98f84ecf7"
+    },
+    {
+      "path": "production/lost-assets-recovery-20261204/campaign-films/portrait-reuse.json",
+      "bytes": 5304,
+      "sha256": "2c5e815e061e4e370c878b19a955646389c02d03ba2fbbf0de9efb6749731235"
+    }
+  ],
+  "changes": {
+    "fixedConsultationCards": 3,
+    "newGenerations": 0,
+    "newImageFiles": 0,
+    "combatStateChanges": 0,
+    "artisticApprovalChanges": 0
+  },
+  "tests": {
+    "command": "node --test --test-concurrency=1 tests/archive-film-visuals-20261204.test.mjs tests/avp-film-visuals-20261204.test.mjs tests/archive-dlc-runtime.test.mjs",
+    "passed": 20,
+    "failed": 0,
+    "log": "production/lost-assets-recovery-20261204/campaign-films/portrait-reuse-tests.txt"
+  },
+  "lint": {
+    "command": "./node_modules/.bin/eslint scripts/lib/archive-film-visuals-20261204.mjs scripts/qa-film-visuals-20261204.mjs tests/archive-film-visuals-20261204.test.mjs",
+    "status": "PASS"
+  },
+  "browser": {
+    "script": "scripts/qa-film-visuals-20261204.mjs",
+    "report": "production/lost-assets-recovery-20261204/campaign-films/browser-static-portraits-20261204/report.json",
+    "reportSha256": "7908ba74c735714ac1082f570e541c45d92fceae1f635b586a24d2c29c8351be",
+    "passed": 22,
+    "failed": 0,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "repositoryInputs": 15,
+    "preparedRuntimeInputs": 378,
+    "allInputHashesRechecked": true,
+    "desktopCsp": true,
+    "screenshotsVisuallyInspected": [
+      "predator-2-1990-existing-static-portraits.png",
+      "killer-of-killers-existing-static-portraits.png"
+    ]
+  },
+  "independentReview": {
+    "reviewer": "separate implementation-review agent",
+    "status": "no-blocker",
+    "checks": [
+      "Three native PNG dimensions, SHA256 and Git blobs agree with the receipt.",
+      "City Hunter is the active exact NECA V44 variant; Oni and Warlord are the existing V5 static plates.",
+      "DOM-only pack-specific insertion; idempotent on reopen; no Canvas bank registration or validated/humanApproval write.",
+      "Ten archive-film-visuals tests independently passed.",
+      "Final text-only qualification of the historical P2 introduction reviewed.",
+      "Final browser report read: 22 checks, 15 repository input hashes independently rechecked."
+    ]
+  },
+  "limits": [
+    "Static consultation portraits only; combat still uses the original procedural actors or animation strips.",
+    "Artistic status is unchanged; no official or 1:1 fidelity certification.",
+    "Later KOK rooms are selected by existing QA fixtures; this is not a full campaign playthrough.",
+    "No global TypeScript check, production build, deployment, commit, or ref operation performed for this scoped change."
+  ]
+}

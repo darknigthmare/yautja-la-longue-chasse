@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "51e5bed1471a7146a91556999534c06c7056f65e",
+  "manifest": "app/game/data/producedBodyStudies.json",
+  "manifestSha256": "e9585296c9c5ef2ca952d64b01455fa8f58ae8aa0a483292428c57e4039fd8ec",
+  "originalAssetCount": 23,
+  "retainedAssetCount": 25,
+  "historicalManifestRowsUnchanged": true,
+  "historicalPngsByteIdentical": true,
+  "nativePixelEdits": 0,
+  "archivePolicies": [
+    {
+      "studyId": "super-balanced-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Images et preuves antérieures conservées ; aucune équivalence canonique ou validation 1:1 acquise."
+    },
+    {
+      "studyId": "huntress-balanced-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Cette étude ne représente pas la Valkyrie équipée de Hunting Grounds. Images et preuves antérieures conservées."
+    },
+    {
+      "studyId": "huntress-lean-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Aucune correspondance à une corpulence canonique de Valkyrie n’est établie. Images et preuves antérieures conservées."
+    },
+    {
+      "studyId": "elder-balanced-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude équipée de Greyback est une référence individuelle distincte. Images et preuves antérieures conservées."
+    },
+    {
+      "studyId": "elder-powerful-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. Aucune correspondance à une corpulence canonique de Greyback n’est établie. Images et preuves antérieures conservées."
+    },
+    {
+      "studyId": "young-lean-training",
+      "disposition": "archived-noncanonical-clothing",
+      "reason": "LOT12 : tenue humaine anthracite originale retirée des références proposées. L’étude de novice adulte ne devient pas une référence canonique de Scar. Images et preuves antérieures conservées."
+    },
+    {
+      "studyId": "berserker-neca-equipped-lot12",
+      "disposition": "archived-reference-mismatch",
+      "reason": "LOT12 : tentative conservée uniquement dans les archives après comparaison à la source NECA. Tête, mandibules et thorax amplifiés, plaques et coiffure réinterprétées, lame issue du poing non démontrée par la référence. Aucun remplacement actif du Berserker existant et aucune fidélité 1:1 validée."
+    }
+  ],
+  "historicalProductionReports": {
+    "checkedPresentFiles": 71,
+    "changedFiles": [],
+    "notMaterializedFiles": []
+  },
+  "assets": [
+    {
+      "id": "classic-balanced-city-reference-body",
+      "studyId": "city-hunter-equipped-archive",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "313b2dcb7351ac37c991a37f57f9e8abb10a75280bc4d033838b9bf3f5177c20",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "super-balanced-berserker-reference-body",
+      "studyId": "berserker-equipped-archive",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "ccf70a94e59f8cd4198b0f24caad153fd146e8116cc81031ea303f8f7760667a",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-balanced-greyback-reference-body-lot08",
+      "studyId": "elder-greyback-reference",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "f0a5497143581b11d954fe500848b942de2996fe86330bcdb6949a1ff0852870",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "super-balanced-neutral-working-template-front-lot08",
+      "studyId": "super-balanced-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "6908ef93116214d2356eb26440b5f694aab88a248cf5acd7b76f278de94638c4",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "huntress-balanced-training-front-lot09",
+      "studyId": "huntress-balanced-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "3d12283a8f4ae928187c2cd16c0951588df04e6842ba2bb3330741de78f0760e",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "huntress-lean-training-front-lot09",
+      "studyId": "huntress-lean-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "872f20732bdf99d0d15332db22d624bc0e9c88d2f0ed2427ab754f84b545b081",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-balanced-training-front-lot09",
+      "studyId": "elder-balanced-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "1ef7fdb2f18d9fac881628dfbc3ded7fedb10604dab296cc106de71d18e48da0",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-powerful-training-front-lot09",
+      "studyId": "elder-powerful-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "0a6d5ac56b3e306e27e7f2ecf0b027e700403bf051c4946d3c0677d43e481cb2",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "young-lean-training-front-lot09",
+      "studyId": "young-lean-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "a3905d09542304c698bf200d1da5b1ae542ee7a0a70ef6d729ea4a965eec04b1",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-balanced-training-profile-left-lot10",
+      "studyId": "elder-balanced-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "b53e6078c02e197f88d7c01bf98386ec804a2affd8fd0dc157faaa13e7811685",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-balanced-training-profile-right-lot10",
+      "studyId": "elder-balanced-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "80b4b19b4fa2c667c5cc524eca7e0a8292da5328ea67577e7915c6277e71e29f",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-balanced-training-rear-lot10",
+      "studyId": "elder-balanced-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "11fc62357aad40106bb8e413df989b2b60a24eb47767d7964c61542cf3807eb1",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "huntress-balanced-training-profile-left-lot10",
+      "studyId": "huntress-balanced-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "e2fb89c274dddb64449477033c9bb724186be74457aad438d675d4216d9da8e4",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "huntress-balanced-training-profile-right-lot10",
+      "studyId": "huntress-balanced-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "9f89f6559f2c5779a3d4bc2a4b39a4c98f351770ba403ce9a1b320787d199d71",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "young-lean-training-profile-left-lot10",
+      "studyId": "young-lean-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "e474bd8da01b50e217bb77bbc6177c3896102b0eebaff2dd755ab6a6d2dbebe6",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "young-lean-training-profile-right-lot10",
+      "studyId": "young-lean-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "397f568a00cbc6a45abd5ecfa4ee0f27120eef1893ddf069f3d343f6425d7b14",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "young-lean-training-rear-lot10",
+      "studyId": "young-lean-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "34dce57c8cf243ffb3a2767f2931aaa68e16f2e1a5473cad1984b3e72dfcd820",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-powerful-training-profile-left-lot11",
+      "studyId": "elder-powerful-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "1341ade4a501685e6614a716b7d7d76a1129a28063723fa37e9225c2789331a6",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-powerful-training-profile-right-lot11",
+      "studyId": "elder-powerful-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "02bf962b4f7f10f518e5da404c164a9bb0618cc55d77e63043897101f92767f4",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "elder-powerful-training-rear-lot11",
+      "studyId": "elder-powerful-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "7a4fb157dbdda0669ba21fe840fe6f6eea96fbd4d032c88537f94ae2cb2a6ac9",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "huntress-lean-training-profile-left-lot11",
+      "studyId": "huntress-lean-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "e0008a2279892fad4d5ad1fb755f37f7c1addb5bfd05228ad9ad90cdf5c1d423",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "huntress-lean-training-profile-right-lot11",
+      "studyId": "huntress-lean-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "9bc521fc792de47b9c6a88d3a8d2e23cfdb597bc31004696f081100fea6de53b",
+      "nativePixelsModified": false
+    },
+    {
+      "id": "super-balanced-training-profile-left-lot11",
+      "studyId": "super-balanced-training",
+      "originalManifestRowUnchanged": true,
+      "nativeSha256": "5339cd51cbd25fd164371c40bb0fb32b607ac8fbbfafd76fbfa9e79bb0832739",
+      "nativePixelsModified": false
+    }
+  ]
+}
