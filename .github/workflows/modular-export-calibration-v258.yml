@@ -1,0 +1,100 @@
+{
+  "name": "Modular export — source-pinned V258 muzzle and native package bytes",
+  "on": {
+    "push": {
+      "paths": [
+        "scripts/export-modular-weapons.mjs",
+        "scripts/lib/modular-export-calibration-v258.mjs",
+        "tests/modular-export-calibration-v258.test.mjs",
+        "app/game/data/hunterMuzzleFlashV258.json",
+        "app/game/data/producedArsenal.json",
+        "app/game/data/modularWeaponKits.json",
+        "production/modular-weapons-20261207/**",
+        ".github/workflows/modular-export-calibration-v258.yml"
+      ]
+    },
+    "pull_request": {
+      "paths": [
+        "scripts/export-modular-weapons.mjs",
+        "scripts/lib/modular-export-calibration-v258.mjs",
+        "tests/modular-export-calibration-v258.test.mjs",
+        "app/game/data/hunterMuzzleFlashV258.json",
+        "app/game/data/producedArsenal.json",
+        "app/game/data/modularWeaponKits.json",
+        "production/modular-weapons-20261207/**",
+        ".github/workflows/modular-export-calibration-v258.yml"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "modular-export-calibration-v258-${{ github.event.pull_request.number || github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "portable": {
+      "name": "Exact current export metadata and original native bytes",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 25,
+      "env": {
+        "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "MODULAR_EXPORT_PACKAGE_DIR": "${{ runner.temp }}/modular-export-calibration-v258",
+        "MODULAR_EXPORT_REQUIRE_PACKAGE": "1",
+        "MODULAR_EXPORT_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}",
+        "MODULAR_EXPORT_RECEIPT_PATH": "outputs/qa-modular-export-calibration-v258/receipt.json"
+      },
+      "steps": [
+        {
+          "name": "Checkout the exact source and bounded native package inputs",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.event.pull_request.head.sha || github.sha }}",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/*\n!/*/\n/app/\n/types/\n/content/**/*.json\n/public/**/*.json\n/public/assets/produced-arsenal/\n/public/assets/modular-weapons/\n/production/modular-weapons-20261207/\n/docs/**/*.md\n/docs/**/*.json\n/scripts/export-modular-weapons.mjs\n/scripts/lib/modular-export-calibration-v258.mjs\n/tests/modular-export-calibration-v258.test.mjs\n"
+          }
+        },
+        {
+          "name": "Node 24 with the existing dependency lock",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Install without dependency lifecycle scripts",
+          "run": "npm ci --ignore-scripts --no-audit --no-fund"
+        },
+        {
+          "name": "Lint the current exporter and its targeted contract",
+          "run": "npx eslint --max-warnings=0 scripts/export-modular-weapons.mjs scripts/lib/modular-export-calibration-v258.mjs tests/modular-export-calibration-v258.test.mjs"
+        },
+        {
+          "name": "Build the actual portable package with the unchanged complete asset comparison",
+          "run": "node scripts/export-modular-weapons.mjs \"$MODULAR_EXPORT_PACKAGE_DIR\""
+        },
+        {
+          "name": "Verify current calibration, refusal cases, archived metadata and every native PNG",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-modular-export-calibration-v258\nnode --test --test-reporter=spec tests/modular-export-calibration-v258.test.mjs 2>&1 | tee outputs/qa-modular-export-calibration-v258/tests.log"
+        },
+        {
+          "name": "Preserve exact-source metadata receipts",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "modular-export-calibration-v258-${{ github.event.pull_request.head.sha || github.sha }}",
+            "path": "outputs/qa-modular-export-calibration-v258/\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/native-geometry.json\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/export-calibration-v258.json\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/historical-compiled-arsenal.json\n",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ]
+    }
+  }
+}
