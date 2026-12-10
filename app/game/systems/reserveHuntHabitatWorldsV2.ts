@@ -3,6 +3,8 @@
 import { RESERVE_HABITAT_ART_V1 as ART, RESERVE_HABITAT_SCENES_V1, reserveHuntHabitatSceneV1,
   type ReserveHabitatCoverV1, type ReserveHabitatSceneV1 } from './reserveHuntHabitatWorldsV1';
 import type { ReserveHabitatPerchV2 } from './reserveHuntHabitatGeometryV2';
+import { RESERVE_HUNT_WORLDS_V3 } from './reserveHuntWorldsV2';
+import { buildReserveExpanseHabitatV3, reserveOriginalIdV3 } from './reserveHuntExpanseV3';
 
 export interface ReserveHabitatSceneV2 extends Omit<ReserveHabitatSceneV1, 'perches'> {
   perches: readonly ReserveHabitatPerchV2[];
@@ -149,6 +151,9 @@ export const RESERVE_HABITAT_ADDITIONAL_SCENES_V2: readonly ReserveHabitatSceneV
   ]),
 ];
 export const RESERVE_HABITAT_SCENES_V2: readonly ReserveHabitatSceneV2[] = [...RESERVE_HABITAT_SCENES_V1, ...RESERVE_HABITAT_ADDITIONAL_SCENES_V2];
+export const RESERVE_HABITAT_SCENES_V3: readonly ReserveHabitatSceneV2[] = RESERVE_HUNT_WORLDS_V3.flatMap(world =>
+  world.scenes.map(scene => buildReserveExpanseHabitatV3(scene, RESERVE_HABITAT_SCENES_V2.find(habitat => habitat.sceneId === reserveOriginalIdV3(scene.id))!)));
 export function reserveHuntHabitatSceneForRulesV1(sceneId: string, version: 1 | 2 | 3 = 1): ReserveHabitatSceneV2 | undefined {
-  return version === 3 ? RESERVE_HABITAT_SCENES_V2.find(scene => scene.sceneId === sceneId) : reserveHuntHabitatSceneV1(sceneId);
+  return version === 3 ? RESERVE_HABITAT_SCENES_V2.find(scene => scene.sceneId === sceneId)
+    ?? RESERVE_HABITAT_SCENES_V3.find(scene => scene.sceneId === sceneId) : reserveHuntHabitatSceneV1(sceneId);
 }

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "tool": "image_gen.imagegen",
+  "disclosure": "These briefs record the production constraints after generation; they are not a verbatim log of the earlier tool requests. The later Spiked face correction preserves its exact submitted prompt in spiked-head-generation.json.",
+  "defaults": {
+    "transparent_background": true,
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  },
+  "briefs": [
+    {
+      "asset": "/assets/produced-bodies/classic-balanced-workshop-rear-v264.png",
+      "generatedFile": "exec-2fbe9973-218a-455d-b707-371409c2cb87.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create a transparent rear-view sprite using the supplied front-view body as the game reference. Preserve the entire silhouette, relative anatomy, skin palette, painterly 2D rendering and pelvis garment. Orthographic rear view, full body and feet in frame. Reconstruct unseen back surfaces; do not claim an official measured turnaround. No added armor, weapons, labels or environment."
+    },
+    {
+      "asset": "/assets/produced-bodies/super-balanced-workshop-rear-v264.png",
+      "generatedFile": "exec-d503a925-7d6d-442f-87dd-e22bcac47b46.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create a transparent rear-view sprite using the supplied front-view body as the game reference. Preserve the entire silhouette, relative anatomy, skin palette, painterly 2D rendering and pelvis garment. Orthographic rear view, full body and feet in frame. Reconstruct unseen back surfaces; do not claim an official measured turnaround. No added armor, weapons, labels or environment."
+    },
+    {
+      "asset": "/assets/produced-bodies/feral-balanced-workshop-rear-v264.png",
+      "generatedFile": "exec-73de0b65-5d7f-4aaa-8f6e-0837eff29310.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create a transparent rear-view sprite using the supplied front-view body as the game reference. Preserve the entire silhouette, relative anatomy, skin palette, painterly 2D rendering and pelvis garment. Orthographic rear view, full body and feet in frame. Reconstruct unseen back surfaces; do not claim an official measured turnaround. No added armor, weapons, labels or environment."
+    },
+    {
+      "asset": "/assets/produced-bodies/huntress-balanced-workshop-rear-v264.png",
+      "generatedFile": "exec-479fc77c-0c73-4c58-aeba-c5700565b2d4.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create a transparent rear-view sprite using the supplied front-view body as the game reference. Preserve the entire silhouette, relative anatomy, skin palette, painterly 2D rendering and pelvis garment. Orthographic rear view, full body and feet in frame. Reconstruct unseen back surfaces; do not claim an official measured turnaround. No added armor, weapons, labels or environment."
+    },
+    {
+      "asset": "/assets/produced-bodies/elder-balanced-workshop-rear-v264.png",
+      "generatedFile": "exec-642a63f0-c296-4ee7-b300-68533b4b85ec.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create a transparent rear-view sprite using the supplied front-view body as the game reference. Preserve the entire silhouette, relative anatomy, skin palette, painterly 2D rendering and pelvis garment. Orthographic rear view, full body and feet in frame. Reconstruct unseen back surfaces; do not claim an official measured turnaround. No added armor, weapons, labels or environment."
+    },
+    {
+      "asset": "/assets/produced-bodies/young-balanced-workshop-rear-v264.png",
+      "generatedFile": "exec-5f66e084-bb8d-4763-9a98-71b45a4395db.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create a transparent rear-view sprite using the supplied front-view body as the game reference. Preserve the entire silhouette, relative anatomy, skin palette, painterly 2D rendering and pelvis garment. Orthographic rear view, full body and feet in frame. Reconstruct unseen back surfaces; do not claim an official measured turnaround. No added armor, weapons, labels or environment."
+    },
+    {
+      "asset": "/assets/produced-bodies/hornhead-balanced-workshop-rear-v264.png",
+      "generatedFile": "exec-89bb8d86-5792-4a13-b2fd-632470fc5657.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create a transparent rear-view sprite using the supplied front-view body as the game reference. Preserve the entire silhouette, relative anatomy, skin palette, painterly 2D rendering and pelvis garment. Orthographic rear view, full body and feet in frame. Reconstruct unseen back surfaces; do not claim an official measured turnaround. No added armor, weapons, labels or environment."
+    },
+    {
+      "asset": "/assets/produced-bodies/spiked-balanced-workshop-rear-v264.png",
+      "generatedFile": "exec-b1f4a734-1f8f-44f2-8f7a-a29f4466385f.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create a transparent rear-view sprite using the supplied front-view body as the game reference. Preserve the entire silhouette, relative anatomy, skin palette, painterly 2D rendering and pelvis garment. Orthographic rear view, full body and feet in frame. Reconstruct unseen back surfaces; do not claim an official measured turnaround. No added armor, weapons, labels or environment."
+    },
+    {
+      "asset": "/assets/produced-bodies/upgraded-balanced-workshop-rear-v264.png",
+      "generatedFile": "exec-26227492-cd6a-4fa2-bb05-bf787600a297.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create a transparent rear-view sprite using the supplied front-view body as the game reference. Preserve the entire silhouette, relative anatomy, skin palette, painterly 2D rendering and pelvis garment. Orthographic rear view, full body and feet in frame. Reconstruct unseen back surfaces; do not claim an official measured turnaround. No added armor, weapons, labels or environment."
+    },
+    {
+      "asset": "/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png",
+      "generatedFile": "exec-652b2ff7-8cfd-4a63-a5ea-0af3e96d51d7.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create an unarmored Assassin/Upgraded Yautja game body using the official NECA reference, without the protective exoskin. Keep broad shoulders, tall alien cranium, four mandibles, long arms, the distinctive leg silhouette and an opaque pelvis garment. Correct toy-joint seams to organic anatomy. Whole body, neutral front stance, transparent background, no armor or weapons. No franchise 1:1 certification."
+    },
+    {
+      "asset": "/assets/workshop-v264/ring-bronze.png",
+      "generatedFile": "exec-484c6e33-4138-45b7-9009-4515466cf7ea.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create four separate Yautja dreadlock ornaments on a transparent 2-by-2 atlas: bronze cuff, bone cuff, leather clan wrap, and small fang pendant. Realistic hand-painted 2D, consistent lighting, isolated individual cells, no text or background. These are original clan ornaments, not claimed replicas of named PHG items."
+    },
+    {
+      "asset": "/assets/workshop-v264/ring-bone.png",
+      "generatedFile": "exec-484c6e33-4138-45b7-9009-4515466cf7ea.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create four separate Yautja dreadlock ornaments on a transparent 2-by-2 atlas: bronze cuff, bone cuff, leather clan wrap, and small fang pendant. Realistic hand-painted 2D, consistent lighting, isolated individual cells, no text or background. These are original clan ornaments, not claimed replicas of named PHG items."
+    },
+    {
+      "asset": "/assets/workshop-v264/clan-wrap.png",
+      "generatedFile": "exec-484c6e33-4138-45b7-9009-4515466cf7ea.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create four separate Yautja dreadlock ornaments on a transparent 2-by-2 atlas: bronze cuff, bone cuff, leather clan wrap, and small fang pendant. Realistic hand-painted 2D, consistent lighting, isolated individual cells, no text or background. These are original clan ornaments, not claimed replicas of named PHG items."
+    },
+    {
+      "asset": "/assets/workshop-v264/tooth-charm.png",
+      "generatedFile": "exec-484c6e33-4138-45b7-9009-4515466cf7ea.png",
+      "briefType": "production-brief-reconstruction",
+      "brief": "Create four separate Yautja dreadlock ornaments on a transparent 2-by-2 atlas: bronze cuff, bone cuff, leather clan wrap, and small fang pendant. Realistic hand-painted 2D, consistent lighting, isolated individual cells, no text or background. These are original clan ornaments, not claimed replicas of named PHG items."
+    }
+  ],
+  "upgradedDreads": {
+    "generatedFile": "exec-f0db7c30-b9b9-4a33-b217-d2d9c5e38e72.png",
+    "briefType": "production-brief-reconstruction",
+    "brief": "A separate symmetric rear-curtain dread accessory fitted to the new Upgraded front head, black strands and rust-red cuffs, with a transparent central head opening; same perspective and hand-painted material as the body. Preserve alpha."
+  },
+  "mechanicalExports": "The four ornament cells and fifteen Upgraded body windows are exported by the scripts from authored source images. Exporting them is not counted as additional image generation."
+}

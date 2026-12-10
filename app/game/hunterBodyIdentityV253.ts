@@ -6,6 +6,7 @@ import type { HunterAppearance } from "./types";
 export const HUNTER_MORPHOLOGY_ASSETS_V250: Readonly<Record<string, string>> = Object.freeze({
   "spiked-tail-kenner": "observations-spiked-tail",
   "hornhead-life-and-death": "observations-hornhead",
+  "assassin-upgrade-screen": "observations-upgraded",
   "bone-crown-user-reference": "observations-bone-crown",
 });
 

@@ -119,7 +119,8 @@ test('le vrai renderer raccorde masques et appels au manifeste sans toucher au p
   save.profile.hunterName = 'Darknigthmare';
   const prey = [{ id: 'stasis:1:sere-voss', definitionId: 'sere-voss', source: 'stasis' },
     { id: 'stasis:2:cryostalker', definitionId: 'nivalis-cryostalker', source: 'stasis' }];
-  const draft = { ...state.draft, equipment: 'standard', headStartSeconds: 0,
+  // Retain the historical close formation that deliberately exercises canopy occlusion.
+  const draft = { ...state.draft, worldId: 'vharuun', equipment: 'standard', headStartSeconds: 0,
     preyIds: prey.map(actor => actor.id), allyIds: ['karhek', 'saketh'] };
   let field = createReserveHuntFieldV1({ runId: `reserve:${owner}:1`, shipId: 'game-preserve-ship', draft,
     loadout: save.loadout, paidCost: 124, launchRevision: 1, prey,

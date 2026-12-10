@@ -139,7 +139,7 @@ export function chromaticCanvasSourceV113(
   // Biomasks already remove their inherited primary in biomaskZoneColorsV148.
   let color = channel !== "biomask" && zones?.primary === material.color ? null : material.color;
   if (!color && !texture) {
-    const zoned = zones ? pieceCanvasSourceV148(original, zones, placement, baseFilter) : null;
+    const zoned = zones ? pieceCanvasSourceV148(original, zones, placement, baseFilter, { skinContinuous: channel === "skin" }) : null;
     if (zoned) return zoned;
     // Pixel access can be unavailable (privacy settings, tainted canvas). The
     // existing single-channel pigment still works in that case.
@@ -194,7 +194,7 @@ export function chromaticCanvasSourceV113(
     ctx.fillRect(0,0,CANVAS_W,CANVAS_H);
   }
   if (zones) {
-    const overlay = pieceCanvasSourceV148(original, zones, placement, baseFilter, { untintedTransparent: true });
+    const overlay = pieceCanvasSourceV148(original, zones, placement, baseFilter, { untintedTransparent: true, skinContinuous: channel === "skin" });
     if (overlay) {
       // Keep the material's grain visible inside pigments and leave the
       // unpainted zones available for the shell finish.

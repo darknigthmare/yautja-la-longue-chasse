@@ -35,6 +35,8 @@ import type { YautjaVocalAudio, YautjaVocalFactory, YautjaVocalCue, YautjaVocalR
 import { drawHunterMaskEyes } from "./hunterMaskEyes";
 import { compositeHunterCloak } from "./hunterCloakCanvas";
 import { decorateHunterFaceRaster } from "./hunterFaceDecorations";
+import { hunterFaceSampleV264 } from "./hunterFaceAnatomyV264";
+import { drawUserHunterFaceV264 } from "./userHunterFaceCanvasV264";
 import { composeYautjaFacialRasterV267 } from "./facialCanvasV267";
 import { yautjaMaskHasLensesV267, selectedYautjaCloakProfile, normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 
@@ -311,6 +313,7 @@ import { hunterNativeAccessoryForCutSource, hunterNativeAccessorySourceTransform
   hunterNativeAccessoryTransform, loadHunterNativeAccessory } from "./hunterNativeAccessories";
 import { hunterBodyPartColorV62, hunterBodyPartClipV62, type HunterLayerPlacement } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_SOURCE_ROOT as HUNTER_DREAD_ROOT, solveHunterDreadsV63, solveHunterSideDreadsV145, stepHunterDreadsV63, type HunterDreadDriveV1 } from "./hunterDreadsV63";
+import { HUNTER_DREAD_ADORNMENT_ART_V264, hunterDreadAdornmentLayersV264, drawHunterDreadAdornmentV264 } from "./hunterDreadAdornmentsV264";
 import { chromaticCanvasSourceV113 } from "./hunterChromaticCanvasV113";
 import { decalCanvasSourceV133 } from "./decalCanvasV133.ts";
 import type { YautjaDecalZoneV133 } from "./yautjaDecalsV133.ts";
@@ -1202,6 +1205,11 @@ function queueProducedArsenalRuntime(
   bank: AssetBank,
   queueImage: (path: string, assign: (image: HTMLImageElement | null) => void) => void,
 ): void {
+  const adornmentId = appearance.dreadAdornmentIdV180;
+  if (!bank.bareBiomaskInspectionV1 && adornmentId && adornmentId !== "none") {
+    const source = HUNTER_DREAD_ADORNMENT_ART_V264[adornmentId];
+    queueImage(source, image => { bank.hunterProducedArsenal[source] = image; });
+  }
   for (const visual of producedArsenalRuntimeVisuals(appearance, loadout)) {
     queueImage(visual.src, image => {
       bank.hunterProducedArsenal[visual.id] = image?.naturalWidth === visual.width &&
@@ -6536,7 +6544,9 @@ function drawRegisteredHunterLayer(
   // mesh and shared wrap/pattern buffers remain live across frames.
   if (facePainted || decorated || recolored) markVisionImageImmutable(sourceRaster);
   const articulated = options.facialPerformanceV267 && options.placement
-    ? composeYautjaFacialRasterV267(sourceRaster, options.placement, options.facialPerformanceV267, !!(facePainted || decorated || recolored))
+    ? composeYautjaFacialRasterV267(sourceRaster, options.placement,
+        options.chromatics ? hunterFaceSampleV264(options.facialPerformanceV267, options.chromatics.appearance) : options.facialPerformanceV267,
+        !!(facePainted || decorated || recolored))
     : null;
   context.drawImage(
     articulated ?? sourceRaster,
@@ -7502,6 +7512,7 @@ function drawUserHunterInHunt(
   frame: HunterRigFrame,
   alpha: number,
   reducedMotion: boolean,
+  performanceOwner: object = state,
 ): boolean {
   const replacesBackpack = feralBackpackSelectedV253(appearance);
   const equipmentFrame = retargetUserHunterRigFrame(appearance, frame);
@@ -7530,12 +7541,16 @@ function drawUserHunterInHunt(
     .filter(layer => !replacesBackHand || layer.part.slot !== "hand-back" && layer.part.slot !== "glove-back")
     .filter(layer => !handsBusy || layer.part.slot !== "shield" && layer.part.slot !== "held-trophy");
   if (!layers.length || layers.some(layer => !assets.hunterUserVariants[layer.part.id])) return false;
+  const facialSample = sampleHuntFace(performanceOwner, { morph: appearance.bodyMorphId,
+    now: state.elapsed, reduceMotion: reducedMotion, paused: state.paused, alive: state.phase !== "dead",
+    maskWorn: layers.some(layer => layer.part.slot === "mask") });
   frame = equipmentFrame;
   const drawLayer = (layer: typeof layers[number]) => {
     const image = assets.hunterUserVariants[layer.part.id]!;
     markVisionImageImmutable(image);
     withHunterVisionPartV269(context, userHunterSlotVisionV269(layer.part.slot), () =>
-      drawPaintedUserHunterLayerV251(context, image, layer, appearance));
+      layer.part.slot === "head" ? drawUserHunterFaceV264(context, image, layer, appearance, facialSample)
+        : drawPaintedUserHunterLayerV251(context, image, layer, appearance));
   };
   // Late grips must use the same fitted/absent anatomy as the first pass.
   const redrawHandV1 = (slot: "hand-back" | "hand-front") => {
@@ -7555,6 +7570,9 @@ function drawUserHunterInHunt(
       if (layer.part.slot === "mask") drawBiomaskDamageV1(context, layer.matrix, layer.part.placement, state.player.biomaskV1?.condition ?? 100);
     } }));
   const add = (z: number, draw: () => void) => events.push({ z, draw });
+  if (!assets.bareBiomaskInspectionV1) for (const adornment of hunterDreadAdornmentLayersV264(appearance, frame, state.player.dreadAngles))
+    add(adornment.z, () => withHunterVisionPartV269(context, userHunterSlotVisionV269("dreads"), () =>
+      drawHunterDreadAdornmentV264(context, assets.hunterProducedArsenal[adornment.src], adornment)));
   for (const layer of playerProstheticArmLayersV1(assets.hunterProstheticsVisualV1, frame))
     if (!replacesBackHand || layer.slot !== "hand-back")
     add(sourceLayers.find(source => source.part.slot === layer.slot)?.part.z ?? layer.part.z,
@@ -7777,7 +7795,7 @@ function drawHunterLayeredParts(
     reducedMotion,
     !!assets.flayedHumanV270,
   );
-  if (drawUserHunterInHunt(context, state, loadout, appearance, assets, frame, alpha, reducedMotion)) return frame;
+  if (drawUserHunterInHunt(context, state, loadout, appearance, assets, frame, alpha, reducedMotion, performanceOwner)) return frame;
   const officialEquipment = readyHuntOfficialEquipmentV258(appearance, frame, state, loadout, assets, false);
   const replacedNativeSlots = new Set(officialEquipment.flatMap(layer => layer.replacesNativeSlots));
   const drawOfficialEquipment = (section: "chest" | "gauntlet" | "knee-back" | "knee-front") => {
@@ -7829,6 +7847,7 @@ function drawHunterLayeredParts(
     if (reorderHeadAttachments) headAttachments.push({ depth, tieOrder, draw });
     else draw();
   };
+  const dreadAdornments = assets.bareBiomaskInspectionV1 ? [] : hunterDreadAdornmentLayersV264(appearance, frame, player.dreadAngles);
 
   context.save();
   context.globalAlpha = alpha;
@@ -7859,6 +7878,9 @@ function drawHunterLayeredParts(
       );
     });
   }
+  for (const adornment of dreadAdornments.filter(layer => layer.id.startsWith("rear-")))
+    withHunterVisionPartV269(context, userHunterSlotVisionV269("dreads"), () =>
+      drawHunterDreadAdornmentV264(context, assets.hunterProducedArsenal[adornment.src], adornment));
   if (hasPlasmaCaster && producedCaster && casterBehindBody) {
     drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon", { appearance });
   }
@@ -8060,6 +8082,9 @@ function drawHunterLayeredParts(
         });
       });
     }
+    for (const adornment of dreadAdornments.filter(layer => layer.id.startsWith("side-")))
+      withHunterVisionPartV269(context, userHunterSlotVisionV269("dreads"), () =>
+        drawHunterDreadAdornmentV264(context, assets.hunterProducedArsenal[adornment.src], adornment));
   }, 0);
   if (loadout.armorId !== "scout") {
     // The front forearm carries the bracer under the wrist computer.

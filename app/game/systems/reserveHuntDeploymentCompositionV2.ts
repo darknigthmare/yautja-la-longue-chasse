@@ -111,7 +111,7 @@ export function reserveDeploymentCalloutsV2({ viewport, actors, blocked = [] }: 
   blocked?: readonly DeploymentRectV2[];
 }): { callouts: DeploymentCalloutV2[]; omittedIds: string[] } {
   const inset = 12, width = viewport.width <= 720 ? 138 : 172;
-  const labelWidth = Math.min(width, Math.max(0, viewport.width - inset * 2));
+  const preferredWidth = Math.min(width, Math.max(0, viewport.width - inset * 2));
   const visible = actors.filter(actor => reserveDeploymentOverlapAreaV2(actor.body,
     { x: 0, y: 0, width: viewport.width, height: viewport.height }) > 0);
   const reserved = [...blocked.map(rect => expand(rect, 7)), ...visible.map(actor => expand(actor.body, 8))];
@@ -120,7 +120,11 @@ export function reserveDeploymentCalloutsV2({ viewport, actors, blocked = [] }: 
     || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   for (const [index, actor] of ordered.entries()) {
     let placed: DeploymentCalloutV2 | undefined;
-    for (const height of [42, 26]) {
+    // A large native creature can leave a narrow edge beside the hunter. Keep
+    // a readable focal name there before falling back to the persistent HUD.
+    const sizes = [{ width: preferredWidth, height: 42 }, { width: preferredWidth, height: 26 },
+      ...(actor.focal && viewport.width <= 720 && preferredWidth > 110 ? [{ width: 110, height: 26 }] : [])];
+    for (const { width: labelWidth, height } of sizes) {
       if (labelWidth <= 0 || viewport.height < height + inset * 2) continue;
       const ys = [0, -1, 1, -2, 2, -3, 3].map(step => actor.anchor.y - height / 2 + step * (height + 8));
       const sides = [actor.body.x + actor.body.width + 14, actor.body.x - labelWidth - 14];

@@ -356,9 +356,13 @@ const DREAD_STYLE_IDS = [
   "temple",
   "feral",
   "huntress",
+  "thick",
+  "thin",
+  "swept",
+  "crest",
 ] as const;
-const DREAD_TINT_IDS = ["obsidian", "umber", "ashen"] as const;
-const ARMOR_TINT_IDS = ["gunmetal", "bronze", "obsidian"] as const;
+const DREAD_TINT_IDS = ["obsidian", "umber", "ashen", "copper", "bone", "moss", "blue-black"] as const;
+const ARMOR_TINT_IDS = ["gunmetal", "bronze", "obsidian", "crimson", "rust", "bone", "jade"] as const;
 const TROPHY_ADORNMENT_IDS = ["none", "skull-spine"] as const;
 const TROPHY_PART_IDS = [
   "skull",

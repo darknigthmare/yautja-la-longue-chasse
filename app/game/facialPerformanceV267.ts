@@ -1,4 +1,4 @@
-import type { HunterBodyMorphId } from "./types";
+import type { HunterBodyMorphId, HunterFaceMandiblesIdV180, HunterFaceTusksIdV264 } from "./types";
 import distinctHeadRegistrationV1 from "./data/hunterHeadDistinctRegistrationV1.json" with { type: "json" };
 
 /** Seconds, radians and source-crop coordinates. Cosmetic state never changes the rig root. */
@@ -21,12 +21,21 @@ export const YAUTJA_FACE_REGISTRATION_V267 = {
 
 /** Authored timing, not a claim of frame-exact reproduction of a film shot. */
 export const YAUTJA_FACE_DURATIONS_V267 = { idle: 0, observe: 4.2, click: 1.1, growl: 1.6, roar: 2.1, pain: .75, blink: .24 } as const;
+export interface YautjaFaceRegistrationV264 {
+  readonly forehead: readonly number[]; readonly leftEye: readonly number[]; readonly rightEye: readonly number[];
+  readonly upperLeft: readonly number[]; readonly upperRight: readonly number[];
+  readonly lowerLeft: readonly number[]; readonly lowerRight: readonly number[];
+  readonly mouth: readonly number[]; readonly spread: number;
+}
 export interface YautjaFaceSampleV267 {
   family: YautjaFaceFamilyV267; cue: YautjaFaceCueV267;
   leftBlink: number; rightBlink: number; browLift: number; upperFaceTension: number;
   jawOpen: number; throatCompression: number;
   gazeX: number; gazeY: number;
   mandibles: { upperLeft: number; upperRight: number; lowerLeft: number; lowerRight: number };
+  /** Registration belongs to the selected bitmap, independently of the native body rig. */
+  registration?: YautjaFaceRegistrationV264;
+  anatomy?: { mandibles?: HunterFaceMandiblesIdV180; tusks?: HunterFaceTusksIdV264 };
 }
 const clamp01 = (v: number) => Math.min(1, Math.max(0, Number.isFinite(v) ? v : 0));
 const smooth = (v: number) => { const t = clamp01(v); return t * t * (3 - 2 * t); };
@@ -70,13 +79,19 @@ export function sampleYautjaFaceV267(args: {
   };
 }
 export function yautjaMandibleTransformsV267(sample: YautjaFaceSampleV267) {
-  const anchors = YAUTJA_FACE_REGISTRATION_V267[sample.family];
+  const anchors = sample.registration ?? YAUTJA_FACE_REGISTRATION_V267[sample.family];
   return (["upperLeft", "upperRight", "lowerLeft", "lowerRight"] as const).map(part => ({ part, pivot: anchors[part], radians: sample.mandibles[part] }));
 }
 
 /** Smooth displacement field used by Canvas and by mesh QA; no disconnected cut-out islands. */
 export function deformYautjaFacePointV267(x: number, y: number, sample: YautjaFaceSampleV267): { x: number; y: number } {
-  const reg = YAUTJA_FACE_REGISTRATION_V267[sample.family];
+  const reg = sample.registration ?? YAUTJA_FACE_REGISTRATION_V267[sample.family];
+  // Compose a static anatomical warp before expression. Adding both fields
+  // displaced the same edge twice and could fold a long tusk during a roar.
+  if (sample.anatomy) {
+    const shape = deformYautjaAnatomyPointV264(x, y, sample.anatomy, reg);
+    return deformYautjaFacePointV267(shape.x, shape.y, { ...sample, anatomy: undefined });
+  }
   let dx = 0, dy = 0;
   const weight = (cx: number, cy: number, rx: number, ry: number) => {
     const r = Math.hypot((x - cx) / rx, (y - cy) / ry);
@@ -105,5 +120,27 @@ export function deformYautjaFacePointV267(x: number, y: number, sample: YautjaFa
   }
   const forehead = weight(reg.forehead[0], reg.forehead[1], .19, .12);
   dy += sample.upperFaceTension * .009 * forehead;
+  return { x: x + dx, y: y + dy };
+}
+
+/** Reuse the actual painted teeth. These conservative sculpt variations keep
+ * the skin connected and do not insert a generic tooth above the source. */
+function deformYautjaAnatomyPointV264(x: number, y: number,
+  anatomy: NonNullable<YautjaFaceSampleV267["anatomy"]>, reg: YautjaFaceRegistrationV264) {
+  let dx = 0, dy = 0;
+  const weight = (cx: number, cy: number, rx: number, ry: number) => {
+    const r = Math.hypot((x - cx) / rx, (y - cy) / ry);
+    return r < 1 ? (1 - r * r) ** 2 : 0;
+  };
+  for (const part of ["upperLeft", "upperRight", "lowerLeft", "lowerRight"] as const) {
+    const p = reg[part], upper = part.startsWith("upper"), left = part.endsWith("Left");
+    const w = weight(p[0] + (left ? -.012 : .012), p[1] + (upper ? .026 : .055), upper ? .105 : .095, upper ? .092 : .13);
+    if (anatomy.mandibles === "asymmetric" && left) { dx -= w * .018; dy += w * (upper ? -.012 : .024); }
+    const tusks = anatomy.tusks ?? (anatomy.mandibles === "broken-tusk" ? "broken-left" : "natural");
+    const tip = weight(p[0] + (left ? .018 : -.018), p[1] + (upper ? .035 : -.025), .055, .075);
+    if (tusks === "long") { dy += tip * (upper ? .014 : -.018); dx += tip * (left ? .006 : -.006); }
+    if (tusks === "hooked") { dx += tip * (left ? .014 : -.014); dy += tip * (upper ? .010 : -.014); }
+    if (!upper && (tusks === "broken-left" && left || tusks === "broken-right" && !left)) dy += tip * .024;
+  }
   return { x: x + dx, y: y + dy };
 }

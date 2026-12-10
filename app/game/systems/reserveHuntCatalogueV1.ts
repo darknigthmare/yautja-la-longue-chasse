@@ -4,6 +4,7 @@ import { GAME_RESERVE_GRAND_CATALOGUE } from './gameReserveGrandHunt';
 import { ENDGAME_CAPTURE_SOURCES_V2, endgameCaptureEligibleSourceV2 } from './endgameCaptureSourcesV2';
 import { endgameCaptureArtV2 } from './endgameCaptureArtV2';
 import { reserveCapturedPreyDefinitionV2 } from './reserveCaptureCatalogueV2';
+import { reserveExpanseIdV3, reserveOriginalIdV3 } from './reserveHuntExpanseV3';
 
 export type ReserveSpeciesV1 = 'human' | 'alien' | 'yautja' | 'synthetic' | 'flora';
 export type ReserveTransportV1 = 'parachute' | 'pod' | 'heavy';
@@ -30,7 +31,11 @@ export const RESERVE_HUNT_WORLDS_V1: readonly ReserveWorldV1[] = GAME_RESERVE_GR
   dropZones: [{ id: 'near', label: 'Lisière de dépose', x: 760 }, { id: 'center', label: 'Secteur central', x: 1700 },
     { id: 'far', label: 'Approche de la moraine / des crêtes', x: 2750 }],
 }));
-export const reserveWorldV1 = (id: unknown) => RESERVE_HUNT_WORLDS_V1.find(world => world.id === id);
+export const RESERVE_HUNT_CURRENT_WORLDS_V3: readonly ReserveWorldV1[] = RESERVE_HUNT_WORLDS_V1.map(world => ({
+  ...world, id: reserveExpanseIdV3(world.id),
+}));
+export const reserveWorldV1 = (id: unknown) => RESERVE_HUNT_WORLDS_V1.find(world => world.id === id)
+  ?? RESERVE_HUNT_CURRENT_WORLDS_V3.find(world => world.id === id);
 
 export interface ReservePreyDefinitionV1 {
   id: string; name: string; species: ReserveSpeciesV1; description: string; role: string;
@@ -124,5 +129,6 @@ export const RESERVE_TRANSPORT_LABELS_V1: Record<ReserveTransportV1, string> = {
 export const RESERVE_STASIS_CAPACITY_V1 = 16;
 export const RESERVE_HUNT_MAX_PREY_V1 = 8;
 export function reserveNativePreyV1(worldId: string): ReservePreyDefinitionV1 {
-  return reservePreyV1(worldId === 'iskhel' ? 'cryo-slate' : worldId === 'avar-kesh' ? 'ghost-amber' : 'hound-obsidian')!;
+  const original = reserveOriginalIdV3(worldId);
+  return reservePreyV1(original === 'iskhel' ? 'cryo-slate' : original === 'avar-kesh' ? 'ghost-amber' : 'hound-obsidian')!;
 }

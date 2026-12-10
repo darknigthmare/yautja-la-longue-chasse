@@ -1,3 +1,4 @@
+import { RESERVE_EXPANSE_SUFFIX_V3 } from './reserveHuntExpanseV3';
 import { reservePreyNaturalWeaponsV2, reservePreyContainmentV2, reservePreyV1, reservePreyLabelV1 } from './reserveHuntCatalogueV1';
 import { reserveHuntNativeFlyerV1, reserveHuntNativeMobilityValidV1, stepReserveHuntNativeFlightV1,
   type ReserveHuntNativeMobilityStateV1 } from './reserveHuntNativeMobilityV1';
@@ -92,6 +93,18 @@ function freeNear(scene: ReserveHuntSceneV2, point: ReservePointV2, index = 0, r
   return { ...scene.spawn };
 }
 
+/** Distinct arrival silhouettes on the expanded floor, with native collision
+ * checks. Historical offsets remain unchanged for all already saved worlds. */
+function arrivalNear(scene: ReserveHuntSceneV2, point: ReservePointV2, index: number, kind: 'prey' | 'support', radius = 18) {
+  if (!scene.worldId.endsWith(RESERVE_EXPANSE_SUFFIX_V3)) return freeNear(scene, point, kind === 'prey' ? index * 2 : 2 + index * 2, radius);
+  if (kind === 'prey' && index === 0) return freeNear(scene, point, 0, radius);
+  const slot = kind === 'prey' ? index - 1 : index;
+  const lateral = (slot % 2 ? 1 : -1) * ((kind === 'prey' ? 155 : 105) + Math.floor(slot / 2) * 115);
+  const target = scene.mode === 'isometric' ? { x: point.x + lateral, y: point.y - lateral }
+    : { x: point.x + lateral * 1.4, y: point.y };
+  return freeNear(scene, target, 0, radius);
+}
+
 /** Canonical arrival anchors, also used to verify a frozen deployment manifest.
  * Reading these points never moves an actor in an already running sortie. */
 export function reserveHuntInsertionPositionsV2(field: ReserveHuntFieldV1) {
@@ -102,9 +115,9 @@ export function reserveHuntInsertionPositionsV2(field: ReserveHuntFieldV1) {
   const dropScene = reserveHuntSceneV2(world.id, drop.sceneId)!;
   return {
     player: { sceneId: entry.id, ...player },
-    prey: field.prey.map((actor, index) => ({ id: actor.id, sceneId: dropScene.id, ...freeNear(dropScene, drop, index * 2) })),
+    prey: field.prey.map((actor, index) => ({ id: actor.id, sceneId: dropScene.id, ...arrivalNear(dropScene, drop, index, 'prey') })),
     supports: field.supports.map((actor, index) => ({ id: actor.id, sceneId: entry.id,
-      ...freeNear(entry, player, 2 + index * 2, actor.kind === 'mount' ? 34 : 18) })),
+      ...arrivalNear(entry, player, index, 'support', actor.kind === 'mount' ? 34 : 18) })),
     cargo: { sceneId: entry.id, ...freeNear(entry, player, 12) },
   };
 }
@@ -123,11 +136,11 @@ export function upgradeReserveHuntFieldV2(base: ReserveHuntFieldV1): ReserveHunt
   const dropScene = reserveHuntSceneV2(world.id, drop.sceneId)!;
   const actors: Record<string, ReserveHybridMotionV2> = {};
   for (const [index, prey] of field.prey.entries()) {
-    Object.assign(prey, freeNear(dropScene, drop, index * 2));
+    Object.assign(prey, arrivalNear(dropScene, drop, index, 'prey'));
     actors[prey.id] = motion(dropScene.id, prey, prey.status === 'descending' ? 380 : 0);
   }
   for (const [index, support] of field.supports.entries()) {
-    const point = freeNear(entry, playerPoint, 2 + index * 2, support.kind === 'mount' ? 34 : 18);
+    const point = arrivalNear(entry, playerPoint, index, 'support', support.kind === 'mount' ? 34 : 18);
     Object.assign(support, point);
     actors[support.id] = motion(entry.id, point, 420);
   }

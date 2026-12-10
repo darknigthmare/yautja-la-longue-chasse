@@ -28,7 +28,7 @@ function PaintedSurface({ appearance, part, style, base, slot }: Props) {
   const { src, slot: partSlot, carriedWeaponEntryId, placement: { x, y, width, height } } = part;
   // Homeworld recreates appearance while advancing the pose. Only paint
   // content invalidates these pixels; local original/custom states belong here.
-  const paintKey = JSON.stringify({ presetId: appearance.presetId, biomaskId: appearance.biomaskId,
+  const paintKey = JSON.stringify({ presetId: appearance.presetId, biomaskId: appearance.biomaskId, skinId: appearance.skinId, dreadTintId: appearance.dreadTintId,
     chromaticsV113: appearance.chromaticsV113, piecesV146: appearance.piecesV146,
     skinPatternIdV146: appearance.skinPatternIdV146, userVariant: appearance.userVariant } satisfies UserHunterPaintAppearanceV251);
   const key = JSON.stringify([src, partSlot, carriedWeaponEntryId, x, y, width, height, paintKey]);

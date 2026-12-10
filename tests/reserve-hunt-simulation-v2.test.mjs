@@ -15,8 +15,9 @@ const canopy = source.load('app/game/systems/reserveHuntCanopyV1.ts');
 const world = id => terrain.reserveHuntWorldV2(id);
 const scene = (field, id = field.hybrid.sceneId) => terrain.reserveHuntSceneV2(field.worldId, id);
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+// Fixed historical geometry: the current preparation default has a separate layout.
 function create(options = {}) {
-  const draft = { ...api.createReserveHuntV1('simulation-owner').draft, headStartSeconds: 0, preyArmament: 'disarmed', ...options.draft };
+  const draft = { ...api.createReserveHuntV1('simulation-owner').draft, worldId: 'vharuun', headStartSeconds: 0, preyArmament: 'disarmed', ...options.draft };
   const base = v1.createReserveHuntFieldV1({ runId: 'hybrid:simulation:1', shipId: 'classic-predator-spaceship', draft,
     loadout: options.loadout ?? saves.defaultSave().loadout, paidCost: 64, launchRevision: 1,
     prey: options.prey ?? [{ id: 'prey:one', definitionId: 'sere-voss', source: 'stasis' }], supports: options.supports ?? [] });

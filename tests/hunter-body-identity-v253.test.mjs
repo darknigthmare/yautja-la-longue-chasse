@@ -46,23 +46,25 @@ test("every installed whole-body selection drops unrelated Assassin and PHG iden
     assert.equal(selected.userVariant.variantId, variant.id);
     assert.deepEqual(selected.userVariant.partOverrides, {});
     assert.equal(selected.bodyMorphId, "super", "historical native control is retained");
-    assert.equal(selected.morphologyProfileIdV185, undefined, variant.id);
+    const matches = variant.id === "observations-upgraded";
+    assert.equal(selected.morphologyProfileIdV185, matches ? "assassin-upgrade-screen" : undefined, variant.id);
     assert.equal(selected.phgBodyReferenceIdV177, undefined, variant.id);
     for (const [key, value] of Object.entries(before)) {
-      if (!["presetId", "morphologyProfileIdV185", "phgBodyReferenceIdV177"].includes(key)) assert.deepEqual(selected[key], value, key);
+      if (!["presetId", "morphologyProfileIdV185", "phgBodyReferenceIdV177", "userVariant"].includes(key)) assert.deepEqual(selected[key], value, key);
     }
     const world = m.hunterWorldMorphologyV1(selected);
-    assert.equal(world.heightScale, m.HUNTER_WORLD_STATURE_V1.super);
-    assert.equal(world.widthScale, m.HUNTER_WORLD_STATURE_V1.super);
+    assert.equal(world.heightScale, matches ? 1.46 : m.HUNTER_WORLD_STATURE_V1.super);
+    assert.equal(world.widthScale, matches ? 1.46 : m.HUNTER_WORLD_STATURE_V1.super);
     assert.equal(world.artStatus, "modular-body-with-authored-world-scale");
   }
   assert.deepEqual(before, source, "selection never mutates the previous appearance");
 });
 
-test("the three exact V250 profile/body links survive matching reselection and reject cross-body identities", () => {
+test("the installed profile/body links survive matching reselection and reject cross-body identities", () => {
   assert.deepEqual(m.HUNTER_MORPHOLOGY_ASSETS_V250, {
     "spiked-tail-kenner": "observations-spiked-tail",
     "hornhead-life-and-death": "observations-hornhead",
+    "assassin-upgrade-screen": "observations-upgraded",
     "bone-crown-user-reference": "observations-bone-crown",
   });
   for (const [profileId, variantId] of Object.entries(m.HUNTER_MORPHOLOGY_ASSETS_V250)) {
@@ -83,7 +85,7 @@ test("the three exact V250 profile/body links survive matching reselection and r
   }
 });
 
-test("returning explicitly to native bodies removes a source-bound profile but preserves a native Assassin fallback", () => {
+test("returning explicitly to native bodies removes source-bound profiles and Assassin reselection restores its dedicated kit", () => {
   for (const profileId of Object.keys(m.HUNTER_MORPHOLOGY_ASSETS_V250)) {
     const chosen = m.applyHunterMorphologyProfileV185(base().appearance, profileId);
     const removed = m.selectUserHunterVariant(chosen, null);
@@ -94,10 +96,10 @@ test("returning explicitly to native bodies removes a source-bound profile but p
   }
   const native = assassin();
   assert.strictEqual(m.selectUserHunterVariant(native, "not-installed"), native);
-  assert.equal(m.selectUserHunterVariant(native, null).morphologyProfileIdV185, "assassin-upgrade-screen");
+  assert.equal(m.selectUserHunterVariant(native, null).morphologyProfileIdV185, undefined);
   const restored = m.applyHunterMorphologyProfileV185(
     m.selectUserHunterVariant(native, "observations-spiked-tail"), "assassin-upgrade-screen");
-  assert.equal(restored.userVariant, undefined);
+  assert.equal(restored.userVariant.variantId, "observations-upgraded");
   assert.equal(m.hunterWorldMorphologyV1(restored).heightScale, 1.46);
 });
 
@@ -125,7 +127,7 @@ test("raw legacy saves repair only an admitted modular body and preserve all non
 });
 
 test("invalid, missing and accessory-only preset IDs keep the legitimate native Assassin proportions", () => {
-  const native = { ...assassin(), phgBodyReferenceIdV177: nativeSuperReference.id };
+  const native = { ...assassin(), userVariant: undefined, phgBodyReferenceIdV177: nativeSuperReference.id };
   const expected = m.hunterWorldMorphologyV1(native);
   const invalid = ["not-installed", "__proto__", "constructor", "", m.USER_HUNTER_ACCESSORY_COLLECTIONS[0]?.id];
   for (const variantId of invalid) {
