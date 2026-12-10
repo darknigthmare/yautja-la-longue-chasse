@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "evidenceKind": "SUMMARY_DERIVED_FROM_OFFICIAL_CI_LOG_AND_API_METADATA",
+  "workflow": "Physical ship interior 2.5D",
+  "runId": 48508634137,
+  "jobId": 149020870827,
+  "runUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48508634137",
+  "jobUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48508634137/job/149020870827",
+  "jobStatus": "completed",
+  "jobConclusion": "success",
+  "metadataRetrievedAtUtc": "2026-12-10T09:44:29.909Z",
+  "sourceCommit": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
+  "sourceTree": "8220237e351031b3a21b2c86e18bb80babcb518e",
+  "checkoutEvidence": {
+    "line": 147,
+    "observedAtUtc": "2026-12-10T09:32:39.9807314Z",
+    "message": "[command]/usr/bin/git checkout --progress --force f34c9ac2cf167ee07fd9d630f9dda3f4db83682a"
+  },
+  "snapshot": {
+    "generator": "scripts/snapshot-runtime-v113.mjs",
+    "checkCommand": "node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json",
+    "generated": {
+      "line": 381,
+      "observedAtUtc": "2026-12-10T09:34:27.2377642Z",
+      "message": "{\"status\":\"SNAPSHOT_WRITTEN\",\"path\":\"outputs/qa-ship-interior-25d/runtime-inputs.json\",\"bytes\":1297106,\"sha256\":\"2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de\"}",
+      "value": {
+        "status": "SNAPSHOT_WRITTEN",
+        "path": "outputs/qa-ship-interior-25d/runtime-inputs.json",
+        "bytes": 1297106,
+        "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de"
+      }
+    },
+    "checked": {
+      "line": 382,
+      "observedAtUtc": "2026-12-10T09:34:38.2462114Z",
+      "message": "{\"status\":\"PASS\",\"path\":\"docs/qa/current-integration-20261208/runtime-inputs.json\",\"bytes\":1297106,\"sha256\":\"2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de\"}",
+      "value": {
+        "status": "PASS",
+        "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "bytes": 1297106,
+        "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de"
+      }
+    }
+  },
+  "productionBuild": {
+    "command": "npm run build:production",
+    "program": "node scripts/build-production-v94.mjs",
+    "engine": "Next.js 16.3.5 (webpack)",
+    "stepConclusion": "success",
+    "commandEvidence": {
+      "line": 575,
+      "observedAtUtc": "2026-12-10T09:35:04.4357532Z",
+      "message": "npm run build:production 2>&1 | tee outputs/qa-ship-interior-25d/build.log"
+    },
+    "compiledEvidence": {
+      "line": 619,
+      "observedAtUtc": "2026-12-10T09:36:36.0344013Z",
+      "message": "✓ Compiled successfully in 86s"
+    },
+    "typescriptEvidence": {
+      "line": 621,
+      "observedAtUtc": "2026-12-10T09:38:49.3378930Z",
+      "message": "  Finished TypeScript in 2.2min ..."
+    },
+    "staticPagesEvidence": {
+      "line": 627,
+      "observedAtUtc": "2026-12-10T09:38:58.7008120Z",
+      "message": "✓ Generating static pages using 3 workers (16/16) in 3.8s"
+    },
+    "devRouteListedInCompiledRoutes": true,
+    "vercelSpecificSubsteps": {
+      "native-git": "skipped: not-exact-linux-vercel-build-root",
+      "native-origin": "skipped: not-exact-linux-vercel-build-root",
+      "static-output": "skipped: not-exact-linux-vercel-build-root"
+    }
+  },
+  "testSummaries": {
+    "shipRegressions": {
+      "files": [
+        "tests/ship-interior-25d.test.mjs",
+        "tests/game-client-code-splitting.test.mjs"
+      ],
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "dlcBuildInputs": {
+      "files": [
+        "tests/dlc-build-inputs.test.mjs"
+      ],
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "browser": {
+    "command": "xvfb-run -a --server-args=\"-screen 0 1920x1200x24\" node scripts/qa-ship-interior-25d.mjs",
+    "stepConclusion": "success",
+    "consoleSummary": {
+      "line": 1101,
+      "observedAtUtc": "2026-12-10T09:41:39.4082576Z",
+      "message": "{\"passed\":true,\"checks\":17,\"failed\":0,\"missingAssets\":0,\"report\":\"outputs/qa-ship-interior-25d/report.json\"}",
+      "value": {
+        "passed": true,
+        "checks": 17,
+        "failed": 0,
+        "missingAssets": 0,
+        "report": "outputs/qa-ship-interior-25d/report.json"
+      }
+    },
+    "checksFromConsole": [
+      {
+        "line": 1084,
+        "observedAtUtc": "2026-12-10T09:39:38.0277455Z",
+        "message": "PASS The real developer URL mounts the 2.5D room and preserves an existing campaign"
+      },
+      {
+        "line": 1085,
+        "observedAtUtc": "2026-12-10T09:39:39.5876719Z",
+        "message": "PASS Keyboard movement uses both ground axes, native depth projection and released input"
+      },
+      {
+        "line": 1086,
+        "observedAtUtc": "2026-12-10T09:39:46.1724188Z",
+        "message": "PASS Furniture blocks native movement and fades only when the hunter really walks behind it"
+      },
+      {
+        "line": 1087,
+        "observedAtUtc": "2026-12-10T09:39:48.8823269Z",
+        "message": "PASS A real floor click walks around the console to its service without crossing the solid"
+      },
+      {
+        "line": 1088,
+        "observedAtUtc": "2026-12-10T09:39:50.3254626Z",
+        "message": "PASS Walk the connected ship to Passerelle de navigation, use its service and return at the same position"
+      },
+      {
+        "line": 1089,
+        "observedAtUtc": "2026-12-10T09:39:56.5357000Z",
+        "message": "PASS Walk the connected ship to Armurerie, use its service and return at the same position"
+      },
+      {
+        "line": 1090,
+        "observedAtUtc": "2026-12-10T09:40:02.7646252Z",
+        "message": "PASS Walk the connected ship to Archives du chasseur, use its service and return at the same position"
+      },
+      {
+        "line": 1091,
+        "observedAtUtc": "2026-12-10T09:40:08.5041929Z",
+        "message": "PASS Walk the connected ship to Forge des parures, use its service and return at the same position"
+      },
+      {
+        "line": 1092,
+        "observedAtUtc": "2026-12-10T09:40:28.3178404Z",
+        "message": "PASS Walk the connected ship to Galerie des trophées, use its service and return at the same position"
+      },
+      {
+        "line": 1093,
+        "observedAtUtc": "2026-12-10T09:40:34.9596328Z",
+        "message": "PASS Walk the connected ship to Baie médicale, use its service and return at the same position"
+      },
+      {
+        "line": 1094,
+        "observedAtUtc": "2026-12-10T09:40:43.3177293Z",
+        "message": "PASS Walk the connected ship to Cercle d’entraînement, use its service and return at the same position"
+      },
+      {
+        "line": 1095,
+        "observedAtUtc": "2026-12-10T09:40:49.3056662Z",
+        "message": "PASS Walk the connected ship to Sas de chasse, use its service and return at the same position"
+      },
+      {
+        "line": 1096,
+        "observedAtUtc": "2026-12-10T09:41:24.5614091Z",
+        "message": "PASS The aft lift also requires a walked threshold and supports the reverse journey"
+      },
+      {
+        "line": 1097,
+        "observedAtUtc": "2026-12-10T09:41:31.0957896Z",
+        "message": "PASS Mobile 390 px keeps the camera readable, touch movement working and swipe separate from walking"
+      },
+      {
+        "line": 1098,
+        "observedAtUtc": "2026-12-10T09:41:37.3677362Z",
+        "message": "PASS Mobile 320 px keeps the camera readable, touch movement working and swipe separate from walking"
+      },
+      {
+        "line": 1099,
+        "observedAtUtc": "2026-12-10T09:41:38.9812409Z",
+        "message": "PASS F8 unmounts the test and a real URL reload recreates the initial ship without changing the campaign"
+      },
+      {
+        "line": 1100,
+        "observedAtUtc": "2026-12-10T09:41:38.9814154Z",
+        "message": "PASS Every requested asset exists and the actual scene produces no browser or console exception"
+      }
+    ],
+    "originalBrowserReportDownloaded": false,
+    "originalBrowserReportIncluded": false,
+    "qaReviewJsonMarkerPresent": false,
+    "qaReviewJsonReconstructionPerformed": false
+  },
+  "artifact": {
+    "metadataPath": "artifact-metadata.json",
+    "id": 16390306763,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48508634137/artifacts/16390306763",
+    "bytesFromOfficialMetadata": 28071023,
+    "sha256FromOfficialMetadataAndUploadLog": "50914d2b6c23ddef782a64ca72b367f2fc9b46e1cd6bc727f5e8bbcc5b9289e7",
+    "downloadedForThisProof": false,
+    "archiveBytesIndependentlyVerified": false
+  },
+  "log": {
+    "origin": "Decoded UTF-8 response from the GitHub workflow-job log API, retained unchanged",
+    "compressedFile": {
+      "path": "job.log.gz",
+      "encoding": "gzip",
+      "mtime": 0,
+      "bytes": 21592,
+      "sha256": "c9575c2ab6e32d86812b8057aadea93fd97b443a3b8d36438b0ddd40964e473c",
+      "git_blob_sha1": "be6e8c70b2a8ff434fc0262cc633354caa92fb29"
+    },
+    "decodedLog": {
+      "encoding": "UTF-8",
+      "bytes": 92806,
+      "sha256": "9531d8f2c667f5872fe1943907ae69c4f76d499a6dc84877cd73418d7345ff71",
+      "git_blob_sha1": "fa009710390462867789236c1b5ceb0f2b87d56e"
+    },
+    "deterministicDoubleCompressionEqual": true
+  },
+  "secretScan": {
+    "categories": [
+      "private_key",
+      "github_token",
+      "openai_token",
+      "aws_access_key",
+      "literal_authorization",
+      "signed_url",
+      "npm_auth_token"
+    ],
+    "findings": [],
+    "scope": "Entire decoded official job log",
+    "boundary": "Bounded pattern scan, not an exhaustive secret guarantee; no log bytes redacted or altered by this proof."
+  },
+  "officialStepConclusions": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Materialize real service assets and every canonical runtime input",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Generate and verify the canonical runtime inventory with the official script",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Strictly lint the new scene, geometry, browser recipe and loading contract",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Exercise native ground motion, doors and asynchronous loading",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Materialize the current local DLC producer inputs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Build the actual production application including its TypeScript check",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Install the locked Chromium and native video support",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Walk the ship through real Next, keyboard, touch, services and physical doors",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Preserve exact-source observations, captures, video and failures",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 25
+    },
+    {
+      "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 26
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 27
+    }
+  ],
+  "limits": [
+    "Ce document est un résumé dérivé du journal et des métadonnées API, pas le rapport navigateur brut.",
+    "Le ZIP d’artefact, les captures et les vidéos n’ont pas été téléchargés ou inspectés pour ce dossier.",
+    "Les 17 observations concernent la recette Ship sur le build de production CI et sa préservation de sauvegarde ; elles ne qualifient pas toute la campagne ou toutes les fonctionnalités du projet.",
+    "Ce succès ne remplace pas les contrôles du déploiement Vercel, de ses réécritures CDN et des actifs servis au public. Les sous-étapes propres à la racine Vercel sont explicitement ignorées sur GitHub Actions.",
+    "Aucune nouvelle exécution de test ou de générateur n’a été lancée lors de la préparation de cette preuve."
+  ]
+}

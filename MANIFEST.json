@@ -98,11 +98,11 @@
     "quota_delta_measured": false,
     "receipt": "proofs/saved-files-cleanup-result.json"
   },
-  "updated_at": "2026-12-10T09:26:43.486232+00:00",
+  "updated_at": "2026-12-10T09:51:13.578189+00:00",
   "developer_page": {
     "pull_request": 313,
     "source_commit": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
-    "publication_state": "source published; current inventory CI and site delivery pending",
+    "publication_state": "merged into main; production deployment building",
     "published_file_count": 76,
     "readback": "proofs/dev-final-published-readback.json",
     "production_ci_source": {
@@ -117,6 +117,47 @@
       "production_next_build": "passed",
       "source_app_identical_to_corrective_commit": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
       "readme": "proofs/dev-production-74a/README.md"
+    },
+    "merged_commit": "47e43fe35612d761af98f25980b3b424db43290c",
+    "merge_and_source_tree": "8220237e351031b3a21b2c86e18bb80babcb518e",
+    "merge_receipt": "proofs/dev-merge-20261210.json",
+    "canonical_inventory_checks": [
+      {
+        "workflow": 48508634350,
+        "job": 149020871702,
+        "step": "Check official current inventory without rewriting evidence",
+        "conclusion": "success",
+        "source": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a"
+      },
+      {
+        "workflow": 48508634137,
+        "job": 149020870827,
+        "step": "Generate and verify the canonical runtime inventory with the official script",
+        "conclusion": "success",
+        "source": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a"
+      }
+    ],
+    "delivery": {
+      "source_light_commit": "501b76da10a4511b7220596b034e754559f61a3e",
+      "deployment": "dpl_724sW3iZRk2f6wsc9vpJMt7BVyhc",
+      "target": "production",
+      "state": "BUILDING",
+      "canonical_url": "https://yautja-la-longue-chasse.vercel.app/dev",
+      "canonical_url_new_version_verified": false
+    },
+    "production_ci_current": {
+      "source": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
+      "workflow": 48508634137,
+      "job": 149020870827,
+      "status": "success",
+      "regression_tests_passed": 14,
+      "dlc_input_tests_passed": 9,
+      "production_browser_checks_passed": 17,
+      "missing_browser_assets": 0,
+      "typescript_global": "passed",
+      "production_next_build": "passed",
+      "canonical_inventory": "passed",
+      "readme": "proofs/dev-production-f34/README.md"
     }
   },
   "temporary_clone_cleanup_receipt": "proofs/final-temporary-clone-removal.json",

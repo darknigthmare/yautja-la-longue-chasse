@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-10T09:38:41.556Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 313,
+  "sourceHead": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
+  "previousMain": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "mergedCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "sourceAndMergeTree": "8220237e351031b3a21b2c86e18bb80babcb518e",
+  "mergedTreeVerifiedIdentical": true,
+  "inventoryCommand": "node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json",
+  "inventoryChecks": [
+    {
+      "runId": 48508634137,
+      "jobId": 149020870827,
+      "step": {
+        "name": "Generate and verify the canonical runtime inventory with the official script",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48508634137/job/149020870827"
+    },
+    {
+      "runId": 48508634350,
+      "jobId": 149020871702,
+      "step": {
+        "name": "Check official current inventory without rewriting evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48508634350/job/149020871702"
+    }
+  ],
+  "inventoryScope": "Both unchanged steps succeeded. Their published workflows select the exact PR head and end with the canonical check, without continue-on-error. Whole suites were still running when the merge occurred; full job logs were not yet available.",
+  "wholeWorkflowStatesAtMerge": [
+    {
+      "runId": 48508634241,
+      "name": "Hidden developer travel and isolated sessions",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634363,
+      "name": "Pod atmosphere and remote recovery",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634144,
+      "name": "V112 hunt closure qualifications",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634103,
+      "name": "Current asset raccords - equipment and physical supports",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634250,
+      "name": "V94 campaign routes and bounded cloud transport",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634131,
+      "name": "Planetary arrival spatial audit",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634163,
+      "name": "Badlands Prime — native assets, expedition and save continuity",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634068,
+      "name": "V94 transactional exercises and trophy confirmation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634138,
+      "name": "V94 ship training persistence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634101,
+      "name": "PIT riposte, precision and the Masques Brisés prologue",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634235,
+      "name": "V136 Full Gauntlet Campaign and Build Integration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634230,
+      "name": "Homeworld V244 — regional stories and saved choices",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634121,
+      "name": "Reserve hunts — tactics, persistence and browser recipe",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634105,
+      "name": "P0 P1 current gameplay coherence",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634117,
+      "name": "Homeworld V245 — action stories, dialogue and native quarry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634271,
+      "name": "SPACE-11 Boarding & Extraction QA",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634134,
+      "name": "Mobility gameplay and workbook verification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634118,
+      "name": "Yautja universal pigments and native rendering",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634269,
+      "name": "Homeworld V243 — fieldwork, combat and saved returns",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634350,
+      "name": "Clan quest dialogue native regressions",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634379,
+      "name": "V94 regression tests",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634137,
+      "name": "Physical ship interior 2.5D",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "runId": 48508634173,
+      "name": "Consolidated Homeworld saves and planetary layouts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634146,
+      "name": "Clan field props — individual sprites and controls",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "runId": 48508634221,
+      "name": "Player prosthetics V1 — native medical journey",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "productionNextEvidence": {
+    "source": "74a2032654278ad877e38f68ececc9d2a208ab14",
+    "sourceAppBytesIdenticalTo": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a",
+    "runId": 48504186205,
+    "jobId": 149005736283,
+    "regressionTests": 86,
+    "dlcInputTests": 9,
+    "browserChecks": 20,
+    "result": "success",
+    "readme": "dev-production-74a/README.md"
+  }
+}
