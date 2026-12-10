@@ -1,0 +1,24 @@
+{
+  "head": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+  "checks": 684,
+  "screenshots": 76,
+  "archive": {
+    "path": "reserve-v8-published-head-evidence.zip",
+    "members": 39,
+    "bytes": 876084,
+    "sha256": "1d4b609bf7d8cd64e2c4a4a190424e71e217370b482d9e3b84c6ded93b8caaf9"
+  },
+  "selectedScreenshots": [
+    {
+      "path": "desktop-live-net-decision.png",
+      "bytes": 121758,
+      "sha256": "1de5d3d167add1377b0338e66d5f900ebf9da3ad2feec2faf3742187d0f2700f"
+    },
+    {
+      "path": "mobile-320-largest-body.png",
+      "bytes": 54811,
+      "sha256": "14917ee54823f9914aadf8925c6c0c49052c46a698a36dccf1b88330b0ed9436"
+    }
+  ],
+  "scope": "Fresh local recipes, no official CI identity and no artistic certification."
+}

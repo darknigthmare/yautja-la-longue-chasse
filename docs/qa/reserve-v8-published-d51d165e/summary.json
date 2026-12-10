@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_FRESH_LOCAL_RECIPES_ON_PUBLISHED_HEAD",
+  "sourceCommit": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+  "sourceTree": "74f6d6b08c8944963e20676df4253f9ad3a9871e",
+  "createdAt": "2026-12-10T22:58:44.951034+00:00",
+  "checks": 684,
+  "screenshots": 76,
+  "recipes": [
+    {
+      "recipe": "hunter",
+      "checks": 183,
+      "elapsedSeconds": 33.436,
+      "screenshots": 23,
+      "maxRssKiB": 381484,
+      "startedAt": "2026-12-10T22:50:18.477690+00:00",
+      "finishedAt": "2026-12-10T22:50:52.040957+00:00",
+      "reportSha256": "ca6deea9f34193132978ad713191f15825ebe20ed95d5d1b6470f23ef8d3e55f",
+      "headInRawReport": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+      "headAttestedByExecutionReceipt": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909"
+    },
+    {
+      "recipe": "art",
+      "checks": 383,
+      "elapsedSeconds": 21.127,
+      "screenshots": 24,
+      "maxRssKiB": 564180,
+      "startedAt": "2026-12-10T22:50:54.512995+00:00",
+      "finishedAt": "2026-12-10T22:51:15.710477+00:00",
+      "reportSha256": "17ff29bb819ddbefb8df2d7f84c77b5ca524dfb53e0732e75dabb08654cfb6df",
+      "headInRawReport": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+      "headAttestedByExecutionReceipt": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909"
+    },
+    {
+      "recipe": "intake",
+      "checks": 25,
+      "elapsedSeconds": 44.472,
+      "screenshots": 7,
+      "maxRssKiB": 650000,
+      "startedAt": "2026-12-10T22:51:18.002837+00:00",
+      "finishedAt": "2026-12-10T22:52:02.518000+00:00",
+      "reportSha256": "5207366d20cf9a989bab76987c27200de44a924058f6715b8180d90626250987",
+      "headInRawReport": null,
+      "headAttestedByExecutionReceipt": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909"
+    },
+    {
+      "recipe": "hybrid",
+      "checks": 93,
+      "elapsedSeconds": 252.696,
+      "screenshots": 22,
+      "maxRssKiB": 387508,
+      "startedAt": "2026-12-10T22:54:22.184936+00:00",
+      "finishedAt": "2026-12-10T22:58:34.937511+00:00",
+      "reportSha256": "e8e5999ec650b2036f689c86b77e28a57c70130d776acf2b591c8bfc2c3f0255",
+      "headInRawReport": null,
+      "headAttestedByExecutionReceipt": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909"
+    }
+  ],
+  "executedSequentially": true,
+  "noProductSourceChange": true,
+  "freshSourceAndAssetFilesVerified": 1441,
+  "historicalReportsUnchanged": true,
+  "officialCiRunId": null,
+  "fullGameClientCampaignPlayed": false,
+  "artisticOneToOneCertification": false
+}

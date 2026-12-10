@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "status": "AUDITED_NOT_IMPLEMENTED",
+  "referenceCommit": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+  "existingArtDebt": {
+    "homeworld": 75,
+    "isles": 81,
+    "total": 156
+  },
+  "proposedExactProfileCount": 11,
+  "models": [
+    {
+      "id": "ours-brun",
+      "path": "public/game/isles/models/ours-brun.glb",
+      "bytes": 680500,
+      "sha256": "ae9e207da63f9b2464afae3c67b9a98bbef39dc1dfc45e04392382b955c02943",
+      "nativeLength": 2.2,
+      "profiles": [
+        {
+          "source": "isles-fauna-v1",
+          "definitionId": "ours-brun",
+          "reserveDefinitionId": "source-isles-fauna-v1-ours-brun"
+        }
+      ],
+      "inspection": {
+        "meshes": 1,
+        "nodes": 1,
+        "textures": 1,
+        "skins": 0,
+        "animations": 0
+      }
+    },
+    {
+      "id": "loup",
+      "path": "public/game/isles/models/loup.glb",
+      "bytes": 850860,
+      "sha256": "19f5f1cfb4ba7cb587fc91623b00c1a15cd53e251f56b838006d0cd94bf25572",
+      "nativeLength": 1.5,
+      "profiles": [
+        {
+          "source": "isles-fauna-v1",
+          "definitionId": "loup",
+          "reserveDefinitionId": "source-isles-fauna-v1-loup"
+        }
+      ],
+      "inspection": {
+        "meshes": 1,
+        "nodes": 1,
+        "textures": 1,
+        "skins": 0,
+        "animations": 0
+      }
+    },
+    {
+      "id": "cerf",
+      "path": "public/game/isles/models/cerf.glb",
+      "bytes": 593828,
+      "sha256": "baeae087318366783ff2e8a133352946f4fc4996c051d52c1c17525c53422d16",
+      "nativeLength": 2,
+      "profiles": [
+        {
+          "source": "isles-fauna-v1",
+          "definitionId": "cerf",
+          "reserveDefinitionId": "source-isles-fauna-v1-cerf"
+        }
+      ],
+      "inspection": {
+        "meshes": 1,
+        "nodes": 1,
+        "textures": 1,
+        "skins": 0,
+        "animations": 0
+      }
+    },
+    {
+      "id": "sanglier",
+      "path": "public/game/isles/models/sanglier.glb",
+      "bytes": 666788,
+      "sha256": "f8a2c74110e1f9d6ec1ecda626eb2d7ea62ce7987c34755083a2f282be831c5d",
+      "nativeLength": 1.4,
+      "profiles": [
+        {
+          "source": "isles-fauna-v1",
+          "definitionId": "sanglier",
+          "reserveDefinitionId": "source-isles-fauna-v1-sanglier"
+        },
+        {
+          "source": "isles-verdant-v1",
+          "definitionId": "sanglier",
+          "reserveDefinitionId": "source-isles-verdant-v1-sanglier"
+        }
+      ],
+      "inspection": {
+        "meshes": 1,
+        "nodes": 1,
+        "textures": 1,
+        "skins": 0,
+        "animations": 0
+      }
+    },
+    {
+      "id": "jaguar",
+      "path": "public/game/isles/models/jaguar.glb",
+      "bytes": 655620,
+      "sha256": "42e77e200c932439cd5d80c81ab8377b6c0b778516f035d2739a44698adbab47",
+      "nativeLength": 1.9,
+      "profiles": [
+        {
+          "source": "isles-fauna-v1",
+          "definitionId": "jaguar",
+          "reserveDefinitionId": "source-isles-fauna-v1-jaguar"
+        },
+        {
+          "source": "isles-verdant-v1",
+          "definitionId": "jaguar",
+          "reserveDefinitionId": "source-isles-verdant-v1-jaguar"
+        }
+      ],
+      "inspection": {
+        "meshes": 1,
+        "nodes": 1,
+        "textures": 1,
+        "skins": 0,
+        "animations": 0
+      }
+    },
+    {
+      "id": "crocodile",
+      "path": "public/game/isles/models/crocodile.glb",
+      "bytes": 682748,
+      "sha256": "0aa288266a0e670187b55868d976342fb5c3654bd437b5bd3d910df687273f64",
+      "nativeLength": 3.6,
+      "profiles": [
+        {
+          "source": "isles-fauna-v1",
+          "definitionId": "crocodile",
+          "reserveDefinitionId": "source-isles-fauna-v1-crocodile"
+        },
+        {
+          "source": "isles-verdant-v1",
+          "definitionId": "crocodile",
+          "reserveDefinitionId": "source-isles-verdant-v1-crocodile"
+        }
+      ],
+      "inspection": {
+        "meshes": 1,
+        "nodes": 1,
+        "textures": 1,
+        "skins": 0,
+        "animations": 0
+      }
+    },
+    {
+      "id": "lion",
+      "path": "public/game/isles/models/lion.glb",
+      "bytes": 733056,
+      "sha256": "5756531cddb065218b9d3de6d5f30f26749fc43bbe9e99d64042b01f36ec1a29",
+      "nativeLength": 2.4,
+      "profiles": [
+        {
+          "source": "isles-fauna-v1",
+          "definitionId": "lion",
+          "reserveDefinitionId": "source-isles-fauna-v1-lion"
+        }
+      ],
+      "inspection": {
+        "meshes": 1,
+        "nodes": 1,
+        "textures": 1,
+        "skins": 0,
+        "animations": 0
+      }
+    },
+    {
+      "id": "buffle",
+      "path": "public/game/isles/models/buffle.glb",
+      "bytes": 466160,
+      "sha256": "384ac9e5935154bfed1a0d1d90c5c221839cbd439c61ccc90242e29e87385901",
+      "nativeLength": 2.8,
+      "profiles": [
+        {
+          "source": "isles-fauna-v1",
+          "definitionId": "buffle",
+          "reserveDefinitionId": "source-isles-fauna-v1-buffle"
+        }
+      ],
+      "inspection": {
+        "meshes": 1,
+        "nodes": 1,
+        "textures": 1,
+        "skins": 0,
+        "animations": 0
+      }
+    }
+  ],
+  "identityRequirements": [
+    "Resolve exact source + definitionId + native-model signature.",
+    "Match modelId, URL, dimensions and lack of tint/kit/yaw/runURL overrides.",
+    "Keep fallback for a changed or unknown identity.",
+    "Do not assign a model by a shared SVG path or approximate species name."
+  ],
+  "forbiddenAutomaticAliases": [
+    "morse",
+    "mouton",
+    "puma",
+    "hyene",
+    "anaconda",
+    "python",
+    "guepard",
+    "rhinoceros"
+  ],
+  "nextImplementation": [
+    "Reuse native GLTFLoader normalization and materials from app/game/isles/islesSceneV1.ts.",
+    "Review two genuinely oriented static native views per model at game scale.",
+    "Bind the eleven exact identities in reserveCaptureCatalogueV2 extendedProfiles.",
+    "Share orientation, crop, uniform scale and ground pivot through the existing DOM/Canvas resolver.",
+    "Keep action animation, dedicated restraint and stasis poses separately OPEN.",
+    "Add exact-identity/variant rejection checks and a capture→stase→deployment→recapture verification."
+  ],
+  "completionNotClaimed": [
+    "No new sprite exported or integrated in this continuation.",
+    "No locomotion/attack/death animation recovered from static GLB.",
+    "No canonical franchise 1:1 approval. These are native project models.",
+    "The 156 art debts are not reduced by this audit."
+  ],
+  "qualificationFollowUp": {
+    "status": "OPEN",
+    "observedHybridRequestedPathsOutsideDeclaredInventory": [
+      "public/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg",
+      "public/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg",
+      "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-barrel.png",
+      "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-cannon.png",
+      "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-lowerArm.png",
+      "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-mount.png",
+      "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-muzzle.png",
+      "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-upperArm.png",
+      "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-yoke.png",
+      "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/gauntlet-factory-base.png",
+      "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/gauntlet-factory-lid.png",
+      "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-back.webp",
+      "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-front.webp",
+      "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+      "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+      "public/game/assets/v3/actors/yautja/hunter/dreads/registered/feral.webp",
+      "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/chest-super.png",
+      "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shoulder-super.png",
+      "public/game/sprites/v7/enemies/fauna/cryostalker-alpha-sheet.png",
+      "public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-cloaked-stalker-sheet.png"
+    ],
+    "count": 20,
+    "note": "These native files exist in the published Git tree. During the fresh published-head exercise their exact Git blob identities were materialized and SHA-256 recorded separately. The legacy Hybrid recipe lacks assetHashes; extend its evidence and the official input declaration in a subsequent qualified update, without pretending this inventory already covers those requests."
+  }
+}
