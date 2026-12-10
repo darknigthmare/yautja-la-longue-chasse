@@ -13,6 +13,10 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const source = JSON.parse(readFileSync(root + 'app/game/data/homeworldUtilityStationsV261.json', 'utf8'));
 const built = await build({ stdin: { resolveDir: root, loader: 'ts', contents: `
 export * from './app/game/homeworldUtilityStationsV261';
+export {canopyAirborneV262,canopyGroundClearanceV262} from './app/game/systems/homeworldCanopyFlightModelV262';
+export * from './app/game/homeworldUtilityFootplatesV262';
+export {canopyIsCarriedV262,canopyPickupPointV262} from './app/game/systems/homeworldCanopyCarryModelV262';
+export * from './app/game/canopyWingRasterV262';
 export * from './app/game/homeworldTraversalRiderV246';
 export * from './app/game/homeworldTraversalProfilesV252';
 export * from './app/game/homeworldTraversalOccupantV253';
@@ -136,7 +140,8 @@ class Context {
 }
 function renderFixture(imageState) {
   const globals = { exports: {}, ...m,
-    sprite: src => src.includes('/utility-v261/') ? imageState && { src, ...imageState }
+    // This historical fixture owns the V261 station sheet only. V262 mechanics have their own integration recipe.
+    sprite: src => src.includes('/utility-v262/') ? null : src.includes('/utility-v261/') ? imageState && { src, ...imageState }
       : { src, complete: true, naturalWidth: 1536, naturalHeight: 1024 },
     drawGroundShadow: () => {}, label: () => {},
     drawTraversalAvatarV246: (context, _visual, _frame, _mounted, pass) => {

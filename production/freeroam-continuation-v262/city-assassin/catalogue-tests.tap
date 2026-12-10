@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: tests/hunter-city-reference-v262.test.mjs
+not ok 1 - tests/hunter-city-reference-v262.test.mjs
+  ---
+  duration_ms: 3731.285353
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/hunter-city-reference-v262.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: nine historical source records expose eight exact existing models without replacing their provenance
+ok 2 - nine historical source records expose eight exact existing models without replacing their provenance
+  ---
+  duration_ms: 1.752545
+  type: 'test'
+  ...
+# Subtest: the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+ok 3 - the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+  ---
+  duration_ms: 24.71199
+  type: 'test'
+  ...
+# Subtest: reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+ok 4 - reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+  ---
+  duration_ms: 0.892758
+  type: 'test'
+  ...
+# Subtest: duplicate or stale source registrations fail closed without borrowing a similarly named model
+ok 5 - duplicate or stale source registrations fail closed without borrowing a similarly named model
+  ---
+  duration_ms: 0.362894
+  type: 'test'
+  ...
+# Subtest: tests/hunter-official-arsenal-references-v260.test.mjs
+not ok 2 - tests/hunter-official-arsenal-references-v260.test.mjs
+  ---
+  duration_ms: 7061.577824
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/hunter-official-arsenal-references-v260.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+ok 7 - 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+  ---
+  duration_ms: 2677.356097
+  type: 'test'
+  ...
+# Subtest: every linked model survives save normalization with the existing body, inventory and loadout intact
+ok 8 - every linked model survives save normalization with the existing body, inventory and loadout intact
+  ---
+  duration_ms: 55.072411
+  type: 'test'
+  ...
+# Subtest: Warrior's axe and flail remain explicit alternatives and can restore a changed model
+ok 9 - Warrior's axe and flail remain explicit alternatives and can restore a changed model
+  ---
+  duration_ms: 0.343235
+  type: 'test'
+  ...
+# Subtest: a source-only action and invalid cross-source models never choose a first matching weapon
+ok 10 - a source-only action and invalid cross-source models never choose a first matching weapon
+  ---
+  duration_ms: 0.469023
+  type: 'test'
+  ...
+# Subtest: an unregistered sheath is not promoted by its role alone
+ok 11 - an unregistered sheath is not promoted by its role alone
+  ---
+  duration_ms: 0.22659
+  type: 'test'
+  ...
+# Subtest: the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+ok 12 - the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+  ---
+  duration_ms: 1.212206
+  type: 'test'
+  ...
+# Subtest: the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+ok 13 - the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+  ---
+  duration_ms: 59.307937
+  type: 'test'
+  ...
+# Subtest: folded and deployed references share one model without forcing its pose or adding duplicate inventory
+ok 14 - folded and deployed references share one model without forcing its pose or adding duplicate inventory
+  ---
+  duration_ms: 0.572798
+  type: 'test'
+  ...
+# Subtest: selecting a locked family's art does not bypass the existing campaign equip gate
+ok 15 - selecting a locked family's art does not bypass the existing campaign equip gate
+  ---
+  duration_ms: 0.301782
+  type: 'test'
+  ...
+# Subtest: coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+ok 16 - coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+  ---
+  duration_ms: 4.662876
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 14
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7675.871782

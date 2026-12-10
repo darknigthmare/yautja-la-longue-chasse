@@ -44,7 +44,7 @@ function trace(g: CanvasRenderingContext2D, points: readonly Point[]) {
 
 /** Use the identical intersection for the source mask and the hole in the fixed
  * body. Source pixels outside the textured sector must remain on the body. */
-function clipMovingWing(g: CanvasRenderingContext2D, wing: typeof source.wings[number]) {
+export function clipCanopyMovingWingV261(g: CanvasRenderingContext2D, wing: typeof source.wings[number]) {
   g.beginPath(); trace(g, wing.mask.map(point)); g.clip();
   g.beginPath(); g.moveTo(wing.hinge[0], wing.hinge[1]);
   g.arc(wing.hinge[0], wing.hinge[1], source.radialStops[source.radialStops.length - 1], wing.angleMin, wing.angleMax);
@@ -57,9 +57,10 @@ function clipMovingWing(g: CanvasRenderingContext2D, wing: typeof source.wings[n
   g.arc(wing.hinge[0], wing.hinge[1], wing.jointRadius, 0, Math.PI * 2); g.closePath(); g.clip('evenodd');
 }
 
-type WingLayer = { canvas: HTMLCanvasElement; x: number; y: number };
+export type CanopyWingLayerV261 = { canvas: HTMLCanvasElement; x: number; y: number };
+type WingLayer = CanopyWingLayerV261;
 const layers = new WeakMap<HTMLImageElement, readonly WingLayer[]>();
-function wingLayers(image: HTMLImageElement): readonly WingLayer[] | null {
+export function canopyWingLayersV261(image: HTMLImageElement): readonly WingLayer[] | null {
   const existing = layers.get(image); if (existing) return existing;
   const created: WingLayer[] = [];
   for (const wing of source.wings) {
@@ -69,13 +70,14 @@ function wingLayers(image: HTMLImageElement): readonly WingLayer[] | null {
     canvas.width = Math.ceil(Math.max(...polygon.map(p => p.x))) - x + 2;
     canvas.height = Math.ceil(Math.max(...polygon.map(p => p.y))) - y + 2;
     const g = canvas.getContext('2d'); if (!g) return null;
-    g.translate(-x, -y); clipMovingWing(g, wing); g.drawImage(image, 0, 0);
+    g.translate(-x, -y); clipCanopyMovingWingV261(g, wing); g.drawImage(image, 0, 0);
     created.push({ canvas, x, y });
   }
   layers.set(image, created); return created;
 }
 
-function drawTriangle(g: CanvasRenderingContext2D, layer: WingLayer, triangle: CanopyWingTriangleV261) {
+export function drawCanopyWingTriangleV261(g: CanvasRenderingContext2D, layer: WingLayer, triangle: CanopyWingTriangleV261,
+  rasterScale: number = source.rasterScale) {
   const [a, b, c] = triangle.source, [p, q, r] = triangle.target;
   const sx = b.x - a.x, sy = b.y - a.y, tx = c.x - a.x, ty = c.y - a.y, determinant = sx * ty - tx * sy;
   if (Math.abs(determinant) < 1e-8) return;
@@ -93,7 +95,7 @@ function drawTriangle(g: CanvasRenderingContext2D, layer: WingLayer, triangle: C
   const center = { x: (p.x + q.x + r.x) / 3, y: (p.y + q.y + r.y) / 3 };
   g.beginPath(); trace(g, triangle.target.map(v => {
     const length = Math.hypot(v.x - center.x, v.y - center.y) || 1;
-    return { x: v.x + (v.x - center.x) / length * .5 / source.rasterScale, y: v.y + (v.y - center.y) / length * .5 / source.rasterScale };
+    return { x: v.x + (v.x - center.x) / length * .5 / rasterScale, y: v.y + (v.y - center.y) / length * .5 / rasterScale };
   })); g.clip();
   g.transform(aa, ab, ac, ad, p.x - aa * a.x - ac * a.y, p.y - ab * a.x - ad * a.y);
   g.drawImage(layer.canvas, left - layer.x, top - layer.y, width, height, left, top, width, height);
@@ -113,16 +115,16 @@ export function canopyWingImageV261(owner: object, image: HTMLImageElement, prog
     cached = { canvas, image, progress: -1 }; composites.set(owner, cached);
   }
   if (cached.image === image && cached.progress === opening) return cached.canvas;
-  const wingImages = wingLayers(image), g = cached.canvas.getContext('2d');
+  const wingImages = canopyWingLayersV261(image), g = cached.canvas.getContext('2d');
   if (!wingImages || !g) return image;
   g.clearRect(0, 0, cached.canvas.width, cached.canvas.height);
   g.save(); g.scale(source.rasterScale, source.rasterScale);
   g.drawImage(image, 0, 0);
   for (const wing of source.wings) {
-    g.save(); clipMovingWing(g, wing); g.clearRect(0, 0, source.sourceSize[0], source.sourceSize[1]); g.restore();
+    g.save(); clipCanopyMovingWingV261(g, wing); g.clearRect(0, 0, source.sourceSize[0], source.sourceSize[1]); g.restore();
   }
   for (let index = 0; index < source.wings.length; index++) {
-    for (const triangle of canopyWingMeshV261(index, opening)) drawTriangle(g, wingImages[index], triangle);
+    for (const triangle of canopyWingMeshV261(index, opening)) drawCanopyWingTriangleV261(g, wingImages[index], triangle);
   }
   // The actual joint collars cover the deformation seam; the harness and station never move.
   for (const wing of source.wings) {

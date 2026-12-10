@@ -1,3 +1,4 @@
+import { canopyIsCarriedV262, cloneCanopyCarryV262, stepCanopyCarryV262 } from './homeworldCanopyCarryV262';
 /**
  * V241 · Authored local spaces of the homeworld. These are original places of
  * this game's ten regions, not reconstructions of a location from a film.
@@ -224,6 +225,7 @@ export function instanceInteractionV241(state: OpenWorldStateV225): InstanceInte
   const { entrance, portal, feature } = candidate;
   let reason: string | null = candidate.distance > 110 ? 'Rejoins le seuil ou le point indiqué.' : null;
   if (!reason && state.health <= 0) reason = 'La traversée est terminée.';
+  if (!reason && entrance && canopyIsCarriedV262(state)) reason = 'Pose le Canopy dehors : le harnais encombrant ne franchit pas ce seuil.';
   if (!reason && state.mode !== 'foot' && entrance?.kind !== 'elite-wilds' && zone?.kind !== 'elite-wilds') reason = 'Descends de ton transport pour entrer à pied.';
   if (!reason && entrance?.kind === 'elite-wilds') {
     const access = state.huntsV242 && entrance.region ? eliteAccessV242(state.huntsV242.progression, entrance.region) : null;
@@ -280,10 +282,12 @@ export function stepActiveInstanceV241(previous: OpenWorldStateV225, input: Open
   if (!zone || !previous.instancesV241?.returnPoint) throw new TypeError('V241: invalid active instance state');
   const state: OpenWorldStateV225 = { ...previous, instancesV241: { ...previous.instancesV241,
     visitedZones: [...previous.instancesV241.visitedZones], recordedFeatures: [...previous.instancesV241.recordedFeatures], restedZones: [...previous.instancesV241.restedZones] },
+    ...(previous.canopyCarryV262 ? { canopyCarryV262: cloneCanopyCarryV262(previous.canopyCarryV262) } : {}),
     discovered: [...previous.discovered], ...(previous.mobilityV238 ? { mobilityV238: { ...previous.mobilityV238,
       parked: previous.mobilityV238.parked ? { ...previous.mobilityV238.parked, approach: { ...previous.mobilityV238.parked.approach } } : null } } : {}),
     ...(previous.exploration ? { exploration: { ...previous.exploration } } : {}) };
   const events: OpenEventV225[] = [], local = state.instancesV241!, dt = OPEN_WORLD_V231.step;
+  input = stepCanopyCarryV262(state, input, events);
   if (state.health <= 0) return { state: { ...state, speed: 0 }, events };
   let pressed = !!input.interact && !local.interactHeld;
   local.interactHeld = !!input.interact;

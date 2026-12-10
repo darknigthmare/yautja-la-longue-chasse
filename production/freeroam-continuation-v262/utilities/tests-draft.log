@@ -1,0 +1,11 @@
+✔ native utility surfaces retain their master identity while new floor and mechanism sources remain explicit (160.851784ms)
+✔ all auxiliary pieces must be complete before a native footprint can change (0.818667ms)
+✔ actual renderer replaces foot links with far and near articulated surface passes and preserves atomic fallbacks (689.316173ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1911.923417

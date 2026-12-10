@@ -1,0 +1,32 @@
+{
+  "version": 262,
+  "status": "behavioral-tests-passed",
+  "tests": 16,
+  "pass": 16,
+  "fail": 0,
+  "command": "GOMAXPROCS=1 node --max-old-space-size=128 --test --test-concurrency=1 tests/canopy-flight-model-v262.test.mjs tests/canopy-flight-world-v262.test.mjs",
+  "log": "tests-final.log",
+  "logSha256": "35d992c3c6b6420a77d97c584d417bceff22fdeff7cdc45b8e494a75f6c54af1",
+  "sourceSha256": {
+    "app/game/systems/homeworldCanopyFlightModelV262.ts": "6881b6f1fa8e379a2f3fa2f9f08eb6c445342aa818c4e084a8a5b2c8b115c01f",
+    "app/game/systems/homeworldCanopyFlightV262.ts": "012abdb51adb6f9cfb8c730adfc34d137158415f538f85344fa3cee95e30512d",
+    "tests/canopy-flight-model-v262.test.mjs": "c9756bbf9f439eecaa80a8da1b44a366c5b631d0d78fc965c0b6fcd0b55dd21a",
+    "tests/canopy-flight-world-v262.test.mjs": "d302269d4dfa874302ca2825aa8a90e2960241ddce50d9cd9de8f1d9fddd74f8"
+  },
+  "scope": [
+    "10 deterministic glide model behaviors",
+    "6 real OpenWorld/terrain/recording integration tests",
+    "18 real terrain rims with verified launch clearance",
+    "actual full flight from fixed exercise seed replayed from input segments",
+    "ground contact range, forbidden dismount, safe touchdown and immutable previous state"
+  ],
+  "initialFailures": [
+    "Stall test sampled its sink-rate expectation before the vertical acceleration had settled; observation interval corrected, model unchanged.",
+    "World test declared instance revision without its required exploration revision; fixture corrected to the actual production departure versions."
+  ],
+  "limits": [
+    "Not a complete project build or hardware framerate benchmark.",
+    "Browser, acquisition and carrying receipts are recorded separately.",
+    "Unknown tree/landmark roof heights remain conservative solid obstacles."
+  ]
+}

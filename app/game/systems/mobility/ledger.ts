@@ -16,6 +16,8 @@ import { DERELICT_RECOVERY_V23, inspectDerelictRecoveryV23,
 import { tribunalAccessV147 } from '../honorTribunalV147';
 import { BADLANDS_COASTAL_SKIFF_V1, badlandsCoastalSkiffRefusalV1 } from './badlandsCoastalSkiffV1';
 import { replayOpenTravelV227, traversalTransportResourcesV238, validTravelSegmentsV227, validTravelSetupV227, type OpenTravelSegmentV227, type OpenTravelSetupV227 } from '../homeworldOpenWorldV225';
+import { CANOPY_TRAINING_V262, canopyTrainingOfferV262, reviewCanopyTrainingV262,
+  validCanopyTrainingReceiptV262, type CanopyTrainingReceiptV262 } from './canopyTrainingV262';
 export interface OwnedMobility {
   id: string; acquiredBy: 'purchase'|'quest'; condition: number; energy: number; bond: number;
   upgrades: MobilityLevels; distance: number;
@@ -64,6 +66,8 @@ export interface MobilityLedger {
   trophyHallRefit?: TrophyHallRefitReceipt;
   serpentHuntRewardV1?: SerpentHuntRewardReceiptV1;
   forgeCoolingRewardV1?: ForgeCoolingRewardV1;
+  /** One explicit hand-over after the existing regional hunt and replayed flight lesson. */
+  canopyTrainingV262?: CanopyTrainingReceiptV262;
   /** Optional V21 secondary physically purchased hulls in this SAME ledger. */
   chassisV21?: ChassisGarageV21;
   /** A real, one-time physical recovered component on the wilderness track. */
@@ -74,6 +78,7 @@ export interface MobilityLedger {
 export const mobilityTrophyHallSlots = (ledger?: MobilityLedger | null): 4|6 => ledger?.trophyHallRefit ? 6 : 4;
 export type MobilityOrder =
   | { type:'claim-training'; rewardRunId:number }
+  | { type:'claim-canopy-v262'; courseId:string; expectedCost:number; segments:OpenTravelSegmentV227[] }
   | { type:'claim-sand-skimmer'; trophyId:string }
   | { type:'claim-serpent-bike'; questId:typeof SERPENT_HUNT_QUEST_V1 }
   | { type:'claim-forge-cooling'; runId:number }
@@ -119,11 +124,14 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     return {status:'future-version',state:null};
   if(record(raw.derelictV23)&&typeof raw.derelictV23.version==='number'&&raw.derelictV23.version>1)
     return {status:'future-version',state:null};
+  if(record(raw.canopyTrainingV262)&&typeof raw.canopyTrainingV262.version==='number'&&raw.canopyTrainingV262.version>262)
+    return {status:'future-version',state:null};
   if(raw.version!==1||raw.ownerCreatedAt!==owner||!Number.isFinite(Date.parse(owner))||!keys(raw,['version','ownerCreatedAt','revision','circulationPermit','owned','active','nextRunId','lastReport','spentMarks','repairCount','recoveryDebt','recoveryCount','trainingReward',
        ...(Object.hasOwn(raw,'forgeDelivery')?['forgeDelivery']:[]),...(Object.hasOwn(raw,'sandSkimmer')?['sandSkimmer']:[]),
        ...(Object.hasOwn(raw,'trophyHallRefit')?['trophyHallRefit']:[]),
        ...(Object.hasOwn(raw,'serpentHuntRewardV1')?['serpentHuntRewardV1']:[]),
        ...(Object.hasOwn(raw,'forgeCoolingRewardV1')?['forgeCoolingRewardV1']:[]),
+       ...(Object.hasOwn(raw,'canopyTrainingV262')?['canopyTrainingV262']:[]),
        ...(Object.hasOwn(raw,'chassisV21')?['chassisV21']:[]),
        ...(Object.hasOwn(raw,'wreckSalvageV22')?['wreckSalvageV22']:[]),
        ...(Object.hasOwn(raw,'derelictV23')?['derelictV23']:[])])||
@@ -151,6 +159,8 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     ids.add(item.id);
   }
   if(record(reward)&&((reward.status==='claimed')!==ids.has('scout_grav_sled')))return bad;
+  if(Object.hasOwn(raw,'canopyTrainingV262')&&!validCanopyTrainingReceiptV262(raw.canopyTrainingV262,
+      raw as unknown as MobilityLedger))return bad;
   if(Object.hasOwn(raw,'chassisV21')&&!inspectChassisGarageV21(
       raw.chassisV21,raw.owned as OwnedMobility[],raw.spentMarks,raw.revision))return bad;
   if(Object.hasOwn(raw,'derelictV23')){
@@ -297,7 +307,7 @@ export function mobilityServiceQuote(state:MobilityLedger,id:string,type:'repair
 export function mobilityCampaignEligible(campaign:Pick<SaveGame,'prologue'>):boolean {return evaluateClanShipAccess(campaign).allowed;}
 
 type MobilityCampaignEvidence = Partial<Pick<SaveGame,
-  'missionProgress'|'trophies'|'trophyUsagesV147'|'companionResidence'|'justice'|'tribunalV147'>>;
+  'missionProgress'|'trophies'|'trophyUsagesV147'|'companionResidence'|'justice'|'tribunalV147'|'homeworld'>>;
 const derelictClanAccessV23=(campaign:MobilityCampaignEvidence):boolean=>
   !['exiled','bad-blood'].includes(campaign.justice?.declaration??'recognized')&&
   tribunalAccessV147(campaign.tribunalV147).city;
@@ -458,6 +468,21 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       },
     };
     message='Carcasse complète identifiée et réimmatriculée après paiement ; châssis gravement endommagé, à réparer et recharger avant conduite.';
+  }else if(command.type==='claim-canopy-v262'){
+    const offer=canopyTrainingOfferV262(campaign,state);
+    if(!offer.eligible||!offer.hunt)return refuse(offer.reason);
+    if(command.courseId!==CANOPY_TRAINING_V262.courseId||command.expectedCost!==CANOPY_TRAINING_V262.marks)
+      return refuse('Leçon ou devis non reconnus : la remise pédagogique coûte zéro marque.');
+    if(state.owned.length+(state.chassisV21?.entries.length??0)+Number(!!state.derelictV23?.commissioned)>=CHASSIS_TOTAL_LIMIT_V21)
+      return refuse('Le hangar est complet ; aucun exemplaire supplémentaire ne peut être confié.');
+    const reviewed=reviewCanopyTrainingV262(command.segments);
+    if(!reviewed.passed)return refuse(reviewed.reason);
+    const flight=reviewed.summary;
+    state.owned.push({id:CANOPY_TRAINING_V262.modelId,acquiredBy:'quest',condition:flight.condition,
+      energy:flight.energy,bond:0,upgrades:emptyMobilityLevels(),distance:flight.distance});
+    state.canopyTrainingV262={version:262,courseId:CANOPY_TRAINING_V262.courseId,claimRevision:state.revision+1,
+      hunt:offer.hunt,segments:command.segments.map(segment=>[...segment] as OpenTravelSegmentV227),summary:{...flight}};
+    message='Apprentissage confirmé. Un Canopy est remis au hangar, avec son usure et sa réserve de retour ; aucune marque, aucun rang et aucun autre engin accordés.';
   }else if(command.type==='claim-training'){
     const reward=state.trainingReward;
     if(state.active||state.recoveryDebt>0)return refuse('Reviens au comptoir et règle les récupérations avant la remise.');

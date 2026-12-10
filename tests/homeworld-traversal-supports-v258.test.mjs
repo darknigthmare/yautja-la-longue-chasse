@@ -13,6 +13,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const built = await build({ stdin: { resolveDir: root, loader: 'ts', contents: `
 export * from './app/game/homeworldTraversalRiderV246';
 export * from './app/game/homeworldUtilityStationsV261';
+export * from './app/game/homeworldUtilityFootplatesV262';
+export * from './app/game/canopyWingRasterV262';
 export * from './app/game/homeworldTraversalProfilesV252';
 export * from './app/game/homeworldTraversalOccupantV253';
 export * from './app/game/homeworldTraversalSupportFitV258';

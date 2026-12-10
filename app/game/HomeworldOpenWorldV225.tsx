@@ -1,5 +1,9 @@
 'use client';
 
+import { canopyAirborneV262, canopyGroundClearanceV262, canopyLaunchActionV262, canopyLaunchSitesV262 } from './systems/homeworldCanopyFlightV262';
+import { canopyCarryActionV262, canopyIsCarriedV262 } from './systems/homeworldCanopyCarryV262';
+import { canopyCarryBackBlockedV262 } from './systems/homeworldCanopyCarryEquipmentV262';
+import { CANOPY_TRAINING_V262, canopyTrainingInputV262 } from './systems/mobility/canopyTrainingV262';
 import { needsCompanionResumeV251 } from './systems/homeworldCompanionResumeV251';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { pageActivitySnapshotV94, serverPageActivityV94, subscribePageActivityV94 } from './systems/pageActivityV94';
@@ -8,7 +12,7 @@ import { MobilityHeldControls } from './systems/mobility/controls';
 import {
   OPEN_REGIONS_V225, OPEN_WORLD_V225, openConvoysForV231, openHerdsForV231, openRegionsForV231,
   recordTravelInputV231, OPEN_TRAVEL_MAX_TICKS_V227, OPEN_TRAVEL_WARNING_TICKS_V231,
-  type OpenTravelSegmentV227, type OpenTravelSetupV227,
+  type OpenTravelInputV232, type OpenTravelSegmentV227, type OpenTravelSetupV227,
   createOpenWorldV225, openWorldTakeMessageV225,
   traversalMobilityActionV238, traversalTransportResourcesV238,
   regionAtV225, stepOpenWorldV225, type OpenCompanionV225, type OpenConvoyIdV225, type OpenEventV225, type OpenWorldStateV225,
@@ -93,7 +97,7 @@ interface PendingOpenWorldExitV225 { regionId: HomeworldRegionIdV68 | null; exit
  * V225 · Traversée du monde natal : conduite ou monte libre de la capitale aux dix régions, sentiers de
  * frontière, convois réels, chien et recrues qui suivent. Les portes ouvrent la région par onEnterRegion.
  */
-export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState, knownDiscoveries = EMPTY_DISCOVERIES, immersive = false, runId, resume: restored, onCheckpoint, huntsSetupV242, huntContentSetupV243, questSetupV244, questSetupV245, playerVisualV246, companionArtV251 }: {
+export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState, knownDiscoveries = EMPTY_DISCOVERIES, immersive = false, runId, resume: restored, onCheckpoint, huntsSetupV242, huntContentSetupV243, questSetupV244, questSetupV245, playerVisualV246, companionArtV251, canopyTrainingV262 = false }: {
   net?: boolean; mountBond?: number; modelId: string; isMount?: boolean; levels?: MobilityLevels; energy?: number; condition?: number; companions: OpenCompanionV225[];
   convoy?: OpenConvoyIdV225; expeditions: Readonly<Record<string, unknown>>; suspended?: boolean;
   onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean | OpenTravelCommitResultV229; onExit: (exit: OpenWorldExitV225) => boolean | void | OpenTravelCommitResultV229;
@@ -107,6 +111,8 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   questSetupV245?: RegionalQuestSetupV245;
   playerVisualV246?: TraversalViewV231['playerVisualV246'];
   companionArtV251?: TraversalViewV231['companionArtV251'];
+  /** Explicit lesson-only input boundary; ordinary departures retain every control. */
+  canopyTrainingV262?: boolean;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLElement>(null);
@@ -132,7 +138,8 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const recoveryOpen = checkpointFailed || returnFailed;
   const showMap = mapOpen && !recoveryOpen;
   const dialogOpen = menuOpen || mapOpen || recoveryOpen;
-  const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { isMount, energy, condition, companions, convoy, expeditions, net, mountBond, rulesVersion: 2, companionMotionVersion: 246, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241,
+  const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { canopyFlightVersion: 262, canopyCarryVersion: 262,
+    canopyCarryBackBlockedV262: playerVisualV246 ? canopyCarryBackBlockedV262(playerVisualV246.appearance, playerVisualV246.weaponIds) : false, isMount, energy, condition, companions, convoy, expeditions, net, mountBond, rulesVersion: 2, companionMotionVersion: 246, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241,
     ...(huntsSetupV242 ? { huntsVersion: 242, huntsSetupV242 } : {}),
     ...(huntsSetupV242 && huntContentSetupV243 ? { huntContentVersion: 243, huntContentSetupV243 } : {}),
     ...(huntsSetupV242 && questSetupV245 ? { questVersion: 245, questSetupV245 } : huntsSetupV242 && questSetupV244 ? { questVersion: 244, questSetupV244 } : {}) }));
@@ -150,6 +157,8 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   // Discrete actions survive a press/release between two simulation frames.
   const pendingInteract = useRef(false);
   const pendingMobility = useRef(false);
+  const pendingCanopyLaunchV262 = useRef(false);
+  const pendingCanopyCarryV262 = useRef(false);
   const pendingQuestChoice = useRef<1 | 2 | undefined>(undefined);
   const heldHuntKeys = useRef(new Set<string>());
   const pendingHuntActions = useRef(new Set<HuntAction>());
@@ -204,6 +213,9 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     ...(initial.companionMotionVersion === 246 ? { companionMotionVersion: 246 as const } : {}),
     ...(initial.roadNetworkVersion === 237 ? { roadNetworkVersion: 237 as const } : {}),
     ...(initial.traversalMobilityVersion === 238 ? { traversalMobilityVersion: 238 as const } : {}),
+    ...(initial.canopyFlightVersion === 262 ? { canopyFlightVersion: 262 as const } : {}),
+    ...(initial.canopyCarryVersion === 262 ? { canopyCarryVersion: 262 as const,
+      canopyCarryBackBlockedV262: !!initial.canopyCarryV262?.backBlocked } : {}),
     ...(initial.instancesVersion === 241 ? { instancesVersion: 241 as const } : {}),
     ...(initial.huntsVersion === 242 && initial.huntsV242 ? { huntsVersion: 242 as const, huntsSetupV242: initial.huntsV242.progression } : {}),
     ...(initial.huntContentVersion === 243 && initial.huntContentV243 ? { huntContentVersion: 243 as const, huntContentSetupV243: initial.huntContentV243.setup } : {}),
@@ -233,7 +245,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       checkpointTick.current = stateRef.current.tick;
       if (reportFailure) { setLastCheckpointTick(stateRef.current.tick); setCheckpointFailed(false); }
     } else if (reportFailure) {
-      controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingHoundOrder.current = undefined;
+      controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; pendingHoundOrder.current = undefined;
       setHud(stateRef.current); setCheckpointFailed(true); setMenuOpen(true); setMapOpen(false);
     }
     return ok;
@@ -290,7 +302,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     const message = typeof result === 'object' && 'message' in result ? result.message : 'Le retour n’est pas encore confirmé. Réessaie avec le même relevé.';
     pendingExitRef.current = { regionId, exit, message };
     push(message); setReturnFailed(true); setMenuOpen(true); setMapOpen(false);
-    controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingHoundOrder.current = undefined;
+    controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; pendingHoundOrder.current = undefined;
     return false;
   };
   const requestReturn = (reason?: OpenWorldExitV225['returnReason']) => {
@@ -398,11 +410,12 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       }
       if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
       if (event.code === 'Escape') {
-        event.preventDefault(); event.stopPropagation(); controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false;
+        event.preventDefault(); event.stopPropagation(); controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false;
         if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; }
         if (mapOpen) setMapOpen(false); else setMenuOpen(open => !open);
       } else if (event.code === 'KeyM' || event.code === 'KeyJ') {
-        event.preventDefault(); event.stopPropagation(); controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; setMenuOpen(false);
+        if (canopyTrainingV262) { event.preventDefault(); event.stopPropagation(); return; }
+        event.preventDefault(); event.stopPropagation(); controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; setMenuOpen(false);
         if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; }
         const tab = event.code === 'KeyJ' ? 'journal' : 'atlas';
         setMapOpen(open => mapTab === tab ? !open : true); setMapTab(tab);
@@ -411,7 +424,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     // Own the shortcut before the Garage's ancestor dialog handles Escape/Tab.
     element.addEventListener('keydown', shortcuts);
     return () => element.removeEventListener('keydown', shortcuts);
-  }, [mapOpen, mapTab, menuOpen, dialogOpen, coversViewport, suspended, checkpointFailed, returnFailed, clearHuntControls]);
+  }, [mapOpen, mapTab, menuOpen, dialogOpen, coversViewport, suspended, checkpointFailed, returnFailed, clearHuntControls, canopyTrainingV262]);
 
   useEffect(() => {
     if (dialogOpen) dialogRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
@@ -419,7 +432,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   }, [dialogOpen, showMap]);
 
   useEffect(() => {
-    controls.current.clear(); clearHuntControls(); pendingHoundOrder.current = undefined; pendingInteract.current = false; pendingMobility.current = false;
+    controls.current.clear(); clearHuntControls(); pendingHoundOrder.current = undefined; pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false;
     if (paused) { preserve(); drawOpenWorldV225(canvasRef.current, stateRef.current, viewRef.current); return; }
     if (document.activeElement === document.body) canvasRef.current?.focus({ preventScroll: true });
     const down = (e: KeyboardEvent) => {
@@ -429,6 +442,9 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       if (target.closest('input,textarea,select,button,a,[contenteditable="true"]')) return;
       const modal = target.closest('dialog,[role="dialog"]');
       if (modal && !modal.contains(host.current)) return;
+      if (canopyTrainingV262 && (e.code === 'KeyE' || e.code === 'Enter' || e.code === 'KeyF' || HOUND_KEYS[e.code] || HUNT_KEYS[e.code])) {
+        e.preventDefault(); e.stopPropagation(); return;
+      }
       // A dialogue button may return focus to the canvas while Enter is held.
       // Its keyboard auto-repeat must not become a second native press there.
       if (stateRef.current.questVersion === 245 && e.repeat && (e.code === 'KeyE' || e.code === 'Enter')) {
@@ -456,7 +472,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       if (!e.repeat && c.includes('interact')) pendingInteract.current = true;
     };
     const up = (e: KeyboardEvent) => { controls.current.release('k:' + e.code); heldHuntKeys.current.delete(e.code); };
-    const clear = () => { controls.current.clear(); clearHuntControls(); pendingHoundOrder.current = undefined; pendingInteract.current = false; pendingMobility.current = false; };
+    const clear = () => { controls.current.clear(); clearHuntControls(); pendingHoundOrder.current = undefined; pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; };
     const visibility = () => { if (!pageActivitySnapshotV94()) clear(); };
     const element = host.current;
     element?.addEventListener('keydown', down); window.addEventListener('keyup', up);
@@ -474,15 +490,18 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       acc = Math.min(.25, acc + (now - last) / 1000); last = now;
       const events: OpenEventV225[] = [];
       while (acc >= OPEN_WORLD_V225.step) {
+        if (canopyTrainingV262 && recordedTicks.current >= CANOPY_TRAINING_V262.maximumTicks) { requestReturn('duration'); return; }
         const heldInput = controls.current.resolve();
         if (!heldInput.interact && !pendingInteract.current) gateAttemptRef.current = null;
         const heldCombat = new Set([...heldHuntKeys.current].map(key => HUNT_KEYS[key]));
-        const input = { ...heldInput,
+        const rawInput = { ...heldInput,
           // Append the transition after historical commands; never rewrite the saved departure.
           ...(needsCompanionResumeV251(stateRef.current) ? { resumeCompanionMotionV251: true } : {}),
           // A second quick tap also needs a recorded release if no frame saw keyup.
           interact: pendingInteract.current ? stateRef.current.exploration?.interactionHeld !== true : heldInput.interact,
           toggleMobility: pendingMobility.current ? stateRef.current.mobilityV238?.toggleHeld !== true : false,
+          launchCanopyV262: pendingCanopyLaunchV262.current ? stateRef.current.canopyFlightV262?.held !== true : false,
+          toggleCanopyCarryV262: pendingCanopyCarryV262.current ? stateRef.current.canopyCarryV262?.held !== true : false,
           houndOrder: pendingHoundOrder.current,
           ...((stateRef.current.questVersion === 244 || stateRef.current.questVersion === 245) ? { questChoice: pendingQuestChoice.current } : {}),
           ...(stateRef.current.huntsVersion === 242 ? {
@@ -490,6 +509,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
             ranged: pendingHuntActions.current.has('ranged') || heldCombat.has('ranged'),
             dodge: pendingHuntActions.current.has('dodge') ? stateRef.current.huntsV242?.dodgeHeld !== true : heldCombat.has('dodge'),
           } : {}) };
+        const input: OpenTravelInputV232 = canopyTrainingV262 ? canopyTrainingInputV262(rawInput) : rawInput;
         const recording = recordTravelInputV231(segments.current, input, recordedTicks.current);
         if (!recording.recorded) { requestReturn(recording.limit ?? "commands"); return; }
         recordedTicks.current = recording.ticks;
@@ -497,6 +517,8 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         pendingQuestChoice.current = undefined;
         if (input.interact) pendingInteract.current = false;
         if (input.toggleMobility) pendingMobility.current = false;
+        if (input.launchCanopyV262) pendingCanopyLaunchV262.current = false;
+        if (input.toggleCanopyCarryV262) pendingCanopyCarryV262.current = false;
         if (input.melee) pendingHuntActions.current.delete('melee');
         if (input.ranged) pendingHuntActions.current.delete('ranged');
         if (input.dodge) pendingHuntActions.current.delete('dodge');
@@ -515,7 +537,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
           const nextIntent = nextZone ? { zoneId: nextZone.id, target: null } : null;
           localIntentRef.current = nextIntent; setLocalIntent(nextIntent); setFieldFeedback(null); setFeed([]);
           localRouteRef.current = null; setLocalRoute(null); localReplanTick.current = r.state.tick;
-          controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingHoundOrder.current = undefined;
+          controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; pendingHoundOrder.current = undefined;
           if (nextZone) requestInstanceAssetsV241(nextZone.id, nextZone.kind); else releaseInstanceAssetsV241();
           if (r.state.huntsVersion === 242 && nextZone?.region && (nextZone.kind === 'cave' || nextZone.kind === 'elite-wilds')) requestHuntAssetsV242(nextZone.region);
           else releaseHuntAssetsV242();
@@ -559,9 +581,9 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     raf = requestAnimationFrame(loop);
     const held = controls.current;
     return () => { cancelAnimationFrame(raf); element?.removeEventListener('keydown', down); window.removeEventListener('keyup', up);
-      window.removeEventListener('blur', clear); document.removeEventListener('visibilitychange', visibility); held.clear(); pendingInteract.current = false; pendingMobility.current = false; };
+      window.removeEventListener('blur', clear); document.removeEventListener('visibilitychange', visibility); held.clear(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paused]);
+  }, [paused, canopyTrainingV262]);
 
   const pointerDown = (event: ReactPointerEvent<HTMLButtonElement>, control: 'forward' | 'reverse' | 'left' | 'right' | 'brake' | 'boost' | 'interact') => {
     if (paused || !pageActivitySnapshotV94()) return;
@@ -586,11 +608,11 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
 
   const conv = hud.convoy ? openConvoysForV231(hud).find(c => c.id === hud.convoy!.id) : null;
   const district = traversalDistrictNameV231(hud);
-  const resume = () => { if (pendingExitRef.current) return; if (checkpointFailed && !preserve()) return; controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; setReturnFailed(false); setMenuOpen(false); setMapOpen(false); };
-  const openMenu = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; setMapOpen(false); setMenuOpen(true); };
-  const openMap = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; } setMenuOpen(false); setMapTab('atlas'); setMapOpen(true); };
-  const openJournal = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; } setMenuOpen(false); setMapTab('journal'); setMapOpen(true); };
-  const explorationEnabled = hud.explorationVersion === 232;
+  const resume = () => { if (pendingExitRef.current) return; if (checkpointFailed && !preserve()) return; controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; setReturnFailed(false); setMenuOpen(false); setMapOpen(false); };
+  const openMenu = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; setMapOpen(false); setMenuOpen(true); };
+  const openMap = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; } setMenuOpen(false); setMapTab('atlas'); setMapOpen(true); };
+  const openJournal = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; } setMenuOpen(false); setMapTab('journal'); setMapOpen(true); };
+  const explorationEnabled = !canopyTrainingV262 && hud.explorationVersion === 232;
   const progress = explorationProgressV232(discoveries);
   const regionalProgress = explorationProgressV232(discoveries, selectedRegion);
   const sites = explorationSitesV232(selectedRegion);
@@ -618,6 +640,20 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const transferStage = navigation && isCurrentNavigation(navigation) ? navigation.multimodalV239 : undefined;
   const roadNetworkEnabled = hud.roadNetworkVersion === 237;
   const mobilityAction = traversalMobilityActionV238(hud);
+  const canopyCarryAction = canopyCarryActionV262(hud);
+  const canopyFlightEnabled = hud.canopyFlightVersion === 262 && !activeZone;
+  const canopyAirborne = canopyAirborneV262(hud);
+  const canopyLaunchAction = canopyLaunchActionV262(hud);
+  const nearestCanopyLaunch = canopyFlightEnabled && !canopyAirborne ? [...canopyLaunchSitesV262()]
+    .sort((a, b) => Math.hypot(a.x - hud.x, a.y - hud.y) - Math.hypot(b.x - hud.x, b.y - hud.y))[0] : undefined;
+  const queueCanopyLaunchV262 = () => {
+    if (paused || !pageActivitySnapshotV94() || !canopyLaunchAction.available || activeZone) return;
+    canvasRef.current?.focus({ preventScroll: true }); pendingCanopyLaunchV262.current = true;
+  };
+  const queueCanopyCarryV262 = () => {
+    if (paused || !pageActivitySnapshotV94() || !canopyCarryAction.available) return;
+    canvasRef.current?.focus({ preventScroll: true }); pendingCanopyCarryV262.current = true;
+  };
   const parked = hud.mobilityV238?.parked;
   const transportWaypoint = parkedTransportWaypointV238(hud);
   const queueMobility = () => {
@@ -658,6 +694,10 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     data-traversal-mobility-version={hud.traversalMobilityVersion ?? ''} data-transport-parked={!!parked}
     data-transport-parked-x={parked?.x ?? ''} data-transport-parked-y={parked?.y ?? ''}
     data-transport-energy={traversalTransportResourcesV238(hud).energy} data-transport-condition={traversalTransportResourcesV238(hud).condition}
+    data-canopy-flight-v262={hud.canopyFlightV262?.phase ?? ""}
+    data-canopy-altitude-v262={canopyGroundClearanceV262(hud).toFixed(2)}
+    data-canopy-possession-v262={hud.canopyCarryVersion === 262 ? canopyIsCarriedV262(hud) ? 'carried' : hud.mobilityV238?.parked ? 'parked' : 'ridden' : ''}
+    data-canopy-gesture-v262={hud.canopyCarryV262?.gesture?.kind ?? ''}
     data-transport-distance={hud.mobilityV238?.transportDistance ?? ''} data-mobility-action-ready={mobilityAction.available}
     data-hunter-health={hud.health} data-hunter-energy={hud.mode === 'foot' ? hud.energy : hud.mobilityV238?.footEnergy ?? ''}
     data-open-world-distance={hud.distance} data-open-world-speed={hud.speed} data-exploration-version={hud.explorationVersion ?? ''}
@@ -672,15 +712,15 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     data-traversal-leg={transferStage ? 'transport-to-foot' : waypoint ? hud.mode : 'none'}
     data-traversal-transfer-x={transferStage?.transfer.x ?? ''} data-traversal-transfer-y={transferStage?.transfer.y ?? ''}
     data-traversal-route={routeStatus ?? 'none'} data-traversal-route-distance={Math.round(routeDistance)}>
-    <canvas ref={canvasRef} className={styles.canvas} tabIndex={paused ? -1 : 0} onBlur={() => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; }} width={1600} height={900}
-      aria-label={`Traversée libre du monde natal. ZQSD ou flèches pour diriger, E pour interagir, ${initial.traversalMobilityVersion === 238 ? 'F pour descendre ou remonter, ' : ''}${initial.huntsVersion === 242 ? 'X pour les lames, C pour le plasma, V pour esquiver, ' : ''}M pour la carte, J pour le carnet, Échap pour la pause.`} />
+    <canvas ref={canvasRef} className={styles.canvas} tabIndex={paused ? -1 : 0} onBlur={() => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; }} width={1600} height={900}
+      aria-label={canopyTrainingV262 ? 'Apprentissage du Canopy. ZQSD ou flèches pour diriger, Espace pour freiner, Prendre le vent pour décoller, Échap pour la pause et le retour.' : `Traversée libre du monde natal. ZQSD ou flèches pour diriger, E pour interagir, ${initial.traversalMobilityVersion === 238 ? 'F pour descendre ou remonter, ' : ''}${initial.huntsVersion === 242 ? 'X pour les lames, C pour le plasma, V pour esquiver, ' : ''}M pour la carte, J pour le carnet, Échap pour la pause.`} />
     <header className={styles.heading}>
-      <span className={styles.eyebrow}>Monde natal · Traversée libre</span>
+      <span className={styles.eyebrow}>{canopyTrainingV262 ? 'Jungle des Piliers · Leçon des courants' : 'Monde natal · Traversée libre'}</span>
       <strong>{activeZone ? activeZone.label : region ? region.name : 'Les portes de la capitale'}</strong>
       <span className={styles.district}>{activeZone ? `${region?.name ?? 'Capitale'} · ${activeZone.kind === 'cave' ? 'niveau ' + activeZone.level : activeZone.kind === 'elite-wilds' ? 'Territoire de grande chasse' : 'Maison du clan'}` : district || (region ? 'Les terres du clan' : 'Route des Forges')}</span>
     </header>
     <nav className={styles.actions} aria-label="Vue de la traversée">
-      <button type="button" onClick={openMap} disabled={suspended} aria-keyshortcuts="M">Carte <kbd>M</kbd></button>
+      {!canopyTrainingV262 && <button type="button" onClick={openMap} disabled={suspended} aria-keyshortcuts="M">Carte <kbd>M</kbd></button>}
       {explorationEnabled && <button type="button" onClick={openJournal} disabled={suspended} aria-keyshortcuts="J">Carnet <kbd>J</kbd></button>}
       <button type="button" onClick={openMenu} disabled={suspended} aria-keyshortcuts="Escape">Pause <kbd>Échap</kbd></button>
       <button type="button" aria-label={expanded ? 'Réduire la vue de traversée' : 'Afficher la traversée en plein écran'} onClick={() => {
@@ -718,6 +758,10 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       {parked && transportWaypoint && !activeZone && <div className={styles.parkedTransport} aria-label="Transport stationné">
         <span>{def?.name ?? modelId} · {Math.round(Math.hypot(parked.x - hud.x, parked.y - hud.y))} u à vol d’oiseau</span>
         <button type="button" disabled={suspended} onClick={() => { chooseWaypoint(transportWaypoint); canvasRef.current?.focus({ preventScroll: true }); }} aria-pressed={!!waypoint?.transportId}>Retrouver mon transport</button>
+        {canopyCarryAction.point && <button type="button" data-open-world-control="canopy-pickup-route-v262" disabled={suspended}
+          onClick={() => { chooseWaypoint({ ...canopyCarryAction.point!, label: 'Point de portage du Canopy' }); canvasRef.current?.focus({ preventScroll: true }); }}>
+          Rejoindre le point de portage
+        </button>}
       </div>}
       {activeZone && <div className={styles.roadReadout}><span>{activeZone.kind === 'cave' ? `Galerie souterraine · niveau ${activeZone.level}` : activeZone.kind === 'elite-wilds' ? 'Territoire élite · grande chasse' : 'Accueil du clan'}</span>
         {activeZone.kind === 'elite-wilds' ? <small>{eliteRoadAtV242(eliteZoneV242(activeZone.id)!, hud)?.label ?? 'Hors des pistes · terrain naturel'}</small>
@@ -728,22 +772,38 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         <span>{def?.name ?? modelId} · {Math.round(Math.hypot(parked.x - hud.x, parked.y - hud.y))} u</span>
         <button type="button" onClick={() => chooseLocalWaypoint({ ...parked.approach, label: 'Transport stationné' })}>Retrouver mon transport</button>
       </div>}
-      {mobilityAction.action && (!activeZone || activeZone.kind === 'elite-wilds') && <p className={styles.mobilityHint} role={mobilityAction.reason ? 'status' : undefined}>
+      {canopyFlightEnabled && <div className={styles.roadReadout} aria-label="Vol du Canopy">
+        <span>{canopyAirborne ? `${hud.canopyFlightV262?.phase === 'stalled' ? 'Décrochage' : 'Plané'} · ${Math.round(canopyGroundClearanceV262(hud))} u au-dessus du sol · ${Math.round(hud.canopyFlightV262!.airspeed)} u/s`
+          : canopyLaunchAction.reason ?? 'Hauteur et trajectoire dégagées : lancement possible.'}</span>
+        <small>{canopyAirborne ? 'Avancer : piquer · Reculer : arrondir · Frein : ralentir · Énergie inchangée. Évite l’eau, les failles et les obstacles à l’atterrissage.'
+          : 'Le Canopy prend le vent depuis une hauteur ; il ne décolle pas d’un sol plat.'}</small>
+        {canopyAirborne && hud.canopyFlightV262?.currentId && <strong>Courant ascendant</strong>}
+        {canopyTrainingV262 && <strong>Courant : {((hud.canopyFlightV262?.currentTicks ?? 0) / 60).toFixed(1)} / 2 s · atterrissages : {hud.canopyFlightV262?.landings ?? 0} · temps restant : {Math.max(0, Math.ceil((CANOPY_TRAINING_V262.maximumTicks - (hud.tick - initial.tick)) / 60))} s</strong>}
+        {nearestCanopyLaunch && !canopyTrainingV262 && <button type="button" data-open-world-control="canopy-launch-route-v262" disabled={suspended}
+          onClick={() => { chooseWaypoint({ x: nearestCanopyLaunch.x, y: nearestCanopyLaunch.y, label: nearestCanopyLaunch.label }); canvasRef.current?.focus({ preventScroll: true }); }}>
+          Rejoindre un bord de lancement · {Math.round(Math.hypot(nearestCanopyLaunch.x - hud.x, nearestCanopyLaunch.y - hud.y))} u
+        </button>}
+      </div>}
+      {!canopyTrainingV262 && canopyCarryAction.action && <p className={styles.mobilityHint} role="status">
+        {canopyCarryAction.reason ?? (hud.canopyCarryV262?.gesture ? 'La manipulation est en cours ; un déplacement l’interrompt.'
+          : canopyIsCarriedV262(hud) ? 'Canopy porté au dos. Pose-le dans un passage dégagé pour reprendre le harnais.' : 'Le harnais replié peut être porté depuis son point de reprise.')}
+      </p>}
+      {!canopyTrainingV262 && mobilityAction.action && (!activeZone || activeZone.kind === 'elite-wilds') && <p className={styles.mobilityHint} role={mobilityAction.reason ? 'status' : undefined}>
         {mobilityAction.reason ?? (hud.mode === 'foot' ? 'F · reprendre le transport' : 'F · descendre et continuer à pied')}
       </p>}
-      <span className={styles.progress}>{hud.visited.length}/10 régions · {hud.discovered.length} lieux · {hud.kills} prises</span>
+      {!canopyTrainingV262 && <span className={styles.progress}>{hud.visited.length}/10 régions · {hud.discovered.length} lieux · {hud.kills} prises</span>}
       {explorationEnabled && <button type="button" className={styles.journalProgress} onClick={openJournal} disabled={suspended}>
         {activeZone ? `${knownInstanceZones}/${instanceZoneMetadataV241(hud).length} zones connues` : `${progress.discovered}/60 sites relevés`}
         {knowledge && !activeZone && <small>{knowledge.counts.charted}/60 secteurs cartographiés</small>}
       </button>}
       {startingTicks + hud.tick - initial.tick >= OPEN_TRAVEL_MAX_TICKS_V227 - OPEN_TRAVEL_WARNING_TICKS_V231 && <p className={styles.recordingWarning} role="status">Retour automatique dans moins de deux minutes pour conserver le relevé de cette sortie. Tu pourras repartir après le retour.</p>}
     </div>
-    {interaction && !discoveryInteraction && !questInteraction && !questEncounter && !paused && <div className={styles.interaction} data-exploration-hint={interaction.siteId} data-interaction-ready={interaction.ready}>
+    {!canopyTrainingV262 && interaction && !discoveryInteraction && !questInteraction && !questEncounter && !paused && <div className={styles.interaction} data-exploration-hint={interaction.siteId} data-interaction-ready={interaction.ready}>
       <span>{interaction.label}</span><strong>{interaction.ready ? `E · ${interaction.action}` : interaction.reason || `Approche · ${Math.round(interaction.distance)} u`}</strong>
       {knowledge?.bySiteId[interaction.siteId] && <small>{knowledge.bySiteId[interaction.siteId].statusLabel}
         {activeFieldFeedback?.siteId === interaction.siteId ? ` · ${explorationFeedbackLabelV240(activeFieldFeedback, knowledge)}` : ''}</small>}
     </div>}
-    {instanceInteraction && !discoveryInteraction && !questInteraction && !questEncounter && !paused && <div className={styles.interaction} data-instance-interaction={instanceInteraction.entrance?.id ?? instanceInteraction.portal?.id ?? instanceInteraction.feature?.id}
+    {!canopyTrainingV262 && instanceInteraction && !discoveryInteraction && !questInteraction && !questEncounter && !paused && <div className={styles.interaction} data-instance-interaction={instanceInteraction.entrance?.id ?? instanceInteraction.portal?.id ?? instanceInteraction.feature?.id}
       data-interaction-ready={instanceInteraction.ready}>
       <span>{instanceInteraction.entrance?.clan ?? activeZone?.label}</span>
       <strong>{instanceInteraction.ready ? `E · ${instanceInteraction.label}` : instanceInteraction.reason}</strong>
@@ -779,7 +839,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         canvasRef.current?.focus({ preventScroll: true }); pendingHuntActions.current.add(action);
       }} />}
     <div className={styles.controls} role="group" aria-label="Commandes de traversée">
-      {buttons.map(([control, label]) => <button type="button" key={control} disabled={paused}
+      {buttons.filter(([control]) => !canopyTrainingV262 || (control !== 'interact' && control !== 'boost')).map(([control, label]) => <button type="button" key={control} disabled={paused}
         data-open-world-control={control} aria-label={label}
         onPointerDown={event => pointerDown(event, control)} onPointerUp={pointerUp} onPointerCancel={pointerUp} onLostPointerCapture={pointerUp}
         onKeyDown={event => controlKeyDown(event, control)} onKeyUp={event => controlKeyUp(event, control)}
@@ -787,12 +847,20 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
           canvasRef.current?.focus({ preventScroll: true }); pendingInteract.current = true;
         } }}
         onBlur={() => controls.current.release('b:' + control)}>{label}</button>)}
-      {mobilityAction.action && (!activeZone || activeZone.kind === 'elite-wilds') && <button type="button" data-open-world-control="toggle-mobility" aria-keyshortcuts="F"
+      {canopyFlightEnabled && !canopyAirborne && <button type="button" data-open-world-control="canopy-launch-v262"
+        disabled={paused || !canopyLaunchAction.available} onClick={queueCanopyLaunchV262} title={canopyLaunchAction.reason ?? undefined}>
+        {canopyLaunchAction.label}
+      </button>}
+      {!canopyTrainingV262 && canopyCarryAction.action && <button type="button" data-open-world-control="canopy-carry-v262"
+        disabled={paused || !canopyCarryAction.available} onClick={queueCanopyCarryV262} title={canopyCarryAction.reason ?? undefined}>
+        {canopyCarryAction.label}
+      </button>}
+      {!canopyTrainingV262 && mobilityAction.action && (!activeZone || activeZone.kind === 'elite-wilds') && <button type="button" data-open-world-control="toggle-mobility" aria-keyshortcuts="F"
         disabled={paused || !mobilityAction.available} onClick={queueMobility} title={mobilityAction.reason ?? undefined}>
         {hud.mode === 'foot' ? 'Remonter' : 'Descendre'} <kbd>F</kbd>
       </button>}
     </div>
-    <p className={styles.quickHelp}>ZQSD / flèches · E interagir{mobilityAction.action && (!activeZone || activeZone.kind === 'elite-wilds') ? ' · F transport' : ''} · Maj accélérer · Espace freiner</p>
+    <p className={styles.quickHelp}>{canopyTrainingV262 ? 'ZQSD / flèches · Espace freiner · Prendre le vent pour décoller · Échap pour présenter le vol' : <>ZQSD / flèches · E interagir{mobilityAction.action && (!activeZone || activeZone.kind === 'elite-wilds') ? ' · F transport' : ''} · Maj accélérer · Espace freiner</>}</p>
     {waitingForInstance && !dialogOpen && <div className={styles.instanceLoading} role={assetError ? 'alert' : 'status'}>
       <span className={styles.eyebrow}>{activeZone?.label}</span>
       <h2>{assetError ? 'Le passage attend son chargement' : 'Entrée dans le lieu'}</h2>
@@ -914,14 +982,14 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
             {checkpointFailed && <button type="button" onClick={() => preserve()}>Réessayer la sauvegarde</button>}
           </div>}
           <dl className={styles.instructions}>
-            <div><dt>Se déplacer</dt><dd>Flèches ou ZQSD · Maj : poussée · Espace : frein</dd></div>
-            <div><dt>Interagir</dt><dd>E : porte, convoi, village, cache, sanctuaire, attaque ou filet selon la proximité</dd></div>
-            {hud.traversalMobilityVersion === 238 && <div><dt>Quitter son transport</dt><dd>F : descendre à l’arrêt sur un sol accessible à pied, puis remonter à proximité. Le véhicule ou la monture reste sur place ; retrouve son repère sur la carte. Termine une livraison chargée avant de descendre.</dd></div>}
-            <div><dt>Durée de sortie</dt><dd>30 minutes de terrain actif au maximum. Un avertissement précède le retour automatique ; la pause et la carte arrêtent ce temps.</dd></div>
+            <div><dt>Se déplacer</dt><dd>{canopyTrainingV262 ? 'Flèches ou ZQSD : direction et inclinaison · Espace : frein · Prendre le vent : décollage' : 'Flèches ou ZQSD · Maj : poussée · Espace : frein'}</dd></div>
+            {!canopyTrainingV262 && <div><dt>Interagir</dt><dd>E : porte, convoi, village, cache, sanctuaire, attaque ou filet selon la proximité</dd></div>}
+            {!canopyTrainingV262 && hud.traversalMobilityVersion === 238 && <div><dt>Quitter son transport</dt><dd>F : descendre à l’arrêt sur un sol accessible à pied, puis remonter à proximité. Le véhicule ou la monture reste sur place ; retrouve son repère sur la carte. Termine une livraison chargée avant de descendre.</dd></div>}
+            <div><dt>Durée de sortie</dt><dd>{canopyTrainingV262 ? 'Trois minutes de leçon active au maximum. La pause arrête ce temps ; le retour présente les commandes de vol pour vérification.' : '30 minutes de terrain actif au maximum. Un avertissement précède le retour automatique ; la pause et la carte arrêtent ce temps.'}</dd></div>
             <div><dt>Lire le terrain</dt><dd>Les rampes donnent accès aux terrasses. Les ponts et les gués franchissent les coupures du relief.</dd></div>
             {roadNetworkEnabled && <div><dt>Choisir son passage</dt><dd>Les voies larges accueillent les trois modes. Les sentiers étroits se parcourent à pied ; les passages de monture demandent une monture. Les pointillés du désert et des autres traversées sans trace indiquent un sol praticable sans chaussée visible.</dd></div>}
             {explorationEnabled && <div><dt>Explorer</dt><dd>J ouvre le carnet des 60 sites. Arrête-toi à portée et utilise E pour examiner, fouiller, relever un panorama ou te reposer à une halte sûre. Une vigie cartographie les six secteurs de sa région ; rapporte tes nouveaux relevés en rentrant au clan.</dd></div>}
-            {instancesEnabled && <div><dt>Entrer dans un lieu</dt><dd>Les grottes, les maisons de clan et l’accueil de la capitale ont un seuil sur la carte. Entre à pied avec E. À l’intérieur, M montre le niveau courant et ses escaliers ; J conserve les relevés. Reviens par la sortie pour retrouver ton point d’entrée et ton transport.</dd></div>}
+            {!canopyTrainingV262 && instancesEnabled && <div><dt>Entrer dans un lieu</dt><dd>Les grottes, les maisons de clan et l’accueil de la capitale ont un seuil sur la carte. Entre à pied avec E. À l’intérieur, M montre le niveau courant et ses escaliers ; J conserve les relevés. Reviens par la sortie pour retrouver ton point d’entrée et ton transport.</dd></div>}
             {hud.huntsVersion === 242 && <div><dt>Combattre</dt><dd>X : lames de poignet · C : tir plasma · V : esquive. Vise avec l’orientation du chasseur. Les attaques annoncées au sol peuvent être évitées ; la récupération du boss ouvre une faiblesse.</dd></div>}
             {hud.questVersion === 245 && <div><dt>Chasses et rencontres</dt><dd>Les pistes ouvrent des aventures, des poursuites et plusieurs affrontements. E examine les traces et fait avancer les conversations, une réplique par pression. 1 ou 2 choisit une approche sur place. X frappe, C tire et V esquive. Le carnet J conserve tes objectifs et les échanges entendus. Reviens vivant au clan pour consigner les prises et les actes accomplis.</dd></div>}
             {hud.questVersion === 244 && <div><dt>Histoires de terrain</dt><dd>Examine les marques inhabituelles avec E. Le carnet J conserve tes actes et indique la suite. Les décisions se prennent au repère de l’acte ; elles changent l’action suivante. Reviens vivant au clan pour consigner ta progression.</dd></div>}
@@ -931,7 +999,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
           </dl>
           <div className={styles.zoomControls} role="group" aria-label="Distance de la caméra"><span>Caméra</span>{[[.8, 'Vue large'], [1, 'Standard'], [1.25, 'Vue proche']].map(([value, name]) => <button type="button" key={name} aria-pressed={zoom === value} onClick={() => setZoom(Number(value))}>{name}</button>)}</div>
           {hud.huntsVersion === 242 && !huntReturnSecuredV242(hud) && <p className={styles.recordingWarning}>Pour rapporter les contrats et les prises de grande chasse, rejoins physiquement un accueil de clan ou la capitale. Le retour de sécurité récupère le chasseur et son transport, avec leur usure ; les récompenses de cette chasse restent perdues.</p>}
-          <div className={styles.pauseFooter}><button type="button" onClick={openMap}>Consulter la carte</button>{explorationEnabled && <button type="button" onClick={openJournal}>Lire le carnet</button>}<button type="button" disabled={suspended} onClick={() => requestReturn()}>{returnFailed ? 'Réessayer le retour' : hud.huntsVersion === 242 && !huntReturnSecuredV242(hud) ? 'Retour de sécurité · abandonner les prises de chasse' : 'Rentrer à la capitale'}</button></div>
+          <div className={styles.pauseFooter}>{!canopyTrainingV262 && <button type="button" onClick={openMap}>Consulter la carte</button>}{explorationEnabled && <button type="button" onClick={openJournal}>Lire le carnet</button>}<button type="button" disabled={suspended} onClick={() => requestReturn()}>{returnFailed ? 'Réessayer le retour' : canopyTrainingV262 ? 'Présenter le vol au comptoir' : hud.huntsVersion === 242 && !huntReturnSecuredV242(hud) ? 'Retour de sécurité · abandonner les prises de chasse' : 'Rentrer à la capitale'}</button></div>
         </>}
       </div>
     </div>}

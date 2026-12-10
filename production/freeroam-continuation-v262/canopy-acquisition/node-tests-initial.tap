@@ -1,0 +1,37 @@
+✖ the lesson runs from one real terrain edge and its exact recorded inputs reproduce current use and safe landing (1.382542ms)
+✔ catalogue and existing hunt proof never grant ownership by reading, and unrelated regional visits are insufficient (1.091405ms)
+✔ the explicit command grants one hull with replayed wear and leaves campaign progress, wallet and previous ledger fields intact (10.553116ms)
+✔ duplicate, stale, foreign-owner, missing-permit, wrong-rank and nonzero-cost claims are refused without state changes (0.931045ms)
+✔ commands are bounded before replay and reject unsafe controls and client-declared success (41.371686ms)
+✔ failed or inconsistent persistence acknowledgements never report a successful hand-over (0.275673ms)
+✔ receipt and real hull survive a ledger round trip, while malformed and future receipts stay protected (0.883344ms)
+✔ the earned hull enables a normal owned departure with flight and carry, and maintenance keeps its receipt (15.250146ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4801.934839
+
+✖ failing tests:
+
+test at tests/mobility-canopy-training-v262.test.mjs:47:1
+✖ the lesson runs from one real terrain edge and its exact recorded inputs reproduce current use and safe landing (1.382542ms)
+  AssertionError [ERR_ASSERTION]: landmarks remain visible and collidable
+
+  undefined !== 241
+
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/mobility-canopy-training-v262.test.mjs:48:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 241,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

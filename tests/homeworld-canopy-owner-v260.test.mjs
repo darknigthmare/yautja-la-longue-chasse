@@ -11,6 +11,9 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const built = await build({ stdin: { resolveDir: root, loader: 'ts', contents: `
 export {stepCanopyGliderPresentationV260,CANOPY_GLIDER_TRANSITION_TICKS_V260} from './app/game/homeworldCanopyGliderV260';
 export * from './app/game/homeworldUtilityStationsV261';
+export {canopyAirborneV262,canopyGroundClearanceV262} from './app/game/systems/homeworldCanopyFlightModelV262';
+export * from './app/game/homeworldUtilityFootplatesV262';
+export {canopyIsCarriedV262,canopyPickupPointV262} from './app/game/systems/homeworldCanopyCarryModelV262';
 ` }, bundle: true, packages: 'external', platform: 'node', format: 'cjs', write: false, logLevel: 'silent' });
 const loaded = { exports: {} };
 new Function('require', 'module', 'exports', built.outputFiles[0].text)(createRequire(import.meta.url), loaded, loaded.exports);

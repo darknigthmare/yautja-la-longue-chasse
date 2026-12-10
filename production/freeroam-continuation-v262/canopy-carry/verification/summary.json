@@ -1,0 +1,163 @@
+{
+  "status": "VERIFIED_WITH_DOCUMENTED_LIMITATIONS",
+  "scope": "Canopy bulky carrying, authoritative ownership, accessible interactions, checkpoint/replay and raw airborne presentation. No new compact bag art.",
+  "tests": {
+    "path": "production/freeroam-continuation-v262/canopy-carry/verification/tests-after-recovery.log",
+    "bytes": 1329,
+    "sha256": "85d345995177051b487d5946d91fb347a64bcb40ae3a9796ae342d395cfdd4fa",
+    "exitCode": 0,
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "durationMs": 44012.076362
+  },
+  "anatomyMatrix": {
+    "bodiesAndVariants": 89,
+    "directions": 2,
+    "gestures": 2,
+    "phases": 9,
+    "poses": 3204,
+    "maximumContactError": 1.797546735911271e-13,
+    "widthWorld": 220
+  },
+  "gallery": {
+    "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/report.json",
+    "bytes": 1176822,
+    "sha256": "7df9f18116b47a7908b0a13fec41d8b530bfbf65f0c5685e8f71fbcefbd3305f",
+    "status": "PASS",
+    "exitCode": 0,
+    "compositions": 192,
+    "anatomies": 8,
+    "captures": 17,
+    "sources": 769,
+    "assets": 133,
+    "allAssets200": true,
+    "visuallyInspectedCompositions": 96
+  },
+  "ui": {
+    "path": "production/freeroam-continuation-v262/canopy-carry/ui/attempts/2026-12-10T15-18-09.550Z/source-type-reconciliation.json",
+    "bytes": 261736,
+    "sha256": "72567b73e658a23ff2f16c06154c34a037c25625136e7855f05c1a129af84827",
+    "status": "PASS_RUNTIME_TYPE_EQUIVALENCE_VERIFIED",
+    "originalRunnerExitCode": 1,
+    "originalFailurePreserved": true,
+    "completedBehaviorChecks": [
+      "keyboard-accessible pickup",
+      "paused tick stability",
+      "checkpoint lease transfer",
+      "exact gesture replay before time advances",
+      "HTTP503 explicit single-owner fallback",
+      "exact recovered checkpoint",
+      "place interruption by movement",
+      "completed placement",
+      "F remount and deployment",
+      "Classic/Super flight at zero energy"
+    ],
+    "captures": 10,
+    "compiledSourceFingerprints": 845,
+    "unchangedSources": 844,
+    "provedTypeOnlySourceDelta": 1,
+    "javascriptBeforeAfterSHA256": "492c1d5b015440cecf66b422e47da89e4867e4c25abeaf66a2b6eace789f5c40"
+  },
+  "flightCanvas": {
+    "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-30-44.176Z/report.json",
+    "bytes": 76773,
+    "sha256": "63e29e897b96d7fab1e5fa028a6902993e08a08d79851e735e07d43164bbacef",
+    "status": "PASS",
+    "exitCode": 0,
+    "captures": 4,
+    "anatomies": [
+      "classic",
+      "super"
+    ],
+    "rendererZooms": [
+      1,
+      2
+    ],
+    "sources": 436,
+    "assets": 42,
+    "allAssets200": true,
+    "actualStepsAfterLaunch": 120,
+    "altitude": 122.04863437178129,
+    "groundElevation": 0,
+    "bankRadians": 0.48,
+    "energy": 0,
+    "layersLoaded": 25,
+    "layersSelected": 25,
+    "displayedContactError": "0.0000",
+    "rawCanvasNoDOMVeil": true
+  },
+  "additionalFixtureLint": {
+    "path": "production/freeroam-continuation-v262/canopy-carry/verification/flight-canvas-eslint.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exitCode": 0,
+    "files": 2,
+    "errors": 0,
+    "warnings": 0,
+    "filesChecked": [
+      "tests/browser/canopy-flight-v262.fixture.ts",
+      "scripts/qa-canopy-flight-canvas-v262.mjs"
+    ]
+  },
+  "visualReview": {
+    "path": "production/freeroam-continuation-v262/canopy-carry/verification/visual-review.json",
+    "bytes": 4394,
+    "sha256": "45ad78460fbd27ed19bd5e096d6e813bb1b840491ce126472941c397e6fcc6b5"
+  },
+  "historicalAssetRecovery": {
+    "nativeHands": [
+      {
+        "path": "production/freeroam-continuation-v262/canopy-carry/verification/young-hand-materialization.json",
+        "bytes": 448,
+        "sha256": "9c666605b068b2bedb5a320179c8a5908118dd16c4c8c4749cb353dc2f3dbb70"
+      },
+      {
+        "path": "production/freeroam-continuation-v262/canopy-carry/verification/native-hands-materialization.json",
+        "bytes": 1368,
+        "sha256": "6038f6f2b815ebf234069dda79226cac31a7d2eb1c5cecfa65c64e742bf3cb87"
+      }
+    ],
+    "scenery": [
+      {
+        "path": "production/freeroam-continuation-v262/canopy-carry/verification/scenery-git-recovery.json",
+        "bytes": 11856,
+        "sha256": "e48cf54134eef4fdc942564de2299f076b66849e895a0d363705ae2fb71d50df"
+      },
+      {
+        "path": "production/freeroam-continuation-v262/canopy-carry/verification/waterfall-git-recovery.json",
+        "bytes": 540,
+        "sha256": "2992f246835b223aa025f431b8ab9f6c7fb1fb474a60ff3ab43b68d2cb72519f"
+      }
+    ],
+    "sceneryCount": 24,
+    "sceneryBytes": 4688028,
+    "allBytesAlreadyInPublishedV261": true
+  },
+  "emptyAttemptPreservation": {
+    "path": "production/freeroam-continuation-v262/canopy-carry/ui/attempts/2026-12-10T15-11-57.850Z/empty-file-preservation.json",
+    "bytes": 691,
+    "sha256": "16adeb8e6396657c91473f497840e3224d979945141c45ee4c2bd60aa05164be"
+  },
+  "manifest": {
+    "path": "production/freeroam-continuation-v262/canopy-carry/verification/manifest.json",
+    "bytes": 125039,
+    "sha256": "d6166bf4ec402f7ba7c25b0001da4130ca4e49f2ea83189d3fd3a44c276b222a"
+  },
+  "sourceFileCount": 22,
+  "browserSourceUnionCount": 847,
+  "artifactCount": 92,
+  "limitations": [
+    "Existing original-project suspended harness; folded wings remain wide. No compact backpack or hidden surface is newly produced.",
+    "Collision uses the existing parked-vehicle footprint for carrying; this does not certify a complete articulated mechanical volume.",
+    "The UI final runner exit1 is preserved and reconciled only by exact old-source hash and identical emitted JavaScript for the single type annotation delta.",
+    "Original UI images contain a DOM suspension shade in the flight snapshots and missing local historical decor; the later raw-canvas supplement has all requested scenery assets and no shade.",
+    "Controlled QA campaigns and real fixed-step launch sites are used. No personal campaign was changed and no full end-to-end campaign journey is claimed.",
+    "Machine contact checks and assistant image inspection are not human artistic certification."
+  ],
+  "logFormatting": {
+    "path": "production/freeroam-continuation-v262/verification/log-formatting.json",
+    "bytes": 4078,
+    "sha256": "102baa0ed662dea0d9f1a43f8c80ca21d1b28b01a13f1f2bd3da8d6c00d7b798"
+  }
+}

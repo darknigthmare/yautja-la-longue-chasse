@@ -22,6 +22,7 @@ const bundle = await build({
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
     export { defaultSave } from "./app/game/save.ts";
     export { applyHunterMorphologyProfileV185 } from "./app/game/hunterMorphologyProfilesV185.ts";
+    export { applyHunterOfficialVariantV181 } from "./app/game/hunterOfficialVariantsV181.ts";
     export { WEAPONS, WEAPON_BY_ID, HUNT_HONOR_CODE } from "./app/game/data.ts";
     export { effectiveWeaponStats } from "./app/game/systems/arsenal.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
@@ -801,6 +802,43 @@ test("the Assassin cannon mounts to the forearm, retains its gauntlet and shares
     pointClose(f.state.projectiles[0], expectedMuzzle);
     directionClose({ x: f.state.projectiles[0].velocityX, y: f.state.projectiles[0].velocityY }, aimAngle);
   }
+});
+
+test("City PHG's single wrist-launcher master shares its real DOM, Canvas and projectile aperture after catalogue selection", t => {
+  let cases = 0;
+  for (const morphology of ["classic-jungle-screen", "super-berserker-screen", "hornhead-life-and-death"])
+    for (const facing of [-1, 1]) for (const localAim of [-.5, 0, .5]) for (const height of [96, 153.6]) {
+      const aimAngle = facing > 0 ? localAim : Math.PI - localAim;
+      const f = fixture("wrist-cannon", "city-wrist-launcher-phg", true, facing, aimAngle);
+      f.appearance = m.applyHunterOfficialVariantV181(
+        m.applyHunterMorphologyProfileV185({ ...f.appearance, producedArsenalSelections: undefined }, morphology),
+        "v182-illfonic-gauntlet-city-hunter-97-wrist-launcher", "city-wrist-launcher-phg");
+      assert.equal(m.producedArsenalVisualFor(f.appearance, "wrist-cannon").id, f.visual.id);
+      f.state.player.height = height;
+      assert.equal(m.modularWeaponKit(f.visual.id), null, "one master, no articulated kit is claimed");
+      assert.equal(f.visual.registration.anchor, "wrist-cannon");
+      const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, undefined, aimAngle, f.appearance);
+      const canvas = canvasRecorder();
+      runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+      assert.equal(canvas.draws.length, 0, "the launcher is not held in a hand");
+      runtime.drawHunterWristCannon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+      assert.equal(canvas.draws.length, 1, "the existing master is drawn once");
+      assert.equal(canvas.draws[0].image.id, f.visual.id);
+      const actual = canvas.draws[0].matrix;
+      const markup = previewMarkup(f, { rigFrame: frame });
+      const dom = domSourceMatrix(markup, "produced-wrist-cannon", f.visual);
+      matrixClose(dom, actual, .0005, `${morphology}:${facing}:${localAim}:${height}`);
+      directionClose(vector(actual, { x: 1, y: 0 }), aimAngle);
+      assert.doesNotMatch(markup, /data-rig-slot="(?:produced-caster|caster-cannon|produced-weapon-wrist-cannon)"/);
+      const muzzle = point(actual, f.visual.muzzle);
+      pointClose(runtime.hunterWeaponProjectileOrigin(frame, "wrist-cannon", aimAngle, f.appearance), muzzle);
+      runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+      assert.equal(f.state.projectiles.length, 1);
+      pointClose(f.state.projectiles[0], muzzle);
+      directionClose({ x: f.state.projectiles[0].velocityX, y: f.state.projectiles[0].velocityY }, aimAngle);
+      cases++;
+    }
+  t.diagnostic(`${cases} actual City PHG wrist-launcher DOM/Canvas/projectile configurations; native and modular bodies`);
 });
 
 test("wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged", () => {

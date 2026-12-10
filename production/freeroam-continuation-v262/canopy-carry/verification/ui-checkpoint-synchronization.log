@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Source changed during capture: app/game/homeworldCanopyGliderV260.ts
++ actual - expected
+
++ '145683ab296fafa1d6ba017f913126ead4573d3be669fc01c501238706821589'
+- '532cba78314b0146f1e11fe1ffec676a0efa6a55e80f676f06eafea7cb86b240'
+
+    at file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/scripts/qa-canopy-carry-ui-v262.mjs:178:66 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '145683ab296fafa1d6ba017f913126ead4573d3be669fc01c501238706821589',
+  expected: '532cba78314b0146f1e11fe1ffec676a0efa6a55e80f676f06eafea7cb86b240',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

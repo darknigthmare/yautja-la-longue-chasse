@@ -13,6 +13,8 @@ import {BADLANDS_COASTAL_SKIFF_V1,badlandsCoastalSkiffRefusalV1} from './systems
 import {tribunalAccessV147} from './systems/honorTribunalV147';
 import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
+import CanopyFlightSchoolV262 from './CanopyFlightSchoolV262';
+import {CANOPY_TRAINING_V262,canopyTrainingOfferV262} from './systems/mobility/canopyTrainingV262';
 import HomeworldOpenWorldV225, { type OpenTravelCommitResultV229, type OpenWorldExitV225 } from './HomeworldOpenWorldV225';
 import type { HomeworldWildsV229 } from './systems/homeworldWildsV229';
 import type { OpenTravelDepartureV229 } from './systems/openTravelSettlementV229';
@@ -57,6 +59,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   window.addEventListener('storage',read);return()=>window.removeEventListener('storage',read);
  },[save.createdAt,save.homeworldWildsV229,travel]);
  const [travelPick,setTravelPick]=useState(''),[travelConvoy,setTravelConvoy]=useState('');
+ const [canopySchool,setCanopySchool]=useState(false);
  const [selected,setSelected]=useState(FORGE_DELIVERY_MODEL),[filter,setFilter]=useState('all'),[message,setMessage]=useState(''),[buildPlan,setBuildPlan]=useState('scout');
  const [selectedChassisV21,setSelectedChassisV21]=useState<string|null>(null);
  const ledger=useMemo(()=>save.mobilityV1??createMobilityLedger(save.createdAt),[save.mobilityV1,save.createdAt]);
@@ -123,7 +126,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   if(!openWorld?.onTraversalReturnV236){setTravel(departure);return;}
   const existing=readTraversalCheckpointV236();setPendingTraversal(existing);
   if(existing.observed!==null||existing.failure){setMessage('Reprends ou abandonne explicitement le relevé existant avant de partir.');return;}
-  const baseline=createTraversalBaselineV236(save,selection,{rulesVersion:2,companionMotionVersion:246,roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242,huntContentVersion:243,questVersion:245});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
+  const baseline=createTraversalBaselineV236(save,selection,{canopyFlightVersion:262,canopyCarryVersion:262,rulesVersion:2,companionMotionVersion:246,roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242,huntContentVersion:243,questVersion:245});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
   const checkpoint=newTraversalCheckpointV236(baseline,departure.runId,crypto.randomUUID());
   const result=writeTraversalCheckpointV236(checkpoint,null);if(!result.persisted){setMessage('Le départ n’a pas pu être enregistré. Aucun relevé existant n’a été remplacé.');refreshCheckpoint();return;}
   checkpointRef.current=checkpoint;setTravel({...departure,baseline:checkpoint.baseline,resume:resumeTraversalCheckpointV236(checkpoint)});setMessage('Traversée enregistrée.');
@@ -151,9 +154,10 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
  const ride=save.mountRidesV156?.active?save.mountRidesV156:null;
  const rideMount=save.mountsV153?.mounts.find(mount=>mount.id===ride?.active?.mountId);
  const travelMount=travel?.isMount?save.mountsV153?.mounts.find(mount=>mount.id===travel.modelId):undefined;
- const allowed=!suspended&&!ledger.active&&!ride&&!travel;
+ const allowed=!suspended&&!ledger.active&&!ride&&!travel&&!canopySchool;
  const order=(action:MobilityOrder)=>{if(!allowed)return;const r=onCommand({...action,ownerCreatedAt:save.createdAt,expectedRevision:ledger.revision});setMessage(r.message);if(r.accepted)onSound?.('select');return r;};
- const entries=MOBILITY_CATALOGUE.filter(d=>filter==='all'||filter==='owned'&&(ledger.owned.some(v=>v.id===d.id)||!!save.mountsV153?.mounts.some(v=>v.id===d.id))||filter==='sale'&&d.shopEnabled||filter==='pilotable'&&d.trialEnabled||filter===d.kind);
+ const entries=MOBILITY_CATALOGUE.filter(d=>filter==='all'||filter==='owned'&&(ledger.owned.some(v=>v.id===d.id)||!!save.mountsV153?.mounts.some(v=>v.id===d.id))||filter==='sale'&&d.shopEnabled||filter==='pilotable'&&(d.trialEnabled||d.id===CANOPY_TRAINING_V262.modelId)||filter===d.kind);
+ const canopyOffer=canopyTrainingOfferV262(save,ledger);
  const paidAllowed=allowed&&ledger.recoveryDebt===0;
  const reward=ledger.trainingReward;
  const serpentKnown=save.companionResidence?.contacts.some(entry=>entry.id==='serpent-vanguard') ||
@@ -205,7 +209,9 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
  return <section className={styles.shell} aria-labelledby="mobility-title" data-mobility-garage>
   <header className={styles.heading}><div><small>FORGES · COMPTOIR DES CONVOIS</small><h2 id="mobility-title">Registre de mobilité</h2><p>Échanges, entretien et aire de conduite du clan</p></div><div className={styles.balance}><strong>{save.profile.clanMarks.toLocaleString('fr-FR')}</strong><span>marques de clan</span><span>Marque de pilote : {ledger.circulationPermit?'gravée':'à obtenir'}</span><span data-mobility-owned-count={ledger.owned.length+(ledger.chassisV21?.entries.length??0)+Number(!!derelict?.commissioned)}>{ledger.owned.length+(ledger.chassisV21?.entries.length??0)+Number(!!derelict?.commissioned)} engin(s) au hangar</span></div></header>
   {ledger.recoveryDebt>0&&<section className={styles.notice} aria-label="Dû de remorquage"><strong>Récupération à régler · {ledger.recoveryDebt} marques</strong><p>Le retour de sécurité conserve les dommages et la réserve. Les sorties personnelles et l’atelier sont suspendus jusqu’au règlement ; les chasses à pied restent accessibles.</p><button disabled={!allowed||save.profile.clanMarks<ledger.recoveryDebt} onClick={()=>order({type:'settle-recovery',expectedCost:ledger.recoveryDebt})}>Régler le remorquage · {ledger.recoveryDebt} marques</button></section>}
-  {travel&&openWorld ? <HomeworldOpenWorldV225 key={travel.resume?.runId??travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
+  {canopySchool ? <CanopyFlightSchoolV262 save={save} suspended={suspended||pendingTraversal.observed!==null||!!pendingTraversal.failure}
+    onCommand={onCommand} onClose={line=>{setCanopySchool(false);setSelected(CANOPY_TRAINING_V262.modelId);setTravelPick(CANOPY_TRAINING_V262.modelId);setMessage(line);}}/>
+  : travel&&openWorld ? <HomeworldOpenWorldV225 key={travel.resume?.runId??travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
      companionArtV251={save.houndsV147?.hounds}
      playerVisualV246={{appearance:save.appearance,armorId:save.loadout.armorId,weaponIds:save.loadout.weaponIds,gearIds:save.loadout.gearIds,gauntletVariantId:save.gauntletV134?.equippedId}}
      immersive knownDiscoveries={openWorld.wilds?.discovered} runId={travel.runId} resume={travel.resume}
@@ -354,6 +360,17 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
            Acheter un autre exemplaire · {model.purchasePrice} Marques
          </button>
        </div>}</>:<p className={styles.tag}>{model.id==='kha_rha'?'Confiance requise avant recrutement ou adoption.':'Ce modèle s’obtient par la voie indiquée ci-dessus.'}</p>}</section>
+     {model.id===CANOPY_TRAINING_V262.modelId&&<section className={styles.notice} data-canopy-acquisition-v262={owned?'owned':canopyOffer.eligible?'ready':'locked'}>
+       <h4>Leçon des courants et remise du Canopy</h4>
+       <p>Prérequis : accès adulte aux Forges, rang Blooded, marque de pilote et chasse régionale de la Jungle des Piliers réussie avec la Double mandibule du Traqueur rapportée.</p>
+       <p>Coût : 0 marque. L’apprentissage demande un décollage, deux secondes dans un courant et un atterrissage sûr. La remise d’un exemplaire avec son usure de retour se confirme ensuite séparément.</p>
+       <p>{owned?'Ton Canopy est déjà au hangar. Sélectionne-le dans la traversée du monde natal pour le portage et le vol.':canopyOffer.reason}</p>
+       {(pendingTraversal.observed!==null||pendingTraversal.failure)&&<p>Reprends ou abandonne le relevé de traversée en attente avant cette leçon.</p>}
+       {!owned&&<button type="button" disabled={!allowed||!canopyOffer.eligible||pendingTraversal.observed!==null||!!pendingTraversal.failure}
+         onClick={()=>{if(allowed&&canopyOffer.eligible&&pendingTraversal.observed===null&&!pendingTraversal.failure)setCanopySchool(true);}}>
+         Commencer l’apprentissage du Canopy · 0 marque
+       </button>}
+     </section>}
      {skimmer&&!ledger.sandSkimmer&&<section className={styles.notice} data-sand-skimmer={sandmaw?'eligible':'unearned'}>
       <h4>Remise du Skimmer</h4>
       <p>{sandmaw?'Les mandibules de la Matriarche sont inscrites. Le clan te remet le Skimmer au comptoir et tu gardes la prise.':'Termine « Le chant sous les dunes » sur Serekh-9 et extrais les mandibules de la Matriarche avant de revenir au comptoir.'}</p>

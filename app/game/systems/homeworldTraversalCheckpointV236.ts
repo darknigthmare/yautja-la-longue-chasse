@@ -1,3 +1,4 @@
+import { canopyCarryBackBlockedV262 } from './homeworldCanopyCarryEquipmentV262';
 import { emptyEndgameV213 } from './endgameV213';
 import type { SaveGame } from '../types';
 import { archiveTransferPending } from './archiveTransferGuard';
@@ -94,7 +95,7 @@ export function traversalCompanionsV236(save: SaveGame, includeArtIdentity = fal
  * V242 remains the compatibility default; the Garage opts into later content.
  * Rebuilding a previous departure supplies its exact optional revisions. */
 export function createTraversalBaselineV236(save: SaveGame, selection: TraversalSelectionV236,
-  content: { rulesVersion?: 2; companionMotionVersion?: 246; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntContentVersion?: 243; questVersion?: 244 | 245 } = { rulesVersion: 2, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
+  content: { canopyFlightVersion?: 262; canopyCarryVersion?: 262; rulesVersion?: 2; companionMotionVersion?: 246; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntContentVersion?: 243; questVersion?: 244 | 245 } = { rulesVersion: 2, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
   const { modelId, isMount } = selection;
   const foot = modelId === OPEN_FOOT_ID_V227;
   const vehicle = save.mobilityV1?.owned.find(item => item.id === modelId);
@@ -117,6 +118,10 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
     mobilityRevision: !foot && !isMount ? save.mobilityV1!.revision : null,
     mountsRevision: isMount ? save.mountsV153!.revision : null,
     setup: {
+      ...(content.canopyFlightVersion === 262 && modelId === 'canopy_glider' && !isMount
+        ? { canopyFlightVersion: 262 as const } : {}),
+      ...(content.canopyCarryVersion === 262 && modelId === 'canopy_glider' && !isMount
+        ? { canopyCarryVersion: 262 as const, canopyCarryBackBlockedV262: canopyCarryBackBlockedV262(save.appearance, save.loadout.weaponIds) } : {}),
       ...(content.rulesVersion === 2 ? { rulesVersion: 2 as const } : {}),
       worldVersion: 231, explorationVersion: 232,
       ...(content.companionMotionVersion === 246 ? { companionMotionVersion: 246 as const } : {}),
@@ -144,7 +149,8 @@ function validBaseline(value: unknown): value is TraversalBaselineV236 {
       !(value.mobilityRevision === null || revision(value.mobilityRevision)) || !(value.mountsRevision === null || revision(value.mountsRevision)) ||
       !validTravelSetupV227(value.setup)) return false;
   const setup = value.setup;
-  return setup.worldVersion === 231 && setup.explorationVersion === 232 &&
+  return (setup.canopyCarryVersion !== 262 || value.modelId === 'canopy_glider' && !value.isMount) &&
+    setup.worldVersion === 231 && setup.explorationVersion === 232 &&
     setup.companions.every(c => c.id.length <= 128 && c.name.length <= 128 &&
       (c.aptitude === undefined || Object.hasOwn(HOUND_APTITUDES_V147, c.aptitude))) &&
     setup.expeditions.every(id => (HOMEWORLD_REGION_IDS_V68 as readonly string[]).includes(id));
@@ -242,7 +248,7 @@ export function clearTraversalCheckpointV236(observed: string, storage?: Travers
 export function traversalBaselineMatchesV236(checkpoint: TraversalCheckpointV236, save: SaveGame): boolean {
   const { baseline } = checkpoint;
   const current = createTraversalBaselineV236(save, { modelId: baseline.modelId, isMount: baseline.isMount, convoy: baseline.setup.convoy ?? undefined },
-    { rulesVersion: baseline.setup.rulesVersion, companionMotionVersion: baseline.setup.companionMotionVersion, roadNetworkVersion: baseline.setup.roadNetworkVersion, traversalMobilityVersion: baseline.setup.traversalMobilityVersion, instancesVersion: baseline.setup.instancesVersion, huntsVersion: baseline.setup.huntsVersion, huntContentVersion: baseline.setup.huntContentVersion, questVersion: baseline.setup.questVersion });
+    { canopyFlightVersion: baseline.setup.canopyFlightVersion, canopyCarryVersion: baseline.setup.canopyCarryVersion, rulesVersion: baseline.setup.rulesVersion, companionMotionVersion: baseline.setup.companionMotionVersion, roadNetworkVersion: baseline.setup.roadNetworkVersion, traversalMobilityVersion: baseline.setup.traversalMobilityVersion, instancesVersion: baseline.setup.instancesVersion, huntsVersion: baseline.setup.huntsVersion, huntContentVersion: baseline.setup.huntContentVersion, questVersion: baseline.setup.questVersion });
   return !!current && same(current, baseline);
 }
 
