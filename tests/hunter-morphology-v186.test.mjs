@@ -42,7 +42,7 @@ test("V186 NECA Series11 parts keep two independently referenced equipment ident
   const all = api.HUNTER_OFFICIAL_VARIANTS_V181;
   const added = api.HUNTER_OFFICIAL_ADDITIONS_V186;
   assert.equal(added.length, 7);
-  assert.equal(all.length, 406);
+  assert.equal(all.length, 407);
   assert.equal(new Set(all.map(x => x.id)).size, all.length);
   assert(added.every(x => x.id.startsWith("v186-")));
   assert(added.every(x => x.sourceLevel === "editeur-ou-fabricant"));
@@ -126,9 +126,9 @@ test("customization now uses world proportions while the legacy V186 comparison 
   assert.match(assassin.artStatus, /proxy/);
 });
 
-test("V186 source profiles, 406 source parts and 260 art-angle tasks retain unique IDs", () => {
+test("V186 source profiles, 407 current source parts and 260 art-angle tasks retain unique IDs", () => {
   const lines = p => readFileSync(root+p, "utf8").trimEnd().split(/\r?\n/);
-  assert.equal(lines("docs/customisation-yautja-v181-source-inventory.csv").length, 407);
+  assert.equal(lines("docs/customisation-yautja-v181-source-inventory.csv").length, 408);
   assert.equal(lines("docs/customisation-yautja-v185-morphology-profiles.csv").length, 20);
   assert.equal(lines("docs/customisation-yautja-v185-art-angle-backlog.csv").length, 261);
   assert.equal(lines("docs/customisation-yautja-v186-new-parts.csv").length, 8);

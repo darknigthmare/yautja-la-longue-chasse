@@ -167,19 +167,20 @@ test("retry immediately replaces the pre-death active sidecar", () => {
 test("managed death preserves a durable retry while terminal and legacy retirement clear only their owned sidecar", () => {
   const invalidateBlock = source.match(/const invalidateActiveHuntPersistence = useCallback\([\s\S]*?(?=\n\n  const offerUnreadableHuntRecoveryV2)/)?.[0];
   assert.ok(invalidateBlock);
-  assert.match(invalidateBlock, /supportReport\?: HuntSupportSortieReportV2, fieldSupplyReport\?: FieldSupplyReportV3/);
+  assert.match(invalidateBlock, /supportReport\?: HuntSupportSortieReportV2, fieldSupplyReport\?: FieldSupplyReportV3,\s*biomaskReportV2\?: BiomaskSortieReportV2/);
   assert.match(invalidateBlock, /reconcileHuntWrite\(\)/);
-  assert.match(invalidateBlock, /if \(\(session\?\.configuration\.supportSortieV2 !== undefined \|\| session\?\.configuration\.fieldSupplyFlightV3 !== undefined\) &&\s*!supportReport && !fieldSupplyReport\) return;/);
-  assert.match(invalidateBlock, /if \(!retireArrivalRecovery\(session, false, \{ supportReport, fieldSupplyReport \}\)\) \{[\s\S]*?return;[\s\S]*?\}\s*const result = session \? clearActiveHuntSave\(\{ expectedRunId: session\.runId, expectedSequence: session\.sequence \}\)/);
+  assert.match(invalidateBlock, /if \(\(session\?\.configuration\.supportSortieV2 !== undefined \|\| session\?\.configuration\.fieldSupplyFlightV3 !== undefined \|\| session\?\.configuration\.biomaskFlightV2 !== undefined\) &&\s*!supportReport && !fieldSupplyReport && !biomaskReportV2\) return;/);
+  assert.match(invalidateBlock, /if \(!retireArrivalRecovery\(session, false, \{ supportReport, fieldSupplyReport, biomaskReportV2 \}\)\) \{[\s\S]*?return;[\s\S]*?\}\s*const result = session \? clearActiveHuntSave\(\{ expectedRunId: session\.runId, expectedSequence: session\.sequence \}\)/);
   assert.match(invalidateBlock, /if \(session\) session\.lastPersisted = null/);
   const deathBlock = huntSource.match(/if \(game\.phase !== lastObservedPhase\) \{[\s\S]*?(?=\n      if \(game\.paused !== lastObservedPaused\))/)?.[0];
   assert.ok(deathBlock);
   // Route-owned boarding, Bad Blood encounters and Enforcer interceptions own their durable settlement.
   // The ordinary managed retry stays inside the encounter ownership guards and its exact resource gate.
-  assert.match(deathBlock, /if \(game\.phase === "dead"\) \{\s*if \(!game\.badBloodNativeV3 && !game\.enforcerPursuitV5 && !boardingNativeHuntLifecycleV14\.has\(game\)\) \{\s*if \(\(game\.supportLeaseV2 \|\| game\.fieldSupplyFlightV3\) && !hardcoreHunt\) \{/);
+  assert.match(deathBlock, /if \(game\.phase === "dead"\) \{\s*if \(!game\.badBloodNativeV3 && !game\.enforcerPursuitV5 && !boardingNativeHuntLifecycleV14\.has\(game\)\) \{\s*if \(\(game\.supportLeaseV2 \|\| game\.fieldSupplyFlightV3 \|\| game\.biomaskFlightV2\) && !hardcoreHunt\) \{/);
   assert.match(deathBlock, /const retryPayload = supportRetryPayloadV2\(game, insertionRetryCheckpointV2\);\s*if \(retryPayload\) persistHuntRef\.current\?\.\(retryPayload\)/);
   assert.match(deathBlock, /invalidateHuntRef\.current\?\.\(hardcoreHunt \? huntSupportReportV2\(game, "failed"\) : undefined,/);
   assert.match(deathBlock, /hardcoreHunt && game\.fieldSupplyFlightV3 \? fieldSupplyReportFromArsenalV3\(game\.fieldSupplyFlightV3, game\.arsenal, "failed"\) \?\? undefined : undefined/);
+  assert.match(deathBlock, /hardcoreHunt && game\.biomaskFlightV2 \? biomaskReturnFromRuntimeV2\(game\.biomaskFlightV2, game\.player\.biomaskV1, 1, "failed"\) \?\? undefined : undefined/);
   assert(deathBlock.indexOf('persistHuntRef.current?.(retryPayload)') < deathBlock.indexOf('invalidateHuntRef.current?.('));
   assert(deathBlock.indexOf('invalidateHuntRef.current?.(') < deathBlock.indexOf('hardcoreDeathRef.current?.()'));
   assert.match(

@@ -296,8 +296,21 @@ try{
   check('real local WS service renders both native owned profiles through the same mode');
   await focus(a);await key(a,'down','KeyW');await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.pose==='run'));
   await key(a,'up','KeyW');await key(a,'press','KeyO');await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&!v.maskWorn));
-  await key(a,'press','KeyO');await key(a,'press','KeyL');await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt!==null);
-  await shot(b,'14-local-ws-native-peer',(await peerA()).id);check('local WS carries admitted motion, mask and transient lens state');
+  // Remote detachment precedes the end of the physical removal. A second O
+  // during that gesture is refused; lenses remain unavailable until re-equip boots.
+  await a.waitForFunction(()=>{const mask=window.__islesV1.biomask()?.mask;return mask?.location==='stowed'&&mask.operation===null;});
+  const stowedMask=await a.evaluate(()=>window.__islesV1.biomask());
+  await key(a,'press','KeyO');
+  await a.waitForFunction(()=>{const q=window.__islesV1,mask=q.biomask()?.mask;return mask?.location==='worn'&&mask.operation===null&&q.mask();});
+  await b.waitForFunction(()=>window.__islesV1.hunterVisuals().some(v=>v.id.startsWith('remote:')&&v.maskWorn));
+  const equippedMask=await a.evaluate(()=>window.__islesV1.biomask());
+  assert.equal(equippedMask.mask.maskId,stowedMask.mask.maskId);assert.equal(equippedMask.mask.condition,stowedMask.mask.condition);
+  // Let the real boot pulse expire on both clients so it cannot satisfy the
+  // following manual-flash assertion before KeyL is consumed.
+  await a.waitForFunction(()=>window.__islesV1.face().maskFlashAt<0);
+  await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt===null);
+  await key(a,'press','KeyL');await b.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0].view.maskFlashAt!==null);
+  await shot(b,'14-local-ws-native-peer',(await peerA()).id);check('local WS carries admitted motion, mask and transient lens state',{maskCycle:{stowed:stowedMask,equipped:equippedMask}});
   await audioReady(a);await audioReady(b);await key(a,'press','Backslash');await voiceActive(b,'roar');
   const localVoice=await state(b);assert.notEqual(localVoice.face.cue,'roar');assert.equal(localVoice.audio.active,1);
   check('real local WS voice playback drives the native observer face',{audio:localVoice.audio});

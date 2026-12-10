@@ -10,7 +10,7 @@ const extra = ['systems/activeHuntSave', 'systems/huntDepartureIdentityV5', 'sys
   'systems/blackGodV162', 'systems/spaceRoutesV159', 'systems/progression', 'systems/enforcerPursuitV5',
   'systems/huntRetreatV1', 'systems/harvestInventoryV112', 'systems/tribunalReparationHuntV147',
   'systems/spaceRescuePresenceR1EF', 'systems/spaceRescuePresenceR1EE', 'systems/spaceRescueRecoveryPresenceR1EH',
-  'huntSupportCampaignV2', 'fieldSupplyCampaignV3', 'shipCatalogue'];
+  'huntSupportCampaignV2', 'fieldSupplyCampaignV3', 'biomaskCampaignBridgeV2', 'systems/biomaskIdentityV2', 'shipCatalogue'];
 const qa = await apprenticeTrialQaV5({ modules: extra.map(file => `app/game/${file}.ts`) });
 const restoreGlobals = apprenticeTrialBrowserGlobalsV5(); test.after(restoreGlobals);
 const saves = qa.load('app/game/save.ts'), active = qa.load('app/game/systems/activeHuntSave.ts');
@@ -48,7 +48,7 @@ function resumeHost() {
     retireArrivalRecovery() { assert.fail('a reload cannot retire this intact departure'); },
     clearHuntSession() { assert.fail('a reload cannot clear this intact departure'); },
   });
-  for (const name of ['createHuntRunId', 'isJsonObject', 'normalizeHuntConfiguration', 'rescuePhysicalActivityRefusalR1EE',
+  for (const name of ['createHuntRunId', 'isJsonObject', 'legacyHuntBiomaskIdentityV2', 'normalizeHuntConfiguration', 'rescuePhysicalActivityRefusalR1EE',
     'resumeActiveHunt', 'reconcileHuntWrite', 'checkHuntSessionForSettlement']) s[name] = nativeLifeCallbackV5(name, s);
   return h;
 }

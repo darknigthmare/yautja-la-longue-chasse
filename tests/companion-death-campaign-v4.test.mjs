@@ -10,7 +10,7 @@ import { apprenticeNativeFixtureV3 } from './fixtures/apprentice-native-v3/campa
 const extra = ['systems/companionDeathV4', 'systems/companionDeathCampaignV4', 'systems/planetArrival',
   'systems/activeHuntSave', 'systems/huntDepartureIdentityV5', 'systems/companionLoyaltyMasteryBridgeV26', 'systems/explorationProgress',
   'systems/galacticChronologyV1', 'systems/mimicrySaveReferencesV276', 'systems/playerProstheticsV1',
-  'systems/clanShipOperations', 'systems/shipInsertionEnergy', 'huntSupportCampaignV2', 'fieldSupplyCampaignV3', 'shipCatalogue'];
+  'systems/clanShipOperations', 'systems/shipInsertionEnergy', 'huntSupportCampaignV2', 'fieldSupplyCampaignV3', 'biomaskCampaignBridgeV2', 'systems/biomaskIdentityV2', 'shipCatalogue'];
 const { load, canvas } = await nativeApprenticeQaV3({ canvas: true,
   canvasExports: ['persistencePayloadFor', 'readCompanionDeathsV4'], modules: extra.map(file => `app/game/${file}.ts`) });
 const saves = load('app/game/save.ts'), triad = load('app/game/systems/planetInsertion.ts');
@@ -136,7 +136,7 @@ test('resuming a real casualty keeps the survivor field mastery, excludes the de
     assert.deepEqual(bridge.verifiedLoyaltyCombatForHuntV26(t.after, f.plan, f.shipId, session).fieldRecords, []);
   const modules = Object.assign({}, saves, triad, residence, campaign, load('app/game/systems/huntDepartureIdentityV5.ts'),
     ...['shipCatalogue', 'systems/playerProstheticsV1', 'systems/clanShipOperations', 'systems/shipInsertionEnergy',
-      'huntSupportCampaignV2', 'fieldSupplyCampaignV3'].map(file => load(`app/game/${file}.ts`)));
+      'huntSupportCampaignV2', 'fieldSupplyCampaignV3', 'biomaskCampaignBridgeV2', 'systems/biomaskIdentityV2'].map(file => load(`app/game/${file}.ts`)));
   modules.isJsonObject = native('isJsonObject', {});
   const normalize = native('normalizeHuntConfiguration', modules);
   assert.ok(normalize(t.after, t.after.planetArrivalRun), 'actual resume gate accepts this ongoing expedition');
@@ -179,7 +179,7 @@ function client(t = outing()) {
   assert.equal(first.persisted, true, first.failure); disk.writes.length = 0;
   const env = Object.assign({}, triad, campaign, active, load('app/game/shipCatalogue.ts'),
     load('app/game/systems/explorationProgress.ts'), load('app/game/systems/galacticChronologyV1.ts'),
-    load('app/game/systems/mimicrySaveReferencesV276.ts'), {
+    load('app/game/systems/mimicrySaveReferencesV276.ts'), load('app/game/biomaskCampaignBridgeV2.ts'), {
       readCompanionDeathsFromCanvasV4: canvas.readCompanionDeathsV4,
       entry: { ownerCreatedAt: f.owner }, sessionAliveRef: { current: true }, saveRef: { current: stored.save },
       activeHuntSessionRef: { current: { ...first.save, lastPersisted: first.save, lastAttempted: first.save } },

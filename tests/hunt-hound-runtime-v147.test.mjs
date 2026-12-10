@@ -48,6 +48,7 @@ export function restartGameForTest(game, mission, save, frozenHound) {
   const frozenReserveCaptureV2 = undefined, frozenPreyContinuityV1 = undefined;
   const frozenBoardingCaptivesV10 = undefined, frozenPlayerRecoverySpeedV1 = 1;
   const frozenSupportSortieV2 = undefined, frozenFieldSupplyFlightV3 = undefined;
+  const frozenBiomaskFlightV2 = game.biomaskFlightV2 === undefined ? undefined : structuredClone(game.biomaskFlightV2);
   const frozenPlayerInjuryModeV1 = 'standard', frozenPlayerTraumaEnabledV1 = false;
   const frozenNativeBoardingV13 = false, frozenMimicryClipIdsV275 = [], frozenMimicryProfileV276 = null;
   const stopMimicryPreviewV277 = () => undefined, makeMimicryAudioV275 = () => ({ dispose() {} });
@@ -67,7 +68,7 @@ export function restartGameForTest(game, mission, save, frozenHound) {
 const compiled = { exports: {} };
 runInNewContext(built.outputFiles[0].text, {
   module: compiled, exports: compiled.exports, require: createRequire(import.meta.url),
-  document: { hidden: false, hasFocus: () => true }, navigator: { getGamepads: () => [] },
+  document: { hidden: false, hasFocus: () => true }, navigator: { getGamepads: () => [] }, structuredClone,
 });
 const api = compiled.exports;
 const plain = value => JSON.parse(JSON.stringify(value));
