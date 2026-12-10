@@ -42,7 +42,7 @@
       "env": {
         "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
         "NODE_OPTIONS": "--max-old-space-size=4096",
-        "MODULAR_EXPORT_PACKAGE_DIR": "${{ runner.temp }}/modular-export-calibration-v258",
+        "MODULAR_EXPORT_PACKAGE_DIR": "outputs/modular-export-calibration-v258-package",
         "MODULAR_EXPORT_REQUIRE_PACKAGE": "1",
         "MODULAR_EXPORT_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}",
         "MODULAR_EXPORT_RECEIPT_PATH": "outputs/qa-modular-export-calibration-v258/receipt.json"
@@ -56,7 +56,7 @@
             "persist-credentials": false,
             "filter": "blob:none",
             "sparse-checkout-cone-mode": false,
-            "sparse-checkout": "/*\n!/*/\n/app/\n/types/\n/content/**/*.json\n/public/**/*.json\n/public/assets/produced-arsenal/\n/public/assets/modular-weapons/\n/production/modular-weapons-20261207/\n/docs/**/*.md\n/docs/**/*.json\n/scripts/\n/tests/modular-export-calibration-v258.test.mjs\n"
+            "sparse-checkout": "/*\n!/*/\n/app/\n/types/\n/content/**/*.json\n/public/**/*.json\n/public/assets/produced-arsenal/\n/public/assets/modular-weapons/\n/production/modular-weapons-20261207/\n/docs/**/*.md\n/docs/**/*.json\n/scripts/\n/tests/modular-export-calibration-v258.test.mjs\n/tests/game-client-code-splitting.test.mjs\n"
           }
         },
         {
@@ -73,6 +73,10 @@
         {
           "name": "Lint the current exporter and its targeted contract",
           "run": "npx eslint --max-warnings=0 scripts/export-modular-weapons.mjs scripts/lib/modular-export-calibration-v258.mjs tests/modular-export-calibration-v258.test.mjs"
+        },
+        {
+          "name": "Check actual deferred scene loading and decoder publication",
+          "run": "node --test tests/game-client-code-splitting.test.mjs"
         },
         {
           "name": "Build the actual portable package with the unchanged complete asset comparison",

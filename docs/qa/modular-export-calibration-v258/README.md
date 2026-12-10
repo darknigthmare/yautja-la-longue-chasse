@@ -25,4 +25,15 @@ Le workflow `.github/workflows/modular-export-calibration-v258.yml` construit r�
 
 Les résultats doivent être lus sur le run correspondant au commit publié. Cette note décrit le contrat; elle n’atteste aucune exécution de ce nouveau workflow avant sa publication. Le test du paquet exige son chemin dans cette CI; hors de cette CI, seuls ses cas de métadonnées sont exécutables sans construire le paquet.
 
-La correction relève de l’export et de son empreinte de sources courantes. Le seul input runtime existant modifié est `.github/workflows/modular-weapons-gameplay.yml`, pour matérialiser le nouvel adaptateur dans son checkout; les sources de jeu et les PNG restent inchangés. Les nouvelles sources et recettes doivent être ajoutées explicitement à la prochaine déclaration de qualification par l’intégrateur; les inventaires déjà publiés ne sont pas réécrits par ce lot.
+La correction relève de l’export et de son empreinte de sources courantes. Les deux inputs runtime existants modifiés dans cette composition de corrections sont `.github/workflows/modular-weapons-gameplay.yml` et `scripts/qa-childhood-routes-v5.mjs`; le premier matérialise le nouvel adaptateur dans son checkout. Les sources de jeu et les PNG restent inchangés. Les nouvelles sources et recettes, ainsi que le test existant `tests/game-client-code-splitting.test.mjs` qui ne figurait pas dans les 7033 entrées, doivent être ajoutées explicitement à la prochaine déclaration de qualification par l’intégrateur; les inventaires déjà publiés ne sont pas réécrits par ce lot.
+
+## Contrats asynchrones voisins
+
+La suite corrige également deux recettes qui attendaient une forme historique du code ou des images déjà prêtes :
+
+- Le test de découpage inspecte désormais le vrai factory `React.lazy` de HuntCanvas par AST. Il exécute ce même corps avec une promesse de module contrôlée pour vérifier l'absence d'import avant montage, le maintien de la promesse, le retour du namespace original, la publication de son propre décodeur après résolution et le refus d'un import rejeté. Les limites Suspense, les montages et les interdictions d'import eager restent vérifiées.
+- La reprise enfance conserve son contrôle immédiat de non-rejeu, attend explicitement la banque de cinq images et son état foyer dans une limite de 25 secondes, puis recontrôle les invariants. Aucun état, entrée ou résultat n'est forcé et aucun essai n'est rejoué.
+
+La CI dédiée vérifie le contrat de chargement et le paquet. La recette navigateur enfance doit être rejouée sur la future composition ; cette note ne lui attribue aucun succès.
+
+Le chemin de paquet de la CI est relatif au workspace (`outputs/modular-export-calibration-v258-package`) afin de ne pas utiliser le contexte runner dans un env de job. Les artefacts du workflow conservent les reçus et trois JSON du paquet ; les images du paquet ne sont pas chargées comme rapports.

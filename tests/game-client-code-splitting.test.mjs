@@ -19,6 +19,67 @@ function eagerImportModules(source) {
   }).map(declaration => declaration.moduleSpecifier.text));
 }
 
+
+function lazyFactoryFor(source, componentName) {
+  const file = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const declarations = file.statements.filter(ts.isVariableStatement)
+    .flatMap(statement => [...statement.declarationList.declarations])
+    .filter(declaration => ts.isIdentifier(declaration.name) && declaration.name.text === componentName);
+  assert.equal(declarations.length, 1, componentName + " must have one declaration");
+  const initializer = declarations[0].initializer;
+  assert(initializer && ts.isCallExpression(initializer) &&
+    ts.isPropertyAccessExpression(initializer.expression) &&
+    ts.isIdentifier(initializer.expression.expression) &&
+    initializer.expression.expression.text === "React" && initializer.expression.name.text === "lazy",
+  componentName + " must be initialized by React.lazy");
+  assert.equal(initializer.arguments.length, 1);
+  const factory = initializer.arguments[0];
+  assert(ts.isArrowFunction(factory) || ts.isFunctionExpression(factory), "React.lazy needs a deferred factory");
+  assert.equal(factory.parameters.length, 0);
+  return { file, factory };
+}
+
+function factoryImports(file, factory) {
+  const modules = [];
+  function visit(node) {
+    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+      assert.equal(node.arguments.length, 1);
+      assert(ts.isStringLiteral(node.arguments[0]), "Lazy scene imports remain statically resolvable");
+      modules.push(node.arguments[0].text);
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(factory);
+  return modules;
+}
+
+/** Run the actual loader body with a controlled module promise. The fixture
+ * stands for the module namespace; it never replaces the decoder's gameplay.
+ */
+function controlledHuntFactory(source, loadHuntModule) {
+  const { file, factory } = lazyFactoryFor(source, "HuntCanvas");
+  assert.deepEqual(factoryImports(file, factory), ["./HuntCanvas"]);
+  const transformed = ts.transform(factory, [context => {
+    const visit = node => {
+      if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword)
+        return ts.factory.createCallExpression(ts.factory.createIdentifier("loadHuntModule"), undefined, []);
+      return ts.visitEachChild(node, visit, context);
+    };
+    return node => ts.visitNode(node, visit);
+  }]);
+  let expression;
+  try { expression = ts.createPrinter().printNode(ts.EmitHint.Expression, transformed.transformed[0], file); }
+  finally { transformed.dispose(); }
+  const compiled = ts.transpileModule("const factory = (" + expression + ");", {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+  }).outputText;
+  return new Function("loadHuntModule", `
+    let readCompanionDeathsFromCanvasV4 = null;
+    ${compiled}
+    return { factory, publishedDecoder: () => readCompanionDeathsFromCanvasV4 };
+  `)(loadHuntModule);
+}
+
 test("TSX import inspection permits types but rejects multiline and side-effect eager modules", () => {
   const imports = eagerImportModules(`
     import type { Props } from "./PitCanvas";
@@ -40,10 +101,8 @@ test("GameClient lazily loads every heavyweight game surface", async () => {
   const source = await readFile(gameClientUrl, "utf8");
   const eagerModules = eagerImportModules(source);
 
-  assert.match(
-    source,
-    /const HuntCanvas = React\.lazy\(\(\) => import\("\.\/HuntCanvas"\)\)/,
-  );
+  const huntFactory = lazyFactoryFor(source, "HuntCanvas");
+  assert.deepEqual(factoryImports(huntFactory.file, huntFactory.factory), ["./HuntCanvas"]);
   assert.match(
     source,
     /const ShipHub = React\.lazy\(\(\) => import\("\.\/ShipHub"\)\)/,
@@ -128,6 +187,30 @@ test("GameClient lazily loads every heavyweight game surface", async () => {
     source,
     /className="loading-mark" role="status" aria-live="polite"/,
   );
+});
+
+
+test("HuntCanvas publishes its recovery decoder only after its deferred module resolves", async () => {
+  const source = await readFile(gameClientUrl, "utf8");
+  let resolveModule, imports = 0;
+  const modulePromise = new Promise(resolve => { resolveModule = resolve; });
+  const controlled = controlledHuntFactory(source, () => { imports++; return modulePromise; });
+  assert.equal(imports, 0, "Creating the lazy factory must not start a scene import");
+  assert.equal(controlled.publishedDecoder(), null);
+  const pending = controlled.factory();
+  assert.equal(imports, 1, "Mounting starts exactly one scene import");
+  assert.equal(controlled.publishedDecoder(), null, "An unresolved module cannot publish a decoder");
+  const decoder = () => assert.fail("The factory publishes the decoder without executing it");
+  const component = () => assert.fail("The factory returns a module without mounting its component");
+  const scene = { default: component, readCompanionDeathsV4: decoder };
+  resolveModule(scene);
+  assert.strictEqual(await pending, scene, "React.lazy must receive the original namespace and default component");
+  assert.strictEqual(controlled.publishedDecoder(), decoder, "Recovery uses the decoder exported by that same module");
+
+  const failure = new Error("controlled scene import failure");
+  const rejected = controlledHuntFactory(source, () => Promise.reject(failure));
+  await assert.rejects(rejected.factory(), error => error === failure);
+  assert.equal(rejected.publishedDecoder(), null, "A failed import cannot install a fabricated recovery decoder");
 });
 
 test("THE PIT terminal results stay isolated from campaign rewards", async () => {
