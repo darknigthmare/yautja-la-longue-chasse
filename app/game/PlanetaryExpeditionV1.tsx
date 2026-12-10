@@ -13,7 +13,10 @@ import { buildPlanetaryExpeditionLevelV1, planetaryExpeditionDefinitionV1,
 import { buildPlanetaryExpeditionLevelV2, normalizePlanetaryExpeditionsV2, planetaryExpeditionMissionV2,
   planetaryLogisticsV2, planetaryRegionAvailableV2, planetaryRegionProgressV2,
   type PlanetaryDepartureCommandV2 } from './systems/planetaryExpeditionV2';
-import { isPlanetaryExpeditionActiveV2, type PlanetaryActiveSceneV2 } from './systems/planetaryJournalV2';
+import { isPlanetaryExpeditionActiveV2, isPlanetaryExpeditionActiveV3, type PlanetaryActiveSceneV2 } from './systems/planetaryJournalV2';
+import { buildPlanetaryExpeditionLevelV3, normalizePlanetaryExpeditionsV3, planetaryExpeditionMissionV3,
+  planetaryLogisticsV3, planetaryRegionProgressV3 } from './systems/planetaryExpeditionV3';
+import { planetaryFaunaEncounterV3 } from './systems/planetaryFaunaV3';
 import { planetaryRegionV2, planetaryRegionsV2, type PlanetaryRegionV2 } from './systems/planetaryRegionsV2';
 import { validateHuntCustomLevelV1 } from './systems/huntCustomLevelV1';
 import { spacePersonalShipV159 } from './systems/spaceRoutesV159';
@@ -43,7 +46,8 @@ export function PlanetaryDestinationDossierV1({ body, save, approach, elapsedGam
 }) {
   const definition = planetaryExpeditionDefinitionV1(body.id);
   const access = planetaryExpeditionAccessV1(save, body.id, approach, elapsedGameMs);
-  const journal = useMemo(() => normalizePlanetaryExpeditionsV2(save.planetaryExpeditionsV1, save.createdAt),
+  const journal = useMemo(() => normalizePlanetaryExpeditionsV3(save.planetaryExpeditionsV1, save.createdAt) ??
+    normalizePlanetaryExpeditionsV2(save.planetaryExpeditionsV1, save.createdAt),
     [save.planetaryExpeditionsV1, save.createdAt]);
   const regions = planetaryRegionsV2(body.id);
   const [selectedRegionId, setSelectedRegionId] = useState(`${body.id}-region-1`);
@@ -52,8 +56,12 @@ export function PlanetaryDestinationDossierV1({ body, save, approach, elapsedGam
   const selected = regions.find(region => region.id === selectedRegionId) ?? regions[0];
   const priorBody = journal?.bodies[body.id];
   const prior = selected ? planetaryRegionProgressV2(priorBody, selected.id) : null;
+  const fauna = selected && journal?.version === 3
+    ? planetaryRegionProgressV3(journal.bodies[body.id], selected.id).fauna : null;
+  const knownFauna = fauna?.observed ? planetaryFaunaEncounterV3(body.id, selected.id) : null;
   const available = selected ? planetaryRegionAvailableV2(priorBody, selected.id) : false;
-  const logistics = journal ? planetaryLogisticsV2(journal, body.id) : null;
+  const logistics = journal?.version === 3 ? planetaryLogisticsV3(journal, body.id)
+    : journal ? planetaryLogisticsV2(journal, body.id) : null;
   const conditions = planetaryExpeditionConditionsV1(body.id, elapsedGameMs, undefined,
     planetaryDepartureConditionsV1(body.id, elapsedGameMs));
   const [refused, setRefused] = useState(false);
@@ -87,6 +95,17 @@ export function PlanetaryDestinationDossierV1({ body, save, approach, elapsedGam
       <div><dt>Caches rapportées sur ce monde</dt><dd>{logistics?.earned ?? 0} / 3</dd></div>
       <div><dt>Kits disponibles</dt><dd data-planetary-kits-v2>{logistics?.available ?? 0}</dd></div>
     </dl>
+    <div className={styles.logistics} data-planetary-fauna-v3>
+      <h4>Observations de la faune</h4>
+      <p>{knownFauna ? `${knownFauna.label} — observation vivante inscrite au carnet.`
+        : 'Aucune espèce identifiée ici. Le scan demande un animal vivant, proche et visible.'}</p>
+      {fauna && (fauna.observed || fauna.healthRatio === 0) && <p>
+        {fauna.healthRatio === 0 ? 'Cet individu a été neutralisé ; il ne réapparaîtra pas lors du prochain retour.'
+          : fauna.healthRatio < 1 ? 'Individu blessé au dernier retour ; ses blessures sont conservées.'
+            : 'Aucune blessure enregistrée au dernier retour.'}
+      </p>}
+      <p>Observer ou affronter la faune reste facultatif pour rapporter le relevé et quitter la région.</p>
+    </div>
     <div className={styles.logistics}>
       <h4>{prior.campEstablished ? 'Camp établi' : 'Préparer un camp'}</h4>
       <p>{prior.campEstablished
@@ -130,10 +149,12 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
     prior: save.planetaryExpeditionsV1?.version === 1 ? save.planetaryExpeditionsV1.bodies[active.bodyId] : undefined }));
   const sortie = departure.active;
   const definition = useMemo(() => planetaryExpeditionDefinitionV1(sortie.bodyId), [sortie.bodyId]);
-  const level = useMemo(() => isPlanetaryExpeditionActiveV2(sortie) ? buildPlanetaryExpeditionLevelV2(sortie)
+  const level = useMemo(() => isPlanetaryExpeditionActiveV3(sortie) ? buildPlanetaryExpeditionLevelV3(sortie)
+    : isPlanetaryExpeditionActiveV2(sortie) ? buildPlanetaryExpeditionLevelV2(sortie)
     : buildPlanetaryExpeditionLevelV1(sortie.bodyId, sortie.routeId, departure.prior,
     sortie.elapsedGameMsAtDeparture, sortie.surfaceConditionsAtDeparture), [sortie, departure.prior]);
-  const mission = useMemo(() => definition ? isPlanetaryExpeditionActiveV2(sortie)
+  const mission = useMemo(() => definition ? isPlanetaryExpeditionActiveV3(sortie)
+    ? planetaryExpeditionMissionV3(sortie, MISSION_BY_ID[definition.hostMissionId]) : isPlanetaryExpeditionActiveV2(sortie)
     ? planetaryExpeditionMissionV2(sortie, MISSION_BY_ID[definition.hostMissionId]) : planetaryExpeditionMissionV1(sortie.bodyId, sortie.routeId,
     MISSION_BY_ID[definition.hostMissionId], departure.prior, sortie.elapsedGameMsAtDeparture,
     sortie.surfaceConditionsAtDeparture) : null, [definition, sortie, departure.prior]);
@@ -168,13 +189,17 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
   const region = regional ? planetaryRegionV2(sortie.bodyId, sortie.regionId) : null;
   const identity = { runId: sortie.runId, bodyId: sortie.bodyId, routeId: sortie.routeId,
     ...(regional ? { regionId: sortie.regionId } : {}) };
+  const identityV3 = isPlanetaryExpeditionActiveV3(sortie) ? { version: 3 as const,
+    runId: sortie.runId, bodyId: sortie.bodyId, regionId: sortie.regionId, routeId: sortie.routeId } : undefined;
+  const observedContact = result?.planetaryEncounterReportV3?.actors[0];
   const conditions = planetaryExpeditionConditionsV1(sortie.bodyId, sortie.elapsedGameMsAtDeparture,
     departure.prior, sortie.surfaceConditionsAtDeparture);
   return <section className={styles.shell} data-planetary-expedition-v1={phase} data-body={sortie.bodyId}
     data-run-id={sortie.runId} role="dialog" aria-modal="true" aria-label={`Reconnaissance de ${definition.name}`}>
     {phase === 'field' ? <div className={styles.field}>
       <Suspense fallback={<p role="status">Préparation de la descente…</p>}>
-        <HuntCanvas key={sortie.runId} mission={mission} customLevel={level} planetarySceneV1={identity}
+        <HuntCanvas key={sortie.runId} mission={mission} customLevel={level}
+          planetarySceneV1={identityV3 ? undefined : identity} planetarySceneV3={identityV3}
           encounterRun={sortie.sequence} insertionRunId={sortie.runId}
           insertionShipId={spacePersonalShipV159(frozen).shipId ?? undefined}
           loadout={frozen.loadout} inventory={frozen.inventory} appearance={frozen.appearance}
@@ -198,6 +223,8 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
         <p>{mission.briefing}</p>
         <p>{conditions?.lightLabel} · {region?.kind === 'interior' ? 'Galerie abritée des rafales ; retour par le même porche.' : conditions?.windLabel}</p>
         <p className={styles.warning}>{interiorDanger(region, definition.danger)}</p>
+        {identityV3 && <p>La faune se déplace et peut réagir à ta présence. Observe un animal vivant à portée et sans obstacle
+          pour l’identifier ; cette observation est facultative. Les blessures et les neutralisations restent enregistrées après le retour.</p>}
         {regional && <p>{sortie.insertionSiteId === 'camp' ? 'Insertion près du camp établi.' : 'Insertion dans la zone d’atterrissage.'}
           {' '}{sortie.allocatedCampKit ? 'Un kit est réservé : l’installation prend huit secondes dans l’abri.'
             : sortie.campEstablishedAtDeparture ? 'L’abri du camp est déjà préparé.' : 'Aucun kit réservé pour cette sortie.'}</p>}
@@ -215,6 +242,15 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
           : 'Les camps installés restent sur place. Toute réservation inutilisée est libérée ; aucune nouvelle cache n’est créditée sans extraction.'}</p>}
         <ul>{level.authoredScene!.objectives.filter(objective => result?.completedObjectiveIds.includes(objective.id))
           .map(objective => <li key={objective.id}>{objective.label}</li>)}</ul>
+        {observedContact && <section data-planetary-fauna-report-v3>
+          <h4>Rencontre sur le terrain</h4>
+          <p>{observedContact.scanned
+            ? `${planetaryFaunaEncounterV3(sortie.bodyId, identityV3!.regionId)?.label ?? 'Animal'} : observation conservée.`
+            : 'Aucune observation vivante enregistrée pour cet individu.'}</p>
+          <p>{!observedContact.alive ? 'Individu neutralisé. Cette perte restera enregistrée.'
+            : observedContact.health < observedContact.maxHealth ? 'Individu encore vivant ; ses blessures seront conservées.'
+              : 'Aucune blessure infligée à cet individu.'}</p>
+        </section>}
         {failure && <p className={styles.warning} role="alert">{failure}</p>}
         <button type="button" disabled={suspended} onClick={report} data-planetary-report-v1>
           {failure ? 'Réessayer l’enregistrement du rapport' : 'Enregistrer et revenir au vaisseau'}</button>

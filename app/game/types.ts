@@ -684,6 +684,8 @@ export interface TrophyClaim {
 }
 
 export interface MissionResult {
+  /** Physical fauna observed in one regional expedition, including surviving wounds. */
+  planetaryEncounterReportV3?: import("./systems/planetaryFaunaV3").PlanetaryEncounterReportV3;
   /** Unique hostiles which really raised an alert on a custom ship boarding. Zero
    * means no raised alerts recorded, NOT a proof of an unseen or pacifist run. */
   boardingHostileAlertsV2?: number;

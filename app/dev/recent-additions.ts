@@ -24,12 +24,13 @@ export interface DevRecentAddition {
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
     id: 'planetary-reconnaissance', title: 'Planètes · Orbites et reconnaissances', access: 'campaign',
-    summary: '92 astres dans 18 systèmes : orbites lentes, 40 mondes de reconnaissance, trois régions par monde et camps persistants.',
-    keywords: ['planète', 'lune', 'orbite', 'jour', 'nuit', 'surface', 'reconnaissance', 'camp', 'reprise', 'grotte', 'cache', 'région'],
+    summary: '92 astres dans 18 systèmes : orbites lentes, 40 mondes de reconnaissance, camps et faune dont les blessures persistent.',
+    keywords: ['planète', 'lune', 'orbite', 'jour', 'nuit', 'surface', 'reconnaissance', 'camp', 'reprise', 'grotte', 'cache', 'région', 'faune', 'observation', 'blessures'],
     steps: ['Reprends une campagne disposant d’un vaisseau acquis au chantier. Rejoins réellement le système par une route.',
       'Approche une planète, effectue son balayage, puis choisis une région ouverte et sa voie basse ou haute. Chaque retour réussi ouvre la région suivante.',
-      'Rapporte une cache à la navette, réserve son kit lors d’un prochain départ et installe-le dans l’abri. Un camp établi devient un autre point d’arrivée.'],
-    scope: '120 régions paramétrées dans 12 familles de terrain, dont 40 intérieurs avec seuil de retour, et 240 voies. Trois caches au maximum par monde ; huit chasses historiques conservées. Les nouveaux relais orbitaux restent sans intérieur ajouté.',
+      'Rapporte une cache à la navette, réserve son kit lors d’un prochain départ et installe-le dans l’abri. Un camp établi devient un autre point d’arrivée.',
+      'Observe un animal vivant avec le scan à portée et en vue. Tu peux poursuivre le relevé sans le tuer ; les blessures et observations restent dans le carnet lors des revisites.'],
+    scope: '120 régions paramétrées dans 12 familles de terrain, dont 40 intérieurs avec seuil de retour, et 240 voies. Deux espèces voyageuses, un individu persistant par région partagé entre ses deux voies. Trois caches au maximum par monde ; huit chasses historiques conservées. Les nouveaux relais orbitaux restent sans intérieur ajouté.',
     source: 'docs/campagne/planetes-vivantes-20261210/README.md',
     action: { href: '/', label: 'Reprendre la carte en campagne' },
   },

@@ -114,7 +114,7 @@ test('failed readback keeps exactly the reserved kit and reconciles the same dep
 test('V2 corrupt or future primary remains protected against normalization, backup and ordinary writes', () => {
   const active = begin(make());
   for (const mutate of [
-    journal => { journal.version = 3; },
+    journal => { journal.version = 4; },
     journal => { journal.ownerCreatedAt = 'foreign'; },
     journal => { journal.bodies[BODY].claimedCacheRegionIds.push(`${BODY}-region-2`); },
     journal => { journal.active.allocatedCampKit = true; },

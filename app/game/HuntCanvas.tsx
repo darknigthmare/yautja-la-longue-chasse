@@ -2,6 +2,10 @@
 import { usePlanetarySceneActivityV1 } from './PlanetaryClockContextV1';
 import { planetarySceneCheckpointEnvelopeValidV1, stampPlanetarySceneCheckpointV1,
   type PlanetarySceneIdentityV1, type PlanetarySceneMarkerV1 } from './systems/planetarySceneCheckpointV1';
+import { stampPlanetarySceneCheckpointV3, type PlanetarySceneMarkerV3 } from './systems/planetarySceneCheckpointV3';
+import { planetaryFaunaCanObserveV3, planetaryEncounterReportFromNativeV3,
+  type PlanetarySceneIdentityV3 } from './systems/planetaryFaunaV3';
+import { huntPlanetaryFaunaSpriteV3 } from './huntPlanetaryFaunaSpriteV3';
 import { createBadBloodNativeHuntV3, nativePredationAppearanceV3, nativePredationTargetV3,
   type NativePredationTargetIdV3, type NativePredationStrikeV3, type NativePredationPersistenceV3,
   type NativePredationResultV3 } from "./systems/badBloodNativeV3";
@@ -391,7 +395,7 @@ import { boardHuntCaptureV2, createHuntCaptureRuntimeV2, huntCaptureTickV2, HUNT
 import { reserveCaptureActorStatsV2, reserveCaptureCheckpointValidV2, reserveCaptureExpeditionSceneV2 } from "./systems/reserveCaptureExpeditionV2";
 import { reserveCaptureDefinitionV2, type ReserveCaptureProfileV2 } from "./systems/reserveCaptureCatalogueV2";
 import { huntCaptureHeavyPiecesV2, readHuntCaptureReturnV2 } from "./systems/huntCaptureReturnV2";
-import { decodeHuntCaptureNativeCheckpointV2 } from "./systems/huntCaptureCheckpointCodecV2";
+import { decodeHuntCaptureNativeCheckpointV2, decodePlanetaryNativeCheckpointV3 } from "./systems/huntCaptureCheckpointCodecV2";
 import {
   normalizePreyContinuityV1, preyContinuityFromContactV1, preyContinuityEnabledV1, preyEncounterPositionV1,
   stepPreyFlightV1, validPreyFlightV1, type PreyContinuityV1, type PreyFlightV1,
@@ -578,6 +582,7 @@ interface NativePredationMarkerV3 extends NativePredationConfigV3 { assault: boo
 interface HuntCanvasProps {
   /** One source-owned planetary survey; its journal owns departure and return. */
   planetarySceneV1?: PlanetarySceneIdentityV1;
+  planetarySceneV3?: PlanetarySceneIdentityV3;
   /** Original adult encounter. The host owns its causal journal and judicial consequences. */
   nativePredationV3?: NativePredationConfigV3;
   onNativePredationStrikeV3?(strike: NativePredationStrikeV3, persistence: NativePredationPersistenceV3): boolean;
@@ -835,6 +840,8 @@ interface EnemyState extends Vec2 {
   authoredActorIdV1?: string;
   authoredRosterIdV1?: string;
   authoredAttackAtV1?: number;
+  /** Time of an actual visible scan during this same sortie. */
+  planetaryObservedAtV3?: number;
   authoredChargeV1?: { until: number; attackId: string; hit: boolean };
   authoredFallVelocityV1?: number;
   kind: EnemyKind;
@@ -963,6 +970,7 @@ interface GearSlotSnapshot {
 
 interface MissionCheckpointPayload {
   planetarySceneV1?: PlanetarySceneMarkerV1;
+  planetarySceneV3?: PlanetarySceneMarkerV3;
   badBloodNativeV3?: NativePredationMarkerV3;
   reserveCaptureV2?: HuntCaptureRuntimeV2;
   playerAnatomicalTraumaV1?: PlayerAnatomicalTraumaV1;
@@ -1308,6 +1316,7 @@ interface InputHub {
 
 interface GameState {
   planetarySceneV1?: PlanetarySceneIdentityV1;
+  planetarySceneV3?: PlanetarySceneIdentityV3;
   planetaryCheckpointBlockedV1?: boolean;
   badBloodNativeV3?: NativePredationMarkerV3;
   nativePredationBlockedV3?: boolean;
@@ -2330,7 +2339,7 @@ function initialiseAuthoredHuntV1(state: GameState, mission: MissionDefinition, 
   const scale = DIFFICULTY_BY_ID[difficulty];
   for (const actor of scene.actors) {
     if (actor.disposition !== 'hostile') continue;
-    const enemy = makeEnemy(actor.id, actor.combatArchetype!, mission.id, actor.x,
+    const enemy = makeEnemy(actor.id, actor.planetaryFaunaV3?.rosterId ?? actor.combatArchetype!, mission.id, actor.x,
       state.world.width, actor.health!, actor.damage!, actor.moveSpeed!, scale.enemyHealthMultiplier, scale.enemyDamageMultiplier);
     Object.assign(enemy, { authoredActorIdV1: actor.id, authoredRosterIdV1: actor.rosterId,
       factionId: `authored:${scene.missionKey}`, x: actor.x - actor.width / 2, y: actor.y - actor.height,
@@ -2338,6 +2347,11 @@ function initialiseAuthoredHuntV1(state: GameState, mission: MissionDefinition, 
       knockbackRestY: actor.y - actor.height, active: !actor.enabledAfter, boss: !!actor.boss,
       patrolLeft: (actor.patrol?.minX ?? actor.x - 100) - actor.width / 2,
       patrolRight: (actor.patrol?.maxX ?? actor.x + 100) - actor.width / 2 });
+    if (actor.planetaryFaunaV3) {
+      enemy.health = enemy.maxHealth * actor.planetaryFaunaV3.healthRatio;
+      enemy.alive = enemy.health > 0;
+      enemy.scanned = actor.planetaryFaunaV3.observed;
+    }
     if (actor.boss) state.boss = enemy;
     else state.enemies.push(enemy);
     state.aiBrains[enemy.id] = createAiBrain(enemy.id, enemy.kind);
@@ -3727,7 +3741,13 @@ function deserializeActiveHuntCheckpoint(
   snapshot: JsonObject | null | undefined,
   customLevel: HuntCustomLevelV1 | null = null,
   planetarySceneV1?: PlanetarySceneIdentityV1,
+  planetarySceneV3?: PlanetarySceneIdentityV3,
 ): RestoredActiveHuntSnapshot | null {
+  if (planetarySceneV3) {
+    if (planetarySceneV1) return null;
+    return decodePlanetaryNativeCheckpointV3(snapshot, customLevel, planetarySceneV3);
+  }
+  if (snapshot?.checkpoint && isJsonObject(snapshot.checkpoint) && snapshot.checkpoint.planetarySceneV3 !== undefined) return null;
   // Only an explicitly owned planetary scene can restore authored operations.
   // Every other authored encounter keeps its historical checkpoint policy.
   if (customLevel?.authoredScene && (!planetarySceneV1 ||
@@ -4081,7 +4101,7 @@ export function isRestorableHuntArchive(snapshot: JsonObject, retryCheckpoint: J
 }
 
 function persistencePayloadFor(state: GameState): HuntPersistencePayload | null {
-  if (state.customLevel?.authoredScene && !state.planetarySceneV1) return null;
+  if (state.customLevel?.authoredScene && !state.planetarySceneV1 && !state.planetarySceneV3) return null;
   if (state.badBloodNativeV3) return nativePredationPayloadV3(state);
   if (state.phase === "dead" || state.phase === "finished") return null;
   let snapshot = serializeActiveHuntCheckpoint(
@@ -4089,6 +4109,11 @@ function persistencePayloadFor(state: GameState): HuntPersistencePayload | null 
     state.nextCheckpointIndex,
   );
   if (!snapshot) return null;
+  if (state.planetarySceneV3) {
+    if (state.planetarySceneV1 || !state.customLevel?.authoredScene || !state.authoredRuntimeV1) return null;
+    snapshot = stampPlanetarySceneCheckpointV3(snapshot, state.planetarySceneV3, state.customLevel, state.authoredRuntimeV1);
+    return snapshot ? { snapshot, retryCheckpoint: null, elapsed: state.elapsed } : null;
+  }
   if (state.planetarySceneV1) {
     if (!state.customLevel?.authoredScene || !state.authoredRuntimeV1) return null;
     snapshot = stampPlanetarySceneCheckpointV1(snapshot, state.planetarySceneV1, state.customLevel, state.authoredRuntimeV1);
@@ -4245,6 +4270,10 @@ function restoreCheckpoint(
   const houndField = restoredHoundFieldV147(state, checkpoint, mode);
   const restoredGame: GameState = {
     ...state,
+    ...(state.planetarySceneV3 && checkpoint.planetarySceneV3 ? {
+      authoredRuntimeV1: structuredClone(checkpoint.planetarySceneV3.authoredRuntime),
+      planetaryCheckpointBlockedV1: false,
+    } : {}),
     ...(state.planetarySceneV1 && checkpoint.planetarySceneV1 ? {
       authoredRuntimeV1: structuredClone(checkpoint.planetarySceneV1.authoredRuntime),
       planetaryCheckpointBlockedV1: false,
@@ -5478,7 +5507,9 @@ function resultFor(
     score,
     // Regional returns must not round behind the precise checkpoint accepted
     // by the same scene, especially when abandoning directly from its pause.
-    elapsedSeconds: state.planetarySceneV1 ? state.elapsed : Math.round(state.elapsed),
+    elapsedSeconds: state.planetarySceneV1 || state.planetarySceneV3 ? state.elapsed : Math.round(state.elapsed),
+    ...(state.planetarySceneV3 ? { planetaryEncounterReportV3:
+      planetaryEncounterReportFromNativeV3(state.planetarySceneV3, state.elapsed, state.enemies) ?? undefined } : {}),
     completedObjectiveIds: [...state.completedObjectives],
     honorEvents: [...state.honorEvents],
     trophyQuality: outcome === "success" ? state.trophyQuality : null,
@@ -9329,8 +9360,10 @@ function renderGame(
     if (state.badBloodNativeV3 && enemy.boss) {
       drawNativePredationTargetV3(context, state, assets.nativePredationV3, alpha, reducedMotion);
     } else if (authoredActor) {
-      const sprite = authoredActorSpriteV1(authoredActor, enemy, state.elapsed);
-      drawHuntAuthoredSpriteV1(context, sprite, assets.authoredSpritesV1?.[sprite.src], enemy.x + enemy.width / 2,
+      const sprite = authoredActor.planetaryFaunaV3
+        ? huntPlanetaryFaunaSpriteV3(authoredActor.planetaryFaunaV3.rosterId, enemy, state.elapsed, reducedMotion)
+        : authoredActorSpriteV1(authoredActor, enemy, state.elapsed);
+      if (sprite) drawHuntAuthoredSpriteV1(context, sprite, assets.authoredSpritesV1?.[sprite.src], enemy.x + enemy.width / 2,
         enemy.y + enemy.height, enemy.height, enemy.facing, alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / .85, 0, 1)));
     } else if (captureProfile && !['hunt-ecology-v8', 'hunt-legacy-v7', 'hunt-base'].includes(captureProfile.source) && assets.reserveCaptureArtV2) {
       drawReserveCaptureProfileV2(context, assets.reserveCaptureArtV2, captureProfile, enemy, state.elapsed, alpha);
@@ -11133,7 +11166,11 @@ function riteDeathCellV77(image:HTMLImageElement) {
 }
 function enemyVisionSignature(enemy: EnemyState, elapsed: number, defeatedAt?: number | null): VisionSignature {
   // This generic game signal carries no human/Yautja material or technology tag.
-  const signature: VisionSignature = enemy.authoredActorIdV1
+  const planetaryFauna = enemy.authoredActorIdV1 && (enemy.authoredRosterIdV1 === 'common--interplanetary-scavenger' ||
+    enemy.authoredRosterIdV1 === 'common--spore-tick');
+  const signature: VisionSignature = planetaryFauna
+    ? { material: 'fauna', heat: .64, electrical: 0, predtech: 0, life: 1 }
+    : enemy.authoredActorIdV1
     ? { material: 'terrain', heat: .64, electrical: 0, predtech: 0, life: 1 }
     : inferVisionSignature(enemy.archetype);
   if ((ecologyV8EnemyForId(enemy.archetype) ?? enemyV7ForId(enemy.archetype))?.category === "flora") signature.material = "vegetation";
@@ -12193,18 +12230,39 @@ function playerWeapon(
 function playerScan(state: GameState, mission: MissionDefinition): void {
   const player = state.player;
   if (state.customLevel?.authoredScene) {
-    if (player.scanCooldown > 0) return;
+    if (player.scanCooldown > 0 || state.paused || player.health <= 0) return;
+    const regionalFauna = !!state.planetarySceneV3;
+    const scan = WRISTCOMP_SCAN.signatures;
+    if (regionalFauna && player.energy < scan.cost) return;
     const observed = stepAuthoredHuntV1(state, mission, 0, 'scan');
-    player.scanCooldown = .5;
+    player.scanCooldown = regionalFauna ? scan.recoverySeconds : .5;
+    if (regionalFauna) {
+      player.energy -= scan.cost; state.scanPulse = .55; queueSound(state, 'scan');
+    }
+    let animalObserved = false;
     for (const enemy of [...state.enemies, ...(state.boss.authoredActorIdV1 ? [state.boss] : [])]) {
-      if (enemy.active && enemy.alive && !enemy.scanned &&
+      if (regionalFauna) {
+        const actor = authoredActorForV1(state, enemy);
+        const visible = huntInsertionLineOfSight(
+          { x: player.x + player.width / 2, y: player.y + player.height / 2 },
+          { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }, state.world,
+          state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)));
+        if (actor?.planetaryFaunaV3 && enemy.planetaryObservedAtV3 === undefined &&
+          planetaryFaunaCanObserveV3(player, enemy, visible)) {
+          enemy.scanned = true; enemy.planetaryObservedAtV3 = state.elapsed;
+          state.scans += 1; animalObserved = true;
+          announce(state, `${actor.label} : observation vivante enregistrée.`, 3, 'tactical');
+        }
+      } else if (enemy.active && enemy.alive && !enemy.scanned &&
         distance({ x: player.x + player.width / 2, y: player.y + player.height / 2 },
           { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 }) <= 230) {
         enemy.scanned = true; state.scans += 1;
       }
     }
     if (observed) state.scans += 1;
-    else announce(state, 'Approche un repère d’observation encore actif, sur son appui.', 2.2, 'routine');
+    else if (!animalObserved) announce(state, regionalFauna
+      ? 'Approche un repère actif ou un animal vivant à portée, sans obstacle devant lui.'
+      : 'Approche un repère d’observation encore actif, sur son appui.', 2.2, 'routine');
     return;
   }
   const scan = WRISTCOMP_SCAN.signatures;
@@ -14759,7 +14817,11 @@ function updateRegularEnemy(
     }
   }
 
-  const movementLeash = resolveAiMovementLeash(
+  // A regional animal remains inside its authored territory even after sight
+  // of the hunter. The landing, camp and return corridor remain escapable.
+  const movementLeash = authoredActorForV1(state, enemy)?.planetaryFaunaV3
+    ? { left: enemy.patrolLeft, right: enemy.patrolRight }
+    : resolveAiMovementLeash(
     aiStep.brain.mode,
     enemy.patrolLeft,
     enemy.patrolRight,
@@ -18035,6 +18097,7 @@ function createEmptyHunterAssetBank(): AssetBank {
 
 export default function HuntCanvas({
   planetarySceneV1,
+  planetarySceneV3,
   nativePredationV3, onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3,
   playerRecoverySpeedV1 = 1,
   playerInjuryModeV1 = "standard",
@@ -18118,6 +18181,7 @@ export default function HuntCanvas({
   const [frozenPlayerTraumaEnabledV1] = useState(() => playerTraumaEnabledV1 === true);
   const [frozenCustomLevel] = useState(() => customLevel ?? null);
   const [frozenPlanetarySceneV1] = useState(() => planetarySceneV1 ? { ...planetarySceneV1 } : undefined);
+  const [frozenPlanetarySceneV3] = useState(() => planetarySceneV3 ? { ...planetarySceneV3 } : undefined);
   const [planetaryCheckpointBlockedV1, setPlanetaryCheckpointBlockedV1] = useState(false);
   const retryPlanetaryCheckpointRefV1 = useRef<() => void>(() => undefined);
   const [frozenNativePredationV3] = useState(() => nativePredationV3 ? { ...nativePredationV3 } : null);
@@ -18522,6 +18586,7 @@ export default function HuntCanvas({
     );
     if (frozenNativePredationV3) configureNativePredationV3(game, frozenNativePredationV3, difficulty);
     game.planetarySceneV1 = frozenPlanetarySceneV1;
+    game.planetarySceneV3 = frozenPlanetarySceneV3;
     game.nativeBoardingV13 = frozenNativeBoardingV13;
     game.mimicryAvailableClipIdsV275 = frozenMimicryClipIdsV275;
     game.mimicryProgramV275 = resolveMimicryProgramV276({ mode: "new", profile: frozenMimicryProfileV276,
@@ -18529,11 +18594,12 @@ export default function HuntCanvas({
     game.huntAccessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     if (frozenHound) attachHoundV147(game, frozenHound);
     const insertionRetryCheckpointV2 = captureCheckpoint(game, "retry");
-    const restoredHunt = deserializeActiveHuntCheckpoint(resumeSnapshot, frozenCustomLevel, frozenPlanetarySceneV1);
+    const restoredHunt = deserializeActiveHuntCheckpoint(resumeSnapshot, frozenCustomLevel, frozenPlanetarySceneV1, frozenPlanetarySceneV3);
     const restoredRetry = deserializeActiveHuntCheckpoint(
       resumeRetryCheckpoint,
       frozenCustomLevel,
       frozenPlanetarySceneV1,
+      frozenPlanetarySceneV3,
     );
     const invalidResume =
       (resumeSnapshot != null && !restoredHunt) ||
@@ -19275,7 +19341,7 @@ export default function HuntCanvas({
     });
 
     const restart = () => {
-      if (game.planetarySceneV1) return;
+      if ((game.planetarySceneV1 || game.planetarySceneV3)) return;
       if (game.badBloodNativeV3) return;
       if (frozenReserveCaptureV2) return;
       // V155: a Hardcore death is final; the retry and relay are never offered.
@@ -19372,8 +19438,9 @@ export default function HuntCanvas({
     let lastObservedPaused = game.paused;
     let lastObservedPhase = game.phase;
     let lastCapturePersistenceKeyV2 = '';
-    const planetaryPersistenceKeyV1 = () => game.planetarySceneV1
-      ? JSON.stringify([game.completedObjectives, game.authoredRuntimeV1?.completedSiteIds]) : '';
+    const planetaryPersistenceKeyV1 = () => (game.planetarySceneV1 || game.planetarySceneV3)
+      ? JSON.stringify([[...game.completedObjectives], game.authoredRuntimeV1?.completedSiteIds,
+        game.planetarySceneV3 ? game.enemies.map(enemy => [enemy.id, enemy.alive, enemy.scanned, enemy.planetaryObservedAtV3]) : null]) : '';
     let lastPlanetaryPersistenceKeyV1 = '';
     const capturePersistenceKeyV2 = () => game.reserveCaptureV2 ? JSON.stringify([game.reserveCaptureV2, game.dropShip?.phase ?? null,
       game.arsenal.sequence, game.arsenal.recoveredDevicesV276 ?? []]) : '';
@@ -19480,19 +19547,19 @@ export default function HuntCanvas({
       } else {
         const payload = persistencePayloadFor(game);
         if (!payload) {
-          if (game.planetarySceneV1 && game.phase !== 'dead' && game.phase !== 'finished') {
+          if ((game.planetarySceneV1 || game.planetarySceneV3) && game.phase !== 'dead' && game.phase !== 'finished') {
             game.paused = true; game.planetaryCheckpointBlockedV1 = true;
             setPlanetaryCheckpointBlockedV1(true); setUi(snapshot(game, mission));
           }
           return;
         }
-        if (handler?.(payload) === false && (game.reserveCaptureV2 || game.planetarySceneV1)) {
+        if (handler?.(payload) === false && (game.reserveCaptureV2 || (game.planetarySceneV1 || game.planetarySceneV3))) {
           game.paused = true;
-          if (game.planetarySceneV1) { game.planetaryCheckpointBlockedV1 = true; setPlanetaryCheckpointBlockedV1(true); }
+          if ((game.planetarySceneV1 || game.planetarySceneV3)) { game.planetaryCheckpointBlockedV1 = true; setPlanetaryCheckpointBlockedV1(true); }
           announce(game, 'Le point de reprise attend sa sauvegarde. Réessaie l’enregistrement avant de poursuivre cette même expédition.', 8, 'tactical');
           setUi(snapshot(game, mission)); return;
         }
-        if (game.planetarySceneV1) { game.planetaryCheckpointBlockedV1 = false; setPlanetaryCheckpointBlockedV1(false); }
+        if ((game.planetarySceneV1 || game.planetarySceneV3)) { game.planetaryCheckpointBlockedV1 = false; setPlanetaryCheckpointBlockedV1(false); }
       }
       lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
       lastPersistedWristcomp = game.wristcomp;
@@ -19570,7 +19637,7 @@ export default function HuntCanvas({
       );
     };
     requestRetreatRefV1.current = () => {
-      if (game.badBloodNativeV3 || game.planetarySceneV1) return;
+      if (game.badBloodNativeV3 || (game.planetarySceneV1 || game.planetarySceneV3)) return;
       if (!game.paused || openingActive || game.supportExitPromptV2 || game.phase === "dead" || game.phase === "finished") return;
       if (game.customLevel?.authoredScene?.extractionMode === 'memory') {
         announce(game, 'Ce souvenir se clôt au seuil de sortie ; tu peux aussi abandonner le fragment.', 3.2);
@@ -20105,6 +20172,7 @@ export default function HuntCanvas({
     frozenHeavyWear,
     frozenCustomLevel,
     frozenPlanetarySceneV1,
+    frozenPlanetarySceneV3,
     frozenNativePredationV3,
     frozenReserveCaptureV2,
     frozenNativeBoardingV13,
@@ -20235,7 +20303,7 @@ export default function HuntCanvas({
     // Body portals must sit above their scene owner: the planetary shell is
     // at 180 and boarding handoffs own 2147483000. Ordinary hunts keep CSS.
     ...(isShipBoardingHost ? { zIndex: 2_147_483_001 }
-      : frozenPlanetarySceneV1 ? { zIndex: 181 } : {}),
+      : frozenPlanetarySceneV1 || frozenPlanetarySceneV3 ? { zIndex: 181 } : {}),
   } as CSSProperties;
   const hasLocalMap = mission.id === PILOT_MISSION_ID || mission.id === ICE_MISSION_ID ||
     isExpansionExplorationMission(mission.id);
@@ -20818,7 +20886,7 @@ export default function HuntCanvas({
                 >
                   Suspendre et sauvegarder
                 </button>}
-                {!frozenPlanetarySceneV1 && !frozenNativePredationV3 && !isShipBoardingHost && !isAuthoredMemory && <button
+                {!frozenPlanetarySceneV1 && !frozenPlanetarySceneV3 && !frozenNativePredationV3 && !isShipBoardingHost && !isAuthoredMemory && <button
                   type="button"
                   onClick={() => requestRetreatRefV1.current()}
                   style={styles.secondaryButton}
@@ -20832,7 +20900,7 @@ export default function HuntCanvas({
                   style={styles.ghostButton}
                   disabled={ui.boardingCheckpointBlockedV13 || planetaryCheckpointBlockedV1}
                 >
-                  {frozenPlanetarySceneV1 ? 'Interrompre la reconnaissance' : isShipBoardingHost ? "Décrocher et regagner le sas d'amarrage" : "Abandonner la chasse"}
+                  {frozenPlanetarySceneV1 || frozenPlanetarySceneV3 ? 'Interrompre la reconnaissance' : isShipBoardingHost ? "Décrocher et regagner le sas d'amarrage" : "Abandonner la chasse"}
                 </button>}
               </div>
               {!isAuthoredMemory && <HuntWristcomp
@@ -20922,9 +20990,9 @@ export default function HuntCanvas({
                   type="button"
                   onClick={() => restartRef.current()}
                   style={styles.primaryButton}
-                  disabled={!!frozenReserveCaptureV2 || !!frozenPlanetarySceneV1}
+                  disabled={!!frozenReserveCaptureV2 || !!frozenPlanetarySceneV1 || !!frozenPlanetarySceneV3}
                 >
-                  {frozenReserveCaptureV2 || frozenPlanetarySceneV1 ? 'Clôturer cette sortie avant un nouveau départ' : ui.checkpointLabel.startsWith("Relais")
+                  {frozenReserveCaptureV2 || frozenPlanetarySceneV1 || frozenPlanetarySceneV3 ? 'Clôturer cette sortie avant un nouveau départ' : ui.checkpointLabel.startsWith("Relais")
                     ? "Reprendre au relais"
                     : "Réessayer"}
                 </button>

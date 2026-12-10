@@ -40,7 +40,7 @@ export function planetaryRegionsV2(bodyId: unknown): readonly Readonly<Planetary
       evidence: index === 1 ? p.evidence : index === 2 ? `Relevé du passage — ${surfaceLandmark.toLowerCase()}` : `Relevé intérieur — ${interiorLandmark.toLowerCase()}`,
       ecology: p.ecology, lowRoute: index === 1 ? p.lowRoute : index === 2 ? 'Passage bas du nouveau relief' : 'Galerie basse',
       highRoute: index === 1 ? p.highRoute : index === 2 ? 'Corniche du nouveau relief' : 'Banquettes de la galerie',
-      description: index === 1 ? 'Première région relevée.' : index === 2 ? surfaceLandmark : `${interiorLandmark}. Entrée et retour par le même seuil extérieur.`,
+      description: index === 1 ? 'Région de première reconnaissance.' : index === 2 ? surfaceLandmark : `${interiorLandmark}. Entrée et retour par le même seuil extérieur.`,
       prerequisiteRegionId: index === 1 ? null : `${destination.bodyId}-region-${index - 1}`,
       entranceSiteId: index === 3 ? planetaryRegionSiteV2(id, 'entry') : null,
       returnThresholdSiteId: index === 3 ? planetaryRegionSiteV2(id, 'exit') : null,

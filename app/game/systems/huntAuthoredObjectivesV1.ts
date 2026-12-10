@@ -27,6 +27,12 @@ export interface HuntAuthoredActorV1 {
   facing: -1 | 1;
   sprite: HuntAuthoredSpriteV1;
   attackSprites?: { telegraph: HuntAuthoredSpriteV1; impact: HuntAuthoredSpriteV1 };
+  /** Immutable departure state for an explicitly versioned planetary individual. */
+  planetaryFaunaV3?: Readonly<{
+    rosterId: import('./planetaryFaunaV3').PlanetaryFaunaRosterIdV3;
+    healthRatio: number;
+    observed: boolean;
+  }>;
   /** Reuses an existing tactical controller, never declares this actor's species. */
   combatArchetype?: EnemyArchetype;
   health?: number;
@@ -265,6 +271,13 @@ export function validateHuntAuthoredSceneV1(value: unknown, world: WorldBlueprin
     }
     if (actorIds.has(raw.id)) errors.push(`authored actor ${raw.id} is duplicated`);
     actorIds.add(raw.id);
+    if (raw.planetaryFaunaV3 !== undefined && (!record(raw.planetaryFaunaV3) ||
+      Object.keys(raw.planetaryFaunaV3).length !== 3 ||
+      !['common--interplanetary-scavenger', 'common--spore-tick'].includes(raw.planetaryFaunaV3.rosterId as string) ||
+      raw.rosterId !== raw.planetaryFaunaV3.rosterId ||
+      !finite(raw.planetaryFaunaV3.healthRatio, 0, 1) || typeof raw.planetaryFaunaV3.observed !== 'boolean' ||
+      raw.disposition !== 'hostile' || raw.boss === true || !String(value.missionKey).startsWith('exp3-')))
+      errors.push(`actor ${raw.id} planetary fauna contract is invalid`);
     if (!support(raw.x, raw.y)) errors.push(`authored actor ${raw.id} has no support`);
     if (raw.disposition === 'neutral' && (raw.boss || raw.combatArchetype || raw.damage !== undefined))
       errors.push(`neutral actor ${raw.id} must not have combat configuration`);

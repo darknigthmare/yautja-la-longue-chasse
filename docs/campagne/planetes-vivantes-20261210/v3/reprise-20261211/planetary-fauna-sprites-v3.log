@@ -1,0 +1,15 @@
+✔ the two exact existing cargo identities select their original PNGs; unknown species have no borrowed sprite (1.755842ms)
+✔ the materialized sources preserve Git and SHA256 identities, RGBA dimensions and all twelve measured alpha bounds (26.677256ms)
+✔ native death, hurt and attack states take precedence over locomotion (0.649133ms)
+✔ locomotion uses the two existing frames at each species cadence and freezes only the loop for reduced motion (0.301301ms)
+✔ a real authored contact retains its impact pose briefly after the telegraph ends (0.234321ms)
+✔ the existing authored Canvas renderer keeps one scale and the same ground anchor for every pose in either direction (1.038937ms)
+✔ a missing or wrong-size image is refused by the native renderer without drawing a substitute (0.159229ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 536.546966

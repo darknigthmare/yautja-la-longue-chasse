@@ -1,0 +1,18 @@
+✔ native V3 scans a living individual, wounds it with inputs, resumes exact actor/AI and abandons through the writer (435.83354ms)
+✔ native V3 revisits the same wounded animal, neutralizes it through combat and still physically extracts (431.07111ms)
+✔ native V3 high approach installs a durable camp, saves the dead individual and does not resurrect or rescan it (291.433089ms)
+✔ native V3 established camp insertion retains modern scans and can return west without duplicate material (205.815342ms)
+✔ native V3 region-2/low observes optional fauna and physically returns (409.068688ms)
+✔ native V3 region-2/high observes optional fauna and physically returns (413.936375ms)
+✔ native V3 region-3/low observes optional fauna and physically returns (452.664454ms)
+✔ native V3 region-3/high observes optional fauna and physically returns (452.311064ms)
+✔ native V3 actual LOS refuses an alive nearby contact behind a physical test wall, then permits observation after jumping it (160.636432ms)
+PLANETARY_NATIVE_FAUNA_REPORT:{"schemaVersion":3,"date":"2026-12-10","scope":"native-fauna-observation-combat-persistence-and-return","sourceSha256":{"huntCanvas":"c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61","domain":"34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c","fauna":"5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11","codec":"76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d","nativeDecoder":"fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc","test":"2db3a5cb1cf7b799f3a49fb698d02d7a33b87ce54a127e2a5300989ba76a0383"},"completedApproaches":7,"expectedApproaches":7,"regionKindsCovered":["first-surface","second-surface","interior"],"speciesCovered":["common--interplanetary-scavenger","common--spore-tick"],"success":true,"limits":["representative native paths, not 240 full native fauna traversals","fixed departure conditions and seeded randomness","memory-backed real campaign writer, no browser UI or physical devices","explicit added-wall fixture isolates native LOS and is never persisted","two existing species; 120 regional identities are not 120 visual models"],"failures":[]}
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5237.758965

@@ -1,0 +1,23 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=1536",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/huntPlanetaryFaunaSpriteV3.ts",
+    "app/game/systems/planetaryFaunaV3.ts",
+    "app/game/systems/planetaryExpeditionV3.ts",
+    "app/game/systems/planetarySceneCheckpointV3.ts",
+    "app/game/systems/planetaryRegionsV2.ts",
+    "app/game/systems/planetaryJournalV2.ts",
+    "app/game/systems/planetaryPersistenceV1.ts",
+    "scripts/qa-planetary-fauna-browser-v3.mjs",
+    "tests/planetary-fauna-v3.test.mjs",
+    "tests/planetary-fauna-sprites-v3.test.mjs",
+    "tests/planetary-native-fauna-v3.test.mjs",
+    "tests/planetary-root-dispatch-v3.test.mjs",
+    "tests/browser/planetary-fauna-v3.fixture.tsx"
+  ],
+  "files": 13,
+  "exitCode": 0,
+  "durationSeconds": 3.21
+}

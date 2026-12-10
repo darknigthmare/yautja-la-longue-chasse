@@ -1904,7 +1904,7 @@ function inspectPlanetarySaveFieldsV1(value: unknown): SaveImportParseResult | n
   for (const key of ['planetaryClockV1', 'planetaryExpeditionsV1'] as const) {
     const raw = value[key];
     if (raw === undefined) continue;
-    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > (key === 'planetaryClockV1' ? 1 : 2))
+    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > (key === 'planetaryClockV1' ? 1 : 3))
       return { save: null, failure: 'future-version', protectedPlanetaryV1: true };
     if (typeof value.createdAt !== 'string' || validIsoDate(value.createdAt, '') !== value.createdAt ||
       !(key === 'planetaryClockV1' ? readPlanetaryClockV1(raw, value.createdAt)

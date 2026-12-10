@@ -1,0 +1,695 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "d390d16e99d6abdd9d750ed6e2830df5ee2c6b22",
+  "restoredFiles": [
+    {
+      "path": "public/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg",
+      "bytes": 3025,
+      "gitBlobSha": "116feeb119d63b8d8411e95316eeb690ecff32ef"
+    },
+    {
+      "path": "public/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg",
+      "bytes": 1212,
+      "gitBlobSha": "788cec8d37955fc497eb4a896e6b3ed1d574d1e3"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-mnesique.webp",
+      "bytes": 71108,
+      "gitBlobSha": "d05d99b0071bce06b03a936918e04410ee66d66f"
+    },
+    {
+      "path": "public/game/assets/v2/environments/jungle/climbables/vine-ladder.webp",
+      "bytes": 44448,
+      "gitBlobSha": "ea1a277bbeeaa9e28a92cd351e8ef4a1b33f455e"
+    },
+    {
+      "path": "public/game/assets/v2/environments/jungle/layers/far-lake.webp",
+      "bytes": 275164,
+      "gitBlobSha": "beec942ff0a9a60850c1af6187c89ee37ed808dd"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+      "bytes": 3345,
+      "gitBlobSha": "65df2b3d6e4e437a7419bd1798cf503c50e7f714"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+      "bytes": 3314,
+      "gitBlobSha": "a1451d9fc6c5d9b6a7bb90830a85be1fa8df4a34"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+      "bytes": 1613,
+      "gitBlobSha": "2ccfe772ecf73d5e3db126babf43eb9dd573ff6e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+      "bytes": 4315,
+      "gitBlobSha": "0d9a8864c9330060aa4154eaf5a76446b90f2dfc"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+      "bytes": 2430,
+      "gitBlobSha": "8ccf54ece7293b333f9f32ae3d382b5af804e1ad"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+      "bytes": 4950,
+      "gitBlobSha": "09cd5f43fbdd91227300475edd255d38fb124cfe"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+      "bytes": 751,
+      "gitBlobSha": "9d88653954a813bce4fa376e6202e0fc086bbba7"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+      "bytes": 3150,
+      "gitBlobSha": "0be12efe725dc6d02dff876ab49d64564a8b7983"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+      "bytes": 2761,
+      "gitBlobSha": "ba18f2df0e1e956d8aa49e1bc05d415357f63416"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+      "bytes": 3037,
+      "gitBlobSha": "bd7968f85c3b1e97a206390bf5626d27d1666617"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+      "bytes": 1015,
+      "gitBlobSha": "2f94f78ddf35703320e0b4c7c390307269bf334d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/full.webp",
+      "bytes": 80094,
+      "gitBlobSha": "fb4cc80be7ad8b419fbd62bc348bb2ae49a262a2"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+      "bytes": 560,
+      "gitBlobSha": "ff3783edc5940b53b2c4093cf1cd6d4037e70995"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+      "bytes": 2770,
+      "gitBlobSha": "25bc5a09cb2bbe0acf5fe9bebaf6737408253097"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+      "bytes": 4568,
+      "gitBlobSha": "345949c4aa8e279bcf84407e03783fb066e66a42"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+      "bytes": 6088,
+      "gitBlobSha": "a6c3a028fd0db0600e7fd6fc9805cc80ea733008"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+      "bytes": 8984,
+      "gitBlobSha": "a3189c590236896291526475f17f16439818dec4"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+      "bytes": 3212,
+      "gitBlobSha": "91cd6993c65b61310d173de21e359bbf2d33656d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+      "bytes": 3254,
+      "gitBlobSha": "4dd940d96757255106ba8f0da035b2ad63a56721"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+      "bytes": 4900,
+      "gitBlobSha": "f524641c70c8ae96a263f596ae13e7096e2ccbfd"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+      "bytes": 4094,
+      "gitBlobSha": "988de8bfc083eaf9364cc52f0850d525e979a230"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+      "bytes": 15080,
+      "gitBlobSha": "bbe19ffc0df9620974205b282e73b71b963744c2"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+      "bytes": 7340,
+      "gitBlobSha": "95e1872d5ade5b236fac3bdbfa2484f0c3614af0"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+      "bytes": 6560,
+      "gitBlobSha": "60c024775abc16a842e0996f082c348056b42dfa"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+      "bytes": 2970,
+      "gitBlobSha": "da389f92f0b47b7b9523ace10012f36463f544f4"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+      "bytes": 2462,
+      "gitBlobSha": "e9db04a05b6b7d90ea91f43cbbf00920709439a4"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+      "bytes": 2906,
+      "gitBlobSha": "2e651826b4dfdf4abcc4d2c136a4c56d9fa8835c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+      "bytes": 3834,
+      "gitBlobSha": "b6e478f804781820aba77f812243df1bec334374"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+      "bytes": 6562,
+      "gitBlobSha": "2256707151db47455f938897b5b84d42f511cde0"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+      "bytes": 5770,
+      "gitBlobSha": "082f74ab5a3ba5c3da1606332fd91f805069b204"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+      "bytes": 9576,
+      "gitBlobSha": "ea7a5352b3096f3e09a77dd4aa48b7c5612936d3"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "bytes": 5694,
+      "gitBlobSha": "33f23f18242ff7df706d185437c03b6beb4ae8cd"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "bytes": 6838,
+      "gitBlobSha": "31b3b1528ad48caf949558a06597a334206dcdba"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+      "bytes": 6402,
+      "gitBlobSha": "598dae7e5d22f32098e15efc04d2ecd907577a8e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "bytes": 6364,
+      "gitBlobSha": "51bb49a4335b774a5ecc8877ac3308de97fffd0d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+      "bytes": 14142,
+      "gitBlobSha": "a3f9c2dd309561d4b58a1ccdb096ee6e19aa9d25"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+      "bytes": 9632,
+      "gitBlobSha": "ba86131e09a33dc1fdaee4a95bf8669f0e212032"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "bytes": 5454,
+      "gitBlobSha": "8afd4fa9bca4b076852b8cc7c25a36a8aeda0164"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "bytes": 6490,
+      "gitBlobSha": "2e936b61e9f5635ee06e43d0d115e6a4d78942d7"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp",
+      "bytes": 1054,
+      "gitBlobSha": "e6fc72e9e100fa40b6b51c323e6ed8f5744067b5"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp",
+      "bytes": 2438,
+      "gitBlobSha": "7ae9f34584a0bef8bee0dc5201ab7882da4a2313"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp",
+      "bytes": 2088,
+      "gitBlobSha": "a37269b705bd0c5b5080f29bd089882e445208b7"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp",
+      "bytes": 2846,
+      "gitBlobSha": "dc6e00c4d0437ace05d6af25700a7d8166c0a575"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp",
+      "bytes": 1782,
+      "gitBlobSha": "386fd80414345b1b307e93f95c46b8fc4953ac4e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp",
+      "bytes": 2262,
+      "gitBlobSha": "efb96a5764930c85190487be13ccd11fe42803eb"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/gauntlet-base.webp",
+      "bytes": 2196,
+      "gitBlobSha": "c014428d0587d7d6f99878310852738bf0e95bcd"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/gauntlet-lid.webp",
+      "bytes": 1494,
+      "gitBlobSha": "4868fa75b88042d4937de97456f7df80359c1d1a"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp",
+      "bytes": 3678,
+      "gitBlobSha": "ded7cb19b67afc8824f2d3bc4ae1f9c17bb4ab4d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp",
+      "bytes": 766,
+      "gitBlobSha": "dd60b751a9b3ee364908844de78f2db3327f849e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp",
+      "bytes": 2000,
+      "gitBlobSha": "14ec15b9f67daca0351f428bcd2c0a3427bf6043"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+      "bytes": 2556,
+      "gitBlobSha": "21f9a42a5bcfc1c53ee5b19fc8fea8840a8526b9"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+      "bytes": 3916,
+      "gitBlobSha": "8dedf0904a50a916b601cca3cf17f662bd963596"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+      "bytes": 2598,
+      "gitBlobSha": "f6edcbb0fe3596d60097781eef351457d3dd76a2"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+      "bytes": 11273,
+      "gitBlobSha": "854dbe8fa6823db29b8a219391d6a0c8fccb1fe6"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+      "bytes": 5729,
+      "gitBlobSha": "ab145dce975fd3eec5e5f224ca22d46c58e1c9f7"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+      "bytes": 19905,
+      "gitBlobSha": "f7e08de846e84603e52dbcb26822d7dcb08320f1"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+      "bytes": 4622,
+      "gitBlobSha": "74dc7951aa406e9d230466f32c3c045b6973c550"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+      "bytes": 5052,
+      "gitBlobSha": "6c1679a95425d704064262de34387122e4b44d8c"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+      "bytes": 4994,
+      "gitBlobSha": "7ab0a39cc8847087078e54a46d07408f4e9e5cdb"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+      "bytes": 8871,
+      "gitBlobSha": "0f03a181a99ef33b1d844ae7a971f00adf6bb049"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+      "bytes": 3445,
+      "gitBlobSha": "cc264cdda28c84822d7613e12c6c3e0f1b4dde7d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+      "bytes": 3428,
+      "gitBlobSha": "598a2c1af4e41dd12e6004d2492f6565cc8d55fd"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+      "bytes": 4622,
+      "gitBlobSha": "a3220dbae6cce002618bab5eca6ed7b9cd9f7a5d"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+      "bytes": 10728,
+      "gitBlobSha": "f0045219395fb6cfa1918bba94438d62581ede53"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+      "bytes": 6632,
+      "gitBlobSha": "dc367abc3f7856dae13b58598fdf5837e4a89ff1"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+      "bytes": 7344,
+      "gitBlobSha": "db20ddcaf50deaac88669159bc55894c9fbc7090"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp",
+      "bytes": 4700,
+      "gitBlobSha": "7f6048766da0d059c0df5b52566eb6bb9d54fba6"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+      "bytes": 5364,
+      "gitBlobSha": "60b011d2ff3a100405378a936a2169909228b767"
+    },
+    {
+      "path": "public/game/backgrounds/jungle-multiscreen-v6.png",
+      "bytes": 3035015,
+      "gitBlobSha": "f49851bd374b0aa8d7199f48f1804e9bddf789bb"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "bytes": 905282,
+      "gitBlobSha": "9ce410ea16c825d2ca11d181c0324839f81f90c7"
+    },
+    {
+      "path": "public/game/hud/field/chronometer.webp",
+      "bytes": 4586,
+      "gitBlobSha": "fee1d48636fd5cc477c533a70b9e58c06743f5b8"
+    },
+    {
+      "path": "public/game/hud/field/cloak-off.webp",
+      "bytes": 5892,
+      "gitBlobSha": "e34a53d27fe9ce9bde50487268a487052653988c"
+    },
+    {
+      "path": "public/game/hud/field/endurance.webp",
+      "bytes": 7846,
+      "gitBlobSha": "65fbcc98e60d4e750de70ffd5bb77649a8500a59"
+    },
+    {
+      "path": "public/game/hud/field/energy.webp",
+      "bytes": 6680,
+      "gitBlobSha": "c42fd214b33debf91231bef7617e7c19efef2259"
+    },
+    {
+      "path": "public/game/hud/field/integrity.webp",
+      "bytes": 5960,
+      "gitBlobSha": "2c2cf78408fcd525aa057f804877b243d80783e1"
+    },
+    {
+      "path": "public/game/hud/v202/objective-traquer.webp",
+      "bytes": 7310,
+      "gitBlobSha": "ffa0575b2dc7fca538cc00558eb7a0c37bdc5587"
+    },
+    {
+      "path": "public/game/interface/v213/biomasks/jungle.webp",
+      "bytes": 7608,
+      "gitBlobSha": "eda1d2ff2a541c7eb1c698de7ea299ec06391fe4"
+    },
+    {
+      "path": "public/game/planet-arrival/v1/pod-ground.webp",
+      "bytes": 177522,
+      "gitBlobSha": "110c8a5aa52e43f63df9446c7700ecd37f08d1af"
+    },
+    {
+      "path": "public/game/planet-arrival/v2/pod-hatch-interior.webp",
+      "bytes": 230332,
+      "gitBlobSha": "6a66f276e312e57c9085b3317e5f5dbb830d267e"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-core.webp",
+      "bytes": 1347666,
+      "gitBlobSha": "9b38137775f6b4e344e876098fda76e51c35bd38"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-metal-shard.webp",
+      "bytes": 536132,
+      "gitBlobSha": "75432069be63e3e80af2b6cb47b0f9edf3372142"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-pressure-ring.webp",
+      "bytes": 754036,
+      "gitBlobSha": "90e8f342def80aea248cd241aa24d9fd2924c9e2"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-scorch.webp",
+      "bytes": 770702,
+      "gitBlobSha": "7d2135e03a747a7a5d69d54c8a00cf28b5b86afe"
+    },
+    {
+      "path": "public/game/planet-arrival/v3/pod-destruction-smoke.webp",
+      "bytes": 405072,
+      "gitBlobSha": "9e28de500cc83fc64401b968c818ac2d6b4c7058"
+    },
+    {
+      "path": "public/game/props/v4/crown-platform.png",
+      "bytes": 189821,
+      "gitBlobSha": "f0f9ec553b1da68ade4d25e15a8e0c55fd2ffbd0"
+    },
+    {
+      "path": "public/game/props/v4/expedition-platform.png",
+      "bytes": 130406,
+      "gitBlobSha": "eb50b5b3d49e494b46940c07228bd300e955b206"
+    },
+    {
+      "path": "public/game/props/v4/foreground-ferns.png",
+      "bytes": 232859,
+      "gitBlobSha": "4a7cd22a209b7d8bfd34dbbc1cca526ea71e017b"
+    },
+    {
+      "path": "public/game/props/v4/root-platform.png",
+      "bytes": 140243,
+      "gitBlobSha": "20437869a79d7c1fa48bf7872d6903559d646424"
+    },
+    {
+      "path": "public/game/props/v4/ruin-platform.png",
+      "bytes": 190155,
+      "gitBlobSha": "8912963ef020c2b31df84807531f2142eb916f03"
+    },
+    {
+      "path": "public/game/props/v4/tree-trunk.png",
+      "bytes": 345049,
+      "gitBlobSha": "6acda40a095823ee270fe32c470026d05dcbfe9a"
+    },
+    {
+      "path": "public/game/rituals/v270/flayed-human.png",
+      "bytes": 1532253,
+      "gitBlobSha": "8eb4623635fd16c1cd3eb70748ac5211857813c2"
+    },
+    {
+      "path": "public/game/rituals/v270/human-skull.png",
+      "bytes": 1502338,
+      "gitBlobSha": "af14a8f8ce1b0209635b5f85a4091b89c74da6c7"
+    },
+    {
+      "path": "public/game/sprites/bad-blood.webp",
+      "bytes": 190394,
+      "gitBlobSha": "dd0946a8f568cfb1be7b748830a8d736994feb0c"
+    },
+    {
+      "path": "public/game/sprites/cryostalker.webp",
+      "bytes": 172800,
+      "gitBlobSha": "b13f11ac581affb32795d3cf06df5177eb04045d"
+    },
+    {
+      "path": "public/game/sprites/mercenary.webp",
+      "bytes": 98468,
+      "gitBlobSha": "1fc73d6ee5aa998011f48af2956586da76c61166"
+    },
+    {
+      "path": "public/game/sprites/v4/bad-blood-initiate.png",
+      "bytes": 1031175,
+      "gitBlobSha": "16965ca8e1f59461312bd061286b20ab36b2f057"
+    },
+    {
+      "path": "public/game/sprites/v4/commandante-vey.png",
+      "bytes": 991001,
+      "gitBlobSha": "085614a7a48e7c72e6284586f3e7ff2dbfeb26fc"
+    },
+    {
+      "path": "public/game/sprites/v4/cryostalker-brute.png",
+      "bytes": 1898729,
+      "gitBlobSha": "f0e4eec8092838c7afa87822e85931f16963e149"
+    },
+    {
+      "path": "public/game/sprites/v4/cryostalker-runner.png",
+      "bytes": 607276,
+      "gitBlobSha": "60f73c3cbdfc810f42cb129b6d65f85754134833"
+    },
+    {
+      "path": "public/game/sprites/v4/heavy.png",
+      "bytes": 1218441,
+      "gitBlobSha": "af51c67ba26d11ce8cd6c9e6d48fcb73a2412780"
+    },
+    {
+      "path": "public/game/sprites/v4/rifle-soldier.png",
+      "bytes": 838078,
+      "gitBlobSha": "04d0bdf5134ec511aa01f710b24196342d234b83"
+    },
+    {
+      "path": "public/game/sprites/v4/scout.png",
+      "bytes": 912109,
+      "gitBlobSha": "3f68de0a869b98b0d7fd6c9e650e4ca254770386"
+    },
+    {
+      "path": "public/game/sprites/v6/masks-trophies-atlas.png",
+      "bytes": 1905332,
+      "gitBlobSha": "4d34a8addb7d6c53e8ebf5020915bb8d86cc0141"
+    },
+    {
+      "path": "public/game/sprites/v6/prey-atlas.png",
+      "bytes": 1515213,
+      "gitBlobSha": "622317885b82519e68b0272518d7cbdb96ec2527"
+    },
+    {
+      "path": "public/game/sprites/v6/ranks-lasers-atlas.png",
+      "bytes": 856184,
+      "gitBlobSha": "f5d4f7d7afe812947e848fed287b1d07c88e65b7"
+    },
+    {
+      "path": "public/game/sprites/v6/ships-atlas.png",
+      "bytes": 1658225,
+      "gitBlobSha": "64082f36a8af4b99470f02644ead78d60116f34a"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/classic-head.png",
+      "bytes": 1434487,
+      "gitBlobSha": "8ffac7b45321c4b7912fd3bfaa16dd76079de972"
+    },
+    {
+      "path": "public/game/sprites/v62/masks/jungle.png",
+      "bytes": 2624929,
+      "gitBlobSha": "1b8a159cc88b2b34fe5aa1ae3e5e1c2452f539dd"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/canopy-razorwing-sheet.png",
+      "bytes": 230832,
+      "gitBlobSha": "1131f6efe22288f9a4eaf1a4e4e7012e29406a47"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png",
+      "bytes": 214515,
+      "gitBlobSha": "9ab173093cfa348324c62e30c50651f7af871ec9"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/humanoid-badblood/colonial-sniper-sheet.png",
+      "bytes": 167539,
+      "gitBlobSha": "253e767b0bbcc76cb7ccda0e748d881e561d5c2b"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/humanoid-badblood/corporate-heavy-sheet.png",
+      "bytes": 231227,
+      "gitBlobSha": "98e2757c764061fde37fd07abca84274ee91a8e9"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/humanoid-badblood/frontier-raider-sheet.png",
+      "bytes": 202638,
+      "gitBlobSha": "7ca279114dfc227ac2269de517bed9b9ebc0e09f"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/humanoid-badblood/owlf-commando-sheet.png",
+      "bytes": 190486,
+      "gitBlobSha": "45a557965ea5a45da0f9e2ffbeee314ea37dd9ff"
+    },
+    {
+      "path": "public/game/vfx/v209/oseris-iv/ambiance.webp",
+      "bytes": 48060,
+      "gitBlobSha": "c6577ed31b73674c9e842f4b6e43114cc1c1307b"
+    },
+    {
+      "path": "public/game/vfx/v209/oseris-iv/annonce-attaque.webp",
+      "bytes": 82812,
+      "gitBlobSha": "f9d57a5a68ba75eadd637f275cd0a645fffcbc7a"
+    },
+    {
+      "path": "public/game/vfx/v209/oseris-iv/extraction.webp",
+      "bytes": 102940,
+      "gitBlobSha": "7d8e9a80b421871cc59aed857bb6d5adb5741344"
+    },
+    {
+      "path": "public/game/vfx/v209/oseris-iv/impact.webp",
+      "bytes": 43942,
+      "gitBlobSha": "b54e62c3d12b434f500dd8362432857b7886dcd4"
+    },
+    {
+      "path": "public/game/vfx/v209/oseris-iv/mort-boss.webp",
+      "bytes": 84600,
+      "gitBlobSha": "67b6c62fb48ead3ec8fd1d6cb14b2506b7d9ef07"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-masque-de-raid.webp",
+      "bytes": 74650,
+      "gitBlobSha": "c2bbc008666421d7859dac89c1ae20d1e7efb28c"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-n-ud-sensoriel.webp",
+      "bytes": 59714,
+      "gitBlobSha": "ad5716e0fbb0b5edf639f159aba8ac4a883658e6"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-de-servomoteur.webp",
+      "bytes": 67624,
+      "gitBlobSha": "de6ccd32508cf1a2a02b9c71cc729fcb532cda16"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-optique-balistique.webp",
+      "bytes": 48496,
+      "gitBlobSha": "7c41c6dc973bddeeb8005425a5e5bd2800330137"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-d-unite.webp",
+      "bytes": 34916,
+      "gitBlobSha": "2a2998a75d1e2c25c1e0ef0cc1834f9e5457e5b8"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-sac-pollinique-intact.webp",
+      "bytes": 74064,
+      "gitBlobSha": "2ceeb53cc1e0c2a3b4053b1dcbef9222cd845d4b"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-serre-membraneuse.webp",
+      "bytes": 36180,
+      "gitBlobSha": "ba2454eda70ac88bf9135a0c75f4afe1916b8e90"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-viseur-anti-camouflage.webp",
+      "bytes": 35100,
+      "gitBlobSha": "e564541dc4d111026be1899a2477197e5e203273"
+    },
+    {
+      "path": "public/game/hud/v202/objective-scanner.webp",
+      "bytes": 6462,
+      "gitBlobSha": "378572763e9f867b97c09b87ba26667114d10126"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/flora-other/carnivore-vine-sheet.png",
+      "bytes": 269388,
+      "gitBlobSha": "ed037f4d8c9ab935fdc79b12a25c94cee5adc785"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/flora-other/spore-bloom-sheet.png",
+      "bytes": 270930,
+      "gitBlobSha": "df52d9d9fab9973cbdf32706ffbb818d42fbb1d9"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png",
+      "bytes": 199439,
+      "gitBlobSha": "15a5404a04539b1c2e04d79b1d271afba2a02839"
+    }
+  ],
+  "count": 136,
+  "bytes": 34006781,
+  "method": "Existing repository bytes restored locally only after exact Git blob hash verification against the published D tree. No production image was generated or modified.",
+  "notFoundDuringRecovery": [
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-base.png",
+    "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-lid.png"
+  ],
+  "browserMissingResources": [],
+  "browserReport": "../../art-verification/v3/fauna-ui-reprise-20261211/report.json"
+}

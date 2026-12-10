@@ -1,4 +1,4 @@
-name: Planetary V1/V2 focused regressions
+name: Planetary V1/V2/V3 focused regressions
 
 on:
   pull_request:
@@ -8,6 +8,9 @@ on:
       - 'tests/planetary-*.test.mjs'
       - 'tests/helpers/**'
       - 'tests/browser/planetary-*'
+      - 'scripts/qa-planetary-*.mjs'
+      - 'public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/spore-tick-sheet.png'
       - 'public/game/planetary-*/**'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'package.json'
@@ -21,6 +24,9 @@ on:
       - 'tests/planetary-*.test.mjs'
       - 'tests/helpers/**'
       - 'tests/browser/planetary-*'
+      - 'scripts/qa-planetary-*.mjs'
+      - 'public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/spore-tick-sheet.png'
       - 'public/game/planetary-*/**'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'package.json'
@@ -66,6 +72,29 @@ jobs:
             /tests/browser/planetary-*
             /public/**/manifest.json
             /public/game/planetary-*/
+            /public/game/assets/v139/rig-gauntlets/jungle-hunter/
+            /public/game/assets/v18/enemy-trophy-gameplay/
+            /public/game/assets/v2/environments/jungle/
+            /public/game/assets/v3/actors/yautja/hunter/*/classic/
+            /public/game/assets/v3/actors/yautja/hunter/*/registered/
+            /public/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp
+            /public/game/backgrounds/jungle-multiscreen-v6.png
+            /public/game/customisation/biomasks/rig-heads/classic-reference.webp
+            /public/game/hud/field/
+            /public/game/hud/v202/
+            /public/game/interface/v213/biomasks/jungle.webp
+            /public/game/planet-arrival/v[123]/
+            /public/game/props/v4/
+            /public/game/rituals/v270/
+            /public/game/sprites/*.webp
+            /public/game/sprites/v4/
+            /public/game/sprites/v6/
+            /public/game/sprites/v62/heads/classic-head.png
+            /public/game/sprites/v62/masks/jungle.png
+            /public/game/sprites/v7/enemies/
+            /public/game/vfx/v209/oseris-iv/
+            /public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png
+            /public/game/sprites/v8/ecology/common/spore-tick-sheet.png
             /content/the-pit/les-masques-brises/*.json
       - name: Setup Node 24 and npm cache
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -122,7 +151,7 @@ jobs:
             fi
           done
           {
-            printf '## Planetary V1/V2 regressions\n\n'
+            printf '## Planetary V1/V2/V3 regressions\n\n'
             printf 'Revision: `%s`\n\n' "$(cat "$qa_report_dir/source-commit.txt")"
             printf '%s suites executed sequentially; %s failed.\n\n' "${#qa_test_files[@]}" "$qa_failures"
             printf '```text\n'
@@ -130,6 +159,13 @@ jobs:
             printf '```\n'
           } >> "$GITHUB_STEP_SUMMARY"
           test "$qa_failures" -eq 0
+      - name: Run the native fauna browser path and preserve screenshots
+        shell: bash
+        env:
+          PLANETARY_FAUNA_UI_QA_OUT: outputs/planetary-regressions-v2/fauna-ui-v3
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=768 scripts/qa-planetary-fauna-browser-v3.mjs 2>&1 | tee outputs/planetary-regressions-v2/fauna-ui-v3.log
       - name: Upload planetary logs, JUnit results and native traversal reports
         if: always()
         uses: actions/upload-artifact@v4

@@ -10,7 +10,8 @@ import { usePlanetaryClockV1 } from './usePlanetaryClockV1';
 import { readPlanetaryClockV1, type PlanetaryClockV1 } from './systems/planetaryClockV1';
 import { checkpointPlanetaryExpeditionV1, settlePlanetaryExpeditionV1,
   type PlanetaryExpeditionRouteIdV1 } from './systems/planetaryExpeditionV1';
-import { beginPlanetaryExpeditionV2, checkpointPlanetaryExpeditionV2, settlePlanetaryExpeditionV2 } from './systems/planetaryExpeditionV2';
+import { checkpointPlanetaryExpeditionV2, settlePlanetaryExpeditionV2 } from './systems/planetaryExpeditionV2';
+import { beginPlanetaryExpeditionV3, checkpointPlanetaryExpeditionV3, settlePlanetaryExpeditionV3 } from './systems/planetaryExpeditionV3';
 import type { PlanetaryDepartureOptionsV2 } from './PlanetaryExpeditionV1';
 import { planetaryExpeditionAccessV1, planetaryDepartureConditionsV1,
   type PlanetaryExpeditionApproachV1 } from './systems/planetaryCampaignV1';
@@ -7596,7 +7597,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const elapsedGameMs = planetaryClockRefV1.current?.elapsedGameMs ?? current.planetaryClockV1?.elapsedGameMs ?? 0;
     const access = planetaryExpeditionAccessV1(current, bodyId, approach, elapsedGameMs);
     if (!access.allowed) { setToast(access.reason); return false; }
-    const change = beginPlanetaryExpeditionV2(current.planetaryExpeditionsV1, current.createdAt,
+    const change = beginPlanetaryExpeditionV3(current.planetaryExpeditionsV1, current.createdAt,
       { bodyId, routeId, ...options },
       { elapsedGameMsAtDeparture: elapsedGameMs, surfaceConditionsAtDeparture: planetaryDepartureConditionsV1(bodyId, elapsedGameMs) });
     if (!change.accepted || !change.state) { setToast(change.message); return false; }
@@ -7606,7 +7607,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   };
   const checkpointPlanetarySceneV1 = (runId: string, payload: import('./HuntCanvas').HuntPersistencePayload): boolean => {
     const current = saveRef.current;
-    const change = current.planetaryExpeditionsV1?.version === 2
+    const change = current.planetaryExpeditionsV1?.version === 3
+      ? checkpointPlanetaryExpeditionV3(current.planetaryExpeditionsV1, current.createdAt, runId, payload)
+      : current.planetaryExpeditionsV1?.version === 2
       ? checkpointPlanetaryExpeditionV2(current.planetaryExpeditionsV1, current.createdAt, runId, payload)
       : checkpointPlanetaryExpeditionV1(current.planetaryExpeditionsV1, current.createdAt, runId, payload);
     if (!change.accepted || !change.state) { setToast(change.message); return false; }
@@ -7619,7 +7622,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   };
   const reportPlanetaryReturnV1 = (runId: string, result: MissionResult): boolean => {
     const current = saveRef.current;
-    const change = current.planetaryExpeditionsV1?.version === 2
+    const change = current.planetaryExpeditionsV1?.version === 3
+      ? settlePlanetaryExpeditionV3(current.planetaryExpeditionsV1, current.createdAt, runId, result)
+      : current.planetaryExpeditionsV1?.version === 2
       ? settlePlanetaryExpeditionV2(current.planetaryExpeditionsV1, current.createdAt, runId, result)
       : settlePlanetaryExpeditionV1(current.planetaryExpeditionsV1, current.createdAt, runId, result);
     if (!change.accepted || !change.state) { setToast(change.message); return false; }

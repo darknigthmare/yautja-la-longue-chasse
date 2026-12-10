@@ -1,8 +1,10 @@
-# Planètes vivantes — reprise du 10 décembre 2026
+# Planètes vivantes — reprise du 11 décembre 2026
 
 Ce lot reprend la demande « État des planètes » : étoffer les destinations, faire évoluer lentement leurs positions pendant le jeu, relier la carte à leurs conditions d’approche et développer de vraies reconnaissances locales.
 
 Le registre courant contient **92 corps dans 18 systèmes et 7 secteurs**. Il distingue **48 planètes** — huit chasses historiques et quarante mondes de reconnaissance —, **20 lunes**, **13 stations**, **5 ceintures**, **4 géantes gazeuses** et **2 anomalies**. Ces nombres sont calculés dans le catalogue. Une palette, une saison, un effet ou une autre illumination ne crée pas de corps supplémentaire.
+
+La suite V3 raccorde **deux espèces voyageuses existantes à 120 individus régionaux persistants**. Les 240 voies conservent le même animal entre les approches basse et haute de chaque région. Observation, blessure et mort appartiennent au véritable acteur natif et restent lisibles lors d’une revisite.
 
 ## Lire le chantier
 
@@ -13,6 +15,8 @@ Le registre courant contient **92 corps dans 18 systèmes et 7 secteurs**. Il di
 | [Catalogue JSON](catalogue-planetaire-v1.json) | Export reproductible des données réellement consommées |
 | [Régions et camps V2](REGIONS_ET_CAMPS_V2.md) | Les trois régions par monde, leurs accès et la logistique du camp |
 | [Catalogue régional JSON](catalogue-regions-v2.json) | Les 120 régions et les géométries de leurs 240 voies |
+| [Faune régionale V3](FAUNE_REGIONALE_V3.md) | Deux espèces, individus stables, scans vivants, combat, persistance et preuve du rendu |
+| [Reprise du 11 décembre](v3/reprise-20261211/README.md) | Résultats actuels, ressources restaurées, CI de la base et contrôles V3 restant ouverts |
 | [Suivi d’implémentation](SUIVI_IMPLEMENTATION.md) | Ce qui est raccordé, ce qui a été exécuté et les limites restantes |
 | [Recettes et preuves](RECETTES.md) | Commandes de tests et parcours de vérification |
 | [Images et sprites](ART_ET_SPRITES.md) | Atlas, cadres, pivots, sources, fallback et revue à l’échelle réelle |
@@ -25,8 +29,9 @@ Le registre courant contient **92 corps dans 18 systèmes et 7 secteurs**. Il di
 3. Dans la carte du système, approcher le corps à sa position présente et effectuer son balayage. Le dossier donne les trois régions, leurs conditions d’accès, les relevés, camps et kits disponibles.
 4. Choisir une région ouverte, sa voie basse ou haute, une arrivée et éventuellement un kit pour installer le camp. Le départ est enregistré avant l’ouverture de la scène. Les quarante mondes utilisent douze familles de terrain et quatre accessoires de reconnaissance.
 5. Se rendre à l’insertion, reconnaître ou installer l’abri, scanner l’indice et le repère, récupérer la cache encore présente, revenir à la balise puis embarquer. La voie haute demande une véritable grimpe. Les intérieurs exigent l’entrée et le retour par le même porche, avant la navette extérieure.
-6. La pause permet de suspendre et reprendre la même sortie, avec position, état physique et observations. Le rapport reste présent jusqu’à confirmation de son enregistrement.
-7. Un retour réussi ouvre la région suivante et crédite une seule fois la cache de cette région. Un camp établi permet une arrivée plus proche lors des revisites ; les deux voies partagent ses réserves et ses installations.
+6. Après la halte ou le franchissement du seuil, observer à vue l’animal vivant avec le scan, le contourner ou l’affronter. Cette rencontre reste facultative pour le relevé et l’extraction. Un obstacle bloque l’observation ; un cadavre ne fournit pas une observation vivante.
+7. La pause permet de suspendre et reprendre la même sortie, avec position, état physique, blessures de la faune et observations. Le rapport reste présent jusqu’à confirmation de son enregistrement.
+8. Un retour réussi ouvre la région suivante et crédite une seule fois la cache de cette région. Un camp établi permet une arrivée plus proche lors des revisites ; les deux voies partagent ses réserves, ses installations et le même individu local. Un retrait peut conserver une observation et une blessure sans valider l’extraction.
 
 Ces reconnaissances remplissent leur propre carnet. Leurs missions adaptatrices ne versent pas les récompenses des huit chasses historiques. Les relais annexes ajoutés à la carte n’obtiennent pas automatiquement un intérieur ni une boutique ; les six ports opérationnels historiques restent identifiés par leurs protocoles existants.
 
@@ -38,10 +43,14 @@ Carte, anneaux, pilote automatique, radar, balayage, reconnaissance de station, 
 
 ## Portée de cette livraison
 
-Le code raccorde le catalogue, les orbites, les routes et les reconnaissances au jeu existant. La suite V2 porte le terrain à **120 régions paramétrées et 240 voies**, dont **40 intérieurs**. Les 245 tests natifs V2 passent, y compris les 240 extractions physiques. Les essais de sauvegarde, de composants et de régression restent détaillés dans le suivi.
+Le code raccorde le catalogue, les orbites, les routes et les reconnaissances au jeu existant. La suite V2 porte le terrain à **120 régions paramétrées et 240 voies**, dont **40 intérieurs**. La V3 réutilise les planches du Charognard interplanétaire et de la Tique à spores voyageuse, sans nouveau PNG, sans transplantation d’espèce endémique et sans multiplier les identités visuelles par couleur.
 
-Le premier commit publié, `b07e940`, a depuis passé le typage complet et le build Vinext dans GitHub Actions (job V136 `149290546697`). Cette preuve porte sur ce commit ; la suite V2 requiert ses propres contrôles CI. Un assemblage JavaScript ciblé du client avait passé avant les derniers correctifs ; les deux essais finaux ont été interrompus par l’arrêt du service esbuild. Ils ne sont pas déclarés réussis.
+La [reprise du 11 décembre](v3/reprise-20261211/README.md) a produit **52 tests ciblés réussis, 56 contrôles navigateur réussis et un lint réussi sur 13 fichiers**. Le navigateur ne signale **aucune erreur JavaScript, aucune ressource manquante et aucune modification des sources pendant son passage**. Ses dix captures ont été relues : les vues de mur montrent désormais le chasseur, l’obstacle et l’animal. Les 136 images restaurées sont les octets exacts de la base publiée D ; aucune image de production n’a été créée ou retouchée pour cette reprise.
 
-La CI du premier source V2 `ea096803` a trouvé cinq erreurs de typage dans le module régional. Le correctif est appliqué avec une comparaison de 480 configurations avant/après, sans changement des niveaux ni des journaux. Le suivi conserve ce diagnostic et sépare les contrôles du commit corrigé de cet échec initial.
+Les neuf scénarios natifs V3 comprennent sept extractions physiques représentatives ; ils ne constituent pas 240 traversées avec la faune. Le [bilan historique du 10 décembre](v3/regressions/validation-summary-v3.json) conserve les revalidations de **83 tests natifs V1, 245 tests natifs V2 et 28 contrôles de contrats**. Son ancien rapport navigateur, avec 138 ressources manquantes, reste inchangé et distinct du nouveau passage. La correction du checkout de la CI médicale est documentée séparément, avec **47 tests locaux réussis** dans la [note CI](v3/CI_REPRISE_20261211.md).
+
+Les qualifications restent attachées à leurs sources. V1 `b07e940` a passé typage et build ; le premier source V2 `ea096803` conserve son échec historique. Le source corrigé S2 `70d8f6f5` a ensuite passé le typage complet et le build. La base **D `d390d16e99d6abdd9d750ed6e2830df5ee2c6b22`** a également passé ses jobs officiels d’inventaire, de typage/build et de recettes, dont les étapes ont été relues. Ces succès V2 ne qualifient pas le source V3.
+
+**Le typage complet et le build de production V3 restent à qualifier.** Après l’ancien arrêt mémoire du 10 décembre, une nouvelle tentative avec un heap de 3 584 Mio a reçu `SIGKILL` (sortie `-9`) après 56,53 secondes, sans diagnostic TypeScript ni contenu dans le log. La cause de ce signal n’est pas établie. Le build V3 n’a pas été exécuté ; le lint des grands fichiers GameClient/HuntCanvas n’est pas déclaré réussi. Le banc utilise les vrais composants dans une campagne de contrôle isolée. Il ne certifie pas tout le parcours GameClient, tous les équipements ou une validation artistique humaine. La publication V3 est préparée ; aucune fusion ni aucun déploiement n’est attesté.
 
 Les villes, populations, réserves, quêtes longues, complexes souterrains à plusieurs étages, montures, économies locales et conséquences de guerre décrits dans la bible forment la suite de production. Les camps de ce lot ont une utilité d’insertion et de reconnaissance ; le dépôt d’objets, les soins et le commerce local ne sont pas encore raccordés à ces régions.

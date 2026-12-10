@@ -1,11 +1,40 @@
 # Recettes et preuves — planètes vivantes
 
-## Contrôles automatisés ciblés
+## Contrôles V3 et revalidations héritées
 
-Exécuter les suites en série pour limiter la mémoire du grand graphe de jeu :
+La [reprise du 11 décembre](v3/reprise-20261211/README.md) a produit **52 tests ciblés réussis dans huit suites, 56 contrôles navigateur réussis et un lint réussi sur 13 fichiers**. Les journaux bruts et le [rapport navigateur actuel](art-verification/v3/fauna-ui-reprise-20261211/report.json) sont distincts des preuves du 10 décembre. Les **47 tests locaux de la correction du checkout médical** sont détaillés dans leur [note CI séparée](v3/CI_REPRISE_20261211.md).
+
+Le [bilan historique V3 du 10 décembre](v3/regressions/validation-summary-v3.json) conserve les 9 tests de domaine, 9 scénarios natifs, 7 tests de sprites et 5 tests de callbacks, ainsi que les revalidations de **83 natifs V1, 245 natifs V2 et 28 contrats**. Les neuf scénarios natifs de faune contiennent sept extractions physiques représentatives ; la traversée exhaustive des 240 voies appartient à la preuve V2. La configuration du workflow et les recettes ci-dessous ne sont pas des preuves d’exécution supplémentaires.
+
+Exécuter les suites en série, depuis la racine du projet sous Node 24, et diriger les nouveaux rapports vers un dossier de sortie distinct des preuves publiées :
 
 ```bash
-YAUTJA_PLANETARY_NATIVE_REPORT=docs/campagne/planetes-vivantes-20261210/native-scene-validation-v1.json \
+mkdir -p outputs/planetary-v3
+node --max-old-space-size=1536 --experimental-strip-types --test --test-concurrency=1 \
+  tests/planetary-fauna-v3.test.mjs \
+  tests/planetary-fauna-sprites-v3.test.mjs \
+  tests/planetary-root-dispatch-v3.test.mjs
+
+YAUTJA_PLANETARY_NATIVE_REPORT=outputs/planetary-v3/native-fauna.json \
+node --max-old-space-size=1536 --test --test-concurrency=1 \
+  tests/planetary-native-fauna-v3.test.mjs
+
+PLANETARY_FAUNA_UI_QA_OUT=outputs/planetary-v3/fauna-ui \
+node --max-old-space-size=768 scripts/qa-planetary-fauna-browser-v3.mjs
+```
+
+Le navigateur est choisi par `PLANETARY_UI_QA_CHROMIUM`, puis `PLANETARY_QA_CHROMIUM_PATH`, puis `/tmp/chromium`, puis l’installation Chromium de Playwright. Les dépendances sont celles du projet : esbuild, playwright-core, React/ReactDOM et le graphe d’imports de l’application ; le contrôle des PNG utilise sharp. Les deux feuilles de faune et `public/game/planetary-v1/` doivent être présentes, ainsi que les ressources historiques de chasseur et de HUD demandées par le parcours. La reprise les a restaurées depuis les octets exacts de D ; le [manifeste](v3/reprise-20261211/resources-restored.json) permet de distinguer cette restauration des créations d’assets. Chromium demande ses bibliothèques système. Le banc compile l’interface en mode React production, ouvre deux contextes successifs et utilise le Canvas 2D logiciel ; il ne doit pas être lancé en concurrence avec les suites natives sur un hôte limité en mémoire.
+
+Le workflow `.github/workflows/planetary-regressions-v2.yml` porte sur V1/V2/V3. Il exécute les suites `planetary-*.test.mjs` séquentiellement, puis ce banc navigateur, et conserve logs, JUnit, rapports et captures. Les jobs de typage et de production restent indépendants : S2 a passé ses deux jobs de typage/build ; la base D a ensuite passé ses étapes officielles d’inventaire, de typage/build et de recettes. Ces qualifications V2 ne s’étendent pas au candidat V3.
+
+**Le typage complet V3 reste non qualifié et le build V3 n’a pas été exécuté.** Après l’ancien arrêt mémoire du 10 décembre (2 560 Mio, 38 secondes, sortie 134), la nouvelle tentative a reçu `SIGKILL` (3 584 Mio, 56,53 secondes, sortie `-9`), avec un log vide. Aucun diagnostic TypeScript ni cause certaine ne se déduit de ce signal. Le lint ciblé de 13 fichiers est réussi ; le lint des grands fichiers GameClient/HuntCanvas reste non validé. Les preuves, leurs limites et les liens CI sont regroupés dans la [note de reprise](v3/reprise-20261211/README.md).
+
+## Recettes historiques V1 et V2 conservées
+
+Les preuves V1 et V2 gardent leurs dates et empreintes. Une nouvelle exécution doit produire un nouveau rapport, sans remplacer une preuve historique. Pour le groupe initial V1 :
+
+```bash
+YAUTJA_PLANETARY_NATIVE_REPORT=outputs/planetary-v3/native-v1.json \
 node --max-old-space-size=1536 --test --test-concurrency=1 \
   tests/planetary-catalogue-v1.test.mjs \
   tests/planetary-orbits-v1.test.mjs \
@@ -24,7 +53,15 @@ node --max-old-space-size=1536 --test --test-concurrency=1 \
   tests/galaxy-operational-radar-v4.test.mjs
 ```
 
-Le banc navigateur se lance séparément avec `node --max-old-space-size=768 scripts/qa-planetary-expedition-browser-v1.mjs`. Il emploie les vrais composants et le vrai stockage du jeu sous une clé QA distincte, et écrit ses preuves dans `art-verification/expedition-ui/`.
+Le banc navigateur V1 a produit ses **30 contrôles historiques** dans `art-verification/expedition-ui/`. Le banc V2 a produit ses **33 contrôles historiques** dans `art-verification/v2/expedition-ui/`. Leurs scripts sont respectivement `scripts/qa-planetary-expedition-browser-v1.mjs` et `scripts/qa-planetary-expedition-browser-v2.mjs`. Ces passages ne sont pas annoncés comme de nouveaux passages V3. Les deux utilisent les composants et le stockage réels dans une campagne distincte ; consulter leurs paramètres de sortie avant une réexécution pour préserver les preuves publiées.
+
+La revalidation native V2 se lance séparément :
+
+```bash
+YAUTJA_PLANETARY_NATIVE_REPORT=outputs/planetary-v3/native-v2.json \
+node --max-old-space-size=1536 --test --test-concurrency=1 \
+  tests/planetary-native-regions-v2.test.mjs
+```
 
 `export-catalogue-v1.mjs` régénère les tables et le JSON depuis les données du jeu. Le rapport natif contient les empreintes des sources utilisées et les cas réellement parcourus. Le rapport artistique décrit la taille de fenêtre, les dimensions d’emploi et les captures inspectées.
 
@@ -42,6 +79,20 @@ Mettre en pause, conserver la sortie, puis la rouvrir : même corps, voie, temps
 
 Après les deux scans, revenir à la balise et embarquer. Le rapport doit être reçu une fois et la sortie active doit disparaître seulement après confirmation de l’écriture. Les compteurs de missions historiques, l’honneur et les marques restent ceux de la campagne d’entrée.
 
+## Faune V3 : observer, blesser et retrouver
+
+1. Ouvrir une reconnaissance avec un départ V3 confirmé. Vérifier un seul individu dont l’identité est liée à la région ; sa voie basse et sa voie haute doivent désigner le même animal. Les 120 identités régionales réutilisent uniquement le Charognard interplanétaire et la Tique à spores voyageuse.
+2. Avant la halte de surface ou le seuil intérieur, tenter un scan : l’animal encore inactif ne doit pas être enregistré. Accomplir ensuite réellement l’objectif préalable.
+3. À portée, placer un obstacle solide entre le chasseur et l’animal vivant. La touche `V` ne doit pas inscrire une observation à travers cet obstacle. Revenir à vue, attendre la récupération et scanner : le relevé vivant consomme l’énergie réelle et conserve son instant natif. Un cadavre ou un animal trop haut ou trop éloigné ne satisfait pas cette observation.
+4. Vérifier les deux orientations, les poses de déplacement et le contact au sol. Porter un coup natif sans tuer l’animal, constater la baisse de santé et la pose de blessure, puis suspendre avec un checkpoint confirmé.
+5. Recharger complètement la page et reprendre. L’individu, l’espèce, le rapport de santé et l’observation doivent rester identiques. Un refus de confirmation ne doit jamais ouvrir une scène à partir d’un départ non enregistré.
+6. Interrompre la sortie et confirmer son vrai rapport. Le carnet conserve la blessure et l’observation, sans créditer une extraction ni une cache. Repartir par l’autre voie et retrouver le même individu ; un animal tué dans un autre scénario doit rester mort.
+7. Vérifier séparément une extraction avec relevés et navette, en évitant le combat si souhaité : observer ou combattre la faune n’est jamais un objectif imposé pour sortir.
+
+Le banc automatique déclare sa préparation : rang Blooded initial, vrais réducteurs de vaisseau et de scan orbital, placements géométriques explicites du joueur et mur temporaire retiré avant le checkpoint. Il n’injecte ni santé de l’animal, ni observation, ni objectif, ni résultat. Les touches, dégâts, snapshots et écritures sont réels. Ce banc isolé ne certifie pas le parcours complet des menus GameClient.
+
+Le nouveau passage du 11 décembre a réussi les **56 contrôles**, sans erreur JavaScript, sans ressource manquante et sans modification des sources pendant son exécution. Les dix captures ont été relues ; les vues `01-obstacle` montrent désormais le chasseur, le mur et l’animal. Les vues `04-reprise` montrent la pause et le rapport démontre les valeurs de santé restaurées. Les 138 chemins manquants et les captures de mur décalées appartiennent au passage historique du 10 décembre, conservé inchangé. Voir [Faune régionale V3](FAUNE_REGIONALE_V3.md) pour la préparation déclarée, les mesures et les empreintes.
+
 ## Refus d’écriture
 
 Faire échouer la confirmation de lecture après une écriture réussie dans un stockage de test. Vérifier que la candidature conservée ne peut pas être remplacée par une horloge ou un autre résultat. Réessayer la même opération : si les octets sont déjà présents, les relire et les confirmer sans deuxième départ ni deuxième rapport. Si une autre session a écrit entre-temps, conserver le refus et ne pas écraser cette campagne.
@@ -55,5 +106,7 @@ Importer explicitement une archive plus ancienne du même propriétaire uniqueme
 ## Images
 
 Examiner les 26 cadres à 160, 44 et 32 pixels sur le fond réel de la carte. Préserver les anneaux de Nacre, les détails distinctifs des continents et les anciens portraits. Provoquer une erreur de chargement : l’image historique ou le symbole du type doit rester disponible, sans erreur JavaScript. Les accessoires de terrain doivent charger l’atlas entier aux dimensions déclarées et respecter les contacts au sol définis par leurs pivots.
+
+Pour la faune V3, charger les deux PNG originaux de 1536 × 192. Vérifier les six cellules de 256 × 192, leur pivot commun `(128, 185)`, le miroir natif et l’absence de changement d’échelle entre poses. Une identité inconnue ou une image invalide ne doit pas emprunter un sprite humain. Aucun nouveau PNG ou modèle n’est compté pour les 120 individus ni pour une variation de couleur.
 
 Ces recettes décrivent le contrôle attendu. Leur présence dans ce document ne constitue pas un résultat d’exécution ; consulter les rapports et le suivi pour la couverture obtenue.

@@ -179,6 +179,8 @@ La progression existante garde ses accès. Une nouvelle règle environnementale 
 
 ## 9. Identité écologique et culturelle
 
+### 9.1 Principes de développement
+
 Chaque monde développé possède une fiche d'identité : relief dominant et secondaire, lumière, sons, végétation, proies, prédateurs, implantation, ressources et risque singulier. Les créatures utilisent des indices locaux : traces, bruit, odeur ou perception propre à leur espèce. Un biomask, un drone ou une carte ne révèle pas automatiquement toute la population.
 
 Une migration est une évolution d'individus ou de groupes identifiés selon une règle ; elle n'est pas une duplication de faune à chaque entrée. Les effets du prélèvement concernent la zone et la population réellement touchées. La reprise ne respawn pas un boss unique, un compagnon mort ou un captif déjà transféré. Les formes non uniques peuvent revenir selon un modèle déclaré de régénération, avec une limite de contenu adaptée au jeu.
@@ -186,6 +188,20 @@ Une migration est une évolution d'individus ou de groupes identifiés selon une
 Les communautés yautja ont des usages locaux et des motivations individuelles. Arriver dans un village ne donne pas une allégeance, un rang, une monture ou un service gratuit. Un guide réagit à ce qu'il a pu constater : une caisse ramenée, un passage reconnu, une blessure vue ou un engagement tenu. Un territoire pauvre, isolé ou hostile ne rend pas ses habitants Bad Blood. Un décor Engineer reste une attribution à documenter, jamais la conclusion automatique d'une architecture imposante.
 
 La présence humaine conserve les non-combattants et les systèmes de discrétion existants. Une exploitation, un port et une cité demandent une population et des fonctions différentes. L'époque du joueur gouverne leur technologie et leurs personnages connus. Les Chroniques et les Réécritures Warp gardent leurs propres règles d'instance.
+
+### 9.2 Premier raccord de faune régionale — V3
+
+La V3 met en œuvre un premier groupe de rencontres dans les **40 mondes de reconnaissance et leurs 120 régions**. Il réutilise exactement deux espèces existantes : le **Charognard interplanétaire** (`common--interplanetary-scavenger`) et la **Tique à spores voyageuse** (`common--spore-tick`). Leur origine de voyageurs ou parasites de cargaison est déjà inscrite au catalogue V8. Leur présence régionale relève des implantations et cargaisons de la campagne ; aucune espèce endémique n’est transplantée sans explication.
+
+Chaque région reçoit un individu stable, identifié par son propre ID. Les **240 voies partagent donc 120 individus**, le même sur les approches basse et haute d’une région. Ce nombre ne désigne ni 120 espèces, ni 120 modèles graphiques. Les deux feuilles originales comportent chacune six poses ; leur réemploi ne crée aucun nouvel asset et une palette différente ne compte pas comme une nouvelle espèce.
+
+L’animal possède un véritable corps du moteur natif, une patrouille bornée, une perception, une santé et une attaque de contact. Il s’active après la halte en surface ou le passage du seuil intérieur. Le chasseur peut le contourner, l’observer à vue ou l’affronter. Ces actions restent facultatives pour relever le site et rejoindre l’extraction ; ni le scan ni la mise à mort ne remplacent les conditions de retour.
+
+L’observation vivante exige un animal actif et vivant, un chasseur vivant, une portée effective et une ligne de vue dans la géométrie du terrain. Le scan moderne consomme son énergie et respecte sa récupération. Un obstacle, un écart de hauteur excessif ou un cadavre empêche ce relevé. La simple présence d’un dessin ou d’un marqueur n’attribue aucune connaissance. Le carnet conserve l’espèce et le premier instant de l’observation confirmée.
+
+La suspension reprend le corps natif ; un retour confirmé transmet au journal l’observation et le rapport de santé. Une nouvelle visite retrouve le même animal blessé ou mort, y compris par l’autre voie. Une sortie abandonnée peut donc enrichir le carnet sans compter comme extraction réussie. La faune de reconnaissance ne verse pas automatiquement de trophée, rite, monnaie ou honneur provenant des anciennes chasses. Les anciennes sorties V1 et V2 gardent leur contrat jusqu’à leur clôture.
+
+Le premier raccord ne simule pas encore les migrations de groupes, la reproduction, les horaires d’une population, une chaîne alimentaire ou les comportements narratifs complets de chaque espèce. Les villages, services, guides et cultures décrits au §9.1 restent des développements distincts. La [fiche Faune régionale V3](FAUNE_REGIONALE_V3.md) conserve la provenance, le détail des poses, les limites de qualification et les preuves du domaine, du moteur et du navigateur ; le [suivi](SUIVI_IMPLEMENTATION.md) distingue ces résultats locaux de la CI et du build des sources antérieures.
 
 ## 10. Expédition, camp et extraction
 
