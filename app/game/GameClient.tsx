@@ -8414,6 +8414,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               <WarpEpochsPanelV165 save={save} createYautjaVocalAudio={createYautjaVocalAudio} onSound={playGameplaySound} shipContext={mainMenuBrowserShipContextV81(save)}
                 onPersist={(state, clearLegacyTantalus) => {
                   const current = saveRef.current;
+                  const prototypeChangedV9 = JSON.stringify(current.warpEpochsV165?.prototypeLeadV9) !== JSON.stringify(state.prototypeLeadV9);
+                  if (prototypeChangedV9 && (settingsOpen || archiveTransferBusy || archiveRecoveryIssue ||
+                      campaignSaveBusy || resumableHunt || pendingHuntResult || activeHuntSessionRef.current)) {
+                    setToast("Le relevé attend la fin de la chasse ou de l’opération de sauvegarde en cours.");
+                    return false;
+                  }
                   const update: Partial<Pick<SaveGame, "warpEpochsV165" | "tantalusV164" | "prologue">> = {
                     warpEpochsV165: state, ...(clearLegacyTantalus ? { tantalusV164: null } : {}),
                   };

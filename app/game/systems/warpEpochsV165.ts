@@ -49,6 +49,8 @@ import {
   advanceWarpCommonR2, normalizeWarpCommonR2, warpCommonViewR2, WARP_COMMON_PARTS_R2,
   type WarpCommonCommandR2, type WarpCommonRecordR2,
 } from "./warpCommonRouteR2";
+import { actWarpPrototypeLeadV9, inspectWarpPrototypeLeadV9,
+  type WarpPrototypeLeadCommandV9, type WarpPrototypeLeadRecordV9 } from "./warpPrototypeLeadV9";
 
 import {
   normalizeWarpHarborRecord, warpHarborEvent, warpHarborNextStage, warpHarborPosition,
@@ -128,9 +130,11 @@ export const WARP_BRANCHES_V165: readonly WarpBranchV165[] = [
 ];
 export const WARP_CANON_HERO_IDS_V165: readonly string[] = WARP_BRANCHES_V165.flatMap(branch => branch.canonHeroes.map(hero => hero.id));
 
-/** Arc du prototype volé (bible, « La storyline (proposée) »). Données seulement. */
+/** Catalogue de l’arc du prototype. Seule l’enquête initiale V9 est jouable ;
+ * les routes, les trahisons et les finales décrites ici restent à construire. */
 export const WARP_PROTOTYPE_ARC_V165 = {
   status: "non-implemente" as const,
+  investigationStatus: "jouable" as const,
   source: "Bible : « Warp gate d'après le lore NECA ». Le texte des bios NECA n'est pas dans le dépôt ; seuls les résumés de la bible sont repris.",
   figures: [
     { id: "armored-lost", name: "Armored Lost", role: "Entraîné par ruse dans le vol ; allié méfiant possible (voie Enforcer, en plaidant sa cause)." },
@@ -266,6 +270,8 @@ export interface WarpEpochsStateV165 {
   /** Événements consommés : un même événement ne s'applique pas deux fois. */
   consumedEventIds: string[];
   commonRouteR2?: WarpCommonRecordR2;
+  /** Original observation journal; it never grants a route or an ending. */
+  prototypeLeadV9?: WarpPrototypeLeadRecordV9;
   firstSurveyR2?: WarpSurveyR2;
   contractsR2?: WarpContractBook;
 }
@@ -577,6 +583,8 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
     tripCount: value.tripCount, trophyTrips,
   });
   if (contractsR2 === null) return null;
+  const prototypeLead = inspectWarpPrototypeLeadV9(value.prototypeLeadV9, ownerCreatedAt);
+  if (prototypeLead.status !== "absent" && prototypeLead.status !== "valid") return null;
   const commonRouteR2 = value.commonRouteR2 === undefined ? undefined : normalizeWarpCommonR2(value.commonRouteR2, ownerCreatedAt);
   if (commonRouteR2 === null) return null;
   if (commonRouteR2) {
@@ -617,6 +625,7 @@ export function normalizeWarpEpochsV165(value: unknown, ownerCreatedAt: string):
     warpReturnReservation: value.warpReturnReservation, tripCount: value.tripCount,
     branchVisitState, echoes, consumedEventIds, ...(commonRouteR2 ? { commonRouteR2 } : {}),
     ...(firstSurveyR2 ? { firstSurveyR2 } : {}), ...(contractsR2 ? { contractsR2 } : {}),
+    ...(prototypeLead.state ? { prototypeLeadV9: prototypeLead.state } : {}),
   };
 }
 
@@ -630,6 +639,8 @@ export function inspectWarpEpochsV165(value: unknown, ownerCreatedAt: string): W
   if (record(value) && typeof value.version === "number" && value.version > WARP_EPOCHS_V165_VERSION) return { status: "future-version", state: null };
   if (record(value) && record(value.commonRouteR2) && typeof value.commonRouteR2.version === "number" &&
       value.commonRouteR2.version > 1) return { status: "future-version", state: null };
+  if (record(value) && inspectWarpPrototypeLeadV9(value.prototypeLeadV9, ownerCreatedAt).status === "future-version")
+    return { status: "future-version", state: null };
   const state = normalizeWarpEpochsV165(value, ownerCreatedAt);
   return state ? { status: "valid", state } : { status: "invalid-save", state: null };
 }
@@ -758,6 +769,24 @@ export function advanceWarpCommonRouteV165(
     next = installed.state;
   }
   return { accepted: true, changed: true, state: { ...next, commonRouteR2: accepted.record }, message: accepted.message };
+}
+
+/** V9: a new investigation, separate from the installed module and old routes.
+ * The campaign caller supplies its actual closure and competing-activity gate. */
+export function advanceWarpPrototypeLeadV9(
+  state: WarpEpochsStateV165, ctx: WarpAccessContextV165, hullInstanceId: string | null,
+  command: WarpPrototypeLeadCommandV9, blockedReason?: string,
+): WarpUpdateV165 {
+  const inspected = inspectWarpEpochsV165(state, state.ownerCreatedAt);
+  if (inspected.status !== "valid") return refuse(state, "Le registre Warp doit être relu avant de reprendre cette enquête.");
+  const update = actWarpPrototypeLeadV9(state.prototypeLeadV9, {
+    ownerCreatedAt: state.ownerCreatedAt, hullInstanceId,
+    blooded: ctx.blooded, personalShip: ctx.personalShip, adjutant: ctx.adjutant,
+    blockedReason: state.activeWarpTripId ? "Reviens de ton voyage Warp avant de rejoindre l’Observatoire." : blockedReason,
+  }, command);
+  if (!update.accepted) return refuse(state, update.message);
+  return { accepted: true, changed: update.changed,
+    state: update.changed ? { ...state, prototypeLeadV9: update.state } : state, message: update.message };
 }
 
 /** STATE5-27 — choix de destination ; pas de changement pendant un voyage. */

@@ -1,0 +1,11 @@
+✔ a genuinely importable appointment and ship start the enquiry without any Warp register (7687.130831ms)
+✔ normalization and key order cannot block the first real command or mutate unrelated campaign facts (28.520863ms)
+✔ every walked position and all three observations survive native writes, reload and export/import (567.48791ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20602.540539

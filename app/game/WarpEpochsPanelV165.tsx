@@ -13,7 +13,7 @@ import {
   WARP_BRANCHES_V165, WARP_COMPONENTS_V165, WARP_PROTOTYPE_ARC_V165, WARP_W02_CONTRACTS_V165, WARP_W02_STEPS_V165,
   W02_HUNT_BASE_MISSION_ID_V165, WARP_W02_BONSHO_V165, WARP_W02_TERRACE_ALERT_V165,
   actWarpVillageV165, advanceWarpAirfieldW05, advanceWarpBranchEncounterV165, advanceWarpGreybackWGB, advanceWarpHarborW03, advanceWarpPlainsW04, warpHarborAlertedW03, advanceWarpCliffW01, advanceWarpCommonRouteV165, advanceWarpFjordW01, advanceWarpFortressW01, advanceWarpSurveyR2, applyW02HuntResultV165, branchVisitV165, canLaunchW02HuntV165, canReturnFromWarpV165,
-  advanceWarpContractV165, createWarpEpochsV165, departWarpContractV165, departWarpV165, evaluateWarpDepartureV165, installWarpModuleV165, normalizeWarpEpochsV165, warpContractAvailableV165,
+  advanceWarpContractV165, advanceWarpPrototypeLeadV9, createWarpEpochsV165, departWarpContractV165, departWarpV165, evaluateWarpDepartureV165, installWarpModuleV165, inspectWarpEpochsV165, normalizeWarpEpochsV165, warpContractAvailableV165,
   resolveW02StepV165, returnFromWarpV165, selectWarpBranchV165, verifyWarpComponentV165,
   warpAccessContextFromSaveV165, warpConditionsV165, warpVillageRankAllowed, warpW02HuntMissionV165,
   type WarpEpochsStateV165, type WarpUpdateV165,
@@ -24,6 +24,8 @@ import TantalusPanelV164 from "./TantalusPanelV164";
 import { shipReceiptV161 } from "./systems/shipReceiptV161";
 import { warpCommonViewR2 } from "./systems/warpCommonRouteR2";
 import WarpCommonSceneR2, { WarpSurveySceneR2 } from "./WarpCommonSceneR2";
+import WarpPrototypeLeadSceneV9 from "./WarpPrototypeLeadSceneV9";
+import { warpPrototypeLeadContextV9 } from "./systems/warpPrototypeLeadCampaignV9";
 import WarpFjordScene from "./WarpFjordScene";
 import WarpFortressScene from "./WarpFortressScene";
 import WarpCliffScene from "./WarpCliffScene";
@@ -88,6 +90,8 @@ export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSo
   const merged = useMemo(() => mergeLegacyTantalusV167(save.warpEpochsV165, save.tantalusV164, save.createdAt), [save]);
   const state = useMemo(() => merged.state ?? normalizeWarpEpochsV165(save.warpEpochsV165, save.createdAt) ?? createWarpEpochsV165(save.createdAt), [merged, save]);
   const ctx = useMemo(() => warpAccessContextFromSaveV165(save, shipContext), [save, shipContext]);
+  const leadContext = useMemo(() => warpPrototypeLeadContextV9(save, shipContext), [save, shipContext]);
+  const warpInspection = useMemo(() => inspectWarpEpochsV165(save.warpEpochsV165, save.createdAt), [save]);
   const playRootV206 = useRef<HTMLElement>(null);
   useWarpPlayableV206(playRootV206, !!state.activeWarpTripId);
   const [message, setMessage] = useState("");
@@ -110,6 +114,14 @@ export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSo
     setHunting(false);
     apply(applyW02HuntResultV165(state, result, aborted));
   };
+
+  if (warpInspection.status === "future-version" || warpInspection.status === "invalid-save") return (
+    <section className={styles.panel} role="alert" data-warp-epochs-protected-v9>
+      <h2>Registre Warp protégé</h2>
+      <p>Cette archive ne peut pas être relue avec la campagne actuelle. Son contenu reste conservé ; aucune nouvelle enquête ne le remplace.</p>
+      <button type="button" onClick={onClose}>Revenir au dossier de campagne</button>
+    </section>
+  );
 
   if (hunting && huntMission) {
     return <div className={styles.hunt} data-warp-hunt-v165="W-02">
@@ -373,7 +385,10 @@ export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSo
     </div>}
 
     <div className={styles.section}>
-      <h3>Arc du prototype volé — non implémenté</h3>
+      <WarpPrototypeLeadSceneV9 record={state.prototypeLeadV9} identity={save} context={leadContext}
+        onCommand={command => apply(advanceWarpPrototypeLeadV9(state, leadContext, leadContext.hullInstanceId, command, leadContext.blockedReason))} />
+      <h4>La suite de l’arc du prototype</h4>
+      <p>La recherche du vaisseau, les engagements avec la Rogue Space Tribe et les finales Bad Blood restent à venir. Le dossier ci-dessus conserve la première piste.</p>
       <p>{WARP_PROTOTYPE_ARC_V165.source}</p>
       <ul className={styles.list}>{WARP_PROTOTYPE_ARC_V165.figures.map(figure => <li key={figure.id}>{figure.name} : {figure.role}</li>)}</ul>
     </div>

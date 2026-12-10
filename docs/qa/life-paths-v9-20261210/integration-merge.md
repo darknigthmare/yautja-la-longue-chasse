@@ -1,5 +1,7 @@
 # Reprise V9 — composition de V8 avec main
 
+> Cette note décrit la préparation historique du commit de fusion `6b7c9e08`. L'exécuteur a ensuite été rétabli et le générateur officiel a été exécuté pour la continuation V9. Les résultats ultérieurs, les changements de gameplay et leurs limites sont consignés dans la [qualification V9](qualification.md) ; les instantanés et constats ci-dessous gardent leur portée initiale.
+
 ## Objet et état
 
 Le 10 décembre 2026, la branche des parcours de vie V8 est composée avec le main publié après la PR #313. Cette opération résout le conflit Git de l'inventaire et conserve les deux parents. Elle ne modifie aucun comportement V8 et ne vaut ni admission runtime, ni résultat TypeScript, ni qualification navigateur, ni déploiement.

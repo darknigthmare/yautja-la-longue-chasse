@@ -7,6 +7,7 @@ import { galacticChronologyV1, HISTORICAL_AVP_EVENT_YEAR_V1,
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1 } from "./systems/knownYoungBloodCompanionsV1";
 import { historicalDeparturePendingV1 } from "./systems/historicalDepartureV1";
 import { historicalCompanionDeadlinesV13 } from "./systems/historicalCompanionDeadlinesV13";
+import { inspectExpeditionRoster } from "./systems/planetInsertion";
 
 /** Read-only clock derived from real completed routes, not the browser time.
  * No date buttons or fake "jump to film" purchases. */
@@ -17,8 +18,14 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
   const urgent=threatened.filter(entry=>entry.priority!=="later");
   const before=t.year!==null&&t.year<HISTORICAL_AVP_EVENT_YEAR_V1;
   const after=t.year!==null&&t.year>=HISTORICAL_AVP_EVENT_YEAR_V1;
-  const living=HISTORICAL_FILM_FATES_V1.filter(person=>t.year!==null&&t.year<person.fateYear);
-  const departed=HISTORICAL_FILM_FATES_V1.filter(person=>t.year!==null&&t.year>=person.fateYear);
+  const roster=inspectExpeditionRoster(save.expeditionRoster,save.createdAt);
+  const deceasedIds=new Set<string>(roster.state?.members.filter(member=>member.availability==="dead")
+    .map(member=>member.id)??[]);
+  const deceased=HISTORICAL_FILM_FATES_V1.filter(person=>deceasedIds.has(person.id));
+  const living=HISTORICAL_FILM_FATES_V1.filter(person=>
+    !deceasedIds.has(person.id)&&t.year!==null&&t.year<person.fateYear);
+  const departed=HISTORICAL_FILM_FATES_V1.filter(person=>
+    !deceasedIds.has(person.id)&&t.year!==null&&t.year>=person.fateYear);
   const historicalSuccessors=KNOWN_YOUNG_BLOOD_COMPANIONS_V1.filter(heir=>
     heir.sourceStatus.startsWith("original-memorial") &&
     HISTORICAL_FILM_FATES_V1.some(person=>person.successorId===heir.id&&t.year!==null&&t.year>=person.fateYear));
@@ -75,13 +82,20 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
         before?"Le monde évolue avant le rite AVP de 2004":
           "Le rite AVP appartient au passé, les chasseurs survivants conservent leurs propres chroniques"}</strong>
       {!!living.length && <ul>{living.map(person=><li key={person.id}>
-        {person.sourceCharacter} — encore vivant sur la ligne principale jusqu’au départ pour {person.film} en {person.fateYear},
-        sous conditions de contrat et d’alcôve
+        {person.sourceCharacter} — rencontre historique possible avant {person.film} en {person.fateYear},
+        selon son dossier de campagne, son contrat et son alcôve
       </li>)}</ul>}
       {!!departed.length && <ul>{departed.map(person=><li key={person.id}>
         {person.sourceCharacter} — départ historique de {person.film} ({person.fateYear}) déjà passé.
         Aucun contrat n’annule sa destinée, aucune arme n’est transférée
       </li>)}</ul>}
+      {!!deceased.length && <section data-historical-deaths-v9>
+        <strong>Morts consignées dans cette campagne</strong>
+        <ul>{deceased.map(person=><li key={person.id} data-historical-death-v9={person.id}>
+          {person.sourceCharacter} — sa mort est déjà inscrite dans le registre de chasse.
+          Ses rapports restent conservés ; aucune arrivée ultérieure ne lui attribue un nouveau départ.
+        </li>)}</ul>
+      </section>}
       {!!historicalSuccessors.length && <p>Représentants mémoriels originaux ouverts après leur époque :
         {" "}{historicalSuccessors.map(x=>x.name).join(", ")}.
         Ils conservent des identités séparées, sans relation familiale canonique supposée.</p>}

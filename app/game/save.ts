@@ -163,6 +163,7 @@ import { mainMenuShipContextV81 } from "./systems/mainMenuModesV81";
 import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpContractSuccessorV165, warpConditionsV165, warpAccessContextFromSaveV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
 import { legacyFinaleMatchesSaveR2, legacyFinaleSuccessorR2, normalizeLegacyFinaleR2 } from "./systems/legacyFinaleR2";
 import { isWarpCommonSuccessorR2, warpCommonViewR2 } from "./systems/warpCommonRouteR2";
+import { warpPrototypeLeadWriteAllowedV9 } from "./systems/warpPrototypeLeadCampaignV9";
 import { inspectTantalusLedgerV164, normalizeTantalusLedgerV164 } from "./systems/tantalusV164";
 import {
   ARMORS,
@@ -2477,6 +2478,9 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   }
   const adjutant = save.homeworld.adjutantM029;
   const playedWarp = save.warpEpochsV165?.commonRouteR2;
+  const prototypeLeadV9 = save.warpEpochsV165?.prototypeLeadV9;
+  if (prototypeLeadV9 && shipReceiptV161(save).receipt?.instanceId !== prototypeLeadV9.hullInstanceId)
+    return { save: null, failure: "invalid-save" };
   const verifiedWarp = !!playedWarp && !!warpCommonViewR2(playedWarp).installed;
   const chronicleWarp = save.prologue?.chronicle.evidence.some(proof => proof.id === "warp-module-quest") === true;
   if (playedWarp && (shipReceiptV161(save).receipt?.instanceId !== playedWarp.hullInstanceId ||
@@ -2698,6 +2702,8 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      if (!warpPrototypeLeadWriteAllowedV9(previous, requested, mainMenuShipContextV81(previous, storage)))
+        return failed("save-conflict", previous);
       if (!chronologyArrivalClockSuccessorV8(previous.spaceRoutesV159, requested.spaceRoutesV159, previous.createdAt))
         return failed("save-conflict", previous);
       if (!companionDeathWriteAllowedV4(previous, requested)) return failed("save-conflict", previous);

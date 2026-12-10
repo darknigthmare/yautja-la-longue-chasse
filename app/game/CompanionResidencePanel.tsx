@@ -142,12 +142,13 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
               {historicalDeadlines.entries.map(entry => <li key={entry.id}
                 data-historical-deadline-id={entry.id} data-historical-deadline-state={entry.state}>
                 <strong>{entry.name}</strong> · {entry.film} · échéance {entry.fateYear}.
-                {' '}{entry.state === 'archived' ? 'Départ déjà archivé.'
+                {' '}{entry.state === 'deceased' ? 'Mort consignée dans cette campagne ; ses archives sont conservées.'
+                  : entry.state === 'archived' ? 'Départ déjà archivé.'
                   : entry.state === 'pending-reconciliation' ? 'Échéance atteinte mais ancienne sauvegarde non réconciliée : départ à confirmer avant une nouvelle progression.'
                   : entry.state === 'contact' ? 'Reconnaissance acceptée, pas encore recruté.'
                   : entry.state === 'suspended' ? 'Accord suspendu : pas de combattant actif.'
                   : 'Compagnon en service temporaire.'}
-                {entry.state !== 'archived' && entry.state !== 'pending-reconciliation' && <span> Seuil dans {entry.arrivalsRemaining} arrivée(s) spatiale(s) achevée(s) sur la ligne principale.</span>}
+                {entry.state !== 'deceased' && entry.state !== 'archived' && entry.state !== 'pending-reconciliation' && <span> Seuil dans {entry.arrivalsRemaining} arrivée(s) spatiale(s) achevée(s) sur la ligne principale.</span>}
                 {entry.nextArrivalCrossesThreshold && <strong> Le prochain voyage achevé franchit son échéance.</strong>}
                 {entry.loyaltyTotal > 0 && <span> Loyauté : {entry.loyaltyCompleted} / {entry.loyaltyTotal} chapitres conclus.
                   {entry.loyaltyPendingDebrief ? ' Débrief à terminer aux archives avant le départ.'
@@ -340,8 +341,8 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const historicalYoungBlood=historicalYoungBloodV1(definition.id);
   const historicalDeadline = historicalYoungBlood
     ? historicalCompanionDeadlinesV13(save).entries.find(entry => entry.id === definition.id) : null;
-  const historicalLoyaltyClosedV13 = historicalDeadline?.state === 'archived' ||
-    historicalDeadline?.state === 'pending-reconciliation';
+  const historicalLoyaltyClosedV13 = historicalDeadline?.state === 'deceased' ||
+    historicalDeadline?.state === 'archived' || historicalDeadline?.state === 'pending-reconciliation';
   const farewell=historicalFarewellScriptV1(definition.id);
   const farewellRecord=state.historicalFarewellsV1?.find(record=>record.id===definition.id);
   const farewellStep=farewell?.steps[farewellRecord?.choiceIds.length??0];
@@ -521,12 +522,15 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       data-historical-young-blood-member={historicalYoungBlood.id}>
       {historicalYoungBlood.name} · personnage historique avant {historicalYoungBlood.fateYear}.
       Utilise le preset film existant et son kit projeté sur deux emplacements.
-      Son départ pour {historicalYoungBlood.sourceContinuity} en {historicalYoungBlood.fateYear}
-      reste obligatoire ; aucun trophée historique n’est transféré au joueur.
+      {historicalDeadline?.state === 'deceased'
+        ? 'Sa mort est déjà consignée dans cette campagne ; son dossier conserve les actes accomplis.'
+        : <>Son départ pour {historicalYoungBlood.sourceContinuity} en {historicalYoungBlood.fateYear}
+          reste obligatoire ; aucun trophée historique n’est transféré au joueur.</>}
     </p>}
     {historicalDeadline && <p className={styles.requirement}
       data-historical-loyalty-deadline={historicalDeadline.id}>
-      {historicalDeadline.state === 'archived' ? 'Archive de départ : les preuves restent conservées.' :
+      {historicalDeadline.state === 'deceased' ? 'Mort consignée : les preuves restent conservées, sans nouvel échange ni départ.' :
+        historicalDeadline.state === 'archived' ? 'Archive de départ : les preuves restent conservées.' :
         historicalDeadline.state === 'pending-reconciliation' ? 'Échéance atteinte, mais départ historique encore à réconcilier dans la sauvegarde.' :
         historicalDeadline.state === 'suspended' ? 'Accord suspendu : ce combattant n’est plus en service.' :
         'Échéance dans ' + historicalDeadline.arrivalsRemaining + ' arrivée(s) achevée(s).'}
@@ -540,11 +544,13 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
         Elles n’inventent ni survie alternative, ni objet, ni nouvelle animation certifiée 1:1.</p>
       <p data-historical-farewell-progress={farewell.id}>
         {farewellRecord?.choiceIds.length??0} / {farewell.steps.length} entretiens enregistrés.
-        {farewellRecord?.choiceIds.length===farewell.steps.length
-          ?" Adieux accomplis : le serment restera dans les archives après son départ."
-          : " Le chasseur doit être présent, disponible et libre de mission."}
+        {historicalDeadline?.state === 'deceased'
+          ? " Les entretiens antérieurs demeurent au dossier ; aucun nouvel échange n’est proposé."
+          : farewellRecord?.choiceIds.length===farewell.steps.length
+            ?" Adieux accomplis : le serment restera dans les archives après son départ."
+            : " Le chasseur doit être présent, disponible et libre de mission."}
       </p>
-      {farewellStep && <>
+      {farewellStep && historicalDeadline?.state !== 'deceased' && <>
         <strong>{farewellStep.title}</strong>
         <p>{farewellStep.description}</p>
         <p>{farewellWindow?.reason}</p>
@@ -558,7 +564,9 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
             Rejoindre les archives du clan pour les adieux
           </button>}
       </>}
-      {!farewellStep && <p>Ces conversations restent consultables après son départ, mais ne peuvent pas empêcher le film.</p>}
+      {!farewellStep && <p>{historicalDeadline?.state === 'deceased'
+        ? 'Les conversations accomplies restent consultables dans sa mémoire.'
+        : 'Ces conversations restent consultables après son départ, mais ne peuvent pas empêcher le film.'}</p>}
     </section>}
     {knownYoungBlood && <>
       <figure className={styles.preview} data-known-young-blood-rig={knownYoungBlood.id}>

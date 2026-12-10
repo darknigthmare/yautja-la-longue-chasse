@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 6769,
-  "bytes": 2761967211,
+  "files": 6781,
+  "bytes": 2762094978,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -180,8 +180,8 @@
     },
     {
       "path": ".github/workflows/life-paths-v3.yml",
-      "bytes": 42632,
-      "sha256": "65b79c170f20430cd4f2f3c22076dc602885895c5a019e5800454ebf102b05cb"
+      "bytes": 45731,
+      "sha256": "8e47c91dac21fc929692ee8a29e935abf680832153c9ef3c6d7b53226325ec2b"
     },
     {
       "path": ".github/workflows/modular-weapons-gameplay.yml",
@@ -1585,8 +1585,8 @@
     },
     {
       "path": "app/game/CompanionResidencePanel.tsx",
-      "bytes": 68000,
-      "sha256": "7d7a90ba1b4a5d877830f020990cd1b6969631ca5747ee4c54506f00d570a448"
+      "bytes": 68841,
+      "sha256": "b079ea8c14edd6b32c75ddc5d8a665c27c1602c780cdd5d3f7b0293ca97be1d6"
     },
     {
       "path": "app/game/CompanionWardrobePanelV21.module.css",
@@ -2020,8 +2020,8 @@
     },
     {
       "path": "app/game/GalacticChronologyPanelV1.tsx",
-      "bytes": 6900,
-      "sha256": "624b9f56df8875470e7d4ebe59e1f81f3ae071d330487360f21c361c0e18a8bf"
+      "bytes": 7789,
+      "sha256": "41e1b600e97107e8fd88df57f066c6aa712464a1538a9906f523d80bd8b1fbe7"
     },
     {
       "path": "app/game/GalaxyMapPanel.tsx",
@@ -2050,8 +2050,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 732872,
-      "sha256": "9a7a460553f2c1387e1e72ee2a6c91895ee02df6f31379ba515a647279d45e92"
+      "bytes": 733407,
+      "sha256": "5bdf8aa7c17227d739e37e3cad7ea43faa362f5693b1c70441bede9998201e65"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -4825,8 +4825,8 @@
     },
     {
       "path": "app/game/WarpEpochsPanelV165.tsx",
-      "bytes": 28248,
-      "sha256": "902e166cc13a6e861af1a20a0be481317b9d47538fc44c884c82d2ac0f843eaf"
+      "bytes": 29559,
+      "sha256": "883e5e471ceb7c324963a99259d9f504069a8564400fb824c6340038293b20ef"
     },
     {
       "path": "app/game/WarpFjordScene.module.css",
@@ -4882,6 +4882,16 @@
       "path": "app/game/WarpPlainsScene.tsx",
       "bytes": 4070,
       "sha256": "d980ebe89f014b0fce715157051dc15cbb1f471b366f6e8a484a70402d938a9b"
+    },
+    {
+      "path": "app/game/WarpPrototypeLeadSceneV9.module.css",
+      "bytes": 1323,
+      "sha256": "c248246fc243c700250842c26001aef7a4a621ab192de697517f1f5114116aab"
+    },
+    {
+      "path": "app/game/WarpPrototypeLeadSceneV9.tsx",
+      "bytes": 10071,
+      "sha256": "3ef9f163de66a16233647c11a31016837a3bfe1c721f154ea3c41fe1418f88f1"
     },
     {
       "path": "app/game/WarpRealtimeV207.module.css",
@@ -8375,8 +8385,8 @@
     },
     {
       "path": "app/game/save.ts",
-      "bytes": 185223,
-      "sha256": "496323a472401781ea0cc507f7404aaef4f715a4cacb9c32d1ecba9013437663"
+      "bytes": 185689,
+      "sha256": "dda9fd8ccc641a58a2d7054a807f2d946b92da6d3a21a9b1ce8d260e19d42958"
     },
     {
       "path": "app/game/ship-level.css",
@@ -10410,13 +10420,13 @@
     },
     {
       "path": "app/game/systems/historicalCompanionDeadlinesV13.ts",
-      "bytes": 7771,
-      "sha256": "3986e241b4597cbabb0db421bd6f880e4a6066a8f75cf17eb0fe4c59b342294c"
+      "bytes": 8090,
+      "sha256": "8dabc3a2b553ec197eef4dbf104e913a05e3acb95ea06eb4aedccd826e8e1aeb"
     },
     {
       "path": "app/game/systems/historicalDepartureV1.ts",
-      "bytes": 5260,
-      "sha256": "776bc6712d3e15b82a7d7facc0f1e748df74b3dbbc36ecaccc0b26a8098a4b53"
+      "bytes": 5826,
+      "sha256": "f081d70cae1a19e39027ffc14f09194ae2a294aeafa2a0b1e34ace1d8a2d14b2"
     },
     {
       "path": "app/game/systems/historicalFarewellsV1.ts",
@@ -13780,8 +13790,8 @@
     },
     {
       "path": "app/game/systems/temporalDepartureWarningV1.ts",
-      "bytes": 9633,
-      "sha256": "0c9f2cc43d45c60f614a2b61da571a8e2268bd95ee289465d6472a014618bc67"
+      "bytes": 9840,
+      "sha256": "b19278e8447e9d1d036a07876495acb48abe11a5ad0f1cc738a15f84aa22110b"
     },
     {
       "path": "app/game/systems/trainingCityArtV214.ts",
@@ -13940,8 +13950,8 @@
     },
     {
       "path": "app/game/systems/warpEpochsV165.ts",
-      "bytes": 93937,
-      "sha256": "92e9c7dd8e1003072859e80559e0d9f11c940f734e9cb849f05ea0c4344bada1"
+      "bytes": 95923,
+      "sha256": "ec1a1e619d2c6a3adbf2c12e1f5d9b16633eb639707c0061d53c92455d7bbabb"
     },
     {
       "path": "app/game/systems/warpFieldJournalV165.ts",
@@ -13977,6 +13987,16 @@
       "path": "app/game/systems/warpPlainsW04.ts",
       "bytes": 1987,
       "sha256": "aecdd2d70dc14d1688681720df28a5a6dfe05c730183f5a0e14963eddb37f470"
+    },
+    {
+      "path": "app/game/systems/warpPrototypeLeadCampaignV9.ts",
+      "bytes": 3683,
+      "sha256": "433abc57130e0761e0d816ea99c0b34359957ee7e41a5263d187dd8d8f892ef1"
+    },
+    {
+      "path": "app/game/systems/warpPrototypeLeadV9.ts",
+      "bytes": 14846,
+      "sha256": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be"
     },
     {
       "path": "app/game/systems/warpRealtimeV207.ts",
@@ -31464,6 +31484,11 @@
       "sha256": "97a9e7877649bcf32378ac42fd77160d9c17234eb9074ce97b006616285819a0"
     },
     {
+      "path": "scripts/qa-warp-prototype-v9.mjs",
+      "bytes": 19191,
+      "sha256": "642f2b41e4c209c89595ad3fad6dc072c72852480089e388dcdb2bdc4a7cd991"
+    },
+    {
       "path": "scripts/qa-workshop-save-browser-v94.mjs",
       "bytes": 8999,
       "sha256": "8025413fd1a8d01c198f01d804dba6535007493cf0b831f484ac50e19134ebb1"
@@ -31490,8 +31515,8 @@
     },
     {
       "path": "scripts/runtime-v113-inputs.json",
-      "bytes": 251545,
-      "sha256": "773e4de88f1638e815b68614853cafb2a55aea2373718103c07b3bbfb4eb8332"
+      "bytes": 251874,
+      "sha256": "510841898d9b6f6319bec014bbb4df7d8e94db33e9aae18feb2531c719a25a70"
     },
     {
       "path": "scripts/serve-isles-room-v1.mjs",
@@ -31844,6 +31869,11 @@
       "sha256": "aaa23132177cae5b5f65918791957010e06e28ee41261e40b4a514ece0287c51"
     },
     {
+      "path": "tests/browser/warp-prototype-v9.fixture.tsx",
+      "bytes": 4522,
+      "sha256": "0ca2c58919471a3b9bcc9ee9b915324908bba407f50f743702684737dde2bf90"
+    },
+    {
       "path": "tests/campaign-checkpoint-navigation-v1.test.mjs",
       "bytes": 9320,
       "sha256": "d6415e0cc4d1d9d1dc818c95de3e184c1fa4ae2a191d969044dcb45b215d7042"
@@ -31917,6 +31947,11 @@
       "path": "tests/chronology-campaign-v8.test.mjs",
       "bytes": 15501,
       "sha256": "cab2d8f8b71052b5b4e00d50206c155573f3540739d09968f6b59bfddc15cebc"
+    },
+    {
+      "path": "tests/chronology-deceased-v9.test.mjs",
+      "bytes": 11603,
+      "sha256": "a615b0c50a34ec38ecdbd3d2fd3e07ab4dff0cb37989287e3c0009e0cd724854"
     },
     {
       "path": "tests/clan-logistics-v108.test.mjs",
@@ -32677,6 +32712,16 @@
       "path": "tests/helpers/war-conquest-r2-m037.mjs",
       "bytes": 1761,
       "sha256": "cffad0b1a823980a69368ee06111a3665bff67399d48646411c5af55da847718"
+    },
+    {
+      "path": "tests/helpers/warp-contract-admission-20261203.mjs",
+      "bytes": 11094,
+      "sha256": "d4f66401cd1494edf2eefb3780d2c1093aaa2493350fd5daeff21ee9ad8391ca"
+    },
+    {
+      "path": "tests/helpers/warp-prototype-campaign-v9.mjs",
+      "bytes": 5532,
+      "sha256": "6491dbad62ea99df466eff0bc6f365adbe708612fe23210b89e86ab5fb021203"
     },
     {
       "path": "tests/helpers/youth-cage-played-route.mjs",
@@ -33807,6 +33852,21 @@
       "path": "tests/warp-module-bay.test.mjs",
       "bytes": 8981,
       "sha256": "d477eb6541b9282b6222ec366ca01b57ac0f720b6880e400a19edd745175490d"
+    },
+    {
+      "path": "tests/warp-prototype-campaign-v9.test.mjs",
+      "bytes": 21707,
+      "sha256": "e6b621a2714d8849bee7e3949bcde9ed9b886d3f108bb8923a09e16ec78191e7"
+    },
+    {
+      "path": "tests/warp-prototype-lead-v9.test.mjs",
+      "bytes": 10342,
+      "sha256": "bb488c7d05bdcbba64697e21cbce9aefcfdca781f65ba6d36e46ca1ca1864926"
+    },
+    {
+      "path": "tests/warp-prototype-wiring-v9.test.mjs",
+      "bytes": 3305,
+      "sha256": "4f014b4e593af5e19ee3b5c6dffe6c36c80cf2dd02413fc08f737df1051201ed"
     },
     {
       "path": "tests/weapon-model-checkpoint.test.mjs",

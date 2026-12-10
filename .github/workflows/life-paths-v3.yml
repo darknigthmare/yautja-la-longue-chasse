@@ -1,4 +1,4 @@
-name: Life paths V8 — real arrivals, apprentice memory and succession
+name: Life paths V9 — historical memory, prototype investigation and succession
 on:
   push:
     branches: [main]
@@ -101,6 +101,22 @@ on:
       - 'app/game/systems/chronologyArrivalClockV8.ts'
       - 'app/game/systems/spaceRoutesV159.ts'
       - 'scripts/qa-life-memory-v8.mjs'
+      - 'app/game/systems/historicalDepartureV1.ts'
+      - 'app/game/systems/historicalCompanionDeadlinesV13.ts'
+      - 'app/game/systems/temporalDepartureWarningV1.ts'
+      - 'app/game/systems/warpPrototypeLeadV9.ts'
+      - 'app/game/systems/warpPrototypeLeadCampaignV9.ts'
+      - 'app/game/systems/warpEpochsV165.ts'
+      - 'app/game/WarpEpochsPanelV165.tsx'
+      - 'app/game/WarpPrototypeLeadSceneV9.tsx'
+      - 'app/game/WarpPrototypeLeadSceneV9.module.css'
+      - 'scripts/qa-warp-prototype-v9.mjs'
+      - 'tests/browser/warp-prototype-v9.fixture.tsx'
+      - 'tests/chronology-deceased-v9.test.mjs'
+      - 'tests/warp-prototype-lead-v9.test.mjs'
+      - 'tests/warp-prototype-wiring-v9.test.mjs'
+      - 'tests/warp-prototype-campaign-v9.test.mjs'
+      - 'tests/helpers/warp-prototype-campaign-v9.mjs'
       - 'tests/chronology-arrivals-v8.test.mjs'
       - 'tests/chronology-campaign-v8.test.mjs'
       - 'tests/life-path-memory-v8.test.mjs'
@@ -113,6 +129,7 @@ on:
       - 'tests/browser/apprentice-guidance-v7.fixture.tsx'
       - 'scripts/qa-succession-v6.mjs'
       - 'scripts/snapshot-runtime-v11*.mjs'
+      - 'scripts/runtime-v113-inputs.json'
       - 'scripts/lib/runtime-sparse-git-v6.mjs'
       - 'tests/*succession*v6*'
       - 'tests/browser/succession-v6.fixture.tsx'
@@ -225,6 +242,22 @@ on:
       - 'app/game/systems/chronologyArrivalClockV8.ts'
       - 'app/game/systems/spaceRoutesV159.ts'
       - 'scripts/qa-life-memory-v8.mjs'
+      - 'app/game/systems/historicalDepartureV1.ts'
+      - 'app/game/systems/historicalCompanionDeadlinesV13.ts'
+      - 'app/game/systems/temporalDepartureWarningV1.ts'
+      - 'app/game/systems/warpPrototypeLeadV9.ts'
+      - 'app/game/systems/warpPrototypeLeadCampaignV9.ts'
+      - 'app/game/systems/warpEpochsV165.ts'
+      - 'app/game/WarpEpochsPanelV165.tsx'
+      - 'app/game/WarpPrototypeLeadSceneV9.tsx'
+      - 'app/game/WarpPrototypeLeadSceneV9.module.css'
+      - 'scripts/qa-warp-prototype-v9.mjs'
+      - 'tests/browser/warp-prototype-v9.fixture.tsx'
+      - 'tests/chronology-deceased-v9.test.mjs'
+      - 'tests/warp-prototype-lead-v9.test.mjs'
+      - 'tests/warp-prototype-wiring-v9.test.mjs'
+      - 'tests/warp-prototype-campaign-v9.test.mjs'
+      - 'tests/helpers/warp-prototype-campaign-v9.mjs'
       - 'tests/chronology-arrivals-v8.test.mjs'
       - 'tests/chronology-campaign-v8.test.mjs'
       - 'tests/life-path-memory-v8.test.mjs'
@@ -237,6 +270,7 @@ on:
       - 'tests/browser/apprentice-guidance-v7.fixture.tsx'
       - 'scripts/qa-succession-v6.mjs'
       - 'scripts/snapshot-runtime-v11*.mjs'
+      - 'scripts/runtime-v113-inputs.json'
       - 'scripts/lib/runtime-sparse-git-v6.mjs'
       - 'tests/*succession*v6*'
       - 'tests/browser/succession-v6.fixture.tsx'
@@ -303,6 +337,7 @@ jobs:
             /public/game/assets/life-paths-v2/apprentices/
             /public/game/childhood/v2/
             /public/game/childhood/v3/
+            /public/game/warp-universe/20261109/200_module_salle_avatar_fond.png
             /public/game/prologue/v47/*.png
             /public/game/prologue/v72/*.png
             /public/game/training/v214/classic-balanced/nursery-*.png
@@ -391,6 +426,9 @@ jobs:
             /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png
             /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png
             /public/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png
+            /public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp
+            /public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp
+            /public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp
             /public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp
             /public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp
             /public/game/customisation/biomasks/rig-heads/classic-legacy-clan.webp
@@ -620,6 +658,16 @@ jobs:
           for suite in chronology-arrivals-v8 chronology-campaign-v8 life-path-memory-v8 galactic-chronology-v1 space-routes-v159 temporal-departure-warning-v1; do
             node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v8/${suite}.log"
           done
+      - name: Verify native historical casualties and the prototype investigation
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 12
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: |
+          mkdir -p outputs/life-paths-v9
+          for suite in chronology-deceased-v9 warp-prototype-lead-v9 warp-prototype-wiring-v9 warp-prototype-campaign-v9; do
+            node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v9/${suite}.log"
+          done
       - name: Install Chromium from the locked Playwright version
         id: chromium
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
@@ -685,6 +733,13 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=1536
           LIFE_MEMORY_QA_OUTPUT: outputs/life-paths-v8/browser
         run: node scripts/qa-life-memory-v8.mjs
+      - name: Play the prototype investigation with keyboard, touch and interrupted writes
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+          WARP_PROTOTYPE_QA_OUTPUT: outputs/life-paths-v9/prototype-browser
+        run: node scripts/qa-warp-prototype-v9.mjs
       - name: Verify and fully decode the six original clan grounds
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         env:
@@ -694,7 +749,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: life-paths-v8-qualification
+          name: life-paths-v9-qualification
           path: |
             outputs/life-paths-v3/
             outputs/life-paths-v4/
@@ -702,5 +757,6 @@ jobs:
             outputs/life-paths-v6/
             outputs/life-paths-v7/
             outputs/life-paths-v8/
+            outputs/life-paths-v9/
           retention-days: 14
           if-no-files-found: warn

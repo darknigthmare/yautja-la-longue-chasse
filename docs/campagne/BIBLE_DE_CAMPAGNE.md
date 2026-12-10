@@ -535,6 +535,16 @@ Le Warp n'est plus une invention isolée : il s'appuie sur les bios des figurine
 
 Source : [bios NECA](https://avp.fandom.com/wiki/User_blog:Fox357magnum/NECA_Figures_Biographies). Référence confirmée le 5 novembre 2026 : l'Armored Lost Predator.
 
+### Première enquête jouable — continuation V9 du 10 décembre 2026
+
+Le panneau **Chronique de campagne → Warp · expéditions temporelles** propose désormais **Le relevé du prototype**. Après le rite Blooded, la nomination Adjutant et la remise effective d'une coque personnelle, le joueur entre dans l'Observatoire, rejoint trois postes et compare leurs observations. Il retourne ensuite à la table d'entrée pour déposer sa conclusion. La position, le sens de marche et chaque observation sont conservés dans la sauvegarde de la campagne ; une reprise repart du dernier état confirmé.
+
+La console du signal, le registre du prototype et le relais de départ portent une signature commune, **OR-7**. Ces éléments permettent de rapprocher un passage du prototype et de demander la vérification de son autorisation de sortie. Ils n'établissent ni le pilote ni la position actuelle du vaisseau. Une attribution immédiate à Spiked Tail ou une déclaration de récupération du module est refusée : ces faits n'ont pas été observés. OR-7, les postes et leurs relevés sont des créations de **La Longue Chasse** ; les biographies NECA inspirent l'arc général et ses personnages.
+
+Cette enquête peut être interrompue et reprise. Les chasses, expéditions et trajets engagés doivent d'abord être achevés ; les chroniques closes conservent leur dossier en lecture. La première piste ne remet aucun module, ne choisit aucune affiliation et n'ouvre aucune finale. Le parcours de fabrication du module commun et les époques déjà jouables gardent leurs propres preuves. La recherche du prototype, ses alliances, sa trahison et son dénouement restent les étapes suivantes de l'arc proposé ci-dessus.
+
+Le décor de l'Observatoire et le personnage modulaire réutilisent les ressources déjà présentes. Cette tranche ne constitue pas une nouvelle validation artistique des personnages NECA. Voir le [bilan de gameplay V9](../gameplay/life-paths-v9-20261210.md) et la [qualification V9](../qa/life-paths-v9-20261210/qualification.md).
+
 ## Décisions de conception (5 novembre 2026)
 
 Réponses aux 16 questions sur les parties faibles du jeu. Chaque décision est suivie de sa mise en œuvre *(proposée)*.
@@ -999,6 +1009,8 @@ Instrumental 90-second leitmotif for a mercenary alien hunter clan of assassins 
 | BB-E1 Le chef des exilés | vaincre Spiked Tail après sa trahison (fin de l'arc Warp) | le joueur prend la tête de la Rogue Space Tribe ; le prototype devient son navire ; l'épilogue le montre chassant hors de toute loi |
 | BB-E2 La dernière traque | perdre le duel final contre le chef des Enforcers (ou Viper si le Serpent Clan est ennemi) | mort sans réclamation par le Black Warrior ; masque détruit, pas de mausolée |
 | BB-E3 La rédemption tardive | rendre le prototype au conseil et se livrer | jugement par l'Adjudicator ; exil accepté ou fonction de réparation (écho de O4-E3) ; masque gardé aux archives, rayé |
+
+**État d'implémentation au 10 décembre 2026 — V9 :** le premier relevé du prototype est jouable, mais les trois dénouements de ce tableau restent proposés. **BB-E2 demeure non jouable** : le duel terminal, sa mort persistante et les dispositions effectives de succession doivent encore être réalisés ensemble. La poursuite Enforcer existante, qui permet capture ou reddition, ne vaut pas ce duel. Un testament Elder déjà scellé devra rester une pièce historique distincte de la disposition finale qui interdit de transmettre masque et arme. Les observations OR-7 n'ajoutent aucun reçu de décès ou d'héritage.
 
 **Musique :** MUS-17 *Exil* pour les trois, avec le motif de la race joué en mineur.
 

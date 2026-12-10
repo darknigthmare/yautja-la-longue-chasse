@@ -3090,6 +3090,13 @@
     "tests/space-routes-v159.test.mjs",
     "tests/space-route-return-sys02.test.mjs",
     "tests/galactic-chronology-v1.test.mjs",
-    "tests/temporal-departure-warning-v1.test.mjs"
+    "tests/temporal-departure-warning-v1.test.mjs",
+    "scripts/qa-warp-prototype-v9.mjs",
+    "tests/browser/warp-prototype-v9.fixture.tsx",
+    "tests/chronology-deceased-v9.test.mjs",
+    "tests/warp-prototype-lead-v9.test.mjs",
+    "tests/warp-prototype-wiring-v9.test.mjs",
+    "tests/warp-prototype-campaign-v9.test.mjs",
+    "tests/helpers/warp-prototype-campaign-v9.mjs"
   ]
 }
