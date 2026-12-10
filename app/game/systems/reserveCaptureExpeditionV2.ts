@@ -406,6 +406,8 @@ export function runReserveCaptureExpeditionCommandV2(save: SaveGame, command: Re
   let session: ReserveCaptureExpeditionSessionV2, update: Partial<SaveGame> = {};
   if (command.type === 'start') {
     const config = createHuntCaptureConfigV2(save.createdAt, (save.reserveCaptureIntakeV2?.batches.hunt ?? 0) + 1, command.profileSource, command.profileDefinitionId);
+    const profile = reserveCaptureDefinitionV2(command.profileSource, command.profileDefinitionId);
+    if (!config && profile?.eligibility === 'excluded') return no(profile.eligibilityReason);
     const loadout = reserveCaptureExpeditionLoadoutV2(save);
     if (old && old.status !== 'settled' || reserveCaptureExpeditionAccessIssueV2(save) ||
         !config || !loadout || !reserveCaptureExpeditionSceneV2(config) || reserveCapturePendingCapacityV2(save) < 1)

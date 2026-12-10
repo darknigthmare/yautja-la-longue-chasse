@@ -34,8 +34,9 @@ function EndgameDuelV213({ hunt, view: encounter, type, state, hasBiomask, disab
     <EarthDuelSceneV208 sourceId={hunt.sourceId} phase={view.phase} target={hunt.target} opening={view.opening}
       actions={actions} blocked={disabled} captureMethod={hunt.captureMethod}
       targetArt={type === "capture" && captive && state?.captureIntakeV1?.active
-        ? { ...endgameCaptureArtV2(captive), width: captive === 'cryostalker' ? 232 : 168, height: captive === 'cryostalker' ? 128 : 168,
-          groundY: captive === 'cryostalker' ? 115.5 : 155 } : undefined}
+        ? { ...endgameCaptureArtV2(captive), width: captive === 'mercenary' ? 168 : 232,
+          height: captive === 'mercenary' ? 168 : 128,
+          groundY: captive === 'cryostalker' ? 115.5 : captive === 'mercenary' ? 155 : 128 } : undefined}
       hasBiomask={hasBiomask}
       unarmedAtDecision={!!unarmed} defenselessAtDecision={hunt.duel?.defenselessAtDecision}
       spareLabel={earthHuntActionLabel(hunt, "spare")} finishLabel={earthHuntActionLabel(hunt, "finish")}

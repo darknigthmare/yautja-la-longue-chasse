@@ -7,7 +7,7 @@
   color: #e6eee0;
 }
 .capture { display: grid; grid-template-columns: minmax(110px, 190px) minmax(0, 1fr); align-items: center; gap: 20px; }
-.portrait { width: 100%; max-height: 150px; overflow: visible; }
+.portrait { max-width: 100%; max-height: 150px; overflow: hidden; }
 .details { min-width: 0; }
 .details h4 { margin: 5px 0 8px; font-size: clamp(18px, 2vw, 24px); }
 .details p { margin: 7px 0; line-height: 1.5; }

@@ -1,7 +1,6 @@
 "use client";
 
 /* Catalogued cutouts and controlled procedural source images stay unmodified. */
-/* eslint-disable @next/next/no-img-element */
 
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import type { SaveGame } from "./types";
@@ -12,7 +11,7 @@ import type { ReserveCaptureBodyKindV2, ReserveCaptureProfileV2, ReserveCaptureS
 import type { reserveCaptureExpeditionReadoutV2 } from "./systems/reserveCaptureExpeditionV2";
 import { filterReserveCaptureCatalogueV3, reserveCaptureAvailabilityV3, RESERVE_CAPTURE_AVAILABILITY_FILTERS_V3,
   type ReserveCaptureAvailabilityFilterV3 } from "./systems/reserveCaptureAvailabilityV3";
-import { reserveArtNativeFrameStyleV1 } from "./reserveArtFrameV1";
+import ReserveHuntActorArtV5 from './ReserveHuntActorArtV5';
 import styles from "./ReserveCaptureExpeditionPanelV2.module.css";
 
 type Readout = ReturnType<typeof reserveCaptureExpeditionReadoutV2>;
@@ -41,12 +40,9 @@ const SOURCE_NAMES: Record<ReserveCaptureSourceV2, string> = {
 };
 const PAGE_SIZE = 18;
 function ProfileArt({ profile }: { profile: ReserveCaptureProfileV2 }) {
-  const crop = reserveArtNativeFrameStyleV1(profile.art, 230, 230);
-  if (crop) return <span className={styles.cutout} role="img" aria-label={profile.name} data-reserve-native-frame={profile.art.nativeFrame!.rect.join(":")} style={crop} />;
-  const columns = profile.art.columns ?? 1;
-  return profile.art.kind === "sheet" ? <span className={styles.cutout} role="img" aria-label={profile.name} style={{ width: 230, height: 172.5,
-    backgroundImage: `url("${profile.art.src}")`, backgroundSize: `${columns * 100}% 100%`, backgroundPosition: "0 0" }} />
-    : <img src={profile.art.src} alt={profile.name} className={styles.image} draggable={false} />;
+  return <ReserveHuntActorArtV5 art={profile.art} definitionId={profile.id} profileSource={profile.source}
+    sourceDefinitionId={profile.definitionId} pose="idle" tick={0} facing={1} reducedMotion portrait
+    width={230} maxHeight={230} label={profile.name} className={styles.image} />;
 }
 
 /** Selection prepares a physical sortie. No catalogue button delivers a captive

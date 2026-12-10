@@ -20,6 +20,10 @@ on:
       - 'app/game/ReserveCapture*.module.css'
       - 'app/game/reserveArtFrameV1.ts'
       - 'app/game/useReserveHuntDeploymentAudioV1.ts'
+      - 'app/game/data/reserveLiveCapturePosesV5.json'
+      - 'app/game/data/reserveEndgameArtV5.json'
+      - 'docs/art/reserve-live-capture-v5-provenance.json'
+      - 'docs/art/reserve-endgame-v5-provenance.json'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/systems/reserveCapture*.ts'
       - 'app/game/systems/huntCapture*.ts'
@@ -83,6 +87,9 @@ on:
       - 'app/game/data/clanWar*ArtV*.json'
       - 'app/game/data/clanWarVisualAssetsV235.json'
       - 'app/game/data/clanWarTacticalEffectsV236.json'
+      - 'public/game/reserve-v5/**'
+      - 'public/game/clan-war/v240/units/u01/**'
+      - 'public/game/homeworld/v74/youth/unblooded-*.png'
       - 'public/game/sprites/v8/ecology/**'
       - 'public/game/sprites/v7/enemies/**'
       - 'public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png'
@@ -99,6 +106,11 @@ on:
       - 'scripts/qa-reserve-return-worker-v4.mjs'
       - 'scripts/qa-reserve-return-browser-v4.mjs'
       - 'tests/browser/reserve-return-v4.fixture.tsx'
+      - 'scripts/qa-reserve-art-browser-v5.mjs'
+      - 'scripts/qa-reserve-art-worker-v5.mjs'
+      - 'tests/browser/reserve-art-v5.fixture.tsx'
+      - 'tests/fixtures/reserve-v242-capture-before-protection-v5.json'
+      - 'tests/fixtures/reserve-native-mobility-before-v5.json'
       - 'app/game/systems/playerProsthetics*.ts'
       - 'app/game/systems/endgameV213.ts'
       - 'app/game/systems/endgameCampaignV213.ts'
@@ -177,6 +189,10 @@ on:
       - 'app/game/ReserveCapture*.module.css'
       - 'app/game/reserveArtFrameV1.ts'
       - 'app/game/useReserveHuntDeploymentAudioV1.ts'
+      - 'app/game/data/reserveLiveCapturePosesV5.json'
+      - 'app/game/data/reserveEndgameArtV5.json'
+      - 'docs/art/reserve-live-capture-v5-provenance.json'
+      - 'docs/art/reserve-endgame-v5-provenance.json'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/systems/reserveCapture*.ts'
       - 'app/game/systems/huntCapture*.ts'
@@ -240,6 +256,9 @@ on:
       - 'app/game/data/clanWar*ArtV*.json'
       - 'app/game/data/clanWarVisualAssetsV235.json'
       - 'app/game/data/clanWarTacticalEffectsV236.json'
+      - 'public/game/reserve-v5/**'
+      - 'public/game/clan-war/v240/units/u01/**'
+      - 'public/game/homeworld/v74/youth/unblooded-*.png'
       - 'public/game/sprites/v8/ecology/**'
       - 'public/game/sprites/v7/enemies/**'
       - 'public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png'
@@ -256,6 +275,11 @@ on:
       - 'scripts/qa-reserve-return-worker-v4.mjs'
       - 'scripts/qa-reserve-return-browser-v4.mjs'
       - 'tests/browser/reserve-return-v4.fixture.tsx'
+      - 'scripts/qa-reserve-art-browser-v5.mjs'
+      - 'scripts/qa-reserve-art-worker-v5.mjs'
+      - 'tests/browser/reserve-art-v5.fixture.tsx'
+      - 'tests/fixtures/reserve-v242-capture-before-protection-v5.json'
+      - 'tests/fixtures/reserve-native-mobility-before-v5.json'
       - 'app/game/systems/playerProsthetics*.ts'
       - 'app/game/systems/endgameV213.ts'
       - 'app/game/systems/endgameCampaignV213.ts'
@@ -340,6 +364,8 @@ jobs:
             /package.json
             /package-lock.json
             /app/
+            /docs/art/reserve-live-capture-v5-provenance.json
+            /docs/art/reserve-endgame-v5-provenance.json
             /content/the-pit/les-masques-brises/
             /scripts/
             /tests/
@@ -400,6 +426,8 @@ jobs:
             /package.json
             /package-lock.json
             /app/
+            /docs/art/reserve-live-capture-v5-provenance.json
+            /docs/art/reserve-endgame-v5-provenance.json
             /content/the-pit/les-masques-brises/
             /scripts/
             /tests/
@@ -427,6 +455,9 @@ jobs:
             /public/game/sprites/v8/ecology/
             /public/game/sprites/v7/enemies/
             /public/game/sprites/v4/
+            /public/game/reserve-v5/
+            /public/game/clan-war/v240/units/u01/
+            /public/game/homeworld/v74/youth/unblooded-*.png
             /public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png
             /public/game/amengi-v1/runtime/AME-P01.webp
             /public/game/amengi-v1/runtime/AME-P02.webp
@@ -616,6 +647,11 @@ jobs:
             tests/reserve-hunt-presentation-v1.test.mjs \
             tests/reserve-hunt-deployment-composition-v2.test.mjs \
             tests/reserve-hunt-return-readout-v1.test.mjs \
+            tests/reserve-hunt-art-presentation-v5.test.mjs \
+            tests/reserve-hunt-art-canvas-v5.test.mjs \
+            tests/reserve-hunt-endgame-art-v5.test.mjs \
+            tests/reserve-capture-v242-protection-v5.test.mjs \
+            tests/reserve-hunt-native-mobility-v1.test.mjs \
             tests/reserve-hunt-deployment-audio-v1.test.mjs \
             tests/reserve-capture-availability-v3.test.mjs \
             tests/reserve-capture-catalogue-v2.test.mjs \
@@ -718,6 +754,14 @@ jobs:
             scripts/qa-reserve-return-worker-v4.mjs \
             scripts/qa-reserve-return-browser-v4.mjs \
             app/game/systems/reserveHuntReturnReadoutV1.ts \
+            app/game/ReserveHuntActorArtV5.tsx \
+            app/game/systems/reserveHuntArtPresentationV5.ts \
+            app/game/systems/reserveHuntArtCanvasV5.ts \
+            app/game/systems/reserveHuntLiveCapturePosesV5.ts \
+            app/game/systems/reserveHuntNativeMobilityV1.ts \
+            scripts/qa-reserve-art-browser-v5.mjs \
+            scripts/qa-reserve-art-worker-v5.mjs \
+            tests/browser/reserve-art-v5.fixture.tsx \
             app/game/systems/reserveHuntDeploymentCompositionV2.ts \
             app/game/reserveArtFrameV1.ts \
             tests/game-client-reserve-capture-v2.test.mjs \
@@ -750,6 +794,11 @@ jobs:
             tests/reserve-hunt-presentation-v1.test.mjs \
             tests/reserve-hunt-deployment-composition-v2.test.mjs \
             tests/reserve-hunt-return-readout-v1.test.mjs \
+            tests/reserve-hunt-art-presentation-v5.test.mjs \
+            tests/reserve-hunt-art-canvas-v5.test.mjs \
+            tests/reserve-hunt-endgame-art-v5.test.mjs \
+            tests/reserve-capture-v242-protection-v5.test.mjs \
+            tests/reserve-hunt-native-mobility-v1.test.mjs \
             tests/reserve-hunt-deployment-audio-v1.test.mjs \
             tests/reserve-capture-availability-v3.test.mjs \
             tests/reserve-capture-catalogue-v2.test.mjs \
@@ -850,6 +899,12 @@ jobs:
         env:
           RESERVE_RETURN_QA_OUTPUT: outputs/reserve-return-v4
         run: node scripts/qa-reserve-return-browser-v4.mjs 2>&1 | tee outputs/reserve-hunt-tactics/return-v4-browser.log
+      - name: Exercise native art, living capture poses and prepared Endgame scenes
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_ART_QA_OUTPUT: outputs/reserve-art-v5
+        run: node scripts/qa-reserve-art-browser-v5.mjs 2>&1 | tee outputs/reserve-hunt-tactics/art-v5-browser.log
       - name: Preserve screenshots, source hashes and reports even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -864,5 +919,6 @@ jobs:
             outputs/reserve-capture-v2/
             outputs/reserve-presentation-v3/
             outputs/reserve-return-v4/
+            outputs/reserve-art-v5/
           retention-days: 14
           if-no-files-found: warn

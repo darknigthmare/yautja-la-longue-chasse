@@ -1,6 +1,6 @@
 import type { MissionResult } from '../types';
 import type { HuntCaptureReturnV2 } from './huntCaptureReturnV2';
-import { evaluateReserveCaptureOccurrenceV2, reserveCaptureDefinitionV2, RESERVE_CAPTURE_SOURCE_LOCATIONS_V2, RESERVE_CAPTURE_SOURCES_V2,
+import { evaluateReserveCaptureOccurrenceV2, reserveCaptureDefinitionV2, reserveCaptureHistoricalNamedV242, RESERVE_CAPTURE_SOURCE_LOCATIONS_V2, RESERVE_CAPTURE_SOURCES_V2,
   type ReserveCaptureOccurrenceV2, type ReserveCaptureProfileV2, type ReserveCaptureSourceV2 } from './reserveCaptureCatalogueV2';
 
 /** HuntCanvas also hosts explicitly transferred native profiles in a fresh
@@ -62,10 +62,12 @@ export function huntCaptureLocationV2(profile: ReserveCaptureProfileV2): string 
     'common--weyland-security-synth', 'common--wandering-xeno-drone', 'common--bad-blood-scout',
   ].includes(profile.definitionId) ? 'oseris-iv' : null;
 }
-export function createHuntCaptureConfigV2(owner: string, sourceBatch: number, profileSource: unknown, profileDefinitionId: unknown): ReserveCaptureExpeditionConfigV2 | null {
+function captureConfigV2(owner: string, sourceBatch: number, profileSource: unknown, profileDefinitionId: unknown,
+  historical: boolean): ReserveCaptureExpeditionConfigV2 | null {
   if (!text(owner) || !integer(sourceBatch, 1, 1_000_000) || !RESERVE_CAPTURE_SOURCES_V2.includes(profileSource as ReserveCaptureSourceV2)) return null;
   const profile = reserveCaptureDefinitionV2(profileSource, profileDefinitionId);
-  if (!profile || !['eligible', 'requires-combat-proof'].includes(profile.eligibility)) return null;
+  if (!profile || !['eligible', 'requires-combat-proof'].includes(profile.eligibility)
+    && !(historical && reserveCaptureHistoricalNamedV242(profile.source, profile.definitionId))) return null;
   const location = huntCaptureLocationV2(profile);
   if (!location) return null;
   return { version: 2, ownerCreatedAt: owner, sourceBatch, sourceRunId: `reserve-capture:${owner}:${sourceBatch}`,
@@ -73,10 +75,15 @@ export function createHuntCaptureConfigV2(owner: string, sourceBatch: number, pr
     actorId: `capture-quarry:${sourceBatch}:1`, generation: 1,
     origin: RESERVE_CAPTURE_SOURCE_LOCATIONS_V2[location], sourceLocationId: location, capacity: 1 };
 }
+export function createHuntCaptureConfigV2(owner: string, sourceBatch: number, profileSource: unknown, profileDefinitionId: unknown): ReserveCaptureExpeditionConfigV2 | null {
+  return captureConfigV2(owner, sourceBatch, profileSource, profileDefinitionId, false);
+}
 export function readHuntCaptureConfigV2(raw: unknown): ReserveCaptureExpeditionConfigV2 | null {
   if (!record(raw) || !exact(raw, ['version', 'ownerCreatedAt', 'sourceBatch', 'sourceRunId', 'profileSource', 'profileDefinitionId',
     'actorId', 'generation', 'origin', 'sourceLocationId', 'capacity']) || typeof raw.ownerCreatedAt !== 'string' || typeof raw.sourceBatch !== 'number') return null;
-  const config = createHuntCaptureConfigV2(raw.ownerCreatedAt, raw.sourceBatch, raw.profileSource, raw.profileDefinitionId);
+  // Reading a published configuration does not authorize a new departure.
+  // The campaign writer replays every start through createHuntCaptureConfigV2.
+  const config = captureConfigV2(raw.ownerCreatedAt, raw.sourceBatch, raw.profileSource, raw.profileDefinitionId, true);
   return config && Object.entries(config).every(([key, value]) => raw[key] === value) ? config : null;
 }
 export function huntCaptureOccurrenceV2(config: ReserveCaptureExpeditionConfigV2, hostility: HuntCaptureRuntimeV2['hostility']): ReserveCaptureOccurrenceV2 {
@@ -90,6 +97,14 @@ export function huntCaptureOccurrenceV2(config: ReserveCaptureExpeditionConfigV2
 }
 export function createHuntCaptureRuntimeV2(config: ReserveCaptureExpeditionConfigV2): HuntCaptureRuntimeV2 {
   return { version: 2, config, hostility: null, net: null, secure: null };
+}
+/** A canonical pre-existing configuration keeps its original physical run and
+ * receipts. No occurrence flag can request this compatibility path, and the
+ * writer cannot issue one of these configurations from a new start command. */
+function recordedCaptureAdmissibleV2(config: ReserveCaptureExpeditionConfigV2, hostility: HuntCaptureRuntimeV2['hostility']): boolean {
+  if (!readHuntCaptureConfigV2(config)) return false;
+  return evaluateReserveCaptureOccurrenceV2(huntCaptureOccurrenceV2(config, hostility)).admissible
+    || reserveCaptureHistoricalNamedV242(config.profileSource, config.profileDefinitionId);
 }
 function readHostility(raw: unknown, actorId: string): HuntCaptureRuntimeV2['hostility'] | undefined {
   if (raw === null) return null;
@@ -120,7 +135,7 @@ export function normalizeHuntCaptureRuntimeV2(raw: unknown, expected?: ReserveCa
   const secure = raw.secure === null ? null : net && readSecure(raw.secure, net);
   if (raw.secure !== null && !secure || secure && hostility && hostility.tick > secure.tick) return null;
   const runtime = { version: 2 as const, config, hostility, net, secure };
-  if (secure && !evaluateReserveCaptureOccurrenceV2(huntCaptureOccurrenceV2(config, hostility)).admissible) return null;
+  if (secure && !recordedCaptureAdmissibleV2(config, hostility)) return null;
   return runtime;
 }
 export function recordHuntCaptureNetV2(runtime: HuntCaptureRuntimeV2, event: HuntCaptureNetWitnessV2): HuntCaptureRuntimeV2 | null {
@@ -128,9 +143,10 @@ export function recordHuntCaptureNetV2(runtime: HuntCaptureRuntimeV2, event: Hun
   return normalizeHuntCaptureRuntimeV2({ ...runtime, net: event });
 }
 export function secureHuntCaptureV2(runtime: HuntCaptureRuntimeV2, event: HuntCaptureSecureWitnessV2): HuntCaptureRuntimeV2 | null {
-  if (runtime.secure || !runtime.net || !readSecure(event, runtime.net) ||
-      !evaluateReserveCaptureOccurrenceV2(huntCaptureOccurrenceV2(runtime.config, runtime.hostility)).admissible) return null;
-  return normalizeHuntCaptureRuntimeV2({ ...runtime, secure: event });
+  const state = normalizeHuntCaptureRuntimeV2(runtime);
+  if (!state || state.secure || !state.net || !readSecure(event, state.net) ||
+      !recordedCaptureAdmissibleV2(state.config, state.hostility)) return null;
+  return normalizeHuntCaptureRuntimeV2({ ...state, secure: event });
 }
 export function boardHuntCaptureV2(runtime: HuntCaptureRuntimeV2, board: HuntCaptureBoardWitnessV2): HuntCaptureDeliveryV2 | null {
   const state = normalizeHuntCaptureRuntimeV2(runtime);

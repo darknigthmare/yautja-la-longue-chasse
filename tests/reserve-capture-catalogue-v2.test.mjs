@@ -46,12 +46,12 @@ test('all reviewed native families have unique, stable Reserve profile identitie
   assert.equal(profiles.length, 755);
   assert.deepEqual(Object.fromEntries(['eligible', 'requires-combat-proof', 'excluded'].map(eligibility =>
     [eligibility, profiles.filter(profile => profile.eligibility === eligibility).length])),
-  { eligible: 522, 'requires-combat-proof': 6, excluded: 227 });
+  { eligible: 492, 'requires-combat-proof': 6, excluded: 257 });
   const selectable = profiles.filter(profile => ['eligible', 'requires-combat-proof'].includes(profile.eligibility));
-  assert.equal(selectable.length, 528);
+  assert.equal(selectable.length, 498);
   assert.deepEqual(Object.fromEntries(['animal', 'flora', 'human', 'synthetic', 'yautja', 'alien'].map(bodyKind =>
     [bodyKind, selectable.filter(profile => profile.bodyKind === bodyKind).length])),
-  { animal: 330, flora: 58, human: 66, synthetic: 19, yautja: 49, alien: 6 });
+  { animal: 304, flora: 56, human: 66, synthetic: 17, yautja: 49, alien: 6 });
   assert.equal(new Set(profiles.map(profile => profile.reserveDefinitionId)).size, profiles.length);
   for (const profile of profiles) {
     assert.match(profile.reserveDefinitionId, /^source-[a-z0-9-]+$/);
@@ -324,7 +324,7 @@ test('synthetic enemies and offensive flora use explicit categories, intact-conf
   ]) {
     const profile = lookup(source, id);
     assert.equal(profile.bodyKind, body); assert.equal(profile.species, body);
-    assert.equal(profile.eligibility, 'eligible');
+    assert.equal(profile.eligibility, source === 'homeworld-hunt-v242' ? 'excluded' : 'eligible');
     assert.equal(profile.captureLabel, 'Neutraliser et embarquer intact');
   }
   assert.equal(lookup('hunt-ecology-v8', 'oseris-iv--carnivore-vine').speed, 0, 'stationary native flora does not acquire a walking body');

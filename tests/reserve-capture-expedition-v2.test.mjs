@@ -40,7 +40,7 @@ function sourceOnlyCommit(harness, command) {
   assert(written.persisted, written.failure); harness.game.save = written.save; return written.save.reserveCaptureExpeditionV2;
 }
 
-test('all 528 open profiles mount and restore their initial physical body in the real Canvas engine', () => {
+test('all 498 open profiles mount and restore their initial physical body in the real Canvas engine', () => {
   // The native module and campaign prerequisites are loaded once. Every body
   // below is an isolated departure, with no simulation loop or captured body
   // receipt. Only the current iteration retains its state and snapshots.
@@ -97,7 +97,7 @@ test('all 528 open profiles mount and restore their initial physical body in the
     assert.deepEqual(restoredSnapshot, snapshot, label + ': initial serializer/decoder/restore round-trip keeps the exact canonical snapshot');
     mounted++;
   }
-  assert.equal(mounted, 528, 'every currently open source profile mounted and restored');
+  assert.equal(mounted, 498, 'every currently open source profile mounted and restored');
   assert.equal(JSON.stringify(save), before, 'mounting checks do not advance or settle the campaign');
 });
 
