@@ -121,11 +121,20 @@ try {
     // exercises persisted resume without overlapping two decoded atlas banks.
     const reopenCheckpoint = async scene => {
       const before = await page.evaluate(() => window.__childhoodRead());
+      const rawBefore = await page.evaluate(() => window.__childhoodRaw());
       await context.close(); context = null; await openPage();
       await page.locator(`[data-childhood-chapters-v3="${scene.id}"]`).waitFor();
       assert.deepEqual(await page.evaluate(() => window.__childhoodRead()), before);
       await page.locator('canvas[data-childhood-art="plate"]').waitFor();
       assert.equal(await canvas.getAttribute('data-childhood-gesture'), 'none', 'Resume must not replay an old completed gesture');
+      assert.deepEqual(await page.evaluate(() => window.__childhoodRaw()), rawBefore, 'Reopening must preserve the persisted checkpoint before the actor bank is ready');
+      // The chapter plate loads independently of the five decoded foyer images.
+      // Keep the immediate gesture check above, then require the real bank to finish.
+      await page.locator('canvas[data-childhood-art="plate"][data-nursery-art-scope="foyer"][data-nursery-loaded-images="5"]')
+        .waitFor({ state: 'visible', timeout: 25000 });
+      assert.equal(await canvas.getAttribute('data-childhood-gesture'), 'none', 'Loading the actor bank must not replay a completed gesture');
+      assert.deepEqual(await page.evaluate(() => window.__childhoodRead()), before, 'Actor image loading must not advance the resumed chapter');
+      assert.deepEqual(await page.evaluate(() => window.__childhoodRaw()), rawBefore, 'Actor image loading must not rewrite the persisted checkpoint');
       assert.equal(await canvas.getAttribute('data-nursery-art-scope'), 'foyer');
       assert.equal(await canvas.getAttribute('data-nursery-loaded-images'), '5');
     };
