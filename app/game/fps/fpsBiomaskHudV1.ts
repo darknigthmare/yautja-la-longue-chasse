@@ -1,6 +1,19 @@
 import { REFERENCE_BIOMASKS_V62 } from "../biomaskCatalogueV62.ts";
 import { findBiomaskEdition } from "../biomaskEditions.ts";
 
+export interface FpsBiomaskLaserV1 {
+  /** Resolved by the host from the actual aiming/laser state, never from mask family. */
+  active: boolean;
+  colors?: readonly [string, string, string];
+  intensity?: number;
+}
+export interface FpsBiomaskPlasmaLockV1 {
+  /** Native LOS/range-validated lock point, projected by the host to backing-store pixels. */
+  point: Readonly<{ x: number; y: number }>;
+  /** Native acquisition progress, 0..1. No local timer or inference. */
+  progress: number;
+}
+
 /** Host-owned presentation values only. This module grants no sensor or weapon capability. */
 export interface FpsBiomaskHudFrameV1 {
   /** Backing-store pixels, matching reticle coordinates (not CSS pixels). */
@@ -26,10 +39,14 @@ export interface FpsBiomaskHudFrameV1 {
   weaponName: string;
   /** null = this weapon has no stock counter; never rendered as infinite ammunition. */
   ammo: number | null;
-  /** Actual action charge and heat, normalized 0..1. */
-  charge: number;
-  heat: number;
+  /** Actual action charge and heat, normalized 0..1; null omits an unmeasured channel. */
+  charge: number | null;
+  heat: number | null;
   cloaked: boolean;
+  laser?: Readonly<FpsBiomaskLaserV1>;
+  plasmaLock?: Readonly<FpsBiomaskPlasmaLockV1> | null;
+  /** Actual aim-ray range in metres. Explicit null clears a reading, including the legacy field. */
+  aimDistance?: number | null;
   /** Only a host-confirmed visible/acquired range, in metres; null/absent = no reading. */
   targetDistance?: number | null;
 }
@@ -50,7 +67,7 @@ export function fpsBiomaskHudFamilyV1(maskId?: string | null): FpsBiomaskHudFami
   return "classic";
 }
 
-const finite = (n: number) => Number.isFinite(n);
+const finite = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n);
 const unit = (n: number) => finite(n) ? Math.min(1, Math.max(0, n)) : 0;
 const clean = (text: string) => String(text ?? "").replace(/\s+/g, " ").trim().slice(0, 160);
 const number = (n: number) => finite(n) ? String(Math.round(Math.max(0, n))) : "—";
@@ -67,9 +84,15 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
   const scale = Math.min(width / 390, height / 520);
   const margin = 12 * scale;
   const insetTop = frame.insetTop !== undefined && finite(frame.insetTop) ? Math.max(0, frame.insetTop) : 0;
+  const laserKnown = typeof frame.laser?.active === "boolean";
+  const laserActive = frame.laser?.active === true;
+  const onScreen = (p: Readonly<{ x: number; y: number }>) => finite(p.x) && finite(p.y) && p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height;
+  const lock = laserActive && frame.plasmaLock && finite(frame.plasmaLock.progress) &&
+    frame.plasmaLock.progress >= 0 && frame.plasmaLock.progress <= 1 && onScreen(frame.plasmaLock.point)
+    ? frame.plasmaLock : null;
   // Keep the entire readout (including text/shadow) above the hands. Horizontal anchors
   // and reticle geometry retain their original scale when the vertical space shrinks.
-  const verticalScale = Math.min(scale, Math.max(0, height * .5 - insetTop) / 148);
+  const verticalScale = Math.min(scale, Math.max(0, height * .5 - insetTop) / (laserKnown ? 166 : 148));
   const topMargin = 12 * verticalScale;
   const family = fpsBiomaskHudFamilyV1(frame.maskId);
   const palette = palettes[family];
@@ -160,16 +183,23 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
 
     text(frame.weaponName || "ARME —", right, row, column);
     text(`STOCK ${frame.ammo === null ? "—" : number(Math.floor(frame.ammo))}`, right, row + 18 * verticalScale, column);
-    const heatLabel = finite(frame.heat) ? `${Math.round(unit(frame.heat) * 100)} %` : "—";
-    text(`CHALEUR ${heatLabel}`, right, row + 36 * verticalScale, column, unit(frame.heat) >= .8 ? palette.alert : palette.ink);
+    if (frame.heat !== null) {
+      const heatLabel = finite(frame.heat) ? `${Math.round(unit(frame.heat) * 100)} %` : "—";
+      text(`CHALEUR ${heatLabel}`, right, row + 36 * verticalScale, column, finite(frame.heat) && unit(frame.heat) >= .8 ? palette.alert : palette.ink);
+    }
     if (finite(frame.charge) && frame.charge > 0) {
       text(`CHARGE ${Math.round(unit(frame.charge) * 100)} %`, right, row + 54 * verticalScale, column);
     }
     const status = row + 78 * verticalScale;
     text(frame.cloaked ? "CAMOUFLAGE ACTIF" : "CAMOUFLAGE ÉTEINT", margin, status, column, palette.dim, 9 * verticalScale);
-    if (frame.targetDistance !== null && frame.targetDistance !== undefined && finite(frame.targetDistance) && frame.targetDistance >= 0) {
-      const distance = frame.targetDistance < 1000 ? frame.targetDistance.toFixed(1) : number(frame.targetDistance);
-      text(`PORTÉE ${distance} m`, right, status, column);
+    const range = frame.aimDistance !== undefined ? frame.aimDistance : frame.targetDistance;
+    if (finite(range) && range >= 0) {
+      const distance = range < 1000 ? range.toFixed(1) : number(range);
+      text(`${frame.aimDistance !== undefined ? "VISÉE" : "PORTÉE"} ${distance} m`, right, status, column);
+    }
+    if (laserKnown) {
+      text(laserActive ? "LASER ACTIF" : "LASER ÉTEINT", margin, status + 18 * verticalScale, column, palette.dim, 9 * verticalScale);
+      if (lock) text(lock.progress === 1 ? "VERROUILLÉ" : `ACQUISITION ${Math.floor(lock.progress * 100)} %`, right, status + 18 * verticalScale, column);
     }
     // The reticle keeps its physical size and position independently of reserved UI space.
     ctx.lineWidth = Math.max(.5, scale);
@@ -177,7 +207,7 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
     ctx.shadowOffsetY = scale;
     // The host supplies the true aim point. Do not recenter or clamp an absent/offscreen one.
     const { x, y } = frame.reticle;
-    if (finite(x) && finite(y) && x >= 0 && x <= width && y >= 0 && y <= height) {
+    if (onScreen(frame.reticle)) {
       const r = 7 * scale, arm = 3 * scale;
       if (family === "feral") {
         line([[x - r, y - arm], [x - r - arm, y], [x - r, y + arm]], palette.ink, 0);
@@ -190,6 +220,39 @@ export function drawFpsBiomaskHudV1(ctx: CanvasRenderingContext2D, frame: Readon
         line([[x - r - arm, y], [x - r, y]], palette.ink, 0);
         line([[x + r, y], [x + r + arm, y]], palette.ink, 0);
         line([[x, y - r - arm], [x, y - r]], palette.ink, 0);
+      }
+      if (laserActive) {
+        // Three designation points, not three free rays or an inferred target hit.
+        const offsets = [[0, -4.5], [-4, 3], [4, 3]] as const;
+        const strength = frame.laser?.intensity === undefined ? 1 : unit(frame.laser.intensity);
+        ctx.globalAlpha = strength;
+        for (let i = 0; i < offsets.length; i++) {
+          const color = frame.laser?.colors?.[i];
+          ctx.fillStyle = typeof color === "string" && /^#[\da-f]{6}$/i.test(color) ? color : "#ff2a1a";
+          const dot = 1.8 * scale;
+          ctx.fillRect(x + offsets[i][0] * scale - dot / 2, y + offsets[i][1] * scale - dot / 2, dot, dot);
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+    if (lock) {
+      // Authored family graphics reflect one native lock. They never acquire another actor.
+      const radius = (22 - lock.progress * 8) * scale;
+      const center = lock.point;
+      const vertices = [-Math.PI / 2, Math.PI / 6, Math.PI * 5 / 6].map(angle =>
+        [center.x + Math.cos(angle) * radius, center.y + Math.sin(angle) * radius] as const);
+      const blend = (a: readonly [number, number], b: readonly [number, number], t: number) =>
+        [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] as const;
+      for (let i = 0; i < 3; i++) {
+        const p = vertices[i], previous = vertices[(i + 2) % 3], next = vertices[(i + 1) % 3];
+        if (family === "avp") {
+          line([blend(p, previous, .2), p, blend(p, next, .2)], palette.ink, 0);
+          if (lock.progress === 1) line([blend(p, next, .3), blend(p, next, .7)], palette.ink, 0);
+        } else if (family === "feral") {
+          line([blend(p, previous, .24 + lock.progress * .08), p, blend(p, next, .24 + lock.progress * .08)], palette.ink, 0);
+        } else {
+          line([p, blend(p, next, .25 + lock.progress * .75)], palette.ink, 0);
+        }
       }
     }
   } finally {

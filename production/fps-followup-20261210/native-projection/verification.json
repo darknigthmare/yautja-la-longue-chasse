@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "baselineCommit": "f92ec49e",
+  "generatedAt": "2026-12-10T19:00:27.968Z",
+  "sourceSha256": {
+    "app/game/fps/huntFirstPersonV1.ts": "39c69fd1b2eb2d4d61eb771c4014b931d461775c07e11ef99208e70f33c43186",
+    "tests/hunt-first-person-v1.test.mjs": "2268f15fda36002f6ed44ca51c924c2f37aa4f768839439e5edd1826f69e212f"
+  },
+  "scope": "Native corridor presentation helpers; no gameplay, collision, host UI, save or settlement edits.",
+  "checks": [
+    {
+      "command": "node --experimental-strip-types tests/hunt-first-person-v1.test.mjs",
+      "exitCode": 0,
+      "tests": 23,
+      "passed": 23,
+      "log": "unit.log"
+    },
+    {
+      "command": "npx eslint app/game/fps/huntFirstPersonV1.ts tests/hunt-first-person-v1.test.mjs",
+      "exitCode": 0,
+      "log": "lint.log"
+    },
+    {
+      "command": "git diff --check -- app/game/fps/huntFirstPersonV1.ts tests/hunt-first-person-v1.test.mjs",
+      "exitCode": 0
+    }
+  ],
+  "limits": [
+    "The extrusion width is a drawing convention, not a third play axis or a collision change.",
+    "Diagnostics use declared technical rectangles and marker sources, not a played host or a gameplay capture.",
+    "Browser and artistic qualification must be recorded separately after the hosts are rebuilt."
+  ]
+}

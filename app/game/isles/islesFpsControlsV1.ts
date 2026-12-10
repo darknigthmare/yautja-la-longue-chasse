@@ -53,12 +53,12 @@ export function islesFpsStickLookV1(current:IslesFpsControlV1,axes:readonly numb
 /** The reticle ray intersects the same target spheres and opaque world used by projectiles.
  * It selects a point on the ray, without rotating toward a nearby target.
  */
-export function aimIslesFpsV1(feet:IslesFpsPointV1,view:IslesFirstPersonViewV1,targets:readonly IslesFpsTargetV1[],clear:(a:IslesFpsPointV1,b:IslesFpsPointV1)=>boolean,range=80):{point:IslesFpsPointV1;targetId:string|null;distance:number} {
+export function aimIslesFpsV1(feet:IslesFpsPointV1,view:IslesFirstPersonViewV1,targets:readonly IslesFpsTargetV1[],clear:(a:IslesFpsPointV1,b:IslesFpsPointV1)=>boolean,range=80):{point:IslesFpsPointV1;targetId:string|null;distance:number;hit:"range"|"terrain"|"target"} {
   const ray=islesFirstPersonRayV1(feet,view),limit=Math.max(.5,Math.min(120,finite(range))),at=(d:number)=>({x:ray.origin.x+ray.direction.x*d,y:ray.origin.y+ray.direction.y*d,z:ray.origin.z+ray.direction.z*d});
-  let wall=limit,previous=ray.origin,previousDistance=0;
+  let wall=limit,previous=ray.origin,previousDistance=0,hit:"range"|"terrain"|"target"="range";
   for(let d=Math.min(.35,limit);;d=Math.min(limit,d+.35)){
     const next=at(d);
-    if(!clear(previous,next)){let lo=previousDistance,hi=d;for(let i=0;i<8;i++){const middle=(lo+hi)/2;if(clear(previous,at(middle)))lo=middle;else hi=middle;}wall=lo;break;}
+    if(!clear(previous,next)){let lo=previousDistance,hi=d;for(let i=0;i<8;i++){const middle=(lo+hi)/2;if(clear(previous,at(middle)))lo=middle;else hi=middle;}wall=lo;hit="terrain";break;}
     if(d>=limit)break;previous=next;previousDistance=d;
   }
   let distance=wall,targetId:string|null=null;
@@ -70,5 +70,5 @@ export function aimIslesFpsV1(feet:IslesFpsPointV1,view:IslesFirstPersonViewV1,t
     const entry=Math.max(.02,along-Math.sqrt(Math.max(0,r*r-perpendicular))),hit=entry+Math.min(.03,r*.1);
     if(hit<distance&&clear(ray.origin,at(hit))){distance=hit;targetId=t.id;}
   }
-  return {point:at(distance),targetId,distance};
+  return {point:at(distance),targetId,distance,hit:targetId?"target":hit};
 }

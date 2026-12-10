@@ -12,13 +12,21 @@ import { createWeaponMechanicsState, selectWeaponMechanism, tickWeaponMechanics,
   requestWeaponMechanismFire, weaponMechanismMessage, weaponMeleeDeploymentSeconds, isWeaponMechanicsSnapshot,
   resolveWeaponModelGameplay, resolveWeaponModelAttack, weaponModelChargeRatio, weaponModelImpactControl,
   weaponModelAmmunitionCapacity, weaponModelMeleeWeaponFor, weaponSonicConeContains,
-  type WeaponModelGameplay, type WeaponMechanicsState } from "../systems/weaponModelGameplay";
+  applyWeaponBleed, tickWeaponBleed,
+  type WeaponModelGameplay, type WeaponMechanicsState, type WeaponBleedState } from "../systems/weaponModelGameplay";
 
 /** Authored conversion, not a canonical measurement. 40 side-view pixels are one metre. */
 export const ISLES_HUNT_PIXELS_PER_METRE_V268 = 40;
 export interface IslesPointV268 { x: number; y: number; z: number }
-export interface IslesArsenalTargetV268 extends IslesPointV268 { id: string; radius?: number; dead?: boolean; armed?: boolean; health?:number }
-export interface IslesWeaponHitV268 { targetId: string; amount: number; weapon: WeaponId | "netgun" | "snare"; melee: boolean; restrain: number; pull: number; knockback?:number; verticalKnockback?:number; hitStun?:number; breaksGuard?:boolean; source?:"hunter"|"hound"|"companion" }
+export interface IslesArsenalTargetV268 extends IslesPointV268 { id: string; radius?: number; dead?: boolean; active?:boolean; armed?: boolean; health?:number }
+export interface IslesWeaponHitV268 { targetId: string; amount: number; weapon: WeaponId | "netgun" | "snare"; melee: boolean; restrain: number; pull: number; knockback?:number; verticalKnockback?:number; hitStun?:number; breaksGuard?:boolean; source?:"hunter"|"hound"|"companion";
+  /** One-step receipt for a model-authored blade contact, never proof that damage was accepted. */
+  bleedContactId?:number;
+  /** Pulses re-enter the host's ordinary damage/death path and cannot apply another wound. */
+  status?:"bleeding";
+}
+export interface IslesWeaponHitFeedbackV268 { accepted:boolean; healthBefore:number; healthAfter:number; active?:boolean; dead?:boolean }
+interface IslesBleedContactV268 { targetId:string; weaponId:WeaponId; modelId:string }
 export interface IslesProjectileV268 extends IslesPointV268 {
   id: number; weapon: WeaponId; vx: number; vy: number; vz: number; travelled: number; remaining: number;
   attack: ResolvedHunterWeaponAttack; hit: string[]; returning: boolean; dropped: boolean;
@@ -37,6 +45,9 @@ export interface IslesEquipmentV268 {
   /** Present only for an explicitly model-aware live session; never a campaign sidecar. */
   modelProfiles?:Readonly<Record<WeaponId,WeaponModelGameplay>>;
   weaponMechanics?:WeaponMechanicsState;
+  /** Live model-aware wounds only; no campaign persistence or secondary health simulation. */
+  weaponBleeding?:Record<string,WeaponBleedState>;
+  pendingBleedContacts?:Record<number,IslesBleedContactV268>;
 }
 export interface IslesEquipmentInputV268 {
   dt: number; actor: IslesPointV268 & {facing: number; grounded: boolean; running?: boolean}; loadout: Loadout;
@@ -81,8 +92,39 @@ export function createIslesEquipmentV268(loadout: Loadout,options:IslesEquipment
     })) as Record<WeaponId,WeaponModelGameplay>);
     const weapon=loadout.weaponIds[0];
     state.weaponMechanics=selectWeaponMechanism(createWeaponMechanicsState(),state.modelProfiles[weapon],state.ammo[weapon]??-1);
+    state.weaponBleeding={};state.pendingBleedContacts={};
   }
   return state;
+}
+/** Confirm after the host has applied this hit, including its guard/armour/death rules.
+ * A geometric hit request, a blocked blow, a throw, or a duplicate receipt cannot start bleeding.
+ */
+export function confirmIslesWeaponHitV268(state:IslesEquipmentV268,hit:IslesWeaponHitV268,feedback:IslesWeaponHitFeedbackV268):boolean{
+  if(state.weaponBleeding&&(feedback.dead||Number.isFinite(feedback.healthAfter)&&feedback.healthAfter<=0))delete state.weaponBleeding[hit.targetId];
+  const id=hit.bleedContactId,contact=id===undefined?undefined:state.pendingBleedContacts?.[id];
+  if(!state.modelProfiles||!state.weaponBleeding||!contact||contact.targetId!==hit.targetId||contact.weaponId!==hit.weapon||!hit.melee||hit.status)return false;
+  delete state.pendingBleedContacts![id!];
+  if(feedback.accepted!==true||feedback.active===false||feedback.dead||!Number.isFinite(feedback.healthBefore)||!Number.isFinite(feedback.healthAfter)||
+    feedback.healthBefore<=0||feedback.healthAfter<=0||feedback.healthAfter>=feedback.healthBefore)return false;
+  const bleeding=applyWeaponBleed(state.weaponBleeding[contact.targetId],contact.weaponId,contact.modelId);
+  if(!bleeding)return false;
+  state.weaponBleeding[contact.targetId]=bleeding;
+  return true;
+}
+function stepModelBleeding(state:IslesEquipmentV268,input:IslesEquipmentInputV268,out:IslesEquipmentStepV268,dt:number):void{
+  if(!state.modelProfiles||!state.weaponBleeding)return;
+  // The host consumes contacts synchronously after each step; an unacknowledged request is not a wound.
+  state.pendingBleedContacts={};
+  const targets=new Map(input.targets.map(target=>[target.id,target]));
+  for(const [id,wound]of Object.entries(state.weaponBleeding)){
+    const target=targets.get(id);
+    // Missing entities have left this live simulation; reusing their ID must not revive an old wound.
+    if(!target||target.dead||target.health!==undefined&&target.health<=0){delete state.weaponBleeding[id];continue;}
+    if(target.active===false||input.health<=0)continue;
+    const result=tickWeaponBleed(wound,dt);
+    if(result.state)state.weaponBleeding[id]=result.state;else delete state.weaponBleeding[id];
+    if(result.damage>0)out.hits.push({targetId:id,amount:result.damage,weapon:wound.weaponId,melee:true,restrain:0,pull:0,status:"bleeding"});
+  }
 }
 function attackFor(state:IslesEquipmentV268,weapon: WeaponId, seconds=0): ResolvedHunterWeaponAttack {
   if(state.modelProfiles)return resolveWeaponModelAttack(weapon,state.weapons[weapon],seconds,state.modelProfiles[weapon].modelId);
@@ -140,6 +182,7 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
   const out:IslesEquipmentStepV268={hits:[],events:[],healed:0,noise:0,dodgeSpeed:0,fired:[],bounce:0};
   if(input.paused)return out;
   const dt=Number.isFinite(input.dt)?Math.max(0,Math.min(.05,input.dt)):0;
+  stepModelBleeding(state,input,out,dt);
   state.time+=dt;
   const plasma=input.plasma??{plasmaHeat:34,plasmaCoolPerSecond:12,plasmaOverheat:100};
   if(state.modelProfiles){
@@ -190,7 +233,12 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
       if(d>.5&&(dx*fx+dz*fz)/d<.3||!input.clear(origin,{...target,y:target.y+1})||!canHuntMeleeHitTarget(state.melee,target.id))continue;
       if(swing.kind==="aerial")out.bounce=285/PX;
       state.melee=registerHuntMeleeTargetHit(state.melee,target.id);const c=impactFor(state,id,state.melee.profile?.modelId);
-      out.hits.push({targetId:target.id,amount:swing.isExecution?Math.max(swing.damage,target.health??0):swing.damage,weapon:id,melee:true,restrain:Math.max(c.restrainSeconds,swing.hitStunSeconds),pull:c.pullSpeedPx/PX,knockback:Math.max(swing.knockbackSpeed,c.pushSpeedPx)/PX,verticalKnockback:-swing.verticalKnockbackSpeed/PX,hitStun:swing.hitStunSeconds,breaksGuard:swing.breaksGuard});
+      const hit:IslesWeaponHitV268={targetId:target.id,amount:swing.isExecution?Math.max(swing.damage,target.health??0):swing.damage,weapon:id,melee:true,restrain:Math.max(c.restrainSeconds,swing.hitStunSeconds),pull:c.pullSpeedPx/PX,knockback:Math.max(swing.knockbackSpeed,c.pushSpeedPx)/PX,verticalKnockback:-swing.verticalKnockbackSpeed/PX,hitStun:swing.hitStunSeconds,breaksGuard:swing.breaksGuard};
+      const modelId=state.melee.profile?.modelId;
+      if(state.modelProfiles&&state.pendingBleedContacts&&!swing.isThrow&&modelId&&resolveWeaponModelGameplay(id,modelId).bleeding){
+        hit.bleedContactId=++state.sequence;state.pendingBleedContacts[hit.bleedContactId]={targetId:target.id,weaponId:id,modelId};
+      }
+      out.hits.push(hit);
     }
   }
   const chargeable=model?weaponModelChargeRatio(weapon,1,model.modelId)>0:hunterWeaponChargeRatio(weapon,1)>0;

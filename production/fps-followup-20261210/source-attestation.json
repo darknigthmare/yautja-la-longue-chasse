@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T19:19:58.894Z",
+  "baseCommit": "f92ec49e46e37426de50c5a5904c5fb6d568fc7e",
+  "inputUnionCount": 1407,
+  "servedAssetUnionCount": 223,
+  "assetIdentity": "Every served buffer has SHA256 and SHA1 Git blob equal to the captured base-commit expected blob. No art changes are part of this follow-up.",
+  "pairwise": [
+    {
+      "a": "clan",
+      "b": "campaign",
+      "sharedInputCount": 879,
+      "mismatches": []
+    },
+    {
+      "a": "clan",
+      "b": "isles",
+      "sharedInputCount": 883,
+      "mismatches": []
+    },
+    {
+      "a": "campaign",
+      "b": "isles",
+      "sharedInputCount": 879,
+      "mismatches": []
+    }
+  ],
+  "currentInputMismatches": [],
+  "currentAssetMismatches": [],
+  "bundles": [
+    {
+      "host": "clan",
+      "report": "production/fps-followup-20261210/clan-final/followup.json",
+      "bundles": {
+        "/fps-followup.js": "61dbae83ad7a7acacc65188d8adbbac0c23a56ffee76e20d71f0cc6fed449e66",
+        "/fps-followup.css": "6764a5240d88fa35db508214afb856be39b006b181ced890de76d0d66fe967b4"
+      }
+    },
+    {
+      "host": "campaign",
+      "report": "production/fps-followup-20261210/campaign-final/followup.json",
+      "bundles": {
+        "/fps-followup.js": "64c23205076ca99c3c97b8296c5307d18fcc8d2d55c84bb3f002dd537a699f02",
+        "/fps-followup.css": "49a086a8d23acb9e11e0392c886689d1d402d002fbd33935a417737a29f40592"
+      }
+    },
+    {
+      "host": "isles",
+      "report": "production/fps-followup-20261210/isles-final/followup.json",
+      "bundles": {
+        "/fps-followup.js": "6ee0778b196bce2e472455fb697e2e25b6b3a887a9633827c526e8737d73a8e5",
+        "/fps-followup.css": "2e094860dc29997b8af79aeea35fad74d0cb964c2a069d2db1a665872c47b89e"
+      }
+    }
+  ]
+}

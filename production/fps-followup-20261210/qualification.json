@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T19:19:58.894Z",
+  "status": "PASS_TARGETED_UI_VISUAL_REVIEW_LIMITED",
+  "baseCommit": "f92ec49e46e37426de50c5a5904c5fb6d568fc7e",
+  "totals": {
+    "contexts": 3,
+    "passedChecks": 17,
+    "failedChecks": 0,
+    "captureRecords": 20,
+    "rawFinalPngs": 40,
+    "selectedFinalPngs": 7,
+    "baselinePngs": 4
+  },
+  "runs": [
+    {
+      "host": "clan",
+      "command": "FPS_FOLLOWUP_HOST=clan FPS_FOLLOWUP_OUTPUT=production/fps-followup-20261210/clan-final node scripts/qa-fps-followup-20261210.mjs",
+      "report": "production/fps-followup-20261210/clan-final/followup.json",
+      "status": "PASS_TARGETED_UI_VISUAL_REVIEW_SEPARATE",
+      "technicalPass": true,
+      "startedAt": "2026-12-10T19:08:57.697Z",
+      "finishedAt": "2026-12-10T19:10:09.677Z",
+      "browser": "154.0.8037.57",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "checks": [
+        {
+          "name": "actual native host and off-center pointer reticle; backing/CSS aspect preserved",
+          "status": "PASS"
+        },
+        {
+          "name": "actual optical button cycles 1/2/4/1; world focal changes while native position/stock and pointer reticle stay stable",
+          "status": "PASS"
+        },
+        {
+          "name": "trusted Canvas wheel controls native optical zoom and consumes only its enabled event",
+          "status": "PASS"
+        },
+        {
+          "name": "real native aim enables tri-laser; any displayed lock/progress/range comes from actual native state",
+          "status": "PASS"
+        },
+        {
+          "name": "real mask-off action resets and disables optics, tri-laser and lock",
+          "status": "PASS"
+        },
+        {
+          "name": "classic native Canvas wheel is not intercepted by FPS optics",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 7,
+      "rawPngs": 14,
+      "sourceInputCount": 1079,
+      "servedAssetCount": 170
+    },
+    {
+      "host": "campaign",
+      "command": "FPS_FOLLOWUP_HOST=campaign FPS_FOLLOWUP_OUTPUT=production/fps-followup-20261210/campaign-final node scripts/qa-fps-followup-20261210.mjs",
+      "report": "production/fps-followup-20261210/campaign-final/followup.json",
+      "status": "PASS_TARGETED_UI_VISUAL_REVIEW_SEPARATE",
+      "technicalPass": true,
+      "startedAt": "2026-12-10T19:10:25.962Z",
+      "finishedAt": "2026-12-10T19:10:57.345Z",
+      "browser": "154.0.8037.57",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        {
+          "name": "actual native host and off-center pointer reticle; backing/CSS aspect preserved",
+          "status": "PASS"
+        },
+        {
+          "name": "actual optical button cycles 1/2/4/1; world focal changes while native position/stock and pointer reticle stay stable",
+          "status": "PASS"
+        },
+        {
+          "name": "trusted Canvas wheel controls native optical zoom and consumes only its enabled event",
+          "status": "PASS"
+        },
+        {
+          "name": "real native aim enables tri-laser; any displayed lock/progress/range comes from actual native state",
+          "status": "PASS"
+        },
+        {
+          "name": "real mask-off action resets and disables optics, tri-laser and lock",
+          "status": "PASS"
+        },
+        {
+          "name": "classic native Canvas wheel is not intercepted by FPS optics",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 7,
+      "rawPngs": 14,
+      "sourceInputCount": 1101,
+      "servedAssetCount": 120
+    },
+    {
+      "host": "isles",
+      "command": "FPS_FOLLOWUP_HOST=isles FPS_FOLLOWUP_OUTPUT=production/fps-followup-20261210/isles-final node scripts/qa-fps-followup-20261210.mjs",
+      "report": "production/fps-followup-20261210/isles-final/followup.json",
+      "status": "PASS_TARGETED_UI_VISUAL_REVIEW_SEPARATE",
+      "technicalPass": true,
+      "startedAt": "2026-12-10T19:15:34.575Z",
+      "finishedAt": "2026-12-10T19:16:14.672Z",
+      "browser": "154.0.8037.57",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        {
+          "name": "real WebGL2 host, equipped caster and independent fixed aim",
+          "status": "PASS"
+        },
+        {
+          "name": "real Isles optical cycle magnifies the actual Three projection and keeps physical post/camera/stocks",
+          "status": "PASS"
+        },
+        {
+          "name": "actual Isles aim laser and measured ray range, with no invented acquisition lock",
+          "status": "PASS"
+        },
+        {
+          "name": "actual Isles mask-off resets optics and suppresses laser/lock",
+          "status": "PASS"
+        },
+        {
+          "name": "actual pointer-lock request and browser result recorded honestly",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 6,
+      "rawPngs": 12,
+      "sourceInputCount": 989,
+      "servedAssetCount": 95
+    }
+  ],
+  "pointerLock": {
+    "requestedVia": "Actual accessible button click from Playwright trusted input",
+    "granted": true,
+    "scope": "Browser support/permission observation only; no pointerlockchange event or lock property is fabricated."
+  },
+  "framing": [
+    {
+      "host": "clan",
+      "framing": {
+        "x": 63,
+        "y": 102.53125,
+        "width": 1154,
+        "height": 648,
+        "bottom": 750.53125,
+        "backingWidth": 1154,
+        "backingHeight": 648,
+        "viewportWidth": 1280,
+        "viewportHeight": 900
+      },
+      "relativeAspectError": 0
+    },
+    {
+      "host": "campaign",
+      "framing": {
+        "x": 1,
+        "y": 151,
+        "width": 388,
+        "height": 607.671875,
+        "bottom": 758.671875,
+        "backingWidth": 388,
+        "backingHeight": 608,
+        "viewportWidth": 390,
+        "viewportHeight": 844
+      },
+      "relativeAspectError": 0.0005396792763158187
+    }
+  ],
+  "scope": [
+    "Actual component hosts IslesModeV1 (unmodified WebGL2 renderer through software SwiftShader), AmengiCampaignV1 and ClanWarOperationsV115 using the existing explicitly synthetic owner fixtures. No full GameClient, multiplayer service, physical hardware or performance qualification.",
+    "Existing QA setters are exposed by the Isles QA flag but never called to arrange position, time, resources, damage, targets or terminal outcomes.",
+    "Native optical magnification changes focal length around the camera axis/horizon, with correctly mapped pointer reticle. Isles independent angular aim and actual Three projection are verified at each zoom.",
+    "Trusted wheel events are observed without cancellation/redispatch by the checker. Pointer lock is requested by the real accessible button and granted by this browser; Escape releases it.",
+    "Saignement Samurai is covered by separate source/engine tests in bleeding/. No browser bleed/poison success is claimed."
+  ],
+  "sourceAttestation": "production/fps-followup-20261210/source-attestation.json",
+  "visualReview": "production/fps-followup-20261210/visual-review.json",
+  "historicalVisualFailure": "production/fps-followup-20261210/isles-superseded-overlap/",
+  "boundedRepair": "production/fps-followup-20261210/css-overlap-fix.json",
+  "previousQualifiedProofs": "production/fps-20261210/qualification.json",
+  "rootChecks": "Build/types/lint, projection/HUD/native-lock and model-aware bleeding tests are separate parent-owned proofs; not merged into these 17 browser controls."
+}

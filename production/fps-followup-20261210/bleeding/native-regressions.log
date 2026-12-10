@@ -1,0 +1,84 @@
+$ node tests/isles-free-hunt-v1.test.mjs
+✔ Verdant is generated from data: 1000 × 1000 tiles, deterministic, and every site and point reachable on foot (453.126266ms)
+✔ the main places stand 120 to 250 tiles or more apart, as in the level design metrics (0.47194ms)
+✔ the canopy trial runs over continuous trees, above the ground (0.332334ms)
+✔ the windowed path search crosses a ford and refuses windows that are too large (2.781816ms)
+✔ islesV1 profile: own key, migration from nothing or damage, JSON round trip (2.46551ms)
+✔ reputation follows the honor thresholds, less the levels lost to grave faults (0.209998ms)
+✔ the day lasts 24 minutes: 1 real minute is 1 hour; night falls at 20 h (0.896886ms)
+✔ the population appears around the hunter: four poachers at the camp, deterministic (18.516358ms)
+✔ contracts of the altar: read at the altar, filled by the matching kill (8.064587ms)
+✔ code: killing a non-combatant is a grave fault (honor − 100, reputation − 1) and raises the alert (2.941431ms)
+✔ an armed kill unseen at the blade, its trophy taken in 4 s, then delivered at the lair for + 20 % (7.208079ms)
+✔ death drops the carried trophies on the spot; the hunter rises at the lair and can take them back (3.643813ms)
+✔ alert: an armed poacher reports a visible hunter after 3 s; outside the search zone the marks fall back to 0 (16.240778ms)
+✔ rentrer vivant au repaire efface toutes les marques (2.355912ms)
+✔ mission I-MP-01 « L’appât »: altar, camp, three traces, the radio, the chief at the blade, the contract of H. (4.730204ms)
+✔ fragments of the altar are collected once each (1.782392ms)
+✔ the canopy trial: nine rings in order above 6 m, timed, with a medal once (16.57741ms)
+✔ the trial fails when the hunter touches the ground (1.021955ms)
+✔ bounty: Le Prédicateur patrols with two escorts; killing him claims the bounty once (2.355521ms)
+✔ legendary: the Roi-de-Verdant appears only on a moonless night, alert 0, near its territory (3.48161ms)
+✔ a session is deterministic for a seed and the same inputs (28.863679ms)
+✔ review: a resumed profile keeps the contracts accepted today, whatever the seed of the new session (1.365078ms)
+✔ review: the bounty leaves its first waypoint and walks its round (18.099825ms)
+✔ review: an animal on the ground cannot bite a hunter standing 7 m above it (0.869209ms)
+✔ the rack behind the waterfall equips the action carried back into Verdant (2.461454ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 615.340932
+
+
+EXIT 0
+$ node tests/isles-reverse-hunt-v1.test.mjs
+✔ every human tile path of the plan exists: arrival to each piece spot, the mast and the extraction (23.884626ms)
+✔ a match has 5 distinct roles out of 6, and each piece at one of its 3 spots, from the seed (3.47085ms)
+✔ left alone, the AI team finds the 3 pieces, calls from the mast, and escapes on the seaplane (157.267553ms)
+✔ the hunter downs an armed human, then takes his trophy in 6 to 12 s with the cloak off (39.635569ms)
+✔ a downed human bleeds out after 30 s unless an ally revives him, twice as fast for the medic (39.291748ms)
+✔ code: a surrendered human is never auto-targeted, and striking one loses the match at once (3.882291ms)
+✔ a surrendered human carries no piece, cannot call, re-arms after 90 s and counts half at the extraction (46.032635ms)
+✔ self-destruct: 10 s to leave the radius, those inside are eliminated (262.107789ms)
+✔ a Yautja that does not trigger the self-destruct is simply shot down (7.466479ms)
+✔ at 15:00 with no escape, two humans alive hold the island; fewer gives the hunt to the Yautja (3.271996ms)
+✔ all humans killed with every trophy taken is a perfect hunt (0.416581ms)
+✔ detection: cloaked and still is seen from 6 m, uncloaked from 26 m, water reveals (0.378691ms)
+✔ the match is deterministic for a seed and the same inputs (32.609425ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 630.374181
+
+
+EXIT 0
+$ node tests/isles-boss-v1.test.mjs
+✔ the data: each phase has a sight or is disarmed, each attack its cadence, range, damage and accuracy (1.864177ms)
+✔ Kost, phase 1: her thermal sight sees the camouflaged hunter at short range only (1.404419ms)
+✔ Kost: phases by health; phase 2 closes the doors and gases the room; the gas hurts on the floor, not up high, then stops (1.195541ms)
+✔ Kost, phase 3: the knife strikes only at arm's length; killed, she gives her trophy and honour (0.569874ms)
+✔ Hale, phase 1: the stolen mask sees through the camouflage; blows to the body are held; the shoulder gun destroyed brings phase 2 (0.735818ms)
+✔ Hale, phase 3: the old man never attacks nor dies of blows; he waits for the choice (0.807974ms)
+✔ the three choices and their effects; a blow finishes him, walking away leaves him to the cold (0.636437ms)
+✔ determinism: the same seed and inputs give the same fight; another seed other shots (2.971083ms)
+✔ the leash: the boss never follows the hunter out of its arena (1.231527ms)
+✔ the heat gauge: it falls in the cold of the glacier, faster in a blizzard, rises by a source, and hurts when empty (3.447385ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22.356694
+
+
+EXIT 0

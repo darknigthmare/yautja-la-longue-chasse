@@ -258,3 +258,13 @@ Ordre de travail recommandé : finir la recette des deux hôtes et de leur admis
 - Créations et méthode : [guide gamedev](GAMEDEV_AGENT_GUIDE.md), [culture yautja](campagne/culture-yautja/README.md), [fiche de relecture](campagne/culture-yautja/RELECTURE_DES_CREATIONS.md).
 
 Les anciennes branches et PR consultées sont des références historiques. Elles ne sont pas des fonctionnalités fusionnées dans cette base. Leur code ou leurs anciennes attestations ne doivent pas servir de preuve de la livraison présente sans être retrouvés, intégrés et vérifiés à nouveau.
+
+## 18. Suite ciblée après `f92ec49e`
+
+La [note de suite du 10 décembre](gameplay/fps-followup-20261210.md) complète les limites identifiées dans le bilan précédent, qui reste inchangé. Les contrats suivants sont implémentés et leurs preuves ciblées y sont attribuées :
+
+- Passage natif : labels regroupés dans six boîtes bornées, ancres réelles conservées ; plateformes représentées par leurs dessus, fronts, dessous et côtés, palette native avec ombres originales de lisibilité. L'extrusion est une présentation du passage X/Y, sans nouveau terrain Z ni collision.
+- Biomask natif : optique réelle ×1/×2/×4, commande en FPS avec masque porté hors pause, retour ×1 masque retiré. Pointeur manuel réellement respecté ; charge et verrouillage restent soumis à la visée native. Laser actif, progression/point de verrouillage et distance proviennent de l'hôte, sans acquisition fictive. La conversion 40 pixels/mètre est une convention de jeu ; une fin de rayon sans intersection ne devient pas une distance mesurée.
+- Îles compatibles avec les modèles : saignement partagé du katana Samurai confirmé après dégâts effectifs sur cible survivante/active, puis impulsions via la voie normale des dégâts. L'effet ne vient ni du seul nom d'arme ni d'une requête bloquée. L'option absente garde les anciens états. Aucun profil de poison partagé n'est établi ; aucun poison n'est annoncé livré.
+
+Ces ajouts ne changent pas le périmètre des hôtes, les restrictions de lieux, les sauvegardes ni la provenance originale du HUD et des poses. La suite compte **298/298 tests ciblés dans 26 fichiers et 17 contrôles UI uniques, avec 40 PNG bruts ; build/types/lint réussis**. Le saignement possède ses tests moteur et retours de boss, sans preuve UI de blessure ni poison livré. La relecture des vues Cinder ×1/×4 et du HUD des Îles reste limitée aux images observées. Le fond natif reste une illustration 2D : le zoom du monde projeté ne le transforme pas en décor 3D complet. Les [preuves de cette suite](gameplay/fps-followup-20261210.md#bilan-et-preuves) ne requalifient pas le bilan antérieur ; aucune victoire complète, validation de tout le jeu ou certification visuelle 1:1 n'est annoncée.

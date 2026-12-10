@@ -29,7 +29,7 @@ function recorder() {
     moveTo(...values) { path.push(["move", ...values]); },
     lineTo(...values) { path.push(["line", ...values]); },
     stroke() { calls.push({ kind: "stroke", path: structuredClone(path), ink: this.strokeStyle, width: this.lineWidth, blur: this.shadowBlur, shadowY: this.shadowOffsetY }); },
-    fillRect(x, y, width, height) { calls.push({ kind: "rect", x, y, width, height, alpha: this.globalAlpha }); },
+    fillRect(x, y, width, height) { calls.push({ kind: "rect", x, y, width, height, alpha: this.globalAlpha, ink: this.fillStyle }); },
     measureText(text) { return { width: text.length * Number(this.font.match(/([\d.]+)px/)?.[1] ?? 10) * .6 }; },
     fillText(text, x, y, maxWidth) { calls.push({ kind: "text", text, x, y, maxWidth, font: this.font, ink: this.fillStyle, measured: this.measureText(text).width, blur: this.shadowBlur, shadowY: this.shadowOffsetY }); },
   };
@@ -179,4 +179,88 @@ test("Réserve saturée ou invalide : pas de débordement ; masque, brouillage e
   assert.throws(() => drawFpsBiomaskHudV1(r.ctx, frozen), /context unavailable/);
   assert.deepEqual(r.state(), r.initial);
   assert.deepEqual(reticle, { x: 800, y: 470 });
+});
+
+test("Le tri-point exige le laser natif actif et respecte ses trois couleurs, intensité et vrai point", () => {
+  const reticle = { x: 800, y: 470 };
+  const laser = Object.freeze({ active: true, colors: Object.freeze(["#112233", "#445566", "#778899"]), intensity: .35 });
+  const frame = Object.freeze(base({ reticle: Object.freeze(reticle), laser }));
+  const r = paint(frame), dots = r.calls.filter(c => c.kind === "rect" && c.y > 320);
+  assert.equal(dots.length, 3);
+  assert.deepEqual(dots.map(c => c.ink), [...laser.colors]);
+  assert.ok(dots.every(c => c.alpha === .35 && c.width === c.height));
+  const meanX = dots.reduce((sum, c) => sum + c.x + c.width / 2, 0) / 3;
+  assert.ok(Math.abs(meanX - reticle.x) < 1e-8);
+  for (const active of [false, undefined]) {
+    const absent = paint(base({ reticle, laser: active === undefined ? undefined : { ...laser, active } }));
+    assert.equal(absent.calls.filter(c => c.kind === "rect" && c.y > 320).length, 0);
+    assert.equal(labels(absent).includes("LASER ACTIF"), false);
+  }
+  assert.ok(labels(r).includes("LASER ACTIF"));
+  assert.ok(labels(paint(base({ laser: { active: false } }))).includes("LASER ÉTEINT"));
+  assert.deepEqual(r.state(), r.initial);
+});
+
+test("Le triangle et les glyphes reflètent uniquement une acquisition native valide, sans timer", () => {
+  for (const maskId of ["jungle", "scar", "feral"]) {
+    const point = Object.freeze({ x: 800, y: 470 }), laser = Object.freeze({ active: true });
+    const frame = Object.freeze(base({ maskId, laser, plasmaLock: Object.freeze({ point, progress: .37 }) }));
+    const acquiring = paint(frame), locked = paint({ ...frame, plasmaLock: { point, progress: 1 } });
+    assert.ok(labels(acquiring).includes("ACQUISITION 37 %"));
+    assert.ok(labels(locked).includes("VERROUILLÉ"));
+    assert.notDeepEqual(acquiring.calls, locked.calls);
+    assert.deepEqual(paint(frame).calls, acquiring.calls, "a repeated frame never advances acquisition");
+    const lockPaths = acquiring.calls.filter(c => c.kind === "stroke" && c.path.some(([, x]) => x > 750));
+    assert.equal(lockPaths.length, 3, `${maskId}: three corners/sides of one source lock`);
+    assert.deepEqual(point, { x: 800, y: 470 });
+  }
+  const point = { x: 800, y: 470 };
+  for (const plasmaLock of [null, { point, progress: NaN }, { point, progress: -1 }, { point, progress: 1.01 }, { point: { x: Infinity, y: 470 }, progress: 1 }, { point: { x: -1, y: 470 }, progress: .5 }]) {
+    const r = paint(base({ laser: { active: true }, plasmaLock }));
+    assert.equal(labels(r).some(t => /ACQUISITION|VERROUILLÉ|RECHERCHE/.test(t)), false);
+    assert.equal(r.calls.filter(c => c.kind === "stroke" && c.path.some(([, x]) => x > 750)).length, 0);
+  }
+  const inactive = paint(base({ laser: { active: false }, plasmaLock: { point, progress: 1 } }));
+  assert.equal(labels(inactive).some(t => /ACQUISITION|VERROUILLÉ/.test(t)), false);
+  assert.ok(labels(paint(base({ laser: { active: true }, plasmaLock: { point, progress: .9999 } }))).includes("ACQUISITION 99 %"), "an incomplete native lock never announces 100%");
+});
+
+test("Retrait et brouillage suppriment aussi laser, verrouillage et distance ; Canvas restauré", () => {
+  const fields = { laser: { active: true }, plasmaLock: { point: { x: 800, y: 470 }, progress: 1 }, aimDistance: 4.2 };
+  assert.deepEqual(paint(base({ ...fields, worn: false })).calls, []);
+  const jammed = paint(base({ ...fields, jammed: true, insetTop: 120 }));
+  assert.deepEqual(labels(jammed), ["BIOMASK · SIGNAL BROUILLÉ"]);
+  assert.equal(jammed.calls.filter(c => c.kind === "rect" || c.kind === "stroke").length, 0);
+  assert.deepEqual(jammed.state(), jammed.initial);
+});
+
+test("La distance de visée nouvelle prime sur la lecture héritée et null efface une mesure périmée", () => {
+  const real = labels(paint(base({ targetDistance: 55, aimDistance: 4.2 })));
+  assert.ok(real.includes("VISÉE 4.2 m"));
+  assert.equal(real.some(t => /PORTÉE|55/.test(t)), false);
+  for (const aimDistance of [null, NaN, Infinity, -1]) {
+    assert.equal(labels(paint(base({ targetDistance: 55, aimDistance }))).some(t => /VISÉE|PORTÉE/.test(t)), false);
+  }
+  const unknown = labels(paint(base({ heat: null, charge: null, targetDistance: null })));
+  assert.equal(unknown.some(t => /CHALEUR|CHARGE|ACQUISITION|VERROUILLÉ|RECHERCHE|LASER/.test(t)), false);
+  assert.ok(labels(paint(base({ aimDistance: 0 }))).includes("VISÉE 0.0 m"));
+});
+
+test("Les nouvelles lectures respectent insetTop et les mains, sans déplacer réticule ou point verrouillé", () => {
+  for (const [width, height, insetTop] of [[1278, 640, 120], [390, 844, 120], [780, 1688, 240], [390, 270, 120]]) {
+    const frame = base({ width, height, reticle: { x: width * .62, y: height * .74 }, laser: { active: true }, plasmaLock: { point: { x: width * .72, y: height * .74 }, progress: .6 }, aimDistance: 6.7 });
+    const normal = paint(frame), reserved = paint({ ...frame, insetTop });
+    const geometry = r => r.calls.filter(c => c.kind === "stroke" && c.path.every(p => p[2] > height * .5) || c.kind === "rect" && c.y > height * .5);
+    assert.deepEqual(geometry(normal), geometry(reserved));
+    for (const c of reserved.calls.filter(c => c.kind === "text")) {
+      const font = Number(c.font.match(/([\d.]+)px/)?.[1]);
+      assert.ok(c.y >= insetTop && c.y + font + c.blur + c.shadowY < height * .5, c.text);
+    }
+  }
+  const r = recorder(), frame = Object.freeze(base({ laser: Object.freeze({ active: true }), plasmaLock: Object.freeze({ point: Object.freeze({ x: 800, y: 470 }), progress: .5 }), insetTop: 120 }));
+  const before = structuredClone(frame);
+  r.ctx.measureText = () => { throw new Error("context unavailable"); };
+  assert.throws(() => drawFpsBiomaskHudV1(r.ctx, frame), /context unavailable/);
+  assert.deepEqual(frame, before);
+  assert.deepEqual(r.state(), r.initial);
 });

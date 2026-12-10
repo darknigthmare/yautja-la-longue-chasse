@@ -161,19 +161,19 @@
 .play[data-isles-presentation^=fps] .fieldControls{max-height:48px;overflow:auto;flex-wrap:nowrap;white-space:nowrap;pointer-events:auto}
 .play[data-isles-presentation^=fps] .fieldControls>button{flex-shrink:0}
 .nativeDetails>summary{display:none}
-.fpsNativeDetails,.fpsObjectiveDetails{position:absolute;top:338px;z-index:8;max-width:calc(50% - 18px);font-size:11px}
+.fpsNativeDetails,.fpsObjectiveDetails{position:absolute;top:370px;z-index:8;max-width:calc(50% - 18px);font-size:11px}
 .fpsNativeDetails{left:12px}.fpsObjectiveDetails{right:12px}
 .fpsNativeDetails>summary,.fpsObjectiveDetails>summary{cursor:pointer;background:#14251de8;color:#e8efdf;border:1px solid #6c8065;border-radius:4px;padding:5px 7px}
 .play[data-isles-presentation^=fps] .fpsNativeDetails>.status,.play[data-isles-presentation^=fps] .fpsObjectiveDetails>.team{position:static;inset:auto;width:min(300px,calc(100vw - 28px));max-height:24vh;margin-top:4px}
-.fpsNotice{position:absolute;top:385px;left:12px;max-width:min(330px,calc(100% - 24px));z-index:5;font-size:12px;background:#102019b0;margin:0;padding:5px 7px;pointer-events:none}
+.fpsNotice{position:absolute;top:415px;left:12px;max-width:min(330px,calc(100% - 24px));z-index:5;font-size:12px;background:#102019b0;margin:0;padding:5px 7px;pointer-events:none}
 .play[data-isles-photo=true] :is(.fpsOverlay,.fpsLookControls,.fpsNativeDetails,.fpsObjectiveDetails,.fpsNotice){display:none}
 @media(max-width:600px){
   .fpsLookControls{top:68px;width:calc(100% - 16px);max-width:none;gap:3px}
   .fpsLookControls button{padding:5px;font-size:10px}
   .play[data-isles-presentation^=fps] .status,.play[data-isles-presentation^=fps] .team{top:144px;width:calc(50% - 18px);max-height:20vh;font-size:10px;padding:5px}
   .play[data-isles-presentation^=fps] .footer{max-height:100px;bottom:4px}
-  .fpsNativeDetails,.fpsObjectiveDetails{top:272px;font-size:10px}
-  .fpsNotice{top:310px;font-size:11px}
+  .fpsNativeDetails,.fpsObjectiveDetails{top:300px;font-size:10px}
+  .fpsNotice{top:338px;font-size:11px}
 }
 @media (pointer:coarse),(max-width:760px){.touchMove{display:flex}.fieldControls{max-width:100%;max-height:124px;overflow:auto;gap:.25rem}.fieldControls button{min-height:40px}.touchMove button{min-width:42px;min-height:42px}.keys{display:none}}
 

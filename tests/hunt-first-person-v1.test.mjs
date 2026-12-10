@@ -5,8 +5,8 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
-import { canUseHuntFixedPostV1, huntFirstPersonAimV1, huntFirstPersonCameraV1,
-  huntFirstPersonPrimaryActionV1, huntFirstPersonUnavailableV1, huntFixedPostDisplacedV1, projectHuntFirstPersonRectV1, projectHuntFirstPersonSegmentV1, projectHuntFirstPersonV1 } from "../app/game/fps/huntFirstPersonV1.ts";
+import { canUseHuntFixedPostV1, drawHuntFirstPersonV1, huntFirstPersonAimV1, huntFirstPersonCameraV1,
+  layoutHuntFirstPersonMarkersV1, projectHuntFirstPersonPlatformV1, huntFirstPersonPrimaryActionV1, huntFirstPersonUnavailableV1, huntFixedPostDisplacedV1, projectHuntFirstPersonRectV1, projectHuntFirstPersonSegmentV1, projectHuntFirstPersonV1 } from "../app/game/fps/huntFirstPersonV1.ts";
 
 const player = { x: 200, y: 520, width: 42, height: 104, facing: 1 };
 test("the native passage uses longitudinal depth and real height in both directions", () => {
@@ -360,4 +360,158 @@ test("the real Cinder boss stage produces the projected sanctum pulse, weapon lo
   assert.equal(f.state.bossMechanics.purgeResolved, true);
   assert.equal(f.state.energyWeaponsLocked, false);
   assert.equal(f.frame().alerts.some(text => text.startsWith("PURGE")), false);
+});
+
+const nearNumber = (actual, expected, message = "") => assert.ok(Math.abs(actual - expected) < 1e-7, message || `${actual} != ${expected}`);
+const overlap = (a, b) => a.x < b.x + b.width - 1e-8 && a.x + a.width > b.x + 1e-8 &&
+  a.y < b.y + b.height - 1e-8 && a.y + a.height > b.y + 1e-8;
+const monoWidth = (text, size) => text.length * size * .61;
+
+test("optical 1/2/4 changes the real focal and angular aim while preserving native depth and the legacy default", () => {
+  for (const [width, height] of [[1280, 720], [390, 608], [780, 1216]]) {
+    const base = huntFirstPersonCameraV1(player, width, height);
+    assert.deepEqual(base, huntFirstPersonCameraV1(player, width, height, 1));
+    for (const zoom of [1, 2, 4]) {
+      const c = huntFirstPersonCameraV1(player, width, height, zoom);
+      const point = { x: c.x + 500, y: c.eyeY - 30 }, projected = projectHuntFirstPersonV1(c, point, 20);
+      assert.equal(c.focal, base.focal * zoom); assert.equal(c.near, base.near); assert.equal(c.far, base.far);
+      assert.equal(projected.depth, 500);
+      nearNumber(projected.x - width / 2, 20 * base.focal * zoom / 500);
+      nearNumber(projected.y - c.horizon, -30 * base.focal * zoom / 500);
+      const miss = huntFirstPersonAimV1(c, { x: width / 2, y: c.horizon - 20 }, []);
+      nearNumber(miss.y - c.eyeY, -20 * c.far / (base.focal * zoom));
+      const body = { x: c.x + 500, y: c.eyeY - 40, width: 40, height: 100, alive: true };
+      const rect = projectHuntFirstPersonRectV1(c, body);
+      const selected = huntFirstPersonAimV1(c, { x: rect.x + rect.width / 2, y: rect.y + rect.height * .25 }, [body]);
+      nearNumber(selected.x, body.x + body.width / 2); nearNumber(selected.y, body.y + 25);
+    }
+  }
+  assert.equal(huntFirstPersonCameraV1(player, 390, 608, NaN).zoom, 1);
+});
+
+test("identical nearby marker titles cluster with every exact native anchor and no invented category", () => {
+  const c = huntFirstPersonCameraV1(player, 390, 608);
+  const markers = Object.freeze([1800, 1900, 2000].map(depth => Object.freeze({ x: c.x + depth, y: c.eyeY + 40, label: "RELEVÉ" })));
+  const layout = layoutHuntFirstPersonMarkersV1(c, markers, monoWidth);
+  assert.equal(layout.labels.length, 1); const label = layout.labels[0];
+  assert.equal(label.label, "RELEVÉ ×3"); assert.equal(label.count, 3);
+  assert.equal(label.depth, 1800); assert.equal(label.farDepth, 2000);
+  assert.equal(label.leaders.length, 3);
+  for (const member of label.members) {
+    assert.equal(member.marker, markers[member.index]);
+    assert.deepEqual(member.anchor, projectHuntFirstPersonV1(c, markers[member.index]));
+  }
+  const mixed = layoutHuntFirstPersonMarkersV1(c, [...markers, { ...markers[0], label: "RÉCUPÉRATION" }], monoWidth);
+  assert.equal(mixed.labels.length, 2); assert.ok(mixed.labels.some(l => l.label === "RÉCUPÉRATION"));
+});
+
+test("dense marker layouts stay bounded and disjoint on portrait, desktop, zoom and small viewports without discarding sources", () => {
+  for (const [width, height] of [[1280, 720], [390, 608], [780, 1216], [120, 160], [1, 1]]) for (const zoom of [1, 2, 4]) {
+    const c = huntFirstPersonCameraV1(player, width, height, zoom);
+    const markers = Object.freeze(Array.from({ length: 41 }, (_, index) => Object.freeze({
+      x: c.x + 70 + index * 64, y: c.eyeY + (index % 3 - 1) * 700,
+      label: `REPÈRE ${index} · UN INTITULÉ AUTHORED ASSEZ LONG`, color: index % 2 ? "#efe" : "#fee",
+    })));
+    const before = JSON.stringify(markers), layout = layoutHuntFirstPersonMarkersV1(c, markers, monoWidth);
+    assert.ok(layout.labels.length <= 6); assert.equal(layout.labels.reduce((sum, label) => sum + label.count, 0), markers.length);
+    const members = layout.labels.flatMap(label => label.members);
+    assert.equal(new Set(members.map(member => member.index)).size, markers.length);
+    for (const label of layout.labels) {
+      const r = label.rect;
+      assert.ok(r.x >= -1e-8 && r.x + r.width <= width + 1e-8); assert.ok(r.y >= height * .42 - 1e-8);
+      assert.ok(r.y + r.height <= height * .60 + 1e-8); assert.ok(r.width > 0 && r.height > 0);
+      assert.ok(monoWidth(label.text, layout.fontSize) <= r.width + 1e-8);
+      assert.equal(label.depth, Math.min(...label.members.map(m => m.anchor.depth)));
+      assert.equal(label.farDepth, Math.max(...label.members.map(m => m.anchor.depth)));
+      for (const member of label.members) assert.deepEqual(member.anchor, projectHuntFirstPersonV1(c, markers[member.index]));
+      for (const line of label.leaders) for (const p of [line.from, line.to])
+        assert.ok(p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height);
+    }
+    for (let a = 0; a < layout.labels.length; a++) for (let b = a + 1; b < layout.labels.length; b++)
+      assert.equal(overlap(layout.labels[a].rect, layout.labels[b].rect), false);
+    assert.equal(JSON.stringify(markers), before);
+    assert.deepEqual(layoutHuntFirstPersonMarkersV1(c, markers, monoWidth), layout, "layout is deterministic");
+  }
+});
+
+test("marker and platform drawing coordinates scale exactly with DPR while native coordinates and grouping stay fixed", () => {
+  const a = huntFirstPersonCameraV1(player, 390, 608, 2), b = huntFirstPersonCameraV1(player, 780, 1216, 2);
+  const markers = Array.from({ length: 12 }, (_, i) => ({ x: a.x + 200 + i * 150, y: a.eyeY + i * 10, label: "SITE " + i }));
+  const low = layoutHuntFirstPersonMarkersV1(a, markers, monoWidth), high = layoutHuntFirstPersonMarkersV1(b, markers, monoWidth);
+  nearNumber(high.fontSize, low.fontSize * 2); assert.equal(high.labels.length, low.labels.length);
+  for (let i = 0; i < low.labels.length; i++) {
+    assert.equal(high.labels[i].label, low.labels[i].label); assert.equal(high.labels[i].depth, low.labels[i].depth);
+    for (const key of ["x", "y", "width", "height"]) nearNumber(high.labels[i].rect[key], low.labels[i].rect[key] * 2);
+  }
+  const platform = { x: a.x + 350, y: a.eyeY + 60, width: 340, height: 24, collision: "one-way" };
+  const lowFaces = projectHuntFirstPersonPlatformV1(a, platform), highFaces = projectHuntFirstPersonPlatformV1(b, platform);
+  assert.deepEqual(highFaces.map(f => f.kind), lowFaces.map(f => f.kind));
+  for (let i = 0; i < lowFaces.length; i++) for (let j = 0; j < lowFaces[i].points.length; j++) {
+    nearNumber(highFaces[i].points[j].x, lowFaces[i].points[j].x * 2);
+    nearNumber(highFaces[i].points[j].y, lowFaces[i].points[j].y * 2);
+  }
+});
+
+test("platform faces preserve actual native depth, thickness and overhead undersides in both facing directions", () => {
+  for (const facing of [-1, 1]) {
+    const c = huntFirstPersonCameraV1({ ...player, facing }, 1280, 720);
+    const p = Object.freeze({ x: c.x + (facing === 1 ? 200 : -600), y: c.eyeY + 60, width: 400, height: 24, collision: "one-way" });
+    const faces = projectHuntFirstPersonPlatformV1(c, p), top = faces.find(f => f.kind === "top"), front = faces.find(f => f.kind === "front");
+    assert.ok(top); assert.ok(front); assert.ok(faces.some(f => f.kind === "left")); assert.ok(faces.some(f => f.kind === "right"));
+    assert.equal(front.depth, 200); assert.equal(top.near, 200); assert.equal(top.far, 600);
+    nearNumber(top.points[0].x, c.width / 2 - 80 * c.focal / 200);
+    nearNumber(top.points[0].y, c.horizon + 60 * c.focal / 200);
+    nearNumber(front.points[1].y - front.points[0].y, p.height * c.focal / 200);
+    assert.equal(faces.some(f => f.kind === "underside"), false);
+    const ceiling = { ...p, y: c.eyeY - 145, height: 24 };
+    assert.ok(projectHuntFirstPersonPlatformV1(c, ceiling).some(f => f.kind === "underside"), "an overhead ceiling cannot disappear behind a height cutoff");
+    assert.equal(projectHuntFirstPersonPlatformV1(c, ceiling).some(f => f.kind === "top"), false);
+  }
+});
+
+test("near/far and viewport clipping never manufacture a platform end cap or mutate collision rectangles", () => {
+  for (const [width, height] of [[1280, 720], [390, 608], [780, 1216]]) for (const zoom of [1, 2, 4]) {
+    const c = huntFirstPersonCameraV1(player, width, height, zoom);
+    const p = Object.freeze({ x: c.x - 100, y: c.eyeY + 2, width: c.far + 300, height: 24, collision: "one-way" });
+    const before = JSON.stringify(p), faces = projectHuntFirstPersonPlatformV1(c, p);
+    assert.ok(faces.length); assert.equal(faces.some(f => f.kind === "front"), false);
+    for (const face of faces) {
+      assert.equal(face.near, c.near); assert.equal(face.far, c.far); assert.ok(face.depth >= c.near && face.depth <= c.far);
+      for (const p of [...face.points, ...face.outline.flatMap(edge => [edge.from, edge.to])]) {
+        assert.ok(Number.isFinite(p.x) && Number.isFinite(p.y)); assert.ok(p.x >= 0 && p.x <= width && p.y >= 0 && p.y <= height);
+      }
+    }
+    assert.equal(JSON.stringify(p), before);
+    assert.deepEqual(projectHuntFirstPersonPlatformV1(c, { ...p, x: c.x - 500, width: 100 }), []);
+    assert.deepEqual(projectHuntFirstPersonPlatformV1(c, { ...p, x: c.x + c.far + 1, width: 100 }), []);
+  }
+});
+
+test("the production painter shades each native material and orders the real near face ahead of a more distant actor", () => {
+  const camera = huntFirstPersonCameraV1(player, 1280, 720);
+  for (const ground of ["#314739", "#6b4031", "#b89667"]) {
+    const operations = [], properties = {}, stack = [];
+    const ctx = new Proxy({ canvas: { width: 1280, height: 720 },
+      save: () => stack.push({ ...properties }), restore: () => {
+        for (const key of Object.keys(properties)) delete properties[key]; Object.assign(properties, stack.pop());
+      },
+      createLinearGradient: () => ({ addColorStop() {} }), measureText: text => ({ width: monoWidth(text, parseFloat(properties.font) || 12) }),
+      fill: () => operations.push({ kind: "fill", color: properties.fillStyle, alpha: properties.globalAlpha ?? 1 }),
+    }, { get: (target, key) => key in target ? target[key] : key in properties ? properties[key] : () => {},
+      set: (_, key, value) => { properties[key] = value; return true; } });
+    drawHuntFirstPersonV1(ctx, { camera, seconds: 0, floorY: 624, palette: { sky: "#010203", haze: "#112233", ground, accent: "#efe", danger: "#f00" },
+      platforms: [{ x: camera.x + 200, y: camera.eyeY + 60, width: 400, height: 24, collision: "one-way" }],
+      actors: [{ id: "actual-body", x: camera.x + 280, y: camera.eyeY, width: 40, height: 100, alive: true, hostile: true,
+        paint: () => operations.push({ kind: "actor" }) }], projectiles: [], markers: [], aim: { x: 640, y: camera.horizon },
+      maskOn: false, vision: "normal", mode: "mobile", health: 100, maxHealth: 100, energy: 100, maxEnergy: 100,
+      ammo: null, weapon: "UNIT", objective: "UNIT", drawHands() {} });
+    const actorIndex = operations.findIndex(op => op.kind === "actor"), shadows = operations.filter(op => op.color === "#000");
+    assert.ok(actorIndex >= 0);
+    assert.ok(operations.findIndex(op => op.color === "#000" && op.alpha === .24) > actorIndex,
+      "the nearer real end hides the farther body; the whole volume is not a single average-depth band");
+    assert.deepEqual(shadows.map(op => op.alpha), [.42, .42, .24], "the top remains unshaded while each side/end gets its own readability shade");
+    for (let i = 0; i < operations.length; i++) if (operations[i].color === "#000")
+      assert.equal(operations[i - 1].color, ground, "every shadow overlays the same native ground colour, never an invented green material");
+    assert.deepEqual(properties, {}, "material modulation restores the caller's Canvas state");
+  }
 });

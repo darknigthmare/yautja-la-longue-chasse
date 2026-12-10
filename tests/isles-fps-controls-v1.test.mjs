@@ -31,7 +31,9 @@ test("free aim follows the actual ray, not the closest target in the forward hal
 test("opaque terrain stops the reticle before a target, without scanning through the wall",()=>{
   const view={yaw:0,pitch:0,fovDegrees:82},targets=[{id:"hidden",x:0,y:.9,z:8}];
   const picked=aimIslesFpsV1(actor,view,targets,(a,b)=>a.z<=3&&b.z<=3);
-  assert.equal(picked.targetId,null);assert.ok(picked.point.z<=3&&picked.point.z>2.99);
+  assert.equal(picked.targetId,null);assert.equal(picked.hit,"terrain");assert.ok(picked.point.z<=3&&picked.point.z>2.99);
+  const empty=aimIslesFpsV1(actor,view,[],()=>true);assert.equal(empty.hit,"range");assert.equal(empty.distance,80);
+  assert.equal(aimIslesFpsV1(actor,view,targets,()=>true).hit,"target");
   const own=structuredClone(targets);aimIslesFpsV1(actor,view,targets,()=>true);assert.deepEqual(targets,own);
 });
 test("the fixed camera keeps its yaw and pitch while aiming moves independently inside the portrait optic",()=>{
