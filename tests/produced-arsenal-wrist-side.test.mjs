@@ -16,6 +16,18 @@ const bundle = await build({
     export { default as ModularWeaponInspector } from "./app/game/ModularWeaponInspector.tsx";
     export { default as WeaponModelGameplayDetails } from "./app/game/WeaponModelGameplayDetails.tsx";
     export { defaultSave } from "./app/game/save.ts";
+    export * from "./app/game/playerProstheticsVisualV1.ts";
+    export * from "./app/game/biomaskPresentationV1.ts";
+    export { biomaskWornV1 } from "./app/game/systems/biomaskLifecycleV1.ts";
+    export { biomaskInspectionAllowsUserSlotV1 } from "./app/game/hunterBiomaskInspectionV1.ts";
+    export * from "./app/game/hunterKneeGuardsV259.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
+    export * from "./app/game/hunterEquipmentReadinessV258.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
+    export * from "./app/game/feralMedicompV258.ts";
+    export * from "./app/game/systems/huntTrophyVictoryV282.ts";
+    export { carriedFieldSpecimensV112 } from "./app/game/systems/fieldStashV112.ts";
     export * from "./app/game/producedArsenal.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/modularWeapons.ts";
@@ -58,7 +70,8 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const names = ["HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS", "clamp",
   "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
-  "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin"];
+  "drawPlayerProstheticArmV1", "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258", "currentFieldTrophyVictoryV282",
+  "hunterBiomaskWornV1", "hunterBiomaskAttachmentV1", "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin"];
 const code = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -159,6 +172,23 @@ function domPart(markup, slot, part) {
     }) };
 }
 
+function modularOwnerDepth(markup, slot, visual, modelId) {
+  const ancestors = [];
+  for (const [tag] of markup.matchAll(/<\/?span\b[^>]*>/g)) {
+    if (tag.startsWith("</")) { ancestors.pop(); continue; }
+    if (tag.includes(`data-rig-placement="${slot}"`)) {
+      const parent = [...ancestors].reverse().find(ancestor => ancestor.includes("data-modular-visual=") || ancestor.includes("data-modular-model="));
+      assert.ok(parent?.includes(`data-modular-visual="${visual.src}"`) && parent.includes(`data-modular-model="${modelId}"`),
+        `${slot}: exact native modular owner`);
+      const depth = Number(parent.match(/z-index:([-\d.]+)/)?.[1]);
+      assert.ok(Number.isInteger(depth), `${slot}: integer owner depth`);
+      return depth;
+    }
+    ancestors.push(tag);
+  }
+  assert.fail(`${slot}: native placement is missing`);
+}
+
 test("anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit", () => {
   for (const id of models) assert.ok(m.producedArsenalById(id));
   for (const wristSide of ["front", "Left", 1, null, ["left"], { side: "left" }]) {
@@ -200,9 +230,11 @@ test("both real Viper kits use the correct forearm in DOM and both Hunt painters
       for (const { part, matrix } of m.solveModularWeapon(f.kit, { deployment })) {
         const actual = draws.find(draw => draw.src === part.src), expected = multiply(mount, multiply(sourceToRig, matrix));
         matrixClose(actual.matrix, expected, `${id}:${pose}:${part.id}:Canvas`);
-        const dom = domPart(f.markup, `produced-wristblades-${id}-${part.id}`, part);
+        const slot = `produced-wristblades-${id}-${part.id}`;
+        const dom = domPart(f.markup, slot, part);
         matrixClose(dom.matrix, actual.matrix, `${id}:${pose}:${part.id}:DOM`);
-        assert.ok(left ? dom.z >= 48 : dom.z >= 31 && dom.z < 32, `${id}: forearm depth`);
+        assert.equal(dom.z, Math.round(part.z), `${id}: integer local part depth`);
+        assert.equal(modularOwnerDepth(f.markup, slot, f.visual, f.kit.modelId), left ? 48 : 31, `${id}: forearm depth`);
         assert.equal(actual.alpha, 1, `${id}: housing stays visible while retracted`);
       }
       const nativePivot = m.transformPoint(multiply(mount, sourceToRig), f.visual.pivot);

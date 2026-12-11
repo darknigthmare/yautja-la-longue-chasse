@@ -8,6 +8,10 @@ import { reserveCapturedPreyDefinitionV2 } from './reserveCaptureCatalogueV2';
 export type ReserveSpeciesV1 = 'human' | 'alien' | 'yautja' | 'synthetic' | 'flora';
 export type ReserveTransportV1 = 'parachute' | 'pod' | 'heavy';
 export interface ReserveArtV1 { src: string; kind: 'image' | 'sheet'; columns?: number; rows?: number; frame?: number;
+  /** Optional native metadata; historical 6-frame atlases are 256×192 cells. */
+  frameWidth?: number; frameHeight?: number; nativeFacing?: -1 | 1; animationFps?: number;
+  /** Production provenance does not assert human review or canonical fidelity. */
+  origin?: 'native' | 'generated-native-reference' | 'generated-original' | 'procedural'; artisticStatus?: string;
   nativeFrame?: { sourceWidth: number; sourceHeight: number; rect: readonly [number, number, number, number] } }
 export interface ReserveWorldV1 {
   id: string; name: string; biome: 'jungle' | 'desert' | 'ice'; description: string; background: string;

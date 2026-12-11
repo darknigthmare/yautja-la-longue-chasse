@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-10",
+  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "sourceScope": "Final childhood V4 source files and preserved raw browser evidence. The all-12 report precedes the label-only changes explained in README.md.",
+  "files": [
+    {
+      "path": "app/game/NurseryPrologueScreen.tsx",
+      "bytes": 58989,
+      "sha256": "9e818c7315de4a2788d4534b69f6ebf61cf15f54fdf7363f6e11ec8affaed7ef"
+    },
+    {
+      "path": "app/game/nurseryRendering.ts",
+      "bytes": 41693,
+      "sha256": "fd12cc8b7a2ca859155190b480c36bee110d6c8afa182ae2134daa99b8528711"
+    },
+    {
+      "path": "app/game/childhoodChapterRenderingV3.ts",
+      "bytes": 15257,
+      "sha256": "9d9173ada435d2770c02f94bf7783a557727e6ee1696b0a379cfb2fba0e73890"
+    },
+    {
+      "path": "app/game/nurserySceneArtV4.ts",
+      "bytes": 4139,
+      "sha256": "33d0b0a7755cfe04068da6b1aff37ba3f6e4872bd22686111fc912e4eb33e8cd"
+    },
+    {
+      "path": "app/game/systems/childhoodGestureV4.ts",
+      "bytes": 5174,
+      "sha256": "88fb934883bc0ee9aaca21733e9b2542c3bd27bc13053a152ef285bd5f66c37a"
+    },
+    {
+      "path": "tests/childhood-presentation-v4.test.mjs",
+      "bytes": 7657,
+      "sha256": "57d97da342ad3196cb8562cd3bc5d61f089d6fe2c94e516d3873a86405fe306a"
+    },
+    {
+      "path": "scripts/qa-childhood-chapters-v4.mjs",
+      "bytes": 21543,
+      "sha256": "2cf517b15bbfa9ca5ef7e93f5369468d506a72f611a0cec30273c92f389436fc"
+    },
+    {
+      "path": "docs/gameplay/childhood-presentation-v4-20261210.md",
+      "bytes": 9912,
+      "sha256": "48c4631600a6eb97a163e7f807731bd5022d42b4bf38c01cf48bc3dc9bd29f25"
+    },
+    {
+      "path": "docs/qa/life-paths-v4-20261210/childhood/README.md",
+      "bytes": 9046,
+      "sha256": "50dab521d0dbdb7c2fa9b2e0d5508ff594d1e3924eb3e4f6d87626f4aecbda4f"
+    },
+    {
+      "path": "docs/qa/life-paths-v4-20261210/childhood/basalt-frame-rest.png",
+      "bytes": 725445,
+      "sha256": "4d78ae977a12384d21e619fa8af01e9d445e0175175a1db10dfa54193bb5907f"
+    },
+    {
+      "path": "docs/qa/life-paths-v4-20261210/childhood/canopy-partner-signal.png",
+      "bytes": 894391,
+      "sha256": "00ccc6de70dcce94f67bf103adc0df5e62427866e2fc84e03aa10d82aee11172"
+    },
+    {
+      "path": "docs/qa/life-paths-v4-20261210/childhood/canopy-trail-observe.png",
+      "bytes": 897914,
+      "sha256": "fce64a8fd8c0f10c712313757ca45b1bee0213227732c7c5c2f885ba5ddf7d18"
+    },
+    {
+      "path": "docs/qa/life-paths-v4-20261210/childhood/crags-relay-signal.png",
+      "bytes": 836954,
+      "sha256": "da345446e2322b89247632f6cfc50a447dcd49906a78e6de689be5e2923a4572"
+    },
+    {
+      "path": "docs/qa/life-paths-v4-20261210/childhood/marsh-partner-return.png",
+      "bytes": 210986,
+      "sha256": "c00a4b42877755b48b85818f7b70c3d2afb709130159d5d5cfcfcefe3fed4eb7"
+    },
+    {
+      "path": "docs/qa/life-paths-v4-20261210/childhood/report-all-12.json",
+      "bytes": 5364,
+      "sha256": "aa103cc3789f56c4669c6bea768ec9021dd46b3386b7ef18e9fc2c6c84425eec"
+    },
+    {
+      "path": "docs/qa/life-paths-v4-20261210/childhood/report-label-2.json",
+      "bytes": 1508,
+      "sha256": "c7b865f3ca085600017dd835e5e80658c7da2fe22d21a08feb1526f0bdb5f94a"
+    },
+    {
+      "path": "docs/qa/life-paths-v4-20261210/childhood/report-signal-4.json",
+      "bytes": 2213,
+      "sha256": "c0496c426196c032a224145ed44f6fe00bac55b87e168a8cd4cdf6d961388b65"
+    }
+  ]
+}

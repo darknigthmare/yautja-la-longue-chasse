@@ -1,0 +1,297 @@
+{
+  "baseRemoteCommit": "111ff1fa10a9f3375af474022d07180cfe12aaef",
+  "baseTree": "997da30e5e931e94c164bb858279c627fc4d543a",
+  "scope": "Modified runtime, test and workflow sources for the final V5 qualification; browser reports have their own bundle and asset hashes.",
+  "files": [
+    {
+      "path": ".github/workflows/life-paths-v3.yml",
+      "sha256": "58a3105afcd56a7b240165e35ee43495d91f68bab7cdf919ad892511cb6c4886",
+      "bytes": 27391
+    },
+    {
+      "path": "app/game/ApprenticeMentorshipPanelV2.tsx",
+      "sha256": "dbe2c2d47267995f9dcf122e5bae576467727d068ea7a030b613845438f0724a",
+      "bytes": 25898
+    },
+    {
+      "path": "app/game/ApprenticeTrialPanelV5.module.css",
+      "sha256": "9940efad02b880578b23cabe2fa877dfffd3682eb015138addccd6a8dec55bfb",
+      "bytes": 3160
+    },
+    {
+      "path": "app/game/ApprenticeTrialPanelV5.tsx",
+      "sha256": "b2ee93c2da55581dea4855ad36ad44a7dd199be8fbfff1a9ba5d29e23dac60ff",
+      "bytes": 10283
+    },
+    {
+      "path": "app/game/CampaignFrontEnd.tsx",
+      "sha256": "d4d16326bd744d6c54dcc5d8dc0613287b2c15788eaaaab039d3a62c1fb36315",
+      "bytes": 12498
+    },
+    {
+      "path": "app/game/CompanionQuartersScene.module.css",
+      "sha256": "f90c7523de93591ffa8034617e20c760b13be8ae283356c348c0c797100608c3",
+      "bytes": 1883
+    },
+    {
+      "path": "app/game/CompanionQuartersScene.tsx",
+      "sha256": "3f1b43507078e283eb0049a05f67dd18de0bd9e3c8780809e7636eaff1c799af",
+      "bytes": 16946
+    },
+    {
+      "path": "app/game/CompanionResidencePanel.tsx",
+      "sha256": "7d7a90ba1b4a5d877830f020990cd1b6969631ca5747ee4c54506f00d570a448",
+      "bytes": 68000
+    },
+    {
+      "path": "app/game/EnforcerPursuitHuntV5.module.css",
+      "sha256": "10a5abd72a7769b24cf1005efa2b1b4f3257b2ca4f21e4825370ac2088791047",
+      "bytes": 1714
+    },
+    {
+      "path": "app/game/EnforcerPursuitHuntV5.tsx",
+      "sha256": "da868c1fc16833464765f3f91c4a295dbc4f110987016113f49e5624b7c19660",
+      "bytes": 13168
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "sha256": "cbff473731dc43f7e1c4b9575902d33e4f4db803942bf55c3ad6822fc7c76152",
+      "bytes": 732645
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "c870a5451d001c4e8932f992ac6875051c34cd930a4f35c28851871de242ee18",
+      "bytes": 1065838
+    },
+    {
+      "path": "app/game/NurseryPrologueScreen.module.css",
+      "sha256": "f28ecc0df0fc696726334a154eff11199c56458389bffa919622062b9b7a8bc4",
+      "bytes": 11724
+    },
+    {
+      "path": "app/game/NurseryPrologueScreen.tsx",
+      "sha256": "f36271da9bc18cc1fb7143e2095b7471ee15074596324604a6bf1b0a249b2d69",
+      "bytes": 62923
+    },
+    {
+      "path": "app/game/childhoodChapterRenderingV3.ts",
+      "sha256": "c659bd4cf0e6b233d6df2975a4d5d5441ac1e1b374086788abda6fa5f76d46df",
+      "bytes": 16628
+    },
+    {
+      "path": "app/game/childhoodRouteRenderingV5.ts",
+      "sha256": "03cfe88acd9fe4068c5dbf2d1318c88afeb4609532e5a7abb9484dd8ad5f0c1f",
+      "bytes": 4088
+    },
+    {
+      "path": "app/game/save.ts",
+      "sha256": "0340986b7605f50e3367cecc69d3c81c65ce8c1546638f0c1e57e120626b1f87",
+      "bytes": 184966
+    },
+    {
+      "path": "app/game/systems/apprenticeDepartureV3.ts",
+      "sha256": "9d113d32b6e6b4b3516e3b35237471290f57d82626233c13c8e011f6f652047d",
+      "bytes": 2453
+    },
+    {
+      "path": "app/game/systems/apprenticeFieldDossierV3.ts",
+      "sha256": "bee5da5f33f05ac73fca00da0eff4fbee5ffe8cbeb1cf41fc5ffc77f8c21d8ce",
+      "bytes": 2850
+    },
+    {
+      "path": "app/game/systems/apprenticeMentorshipV2.ts",
+      "sha256": "d5578c4cea8586dbdeab6df8d968908a976aca2a7306039f3357782167ee2be7",
+      "bytes": 33422
+    },
+    {
+      "path": "app/game/systems/apprenticeNativeV3.ts",
+      "sha256": "fe4f3397b2d9fa88a5eed32b13ef218d596d385760891d2ed9cb9e075907bdbd",
+      "bytes": 2399
+    },
+    {
+      "path": "app/game/systems/apprenticeTrialNativeV5.ts",
+      "sha256": "4b2ead0ff3dee716e6b247555f6279421f9020a926d05dda4c6a91c9c2bf5fce",
+      "bytes": 20275
+    },
+    {
+      "path": "app/game/systems/apprenticeTrialProfilesV5.ts",
+      "sha256": "9814e96a6bed0075500f7c7d6f36845f95b80bb96122f09e822d78b5821b9898",
+      "bytes": 11386
+    },
+    {
+      "path": "app/game/systems/apprenticeTrialV5.ts",
+      "sha256": "b5f7ff0c8e34b475e5c2884e3c34662b7a7f7ed83e182b64a6d1382800dcd662",
+      "bytes": 31437
+    },
+    {
+      "path": "app/game/systems/birthOriginsV1.ts",
+      "sha256": "4688842e88e064d6e696f117a18e12b0d1af75e004314e2458a4da5d456cd86e",
+      "bytes": 19897
+    },
+    {
+      "path": "app/game/systems/campaignSlots.ts",
+      "sha256": "65c8ff2814f4b3d39267225ed06228b03114ced3d2e3a78b0de42f8188314d61",
+      "bytes": 72029
+    },
+    {
+      "path": "app/game/systems/childhoodChaptersV3.ts",
+      "sha256": "eda36f186b9f57ba3e669217276b5e09c9d98d753a3fe40315713eb1b818a9d4",
+      "bytes": 29267
+    },
+    {
+      "path": "app/game/systems/childhoodFieldV5.ts",
+      "sha256": "b63907c3cef4708caeca768b934025675d945dc389a3a99da17da326ef56c79e",
+      "bytes": 6551
+    },
+    {
+      "path": "app/game/systems/childhoodGestureV4.ts",
+      "sha256": "853fadde87d7113ba475399f602640a92ca9cc4888c6d47ac41297b10fb4892f",
+      "bytes": 5273
+    },
+    {
+      "path": "app/game/systems/childhoodRoutesV5.ts",
+      "sha256": "6fdf0374a3783931b8d0c9ae1f62d68e01339877c0fdf1cfa40fa539437b3275",
+      "bytes": 5424
+    },
+    {
+      "path": "app/game/systems/companionResidence.ts",
+      "sha256": "1467960a253aaf0167ae7c7440869a7f845588c73a5682992d2ab0d34823f11e",
+      "bytes": 161506
+    },
+    {
+      "path": "app/game/systems/completeArchive.ts",
+      "sha256": "0803bfaec449512ac3d0426d2bdf2a94fc8f09f1f70aa13a94089a70c1b5a2e6",
+      "bytes": 15904
+    },
+    {
+      "path": "app/game/systems/enforcerPursuitV5.ts",
+      "sha256": "cf732b5aca5477c4700f450901fbad8135e6be72b912a1ce51691a5bf5a9f526",
+      "bytes": 38959
+    },
+    {
+      "path": "app/game/systems/huntDepartureIdentityV5.ts",
+      "sha256": "95c801e3a8a19fd43b80f8efd6ea35e83cbe4fa08976164e03329cb0ca906a1f",
+      "bytes": 1787
+    },
+    {
+      "path": "app/game/systems/huntInsertion.ts",
+      "sha256": "19db6803f5b2b4688074d5400607f708af83ca4312d91d1efe60be102ed253b7",
+      "bytes": 36669
+    },
+    {
+      "path": "app/game/systems/lifeActivitiesV2.ts",
+      "sha256": "41b584ba81a82c97fd1b6ebfe305db6714236ab890c8133c94babaa986010966",
+      "bytes": 2896
+    },
+    {
+      "path": "app/game/types.ts",
+      "sha256": "88ff413d88e6f4f3aa3114d114d4dbc2c6cd6bc494d5ccfac1e4a99696563f78",
+      "bytes": 41929
+    },
+    {
+      "path": "scripts/check-life-paths-v5-types.mjs",
+      "sha256": "d37df2cfcffd64ee4e91f0a6c9b06409727c7cfa5a3e2bcf057e276906e5a991",
+      "bytes": 2900
+    },
+    {
+      "path": "scripts/qa-apprentice-trial-v5.mjs",
+      "sha256": "d332e9126059d5daa0188059350f931d231c9ec590cfac0acd09c2aab9d94f65",
+      "bytes": 28116
+    },
+    {
+      "path": "scripts/qa-childhood-chapters-v4.mjs",
+      "sha256": "468780818b29812c950e326fd45325209d23bcf1e780211d7f1fcefc1048b9e3",
+      "bytes": 22077
+    },
+    {
+      "path": "scripts/qa-childhood-routes-v5.mjs",
+      "sha256": "5c513a163cbf3bffc971219836e0d586c3e0bcbb0cc02ef8dce5caf1f15820d6",
+      "bytes": 22198
+    },
+    {
+      "path": "scripts/qa-enforcer-pursuit-v5.mjs",
+      "sha256": "6e7fbad9c95deda44b8840ef50d76b17c5a4291ee2235b222824e4a72d21e82a",
+      "bytes": 22457
+    },
+    {
+      "path": "tests/apprentice-native-hunt-v3.test.mjs",
+      "sha256": "49d0b719d8076be919bfa52f4bae6ec50b9f6919bf81c29f8ba47135657b35b3",
+      "bytes": 12918
+    },
+    {
+      "path": "tests/apprentice-trial-native-v5.test.mjs",
+      "sha256": "64c0ec0fdde26c68022f1550527cd3584f7786f285c476b552424599dad38b0f",
+      "bytes": 5457
+    },
+    {
+      "path": "tests/apprentice-trial-v5.test.mjs",
+      "sha256": "ed52166a5c8ba84cd496dd25c695d9a2038b9ad8621f15d80e7373a64cc24e7f",
+      "bytes": 17894
+    },
+    {
+      "path": "tests/childhood-chapters-v3.test.mjs",
+      "sha256": "342c5ca8b41b3f32007e315ff463368f62e05847bc35f3e0869b37587c44bdbe",
+      "bytes": 13264
+    },
+    {
+      "path": "tests/childhood-routes-v5.test.mjs",
+      "sha256": "9b1dea5170cb4e5d1a45ffcf8399ca04d46bf4d1d3e9cd887c06bc29a7d8b613",
+      "bytes": 14091
+    },
+    {
+      "path": "tests/companion-death-campaign-v4.test.mjs",
+      "sha256": "98c3d29dcbc3d10d63d0a8ce3e0e1066c262e728f7414090805867fed92e23b4",
+      "bytes": 18366
+    },
+    {
+      "path": "tests/enforcer-pursuit-v5.test.mjs",
+      "sha256": "4f665279207526f7b257853d4c72f59fa01653f259f19538ba8b65e4965d6d0f",
+      "bytes": 20540
+    },
+    {
+      "path": "tests/fixtures/apprentice-native-v3/campaign.mjs",
+      "sha256": "0b4502927e94be36b5c6b73737513394e495df746725c02cd2e34220105dcaf2",
+      "bytes": 7967
+    },
+    {
+      "path": "tests/game-client-active-hunt.test.mjs",
+      "sha256": "e8f07ca9d09dbc41444698f3f99c46ebf3050a034eba2062a0e81e899a21f254",
+      "bytes": 13575
+    },
+    {
+      "path": "tests/helpers/apprentice-trial-v5-fixture.mjs",
+      "sha256": "201761b9544a3bd3aa9dfb9c07ef4256dbc49752c30cd512073e4e56a2ae8b84",
+      "bytes": 17004
+    },
+    {
+      "path": "tests/helpers/childhood-routes-v5.mjs",
+      "sha256": "a2cec6bed67e82af1e4f13c7c753ed9e013190d2bbb35dd543d99950e63085af",
+      "bytes": 4363
+    },
+    {
+      "path": "tests/helpers/enforcer-pursuit-v5-fixture.mjs",
+      "sha256": "ce1333fe8fd1e019565955c0daa34f0d17b166804c0d998fbb47651d22ba05da",
+      "bytes": 4264
+    },
+    {
+      "path": "tests/helpers/game-client-life-v5.mjs",
+      "sha256": "b4fd2bc3069a46133916cb1c006fcd776173fdba21fbc76f1a1fb1b0bb6c32ca",
+      "bytes": 4552
+    },
+    {
+      "path": "tests/hunt-departure-identity-v5.test.mjs",
+      "sha256": "6184433768734540e4cc117cee4547109a9807c7ab645300c606f07027de9168",
+      "bytes": 9966
+    },
+    {
+      "path": "tests/life-archive-v5.test.mjs",
+      "sha256": "83d0fdbc11980ca6db50e929f9838e64d7cf53022b65cbd07cf43ff5e8cd5e97",
+      "bytes": 12935
+    },
+    {
+      "path": "tests/life-campaign-v5.test.mjs",
+      "sha256": "9d9dbe7eca726a20e33446dbd9ecebac7747da3b5005315aaf922993e7f9b0af",
+      "bytes": 12194
+    }
+  ]
+}

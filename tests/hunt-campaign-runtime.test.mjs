@@ -75,7 +75,7 @@ for (const sensor of ["playerScan", "revealWithinEffect"]) {
     });
     const prey = [enemy("present"), enemy("delayed", { active: false }), enemy("dead", { alive: false }), enemy("far", { x: 900 })];
     const state = {
-      player: { x: 0, y: 0, width: 40, height: 40, scanCooldown: 0, energy: 100 },
+      player: { x: 0, y: 0, width: 40, height: 40, scanCooldown: 0, energy: 100, maskOn: true },
       enemies: prey, boss: enemy("boss", { boss: true, active: false }),
       scanNodes: [{ id: "trace", x: 180, y: 0, scanned: false }], scans: 0,
     };

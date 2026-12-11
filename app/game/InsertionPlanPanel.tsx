@@ -124,31 +124,37 @@ export default function InsertionPlanPanel({ plan, missionId, shipId, ownerCreat
         const blocker = blockers.get(member.id);
         const departure = departures.get(member.id);
         const unavailable = entry && entry.availability !== 'ready';
-        const careCost = unavailable ? EXPEDITION_CARE_COST[entry.availability as 'recovering' | 'missing'] : 0;
+        const careAvailability = entry?.availability === 'recovering' || entry?.availability === 'missing'
+          ? entry.availability : null;
+        const needsCare = careAvailability !== null;
+        const careCost = careAvailability ? EXPEDITION_CARE_COST[careAvailability] : 0;
         const canRecruit = departure ? departure.legacy.canRecruit || departure.canRegisterInstalled : !entry;
         const canAssign = departure ? departure.legacy.canAssign : entry && !unavailable && !assigned && !clanCrew;
         const canReserve = departure ? departure.legacy.canReserve : entry?.assignedShipId && !clanCrew;
-        const careAvailable = unavailable && (!departure || departure.nextAction?.kind === 'care');
+        const careAvailable = needsCare && (!departure || departure.nextAction?.kind === 'care');
         const preparation = departure?.nextAction?.kind !== 'care' ? departure?.nextAction : null;
         return <article key={member.id} data-expedition-member={member.id} data-availability={entry?.availability ?? 'unrecruited'}
           data-companion-departure-status={departure?.status}
           data-assigned-ship={entry ? entry.assignedShipId ?? 'reserve' : 'unrecruited'}>
           <h3>{member.name}<small>{member.role}</small></h3>
-          <p>{departure?.reason ?? (!entry ? member.invitation : entry.availability === 'missing' ? 'Resté sur le terrain. Un rapatriement du clan est nécessaire avant les soins.'
+          <p>{departure?.reason ?? (!entry ? member.invitation : entry.availability === 'dead' ? 'Décédé : son dossier est conservé. Aucun soin ni nouveau départ ne le ramène.'
+            : entry.availability === 'missing' ? 'Resté sur le terrain. Un rapatriement du clan est nécessaire avant les soins.'
             : entry.availability === 'recovering' ? 'Rapatrié, en attente de soins avant le prochain départ.'
               : assigned ? blocker ?? 'Prêt à embarquer dans le vaisseau sélectionné.' : 'Disponible pour une prochaine affectation.')}</p>
-          {entry && <p>{entry.assignedShipId === null
+          {entry && <p>{entry.availability === 'dead' ? entry.assignedShipId === null
+            ? 'Dossier conservé ; quartier libéré.' : `Ancienne affectation conservée : ${shipForId(entry.assignedShipId).name}.`
+            : entry.assignedShipId === null
             ? 'En réserve : recruté, sans affectation à un vaisseau.'
             : `Affecté à : ${shipForId(entry.assignedShipId).name}.`}</p>}
-          {assigned && <span className={styles.ready}>Affectation confirmée</span>}
+          {assigned && entry?.availability !== 'dead' && <span className={styles.ready}>Affectation confirmée</span>}
           <div className={styles.rosterActions}>
             {canRecruit && <button type="button" className="ghost-button" disabled={busy}
               data-companion-recruit-v29={member.id} onClick={() => onRecruit(member.id)}>
               {clanCrew ? 'Inscrire depuis l’alcôve équipée' : `Recruter ${member.name}`}
             </button>}
             {careAvailable && <button type="button" className="ghost-button" disabled={busy}
-              onClick={() => onCare(member.id, entry.availability as 'recovering' | 'missing')}>
-              {entry.availability === 'missing' ? 'Organiser le rapatriement' : 'Rejoindre les soins'} · {careCost} marques au poste
+              onClick={() => { if (careAvailability) onCare(member.id, careAvailability); }}>
+              {careAvailability === 'missing' ? 'Organiser le rapatriement' : 'Rejoindre les soins'} · {careCost} marques au poste
             </button>}
             {canAssign && <button type="button" className="ghost-button" disabled={busy}
               data-companion-assign-v29={member.id}
@@ -158,7 +164,7 @@ export default function InsertionPlanPanel({ plan, missionId, shipId, ownerCreat
             {canReserve && entry?.assignedShipId && <button type="button" className="ghost-button" disabled={busy}
               data-companion-reserve-v29={member.id}
               onClick={() => onReserve(member.id, entry.assignedShipId!)}>
-              Mettre en réserve
+              {entry.availability === 'dead' ? 'Libérer l’ancienne affectation' : 'Mettre en réserve'}
             </button>}
             {preparation && <button type="button" className="ghost-button" disabled={busy || !onPrepare}
               data-companion-prepare-v29={member.id}

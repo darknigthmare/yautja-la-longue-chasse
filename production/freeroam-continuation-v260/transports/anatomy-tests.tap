@@ -1,0 +1,11 @@
+{"nativeBodies":6,"modularBodies":83,"maskAndEquipmentHidden":true}
+✔ all six native anatomies retain complete head, dreads and grip hands without armour, mask or net (11.127025ms)
+✔ every modular body keeps all anatomy slots and bare hands after hiding its gloves and other equipment (3800.95934ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7039.637619

@@ -1,0 +1,40 @@
+{
+  "schema": "phg-v280-strict-types-2",
+  "targets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/producedArsenal.ts",
+    "app/game/sound.ts",
+    "app/game/isles/islesAudioEngineV1.ts",
+    "app/game/isles/islesRemoteHunterV269.ts",
+    "app/game/isles/islesSceneV1.ts",
+    "app/game/phgCustomizationReferencesV177.ts",
+    "app/game/systems/weaponModelGameplay.ts",
+    "app/game/systems/phgOniChainRenderingV280.ts"
+  ],
+  "strict": true,
+  "sourceFiles": 1693,
+  "diagnostics": 0,
+  "targetDiagnostics": 0,
+  "detail": [],
+  "durationSeconds": 46.625740895999996,
+  "sources": {
+    "app/game/HuntCanvas.tsx": "e6cac53fc5856e505a1560ab1f9f00c7f51c07e70481cb9ed6def5cb5b59264c",
+    "app/game/HunterRigPreview.tsx": "78092cec934d896ed5220d0b3fcb6423e0c35b90ac05107e5865288129e1eea6",
+    "app/game/producedArsenal.ts": "90c63d6ce2ea8bc3e115accd244d63bcc36c332e4142705f5e8e511513f733f4",
+    "app/game/sound.ts": "6b9383109dec0eee651e03f9c85ca405c58d32125e43b16331c945864e999fd1",
+    "app/game/isles/islesAudioEngineV1.ts": "da6a2be745fc1b93c624a4af578a70ef095dc773ad8851be740c256d61adf3d9",
+    "app/game/isles/islesRemoteHunterV269.ts": "486813690c1dcebea0e7e6c72350a17af0dd5dd1086e15f68882450de5771bff",
+    "app/game/isles/islesSceneV1.ts": "e19e5243506498eef599216e431fec5afad872bb9136ce802fc44939e514280a",
+    "app/game/phgCustomizationReferencesV177.ts": "54facd2a0452b6fdeaa779808500af42b9e563d2643e294558f1df882319d971",
+    "app/game/systems/weaponModelGameplay.ts": "846357a10c2b381a16792cc6e2d5c346b3f4736593da4d5a5e8087fa059f7b23",
+    "app/game/systems/phgOniChainRenderingV280.ts": "7ebcb914c23273d6a0e164f85dd5bead9897b677710c95c579995cd5108993ba",
+    "app/game/data/producedArsenal.json": "ed7ed7c02f69b101e44ca6fdfdf02c0981251452d02382ea4eaf6caedd2b12f5",
+    "app/game/data/modularWeaponKits.json": "0ee0e2c9d72b0f6b5fd0c46e49d0c5b656e6b88e424a8adfd240ba38ba2bf838",
+    "tsconfig.json": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba",
+    "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+  },
+  "changedInputs": [],
+  "passed": true,
+  "scope": "All strict pre-emit diagnostics on the real dependency graph of ten changed production modules; not a full repository build."
+}

@@ -1,0 +1,25 @@
+{
+  "sourceE": "89a63828f915246b960a3e23b9ac0fee985c8920",
+  "sourceG": "78fea91abe0e5f0b185b69b223ac282a9e727243",
+  "delta": {
+    "before": {
+      "path": "tests/hunt-support-native-v4.test.mjs",
+      "bytes": 31019,
+      "sha256": "8555e62f3499f8b3aeb44b6c2763bf75f1f8fa11903b03bede59bb397ebea6c9"
+    },
+    "after": {
+      "path": "tests/hunt-support-native-v4.test.mjs",
+      "bytes": 31943,
+      "sha256": "787d16c179a42b90abcd621d01d645efe9cbd7bcb85809ed890e110123a472c5"
+    },
+    "gitBlob": "e835198fb86e184eacdfc0350fa587f2528c1338"
+  },
+  "nativeReconstruction": {
+    "bytes": 1358623,
+    "files": 7033,
+    "entryBytes": 2800418827,
+    "sha256": "900f9458cada9f217649c92507bfb94d0b33acb5d75384b63408153e2e19cee9",
+    "gitBlob": "f41e13ef721528ff442726d791f5eaa770825b6e"
+  },
+  "scope": "Single Git test-file delta from the independently reviewed complete E inventory. Official producer receipt compared separately; no gameplay or artistic claim."
+}

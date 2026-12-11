@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "scope": "New source-bound facial landmarks, six-family facial regressions and selected-anatomy notices",
+  "command": "node --max-old-space-size=320 --test --test-concurrency=1 tests/hunter-distinct-head-facial-v1.test.mjs tests/yautja-face-stealth-audio-v267.test.mjs tests/yautja-face-mixer-v269.test.mjs tests/yautja-face-restoration.test.mjs tests/yautja-face-lifecycle-v271.test.mjs tests/hunter-anatomy-readiness-v1.test.mjs",
+  "exitCode": 0,
+  "counts": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "skipped": 0
+  },
+  "landmarkToleranceRigPixels": 0.5,
+  "alignmentMethod": "Largest orange connected component inside recorded source eye regions; bottommost alpha>32 neck row centroid; source differences mapped through each head placement. Exact color invariance is not assumed.",
+  "pairs": [
+    {
+      "family": "young",
+      "landmarkErrorRigPixels": {
+        "leftEye": 0.07340237039503075,
+        "rightEye": 0.06469119635247517,
+        "neckTip": 0.1729788432396378
+      },
+      "claim": "landmark-registration-only; source-colors-may-differ"
+    },
+    {
+      "family": "huntress",
+      "landmarkErrorRigPixels": {
+        "leftEye": 0.0102868682956401,
+        "rightEye": 0.030769046010828454,
+        "neckTip": 0.039682539872408294
+      },
+      "claim": "landmark-registration-only; source-colors-may-differ"
+    }
+  ],
+  "sources": [
+    {
+      "path": "app/game/facialPerformanceV267.ts",
+      "bytes": 7707,
+      "sha256": "cf1df2831d0d1167ec3c09e9c3367bc4b9a902149feb982b35e91f4148423fb4"
+    },
+    {
+      "path": "app/game/data/hunterHeadDistinctRegistrationV1.json",
+      "bytes": 4112,
+      "sha256": "8b08519f116b0bc28820c15ed7b7b75207e1ca781c01fe35f0c7e171cc9102bc"
+    },
+    {
+      "path": "app/game/hunterHeadArtV62.ts",
+      "bytes": 4102,
+      "sha256": "c39cfa9869beadf272d7a05a1c00c98a9bdd6ba757adcfa991bbf49a6d265896"
+    },
+    {
+      "path": "app/game/hunterAnatomyReadinessV1.ts",
+      "bytes": 4370,
+      "sha256": "18ad2f2c9790489c10f48e4d9e29f05d59912d93188a3c46d36ac0efb5c4771a"
+    },
+    {
+      "path": "tests/hunter-distinct-head-facial-v1.test.mjs",
+      "bytes": 6940,
+      "sha256": "8b129ad373f5acdfbd01f6180aff3929b88f713c0126cbe50385b4d1be54cb91"
+    },
+    {
+      "path": "tests/yautja-face-stealth-audio-v267.test.mjs",
+      "bytes": 3589,
+      "sha256": "345aa57c18601312c49a9d1c4edfe51a28b886efc1eb8afb7719bbfc2362d6bd"
+    },
+    {
+      "path": "tests/yautja-face-mixer-v269.test.mjs",
+      "bytes": 9441,
+      "sha256": "e92131d967c22f1da4b017810c06be0aaf316d0e728b280eeea83cb21ee6a824"
+    },
+    {
+      "path": "tests/yautja-face-restoration.test.mjs",
+      "bytes": 6535,
+      "sha256": "47c551a3ad30beeb981a27318bb7cad80450a9675465c8878b9b77557ae22f8a"
+    },
+    {
+      "path": "tests/yautja-face-lifecycle-v271.test.mjs",
+      "bytes": 7645,
+      "sha256": "622e30d5d58f6a30eea086f45345dd067cb63c6fbee858fd26b474a724709558"
+    },
+    {
+      "path": "tests/hunter-anatomy-readiness-v1.test.mjs",
+      "bytes": 4343,
+      "sha256": "6c7dc076f7a4133231a104a41edae060aef6a1076f9adadc11acc86aef9e45de"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/young-head.png",
+      "bytes": 1108398,
+      "sha256": "e925204401104726be80dea2ba5f11679061e59ac277049ee1bb2705f96ae23d"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/huntress-head.png",
+      "bytes": 1306231,
+      "sha256": "751469e53dd9c5be6e32fea192e6b26fa19e667b16259398cf3f7cb0b5992a99"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/young-reference.webp",
+      "bytes": 759558,
+      "sha256": "6c62dca5674ca5f8e6f2bbb385a8e9c983e5c80e1c7ad6201f77f5d02b3448eb"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/huntress-reference.webp",
+      "bytes": 884676,
+      "sha256": "703a9113328a8d29c7a92dce8348d72bca71eada437075f1975515c7ddf5c5a2"
+    }
+  ],
+  "log": {
+    "path": "production/biomask-fit-v1/head-readiness-distinct-20261210/facial-and-anatomy-tests.log",
+    "sha256": "299a9584b07eab958c1af52384a50b9ac0712f22a074b8afb8711525aa076d38"
+  },
+  "artStatus": "generated-unvalidated",
+  "limitations": [
+    "No new human artistic qualification is asserted.",
+    "These checks do not replace browser rendering and equipment-contact reviews."
+  ]
+}

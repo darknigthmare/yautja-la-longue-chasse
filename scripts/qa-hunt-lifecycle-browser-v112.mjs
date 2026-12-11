@@ -174,7 +174,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     runtimeSourceSha256['app/game/HuntCanvas.tsx']=createHash('sha256').update(source).digest('hex');
     const marker='    const fixedStep = 1 / 60;';
     assert.equal(source.split(marker).length,2,'One production lifecycle instrumentation point');
-    source=source.replace(marker,'    window.__onHuntLifecycleMountV112?.({get game(){return game;},input,get alive(){return alive;},get assetsReady(){return assetsLoaded;},mission,encounterRun,\n'+
+    source=source.replace(marker,'    window.__onHuntLifecycleMountV112?.({get game(){return game;},input,get alive(){return alive;},get assetsReady(){return assetsLoaded;},mission,encounterRun,appearance,\n'+
      '      riteTiming(action,corpseId,method){const corpse=game.huntRites.corpses.find(body=>body.id===corpseId);if(!corpse)return null;\n'+
      '        const options=riteRuntimeOptionsV112(game);return {baseSeconds:riteOperationSecondsV77(action,corpse.sourceEnemyId),\n'+
      '          simulationSeconds:riteOperationSecondsV77(action,corpse.sourceEnemyId,options.toolWorkMultiplier,method),methodV281:method??null,toolCondition:options.toolCondition};}\n'+
@@ -184,10 +184,10 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
    const source=await fs.readFile(path.join(resolveDir,'GameClient.tsx'),'utf8');
    runtimeSourceSha256['app/game/GameClient.tsx']=createHash('sha256').update(source).digest('hex');
    const callbackAst=ts.createSourceFile('GameClient.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-   const names=['reconcileMimicryAttemptV276','writeCampaignAfterMimicryV276','reserveIntakeStateChangedV1','trackReserveCaptureWriteV1','persistSocialProgress','performConservationActionV112','completeMission'];
+   const names=['isJsonObject','legacyHuntBiomaskIdentityV2','reconcileMimicryAttemptV276','writeCampaignAfterMimicryV276','reserveIntakeStateChangedV1','trackReserveCaptureWriteV1','persistSocialProgress','performConservationActionV112','completeMission'];
    const declarations=names.map(name=>'const '+name+'='+extractCallback(callbackAst,name)+';').join('\n');
    return{loader:'tsx',resolveDir,contents:
-    'import {applyMissionResult,writeSaveWithStatus,reconcileSaveWrite} from "./save";\n'+
+    'import {applyMissionResult,writeSaveWithStatus,reconcileSaveWrite,normalizeHunterAppearanceV146} from "./save";\n'+
     'import {retainUnchangedSaveReferencesV276} from "./systems/mimicrySaveReferencesV276";\n'+
     'import {huntCargoWasExtractedV1} from "./systems/huntRetreatV1";\n'+
     'import {confirmedMainlineYearV1} from "./systems/galacticChronologyV1";\n'+
@@ -195,9 +195,14 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'import {temporalDepartureWarningV1,temporalDeparturePreflightBlockV1,temporalHistoricalSaveIntegrityV1,temporalConsentMatchesV1,temporalWarningFingerprintV1} from "./systems/temporalDepartureWarningV1";\n'+
     'import {inspectSpaceRoutesV159} from "./systems/spaceRoutesV159";\n'+
     'import {forgeReinforcedFieldToolV1} from "./systems/fieldToolForgeV1";\n'+
+    'import {actFieldToolServiceV1} from "./systems/fieldToolServiceV1";\n'+
+    'import {loadActiveHuntSave} from "./systems/activeHuntSave";\n'+
     'import {settleCampaignHuntSupportV2} from "./huntSupportCampaignV2";\n'+
     'import {settleCampaignFieldSupplyV3} from "./fieldSupplyCampaignV3";\n'+
+    'import {settleCampaignBiomaskV2} from "./biomaskCampaignBridgeV2";\n'+
+    'import {hunterBiomaskIdentityV2} from "./systems/biomaskIdentityV2";\n'+
     'import {settlePlayerProstheticsHuntV1} from "./systems/playerProstheticsV1";\n'+
+    'import {settleApprenticeTrialV5} from "./systems/apprenticeTrialV5";\n'+
     'import {normalizePlanetInsertionPlan,settleExpeditionOutcome} from "./systems/planetInsertion";\n'+
     'import {isShipId} from "./shipCatalogue";\n'+
     'import {settleClanShipMission,evaluateClanShipAccess} from "./systems/clanShipOperations";\n'+
@@ -385,6 +390,9 @@ try{
   const done=await state();assert.equal(done.corpses.length,1);assert.equal(done.harvested.length,1);assert.equal(done.harvested[0].stage,'raw');
   assert.equal(done.events.filter(id=>id.startsWith('flay:')).length,1);assert.equal(done.events.filter(id=>id.startsWith('harvest-')).length,1);
   await page.getByRole('button',{name:'Interrompre le geste',exact:true}).waitFor({state:'hidden'});
+  const reopen=page.getByRole('button',{name:'Examiner la proie vaincue',exact:true});
+  if(await reopen.count())await reopen.click();
+  assert.deepEqual((await state()).harvested,done.harvested,'reopening after the native presentation preserves the exact take');
   await page.locator('[data-rite-action-v112^="harvest-"]:disabled').first().waitFor({state:'visible'});
   await capture('mounted-harvest');
  });

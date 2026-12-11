@@ -16,7 +16,7 @@ const MISSION_ID = "jungle-vey";
 // be rejected as non-plain objects, unlike the real single-realm application.
 const dependencies = await build({
   stdin: { contents: [
-    'export { defaultSave, normalizeSave, reconcileSaveWrite, RANK_THRESHOLDS, SAVE_STORAGE_KEY, writeSaveWithStatus as durableSaveWrite, loadSaveWithStatus } from "./app/game/save.ts";',
+    'export { defaultSave, normalizeSave, normalizeHunterAppearanceV146, reconcileSaveWrite, RANK_THRESHOLDS, SAVE_STORAGE_KEY, writeSaveWithStatus as durableSaveWrite, loadSaveWithStatus } from "./app/game/save.ts";',
     'export { retainUnchangedSaveReferencesV276 } from "./app/game/systems/mimicrySaveReferencesV276.ts";',
     'export { MISSIONS, DIFFICULTIES } from "./app/game/data.ts";',
     'export { campaignHuntSupportStateV2, prepareCampaignHuntSupportV2, readCampaignHuntSupportFlightV2, settleCampaignHuntSupportV2, abandonCampaignHuntSupportV2, renounceUnreadableHuntSupportV2 } from "./app/game/huntSupportCampaignV2.ts";',
@@ -58,6 +58,16 @@ const dependencies = await build({
     'export { spaceRescuePlayerPresenceR1EE } from "./app/game/systems/spaceRescuePresenceR1EE.ts";',
     'export { activeSpaceRescuePresenceR1EF } from "./app/game/systems/spaceRescuePresenceR1EF.ts";',
     'export { companionDepartureOfferV29 } from "./app/game/systems/companionDepartureV29.ts";',
+    'export { emptyCustomizationV146, outfitForModeV146 } from "./app/game/systems/hunterCustomizationV146.ts";',
+    'export { huntDepartureRunIdV5 } from "./app/game/systems/huntDepartureIdentityV5.ts";',
+    'export { apprenticeTrialIntentForHuntV5, apprenticeTrialIntentForResumeV5, settleApprenticeTrialV5 } from "./app/game/systems/apprenticeTrialV5.ts";',
+    'export { inspectApprenticeTrialIntentV5 } from "./app/game/systems/apprenticeTrialNativeV5.ts";',
+    'export { companionDeathResumeAllowedV4 } from "./app/game/systems/companionDeathCampaignV4.ts";',
+    'export { actEnforcerPursuitV5, consumeEnforcerClearanceV5, enforcerHuntDepartureV5, enforcerPursuitGateV5 } from "./app/game/systems/enforcerPursuitV5.ts";',
+    'export { prepareCampaignBiomaskV2, readCampaignBiomaskFlightV2, recordCampaignBiomaskCheckpointV2, settleCampaignBiomaskV2, abandonCampaignBiomaskV2, forfeitCampaignBiomaskV2 } from "./app/game/biomaskCampaignBridgeV2.ts";',
+    'export { initializeBiomaskCampaignV2, biomaskReturnFromRuntimeV2 } from "./app/game/systems/biomaskCampaignV2.ts";',
+    'export { hunterBiomaskIdentityV2 } from "./app/game/systems/biomaskIdentityV2.ts";',
+    'export { biomaskOnlineV1 } from "./app/game/systems/biomaskLifecycleV1.ts";',
   ].join('\n'), resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts' },
   bundle: true, write: false, format: 'iife', globalName: 'ShipFlowDependencies', platform: 'node', logLevel: 'silent',
 });
@@ -97,7 +107,7 @@ function makeHuntResult(environment, outcome = "success") {
 function retireManagedHunt(handler, environment) {
   if (handler === 'invalidateActiveHuntPersistence') {
     const report = environment.makeRuntimeReports('failed');
-    return callback(handler, environment)(report.supportSortieV2, report.fieldSupplyV3);
+    return callback(handler, environment)(report.supportSortieV2, report.fieldSupplyV3, report.biomaskCampaignV2);
   }
   callback(handler, environment)();
   return callback('confirmUnreadableHuntRecoveryV2', environment)();
@@ -120,6 +130,7 @@ function fixture() {
     pendingTemporalRouteRefV1: { current: null }, campaignOperationRef: { current: null },
     gameFocusedV89: true, trophyWorkshop: null, pendingHuntResult: null,
     setPendingTemporalProgressionV1(value) { environment.pendingTemporalProgressionRefV1.current = value; },
+    setPendingTemporalRouteV1(value) { environment.pendingTemporalRouteRefV1.current = value; },
     supportServiceDraftRef: { current: null },
     setSupportServiceWriteBlockedV2() {},
     unreadableHuntRecoveryV2: null,
@@ -189,7 +200,25 @@ function fixture() {
         reports.fieldSupplyV3 = fieldSupplyReportFromArsenalV3(supplies, nativeArsenal ?? makeNativeArsenal(), expected);
         if (!reports.fieldSupplyV3) throw Error('The terminal report must match actual native charges');
       }
+      const mask = session.configuration.biomaskFlightV2;
+      if (mask) {
+        reports.biomaskCampaignV2 = biomaskReturnFromRuntimeV2(mask, mask.seed, session.sequence + 1, expected);
+        if (!reports.biomaskCampaignV2) throw Error('The unchanged physical mask must retain its actual sortie lease');
+      }
       return reports;
+    };
+    // These campaign transaction cases admit a stationary physical checkpoint.
+    // No motion or damage is simulated here; its mask state is the actual
+    // frozen seed and the production host validates its checksum and lease.
+    nativeSnapshotForHealthV2 = health => {
+      const session = activeHuntSessionRef.current;
+      if (!session) throw Error('A mounted hunt owns its stationary checkpoint');
+      const checkpoint = { bossMechanics: { missionId: session.missionId },
+        biomaskFlightV2: structuredClone(session.configuration.biomaskFlightV2),
+        player: { health, maskOn: biomaskOnlineV1(session.configuration.biomaskFlightV2.seed),
+          biomaskV1: structuredClone(session.configuration.biomaskFlightV2.seed) } };
+      return { version: 1, nextCheckpointIndex: 0, checkpoint,
+        checksum: activeHuntSnapshotChecksum(JSON.stringify(checkpoint)) };
     };
   `, environment);
   environment.save = environment.defaultSave("2026-08-31T10:00:00.000Z");
@@ -198,7 +227,7 @@ function fixture() {
   environment.selectedMission = environment.MISSIONS.find(item => item.id === MISSION_ID);
   environment.entry = { ownerCreatedAt: environment.save.createdAt };
   environment.saveRef = { current: environment.save };
-  for (const name of ['isJsonObject', 'huntConfiguration', 'normalizeHuntConfiguration', 'explorationWriteFailure', 'rescuePhysicalActivityRefusalR1EE', 'reserveIntakeStateChangedV1']) environment[name] = namedFunction(name, environment);
+  for (const name of ['isJsonObject', 'campaignAppearanceV146', 'legacyHuntBiomaskIdentityV2', 'huntConfiguration', 'normalizeHuntConfiguration', 'explorationWriteFailure', 'rescuePhysicalActivityRefusalR1EE', 'reserveIntakeStateChangedV1']) environment[name] = namedFunction(name, environment);
   environment.clearHuntSession = callback("clearHuntSession", environment);
   environment.reconcileHuntWrite = callback("reconcileHuntWrite", environment);
   environment.trackReserveCaptureWriteV1 = callback("trackReserveCaptureWriteV1", environment);
@@ -208,6 +237,7 @@ function fixture() {
   environment.reconcileMimicryAttemptV276 = callback("reconcileMimicryAttemptV276", environment);
   environment.writeCampaignAfterMimicryV276 = callback("writeCampaignAfterMimicryV276", environment);
   environment.persistSocialProgress = callback("persistSocialProgress", environment);
+  environment.checkEnforcerDepartureV5 = callback("checkEnforcerDepartureV5", environment);
   environment.companionBriefingActiveV29 = callback("companionBriefingActiveV29", environment);
   environment.flushHuntSupportServiceV2 = callback("flushHuntSupportServiceV2", environment);
   environment.retireArrivalRecovery = callback("retireArrivalRecovery", environment);
@@ -298,7 +328,10 @@ function fieldSupplyFixture() {
       const checkpoint = { bossMechanics: { missionId: session.missionId },
         fieldSupplyFlightV3: structuredClone(session.configuration.fieldSupplyFlightV3),
         supportLeaseV2: structuredClone(support.lease),
-        player: { weaponMechanics: { scoutsV1: structuredClone(support.scoutsV1) } },
+        biomaskFlightV2: structuredClone(session.configuration.biomaskFlightV2),
+        player: { weaponMechanics: { scoutsV1: structuredClone(support.scoutsV1) },
+          maskOn: biomaskOnlineV1(session.configuration.biomaskFlightV2.seed),
+          biomaskV1: structuredClone(session.configuration.biomaskFlightV2.seed) },
         arsenal: structuredClone(native) };
       return { version: 1, nextCheckpointIndex: 0, checkpoint,
         checksum: activeHuntSnapshotChecksum(JSON.stringify(checkpoint)) };
@@ -921,7 +954,7 @@ test("first launch persists the campaign owner and each replay opens a fresh aut
   assert.equal(environment.activeHuntSessionRef.current.ownerSaveCreatedAt, environment.save.createdAt);
   assert.equal(environment.activeHuntSessionRef.current.configuration.gauntletVariantId, "jungle-hunter");
   environment.hunterGauntlet.equippedId = "city-hunter";
-  autosave({ elapsed: 12, snapshot: { health: 80 }, retryCheckpoint: null });
+  autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(80), retryCheckpoint: null });
   assert.equal(observations.sidecars[0].configuration.gauntletVariantId, "jungle-hunter", "the running hunt keeps its launch equipment snapshot");
   finish(makeHuntResult(environment, "failed"));
   assert.equal(observations.screen, "debrief");
@@ -935,12 +968,14 @@ test("first launch persists the campaign owner and each replay opens a fresh aut
   replay();
   assert.equal(observations.screen, 'planet-arrival');
   assert.equal(arrive(), true);
-  autosave({ elapsed: 1, snapshot: { health: 100 }, retryCheckpoint: null });
-  assert.equal(observations.writes, 7);
+  autosave({ elapsed: 1, snapshot: environment.nativeSnapshotForHealthV2(100), retryCheckpoint: null });
+  assert.equal(observations.writes, 9, 'the two native checkpoints each confirm their biomask campaign receipt');
+  assert.equal(environment.save.biomaskCampaignV2.activeSortie.latest.sequence, 1);
+  assert.equal(environment.save.biomaskCampaignV2.activeSortie.flight.lease.runId, observations.sidecars[1].runId);
   assert.notEqual(observations.sidecars[0].runId, observations.sidecars[1].runId);
   assert.equal(observations.sidecars[1].sequence, 1);
   assert.equal(observations.sidecars[1].encounterRun, 1);
-  assert.equal(observations.sidecars[1].snapshot.health, 100);
+  assert.equal(observations.sidecars[1].snapshot.checkpoint.player.health, 100);
   assert.equal(observations.sidecars[1].configuration.gauntletVariantId, "city-hunter", "a deliberate replay captures the newly equipped gauntlet");
 });
 
@@ -976,7 +1011,7 @@ test('all four insertion choices freeze the accepted plan and hull through arriv
     assert.deepEqual(JSON.parse(JSON.stringify(observations.huntResumePayload.insertionPlan)), plan);
     assert.equal(observations.huntResumePayload.insertionRunId, run.runId);
     assert.equal(observations.huntResumePayload.insertionShipId, run.configuration.insertionShipId);
-    autosave({ elapsed: 1, snapshot: { health: 100 }, retryCheckpoint: null });
+    autosave({ elapsed: 1, snapshot: environment.nativeSnapshotForHealthV2(100), retryCheckpoint: null });
     assert.deepEqual(JSON.parse(JSON.stringify(observations.sidecars[0].configuration.insertion)), plan);
     assert.equal(observations.sidecars[0].configuration.insertionShipId, run.configuration.insertionShipId);
   }
@@ -1024,7 +1059,7 @@ test('a cloaked departure commits its energy receipt with the frozen run and nev
   assert.equal(arrive(), true);
   assert.equal(environment.mountArrivalHunt(environment.save.planetArrival, run), true);
   environment.insertionPlan.shipCloak = false;
-  autosave({ elapsed: 1, snapshot: { health: 100 }, retryCheckpoint: null });
+  autosave({ elapsed: 1, snapshot: environment.nativeSnapshotForHealthV2(100), retryCheckpoint: null });
   assert.equal(observations.huntResumePayload.insertionPlan.shipCloak, true);
   assert.equal(observations.sidecars[0].configuration.insertion.shipCloak, true);
   assert.equal(observations.sidecars[0].configuration.insertionEnergyRunId, arrival.runId);
@@ -1320,7 +1355,7 @@ test("a successful terminal write is followed by retirement of that run only", (
 test("a result for another mission or without a new attempt cannot retire the active hunt", () => {
   const { environment, observations, launch, finish, autosave } = fixture();
   launch();
-  autosave({ elapsed: 12, snapshot: { health: 80 }, retryCheckpoint: null });
+  autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(80), retryCheckpoint: null });
   const result = makeHuntResult(environment);
   const session = environment.activeHuntSessionRef.current;
   const campaign = environment.save;
@@ -1376,7 +1411,7 @@ test("a resumed or newer runtime cannot be settled by an obsolete tab", () => {
   for (const change of ["run", "sequence"]) {
     const { environment, observations, launch, autosave, finish } = fixture();
     launch();
-    autosave({ elapsed: 12, snapshot: { health: 80 }, retryCheckpoint: null });
+    autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(80), retryCheckpoint: null });
     const original = observations.currentHunt;
     observations.currentHunt = { ...original, runId: change === "run" ? "claimed-elsewhere" : original.runId, sequence: original.sequence + 1 };
     const clears = observations.clears, writes = observations.writes;
@@ -1398,7 +1433,7 @@ test("a hunt write confirmed only later is not mistaken for a competing session"
       observations.currentHunt = value;
       return { persisted: false, save: value, failure: "write-failed" };
     };
-    autosave({ elapsed: 12, snapshot: { health: 80 }, retryCheckpoint: null });
+    autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(80), retryCheckpoint: null });
     assert.equal(environment.activeHuntSessionRef.current.sequence, 0);
     if (action === "finish") {
       finish(makeHuntResult(environment));
@@ -1409,9 +1444,9 @@ test("a hunt write confirmed only later is not mistaken for a competing session"
         observations.currentHunt = value;
         return { persisted: true, save: value, failure: null };
       };
-      autosave({ elapsed: 24, snapshot: { health: 70 }, retryCheckpoint: null });
+      autosave({ elapsed: 24, snapshot: environment.nativeSnapshotForHealthV2(70), retryCheckpoint: null });
       assert.equal(observations.currentHunt.sequence, 2, "continue from the confirmed uncertain write");
-      assert.equal(observations.currentHunt.snapshot.health, 70);
+      assert.equal(observations.currentHunt.snapshot.checkpoint.player.health, 70);
     }
   }
 });
@@ -1421,7 +1456,7 @@ test("unreadable hunt ownership defers results and retries after storage returns
   for (const abort of [false, true]) {
     const { environment, observations, launch, autosave, finish } = fixture();
     launch();
-    autosave({ elapsed: 12, snapshot: { health: 80 }, retryCheckpoint: null });
+    autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(80), retryCheckpoint: null });
     const writes = observations.writes, clears = observations.clears;
     environment.loadActiveHuntSave = () => ({ save: null, failure: "read-failed" });
     finish(makeHuntResult(environment, abort ? "failed" : "success"), abort);
@@ -1443,7 +1478,7 @@ test("terminal death reconciles an uncertain write before retiring the living sn
   const { environment, observations, launch, autosave } = fixture();
   launch();
   environment.writeActiveHuntSave = value => { observations.currentHunt = value; return { persisted: false, save: value, failure: "write-failed" }; };
-  autosave({ elapsed: 12, snapshot: { health: 80 }, retryCheckpoint: null });
+  autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(80), retryCheckpoint: null });
   let expectedSequence;
   environment.clearActiveHuntSave = options => { expectedSequence = options.expectedSequence; observations.currentHunt = null; return { cleared: true, failure: null }; };
   retireManagedHunt('invalidateActiveHuntPersistence', environment);
@@ -1457,11 +1492,11 @@ test("a rejected retry cannot discard proof of a previous uncertain autosave", (
   const { environment, observations, launch, autosave, finish } = fixture();
   launch();
   environment.writeActiveHuntSave = value => { observations.currentHunt = value; return { persisted: false, save: value, failure: "write-failed" }; };
-  autosave({ elapsed: 12, snapshot: { health: 80 }, retryCheckpoint: null });
+  autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(80), retryCheckpoint: null });
   const uncertain = observations.currentHunt;
   environment.loadActiveHuntSave = () => ({ save: null, failure: "read-failed" });
   environment.writeActiveHuntSave = value => ({ persisted: false, save: value, failure: "stale-sequence" });
-  autosave({ elapsed: 24, snapshot: { health: 70 }, retryCheckpoint: null });
+  autosave({ elapsed: 24, snapshot: environment.nativeSnapshotForHealthV2(70), retryCheckpoint: null });
   assert.equal(environment.activeHuntSessionRef.current.lastAttempted, uncertain);
   environment.loadActiveHuntSave = () => ({ save: uncertain, failure: null });
   finish(makeHuntResult(environment));
@@ -1474,7 +1509,7 @@ test("deferred reward retry cannot invalidate a hunt claimed elsewhere after quo
   for (const outcome of ["claimed", "unreadable"]) {
     const { environment, observations, launch, autosave, finish } = fixture();
     launch();
-    autosave({ elapsed: 12, snapshot: { health: 80 }, retryCheckpoint: null });
+    autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(80), retryCheckpoint: null });
     environment.writeSaveWithStatus = save => ({ save, persisted: false, failure: "write-failed" });
     finish(makeHuntResult(environment));
     const pendingRun = environment.pendingTerminalRunRef.current;
@@ -1501,7 +1536,7 @@ test("unmounted campaign callbacks cannot launch, autosave, settle or clear a re
   const before = JSON.stringify(observations);
   environment.sessionAliveRef.current = false;
   launch();
-  assert.equal(autosave({ elapsed: 4, snapshot: { health: 80 }, retryCheckpoint: null }), null);
+  assert.equal(autosave({ elapsed: 4, snapshot: environment.nativeSnapshotForHealthV2(80), retryCheckpoint: null }), null);
   finish(makeHuntResult(environment));
   assert.equal(environment.clearHuntSession(), false);
   callback("persist", environment)(environment.save);
@@ -1534,7 +1569,7 @@ test("a pending rite blocks hunt launch and terminal rewards until its receipt i
 test('terminal death and explicit corrupt-snapshot renunciation retire campaign recovery before clearing the living snapshot', () => {
   for (const handler of ['invalidateActiveHuntPersistence', 'rejectActiveHuntResume']) {
     const { environment, observations, launch, autosave } = fixture();
-    launch(); autosave({ elapsed: 12, snapshot: { health: 1 }, retryCheckpoint: null });
+    launch(); autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(1), retryCheckpoint: null });
     const runId = environment.activeHuntSessionRef.current.runId;
     assert.equal(environment.save.planetArrival.status, 'complete');
     observations.events.length = 0;
@@ -1559,7 +1594,7 @@ test('terminal death and explicit corrupt-snapshot renunciation retire campaign 
 test('a failed arrival-retirement write preserves both recovery records and the current screen', () => {
   for (const handler of ['invalidateActiveHuntPersistence', 'rejectActiveHuntResume']) {
     const { environment, observations, launch, autosave } = fixture();
-    launch(); autosave({ elapsed: 12, snapshot: { health: 1 }, retryCheckpoint: null });
+    launch(); autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(1), retryCheckpoint: null });
     const beforeSave = environment.save, beforeHunt = observations.currentHunt, clears = observations.clears;
     environment.writeSaveWithStatus = save => ({ save, persisted: false, failure: 'write-failed' });
     retireManagedHunt(handler, environment);
@@ -1578,7 +1613,7 @@ test('a failed arrival-retirement write preserves both recovery records and the 
 test('arrival retirement rejects a changed owner, destination, encounter, claimed run or sequence before any write', () => {
   for (const change of ['owner', 'destination', 'encounter', 'claimed-run', 'new-sequence', 'unreadable']) {
     const { environment, observations, launch, autosave } = fixture();
-    launch(); autosave({ elapsed: 12, snapshot: { health: 1 }, retryCheckpoint: null });
+    launch(); autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(1), retryCheckpoint: null });
     if (change === 'owner') environment.saveRef.current = { ...environment.save, createdAt: '2026-11-04T18:00:00.000Z' };
     if (change === 'destination') environment.save.planetArrival.missionId = 'ice-colony';
     if (change === 'encounter') environment.save.planetArrival.encounterRun++;
@@ -1599,7 +1634,7 @@ test('arrival retirement rejects a changed owner, destination, encounter, claime
 test('a pending trophy rite blocks death and corrupt-resume retirement without consuming any receipt', () => {
   for (const handler of ['invalidateActiveHuntPersistence', 'rejectActiveHuntResume']) {
     const { environment, observations, launch, autosave } = fixture();
-    launch(); autosave({ elapsed: 12, snapshot: { health: 1 }, retryCheckpoint: null });
+    launch(); autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(1), retryCheckpoint: null });
     const receipt = {}, save = environment.save, sidecar = observations.currentHunt;
     const writes = observations.writes, clears = observations.clears;
     environment.pendingTrophyCommitRef.current = receipt;
@@ -1754,7 +1789,7 @@ test('an impossible clan balance leaves the whole mission pending until it can b
 test('rejected clan hunt recovery releases its contract atomically, while death preserves it for the same-run retry', () => {
   for (const handler of ['invalidateActiveHuntPersistence', 'rejectActiveHuntResume']) {
     const { environment, observations, launch, autosave } = clanContractFixture();
-    launch(); autosave({ elapsed: 12, snapshot: { health: 1 }, retryCheckpoint: null });
+    launch(); autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(1), retryCheckpoint: null });
     const beforeMarks = environment.save.profile.clanMarks;
     const run = environment.activeHuntSessionRef.current.encounterRun;
     const sidecar = observations.currentHunt;
@@ -1776,7 +1811,7 @@ test('rejected clan hunt recovery releases its contract atomically, while death 
 
 test('clan contract release waits for a confirmed campaign write before deleting its recoverable hunt', () => {
   const { environment, observations, launch, autosave } = clanContractFixture();
-  launch(); autosave({ elapsed: 12, snapshot: { health: 1 }, retryCheckpoint: null });
+  launch(); autosave({ elapsed: 12, snapshot: environment.nativeSnapshotForHealthV2(1), retryCheckpoint: null });
   const before = environment.save, sidecar = observations.currentHunt, clears = observations.clears;
   const writer = environment.writeSaveWithStatus;
   environment.writeSaveWithStatus = save => ({ save, persisted: false, failure: 'write-failed' });

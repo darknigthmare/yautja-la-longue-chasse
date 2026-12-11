@@ -1,0 +1,188 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 148643422431,
+      "run_id": 48399067061,
+      "workflow_name": "Current asset raccords - equipment and physical supports",
+      "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
+      "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48399067061",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTcpPaM8AAAAim9ag3w",
+      "head_sha": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/148643422431",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48399067061/job/148643422431",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T20:33:40Z",
+      "started_at": "2026-12-09T20:33:43Z",
+      "completed_at": "2026-12-09T20:37:56Z",
+      "name": "Official current runtime candidate and required inventory check",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-09T20:33:44Z",
+          "completed_at": "2026-12-09T20:33:46Z"
+        },
+        {
+          "name": "Checkout the exact source head and bounded current inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-09T20:33:46Z",
+          "completed_at": "2026-12-09T20:34:54Z"
+        },
+        {
+          "name": "Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-09T20:34:54Z",
+          "completed_at": "2026-12-09T20:34:57Z"
+        },
+        {
+          "name": "Materialize exact official paths and preserve historical public bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-09T20:34:57Z",
+          "completed_at": "2026-12-09T20:35:32Z"
+        },
+        {
+          "name": "Install the unchanged dependency lock without lifecycle scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-09T20:35:32Z",
+          "completed_at": "2026-12-09T20:35:41Z"
+        },
+        {
+          "name": "Check bounded candidate receipts and input scope before production",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-09T20:35:41Z",
+          "completed_at": "2026-12-09T20:35:43Z"
+        },
+        {
+          "name": "Check merged optics, voices, carcass transport and physical signatures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-09T20:35:43Z",
+          "completed_at": "2026-12-09T20:35:58Z"
+        },
+        {
+          "name": "Hydrate the exact current V19 pairs and original batch before the official snapshot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-09T20:35:58Z",
+          "completed_at": "2026-12-09T20:36:55Z"
+        },
+        {
+          "name": "Generate the candidate only through the official V113 program",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-09T20:36:55Z",
+          "completed_at": "2026-12-09T20:37:40Z"
+        },
+        {
+          "name": "Reproduce the candidate and fingerprint the exact current source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-09T20:37:40Z",
+          "completed_at": "2026-12-09T20:37:50Z"
+        },
+        {
+          "name": "State the generation-only qualification boundary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-09T20:37:50Z",
+          "completed_at": "2026-12-09T20:37:50Z"
+        },
+        {
+          "name": "Preserve the official bytes, generator receipt and materialization pins",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-09T20:37:50Z",
+          "completed_at": "2026-12-09T20:37:52Z"
+        },
+        {
+          "name": "Require the committed current inventory to match the official generator",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13,
+          "started_at": "2026-12-09T20:37:52Z",
+          "completed_at": "2026-12-09T20:37:52Z"
+        },
+        {
+          "name": "Post Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-09T20:37:52Z",
+          "completed_at": "2026-12-09T20:37:52Z"
+        },
+        {
+          "name": "Post Checkout the exact source head and bounded current inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-09T20:37:52Z",
+          "completed_at": "2026-12-09T20:37:52Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-09T20:37:52Z",
+          "completed_at": "2026-12-09T20:37:52Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/148643422431",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000075227,
+      "runner_name": "GitHub Actions 1000075227",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148643425360,
+      "run_id": 48399067061,
+      "workflow_name": "Current asset raccords - equipment and physical supports",
+      "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
+      "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48399067061",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOTcpPaM8AAAAim9asUA",
+      "head_sha": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/148643425360",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48399067061/job/148643425360",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-09T20:33:40Z",
+      "started_at": "2026-12-09T20:33:40Z",
+      "completed_at": "2026-12-09T20:33:40Z",
+      "name": "Equipment continuity, physical support bindings and native browser evidence",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/148643425360",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

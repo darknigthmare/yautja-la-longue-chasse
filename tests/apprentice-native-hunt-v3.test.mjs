@@ -159,7 +159,7 @@ for (const id of native.NATIVE_APPRENTICE_IDS_V3) test(`${id}: real HuntCanvas A
   assert.equal(view.receipts[0].runId, t.runId); assert.equal(view.receipts[0].encounterRun, t.encounterRun);
   assert.ok(view.mastery.xp > 0);
   assert.match(mentor.getApprenticeMentorshipViewV2(saved).candidates.find(c => c.profile.id === id).status, /rite non attribué/);
-  assert.match(native.nativeApprenticeV3(id).role, /Unblooded/);
+  assert.equal(view.rank, 'Unblooded', 'a shared successful hunt never grants a personal rank');
   assert.equal(triad.settleExpeditionOutcome(saved.expeditionRoster, t.f.owner,
     t.runId, t.f.plan, t.f.shipId, result.insertionOutcome), null, 'the same real run cannot be paid twice');
 });

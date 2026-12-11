@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-10",
+  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "branch": "feature/life-paths-v4-20261210",
+  "node": "v24.22.3",
+  "native": {
+    "passed": 39,
+    "failed": 0,
+    "dedicatedDeathGroups": 12,
+    "log": "companions-native.log",
+    "command": "NODE_OPTIONS=--max-old-space-size=512 node --experimental-strip-types --test --test-concurrency=1 tests/companion-death-v4.test.mjs tests/apprentice-native-hunt-v3.test.mjs tests/apprentice-native-v3.test.mjs"
+  },
+  "boundaries": {
+    "passed": 45,
+    "failed": 0,
+    "log": "companions-boundaries.log",
+    "command": "NODE_OPTIONS=--max-old-space-size=512 node --experimental-strip-types --test --test-concurrency=1 tests/planet-insertion.test.mjs tests/ship-boarding-crew-v6.test.mjs tests/hunt-hound-runtime-v147.test.mjs tests/companion-departure-v29.test.mjs"
+  },
+  "targetedLint": {
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "log": "companions-lint.log",
+    "command": "NODE_OPTIONS=--max-old-space-size=1024 ./node_modules/.bin/eslint app/game/systems/companionDeathV4.ts app/game/systems/companionCloseCombatV27.ts app/game/systems/companionDepartureV29.ts app/game/InsertionPlanPanel.tsx tests/companion-death-v4.test.mjs tests/hunt-hound-runtime-v147.test.mjs"
+  },
+  "scope": [
+    "Production modules, full native decoder and actual simulation functions; no replacement of the mortality algorithm.",
+    "Scenario admission places already downed actors inside real authored lava; the same-tick player test admits the target arena as already open.",
+    "SSR validates actual briefing markup with and without its optional departure offer.",
+    "No browser interaction or artistic fidelity claim for the death HUD.",
+    "Global typecheck and campaign callback tests reported by the delivery owner separately."
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "20e064c1c1b8dc324c4bd660beadb0965d7f168301f79ac6a19753077b251ca1",
+    "app/game/InsertionPlanPanel.tsx": "6495099eca0b55cb5eae627ccebbb9b7339e91f63380c91a377148ac61dac901",
+    "app/game/CompanionResidencePanel.tsx": "89249d0377da0bcf9dc6289b0bc3d05c56bc5dee08831375b7365fb63023bca1",
+    "app/game/systems/companionDeathV4.ts": "d508630ce33d4bc07c4a2f77ec0274350a00ccc8e67cb94369997b8f672bb4e5",
+    "app/game/systems/huntInsertion.ts": "386347765ac447afc4f8f1005963d4650daa97dd8b8678ae48b6788e534390d2",
+    "app/game/systems/planetInsertion.ts": "ac51bac0bff6f5b6ed82725e3bb9c4968e1dab5408049be55da6344719e3b448",
+    "app/game/systems/companionResidence.ts": "c24a5883969e722c24c95c87ae07fd5d2465b17d25dcec55edd69d66915706fe",
+    "app/game/systems/companionCloseCombatV27.ts": "008349d4a23b722c66a1741ca1dc7c3d13d0103010d302d123a108b759752182",
+    "app/game/systems/companionDepartureV29.ts": "7d99c2c1e41bca63a168a327d51558b6c9db8c05cef38dc6b5cd87e1b71cf80a",
+    "tests/companion-death-v4.test.mjs": "4acf2f56e293a7e694383044fef3000f6661562ceb0ee27acda283ce950df923",
+    "tests/hunt-hound-runtime-v147.test.mjs": "7bcd38fa4fd0240a7418f0d916d2b31f621e4b44c689a4d5f9b161cab763f2c3"
+  }
+}

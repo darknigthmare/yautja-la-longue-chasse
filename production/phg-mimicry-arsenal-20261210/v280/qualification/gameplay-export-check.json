@@ -1,0 +1,15 @@
+{
+  "command": "node production/modular-weapons-20261207/gameplay/export-profiles.mjs",
+  "exitCode": 0,
+  "before": {
+    "production/modular-weapons-20261207/gameplay/profiles.json": "4f83e62eb40e2d5b144acf5997e6810b05f4187ffb994aedc4957f8a02302041",
+    "production/modular-weapons-20261207/gameplay/model-register.md": "7934eb9bdd740582113d3bc440934c228ab32d4a73b8e911ffa4b7fe14dc8570"
+  },
+  "after": {
+    "production/modular-weapons-20261207/gameplay/profiles.json": "4f83e62eb40e2d5b144acf5997e6810b05f4187ffb994aedc4957f8a02302041",
+    "production/modular-weapons-20261207/gameplay/model-register.md": "7934eb9bdd740582113d3bc440934c228ab32d4a73b8e911ffa4b7fe14dc8570"
+  },
+  "changedDuringCheck": [],
+  "stdout": "{\"installedWeaponModels\":231,\"batchWeaponModels\":62,\"rejectedIds\":[]}\n",
+  "stderr": ""
+}

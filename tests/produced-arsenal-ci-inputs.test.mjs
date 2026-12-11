@@ -155,6 +155,46 @@ test("arsenal CI retains all five PHG V275 PNGs and their additive production so
   }
 });
 
+test("arsenal CI includes the measured muzzle calibration consumed by the catalogue builder", () => {
+  const source = readFileSync(join(root, "scripts/build-produced-arsenal-manifest.py"), "utf8");
+  const calibration = source.match(/spec = json\.loads\(\(root \/ "([^"]*hunterMuzzleFlashV258\.json)"\)\.read_text\(\)\)/);
+  assert.ok(calibration, "The regression follows the actual builder's calibration input");
+  const inputs = [calibration[1]];
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse);
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), [],
+    "The builder must receive the measured muzzle calibration in its sparse checkout");
+  const triggers = [...workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)];
+  assert.equal(triggers.length, 2);
+  for (const [index, trigger] of triggers.entries()) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), [], `Muzzle calibration omitted from CI trigger ${index + 1}`);
+  }
+});
+
+test("arsenal CI covers each V280 revision source, receipt, current sprite and retained historical sprite", () => {
+  const owner = "production/phg-mimicry-arsenal-20261210/v280/art";
+  const payload = JSON.parse(readFileSync(join(root, owner, "compiled-revisions.json"), "utf8"));
+  const installed = JSON.parse(readFileSync(join(root, "app/game/data/producedArsenal.json"), "utf8"));
+  assert.deepEqual(payload.revisions.map(revision => revision.modelId).sort(), ["elder-sword-phg", "feral-crossbolt-gun-phg", "war-club-phg"]);
+  const inputs = [`${owner}/compiled-revisions.json`, `${owner}/generation-review.json`,
+    "scripts/build-produced-arsenal-manifest.py", "tests/phg-visual-revisions-v280.test.mjs",
+    ...payload.revisions.flatMap(revision => {
+      const historical = installed.assets.find(asset => asset.id === revision.previousAssetId);
+      assert.ok(historical, `${revision.modelId}: the old sprite remains a CI input`);
+      return [`public${revision.asset.src}`, `public${historical.src}`];
+    })];
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse);
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), [], "V280 revision inputs absent from CI checkout");
+  const triggers = [...workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)];
+  assert.equal(triggers.length, 2);
+  for (const [index, trigger] of triggers.entries()) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), [], `V280 revision omitted from CI trigger ${index + 1}`);
+  }
+});
+
 
 test("PHG source composition preserves historical records before exhaustive PNG validation", () => {
   const script = String.raw`
@@ -166,6 +206,11 @@ builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 owner = Path("production/phg-mimicry-arsenal-20261209/art")
 installed = json.loads((root / "app/game/data/producedArsenal.json").read_text())
+revisions = json.loads((root / "production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json").read_text())["revisions"]
+revised_ids = {row["asset"]["id"] for row in revisions}
+bases = {row["modelId"]: row["baseEntry"] for row in revisions}
+installed["assets"] = [row for row in installed["assets"] if row["id"] not in revised_ids]
+installed["entries"] = [copy.deepcopy(bases.get(row["id"], row)) for row in installed["entries"]]
 payload = json.loads((root / owner / "compiled-arsenal.json").read_text())
 new_ids = {row["id"] for row in payload["assets"]}
 historical = copy.deepcopy(installed)

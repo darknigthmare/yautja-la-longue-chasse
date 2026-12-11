@@ -17,6 +17,7 @@
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .65rem 1rem; }
 .control { min-inline-size: 0; }
 .control > label { display: block; margin-block-end: .25rem; font-size: .85rem; }
+.controlNote { margin: .35rem 0 0; color: #c1d6cd; font-size: .78rem; line-height: 1.45; }
 .inputs { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem 1.25rem; align-items: center; gap: .45rem; }
 .inputs input[type="range"] { inline-size: 100%; min-inline-size: 0; margin: 0; accent-color: #9de0b0; }
 .inputs input[type="number"] {

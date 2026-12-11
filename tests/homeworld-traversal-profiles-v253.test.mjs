@@ -14,6 +14,7 @@ const built = await build({ stdin: { resolveDir: root, loader: 'ts', contents: `
 export * from './app/game/homeworldTraversalRiderV246';
 export * from './app/game/homeworldTraversalProfilesV252';
 export * from './app/game/homeworldTraversalOccupantV253';
+export * from './app/game/homeworldCanopyGliderV260';
 export * from './app/game/hunterWorldMorphologyV1';
 export * from './app/game/userHunterVariants';
 export * from './app/game/hunterRig';
@@ -26,6 +27,7 @@ const m = loaded.exports;
 const base = m.defaultSave('2026-12-09T00:00:00.000Z').appearance;
 const source = JSON.parse(readFileSync(root + 'app/game/data/homeworldTraversalProfilesV253.json', 'utf8'));
 const prior = JSON.parse(readFileSync(root + 'app/game/data/homeworldTraversalProfilesV252.json', 'utf8'));
+const passengers = JSON.parse(readFileSync(root + 'app/game/data/homeworldTraversalProfilesV258.json', 'utf8'));
 const inside = (p, polygon) => polygon.reduce((hit, a, i) => {
   const b = polygon[(i + 1) % polygon.length];
   return ((a.y > p.y) !== (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) ? !hit : hit;
@@ -48,7 +50,8 @@ test('three observed seats retain exact source images, source roles and four unr
     assert.ok(visible > 10000 && clear > 10000, profile.id + ': nonempty source and real transparency');
     const art = m.traversalTransportArtV246(profile.id, 'vehicle');
     assert.equal(art.src, profile.src);
-    assert.equal(art.calibration, profile.station ? 'profile-sockets' : 'catalogue-preview');
+    const registeredLater = passengers.profiles.find(entry => entry.id === profile.id);
+    assert.equal(art.calibration, profile.station || registeredLater ? 'profile-sockets' : 'catalogue-preview');
     if (profile.station) {
       assert.deepEqual(profile.sourceDimensions, [info.width, info.height]);
       for (const [x, y] of [profile.station, ...profile.hands, ...profile.feet])

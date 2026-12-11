@@ -4,9 +4,11 @@ on:
   pull_request:
     paths:
       - 'app/game/data/producedArsenal.json'
+      - 'app/game/data/hunterMuzzleFlashV258.json'
       - 'app/game/data/modularWeaponKits.json'
       - 'production/modular-weapons-20261207/**'
       - 'production/phg-mimicry-arsenal-20261209/art/**'
+      - 'production/phg-mimicry-arsenal-20261210/v280/art/**'
       - 'public/assets/modular-weapons/**'
       - 'scripts/build-modular-weapons.mjs'
       - 'tests/modular-weapons.test.mjs'
@@ -59,6 +61,7 @@ on:
       - 'public/assets/user-variants/series03-bronze-engraved-ref.webp'
       - 'public/assets/user-variants/series03-green-chitin-warrior-ref.webp'
       - 'tests/produced-arsenal-ci-inputs.test.mjs'
+      - 'tests/phg-visual-revisions-v280.test.mjs'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
   push:
@@ -66,9 +69,11 @@ on:
       - 'feat/customisation-arsenal-lot08'
     paths:
       - 'app/game/data/producedArsenal.json'
+      - 'app/game/data/hunterMuzzleFlashV258.json'
       - 'app/game/data/modularWeaponKits.json'
       - 'production/modular-weapons-20261207/**'
       - 'production/phg-mimicry-arsenal-20261209/art/**'
+      - 'production/phg-mimicry-arsenal-20261210/v280/art/**'
       - 'public/assets/modular-weapons/**'
       - 'scripts/build-modular-weapons.mjs'
       - 'tests/modular-weapons.test.mjs'
@@ -121,6 +126,7 @@ on:
       - 'public/assets/user-variants/series03-bronze-engraved-ref.webp'
       - 'public/assets/user-variants/series03-green-chitin-warrior-ref.webp'
       - 'tests/produced-arsenal-ci-inputs.test.mjs'
+      - 'tests/phg-visual-revisions-v280.test.mjs'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
   workflow_dispatch:
@@ -145,9 +151,11 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /app/game/data/producedArsenal.json
+            /app/game/data/hunterMuzzleFlashV258.json
             /app/game/data/modularWeaponKits.json
             /production/modular-weapons-20261207/
             /production/phg-mimicry-arsenal-20261209/art/
+            /production/phg-mimicry-arsenal-20261210/v280/art/
             /public/assets/modular-weapons/
             /scripts/build-modular-weapons.mjs
             /app/game/data/userHunterVariants.json
@@ -199,6 +207,7 @@ jobs:
             /public/assets/user-variants/series03-bronze-engraved-ref.webp
             /public/assets/user-variants/series03-green-chitin-warrior-ref.webp
             /tests/produced-arsenal-ci-inputs.test.mjs
+            /tests/phg-visual-revisions-v280.test.mjs
             /.github/workflows/produced-arsenal-assets.yml
             /scripts/build-produced-arsenal-manifest.py
       - name: Verify that CI includes every standalone equipment input

@@ -83,6 +83,10 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
   const trainees = entries.filter(entry => entry.avatarVisible && entry.serviceAvailable &&
     entry.trainingActiveV24 && entry.avatarRoomId === trainingRoom && !suppressedAvatarIds.includes(entry.id));
   const traineeIds = trainees.map(entry => entry.id);
+  const archiveRoom = site === 'personal' ? 'clan-archives' : 'archives';
+  const ceremonyGuests = entries.filter(entry => entry.avatarVisible && entry.serviceAvailable && entry.ceremonyActiveV5 &&
+    entry.avatarRoomId === archiveRoom && !suppressedAvatarIds.includes(entry.id));
+  const ceremonyIds = ceremonyGuests.map(entry => entry.id);
   return <>{entries.filter(entry => entry.quarterVisible && entry.roomId === roomId).map(entry => {
     const socket = companionQuarterSocket(site, entry.installation.berth);
     const position = point(site, socket.x, socket.y);
@@ -96,12 +100,12 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
       <span className={styles.gallery} aria-hidden="true" style={{ width: socket.width + 28 }} />
       {art && <NativeBitmap asset={art} width={socket.width} height={socket.height} />}
       {entry.avatarVisible && entry.avatarRoomId === roomId && (entry.location !== 'medical' || isResidentHoundIdV147(entry.id)) &&
-        !traineeIds.includes(entry.id) && !suppressedAvatarIds.includes(entry.id) && <ResidentActor entry={entry} site={site} save={save} />}
+        !traineeIds.includes(entry.id) && !ceremonyIds.includes(entry.id) && !suppressedAvatarIds.includes(entry.id) && <ResidentActor entry={entry} site={site} save={save} />}
       {reservedForCare
         ? <div className={styles.reservedLabel} data-companion-reserved-label={entry.id}
           style={{ top: -socket.height - 85 }}>Alcôve réservée</div>
         : <div className={styles.label}><strong>{entry.definition.name}</strong><span>{entry.definition.moduleLabel} · {traineeIds.includes(entry.id)
-          ? 'Au cercle d’entraînement' : locationLabel[entry.location]}</span></div>}
+          ? 'Au cercle d’entraînement' : ceremonyIds.includes(entry.id) ? 'Aux archives · épreuve personnelle' : locationLabel[entry.location]}</span></div>}
     </div>;
   })}
     <CompanionMedicalGalleryV28 key={patients.map(entry => entry.id).join(':')}
@@ -116,6 +120,16 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
         <div className={styles.label}><strong>{entry.definition.name}</strong>
           <span>{isCadetSparringMentorV25(entry.id) ? 'Mentor · cercle réservé' : 'Exercice en cours'}</span>
         </div>
+      </div>;
+    })}
+    {roomId === archiveRoom && ceremonyGuests.map((entry, index) => {
+      const floorY = site === 'personal' ? 450 : 650;
+      const position = point(site, (site === 'personal' ? 430 : 450) + index * 330, floorY);
+      return <div key={`ceremony:${entry.id}`} className={`${styles.quarter} ${styles.ceremony}`}
+        data-companion-ceremony-v5={entry.id}
+        style={{ left: position.x, top: position.y, zIndex: floorY + (site === 'personal' ? 20 : 0) }}>
+        <ResidentActor entry={entry} site={site} save={save} />
+        <div className={styles.label}><strong>{entry.definition.name}</strong><span>Invité à la reconnaissance personnelle</span></div>
       </div>;
     })}
   </>;

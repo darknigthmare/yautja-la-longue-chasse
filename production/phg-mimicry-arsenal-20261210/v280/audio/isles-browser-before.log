@@ -1,0 +1,170 @@
+{
+  "output": "/workspace/scratch/56ef028fbb44/v280-work/audio/isles-browser-before.json",
+  "passed": false,
+  "checks": [
+    {
+      "name": "initial request obeys the actual browser gesture policy",
+      "pass": true
+    },
+    {
+      "name": "first trusted click starts every unchanged requested bed",
+      "pass": false
+    },
+    {
+      "name": "real context pause releases all owned loop sources",
+      "pass": true
+    },
+    {
+      "name": "real resume restores all unchanged beds",
+      "pass": false
+    },
+    {
+      "name": "resume creates current sources once and never restarts retired nodes",
+      "pass": true
+    },
+    {
+      "name": "engine: native stereo follows a half-turn",
+      "pass": false
+    },
+    {
+      "name": "engine: movement retains the current source, removal is silent",
+      "pass": true
+    },
+    {
+      "name": "rotor: native stereo follows a half-turn",
+      "pass": false
+    },
+    {
+      "name": "rotor: movement retains the current source, removal is silent",
+      "pass": true
+    },
+    {
+      "name": "music is audible with effects volume zero",
+      "pass": false
+    },
+    {
+      "name": "music volume zero is silent with effects enabled",
+      "pass": true
+    },
+    {
+      "name": "bus volume updates preserve the actual pad sources",
+      "pass": false
+    },
+    {
+      "name": "native musical signal returns after pause",
+      "pass": false
+    }
+  ],
+  "cases": {
+    "unlocked": {
+      "state": "running",
+      "live": {
+        "wind": 0,
+        "surf": 0,
+        "jungle": 0,
+        "city": 0,
+        "rain": 0,
+        "pines": 0,
+        "engine": 0,
+        "rotor": 0,
+        "pad": 0
+      }
+    },
+    "transport": {
+      "initial": {
+        "wind": 2,
+        "surf": 2,
+        "jungle": 3,
+        "city": 2,
+        "rain": 2,
+        "pines": 0,
+        "engine": 3,
+        "rotor": 4,
+        "pad": 2
+      },
+      "paused": {
+        "state": "suspended",
+        "live": {
+          "wind": 0,
+          "surf": 0,
+          "jungle": 0,
+          "city": 0,
+          "rain": 0,
+          "pines": 0,
+          "engine": 0,
+          "rotor": 0,
+          "pad": 0
+        }
+      },
+      "restored": {
+        "wind": 0,
+        "surf": 0,
+        "jungle": 0,
+        "city": 0,
+        "rain": 0,
+        "pines": 0,
+        "engine": 0,
+        "rotor": 0,
+        "pad": 0
+      },
+      "oldSourceReused": false,
+      "stable": true
+    },
+    "spatial": [
+      {
+        "kind": "engine",
+        "before": [
+          0.03887916083158209,
+          0
+        ],
+        "after": [
+          0.06476943863924559,
+          0
+        ],
+        "held": true,
+        "removed": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "rotor",
+        "before": [
+          0.09930732657195321,
+          0
+        ],
+        "after": [
+          0.11398448175829944,
+          0
+        ],
+        "held": true,
+        "removed": [
+          0,
+          0
+        ]
+      }
+    ],
+    "score": {
+      "musicWithEffectsZero": 0,
+      "effectsWithMusicZero": 0,
+      "identityAfterMix": false,
+      "beforePause": 0,
+      "afterResume": 0
+    }
+  }
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the production Isles sound must recover its loops and preserve spatial/music controls
+    at file:///workspace/scratch/56ef028fbb44/v280-work/audio/verify-isles-audio-v280.mjs:146:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

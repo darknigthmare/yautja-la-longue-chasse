@@ -21,7 +21,7 @@ const render = (data, newline = '\n') => INVENTORY_COLUMNS.map(column => quote(d
 test('all 60 CSV references resolve to the actual workshop, with 59 distinct masks and no invented certification', () => {
   const parsed = parseInventoryCSV(result.csv);
   const masks = parsed.records.filter(record => record.data.part_slot === 'biomask');
-  assert.equal(parsed.records.length, 406);
+  assert.equal(parsed.records.length, 407);
   assert.equal(masks.length, 60);
   const actual = new Map(runtime.HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181.map(record => [record.id, record]));
   for (const { data: row } of masks) {
@@ -36,7 +36,7 @@ test('all 60 CSV references resolve to the actual workshop, with 59 distinct mas
   assert.equal(new Set(masks.map(record => record.data.material_or_native_id)).size, 59);
   assert.equal(result.report.counts.historicalMissingFlagsReconciled, 46);
   assert.equal(result.report.counts.currentMissingImageReferences, 0);
-  assert.equal(result.report.counts.remainingNonBiomaskArtReferences, 311);
+  assert.equal(result.report.counts.remainingNonBiomaskArtReferences, 312);
   assert.equal(result.report.visualCertified1to1, false);
   assert.equal(result.report.humanArtValidated, false);
   assert.equal(result.report.historicalEvidenceRewritten, false);
@@ -80,7 +80,7 @@ test('reconciliation fixes exactly the stale 46 flags and preserves all other ra
   assert.deepEqual(after.records.filter(record => record.data.part_slot !== 'biomask').map(record => record.raw),
     before.records.filter(record => record.data.part_slot !== 'biomask').map(record => record.raw));
   assert.equal(after.records.find(record => record.data.variant_id === untouched.data.variant_id).data.notes, uniqueNote);
-  assert.equal(after.records.filter(record => record.data.part_slot !== 'biomask').length, 346);
+  assert.equal(after.records.filter(record => record.data.part_slot !== 'biomask').length, 347);
   const repeated = await planBiomaskReconciliation(root, { runtime, csv: fixed.csv, fidelityNotes });
   assert.deepEqual(repeated.modifiedVariantIds, []);
   assert.equal(repeated.csv, fixed.csv);

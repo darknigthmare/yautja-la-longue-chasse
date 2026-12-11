@@ -10,7 +10,7 @@ const url=new URL("../app/game/HuntCanvas.tsx",import.meta.url),source=await rea
 const ast=ts.createSourceFile("HuntCanvas.tsx",source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 const built=await build({
   stdin:{contents:`${source.replace("export default function HuntCanvas","function HuntCanvas")}
-export {makeGameState,makeEnemy,damageEnemy,updateHuntRitesV77,riteContextV77,startHuntRiteV77,snapshot,resultFor,captureCheckpoint,serializeActiveHuntCheckpoint,deserializeActiveHuntCheckpoint,restoreCheckpoint,announce,worldBlueprintFor};
+export {makeGameState,makeEnemy,damageEnemy,updateHuntRitesV77,riteContextV77,startHuntRiteV77,snapshot,resultFor,captureCheckpoint,serializeActiveHuntCheckpoint,deserializeActiveHuntCheckpoint,restoreCheckpoint,announce,worldBlueprintFor,cancelFieldTrophyVictoryV282};
 export * from "./systems/fieldStashV112"; export {defaultSave} from "./save"; export {MISSION_BY_ID} from "./data";`,
     resolveDir:fileURLToPath(new URL("../app/game/",import.meta.url)),sourcefile:fileURLToPath(url),loader:"tsx"},
   bundle:true,write:false,format:"cjs",platform:"node",jsx:"automatic",loader:{".module.css":"empty"},
@@ -90,6 +90,27 @@ test("paused capture/deserialize/restore keeps canonical proof and the exact led
   assert.equal(restored.huntRites.stashedSpecimensV112[0].y,f.standingY);
   assert.equal(r.carriedFieldSpecimensV112(restored.huntRites).length,0);
   assert.equal(restored.huntRites.specimensV112[0].id,id);
+});
+test("depositing the presented specimen cancels only its live pose before saving, without losing or replaying its receipt",()=>{
+  const f=fixture(true,true),state=f.state,item=plain(state.huntRites.specimensV112[0]);
+  const events=plain(state.huntRites.completedEventIds),victory=plain(state.fieldTrophyVictoryV282);
+  assert.equal(victory.specimenId,item.id,"the native harvest just began this exact specimen's presentation");
+  assert.equal(victory.elapsed,0,"deposit is exercised before the presentation can finish on a later tick");
+  state.paused=true;const action=actionHandler(f);
+  action("drop","foreign-specimen");
+  assert.deepEqual(plain(state.fieldTrophyVictoryV282),victory,"a refused transfer cannot cancel the valid carried presentation");
+  action("drop",item.id);
+  assert.equal(state.fieldTrophyVictoryV282,null,"the deposited object is no longer held in the hunter's pose");
+  assert.deepEqual(plain(state.huntRites.specimensV112),[item],"the source identity, quantity and quality survive the deposit");
+  assert.deepEqual(plain(state.huntRites.completedEventIds),events,"no completion, reward or tool-use receipt is replayed");
+  const archive=r.serializeActiveHuntCheckpoint(r.captureCheckpoint(state),0);assert.ok(archive);
+  const decoded=r.deserializeActiveHuntCheckpoint(archive);assert.ok(decoded,"the native encoder's paused deposit must remain loadable");
+  const restored=r.restoreCheckpoint(fixture(false,true).state,decoded.checkpoint,"resume");
+  assert.equal(restored.fieldTrophyVictoryV282,null,"reloading a deposited trophy cannot restart its presentation or roar");
+  assert.deepEqual(plain(restored.huntRites.specimensV112),[item]);
+  assert.deepEqual(plain(restored.huntRites.completedEventIds),events);
+  assert.equal(restored.huntRites.stashedSpecimensV112[0].specimenId,item.id);
+  assert.equal(r.carriedFieldSpecimensV112(restored.huntRites).length,0);
 });
 test("forged duplicate or foreign stash identity is refused before restoring a saved hunt",()=>{
   const f=fixture(),id=f.state.huntRites.specimensV112[0].id;f.state.paused=true;actionHandler(f)("drop",id);

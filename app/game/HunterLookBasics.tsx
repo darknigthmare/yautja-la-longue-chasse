@@ -22,6 +22,7 @@ import BiomaskFitEditorV1 from "./BiomaskFitEditorV1";
 import BiomaskArchive from "./BiomaskArchive";
 import ProducedBodyStudy from "./ProducedBodyStudy";
 import UserHunterVariantEditor from "./UserHunterVariantEditor";
+import { userHunterVariantParts } from "./userHunterVariants";
 import styles from "./HunterLookBasics.module.css";
 
 interface LookOption<Id> {
@@ -34,6 +35,7 @@ interface LookOption<Id> {
 interface HunterLookBasicsProps {
   appearance: HunterAppearance;
   loadout?: import("./types").Loadout;
+  gauntletVariantId?: string;
   trainingPreview?: boolean;
   skinOptions: readonly LookOption<HunterAppearance["skinId"]>[];
   onChange: (appearance: HunterAppearance, field: HunterLookField) => void;
@@ -42,6 +44,8 @@ interface HunterLookBasicsProps {
   /** Unmask for facial inspection without permanently unequipping the biomask. */
   onInspectFace?: () => void;
   onInspectRear?: () => void;
+  /** Anatomy-only preview of the selected head and mask, without changing equipped gear. */
+  onInspectMask?: (appearance: HunterAppearance) => void;
   /** V196: progression du joueur pour les verrous des accroches du biomask. */
   assemblyProgressV188?: import("./hunterAssembliesV188").PlayerProgressV188;
   editorLinks?: {
@@ -107,11 +111,14 @@ function Hint({ children, label = "Aide" }: { children: ReactNode; label?: strin
 
 export default function HunterLookBasics({
   appearance, trainingPreview = false, skinOptions, onChange, armorName, disabled = false, assemblyProgressV188,
-  onInspectFace, onInspectRear, editorLinks, loadout,
+  onInspectFace, onInspectRear, onInspectMask, editorLinks, loadout, gauntletVariantId,
 }: HunterLookBasicsProps) {
   const headingId = useId();
   const choose = <Key extends HunterLookField>(field: Key, value: HunterAppearance[Key]) => {
-    if (!disabled) onChange(applyHunterLookChoice(appearance, field, value), field);
+    if (disabled) return;
+    const next = applyHunterLookChoice(appearance, field, value);
+    onChange(next, field);
+    if (field === "biomaskId" || field === "biomaskFitsV1") onInspectMask?.(next);
   };
   const selectedMorphologyV185 = hunterMorphologyProfileV185(appearance.morphologyProfileIdV185);
   const morphologyVariantV250 = hunterMorphologyVariantV250(appearance.morphologyProfileIdV185);
@@ -130,6 +137,13 @@ export default function HunterLookBasics({
   const chooseEye = (slot: "leftEye" | "rightEye",
     value: NonNullable<HunterAppearance["cyberneticsV180"]>["leftEye"]) =>
     choose("cyberneticsV180", { ...cyber, [slot]: value });
+  const chooseVariant = (next: HunterAppearance) => {
+    if (disabled) return;
+    const headAndMask = (value: HunterAppearance) => [value.userVariant?.variantId,
+      ...userHunterVariantParts(value).filter(part => part.slot === "head" || part.slot === "mask").map(part => part.id)].join(":");
+    onChange(next, "userVariant");
+    if (headAndMask(next) !== headAndMask(appearance)) onInspectMask?.(next);
+  };
   const dread = DREAD_OPTIONS.find(option => option.id === appearance.dreadStyleId);
   const skin = skinOptions.find(option => option.id === appearance.skinId);
   const mask = MASK_OPTIONS.find(option => option.id === appearance.biomaskId);
@@ -141,6 +155,10 @@ export default function HunterLookBasics({
   });
 
   const [drawer, setDrawer] = useState<DrawerId>("body");
+  const openDrawer = (id: DrawerId) => {
+    setDrawer(id);
+    if (id === "mask" && !disabled) onInspectMask?.(appearance);
+  };
   const tabIds = useId();
   const modified: Partial<Record<DrawerId, boolean>> = {
     variants: Boolean(appearance.userVariant),
@@ -160,7 +178,7 @@ export default function HunterLookBasics({
     const target = event.key === "Home" ? 0 : event.key === "End" ? DRAWERS.length - 1 : step ? (i + step + DRAWERS.length) % DRAWERS.length : -1;
     if (target < 0) return;
     event.preventDefault();
-    setDrawer(DRAWERS[target].id);
+    openDrawer(DRAWERS[target].id);
     document.getElementById(`${tabIds}-tab-${DRAWERS[target].id}`)?.focus();
   };
   const panel = (id: DrawerId, title: string, content: ReactNode, actions?: ReactNode) => drawer === id &&
@@ -186,15 +204,15 @@ export default function HunterLookBasics({
       <nav className={styles.rail} role="tablist" aria-orientation="vertical" aria-label="Tiroirs de l'établi">
         {DRAWERS.map(d => <button key={d.id} type="button" role="tab" id={`${tabIds}-tab-${d.id}`}
           aria-selected={drawer === d.id} aria-controls={`${tabIds}-panel-${d.id}`} tabIndex={drawer === d.id ? 0 : -1}
-          className={styles.railTab} onClick={() => setDrawer(d.id)} onKeyDown={onTabKey}>
+          className={styles.railTab} onClick={() => openDrawer(d.id)} onKeyDown={onTabKey}>
           <span aria-hidden="true" className={styles.glyph}>{d.glyph}</span>
           <span>{d.label}</span>
           {modified[d.id] ? <span className={styles.dot} aria-label="modifié" /> : null}
         </button>)}
       </nav>
       <div className={styles.drawerHost}>
-        {panel("variants", "Personnages et pièces de votre collection", <UserHunterVariantEditor appearance={appearance} loadout={loadout}
-          disabled={disabled} onChange={next => onChange(next, "userVariant")} />)}
+        {panel("variants", "Personnages et pièces de votre collection", <UserHunterVariantEditor appearance={appearance} loadout={loadout} gauntletVariantId={gauntletVariantId}
+          disabled={disabled} onChange={chooseVariant} />)}
         {panel("body", "Anatomie et corpulence", <>
           {trainingPreview && <TrainingPortraitV214 appearance={appearance} />}
           <LookSelect label="Gabarit anatomique" value={appearance.userVariant ? null : appearance.bodyMorphId}
@@ -284,6 +302,8 @@ export default function HunterLookBasics({
         </>)}
 
         {panel("mask", "Masque et décalcomanies", <>
+          {onInspectMask && <button type="button" className={styles.iconAction} data-biomask-inspect-fit
+            onClick={() => onInspectMask(appearance)}>Examiner le raccord sans armure</button>}
           <LookSelect label="Biomask" value={appearance.biomaskId} options={MASK_OPTIONS} disabled={Boolean(appearance.userVariant)}
             onSelect={value => choose("biomaskId", value)} />
           {appearance.userVariant && <p>Le visage et le masque de ce corps se choisissent dans Variantes modulaires.</p>}

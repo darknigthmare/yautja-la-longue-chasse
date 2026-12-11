@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: the real resume callback preserves the frozen Wolf flight and spent native charges after save reload and equipment changes
+ok 1 - the real resume callback preserves the frozen Wolf flight and spent native charges after save reload and equipment changes
+  ---
+  duration_ms: 2299.745525
+  type: 'test'
+  ...
+# Subtest: real briefing callbacks keep recruitment, assignment and reserve as separate campaign actions
+ok 2 - real briefing callbacks keep recruitment, assignment and reserve as separate campaign actions
+  ---
+  duration_ms: 1297.623077
+  type: 'test'
+  ...
+# Subtest: retained roster commands cannot reassign companions once the actual departure is underway
+ok 3 - retained roster commands cannot reassign companions once the actual departure is underway
+  ---
+  duration_ms: 1364.891663
+  type: 'test'
+  ...
+# Subtest: roster assign: before-setItem preserves the previous confirmed state then recovers one durable transition
+ok 4 - roster assign: before-setItem preserves the previous confirmed state then recovers one durable transition
+  ---
+  duration_ms: 1464.867174
+  type: 'test'
+  ...
+# Subtest: roster assign: after-setItem preserves the previous confirmed state then recovers one durable transition
+ok 5 - roster assign: after-setItem preserves the previous confirmed state then recovers one durable transition
+  ---
+  duration_ms: 1572.008945
+  type: 'test'
+  ...
+# Subtest: roster reserve: before-setItem preserves the previous confirmed state then recovers one durable transition
+ok 6 - roster reserve: before-setItem preserves the previous confirmed state then recovers one durable transition
+  ---
+  duration_ms: 1222.622303
+  type: 'test'
+  ...
+# Subtest: roster reserve: after-setItem preserves the previous confirmed state then recovers one durable transition
+ok 7 - roster reserve: after-setItem preserves the previous confirmed state then recovers one durable transition
+  ---
+  duration_ms: 1476.061391
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12914.283029

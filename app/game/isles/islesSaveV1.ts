@@ -3,6 +3,7 @@
 
 import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211.ts";
 import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
+import {ISLES_BIOMASK_UNAVAILABLE_V1, normalizeIslesBiomasksV1} from "./islesBiomaskV1";
 
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;
@@ -47,6 +48,9 @@ export interface IslesArchipelagoHuntSaveV1 {
 
 export interface IslesProfileV1 {
   fieldcraftV268?: IslesFieldcraftPersistentV268;
+  /** Isles-only sub-document. Unsupported/corrupt data stays opaque and intact
+   * while other profile progress is saved; only the lifecycle may interpret it. */
+  biomasksV1?: unknown;
   readyWeapon: IslesReadyWeapon;
   version: 1;
   honor: number;
@@ -153,9 +157,11 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
     for (const [key, state] of Object.entries(value.missions as Record<string, unknown>)) if (state === "done" && key.length <= 40) missions[key] = "done";
   }
   const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
+  const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
   return {
     version: 1,
     ...(fieldcraft ? {fieldcraftV268:fieldcraft} : {}),
+    ...(value.biomasksV1 !== undefined ? {biomasksV1:biomasks ?? value.biomasksV1} : {}),
     readyWeapon: value.readyWeapon === "plasma" ? "plasma" : "blade",
     honor: count(value.honor),
     reputationPenalty: Math.round(count(value.reputationPenalty, 9)),
@@ -188,7 +194,9 @@ export function loadIslesProfileV1(storage: IslesStorageV1 | null): {profile: Is
   try {
     const text = storage.getItem(ISLES_PROFILE_KEY_V1);
     if (!text) return {profile: defaultIslesProfileV1(), warning: null};
-    return {profile: migrateIslesProfileV1(JSON.parse(text)), warning: null};
+    const profile = migrateIslesProfileV1(JSON.parse(text));
+    return {profile, warning: profile.biomasksV1 !== undefined && !normalizeIslesBiomasksV1(profile.biomasksV1)
+      ? ISLES_BIOMASK_UNAVAILABLE_V1 : null};
   } catch {
     return {profile: defaultIslesProfileV1(), warning: "Profil des Îles illisible : une nouvelle progression commence."};
   }

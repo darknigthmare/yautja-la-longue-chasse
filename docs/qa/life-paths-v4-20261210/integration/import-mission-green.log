@@ -1,0 +1,26 @@
+✔ a native loss is admitted only by its completed departure, and an older campaign cannot resurrect it (75.003926ms)
+✔ resuming a real casualty keeps the survivor field mastery, excludes the dead and forbids a new departure (90.306144ms)
+✔ the real GameClient return section distinguishes the dead apprentice from the extracted survivor (42.404514ms)
+✔ the actual GameClient commits the permanent fact before the sidecar and can retry a refused sidecar (234.424957ms)
+✔ failed and uncertain campaign writes keep the old live state until the identical fact is confirmed (409.60743ms)
+✔ the actual casualty callback rejects wrong attempt, terminal settlement and corrupt native proof without writes (1019.843813ms)
+✔ all twenty apprentices: zero health is downed; twelve native lava seconds create a distinct, restorable death (42.326256ms)
+✔ exposure from the first simulated instant produces a readable receipt at the floating point threshold (1.197778ms)
+✔ rescue, interrupted contact and inactive lava restart the continuous exposure; the old insertion never gains this rule (14.954218ms)
+✔ a dead ally cannot receive aid, block evacuation, be extracted or be classified as missing (2.465952ms)
+✔ native decoder rejects foreign receipts, future rules, invented terminal status and missing receipt (2.515767ms)
+✔ real HuntCanvas freezes a failed death write, retries the identical checkpoint and preserves the death over an older checkpoint (26.348912ms)
+✔ the durable reader admits an older own retry but rejects another mission, attempt, plan or run (39.845852ms)
+✔ a same-tick player death follows the confirmed companion receipt; a refused receipt freezes before that damage (30.180644ms)
+✔ campaign-confirmed death overlays an older living sidecar without a mortality extension (11.116507ms)
+✔ abandon alone invents no death; a body still in lava continues its already visible physical exposure (8.532157ms)
+✔ native pause does not consume rescue time and the HUD names the rescue window (6.140407ms)
+✔ permanent roster survives export/import, rejects care and new boarding, and gives no field XP to the dead apprentice (346.763001ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7460.031601

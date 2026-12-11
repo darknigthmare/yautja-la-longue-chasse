@@ -1,0 +1,163 @@
+✔ sweep catches a thin obstacle crossed between two frames (0.948513ms)
+✔ sweep avoids diagonal broad-phase false positives and rejects invalid input (0.190275ms)
+✖ nearest cover stops a shot before a farther enemy regardless of array ordering (84.005302ms)
+✖ a prey before cover is hit at contact rather than losing the shot to the wall behind it (34.673846ms)
+✖ piercing hit limits follow spatial order and never reach through intact cover (38.624562ms)
+✖ hostile shots use the same sweep and cover protects the hunter (25.472705ms)
+✖ recoverable weapons settle at the obstacle rather than teleporting through it (19.953277ms)
+✖ a returning weapon stops its outbound step at its final allowed hit (19.535341ms)
+✖ destroyed cover and inactive enemies never absorb the trajectory (18.246097ms)
+✖ Oseris projectiles remain active throughout the authored vertical range (46.982447ms)
+✖ solid gallery floor blocks an ascending hostile shot but one-way ledges remain permeable (18.652456ms)
+✖ only the selected hunter disc follows its aimed direction, with capped curvature (28.317413ms)
+✔ recalling a live selected disc during recharge keeps its single projectile and resource charge (29.976791ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 3
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1361.372531
+
+✖ failing tests:
+
+test at tests/hunt-projectile-runtime.test.mjs:68:1
+✖ nearest cover stops a shot before a farther enemy regardless of array ordering (84.005302ms)
+  ReferenceError [Error]: huntContactDevicesV279 is not defined
+      at hitHuntDeviceV275 (evalmachine.<anonymous>:2:17)
+      at strikeDeviceBeforeV275 (evalmachine.<anonymous>:216:25)
+      at updateProjectiles (evalmachine.<anonymous>:375:32)
+      at Object.step (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:53:84)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:72:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunt-projectile-runtime.test.mjs:79:1
+✖ a prey before cover is hit at contact rather than losing the shot to the wall behind it (34.673846ms)
+  ReferenceError [Error]: huntContactDevicesV279 is not defined
+      at hitHuntDeviceV275 (evalmachine.<anonymous>:2:17)
+      at strikeDeviceBeforeV275 (evalmachine.<anonymous>:216:25)
+      at updateProjectiles (evalmachine.<anonymous>:295:21)
+      at Object.step (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:53:84)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:83:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunt-projectile-runtime.test.mjs:89:1
+✖ piercing hit limits follow spatial order and never reach through intact cover (38.624562ms)
+  ReferenceError [Error]: huntContactDevicesV279 is not defined
+      at hitHuntDeviceV275 (evalmachine.<anonymous>:2:17)
+      at strikeDeviceBeforeV275 (evalmachine.<anonymous>:216:25)
+      at updateProjectiles (evalmachine.<anonymous>:295:21)
+      at Object.step (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:53:84)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:93:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunt-projectile-runtime.test.mjs:99:1
+✖ hostile shots use the same sweep and cover protects the hunter (25.472705ms)
+  ReferenceError [Error]: huntContactDevicesV279 is not defined
+      at hitHuntDeviceV275 (evalmachine.<anonymous>:2:17)
+      at strikeDeviceBeforeV275 (evalmachine.<anonymous>:216:25)
+      at updateProjectiles (evalmachine.<anonymous>:263:17)
+      at Object.step (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:53:84)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:100:84)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunt-projectile-runtime.test.mjs:107:1
+✖ recoverable weapons settle at the obstacle rather than teleporting through it (19.953277ms)
+  ReferenceError [Error]: huntContactDevicesV279 is not defined
+      at hitHuntDeviceV275 (evalmachine.<anonymous>:2:17)
+      at strikeDeviceBeforeV275 (evalmachine.<anonymous>:216:25)
+      at updateProjectiles (evalmachine.<anonymous>:375:32)
+      at Object.step (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:53:84)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:108:92)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunt-projectile-runtime.test.mjs:115:1
+✖ a returning weapon stops its outbound step at its final allowed hit (19.535341ms)
+  ReferenceError [Error]: huntContactDevicesV279 is not defined
+      at hitHuntDeviceV275 (evalmachine.<anonymous>:2:17)
+      at strikeDeviceBeforeV275 (evalmachine.<anonymous>:216:25)
+      at updateProjectiles (evalmachine.<anonymous>:295:21)
+      at Object.step (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:53:84)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:117:88)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunt-projectile-runtime.test.mjs:124:1
+✖ destroyed cover and inactive enemies never absorb the trajectory (18.246097ms)
+  ReferenceError [Error]: huntContactDevicesV279 is not defined
+      at hitHuntDeviceV275 (evalmachine.<anonymous>:2:17)
+      at strikeDeviceBeforeV275 (evalmachine.<anonymous>:216:25)
+      at updateProjectiles (evalmachine.<anonymous>:295:21)
+      at Object.step (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:53:84)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:126:86)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunt-projectile-runtime.test.mjs:131:1
+✖ Oseris projectiles remain active throughout the authored vertical range (46.982447ms)
+  ReferenceError [Error]: huntContactDevicesV279 is not defined
+      at hitHuntDeviceV275 (evalmachine.<anonymous>:2:17)
+      at strikeDeviceBeforeV275 (evalmachine.<anonymous>:216:25)
+      at updateProjectiles (evalmachine.<anonymous>:375:32)
+      at Object.step (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:53:84)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:133:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunt-projectile-runtime.test.mjs:142:1
+✖ solid gallery floor blocks an ascending hostile shot but one-way ledges remain permeable (18.652456ms)
+  ReferenceError [Error]: huntContactDevicesV279 is not defined
+      at hitHuntDeviceV275 (evalmachine.<anonymous>:2:17)
+      at strikeDeviceBeforeV275 (evalmachine.<anonymous>:216:25)
+      at updateProjectiles (evalmachine.<anonymous>:263:17)
+      at Object.step (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:53:84)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:147:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunt-projectile-runtime.test.mjs:153:1
+✖ only the selected hunter disc follows its aimed direction, with capped curvature (28.317413ms)
+  ReferenceError [Error]: huntContactDevicesV279 is not defined
+      at hitHuntDeviceV275 (evalmachine.<anonymous>:2:17)
+      at strikeDeviceBeforeV275 (evalmachine.<anonymous>:216:25)
+      at updateProjectiles (evalmachine.<anonymous>:375:32)
+      at Object.step (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:53:84)
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/tests/hunt-projectile-runtime.test.mjs:157:5)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)

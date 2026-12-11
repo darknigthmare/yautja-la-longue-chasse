@@ -44,3 +44,14 @@ test("a failed native decode stays in fallback until appearance changes", async 
   const ready = {dispose() {}}; pool.ensure("peer", "b", async () => ready); await flush();
   assert.equal(pool.ensure("peer", "b", fail), ready); pool.dispose();
 });
+
+test("seven peers, two companions and one physical ground mask fit the ten native slots", async () => {
+  const pool = createIslesNativePoolV269<{dispose(): void}>(10);
+  const ids = [...Array.from({length:7},(_,i)=>`peer-${i}`),"companion-1","companion-2","local-biomask"];
+  let calls = 0;
+  for(const id of ids)pool.ensure(id,"native",async()=>{calls++;return {dispose(){}};});
+  await flush();
+  assert.equal(calls,10); assert.equal(pool.stats().ready,10);
+  assert.equal(pool.ensure("overflow","native",async()=>({dispose(){}})),null);
+  pool.dispose(); assert.equal(pool.stats().slots,0);
+});

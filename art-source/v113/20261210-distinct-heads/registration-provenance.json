@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "qualification": "generated-unvalidated",
+  "artType": "Two original project morphologies; no named film portrait or canonical sexual/age anatomy claim",
+  "referenceSource": "public/game/sprites/v62/heads/classic-head.png",
+  "nativeCanvas": [
+    1254,
+    1254
+  ],
+  "export": "PNG originals copied without image edits; closed-mouth PNGs encoded to lossless WebP without crop, resize, recolor or geometry change",
+  "assets": [
+    {
+      "path": "public/game/sprites/v62/heads/young-head.png",
+      "bytes": 1108398,
+      "sha256": "e925204401104726be80dea2ba5f11679061e59ac277049ee1bb2705f96ae23d",
+      "gitBlob": "5aa9016c9fa2f8e68a087b4e6de9e19e00e40037"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/huntress-head.png",
+      "bytes": 1306231,
+      "sha256": "751469e53dd9c5be6e32fea192e6b26fa19e667b16259398cf3f7cb0b5992a99",
+      "gitBlob": "b506bd504d10f8a7055233a78571d8bdda698bcd"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/young-reference.webp",
+      "bytes": 759558,
+      "sha256": "6c62dca5674ca5f8e6f2bbb385a8e9c983e5c80e1c7ad6201f77f5d02b3448eb",
+      "gitBlob": "806d94a13f4878327c2f4518caca3f7764abd295"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/huntress-reference.webp",
+      "bytes": 884676,
+      "sha256": "703a9113328a8d29c7a92dce8348d72bca71eada437075f1975515c7ddf5c5a2",
+      "gitBlob": "5a19719129714f98add87ae473191f063ccc6d31"
+    }
+  ],
+  "registrationMethod": {
+    "alphaThreshold": 16,
+    "neckBindPoint": [
+      137.3317,
+      103
+    ],
+    "classicEyeCentersNormalized": [
+      [
+        0.596,
+        0.506
+      ],
+      [
+        0.785,
+        0.522
+      ]
+    ],
+    "classicCrownPixelY": 84,
+    "scaleX": "distance between new iris centers in rig pixels / distance between original Classic iris centers in rig pixels",
+    "scaleY": "new eye-midpoint-to-crown height in rig pixels / corresponding Classic height",
+    "measurementTolerance": "Technical placements rounded to 6 decimals, tested to 0.00001 rig unit. Source landmarks reviewed independently."
+  },
+  "morphologies": {
+    "young": {
+      "sourceCrownY": 56,
+      "sourceVisibleBottomY": 1115,
+      "sourceNeckTip": [
+        652,
+        1116
+      ],
+      "visibleHeadHeightRig": 82,
+      "socket": [
+        148.935439,
+        65.249057,
+        0.766483,
+        1.020619
+      ]
+    },
+    "huntress": {
+      "sourceCrownY": 90,
+      "sourceVisibleBottomY": 1160,
+      "sourceNeckTip": [
+        647,
+        1161
+      ],
+      "visibleHeadHeightRig": 85,
+      "socket": [
+        150.545951,
+        62.603175,
+        0.936813,
+        1.028787
+      ]
+    }
+  },
+  "limitations": [
+    "Shared base registration is an initial geometrical fit, not a per-mask artistic approval.",
+    "Existing per-mask saved corrections remain active. New artwork for Young/Huntress should be visually rechecked if previously fine-tuned.",
+    "Folded variants retain iris and neck landmarks within 0.5 rig pixel but do not claim identical pigment pixels.",
+    "Original four reference PNGs and all legacy-clan sources are unchanged."
+  ]
+}

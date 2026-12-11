@@ -114,6 +114,12 @@ export function hunterBodyPartPath(
 ): string {
   if (partId === "head" && wornMask && wornMask !== "feral" && !findBiomaskEdition(wornMask)?.openMandibles) {
     const family = headStyleId === "reference" ? HUNTER_HEAD_FAMILY_V62[morphId] : morphId;
+    // City exposes a lower rear jaw fragment in the shared Super cutout.
+    // This closed-jaw source fits the existing measured head placement;
+    // its scope is this shell/head pair, without moving the shell or optics.
+    if (headStyleId === "reference" && family === "super" && wornMask === "city") {
+      return "/game/customisation/biomasks/rig-heads/super-reference-city-v2.png";
+    }
     return `/game/customisation/biomasks/rig-heads/${family}-${headStyleId}.webp`;
   }
   if (partId === "head" && headStyleId !== "legacy-clan") return hunterHeadArtV62(morphId).path;
@@ -170,13 +176,15 @@ export function hunterMaskRigPlacement(
     ?? { x: 0, y: 0, width: 256, height: 384 };
   if (!morphId) return base;
   const sockets = headStyleId === "legacy-clan" ? socketData.clan : socketData.reference;
-  const [targetX, targetY, scale] = sockets[morphId];
+  // The optional vertical scale follows cranium height independently of eye
+  // spacing. Older three-value registrations keep their uniform dimensions.
+  const [targetX, targetY, scaleX, scaleY = scaleX] = sockets[morphId];
   const [referenceX, referenceY] = socketData.reference.classic;
   return {
-    x: targetX + (base.x - referenceX) * scale,
-    y: targetY + (base.y - referenceY) * scale,
-    width: base.width * scale,
-    height: base.height * scale,
+    x: targetX + (base.x - referenceX) * scaleX,
+    y: targetY + (base.y - referenceY) * scaleY,
+    width: base.width * scaleX,
+    height: base.height * scaleY,
   };
 }
 

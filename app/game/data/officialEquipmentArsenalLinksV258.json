@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "links": [
+    {
+      "referenceId": "v184-feral-bouclier-feral-bouclier-replie",
+      "modelId": "feral-wrist-shield",
+      "sourceAssetId": "feral-shield-cuff-folded",
+      "renderedAssetId": "feral-wrist-shield-folded",
+      "sourceSha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "renderedSha256": "57b2699b70977755197d90132662793af474d56238563d9d256ba667045e61b3",
+      "relationship": "identical-source-bytes",
+      "state": "folded"
+    },
+    {
+      "referenceId": "v184-feral-bouclier-feral-bouclier-deploye",
+      "modelId": "feral-wrist-shield",
+      "sourceAssetId": "feral-shield-deployed",
+      "renderedAssetId": "feral-wrist-shield",
+      "sourceSha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "renderedSha256": "bfe9ff5169b94405e2ed19a9c5bf68fe20cfda159028ca8183bc8defa0b81dd8",
+      "relationship": "identical-source-bytes",
+      "state": "default"
+    },
+    {
+      "referenceId": "trophee-necalaser-lasershot-griffes-amovibles",
+      "modelId": "lasershot-cyber-claw",
+      "sourceAssetId": "lasershot-detachable-claw-neca",
+      "renderedAssetId": "lasershot-cyber-claw",
+      "sourceSha256": "f0bdc36a74b2187729537eaa34ebbd5d0eecdbfd485b6a72e2d4312b1329c5be",
+      "renderedSha256": "2aa60d39d32080205b86cf11f63689d95ac231ca32db28b1b5c2b3dc5f293a19",
+      "relationship": "documented-source-adaptation",
+      "provenance": "production/modular-weapons-20261207/root-generated.json",
+      "inputAsset": "public/assets/produced-arsenal/lasershot-detachable-claw-neca.png",
+      "note": "Le tenon de figurine est remplacé par le raccord mécanique documenté; les neuf pièces articulées du modèle existant restent utilisées.",
+      "state": "default"
+    }
+  ]
+}

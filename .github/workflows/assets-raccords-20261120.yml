@@ -29,6 +29,8 @@ on:
       - 'scripts/lib/runtime-audio-admission-20261208.mjs'
       - 'scripts/lib/runtime-audio-generation-20261208.mjs'
       - 'scripts/lib/runtime-audio-mimicry-20261209.mjs'
+      - 'scripts/lib/runtime-audio-sound-v281.mjs'
+      - 'scripts/lib/runtime-audio-composition-20261210.mjs'
       - 'public/audio/manifest.json'
       - 'scripts/lib/runtime-audio-admission-20261208.mjs'
       - 'scripts/materialize-current-prop-catalogue-20261203.mjs'
@@ -37,6 +39,10 @@ on:
       - 'scripts/lib/runtime-candidate-receipt-20261208.mjs'
       - 'scripts/lib/native-rig-equipment-observation-20261208.mjs'
       - 'tests/runtime-candidate-receipt-20261208.test.mjs'
+      - 'scripts/emit-runtime-inventory-delta-v113.mjs'
+      - 'tests/runtime-inventory-delta-v113.test.mjs'
+      - 'scripts/materialize-declared-runtime-inputs-v113.mjs'
+      - 'tests/materialize-declared-runtime-inputs-v113.test.mjs'
       - 'docs/qa/biome-decor-source-png-inputs-20261203.json'
       - 'tests/current-prop-catalogue-20261203.test.mjs'
       - 'production/RUNTIME_REPLACEMENTS_20261203.json'
@@ -120,6 +126,12 @@ jobs:
           node-version: '22'
       - name: Materialize exact official paths and preserve historical public bytes
         run: node scripts/materialize-bible-runtime-20261203.mjs
+      - name: Verify and materialize the declared regular HEAD source inputs
+        run: |
+          set -o pipefail
+          node --test tests/materialize-declared-runtime-inputs-v113.test.mjs
+          mkdir -p outputs/qa-asset-raccords-20261120
+          node scripts/materialize-declared-runtime-inputs-v113.mjs | tee outputs/qa-asset-raccords-20261120/declared-source-materialization.json
       - name: Install the unchanged dependency lock without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check bounded candidate receipts and input scope before production
@@ -155,6 +167,12 @@ jobs:
           node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json 2>&1 | tee outputs/qa-asset-raccords-20261120/runtime-reproduction.log
           node scripts/check-hunt-integration-source-v112.mjs --current 2>&1 | tee outputs/qa-asset-raccords-20261120/current-source-check.log
           git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json docs/qa/current-integration-20261208/
+      - name: Emit only the validated bounded public inventory metadata delta
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test tests/runtime-inventory-delta-v113.test.mjs
+          node scripts/emit-runtime-inventory-delta-v113.mjs docs/qa/current-integration-20261208/runtime-inputs.json outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json outputs/qa-asset-raccords-20261120/runtime-inventory-delta.json | tee outputs/qa-asset-raccords-20261120/runtime-inventory-delta.jsonl
       - name: State the generation-only qualification boundary
         if: ${{ env.RUNTIME_CANDIDATE_ONLY == 'true' }}
         run: >-
@@ -168,6 +186,8 @@ jobs:
           path: |
             outputs/qa-asset-raccords-20261120/
             outputs/qa-bible-final-20261203/runtime-materialization.json
+            outputs/qa-bible-final-20261203/audio-composition-transition-20261210.json
+            outputs/qa-bible-final-20261203/audio-slot-source-transition-v281.json
           if-no-files-found: error
           retention-days: 30
       - name: Require the committed current inventory to match the official generator
@@ -231,6 +251,12 @@ jobs:
           node-version: '22'
       - name: Materialize exact official current inputs
         run: node scripts/materialize-bible-runtime-20261203.mjs
+      - name: Verify and materialize the declared regular HEAD source inputs
+        run: |
+          set -o pipefail
+          node --test tests/materialize-declared-runtime-inputs-v113.test.mjs
+          mkdir -p outputs/qa-asset-raccords-20261120
+          node scripts/materialize-declared-runtime-inputs-v113.mjs | tee outputs/qa-asset-raccords-20261120/declared-source-materialization.json
       - name: Install the unchanged dependency lock without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Materialize only available V19 pairs and native adjacent-suite imagery
@@ -259,6 +285,10 @@ jobs:
           tests/clan-war-gauntlets-v133.test.mjs
           tests/fixtures/environment-prop-raccord-contract-20261120.mjs
           scripts/materialize-asset-raccords-20261120.mjs
+          scripts/materialize-declared-runtime-inputs-v113.mjs
+          scripts/emit-runtime-inventory-delta-v113.mjs
+          tests/runtime-inventory-delta-v113.test.mjs
+          tests/materialize-declared-runtime-inputs-v113.test.mjs
           scripts/lib/native-rig-equipment-observation-20261208.mjs
           scripts/lib/runtime-candidate-receipt-20261208.mjs
           tests/runtime-candidate-receipt-20261208.test.mjs
@@ -319,5 +349,7 @@ jobs:
             outputs/qa-asset-raccords-20261120/
             outputs/qa-environment-prop-raccords-20261120/
             outputs/qa-bible-final-20261203/runtime-materialization.json
+            outputs/qa-bible-final-20261203/audio-composition-transition-20261210.json
+            outputs/qa-bible-final-20261203/audio-slot-source-transition-v281.json
           if-no-files-found: error
           retention-days: 30

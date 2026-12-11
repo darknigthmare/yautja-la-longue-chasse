@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceBase": "d361649b4344638cc45a139bffd2611458d63174",
+  "state": "GIT_OBJECTS_PREPARED_BRANCH_NOT_MOVED",
+  "method": "Git Data API; all returned tree and blob identities compared to the local reviewed Git objects.",
+  "note": "Published merge objects preserve every pinned source parent. Commit metadata differs from the local checkpoint; each source tree is byte-identical. The common correction commit and branch update are recorded separately.",
+  "merges": [
+    {
+      "step": 1,
+      "localCommit": "5d98cf52ab962519de955ebfd8451b5d8f719970",
+      "publishedCommit": "271e34c103a49a9de3bf0517f6674689d6720ecf",
+      "treeSha": "87c25323a34f852800f13ef6790e7a41a9151716",
+      "localParent": "d361649b4344638cc45a139bffd2611458d63174",
+      "publishedParent": "d361649b4344638cc45a139bffd2611458d63174",
+      "sourceParent": "e719cf69027e59c325f28a698e73173767bb84b3",
+      "subject": "Merge pinned PHG V281 with combined runtime source declarations"
+    },
+    {
+      "step": 2,
+      "localCommit": "2e685672a7128ef20f0f2a8de068a3d38703c34d",
+      "publishedCommit": "d4e2b9c4776bbf326680d1c0e51e97564bdcc495",
+      "treeSha": "90274df6eda03c380738a294a71eafefedb93c61",
+      "localParent": "5d98cf52ab962519de955ebfd8451b5d8f719970",
+      "publishedParent": "271e34c103a49a9de3bf0517f6674689d6720ecf",
+      "sourceParent": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+      "subject": "Merge pinned Reserve V5 while preserving clinical avatar gates"
+    },
+    {
+      "step": 3,
+      "localCommit": "052ed6d903dbfdddc7a643afd6f8f9fea7cdd7e3",
+      "publishedCommit": "ff4b9316363389b2cfad74fa8b0472f64a7fda65",
+      "treeSha": "882d2a34168bba589d60a2572e21f9563170b7d0",
+      "localParent": "2e685672a7128ef20f0f2a8de068a3d38703c34d",
+      "publishedParent": "d4e2b9c4776bbf326680d1c0e51e97564bdcc495",
+      "sourceParent": "16084af4470a79508b0f32b3acc2c19b28865965",
+      "subject": "Merge pinned modular V260 with clinical and biomask inspection composition"
+    },
+    {
+      "step": 4,
+      "localCommit": "ec284bdef4dacd20d6544bf15417d014fe9cb55c",
+      "publishedCommit": "1f79866fb5d8b22b047f179b48d3b67c5b3d1120",
+      "treeSha": "318ea0b6813026d23b359b2caf13b6d72eb30975",
+      "localParent": "052ed6d903dbfdddc7a643afd6f8f9fea7cdd7e3",
+      "publishedParent": "ff4b9316363389b2cfad74fa8b0472f64a7fda65",
+      "sourceParent": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+      "subject": "Merge pinned biomask campaign with Enforcer and clinical persistence"
+    },
+    {
+      "step": 5,
+      "localCommit": "579a9a0f667f1037d156b19eb4ec40b19f593c2a",
+      "publishedCommit": "455b76f5327291f5b05d4f60d91d3c4fe3e5279b",
+      "treeSha": "8c6fe0f9ad4193c3be0699e942578c45cadde7f7",
+      "localParent": "ec284bdef4dacd20d6544bf15417d014fe9cb55c",
+      "publishedParent": "1f79866fb5d8b22b047f179b48d3b67c5b3d1120",
+      "sourceParent": "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048",
+      "subject": "Merge pinned developer catalogue continuation"
+    }
+  ],
+  "verifiedNewBlobs": [
+    {
+      "sha": "01d52bfa776a066180a350f19321eb7fa9e84432",
+      "bytes": 259396,
+      "sha256": "0b9a07bfda14e9f03ee8b13cd18d02a02087d6cbfbb534861f4c81913d5edbc8",
+      "paths": [
+        "scripts/runtime-v113-inputs.json"
+      ]
+    },
+    {
+      "sha": "1bde51dd4ad1cd7d5fa6890c16f9ed2a304e4859",
+      "bytes": 28360,
+      "sha256": "9eb5a38686aec72925a0b2eabfc0304bf6515493aeedae002bd0179385131848",
+      "paths": [
+        "app/game/producedArsenal.ts"
+      ]
+    },
+    {
+      "sha": "2512ff877b0a83d1293f864564575d2181107db1",
+      "bytes": 76523,
+      "sha256": "393ecead1ef54b8508670fd08243946ca34c422bc80f6275f47f2e0940295a9b",
+      "paths": [
+        "app/game/HunterPieceForgeV146.tsx"
+      ]
+    },
+    {
+      "sha": "27f2c2516c41e864fbd89a5b34ac3549c6c3efd8",
+      "bytes": 748060,
+      "sha256": "1f90d1253eb2fe73669da7adcc71edcd64ffadb98ce248bd00ae44a255638d25",
+      "paths": [
+        "app/game/GameClient.tsx"
+      ]
+    },
+    {
+      "sha": "28c81e5c3cab60658bba5ff3cdefa29697a58666",
+      "bytes": 111103,
+      "sha256": "38ab467c6a957bbd31155ea7e827f3ba443a84f98f75216ba44d0fd27de8b708",
+      "paths": [
+        "app/game/ReserveHuntFieldV2.tsx"
+      ]
+    },
+    {
+      "sha": "3f8c45f063348da2e13006b743c3d37346b2c3f1",
+      "bytes": 52481,
+      "sha256": "a44ea42e2afb6ce12ff5cd441a20c77fe704c8fcb5499e3775b1aea4b5f85804",
+      "paths": [
+        "app/game/ReserveHuntCommandV1.tsx"
+      ]
+    },
+    {
+      "sha": "486ec18f4be75a2ec6306900398ff6a79e29c400",
+      "bytes": 89707,
+      "sha256": "a4ffe9de0c25dd40fada7f283dd903929ae60fb410c3d4c9867c8e27516b4dd0",
+      "paths": [
+        "app/game/isles/islesSceneV1.ts"
+      ]
+    },
+    {
+      "sha": "4a24ac41584c820522dcd831b3a61ee82ad4c4fb",
+      "bytes": 70509,
+      "sha256": "03e8f54d9a7365889734c4c37a8440a70eaa3e9a54e4751bbdbd43490faf7db0",
+      "paths": [
+        "tests/produced-arsenal-aim.test.mjs"
+      ]
+    },
+    {
+      "sha": "4c39abf81ed533bd5e6faa22c29c91596e26e404",
+      "bytes": 42650,
+      "sha256": "2abc3216bc74416b5e3e850e15c3a1105d5f8090fb321fb15e8199cd7157c5c2",
+      "paths": [
+        "app/game/types.ts"
+      ]
+    },
+    {
+      "sha": "4dcd783c45bf4b0f49cd70c6f0a86ac4edaf6a3c",
+      "bytes": 32600,
+      "sha256": "25851ef01ada833de312a3664634844448e1887f151dcae4697f620f1a212771",
+      "paths": [
+        "app/game/homeworldTraversalAvatarV246.ts"
+      ]
+    },
+    {
+      "sha": "51a04376d245420cda791932f6619dedc69dce3a",
+      "bytes": 23646,
+      "sha256": "bc9a230232c1c50b823945a1079609d797ad800dff241c4db749276c9dcc84b8",
+      "paths": [
+        "tests/hunter-equipment-hunt-integration-v258.test.mjs"
+      ]
+    },
+    {
+      "sha": "6226e9614e6a101576d94de757b9ea4d4949b649",
+      "bytes": 29549,
+      "sha256": "9be1c1375b10d32098f7d659cee9cef449eccd88e5d05fad24077f68574d2808",
+      "paths": [
+        "app/game/ReserveHuntDeploymentSceneV1.tsx"
+      ]
+    },
+    {
+      "sha": "6697781d3c6aed750a42bcca7546b40025b7c6cb",
+      "bytes": 42097,
+      "sha256": "8814fbd3b285292d8fa2cbfa42714767f99973050cc7f62d8537538c5177e60d",
+      "paths": [
+        "app/game/types.ts"
+      ]
+    },
+    {
+      "sha": "711e859f6dda7870fd142c6ad8d06b1f7830318d",
+      "bytes": 70034,
+      "sha256": "58c3db1d1f8fdf68cbbf624761061bbea6e49114dcce9f39a73aa3caae2ca7b8",
+      "paths": [
+        "tests/produced-arsenal-hunt-runtime.test.mjs"
+      ]
+    },
+    {
+      "sha": "7f86e0518fde1e443ea918c1b6e13620bf03741a",
+      "bytes": 10077,
+      "sha256": "30be10eaeb41cfb8c6d5450665945a96a8bcbf51447911ecf2642d4f5c4faf2b",
+      "paths": [
+        ".github/workflows/clan-quest-dialogue.yml"
+      ]
+    },
+    {
+      "sha": "822995a915e40e005c2ad237f52beda92d3902ed",
+      "bytes": 12784,
+      "sha256": "e8c75692609c8d865b3e726bafbab95df9f52ff8cb07d83450228ea3bceb3e48",
+      "paths": [
+        "app/game/MountedHunterPreview.tsx"
+      ]
+    },
+    {
+      "sha": "8480a7fe71e1742326cc70dd6a040e5a209f3778",
+      "bytes": 47100,
+      "sha256": "290c3c160a0f5fa92fc636eb2e7c3a6a0aeb7bf336e06bda930d640b078efc2f",
+      "paths": [
+        "app/game/ShipInterior25D.tsx"
+      ]
+    },
+    {
+      "sha": "8d440d206d8fc240d221d75dbc89ccd7eb35a977",
+      "bytes": 23398,
+      "sha256": "7ca6525f0e939ff51dc0f9e15569a3880cb6fe8a3eb487e22c950c02069052f0",
+      "paths": [
+        "tests/golden-angel-scabbard-render-v252.test.mjs"
+      ]
+    },
+    {
+      "sha": "8e86aebcd44bff9b6ccb8440c2e736cc3ca1ac1a",
+      "bytes": 1130781,
+      "sha256": "2162fc80eb52a72498576f284f8c98adb5c74f24daf840d0dee831d1038ff5fb",
+      "paths": [
+        "app/game/HuntCanvas.tsx"
+      ]
+    },
+    {
+      "sha": "919794284cbb315e9991d2b52f90928ae2d55af0",
+      "bytes": 81663,
+      "sha256": "dd9add30e530522f80784c2ce661d541c650cdb7b6ec50f3f622c5d8e9cbbcd1",
+      "paths": [
+        "app/game/HunterRigPreview.tsx"
+      ]
+    },
+    {
+      "sha": "93806b69076f9d461637d293aad9e0f219818e81",
+      "bytes": 5184,
+      "sha256": "bc7c23dadc93abb8fb8fb5e3bb227c4bb4ded5d9fe3d5be2eec29740be15bddd",
+      "paths": [
+        "app/game/hunterHeadArtV62.ts"
+      ]
+    },
+    {
+      "sha": "ac86bba89fb6a230ec0827a7a34b84d03e847316",
+      "bytes": 1133439,
+      "sha256": "923b27265ca5f420b3d7475a4d5e7ab45ea915d56df052200f460d3a8e2cfb05",
+      "paths": [
+        "app/game/HuntCanvas.tsx"
+      ]
+    },
+    {
+      "sha": "bcd2e771f53dd8f752a7f56ba4f620755aa2ac8d",
+      "bytes": 1136562,
+      "sha256": "243710fd360067f752bb797cf34b910b307480b31cdc3c862921005a6f7bbdee",
+      "paths": [
+        "app/game/HuntCanvas.tsx"
+      ]
+    },
+    {
+      "sha": "bf7e381d422364a7c41a8d8536f2d11b21b4e9cf",
+      "bytes": 187213,
+      "sha256": "419abde6284c195b2a827e2952bc42d3f6b6d358e58fc355ee7a81b6feb9b08c",
+      "paths": [
+        "app/game/save.ts"
+      ]
+    },
+    {
+      "sha": "c89ca5cddd18ce4d9650e6d7810bf1337d321456",
+      "bytes": 211798,
+      "sha256": "9bdb86f6fae796facde560f9afd0a34ceb263d790f1d6336fec29bb7327733a1",
+      "paths": [
+        "app/game/IslesModeV1.tsx"
+      ]
+    },
+    {
+      "sha": "ca504bd04299ada2105712661daed3a618fac8c5",
+      "bytes": 185219,
+      "sha256": "c1e177779bc25a64119bf56d8952de5efb5b02e413a9c76d04814ce683437f0e",
+      "paths": [
+        "app/game/save.ts"
+      ]
+    },
+    {
+      "sha": "d2f95b64530677c3d64ffe9f01f070b0ba5dacec",
+      "bytes": 12117,
+      "sha256": "10f4a77f7fea3cd929db78bea7d4bf786abc6ac49f223d57837ebfaf25c18bda",
+      "paths": [
+        ".github/workflows/pod-systems.yml"
+      ]
+    },
+    {
+      "sha": "d6e2088465a8ab688243343f09014933efa09e64",
+      "bytes": 1132418,
+      "sha256": "7dd88b5f312d92fd670f13c4cec959909b9f7d21b785c544fad1047aa49d4eb2",
+      "paths": [
+        "app/game/HuntCanvas.tsx"
+      ]
+    },
+    {
+      "sha": "e7826b5d74c7e552692176bd5a2b33806198673d",
+      "bytes": 13968,
+      "sha256": "1f53b9116a7b5cf22f37a52e5e69db2359d9f0ec692f1c2214b303d5f4cf24ab",
+      "paths": [
+        "tests/hunter-equipment-traversal-v258.test.mjs"
+      ]
+    },
+    {
+      "sha": "f0033421d042901d212befba6a11a36fddf08952",
+      "bytes": 10266,
+      "sha256": "84d8fe70e37de8e02abe27bdae7796c35799a1dc9371a32d2df9f01e0ef1f7b1",
+      "paths": [
+        ".github/workflows/ship-interior-25d.yml"
+      ]
+    }
+  ]
+}

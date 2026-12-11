@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -49,10 +50,18 @@ test("every produced model has exactly one searchable palette with its existing 
 });
 
 test("all visual states and companion equipment retain distinct samples covering every produced sprite", () => {
-  const owned = new Set(catalogue.entries.flatMap(entry => entry.visuals.map(visual => visual.assetId)));
+  const owned = new Set(modelPalettes.flatMap(palette => palette.samples.map(sample => sample.id)));
   for (const entry of catalogue.entries) {
     const palette = modelPalettes.find(candidate => candidate.producedArsenalEntryId === entry.id);
-    assert.deepEqual(palette.samples.map(sample => sample.id).sort(), entry.visuals.map(visual => visual.assetId).sort(), entry.id);
+    const retained = receipt.samples.filter(proof => proof.paletteId === palette.id && proof.role === "retained-revision");
+    assert.deepEqual(palette.samples.map(sample => sample.id).sort(),
+      [...entry.visuals.map(visual => visual.assetId), ...retained.map(proof => proof.assetId)].sort(), entry.id);
+    for (const proof of retained) {
+      assert.equal(proof.modelId, entry.id);
+      assert.equal(proof.state, "superseded");
+      assert.ok(palette.samples.some(sample => sample.id === proof.retainedForAssetId), "the successor belongs to this same palette");
+      assert.equal(byAsset.get(proof.retainedForAssetId).revisionOf, proof.assetId, "the catalogue proves the source relationship");
+    }
     for (const visual of entry.visuals) {
       const proof = receipt.samples.find(sample => sample.paletteId === palette.id && sample.assetId === visual.assetId);
       assert.equal(proof.modelId, entry.id);
@@ -65,7 +74,8 @@ test("all visual states and companion equipment retain distinct samples covering
   assert.deepEqual(accessoryPalettes.flatMap(palette => palette.samples.map(sample => sample.id)).sort(), unowned.map(asset => asset.id).sort());
   const sampleIds = palettes.flatMap(palette => palette.samples.map(sample => sample.id));
   const sampleKeys = palettes.flatMap(palette => palette.samples.map(sample => `${palette.id}/${sample.id}`));
-  const modelSamples = catalogue.entries.reduce((total, entry) => total + entry.visuals.length, 0);
+  const modelSamples = catalogue.entries.reduce((total, entry) => total + entry.visuals.length, 0)
+    + receipt.samples.filter(proof => proof.role === "retained-revision").length;
   assert.equal(sampleIds.length, modelSamples + unowned.length);
   assert.equal(new Set(sampleKeys).size, sampleKeys.length, "a shared source keeps a separate identity in each owning model");
   assert.equal(new Set(sampleIds).size, catalogue.assets.length);
@@ -88,6 +98,26 @@ test("all visual states and companion equipment retain distinct samples covering
       assert.equal(receipt.samples.find(proof => proof.paletteId === palette.id && proof.sampleId === sample.id).modelId, null);
     }
   }
+});
+
+test("V280 keeps each previous PNG in its existing model palette after the active revision", () => {
+  for (const id of ["elder-sword-phg", "feral-crossbolt-gun-phg", "war-club-phg"]) {
+    const palette = modelPalettes.find(candidate => candidate.id === "arsenal-" + id);
+    assert.deepEqual(palette.samples.map(sample => sample.id), [id + "-v280", id]);
+    assert.equal(palette.producedArsenalEntryId, id);
+    assert.equal(palette.sourceAssetId, id + "-v280");
+    const previous = receipt.samples.find(proof => proof.paletteId === palette.id && proof.assetId === id);
+    assert.equal(previous.role, "retained-revision");
+    assert.equal(previous.retainedForAssetId, id + "-v280");
+    assert.equal(previous.sha256, byAsset.get(id).sha256);
+  }
+});
+
+test("the production sampler rejects an unrelated orphan and a cyclic revision before writing", () => {
+  const workflowPython = process.env.RUNNER_TEMP && `${process.env.RUNNER_TEMP}/yautja-color-sampler/bin/python`;
+  const python = workflowPython && existsSync(workflowPython) ? workflowPython : "python3";
+  execFileSync(python, [fileURLToPath(new URL("./test_yautja_arsenal_colors.py", import.meta.url))],
+    { cwd: root, encoding: "utf8", stdio: "pipe" });
 });
 
 test("all source PNG bytes, dimensions and provenance match the immutable arsenal catalogue", () => {

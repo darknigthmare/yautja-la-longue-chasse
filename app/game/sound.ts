@@ -2,6 +2,7 @@
 import { OptionalAudioFiles } from "./audioFiles.ts";
 import { GameSceneAudio } from "./systems/sceneAudio.ts";
 import { YautjaVocalAudio } from "./systems/yautjaVocalAudio.ts";
+import { BIOMASK_SFX_SYNTH_V1, type BiomaskSfxIdV1 } from "./biomaskPresentationV1.ts";
 
 export type GameMusicContext = "menu" | "ship" | "galaxy" | "exploration" | "combat" | "boss" | "homeworld" | "cradle-return" | "ceremony-m006";
 
@@ -46,6 +47,7 @@ export type GameAudioBiome =
   | "homeworld-city";
 
 export type GameSfxId =
+  | BiomaskSfxIdV1
   | "ui"
   | "select"
   | "jump"
@@ -191,10 +193,15 @@ export class GameAudio {
     this.fileAudio = new OptionalAudioFiles(() => this.context && this.effects && this.music ? { context: this.context, effects: this.effects, music: this.music } : null, options.manifestUrl);
   }
 
-  /** A scene owns only its voices; the existing effects/master mix stays authoritative. */
-  createSceneAudio(): GameSceneAudio {
+  /** A scene owns only its voices; effects remains the default. Synthesized
+   * score layers can share the existing music/master mix without a second context. */
+  createSceneAudio(options: {bus?: "effects" | "music"} = {}): GameSceneAudio {
+    const bus = options.bus === "music" ? "music" : "effects";
     const voice = new GameSceneAudio({
-      graph: () => this.readyTime() === null || !this.context || !this.effects ? null : { context: this.context, effects: this.effects },
+      graph: () => {
+        const output = this[bus];
+        return this.readyTime() === null || !this.context || !output ? null : { context: this.context, effects: output };
+      },
       unlock: () => this.unlock(),
       sample: id => this.fileAudio.getRecordedSfx(id),
       released: () => this.sceneVoices.delete(voice),
@@ -591,6 +598,17 @@ export class GameAudio {
       case "mask-off":
         this.mask(false);
         break;
+      case "mask-unlatch":
+      case "mask-air-release":
+      case "mask-seat":
+      case "mask-connect":
+      case "mask-boot":
+      case "mask-handle":
+      case "mask-ground":
+      case "mask-damage":
+      case "mask-failure":
+        this.biomaskLifecycleV1(id);
+        break;
       case "mask-flash":
       case "yautja-click":
       case "yautja-growl":
@@ -770,6 +788,20 @@ export class GameAudio {
       type: "triangle",
       filterFrequency: 1_700,
     });
+  }
+
+  /** Existing mixer/cleanup owns these original synthesis cues; no film sample is implied. */
+  private biomaskLifecycleV1(id: BiomaskSfxIdV1): void {
+    if (this.fileAudio.playSfx(id)) return;
+    const now = this.readyTime();
+    if (now === null) return;
+    for (const layer of BIOMASK_SFX_SYNTH_V1[id]) {
+      if (layer.kind === "tone") {
+        this.tone(layer.frequency, { ...layer, at: now + layer.delay });
+      } else {
+        this.noise({ ...layer, at: now + layer.delay });
+      }
+    }
   }
 
   /** Explicit fallback for legacy callers; scene integrations own their dedicated channel. */

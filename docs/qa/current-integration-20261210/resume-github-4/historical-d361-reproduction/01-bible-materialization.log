@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Final source must preserve the declared current audio producer: app/game/sound.ts
++ actual - expected
+
++ 'f6f7cde0f28882fad1d5c509b4e05b648043c7e0'
+- '44df195efb746332cb29c919deca7f434cfc0f14'
+
+    at file:///workspace/scratch/fc986ffe88ca/yautja-integration/scripts/materialize-bible-runtime-20261203.mjs:183:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'f6f7cde0f28882fad1d5c509b4e05b648043c7e0',
+  expected: '44df195efb746332cb29c919deca7f434cfc0f14',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

@@ -1,0 +1,69 @@
+{
+  "createdAt": "2026-12-10T08:18:39.976Z",
+  "kind": "unchanged-browser-captures-arranged-for-review",
+  "artReview": "pending-human-review",
+  "file": "contact-12-attachments.jpg",
+  "sha256": "675855c0baf66798c734092713b49a9340e16da3f52d975e1d4190afc007b21d",
+  "sources": [
+    {
+      "file": "01-jungle-classic-attachment.jpg",
+      "bytes": 33168,
+      "sha256": "7b9c4f933120b89413571bb1885e080bd5221ee191c042405750780684242590"
+    },
+    {
+      "file": "02-jungle-elder-attachment.jpg",
+      "bytes": 32322,
+      "sha256": "4c39786d073f2450778ea6fb9b5ccbb5a0d0fe67b6b4a4a8ab6decce60376ea4"
+    },
+    {
+      "file": "03-jungle-super-attachment.jpg",
+      "bytes": 30493,
+      "sha256": "e7781085c8932999afd18dd43c8b18281318d3f81408fc23b81eec0d1d77ad57"
+    },
+    {
+      "file": "04-jungle-feral-attachment.jpg",
+      "bytes": 30555,
+      "sha256": "5d371576271f90404a1d5621981258c884688ed455358bd822141b0200021bb1"
+    },
+    {
+      "file": "05-jungle-huntress-attachment.jpg",
+      "bytes": 32555,
+      "sha256": "dfb64f6d2171cc7043454de39e192bc5d6b268d338c164949a68cf859956b35a"
+    },
+    {
+      "file": "06-jungle-young-attachment.jpg",
+      "bytes": 32613,
+      "sha256": "35dfd2f364d4d92ac6e0d4ef5e95c59bbb48460c785385e68599877313d5b8b3"
+    },
+    {
+      "file": "07-city-classic-attachment.jpg",
+      "bytes": 36659,
+      "sha256": "9e594390f09695dc88f8f73c9fb7bf3281276a662dc5a06dbeead04bb49b2b62"
+    },
+    {
+      "file": "08-city-elder-attachment.jpg",
+      "bytes": 36163,
+      "sha256": "f609f67cea6d09805d0606a3ee73ee8bcd205df4f0f24af1ae865f5feeb0b9bb"
+    },
+    {
+      "file": "09-city-super-attachment.jpg",
+      "bytes": 33991,
+      "sha256": "9fcdb04a4697d5eaf0e0c4f163523230a46865de43d11fdc28f4a0216b455b46"
+    },
+    {
+      "file": "10-city-feral-attachment.jpg",
+      "bytes": 33799,
+      "sha256": "b69f1fc42b8ca508e966fc5ca18ed4f7072c3cc9b515e02c4d6f683e17606665"
+    },
+    {
+      "file": "11-city-huntress-attachment.jpg",
+      "bytes": 36059,
+      "sha256": "5ff79e8013c8eeb86f5c579a2cab56d0f69e8e50717fb2efe68756116c7bdda9"
+    },
+    {
+      "file": "12-city-young-attachment.jpg",
+      "bytes": 36098,
+      "sha256": "f66c45f45ccb2788f659c5b7e18e60eaf07d86b276601536867bc700e6b5deb7"
+    }
+  ]
+}

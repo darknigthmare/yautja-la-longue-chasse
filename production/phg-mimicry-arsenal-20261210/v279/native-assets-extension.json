@@ -1,0 +1,73 @@
+{
+  "sourceCommit": "145ab27bdcbde05a74589a08af264ba67c287207",
+  "addedNativePaths": [
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-double-mandibule-ambree.webp",
+      "bytes": 55276,
+      "gitBlobSha": "01268a7047c3620eb6590a32c05bc692656700a6",
+      "sha256": "b1cbec5b5729bb4e96f9deefcb400ee97c7b79c22baf8859545402fc17a96dc1"
+    },
+    {
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-peau-prismatique.webp",
+      "bytes": 47854,
+      "gitBlobSha": "b5fab8919dd7f7f2d4049c78e336adf6fcdaf9bb",
+      "sha256": "374be7d944b1291afd8be3463d7634f37407b90293c5761aa308f096b8c62036"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/jungle/clm/clm-field-ladder-01-straight.webp",
+      "bytes": 42270,
+      "gitBlobSha": "2ff8e58462363c326c82ff6c9cc8eae52cae5f37",
+      "sha256": "f6987c4ce5bee3d8f3133b8dc002d77531068e118fcf6bdf083f6475500ed251"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/jungle/cov/cov-strangler-root-wall-05-destructible.webp",
+      "bytes": 129398,
+      "gitBlobSha": "49774076b9ba7b54f3a27c20d83e4c13f8fc0da3",
+      "sha256": "56f1c813403f7feb77885969072b1aa0d950d0f798bf3c99271d2e0b0204e63b"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/jungle/cov/cov-supply-palisade-04-fallen.webp",
+      "bytes": 92758,
+      "gitBlobSha": "c0572f6d19a9b18f2157058a6a3f967f6adf762f",
+      "sha256": "a6845d91617da8735099e495934ebb63891cb5cc622c4a28119cf75940d1007a"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/jungle/haz/haz-collapsing-branch-02-linear.webp",
+      "bytes": 65972,
+      "gitBlobSha": "434b18da34df38be33c7b10e3797003bc77a1efa",
+      "sha256": "e21b760efb9a670028c4a6ce17903dad8ce069b05697a77b540fe15185286030"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/jungle/haz/haz-flooded-sinkhole-02-linear.webp",
+      "bytes": 49090,
+      "gitBlobSha": "08dcaa451341285aa234a66344c269d17764010e",
+      "sha256": "9db4bc21241ab8f961d5ccce2fc691acfa5cfa27d160ddc30ec518ca8ee6bccb"
+    },
+    {
+      "path": "public/game/assets/v19/biome-decor/jungle/srf/srf-rain-puddle-05-transition.webp",
+      "bytes": 100558,
+      "gitBlobSha": "f559e87ce34a9556c9b90851f3d5e78a44bc37b2",
+      "sha256": "79e2ad7fdf971a149d339a309d56c0283808c53d2ad73d04c67ce7352ee34e45"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/amber-jaw-stalker-sheet.png",
+      "bytes": 190698,
+      "gitBlobSha": "fe13bebed710719302523588fd83dcf4540d4be8",
+      "sha256": "00cf74a8f400635a6a0d845746f41b298033e23fc2476c7546a5a790885875a9"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/mirror-chameleon-sheet.png",
+      "bytes": 278819,
+      "gitBlobSha": "4c55cbf3fac171dccea1f342a2479e65af9f7f84",
+      "sha256": "183be97d5b5e8f9eef62607b6be65713f9d97bcf12cc7de70cd37b719da58b64"
+    },
+    {
+      "path": "public/game/sprites/v8/ecology/oseris-iv/owlf-counterhunter-sheet.png",
+      "bytes": 208289,
+      "gitBlobSha": "3716e68581d19abfdaedf3551fa668f7b981bf79",
+      "sha256": "2e202fc392915dfaa25d71943f065e5a7a3bbeb8f65e31df3296e79108a59fb6"
+    }
+  ],
+  "totalBoundedPaths": 252,
+  "allMatchExpectedGitObjects": true
+}

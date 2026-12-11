@@ -1,0 +1,28 @@
+✔ legacy briefing recruitment, assignment and reserve are offered only for the existing native path (11.315583ms)
+✔ injured or missing legacy partners may enter reserve without being healed or charged (14.160545ms)
+✔ a v1 legacy patient remains assigned after real care and does not receive a paid quarter requirement (26.444258ms)
+✔ a managed patient follows real care, reserve, refit and boarding without exposing the refused legacy buttons (32.310487ms)
+✔ after medical care a clan resident still needs a personal quarter, with the docked clan hangar as the real refit post (10.178019ms)
+✔ another owned hull and pending transfer point to the correct final host without selecting or transferring it (9.496778ms)
+✔ already paid original and clan alcoves use the native field registration hook without a second refit (28.64829ms)
+✔ unrecruited cadets and clan members are guided to their actual recruitment dossier instead of a field registration (1.132747ms)
+✔ suspended managed agreements resume only at the existing quay, while cancelled legacy refits retain their old boarding rights (4.06499ms)
+✔ a truly completed independent alliance is not presented as a missing assignment (45.607068ms)
+✔ historical departures, foreign registries and unavailable ownership never advertise a direct boarding operation (18.074789ms)
+✔ GameClient validates and exposes a compatible interrupted hunt (1.460678ms)
+✔ GameClient freezes one departure before mounting its monotonic hunt session (2.200396ms)
+✔ GameClient resumes exact normalized configuration without applying a result (2.276571ms)
+✔ terminal paths clear a durably settled hunt and reset uses explicit replacement (0.972847ms)
+✔ HuntCanvas captures bounded snapshots at safe lifecycle boundaries (4.091821ms)
+✔ active resume stays paused and never grants retry healing (1.10135ms)
+✔ retry immediately replaces the pre-death active sidecar (0.730153ms)
+✔ managed death preserves a durable retry while terminal and legacy retirement clear only their owned sidecar (2.531112ms)
+✔ a corrupt managed resume offers a choice and explicit renunciation persists before deleting the exact sidecar (1.036863ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8219.125868

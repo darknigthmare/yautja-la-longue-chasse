@@ -1,0 +1,202 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: vharuun-floodplain : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 1 - vharuun-floodplain : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 17.109364
+  type: 'test'
+  ...
+# Subtest: vharuun-ring : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 2 - vharuun-ring : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 10.701962
+  type: 'test'
+  ...
+# Subtest: avar-underwood : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 3 - avar-underwood : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 13.353421
+  type: 'test'
+  ...
+# Subtest: avar-court : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 4 - avar-court : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 5.305132
+  type: 'test'
+  ...
+# Subtest: khar-wash : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 5 - khar-wash : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 4.17454
+  type: 'test'
+  ...
+# Subtest: khar-quarry : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 6 - khar-quarry : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 2.30467
+  type: 'test'
+  ...
+# Subtest: iskhel-wreck : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 7 - iskhel-wreck : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 1.798723
+  type: 'test'
+  ...
+# Subtest: iskhel-drill : accès, ramures, couvert et retour compatibles avec le vrai sol
+ok 8 - iskhel-drill : accès, ramures, couvert et retour compatibles avec le vrai sol
+  ---
+  duration_ms: 2.165932
+  type: 'test'
+  ...
+# Subtest: habitats réservés aux huit arènes et ressources natives présentes
+ok 9 - habitats réservés aux huit arènes et ressources natives présentes
+  ---
+  duration_ms: 0.998755
+  type: 'test'
+  ...
+# (node:20) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 28 secteurs versionnés, 20 ajouts explicites et catalogue historique strictement conservé
+ok 10 - 28 secteurs versionnés, 20 ajouts explicites et catalogue historique strictement conservé
+  ---
+  duration_ms: 2.267565
+  type: 'test'
+  ...
+# Subtest: vharuun-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 11 - vharuun-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 3.169836
+  type: 'test'
+  ...
+# Subtest: vharuun-roots : appuis, arcs, couverts et ressources correspondent au terrain
+ok 12 - vharuun-roots : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.602709
+  type: 'test'
+  ...
+# Subtest: vharuun-confluence : appuis, arcs, couverts et ressources correspondent au terrain
+ok 13 - vharuun-confluence : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.236271
+  type: 'test'
+  ...
+# Subtest: vharuun-canopy : appuis, arcs, couverts et ressources correspondent au terrain
+ok 14 - vharuun-canopy : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.387086
+  type: 'test'
+  ...
+# Subtest: vharuun-deep : appuis, arcs, couverts et ressources correspondent au terrain
+ok 15 - vharuun-deep : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.996642
+  type: 'test'
+  ...
+# Subtest: avar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 16 - avar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.618706
+  type: 'test'
+  ...
+# Subtest: avar-split-bough : appuis, arcs, couverts et ressources correspondent au terrain
+ok 17 - avar-split-bough : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.822101
+  type: 'test'
+  ...
+# Subtest: avar-crowns : appuis, arcs, couverts et ressources correspondent au terrain
+ok 18 - avar-crowns : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.808841
+  type: 'test'
+  ...
+# Subtest: avar-vines : appuis, arcs, couverts et ressources correspondent au terrain
+ok 19 - avar-vines : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 1.155099
+  type: 'test'
+  ...
+# Subtest: avar-nest : appuis, arcs, couverts et ressources correspondent au terrain
+ok 20 - avar-nest : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.654049
+  type: 'test'
+  ...
+# Subtest: khar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 21 - khar-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.329003
+  type: 'test'
+  ...
+# Subtest: khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain
+ok 22 - khar-scarp : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.167832
+  type: 'test'
+  ...
+# Subtest: khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain
+ok 23 - khar-monolith : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.164006
+  type: 'test'
+  ...
+# Subtest: khar-mine : appuis, arcs, couverts et ressources correspondent au terrain
+ok 24 - khar-mine : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.209313
+  type: 'test'
+  ...
+# Subtest: khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain
+ok 25 - khar-cirque : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.208583
+  type: 'test'
+  ...
+# Subtest: iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain
+ok 26 - iskhel-landing : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.269523
+  type: 'test'
+  ...
+# Subtest: iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain
+ok 27 - iskhel-crevasse : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.172759
+  type: 'test'
+  ...
+# Subtest: iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain
+ok 28 - iskhel-lake : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.182013
+  type: 'test'
+  ...
+# Subtest: iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain
+ok 29 - iskhel-conduit : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.107661
+  type: 'test'
+  ...
+# Subtest: iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain
+ok 30 - iskhel-pass : appuis, arcs, couverts et ressources correspondent au terrain
+  ---
+  duration_ms: 0.205407
+  type: 'test'
+  ...
+# Subtest: un trou peut être libre de collision sans constituer un appui ou un objectif d’esquive
+ok 31 - un trou peut être libre de collision sans constituer un appui ou un objectif d’esquive
+  ---
+  duration_ms: 0.29382
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1901.911147

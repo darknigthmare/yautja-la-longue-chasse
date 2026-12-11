@@ -50,7 +50,8 @@ function Fixture(){
   audit.mounts++;audit.runtime=handle;
   activeHuntSessionRef.current={
    runId:'v112-lifecycle-'+audit.mounts,missionId:handle.mission.id,encounterRun:handle.encounterRun,
-   ownerSaveCreatedAt:saveRef.current.createdAt,configuration:{},
+   ownerSaveCreatedAt:saveRef.current.createdAt,sequence:0,
+   configuration:{biomaskAppearanceV2:structuredClone(handle.appearance)},
   };
   if(resumeRef.current)return;
   const g=handle.game;

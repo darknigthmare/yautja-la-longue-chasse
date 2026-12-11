@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: castle checkpoint persists the last visible position while opening settings or losing focus
+ok 1 - castle checkpoint persists the last visible position while opening settings or losing focus
+  ---
+  duration_ms: 2174.494491
+  type: 'test'
+  ...
+# Subtest: castle checkpoint refuses a replaced campaign, inactive screen, busy writer and archive recovery without writes
+ok 2 - castle checkpoint refuses a replaced campaign, inactive screen, busy writer and archive recovery without writes
+  ---
+  duration_ms: 10384.606658
+  type: 'test'
+  ...
+# Subtest: an unconfirmed castle checkpoint never advances the visible saved revision
+ok 3 - an unconfirmed castle checkpoint never advances the visible saved revision
+  ---
+  duration_ms: 1375.82847
+  type: 'test'
+  ...
+# Subtest: the real castle commit writes the mandate receipt and two clan marks in one confirmed primary snapshot
+ok 4 - the real castle commit writes the mandate receipt and two clan marks in one confirmed primary snapshot
+  ---
+  duration_ms: 1240.061641
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17119.754641

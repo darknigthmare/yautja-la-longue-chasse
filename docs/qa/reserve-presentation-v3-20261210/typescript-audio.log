@@ -1,0 +1,7 @@
+Commande : node_modules/.bin/tsc --noEmit --skipLibCheck --strict --target ES2017 --lib dom,dom.iterable,esnext --module esnext --moduleResolution bundler --jsx react-jsx --resolveJsonModule --allowImportingTsExtensions types/clan-war-v120-css.d.ts app/game/systems/reserveHuntDeploymentAudioV1.ts app/game/useReserveHuntDeploymentAudioV1.ts
+Répertoire : /workspace/scratch/7ed369999505/yautja-reserve
+Runtime : Node v24.22.3 (node du PATH)
+Code de sortie : 0
+Portée : contrôle TypeScript ciblé du module de synchronisation audio et de son hook React, avec leurs dépendances importées. Aucun build Next global ; skipLibCheck actif.
+Sortie du compilateur :
+(vide : aucun diagnostic émis)

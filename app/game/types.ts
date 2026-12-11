@@ -9,6 +9,7 @@ import type { HunterMarksDisplayV146, SkinPatternIdV146, CustomizationV146 } fro
 import type { HoundHuntReportV147, HuntingHoundsV147 } from "./systems/huntingHoundsV147";
 import type { HuntSupportFacilitiesV2, HuntSupportSortieReportV2 } from "./systems/huntSupportFacilitiesV2";
 import type { FieldSupplyV3, FieldSupplyReportV3 } from "./systems/fieldSupplyV3";
+import type { BiomaskCampaignV2, BiomaskSortieReportV2 } from "./systems/biomaskCampaignV2";
 /**
  * Shared game contracts.
  *
@@ -349,6 +350,8 @@ export interface HunterAppearance {
   armorStyleId: HunterArmorStyleId;
   /** V181: franchise reference ids per slot, saved separately from real rendered parts. */
   officialSelectionsV181?: HunterOfficialSelectionsV181;
+  /** Independent archived knee-guard sources; cosmetic, optional and normalised. */
+  kneeGuardsV259?: import("./hunterKneeGuardsV259").HunterKneeGuardSelectionsV259;
   /** Stable produced model IDs, independent of image revisions and gameplay unlocks. */
   producedArsenalSelections?: Partial<Record<WeaponId | GearId, string>>;
   /** User-reference character and replaceable parts; cosmetic only, normalized by save.ts. */
@@ -735,6 +738,8 @@ export interface MissionResult {
   }[];
   /** Actual companion extraction, bound to the live mission lease. */
   insertionOutcome?: import("./systems/huntInsertion").HuntInsertionOutcome;
+  /** One prepared apprentice's own observed field proof, distinct from group score. */
+  apprenticeTrialV5?: import("./systems/apprenticeTrialNativeV5").ApprenticeTrialEvidenceV5;
   missionId: MissionId;
   difficultyId: DifficultyId;
   outcome: MissionOutcome;
@@ -773,6 +778,10 @@ export interface MissionResult {
   supportSortieV2?: HuntSupportSortieReportV2;
   /** V3: unused Wolf doses read from the native arsenal, bound to the departure. */
   fieldSupplyV3?: FieldSupplyReportV3;
+  /** V2: exact carried/lost mask and damage, bound to its campaign departure. */
+  biomaskCampaignV2?: BiomaskSortieReportV2;
+  /** Actual physical mask at exit, including a V1 hunt launched before campaign wear tracking. */
+  biomaskRuntimeV1?: import("./systems/biomaskLifecycleV1").BiomaskLifecycleV1 | null;
   completedAt: string;
 }
 
@@ -876,6 +885,8 @@ export interface SaveGame {
   badBloodPredationV2?: import("./systems/badBloodPredationV2").BadBloodPredationStateV2 | null;
   /** Native hosted predation: its own sortie identity, causal justice and exact field resume. */
   badBloodNativeV3?: import("./systems/badBloodNativeV3").BadBloodNativeStateV3 | null;
+  /** Received warrants and a physical interception bound to one exact departure. */
+  enforcerPursuitV5?: import("./systems/enforcerPursuitV5").EnforcerPursuitStateV5 | null;
   pitCareer?: import("./systems/pitCampaignCareerSave").PitCareerProgress;
   /** Medical reconstruction and voluntary implants, bound to this campaign owner. */
   prostheticsV1?: import("./systems/playerProstheticsV1").PlayerProstheticsStateV1 | null;
@@ -976,6 +987,8 @@ export interface SaveGame {
   supportFacilitiesV2?: HuntSupportFacilitiesV2;
   /** V3: Wolf case stocks at the depot; carried doses belong to native arsenal slots. */
   fieldSupplyV3?: FieldSupplyV3;
+  /** V2: per-piece mask integrity and paid workshop receipts; absence alone permits legacy migration. */
+  biomaskCampaignV2?: BiomaskCampaignV2;
   /** V147: infractions, played trials, verdicts, rank freeze and exile; older saves may omit. */
   tribunalV147?: import("./systems/honorTribunalV147").HonorTribunalV147 | null;
   /** V149: first residence, local respect, moves (BUILD5-07). Absent until first used. */

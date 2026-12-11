@@ -1,6 +1,8 @@
 /** Canvas presentation only. Geography/collisions remain owned by the versioned simulation. */
 import { hunterWorldMorphologyV1 } from './hunterWorldMorphologyV1';
-import { drawTraversalAvatarV246, drawTraversalFootHunterV246, type TraversalPlayerVisualV246 } from './homeworldTraversalAvatarV246';
+import { drawTraversalAvatarV246, drawTraversalFootHunterV246, traversalInspectionAppearanceV260, type TraversalPlayerVisualV246 } from './homeworldTraversalAvatarV246';
+import { CANOPY_GLIDER_ART_V260, CANOPY_GLIDER_FRAMES_V260, canopyGliderFamilyReadyV260,
+  canopyGliderImageV260, stepCanopyGliderPresentationV260, type CanopyGliderPresentationV260 } from './homeworldCanopyGliderV260';
 import { traversalTransportPilotVisibilityV252 } from './homeworldTraversalProfilesV252';
 import { traversalOccupantLayersV253 } from './homeworldTraversalOccupantV253';
 import { traversalTransportArtV246, traversalTransportGeometryV246, traversalMountedPoseV246 } from './homeworldTraversalRiderV246';
@@ -97,6 +99,7 @@ const WAYSTATION_WIDTHS: Readonly<Record<HomeworldRegionIdV68, number>> = {
 };
 const images = new Map<string, HTMLImageElement>();
 const failed = new Set<string>();
+const canopyPresentationsV260 = new WeakMap<HTMLCanvasElement, CanopyGliderPresentationV260>();
 /** Image loads are initiated by visible objects only, with bounded decoded-image retention. */
 function sprite(src: string): HTMLImageElement | null {
   if (src.startsWith(INSTANCE_ART_ROOT_V241)) return instanceAssetImageV241(src);
@@ -666,19 +669,30 @@ function drawHunter(g: CanvasRenderingContext2D, p: Vec, heading: number, distan
   else { g.strokeStyle = '#ded6b5'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y - 14 * zoom, 12 * zoom, 0, Math.PI * 2); g.stroke(); }
 }
 
-/** The same held native pose serves a ridden and a parked transport. Parking never invents another model or an animation. */
+/** Transport identities remain stable. The recovered Canopy harness has a separate
+ * presentation-only deploy/fold cycle driven by the existing mount state. */
 function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehicle' | 'mount', modelId: string, heading: number, zoom: number,
   rider?: { visual: TraversalPlayerVisualV246; speed: number; distance: number; reducedMotion?: boolean;
-    report?: (selected: number, ready: number, error: number, calibration: string) => void }) {
-  const art = traversalTransportArtV246(modelId, mode);
-  const transport = art ? sprite(art.src) : null;
+    report?: (selected: number, ready: number, error: number, calibration: string) => void },
+  canopyPresentation?: CanopyGliderPresentationV260) {
+  const isCanopy = mode === 'vehicle' && modelId === 'canopy_glider';
+  const canopyImages = isCanopy ? CANOPY_GLIDER_FRAMES_V260.map(frame => sprite(frame.src)) : [];
+  const harnessReady = isCanopy && canopyGliderFamilyReadyV260(canopyImages);
+  const art = harnessReady ? CANOPY_GLIDER_ART_V260 : traversalTransportArtV246(modelId, mode);
+  const nativeTransport = art ? sprite(art.src) : null;
+  const transport = harnessReady ? canopyGliderImageV260(g.canvas, canopyImages as HTMLImageElement[],
+    canopyPresentation?.progress ?? (rider ? 1 : 0)) : nativeTransport;
+  if (isCanopy && g.canvas?.dataset) g.canvas.dataset.canopyGliderArtV260 = harnessReady ? 'suspended-harness' : 'legacy-gondola';
   if (transport && art) {
-    const geometry = traversalTransportGeometryV246(art, transport.naturalWidth, transport.naturalHeight, heading, zoom, p);
+    const geometry = traversalTransportGeometryV246(art, harnessReady ? 1536 : nativeTransport!.naturalWidth,
+      harnessReady ? 1024 : nativeTransport!.naturalHeight, heading, zoom, p);
     const occupantLayers = traversalOccupantLayersV253(modelId, mode);
     const pilotVisibility = traversalTransportPilotVisibilityV252(modelId, mode);
     const visibleRider = pilotVisibility === 'visible' ? rider : undefined;
-    const morphology = visibleRider ? hunterWorldMorphologyV1(visibleRider.visual.appearance) : null;
-    const pose = visibleRider ? traversalMountedPoseV246(visibleRider.visual.appearance, art, geometry, visibleRider.speed, visibleRider.distance,
+    const appearance = visibleRider ? visibleRider.visual.inspectionHideEquipmentV260
+      ? traversalInspectionAppearanceV260(visibleRider.visual.appearance) : visibleRider.visual.appearance : null;
+    const morphology = appearance ? hunterWorldMorphologyV1(appearance) : null;
+    const pose = visibleRider ? traversalMountedPoseV246(appearance!, art, geometry, visibleRider.speed, visibleRider.distance,
       visibleRider.reducedMotion, morphology!.heightScale, morphology!.widthScale) : null;
     drawGroundShadow(g, p, 36 * zoom);
     let selected = 0, ready = 0;
@@ -1031,6 +1045,14 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
 
 export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, options: TraversalViewV231 = {}) {
   const g = canvas?.getContext('2d'); if (!canvas || !g) return;
+  const canopyPresentation = s.modelId === 'canopy_glider' ? stepCanopyGliderPresentationV260(canopyPresentationsV260.get(canvas),
+    { modelId: s.modelId, mounted: s.mode === 'vehicle', tick: s.tick, reducedMotion: options.reducedMotion }) : undefined;
+  if (canopyPresentation) canopyPresentationsV260.set(canvas, canopyPresentation);
+  else canopyPresentationsV260.delete(canvas);
+  canvas.dataset.canopyGliderProgressV260 = canopyPresentation ? String(canopyPresentation.progress) : '';
+  canvas.dataset.canopyGliderStateV260 = canopyPresentation
+    ? canopyPresentation.progress === 1 ? 'deployed' : canopyPresentation.progress === 0 ? 'folded'
+      : canopyPresentation.mounted ? 'deploying' : 'folding' : '';
   const visual = options.playerVisualV246;
   canvas.dataset.modularPlayerV246 = visual ? visual.appearance.userVariant?.variantId ?? visual.appearance.bodyMorphId : 'legacy';
   const pilotVisibility = s.mode === 'foot' ? 'on-foot' : traversalTransportPilotVisibilityV252(s.modelId, s.mode);
@@ -1043,7 +1065,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   report(0, 0, 0, 'loading');
   const drawPlayer = (context: CanvasRenderingContext2D, p: Vec, zoom: number) => {
     if (s.mode !== 'foot') return drawTransportPoseV238(context, p, s.mode, s.modelId, s.heading, zoom,
-      visual ? { visual, speed: s.speed, distance: s.distance, reducedMotion: options.reducedMotion, report } : undefined);
+      visual ? { visual, speed: s.speed, distance: s.distance, reducedMotion: options.reducedMotion, report } : undefined, canopyPresentation);
     if (!visual) return drawHunter(context, p, s.heading, s.distance, s.speed, s.tick, zoom);
     drawGroundShadow(context, p, 16 * zoom);
     const result = drawTraversalFootHunterV246(context, visual, { ...p, heading: s.heading, speed: s.speed,
@@ -1064,7 +1086,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
             const p = project(parked), approach = project(parked.approach), nearby = Math.hypot(s.x - parked.approach.x, s.y - parked.approach.y) < 280;
             context.save(); context.strokeStyle = '#86ddd0aa'; context.lineWidth = 1.5 * zoom;
             context.beginPath(); context.ellipse(p.x, p.y, 52 * zoom, 25 * zoom, 0, 0, Math.PI * 2); context.stroke();
-            parkedArt = drawTransportPoseV238(context, p, s.isMount ? 'mount' : 'vehicle', s.modelId, parked.heading, zoom);
+            parkedArt = drawTransportPoseV238(context, p, s.isMount ? 'mount' : 'vehicle', s.modelId, parked.heading, zoom, undefined, canopyPresentation);
             if (nearby) {
               context.strokeStyle = mobilityAction?.available ? '#a7ead1' : '#d8b27f'; context.setLineDash([4 * zoom, 5 * zoom]);
               context.beginPath(); context.ellipse(approach.x, approach.y, 22 * zoom, 10 * zoom, 0, 0, Math.PI * 2); context.stroke(); context.setLineDash([]);
@@ -1392,7 +1414,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     g.strokeStyle = '#86ddd0aa'; g.lineWidth = 1.5 * zoom; g.beginPath();
     g.ellipse(p.x, p.y, 52 * zoom, 25 * zoom, 0, 0, Math.PI * 2); g.stroke();
     // Both the position and heading come from the parked snapshot, never the walking actor.
-    parkedArt = drawTransportPoseV238(g, p, s.isMount ? 'mount' : 'vehicle', s.modelId, parked.heading, zoom);
+    parkedArt = drawTransportPoseV238(g, p, s.isMount ? 'mount' : 'vehicle', s.modelId, parked.heading, zoom, undefined, canopyPresentation);
     if (nearby || recoveringTransport) {
       const boarding = project(approach, z(approach));
       g.strokeStyle = mobilityAction?.available ? '#a7ead1' : '#d8b27f'; g.lineWidth = 1.5 * zoom;

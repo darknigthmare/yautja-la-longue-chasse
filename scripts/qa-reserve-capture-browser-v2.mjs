@@ -6,6 +6,7 @@ import { build, stop as stopBundler } from 'esbuild';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { execFile as execFileCallback } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
@@ -13,6 +14,17 @@ import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const require = createRequire(import.meta.url);
+const reactRoot = await fs.realpath(path.dirname(require.resolve('react/package.json')));
+const reactDomRoot = await fs.realpath(path.dirname(require.resolve('react-dom/package.json')));
+const nativeImagePath = await fs.realpath(require.resolve('next/dist/client/image-component'));
+const dependencyBindings = {
+  mode: 'root-react-singleton-with-native-next-image',
+  react: { root: reactRoot, version: require('react/package.json').version, modules: [] },
+  reactDom: { root: reactDomRoot, version: require('react-dom/package.json').version, modules: [] },
+  nextImage: { module: nativeImagePath, version: require('next/package.json').version },
+};
+assert.equal(dependencyBindings.react.version, dependencyBindings.reactDom.version, 'the native renderer and its React have matching versions');
 const out = path.resolve(process.env.RESERVE_CAPTURE_QA_OUTPUT ?? path.join(root, 'outputs/reserve-capture-v2'));
 const startedAt = new Date().toISOString(), KEY = 'reserve-capture-qa-v2', execFile = promisify(execFileCallback);
 const workerPath = path.join(root, 'scripts/qa-reserve-capture-worker-v2.mjs');
@@ -53,6 +65,9 @@ const observationHook = `    window.__reserveCaptureMountsV2 = (window.__reserve
 `;
 const bundle = await build({ absWorkingDir: root, entryPoints: ['tests/browser/reserve-capture-v2.fixture.tsx'], bundle: true, write: false,
   outfile: path.join(out, 'app.js'), jsx: 'automatic', format: 'esm', target: 'es2022', minify: true, metafile: true,
+  // A shared workspace may link Next from another checkout. Its native Image
+  // must use the same React dispatcher as the mounted fixture's renderer.
+  alias: { react: reactRoot, 'react-dom': reactDomRoot },
   external: ['/game/*'], define: { 'process.env.NODE_ENV': '"production"', 'process.env': '{}' },
   plugins: [{ name: 'native-components-and-read-only-observation', setup(builder) {
     builder.onResolve({ filter: /^next\/image$/ }, () => ({ path: 'next/image', namespace: 'qa-image' }));
@@ -65,6 +80,13 @@ const bundle = await build({ absWorkingDir: root, entryPoints: ['tests/browser/r
     });
   } }] });
 await stopBundler();
+for (const [packageName, binding] of [['react', dependencyBindings.react], ['react-dom', dependencyBindings.reactDom]]) {
+  const marker = '/node_modules/' + packageName + '/';
+  binding.modules = Object.keys(bundle.metafile.inputs).map(name => path.resolve(root, name)).filter(name => name.includes(marker)).sort();
+  assert.ok(binding.modules.length > 0, 'the real ' + packageName + ' modules are present in the browser graph');
+  assert.ok(binding.modules.every(name => name.startsWith(binding.root + path.sep)),
+    'every ' + packageName + ' import, including native next/image, shares the root package');
+}
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const sourceHashes = {}, assetHashes = {}, assetOrigins = {}, bundleHashes = {};
 for (const name of new Set(['scripts/qa-reserve-capture-browser-v2.mjs', 'scripts/qa-reserve-capture-worker-v2.mjs', 'tests/helpers/reserve-capture-runtime-v2.mjs',
@@ -163,9 +185,9 @@ async function visibleDeploymentBody(actorSelector, screenshotName, requireParac
     if (requireParachute) {
       const transport = body.querySelector('svg[data-deployment-transport="parachute"][data-deployment-canopy-open="true"]');
       if (!transport || Number(transport.dataset.deploymentOpening) !== 1 || actor.dataset.deploymentPhase !== 'braking') return null;
-      // Transport renders its filled canopy as the first path of this group.
-      // Measure that actual transformed cloth, not the fixed SVG viewBox.
-      const cloth = transport.querySelector(':scope > g > path:first-child');
+      // The outer group applies the native focus mask; the inner group opens
+      // the canopy. Measure its filled cloth after both actual transforms.
+      const cloth = transport.querySelector(':scope > g > g > path:first-child');
       if (!cloth || Number(getComputedStyle(transport).opacity) <= 0 || getComputedStyle(cloth).visibility !== 'visible') return null;
       const rect = cloth.getBoundingClientRect();
       const left = Math.max(rect.left, frame.left, 0), top = Math.max(rect.top, frame.top, 0);
@@ -458,7 +480,7 @@ try {
   await fs.writeFile(path.join(out, 'report.json'), JSON.stringify({ startedAt, finishedAt: new Date().toISOString(), status: failure ? 'failed' : 'passed',
     scope: 'Isolated production capture panel, stable HuntCanvas run, stasis console and Reserve field. Real net, securing, return and boarding inputs. Dedicated source reducers and canonical writer; GameClient navigation is not mounted.',
     observation: { mode: 'copied-read-only-native-runtime', marker: observationMarker.trim(), sha256: hash(observationHook) },
-    fixture, gitHead, browser: 'Chromium', browserVersion,
+    fixture, gitHead, browser: 'Chromium', browserVersion, dependencyBindings,
     browserIsolation: { mode: 'new-process-per-scenario', processes: browserProcesses },
     pureWorkers: { mode: 'short-lived-node-json', script: 'scripts/qa-reserve-capture-worker-v2.mjs', nodeVersion: preparation.nodeVersion },
     sharedMemory: { mode: useSharedMemory ? 'dev-shm' : 'temporary-directory', availableBytesAtLaunch: sharedAvailableBytes },

@@ -1,0 +1,84 @@
+{
+  "status": "INDEPENDENT_REVIEW_COMPLETE_NO_ADMISSION_WRITTEN",
+  "reviewedAtUtc": "2026-12-10T08:39:09.468939+00:00",
+  "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+  "sourceTree": "194970d69621a43be1657eae22d6634e564cdb39",
+  "previousSourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+  "previousSourceIsAncestor": true,
+  "officialArtifact": {
+    "id": 16384680268,
+    "name": "asset-raccords-runtime-648a12082152edb9309630912ac0dfdde391e50b",
+    "bytes": 1310730,
+    "sha256": "d0936c1e477b37c0699770585245be25e07142b897842187138b2aa7e59816a6",
+    "workflowRunId": 48503918465,
+    "workflowRunAttempt": 1,
+    "workflowStatus": "in_progress",
+    "workflowConclusion": null
+  },
+  "officialCandidate": {
+    "member": "qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+    "files": 6686,
+    "runtimeBytes": 2760853924,
+    "bytes": 1296281,
+    "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "gitBlob": "120d1cd6594e203d472ca25b4e84b36af900851f"
+  },
+  "comparison": {
+    "unchangedSameGitObject": 6677,
+    "added": 0,
+    "modified": 9,
+    "removed": 0,
+    "allChangedInputsDirectlyHashed": true,
+    "allPreviousChangedInputsDirectlyVerified": true
+  },
+  "sourceFingerprint": {
+    "files": 6319,
+    "bytes": 202390450,
+    "inventorySha256": "7b5422f075f57b9807af7f7fd399d398797c08bc047e297643d571e4806ce48b",
+    "matchesOfficialCurrentLog": true
+  },
+  "newTestsReviewedSeparately": [
+    {
+      "path": "tests/mimicry-occlusion-v278.test.mjs",
+      "bytes": 10790,
+      "sha256": "0ed4842125451d42315ea1ff6bfaee3e27dd3e75ccf32a10c34948bb2be564e7",
+      "gitBlob": "9daf06424357fd57ef5c9cf74f47d1a7b8834c10",
+      "inV113Candidate": false,
+      "inCompleteSourceFingerprint": true,
+      "readFrom": "regular-checkout-file"
+    },
+    {
+      "path": "tests/phg-device-flight-native-v278.test.mjs",
+      "bytes": 11936,
+      "sha256": "ae288d900b59c42837a16a7b0662b2122ea0c5bcfc82f73351cb275742a9c876",
+      "gitBlob": "77e30b0d83d39f7b3ac3e5dfbe72cd0661b534a0",
+      "inV113Candidate": false,
+      "inCompleteSourceFingerprint": true,
+      "readFrom": "regular-checkout-file"
+    }
+  ],
+  "generatorReceipt": {
+    "member": "qa-asset-raccords-20261120/runtime-generator-receipt.json",
+    "sha256": "133d2e029fedaf027943e69e036149bfb34bfbe3d3734614d0d2c26ffd936270",
+    "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "admission": "pending-independent-review",
+    "preservedRaw": true
+  },
+  "officialReproductionConfirmed": true,
+  "declaredSourceCoverageConfirmed": true,
+  "independentRemoteArtifactMetadataMatched": true,
+  "officialGeneratorJob": {
+    "id": 149004836012,
+    "status": "completed",
+    "conclusion": "failure",
+    "requiredProducerStepsAllSucceeded": true,
+    "onlyFailedStep": "Require the committed current inventory to match the official generator",
+    "wholeJobSuccessClaimed": false
+  },
+  "candidateManufacturedLocally": false,
+  "gitRefsModified": false,
+  "repositoryFilesModified": false,
+  "runtimeGameplayExecutedByThisReview": false,
+  "humanArtReview": false,
+  "admissionDecisionWritten": false
+}

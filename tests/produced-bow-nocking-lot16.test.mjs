@@ -15,6 +15,7 @@ const { outputFiles } = await build({
   stdin: { contents: [
     'export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";',
     'export { defaultSave } from "./app/game/save.ts";',
+    'export * from "./app/game/playerProstheticsVisualV1.ts";',
     'export * from "./app/game/producedArsenal.ts";',
     'export * from "./app/game/hunterEquipmentColors.ts";',
     'export * from "./app/game/hunterNativeColorCanvas.ts";',

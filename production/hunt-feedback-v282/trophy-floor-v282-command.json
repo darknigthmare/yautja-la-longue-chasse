@@ -1,0 +1,21 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "tests/hunt-trophy-floor-v282.test.mjs"
+  ],
+  "cwd": "/workspace/scratch/ca73ac7f3d23/yautja-gore-v282",
+  "exitCode": 0,
+  "durationSeconds": 0.248,
+  "log": "production/hunt-feedback-v282/trophy-floor-v282-tests.log",
+  "selectedSourceSha256": {
+    "app/game/systems/huntRitualPresentationV270.ts": "ea5ca6e02a99079519c623c9333516072e3e4e08227a6c90cc3f80e351ae548c",
+    "tests/hunt-trophy-floor-v282.test.mjs": "55b516b02538ee51d82815a35e96102b3451ddac30128bb925a73f84397502cd"
+  },
+  "selectedSourcesUnchangedDuringRun": true,
+  "tests": 3,
+  "pass": 3,
+  "fail": 0,
+  "cancelled": 0,
+  "skipped": 0
+}

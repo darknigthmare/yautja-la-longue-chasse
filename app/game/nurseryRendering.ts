@@ -56,10 +56,11 @@ export function nurseryArtSources(manifest: NurseryArtManifest): string[] {
     ...Object.values(manifest.cohortPeer ?? {}).map(atlas => atlas.src)])];
 }
 /** Decoding alone is insufficient: every actually-used pose, direction and cell must exist. */
-export function validateNurseryArt(manifest: NurseryArtManifest, images: ReadonlyMap<string, NurseryDecodedImage>): string[] {
+export function validateNurseryArt(manifest: NurseryArtManifest, images: ReadonlyMap<string, NurseryDecodedImage>,
+  requiredSources: readonly string[] = nurseryArtSources(manifest)): string[] {
   const errors: string[] = [];
   if (manifest.version !== 1 || manifest.actorKind !== "youngling") errors.push("Le manifeste doit décrire des Younglings.");
-  for (const src of nurseryArtSources(manifest)) {
+  for (const src of requiredSources) {
     const image = images.get(src);
     const playerVariant = Object.values(manifest.actors.player).some(atlas => atlas.src === src) &&
       /^\/game\/training\/v214\/[a-z0-9-]+\/nursery-(left|right)\.(png|webp)$/.test(src);

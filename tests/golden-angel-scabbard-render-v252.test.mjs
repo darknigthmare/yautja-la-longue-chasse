@@ -15,12 +15,19 @@ const bundle = await build({
   stdin: { contents: `
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
     export { defaultSave, normalizeSave } from "./app/game/save.ts";
+    export * from "./app/game/playerProstheticsVisualV1.ts";
     export * from "./app/game/producedArsenal.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/modularWeapons.ts";
     export { modularWeaponMeleePose } from "./app/game/systems/modularWeaponMeleePose.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/hunterFeralBackpackV253.ts";
+    export * from "./app/game/feralMedicompV258.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterEquipmentReadinessV258.ts";
+    export * from "./app/game/hunterKneeGuardsV259.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/userHunterVariants.ts";
     export * from "./app/game/hunterNativeAccessories.ts";
@@ -32,7 +39,19 @@ const bundle = await build({
     export * from "./app/game/systems/medicompPresentationV270.ts";
     export * from "./app/game/systems/huntFieldPresentationV112.ts";
     export * from "./app/game/systems/huntFieldworkPresentationV272.ts";
+    export * from "./app/game/systems/huntFieldworkPresentationV281.ts";
+    export * from "./app/game/systems/huntRitualPresentationV270.ts";
     export * from "./app/game/systems/huntSuspensionPresentationV271.ts";
+    export * from "./app/game/systems/huntCarcassCarryPresentationV278.ts";
+    export * from "./app/game/systems/anatomyHarvestV112.ts";
+    export * from "./app/game/systems/anatomyProfilesV282.ts";
+    export * from "./app/game/systems/huntCorpseSourceMasksV282.ts";
+    export * from "./app/game/systems/huntHumanPartMasksV282.ts";
+    export * from "./app/game/systems/huntTrophyVictoryV282.ts";
+    export { carriedFieldSpecimensV112 } from "./app/game/systems/fieldStashV112.ts";
+    export { huntBloodProfileV270 } from "./app/game/systems/huntBloodV270.ts";
+    export { ecologyV8EnemyForId } from "./app/game/ecologyV8.ts";
+    export { enemyV7ForId } from "./app/game/enemyRosterV7.ts";
     export * from "./app/game/hunterLeapPose.ts";
     export { predatorLeapState } from "./app/game/systems/predatorLeapHunt.ts";
     export { buildHuntFieldGadgetContextV1 } from "./app/game/huntFieldGadgetBridgeV1.ts";
@@ -41,7 +60,7 @@ const bundle = await build({
     export { riteOperationSecondsV77, createRitesOfHuntV77, registerRitePreyV77, startHuntRiteV77, stepHuntRiteV77 } from "./app/game/systems/ritesOfHuntV77.ts";
     export { createHuntMeleeState } from "./app/game/systems/huntMeleeCombat.ts";
     export { hunterNativeArmorAsset } from "./app/game/hunterNativeOutfits.ts";
-    export { HUNTER_BODY_PART_IDS, HUNTER_GAUNTLET_HINGE, hunterArmorPlate, hunterMaskRigPlacement } from "./app/game/hunterVisuals.ts";
+    export * from "./app/game/hunterVisuals.ts";
     export { gauntletFrontArmMatrixV145 } from "./app/game/systems/gauntletRigSpritesV139.ts";
     export { hunterWeaponIsCarried, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, hunterWeaponChargeRatio } from "./app/game/systems/huntSystems.ts";
     export { traversalAvatarLayersV246 } from "./app/game/homeworldTraversalAvatarV246.ts";
@@ -54,13 +73,18 @@ new Function("require", "module", "exports", bundle.outputFiles[0].text)(require
 const m = loaded.exports;
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+// Keep the real carry and field-work guards used by the current solve/draw
+// path. An inactive carry still calls its native selector; admitted flaying
+// uses the V281 source anchors and solver rather than a legacy stand-in.
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS",
   "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112",
-  "currentHuntFieldGadgetWorkV1", "currentHuntSuspensionV271", "drawHarvestedSkullInHandV270",
+  "currentHuntFieldGadgetWorkV1", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "huntFieldWorkSourceV281", "drawHarvestedSkullInHandV270",
+  "currentFieldTrophyVictoryV282",
   "clamp", "selectedHandWeapon", "equippedWeapon", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer",
   "drawProducedArsenalLayer", "drawProducedHunterArsenal", "drawHunterHandWeapon", "drawHunterWristCannon",
   "drawHunterWeaponMechanisms", "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275",
-  "solvePlayerRigFrame", "producedArsenalRuntimeVisuals", "queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant"];
+  "solvePlayerRigFrame", "producedArsenalRuntimeVisuals", "queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant",
+  "requiredUserHunterPartsV258", "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));

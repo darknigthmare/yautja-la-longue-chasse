@@ -1,0 +1,109 @@
+{
+  "schema": "yautja-v279-independent-audio-review-v1",
+  "reviewer": "/root/phg_remaining_review",
+  "reviewedAtUtc": "2026-12-10T09:43:54.695716+00:00",
+  "repository": "/workspace/scratch/56ef028fbb44/yautja-vocalisations",
+  "baseCommit": "145ab27bdcbde05a74589a08af264ba67c287207",
+  "reviewTarget": "Working-tree V279 audio diff and new lifecycle test, not an inventory candidate or CI admission",
+  "verdict": "PASS_READ_ONLY_NO_BLOCKING_FINDINGS",
+  "blockingFindings": [],
+  "reviewedFiles": [
+    {
+      "path": "app/game/systems/sceneAudio.ts",
+      "bytes": 16825,
+      "sha256": "28630979b9619b42c18eb87f2523ccc4a963020418e5ea5fba372d3547812a79"
+    },
+    {
+      "path": "app/game/systems/yautjaVocalAudio.ts",
+      "bytes": 6714,
+      "sha256": "02a4eca14f60c195950bf5ba2b44b2d8503b0a964dfe3aa60eb65baac05115f7"
+    },
+    {
+      "path": "app/game/systems/mimicryAudioV275.ts",
+      "bytes": 10143,
+      "sha256": "0a3f36b253855abd606148e08341784a45487fdf8c2b0485935ee5b64bc5249a"
+    },
+    {
+      "path": "app/game/systems/mimicryPreviewV277.ts",
+      "bytes": 3094,
+      "sha256": "e6c63f8ad0ea8613fc0f602148392a322a260aa8f8cc1e50539ec98ce92adb97"
+    },
+    {
+      "path": "tests/mimicry-lifecycle-v279.test.mjs",
+      "bytes": 11014,
+      "sha256": "21a7a711fa922971b5552bf5c850eda015d1b98596cdd41192c574978ac91e47"
+    }
+  ],
+  "supportingFilesRead": [
+    {
+      "path": "app/game/sound.ts",
+      "bytes": 55835,
+      "sha256": "ba6e67bd78c5844e6f2d9c238e31ef818bdf99995a783eb72f7197116aaa83db"
+    },
+    {
+      "path": "app/game/huntFacePerformance.ts",
+      "bytes": 9655,
+      "sha256": "c41f1cb249080b61b8c0381c30a33a3238cd17997331d95b59ad9549a0ba89e7"
+    }
+  ],
+  "trackedAudioDiff": {
+    "bytes": 6640,
+    "sha256": "e9e9221dcb0658ce80d59350e4d65e50d2b439303080a40bf56409cbe358cead"
+  },
+  "checks": [
+    {
+      "area": "Delayed layers and natural completion",
+      "result": "pass",
+      "evidence": "beginVoice registers every source before its scheduled start. isPlaying consults the full owned set; releaseVoice removes only its own source and disposes the spatial output only after the final source. A delayed layer therefore preserves liveness after earlier layers end."
+    },
+    {
+      "area": "Priority and preemption",
+      "result": "pass",
+      "evidence": "cue refreshes completed active state before priority comparison while preserving live priority and existing cooldown checks. Existing receipts test their token before isPlaying, so a preempted receipt cannot cancel its replacement."
+    },
+    {
+      "area": "Legacy/custom audio ports",
+      "result": "pass",
+      "evidence": "isPlaying is an optional channel capability via Partial<Pick<...>>. Absence of the method preserves the bounded simulation deadline and prior receipt validation. A false native signal releases only that controller entry."
+    },
+    {
+      "area": "Owner pause, context loss and restart",
+      "result": "pass",
+      "evidence": "Production sound.readyTime returns null for paused/disposed/non-running contexts. isPlaying stops owned sources on missing graph or context mismatch. GameAudio.setPaused already stops each owned channel synchronously. Pending unlock generation protection remains unchanged; a fresh explicit cue can start after resumption."
+    },
+    {
+      "area": "Facial receipt lifecycle",
+      "result": "pass",
+      "evidence": "Yautja time becomes sticky-null when no native source survives. sampleHuntFace marks the invalid receipt, clears its simulation cue and does not synthesize a fallback from that receipt; reattachment cannot reconstruct it."
+    },
+    {
+      "area": "Cross-channel resource isolation",
+      "result": "pass",
+      "evidence": "Mimicry channels remain freshly and exclusively allocated per emission. Preview and world controllers own separate channels. releaseVoice is idempotent and only disconnects owned source/envelope/filter nodes and that channel spatial output, never the shared effects node."
+    },
+    {
+      "area": "Preview click after native ended",
+      "result": "pass",
+      "evidence": "toggle refreshes existing audition liveness before deciding whether the same clip click means stop. The live-clip stop action is retained, while a naturally ended clip can restart in one click."
+    },
+    {
+      "area": "New regression tests",
+      "result": "pass_by_inspection",
+      "caseCount": 11,
+      "evidence": "The test file exercises actual production modules with manual WebAudio ended events, interruption and pending unlock, priority, native face release, stale callback/receipt isolation, per-node disconnection, consumed serial retention and optional legacy liveness. No execution result is claimed by this review."
+    }
+  ],
+  "execution": {
+    "testsRun": [],
+    "browserUsed": false,
+    "sourceFilesEdited": false,
+    "externalWrites": false,
+    "onlyOutputWritten": "/workspace/scratch/56ef028fbb44/v279-work/review-audio-independent.json"
+  },
+  "limits": [
+    "Read-only source review and inspection of test assertions; no additional automated or browser tests were run as requested.",
+    "Scheduling mocks do not establish perceptual audio quality or successful browser decoding; root owns the separate native/browser evidence.",
+    "The verdict is pinned to the hashes above. Subsequent changes to these files require rechecking the relevant diff.",
+    "This review does not certify or admit an official runtime inventory candidate. That independent candidate review will be separate."
+  ]
+}

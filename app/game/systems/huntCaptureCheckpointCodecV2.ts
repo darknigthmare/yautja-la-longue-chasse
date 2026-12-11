@@ -3,7 +3,9 @@
  * native checks; this module has no React or Canvas runtime dependency. */
 import type { EnemyKind, EnemyState, HuntPhase, MedicompTreatment, MissionCheckpointPayload, RestoredActiveHuntSnapshot } from "../HuntCanvas";
 import type { AiCoordinationGroup } from './huntSystems';
+import { restoreHuntContactRadioV1 } from "./huntContactRadioV1";
 import { isPlayerAnatomicalTraumaV1 } from "./playerProstheticsCombatV1";
+import { isBiomaskRuntimeConsistentV1 } from "./biomaskLifecycleV1";
 import { fieldSupplyReportFromArsenalV3, isFieldSupplyFlightV3 } from "./fieldSupplyV3";
 import { isWeaponMechanicsSnapshot, isWeaponBleedSnapshot } from "./weaponModelGameplay";
 import { isLaserMineNetworkSnapshot, laserMineGeometryValid, LASER_MINE_TUNING } from "./laserMineNetwork";
@@ -452,6 +454,7 @@ export function decodeHuntCaptureNativeCheckpointV2(
     typeof checkpoint.player.grounded !== "boolean" ||
     typeof checkpoint.player.cloaked !== "boolean" ||
     typeof checkpoint.player.maskOn !== "boolean" ||
+    !isBiomaskRuntimeConsistentV1(checkpoint.player.biomaskV1, checkpoint.player.maskOn) ||
     typeof checkpoint.player.aiming !== "boolean" ||
     typeof checkpoint.player.climbing !== "boolean" ||
     (checkpoint.player.climbReattachSeconds !== undefined &&
@@ -643,6 +646,10 @@ export function decodeHuntCaptureNativeCheckpointV2(
         checkpoint.huntRites.corpses as unknown as RitesOfHuntV77["corpses"],
         discoveryActorsV112(checkpoint.enemies as unknown as EnemyState[]),checkpoint.elapsed as number))return null;
   }
+  if (checkpoint.contactRadioV1 !== undefined && (!isJsonObject(checkpoint.huntRites) ||
+    !restoreHuntContactRadioV1(checkpoint.contactRadioV1, checkpoint.huntRites.runId as string,
+      customLevel?.id ?? checkpoint.huntRites.missionId as string,
+      discoveryActorsV112(checkpoint.enemies as unknown as EnemyState[]), checkpoint.elapsed as number))) return null;
   if (checkpoint.insertion !== undefined) {
     if (!isJsonObject(checkpoint.huntRites) || typeof checkpoint.huntRites.runId !== 'string' ||
       typeof checkpoint.huntRites.missionId !== 'string' || !restoreHuntInsertion(checkpoint.insertion, checkpoint.huntRites.runId,

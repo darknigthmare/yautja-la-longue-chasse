@@ -138,11 +138,13 @@
 .cards .mapNote { font-size: .85rem; color: #a9bab1; }
 
 /* Shared field actions, kept above the WebGL canvas and usable by keyboard or touch. */
-.fieldControls{display:flex;flex-wrap:wrap;gap:.3rem;max-width:min(760px,68vw);margin:.5rem 0;pointer-events:auto}
+.fieldControls{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.3rem;max-width:min(760px,68vw);margin:.5rem 0;pointer-events:auto}
 .fieldControls button,.fieldControls summary,.touchMove button{min-height:36px;border:1px solid #536957;background:#111e1ce8;color:#e3efdb;border-radius:4px;padding:.35rem .6rem;font:inherit;font-size:.72rem;touch-action:none}
 .fieldControls button:focus-visible,.fieldControls summary:focus-visible,.touchMove button:focus-visible{outline:2px solid #ceec9e;outline-offset:2px}
 .fieldControls button:disabled,.touchMove button:disabled{opacity:.42}
 .fieldControls details{position:relative}
+.fieldControls details[data-isles-biomask-panel]{flex-basis:100%}
+.fieldControls details[data-isles-biomask-panel] p{margin:.45rem 0}
 .fieldControls details[open]{background:#10201e;padding:.3rem;border:1px solid #536957;border-radius:4px}
 .touchMove{display:none;pointer-events:auto;gap:.3rem}
 .pauseOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;background:#07110ee8;color:#eff4e8;z-index:45;padding:1.5rem;text-align:center}

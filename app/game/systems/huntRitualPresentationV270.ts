@@ -1,3 +1,4 @@
+import { clipMissingHumanPartsV282 } from './huntHumanPartMasksV282.ts';
 import type { RiteCorpseV77, RiteOperationV77 } from './ritesOfHuntV77';
 import { huntBloodProfileV270, type HuntBloodProfileV270 } from './huntBloodV270.ts';
 import { huntSuspensionLiftProgressV279 } from './huntSuspensionTimingV279.ts';
@@ -125,6 +126,7 @@ export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose:
   options: { kind: 'human' | 'beast' | 'yautja'; flayed: boolean; reducedGore?: boolean;
     skullRemoved?: boolean;
     limbRemoved?: boolean;
+    removedPartIds?: readonly string[];
     profile?: HuntBloodProfileV270;
     /** Real solid platforms/covers only. Do not mask the mounting support's art. */
     occluders?: readonly RitualOccluderV277[];
@@ -150,7 +152,7 @@ export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose:
   if (nativeHuman) {
     // The attachment is the metal eyelet (510,30), not the top-left of its
     // transparent 1024×1536 canvas. Preserve the measured aspect ratio.
-    drawFlayedHumanBodyV270(context, nativeHuman, h, options.skullRemoved, pose.limbSway, options.limbRemoved);
+    drawFlayedHumanBodyV270(context, nativeHuman, h, options.skullRemoved, pose.limbSway, options.limbRemoved,options.removedPartIds);
   }
   else if (options.drawBody) options.drawBody(context, { x: -w / 2, y: 1, width: w, height: h });
   else {
@@ -267,7 +269,7 @@ const traceRitualPolygonV273 = (context: CanvasRenderingContext2D, points: reado
  * receipt removes only its head region. Suspended forearms rotate at their
  * measured elbows; the ground path and reduced motion retain the intact image. */
 export function drawFlayedHumanBodyV270(context: CanvasRenderingContext2D, image: CanvasImageSource,
-  height: number, skullRemoved = false, limbSway = 0, limbRemoved = false): void {
+  height: number, skullRemoved = false, limbSway = 0, limbRemoved = false,removedPartIds:readonly string[]=[]): void {
   if (!Number.isFinite(height) || height <= 0) return;
   context.save();
   if (currentCanvasVision(context) === 'normal') {
@@ -278,6 +280,7 @@ export function drawFlayedHumanBodyV270(context: CanvasRenderingContext2D, image
   const forearms = Number.isFinite(limbSway) && Math.abs(limbSway) > 1e-8
     ? describeFlayedHumanForearmsV273(height, limbSway).filter(arm=>!limbRemoved||arm.id!=='left') : [];
   context.save();
+  clipMissingHumanPartsV282(context,height,removedPartIds);
   if (skullRemoved || limbRemoved || forearms.length) {
     context.beginPath(); context.rect(-height, -height, height * 3, height * 3);
     if (skullRemoved) context.rect((410 - 510) * scale, (1144 - 30) * scale, 190 * scale, 195 * scale);
@@ -291,6 +294,7 @@ export function drawFlayedHumanBodyV270(context: CanvasRenderingContext2D, image
   for (const arm of forearms) {
     context.save(); context.translate(arm.pivot.x, arm.pivot.y); context.rotate(arm.angle);
     context.translate(-arm.pivot.x, -arm.pivot.y);
+    clipMissingHumanPartsV282(context,height,removedPartIds);
     context.beginPath(); traceRitualPolygonV273(context, arm.clip); context.clip();
     const { left, top, width, height: sourceHeight } = arm.source;
     context.drawImage(image, left, top, width, sourceHeight, (left - 510) * scale, (top - 30) * scale,
@@ -305,7 +309,7 @@ export interface TrophySpineV270 { root: RitualPointV270; joints: TrophySpineJoi
 /** Continuous chain with fixed lengths. Every distal slice begins exactly at
  * its parent's endpoint; the skull is a separately held rigid attachment. */
 export function solveTrophySpineV270(input: { anchor: RitualPointV270; length: number; elapsed: number;
-  progress?: number; facing?: -1 | 1; reducedMotion?: boolean; segments?: number; rotation?: number }): TrophySpineV270 | null {
+  progress?: number; facing?: -1 | 1; reducedMotion?: boolean; segments?: number; rotation?: number; floorY?:number }): TrophySpineV270 | null {
   if (!pointValid(input.anchor) || ![input.length, input.elapsed].every(Number.isFinite) || input.length <= 0 || input.elapsed < 0) return null;
   const count = clamp(Math.floor(input.segments ?? 8), 3, 12);
   const length = clamp(input.length, 6, 180) / count;
@@ -316,7 +320,20 @@ export function solveTrophySpineV270(input: { anchor: RitualPointV270; length: n
   const joints: TrophySpineJointV270[] = [];
   for (let index = 0; index < count; index++) {
     const followThrough = input.reducedMotion ? 0 : Math.sin(input.elapsed * 6.2 - index * .38) * bend * (index + 1) / count;
-    const angle = clamp((Number.isFinite(input.rotation) ? input.rotation! : 0) * (1 - index / count) + followThrough * facing, -.72, .72);
+    let angle = clamp((Number.isFinite(input.rotation) ? input.rotation! : 0) * (1 - index / count) + followThrough * facing, -.72, .72);
+    // Steer continuously before contact, then keep the resting bend on one
+    // stable side. Choosing the sign from a time-varying sway at contact can
+    // flip the chain across the floor when that sway crosses zero. A small
+    // approach angle also avoids the vertical-contact acos singularity.
+    // The hand/neck anchor must itself be on or above the supplied floor.
+    if (Number.isFinite(input.floorY)) {
+      const clearance = (input.floorY! - y) / length;
+      const approach = smooth(2 - clearance);
+      angle += (facing * .18 - angle) * approach;
+      if (y + Math.cos(angle) * length > input.floorY!) {
+        angle = Math.acos(clamp(clearance, -1, 1)) * facing;
+      }
+    }
     joints.push({ x, y, angle, length });
     x -= Math.sin(angle) * length; y += Math.cos(angle) * length;
   }
@@ -331,7 +348,7 @@ export const HUMAN_SKULL_ART_V270 = Object.freeze({
  * are their inspected alpha bounds (256×384 sheets), not invented new assets. */
 export function drawArticulatedTrophyV270(context: CanvasRenderingContext2D, images: TrophyRigImagesV270,
   input: { anchor: RitualPointV270; size: number; elapsed: number; progress: number; facing: -1 | 1;
-    rotation?: number; reducedMotion?: boolean; reducedGore?: boolean; partId?: string;
+    rotation?: number; reducedMotion?: boolean; reducedGore?: boolean; partId?: string; floorY?:number;
     /** Exact named head alpha bounds, when a real human skull is available. */
     skullSource?: { left: number; top: number; width: number; height: number };
     neckSource?: RitualPointV270 }): boolean {
@@ -358,7 +375,7 @@ export function drawArticulatedTrophyV270(context: CanvasRenderingContext2D, ima
       x: input.anchor.x + Math.cos(angle) * neckX - Math.sin(angle) * neckY,
       y: input.anchor.y + Math.sin(angle) * neckX + Math.cos(angle) * neckY },
       length: size * .66, elapsed: input.elapsed, progress: input.progress, facing: input.facing,
-      rotation: angle, reducedMotion: input.reducedMotion });
+      rotation: angle, reducedMotion: input.reducedMotion, floorY:input.floorY });
     if (spine) {
       const sliceHeight = 115 / spine.joints.length;
       for (const [index, joint] of spine.joints.entries()) {

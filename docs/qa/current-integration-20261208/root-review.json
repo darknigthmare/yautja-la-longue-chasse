@@ -1,103 +1,194 @@
 {
-  "schemaVersion": 1,
-  "reviewer": "root, independent Git blob review",
-  "reviewedAtUtc": "2026-12-10T08:42:07.485375+00:00",
-  "sourceCommit": "74a2032654278ad877e38f68ececc9d2a208ab14",
-  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
-  "candidateSha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
-  "candidateBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1",
-  "candidateBytes": 1297106,
-  "entries": 6691,
-  "totalInventoriedBytes": 2760878091,
-  "added": [
-    "app/dev/recent-additions-panel.tsx",
-    "app/dev/recent-additions.module.css",
-    "app/dev/recent-additions.ts",
-    "app/dev/reserve-exercise.tsx",
-    "app/dev/reserve-fixture.ts"
-  ],
-  "modified": [
-    "app/dev/client.tsx",
-    "app/dev/exercise-fixtures.ts",
-    "app/dev/exercise.tsx",
-    "app/dev/updates.ts",
-    "app/game/ReserveHuntCommandV1.tsx",
-    "app/game/ReserveHuntFieldV2.tsx"
-  ],
-  "removed": [],
-  "unchangedRowsAndGitObjects": 6680,
-  "verifiedSourceBlobs": [
-    {
-      "path": "app/dev/client.tsx",
-      "blob": "f8427745e139230209b08ba1945eae31f07bcda4",
-      "bytes": 12301,
-      "sha256": "b8c44181e7fc3cb3f8e3c19b59b6872569462a48b72e668cccc2e1ae70694f3e"
+  "schemaVersion": 2,
+  "status": "ROOT_INDEPENDENT_BYTE_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-11T03:58:13Z",
+  "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+  "sourceTree": "c4c8f2d6410715f42eb193e3ead2fcf3187bc4f5",
+  "workflowRunId": 48708418362,
+  "jobId": 149725335122,
+  "artifactId": 16484993063,
+  "candidate": {
+    "bytes": 1454379,
+    "sha256": "9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a",
+    "gitBlob": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
+    "files": 7507,
+    "entryBytes": 2976932636
+  },
+  "officialProducer": {
+    "name": "scripts/snapshot-runtime-v113.mjs",
+    "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7",
+    "exitCode": 0,
+    "jobConclusion": "success",
+    "reproducedByOfficialProgram": true,
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/generator-receipt-from-log.json",
+    "receiptProvenance": "Original structured producer stdout, extracted from exact job149725335122 with original fields/status unchanged; not represented as a downloaded ZIP member.",
+    "reproductionPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/reproduction-stdout.log",
+    "candidateOnlyRun": true,
+    "currentCommittedInventoryCheckSkipped": true
+  },
+  "artifact": {
+    "bytes": 1426403,
+    "sha256": "f064e56a9aa4b141302aa3efc07822d9d32066bbbeb6eb8294b80070816734ad",
+    "digestSource": "GitHub Actions artifact API",
+    "metadataPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/artifact-api-metadata.json",
+    "independentZipDownloadAndCrcReview": false,
+    "archiveContentsInspected": false
+  },
+  "independentReview": {
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/independent-review.json",
+    "gitBlob": "a0dd106e5767913380c3454f16790604cc87924a",
+    "status": "PASS_INDEPENDENT_INCREMENTAL_RUNTIME_INVENTORY_REVIEW_NOT_ADMISSION",
+    "baseNativeInventoryGitBlob": "28036550379f787000772121f18248e99c2481fc",
+    "unchanged": 7505,
+    "changed": 2,
+    "added": 0,
+    "removed": 0,
+    "changedPaths": [
+      ".github/workflows/bible-continuation-20261210.yml",
+      "tests/hunt-exploration-save-runtime.test.mjs"
+    ],
+    "canonicalMetadataReconstructed": true,
+    "candidateSha256AndGitBlobMatch": true,
+    "nativeGitBlobReadBackMatchesExactReconstruction": true,
+    "rawBinaryPayloadsIndependentlyHashed": false,
+    "scope": "Exact native I3 canonical inventory plus two authenticated official delta rows, real changed-source bytes, inherited unchanged pins and strict native Git object readback. No new claim of independent hashing of every binary asset or ZIP CRC inspection."
+  },
+  "sourceFingerprint": {
+    "result": "PASS_CURRENT_SOURCE_INPUTS",
+    "sourceRef": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "files": 6602,
+    "bytes": 205842191,
+    "inventorySha256": "299f59138da01ada73aea37fb32b90d80a8480ee0c14dda0aba618434c3d0f48",
+    "currentSourceCovered": true,
+    "runtimeExecuted": false,
+    "historicalInventoryRewritten": false
+  },
+  "sourceFingerprintEvidence": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/current-source-check.json",
+  "previousCurrent": {
+    "admittedSourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+    "publishingCommit": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+    "inventoryGitBlob": "28036550379f787000772121f18248e99c2481fc",
+    "inventorySha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a",
+    "preservedFiles": [
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/README.md",
+        "originalPath": "docs/qa/current-integration-20261208/README.md",
+        "gitBlob": "fd90c0bd2e5996b7fb97b152e75cdef6ed1f4414",
+        "bytes": 1720,
+        "sha256": "421c7ac7798138f79a34a080a0c14a0497aa21f8905f80d96d6cc6bf2b189d28"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/admission.json",
+        "originalPath": "docs/qa/current-integration-20261208/admission.json",
+        "gitBlob": "1d5a047a629815047af25844568450ef6bbf7593",
+        "bytes": 2939,
+        "sha256": "6722c7e3c90787281a513ba5a10be3c21aa85cc20664fa932d535f0b7b36d038"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/root-review.json",
+        "originalPath": "docs/qa/current-integration-20261208/root-review.json",
+        "gitBlob": "61f53a17c026d7ea9042db5c5daa7e393be22335",
+        "bytes": 10346,
+        "sha256": "d09ca8293d63d5c90d538a9778454c44a3ce7381d1f008c7b126407f803f7720"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/runtime-inputs.json",
+        "originalPath": "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "gitBlob": "28036550379f787000772121f18248e99c2481fc",
+        "bytes": 1454379,
+        "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a"
+      }
+    ],
+    "priorReviewChain": "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/root-review.json",
+    "allPriorCommittedInventoriesAndReceiptsRetained": true
+  },
+  "historicalI3Evidence": {
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-971e1799/fresh-ci-evidence.json",
+    "gitBlob": "3ab88c2ca40bb3a9b13e9822a91fd7a7e41a9e0b",
+    "sourceCommit": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+    "scope": "Fresh I3 targeted/Bible, native package, official inventory, actual Next/HTTP/browser outcomes and its old VM-harness failure keep their original source. No outcome is transferred to this publishing head."
+  },
+  "publicationBoundary": {
+    "evidence": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/publication-boundary.json",
+    "sourceInputCount": 7507,
+    "declaredSourceInputCount": 3758,
+    "changedPaths": [
+      "docs/qa/bible-continuation-20261210/README.md",
+      "docs/qa/current-integration-20261208/README.md",
+      "docs/qa/current-integration-20261208/admission.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/README.md",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/admission.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/root-review.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/artifact-api-metadata.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/current-source-check.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/generator-receipt-from-log.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/github-pr-snapshot.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/independent-review.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/native-delta.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/publication-boundary.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/reproduction-stdout.log",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/targeted-evidence.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/workbook-reproduction.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-971e1799/fresh-ci-evidence.json",
+      "docs/qa/current-integration-20261208/root-review.json",
+      "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "production/BIBLE_CONTINUATION_20261210.json",
+      "production/BIBLE_CONTINUATION_20261210.xlsx"
+    ],
+    "changedRuntimeInputs": [],
+    "changedDeclaredSourceInputs": [],
+    "changedCurrentSourcePaths": [],
+    "applicationTree": "5864fb2226fc1603a926394d9a3f094cba5da8bb",
+    "applicationAndPublicIdenticalToSource5a": true,
+    "captureJawTree": "9eb6b24515df4829aa5d0936ab79452500d51992",
+    "fingerprintHeaderLimit": "A fresh current-source fingerprint must carry the publishing commit in its sourceRef/header. Identical source entries do not imply the same global fingerprint digest."
+  },
+  "nativeGitObjectMaterialization": {
+    "workflowRunId": 48708516418,
+    "jobId": 149725668162,
+    "helperHead": "9bf7fe318f9af66af43de066dfee0077d49c0326",
+    "checkedOutSource": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "conclusion": "success",
+    "completedAtUtc": "2026-12-11T03:54:28Z",
+    "method": "Auxiliary GitHub CI outside the admitted source/publication; reexecute the official snapshot on exact4cd, assert predicted and official counts/SHA256/GitSHA1, POST the Git blob and GET it back byte for byte. Only counters/digests are logged.",
+    "gitBlob": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
+    "sharedRefsMutated": false,
+    "qualificationScope": "Git object materialization only; no gameplay, artwork, build or publishing-head CI qualification is inferred."
+  },
+  "targetedQualification": {
+    "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "workflowRunId": 48707573335,
+    "jobId": 149722570045,
+    "tests": 372,
+    "browserRecipes": 8,
+    "packetDiscoveryCheckpointGroup": {
+      "total": 53,
+      "radio": 19,
+      "discovery": 22,
+      "checkpoints": 12
     },
-    {
-      "path": "app/dev/exercise-fixtures.ts",
-      "blob": "d6faaa696c713cd59dd6ee587458b2da625f59fa",
-      "bytes": 13587,
-      "sha256": "d154da371db5310413ce5ad88e2dab457078af5d6c30d732aef62d61e8c8b453"
-    },
-    {
-      "path": "app/dev/exercise.tsx",
-      "blob": "0b62b00592693faebe5462f0b3d2d5d46e6f0297",
-      "bytes": 13447,
-      "sha256": "8e8c58171fc6ad48fec44d7b7e4ccba7de69bd07a2038500389062927de40e21"
-    },
-    {
-      "path": "app/dev/recent-additions-panel.tsx",
-      "blob": "92f2ec971edc99887e608f0d700fc558a2181937",
-      "bytes": 3564,
-      "sha256": "5b7d07a8590b61e336e4a8225879f9afd187f1e4b6a26ee25e89bdae7b8a9cd7"
-    },
-    {
-      "path": "app/dev/recent-additions.module.css",
-      "blob": "bd3f2317b19d95471d77ef1825dc81ed21f0b05e",
-      "bytes": 3531,
-      "sha256": "18b0bb4eac0e743ca3ac4db0a4a5fdaa58eb5baaf4802bd356368e8dba7e7690"
-    },
-    {
-      "path": "app/dev/recent-additions.ts",
-      "blob": "476f5317673619faa101d281b9c5bbfe8ac0353a",
-      "bytes": 14184,
-      "sha256": "02971df154e59d977f7a8d3d9c9455bedaf9b4e48950448923f0918d6b8ab5dc"
-    },
-    {
-      "path": "app/dev/reserve-exercise.tsx",
-      "blob": "edfab7cc756cb8df64af4f178e46e388e7052bb4",
-      "bytes": 2826,
-      "sha256": "6c52dd05b7df28844c9d99073422a896975c6f05a921a929ed245212f14a7e24"
-    },
-    {
-      "path": "app/dev/reserve-fixture.ts",
-      "blob": "dc01e5973e06f8f76d9f47f15bfbe67957dfcf94",
-      "bytes": 707,
-      "sha256": "5f764b1cce3ceb68ed391b3dba13847e62fcdc62f501ffdbbd362f73bdf41894"
-    },
-    {
-      "path": "app/dev/updates.ts",
-      "blob": "eebc81690fd4800c9b50d150aeddf813c0670a4d",
-      "bytes": 27767,
-      "sha256": "34eca43a98f6934080ec645e726e6fa8ab2fb024c8b3f136fc130ad721053c52"
-    },
-    {
-      "path": "app/game/ReserveHuntCommandV1.tsx",
-      "blob": "f83ad344be91d64c786d507d2415e58e85a0fdca",
-      "bytes": 49307,
-      "sha256": "31fb245140ce053c35b574845e6bcfd3fd5fd9fb6df162951c326d2986b35a5a"
-    },
-    {
-      "path": "app/game/ReserveHuntFieldV2.tsx",
-      "blob": "b1ae80656bd51548d4923b05b03a8ef487ba5e1d",
-      "bytes": 104197,
-      "sha256": "441d1fa00ad773c8e46c0efc2128e5a50dd846d492df9d1338eace46396fe9df"
-    }
-  ],
-  "unchangedGates": 8,
-  "officialArtifactCrcAndExtractedBytes": "PASS",
-  "reviewDecision": "ACCEPT_EXACT_INVENTORY_FOR_SEPARATE_ADMISSION",
-  "officialJobConclusionPreserved": "failure",
-  "officialCheckExitCodePreserved": 1,
-  "scope": "Independent byte comparison of the official complete candidate. The existing inventory check must pass on the updated PR before merge. This is not a browser, gameplay, artwork or deployment qualification."
+    "typecheck": "success",
+    "lint": "success",
+    "nativePackage": "success",
+    "evidence": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/targeted-evidence.json",
+    "publishingHeadGlobalCi": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "fullProductionNextBuildClaimedForSource4cd": false
+  },
+  "workbook": {
+    "evidence": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/workbook-reproduction.json",
+    "sourceBaselineBytes": 220043,
+    "sourceBaselineFreshNodeCheck": "PASS_REPRODUCIBLE_BYTES",
+    "updatedBytes": 220535,
+    "updatedSha256": "2372d442698e8c0a2b8cc312ecb1e81ab3f6134e313bd0614693a181f844ca1d",
+    "sourceWorkbookReproduced": true,
+    "updatedWorkbookReproducedTwice": true,
+    "freshPublishingHeadNodeCheck": "PENDING_EXACT_PUBLISHING_HEAD_CI"
+  },
+  "runtimeGameplayExecutedByThisReview": false,
+  "fullCampaignQualified": false,
+  "artworkCertified": false,
+  "scope": "Official inventory metadata admission only. The eight lots stay frozen. Official generation, independent incremental review, targeted source4cd qualification and exact publishing-head CI remain separate; no artwork flag or whole-Bible completion is promoted."
 }

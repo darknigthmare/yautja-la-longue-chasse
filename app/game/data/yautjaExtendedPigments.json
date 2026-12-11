@@ -70660,6 +70660,32 @@
     },
     {
       "paletteId": "arsenal-war-club-phg",
+      "sampleId": "war-club-phg-v280",
+      "pigments": [
+        {
+          "hex": "#938b87",
+          "sampledShare": 0.045843
+        },
+        {
+          "hex": "#655e5a",
+          "sampledShare": 0.078178
+        },
+        {
+          "hex": "#c3bbb7",
+          "sampledShare": 0.022778
+        },
+        {
+          "hex": "#6f7677",
+          "sampledShare": 0.018605
+        },
+        {
+          "hex": "#9ca3a4",
+          "sampledShare": 0.008092
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-war-club-phg",
       "sampleId": "war-club-phg",
       "pigments": [
         {
@@ -72224,6 +72250,32 @@
     },
     {
       "paletteId": "arsenal-elder-sword-phg",
+      "sampleId": "elder-sword-phg-v280",
+      "pigments": [
+        {
+          "hex": "#9b8a72",
+          "sampledShare": 0.054557
+        },
+        {
+          "hex": "#737274",
+          "sampledShare": 0.05727
+        },
+        {
+          "hex": "#929193",
+          "sampledShare": 0.060728
+        },
+        {
+          "hex": "#ceb99d",
+          "sampledShare": 0.017598
+        },
+        {
+          "hex": "#6e5f4c",
+          "sampledShare": 0.020989
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-elder-sword-phg",
       "sampleId": "elder-sword-phg",
       "pigments": [
         {
@@ -72293,6 +72345,40 @@
         {
           "hex": "#c1bbbe",
           "sampledShare": 0.002694
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-feral-crossbolt-gun-phg",
+      "sampleId": "feral-crossbolt-gun-phg-v280",
+      "pigments": [
+        {
+          "hex": "#51463f",
+          "sampledShare": 0.033564
+        },
+        {
+          "hex": "#4c0d0b",
+          "sampledShare": 0.003077
+        },
+        {
+          "hex": "#f3eee9",
+          "sampledShare": 0.004258
+        },
+        {
+          "hex": "#c7bcb4",
+          "sampledShare": 0.008733
+        },
+        {
+          "hex": "#80736c",
+          "sampledShare": 0.014327
+        },
+        {
+          "hex": "#2b0604",
+          "sampledShare": 0.002642
+        },
+        {
+          "hex": "#745c4a",
+          "sampledShare": 0.001709
         }
       ]
     },

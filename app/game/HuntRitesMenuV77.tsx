@@ -4,6 +4,8 @@ import type {HuntRiteMenuSnapshotV77} from './systems/huntRitesRuntimeV77';
 import type {HuntRiteActionV77} from './systems/ritesOfHuntV77';
 import type {HuntRiteMethodV281} from './systems/huntRiteMethodsV281';
 import styles from './HuntRitesMenuV77.module.css';
+import { AnatomyTrophyGlyphV282, anatomyMissingPartsLabelV282 } from './AnatomyTrophyGlyphV282';
+import { anatomyTrophyGeometryV282 } from './systems/anatomyTrophyGeometryV282';
 import {DEFAULT_HUNT_GAMEPAD_V112,HUNT_GAMEPAD_LABELS_V112,type HuntGamepadButtonsV112} from './systems/huntAccessibilityV112';
 const quantity=(value:number)=>value.toLocaleString('fr-FR',{maximumFractionDigits:2});
 const mobileQuery='(max-width: 600px)';
@@ -123,19 +125,23 @@ export default function HuntRitesMenuV77({menu,onOpen,onClose,onAction,onNextCor
         {menu.parts.map(part=>{
           const choice=part.methodsV281?.find(entry=>entry.method===method);
           const preview=choice??part;
+          const geometry=menu.sourceEnemyId&&part.partId&&anatomyTrophyGeometryV282(menu.sourceEnemyId,part.partId,{reducedGore:true,excludedPartIds:part.anatomyV282?.excludedPartIds});
           return <div key={part.action}>
           <button type="button" style={{width:'100%'}} disabled={!preview.available} aria-describedby={descriptionId+'-'+part.action} title={preview.reason||'Prélèvement définitif. La partie ne repousse pas.'} data-rite-action-v112={part.action} onClick={()=>onAction(part.action,choice?method:undefined)}>
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">{part.action==='harvest-skull'||part.action==='harvest-head'
+            {geometry&&menu.sourceEnemyId&&part.partId?<AnatomyTrophyGlyphV282 width="20" height="22"
+              speciesId={menu.sourceEnemyId} partId={part.partId} options={{reducedGore:true,excludedPartIds:part.anatomyV282?.excludedPartIds}}/>
+              :<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">{part.action==='harvest-skull'||part.action==='harvest-head'
               ?<><path d="M12 2c-4 0-7 3-7 6 0 3 2 4 4 5v3h6v-3c2-1 4-2 4-5 0-3-3-6-7-6Z" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="M8 8h2m4 0h2m-5 4h2m-1 4v6m-2-3h4m-4 3h4" stroke="currentColor" strokeWidth="1.5"/></>
               :part.action==='harvest-spine'?<path d="M12 2v20M8 4h8M7 8h10M7 12h10M8 16h8M9 20h6" fill="none" stroke="currentColor" strokeWidth="1.5"/>
               :part.action==='harvest-limb'?<path d="m7 3 3 6-1 5 5 7m-3-18 3 6-1 4 5 6M9 14l4-1" fill="none" stroke="currentColor" strokeWidth="2"/>
-              :<use href={'/game/ui/v112/field-harvest-symbols.svg#'+part.action.slice(8)}/>}</svg>{part.label} · {preview.seconds.toFixed(1).replace('.',',')} s · qualité {preview.quality??part.quality}/100
+              :<use href={'/game/ui/v112/field-harvest-symbols.svg#'+part.action.slice(8)}/>}</svg>}{part.label} · {preview.seconds.toFixed(1).replace('.',',')} s · qualité {preview.quality??part.quality}/100
           </button>
           <small id={descriptionId+'-'+part.action} data-harvest-preview-v112>
             {quantity(part.massKg)} kg · {quantity(part.volumeUnits)} volumes.
             {part.projectedLoad&&<> Après la prise : {quantity(part.projectedLoad.massKg)} / {quantity(part.projectedLoad.capacityMassKg)} kg
               {' · '}{quantity(part.projectedLoad.volumeUnits)} / {quantity(part.projectedLoad.capacityVolumeUnits)} volumes.</>}
             {choice&&<> Pièce brute · nettoyage au poste.</>}
+            {!!part.anatomyV282?.excludedPartIds.length&&<> Pièces déjà absentes : {anatomyMissingPartsLabelV282(part.anatomyV282.excludedPartIds)}.</>}
             {preview.reason&&<> {preview.reason}</>}
           </small>
         </div>})}

@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.biomask-lifecycle-v1.json",
+  "include": [
+    "types/**/*.d.ts",
+    "node_modules/next/types/global.d.ts",
+    "app/game/GameClient.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/ShipInterior25D.tsx",
+    "app/game/IslesModeV1.tsx",
+    "app/game/BiomaskWorkshopPanelV2.tsx",
+    "app/game/BiomaskWorkshopPreviewV2.tsx",
+    "app/game/biomaskCampaignBridgeV2.ts",
+    "app/game/systems/biomaskCampaignV2.ts",
+    "app/game/systems/biomaskWorkshopAccessV2.ts",
+    "app/game/isles/islesBiomaskV1.ts",
+    "tests/browser/biomask-workshop-v2.fixture.tsx",
+    "tests/browser/isles-biomask-lifecycle-v1.fixture.tsx",
+    "app/dev/biomask-lifecycle/page.tsx"
+  ]
+}

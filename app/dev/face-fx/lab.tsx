@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { HUNTER_HEAD_ART_V62 } from "../../game/hunterHeadArtV62";
+import { hunterBodyPartPath, hunterMaskRigPlacement } from "../../game/hunterVisuals";
 import { YAUTJA_FACE_FAMILIES_V267, YAUTJA_FACE_REGISTRATION_V267, type YautjaFaceCueV267, type YautjaFaceFamilyV267 } from "../../game/facialPerformanceV267";
 import { composeYautjaFacialRasterV267 } from "../../game/facialCanvasV267";
 import { REFERENCE_BIOMASKS_V62 } from "../../game/biomaskCatalogueV62";
@@ -78,14 +79,18 @@ export default function YautjaFaceFxLab(){
     let alive=true,raf=0;const images=new Map<string,HTMLImageElement>();
     const load=(path:string)=>{const image=new Image();image.src=path;images.set(path,image);};
     for(const entry of Object.values(HUNTER_HEAD_ART_V62))load(entry.path);
+    for(const family of YAUTJA_FACE_FAMILIES_V267)load(hunterBodyPartPath(family,"head","reference","jungle"));
     for(const mask of REFERENCE_BIOMASKS_V62)load(`/game/sprites/v62/masks/${mask.id}.png`);
     const render=(time:number)=>{
       if(!alive)return;const state=controlsRef.current,clock=clockRef.current;
       if(clock.last&&!state.freeze&&!document.hidden)clock.elapsed+=Math.min(.1,(time-clock.last)/1000)*state.speed;clock.last=time;
-      const head=HUNTER_HEAD_ART_V62[state.family],image=images.get(head.path)!,maskArt=REFERENCE_BIOMASKS_V62.find(x=>x.id===state.maskId),mask=images.get(`/game/sprites/v62/masks/${state.maskId}.png`)!;
+      const head=HUNTER_HEAD_ART_V62[state.family],maskArt=REFERENCE_BIOMASKS_V62.find(x=>x.id===state.maskId),mask=images.get(`/game/sprites/v62/masks/${state.maskId}.png`)!;
+      const headSource=hunterBodyPartPath(state.family,"head","reference",state.worn?maskArt?.id:null);
+      const image=images.get(headSource)!,covered=headSource!==head.path;
+      const maskPlacement=maskArt?hunterMaskRigPlacement(maskArt.id,state.family,"reference"):null;
       const gaze=state.look==="auto"?null:{x:state.look==="left"?-.9:state.look==="right"?.9:0,y:state.look==="up"?-.9:state.look==="down"?.9:0,weight:1};
       setHuntFaceIntent(ownerRef.current,{gaze,exertion:state.effort});
-      const face=sampleHuntFace(ownerRef.current,{morph:state.family,now:clock.elapsed,maskWorn:state.worn&&state.maskId!=="feral",reduceMotion:state.reduced});
+      const face=sampleHuntFace(ownerRef.current,{morph:state.family,now:clock.elapsed,maskWorn:covered,reduceMotion:state.reduced});
       const runtime=getHuntFacePerformance(ownerRef.current),receipt=runtime.vocalReceipt,effectProfile=runtime.cloakProfile??state.profile,effectRupture=runtime.cloakRupture??"manual";
       const cloak=sampleYautjaCloakV267({profile:effectProfile,cloaked:state.cloaked,changedAt:runtime.cloakAt,fromAmount:runtime.cloakFrom,now:clock.elapsed,reduceMotion:state.reduced,rupture:effectRupture});
       const optics=opticsRef.current;optics.bind({maskId:state.maskId,worn:state.worn,now:clock.elapsed});
@@ -96,11 +101,11 @@ export default function YautjaFaceFxLab(){
       for(let y=20;y<480;y+=50){context.strokeStyle="#68857055";context.beginPath();context.moveTo(0,y);context.lineTo(640,y+20);context.stroke();}
       const draw=(target:CanvasRenderingContext2D)=>{
         target.save();target.translate(-128,30);target.scale(3.2,3.2);
-        if(image.complete&&image.naturalWidth){const output=composeYautjaFacialRasterV267(image,head.placement,face,false,3);if(output)target.drawImage(output,0,0,256,384);else target.drawImage(image,head.placement.x,head.placement.y,head.placement.width,head.placement.height);}
-        if(state.worn&&mask.complete&&mask.naturalWidth&&maskArt){target.drawImage(mask,maskArt.placement.x,maskArt.placement.y,maskArt.placement.width,maskArt.placement.height);
-          drawHunterMaskEyes(target,{maskId:state.maskId,placement:maskArt.placement,intensity:lensIntensity,color:state.eyeColor,reduceFlashes:state.reduced});}
+        if(image.complete&&image.naturalWidth){const output=covered?null:composeYautjaFacialRasterV267(image,head.placement,face,false,3);if(output)target.drawImage(output,0,0,256,384);else target.drawImage(image,head.placement.x,head.placement.y,head.placement.width,head.placement.height);}
+        if(state.worn&&mask.complete&&mask.naturalWidth&&maskPlacement){target.drawImage(mask,maskPlacement.x,maskPlacement.y,maskPlacement.width,maskPlacement.height);
+          drawHunterMaskEyes(target,{maskId:state.maskId,placement:maskPlacement,intensity:lensIntensity,color:state.eyeColor,reduceFlashes:state.reduced});}
         if(state.markers){target.lineWidth=.35;target.strokeStyle="#70ffe1";target.fillStyle="#70ffe1";
-          if(state.worn&&maskArt)for(const lens of hunterMaskEyePolygons(state.maskId,maskArt.placement)){target.beginPath();target.moveTo(lens[0].x,lens[0].y);for(const p of lens)target.lineTo(p.x,p.y);target.closePath();target.stroke();}
+          if(state.worn&&maskPlacement)for(const lens of hunterMaskEyePolygons(state.maskId,maskPlacement)){target.beginPath();target.moveTo(lens[0].x,lens[0].y);for(const p of lens)target.lineTo(p.x,p.y);target.closePath();target.stroke();}
           else for(const [name,p] of Object.entries(YAUTJA_FACE_REGISTRATION_V267[state.family])){if(name==="spread"||!Array.isArray(p))continue;target.beginPath();target.arc(head.placement.x+p[0]*head.placement.width,head.placement.y+p[1]*head.placement.height,1,0,Math.PI*2);target.fill();}
         }target.restore();
       };
@@ -108,13 +113,14 @@ export default function YautjaFaceFxLab(){
       context.fillStyle="#dfebd7";context.font="12px system-ui";context.fillText(`${state.family.toUpperCase()} / ${state.cue.toUpperCase()} / ${clock.elapsed.toFixed(2)} s`,18,447);context.fillStyle="#9eb4a3";context.fillText(`${effectProfile} · camouflage ${Math.round(cloak.cloakAmount*100)} % · ${state.worn?state.maskId:"visage libre"}`,18,467);
       canvas.dataset.cue=state.cue;canvas.dataset.cloak=String(cloak.cloakAmount);canvas.dataset.elapsed=String(clock.elapsed);canvas.dataset.audioSource=receipt?.source??"silent";canvas.dataset.jaw=String(face.jawOpen);canvas.dataset.activeCue=face.cue;canvas.dataset.voiceCue=receipt?.cue??"none";canvas.dataset.gazeX=String(face.gazeX);canvas.dataset.gazeY=String(face.gazeY);canvas.dataset.blink=String(face.leftBlink);canvas.dataset.throat=String(face.throatCompression);
       canvas.dataset.cloakProfile=effectProfile;canvas.dataset.cloakRupture=effectRupture;canvas.dataset.refractionPx=String(cloak.refractionPx);canvas.dataset.lensIntensity=String(lensIntensity);canvas.dataset.maskFlashAt=String(optics.firedAt??"none");canvas.dataset.maskFlashCause=optics.event?.cause??"none";
+      canvas.dataset.headSource=headSource;canvas.dataset.headCovered=String(covered);canvas.dataset.maskPlacement=state.worn&&maskPlacement?JSON.stringify(maskPlacement):"none";
       raf=requestAnimationFrame(render);
     };raf=requestAnimationFrame(render);return()=>{alive=false;cancelAnimationFrame(raf);};
   },[]);
   const step=()=>{stopVoice();setFreeze(true);clockRef.current.elapsed+=1/30;setRevision(n=>n+1);};
   return <main data-face-fx-lab data-revision={revision} style={{minHeight:"100vh",background:"#091411",color:"#e8f0de",padding:"clamp(12px,3vw,32px)",fontFamily:"system-ui,sans-serif"}}>
     <a href="/dev" style={{color:"#abd8b5"}}>← Atelier de développement</a>
-    <header style={{maxWidth:1000,margin:"22px 0"}}><p style={{fontSize:12,letterSpacing:2,color:"#9eb58f"}}>YAUTJA · PERFORMANCE MODULAIRE</p><h1 style={{fontSize:"clamp(25px,4vw,40px)",margin:"8px 0"}}>Visage, lentilles et camouflage</h1><p style={{lineHeight:1.55,maxWidth:850,color:"#b7c8b7"}}>Quatre familles anatomiques. Regard, paupières, effort et vocalisation se superposent ; les couches peintes restent les sources du personnage. Observe les articulations, déclenche les flashes et compare la réfraction du décor. Les vocalisations ci-dessous sont une synthèse originale provisoire.</p></header>
+    <header style={{maxWidth:1000,margin:"22px 0"}}><p style={{fontSize:12,letterSpacing:2,color:"#9eb58f"}}>YAUTJA · PERFORMANCE MODULAIRE</p><h1 style={{fontSize:"clamp(25px,4vw,40px)",margin:"8px 0"}}>Visage, lentilles et camouflage</h1><p style={{lineHeight:1.55,maxWidth:850,color:"#b7c8b7"}}>{YAUTJA_FACE_FAMILIES_V267.length} familles anatomiques. Regard, paupières, effort et vocalisation se superposent ; les couches peintes restent les sources du personnage. Observe les articulations, déclenche les flashes et compare la réfraction du décor. Les vocalisations ci-dessous sont une synthèse originale provisoire.</p></header>
     <nav aria-label="Chantiers" style={{display:"flex",flexWrap:"wrap",gap:8,marginBottom:16}}>{([["face","Visage"],["lenses","Lentilles"],["cloak","Camouflage"],["voice","Voix"]] as const).map(([id,label])=><button type="button" data-lab-tab={id} key={id} onClick={()=>setTab(id)} aria-pressed={tab===id} style={{...button,background:tab===id?"#406347":"#172a21"}}>{label}</button>)}</nav>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,340px),1fr))",gap:20,maxWidth:1140}}>
       <section style={{...panel,alignSelf:"start"}}><canvas ref={canvasRef} width={640} height={480} aria-label="Aperçu animé avec réfraction réelle et lentilles calibrées" style={{width:"100%",display:"block",borderRadius:6}}/>

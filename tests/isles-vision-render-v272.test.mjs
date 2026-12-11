@@ -108,7 +108,7 @@ test("production native attachment receives each observer vision and keeps the s
   try {
     await new Promise(resolve => setImmediate(resolve));
     const me = entity("me", "yautja", {hunterFrame: {seconds: 1, pose: "idle"}});
-    for (const vision of ["normal", "thermal", "electro", "predtech", "normal"]) {
+    for (const vision of ["normal", "thermal", "electro", "predtech", "native-red", "normal"]) {
       const callStart = renderer.calls.length;
       scene.render(state([me], vision));
       const plane = meshes(actor(renderer, me)).find(mesh => mesh.name === "native-modular-hunter"); assert.ok(plane);
@@ -120,8 +120,48 @@ test("production native attachment receives each observer vision and keeps the s
       assert.ok(calls.slice(firstRender).every(call => call.kind !== "upload"), "native uploads do not interleave scene draws");
       const shader = {uniforms: {}, vertexShader: THREE.ShaderLib.basic.vertexShader, fragmentShader: THREE.ShaderLib.basic.fragmentShader};
       plane.material.onBeforeCompile(shader, renderer);
-      assert.equal(shader.uniforms.uIslesVision.value, ["normal", "thermal", "electro", "predtech"].indexOf(vision));
+      assert.equal(shader.uniforms.uIslesVision.value, ["normal", "thermal", "electro", "predtech", "native-red"].indexOf(vision));
       assert.equal(shader.fragmentShader.includes("gl_FragColor.rgb = mix(uIslesVisionPalette[band]"), false);
     }
   } finally { scene.dispose(); }
+});
+
+test("native red renders heat on real terrain and material palettes without recolouring authored paint", () => {
+  const {scene,renderer}=fixture(), warm=entity("warm","human"), cold=entity("cold","marker",{x:10,signature:{material:"water",heat:.01}});
+  try {
+    scene.render(state([warm,cold],"native-red"));
+    const warmMaterial=meshes(actor(renderer,warm))[0].material,coldMaterial=meshes(actor(renderer,cold))[0].material;
+    assert.equal(palette(warmMaterial).length,8); assert.equal(palette(coldMaterial).length,8);
+    assert.ok(palette(warmMaterial)[6][0]>palette(coldMaterial)[6][0]);
+    const terrain=renderer.scene.children.find(node=>node.name.startsWith("zone-"));
+    const native=terrain.geometry.getAttribute("islesNativeRed");
+    assert.equal(native.count,terrain.geometry.getAttribute("position").count);
+    for(let i=0;i<native.count;i++)assert.ok(native.getX(i)>native.getY(i)&&native.getY(i)>native.getZ(i));
+    const paint=warmMaterial.color.getHexString();
+    scene.render(state([warm,cold],"normal",2));assert.equal(warmMaterial.color.getHexString(),paint);
+  }finally{scene.dispose();}
+});
+
+test("the grounded native biomask occupies its own fixed scene entity and disappears only on ownership transfer", async () => {
+  const painters=[];
+  const makePainter=()=>{const painter={canvas:{width:384,height:512},footAnchor:{x:.5,y:436/512},missingAssets:[],frames:[],
+    render(frame){this.frames.push(frame);},dispose(){this.disposed=true;}};painters.push(painter);return painter;};
+  const {scene,renderer}=fixture({loadHunterRenderer:async()=>makePainter()});
+  try{
+    await new Promise(resolve=>setImmediate(resolve));
+    const mask={version:1,maskId:"jungle",condition:80,location:"ground",ground:{x:192,y:436},operation:null};
+    const body=entity("me","yautja",{hunterFrame:{seconds:1,pose:"idle",biomaskV1:mask,drawGroundBiomaskV1:false}});
+    const item=entity("local-biomask","biomask",{x:9,z:8.3,hunterKit:{appearance:{biomaskId:"jungle"},loadout:{}},
+      signature:{material:"metal",heat:.08,electrical:0,predtech:0},hunterFrame:{seconds:1,pose:"idle",biomaskV1:mask,biomaskObjectOnlyV1:true}});
+    scene.render(state([body,item],"native-red"));await new Promise(resolve=>setImmediate(resolve));
+    scene.render(state([body,item],"native-red",2));
+    const object=actor(renderer,item),groundPainter=painters.find(p=>p.frames.some(f=>f.biomaskObjectOnlyV1));
+    assert.ok(groundPainter);assert.equal(painters[0].frames.at(-1).drawGroundBiomaskV1,false);
+    assert.equal(groundPainter.frames.at(-1).visionMode,"native-red");
+    assert.deepEqual(object.position.toArray(),[9,0,8.3]);
+    scene.render(state([{...body,x:11,facing:Math.PI},item],"normal",3));
+    assert.equal(actor(renderer,item),object);assert.deepEqual(object.position.toArray(),[9,0,8.3]);
+    scene.render(state([{...body,hunterFrame:{...body.hunterFrame,biomaskV1:{...mask,location:"stowed",ground:null}}}],"normal",4));
+    assert.equal(renderer.scene.children.includes(object),false);assert.equal(groundPainter.disposed,true);
+  }finally{scene.dispose();}
 });

@@ -1,0 +1,294 @@
+✔ bare DOM and traversal inspection preserve the exact absent or reconstructed arm without adding gear (430.935272ms)
+✔ Canvas inspection draws fitted source pixels once and never paints a missing arm or equipment (26.675397ms)
+✔ native inspection keeps the exact anatomy and fit across six morphs, head styles, masks and facings (64.718184ms)
+✔ modular inspection keeps the selected native pixels, including baked clothing, and excludes separate equipment (53.636051ms)
+✔ Canvas inspection draws each selected original image once with no painting or decorative pass (14.162529ms)
+✔ the real DOM inspection emits only the same registered anatomy and mask as Canvas (64.776472ms)
+✔ hidden accessory failures cannot force a new body and missing anatomy remains the selected source (32.336529ms)
+✔ inspection retry remounts the selected images and preserves each error until its image loads (30.317994ms)
+✔ inspection ignores temporary mounted views and mask-frame substitutes while retaining the same selected sources (39.828483ms)
+✔ the shared jaw notch removes exactly the audited Elder/Feral islands and preserves every anatomical arm pixel (93.285665ms)
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+✔ recent entries resolve existing destinations and source documents, with distinct access scopes (12.076338ms)
+✔ recent search combines terms, ignores French accents and preserves the access filter (1.743343ms)
+✖ recent catalogue server render exposes real links and disables pre-hydration actions (50.955205ms)
+✔ branch checkpoints only expose pinned GitHub changes and never create a playable destination (2.240398ms)
+✔ controlled catalogue filters can restore a session search without persistent storage (1.880959ms)
+✔ destination and recent searches share accent-insensitive matching in any word order (0.144436ms)
+✔ reserve admission starts empty, preserves its caller, and resets without sharing state (8.686178ms)
+✔ the reserve fixture launches its real hybrid deployment and replays frames without browser storage (504.451784ms)
+✖ the native reserve console distinguishes temporary acknowledgement from campaign saving (99.793807ms)
+✖ native and modular Hunt replace the chest only after the actual source is ready, and restore it on failure (20.480873ms)
+✖ City artwork requires the equipped City gauntlet and a complete current cuff/lid assembly (4.967224ms)
+✖ official cuffs and Lasershot respect absent anatomy and compose with a reconstructed hand (5.103228ms)
+✔ Lasershot readiness requires the carried model, master and all nine correctly decoded pieces (4.888376ms)
+✖ actual native and modular layers replace the Lasershot hand, glove and housing together and recover together (4.276118ms)
+✔ the real nine-part Lasershot draw follows the solved wrist for both anatomies and headings without blade fading (122.466707ms)
+✖ a replaced native hand is not an image dependency of the ready Lasershot anatomy (2.559586ms)
+✖ medical contact redraws the replacement claw above the kit without reviving the original hand or glove (3.635799ms)
+✔ Hunt preloads only the selected knee sources and deduplicates a source used on both sides (2.389621ms)
+✖ Hunt replaces each knee independently only after its exact source decodes, keeping inherited alpha (3.389841ms)
+✖ native knees stay in their leg passes before arms, hands and wrist equipment (2.240778ms)
+✔ traversal retains the original chest and wrist until each selected assembly is decoded (138.506723ms)
+✔ traversal never applies City artwork through a different equipped wrist computer (2.257915ms)
+✔ the traversal replacement hand draws nine parts and restores anatomy on any missing part (106.631898ms)
+✔ official wrist artwork follows its living owner bone and never fills an absent arm (48.449326ms)
+✔ Lasershot replaces only the fitted back hand and a failed source restores that clinical hand (200.014821ms)
+✔ traversal replaces each knee independently in native, modular and mounted views (137.632842ms)
+✔ traversal keeps knee layers attached to the mounted near/far leg passes (2.905465ms)
+✔ both original knee sources preserve archive identity, complete pixels and honest art status (178.479058ms)
+ℹ archive-20261204:jungle-knee-guard-left: 455066 visible pixels; source unchanged
+ℹ archive-20261204:jungle-knee-guard-right: 590489 visible pixels; source unchanged
+✔ normalization admits exact source IDs and own side keys only; older appearances gain no field (9.325618ms)
+✔ independent selection and removal survive real save normalization without replacing Boar, anatomy or inventory (1.929552ms)
+✔ each source can occupy either stable rig side; hidden armor requests no assets and duplicate sources load once (1.017985ms)
+✔ outfits, mode assignment and share codes preserve both guards through their existing normalization (1.9952ms)
+✔ all native morphs and modular anatomies keep rigid guards attached through poses, mirroring and world scale (439.97761ms)
+ℹ 2848 final-frame cases, 5696 rigid guards; maximum attachment error 6.355287432313019e-14px
+✔ native front patella keeps the measured six-body registration, separate from the skeleton pivot (0.805668ms)
+✔ ready sides are independent and reuse the real Canvas/SVG adapters without changing camouflage alpha (16.334632ms)
+node:fs:483
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'production/freeroam-continuation-v259/native-hand-clips/measurements.json'
+    at Object.readFileSync (node:fs:483:20)
+    at file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-native-hand-clip-v259.test.mjs:9:35
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'production/freeroam-continuation-v259/native-hand-clips/measurements.json'
+}
+
+Node.js v24.22.3
+✖ tests/hunter-native-hand-clip-v259.test.mjs (161.599955ms)
+✔ native wall columns muffle the head-to-head path while a clear doorway and low crate do not (1.805265ms)
+✔ head height, relief, a sloping path and movement over the wall use world metres (0.277967ms)
+✔ vegetation has a softer filter but ground under elevated vegetation stays solid (0.181832ms)
+✔ a short diagonal crossing is observed and exact corner contact alone adds no obstruction (0.189744ms)
+✔ streamed terrain is read through the actual provider, once per crossed tile, with bounded work (0.413139ms)
+✔ invalid geometry stays finite and coincident or vertical positions terminate (0.158988ms)
+✔ a native remote voice starts muffled behind a wall and clears without replacing its source, receipt or facial clock (5.872592ms)
+✔ a moving listener updates obstruction and stereo while another local vocal channel keeps its own mix (0.948171ms)
+✔ pause, death and range loss still stop the filtered native sources and never replay a consumed event (2.821018ms)
+✔ occlusion is queried only within vocal range and failures cannot crash or restart the playing voice (3.686205ms)
+✔ paused neutralization stops further AI hearing but preserves remembered contact and unrelated noise (36.139773ms)
+✔ a physical projectile contact removes the device noise before another actor perceives it (4.860024ms)
+✔ gap removes the ongoing call without refund or a phantom AI source (3.989549ms)
+✔ expired removes the ongoing call without refund or a phantom AI source (3.703371ms)
+✔ a removed corpse anchor stops the lure while leaving the corpse and unrelated sound ledger intact (7.097547ms)
+✔ a continuous recorded call follows its physical corpse speaker without resetting its pulse or creating another event (4.69694ms)
+✔ restoring an older archive drops its extinct programmable speaker but preserves legacy pulses and real footprints (13.947564ms)
+✔ the just-armed detector can be recovered before its first pulse and its exact receipt survives the native archive codec (15.816644ms)
+✔ the runtime loads only equipped native models, their states and pairs (10.433136ms)
+✔ the actual hunt loader treats Feral as an explicit cosmetic attachment without an inventory grant or weapon binding (3.264733ms)
+✔ the actual hunt loader adds only Golden Angel's measured sheath when its sword is carried (2.56235ms)
+✔ both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons (8.726298ms)
+✔ produced melee models load from their selected family and enter the actual melee runtime (25.411836ms)
+✔ native hand sprites share placement and aim transforms, select compact states and preserve colors (5.831791ms)
+✔ new melee families enter the real melee runtime and the whip restrains only after contact (43.717611ms)
+✔ the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock (13.629807ms)
+✔ LOT16 PHG bow keeps its charge and the handheld caster fires immediately through their actual resource and hit paths (81.114609ms)
+✔ the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge (14.046992ms)
+✔ the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path (7.424317ms)
+✔ wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock (18.475811ms)
+✔ a wall stops the grapple before its control effect and manual recall preserves ammunition (1.970753ms)
+✔ spear and shuriken become physical pickups while rifle rounds are consumed (8.361842ms)
+✔ charged energy-rifle splash uses the real cover-aware collision path (3.765554ms)
+✔ native thrown sprites retain their art and airborne plasma excludes muzzle flashes (2.629271ms)
+✔ the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change (4.241527ms)
+✔ the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch (2.680737ms)
+✔ the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition (2.883892ms)
+✔ deferred burst projectiles cannot hit during their delay or paused time (1.807679ms)
+✔ real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy (8.788972ms)
+✔ native scouts retain only temporary visible observations, pause, and distinguish Falconer return from disposable Witch recall (36.283951ms)
+✔ pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment (2.427809ms)
+✔ a ranged hunter extends the selected backup blades during melee startup and damages only after deployment (3.169981ms)
+✔ the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark (3.164753ms)
+✔ the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs (3.379504ms)
+✔ Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again (55.669634ms)
+✔ every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control (36.289968ms)
+ℹ 24 actual installed melee models from this production batch
+✔ the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return (4.224912ms)
+✔ all thirty protected V242 names belong to real defeat contracts and lifetime trophy identities (7.255854ms)
+✔ generic V242 guards remain open while false occurrence flags cannot reopen protected names (2.695751ms)
+✔ the real start reducer, availability readout and campaign writer refuse a new named departure (6404.324678ms)
+✔ actual c189 active, terminal, pending and admitted V242 captures still parse without changing their evidence (48.874047ms)
+✔ a saved pre-protection departure can checkpoint and continue its frozen native capture (26.002435ms)
+✔ a real historical return settles and admits once through the canonical writer, retaining its receipt after reload (97.093573ms)
+✔ saved shark and eagle fields without native-v1 retain their exact historical 600-tick replay (299.605117ms)
+✔ every new shark launch refuses all reserves before touching stasis or marks, even when mobilityRules is omitted (2030.818195ms)
+✔ V8 swimming/surface proxies stay distinct from native wings using their actual authored descriptions (49.638299ms)
+✔ eligible native flyers freeze their identities and keep actual altitude after deployment (231.061326ms)
+✔ real capture/admission/deployment flies across authored portals, reloads exactly and never gains ground tracks (748.94851ms)
+✔ ordinary net inputs stun a flying bird, gravity brings it down, and capture/return preserves its original receipt (283.528568ms)
+✔ the in-mission control removes and replaces the native mask despite a historically unmasked appearance (23.306745ms)
+✔ an explicitly removed native mask never becomes an invisible active historical biomask (13.787124ms)
+✔ target lock and mask status follow the native mask and the real fallback appearance (342.933749ms)
+✔ loaded and restarted checkpoints cannot leave maskOn enabled for a missing runtime mask (28.803349ms)
+ℹ tests 109
+ℹ suites 0
+ℹ pass 98
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53533.009254
+
+✖ failing tests:
+
+test at tests/dev-travel-recent-additions-20261210.test.mjs:45:1
+✖ recent catalogue server render exposes real links and disables pre-hydration actions (50.955205ms)
+  TypeError [Error]: Cannot read properties of null (reading 'useContext')
+      at process.env.NODE_ENV.exports.useContext (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/react/cjs/react.development.js:1212:25)
+      at LinkComponent (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/next/dist/client/link.js:144:35)
+      at Object.react_stack_bottom_frame (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+      at renderWithHooks (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+      at renderElement (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6017:39)
+      at retryNode (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6417:31)
+      at renderNodeDestructive (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11)
+      at renderNode (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6905:18)
+      at renderChildrenArray (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6674:11)
+      at retryNode (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6441:13)
+
+test at tests/dev-travel-recent-additions-20261210.test.mjs:168:1
+✖ the native reserve console distinguishes temporary acknowledgement from campaign saving (99.793807ms)
+  TypeError [Error]: Cannot read properties of null (reading 'useContext')
+      at process.env.NODE_ENV.exports.useContext (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/react/cjs/react.development.js:1212:25)
+      at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/next/dist/client/image-component.js:251:47
+      at Object.react_stack_bottom_frame (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+      at renderWithHooks (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+      at renderElement (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6017:39)
+      at retryNode (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6417:31)
+      at renderNodeDestructive (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11)
+      at renderNode (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6905:18)
+      at renderChildrenArray (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6674:11)
+      at retryNode (/workspace/scratch/cd1b1a8c3960/yautja/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6441:13)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:129:1
+✖ native and modular Hunt replace the chest only after the actual source is ready, and restore it on failure (20.480873ms)
+  ReferenceError [Error]: URL is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:16)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:135:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:149:1
+✖ City artwork requires the equipped City gauntlet and a complete current cuff/lid assembly (4.967224ms)
+  ReferenceError [Error]: URL is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:16)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:158:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:187:1
+✖ official cuffs and Lasershot respect absent anatomy and compose with a reconstructed hand (5.103228ms)
+  ReferenceError [Error]: URL is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:16)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:195:22)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:238:1
+✖ actual native and modular layers replace the Lasershot hand, glove and housing together and recover together (4.276118ms)
+  ReferenceError [Error]: URL is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:16)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:245:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:281:1
+✖ a replaced native hand is not an image dependency of the ready Lasershot anatomy (2.559586ms)
+  ReferenceError [Error]: URL is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:16)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:288:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:295:1
+✖ medical contact redraws the replacement claw above the kit without reviving the original hand or glove (3.635799ms)
+  ReferenceError [Error]: URL is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:16)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:305:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:340:1
+✖ Hunt replaces each knee independently only after its exact source decodes, keeping inherited alpha (3.389841ms)
+  ReferenceError [Error]: URL is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:16)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:351:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-equipment-hunt-integration-v258.test.mjs:371:1
+✖ native knees stay in their leg passes before arms, hands and wrist equipment (2.240778ms)
+  ReferenceError [Error]: URL is not defined
+      at biomaskLimbClipV1 (evalmachine.<anonymous>:76805:16)
+      at drawAtomicBodyPart (evalmachine.<anonymous>:383311:16)
+      at Object.drawHunterLayeredParts (evalmachine.<anonymous>:384351:7)
+      at paint (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:105:12)
+      at TestContext.<anonymous> (file:///workspace/scratch/fc986ffe88ca/yautja-suite/tests/hunter-equipment-hunt-integration-v258.test.mjs:376:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+
+test at tests/hunter-native-hand-clip-v259.test.mjs:1:1
+✖ tests/hunter-native-hand-clip-v259.test.mjs (161.599955ms)
+  'test failed'

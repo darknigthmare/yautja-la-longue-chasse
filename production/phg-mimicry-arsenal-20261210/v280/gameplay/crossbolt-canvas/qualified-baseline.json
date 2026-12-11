@@ -1,0 +1,28 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "--test-concurrency=1",
+    "tests/phg-crossbolt-projector-native-v280.test.mjs"
+  ],
+  "environment": {
+    "PHG_V280_SCENE_SOURCE": "/workspace/scratch/56ef028fbb44/v280-work/gameplay/crossbolt-canvas/islesSceneV1.ts.baseline"
+  },
+  "exitCode": 1,
+  "durationSeconds": 1.869,
+  "sourceHashesBefore": {
+    "app/game/HuntCanvas.tsx": "c1103f8e3fdc68d3f9c84973e4aee3737e1558eec0db6c766fd3fc4d8a704120",
+    "app/game/isles/islesSceneV1.ts": "e19e5243506498eef599216e431fec5afad872bb9136ce802fc44939e514280a",
+    "tests/phg-crossbolt-projector-native-v280.test.mjs": "109d90cbc7e728e9c7389bc267d03ab3edc87c2ebea47fab3d58171f5cc6d77b",
+    "tests/isles-render-resources-v270.test.mjs": "da309614ecf463e175998b72444d56f553cb39658f1e0b8a8fae2df48d2753c4"
+  },
+  "sourceHashesAfter": {
+    "app/game/HuntCanvas.tsx": "c1103f8e3fdc68d3f9c84973e4aee3737e1558eec0db6c766fd3fc4d8a704120",
+    "app/game/isles/islesSceneV1.ts": "e19e5243506498eef599216e431fec5afad872bb9136ce802fc44939e514280a",
+    "tests/phg-crossbolt-projector-native-v280.test.mjs": "109d90cbc7e728e9c7389bc267d03ab3edc87c2ebea47fab3d58171f5cc6d77b",
+    "tests/isles-render-resources-v270.test.mjs": "da309614ecf463e175998b72444d56f553cb39658f1e0b8a8fae2df48d2753c4"
+  },
+  "logSha256": "c09111766c51062f368aeb3f35793706272c936ce6a440a52af4f7fa3b1b9aba",
+  "overrideSha256": "67c24d7a643697db0249295c563cc6c7b7f70f1098242302b65baef2a8115941"
+}

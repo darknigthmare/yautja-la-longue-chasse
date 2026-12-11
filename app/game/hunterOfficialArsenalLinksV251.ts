@@ -2,6 +2,11 @@ import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 import { PRODUCED_ARSENAL, type ProducedArsenalEntry, type ProducedArsenalVisual } from "./producedArsenal";
 import { GOLDEN_ANGEL_SCABBARD_V252, goldenAngelScabbardReferenceV252,
   goldenAngelScabbardSourcesV252 } from "./hunterGoldenAngelScabbardV252";
+import { hunterOfficialEquipmentArsenalLinksV258, type HunterOfficialEquipmentSourceBridgeV258 } from "./hunterOfficialEquipmentArsenalV258";
+import { hunterOfficialArsenalReferenceLinksV260, type HunterOfficialArsenalReferenceV260 } from "./hunterOfficialArsenalReferencesV260";
+import { hunterOfficialArsenalReferenceLinksV263 } from "./hunterOfficialArsenalReferencesV263";
+import { hunterOfficialArsenalReferenceLinksV264 } from "./hunterOfficialArsenalReferencesV264";
+import { hunterOfficialArsenalReferenceLinksV265 } from "./hunterOfficialArsenalReferencesV265";
 
 export interface HunterOfficialArsenalLinkV251 {
   readonly referenceId: string;
@@ -9,6 +14,8 @@ export interface HunterOfficialArsenalLinkV251 {
   /** Source-matched equipment art; the measured Golden Angel sheath is explicit. */
   readonly visuals: readonly ProducedArsenalVisual[];
   readonly carriedAccessory?: "scabbard";
+  readonly sourceLinkV258?: HunterOfficialEquipmentSourceBridgeV258;
+  readonly sourceLinkV260?: HunterOfficialArsenalReferenceV260;
 }
 
 /** Both the durable model and a registered asset must name the exact source ID.
@@ -25,6 +32,13 @@ for (const entry of PRODUCED_ARSENAL) {
     byReference.set(referenceId, Object.freeze([...(byReference.get(referenceId) ?? []),
       Object.freeze({ referenceId, entry, visuals, ...(sheath ? { carriedAccessory: "scabbard" as const } : {}) })]));
   }
+}
+for (const link of hunterOfficialEquipmentArsenalLinksV258()) {
+  byReference.set(link.referenceId, Object.freeze([...(byReference.get(link.referenceId) ?? []), Object.freeze(link)]));
+}
+for (const link of [...hunterOfficialArsenalReferenceLinksV260(), ...hunterOfficialArsenalReferenceLinksV263(), ...hunterOfficialArsenalReferenceLinksV264(), ...hunterOfficialArsenalReferenceLinksV265()]) {
+  // An exact source link owns the reference if a future catalogue adds it.
+  if (!byReference.has(link.referenceId)) byReference.set(link.referenceId, Object.freeze([Object.freeze(link)]));
 }
 const EMPTY: readonly HunterOfficialArsenalLinkV251[] = Object.freeze([]);
 

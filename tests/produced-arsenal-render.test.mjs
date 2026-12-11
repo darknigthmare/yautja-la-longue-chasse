@@ -40,10 +40,17 @@ function select(id) {
   assert.equal(result.ok, true, id);
   return result.save;
 }
+// SSR does not run the decoder effect. This owner models a completed decode
+// only for structural assertions; the pending case below retains the real hook.
+const readyImageRecovery = {
+  status: "ready", error: null, pending: false, attempt: 0,
+  imageFor: () => undefined, invalidate: () => {}, retry: () => {},
+};
 function preview(save, overrides = {}) {
   return renderToStaticMarkup(createElement(m.HunterRigPreview, {
     appearance: save.appearance, armorId: save.loadout.armorId, weaponIds: save.loadout.weaponIds,
-    gearIds: save.loadout.gearIds, bladesExtended: true, ...overrides,
+    gearIds: save.loadout.gearIds, bladesExtended: true,
+    optionalImageRecoveryV259: { equipment: readyImageRecovery, lasershot: readyImageRecovery }, ...overrides,
   }));
 }
 function producedImages(markup) {
@@ -52,16 +59,26 @@ function producedImages(markup) {
 function assertNativeVisuals(markup, visuals, label) {
   const actual = producedImages(markup);
   const expected = visuals.flatMap(visual => {
+    const instances = visual.id === "exalted-dual-swords-phg" ? 2 : 1;
     const kit = m.modularWeaponKit(visual.id);
-    if (!kit) return [visual.src];
+    if (!kit) return Array(instances).fill(visual.src);
     assert.ok(kit.parts.length > 0, `${label}:${visual.id}: nonempty modular assembly`);
     assert.ok(markup.includes(`data-modular-model="${kit.modelId}"`), `${label}:${visual.id}: model wrapper`);
     assert.equal(actual.filter(src => src === visual.src).length, 0, `${label}:${visual.id}: no master duplicated behind the parts`);
-    for (const part of kit.parts) assert.equal(actual.filter(src => src === part.src).length, 1,
-      `${label}:${visual.id}:${part.id}: every authored piece appears exactly once`);
-    return kit.parts.map(part => part.src);
+    for (const part of kit.parts) assert.equal(actual.filter(src => src === part.src).length, instances,
+      `${label}:${visual.id}:${part.id}: every authored piece appears once per held sword`);
+    return Array.from({ length: instances }, () => kit.parts.map(part => part.src)).flat();
   });
   assert.deepEqual(actual.sort(), expected.sort(), `${label}: exact native images, with no missing, duplicated or unrelated layer`);
+}
+function placementSpan(markup, slot) {
+  const ancestors = [];
+  for (const [tag] of markup.matchAll(/<\/?span\b[^>]*>/g)) {
+    if (tag.startsWith("</")) { ancestors.pop(); continue; }
+    if (tag.includes(`data-rig-placement="${slot}"`)) return { tag, ancestors: [...ancestors] };
+    ancestors.push(tag);
+  }
+  return null;
 }
 function card(markup, id) {
   const result = markup.match(new RegExp(`<article\\b[^>]*data-produced-arsenal="${id}"[^>]*>[\\s\\S]*?<\\/article>`));
@@ -124,6 +141,18 @@ test("the Assassin blade equips the existing wrist housing and follows its deplo
     assert.match(blade[0], new RegExp(`opacity:${bladesExtended ? 1 : 0}(?:;|\")`));
     assert.deepEqual(producedImages(markup), ["/assets/produced-arsenal/assassin-wristblade-neca.png"]);
   }
+});
+
+test("Lasershot retains the native hand while decoding and replaces it only with a ready image owner", () => {
+  const save = select("lasershot-cyber-claw");
+  const pending = preview(save, { optionalImageRecoveryV259: undefined });
+  assert.match(pending, /data-rig-slot="body-hand-back"/);
+  assert.doesNotMatch(pending, /data-modular-model="lasershot-cyber-claw"/);
+  assert.deepEqual(producedImages(pending), [], "the pending claw cannot replace the loaded native hand");
+
+  const ready = preview(save);
+  assertNativeVisuals(ready, m.producedArsenalVisualsFor(save.appearance, "wristblades"), "Lasershot: ready");
+  assert.doesNotMatch(ready, /data-rig-slot="body-hand-back"/);
 });
 
 test("each equipped model is present in the real hunter DOM, including every modular piece, paired blades and gear", t => {
@@ -199,14 +228,21 @@ test("complete shoulder assemblies keep their own support and modular cannons pr
     }
     assertNativeVisuals(markup, [visual], entry.id);
     const depth = userAssembly || kit?.includesMount === true ? 24 : 60;
-    const layers = kit ? kit.parts.map(part => ({ slot: `produced-caster-${part.id}`, z: depth + part.z * 0.001 }))
+    const layers = kit ? kit.parts.map(part => ({ slot: `produced-caster-${part.id}`, z: Math.round(part.z) }))
       : [{ slot: "produced-caster", z: depth }];
     for (const layer of layers) {
       assert.ok(markup.includes(`data-rig-slot="${layer.slot}"`), `${entry.id}:${layer.slot}: caster image`);
-      const wrapper = markup.match(new RegExp(`<span\\b[^>]*data-rig-placement="${layer.slot}"[^>]*>`))?.[0];
-      assert.ok(wrapper, `${entry.id}:${layer.slot}: placement wrapper`);
-      const actualDepth = Number(wrapper.match(/z-index:([-\d.]+)/)?.[1]);
-      assert.ok(Math.abs(actualDepth - layer.z) < 1e-8, `${entry.id}:${layer.slot}: ${actualDepth} != ${layer.z}`);
+      const placement = placementSpan(markup, layer.slot);
+      assert.ok(placement, `${entry.id}:${layer.slot}: placement wrapper`);
+      const actualDepth = Number(placement.tag.match(/z-index:([-\d.]+)/)?.[1]);
+      assert.equal(actualDepth, layer.z, `${entry.id}:${layer.slot}: integer local depth`);
+      if (kit) {
+        // The weapon owns its body depth; its pieces sort inside that context.
+        const parent = [...placement.ancestors].reverse().find(tag =>
+          tag.includes(`data-modular-visual="${visual.src}"`) && tag.includes(`data-modular-model="${kit.modelId}"`));
+        assert.ok(parent, `${entry.id}:${layer.slot}: actual modular parent`);
+        assert.equal(Number(parent.match(/z-index:([-\d.]+)/)?.[1]), depth, `${entry.id}: whole weapon depth`);
+      }
     }
   }
 });

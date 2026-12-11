@@ -1,0 +1,16 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "environment": {
+    "NODE_OPTIONS": "--max-old-space-size=6144"
+  },
+  "exitCode": 137,
+  "status": "killed-by-local-memory-limit",
+  "typescriptDiagnosticsProduced": false,
+  "log": "production/hunt-feedback-v282/full-typecheck-interrupted.log",
+  "replacementGate": "scoped-typecheck-command.json",
+  "fullProjectPassed": false
+}

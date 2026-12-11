@@ -21,8 +21,21 @@ const bundle = await build({
   stdin: { contents: `
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
     export { defaultSave } from "./app/game/save.ts";
+    export { applyHunterMorphologyProfileV185 } from "./app/game/hunterMorphologyProfilesV185.ts";
     export { WEAPONS, WEAPON_BY_ID, HUNT_HONOR_CODE } from "./app/game/data.ts";
     export { effectiveWeaponStats } from "./app/game/systems/arsenal.ts";
+    export * from "./app/game/playerProstheticsVisualV1.ts";
+    export * from "./app/game/biomaskPresentationV1.ts";
+    export { biomaskWornV1 } from "./app/game/systems/biomaskLifecycleV1.ts";
+    export { biomaskInspectionAllowsUserSlotV1 } from "./app/game/hunterBiomaskInspectionV1.ts";
+    export * from "./app/game/hunterVisuals.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
+    export * from "./app/game/hunterEquipmentReadinessV258.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
+    export * from "./app/game/feralMedicompV258.ts";
+    export * from "./app/game/systems/huntTrophyVictoryV282.ts";
+    export { carriedFieldSpecimensV112 } from "./app/game/systems/fieldStashV112.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export { stepHuntPlasmaLock } from "./app/game/systems/huntPlasmaTargeting.ts";
     export * from "./app/game/producedArsenal.ts";
@@ -31,6 +44,11 @@ const bundle = await build({
     export { createHuntMeleeState } from "./app/game/systems/huntMeleeCombat.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/hunterFeralBackpackV253.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterEquipmentReadinessV258.ts";
+    export * from "./app/game/hunterKneeGuardsV259.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
     export * from "./app/game/userHunterVariants.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/hunterNativeAccessories.ts";
@@ -87,9 +105,11 @@ const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalHunterFrames", "clamp", "selectedHandWeapon", "equippedWeapon",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
+  "drawPlayerProstheticArmV1", "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258", "currentFieldTrophyVictoryV282",
   "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterWeaponMechanisms",
+  "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258",
   "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "currentHuntFieldGadgetWorkV1", "huntCloakDisturbance", "disturbCloak",
-  "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
+  "hunterBiomaskWornV1", "hunterBiomaskAttachmentV1", "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -355,6 +375,32 @@ test("each produced rifle fires from its visible native launch point across aim,
       directionClose({ x: f.state.projectiles[0].velocityX, y: f.state.projectiles[0].velocityY }, aimAngle);
     }
   }
+});
+
+test("City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces", t => {
+  let cases = 0;
+  for (const morphology of ["classic-jungle-screen", "super-berserker-screen", "hornhead-life-and-death"])
+    for (const facing of [-1, 1]) for (const pose of ["idle", "run", "jump"])
+      for (const localAim of [-.6, 0, .6]) for (const scale of [.5, 1.4]) {
+        const angle = facing > 0 ? localAim : Math.PI - localAim;
+        const f = fixture("plasma-caster", "city-plasma-caster", true, facing, angle);
+        f.appearance = m.applyHunterMorphologyProfileV185(f.appearance, morphology);
+        f.renderCaseLabel = `${morphology}:${pose}:${facing}:${localAim}:${scale}`;
+        loadNativeParts(f);
+        const input = { pose, phase: .37, facing, scale, worldX: 83, worldY: -51, aimAngle: angle };
+        const frame = m.retargetUserHunterRigFrame(f.appearance, m.solveHunterRig(input)), canvas = canvasRecorder();
+        runtime.drawProducedArsenalLayer(canvas.context, f.assets, f.visual, frame, "casterCannon");
+        const markup = previewMarkup(f, { rigFrame: frame });
+        const actual = fixedAssemblyMatrix(canvas.draws, f, markup, "produced-caster");
+        pointClose(point(actual, f.visual.pivot), point(frame.bones.casterYoke, { x: 0, y: 0 }), 1e-8,
+          `${morphology}:${pose}:${facing}: native underside on yoke`);
+        close(Math.hypot(actual.a, actual.b), scale * 95 / 1472);
+        close(Math.hypot(actual.c, actual.d), scale * 95 / 1472);
+        directionClose(vector(actual, { x: 1, y: 0 }), angle);
+        assert.equal(m.producedArsenalCasterIncludesMount(f.visual), false);
+        cases++;
+      }
+  t.diagnostic(`${cases} actual DOM/Canvas poses across three morphologies, both facings, three aims and two scales`);
 });
 
 test("each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon", t => {

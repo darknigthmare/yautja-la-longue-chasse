@@ -1,0 +1,168 @@
+TAP version 13
+# Subtest: native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+ok 1 - native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+  ---
+  duration_ms: 4.424217
+  type: 'test'
+  ...
+# Subtest: the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+ok 2 - the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+  ---
+  duration_ms: 466.294786
+  type: 'test'
+  ...
+# 23 installed native models, including every historical firearm and grapple
+# Subtest: each produced rifle fires from its visible native launch point across aim, facing and body scale
+ok 3 - each produced rifle fires from its visible native launch point across aim, facing and body scale
+  ---
+  duration_ms: 44.812491
+  type: 'test'
+  ...
+# 18 installed firearms tested across aim, facing and body scale
+# Subtest: City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces
+ok 4 - City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces
+  ---
+  duration_ms: 430.092984
+  type: 'test'
+  ...
+# 108 actual DOM/Canvas poses across three morphologies, both facings, three aims and two scales
+# Subtest: each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+ok 5 - each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+  ---
+  duration_ms: 17.763215
+  type: 'test'
+  ...
+# 41 native shoulder cannons with authored muzzles
+# Subtest: complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+ok 6 - complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+  ---
+  duration_ms: 7648.084634
+  type: 'test'
+  ...
+# 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+# Subtest: the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+ok 7 - the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+  ---
+  duration_ms: 209.011358
+  type: 'test'
+  ...
+# 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+# Subtest: only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+ok 8 - only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+  ---
+  duration_ms: 388.077607
+  type: 'test'
+  ...
+# Subtest: Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+ok 9 - Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+  ---
+  duration_ms: 122.578371
+  type: 'test'
+  ...
+# Subtest: native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+ok 10 - native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+  ---
+  duration_ms: 76.633889
+  type: 'test'
+  ...
+# Subtest: compact modular cannon aiming and real climb shots use the moving barrel
+ok 11 - compact modular cannon aiming and real climb shots use the moving barrel
+  ---
+  duration_ms: 23.536874
+  type: 'test'
+  ...
+# 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+# Subtest: a worn custom biomask acquires the real caster lock even if the historical mask was absent
+ok 12 - a worn custom biomask acquires the real caster lock even if the historical mask was absent
+  ---
+  duration_ms: 1.012227
+  type: 'test'
+  ...
+# Subtest: the grappling hook still launches from the rendered hand
+ok 13 - the grappling hook still launches from the rendered hand
+  ---
+  duration_ms: 0.593589
+  type: 'test'
+  ...
+# Subtest: rifle targeting agrees with the native muzzle rendered after the aim update
+ok 14 - rifle targeting agrees with the native muzzle rendered after the aim update
+  ---
+  duration_ms: 8.700785
+  type: 'test'
+  ...
+# Subtest: a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+ok 15 - a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+  ---
+  duration_ms: 75.653627
+  type: 'test'
+  ...
+# 320 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+# Subtest: the authored legacy bow aim convention remains unchanged in both renderers
+ok 16 - the authored legacy bow aim convention remains unchanged in both renderers
+  ---
+  duration_ms: 20.460815
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+ok 17 - the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+  ---
+  duration_ms: 63.60764
+  type: 'test'
+  ...
+# Subtest: wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+ok 18 - wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+  ---
+  duration_ms: 2.997862
+  type: 'test'
+  ...
+# Subtest: the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+ok 19 - the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+  ---
+  duration_ms: 21.770558
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly
+ok 20 - the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly
+  ---
+  duration_ms: 48.516349
+  type: 'test'
+  ...
+# Subtest: the installed recon drone assembly preserves every native part and its whole-master fallback
+ok 21 - the installed recon drone assembly preserves every native part and its whole-master fallback
+  ---
+  duration_ms: 0.867179
+  type: 'test'
+  ...
+# Subtest: the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown
+ok 22 - the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown
+  ---
+  duration_ms: 3.952712
+  type: 'test'
+  ...
+# Subtest: the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+ok 23 - the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+  ---
+  duration_ms: 13.806295
+  type: 'test'
+  ...
+# Subtest: a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+ok 24 - a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+  ---
+  duration_ms: 0.812627
+  type: 'test'
+  ...
+# Subtest: Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle
+ok 25 - Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle
+  ---
+  duration_ms: 0.944575
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12982.78049

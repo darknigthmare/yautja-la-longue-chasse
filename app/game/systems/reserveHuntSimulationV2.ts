@@ -1,4 +1,6 @@
 import { reservePreyNaturalWeaponsV2, reservePreyContainmentV2, reservePreyV1, reservePreyLabelV1 } from './reserveHuntCatalogueV1';
+import { reserveHuntNativeFlyerV1, reserveHuntNativeMobilityValidV1, stepReserveHuntNativeFlightV1,
+  type ReserveHuntNativeMobilityStateV1 } from './reserveHuntNativeMobilityV1';
 import { reserveHuntDeploymentActorV1, reserveHuntDeploymentHeightV1, reserveHuntDeploymentActiveV1,
   reserveHuntDeploymentValidV1 } from './reserveHuntDeploymentV1';
 import { updateReserveHuntHabitatPlayerV1, recordReserveHuntHabitatMotionV1, reserveHuntHabitatValidV1, reserveHuntHabitatCanSeeV1, reserveHabitatSightLineV1, type ReserveHuntHabitatStateV1 } from './reserveHuntHabitatV1';
@@ -48,6 +50,8 @@ export interface ReserveHybridStateV2 {
   canopy?: ReserveHuntCanopyStateV1;
   /** Support rescue is separately frozen at launch; historic returns stay exact. */
   rescue?: ReserveHuntRescueStateV1;
+  /** Source locomotion is frozen only on new native-v1 departures. */
+  nativeMobility?: ReserveHuntNativeMobilityStateV1;
 }
 
 export const RESERVE_HYBRID_PHYSICS_V2 = {
@@ -250,10 +254,11 @@ function travelPortal(field: ReserveHuntFieldV1, actor: ReservePointV2, state: R
   }
   return true;
 }
-function navigate(field: ReserveHuntFieldV1, actor: ReservePointV2 & { facing: -1 | 1 }, state: ReserveHybridMotionV2,
+function navigate(field: ReserveHuntFieldV1, actor: ReservePointV2 & { facing: -1 | 1; id?: string }, state: ReserveHybridMotionV2,
   goal: ReservePointV2 & { sceneId: string }, speed: number, mounted = false): void {
   const world = reserveHuntWorldV2(field.worldId)!, scene = reserveHuntSceneV2(field.worldId, state.sceneId)!;
   const radius = mounted ? 34 : 18;
+  const flying = reserveHuntNativeFlyerV1(field, actor.id);
   let destination: ReservePointV2 = goal, portal: ReservePortalV2 | undefined;
   if (goal.sceneId !== state.sceneId) {
     const path = reserveSceneRouteV2(world, state.sceneId, goal.sceneId, mounted);
@@ -261,8 +266,10 @@ function navigate(field: ReserveHuntFieldV1, actor: ReservePointV2 & { facing: -
     portal = scene.portals.find(candidate => candidate.targetSceneId === path[1] && (!mounted || candidate.clearance === 'wide'));
     if (!portal) return;
     destination = portal;
-    if (distance(actor, portal) <= portal.radius * .7 && state.grounded && state.z < 1 && field.tick - state.lastPortalTick >= 24) {
-      travelPortal(field, actor, state, portal, false); return;
+    if (distance(actor, portal) <= portal.radius * .7 && (flying || state.grounded && state.z < 1) && field.tick - state.lastPortalTick >= 24) {
+      const z = state.z;
+      if (travelPortal(field, actor, state, portal, false) && flying) { state.z = z; state.grounded = false; }
+      return;
     }
   }
   const goalKey = `${state.sceneId}:${Math.round(destination.x / 48)}:${Math.round(destination.y / 48)}`;
@@ -277,7 +284,7 @@ function navigate(field: ReserveHuntFieldV1, actor: ReservePointV2 & { facing: -
   const length = Math.hypot(dx, dy);
   if (length < 1) return;
   tryAutoJump(actor, state, scene, dx);
-  const rate = Math.min(length, (scene.mode === 'side' && !state.grounded ? Math.max(220, speed) : speed) * terrainSpeed(scene, actor) / HZ);
+  const rate = Math.min(length, (scene.mode === 'side' && !state.grounded && !flying ? Math.max(220, speed) : speed) * (flying ? 1 : terrainSpeed(scene, actor)) / HZ);
   moveGround(actor, state, scene, dx / length * rate, dy / length * rate, radius);
 }
 
@@ -384,6 +391,7 @@ function addTracks(field: ReserveHuntFieldV1): void {
   for (const prey of field.prey) {
     if (prey.status !== 'active') continue;
     const at = h.actors[prey.id];
+    if (reserveHuntNativeFlyerV1(field, prey.id) && !at.grounded) continue;
     h.tracks.push({ actorId: prey.id, sceneId: at.sceneId, x: prey.x, y: prey.y, tick: field.tick, facing: prey.facing });
   }
   // Six recent traces per possible prey are enough to read direction, without an unbounded save log.
@@ -562,7 +570,8 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
 
 function updatePrey(field: ReserveHuntFieldV1): void {
   if (field.hybrid!.tactics) {
-    stepReserveHuntTacticsV1(field, { navigate: (actor, state, goal, speed) => navigate(field, actor, state, goal, speed), physics,
+    stepReserveHuntTacticsV1(field, { navigate: (actor, state, goal, speed) => navigate(field, actor, state, goal, speed),
+      physics: (actor, state, scene) => stepReserveHuntNativeFlightV1(field, actor, state) ? false : physics(actor, state, scene),
       hazard: (actor, state) => applyHazard(field, actor, state), damage: (actor, amount, player) => damageActor(field, actor, amount, player) });
     return;
   }
@@ -757,7 +766,7 @@ export function reserveHuntFieldValidV2(value: unknown): value is ReserveHuntFie
   const f = value as unknown as ReserveHuntFieldV1, h = value.hybrid;
   const world = reserveHuntWorldV2(f.worldId), scene = reserveHuntSceneV2(f.worldId, h.sceneId);
   if (!world || !scene || !integer(f.tick, 0, 10_000_000) || !exact(h, ['version', 'sceneId', 'player', 'actors', 'visitedSceneIds', 'transition', 'order', 'holdPosition', 'scanUntil', 'scanCooldownUntil',
-    'dodgeUntil', 'dodgeCooldownUntil', 'combo', 'comboUntil', 'hitFlashUntil', 'preyEscapeTick', 'lastAttack', 'tracks', ...(Object.hasOwn(h, 'tactics') ? ['tactics'] : []), ...(Object.hasOwn(h, 'habitat') ? ['habitat'] : []), ...(Object.hasOwn(h, 'canopy') ? ['canopy'] : []), ...(Object.hasOwn(h, 'rescue') ? ['rescue'] : [])]) || h.version !== 2
+    'dodgeUntil', 'dodgeCooldownUntil', 'combo', 'comboUntil', 'hitFlashUntil', 'preyEscapeTick', 'lastAttack', 'tracks', ...(Object.hasOwn(h, 'tactics') ? ['tactics'] : []), ...(Object.hasOwn(h, 'habitat') ? ['habitat'] : []), ...(Object.hasOwn(h, 'canopy') ? ['canopy'] : []), ...(Object.hasOwn(h, 'rescue') ? ['rescue'] : []), ...(Object.hasOwn(h, 'nativeMobility') ? ['nativeMobility'] : [])]) || h.version !== 2
     || !motionValid(h.player, f, true) || h.player.sceneId !== h.sceneId || !record(h.actors)
     || !number(f.player.x, 18, scene.width - 18) || !number(f.player.y, 18, scene.height - 18)
     || scene.mode === 'side' && f.player.y !== scene.height / 2
@@ -805,6 +814,7 @@ export function reserveHuntFieldValidV2(value: unknown): value is ReserveHuntFie
   if (Object.hasOwn(h, 'habitat') && !reserveHuntHabitatValidV1(f, h.habitat)) return false;
   if (Object.hasOwn(h, 'canopy') && !reserveHuntCanopyValidV1(f, h.canopy)) return false;
   if (Object.hasOwn(h, 'rescue') && !reserveHuntRescueValidV1(f, h.rescue)) return false;
+  if (Object.hasOwn(h, 'nativeMobility') && !reserveHuntNativeMobilityValidV1(f, h.nativeMobility)) return false;
   const legacy: ReserveHuntFieldV1 = { ...f, player: { ...f.player, x: 120, y: 438 },
     prey: f.prey.map(prey => ({ ...prey, x: 120, y: 438 })), supports: f.supports.map(actor => ({ ...actor, x: 120, y: 438 })) };
   delete legacy.hybrid;

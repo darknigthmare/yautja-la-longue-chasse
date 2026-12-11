@@ -1,0 +1,143 @@
+{
+  "createdAt": "2026-12-10T12:32:56.449036+00:00",
+  "status": "passed-consolidated",
+  "localBase": "bb9fe046ad30edc0f4ad23c6c9e3e71fca956718",
+  "remoteBase": "76ded985b29cce942602337da14e3d2c520f4672",
+  "tests": {
+    "distinctValidated": 73,
+    "files": 12,
+    "singleFinalRun": false,
+    "initial": {
+      "command": "node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-canopy-glider-v260.test.mjs tests/homeworld-traversal-controls-v260.test.mjs tests/traversal-anatomy-inspection-v260.test.mjs tests/homeworld-traversal-profiles-v251.test.mjs tests/homeworld-traversal-profiles-v253.test.mjs tests/homeworld-traversal-supports-v258.test.mjs tests/hunter-official-arsenal-references-v260.test.mjs tests/hunter-official-arsenal-v251.test.mjs tests/hunter-city-caster-catalogue-v259.test.mjs tests/mounted-attached-equipment-v259.test.mjs tests/produced-arsenal-aim.test.mjs",
+      "tests": 70,
+      "passed": 68,
+      "failed": 2,
+      "exitCode": 1,
+      "log": "production/freeroam-continuation-v260/verification/node-tests.tap",
+      "sha256": "849168ce8da30d922a7724791fcde900fb39a5b3213e7d2bb54ef3c624f4af50",
+      "cause": "Two existing extracted Hunt tests omitted real equipment readiness helpers. Production runtime unchanged by the fix."
+    },
+    "aimRerun": {
+      "command": "node --test --test-reporter=tap tests/produced-arsenal-aim.test.mjs",
+      "tests": 25,
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "overlapWithInitial": 25,
+      "log": "production/freeroam-continuation-v260/arsenal-reference-links/aim-full-tests.tap",
+      "sha256": "73289e3f983a5a64b33e2f8f38e2547b7abb5f38526f42718aebd001b5be581f"
+    },
+    "owner": {
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "exitCode": 0,
+      "overlapWithInitial": 0,
+      "report": "production/freeroam-continuation-v260/canopy-owner/verification.json",
+      "sha256": "a9ee84689c9c16b596e48096ccb35903bac692478897f26dfe27c3c7fcbdd226"
+    }
+  },
+  "typescript": {
+    "command": "node_modules/.bin/tsc --project tsconfig.freeroam-v258.json --noEmit",
+    "exitCode": 0,
+    "log": "production/freeroam-continuation-v260/verification/typescript.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "Targeted project including runtime dependency graph; not a full build."
+  },
+  "eslint": {
+    "command": "node_modules/.bin/eslint <files listed in eslint-files.json>",
+    "fileCount": 25,
+    "errors": 0,
+    "warnings": 1,
+    "exitCode": 0,
+    "warning": "Existing next/no-img-element in HunterOfficialVariantArchiveV181.tsx",
+    "log": "production/freeroam-continuation-v260/verification/eslint.log",
+    "logTrailingBlankLineNormalized": true,
+    "sha256": "7a4dceccbc9fb61ee066eb961f4b1d37acd16a60cdbdc36eb68ae9ee4c281463"
+  },
+  "browser": [
+    {
+      "name": "Forge",
+      "report": "production/freeroam-continuation-v260/arsenal-browser/latest-report.json",
+      "sha256": "15171af286aadd3167b98f3b18d84a1182b95ebb651bc183dc47a16470339dd4",
+      "status": "PASS",
+      "scenariosOrCompositions": 20,
+      "dependencyHashesVerified": 830,
+      "mismatches": []
+    },
+    {
+      "name": "Canopy",
+      "report": "production/freeroam-continuation-v260/canopy/browser/latest-report.json",
+      "sha256": "792fc97868f4f66292934ca76e1fffb81ebcaf65ba6471fd2a64330562d8f0ca",
+      "status": "passed",
+      "scenariosOrCompositions": 64,
+      "dependencyHashesVerified": 796,
+      "mismatches": []
+    },
+    {
+      "name": "Transports",
+      "report": "production/freeroam-continuation-v260/transports/browser/latest-report.json",
+      "sha256": "361e6ce950aac59f789e396d9db367977d2d60debb1f801ec5f856b21c0c1cce",
+      "status": "passed",
+      "scenariosOrCompositions": 120,
+      "dependencyHashesVerified": 796,
+      "mismatches": []
+    }
+  ],
+  "visualReview": [
+    "production/freeroam-continuation-v260/canopy/visual-review.json",
+    "production/freeroam-continuation-v260/transports/visual-review.json",
+    "production/freeroam-continuation-v260/transports/final-capture-comparison.json",
+    "production/freeroam-continuation-v260/arsenal-browser/visual-review.json"
+  ],
+  "sourceSha256": {
+    "app/game/HunterOfficialVariantArchiveV181.tsx": "874efd94d0ea445b78a2aa90785819ce6ddbfddb70bd6c12acffe88ba99f482c",
+    "app/game/HunterRigPreview.tsx": "4182db668a4785b7440bf7707cde4e617848aeda666ab4e91f5353ed06a5e3d2",
+    "app/game/data/canopyGliderV260.json": "3d5b59023ab51d8bedacebd264afbd73854ccf6cb41f87c4f7ae528a05c19445",
+    "app/game/data/homeworldTraversalProfilesV251.json": "0f4c20cda1cbfd1ab5a7df115adf8c3452c7860df950186fddf2565f9c2eb456",
+    "app/game/data/homeworldTraversalProfilesV252.json": "b7f1b417bd6d0a0338af355bd4e249fbd35763e65d99e21ee7b9249ae4144e67",
+    "app/game/data/officialArsenalReferenceLinksV260.json": "01ad4c28150b4b79427eb5d745156d0dc3e55409037eeb456fa2cd72bc648eb5",
+    "app/game/homeworldCanopyGliderV260.ts": "532cba78314b0146f1e11fe1ffec676a0efa6a55e80f676f06eafea7cb86b240",
+    "app/game/homeworldTraversalAvatarV246.ts": "f8d1ba07ac1e02f3d62213e7f2cebfa7bde209616cc5c142deb41d3ecb5c496c",
+    "app/game/homeworldTraversalGripFitV260.ts": "d20d9eaef2739360f92c4c70f5295198af94ac40826321fc07265d674cc1624c",
+    "app/game/homeworldTraversalProfilesV252.ts": "dcc22d229e3365a92fa45cc7b36efe16356d64105174cd04e87e8256fba3dbd7",
+    "app/game/homeworldTraversalRendererV231.ts": "6cfea7fab241cbf16a61157ee67611871f987ccb459066a43e52bd26d7d02a29",
+    "app/game/homeworldTraversalRiderV246.ts": "4f0fd1716c4e53e186d91c281da4eebb704c4f9e3068c9d412793727c45dbef3",
+    "app/game/hunterOfficialArsenalLinksV251.ts": "9352df88a16803d1f43c5be48a4334bcda6d02866302e6e76a8f8d0d97d65dc4",
+    "app/game/hunterOfficialArsenalReferencesV260.ts": "c30a5e8e8391c4c67c2c9b29c3b169e5018cc6811df1bfb0d2aaf3780d114f95",
+    "app/game/producedArsenal.ts": "83eee1c03df126d933c5472164bcc70f4e0cb5594c5a169cf6d9ed2ec7b1f826",
+    "docs/canopy-glider-v260.md": "ce8b7880f27f8fea1e6f906a76fff7c0270f067c6f18b9c9d4a16739c026ed5b",
+    "docs/freeroam-driver-grips-v260.md": "8073d7880673bdfb587f6867e7c933eb9c74555fa48d0fe6d4e39b226f59fdab",
+    "docs/freeroam-modular-suite-v260.md": "4e18a6d23a079fc817f1a50e7678d0010f9496f6c2f1bf9720ca24eb2704a6c9",
+    "docs/official-arsenal-references-v260.md": "980139dbc2595f71ca78ee4f24700ede24fa237d9db1516296a9d833943ea952",
+    "public/game/mobility/canopy-v260/deployed.png": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+    "public/game/mobility/canopy-v260/folded.png": "d610caf8b2630c625bc163910cd0f980f0d4130d9b04ccf225a15aa9db116ceb",
+    "public/game/mobility/canopy-v260/opening-half.png": "e226f7cb5a07c39aa6bc2a4dcecc042891c4c5217f07464f2a776cdbd12701db",
+    "public/game/mobility/canopy-v260/opening-quarter.png": "4cb80a46ecfc7484671aa9e6e47b3238ef14e67452089a99b82d88a3f2a93acc",
+    "scripts/audit-modular-recovery-v258.mjs": "eb4fdee22bc1e0803d369342974047027833c390f3369d10780a321d780b5c21",
+    "scripts/qa-canopy-glider-v260.mjs": "05a9d8ec4ba6e4e14f7eccac2f8e363da4e2814a9345e513faafeaa92aa6f5b0",
+    "scripts/qa-official-arsenal-v260.mjs": "15b0702a94ac17c927117b4db410c41a61a54b7d2f1af433ba4746ec162d4b47",
+    "scripts/qa-traversal-controls-v260.mjs": "3879e5c0561c99db270692774395eb1d6dfa82b7af149ed60708b31f3b8dfca9",
+    "tests/browser/official-arsenal-v260.fixture.tsx": "2d3f05938db87d731f1b6f98ccd6a8cabd73d909554d7c5ab8daafb6e2f881b0",
+    "tests/homeworld-canopy-glider-v260.test.mjs": "aed35ceb368f93e2e1645331ca656e323f0c53b99a6cb95a04343d887881b83b",
+    "tests/homeworld-canopy-owner-v260.test.mjs": "6e1860b2b4370b8355a2ba3ed16358d03cb5960043408aabff0cb20f4c75882f",
+    "tests/homeworld-traversal-controls-v260.test.mjs": "7b3246521b4b63666b130eb72c1af21b99076c1e85f40a9df2a5887757c1a911",
+    "tests/homeworld-traversal-profiles-v251.test.mjs": "a9d33153d49478d4c4a02631adbef1069b2a96696cba3c622d2dad03180a06c9",
+    "tests/homeworld-traversal-profiles-v253.test.mjs": "9544fdb7f98f3e96161674094d017a4cfd81f0ff51d472d55a8c09f850c7e1c4",
+    "tests/hunter-official-arsenal-references-v260.test.mjs": "abbcf41072e539db9883dcff92a018539433cd595e91bea4b1f5bf9b13b53fcf",
+    "tests/hunter-official-arsenal-v251.test.mjs": "0d5374805802f86d63642cbc99c63f2a57bcde634149bd38441aafa9b18e4b11",
+    "tests/produced-arsenal-aim.test.mjs": "4ba129f36e454bc19efe605e11a53a1962e3c65df3aa3cc9dd8f4c709cb11dab",
+    "tests/traversal-anatomy-inspection-v260.test.mjs": "2ca4a87261e02eeb2d1bcf56a1d7e0873034c800c0ec490f36b4537eed9c8e94"
+  },
+  "limits": [
+    "No full campaign run, full build, merge or deployment.",
+    "Original Canopy artwork: four recovered drawings crossfade, visible intermediate outlines; no skeletal wing animation or compact carried backpack.",
+    "Generic City mount is repositioned, not replaced by canonical City-specific articulated artwork.",
+    "All relevant art retains its stated unvalidated fidelity status."
+  ],
+  "diffCheck": {
+    "command": "git diff --cached --check",
+    "scope": "All staged V260 changes, after normalizing trailing blank lines in three diagnostic logs."
+  }
+}
