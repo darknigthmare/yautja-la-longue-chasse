@@ -60,7 +60,7 @@ capture du master entier puis de la chaîne complète. Les rapports conservent l
 empreintes des sources et ressources réellement servies.
 
 Le manifeste sourceInputs conserve les 3 758 chemins historiques et explicite
-les 19 chemins consommés de ce lot : douze chemins supplémentaires, dont sept
+les 20 chemins consommés de ce lot : douze chemins supplémentaires, dont sept
 nouveaux fichiers et cinq propriétaires app existants auparavant collectés
 automatiquement. L'ensemble compte 3 770 chemins uniques triés. Les alias
 d'admission des huit lots restent figés.
