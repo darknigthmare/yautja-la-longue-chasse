@@ -4,6 +4,31 @@
 > Code : `app/game/hunterAssembliesV188.ts` (pur, sans rendu) + `tests/hunter-assemblies-v188.test.mjs`.
 > Statut : données, règles et validation livrées ; **aucun sprite**. Chaque sous-pièce suit le contrat de vues V187 (une sous-pièce = une « pièce » au sens V187, avec ses vues, calques et masque de zones).
 
+### Avenant du 11 décembre 2026 — plasmacasters
+
+Le statut et les propositions ci-dessous décrivent le lot du **30 novembre 2026**.
+Le chantier [Plasmacasters V1](plasmacasters-articulation-v1.md), porté par la
+[PR 330](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/330), raccorde
+depuis les modèles existants, la fixation d'épaule, les pigments, la sauvegarde,
+les articulations disponibles et la bouche du tir à l'atelier et à la chasse.
+La note historique du §10 ne doit donc pas être lue comme l'état actuel de ce
+raccordement. Le choix de segments interchangeables entre modèles reste ouvert.
+
+Les quantités et animations du §2 restent un **contrat de production** : elles ne
+prouvent pas que chaque modèle dispose déjà de ces sprites, de toutes ses vues ou
+d'une glissière de recul. Boar conserve son image monobloc ; Wolf V1 est une seule
+instance, sans double montage autonome ni conversion animée en pistolet. Les
+états artistiques historiques du classeur ne sont pas clos par les tests.
+
+La reprise **V2** ajoute ensuite deux instances Wolf, un tir alterné ou une salve,
+et leur chauffe/récupération séparées. Elle réutilise le dessin latéral courant :
+vues inverses, conversion en pistolet et recul mécanique Wolf restent ouverts.
+
+Voir la [réconciliation datée V2](plasmacasters-articulation-v2.md) et l'onglet
+`Plasmacasters_20261211` du [catalogue de production](production/Yautja_PHG_Personnalisation_Audit_Production_V138.xlsx)
+pour les identifiants, preuves et travaux ouverts. La fidélité artistique 1:1
+reste soumise à comparaison et validation humaine.
+
 ## 1. Recheck : le contenu PHG est-il entièrement intégré ?
 
 Recoupement du 30/11/2026 entre les registres du dépôt (V177 `phgCustomizationReferencesV177.ts`, V141 `phgOfficialCosmeticsV141.json`, inventaire V181–V186) et les sources officielles en ligne (page DLC Steam / SteamDB, site IllFonic).

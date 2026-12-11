@@ -49,7 +49,8 @@ assert result == installed
 for field in ('entries', 'assets'):
     rebuilt = {row['id']:row for row in result[field]}
     for row in baseline[field]:
-        expected = {**row, 'muzzle':{'x':548,'y':32}} if field == 'assets' and row['id'] == 'emissary2-rifle-packout-view-neca' else row
+        calibrated = {'emissary2-rifle-packout-view-neca':{'x':548,'y':32}, 'jungle-plasmacaster-barrel':{'x':171,'y':512}, 'boar-removable-shoulder-cannon-neca':{'x':128,'y':313}}
+        expected = {**row, 'muzzle':calibrated[row['id']]} if field == 'assets' and row['id'] in calibrated else row
         assert rebuilt[row['id']] == expected
     assert [row['id'] for row in result[field]] == [row['id'] for row in installed[field]]
 assert result == m.build_runtime_catalogue(inventory, assets)
@@ -124,6 +125,37 @@ with tempfile.TemporaryDirectory() as temporary:
         next(row for row in bad['assets'] if row['id'] == 'wolf-cleaner')[key] = value
         receipt.write_text(json.dumps(bad))
         rejects(lambda: m.include_hunt_support_arsenal(empty, fixture), 'source image or bounds contract')
+`);
+});
+
+test("caster mouth calibration is additive, reproducible and bound to the exact native image", () => {
+  python(`
+baseline = m.build(inventory, assets)
+before = copy.deepcopy(baseline)
+source = json.loads((root / 'production/plasmacaster-v2/muzzle-registration.json').read_text())
+with tempfile.TemporaryDirectory() as temporary:
+    fixture = pathlib.Path(temporary)
+    target = fixture / 'production/plasmacaster-v2/muzzle-registration.json'
+    target.parent.mkdir(parents=True)
+    target.write_text(json.dumps(source))
+    result = m.include_caster_muzzle_registration_v2(baseline, fixture)
+    assert baseline == before
+    assert result['entries'] == baseline['entries']
+    calibrated = {row['assetId']:row['muzzle'] for row in source['muzzles']}
+    assert calibrated == {'jungle-plasmacaster-barrel':{'x':171,'y':512}, 'boar-removable-shoulder-cannon-neca':{'x':128,'y':313}}
+    for old, new in zip(baseline['assets'], result['assets']):
+        assert new == ({**old,'muzzle':calibrated[old['id']]} if old['id'] in calibrated else old)
+    assert m.include_caster_muzzle_registration_v2(result, fixture) == result
+    for key, value in [('sourceSha256','0'*64), ('sourceDimensions',[1,1]), ('assetId','unknown-caster')]:
+        bad = copy.deepcopy(source); bad['muzzles'][0][key] = value; target.write_text(json.dumps(bad))
+        rejects(lambda: m.include_caster_muzzle_registration_v2(baseline, fixture), 'source identity differs')
+    for point in [{'x':True,'y':512}, {'x':-1,'y':512}, {'x':1774,'y':512}, {'x':171,'y':float('nan')}]:
+        bad = copy.deepcopy(source); bad['muzzles'][0]['muzzle'] = point; target.write_text(json.dumps(bad))
+        rejects(lambda: m.include_caster_muzzle_registration_v2(baseline, fixture), 'Invalid or conflicting caster muzzle')
+    target.write_text(json.dumps(source))
+    conflict = copy.deepcopy(result)
+    next(row for row in conflict['assets'] if row['id'] == 'jungle-plasmacaster-barrel')['muzzle'] = {'x':0,'y':0}
+    rejects(lambda: m.include_caster_muzzle_registration_v2(conflict, fixture), 'Invalid or conflicting caster muzzle')
 `);
 });
 

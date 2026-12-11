@@ -16,6 +16,7 @@ const bundled = await build({
   stdin: {
     contents: `${source.replace("export default function HuntCanvas", "function HuntCanvas")}
 export { clearHuntScoutTargetV4, hunterAppearanceHasMask, makeGameState, applyPlayerJump, updatePlayerJump, updatePlayer, stepGame, pollGamepad, isHeldKeyboardAction, HUNT_CONTROL_ACTIONS, captureCheckpoint, restoreCheckpoint, snapshot, discoverWorldScreen, freshJumpAssistState, matchingControlActions, firstHuntObservation, createFirstHuntLearning, firstHuntHint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint }; export { boardingNativeHuntLifecycleV14, attachBoardingNativeHuntLifecycleV14, boardingNativePersistenceV13, checkpointBoardingNativeHuntV14, persistencePayloadFor, ritePersistenceKeyV77, huntPodRecoveryPersistenceKey, medicompPersistenceKey, heritageFieldMarkerV152, heritageFieldHuntsV152 }; export { defaultSave } from "./save"; export { MISSION_BY_ID } from "./data"; export { DEFAULT_CONTROL_BINDINGS } from "./systems/controlBindings"; export {stepHoldTogglesV112,freshRitualAssistV112} from "./systems/huntAccessibilityV112"; export {interruptPredatorLeap} from "./systems/predatorLeapHunt";
+export { huntCasterAssetBanksV1, createEmptyHunterAssetBank };
 export { createMimicryAudioV275 } from "./systems/mimicryAudioV275";
 export { createMimicryPreviewV277 } from "./systems/mimicryPreviewV277";
 export { resolveMimicryProgramV276, normalizeMimicryProfileV276 } from "./systems/mimicryProfileV276";
@@ -69,6 +70,7 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
   const input = { keyboardHeld: new Set(), touchHeld: new Set(), gamepadHeld: new Set(), pressed: new Set(), previousGamepadButtons: [], activeGamepadIndex: null, gamepadNeedsNeutral: true, gamepadDialogActions: [], pointerScreen: null };
   const environment = {
     ...runtime, input, game: state, mission, loadout: save.loadout, inventory: save.inventory,
+    assets: runtime.createEmptyHunterAssetBank(),
     appearance: save.appearance, runtimeAppearance: save.appearance, difficulty: "hunter", reducedGore: false, screenShake: false,
     // This movement-only VM has no AudioContext. Observe the lifecycle boundary;
     // the dedicated vocal suite verifies the actual channel stop/dispose.

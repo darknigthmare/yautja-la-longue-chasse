@@ -384,6 +384,16 @@ const PARENTS: Readonly<Record<HunterRigBoneId, HunterRigBoneId | null>> = {
 const bindFrames = new Map<string, HunterRigFrame>();
 const retargeted = new WeakMap<HunterRigFrame, string>();
 
+/** Copy presentation metadata without losing the registration identity of a
+ * supplied custom body. Neither the caller's frame nor its bones are mutated. */
+export function withHunterRigCasterPresentationV2(frame: HunterRigFrame,
+  deployment: number, recoil: number): HunterRigFrame {
+  const next = { ...frame, casterDeployment: deployment, casterRecoil: recoil };
+  const variant = retargeted.get(frame);
+  if (variant) retargeted.set(next, variant);
+  return next;
+}
+
 /** Preserve every authored rotation and dynamic offset, replacing only the bind joint spacing. */
 function retargetRig(frame: HunterRigFrame, variant: UserHunterVariant): HunterRigFrame {
   if (!variant.bindPoints) return frame;

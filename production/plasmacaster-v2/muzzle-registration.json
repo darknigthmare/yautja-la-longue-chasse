@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Inspected native mouth positions carried forward from plasmacaster V1; additive metadata, no modification of historical masters or source catalogue snapshots.",
+  "muzzles": [
+    {
+      "assetId": "jungle-plasmacaster-barrel",
+      "sourceSha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "sourceDimensions": [
+        1774,
+        887
+      ],
+      "muzzle": {
+        "x": 171,
+        "y": 512
+      }
+    },
+    {
+      "assetId": "boar-removable-shoulder-cannon-neca",
+      "sourceSha256": "8e9118c5e54ece06d75bd3fa6f11cc2d9f88e1018677781099e16ceaa08dc419",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "muzzle": {
+        "x": 128,
+        "y": 313
+      }
+    }
+  ]
+}

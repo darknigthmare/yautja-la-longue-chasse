@@ -116,7 +116,7 @@ test("aim, targeting and projectiles use the active weapon anchor", async () => 
   assert.match(targeting, /frame\.anchors\.muzzle/, "The caster's targeting stays attached to its muzzle");
   assert.match(
     weapon,
-    /const rigFrame = solvePlayerRigFrame\([\s\S]*?state,[\s\S]*?player,/,
+    /const rigFrame = [\s\S]*?solvePlayerRigFrame\([\s\S]*?state,[\s\S]*?player,/,
   );
   assert.match(weapon, /weapon\.id === "plasma-caster"/);
   assert.match(weapon, /hunterWeaponProjectileOrigin\(rigFrame, weapon\.id,/);

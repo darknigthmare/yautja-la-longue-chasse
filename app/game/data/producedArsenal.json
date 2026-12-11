@@ -492,10 +492,6 @@
         "x": 1145,
         "y": 381
       },
-      "muzzle": {
-        "x": 128,
-        "y": 313
-      },
       "pivotStatus": "model-assisted-native-visual-candidate",
       "registration": {
         "anchor": "shoulder-cannon",
@@ -519,7 +515,11 @@
       ],
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 128,
+        "y": 313
+      }
     },
     {
       "id": "broken-tusk-double-bladed-spear-neca",
@@ -1598,10 +1598,6 @@
         "x": 1081,
         "y": 662
       },
-      "muzzle": {
-        "x": 171,
-        "y": 512
-      },
       "pivotStatus": "model-assisted-native-visual-candidate",
       "registration": {
         "anchor": "shoulder-cannon",
@@ -1625,7 +1621,11 @@
       ],
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 171,
+        "y": 512
+      }
     },
     {
       "id": "jungle-plasmacaster-blast",

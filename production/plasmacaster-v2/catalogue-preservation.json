@@ -1,0 +1,54 @@
+{
+  "originalSha256": "e60f2b5b27ef53fb8ef6d9a865e367976be71f2e4857fa424e5e9a4ca8adf8cd",
+  "outputSha256": "4ca1a81918d2831545c271ca1ccd1b5a5a724704689ce249aeccf302eac54b0e",
+  "originalSheetCount": 56,
+  "outputSheetCount": 57,
+  "unchangedHistoricalWorksheetParts": 56,
+  "unchangedHistoricalFormulas": 22,
+  "originalStyleEntriesPreserved": true,
+  "originalSheetMetadataAndNamedExpressionsPreserved": true,
+  "changedOriginalPackageParts": [
+    "xl/styles.xml",
+    "xl/workbook.xml",
+    "xl/_rels/workbook.xml.rels",
+    "[Content_Types].xml"
+  ],
+  "newNativeHyperlinks": 35,
+  "newWorksheet": "Plasmacasters_20261211",
+  "output": "docs/production/Yautja_PHG_Personnalisation_Audit_Production_V138.xlsx",
+  "browserProof": {
+    "path": "production/plasmacaster-v2/browser/browser-report.json",
+    "checkedAt": "2026-12-11T18:30:42.818Z",
+    "scenarios": 7,
+    "assets": 68,
+    "sourceHashes": 936,
+    "currentSourceFilesVerified": [
+      "app/game/HuntCanvas.tsx",
+      "app/game/systems/huntCasterPairV2.ts",
+      "app/game/HunterRigPreview.tsx",
+      "app/game/data/modularWeaponKits.json",
+      "app/game/hunterPlasmacasterWorkshopV1.ts",
+      "app/game/HunterPlasmacasterWorkbenchV1.tsx",
+      "app/game/systems/weaponModelGameplay.ts"
+    ]
+  },
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-11",
+  "purpose": "Append the dated plasmacaster reconciliation without altering any historical worksheet or original style entry.",
+  "sourceRepository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceHead": "e5cc1c3c75936c6c0248cd5f6856dd48683c7f26",
+  "sourceGitBlob": "41f84131ab2afe54edce63ed9e37c4a43b88a7b4",
+  "outputBytes": 502781,
+  "authoredRange": "Plasmacasters_20261211!A1:F52",
+  "addedFormulaCount": 0,
+  "checks": {
+    "calculationSettings": "PASS: autoNoTable; iteration enabled, 100 iterations, delta 0.001",
+    "formulaRulesAuthoredRange": "PASS",
+    "worksheetSchemaOrder": "PASS: all 57 worksheet parts",
+    "fixedNativeHyperlinks": "PASS: every saved target equals its source record",
+    "savedWorkbookReopened": "PASS: Artifact Tool import and cell inspection",
+    "appendedSheetVisualReview": "PASS: rendered saved sheet reviewed at normal scale; no clipped text",
+    "documentationWhitespace": "PASS: git diff --check"
+  },
+  "preservationMethod": "The new sheet was authored and rendered with Artifact Tool; its native XML/styles were appended to the original package because a full roundtrip removed existing sheet properties. Original 56 worksheet parts remain byte-identical; original style entries, sheet metadata and named expressions are retained."
+}

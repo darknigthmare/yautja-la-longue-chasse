@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-11T18:34:20.606735+00:00",
+  "sourceParent": "e5cc1c3c75936c6c0248cd5f6856dd48683c7f26",
+  "pullRequest": 330,
+  "scope": "New V2 proof; V1 evidence unchanged. Isolated native routines, not a complete campaign run.",
+  "checks": {
+    "targeted": {
+      "command": "npm run test:plasmacaster:v2",
+      "exitCode": 0,
+      "tests": 121,
+      "passed": 121,
+      "v2PairTests": 15,
+      "log": "targeted-tests.log"
+    },
+    "browser": {
+      "command": "node scripts/qa-plasmacaster-pair-v2.mjs",
+      "exitCode": 0,
+      "passed": 7,
+      "assets": 68,
+      "bundledSources": 936,
+      "checkedAt": "2026-12-11T18:30:42.818Z",
+      "report": "browser/browser-report.json",
+      "missing": [],
+      "errors": [],
+      "configuration": {
+        "minifiedProductionReact": true,
+        "compilerStoppedBeforeBrowser": true,
+        "separateWorkshopAndHuntProcesses": true
+      }
+    },
+    "producerRegression": {
+      "passed": 2,
+      "exitCode": 0,
+      "log": "producer-tests.log"
+    },
+    "ciInputs": {
+      "passed": 5,
+      "exitCode": 0,
+      "log": "ci-inputs-tests.log"
+    },
+    "nativeCatalogue": {
+      "exitCode": 0,
+      "entries": 235,
+      "assets": 255,
+      "boundVisuals": 246,
+      "auxiliaryAssets": 9,
+      "checked": true,
+      "verifiedHuntSupportRecords": 3,
+      "verifiedPngFiles": 255,
+      "nativeBytes": 163171211,
+      "generationReviewFiles": 8,
+      "retainedGenerationImagesVerified": 15,
+      "output": "/home/agent/plasmacaster-work/yautja/app/game/data/producedArsenal.json",
+      "log": "arsenal-check.log"
+    },
+    "lintModules": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "files": 10,
+      "excludes": [
+        "app/game/HuntCanvas.tsx"
+      ],
+      "log": "lint-modules.log"
+    },
+    "lintIncludingHuntCanvas": {
+      "exitCode": 137,
+      "status": "INTERRUPTED_NOT_VALIDATED"
+    },
+    "typeScriptV2": {
+      "status": "PENDING_REMOTE_CI"
+    },
+    "runtimeInventory": {
+      "status": "PENDING_OFFICIAL_CANDIDATE_AND_INDEPENDENT_ADMISSION"
+    },
+    "diffCheck": {
+      "exitCode": 0,
+      "log": "diff-check.log"
+    },
+    "cataloguePreservation": {
+      "report": "catalogue-preservation.json",
+      "sha256": "f774c6c77e5d78ae280c675ce8d70d2d1ad617b178c79f9b8bbb0ac0aa8f8e2b",
+      "originalSheetsUnchanged": 56,
+      "sheetsAfter": 57,
+      "formulasRetained": 22,
+      "nativeHyperlinksAdded": 35
+    }
+  },
+  "artisticStatus": "not-certified-1-to-1",
+  "newAuthoredSprites": 0,
+  "nativePublicAssetsModified": [],
+  "limitations": [
+    "Existing reference body and side-view Wolf cannon assets; no certified opposite view.",
+    "Far muzzle partly occluded in some aim poses.",
+    "No animated conversion to Wolf pistol.",
+    "No Wolf recoil slide, new sound bank, or full campaign qualification.",
+    "Boar remains monobloc.",
+    "Fold angles, servo timing, alternate/salvo cost and cadence are project tuning, not measured film data."
+  ],
+  "sourceSha256": {
+    ".github/workflows/produced-arsenal-assets.yml": "5ba36f4a0505c331d9a624d93a21891b185a84e92af554a63c5108b19afa0fd3",
+    "app/game/HuntCanvas.tsx": "54b66a2fc8777846f695e4cfa2a739d38af55fe3a4ffc31e92b34ea16181b052",
+    "app/game/HunterPlasmacasterWorkbenchV1.tsx": "a59bf02243cfe82ce37653aec5f1ed5f36f80e4fe8dce405ae7410427b5984a7",
+    "app/game/HunterRigPreview.tsx": "7f51916e071332af7e33f951e94ac12bdf6a13eae1c72d49b8662259265e5589",
+    "app/game/data/modularWeaponKits.json": "9bdbc120b6be69755cb65ff1a334e8f1a1eae54133aa7329fa9468ab4fce2002",
+    "app/game/data/producedArsenal.json": "975e66e712c822f80f56bcf3f78a94e21bfe4675f85be5c23c32d6c39bcc2940",
+    "app/game/hunterAssembliesV188.ts": "e1d77477f012b858917f285296bd9a2142a8aabf9ac10ba6c2ec530bbc9996db",
+    "app/game/hunterPlasmacasterWorkshopV1.ts": "18f4cf3c22b111cced51bb1c52e9a1bb6cb60eb40f9f3133f52c1a3f9eeabc51",
+    "app/game/systems/huntCasterPairV2.ts": "2bfcc8d6d51c0f4719bc3ef6d3028910eb5b0f78372bfab7500989146c70dec9",
+    "app/game/systems/weaponModelGameplay.ts": "8df8e443234ad5d11a0f4fd57e1a4072a316c0d70270bf680e2a0566073a4552",
+    "app/game/userHunterVariants.ts": "41f8161c3f2f70d95325e9ad46a3a96cb8b9167caca199e829c7a068eab49c49",
+    "package.json": "3c0e2f909a07f2800bdda594ee83b141047bebcceb294491fcfd2c99bb4fcbbe",
+    "production/modular-weapons-20261207/spec.json": "50e1e754c549ab713d969a901622d1e40d127d15f2168425cc6064531186e067",
+    "production/plasmacaster-v2/muzzle-registration.json": "63a7dfe77cb0db5c4320d44cb7b6e291a33a0f25a071acec7b259fa8208c0f26",
+    "scripts/build-produced-arsenal-manifest.py": "9cdac0905280944dbe1d4141b632b9298edf4ed0f3fdffc9180f653e36b537fe",
+    "scripts/qa-plasmacaster-pair-v2.mjs": "798c057e8286aafdbed6541eeea841a0dc8077b5d4c32dbd0f9e3aebf3dcaa35",
+    "scripts/runtime-v113-inputs.json": "3a7c003cfb9403bc6ae1cbcd7cc5c2a67a16aae4b27a972425bd993c17a4f0fc",
+    "tests/browser/plasmacaster-pair-v2.fixture.tsx": "63d9ef9924e9779028a49e21281b588cfd86f6e16c75cd79711f6618dd5adce4",
+    "tests/hunt-caster-pair-v2.test.mjs": "5763707b28d1f50f45cf809d7ab9f2899be00ea000a65d804806a87cfc039e14",
+    "tests/hunt-jump-assist-runtime.test.mjs": "af971b09baa90c5224fe00b57779fd5b07e62a99a152d209b202c003a5c44277",
+    "tests/hunter-rig-origin.test.mjs": "f2e37b118149a276bbf287b93937a223c3d651e5ab0315f9285ab1b82faa92cc",
+    "tests/produced-arsenal-pipeline.test.mjs": "b8d97b9c6f3d150dae75ab8817d43886fa2e907aaf8197b874c12c446c930f7f"
+  },
+  "evidenceSha256": {
+    "arsenal-check.log": "b31cd1d03413dfcf3fd8dfadb38a2cd16baf35ae34d054756754e249ebc1dbc3",
+    "browser/wolf-atelier-mobile.png": "6281429086f483a2381584b4c9fdd3451b4553692e0ebcf59e6365fe88c82379",
+    "browser/wolf-atelier-salve.png": "2b3d02cb6e5bb9bfc2e56afaa145f9bf139fe7812f6d890097be1d0aad881913",
+    "browser/wolf-replie-droite.png": "b1df7d728e7c31453ffb3bed539dc8582015efb53e378d892479e99d0e8b8de0",
+    "browser/wolf-replie-gauche.png": "601fc1d32dc3061266b8cbaa0427b26f01906ecd3b3199915fbb76aecdd8b885",
+    "browser/wolf-salve-droite.png": "b052bdff187f3b37b82e7525715cc8c8c3c913b75d9c19d4cc238acd08cc0540",
+    "browser/wolf-salve-gauche.png": "6ef37ae14c5f3e439502e6b34105243f68a57a5707b13018c875ac3a3d6a36a3",
+    "browser/wolf-visee-droite.png": "18ceb37d00ff094f31a91cf030f8b1ca4709b6ed83deab0eae15bc0faef4b79d",
+    "browser/wolf-visee-gauche.png": "61e26e6d601ca6f72a6773ec82b89715e46eff979623a8e592354353ecd8e909",
+    "browser-run.log": "b48e134a8ea2e4b4f1a1e62a7d5510412fff813ff025d991966e5ebd2e5db063",
+    "ci-inputs-tests.log": "834d2ba850857d71b27dcf2f278506de2d43fdd86c6a30e1a4375892dc5ceee5",
+    "lint-modules.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "producer-tests.log": "4294173e5f40ba637ee9b9c51c2d462749af1a96b30a18cd1a813cb0f461611f",
+    "targeted-tests.log": "957dfbbe24490b20eca590e8b3bb4e4f2a33cc5d2470e6c52d502c318ac4adae"
+  }
+}
