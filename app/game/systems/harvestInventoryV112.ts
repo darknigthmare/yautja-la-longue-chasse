@@ -1,3 +1,4 @@
+import { normalizeFieldToolPostReceiptV2, type FieldToolPostReceiptV2 } from "./fieldToolPostV2.ts";
 import type { ArmorId, MissionId, PlayerInventory, SaveGame } from "../types";
 import { anatomyPartsV112, isStrictAnatomyPartV281 } from "./anatomyHarvestV112.ts";
 import {normalizeAnatomyClaimV282,anatomyItemsConflictV282,anatomyPartialMeasuresV282,anatomyFootprintV282,type AnatomyClaimV282} from "./anatomyProfilesV282.ts";
@@ -36,7 +37,9 @@ export interface FieldToolServiceV1 {
   status: "working" | "paused" | "ready" | "received";
   workDone: number;
   revision: number;
-  lastAction: "deposit" | "work" | "pause" | "resume" | "receive";
+  lastAction: "deposit" | "work" | "pause" | "resume" | "receive" | "take-charge";
+  /** Missing means the historical post was not recorded; never infer its origin. */
+  postV2?: FieldToolPostReceiptV2;
   materials: Array<{speciesId:string;partId:string;label:string;count:number;qualityTotal:number}>;
 }
 export interface HarvestInventoryV112 {
@@ -95,13 +98,15 @@ export function normalizeFieldSpecimenV112(raw:unknown): FieldSpecimenV112 | nul
   };
 }
 export function normalizeFieldToolServiceV1(raw:unknown):FieldToolServiceV1|null {
-  if(!object(raw) || Object.keys(raw).length!==8 || raw.version!==1 || raw.id!=="flaying-tool-reinforcement-v1" ||
+  if(!object(raw) || Object.keys(raw).length!==(raw.postV2===undefined?8:9) || raw.version!==1 || raw.id!=="flaying-tool-reinforcement-v1" ||
     !["bone","CL7","CL15"].includes(String(raw.source)) ||
     !["working","paused","ready","received"].includes(String(raw.status)) ||
-    !["deposit","work","pause","resume","receive"].includes(String(raw.lastAction)) ||
+    !["deposit","work","pause","resume","receive","take-charge"].includes(String(raw.lastAction)) ||
     !Number.isSafeInteger(raw.workDone) || !bounded(raw.workDone,0,3) ||
     !Number.isSafeInteger(raw.revision) || !bounded(raw.revision,0,Number.MAX_SAFE_INTEGER) ||
     !Array.isArray(raw.materials) || raw.materials.length<1 || raw.materials.length>2) return null;
+  const postV2=raw.postV2===undefined?undefined:normalizeFieldToolPostReceiptV2(raw.postV2);
+  if(raw.postV2!==undefined&&!postV2)return null;
   const source=raw.source as FieldToolServiceV1["source"];
   const status=raw.status as FieldToolServiceV1["status"];
   const lastAction=raw.lastAction as FieldToolServiceV1["lastAction"];
@@ -109,9 +114,10 @@ export function normalizeFieldToolServiceV1(raw:unknown):FieldToolServiceV1|null
     (raw.revision===0)!==(lastAction==="deposit") ||
     raw.revision<raw.workDone ||
     (status==="received")!==(lastAction==="receive") ||
-    (status==="paused" && lastAction!=="pause") ||
-    (status==="ready" && lastAction!=="work") ||
-    (status==="working" && !["deposit","work","resume"].includes(lastAction))) return null;
+    (lastAction==="take-charge" && (!postV2||postV2.origin!=="unrecorded"||status==="received")) ||
+    (status==="paused" && !["pause","take-charge"].includes(lastAction)) ||
+    (status==="ready" && !["work","take-charge"].includes(lastAction)) ||
+    (status==="working" && !["deposit","work","resume","take-charge"].includes(lastAction))) return null;
   const materials:FieldToolServiceV1["materials"]=[];
   for(const entry of raw.materials) {
     if(!object(entry) || Object.keys(entry).length!==5 ||
@@ -125,7 +131,8 @@ export function normalizeFieldToolServiceV1(raw:unknown):FieldToolServiceV1|null
       count:entry.count,qualityTotal:entry.qualityTotal});
   }
   if(materials.reduce((sum,row)=>sum+row.count,0)!==2)return null;
-  return {version:1,id:"flaying-tool-reinforcement-v1",source,status,workDone:raw.workDone,revision:raw.revision,lastAction,materials};
+  return {version:1,id:"flaying-tool-reinforcement-v1",source,status,workDone:raw.workDone,revision:raw.revision,lastAction,materials,
+    ...(postV2?{postV2}:{})};
 }
 
 /** Missing additive data migrates empty; present malformed/future data is refused. */

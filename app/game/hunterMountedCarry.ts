@@ -2,6 +2,7 @@ import { multiplyAffine, transformPoint, type AffineMatrix, type HunterRigFrame,
 import { HUNTER_WEAPONS_V3 } from "./hunterVisuals";
 import { producedArsenalVisualFor, type ProducedArsenalBounds } from "./producedArsenal";
 import type { HunterAppearance, WeaponId } from "./types";
+import { CLAN_LEADER_TENTACLE_V264 } from "./hunterClanLeaderTentacleV266";
 import { hunterWeaponIsCarried } from "./systems/huntSystems";
 
 export interface MountedWeaponCarryLayer {
@@ -47,6 +48,9 @@ export function mountedHunterCarryLayers(appearance: HunterAppearance, weaponIds
   const occupied = { back: 0, hip: 0 };
   return [...new Set(weaponIds)].filter(isMountedHandWeapon).flatMap(equipmentId => {
     const visual = producedArsenalVisualFor(appearance, equipmentId, equipmentId === "whip" ? "coiled" : "folded");
+    // The explicit right socket remains on its arm while hands are free.
+    // Historical left selections retain their existing carry presentation.
+    if (visual?.id === CLAN_LEADER_TENTACLE_V264.visualId && visual.registration.wristSide === "right") return [];
     const fallback = BUILT_IN_CARRY[equipmentId as keyof typeof BUILT_IN_CARRY];
     if (!visual && !fallback) return [];
     const src = visual?.src ?? fallback!.src;

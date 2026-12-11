@@ -31,7 +31,7 @@ const built=await build({entryPoints:[path.join(root,"tests/browser/field-tool-s
       'import {forgeReinforcedFieldToolV1} from "./systems/fieldToolForgeV1";\n'+
       'import {actFieldToolServiceV1} from "./systems/fieldToolServiceV1";\n'+
       'import {loadActiveHuntSave} from "./systems/activeHuntSave";\n'+
-      'export function makeConservationCallback(h){const {saveRef,entry,screen,settingsOpen,archiveTransferBusy,archiveRecoveryIssue,campaignSaveBusy,activeHuntSessionRef,persistSocialProgress}=h; return '+expression+';}'}));
+      'export function makeConservationCallback(h){const {saveRef,entry,screen,settingsOpen,archiveTransferBusy,archiveRecoveryIssue,campaignSaveBusy,activeHuntSessionRef,persistSocialProgress,readFieldToolPostV2}=h; return '+expression+';}'}));
   }}]});
 const assets=new Map(built.outputFiles.map(file=>["/"+path.basename(file.path),file.text]));
 const server=http.createServer((request,response)=>{
@@ -43,7 +43,7 @@ const server=http.createServer((request,response)=>{
 await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE??"/usr/bin/google-chrome",headless:true,args:["--no-sandbox"]});
 const report={source:sourceCommit,expectedSourceCommit:expectedSourceCommit??null,sourceIdentity:"git-checkout-head",host:"ConservationPanelV112 + extracted GameClient callback + native writer/localStorage",
-  fullGameClient:false,preparedCorpseProximity:true,cases:[],errors:[]};
+  fullGameClient:false,preparedCorpseProximity:true,preparedNativeHomeworldPost:true,playedTravel:false,cases:[],errors:[]};
 try{
   for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
     const context=await browser.newContext({viewport});const page=await context.newPage();
@@ -74,6 +74,12 @@ try{
     await page.getByRole("button",{name:"Salle des trophées",exact:true}).click();
     assert.equal(await page.getByRole("button",{name:"Reprendre le travail sans frais",exact:true}).isDisabled(),true);
     await page.getByRole("button",{name:"Armurerie",exact:true}).click();
+    await page.getByRole("button",{name:"Préparer la présence aux Forges",exact:true}).click();
+    await page.getByText("Rejoins le poste de dépôt indiqué",{exact:false}).waitFor();
+    assert.equal(await page.getByRole("button",{name:"Reprendre le travail sans frais",exact:true}).isDisabled(),true);
+    await page.reload();await page.locator('[data-field-tool-service-v1="paused"]').waitFor();
+    assert.equal(await page.getByRole("button",{name:"Reprendre le travail sans frais",exact:true}).isDisabled(),true);
+    await page.getByRole("button",{name:"Préparer le retour chez l’artisan",exact:true}).click();
     await page.getByRole("button",{name:"Reprendre le travail sans frais",exact:true}).click();
     await page.getByRole("button",{name:"Effectuer un geste de forge",exact:true}).click();
     await page.getByRole("button",{name:"Effectuer un geste de forge",exact:true}).click();
@@ -90,8 +96,39 @@ try{
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
     assert.equal(overflow,false,"no horizontal overflow");
     await page.locator("[data-field-tool-service-v1]").screenshot({path:path.join(out,"received-"+viewport.width+".png")});
-    report.cases.push({viewport,status:"passed",checks:["deposit","ownership","availability","deposited-tool-hud","received-tool-hud","write-refused","lost-ack-gesture","pause","stale-write-refused","reload","remote-post-refused","resume","three-gestures","lost-ack-receive","native-reload"],horizontalOverflow:overflow});
+    report.cases.push({viewport,status:"passed",checks:["deposit","ownership","availability","deposited-tool-hud","received-tool-hud","write-refused","lost-ack-gesture","pause","stale-write-refused","reload","remote-post-refused","different-native-post-refused","different-post-reload-refused","return-to-deposit-post","resume","three-gestures","lost-ack-receive","native-reload"],horizontalOverflow:overflow});
     await context.close();
+    const legacyContext=await browser.newContext({viewport}),legacy=await legacyContext.newPage();
+    legacy.on("pageerror",error=>report.errors.push(error.message));
+    await legacy.goto("http://127.0.0.1:"+server.address().port+"/?legacy=1");
+    await legacy.locator('[data-field-tool-service-v1="paused"]').waitFor();
+    const takeover=legacy.getByRole("button",{name:"Reprendre cette commande ici",exact:true});
+    assert.equal(await legacy.getByRole("button",{name:"Reprendre le travail sans frais",exact:true}).isDisabled(),true);
+    await legacy.getByRole("button",{name:"Refuser la prochaine écriture",exact:true}).click();
+    await takeover.click();await legacy.getByText(/Travail non confirmé/).waitFor();
+    assert.equal(await takeover.isVisible(),true);
+    await legacy.getByRole("button",{name:"Perdre le prochain accusé",exact:true}).click();
+    await takeover.click();await legacy.locator("[data-field-tool-post-v2]").waitFor();
+    await legacy.getByText("Origine de la commande non consignée",{exact:false}).waitFor();
+    await legacy.reload();await legacy.locator('[data-field-tool-service-v1="paused"]').waitFor();
+    assert.equal(await takeover.count(),0);
+    await legacy.getByRole("button",{name:"Préparer la présence aux Forges",exact:true}).click();
+    assert.equal(await legacy.getByRole("button",{name:"Reprendre le travail sans frais",exact:true}).isDisabled(),true);
+    await legacy.getByRole("button",{name:"Préparer le retour chez l’artisan",exact:true}).click();
+    await legacy.getByRole("button",{name:"Reprendre le travail sans frais",exact:true}).click();
+    await legacy.getByRole("button",{name:"Effectuer un geste de forge",exact:true}).click();
+    await legacy.getByRole("button",{name:"Effectuer un geste de forge",exact:true}).click();
+    await legacy.getByRole("button",{name:"Reprendre l’outil et poser le renfort",exact:true}).click();
+    await legacy.reload();await legacy.locator('[data-field-tool-service-v1="received"]').waitFor();
+    const summaryLegacy=legacy.locator("[data-service-summary]");
+    assert.equal(await summaryLegacy.getAttribute("data-stock"),"3");
+    assert.equal(await summaryLegacy.getAttribute("data-work"),"3");
+    assert.equal(await summaryLegacy.getAttribute("data-condition"),"60");
+    assert.equal(await summaryLegacy.getAttribute("data-available"),"true");
+    await legacy.locator("[data-field-tool-service-v1]").screenshot({path:path.join(out,"legacy-received-"+viewport.width+".png")});
+    report.cases.push({viewport,status:"passed",journey:"unrecorded-origin-take-charge",
+      checks:["explicit-choice-required","take-charge-write-refused","take-charge-lost-ack","origin-not-invented","bound-post-reload","different-post-refused","one-payment","retained-work","receive"]});
+    await legacyContext.close();
   }
   assert.deepEqual(report.errors,[]);
 }catch(error){report.failure=error.stack??String(error);throw error;}

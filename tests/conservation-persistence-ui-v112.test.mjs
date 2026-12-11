@@ -12,6 +12,8 @@ const compiled=await build({stdin:{contents:`export * from "./app/game/save";exp
 export * from "./app/game/systems/mimicrySaveReferencesV276";
 export {forgeReinforcedFieldToolV1} from "./app/game/systems/fieldToolForgeV1";
 export {actFieldToolServiceV1} from "./app/game/systems/fieldToolServiceV1";
+export {fieldToolPostPresenceV2} from "./app/game/systems/fieldToolPostAccessV2";
+export {prepareHomeworldFieldToolPostV2} from "./tests/helpers/field-tool-post-v2";
 export {confirmedMainlineYearV1} from "./app/game/systems/galacticChronologyV1";
 export {historicalDepartureOnArrivalV1} from "./app/game/systems/historicalDepartureV1";
 export {temporalDepartureWarningV1,temporalDeparturePreflightBlockV1,temporalHistoricalSaveIntegrityV1,temporalConsentMatchesV1,temporalWarningFingerprintV1} from "./app/game/systems/temporalDepartureWarningV1";
@@ -105,11 +107,13 @@ test("the lifecycle browser harness binds its real callbacks and persists extrac
 });
 
 function harness(confirm=true){
-  const base=api.defaultSave("2026-10-28T00:00:00.000Z");base.profile.clanMarks=100;base.inventory.fieldToolIds=["flaying-tool"];
+  const base=api.prepareHomeworldFieldToolPostV2(api.defaultSave("2026-10-28T00:00:00.000Z"),"market-armory");base.profile.clanMarks=100;base.inventory.fieldToolIds=["flaying-tool"];
   base.inventory.harvestV112.specimens=[{...specimen}];
   const saveRef={current:base},updates=[];
   const bindings={...api,saveRef,entry:{ownerCreatedAt:base.createdAt},activeHuntSessionRef:{current:null},loadActiveHuntSave:()=>({save:null,failure:null}),screen:"trophies",settingsOpen:false,archiveTransferBusy:false,archiveRecoveryIssue:null,campaignSaveBusy:false,
     persistSocialProgress(update){updates.push(update);if(!confirm)return false;saveRef.current={...saveRef.current,...update};return true;}};
+  bindings.readFieldToolPostV2=current=>api.fieldToolPostPresenceV2(current,{
+    site:bindings.screen==="armory"?"homeworld":"remote",selectedShipId:"",observation:null});
   const handler=callback("performConservationActionV112",bindings);
   return {handler,bindings,saveRef,updates,base};
 }
