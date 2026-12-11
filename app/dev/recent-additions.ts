@@ -24,11 +24,11 @@ export interface DevRecentAddition {
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
     id: "reserve", title: "Réserve · Préparer, larguer, chasser", access: "session",
-    summary: "Les six étapes de préparation, le marché de stase, la capture de faune et les terrains hybrides réunis dans un nouvel essai.",
-    keywords: ["parachutes", "cinématique", "caissons", "capture", "canopée", "habitat", "28 secteurs"],
+    summary: "Prépare une chasse, transporte tes prises vivantes et retrouve huit espèces des Isles avec leurs proportions et leurs vues de profil ou de trois-quarts.",
+    keywords: ["parachutes", "cinématique", "caissons", "capture", "canopée", "habitat", "28 secteurs", "Isles", "jaguar", "faune native"],
     steps: ["Choisis un monde, puis une capture de faune locale ou un caisson au marché. Le registre démarre vide.", "Règle les armes, l’avance des proies et l’insertion. Lis le manifeste avant de confirmer.", "Joue le largage, traverse les secteurs, capture ou chasse, puis reviens au point d’extraction. Recommencer remet le registre à zéro."],
-    scope: "Rang Élite, coque et 3 000 marques sont préparés pour l’essai. Les compagnons restent soumis à leur recrutement ; aucun captif ni retour n’est prérempli.",
-    source: "docs/gameplay/reserve-hunt-habitat-v4.md",
+    scope: "Rang Élite, coque et 3 000 marques sont préparés pour l’essai. Les compagnons restent soumis à leur recrutement ; aucun captif ni retour n’est prérempli. Les huit animaux des Isles disposent de vues fixes ; leurs cycles d’animation restent à compléter.",
+    source: "docs/gameplay/RESERVE_CONTINUATION_V9_2026-12-11.md",
     action: { destinationId: "dev-reserve-hunt", label: "Ouvrir la Réserve de test" },
   },
   {

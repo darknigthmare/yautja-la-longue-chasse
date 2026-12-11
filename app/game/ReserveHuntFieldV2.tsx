@@ -12,6 +12,8 @@ import ReserveHuntHabitatLayerV1, { reserveHuntHabitatAssetsV1, reserveHuntHabit
 import ReserveHuntCanopyOverlayV1 from "./ReserveHuntCanopyOverlayV1";
 import ReserveHuntDeploymentSceneV1, { RESERVE_DEPLOYMENT_CARGO_ART_V1 } from "./ReserveHuntDeploymentSceneV1";
 import ReserveHuntActorArtV5, { type ReserveHuntActorArtPropsV5 } from "./ReserveHuntActorArtV5";
+import { reserveHuntRequiredAssetSourcesV9 } from "./systems/reserveHuntRequiredAssetsV9";
+import { reserveIslesNativeWorldSizeV9 } from "./systems/reserveIslesNativeArtV9";
 import { observeReserveOriginalFaunaActionsV7, reserveOriginalFaunaFieldActionV7 } from "./systems/reserveOriginalFaunaActionTimelineV7";
 import { reserveOriginalFaunaActionsV7 } from "./systems/reserveOriginalFaunaActionsV7";
 import { useMenuGamepad } from "./useMenuGamepad";
@@ -439,12 +441,16 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   useEffect(() => {
     let active = true;
     const world = reserveHuntWorldV2(initial.worldId)!;
-    const sources = [...new Set([NATIVE_FLOOR_SRC, shipProfileAssetPath(initial.shipId), ...world.scenes.flatMap(scene => [scene.background, ...scene.props.map(prop => prop.art)]),
+    const sources = reserveHuntRequiredAssetSourcesV9({
+      preyArt: initial.prey.map(prey => reservePreyV1(prey.definitionId)!.art),
+      baseUrl: document.baseURI,
+      observedSources: Array.from(viewRef.current?.querySelectorAll<HTMLImageElement>("img") ?? []).map(img => img.currentSrc || img.src),
+      requiredSources: [NATIVE_FLOOR_SRC, shipProfileAssetPath(initial.shipId), ...world.scenes.flatMap(scene => [scene.background, ...scene.props.map(prop => prop.art)]),
       ...(initial.deploymentV1 ? [RESERVE_DEPLOYMENT_CARGO_ART_V1] : []),
       ...(initial.hybrid?.habitat ? reserveHuntHabitatAssetsV1(world, initial.hybrid.habitat.version) : []),
       PLATFORM_SUPPORT_ART[initial.worldId === "khar-duun" ? "desert" : initial.worldId === "iskhel" ? "ice" : "jungle"].src,
-      ...Array.from(viewRef.current?.querySelectorAll<HTMLImageElement>("img") ?? []).map(img => img.currentSrc || img.src),
-      ...initial.prey.map(prey => reservePreyV1(prey.definitionId)!.art.src), ...initial.supports.map(actor => supportArt(actor, latest.current.save)?.src).filter((src): src is string => !!src)])];
+      ...initial.supports.map(actor => supportArt(actor, latest.current.save)?.src).filter((src): src is string => !!src)],
+    });
     Promise.all(sources.map(src => new Promise<void>((resolve, reject) => {
       const image = new Image(); image.onload = () => image.naturalWidth ? resolve() : reject(new Error(src));
       image.onerror = () => reject(new Error(src)); image.src = src;
@@ -849,6 +855,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         {scene.id === world.escape.sceneId && (() => { const point = reserveSceneProjectV2(scene, world.escape); return <div className={styles.escape} style={{ left: point.x, top: point.y }}><i /><span>VOIE D’ÉVASION</span></div>; })()}
         {localPrey.map(prey => {
           const definition = reservePreyV1(prey.definitionId)!, motion = hybrid.actors[prey.id], contact = contactById.get(prey.id)!;
+          const nativeSize = reserveIslesNativeWorldSizeV9(definition.art);
           const originalFauna = reserveOriginalFaunaActionsV7(definition.art.src, definition.art.nativeFrame?.rect);
           const faunaAction = originalFauna ? reserveOriginalFaunaFieldActionV7(snapshot, faunaTimeline, prey.id) : null;
           const hit = originalFauna ? faunaAction?.pose === 'hurt'
@@ -867,8 +874,10 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
             <i className={styles.shadow} style={{ opacity: 1 - clamp(motion.z / 700, 0, .8) }} />
             <div className={styles.actorArt} style={{ bottom: motion.z, opacity: prey.status === "dead" ? .45 : 1, filter: hit ? "brightness(1.7)" : undefined }}>
               <FieldArt art={definition.art} definitionId={definition.id} tick={snapshot.tick} reducedMotion={props.reducedMotion}
+                view={scene.mode === 'isometric' ? 'quarter' : 'side'}
                 facing={prey.facing} direction={direction} captivityCue={contact.visibility === "visible"} attackKind={attack?.kind} attackAgeTicks={attack ? snapshot.tick - attack.startedTick : 0}
-                {...(faunaAction ?? {})} pose={pose} width={definition.species === "human" ? 145 : 168} />
+                {...(faunaAction ?? {})} pose={pose} width={nativeSize?.width ?? (definition.species === "human" ? 145 : 168)}
+                maxHeight={nativeSize?.maxHeight} />
               <DropDevice transport={prey.transport} visible={prey.status === "descending"} />
               {prey.status === "captured" && <div className={styles.stasisCage}><span>STASE</span></div>}
               {hit && <span className={styles.impact} data-reserve-impact={hybrid.lastAttack?.kind} />}

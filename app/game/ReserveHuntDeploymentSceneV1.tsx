@@ -9,6 +9,8 @@ import { solveHunterRig, type HunterRigFrame } from "./hunterRig";
 import { sampleYautjaFaceV267 } from "./facialPerformanceV267";
 import { reserveArtNativeFrameStyleV1 } from "./reserveArtFrameV1";
 import ReserveHuntActorArtV5, { type ReserveHuntActorArtPropsV5 } from "./ReserveHuntActorArtV5";
+import { reserveIslesNativeWorldSizeV9 } from "./systems/reserveIslesNativeArtV9";
+import { reserveHuntArtGeometryV5, resolveReserveHuntArtPresentationV5 } from "./systems/reserveHuntArtPresentationV5";
 import type { SaveGame } from "./types";
 import type { ExpeditionMemberId } from "./systems/planetInsertion";
 import { reserveHuntPlayerPresentationV1, reserveHuntAcolytePresentationV1, reserveHuntEquipmentReadoutV1 } from "./systems/reserveHuntPresentationV1";
@@ -21,7 +23,7 @@ import type { ReserveHuntFieldV1, ReserveFieldSupportV1 } from "./systems/reserv
 import { reserveHuntDeploymentHeightV1, type ReserveHuntDeploymentReadoutV1, type ReserveHuntDeploymentEventReadoutV1 } from "./systems/reserveHuntDeploymentV1";
 import { reserveHuntSceneV2, reserveSceneBoundsV2, reserveSceneProjectV2 } from "./systems/reserveHuntWorldsV2";
 import { reserveDeploymentBodyBoundsV2, reserveDeploymentCalloutsV2, reserveDeploymentFocusCutoutV2,
-  reserveDeploymentScreenRectV2, type DeploymentRectV2 } from "./systems/reserveHuntDeploymentCompositionV2";
+  reserveDeploymentScreenRectV2, type DeploymentBodyV2, type DeploymentRectV2 } from "./systems/reserveHuntDeploymentCompositionV2";
 import styles from "./ReserveHuntDeploymentSceneV1.module.css";
 
 export const RESERVE_DEPLOYMENT_CARGO_ART_V1 = "/game/clan-war/v240/terrain/mission-cargo-crate-ground.png";
@@ -73,7 +75,8 @@ function useDeploymentHudBounds(active: boolean, width: number, height: number) 
   return { sequenceRef: sequence, headingRef: heading, manifestRef: manifest, readoutRef: readout, rects };
 }
 
-function bodySize(event: Event, field: ReserveHuntFieldV1, save: SaveGame) {
+type BodySize = { width: number; height: number; nativeBounds?: DeploymentRectV2 };
+function bodySize(event: Event, field: ReserveHuntFieldV1, save: SaveGame): BodySize {
   if (event.kind === "player") return { width: 132, height: 198 };
   if (event.kind === "cargo") return { width: 118, height: 132 };
   const support = event.kind === "support" ? field.supports.find(actor => actor.id === event.id) : undefined;
@@ -81,10 +84,38 @@ function bodySize(event: Event, field: ReserveHuntFieldV1, save: SaveGame) {
   const prey = event.kind === "prey" ? field.prey.find(actor => actor.id === event.id) : undefined;
   const definition = prey && reservePreyV1(prey.definitionId);
   const art = support ? supportArt(support, save) : definition?.art;
+  const nativeSize = definition && reserveIslesNativeWorldSizeV9(definition.art);
+  if (nativeSize && prey && definition) {
+    const scene = reserveHuntSceneV2(field.worldId, field.hybrid?.actors[prey.id]?.sceneId);
+    const presentation = resolveReserveHuntArtPresentationV5({ art: definition.art, definitionId: definition.id,
+      view: scene?.mode === 'isometric' ? 'quarter' : 'side', facing: prey.facing, pose: 'idle', tick: field.tick });
+    const geometry = reserveHuntArtGeometryV5(presentation, nativeSize.width, nativeSize.maxHeight);
+    return { width: nativeSize.width, height: nativeSize.maxHeight, nativeBounds: geometry ? {
+      x: (presentation.flipX < 0 ? geometry.width - geometry.left - geometry.spriteWidth : geometry.left) - geometry.width / 2,
+      y: geometry.top - geometry.height, width: geometry.spriteWidth, height: geometry.spriteHeight,
+    } : undefined };
+  }
   const width = support ? support.kind === "mount" ? 220 : 135 : definition?.species === "human" ? 145 : 168;
   const nativeFrame = art && reserveArtNativeFrameStyleV1(art, width);
   return nativeFrame ? { width: Number(nativeFrame.width), height: Number(nativeFrame.height) }
     : { width, height: art?.kind === "sheet" ? width * .75 : 160 };
+}
+
+/** Native quarter views extend below the projected ground origin. Reserve
+ * their real crop as well as the stable footprint, rotated around the existing
+ * CSS pivot; this changes only callouts and foreign transport cutouts. */
+function visualBodyBounds(body: DeploymentBodyV2 & BodySize): DeploymentRectV2 {
+  const bounds = reserveDeploymentBodyBoundsV2(body), frame = body.nativeBounds;
+  if (!frame) return bounds;
+  const radians = body.sway * Math.PI / 180, cosine = Math.cos(radians), sine = Math.sin(radians);
+  const points = [frame.x, frame.x + frame.width].flatMap(x => [frame.y, frame.y + frame.height].map(y => {
+    const fromPivot = y + body.height * .1;
+    return { x: body.x + x * cosine - fromPivot * sine,
+      y: body.feetY - body.height * .1 + x * sine + fromPivot * cosine };
+  }));
+  const left = Math.min(bounds.x, ...points.map(point => point.x)), top = Math.min(bounds.y, ...points.map(point => point.y));
+  return { x: left, y: top, width: Math.max(bounds.x + bounds.width, ...points.map(point => point.x)) - left,
+    height: Math.max(bounds.y + bounds.height, ...points.map(point => point.y)) - top };
 }
 
 /** A brief authored landing uses the existing bones and registered equipment.
@@ -143,6 +174,7 @@ function ActorBody({ event, field, save, reducedMotion, speed }: { event: Event;
   if (event.kind === "prey") {
     const actor = field.prey.find(item => item.id === event.id), definition = actor && reservePreyV1(actor.definitionId);
     if (!actor || !definition) return null;
+    const nativeSize = reserveIslesNativeWorldSizeV9(definition.art);
     const moving = !airborne && actor.status === "active" && speed > 1;
     const pose = actor.status === 'dead' ? 'dead' : actor.status === 'stunned' ? 'restrained' : actor.status === 'captured' ? 'stasis' : moving ? 'walk' : 'idle';
     const look = field.hybrid?.tactics?.prey[actor.id], scene = reserveHuntSceneV2(field.worldId, field.hybrid?.actors[actor.id]?.sceneId);
@@ -150,7 +182,8 @@ function ActorBody({ event, field, save, reducedMotion, speed }: { event: Event;
       ? { x: (look.lookX - look.lookY) * .72, y: (look.lookX + look.lookY) * .36 }
       : { x: look.lookX, y: scene.mode === 'belt' ? look.lookY * .48 : 0 } : undefined;
     return <NativeArt art={definition.art} definitionId={definition.id} facing={actor.facing} pose={pose} tick={field.tick}
-      reducedMotion={reducedMotion} direction={direction} width={definition.species === "human" ? 145 : 168} />;
+      view={scene?.mode === 'isometric' ? 'quarter' : 'side'} reducedMotion={reducedMotion} direction={direction}
+      width={nativeSize?.width ?? (definition.species === "human" ? 145 : 168)} maxHeight={nativeSize?.maxHeight} />;
   }
   if (event.kind === "support") {
     const actor = field.supports.find(item => item.id === event.id);
@@ -239,7 +272,10 @@ export default function ReserveHuntDeploymentSceneV1({ field, save, readout, vie
     const sway = event.height > 0 && !reducedMotion ? Math.sin((tick - event.releaseTick) / 15) * (event.phase === "braking" ? 2.2 : 4) : 0;
     const body = { id: event.id, x: projected.x, feetY: projected.y - visualHeight, ...bodySize(event, field, save),
       sway, depth: Math.round(projected.depth) + 105, order };
-    return { event, point: projected, landing: reserveSceneProjectV2(scene, event), sceneId, hidden, visualHeight, body };
+    const visualBounds = visualBodyBounds(body);
+    const protectedBody = body.nativeBounds ? { ...body, x: visualBounds.x + visualBounds.width / 2,
+      feetY: visualBounds.y + visualBounds.height, width: visualBounds.width, height: visualBounds.height, sway: 0 } : body;
+    return { event, point: projected, landing: reserveSceneProjectV2(scene, event), sceneId, hidden, visualHeight, body, visualBounds, protectedBody };
   });
   const preyStage = readout.stage === "prey" || readout.stage === "head-start";
   const desired = actors.filter(actor => readout.focusActorIds.includes(actor.event.id) && actor.sceneId === scene.id
@@ -272,7 +308,7 @@ export default function ReserveHuntDeploymentSceneV1({ field, save, readout, vie
   const freefall = actors.some(actor => !actor.hidden && actor.event.phase === "freefall");
   const visibleActors = actors.filter(actor => !actor.hidden);
   const composition = reserveDeploymentCalloutsV2({ viewport, actors: visibleActors.map(actor => {
-    const body = reserveDeploymentScreenRectV2(reserveDeploymentBodyBoundsV2(actor.body), { ...camera, shake });
+    const body = reserveDeploymentScreenRectV2(actor.visualBounds, { ...camera, shake });
     return { id: actor.event.id, body, anchor: { x: body.x + body.width / 2, y: body.y + body.height * .42 },
       focal: actor.event.id === active?.event.id, priority: actor.event.kind === "player" ? 0
         : actor.event.kind === "support" ? 1 : actor.event.kind === "cargo" ? 2 : 3 };
@@ -300,7 +336,7 @@ export default function ReserveHuntDeploymentSceneV1({ field, save, readout, vie
         const opening = event.canopyOpen ? reducedMotion ? 1 : smooth((tick - event.openTick + 1) / 13) : 0;
         const cutout = hidden ? null : reserveDeploymentFocusCutoutV2({ ...body, transport: event.transport,
           bottom: event.transport !== "parachute" ? -5 : event.kind === "cargo" ? 42 : 63, opening,
-          drift: age >= 0 && !reducedMotion ? age * 2 : 0 }, active?.body);
+          drift: age >= 0 && !reducedMotion ? age * 2 : 0 }, active?.protectedBody);
         return <div key={event.id} className={styles.actor} hidden={hidden} data-deployment-actor={event.id} data-deployment-kind={event.kind}
           data-deployment-phase={event.phase} data-deployment-actor-scene={sceneId} data-deployment-height={event.height}
           data-deployment-visual-height={visualHeight} data-deployment-actor-x={point.x} data-deployment-actor-y={point.y}

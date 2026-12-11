@@ -12,6 +12,9 @@ export interface ReserveArtV1 { src: string; kind: 'image' | 'sheet'; columns?: 
   frameWidth?: number; frameHeight?: number; nativeFacing?: -1 | 1; animationFps?: number;
   /** Production provenance does not assert human review or canonical fidelity. */
   origin?: 'native' | 'generated-native-reference' | 'generated-original' | 'procedural'; artisticStatus?: string;
+  /** A rendered native model keeps its exact source identity and a separately
+   * loadable original body. Optional PNGs never become an expedition barrier. */
+  nativeProjection?: { family: 'isles-v9'; identity: string; modelSignature: string; fallback: ReserveArtV1 };
   nativeFrame?: { sourceWidth: number; sourceHeight: number; rect: readonly [number, number, number, number] } }
 export interface ReserveWorldV1 {
   id: string; name: string; biome: 'jungle' | 'desert' | 'ice'; description: string; background: string;

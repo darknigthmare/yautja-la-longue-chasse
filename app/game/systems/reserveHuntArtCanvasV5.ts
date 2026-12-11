@@ -34,7 +34,9 @@ export function drawReserveHuntArtV5(context: CanvasRenderingContext2D,
   let image = images[presentation.art.src];
   if (!ready(image)) {
     presentation = reserveHuntArtFallbackPresentationV5(input);
-    image = images[presentation.art.src] ?? originalImage;
+    // originalImage belongs to input.art.src. It cannot stand in for the
+    // separately registered procedural source of an optional native model.
+    image = images[presentation.art.src] ?? (presentation.art.src === input.art.src ? originalImage : undefined);
   }
   if (!ready(image)) return null;
   const frame = reserveHuntArtSourceFrameV5(presentation.art, presentation.frameIndex);
@@ -48,7 +50,10 @@ export function drawReserveHuntArtV5(context: CanvasRenderingContext2D,
   // the collision box. One uniform scale preserves heads, weapons and limbs.
   const referenceHeight = presentation.referenceHeight ?? height;
   if (!Number.isFinite(referenceHeight) || referenceHeight <= 0) return null;
-  const scale = body.height / referenceHeight;
+  // Native Isles models use world metres. The retained physical rectangle is
+  // the source engine's historical combat proxy, not the animal's art size.
+  const scale = presentation.nativeWorldUnitsPerPixel ?? body.height / referenceHeight;
+  if (!Number.isFinite(scale) || scale <= 0) return null;
   const pivot = presentation.pivot ?? [width / 2, height];
   const source = [x * image.naturalWidth / sourceWidth, y * image.naturalHeight / sourceHeight,
     width * image.naturalWidth / sourceWidth, height * image.naturalHeight / sourceHeight] as const;

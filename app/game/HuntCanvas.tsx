@@ -387,7 +387,7 @@ import { boardHuntCaptureV2, createHuntCaptureRuntimeV2, huntCaptureTickV2, HUNT
   type HuntCaptureRuntimeV2, type HuntCaptureResultV2, type ReserveCaptureExpeditionConfigV2 } from "./systems/huntCaptureV2";
 import { reserveCaptureActorStatsV2, reserveCaptureCheckpointValidV2, reserveCaptureExpeditionSceneV2 } from "./systems/reserveCaptureExpeditionV2";
 import { reserveCaptureDefinitionV2, type ReserveCaptureProfileV2 } from "./systems/reserveCaptureCatalogueV2";
-import type { ReserveArtPoseV5 } from "./systems/reserveHuntArtPresentationV5";
+import { reserveHuntArtRequiredSourceV5, type ReserveArtPoseV5 } from "./systems/reserveHuntArtPresentationV5";
 import { drawReserveHuntArtV5, preloadReserveHuntArtV5 } from "./systems/reserveHuntArtCanvasV5";
 import { huntCaptureHeavyPiecesV2, readHuntCaptureReturnV2 } from "./systems/huntCaptureReturnV2";
 import { decodeHuntCaptureNativeCheckpointV2 } from "./systems/huntCaptureCheckpointCodecV2";
@@ -19156,13 +19156,14 @@ export default function HuntCanvas({
     );
     if (game.reserveCaptureV2) {
       const captureProfile = reserveCaptureDefinitionV2(game.reserveCaptureV2.config.profileSource, game.reserveCaptureV2.config.profileDefinitionId)!;
+      const requiredCaptureSource = reserveHuntArtRequiredSourceV5({ art: captureProfile.art });
       assets.reserveCaptureFramesV5 = {};
       loadTasks.push(preloadReserveHuntArtV5({ art: captureProfile.art,
         definitionId: captureProfile.reserveDefinitionId, profileSource: captureProfile.source,
         sourceDefinitionId: captureProfile.definitionId }, loadImage, (src, image) => {
           if (!alive) return;
           assets.reserveCaptureFramesV5![src] = image;
-          if (src === captureProfile.art.src) {
+          if (src === requiredCaptureSource) {
             assets.reserveCaptureArtV2 = image;
             if (captureProfile.source === 'hunt-ecology-v8') assets.enemyV8[captureProfile.definitionId] = image;
             if (captureProfile.source === 'hunt-legacy-v7') assets.enemyV7[captureProfile.definitionId as EnemyV7Id] = image;
@@ -19217,7 +19218,7 @@ export default function HuntCanvas({
         const missing = authoredSpritesV1.filter(sprite => !assets.authoredSpritesV1?.[sprite.src]).map(sprite => sprite.src);
         if (game.reserveCaptureV2 && !assets.reserveCaptureArtV2) {
           const profile = reserveCaptureDefinitionV2(game.reserveCaptureV2.config.profileSource, game.reserveCaptureV2.config.profileDefinitionId);
-          if (profile) missing.push(profile.art.src);
+          if (profile) missing.push(reserveHuntArtRequiredSourceV5({ art: profile.art }));
         }
         const nativeVisualV3 = assets.nativePredationV3;
         if (game.badBloodNativeV3 && nativeVisualV3) {

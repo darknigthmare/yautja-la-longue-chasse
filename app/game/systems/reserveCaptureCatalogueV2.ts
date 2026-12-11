@@ -13,6 +13,7 @@ import { HUNT_CREATURE_ART_V242 } from '../homeworldHuntAssetsV242';
 import { LIFE_ENEMIES_V227, SPAWN_CAMPS_V229 } from './openWorldLifeV227';
 import { homeworldYouthFrameV74 } from './homeworldYouthMotionV74';
 import { RESERVE_CAPTURE_EXTENDED_SOURCES_V2 } from './reserveCaptureExtendedSourcesV2';
+import { reserveIslesNativeArtV9 } from './reserveIslesNativeArtV9';
 import type { LifeEnemyV227 } from './openWorldLifeV227';
 import type { HomeworldRegionIdV68 } from './homeworldRegionsV68';
 import type { HuntRoleV242 } from './homeworldHuntsV242';
@@ -53,7 +54,7 @@ export interface ReserveCaptureProfileV2 extends ReservePreyDefinitionV1 {
   nativeModel?: Readonly<ReserveCaptureNativeModelV2>;
   /** Includes controlled SVG transfers of the native procedural fallback. */
   art: ReserveArtV1;
-  nativeVisual: 'distinct-image' | 'distinct-sheet' | 'shared-native-image' | 'shared-native-sheet' | 'shared-native-frame' | 'native-fauna-outline' | 'native-yautja' | 'native-isles-volume';
+  nativeVisual: 'distinct-image' | 'distinct-sheet' | 'shared-native-image' | 'shared-native-sheet' | 'shared-native-frame' | 'native-fauna-outline' | 'native-yautja' | 'native-isles-volume' | 'native-isles-model';
   artGap: string | null;
 }
 const list = (value: string): readonly string[] => Object.freeze(value.trim().split(/\s+/));
@@ -235,7 +236,9 @@ function makeProfile(source: ReserveCaptureSourceV2, definitionId: string, name:
     : nativeVisual === 'native-yautja'
       ? 'Repère procédural de secours du renderer source ; le corps V74 complet demande son cadrage natif.'
       : nativeVisual === 'native-isles-volume'
-        ? 'Projection des volumes procéduraux natifs de The Isles ; la silhouette du modèle GLB spécifique n’est pas reproduite ni validée artistiquement.' : null;
+        ? 'Projection des volumes procéduraux natifs de The Isles ; la silhouette du modèle GLB spécifique n’est pas reproduite ni validée artistiquement.'
+        : nativeVisual === 'native-isles-model'
+          ? 'Deux vues fixes du modèle natif ; cycles de déplacement, attaque, impact, contention, stase et mort encore à produire. Revue artistique humaine en attente.' : null;
   const frozenArt = Object.freeze({ ...art, ...(art.nativeFrame ? { nativeFrame: Object.freeze({ ...art.nativeFrame,
     rect: Object.freeze([...art.nativeFrame.rect]) as readonly [number, number, number, number] }) } : {}) });
   return Object.freeze({ id: reserveDefinitionId, reserveDefinitionId, source, definitionId, name, role, description,
@@ -367,10 +370,14 @@ export function reserveNativeIslesArtV2(kind: 'animal' | 'human', vest = '#5a3a3
   return Object.freeze({ src: 'data:image/svg+xml,' + encodeURIComponent(svg), kind: 'image' });
 }
 const extendedProfiles = RESERVE_CAPTURE_EXTENDED_SOURCES_V2.map(definition => {
-  const art = definition.nativeArt ?? reserveNativeIslesArtV2(definition.bodyKind === 'human' ? 'human' : 'animal',
+  const fallback = definition.nativeArt ?? reserveNativeIslesArtV2(definition.bodyKind === 'human' ? 'human' : 'animal',
     definition.nativeVest, definition.bodyKind !== 'human' || definition.sourcePhysical.damage !== 0);
+  const nativeArt = !definition.nativeArt && definition.bodyKind === 'animal'
+    ? reserveIslesNativeArtV9(definition, fallback) : null;
+  const art = nativeArt ?? fallback;
   const profile = makeProfile(definition.source, definition.definitionId, definition.name, definition.role,
-    definition.description, definition.nativeOrigin, definition.bodyKind, definition.danger, art, definition.nativeVisual,
+    definition.description, definition.nativeOrigin, definition.bodyKind, definition.danger, art,
+    nativeArt ? 'native-isles-model' : definition.nativeVisual,
     definition.sourcePhysical, definition.eligibility, definition.reason, definition.reserveTransport);
   return definition.nativeModel ? Object.freeze({ ...profile, nativeModel: Object.freeze({ ...definition.nativeModel }) }) : profile;
 });

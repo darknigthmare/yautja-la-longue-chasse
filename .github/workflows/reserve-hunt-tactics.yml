@@ -28,6 +28,17 @@ on:
       - 'app/game/systems/reserveOriginalFaunaActionsV7.ts'
       - 'app/game/systems/reserveOriginalFaunaActionTimelineV7.ts'
       - 'app/game/systems/reserveCaptivityCueV6.ts'
+      - 'app/game/systems/reserveIslesNativeArtV9.ts'
+      - 'app/game/data/reserveIslesNativeArtV9.json'
+      - 'public/game/assets/reserve-isles-v9/**'
+      - 'production/reserve-isles-v9-20261211/**'
+      - 'scripts/render-reserve-isles-native-v9.mjs'
+      - 'scripts/check-reserve-continuation-v9-types.mjs'
+      - 'scripts/qa-reserve-native-models-browser-v9.mjs'
+      - 'tests/browser/reserve-native-models-v9.fixture.tsx'
+      - 'tests/reserve-isles-native-art-v9.test.mjs'
+      - 'tests/reserve-required-assets-v9.test.mjs'
+      - 'tests/reserve-capture-native-preload-v9.test.mjs'
       - 'app/game/ReserveCapture*.tsx'
       - 'app/game/ReserveCapture*.module.css'
       - 'app/game/reserveArtFrameV1.ts'
@@ -236,6 +247,17 @@ on:
       - 'app/game/systems/reserveOriginalFaunaActionsV7.ts'
       - 'app/game/systems/reserveOriginalFaunaActionTimelineV7.ts'
       - 'app/game/systems/reserveCaptivityCueV6.ts'
+      - 'app/game/systems/reserveIslesNativeArtV9.ts'
+      - 'app/game/data/reserveIslesNativeArtV9.json'
+      - 'public/game/assets/reserve-isles-v9/**'
+      - 'production/reserve-isles-v9-20261211/**'
+      - 'scripts/render-reserve-isles-native-v9.mjs'
+      - 'scripts/check-reserve-continuation-v9-types.mjs'
+      - 'scripts/qa-reserve-native-models-browser-v9.mjs'
+      - 'tests/browser/reserve-native-models-v9.fixture.tsx'
+      - 'tests/reserve-isles-native-art-v9.test.mjs'
+      - 'tests/reserve-required-assets-v9.test.mjs'
+      - 'tests/reserve-capture-native-preload-v9.test.mjs'
       - 'app/game/ReserveCapture*.tsx'
       - 'app/game/ReserveCapture*.module.css'
       - 'app/game/reserveArtFrameV1.ts'
@@ -540,6 +562,16 @@ jobs:
             /public/game/reserve-v5/
             /public/game/reserve-v6/
             /public/game/reserve-v7/
+            /public/game/assets/reserve-isles-v9/
+            /public/game/isles/models/ours-brun.glb
+            /public/game/isles/models/loup.glb
+            /public/game/isles/models/cerf.glb
+            /public/game/isles/models/sanglier.glb
+            /public/game/isles/models/jaguar.glb
+            /public/game/isles/models/crocodile.glb
+            /public/game/isles/models/lion.glb
+            /public/game/isles/models/buffle.glb
+            /production/reserve-isles-v9-20261211/
             /public/assets/mounted-grip-hands/
             /public/game/clan-war/v240/units/u01/
             /public/game/homeworld/v74/youth/unblooded-*.png
@@ -703,6 +735,9 @@ jobs:
             tests/reserve-hunt-v1.test.mjs \
             tests/reserve-hunt-campaign-v1.test.mjs \
             tests/reserve-hunt-renderer-v1.test.mjs \
+            tests/reserve-isles-native-art-v9.test.mjs \
+            tests/reserve-required-assets-v9.test.mjs \
+            tests/reserve-capture-native-preload-v9.test.mjs \
             tests/reserve-hunt-routing-v1.test.mjs \
             tests/reserve-hunt-worlds-v2.test.mjs \
             tests/reserve-hunt-simulation-v2.test.mjs \
@@ -729,6 +764,7 @@ jobs:
             tests/reserve-hunt-intake-v2.test.mjs \
             tests/reserve-hunt-deployment-v1.test.mjs \
             tests/reserve-hunt-deployment-renderer-v1.test.mjs \
+            tests/reserve-hunt-deployment-native-bounds-v9.test.mjs \
             tests/reserve-hunt-presentation-v1.test.mjs \
             tests/reserve-hunt-deployment-composition-v2.test.mjs \
             tests/reserve-hunt-return-readout-v1.test.mjs \
@@ -858,6 +894,12 @@ jobs:
             app/game/systems/reserveHuntReturnReadoutV1.ts \
             app/game/ReserveHuntActorArtV5.tsx \
             app/game/systems/reserveHuntArtPresentationV5.ts \
+            app/game/systems/reserveIslesNativeArtV9.ts \
+            app/game/systems/reserveHuntRequiredAssetsV9.ts \
+            scripts/render-reserve-isles-native-v9.mjs \
+            scripts/check-reserve-continuation-v9-types.mjs \
+            scripts/qa-reserve-native-models-browser-v9.mjs \
+            tests/browser/reserve-native-models-v9.fixture.tsx \
             app/game/systems/reserveOriginalFaunaMotionV6.ts \
             app/game/systems/reserveCaptivityCueV6.ts \
             app/game/systems/reserveHuntArtCanvasV5.ts \
@@ -908,6 +950,7 @@ jobs:
             tests/reserve-hunt-intake-v2.test.mjs \
             tests/reserve-hunt-deployment-v1.test.mjs \
             tests/reserve-hunt-deployment-renderer-v1.test.mjs \
+            tests/reserve-hunt-deployment-native-bounds-v9.test.mjs \
             tests/reserve-hunt-presentation-v1.test.mjs \
             tests/reserve-hunt-deployment-composition-v2.test.mjs \
             tests/reserve-hunt-return-readout-v1.test.mjs \
@@ -967,6 +1010,8 @@ jobs:
             tests/ship-boarding-campaign-owner-v15.test.mjs \
             tests/trophy-workshop-commit-v94.test.mjs \
             2>&1 | tee outputs/reserve-hunt-tactics/eslint.log
+      - name: Verify the eight native models and sixteen held views
+        run: node scripts/render-reserve-isles-native-v9.mjs --check
       - name: Install the Chromium headless shell pinned by playwright-core
         id: browser-install
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
@@ -974,6 +1019,12 @@ jobs:
         # npm ci pins playwright-core; its bundled CLI selects the matching browser
         # revision. No separate Playwright package or host Chrome is substituted.
         run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
+      - name: Exercise exact native capture, stasis, deployment, recapture and slow or missing art
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          RESERVE_NATIVE_V9_QA_OUTPUT: outputs/reserve-native-models-v9
+        run: node scripts/qa-reserve-native-models-browser-v9.mjs 2>&1 | tee outputs/reserve-hunt-tactics/native-v9-browser.log
       - name: Exercise preparation, traversal, diving attacks and tactical encounters
         if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
         timeout-minutes: 10
@@ -1064,5 +1115,6 @@ jobs:
             outputs/reserve-endgame-hunter-v7/
             outputs/reserve-captive-readability-v6/
             outputs/reserve-original-fauna-v7/
+            outputs/reserve-native-models-v9/
           retention-days: 14
           if-no-files-found: warn

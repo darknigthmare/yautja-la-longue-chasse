@@ -7,6 +7,8 @@ import { ARMOR_BY_ID, GEAR_BY_ID, WEAPON_BY_ID } from "./data";
 import ClanWarCommandOverlay from "./ClanWarCommandOverlay";
 import HunterRigPreview from "./HunterRigPreview";
 import ReserveHuntEquipmentManifestV1 from "./ReserveHuntEquipmentManifestV1";
+import ReserveHuntActorArtV5 from "./ReserveHuntActorArtV5";
+import { reserveIslesNativeArtFallbackV9 } from "./systems/reserveIslesNativeArtV9";
 import { useMenuGamepad } from "./useMenuGamepad";
 import { HUNT_GAMEPAD_LABELS_V112, normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import {
@@ -72,9 +74,13 @@ function Icon({ kind, className }: { kind: string; className?: string }) {
   </svg>;
 }
 /** Atlas crops keep native frame proportions. Whole sheets are never shown as portraits. */
-function NativePortrait({ art, name }: { art?: ReserveArtV1; name: string }) {
+function NativePortrait({ art, name, pose = 'idle' }: { art?: ReserveArtV1; name: string; pose?: 'idle' | 'stasis' | 'dead' }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   if (!art || failedSrc === art.src) return <span className={styles.portrait} aria-hidden="true"><ConsoleSigil /></span>;
+  if (reserveIslesNativeArtFallbackV9(art)) return <span className={styles.portrait}>
+    <ReserveHuntActorArtV5 art={art} pose={pose} facing={1} tick={0} portrait view="quarter"
+      label={name} width={135} maxHeight={155} />
+  </span>;
   const nativeStyle = reserveArtNativeFrameStyleV1(art, 256, 192);
   if (nativeStyle) return <span className={styles.portrait}><span role="img" aria-label={name} style={{ ...nativeStyle, display: 'block', margin: 'auto' }} /></span>;
   const columns = Math.max(1, art.columns ?? 1), rows = Math.max(1, art.rows ?? 1), frame = art.frame ?? 0;
@@ -159,7 +165,7 @@ function HuntDebrief({ save, view, onArchive, temporary }: { save: SaveGame; vie
           const definition = reservePreyV1(prey.definitionId);
           const name = reservePreyLabelV1(prey.definitionId, prey.id);
           const outcome = report.capturedIds.includes(prey.id) ? 'captured' : report.killedIds.includes(prey.id) ? 'dead' : report.escapedIds.includes(prey.id) ? 'escaped' : 'undeployed';
-          return <li key={prey.id} data-outcome={outcome}><NativePortrait art={definition?.art} name={name} /><div><strong>{name}</strong><small>{prey.source === 'wild' ? 'Faune locale' : 'Individu déployé depuis la stase'}{definition ? ` · ${SPECIES_LABELS[definition.species]}` : ''}</small></div><span>{outcome === 'captured' ? 'Capturé · en stase' : outcome === 'dead' ? 'Mort' : outcome === 'escaped' ? 'Évadé' : 'Caisson non déployé'}</span></li>;
+          return <li key={prey.id} data-outcome={outcome}><NativePortrait art={definition?.art} name={name} pose={outcome === 'captured' ? 'stasis' : outcome === 'dead' ? 'dead' : 'idle'} /><div><strong>{name}</strong><small>{prey.source === 'wild' ? 'Faune locale' : 'Individu déployé depuis la stase'}{definition ? ` · ${SPECIES_LABELS[definition.species]}` : ''}</small></div><span>{outcome === 'captured' ? 'Capturé · en stase' : outcome === 'dead' ? 'Mort' : outcome === 'escaped' ? 'Évadé' : 'Caisson non déployé'}</span></li>;
         })}
       </ul></section>
       <section><h3 className={styles.groupHeading}>Retour du groupe</h3>{field.supports.length ? <ul className={styles.resultList}>
@@ -361,7 +367,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
             </> : !view.captives.length ? <div className={styles.empty}><Icon kind="stasis" /><h3>La soute attend ses premières proies.</h3><p>{view.intake.pending ? "La prise vivante présentée ci-dessus attend son admission. " : ""}Acquiers un caisson au marché des convoyeurs ou ramène une nouvelle prise. Les individus recapturés au cours de tes sorties reviennent ici après l’extraction.</p><button type="button" className={styles.toolbarButton} onClick={() => setMarket(true)}>Ouvrir le marché des caissons →</button></div> : <>
               <div className={styles.cardGrid}>
                 {owned.map(prey => <article key={prey.id} className={styles.person} data-selected={prey.selected} data-disabled={!prey.available && !prey.selected || !prey.selected && draft.preyIds.length >= RESERVE_HUNT_MAX_PREY_V1}>
-                  <div className={styles.personArt}><NativePortrait art={prey.art} name={prey.name} /><span className={styles.badge} data-tone={prey.status === 'stasis' ? undefined : 'red'}>{STATUS_LABELS[prey.status]}</span><span className={styles.ordinal}>{SPECIES_LABELS[prey.species].toLocaleUpperCase("fr")}</span></div>
+                  <div className={styles.personArt}><NativePortrait art={prey.art} name={prey.name} pose={prey.status === 'stasis' ? 'stasis' : prey.status === 'dead' ? 'dead' : 'idle'} /><span className={styles.badge} data-tone={prey.status === 'stasis' ? undefined : 'red'}>{STATUS_LABELS[prey.status]}</span><span className={styles.ordinal}>{SPECIES_LABELS[prey.species].toLocaleUpperCase("fr")}</span></div>
                   <div className={styles.personInfo}><p className={styles.eyebrow}>{prey.sourceLabel}</p><h3>{prey.name}</h3><p>{prey.description}</p>
                     <dl className={styles.personStats}><div><dt>Danger</dt><dd>{prey.danger} / 5</dd></div><div><dt>Reprises vivantes</dt><dd>{prey.recaptures}</dd></div></dl>
                     {prey.reason && <p className={styles.warning}>{prey.reason}</p>}

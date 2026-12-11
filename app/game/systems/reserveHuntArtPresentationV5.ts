@@ -7,6 +7,8 @@ import { RESERVE_LIVE_CAPTURE_POSE_OVERRIDES_V5 } from './reserveHuntLiveCapture
 import { RESERVE_ORIGINAL_FAUNA_LIVING_POSES_V6, reserveOriginalFaunaMotionV6, reserveOriginalFaunaSourcePivotV6 } from './reserveOriginalFaunaMotionV6';
 import { reserveOriginalFaunaActionsV7, selectReserveOriginalFaunaActionV7,
   type ReserveFaunaAttackPhaseV7 } from './reserveOriginalFaunaActionsV7';
+import { reserveIslesNativeArtFallbackV9, reserveIslesNativeArtModelV9, reserveIslesNativeArtSourcesV9,
+  type ReserveIslesNativeViewV9 } from './reserveIslesNativeArtV9';
 
 export type ReserveArtPoseV5 = 'idle' | 'walk' | 'attack' | 'hurt' | 'restrained' | 'stasis' | 'dead';
 export type ReserveArtOriginV5 = NonNullable<ReserveArtV1['origin']>;
@@ -24,6 +26,8 @@ export interface ReserveHuntArtPresentationInputV5 {
   art: ReserveArtV1;
   definitionId?: string; profileSource?: string; sourceDefinitionId?: string;
   pose: ReserveArtPoseV5; facing: -1 | 1; tick: number; reducedMotion?: boolean;
+  /** A true native projection, independent of the actor's simulation state. */
+  view?: ReserveIslesNativeViewV9;
   /** Projected look/motion direction, not an unprojected isometric world vector. */
   direction?: { x: number; y: number };
   attackAgeTicks?: number; attackKind?: string;
@@ -38,6 +42,8 @@ export interface ReserveHuntArtPresentationV5 {
   origin: ReserveArtOriginV5; artisticStatus?: string;
   /** Pivot is relative to the selected source rectangle. */
   pivot?: readonly [number, number]; referenceWidth?: number; referenceHeight?: number;
+  /** Isles GLB projection uses the adapter's existing 60 world units/metre. */
+  nativeWorldUnitsPerPixel?: number;
 }
 const nativeV7Fps = new Map(ENEMY_V7_DEFINITIONS.map(entry => [entry.sheetPath, entry.animationFps]));
 const defaultLivingPoses: ReserveArtPoseOverridesV5 = Object.freeze({
@@ -96,6 +102,23 @@ function originalFrameV7(frame: ReserveLivingPoseFrameV5, input: ReserveHuntArtP
  * remain explicitly held poses, and a living captive never selects death. */
 export function resolveReserveHuntArtPresentationV5(input: ReserveHuntArtPresentationInputV5): ReserveHuntArtPresentationV5 {
   const { art, pose, facing, reducedMotion } = input, tick = finite(input.tick);
+  const isles = reserveIslesNativeArtModelV9(art, input);
+  if (isles) {
+    const view = input.view ?? 'side', frame = isles.views[view];
+    const missingPose = pose === 'dead' ? 'death' : pose === 'restrained' ? 'restraint' : pose;
+    return { art: { ...art, src: frame.src, nativeFacing: frame.nativeFacing, nativeFrame: {
+      sourceWidth: frame.sourceWidth, sourceHeight: frame.sourceHeight, rect: frame.rect } },
+      frameIndex: 0, flipX: (facing * frame.nativeFacing) as -1 | 1, pose,
+      clipId: `isles-v9:${isles.id}:${view}:held`, animated: false,
+      fallback: pose === 'idle' ? null : `${living(pose) ? 'living-' : ''}native-held-no-${missingPose}-pose`,
+      origin: 'native', artisticStatus: 'human-review-pending', pivot: frame.pivot,
+      referenceWidth: frame.referenceBodyWidth, referenceHeight: frame.referenceBodyHeight,
+      nativeWorldUnitsPerPixel: 60 / frame.pixelsPerMetre };
+  }
+  // A caller which supplies a different profile identity cannot borrow these
+  // native pixels merely by keeping another animal's art object.
+  if (art.nativeProjection && reserveIslesNativeArtFallbackV9(art))
+    return { ...reserveHuntArtFallbackPresentationV5(input), fallback: 'native-isles-identity-mismatch' };
   const originalV7 = reserveOriginalFaunaActionsV7(art.src, art.nativeFrame?.rect), motionV7 = originalV7?.motion;
   if (originalV7 && motionV7 && !input.poseOverrides && living(pose)) {
     const frame = pose === 'stasis' ? motionV7.stasis : motionV7.restrained;
@@ -187,12 +210,20 @@ export function resolveReserveHuntArtPresentationV5(input: ReserveHuntArtPresent
 /** Display this while a newly selected native PNG is still loading. Original
  * pixels remain available; a restraint fallback is never the death cell. */
 export function reserveHuntArtFallbackPresentationV5(input: ReserveHuntArtPresentationInputV5): ReserveHuntArtPresentationV5 {
-  const { art, pose, facing } = input;
+  const { pose, facing } = input;
+  const islesFallback = reserveIslesNativeArtFallbackV9(input.art), art = islesFallback ?? input.art;
   return { art, pose, frameIndex: art.kind === 'sheet' ? pose === 'dead' ? 5 : living(pose) || pose === 'hurt' ? 4 : 0 : 0,
     flipX: (facing * (art.nativeFacing ?? 1)) as -1 | 1, clipId: 'native-source-fallback', animated: false,
     pivot: reserveOriginalFaunaSourcePivotV6(art.src, art.nativeFrame?.rect),
     origin: origin(art), artisticStatus: art.artisticStatus,
-    fallback: living(pose) ? art.kind === 'sheet' ? 'living-native-hurt' : 'living-native-still' : 'native-source-loading' };
+    fallback: islesFallback ? 'native-isles-source-loading'
+      : living(pose) ? art.kind === 'sheet' ? 'living-native-hurt' : 'living-native-still' : 'native-source-loading' };
+}
+
+/** A slow native projection must not replace its available source body in a
+ * required-assets gate. No terrain, cargo or support resource is exempted. */
+export function reserveHuntArtRequiredSourceV5(input: Pick<ReserveHuntArtPresentationInputV5, 'art'>): string {
+  return reserveIslesNativeArtFallbackV9(input.art)?.src ?? input.art.src;
 }
 
 /** Shared DOM/Canvas layout: uniform source scale and the actual native foot
@@ -213,7 +244,8 @@ export function reserveHuntArtGeometryV5(presentation: ReserveHuntArtPresentatio
 /** The preload is limited to this identity. No bulk bestiary download. */
 export function reserveHuntArtPresentationSourcesV5(input: Pick<ReserveHuntArtPresentationInputV5,
   'art' | 'definitionId' | 'profileSource' | 'sourceDefinitionId' | 'poseOverrides'>): string[] {
-  const paths = new Set([input.art.src]), id = unitSources.get(input.art.src);
+  const paths = new Set([reserveHuntArtRequiredSourceV5(input), input.art.src]), id = unitSources.get(input.art.src);
+  for (const src of reserveIslesNativeArtSourcesV9(input.art)) paths.add(src);
   if (id) for (const facing of ['left', 'right'] as const) for (const pose of ['idle', 'walk', 'attack'] as const)
     resolveCombatArtV235(id, facing, pose)?.frames.forEach(frame => paths.add(frame.src));
   if (input.art.src === faunaSource) for (const facing of ['left', 'right'] as const)

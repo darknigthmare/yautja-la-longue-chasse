@@ -130,8 +130,9 @@ test('Isles civilian, named and quest actors stay closed while authored armed ge
   }
 });
 
-test('Isles model provenance and procedural volume projections are explicit, bounded and do not substitute another species', () => {
+test('Isles model provenance and exact native or procedural projections never substitute another species', () => {
   const living = nativeJson('islesLivingWorldV1.json'), models = nativeJson('islesModelsV1.json').models;
+  const nativeViews = new Set(['ours-brun', 'loup', 'cerf', 'sanglier', 'jaguar', 'crocodile', 'lion', 'buffle']);
   for (const profile of profiles.filter(row => row.source === 'isles-fauna-v1')) {
     const modelId = living.speciesModels.models[profile.definitionId];
     if (modelId && models[modelId]) {
@@ -141,9 +142,17 @@ test('Isles model provenance and procedural volume projections are explicit, bou
         ? { tint: living.speciesModels.tints[profile.definitionId] } : {}) });
       assert.ok(Object.isFrozen(profile.nativeModel));
     } else assert.equal(profile.nativeModel, undefined);
-    assert.equal(profile.nativeVisual, 'native-isles-volume');
-    assert.ok(profile.artGap.includes('GLB'));
-    assert.match(profile.art.src, /^data:image\/svg\+xml,/);
+    if (nativeViews.has(profile.definitionId)) {
+      assert.equal(profile.nativeVisual, 'native-isles-model');
+      assert.equal(profile.art.src, `/game/assets/reserve-isles-v9/${profile.definitionId}-side.png`);
+      assert.equal(profile.art.nativeProjection.identity, `isles-fauna-v1/${profile.definitionId}`);
+      assert.match(profile.art.nativeProjection.fallback.src, /^data:image\/svg\+xml,/);
+      assert.match(profile.artGap, /cycles.*encore à produire/i);
+    } else {
+      assert.equal(profile.nativeVisual, 'native-isles-volume');
+      assert.ok(profile.artGap.includes('GLB'));
+      assert.match(profile.art.src, /^data:image\/svg\+xml,/);
+    }
   }
   const decode = kind => decodeURIComponent(catalogue.reserveNativeIslesArtV2(kind).src.split(',')[1]);
   assert.match(decode('animal'), /x="-65" y="-85" width="130" height="60"/);

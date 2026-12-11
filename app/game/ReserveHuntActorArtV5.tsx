@@ -4,7 +4,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useId, useState, type CSSProperties } from 'react';
 import { reserveHuntArtFallbackPresentationV5, reserveHuntArtGeometryV5, reserveHuntArtPresentationSourcesV5,
-  resolveReserveHuntArtPresentationV5, type ReserveHuntArtPresentationInputV5 } from './systems/reserveHuntArtPresentationV5';
+  reserveHuntArtRequiredSourceV5, resolveReserveHuntArtPresentationV5,
+  type ReserveHuntArtPresentationInputV5 } from './systems/reserveHuntArtPresentationV5';
 import { reserveCaptivityCueV6, type ReserveCaptivityCueOptionsV6 } from './systems/reserveCaptivityCueV6';
 
 export interface ReserveHuntActorArtPropsV5 extends ReserveHuntArtPresentationInputV5, ReserveCaptivityCueOptionsV6 {
@@ -19,8 +20,11 @@ export default function ReserveHuntActorArtV5({ width = 145, maxHeight = 160, cl
   const instanceId = useId().replace(/:/g, ''), filterId = `reserve-captive-cue-${instanceId}`;
   const imageId = `reserve-native-body-${instanceId}`, cropId = `reserve-native-crop-${instanceId}`;
   const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set());
-  const chosen = resolveReserveHuntArtPresentationV5(input);
-  const sourceKey = JSON.stringify(portrait ? [...new Set([input.art.src, chosen.art.src])] : reserveHuntArtPresentationSourcesV5(input));
+  const request = { ...input, view: input.view ?? (portrait ? 'quarter' as const : 'side' as const) };
+  const chosen = resolveReserveHuntArtPresentationV5(request);
+  const sourceKey = JSON.stringify(portrait
+    ? [...new Set([reserveHuntArtRequiredSourceV5(input), chosen.art.src])]
+    : reserveHuntArtPresentationSourcesV5(input));
   useEffect(() => {
     let active = true;
     const images = (JSON.parse(sourceKey) as string[]).map(src => {
@@ -31,8 +35,8 @@ export default function ReserveHuntActorArtV5({ width = 145, maxHeight = 160, cl
     });
     return () => { active = false; images.forEach(image => { image.onload = null; }); };
   }, [sourceKey]);
-  const presentation = chosen.art.src === input.art.src || loaded.has(chosen.art.src)
-    ? chosen : reserveHuntArtFallbackPresentationV5(input);
+  const presentation = !input.art.nativeProjection && chosen.art.src === input.art.src || loaded.has(chosen.art.src)
+    ? chosen : reserveHuntArtFallbackPresentationV5(request);
   const art = presentation.art, geometry = reserveHuntArtGeometryV5(presentation, width, maxHeight);
   // The cue follows only the alpha of a decoded source. No substitute outline
   // is painted while that body is unavailable; parent clipping/depth still apply.
