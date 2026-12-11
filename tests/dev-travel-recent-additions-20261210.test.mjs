@@ -54,7 +54,10 @@ test("recent search combines terms, ignores French accents and preserves the acc
   const arsenal = recent.DEV_RECENT_ADDITIONS.find(item => item.id === "arsenal-reference-links-v264");
   assert.equal(arsenal.source, "docs/official-arsenal-reference-links-v265.md");
   assert.deepEqual(arsenal.action, { destinationId: "dev-hunter-appearance", label: "Comparer les références V264 et V265" });
-  for (const [query, id] of [["Amengi P01", "amengi-campaigns"], ["arsenal tentacule", "arsenal-articulated"],
+  // Clan Leader now has a legitimate session reference beside its campaign preview.
+  assert.deepEqual(recent.filterDevRecentAdditions("arsenal tentacule", "campaign").map(item => item.id), ["arsenal-articulated"]);
+  assert.deepEqual(recent.filterDevRecentAdditions("arsenal tentacule", "session").map(item => item.id), ["arsenal-reference-links-v264"]);
+  for (const [query, id] of [["Amengi P01", "amengi-campaigns"], ["arsenal tentacule Wolf", "arsenal-articulated"],
     ["voliere drone", "hunt-support-facilities"], ["compagnons embarquement", "companion-departure"], ["1987 bivouac", "predator-1987"],
     ["radio SYS17", "contact-radio-v1"], ["service Flaying", "field-tool-service-v1"]]) {
     assert.deepEqual(recent.filterDevRecentAdditions(query, "campaign").map(item => item.id), [id]);
