@@ -208,6 +208,7 @@ import { normalizeHunterKneeGuardsV259 } from "./hunterKneeGuardsV259";
 import { normalizeProducedArsenalSelections } from "./producedArsenal";
 import { normalizeClanLeaderTentacleMountV264 } from "./hunterClanLeaderTentacleV266";
 import { normalizeUserHunterVariant, userHunterAppearanceForStandingV1 } from "./userHunterVariants";
+import { normalizeHunterWeaponSkinsV5 } from "./hunterWeaponSkinsV5";
 import { reconcileHunterBodyIdentityV253 } from "./hunterBodyIdentityV253";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
   normalizePieceColorsV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
@@ -869,6 +870,8 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if (clanLeaderMount) appearance.clanLeaderTentacleMountV264 = clanLeaderMount;
   const clanLeaderShoulder = normalizeClanLeaderTentacleMountV265(source.clanLeaderTentacleMountV265, appearance);
   if (clanLeaderShoulder) appearance.clanLeaderTentacleMountV265 = clanLeaderShoulder;
+  const weaponSkinsV5 = normalizeHunterWeaponSkinsV5(source.weaponSkinsV5);
+  if (weaponSkinsV5) appearance.weaponSkinsV5 = weaponSkinsV5;
   const userVariant = normalizeUserHunterVariant(source.userVariant);
   if (userVariant) { appearance.userVariant = userVariant; appearance.presetId = "custom"; }
   const biomaskFitsV1 = normalizeBiomaskFitProfilesV1(source.biomaskFitsV1);
@@ -925,6 +928,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
       armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
       appearance.biomaskFitsV1 !== undefined || appearance.effectsV267 !== undefined || appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
       appearance.phgBodyReferenceIdV177 !== undefined ||
+      Object.values(weaponSkinsV5 ?? {}).some(skinId => skinId !== null) ||
       (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined || assembliesV188 !== undefined)) appearance.presetId = "custom";
   }
 

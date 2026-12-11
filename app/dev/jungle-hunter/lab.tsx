@@ -3,6 +3,8 @@
 import { useState } from "react";
 import HunterAppearanceSyncPreviewV3 from "../../game/HunterAppearanceSyncPreviewV3";
 import HunterRigPreview from "../../game/HunterRigPreview";
+import HunterWeaponSkinControlsV5 from "../../game/HunterWeaponSkinControlsV5";
+import { inheritHunterWeaponSkinV5, selectHunterWeaponSkinV5 } from "../../game/hunterWeaponSkinsV5";
 import { appearanceForPreset } from "../../game/hunterLore";
 import { normalizeHunterChromaticsV113 } from "../../game/hunterChromaticsV113";
 import { normalizePieceColorsV146, type HunterPieceIdV146, type PieceZoneV146 } from "../../game/hunterPiecesV146";
@@ -58,6 +60,11 @@ export default function JungleHunterLabV3() {
       <p>Un personnage d’essai, une apparence commune, des images indépendantes.
         Modifie ses couleurs ou son emport, puis compare les cadrages.</p>
     </header>
+    <div className={styles.weaponSkins}>
+      <HunterWeaponSkinControlsV5 appearance={appearance} weaponIds={loadout.weaponIds} gearIds={loadout.gearIds}
+        onSelect={(equipmentId, choice) => setAppearance(current => choice === "inherit"
+          ? inheritHunterWeaponSkinV5(current, equipmentId) : selectHunterWeaponSkinV5(current, equipmentId, choice))} />
+    </div>
     <section className={styles.live} aria-label="Essai du rendu modulaire existant">
       <div className={styles.controls}>
         <h2>Personnalisation partagée</h2>

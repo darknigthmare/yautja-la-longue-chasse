@@ -189,8 +189,15 @@ test("V147 the personal slot draws each piece with its own colour", async () => 
 
 test("V147 wiring: Pit outfit from the save, personal draw limited to J1, roster art untouched", () => {
   const client = read("app/game/GameClient.tsx");
-  assert.match(client, /appearanceForModeV147\(save, "pit", normalizeHunterAppearanceV146\)/);
-  assert.match(client, /hunterName: save\.profile\.hunterName/);
+  // V3 owns outfit priority and shared identity; the existing behavior suites
+  // cover those rules. Keep this check on the actual personal-fighter adapter.
+  const personalAdapter = client.match(/function pitPersonalFighterV147\b[\s\S]*?\n\}/)?.[0] ?? "";
+  assert.match(personalAdapter, /const worn = resolveHunterPresentationV3\(save, "pit", normalizeHunterAppearanceV146\)/);
+  assert.match(personalAdapter, /return createPitPersonalFighterV147\(/);
+  assert.match(personalAdapter, /hunterName: save\.profile\.hunterName/);
+  for (const field of ["appearance", "appearanceSource", "outfitName"])
+    assert.match(personalAdapter, new RegExp(`${field}: worn\\.${field}`));
+  assert.match(personalAdapter, /loadout: save\.loadout/);
   assert.match(client, /personalFighterV147=\{pitPersonalV147\}/);
   const canvas = read("app/game/PitCanvas.tsx");
   assert.match(canvas, /fighter\.slot === 0 &&\s*drawPitPersonalFighterV147/);

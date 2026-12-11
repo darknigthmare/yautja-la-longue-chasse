@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.biomask-fit-v1.json",
+  "include": [
+    "types/**/*.d.ts",
+    "app/game/GameClient.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/HomeworldModularHunter.tsx",
+    "app/game/homeworldTraversalAvatarV246.ts",
+    "app/game/hunterAppearanceFitV5.ts",
+    "app/dev/jungle-hunter/lab.tsx"
+  ]
+}

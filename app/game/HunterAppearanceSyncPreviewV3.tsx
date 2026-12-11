@@ -16,6 +16,8 @@ import { normalizeHunterChromaticsV113 } from "./hunterChromaticsV113";
 import {
   projectHunterAppearancePiecePaletteV4, type HunterAppearancePieceBindingV4,
 } from "./hunterAppearancePiecePaletteV4";
+import { HUNTER_PIECE_FIT_REASON_LABELS_V5 } from "./hunterAppearanceFitV5";
+import { hunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import styles from "./hunter-appearance-sync-v3.module.css";
 
 const NATIVE_PALETTE_INSPECTION = [
@@ -41,12 +43,15 @@ export default function HunterAppearanceSyncPreviewV3({
   const [view, setView] = useState<HunterAppearanceViewV3>("F");
   const [nativeSize, setNativeSize] = useState(false);
   const [failedSource, setFailedSource] = useState<string | null>(null);
+  const [fitTarget, setFitTarget] = useState("current");
   const visualSignature = hunterAppearanceVisualSignatureV3(appearance, loadout, { gauntletVariantId, heavyWearV146 });
   const visualKey = hunterAppearanceVisualKeyV3(appearance, loadout, { gauntletVariantId, heavyWearV146 });
   const choices = useMemo(() => captureHunterAppearanceChoicesV3(appearance, loadout, {
     identity, visualSignature, visualKey, gauntletVariantId, heavyWearV146,
   }), [appearance, loadout, identity, visualSignature, visualKey, gauntletVariantId, heavyWearV146]);
   const master = jungleHunterMasterForViewV3(view);
+  const targetProfile = hunterMorphologyProfileV185(fitTarget === "current" ? appearance.morphologyProfileIdV185 : fitTarget);
+  const targetMorph = targetProfile?.bodyMorphId ?? appearance.bodyMorphId;
   // User variants have their own slot owners. Do not present native descriptors
   // as their actual resolved palette; the complete snapshot below still applies.
   const nativePalettes = appearance.userVariant ? [] : NATIVE_PALETTE_INSPECTION.map(binding => ({
@@ -79,7 +84,7 @@ export default function HunterAppearanceSyncPreviewV3({
       </div>)}
     </div>
     <p className={styles.note}>Les réglages par pièce restent prioritaires sur ces teintes globales.
-      L’emport actuel comprend {loadout.weaponIds.length} arme{loadout.weaponIds.length === 1 ? "" : "s"} et {loadout.gearIds.length} accessoire{loadout.gearIds.length === 1 ? "" : "s"}.</p>
+      L’emport actuel comprend {loadout.weaponIds.length} armes et {loadout.gearIds.length} accessoires.</p>
     <div className={styles.views} role="group" aria-label="Cadrages indépendants du Jungle Hunter">
       {HUNTER_APPEARANCE_VIEWS_V3.map(item => <button type="button" key={item} aria-pressed={view === item}
         data-jh87-view={item} onClick={() => { setView(item); setNativeSize(false); setFailedSource(null); }}>
@@ -113,6 +118,29 @@ export default function HunterAppearanceSyncPreviewV3({
         </> : <p className={styles.limit}>Aucun sprite substitué. Cette vue attend son image et ses pièces dessinées dans la bonne perspective.</p>}
       </div>
     </div>
+    {!appearance.userVariant && Boolean(appearance.biomaskId) && <section className={styles.fitReview} aria-label="Revue du raccord morphologique"
+      data-jh87-fit-review data-fit-status="body-unregistered" data-fit-morph={targetMorph}>
+      <div>
+        <h4>Le masque suit le gabarit</h4>
+        <p>Le même modèle de masque garde ses couleurs. Chaque gabarit et chaque cadrage demandent un dessin compatible.</p>
+        <label>Gabarit à vérifier<select aria-label="Gabarit du raccord à vérifier" value={fitTarget}
+          onChange={event => setFitTarget(event.target.value)}>
+          <option value="current">Gabarit du profil actuel</option>
+          <option value="classic-jungle-screen">Classique · Jungle Hunter</option>
+          <option value="super-berserker-screen">Super Predator · Berserker</option>
+        </select></label>
+        <small>Ce contrôle prépare la revue du raccord ; il ne modifie pas ton personnage.</small>
+      </div>
+      <div>
+        <dl><dt>Masque choisi</dt><dd data-jh87-fit-piece>{appearance.biomaskId}</dd>
+          <dt>Gabarit cible</dt><dd>{targetProfile?.label ?? targetMorph}</dd>
+          <dt>Cadrage</dt><dd>{HUNTER_APPEARANCE_VIEW_LABELS_V3[view]}</dd></dl>
+        <p className={styles.limit} role="status">{HUNTER_PIECE_FIT_REASON_LABELS_V5["body-registration-required"]}
+          {" "}Les études actuelles n’ont pas encore de corps modulaire enregistré.</p>
+        <p>Dessin adapté en priorité. Un sprite existant ne sera repris qu’après validation de son raccord, sans déformation.
+          L’ajustement du rig actuel reste un aperçu provisoire.</p>
+      </div>
+    </section>}
     <details className={styles.diagnostics}>
       <summary>Identité commune et sélections transmises</summary>
       <dl><dt>Personnage</dt><dd>{identity.actorInstanceId}</dd>

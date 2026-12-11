@@ -89,6 +89,7 @@ const VISUAL_FIELDS = {
   officialSelectionsV181: true,
   phgBodyReferenceIdV177: true,
   producedArsenalSelections: true,
+  weaponSkinsV5: true,
   userVariant: true,
   morphologyProfileIdV185: true,
   bodyBuildIdV180: true,
