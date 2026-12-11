@@ -1,2587 +1,537 @@
 {
   "schema_version": 1,
-  "archive_name": "Yautja_Homeworld_231_Sprites_V2.zip",
-  "source_sha256": "ea86271c726ff90b85fe4d9eb4df0c6b209bb5a3d291a88db8b0655f4e37a13d",
-  "member_count": 257,
-  "uncompressed_bytes": 449430583,
-  "member_types": {
-    ".html": 1,
-    ".csv": 2,
-    ".md": 3,
-    ".mjs": 1,
-    ".json": 14,
-    ".png": 236
-  },
+  "zip_archive_key": "nurserie-squelette-13-v2",
+  "member_count": 23,
   "members": [
     {
-      "path": "Yautja_Homeworld_V2/Galerie_Sprites.html",
-      "bytes": 290085,
-      "sha256": "501f57668491f4afcdc3175002f61800e9b11637b6c3d265d0be219c1ecb4281",
-      "git_blob_sha": "d1997e6f0fe64a76dac1e405010502985b42f9c8",
-      "crc32": "aabc0666",
-      "compressed_bytes": 58596,
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/Galerie_Sprites.html",
+      "bytes": 49071,
+      "sha256": "dfc3fae9caeb1fef494bf6751b31bd31a0caa82550934e8425aea10b9b8dfc55",
+      "sha1": "bb6e1eb773cda6c1aaf2d4281d862ee10bc2bda6",
+      "git_blob_sha1": "d8b811bdada6252d17d384d17186e2523ba60c3b",
+      "crc32": "b9852fc3",
+      "compressed_bytes": 12951,
       "compression_method": 8,
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        40
+      ],
       "is_directory": false
     },
     {
-      "path": "Yautja_Homeworld_V2/Inventaire_Couverture.csv",
-      "bytes": 32271,
-      "sha256": "fbee6f1fa40d38c3e98ae1ad2be6c89b6c1a0de2d9fe811f12fcc19ba5b92434",
-      "git_blob_sha": "e3af08b2fc57209217be637bf503f27fccd05054",
-      "crc32": "eca22a25",
-      "compressed_bytes": 6572,
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/LIRE_MOI.md",
+      "bytes": 2958,
+      "sha256": "fc40cf8e8392847733e13a6f23f136130e5178710cc41183752794d19add0197",
+      "sha1": "ca327e7d9919c22de04ec12ece401cc8ebda7752",
+      "git_blob_sha1": "7d60054a12eb96c7771bddb204a21c687b2225bd",
+      "crc32": "ae5bbbe4",
+      "compressed_bytes": 1481,
       "compression_method": 8,
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        40
+      ],
       "is_directory": false
     },
     {
-      "path": "Yautja_Homeworld_V2/Inventaire_Couverture.md",
-      "bytes": 25665,
-      "sha256": "3b21120d5456a71bb2476f7bc5a77578eddc8f8014d178408d28de9192bee478",
-      "git_blob_sha": "32301d999ed7fb6074e1c4e4afb5ea5df1657c00",
-      "crc32": "053ca2f2",
-      "compressed_bytes": 6990,
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/NOTICE_Integration.md",
+      "bytes": 5147,
+      "sha256": "77094a5c5780e28854fd11bc28b1c4d42fbdee2ce1d7b630312373834ff9fc27",
+      "sha1": "d1b1a03296c632e0ffa75ae6f789d16a92bbb9b2",
+      "git_blob_sha1": "c32352094dc49d58c18131360d55293827cf3411",
+      "crc32": "02badbb7",
+      "compressed_bytes": 2314,
       "compression_method": 8,
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        40
+      ],
       "is_directory": false
     },
     {
-      "path": "Yautja_Homeworld_V2/LIRE_MOI.md",
-      "bytes": 3191,
-      "sha256": "916366cff833c7d1d3a449a52ef4b987e97d9f2fc35dea218827dcd8e771abe8",
-      "git_blob_sha": "608ed6f34a33e3c72a4ea16366b26282ffecd894",
-      "crc32": "17fbf06e",
-      "compressed_bytes": 1614,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/NOTICE_Integration.md",
-      "bytes": 5603,
-      "sha256": "2912ba264fc6077344484c28a0b351f7c576a12261e0e30da66a67ac5a36e10b",
-      "git_blob_sha": "185f6fb63c5b8d652fef8109fe5c6a667e1fb1df",
-      "crc32": "869f38e9",
-      "compressed_bytes": 2504,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/Sprites_Loader.mjs",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/Sprites_Loader.mjs",
       "bytes": 2649,
       "sha256": "be36410023784e5e4abefd3cae6658dc668fd8f8aadc96bc891d73901fed6c33",
-      "git_blob_sha": "2616398d8f9f4406681583da0b2b2eb478f55890",
+      "sha1": "8838408fa73a6216a03b9df1f89e728aafe09e20",
+      "git_blob_sha1": "2616398d8f9f4406681583da0b2b2eb478f55890",
       "crc32": "6d81bf25",
       "compressed_bytes": 1134,
       "compression_method": 8,
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        40
+      ],
       "is_directory": false
     },
     {
-      "path": "Yautja_Homeworld_V2/Sprites_Manifest.csv",
-      "bytes": 516197,
-      "sha256": "60c9a0e369e0c96098972ad2448cc0d5fd05b30a004e5a0a3a71011b872ddd35",
-      "git_blob_sha": "36a914b917579b4d5ec9a1cb52c1f27cb8d73a50",
-      "crc32": "bdc04b9f",
-      "compressed_bytes": 106381,
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/Sprites_Manifest.csv",
+      "bytes": 26016,
+      "sha256": "03259e56dec3c691557c654004cc3dc1f7003c47444d88184f411b3e517e5d4f",
+      "sha1": "dc8ddc563404c8ea5e2553d1ba80095c651187c2",
+      "git_blob_sha1": "be704e87ae9e506926409381e2541eca6b437f7d",
+      "crc32": "e5bedc65",
+      "compressed_bytes": 9061,
       "compression_method": 8,
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        40
+      ],
       "is_directory": false
     },
     {
-      "path": "Yautja_Homeworld_V2/Sprites_Manifest.json",
-      "bytes": 1212645,
-      "sha256": "830fa3c17d98d31097a03261ae0c557d08741e0999e4383d54ef20d4f94aa85a",
-      "git_blob_sha": "bebb36f70a56b21bf9e457bf01ea4e329b42b993",
-      "crc32": "068a8ccb",
-      "compressed_bytes": 156977,
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/Sprites_Manifest.json",
+      "bytes": 65226,
+      "sha256": "6a4c35c0ad92e36a49a5d1d1c6da80a0216313f8f1b601376a8f1391cee3cb3d",
+      "sha1": "6a60be9532222220de3c38365be60c03631bf397",
+      "git_blob_sha1": "bd4b285706af65c7b0d3fb533d081ae25b097c80",
+      "crc32": "36b8337c",
+      "compressed_bytes": 12664,
       "compression_method": 8,
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        40
+      ],
       "is_directory": false
     },
     {
-      "path": "Yautja_Homeworld_V2/Verification_Apercu.json",
-      "bytes": 651,
-      "sha256": "5717354cd58d86ec1777585c06b8566ecc1669e3ab1dbf435ccbedb39142f16b",
-      "git_blob_sha": "ba3a1c34aa794330c9d282c80c005183e8d57837",
-      "crc32": "609c82a0",
-      "compressed_bytes": 392,
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/Verification_Copies.json",
+      "bytes": 2797,
+      "sha256": "ad5389590940dc7a2a35a35a1513fc3136b02f6935e05a77643036062348f247",
+      "sha1": "fcd7e1499f3091014c109c8dbd7d9909072cd9da",
+      "git_blob_sha1": "776fe072bf9a77ad7539400fcc14ceafb7eba214",
+      "crc32": "0b818a4f",
+      "compressed_bytes": 1003,
       "compression_method": 8,
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        40
+      ],
       "is_directory": false
     },
     {
-      "path": "Yautja_Homeworld_V2/Verification_Sprites.json",
-      "bytes": 301821,
-      "sha256": "dcf37677805d177d73d0c7248509bfc2087fe3b4973170d321d3aa5339236624",
-      "git_blob_sha": "43fd3d98c2851e6aa7867df9f113a61fdc45b235",
-      "crc32": "1ad11a41",
-      "compressed_bytes": 39170,
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/Verification_Sprites.json",
+      "bytes": 17802,
+      "sha256": "54070a8c43f2e9127602687b457a0fc10dd122d979b75d1a10260bac881ddb66",
+      "sha1": "8b5d8a924ccfb399ba15650cce009686724b3ec0",
+      "git_blob_sha1": "acbbf6881e80aa7f425b5f1bd8513a4b2b33861e",
+      "crc32": "9b764d22",
+      "compressed_bytes": 3069,
       "compression_method": 8,
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        40
+      ],
       "is_directory": false
     },
     {
-      "path": "Yautja_Homeworld_V2/apercus/01_Nurserie.png",
-      "bytes": 774475,
-      "sha256": "ca82952c8638fa14c3f49a66ecac0748c094474583c11441f7b5be5e7439b40d",
-      "git_blob_sha": "71cf1aa9103d84a08d696edb4b884469436fb56c",
-      "crc32": "4ac467b8",
-      "compressed_bytes": 771533,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/apercus/02_Squelette.png",
-      "bytes": 262504,
-      "sha256": "7afa49673b799a9133d761a97ed43b0a2023215cc39d58f798c0ca690c7006cd",
-      "git_blob_sha": "0f07110aff70d363f0b5bbb71c584a8cf96b8b7b",
-      "crc32": "ac10a59c",
-      "compressed_bytes": 259658,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/apercus/03_Habitants.png",
-      "bytes": 221758,
-      "sha256": "acf7f541d409c1bc79a01a6580f7d4b263320c85e99a497f6200ce9ad71bc2ab",
-      "git_blob_sha": "57e7766875be1fe817751f4ec1948e838063c4e2",
-      "crc32": "ed2a57d4",
-      "compressed_bytes": 219129,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/apercus/04_Biomes.png",
-      "bytes": 365220,
-      "sha256": "47bd53a756355af8c845d4a97b50d624eae1e517787a782a18eb6faad1dba9a2",
-      "git_blob_sha": "dc968fdc25261e5b3c060a816c737b6073192e75",
-      "crc32": "8532496d",
-      "compressed_bytes": 362368,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/corrections/01_Nurserie_Squelette_V2.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/corrections/01_Nurserie_Squelette_V2.png",
       "bytes": 2543626,
       "sha256": "5cc68893ce071baa48a5a445bcb301917d07ad41fa4f5bacf0edf1b26a1de22b",
-      "git_blob_sha": "ea8d3b8658756e43bce532c94f7f1e35f20caaa4",
+      "sha1": "94453e7b21102b3113871eefb65f95e9c6d91a89",
+      "git_blob_sha1": "ea8d3b8658756e43bce532c94f7f1e35f20caaa4",
       "crc32": "c0b66b6f",
       "compressed_bytes": 2530840,
       "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/manifest_biomes_v2.json",
-      "bytes": 81103,
-      "sha256": "f26aace506a21353a397aaed56035c3e54d6fa624f82858ed81d62d8ced425ab",
-      "git_blob_sha": "86e055ace595d077826b67da2fa3d1d8977dc08b",
-      "crc32": "c5cb6b73",
-      "compressed_bytes": 9652,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/manifest_creatures_v2.json",
-      "bytes": 57596,
-      "sha256": "686196a76d1b1307033fa09b1e996f56dd9ca5d6158ad8a831dce43e2b2b2c44",
-      "git_blob_sha": "bfa103caf537c545ce08c268b27d9d142f1d1e8e",
-      "crc32": "4abe6e41",
-      "compressed_bytes": 13750,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/manifest_darkjungle_v2.json",
-      "bytes": 27192,
-      "sha256": "421f69ea142dc07de0bfcb11f9eeb1848ab39d7c8a8ca67b856b9a3516eba2da",
-      "git_blob_sha": "70b6cd4d48e3f83394f30ee87986ec822d7acf93",
-      "crc32": "dafdb4f9",
-      "compressed_bytes": 6753,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/manifest_formation_v2.json",
-      "bytes": 72155,
-      "sha256": "3c1edd4db733cc5bc0e88e7b82ed248648b52109a15403590ae4b7f88abca666",
-      "git_blob_sha": "35a94c8e9f760071b1df3c56187ba92c94039c71",
-      "crc32": "0cfc77b4",
-      "compressed_bytes": 9372,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/manifest_habitants_complement_v2.json",
-      "bytes": 62546,
-      "sha256": "a72617b992329cbc9608594069bcd0b8578a2185e50f1e46664b20a707c4e58a",
-      "git_blob_sha": "cff8f8cec51b4c2270cea8b044b29dab724956d8",
-      "crc32": "c93e7753",
-      "compressed_bytes": 7766,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/manifest_habitants_v2.json",
-      "bytes": 93148,
-      "sha256": "7577ebb24b021de8ee7a9f8c2367ba48328a916ce9607c223c2e88c5ffdabe01",
-      "git_blob_sha": "287acf7a8282f3848d0429c092d8686eb1c6d1ef",
-      "crc32": "b7cfeef1",
-      "compressed_bytes": 11493,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/manifest_nurserie_v2.json",
-      "bytes": 39503,
-      "sha256": "f9fda775e3f7ecc1f1965e5c57d18452c545e374507f04869336c8736e526835",
-      "git_blob_sha": "418a5a02c845f2ea804b7374a7eec1d607e873ca",
-      "crc32": "19b03a00",
-      "compressed_bytes": 9140,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/manifest_regions_v2.json",
-      "bytes": 53119,
-      "sha256": "8fe2172296c4e210262238a7939ac891ceb922ee0685dc9ac2f2a09465e2571d",
-      "git_blob_sha": "05a6c13ef442c6ab0443c98b8de0caf85d170277",
-      "crc32": "941b719b",
-      "compressed_bytes": 6381,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/manifest_rites_v2.json",
-      "bytes": 66156,
-      "sha256": "c8875035a54a89031d5cb7d90076fc16a8c1e81ba35054d35d1c16373911226d",
-      "git_blob_sha": "1640224719cc271a70f9b28598e7bf82c84e2eab",
-      "crc32": "84d6f613",
-      "compressed_bytes": 9692,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/manifest_v1_reutilises.json",
-      "bytes": 246293,
-      "sha256": "79001527b9ce1dea70e4e3938901583648908e8aae9867cd95aa6b1c81a80d3a",
-      "git_blob_sha": "dfe932ecee93dbe990614ee0c5bb8c01751541dc",
-      "crc32": "e322f0ea",
-      "compressed_bytes": 40170,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/provenance/Correction_Nurserie.json",
-      "bytes": 1803,
-      "sha256": "46ab195767d3fb189d91f59f0f0a9f882e579631cc04d80ff84d8d76f1baa56e",
-      "git_blob_sha": "b66479f9420d04c50ba87605e96081733b9bf1bd",
-      "crc32": "4909ef33",
-      "compressed_bytes": 1024,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/01_Youngling_Idle_Droite.png",
-      "bytes": 1868991,
-      "sha256": "5b956e13581764fa35d14bf542262960c1b40d25da1cc892b0446227c9e3236d",
-      "git_blob_sha": "10acba51389cf57a04a8fb39657740ff2ab39334",
-      "crc32": "1c9d3bf2",
-      "compressed_bytes": 1856766,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/02_Youngling_Pret_Droite.png",
-      "bytes": 1538174,
-      "sha256": "ff218c07576d9c782bb4405d0c1de170122cc0c9655c67681ece99dad85f2b1c",
-      "git_blob_sha": "098ae02d0debb860ef0451abc863594356a036b4",
-      "crc32": "b493844d",
-      "compressed_bytes": 1525953,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/03_Unblooded_Idle_Droite.png",
-      "bytes": 2026980,
-      "sha256": "23c15847f1180263920ba08ee2208ae33f37b5d3fdcb179f8cef303827f05cf4",
-      "git_blob_sha": "448f28ee01f5e2312d344e239a9646c73101ad75",
-      "crc32": "78c96da6",
-      "compressed_bytes": 2014032,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/04_Unblooded_Garde_Droite.png",
-      "bytes": 2060831,
-      "sha256": "89f2062ad3a31389624e05e5fb9943538ffb894dc314366fc7bd82bcfcd4630f",
-      "git_blob_sha": "a540fdad15b0ea3c2b02d882f4801b0be3e097a8",
-      "crc32": "74652685",
-      "compressed_bytes": 2047902,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/05_Blooded_Idle_Droite.png",
-      "bytes": 1768330,
-      "sha256": "bddf3329041ca23fcf3f44de1739a26c2f19a3a95258ac99e050765dbd590ba5",
-      "git_blob_sha": "0488f288c32d7f440b036a6ab0d646c152c78e30",
-      "crc32": "b2df928d",
-      "compressed_bytes": 1756168,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/06_Vharen_Mentor_Droite.png",
-      "bytes": 1817040,
-      "sha256": "0977a9f8b64609b924944633efd8452e79b1f5c2d179b81b532eb79e6b8a0ec5",
-      "git_blob_sha": "7fb2467928240987a1ebd220c531d573341fff02",
-      "crc32": "a19dcfce",
-      "compressed_bytes": 1804874,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/07_Chef_Clan_Droite.png",
-      "bytes": 1913184,
-      "sha256": "f5824cb8ba7cb9a6eb2906af981faa17bc891c82db7967ebc29a606e63a4e32d",
-      "git_blob_sha": "ee3ad5e221cdb195da1788e6b6f0a5f345c1e92a",
-      "crc32": "7f285548",
-      "compressed_bytes": 1900206,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/08_Karhek_YoungBlood_Droite.png",
-      "bytes": 1861651,
-      "sha256": "d7c54083a14db6a03cf78c6ffc20cdbe1bde28323ac38c5d6b4aa45580406b22",
-      "git_blob_sha": "2bed3c4067adae2a05f2447204de0b337ca8b6a3",
-      "crc32": "7b19300a",
-      "compressed_bytes": 1848659,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/09_Saketh_YoungBlood_Droite.png",
-      "bytes": 1723514,
-      "sha256": "5ac2f8f6d63544d92412f97106ae6de419d69bdb78cc851a70f542b1a8fd8b7e",
-      "git_blob_sha": "3222f189736052a7746020d983cdec881ff2d241",
-      "crc32": "271ff1cb",
-      "compressed_bytes": 1711290,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/100_Rhuvak_Desert_Gauche.png",
-      "bytes": 2383285,
-      "sha256": "f8653d70bae172242856886ca45252108ab35ee31a50a444a714208deda32915",
-      "git_blob_sha": "24cbcfa3f1975d299c4cfc18c5c24581729a3f9d",
-      "crc32": "4f33ed66",
-      "compressed_bytes": 2370452,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/101_Tselik_Desert_Gauche.png",
-      "bytes": 2129777,
-      "sha256": "5b4c6d94c594e3f0d38cf5b523162dfd552703d0ec83e8f74f835d7aee04adcb",
-      "git_blob_sha": "e9d8844b894972ecb0cb39de8fea95d8c54a4bf4",
-      "crc32": "4643d3b6",
-      "compressed_bytes": 2117732,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/102_Veshali_Forest_Gauche.png",
-      "bytes": 2138320,
-      "sha256": "0bda5166921964c7f5b8aaabbfd8264d1782a5dae6f83137e7fcd0ed800ce9f3",
-      "git_blob_sha": "56ba46e3d151c939e89e033bd93071df61c29946",
-      "crc32": "54da7530",
-      "compressed_bytes": 2126284,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/103_Oruun_Forest_Gauche.png",
-      "bytes": 2509705,
-      "sha256": "4cbef489d6de6ea1cc68423ad6a76137e9d08d9a28ea4ed177d2b5865a1f5bcb",
-      "git_blob_sha": "228068f92ed5e9785d8d344778650c31c73c7010",
-      "crc32": "4e67d070",
-      "compressed_bytes": 2496895,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/104_Nekrit_Slums_Gauche.png",
-      "bytes": 1967842,
-      "sha256": "0fcf2f8942080b18389f123ffa1599df91a845e1b5fc7f6dfe049d1863824cdc",
-      "git_blob_sha": "ae40c8529191a38fe170148a3ce3259a43082f35",
-      "crc32": "4ca33bb7",
-      "compressed_bytes": 1955735,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/105_Uskel_Slums_Gauche.png",
-      "bytes": 1819800,
-      "sha256": "a27182881453274b501a8fe9709b5e3eafa5c4a2f52dd09083538553cbfe72d0",
-      "git_blob_sha": "7b2fbd656bc7fd709e8e77c2d5df15953734846e",
-      "crc32": "3935d7b1",
-      "compressed_bytes": 1807653,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/106_Cendrelin_Lava_Gauche.png",
-      "bytes": 1926040,
-      "sha256": "178ee23958efdaf633761f1a57b653995bd71a1d6dd8bffc0574c62a9b05cf52",
-      "git_blob_sha": "f1da21a6e3d11d7f123da6d2bd3a35f9b9fdb550",
-      "crc32": "f4484509",
-      "compressed_bytes": 1913932,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/107_BriseScorie_Lava_Gauche.png",
-      "bytes": 2162458,
-      "sha256": "3cc0f42994a65bf5f53d22710eaf1304a0e437866105ef1c5f30e912f29cb581",
-      "git_blob_sha": "ba15e915dfa2dea66672191f5e4f5db72a673a59",
-      "crc32": "8a6a8a14",
-      "compressed_bytes": 2150429,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/108_NacreRampe_Darkjungle_Gauche.png",
-      "bytes": 1491363,
-      "sha256": "c19ff740350dd9599550e41caf5cfaf5a5232bc32fb10f7007e3f7780978f765",
-      "git_blob_sha": "b95a681ed15b412a7af4d5969e5e66d113ee0747",
-      "crc32": "bd59e8e6",
-      "compressed_bytes": 1479098,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/109_VoilierSpores_Darkjungle_Gauche.png",
-      "bytes": 2123331,
-      "sha256": "d9df705e9f0283e83a05ceb9044716a66a79c72541636f007b16ad0379c8f435",
-      "git_blob_sha": "06c8832ee3b311f16fad50d7da7b5194ffd638c9",
-      "crc32": "6dd58d74",
-      "compressed_bytes": 2110411,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/10_Desert_Vekshan_Droite.png",
-      "bytes": 1993315,
-      "sha256": "a749ce3f55b8c0c4912336cbcba1e86127b1f448fe2f16428ca2d3450e3ab66c",
-      "git_blob_sha": "8dc4d50965a6fa4b5499618e5521714eeb2dbca8",
-      "crc32": "aebe7789",
-      "compressed_bytes": 1981226,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/110_Rokhma_Plains_Gauche.png",
-      "bytes": 1901713,
-      "sha256": "7c8e4a2b6b6fca0778734ae1e2ca014a0b588574005347edf43b7277ef29e27f",
-      "git_blob_sha": "e75434ebae7791810c0bb892ae90ef7c19c25851",
-      "crc32": "1e845632",
-      "compressed_bytes": 1885348,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/111_Nhurgha_Swamp_Gauche.png",
-      "bytes": 2390443,
-      "sha256": "c07a43313b092013e8330b253d4892f473731cb4faaf8c54f58bb26c3e43417c",
-      "git_blob_sha": "c702d7de5804ad0950ec3af50244ddeb526a9b56",
-      "crc32": "393d65d0",
-      "compressed_bytes": 2377606,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/112_Khorraal_Glacier_Gauche.png",
-      "bytes": 2676559,
-      "sha256": "6b1b5b8ac20c4f3c1d86a5f95474c597ff888a4466e526bbb0652ed878032348",
-      "git_blob_sha": "c071eedf6470bb4525ea1dd4a2ee32353a055b2f",
-      "crc32": "79e5a12f",
-      "compressed_bytes": 2664677,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/113_Varuun_Coastal_Gauche.png",
-      "bytes": 1408887,
-      "sha256": "20acab3a356d080667a8f81f5a9c97262b4cc55defb539cb324e4c5317aa13f1",
-      "git_blob_sha": "f51753dcd110d8541922e24c0dd7aa4a7d19c019",
-      "crc32": "3aa4f40d",
-      "compressed_bytes": 1390419,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/114_Chasseur_Ravines_Gauche.png",
-      "bytes": 1738081,
-      "sha256": "129a7b462056eaa23feee8543a5dacabcbebb6f677352dd487b6e9bd264e9316",
-      "git_blob_sha": "0de3ecb81374c073d4f8689be782486746bc7d47",
-      "crc32": "1fd4e0ba",
-      "compressed_bytes": 1725045,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/115_QuatzaRij_Ancien_Elite_Gauche.png",
-      "bytes": 1651298,
-      "sha256": "0fc3272d0e4f55d01c00aac256fa83dbb212617dbcafdc2cf2d799648dddd529",
-      "git_blob_sha": "c474014630b6daa9a05c2f45a00df1ff5c25a6ac",
-      "crc32": "3153f4d0",
-      "compressed_bytes": 1634521,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/116_Xenomorphe_Adulte_Gauche.png",
-      "bytes": 2079339,
-      "sha256": "93f0555ccfb9b8f2748f0ab98897a6c6177c2dbdd54a5c48460834cf8ed238f8",
-      "git_blob_sha": "060fae4a0ec797807309f131eaf3393bea3a6e80",
-      "crc32": "0ea2216b",
-      "compressed_bytes": 2067274,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/117_Facehugger_Gauche.png",
-      "bytes": 1569379,
-      "sha256": "1b37078389d1945e7cf710efe52423396f7300f093b796b304b87d29fa3d1006",
-      "git_blob_sha": "5b26a97a6b5f1bbbbee3492e5190f846cafa65f7",
-      "crc32": "886a945d",
-      "compressed_bytes": 1556285,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/118_Chestburster_Gauche.png",
-      "bytes": 1383448,
-      "sha256": "ade40a0a9e2662dcb8f0fd7a04037e5525442143632fe6c1d69d538efea8759c",
-      "git_blob_sha": "30eed3d89aaf5f5b1855263dd8ef913619b718c9",
-      "crc32": "68f8fa22",
-      "compressed_bytes": 1371133,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/119_Arche_Roche_Ocre_Desert.png",
-      "bytes": 1579667,
-      "sha256": "a15d1f06008736f7bf2a46b1931d3853dd07c385c5500ae686d7a9993e042857",
-      "git_blob_sha": "43d7fd6cb28a922cc62cacb35c2ee7e424de54ad",
-      "crc32": "b8377333",
-      "compressed_bytes": 1562471,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/11_Forest_Tharek_Droite.png",
-      "bytes": 1688928,
-      "sha256": "61d8feb8449cf4c25d5a363e32ddc1c0413bb9e07520dfa618a79caffd72315e",
-      "git_blob_sha": "831b7738bf4e382e4116ff07db48c02ffeacfb1b",
-      "crc32": "04269773",
-      "compressed_bytes": 1675874,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/120_Tour_Guet_Ruinee_Desert.png",
-      "bytes": 2333694,
-      "sha256": "bd81e7cbca0639550b37c7bc15e12322e50646b28cfa61e32bee485cc11927fe",
-      "git_blob_sha": "4614ee4f018c409fdbcc0943fde755b90c0fd41e",
-      "crc32": "c94fa0e1",
-      "compressed_bytes": 2321607,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/121_Toile_Ombre_Desert.png",
-      "bytes": 1191995,
-      "sha256": "988be4fc49d9ab5134b16d686da5b7c70191c85b2a0b190895f826cae04e8e6c",
-      "git_blob_sha": "34562f6018224a2082e8d1acb06031987a5ae2e3",
-      "crc32": "7f006f8b",
-      "compressed_bytes": 1174389,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/122_Facade_Troglodyte_Desert.png",
-      "bytes": 2765468,
-      "sha256": "9eec597b99a5f136f4d1d994e11a9baf0e02791466e2387ec01f8d7c37825604",
-      "git_blob_sha": "95afd000ca2f0a2affd5b12609f40a4230735540",
-      "crc32": "436f098a",
-      "compressed_bytes": 2753468,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/123_Herse_Fermee_Desert.png",
-      "bytes": 2267988,
-      "sha256": "cc91e60c5d7ec8fd9321037f95e51a4df4f93c6a5fd24ff67d6290273a9d491f",
-      "git_blob_sha": "8c95650a2dfaaa384b9fd437663bfe730df90e2d",
-      "crc32": "4d7eba83",
-      "compressed_bytes": 2254971,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/124_Plaque_Memorielle_Desert.png",
-      "bytes": 2645472,
-      "sha256": "6286addea49296cb4e5f3260e369457528d7fddf36c40455a77be340121ff217",
-      "git_blob_sha": "9732521f1db158d93aa7e918592ae9fdc4daa1e9",
-      "crc32": "35e893f3",
-      "compressed_bytes": 2632707,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/125_Arbre_Geant_Forest.png",
-      "bytes": 2368795,
-      "sha256": "afc49ff10c717f37b190966c404c1e0a19399ed46c2a5a398006179108ad59ab",
-      "git_blob_sha": "8dd6a7a3361e645c983f18b6b867f98b35dead64",
-      "crc32": "1ab36581",
-      "compressed_bytes": 2355430,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/126_Liane_Suspendue_Forest.png",
-      "bytes": 1217452,
-      "sha256": "1f8d9a93f9639ab20104f991d422e456a033a55e98c2de3f21cc73b490f5355e",
-      "git_blob_sha": "b87640ce405737d8734257f315fc4417f3542b1d",
-      "crc32": "14d27847",
-      "compressed_bytes": 1205124,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/127_Pont_Pierre_Forest.png",
-      "bytes": 2348492,
-      "sha256": "038b8c2ff48f816e94c2f4b963764560986631a220cfbc244061a4faa9ef047e",
-      "git_blob_sha": "67327cdefacb8b526a0e136c2050a8f08a13f2ce",
-      "crc32": "6d0cbe9a",
-      "compressed_bytes": 2336484,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/128_Statue_Yautja_Forest.png",
-      "bytes": 2026416,
-      "sha256": "9514ebeccbecd991d77d7b4d6a775b7b9ca67ce5bafc90abfaf8124094104797",
-      "git_blob_sha": "de25b0284fefcef143f69af9f89bafd7c8b8bb02",
-      "crc32": "91120818",
-      "compressed_bytes": 2013474,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/129_Pyramide_Degres_Forest.png",
-      "bytes": 2218603,
-      "sha256": "a56bb3f299619937ade4711f5781b9ade75ffb986a5acca64353bdcde799db92",
-      "git_blob_sha": "31d72b5838489712c6ecc18662f89c95f8debb8c",
-      "crc32": "1708b8b2",
-      "compressed_bytes": 2205506,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/12_Slums_Voshkara_Droite.png",
-      "bytes": 1787280,
-      "sha256": "65d52924081766fe643c2e90fe63ebd8b12924e6e78eb59a6e598f65cddc3722",
-      "git_blob_sha": "5cfa81484dec949c330e4bebcaf8cc6d44e8e8c1",
-      "crc32": "97c9a826",
-      "compressed_bytes": 1775129,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/130_Canal_Cascade_Forest.png",
-      "bytes": 2129824,
-      "sha256": "d766f92c9ce0946d56fd33cd6b39748141817b53b35198c7feb03abb333cf2ec",
-      "git_blob_sha": "9b3862cc614a9a3b3f63f349730415acfd702d4f",
-      "crc32": "8ee509ea",
-      "compressed_bytes": 2117777,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/131_Charge_Grenier_Forest.png",
-      "bytes": 2510286,
-      "sha256": "5ec1182b803819341efeec11678499279210dd80f8e5fe8996032b2fe898bbab",
-      "git_blob_sha": "31106112fe8e3ca80e5720ec0dfa488c775cb74f",
-      "crc32": "bd2b11c8",
-      "compressed_bytes": 2498355,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/132_Leurre_Entrainement_Forest.png",
-      "bytes": 2218409,
-      "sha256": "8adfc828c20bbfba67cb7d01152b5c70eb9922877452685add2dff90ea837740",
-      "git_blob_sha": "5b1f9a51a169616c86228759bed8110be0a5ce00",
-      "crc32": "8079cb24",
-      "compressed_bytes": 2206393,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/133_Facade_Atelier_Slums.png",
-      "bytes": 2733054,
-      "sha256": "6b81082654c1ca1eb5094b08ae543d6a5c8f24b95dd6f8561fda0f8b458715a4",
-      "git_blob_sha": "d8c9b5f61d12249cfe49f257c7cd05a5215334d6",
-      "crc32": "9774b3c4",
-      "compressed_bytes": 2720239,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/134_Grue_Portique_Slums.png",
-      "bytes": 2115097,
-      "sha256": "b67747fe908c7c1c4aa44ca6e15ed0b3979227d4220062c7d0607884af2d4953",
-      "git_blob_sha": "abebad89818f8b47b36eadddda5e9509ae077bb9",
-      "crc32": "a3e25ece",
-      "compressed_bytes": 2102142,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/135_Porte_Coupefeu_Slums.png",
-      "bytes": 2581499,
-      "sha256": "be10a50467454892145e71d3c2e6f897c5e70e02903c7b17eaa6b5446bfe793c",
-      "git_blob_sha": "a9c77c39f88e5e91b2ae31d5e1b472e85720ee11",
-      "crc32": "7d918d9b",
-      "compressed_bytes": 2567884,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/136_Conduit_Fonderie_Slums.png",
-      "bytes": 1907552,
-      "sha256": "6a787879aa89e7ee46035fa216864b4f0bf345d3a86a09716fc6d09f71acbd71",
-      "git_blob_sha": "d77f2e163c88e8014d552a549bbcf03331fc81ce",
-      "crc32": "a4f0e0fc",
-      "compressed_bytes": 1894579,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/137_Passerelle_Metallique_Slums.png",
-      "bytes": 991894,
-      "sha256": "b0a617f266255d5646d148dcacba64dc251f2da4a310e50b49395e4ec7caffbb",
-      "git_blob_sha": "743c391a26593675a502296fe7a56e0cee3af1e4",
-      "crc32": "8275a199",
-      "compressed_bytes": 976064,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/138_Automate_Obsolete_Slums.png",
-      "bytes": 1707566,
-      "sha256": "ed039ec56d70e9afd62777521e7074a23e24cb94d49fc505016be8e6804c31dd",
-      "git_blob_sha": "16fd2d16abb1683d73a929b456f379ea19e4b5f8",
-      "crc32": "e4904bf5",
-      "compressed_bytes": 1691369,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/139_Cuisine_Collective_Slums.png",
-      "bytes": 2122116,
-      "sha256": "dd0a285c71e944c82de67dc668c8600ae7769ceb4cbe7cb9161ceb18c1f1de37",
-      "git_blob_sha": "31d9cda98cb50ee178f1a5866d095745d9db1757",
-      "crc32": "b09446d3",
-      "compressed_bytes": 2109208,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/13_Lava_Predator_Droite.png",
-      "bytes": 1675325,
-      "sha256": "6946efc3d9b79f819906420427b7d18780a400dea7a332232900b91bb016b02e",
-      "git_blob_sha": "00c2bc7d11615c5e6024056fd686f0f7eee9698d",
-      "crc32": "aad1a7a0",
-      "compressed_bytes": 1662272,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/140_Enseigne_PIT_Slums.png",
-      "bytes": 1662611,
-      "sha256": "75a0b26ae1c9c86f4fd71a2b86fb2c14eeedcd7dfada46ff9f22e84840b5f0f0",
-      "git_blob_sha": "a012987408485b473ebbc82262e51b3fc756a6ee",
-      "crc32": "af86e45e",
-      "compressed_bytes": 1648479,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/141_Tour_Spire_Lava.png",
-      "bytes": 1815088,
-      "sha256": "152a19ad6c5803393d27f342f2724594934da249424ea53cecd4672a882fc0bb",
-      "git_blob_sha": "f45a6acc2933fe4be913856cbf4f3627e62f9a06",
-      "crc32": "6c5e16ae",
-      "compressed_bytes": 1802940,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/142_Porte_Fortifiee_Lava.png",
-      "bytes": 2543616,
-      "sha256": "5bcfdd8dfd08707fe6de3a33038d87bf35c48e0c653e390a0d12dcf5c5fec146",
-      "git_blob_sha": "5105162a578034ff7ba8f2291e32e0115501dd51",
-      "crc32": "3b885dce",
-      "compressed_bytes": 2531686,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/143_Arche_Basalte_Lava.png",
-      "bytes": 2359968,
-      "sha256": "31ac00c473a8cafe5a97fbc87b996af506f120f8bba553640230a3213d8d7f65",
-      "git_blob_sha": "6fb9450cd0b23e6ce1bb48b616992e39007db041",
-      "crc32": "d87ac378",
-      "compressed_bytes": 2347114,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/144_Event_Fissure_Lava.png",
-      "bytes": 1820607,
-      "sha256": "9565718aca56b2078006bb00e1c9697ba4efd4746aac5e3480456c84aeb18839",
-      "git_blob_sha": "d5a93cd10ff188c6d4134c2e82365b76d6995260",
-      "crc32": "a7639d73",
-      "compressed_bytes": 1807602,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/145_Filtre_Pression_Lava.png",
-      "bytes": 1898029,
-      "sha256": "c34750b4136bb56a4fff287302a1bc6acd916924a3d6dc7cf1ff2bef71ae8398",
-      "git_blob_sha": "e686522f34faf8d8e9319e6c5d859296de3c9101",
-      "crc32": "59b7afd5",
-      "compressed_bytes": 1883122,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/146_Station_Mesure_Lava.png",
-      "bytes": 886110,
-      "sha256": "7b7d8a8f3884b714208960be1d2ec58e521dbcadacebec4baa028f870ce2d5fd",
-      "git_blob_sha": "951c20c38216a44b09e7cc0151218df29cdb0914",
-      "crc32": "4bf3ba11",
-      "compressed_bytes": 866777,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/147_Protection_Thermique_Biomask_Lava.png",
-      "bytes": 1887274,
-      "sha256": "84cacc7fcaa49db1688989af286f04111f281d84d0118b1359cc1e16d888277a",
-      "git_blob_sha": "24fc33f93899bdcdca2135508ed4cab8ba9b31e3",
-      "crc32": "f26827b5",
-      "compressed_bytes": 1871422,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/148_Tour_Noire_Surface_Darkjungle.png",
-      "bytes": 1715594,
-      "sha256": "06e8a4c755c8c0bd61b9fbfad17c36d370474b263a7db7e875493421facb2322",
-      "git_blob_sha": "f0ea82947f4eecd835ae1203123bffee0d44ebe7",
-      "crc32": "bd5c1aff",
-      "compressed_bytes": 1702460,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/149_Grand_Arbre_Bioluminescent_Darkjungle.png",
-      "bytes": 2331774,
-      "sha256": "4a65a46e5037ec1d0f2ad336f65973616b17fd9dd582fce3dde6b29233a2db49",
-      "git_blob_sha": "4ca7124ed825835c43a2794b5dd3d57d864e8951",
-      "crc32": "d2ea3465",
-      "compressed_bytes": 2318803,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/14_Stalker_NightHunter_Droite.png",
-      "bytes": 1764932,
-      "sha256": "96205673462a919e2bbd2195a5b4ba3da90490994f78a9eef2aac5e7f541eeb7",
-      "git_blob_sha": "16b699fa4c718d36db5d80986d6d875e5627ad01",
-      "crc32": "3c8acaf5",
-      "compressed_bytes": 1752778,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/150_Tronc_Creux_Lumineux_Darkjungle.png",
-      "bytes": 1936735,
-      "sha256": "b9c4db0a071959de9e3a19bbb6407faefc8c6d9976c63c32b2e4e2c6200f2424",
-      "git_blob_sha": "98e04fe5ca8a1751ecd44344e254c0e61793f602",
-      "crc32": "0a5c2603",
-      "compressed_bytes": 1923551,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/151_Panier_Fleurs_Darkjungle.png",
-      "bytes": 2350665,
-      "sha256": "ff3fb37b663616e89b75d3804b6b4aae3879da0f20862086497753041b40e36a",
-      "git_blob_sha": "5266efdaa518ef3b910b395e8e7c73fcc9936c0f",
-      "crc32": "c67126c5",
-      "compressed_bytes": 2336627,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/152_Facade_Refuge_Darkjungle.png",
-      "bytes": 3135504,
-      "sha256": "02608d43e3fdfd798d394d9a2bd91a91f9df56b69e5db9aa62ca5d656050b58a",
-      "git_blob_sha": "136d89c06f7f4cc0dd11c61e81bd7ee2a994accb",
-      "crc32": "ec392bf5",
-      "compressed_bytes": 3122856,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/153_Membrane_Vibrations_Darkjungle.png",
-      "bytes": 791717,
-      "sha256": "6603c4e93f10b8a208fd6ee82eddd08de9d215a97690574f22864e54ede796cb",
-      "git_blob_sha": "9b45121c69a06960f3f20344d32933562a96e521",
-      "crc32": "1b8da81f",
-      "compressed_bytes": 773838,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/154_Resonateur_Darkjungle.png",
-      "bytes": 1666696,
-      "sha256": "0aa1b686f51dd3ecbcda6aa39bd3aaefed78dfd50ef609c51f708c2f50bdf737",
-      "git_blob_sha": "2e1634512451c6b26bf662d23f7c2aba94ad7525",
-      "crc32": "215f8367",
-      "compressed_bytes": 1652179,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/155_Module_Respiratoire_Darkjungle.png",
-      "bytes": 1921655,
-      "sha256": "fa3a757019ee39dc287fd8e0f4c237283a5112949821681e0bf9173bb8f0c024",
-      "git_blob_sha": "089b116329fa7b128f749b0781dc7581380567e3",
-      "crc32": "2cd77356",
-      "compressed_bytes": 1906086,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/156_Lampe_Vivante_Darkjungle.png",
-      "bytes": 2250669,
-      "sha256": "e55fef71d8c27744dddc3f421b3c2d86ee4e0ae6c5a34d87b959ae54fe9d58cb",
-      "git_blob_sha": "56e1bfa7e5742b273a23b73f1f4789ecbcb02883",
-      "crc32": "4a061033",
-      "compressed_bytes": 2237745,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/157_Porte_Voilee_Clan.png",
-      "bytes": 2352501,
-      "sha256": "f2e3a03c9a643c1e42dad0f7a14c260026ba131e0f4160f1c30eda9e93b4e636",
-      "git_blob_sha": "d244ed6a5f17028c6353b817e9e38a9d75a43aa8",
-      "crc32": "ca95306d",
-      "compressed_bytes": 2339129,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/158_Brasero_Ceremoniel.png",
-      "bytes": 1736930,
-      "sha256": "7b6b0958458093a3b253dbdbc75561a216127f00bd96d35da773703f19eb6d36",
-      "git_blob_sha": "62e271162a8e9cb989359dff5a496ff71b86ba42",
-      "crc32": "d51746d7",
-      "compressed_bytes": 1722727,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/159_Trone_Chef_Clan.png",
-      "bytes": 1551103,
-      "sha256": "039b5d25675086fc2dd7a5cdc32a03a0a174567972ab80be754ecd8c63544ebb",
-      "git_blob_sha": "9d28def4399dac64f5aa3a0b39614d2ea1fb3e8f",
-      "crc32": "91d25d5d",
-      "compressed_bytes": 1533801,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/15_Quatza_Rij_Gauche.png",
-      "bytes": 1435134,
-      "sha256": "4d3e764f390b28d789b5610178c8d6e9fd87fd7fd6b1b77a6fb179c3c19c6675",
-      "git_blob_sha": "d5c4355313167df80f70848c5f5fac4cea5c52dc",
-      "crc32": "e383bc85",
-      "compressed_bytes": 1416529,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/160_Estrade_Escalier_Clan.png",
-      "bytes": 1401315,
-      "sha256": "6b5c326b8654443a27be340464a9aba2810c34a1eb3634d40aca8b2159830992",
-      "git_blob_sha": "df7de7fc8096a839ff20f93cf57e4e1e3aaa433d",
-      "crc32": "fc34bffe",
-      "compressed_bytes": 1382266,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/161_Mannequin_Mobile_Dojo.png",
-      "bytes": 1372921,
-      "sha256": "79bc14b65ce4edd3c13a9c21875ce51d1dcefb06b2a42e624d01c1671b685a2d",
-      "git_blob_sha": "b904d8845871d754aaa0facaed6ab7c3c48237da",
-      "crc32": "c9fd3cb5",
-      "compressed_bytes": 1356062,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/162_Poutre_Parkour.png",
-      "bytes": 983342,
-      "sha256": "fc3e41131c47a299113c67c97b024b9782d1399d10d2df57209c161e011a4814",
-      "git_blob_sha": "433a8c2bf8701f0e585fa855f199b3f6cc785b62",
-      "crc32": "985da42b",
-      "compressed_bytes": 963059,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/163_Contrepoids_Formation.png",
-      "bytes": 2498667,
-      "sha256": "23c094a116d88990784a30a133f2be462a2cecf3ee0f8a199561a91efb0da3e2",
-      "git_blob_sha": "94928adf14ff3604599fd6105e1ea5ebbafcab2d",
-      "crc32": "541f9031",
-      "compressed_bytes": 2486737,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/164_Coffre_Personnel.png",
-      "bytes": 2388348,
-      "sha256": "8393a17737759f1314e6a561c4e800a06f7c5fe3d354727274c9d5903dccec03",
-      "git_blob_sha": "1d744ea3c05c79767685219b2203da4656c6cc55",
-      "crc32": "56f4cb02",
-      "compressed_bytes": 2375485,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/165_Ratelier_Armes.png",
-      "bytes": 2781456,
-      "sha256": "3a1853e51a440188f3b7aa5efae753adf390a02efbab75b873a5acc35b3a3c0f",
-      "git_blob_sha": "de2b8c69ae1e6170dd602e2ca641a2cc16eaa646",
-      "crc32": "2fafcd98",
-      "compressed_bytes": 2769584,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/166_Sechoir_Equipement.png",
-      "bytes": 2591121,
-      "sha256": "4d3f9a7b050efe1ae336217ec7497698b380f138bd051902d68a93410163192c",
-      "git_blob_sha": "7792b9bd0b9b8af3c7405d0bf237a5f0ebe51910",
-      "crc32": "f367e965",
-      "compressed_bytes": 2578342,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/167_Bon_Initiation_Biomask.png",
-      "bytes": 2140666,
-      "sha256": "a0b207c11ea668036d7ca7fe2a59c2aae7c0b0e3e8fba87e42fdc9166a8045cd",
-      "git_blob_sha": "ad924d3ea9d1fd392e0a5cb6cd2163c28edf232e",
-      "crc32": "4b83153e",
-      "compressed_bytes": 2128624,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/168_Ornement_Clan.png",
-      "bytes": 1489590,
-      "sha256": "950037c6a9e945daa7878d5d46e624b33e01847cee9653dc70df61716e01839c",
-      "git_blob_sha": "3bd29424f19ab92fa5933fcfff18f249765b1216",
-      "crc32": "eea89ff1",
-      "compressed_bytes": 1477350,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/169_Etabli_Reparation.png",
-      "bytes": 2440580,
-      "sha256": "3858e0d2926d88e456490ce42ade5d4cf4b54a4272c27b514d927869d1ec5c48",
-      "git_blob_sha": "b69eecd2ab756a97b2f4b3255e83889efd860b19",
-      "crc32": "b0ad70ff",
-      "compressed_bytes": 2428601,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/16_Dhor_Makk_Gauche.png",
-      "bytes": 1500447,
-      "sha256": "71f2d17a0a81b70ae465cb4013a5cfe89c0f24b9627159632820208721f8d3f1",
-      "git_blob_sha": "fba3dea972daa69491b7707da84d9768474adf38",
-      "crc32": "dc78d478",
-      "compressed_bytes": 1483161,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/170_Caisse_Cargaison.png",
-      "bytes": 2551323,
-      "sha256": "ed03e3168c2d3b31367b1c68f16dd51adeae1afc8245bea5dd0d1ccdde3faf16",
-      "git_blob_sha": "40ab77647888dc3c567017fbd36c4a9b013fa448",
-      "crc32": "743415ed",
-      "compressed_bytes": 2539398,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/171_Chariot_Manutention.png",
-      "bytes": 1052344,
-      "sha256": "eb8ced2ad354c275faa8aef162070ecbc6190aaca46c7f4b656b472bd0bc97ba",
-      "git_blob_sha": "a6992c582756e1a5cb847df48ca5a69a1a002d8c",
-      "crc32": "e4dca224",
-      "compressed_bytes": 1033623,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/172_Table_Repas_Collectif.png",
-      "bytes": 1165123,
-      "sha256": "18ab526c3e474beae983ccf21be070317d8d17ee8d5887fbe5e07fa0ccd369fd",
-      "git_blob_sha": "1bf0eceee39ff50ab2d3c76fd4820ac611d6eeac",
-      "crc32": "3f3f8228",
-      "compressed_bytes": 1146776,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/173_Lit_Soins.png",
-      "bytes": 1228131,
-      "sha256": "d01d63197273b011ec8840c555978b7e165f504c13ed480dc870807e5b0b37a1",
-      "git_blob_sha": "9af32fa7fb0af9cb47c0aff9c0ae9cb580effcc1",
-      "crc32": "a31d7c6f",
-      "compressed_bytes": 1210475,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/174_Plaque_Archives.png",
-      "bytes": 2441234,
-      "sha256": "b51116f059aa27d3f25aea59994c9a629ed9ba446bc701e618c919d239cc96b9",
-      "git_blob_sha": "a4a25e612fc6d27a97b7cf32f8828db3cd5f57a6",
-      "crc32": "7ca0b428",
-      "compressed_bytes": 2429283,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/175_Carte_Terrain_Tablette.png",
-      "bytes": 2385381,
-      "sha256": "6c445ebd2e360f795807fd50b85868142876e64362ffa60bd7270c63890face7",
-      "git_blob_sha": "4fe4621782e8a78f30c4d92d2bb559fa34383f1d",
-      "crc32": "8c35fff4",
-      "compressed_bytes": 2373410,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/176_Panneau_Contrats.png",
-      "bytes": 2726643,
-      "sha256": "e27e4dc2c226dd25c5b1b01513d1a46bb6c89e53df43bc7c6615c191b7b5bfb7",
-      "git_blob_sha": "9c6ba1be239bcb1ab6f85687911d028dcfc13277",
-      "crc32": "5e56a3e0",
-      "compressed_bytes": 2714774,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/177_Support_Trophee.png",
-      "bytes": 1801545,
-      "sha256": "d61df440e91a3f3ecec9a29299784abc79fd96fc8084fa89106b3295dcf3071b",
-      "git_blob_sha": "0a7646fdee9d4dbe949401657f3bcb2e43cd9a5f",
-      "crc32": "0b2a5850",
-      "compressed_bytes": 1788527,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/178_Treuil.png",
-      "bytes": 2364621,
-      "sha256": "1779a4de2db21a9b77c38f16cc3d14049bff017f5a4df6c4374582fd736bde8c",
-      "git_blob_sha": "872e26f45fb0da9ada2728505647042a300b25a1",
-      "crc32": "11ff241f",
-      "compressed_bytes": 2352650,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/179_Cable_Ancrage.png",
-      "bytes": 2099762,
-      "sha256": "53e4c82fce42d47bcd0d265a9d826db0fd639f8e0328ae293185ce4f31efb6e5",
-      "git_blob_sha": "08b98ebb9dbd35d213dee86ee94403b52857f7ae",
-      "crc32": "425ff462",
-      "compressed_bytes": 2086838,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/17_Akhvor_Gauche.png",
-      "bytes": 1918717,
-      "sha256": "66753701788daf518733a65d0b18a3859d334e369897d43154f6707243261670",
-      "git_blob_sha": "d29be564f3c557e27f018eeab2b588170c3886a5",
-      "crc32": "fd9a4033",
-      "compressed_bytes": 1905742,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/180_Conduit_Vanne.png",
-      "bytes": 1476518,
-      "sha256": "9798712e9d5f688dc88695fe7ce2fe6f3bca68e5fa47704041ed4c14aa38c611",
-      "git_blob_sha": "e541933386ce785e57f6393f781815be6d0fa742",
-      "crc32": "f109b59b",
-      "compressed_bytes": 1459346,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/181_Barricade_Yautja.png",
-      "bytes": 1668672,
-      "sha256": "7e7b8fa387a10a0ea60daf454229a347de6f780b1e1cf31b3e22b455e87dbce5",
-      "git_blob_sha": "6af05534684a2b4f3f2d6ef28078910bfc9acfb8",
-      "crc32": "73eaeefe",
-      "compressed_bytes": 1653081,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/182_Masque_Ceremoniel_Quatza_Rij.png",
-      "bytes": 2035299,
-      "sha256": "7ec72678e60cba56fc8919cbdf33359415298af2e3587344019c13697a5b29ec",
-      "git_blob_sha": "ef6fd08f3d5b30c9c52004dca38b08ff64fb4443",
-      "crc32": "d194c76a",
-      "compressed_bytes": 2021076,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/183_Lame_Rituelle_Courte.png",
-      "bytes": 794136,
-      "sha256": "dd3c2b718f3b14defa3767a07b3acd83f913c571fff7667f24e5763ba5146f99",
-      "git_blob_sha": "83498b833232697d9618a2dd3174855d2197cef5",
-      "crc32": "fa8c9f7d",
-      "compressed_bytes": 774468,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/184_Disque_Tranchant.png",
-      "bytes": 2666022,
-      "sha256": "20efc1bdeabc2ed9604f64fc384e7c849c97d03ad486b3e387dfadc14d66a050",
-      "git_blob_sha": "42acd67184a2189179a5061b9d4ea34755e435fa",
-      "crc32": "c7ba2805",
-      "compressed_bytes": 2651168,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/185_Filet_Non_Electrifie.png",
-      "bytes": 933104,
-      "sha256": "3e82b36d63ea953df4b14c5a07347719302978688c6bcaa92cf3183b99bb0639",
-      "git_blob_sha": "a1abe7d43b75aff90e5d03f94400c3e19d0bdcc9",
-      "crc32": "def4bb81",
-      "compressed_bytes": 913978,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/186_Medicomp.png",
-      "bytes": 2736487,
-      "sha256": "b824e1c3ce977c472b7ab021c0839879df3f2c71452d8396890434c198e98d40",
-      "git_blob_sha": "101ec20035eb1be09c4e464898d7ec186c6581ee",
-      "crc32": "4995325d",
-      "compressed_bytes": 2724628,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/187_Commande_Maquette_Pyramide.png",
-      "bytes": 2031659,
-      "sha256": "84fad28f20714fdf44d5d76c23e8497c28350198374543f7ff4b7f69591113e2",
-      "git_blob_sha": "8efb0b17104ad1fb37c01f2f71061712eac0cb55",
-      "crc32": "7562fddd",
-      "compressed_bytes": 2017683,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/188_Bas_Relief_Pyramide.png",
-      "bytes": 2973315,
-      "sha256": "0210872bf3c970905fc25c1fb184c7f186460496d67aec3f6693d8941533e831",
-      "git_blob_sha": "e1a5e38776fc6a321c83c5204eabe912b94203e7",
-      "crc32": "398121a1",
-      "compressed_bytes": 2960573,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/189_Bloc_Salle_Mobile.png",
-      "bytes": 2770992,
-      "sha256": "a49527c5a297e18c7d5c7fa7c39419c822f75d448278745f23f9d82b33dc50f5",
-      "git_blob_sha": "7ecc5e2dd814cd41811996bc656b012ff7422477",
-      "crc32": "54235618",
-      "compressed_bytes": 2756205,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/18_Urrgath_Gauche.png",
-      "bytes": 1414754,
-      "sha256": "44a1f368a7ee6fa4dafc66cf37b15f200393a22f8f11bb137b46b0b5670048c6",
-      "git_blob_sha": "6a0c6b86cc40cb9ae6bc33f33407e7cf5ccd0045",
-      "crc32": "8a5fd735",
-      "compressed_bytes": 1398743,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/190_Contrepoids_Reine.png",
-      "bytes": 1614789,
-      "sha256": "350b8f0f15a17abcbeada2456b16f6170da3b304153f93e0d9e1709139096f3b",
-      "git_blob_sha": "f4544b914bac960718ef4d9d991ffeb4c8607f09",
-      "crc32": "01ff7805",
-      "compressed_bytes": 1599422,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/191_Chaine_Entrave_Reine.png",
-      "bytes": 1476205,
-      "sha256": "512171ffa4e821164a80b661f199f9891204d13262a60d006b423d5bcb83c28b",
-      "git_blob_sha": "84f395a2a5e19fcd98af7bb6ea3faa89712f35f2",
-      "crc32": "bf617fff",
-      "compressed_bytes": 1463956,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/192_Soupape_Quarantaine.png",
-      "bytes": 2736875,
-      "sha256": "cb859200b7b4257e6ba705747638d8a312f35467297ed27d7ce08f70c84d3197",
-      "git_blob_sha": "e316910b72032bf521ec00a5edc9ab9ce2211fbe",
-      "crc32": "deebff8c",
-      "compressed_bytes": 2723485,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/193_Oeuf_Xenomorphe_Ferme.png",
-      "bytes": 1738565,
-      "sha256": "8043db13b77074f35e0f1da2038d92c5e0f55b2eca54ed1bd0603a907ae21de3",
-      "git_blob_sha": "9dbbb603702914782b47e091bcee17c43eac9831",
-      "crc32": "0e2f8c28",
-      "compressed_bytes": 1722904,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/194_Oeuf_Xenomorphe_Ouvert.png",
-      "bytes": 2016604,
-      "sha256": "ce42581f396fe9070403334bee58140796608792646cc926449de620df19eca2",
-      "git_blob_sha": "f671ca758697e7036e0cbc3089f8cbb5d13261d4",
-      "crc32": "6ed15fe3",
-      "compressed_bytes": 2000832,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/195_Resine_Xenomorphe.png",
-      "bytes": 1493285,
-      "sha256": "9b7fac6164c47fe2db8c2e56383d68bbbe627442bd84ea9106f857ea97a3e488",
-      "git_blob_sha": "058684ba807d051c9ccc9cb8d8beac7131488e4e",
-      "crc32": "64c0dc2d",
-      "compressed_bytes": 1474912,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/196_Humain_Captif_Cocon.png",
-      "bytes": 2054869,
-      "sha256": "21ac43a3ca0e98d51b11afdd38cfb7f48739894b57ff01dc9ccd814592972325",
-      "git_blob_sha": "13a90582355fa7037a2c467b269eed86b923641b",
-      "crc32": "de398cd4",
-      "compressed_bytes": 2041937,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/197_Barricade_Humaine.png",
-      "bytes": 2348487,
-      "sha256": "bba3f9814407a01d8986cd5e5b12cbfee141ca6f4c66e422efcd32004020c8a4",
-      "git_blob_sha": "2f62ae48acbe4c725f6a580a765fd0de6f0bc314",
-      "crc32": "b4d1cb30",
-      "compressed_bytes": 2336484,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/198_Gradin_Spectateurs.png",
-      "bytes": 1842888,
-      "sha256": "3f8a3369ab77329339525dffcee4fda75b4cfdec54a16a797b7c90afddd71304",
-      "git_blob_sha": "892970dc319e221d7510be97c56d87cd54a49b1b",
-      "crc32": "7b07c641",
-      "compressed_bytes": 1827046,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/199_Porte_Cage_PIT.png",
-      "bytes": 1734164,
-      "sha256": "94b226df99e119646c49789e2cbe751a0c80c9317ae6a1d009e57c460cbe100d",
-      "git_blob_sha": "3d98e93eb7b0f31806d91c75914b0c527419b43c",
-      "crc32": "8d607cb9",
-      "compressed_bytes": 1719576,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/19_Matriarche_Verre_Noir_Gauche.png",
-      "bytes": 1700437,
-      "sha256": "c23ed92b4962e9dfc3e1701fe480b5cd585a3944b1e158e302bf92e46e84aae6",
-      "git_blob_sha": "e6093616f67bded58316241db9d7aa2e0afad39f",
-      "crc32": "00d82a6a",
-      "compressed_bytes": 1682645,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/200_Console_Cockpit_Vaisseau.png",
-      "bytes": 2204720,
-      "sha256": "bbc50642aaf3c1f256a5b9a202baa29be80af685448bd32099d8e234e744824f",
-      "git_blob_sha": "eef292c55bf6959fffa8763a7d17186f407841af",
-      "crc32": "ffbfe2d9",
-      "compressed_bytes": 2191809,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/201_Couchette_Vaisseau.png",
-      "bytes": 1147296,
-      "sha256": "17fef00a7a1e1fcca24b3c164084700ea1fba3306f77f36d98753f8b841dcd7f",
-      "git_blob_sha": "59de8a9cbd3a74787309ab3b229cbc9d095cf663",
-      "crc32": "dad3c5a8",
-      "compressed_bytes": 1127694,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/202_Transport_Clan.png",
-      "bytes": 1708388,
-      "sha256": "1d328353d29b369738f9ef6fdd60ea6e82a1804d57b2ecbfb4a8105cb2a0805f",
-      "git_blob_sha": "6c5ff9b28c5e89886cce471f916c0821ce4c1910",
-      "crc32": "c3b3ec2d",
-      "compressed_bytes": 1690719,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/203_Souvenir_Plaque_Citernes.png",
-      "bytes": 1502861,
-      "sha256": "65647518a348e3fcfbb2838c35f06aa11d6f5321c9a492afe06877ee5d7a8f9f",
-      "git_blob_sha": "c30ca7dc36cf7ada6f685ab6eb0f1c97de2a866e",
-      "crc32": "68dba820",
-      "compressed_bytes": 1485228,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/204_Souvenir_Noeud_Hautes_Branches.png",
-      "bytes": 742672,
-      "sha256": "783c7c083363374077a6c47733bb825928c86ebe20741e95c54e403477ad2175",
-      "git_blob_sha": "0089a879133eae7f83b43525380eb00d10a71d81",
-      "crc32": "4d2142ed",
-      "compressed_bytes": 722405,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/205_Souvenir_Attache_Biomask_Slums.png",
-      "bytes": 1896528,
-      "sha256": "b64d628ee1fce706ca201464409ccadc6738875439d4e1d847968d0959f70e8c",
-      "git_blob_sha": "9a91818620f28a79bffe5a4be96cafd1ae751597",
-      "crc32": "73af137c",
-      "compressed_bytes": 1884409,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/206_Souvenir_Metal_Caldeira.png",
-      "bytes": 914267,
-      "sha256": "c5b0c1d4c790bbc05db21f15b1023c26e0f6e5e8659cdd333f7fedf1945a2f46",
-      "git_blob_sha": "de3c834f0e7efadf7c972a9c630a7e4ec0e92cc8",
-      "crc32": "30cb1527",
-      "compressed_bytes": 893897,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/207_Souvenir_Balise_Inactive_Veilleurs.png",
-      "bytes": 1206890,
-      "sha256": "1439ca59293549ce484700dbc7b045bd1c0a8ad6dd09106cdbbd609e99963a85",
-      "git_blob_sha": "aaacf371f2454b28c390adf7ecdad24cab1930c1",
-      "crc32": "9f657161",
-      "compressed_bytes": 1187883,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/208_Petite_Lame_Detachee_Youngling.png",
-      "bytes": 610814,
-      "sha256": "260615f89f5d065889ed3fc2a448ca43588c5e2218d5e47b4046b88a5fc9284c",
-      "git_blob_sha": "ed01054e4191ea759d755bec7180aba72cd58278",
-      "crc32": "a6e9f36d",
-      "compressed_bytes": 591305,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/209_Garde_Humain_Temple_Arme.png",
-      "bytes": 1993222,
-      "sha256": "29b77c4bef1e32c9341032dca5086870e364a2eaf5acc49c3f09f59ab8a118d2",
-      "git_blob_sha": "802aaedc6ade78bac7db6197881e6b50d6e10e36",
-      "crc32": "3d903e8d",
-      "compressed_bytes": 1981127,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/20_Aveugle_Sept_Voix_Gauche.png",
-      "bytes": 1337860,
-      "sha256": "fed74839fc732912c2207a318c95c41a960b86a776c2bea314a822682e4f8f44",
-      "git_blob_sha": "4082353d6b907eb86cf1b8cdc010eda5dcd8aa95",
-      "crc32": "b14ba6bf",
-      "compressed_bytes": 1319388,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/210_Survivant_Humain_Temple.png",
-      "bytes": 1799336,
-      "sha256": "1979bdbb174d15b42c4d5faac89f78ed7609e00f8a10fa014aa7df299dd00f83",
-      "git_blob_sha": "72b2539a073eaa485b76fe67c78111f7c6437802",
-      "crc32": "95d0609e",
-      "compressed_bytes": 1787192,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/211_Hautes_Herbes_Plains.png",
-      "bytes": 2720367,
-      "sha256": "6a4e4898b8ec6b305bbeb8fda7f24ae6e25dad5a0c68eb73af32d072081e84fc",
-      "git_blob_sha": "fee6d1a1300a15873c1aa2c9554578f0c080ea97",
-      "crc32": "772357f0",
-      "compressed_bytes": 2707634,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/212_Abri_Camp_Mobile_Plains.png",
-      "bytes": 2270623,
-      "sha256": "10329e72ee02e38471415daaa6e75c2a7959875789c825ed894b69027f989615",
-      "git_blob_sha": "c7b6571be250f69f7c9bf3c6bdd377a0d9140e0e",
-      "crc32": "110250dc",
-      "compressed_bytes": 2257767,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/213_Habitation_Butte_Plains.png",
-      "bytes": 2652235,
-      "sha256": "4535db744378b817f8bc9bc3d58ed95ff6fb57a1da265b7b7c7a6e30fdcb382f",
-      "git_blob_sha": "fb67b6a74f2bf230c1cf4bbe175876110e01bc7e",
-      "crc32": "131c3f67",
-      "compressed_bytes": 2640350,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/214_Table_Guet_Plains.png",
-      "bytes": 1974213,
-      "sha256": "2613e51bbbc85c878b19e1628535165ef2bcdc1753b31817e4d7c439b662c494",
-      "git_blob_sha": "7d3ba9eb8ff8322a5d7da1b6f39a292c8c004cee",
-      "crc32": "4c8acc40",
-      "compressed_bytes": 1959558,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/215_Rocher_Gue_Plains.png",
-      "bytes": 1834763,
-      "sha256": "0d4241948b4d9556f01692ed1b1ab32eb810cfe1abc5be3de66e2991c3750c0b",
-      "git_blob_sha": "4a4e5dcea0c02352d6774541cc6f07f11f7cd0e8",
-      "crc32": "26dd0c42",
-      "compressed_bytes": 1818112,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/216_Mangrove_Swamp.png",
-      "bytes": 2820158,
-      "sha256": "18ea924ff43b13811a5573ab3b8fdcc956a56844c9a2beea94def5cc539710bd",
-      "git_blob_sha": "aab1b04426d0747c6966e0f59dcd288fdb21c3e3",
-      "crc32": "f41cc4ec",
-      "compressed_bytes": 2806913,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/217_Habitation_Pilotis_Swamp.png",
-      "bytes": 2926178,
-      "sha256": "7d3938d66a42770568f857708638a6cc9c4e1373e0e999dbcc3d75f069a5c7d3",
-      "git_blob_sha": "ae7fbf8818ef3eb911aa9e040b00460b90523a33",
-      "crc32": "12d91cb0",
-      "compressed_bytes": 2914375,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/218_Ponton_Rabattable_Swamp.png",
-      "bytes": 1456804,
-      "sha256": "eef9adb161896b1690a70c1f790a7b9c074b5414c27b28b0caaaec62c5690250",
-      "git_blob_sha": "43a98cecbd722731745b762837befebe3d266da2",
-      "crc32": "cd63f3a3",
-      "compressed_bytes": 1439548,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/219_Barque_Swamp.png",
-      "bytes": 976221,
-      "sha256": "f12d5628a0604a2cc1b68f4192adffd8809f48a9fb027fb8e8bd68dfd5b4e149",
-      "git_blob_sha": "a234ab0575cb2a9b82536d32c361dd5e645a3a86",
-      "crc32": "885d8cd8",
-      "compressed_bytes": 957755,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/21_Ikrass_Desert_Gauche.png",
-      "bytes": 2051751,
-      "sha256": "3180c71a04eec8dd34eacde149b4139473d4a0a48a240720be1696ba4fd18d29",
-      "git_blob_sha": "2a9edbe494ab1ae6fe9310b9ef2827599b75ab07",
-      "crc32": "187cf2db",
-      "compressed_bytes": 2039669,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/220_Vanne_Deversoir_Swamp.png",
-      "bytes": 2501957,
-      "sha256": "a4bb412b8992118b89befdde7d22c5189d61ae58ba5115d97f3a8022d38998a4",
-      "git_blob_sha": "e536e16d149a5b7cf2ea879336d4604426a72073",
-      "crc32": "b3350d64",
-      "compressed_bytes": 2488886,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/221_Refuge_Bas_Glacier.png",
-      "bytes": 2271076,
-      "sha256": "682e140ca30d7c0b7c93dccb90fe87aeadc29f4877e8121e6038398643996e68",
-      "git_blob_sha": "d642132f60f410a6aae05c3cab88bac1be7facc7",
-      "crc32": "518ec4b7",
-      "compressed_bytes": 2255207,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/222_Galerie_Couverte_Glacier.png",
-      "bytes": 2046370,
-      "sha256": "1bc4740f88f2c9bf3fbffe5ac59c31f36a7fad19d7af4c89bdd0daa9eb6a7987",
-      "git_blob_sha": "de72e97c3adeda5c6e19d4e439560c55339fdf56",
-      "crc32": "c11d6f82",
-      "compressed_bytes": 2029459,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/223_Pilier_Glace_Glacier.png",
-      "bytes": 2593747,
-      "sha256": "627b77667801e56112cbc2e829e2ef305c2961b740dd5494d32860784efee7ab",
-      "git_blob_sha": "ada5006bf52acdb7b4a5d2525ac7873e7aa7095c",
-      "crc32": "bc5c25b6",
-      "compressed_bytes": 2580984,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/224_Ancrage_Cordee_Glacier.png",
-      "bytes": 2021052,
-      "sha256": "669b6a1e7aa4ef881af3e91784572119f19e0e3cbaab839a9c15377277f7dd6d",
-      "git_blob_sha": "a1021da0d99de76ed9cba64232f5f17a318f7aab",
-      "crc32": "06d970e5",
-      "compressed_bytes": 2006691,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/225_Balise_Cordee_Glacier.png",
-      "bytes": 1722884,
-      "sha256": "c5c33e8d042927681e1d1516cfc0dba4111ebce7b5219c4c34c016129c4a8886",
-      "git_blob_sha": "9f3c646783d5104fa19d638e650cf99e849984ac",
-      "crc32": "1a633ad7",
-      "compressed_bytes": 1709844,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/226_Maison_Corniche_Coastal.png",
-      "bytes": 2994520,
-      "sha256": "79e2004421f3773aeaaa8aed220a681648de7a2616acb76c5d0d900fb34f8b24",
-      "git_blob_sha": "f1de7f55c46655a882c49ce28834d732922cec70",
-      "crc32": "0daa0e85",
-      "compressed_bytes": 2982736,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/227_Quai_Coastal.png",
-      "bytes": 1862698,
-      "sha256": "75fbed26e0b6a4b9531837997a5203f4022c95427adda4740921ffa2b5957ca6",
-      "git_blob_sha": "0a475d3310620100dfbd074c39d79749890b2a27",
-      "crc32": "538680af",
-      "compressed_bytes": 1847250,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/228_Barge_Navette_Coastal.png",
-      "bytes": 1294098,
-      "sha256": "5405cf555522930e7f79b4fe8a2610eab816191be1df546138232c28fd924ba6",
-      "git_blob_sha": "d38c3aeebbe9f0019d84dd337e7013cb29467a2f",
-      "crc32": "842aa94e",
-      "compressed_bytes": 1276502,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/229_Ancrage_Maritime_Coastal.png",
-      "bytes": 1998533,
-      "sha256": "0df9e3f0cd2ded63de3231496c514d02880d45421010d2e08996c893e2394ca4",
-      "git_blob_sha": "5dc46ad790df452d19ff99e947376d0cc42c481b",
-      "crc32": "f6d31efd",
-      "compressed_bytes": 1983384,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/22_Karrul_Forest_Gauche.png",
-      "bytes": 2044540,
-      "sha256": "03170e34eb58d15cdd419ccde3166d70ff995fc7ac4834d3ba3e5a9f813dea58",
-      "git_blob_sha": "353e879d8a058814de48ac20b28d1856117c8d80",
-      "crc32": "452ff560",
-      "compressed_bytes": 2031591,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/230_Signal_Falaise_Coastal.png",
-      "bytes": 2391052,
-      "sha256": "fe9d77a52209cb0a5713f5818550bee43569c930de6555f2cbec0a4cf9a636b7",
-      "git_blob_sha": "335c145c3fa4ad94c30ab99244f918e50da9ef60",
-      "crc32": "8e28566a",
-      "compressed_bytes": 2379076,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/231_Kit_Respiratoire_Coastal.png",
-      "bytes": 2436199,
-      "sha256": "777f7bd767d2e55d0be1c9f9ed70d8d2155e6e7dc967421e3d553050cd8cee1c",
-      "git_blob_sha": "307b3716f7c244a89a5d784fc4634031fcec2845",
-      "crc32": "7938f3ef",
-      "compressed_bytes": 2423379,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/23_Varesh_Slums_Gauche.png",
-      "bytes": 1458174,
-      "sha256": "bbc2afb6e027e1a37078c27b85b7319853cef4a33aaddbe5fe4f47fa1c1a4937",
-      "git_blob_sha": "6267744b7ec5c27703b077080080a72d6d017bc1",
-      "crc32": "5a223a07",
-      "compressed_bytes": 1445057,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/24_Laminoptere_Lava_Gauche.png",
-      "bytes": 1738772,
-      "sha256": "311813d95ef9f6190724fee165a48a19f3f84584526702ff39efc555a98ad269",
-      "git_blob_sha": "ac3553f852eb2c9dad39eed324d7c78d93708e8a",
-      "crc32": "001f41fe",
-      "compressed_bytes": 1725725,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/25_Crocheracine_Darkjungle_Gauche.png",
-      "bytes": 1968852,
-      "sha256": "181880309346ea1b3455bf7830dfe91e7588e5ffa3865cfbd4f4ce9746cc6f31",
-      "git_blob_sha": "ecb4346796f755897f6641feda5b6ff94f7f634f",
-      "crc32": "fdfc84f5",
-      "compressed_bytes": 1956743,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/26_Reine_Xenomorphe_Gauche.png",
-      "bytes": 1281953,
-      "sha256": "fefcf1fb09e0572881bc0f37bd2fcb440b272c42b42ce5e58ee75cf522b28c91",
-      "git_blob_sha": "583342ec36973634d7169558411404b0c47bfc07",
-      "crc32": "16f38f8c",
-      "compressed_bytes": 1263698,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/27_Premiere_Wristblade.png",
-      "bytes": 1166714,
-      "sha256": "e04087e20414bc17f7a228608dd3703cbd5eed50995320759450aaae70e0257f",
-      "git_blob_sha": "b5802ac405561e80a9a664ca051c7240d41d6aca",
-      "crc32": "9d79edef",
-      "compressed_bytes": 1146964,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/28_Biomask_Base.png",
-      "bytes": 1883219,
-      "sha256": "d304d75f77a78eefd7e9789027de648319f9d55375a637f872d3c4b87f67b7e6",
-      "git_blob_sha": "2a0c5dbf4abcfd518fa3d3e8e5752ae50c72e3b1",
-      "crc32": "e5f40513",
-      "compressed_bytes": 1866820,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/29_Combistick.png",
-      "bytes": 343166,
-      "sha256": "3d57f3a5c34dc61689205d1d21c3b7da19103100ac2b676fe50e3a5a767d4d37",
-      "git_blob_sha": "c8907d496499c5aa4efebcb5e61681d6efe5ad5c",
-      "crc32": "88e102d6",
-      "compressed_bytes": 323865,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/30_Speargun.png",
-      "bytes": 976323,
-      "sha256": "283809006f3d040569de7aae04b5b50a9502ef787eede5f1f76d241383a309b8",
-      "git_blob_sha": "a66f15444d9806fc1286a91db3268cf4f2a66b26",
-      "crc32": "d7b150df",
-      "compressed_bytes": 956296,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/31_Reliquaire_Armes.png",
-      "bytes": 2238388,
-      "sha256": "86bce315d89950587c477ce84749d3d177ab6a5c0337170239ca41a490f9e66d",
-      "git_blob_sha": "d72b037d857c86afd734de39c2bf71a79147191a",
-      "crc32": "6b8c9c99",
-      "compressed_bytes": 2223349,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/32_Terminal_Inscription.png",
-      "bytes": 1630118,
-      "sha256": "272f1679d4d77582cd53ff7802e5c111dbb825c18bd99c7319d8d0c5dad3c7fd",
-      "git_blob_sha": "d4b0bb43c977033ff73100b2253b131bf7d4e1de",
-      "crc32": "06e7d110",
-      "compressed_bytes": 1617824,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/33_Autel_Customisation.png",
-      "bytes": 2383275,
-      "sha256": "693cbf6695fa7f34d678c451afbea3cacc697081c58b80eff6ceea887d335307",
-      "git_blob_sha": "d579e95828d26fb143f724de5182bc51554010a0",
-      "crc32": "94c493ae",
-      "compressed_bytes": 2370447,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/34_Couchettes_Baraquement.png",
-      "bytes": 2362952,
-      "sha256": "3ac256c143256a6a4fc5a899ef80ffaeefff03253ced3baca9fee0d470e611a3",
-      "git_blob_sha": "d008b75bfb9a0990f267026a74caa129709432f5",
-      "crc32": "78c96a47",
-      "compressed_bytes": 2350952,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/35_Citerne_Desert.png",
-      "bytes": 1550527,
-      "sha256": "6ae7ca723c03d6d54401da858a8e2d0a5726ea53b14d6ae0e823879268f107c5",
-      "git_blob_sha": "d6d00732600f6e36e26325bbeb07901d8581ae2f",
-      "crc32": "cc10493f",
-      "compressed_bytes": 1534409,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/36_Forge_Lava.png",
-      "bytes": 1708145,
-      "sha256": "ab0d1df7e89777ae0106ffe8f4072db0c9e3e0d964002cd11f1de404738ab2b7",
-      "git_blob_sha": "dc108b2e302c1411ce5bda7c88c9f057a6655273",
-      "crc32": "30df59fa",
-      "compressed_bytes": 1689903,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/37_Balise_Darkjungle.png",
-      "bytes": 1462672,
-      "sha256": "76af66142596e3716fd09ae00a4aafe843d815aa28815b390ac1c4fa2e66c485",
-      "git_blob_sha": "623fbeeefc414b973b545f0b2e46201e87a58184",
-      "crc32": "9401a2ce",
-      "compressed_bytes": 1449554,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/38_Porte_Pyramide.png",
-      "bytes": 2999066,
-      "sha256": "db5af6b7ee64b4b88c21b1a32c883c5d11c2c03dc6484cf544c903d68068096e",
-      "git_blob_sha": "cf4536515902950156bfe8fa74a03c7cc4527ba8",
-      "crc32": "6ee27058",
-      "compressed_bytes": 2986246,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/39_Grillage_PIT.png",
-      "bytes": 1560750,
-      "sha256": "683dca72348b375090c5e46ae45cbad5d04e46318f9bb5920009bf27a3f06417",
-      "git_blob_sha": "0e40cce95a2e9e231c8593b6a74625dd277c61f5",
-      "crc32": "c4ad3669",
-      "compressed_bytes": 1545765,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/40_Arche_Osseuse_Nurserie_V2.png",
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        1672,
+        941
+      ],
+      "image_mode": "RGB"
+    },
+    {
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/manifest_nurserie_v2.json",
+      "bytes": 39510,
+      "sha256": "4f6c8ee442d2e881be5183a8935a20c8f00141287845a49e2cde6ae4bfc6825f",
+      "sha1": "9a89047cf3368d650e6e5f2b804baaa6c6758c01",
+      "git_blob_sha1": "bcffb6a9821824d41b4c2f4fcfdb1ec93fb27fdd",
+      "crc32": "159abdd8",
+      "compressed_bytes": 9150,
+      "compression_method": 8,
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false
+    },
+    {
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/40_Arche_Osseuse_Nurserie_V2.png",
       "bytes": 2286834,
       "sha256": "218c55b922a87f8e1700fe0fc7edb4eb83abca402acd52674b09d93256e45905",
-      "git_blob_sha": "03cc9ff62b85ea681c23602130c0c49c764e14c6",
+      "sha1": "354d50e7989b6f70e8c727d315d91f36fd360765",
+      "git_blob_sha1": "03cc9ff62b85ea681c23602130c0c49c764e14c6",
       "crc32": "4f2c5f74",
       "compressed_bytes": 2274839,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        1536,
+        1024
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/41_Vaisseau_Blooded.png",
-      "bytes": 1421454,
-      "sha256": "f907cf68843cbdbc14277aa8bc06a32e64d09fc6ed8c4e3377c68e3d90300741",
-      "git_blob_sha": "fae60815d1d16c24c41fa013efeb89e9008fb846",
-      "crc32": "c1d56fd8",
-      "compressed_bytes": 1404319,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/42_Branche_Canopee_Forest.png",
-      "bytes": 1436398,
-      "sha256": "9c950b0b3fa0292c35e808a6bc0662f2adea33d4dbeb21ba2d76f66bdbfa3c63",
-      "git_blob_sha": "ab7285db623c93a781b2faa179ccb9dc7e9bb5e2",
-      "crc32": "1ac54717",
-      "compressed_bytes": 1421919,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/43_Squelette_Scolopendre_Complet.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/43_Squelette_Scolopendre_Complet.png",
       "bytes": 1341879,
       "sha256": "25cf5b4bbd320a25bceb5c42bf042a8e4fb29c68ef14949059997c3c672257b8",
-      "git_blob_sha": "dfd43eba73f9a5083ef6e4ec1a4b793172c3a02b",
+      "sha1": "27b21be1856fcead7a2f393e6a95d043542e4c77",
+      "git_blob_sha1": "dfd43eba73f9a5083ef6e4ec1a4b793172c3a02b",
       "crc32": "14b464ec",
       "compressed_bytes": 1323281,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        2172,
+        724
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/44_Crane_Scolopendre_Evide.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/44_Crane_Scolopendre_Evide.png",
       "bytes": 2004010,
       "sha256": "3256158fe3cae30d11720cc2da2174c1a5c9fbaa4379b2b797a0c89acffd30e3",
-      "git_blob_sha": "447ee04c09870e88dccf2acc6e82cf3d85c1335e",
+      "sha1": "716ec355ebe230497c0ad4f1db2d8bef2402c6ca",
+      "git_blob_sha1": "447ee04c09870e88dccf2acc6e82cf3d85c1335e",
       "crc32": "265bf8bf",
       "compressed_bytes": 1991057,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        1536,
+        1024
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/45_Segment_Osseux_Scolopendre.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/45_Segment_Osseux_Scolopendre.png",
       "bytes": 1088016,
       "sha256": "499e3199afc9124d190d2c091b06fe26e74a21b6fd54005e44c8010bcab09b5e",
-      "git_blob_sha": "62c7b77f7d90d0e226a04792b97e70e6a13933f1",
+      "sha1": "7a8db13980c423f7cf16e25abdddbe9deed21cd3",
+      "git_blob_sha1": "62c7b77f7d90d0e226a04792b97e70e6a13933f1",
       "crc32": "8b0dd429",
       "compressed_bytes": 1070026,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        1254,
+        1254
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/46_Patte_Osseuse_Scolopendre.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/46_Patte_Osseuse_Scolopendre.png",
       "bytes": 1424225,
       "sha256": "31fd33ffa0de5b87dca682d90c48ac9485dab97660db46c832793380ffe2414e",
-      "git_blob_sha": "fa889d53d910f374ceefb43565ce23fe767769b7",
+      "sha1": "6fa8b5b07c7ca8525a09b47841af1a440becb40f",
+      "git_blob_sha1": "fa889d53d910f374ceefb43565ce23fe767769b7",
       "crc32": "1c192bdc",
       "compressed_bytes": 1411111,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        1024,
+        1536
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/47_Queue_Osseuse_Scolopendre.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/47_Queue_Osseuse_Scolopendre.png",
       "bytes": 2049067,
       "sha256": "3ced2b3c1377fc55e06db6839b23adffe47b666ae9d7bbe0abba54e34f5aefdf",
-      "git_blob_sha": "57c463fb4213195e0b14b9ed896c94aa800a7009",
+      "sha1": "a481f832a6e1b6b03a3c3f4888667cfa98454ca2",
+      "git_blob_sha1": "57c463fb4213195e0b14b9ed896c94aa800a7009",
       "crc32": "83c947f2",
       "compressed_bytes": 2036927,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        1536,
+        1024
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/48_Habitation_Nurserie.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/48_Habitation_Nurserie.png",
       "bytes": 2403495,
       "sha256": "632c403119499b38c8657bea8260007a09fbb00a4215a7cd9c95bbb92a0aaaf8",
-      "git_blob_sha": "4b0fa14aedaf9c8365bbcbec4210458d5bfb518d",
+      "sha1": "2d3e5ad2e2b8e9d443fca74660a46e905e913826",
+      "git_blob_sha1": "4b0fa14aedaf9c8365bbcbec4210458d5bfb518d",
       "crc32": "e5cc104e",
       "compressed_bytes": 2391530,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        1536,
+        1024
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/49_Passerelle_Nurserie.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/49_Passerelle_Nurserie.png",
       "bytes": 1293397,
       "sha256": "8c446e08e417eed8f228d3875b9043a8ad7ed16fdbf0983c17463c7784c0d079",
-      "git_blob_sha": "b993afd4f2901d2d4ec789afe848524bf16478bb",
+      "sha1": "f1bd120feeae1f764ebdd6eee2957194ca688dea",
+      "git_blob_sha1": "b993afd4f2901d2d4ec789afe848524bf16478bb",
       "crc32": "2c2dcad5",
       "compressed_bytes": 1276868,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        2172,
+        724
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/50_Barriere_Piques_Nurserie.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/50_Barriere_Piques_Nurserie.png",
       "bytes": 1841554,
       "sha256": "452fe8e4cbd1e80326d93e1b207efa5b80145c33c29a1d900b23ef63282ad538",
-      "git_blob_sha": "6004c35a6b4a9ae68dbe9efc78d493a69699e118",
+      "sha1": "129f86a83aadc8922dcd91b6e86ab4362a3f0a40",
+      "git_blob_sha1": "6004c35a6b4a9ae68dbe9efc78d493a69699e118",
       "crc32": "ee3e8cd9",
       "compressed_bytes": 1826580,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        2172,
+        724
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/51_Lune_Rouge_Chasseur.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/51_Lune_Rouge_Chasseur.png",
       "bytes": 1916397,
       "sha256": "4f3c590ae87e86405f57f8f2f11fc5b6b82fc52111bcd986054cb1b9691b41d8",
-      "git_blob_sha": "dbf52649bc9d1aafa9986a988690fa3abd764e49",
+      "sha1": "95678b164dcd31412b24332903a1763b9cc9a57a",
+      "git_blob_sha1": "dbf52649bc9d1aafa9986a988690fa3abd764e49",
       "crc32": "dd487529",
       "compressed_bytes": 1900295,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        1254,
+        1254
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/52_Mur_Fosse_Nurserie.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/52_Mur_Fosse_Nurserie.png",
       "bytes": 1468973,
       "sha256": "1f07860c56fb4af3ff51a9867f8fc5656146322bda8417fad4bccc3722857492",
-      "git_blob_sha": "289566689823b204854638e4c834d887ed312624",
+      "sha1": "1abb51457a7497be9323ab65911a5a53a284d7dd",
+      "git_blob_sha1": "289566689823b204854638e4c834d887ed312624",
       "crc32": "fa047bcc",
       "compressed_bytes": 1450371,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        2172,
+        724
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/53_Bracelet_Souvenir_Enfance.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/53_Bracelet_Souvenir_Enfance.png",
       "bytes": 909091,
       "sha256": "4c5c8fc8ec66a326217b3dc126000452759a7367ddfbba804199abcafeba42d1",
-      "git_blob_sha": "e3299f7a623e93eeaedf5e4d047e25048e8f7c7d",
+      "sha1": "e52238ea19740ef5540c8edd3abee097712bb419",
+      "git_blob_sha1": "e3299f7a623e93eeaedf5e4d047e25048e8f7c7d",
       "crc32": "cf1f7eef",
       "compressed_bytes": 890204,
       "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        1254,
+        1254
+      ],
+      "image_mode": "RGBA"
     },
     {
-      "path": "Yautja_Homeworld_V2/sprites/54_Batiment_Commun_Crane.png",
+      "archive_key": "nurserie-squelette-13-v2",
+      "path": "Yautja_Nurserie_Squelette_V2/sprites/54_Batiment_Commun_Crane.png",
       "bytes": 2847775,
       "sha256": "fd0e86d246c8c84e4a09c80789c57047cab1072a26168650c96bdbfdfa8028a1",
-      "git_blob_sha": "c8830d4fca12ee9463eb549fa385ebd42b3b8f31",
+      "sha1": "2df9cccb2e6b2b55d8b97df44df32839740e885b",
+      "git_blob_sha1": "c8830d4fca12ee9463eb549fa385ebd42b3b8f31",
       "crc32": "654b5fa6",
       "compressed_bytes": 2835072,
       "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/55_Dhekra_Gardien_Citernes_Droite.png",
-      "bytes": 2188806,
-      "sha256": "f598626a8c6a2081558f323ff38e7c50e63c8b689cbb762cae8ab0d63746c5be",
-      "git_blob_sha": "a0a9c9f77db5ac6ded98ea878bf0cdda20b808bb",
-      "crc32": "4ee6cd3e",
-      "compressed_bytes": 2176781,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/56_Surakhen_Batisseuse_Droite.png",
-      "bytes": 2173059,
-      "sha256": "feedbcdcf243f4301265935c62f3b5050df5054f064a31176995425548cb674a",
-      "git_blob_sha": "99f278e4357e41859c86a11c38c7e91e57680b35",
-      "crc32": "902483bf",
-      "compressed_bytes": 2160169,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/57_Orthak_Reparateur_Droite.png",
-      "bytes": 1946704,
-      "sha256": "b59e8fb66f6b8353fba08abf82ee52a5df50cc0809ee808778ce4a8e324c93be",
-      "git_blob_sha": "dd82fa2a2aa0196e5d2ffc0e1c14b7de30a3aea8",
-      "crc32": "58ba72d0",
-      "compressed_bytes": 1933739,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/58_Yarasek_Caravaniere_Droite.png",
-      "bytes": 2134680,
-      "sha256": "2d08eced2ffc461634dfa8d24f418f6ae3b5d22b0723ee8905c1641de3ed5c91",
-      "git_blob_sha": "afcb8024c4beb7abf36de7cc03522007e208f0ef",
-      "crc32": "e9092199",
-      "compressed_bytes": 2121769,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/59_Isharen_Gardienne_Recits_Droite.png",
-      "bytes": 2278348,
-      "sha256": "5b4246437b80aecc20ea22c086a8c9b6153c8c5cbdf4f8e9092437af93355314",
-      "git_blob_sha": "9e08345c6a3f07a7d2bf502f42b8d31c950e1e45",
-      "crc32": "02e88592",
-      "compressed_bytes": 2266346,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/60_Khesara_Soigneuse_Droite.png",
-      "bytes": 1876417,
-      "sha256": "9fa2a81558a0a33eb321edecd5146ed018c065a7ebf49d1c45e48d44b8808e31",
-      "git_blob_sha": "f550f99bd667979259ae427453dd7dde0184567d",
-      "crc32": "02938a29",
-      "compressed_bytes": 1864295,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/61_Urokven_Artisan_Fibres_Droite.png",
-      "bytes": 2131076,
-      "sha256": "786c5f67f4901e333922a086726661e9e5265e25b84e67fe6a333d59de578b4a",
-      "git_blob_sha": "5f3cb7afb79a2a99d9b09bc6a2528ea317642069",
-      "crc32": "7d52a719",
-      "compressed_bytes": 2119033,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/62_Narakesh_Observatrice_Droite.png",
-      "bytes": 1753134,
-      "sha256": "f2360a601fdbf734032c2d5b4084c836575cf87d0d35616583fac45d4765a9ba",
-      "git_blob_sha": "3a64b66d124b4e75467f5a7d9cd572b4b6bcc778",
-      "crc32": "5eb33a4b",
-      "compressed_bytes": 1740107,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/63_Dhaltek_Chasseur_Enseignant_Droite.png",
-      "bytes": 1838405,
-      "sha256": "a570a1c6dd6a6c07d8f3ddab2244e9acdba1ce4220c98269cb52279a5664655c",
-      "git_blob_sha": "a7b57a8182abd9f0e79b4babcb2ec88020afd009",
-      "crc32": "5b63c745",
-      "compressed_bytes": 1826251,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/64_Seyra_Gardienne_Reserves_Droite.png",
-      "bytes": 1770737,
-      "sha256": "240a0946a83e683605bfff3e7e705af934d2e615644c72cbe3bc920cf36eb68b",
-      "git_blob_sha": "c3afc8861c4a7b7f488fc82ea98b4ec7e0f18d19",
-      "crc32": "671026c4",
-      "compressed_bytes": 1757720,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/65_Rhadek_Responsable_Cour_Droite.png",
-      "bytes": 1993928,
-      "sha256": "259fee5a31eac6ad56d061f32ea8007dc38402910be88f3262ab6ac1e77731f6",
-      "git_blob_sha": "f60d7252a3902e5cb6f007a72d47f4dcf76a5289",
-      "crc32": "53917dea",
-      "compressed_bytes": 1981840,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/66_Teyvok_Technicien_Droite.png",
-      "bytes": 1881629,
-      "sha256": "f694266e66d333b87d6d50ab27a8451b042bc63835b1e25b921b2db23aa8f0d0",
-      "git_blob_sha": "7ab8ef088caf612a62e51823f9b9633cb384e957",
-      "crc32": "f004f65d",
-      "compressed_bytes": 1868644,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/67_Maresh_Soigneur_Droite.png",
-      "bytes": 1953527,
-      "sha256": "2bd486bc383681f4ae5478e9f289ed7e3b809775ed37fbb87680e154e0db6378",
-      "git_blob_sha": "5c1984a510d40736f4f06fa656ad838150d5e286",
-      "crc32": "9bd40885",
-      "compressed_bytes": 1941413,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/68_Korresh_Combattant_Attelle_Droite.png",
-      "bytes": 1937859,
-      "sha256": "5e90acddd088e139d8fcbe2bfc4b32a5cd292baf9b44b18f93f38a77d3982228",
-      "git_blob_sha": "f4cc4106b628ea2af7a2c32c03d56b4e64bf0571",
-      "crc32": "a1cacc7e",
-      "compressed_bytes": 1924882,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/69_Nheira_Gardienne_Depot_Droite.png",
-      "bytes": 2075339,
-      "sha256": "f29788fbe05637a46d0c5c10ddeb9b4066c47cb71cf0af24522de49c9edbae36",
-      "git_blob_sha": "41a7ec9ba69f4ccfb0451373a766174275cf8a02",
-      "crc32": "eb9d5383",
-      "compressed_bytes": 2062421,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/70_Rehka_Guide_Departs_Droite.png",
-      "bytes": 1815070,
-      "sha256": "38d8d13034d203e410e4c8c92e306f1da44171d6b2f746ed9ec894e4adb7098e",
-      "git_blob_sha": "9df13d556196d1063be1506eb5ee2c0c6ea91e6a",
-      "crc32": "5b5bdb9c",
-      "compressed_bytes": 1802935,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/71_Ashkar_Forgeron_Ancien_Droite.png",
-      "bytes": 2017918,
-      "sha256": "a5de8961494c8b3e06859d407f2b7406ee3a441fa44e6a5b5e19e135f71d08cd",
-      "git_blob_sha": "f6c37266fe5b2f84862e66d2ca3384b7c94427f0",
-      "crc32": "573d804b",
-      "compressed_bytes": 2004980,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/72_Khevara_Technicienne_Droite.png",
-      "bytes": 1829138,
-      "sha256": "9199319172e147d9ae91adf485070e8f0c407bfba2dc31b005307d108737fe5b",
-      "git_blob_sha": "cbd83577360b84bec90f69fe1a8399fb181a305d",
-      "crc32": "90052d93",
-      "compressed_bytes": 1816133,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/73_Othram_Cartographe_Droite.png",
-      "bytes": 2020571,
-      "sha256": "fe040c86f4315e028d7c40ae6d801019a41d03986bdbab7749291ebbbae71bc7",
-      "git_blob_sha": "90b182d30b7b550493c18a7a4ee0b5dcd4693397",
-      "crc32": "c9c7fa4d",
-      "compressed_bytes": 2008489,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/74_Shalenn_Apprentie_Convois_Droite.png",
-      "bytes": 1758900,
-      "sha256": "e45454633f5e020d1a80890d512b584e23d2bc480c87def12cbdb3f4c4c0f56e",
-      "git_blob_sha": "44c48e3c46deef7cfffeb9b3f6f6b67c9cba9d18",
-      "crc32": "b43bfe27",
-      "compressed_bytes": 1746745,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/75_Dhuren_Intendant_Soignant_Droite.png",
-      "bytes": 1803686,
-      "sha256": "ae666252d8a9e53760b18c0bf61c7c60a56df928511098c190a72c4b3c925cae",
-      "git_blob_sha": "0bbab34e8608ba2dcac0d6061ee2eb1f61aa0b9e",
-      "crc32": "9b438879",
-      "compressed_bytes": 1791524,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/76_Veithar_Coordinatrice_Droite.png",
-      "bytes": 1839055,
-      "sha256": "e67be53f867dfa581d91b084d50a06778cf4e94307aec3c54d63d168afe334b5",
-      "git_blob_sha": "9b674999751a6c3ef929160ef65819e395e1b363",
-      "crc32": "7c76443a",
-      "compressed_bytes": 1826054,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/77_Nhasera_Cultivatrice_Droite.png",
-      "bytes": 1915588,
-      "sha256": "1d178887af2d78aa31ebf89b86ae0ed0556602efca541866c3752c127607047f",
-      "git_blob_sha": "2bc1556ef075a2f103dff41dd8e70de2ec905051",
-      "crc32": "34b2ee0f",
-      "compressed_bytes": 1902615,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/78_Ulkhem_Ancien_Opticien_Droite.png",
-      "bytes": 2012600,
-      "sha256": "4b990e113e97500c4fdac9c5580d1e16bf6b7d8f711dfb03f279abda6110eed3",
-      "git_blob_sha": "23417259fe5222035c553e27d323c3bfa2450a8d",
-      "crc32": "2d1850e9",
-      "compressed_bytes": 1999650,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/79_Siraak_Messager_Droite.png",
-      "bytes": 1837510,
-      "sha256": "23d8070a2f7fd83d8329ec908aa00bbc5084b4675133a0ad1afd80b456d41f6e",
-      "git_blob_sha": "21eaafd7a9de5586ef26eb6672ce4226b61c47c7",
-      "crc32": "d1ffae63",
-      "compressed_bytes": 1824502,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/80_Oshvali_Soignante_Droite.png",
-      "bytes": 1887655,
-      "sha256": "928087213187f90a25e71a58514c902edb894189695172b518c59488dd049b49",
-      "git_blob_sha": "7fe8941844b4dc9d9d586c8686287758df5e015c",
-      "crc32": "c202e208",
-      "compressed_bytes": 1875537,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/81_Tehnu_Archiviste_Droite.png",
-      "bytes": 2016580,
-      "sha256": "440ef1c5563c44029bc1644d93e6537e4611b4ca2443d08570c72bc9366f969e",
-      "git_blob_sha": "d0b54bbe2a07f50404a4327c63265a2e9a20005b",
-      "crc32": "e7d50375",
-      "compressed_bytes": 2003623,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/82_Dharkesh_Maitre_Arene_Droite.png",
-      "bytes": 2071647,
-      "sha256": "e4e51139b881908cd2f22b2bf1cfc2ba4dd71fd61f42c0d1439121f7074f89ff",
-      "git_blob_sha": "0f7edceb8b74ee13a1653f78c3c7762612734217",
-      "crc32": "13355d6b",
-      "compressed_bytes": 2059589,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/83_Dharen_Chasseur_Plaines_Droite.png",
-      "bytes": 2106223,
-      "sha256": "90ecdf03619047b7767826cb6eb5d59f8c53719896bf3faf1396dedee9364622",
-      "git_blob_sha": "6f8dcf4a8ad571615eab34de7479dc295aa0aa6d",
-      "crc32": "aba017da",
-      "compressed_bytes": 2094166,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/84_Ushaka_Gardienne_Plaines_Droite.png",
-      "bytes": 2073250,
-      "sha256": "8bbdc2198d540623848d98316408217686b77c372cf168242e32199058d1f1a0",
-      "git_blob_sha": "1bc28e639591d8fb382351df4c9bccba72c112cd",
-      "crc32": "ea21f417",
-      "compressed_bytes": 2060315,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/85_Sharel_Pisteuse_Marais_Droite.png",
-      "bytes": 1778574,
-      "sha256": "85a8aea7e06ec877437efc35bc7273330b899d7a04f31bf3cefcc0b259a5a076",
-      "git_blob_sha": "634379d3deb9261231933b8a0dc09182e3a9407a",
-      "crc32": "cc508d87",
-      "compressed_bytes": 1766422,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/86_Vortek_Artisan_Marais_Droite.png",
-      "bytes": 2042162,
-      "sha256": "a875fbbe079135a8944df03f07965ee689a609c29af3a00a8e10fffc2d8455fd",
-      "git_blob_sha": "cb21b7866ca247d776eec75f78dc79b7e17920e6",
-      "crc32": "f1342575",
-      "compressed_bytes": 2030087,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/87_Erkesh_Chasseur_Glacier_Droite.png",
-      "bytes": 2185415,
-      "sha256": "5791505e52bfb07618e24d21265f55e33cc5ce462501650c1e2f2362f9d8abe9",
-      "git_blob_sha": "a9554e4ba5e72d26d6a45543c173873485980594",
-      "crc32": "d1564c5e",
-      "compressed_bytes": 2172504,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/88_Thrana_Gardienne_Glacier_Droite.png",
-      "bytes": 2047265,
-      "sha256": "da6e2e2c3de5cc366c6cab58ec19cca2a9ea5c14c3b65dfbcd301a4b8370007a",
-      "git_blob_sha": "c6b58c0f0881ffa2c27a5100266417195830c653",
-      "crc32": "a18f5de1",
-      "compressed_bytes": 2035196,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/89_Lhaven_Eclaireuse_Cotiere_Droite.png",
-      "bytes": 1731897,
-      "sha256": "3127acc2aee60ead58ee686347d5505b1e7d6a70ed4986a7d9ced5a858278cc6",
-      "git_blob_sha": "373a09517d7154c0db27a5767b7955694a1af0e8",
-      "crc32": "7e4d2e3e",
-      "compressed_bytes": 1719729,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/90_Drokhar_Gardien_Cotier_Droite.png",
-      "bytes": 1940166,
-      "sha256": "5b517855ee5a19cddb1a7d111259f5976cb7b06e4a5c4fb66a45b6c8987a433b",
-      "git_blob_sha": "a94612c13a3f24c9f7393e0564cae5d811266f31",
-      "crc32": "df2452aa",
-      "compressed_bytes": 1927206,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/91_Veshka_Unblooded_Droite.png",
-      "bytes": 1807669,
-      "sha256": "f6f540c51cb72499b5f9070c2c690545d15a94d6fe4def10057ca47f0f02690b",
-      "git_blob_sha": "d6bb9c1228a0fdbe526ee91bff61b3c82585362b",
-      "crc32": "5b5787ea",
-      "compressed_bytes": 1795498,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/92_Ortek_Unblooded_Droite.png",
-      "bytes": 1987414,
-      "sha256": "5f475042ef178ddda795d341792620f9bd3486b842de75f42f392aa4af282d08",
-      "git_blob_sha": "5791b606f73b4ef4411a694ae451719cbee81c59",
-      "crc32": "2148b0cb",
-      "compressed_bytes": 1975321,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/93_Karhek_Youngling_Droite.png",
-      "bytes": 2070544,
-      "sha256": "b175808bb9b385476304535894fdfa5e32bcd9a51f21b640a0186a107c0ee083",
-      "git_blob_sha": "dab3212c5de1d5fd0157c0a6f66471e06835622b",
-      "crc32": "88ab9432",
-      "compressed_bytes": 2058470,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/94_Saketh_Youngling_Droite.png",
-      "bytes": 1851726,
-      "sha256": "152cbc07674c2be175dbd3bf921f0da2c3a50f99e41cf95bf3dbb4b864bbc431",
-      "git_blob_sha": "fecd4f723861dc413cd41a3d6c349fef69801927",
-      "crc32": "4a843c96",
-      "compressed_bytes": 1838713,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/95_Arbitre_Nurserie_Droite.png",
-      "bytes": 2008710,
-      "sha256": "597e0fbc77bdce45f1e3c2323a738028121f7f6fa29a144182e949d2f8c219b2",
-      "git_blob_sha": "dcaddddd53e32074c0a133e09e6dd1cd21d4639c",
-      "crc32": "bfa68305",
-      "compressed_bytes": 1996620,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/96_Armurier_Yautja_Droite.png",
-      "bytes": 1996332,
-      "sha256": "5173f3fced7b1fc77bf1b0bf41385acc9c4ab2811d237312c98f1268cd5f6876",
-      "git_blob_sha": "02ff95919c698ab8d07199dab98127a534e4be55",
-      "crc32": "9cbc9cb5",
-      "compressed_bytes": 1983384,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/97_Organisateur_PIT_Droite.png",
-      "bytes": 1877966,
-      "sha256": "e89adbced032849dc554c87f0616078a98112fb9837062682249898918ec6cac",
-      "git_blob_sha": "2b1fa42ac5cc0d0c80f73be1d76c67830ef439f8",
-      "crc32": "3df738e4",
-      "compressed_bytes": 1865851,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/98_Combattant_PIT_Droite.png",
-      "bytes": 1989565,
-      "sha256": "c229730b9d9be567b25ed03235601663f9c3540ee63188cb462aa6208aa98aeb",
-      "git_blob_sha": "dde8ee306f9873ccf67ee467f5768d3add458358",
-      "crc32": "199f73cf",
-      "compressed_bytes": 1976620,
-      "compression_method": 8,
-      "is_directory": false
-    },
-    {
-      "path": "Yautja_Homeworld_V2/sprites/99_Garde_Clan_Droite.png",
-      "bytes": 1892375,
-      "sha256": "ea49c454db32032ec7ccbb7b232320374a7859b5d3d43021c2e446c1c53d272b",
-      "git_blob_sha": "5d538dbc786983b4476be77ecd3cb83c83fec0f5",
-      "crc32": "2c35876d",
-      "compressed_bytes": 1880254,
-      "compression_method": 8,
-      "is_directory": false
+      "zip_timestamp": [
+        2026,
+        9,
+        16,
+        21,
+        57,
+        38
+      ],
+      "is_directory": false,
+      "image_size": [
+        1536,
+        1024
+      ],
+      "image_mode": "RGBA"
     }
   ]
 }
