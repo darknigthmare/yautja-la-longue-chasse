@@ -14,7 +14,7 @@ const deployment = qa.load("app/game/systems/reserveHuntDeploymentV1.ts");
 
 test("recent entries resolve existing destinations and source documents, with distinct access scopes", () => {
   // CI may omit documentation blobs. Check the current tree without fetching
-  // their content; the browser recipe separately verifies the pinned I0 tree.
+  // their content; the browser recipe separately verifies the pinned common-source tree.
   const sourcePaths = new Set(execFileSync("git", ["ls-tree", "--full-tree", "-r", "--name-only", "-z", "HEAD", "--",
     ...new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.source))], { encoding: "utf8" }).split("\0"));
   assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 34);
@@ -45,6 +45,15 @@ test("recent search combines terms, ignores French accents and preserves the acc
   assert.deepEqual(recent.filterDevRecentAdditions("V263 Feral", "session").map(item => item.id), ["arsenal-reference-links-v263"]);
   assert.deepEqual(recent.filterDevRecentAdditions("V264 Anubis", "session").map(item => item.id), ["arsenal-reference-links-v264"]);
   assert.deepEqual(recent.filterDevRecentAdditions("V264 Anubis", "campaign"), []);
+  for (const query of ["V265 Witch", "V265 Lasershot", "V265 Viper droit", "V265 Viper gauche",
+    "V265 Kwei", "V265 Cleopatra", "V265 Clan Leader"]) {
+    assert.deepEqual(recent.filterDevRecentAdditions(query, "session").map(item => item.id), ["arsenal-reference-links-v264"]);
+    assert.deepEqual(recent.filterDevRecentAdditions(query, "campaign"), []);
+    assert.deepEqual(development.filterDevDevelopmentWorkstreams(query).map(item => item.id), ["arsenal-reference-links-v264"]);
+  }
+  const arsenal = recent.DEV_RECENT_ADDITIONS.find(item => item.id === "arsenal-reference-links-v264");
+  assert.equal(arsenal.source, "docs/official-arsenal-reference-links-v265.md");
+  assert.deepEqual(arsenal.action, { destinationId: "dev-hunter-appearance", label: "Comparer les références V264 et V265" });
   for (const [query, id] of [["Amengi P01", "amengi-campaigns"], ["arsenal tentacule", "arsenal-articulated"],
     ["voliere drone", "hunt-support-facilities"], ["compagnons embarquement", "companion-departure"], ["1987 bivouac", "predator-1987"],
     ["radio SYS17", "contact-radio-v1"], ["service Flaying", "field-tool-service-v1"]]) {
@@ -78,10 +87,10 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
     assert.equal(url.origin, "https://github.com");
     assert.equal(url.pathname, `/darknigthmare/yautja-la-longue-chasse/commit/${item.commit}`);
     if (item.status === "composed") {
-      const composedPr = item.id === "integration-resume" ? 321 : undefined;
+      const composedPr = ({ "integration-resume": 321, "arsenal-reference-links-v264": 325 })[item.id];
       assert.equal(item.pullRequest, composedPr);
       assert.equal(development.devWorkstreamPullRequestUrl(item), composedPr
-        ? "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/321" : undefined);
+        ? `https://github.com/darknigthmare/yautja-la-longue-chasse/pull/${composedPr}` : undefined);
     } else {
       assert.ok(Number.isInteger(item.pullRequest) && item.pullRequest > 0);
       assert.ok(["draft", "open"].includes(item.status));
@@ -99,12 +108,13 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
     assert.match(matches[0].scope, /n’appartient pas au candidat consulté/);
     assert.equal(recent.filterDevRecentAdditions(query).length, 0);
   }
-  assert.equal(development.DEV_WORKSTREAM_REVIEW.catalogueCommit, "c11d3392e3ff4145c551ea18b38cd6a8dfa088f4");
+  assert.equal(development.DEV_WORKSTREAM_REVIEW.catalogueCommit, "534ca152eb6f1a067e9d03fe0c24c110b846577e");
   const composedHeads = {
     "residence-forge-visible": "a5f44068a4dae3b0b67fb1707c5a3c7238d07260",
     "tribunal-adjournment": "d2aa181d942d9c59407919be922f9cf18cd42f96",
     "arsenal-reference-links-v263": "77fa746374b3d3d5c439936b2ce450ea99e44974",
     "integration-resume": "a7fc0084ca74bf8974ec9629da40019b8034bb28",
+    "arsenal-reference-links-v264": "81031fed1b67b2c51f25f69ed5bf0413f417c9ba",
   };
   for (const [id, head] of Object.entries(composedHeads)) {
     const item = development.DEV_DEVELOPMENT_WORKSTREAMS.find(row => row.id === id);
@@ -114,7 +124,7 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
   for (const id of ["contact-radio-v1", "field-tool-service-v1", "arsenal-reference-links-v264"]) {
     const item = development.DEV_DEVELOPMENT_WORKSTREAMS.find(row => row.id === id);
     assert.equal(item.status, "composed");
-    assert.equal(item.pullRequest, undefined);
+    assert.equal(item.pullRequest, id === "arsenal-reference-links-v264" ? 325 : undefined);
   }
 
   const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true,

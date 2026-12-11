@@ -188,7 +188,22 @@ try {
   assert.equal(await continuedReferences.locator('[data-dev-recent-launch="dev-hunter-appearance"]').count(), 1);
   await continuedReferences.locator("summary").click();
   assert.match(await continuedReferences.locator("details").innerText(), /Exalted reste une référence seule/);
-  report.checks.push("Radio and deposited-tool routes keep campaign access; two V264 references keep the real appearance entry and Exalted open");
+  assert.equal(await continuedReferences.locator('a[href$="/docs/official-arsenal-reference-links-v265.md"]').getAttribute("href"),
+    `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${review.catalogueCommit}/docs/official-arsenal-reference-links-v265.md`);
+  const continuedCheckpoint = page.locator('[data-dev-workstream="arsenal-reference-links-v264"]');
+  assert.equal(await continuedCheckpoint.locator("[data-dev-workstream-link]").getAttribute("href"),
+    "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/81031fed1b67b2c51f25f69ed5bf0413f417c9ba");
+  assert.equal(await continuedCheckpoint.locator("[data-dev-workstream-pr]").getAttribute("href"),
+    "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/325");
+  for (const query of ["V265 Witch", "V265 Lasershot", "V265 Viper droit", "V265 Viper gauche",
+    "V265 Kwei", "V265 Cleopatra", "V265 Clan Leader"]) {
+    await page.locator("[data-dev-recent-search]").fill(query);
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 1);
+    assert.equal(await page.locator("[data-dev-workstream]").count(), 1);
+    assert.equal(await continuedReferences.locator('[data-dev-recent-launch="dev-hunter-appearance"]').count(), 1);
+  }
+  await page.locator("[data-dev-recent-search]").fill("");
+  report.checks.push("Radio and deposited-tool routes keep campaign access; the existing appearance entry discovers all seven V265 references beside V264, with their pinned source and Exalted open");
 
 
   await page.locator("[data-dev-recent-additions] h2").scrollIntoViewIfNeeded();

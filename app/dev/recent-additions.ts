@@ -23,7 +23,7 @@ export interface DevRecentAddition {
   action: { destinationId: string; label: string } | { href: string; label: string };
 }
 
-/** Navigation reviewed on candidate c11d3392e3ff4145c551ea18b38cd6a8dfa088f4, compared with main 47e43fe35612d761af98f25980b3b424db43290c.
+/** Navigation reviewed on candidate 534ca152eb6f1a067e9d03fe0c24c110b846577e, compared with main 47e43fe35612d761af98f25980b3b424db43290c.
  * Source documents are pinned to this exact candidate by the catalogue panel.
  * Presence here describes an entry point, never a new production qualification. */
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
@@ -88,9 +88,9 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   },
   {
     "id": "arsenal-reference-links-v264",
-    "title": "Arsenal · Références Anubis et Ahab V264",
+    "title": "Arsenal · Références Anubis, Ahab et V265",
     "access": "session",
-    "summary": "Retrouver le canon à main Anubis Eye of Ra et le gantelet Ahab à trois lames dans le catalogue des apparences.",
+    "summary": "Retrouver Anubis et Ahab, puis sept raccords supplémentaires : drone Witch, boucliers Lasershot et Kwei, gantelets Viper droit et gauche, disque Cleopatra et tentacule Clan Leader.",
     "keywords": [
       "V264",
       "Anubis",
@@ -103,17 +103,32 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "PHG",
       "NECA",
       "référence",
-      "catalogue"
+      "catalogue",
+      "V265",
+      "Witch",
+      "Lasershot",
+      "Viper",
+      "Kwei",
+      "Cleopatra",
+      "Clan Leader",
+      "drone",
+      "bouclier",
+      "droit",
+      "gauche",
+      "disque",
+      "Smart Disc",
+      "tentacule"
     ],
     "steps": [
-      "Dans la personnalisation, ouvre Forge puis Catalogue des pièces et recherche Anubis Eye of Ra ou Ahab à trois lames.",
-      "Compare la fiche, son modèle existant et sa source de la même édition, puis essaie et confirme l’apparence."
+      "Dans la personnalisation, ouvre Forge puis Catalogue des pièces ; Anubis Eye of Ra et Ahab à trois lames restent disponibles.",
+      "Recherche Witch, Lasershot, Viper, Kwei, Cleopatra ou Clan Leader pour retrouver les sept références supplémentaires V265.",
+      "Compare la fiche, le modèle existant et la source de la même édition, puis essaie et confirme l’apparence. Les gantelets Viper droit et gauche restent deux choix alternatifs."
     ],
-    "scope": "Cet essai conserve ses changements en mémoire et n’accorde aucune arme ni statistique. Les deux raccords utilisent les masters existants ; ils ne constituent pas une validation artistique. Exalted reste une référence seule : le master disponible ne prouve pas sa paire complète. La campagne et les occlusions avec l’armure gardent leur qualification propre.",
-    "source": "docs/official-arsenal-reference-links-v264.md",
+    "scope": "Cet essai conserve ses changements en mémoire et n’accorde aucune arme ni statistique. Les raccords V264 et V265 utilisent les masters existants ; ils ne constituent pas une validation artistique. Exalted reste une référence seule : le master disponible ne prouve pas sa paire complète. La campagne et les occlusions avec l’armure gardent leur qualification propre.",
+    "source": "docs/official-arsenal-reference-links-v265.md",
     "action": {
       "destinationId": "dev-hunter-appearance",
-      "label": "Comparer les références Anubis et Ahab"
+      "label": "Comparer les références V264 et V265"
     }
   },
   {

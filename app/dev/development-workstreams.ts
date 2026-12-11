@@ -2,11 +2,11 @@ import type { DevRecentFilter } from "./recent-additions";
 import { devSearchMatches } from "./search";
 
 export const DEV_WORKSTREAM_REVIEW = {
-  "date": "2026-12-10",
-  "reviewedAt": "2026-12-10T22:45:24Z",
-  "timeLabel": "23 h 45 (Paris)",
+  "date": "2026-12-11",
+  "reviewedAt": "2026-12-11T00:55:40Z",
+  "timeLabel": "1 h 55 (Paris)",
   "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
-  "catalogueCommit": "c11d3392e3ff4145c551ea18b38cd6a8dfa088f4"
+  "catalogueCommit": "534ca152eb6f1a067e9d03fe0c24c110b846577e"
 } as const;
 
 export interface DevDevelopmentWorkstream {
@@ -66,8 +66,8 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
   },
   {
     "id": "arsenal-reference-links-v264",
-    "title": "Arsenal · Deux raccords exacts V264",
-    "summary": "Retrouver le canon à main Anubis Eye of Ra et le gantelet Ahab à trois lames dans le catalogue des apparences.",
+    "title": "Arsenal · Raccords exacts V264 et V265",
+    "summary": "Retrouver Anubis et Ahab, puis sept raccords supplémentaires : drone Witch, boucliers Lasershot et Kwei, gantelets Viper droit et gauche, disque Cleopatra et tentacule Clan Leader.",
     "keywords": [
       "V264",
       "Anubis",
@@ -80,11 +80,26 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "PHG",
       "NECA",
       "référence",
-      "catalogue"
+      "catalogue",
+      "V265",
+      "Witch",
+      "Lasershot",
+      "Viper",
+      "Kwei",
+      "Cleopatra",
+      "Clan Leader",
+      "drone",
+      "bouclier",
+      "droit",
+      "gauche",
+      "disque",
+      "Smart Disc",
+      "tentacule"
     ],
-    "commit": "8b0e4628c42daa18d0eb6a2404ab38f711751daa",
+    "commit": "81031fed1b67b2c51f25f69ed5bf0413f417c9ba",
     "status": "composed",
-    "scope": "Ce lot est présent dans le candidat consulté. Anubis Eye of Ra et Ahab à trois lames utilisent leurs modèles et masters existants de la même édition. Exalted reste ouvert faute de preuve d’une paire complète. Aucun PNG, déblocage ou statut artistique n’est promu ; les recettes isolées gardent leur portée propre."
+    "scope": "Les deux lots sont présents dans le candidat consulté. V264 conserve Anubis Eye of Ra et Ahab à trois lames ; V265 ajoute sept références sans dupliquer les précédentes. La PR #325 a été fusionnée dans la branche de continuation le 11 décembre 2026. Les modèles, masters et montages gardent leur édition et leur côté. Exalted reste ouvert faute de preuve d’une paire complète. Aucun PNG, déblocage ou statut artistique n’est promu ; les recettes isolées ne qualifient pas la campagne ni les occlusions avec l’armure.",
+    "pullRequest": 325
   },
   {
     "id": "residence-forge-visible",
