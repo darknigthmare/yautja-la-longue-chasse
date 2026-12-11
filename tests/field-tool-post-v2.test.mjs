@@ -11,6 +11,10 @@ const built=await build({stdin:{contents:[
   'export * as posts from "./app/game/systems/fieldToolPostV2";',
   'export * as ship from "./app/game/systems/shipAcquisitionV89";',
   'export * as receipt from "./app/game/systems/shipReceiptV161";',
+  'export * as homeworld from "./app/game/systems/homeworld";',
+  'export * as interiors from "./app/game/systems/homeworldInteriorsV64";',
+  'export * as locations from "./app/game/systems/homeworldLocationV77";',
+  'export * as navigation from "./app/game/systems/homeworldInteriorNavigationV112";',
   'export * as fixtures from "./tests/helpers/field-tool-post-v2";',
 ].join("\n"),resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
 const api=await import("data:text/javascript;base64,"+Buffer.from(built.outputFiles[0].text).toString("base64"));
@@ -213,4 +217,104 @@ test("real client callback rejects a different mounted hull after sidecar refusa
   assert.equal(accepted.ok,true,accepted.message);assert.equal(sidecarReads,readsBeforeHomeworld);
   assert.equal(writes,1);assert.equal(order(saveRef.current).postV2.post.kind,"homeworld");
   assert.equal(saveRef.current.inventory.harvestV112.archive[0].count,3);
+});
+
+test("actual Homeworld service opener checkpoints a repeated artisan visit before closing and opening",async()=>{
+  const source=await readFile(new URL("../app/game/HomeworldHub.tsx",import.meta.url),"utf8");
+  const ast=ts.createSourceFile("HomeworldHub.tsx",source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+  const expressions=new Map();let opener;
+  function visit(node) {
+    if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&
+      ["persistAction","recordLocationV77"].includes(node.name.text))
+      expressions.set(node.name.text,node.initializer.arguments[0].getText(ast));
+    if(ts.isJsxAttribute(node)&&node.name.getText(ast)==="onClick"&&
+      node.initializer&&ts.isJsxExpression(node.initializer)&&node.initializer.expression&&
+      node.initializer.expression.getText(ast).includes("const service = selectedPoint.service;")) {
+      assert.equal(opener,undefined,"the native service opener is unique");
+      opener=node.initializer.expression.getText(ast);
+    }
+    ts.forEachChild(node,visit);
+  }
+  visit(ast);assert.equal(expressions.size,2);assert.ok(opener);
+  const native=await build({stdin:{contents:[
+    'import {applyHomeworldAction} from "./app/game/systems/homeworld";',
+    'export function callbacks(h){',
+    'const {saveRef,save,progressRef,transitRefV77,skiffRefV77,suspendedRef,onProgress,setAnnouncement,onNotify,selectedPoint,closeDialog,onService}=h;',
+    'const persistAction='+expressions.get("persistAction")+';',
+    'const recordLocationV77='+expressions.get("recordLocationV77")+';',
+    'return {greet:persistAction,open:'+opener+'};}',
+  ].join("\n"),resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
+  const host=await import("data:text/javascript;base64,"+Buffer.from(native.outputFiles[0].text).toString("base64"));
+  for(const [buildingId,pointId,npcId,service] of [
+    ["market-armory","market-service","market-artisan","armory"],
+    ["deep-forge","forge-service","forge-artisan","customization"],
+  ]) {
+    const room=api.interiors.HOMEWORLD_INTERIORS_V64.find(item=>item.buildingId===buildingId);
+    assert.ok(room);
+    const prepared=api.fixtures.prepareHomeworldFieldToolPostV2(fresh(),buildingId);
+    prepared.homeworld.greetedNpcIds=[npcId];
+    const actorRef={current:{...api.homeworld.createHomeworldActor(),...room.spawn}};
+    const exterior={...api.homeworld.createHomeworldActor(),...prepared.homeworld.locationV77.exterior};
+    const levelId=prepared.homeworld.locationV77.levelId;
+    prepared.homeworld.locationV77=api.locations.createHomeworldCheckpointV77(prepared.createdAt,levelId,actorRef.current,buildingId,exterior);
+    const f=storage(),initial=write(prepared,f);assert.equal(initial.persisted,true);
+    const saveRef={current:initial.save},progressRef={current:initial.save.homeworld};
+    const before=f.bytes(),inventory=structuredClone(initial.save.inventory),profile=structuredClone(initial.save.profile);
+    assert.equal(api.access.homeworldFieldToolPostV2(saveRef.current),null,"the durable entry spawn is outside the service");
+    const route=api.navigation.homeworldInteriorRouteV112(room,actorRef.current,pointId);
+    assert.equal(route.status,"reachable");
+    let travelled=0,frames=0;
+    for(const waypoint of route.points.slice(1)) {
+      while(Math.hypot(waypoint.x-actorRef.current.x,waypoint.y-actorRef.current.y)>.00001) {
+        assert.ok(++frames<3000,"the native walking route must finish");
+        const previous=actorRef.current,dt=1/30;
+        const moveX=(waypoint.x-previous.x)/(api.homeworld.HOMEWORLD_ACTOR.walkSpeed*dt);
+        const climb=(waypoint.y-previous.y)/(api.homeworld.HOMEWORLD_ACTOR.depthSpeed*dt);
+        const divisor=Math.max(1,Math.hypot(moveX,climb));
+        actorRef.current=api.homeworld.stepHomeworldActorOnFloor(previous,
+          {moveX:moveX/divisor,climb:climb/divisor,jumpPressed:false},dt,
+          point=>api.interiors.isHomeworldInteriorWalkableV64(room,point),
+          ()=>({...api.homeworld.createHomeworldActor(),...room.spawn}));
+        const distance=Math.hypot(actorRef.current.x-previous.x,actorRef.current.y-previous.y);
+        assert.ok(distance>0,"walking must not stall or teleport");travelled+=distance;
+      }
+    }
+    assert.ok(travelled>64);
+    const reached=api.interiors.nearestHomeworldInteriorTargetV64(room,actorRef.current);
+    assert.equal(reached?.kind,"point");assert.equal(reached?.pointId,pointId);
+    const events=[],notices=[];let dialogOpen=true,openedPost;
+    const bindings={saveRef,save:initial.save,progressRef,transitRefV77:{current:null},
+      skiffRefV77:{current:null},suspendedRef:{current:false},selectedPoint:{service},
+      setAnnouncement:message=>notices.push(message),onNotify:message=>notices.push(message),
+      closeDialog(){events.push("close");dialogOpen=false;},
+      onService(opened){events.push("service:"+opened);openedPost=api.access.homeworldFieldToolPostV2(saveRef.current);},
+      onProgress(next){
+        events.push("checkpoint");
+        const locationV77=api.locations.createHomeworldCheckpointV77(saveRef.current.createdAt,levelId,actorRef.current,buildingId,exterior);
+        const result=write({...saveRef.current,homeworld:{...next,locationV77}},f);
+        if(result.persisted){saveRef.current=result.save;progressRef.current=result.save.homeworld;}
+        return result.persisted;
+      }};
+    const callbacks=host.callbacks(bindings);
+    assert.equal(callbacks.greet({type:"greet",npcId},false).ok,true);
+    assert.deepEqual(events,[],"an already greeted artisan does not save the newly walked position");
+    assert.equal(f.bytes(),before);
+    f.mode("before");callbacks.open();
+    assert.deepEqual(events,["checkpoint"]);assert.equal(dialogOpen,true);assert.equal(openedPost,undefined);
+    assert.ok(notices.length>0);assert.equal(f.bytes(),before);
+    assert.deepEqual(saveRef.current.inventory,inventory);assert.deepEqual(saveRef.current.profile,profile);
+    assert.equal(order(saveRef.current),undefined,"a refused opener neither deposits nor debits");
+    events.length=0;callbacks.open();
+    assert.deepEqual(events,["checkpoint","close","service:"+service]);assert.equal(dialogOpen,false);
+    assert.deepEqual(openedPost,{kind:"homeworld",buildingId,pointId});
+    assert.deepEqual(api.access.homeworldFieldToolPostV2(load(f)),openedPost,"the native writer and reload retain the reached post");
+    assert.deepEqual(saveRef.current.inventory,inventory);assert.deepEqual(saveRef.current.profile,profile);
+    assert.equal(order(saveRef.current),undefined,"opening a service is not a tool purchase");
+    events.length=0;dialogOpen=true;f.mode("before");
+    host.callbacks({...bindings,selectedPoint:{service:"medbay"}}).open();
+    assert.deepEqual(events,["checkpoint"]);assert.equal(dialogOpen,true,"the pre-existing medical guard remains");
+    events.length=0;
+    host.callbacks({...bindings,selectedPoint:{service:"training"}}).open();
+    assert.deepEqual(events,["close","service:training"],"other services keep their existing opener");
+  }
 });
