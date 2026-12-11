@@ -1,0 +1,49 @@
+{
+  "name": "Materialize exact phase-three input union and real CI closure as one Git blob",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/materialize-bible-phase3-inputs-20261211"
+      ],
+      "paths": [
+        ".github/workflows/materialize-bible-phase3-inputs-20261211.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "write"
+  },
+  "jobs": {
+    "blobs": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 10,
+      "steps": [
+        {
+          "name": "Checkout fixed I5 input declaration",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "821a91f9801583955348a1dfeef1d238adf35dc6",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/scripts/runtime-v113-inputs.json"
+          }
+        },
+        {
+          "name": "Node 24",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Create and read back only the exact union blob",
+          "env": {
+            "GITHUB_TOKEN": "${{ github.token }}"
+          },
+          "run": "node --input-type=module <<'NODE'\nimport assert from \"node:assert/strict\";\nimport {readFile} from \"node:fs/promises\";\nimport {createHash} from \"node:crypto\";\nimport {execFileSync} from \"node:child_process\";\nconst source=\"821a91f9801583955348a1dfeef1d238adf35dc6\";\nassert.equal(execFileSync(\"git\",[\"rev-parse\",\"HEAD\"],{encoding:\"utf8\"}).trim(),source);\nassert.equal(process.env.GITHUB_REPOSITORY,\"darknigthmare/yautja-la-longue-chasse\");\nconst path=\"scripts/runtime-v113-inputs.json\";\nconst gitblob=raw=>createHash(\"sha1\").update(Buffer.from(\"blob \"+raw.length+\"\\0\")).update(raw).digest(\"hex\");\nconst digest=raw=>createHash(\"sha256\").update(raw).digest(\"hex\");\nconst before={bytes:298711,sha256:\"623bf7e0f47481ae867d27d6e0380e5b9b09e4d6d70dd090608f6cbf86dd6e8c\",sha:\"1f7e0f0a4860eea6c690a148a78a9a5658d03577\"};\nconst after={bytes:299529,sha256:\"d937cc6d1423ea92c937c59d635d9fd7a55a006fc320e283fba593826d32f514\",sha:\"a159f612c22749dc7227893edd2d293f381def4c\"};\nconst endpoint=\"https://api.github.com/repos/\"+process.env.GITHUB_REPOSITORY+\"/git/blobs\";\nconst headers={\"Accept\":\"application/vnd.github+json\",\"Authorization\":\"Bearer \"+process.env.GITHUB_TOKEN,\"X-GitHub-Api-Version\":\"2022-11-28\",\"Content-Type\":\"application/json\"};\nconst request=async(url,options={})=>{const response=await fetch(url,{...options,headers,signal:AbortSignal.timeout(30000)});assert.ok(response.ok,\"Git blob HTTP \"+response.status);return response.json();};\nconst readBlob=async sha=>{const blob=await request(endpoint+\"/\"+sha);assert.equal(blob.sha,sha);const raw=Buffer.from(blob.content.replace(/\\s/g,\"\"),\"base64\");assert.equal(gitblob(raw),sha);return raw;};\nlet raw=await readFile(path);assert.equal(raw.length,before.bytes);assert.equal(gitblob(raw),before.sha);assert.equal(digest(raw),before.sha256);\nconst base=JSON.parse(raw),forge=JSON.parse(await readBlob(\"9a71567529b466957bf758cc1a93d425644b3c43\")),sprites=JSON.parse(await readBlob(\"c7939e8ca887efdd4331156667928546efba5be1\"));\nassert.equal(base.sourceInputs.length,3758);assert.equal(forge.sourceInputs.length,3751);assert.equal(sprites.sourceInputs.length,3770);\nfor(const value of [base,forge,sprites])assert.equal(new Set(value.sourceInputs).size,value.sourceInputs.length);\nconst union=[...new Set([...base.sourceInputs,...forge.sourceInputs,...sprites.sourceInputs])].sort();assert.equal(union.length,3775);\nconst closure=[...new Set([...union,\"tests/player-prosthetics-native-combat-v1.test.mjs\"])].sort();assert.equal(closure.length,3776);\nconst value={...base,sourceInputs:closure};raw=Buffer.from(JSON.stringify(value,null,2)+\"\\n\");\nassert.equal(raw.length,after.bytes);assert.equal(gitblob(raw),after.sha);assert.equal(digest(raw),after.sha256);\nconst made=await request(endpoint,{method:\"POST\",body:JSON.stringify({encoding:\"base64\",content:raw.toString(\"base64\")})});assert.equal(made.sha,after.sha);\nassert.deepEqual(await readBlob(after.sha),raw);\nconsole.log(JSON.stringify({source,path,before,after,counts:{i5:3758,forge:3751,sprites:3770,union:3775,ciClosure:3776},scope:\"Git blob only; no tree, commit, ref, admission or qualification update\"}));\nNODE"
+        }
+      ]
+    }
+  }
+}
