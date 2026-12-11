@@ -1,0 +1,25 @@
+PASS native gamepad polling reaches and cycles only acquired voices, preserving the other programme, charges and paused simulation
+PASS preview starts a real accepted audio-clock receipt during pause and toggles off without world noise, programme changes or charge use
+PASS resuming the native hunt stops the paused preview before returning to field audio
+PASS natural native voice completion returns the preview control to idle and one new click replays it without advancing the hunt or spending a charge
+PASS refused native campaign write keeps active choices; explicit retry confirms them without restarting the live hunt
+PASS lost native readback is reconciled before the retry activates its proposal
+PASS native death and checkpoint retry keep the confirmed next-device choice while the deployed trap keeps its original recording
+PASS actual keyboard movement outside reach disables collection and leaves the spent charge unchanged
+{
+  "passed": false,
+  "checks": [
+    "native gamepad polling reaches and cycles only acquired voices, preserving the other programme, charges and paused simulation",
+    "preview starts a real accepted audio-clock receipt during pause and toggles off without world noise, programme changes or charge use",
+    "resuming the native hunt stops the paused preview before returning to field audio",
+    "natural native voice completion returns the preview control to idle and one new click replays it without advancing the hunt or spending a charge",
+    "refused native campaign write keeps active choices; explicit retry confirms them without restarting the live hunt",
+    "lost native readback is reconciled before the retry activates its proposal",
+    "native death and checkpoint retry keep the confirmed next-device choice while the deployed trap keeps its original recording",
+    "actual keyboard movement outside reach disables collection and leaves the spent charge unchanged"
+  ],
+  "missingAssets": 0,
+  "errors": [],
+  "output": "/workspace/scratch/5909d0da3cca/yautja-vocalisations-v281/production/phg-mimicry-arsenal-20261210/v281/native-mimicry",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n"
+}

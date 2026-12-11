@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/scripts/build-yautja-arsenal-colors.py", line 163, in <module>
+    build(parser.parse_args().check)
+  File "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/scripts/build-yautja-arsenal-colors.py", line 140, in build
+    raise ValueError("Name the unassigned accessories before sampling: " + ", ".join(uncovered))
+ValueError: Name the unassigned accessories before sampling: elder-sword-phg, feral-crossbolt-gun-phg, war-club-phg

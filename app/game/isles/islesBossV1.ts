@@ -158,6 +158,9 @@ export interface IslesBossStepV1 {
   state: IslesBossStateV1; events: IslesBossEventV1[];
   /** Damage dealt to the hunter this step (attacks and gas). */
   hunterDamage: number;
+  /** Receipts after armour and phase limits, indexed into this step's input.
+   * Part damage must never be treated as a confirmed wound to the whole body. */
+  appliedHitsV284?: {index: number; target: string; healthBefore: number; healthAfter: number}[];
 }
 
 /** Next value in [0, 1) of the generator kept in `holder.rng` (mulberry32). */
@@ -270,17 +273,22 @@ export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossState
 
   // Blows: a part while it holds, else the body, by the factors of the weapon; the health is held by the phase.
   let phase = def.phases[s.phase];
-  for (const hit of input.hits) {
+  const appliedHitsV284: NonNullable<IslesBossStepV1["appliedHitsV284"]> = [];
+  for (const [index, hit] of input.hits.entries()) {
     if (hit.damage <= 0) continue;
     const part = hit.target && hit.target !== "body" ? def.parts.find(item => item.id === hit.target) : undefined;
     if (part) {
       if ((s.parts[part.id] ?? 0) <= 0) continue;
+      const healthBefore = s.parts[part.id];
       s.parts[part.id] = Math.max(0, s.parts[part.id] - hit.damage * part.damageTaken[hit.weapon]);
+      appliedHitsV284.push({index, target: part.id, healthBefore, healthAfter: s.parts[part.id]});
       if (s.parts[part.id] <= 0) events.push({type: "partDestroyed", boss: def.id, part: part.id, label: part.label});
       continue;
     }
+    const healthBefore = s.health;
     s.health = Math.max(0, s.health - hit.damage * phase.damageTaken[hit.weapon]);
     if (phase.holdHealth !== undefined) s.health = Math.max(s.health, phase.holdHealth * def.health);
+    appliedHitsV284.push({index, target: "body", healthBefore, healthAfter: s.health});
   }
   // A boss without a death (Hale) is never killed by blows: it goes on to its last phase.
   if (s.health <= 0 && !def.defeat) s.health = Math.min(1, def.health);
@@ -290,7 +298,7 @@ export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossState
     leavePhase(def, s, events);
     s.status = "defeated"; s.sees = false;
     if (def.defeat) events.push({type: "defeated", boss: def.id, honor: def.defeat.honor, trophy: def.defeat.trophy, ...(def.defeat.text ? {text: def.defeat.text} : {})});
-    return {state: s, events, hunterDamage: 0};
+    return {state: s, events, hunterDamage: 0, appliedHitsV284};
   }
   // Phases: one may follow another in the same step (a heavy blow).
   while (s.status === "fighting" && s.phase + 1 < def.phases.length && phaseOver(def, s)) {
@@ -301,9 +309,9 @@ export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossState
 
   const away = Math.hypot(input.hunter.x - s.x, input.hunter.z - s.z);
   if (s.status === "awaitingChoice") {
-    if (def.choice && away >= def.choice.leaveMeters) return resolve(rules, s, "cold", events);
+    if (def.choice && away >= def.choice.leaveMeters) return {...resolve(rules, s, "cold", events), appliedHitsV284};
     if (s.sees) { s.sees = false; events.push({type: "lost", boss: def.id}); }
-    return {state: s, events, hunterDamage: 0};
+    return {state: s, events, hunterDamage: 0, appliedHitsV284};
   }
 
   const sees = islesBossSeesV1(phase.sight, away, input.cloaked, input.moving, input.lineOfSight ?? true);
@@ -335,7 +343,7 @@ export function stepIslesBossV1(rules: IslesBossesRulesV1, state: IslesBossState
   }
   // Gas: on the floor of the arena, out of a shelter.
   if (s.gas && phase.gas && islesBossGasHurtsV1(phase.gas, s.origin, input.hunter, input.sheltered)) hunterDamage += phase.gas.dps * step;
-  return {state: s, events, hunterDamage};
+  return {state: s, events, hunterDamage, appliedHitsV284};
 }
 
 function resolve(rules: IslesBossesRulesV1, s: IslesBossStateV1, choice: IslesBossChoiceV1, events: IslesBossEventV1[]): IslesBossStepV1 {

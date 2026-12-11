@@ -14,9 +14,9 @@ const compiled = await build({ stdin: { contents: `
   export * from "./app/game/userHunterColors.ts";
   export * from "./app/game/producedArsenal.ts";
   `, resolveDir: root, loader: "ts" }, bundle: true, packages: "external", format: "cjs", platform: "node", write: false, logLevel: "silent" });
-const module = { exports: {} };
-new Function("require", "module", "exports", compiled.outputFiles[0].text)(createRequire(import.meta.url), module, module.exports);
-const api = module.exports;
+const loaded = { exports: {} };
+new Function("require", "module", "exports", compiled.outputFiles[0].text)(createRequire(import.meta.url), loaded, loaded.exports);
+const api = loaded.exports;
 const palettes = api.HUNTER_COLOR_PALETTES;
 assert.equal(new Set(palettes.map(palette => palette.id)).size, palettes.length);
 const hexes = new Set();
@@ -50,13 +50,13 @@ const references = api.HUNTER_COLOR_REFERENCES.map(reference => {
     ...(resolution ? { continuation: resolution } : {}) };
 });
 const inputFiles = ["app/game/data/yautjaColorLibrary.json", "app/game/data/yautjaArchiveColorPalettes.json",
-  "app/game/data/yautjaArsenalColorPalettes.json", "app/game/data/yautjaColorSources.json",
+  "app/game/data/yautjaArsenalColorPalettesV285.json", "app/game/data/yautjaColorSources.json",
   "app/game/data/yautjaExtendedPigments.json",
   "app/game/data/yautjaPhgColorContinuation.json", "app/game/data/yautjaExpandedUniverseColorContinuation.json",
   "app/game/data/yautjaColorReferenceLinks.json", "app/game/data/userHunterVariants.json", "app/game/data/producedArsenal.json",
   "app/game/hunterColorCatalog.ts", "app/game/hunterLore.ts", "app/game/hunterSkinTones.ts"];
 const report = {
-  schemaVersion: 2, reviewedOn: "2026-12-07",
+  schemaVersion: 2, reviewedOn: "2026-12-11",
   note: "Coverage of the current project resources and documented references; no claim of official RGB or franchise-wide completeness.",
   totals: { palettes: palettes.length, sourceSamples: palettes.reduce((sum, palette) => sum + palette.samples.length, 0),
     distinctHexPigments: hexes.size, distinctTripletHexPigments: tripletHexes.size,
@@ -74,7 +74,7 @@ const report = {
   references,
 };
 const outIndex = process.argv.indexOf("--out");
-const out = resolve(root, outIndex < 0 ? "production/yautja-colors-continuation-20261207/coverage.json" : process.argv[outIndex + 1]);
+const out = resolve(root, outIndex < 0 ? "production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json" : process.argv[outIndex + 1]);
 const encoded = JSON.stringify(report, null, 2) + "\n";
 if (process.argv.includes("--check")) assert.equal(readFileSync(out, "utf8"), encoded, "The current coverage report is stale");
 else { mkdirSync(dirname(out), { recursive: true }); writeFileSync(out, encoded); }

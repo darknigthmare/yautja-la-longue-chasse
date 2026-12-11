@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-10T12:09:14.740Z",
+  "scope": "Production remote receiver, parsed column map, GameAudio/YautjaVocalAudio and facial mixer; native Web Audio PCM after a trusted click. Controlled room, no full Isles UI or network transport assertion.",
+  "audio": "Existing original vocal synthesis with an explicitly empty optional-recording manifest; no replacement of production audio methods or generated film recording.",
+  "sources": {
+    "app/game/huntFacePerformance.ts": "c41f1cb249080b61b8c0381c30a33a3238cd17997331d95b59ad9549a0ba89e7",
+    "app/game/isles/islesRemoteAudioV270.ts": "93415ccd43137a71dc8977333a05345e9c3d0e65498b987b9293b47e2a4b4185",
+    "app/game/sound.ts": "6b9383109dec0eee651e03f9c85ca405c58d32125e43b16331c945864e999fd1",
+    "app/game/isles/islesVocalOcclusionV281.ts": "927a9947a5a6cf71ea847cf9dd6865e87f645ae6ca674701e9fd75d1974d448b",
+    "app/game/isles/islesMapV1.ts": "a424770b9930ebc6059c62e0157f0929d3157362653776ccdebddd0536e23710",
+    "app/game/facialPerformanceV267.ts": "17f1c9907e609215122d8fd35a9ea05b1e9d1ce746734b5e2a907c4e5612bcb5",
+    "app/game/biomaskOpticsV270.ts": "62d06d1d90d7d3ba7711d20ab19d66461b0bb5492f06716410afa81a98ec4044",
+    "app/game/biomaskStealthEffectsV267.ts": "7fedf1dd41fd327e72d2aa43e54a29ea077d8518369ba59159a7f0a933f2e456",
+    "app/game/facialMixerV269.ts": "2962babf512c7443704539e275c47fd787baa4c1e4517bbe0f930bd80763f925",
+    "app/game/isles/islesVocalProtocolV270.ts": "2d1fd67466ad55db4ce596324423c9df6c73bfc6cfd7fe776f0089adbb772335",
+    "app/game/systems/yautjaVocalAudio.ts": "02a4eca14f60c195950bf5ba2b44b2d8503b0a964dfe3aa60eb65baac05115f7",
+    "app/game/systems/sceneAudio.ts": "28630979b9619b42c18eb87f2523ccc4a963020418e5ea5fba372d3547812a79",
+    "app/game/audioFiles.ts": "2ec8944e6b3ae7654893f2bc46741d2c8cd2836bc369bf3309c5b706feb02d27",
+    "app/game/isles/islesHunterPresentationV269.ts": "cd872ff9985917bf2983656b744b7ec35ea7166675053520c93f9e0a5f33482b",
+    "app/game/biomaskCatalogueV62.ts": "f3f32609f9eb67d92ab1f1cccfacedd8c06dcb530cafcb3bb80b5d6440b8359b",
+    "app/game/systems/hunterCustomizationV146.ts": "009d014b5a95d588463a216259106d9e93265fa18f21ffcfa14ff426ade4cd1e",
+    "app/game/producedArsenal.ts": "90c63d6ce2ea8bc3e115accd244d63bcc36c332e4142705f5e8e511513f733f4",
+    "app/game/hunterAssembliesV188.ts": "d5589fe390fdc7d84e1fec3e519b693d4ccd2d387998f8f05821161bfe799a27",
+    "app/game/systems/clanWarGauntletCatalogV132.ts": "6092d66c8745dc1137fa03880ff47ded0e62527f765b143d66bc879543de96a4",
+    "app/game/hunterSkinTones.ts": "cc4142a6aa570a13564e3f5eec793128756ec4a61129caaaf01f4d02e85f5f26",
+    "app/game/hunterLore.ts": "ebdc28324dcee3885fd95776ae304245048d64058c0093ef6eb56070b5e87c0a",
+    "app/game/conceptBiomasksV133.ts": "0604a2a5d9572c2b5eb448a82150005e4972a7548885e284d525b3ab933c2d60",
+    "app/game/biomaskEditions.ts": "3334ce3d51846a571e7ad29874116d0f61620d24cd5b7ebdacf5fa9e760e8041",
+    "app/game/hunterCustomizationV180.ts": "44ae7da63ce972cb28a78f1cc3c5475c2f607581fcbf913cfe48323e533d6a80",
+    "app/game/hunterMorphologyProfilesV185.ts": "758b89fdc1d40a56939b2ff36c630906e2f34dc4ddf49a130d07f6ca4075e542",
+    "app/game/data.ts": "b9a1f74bb0824a92f73e2d73ba10f91c0efb3d17c3932542642abb99fa1e7846",
+    "app/game/hunterChromaticsV113.ts": "de376a5e48991493ef462cba96446bec2f80670e6265a591df4d5cb09d0be0d4",
+    "app/game/hunterArmorAppearance.ts": "ed9c5a047ac1d0f6d5955ef2bd2f194ea492ee81ee1ad88dc6fbf5c398288fa4",
+    "app/game/hunterPiecesV146.ts": "d1684d19ac5061983c3609d6309a475f1627dbb28b4e82efbab32b38fec872a7",
+    "app/game/userHunterVariants.ts": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852",
+    "app/game/data/biomaskEditions.json": "b45049490cae09d6f4690e5b971edd3a45190005fbdcb7fc6256d52eaba70ead",
+    "app/game/data/biomaskEditionsArchives.json": "cf7eb9652ef6d2a8e97ce1303c6e2b5b7a85bfb562bb89d6336b7c0121880e21",
+    "app/game/data/conceptBiomasksV133.json": "6c827ff1ad772883c74cffc3158f5558feec8a42f12ec1ddbaea34a15b5c040b",
+    "app/game/data/clanWarGauntletCatalogV132.json": "575a678a1d3f9e954b976638922d9b29b40036a029c04bc767113b2d1ffcfcd6",
+    "app/game/hunterMorphologyProfilesV186.ts": "d1a3654856b96c84f1bdbfad686003897cbbefd0688b0497530c524ba260a184",
+    "app/game/hunterMorphologyProfilesV250.ts": "1c6bab8a9c3831d65ae1f42b8b5d6671b2a3948f17169884cac8bf12f72d8370",
+    "app/game/hunterMorphologyAssetsV250.ts": "9193f9916ac6514716e5abc4a17135b340bc87252321de43c7efab2392ea867b",
+    "app/game/hunterMorphologyProfilesV249.ts": "3818a2aa705c2d24831bd39c89c4ae2782aefe489fb2bea8e6d3afbc583e3e48",
+    "app/game/phgRecentMaterialsV126.ts": "cff95e2b5a506f09d7da72c8b9f804b3240236fc2a613c84c2d85278d3c8d4dc",
+    "app/game/hunterMaterialsV113.ts": "5349e6cded5287ca3ccded1b2a1935767152e651e7d1388c9595e2dcc81c5531",
+    "app/game/phgPlatformStudiesV128.ts": "f0e271430f87b0975609fa1ff65814548ad5df6076e98c28ff2dd9174b3e5c89",
+    "app/game/phgHistoricalMaterialsV127.ts": "c7aebba801e5e74b2cc48f072ca62a1603bcf27d86fb3f88e9f256c21bf6d999",
+    "app/game/yautjaDecalsV133.ts": "42721b8ece6aec3047b9f9803847bebe0ce6725d005924ab1ced3ec091335f40",
+    "app/game/phgPatchStudiesV129.ts": "22f7c329322412ca1f54b4cde9e20dfe990afb5973a3866418cd10d1d618f063",
+    "app/game/data/phgDriveV120Catalog.json": "57e2c6adc17e632287600392aabbcd6e477dd5ec39eda33ff4fb24bf54ad5e0f",
+    "app/game/hunterRig.ts": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64",
+    "app/game/hunterVisuals.ts": "fd22be8d5efebee8f9a47e6ef20d3357c4e6e8571653f3c8c5073b5efd4d164c",
+    "app/game/systems/badlandsEquipmentEraV1.ts": "909b328e4b534b313302d8f30676178938f571619f6f0d8fd7dde096342f56d4",
+    "app/game/systems/gauntletRigSpritesV139.ts": "c3efc9436b5593f22278a5981a7a3992470bd0969a7ae99b40e67cd38216904b",
+    "app/game/modularWeapons.ts": "a27b561b0f703d2e13bf55eeadd3ecb94ee6cc7d0940c0b7b65e98095f859cfe",
+    "app/game/data/phgDriveV120Installed.json": "cdce8eb35001650de1739e6c275f3f121ed333dcdadb169fd48b982c4e4541eb",
+    "app/game/phgBiomaskStudiesV132.ts": "e250e4a9d49607b5351e941c3aca4618e82d1072e192bee5f48873efc196141e",
+    "app/game/phgBiomaskTintsV131.ts": "ccb01eef1230fc2c2d24d3645272f82010a608f3a3c38c27409835b48ca8c4bb",
+    "app/game/biomaskFitProfilesV1.ts": "8d264a8e24e4b09dfb731b257b56e39f8172c1eef01a646912cce488d1783cfc",
+    "app/game/data/feralBackpackV253.json": "731c94afe8a290d86c22b933ef433626a3d5f330d9be509bcffb8ba7502de5ad",
+    "app/game/data/producedArsenal.json": "ed7ed7c02f69b101e44ca6fdfdf02c0981251452d02382ea4eaf6caedd2b12f5",
+    "app/game/hunterBodyIdentityV253.ts": "0968f1a44426f3b81d6d77b9ce49e4648eba0fb41a3c3f44b365dcb1def0c1d7",
+    "app/game/data/userHunterVariants.json": "bbd505ab56997ee7db7d476b8592672af86026f93f206ade3b39c26651ea6442",
+    "app/game/userHunterPartFitV251.ts": "435e6e82c0277f46b518e51f6bcf35f5d9bd02f38635090c2aa97fdceb601eb9",
+    "app/game/data/phgPatchV129References.json": "3982538a2582241b68eef0e7f309431c51f34ddc118cd7894f786a519b06af25",
+    "app/game/data/phgRecentV126Catalog.json": "6d1e2b5e5930ee384a52e2a69663aeefd5b3d2e744ca795f16ad978de18be9e7",
+    "app/game/systems/galacticChronologyV1.ts": "4c2a7ff0bd08c7a9cafa4c4a3f46e520e5775bb2f54c8d09bf5c6999fc64c03c",
+    "app/game/data/phgRecentV126Installed.json": "2d212ba3b24e253675c4b480c1382fc051e9b64aec39b3e6b05948ab7b10ab59",
+    "app/game/data/decalCatalogV133.json": "96e234f6d88e067aecb1543d0db56d1dcc88c94e3b7830164a26eb945ead886e",
+    "app/game/data/phgBiomaskV132Catalog.json": "15be8e3a86cc4ecb94d654f427eb7ef5e46871ee30d02d18e637ea8b08f02c81",
+    "app/game/data/phgBiomaskV132Installed.json": "af3296695e42490273a109be97d9daf4f0b72bfb4077cc2ccb3825cfbecb6dc8",
+    "app/game/gauntletRigArtV139.ts": "c81c77fbbbac2e945d650ac3169f3ed765ec26464528c14d8390e1c8bc6725dc",
+    "app/game/hunterPieceZonesV148.ts": "cb58a9a6b7435db9444ccb5bbdbb7e8b32cc8fb27dd734097e33ef5b5ab4d09a",
+    "app/game/data/biomaskFitCatalogueV1.json": "74c84379139321d7e25daf6075bab596ad85bdd7d8f669a4b0ed702630f56b20",
+    "app/game/conceptMaskFitV137.ts": "cd93ef3e19eb8d78b91bd06d0d2cd9b015f3ba57f7362f16caeb5cf1c737afc3",
+    "app/game/data/modularWeaponKits.json": "0ee0e2c9d72b0f6b5fd0c46e49d0c5b656e6b88e424a8adfd240ba38ba2bf838",
+    "app/game/hunterHeadArtV62.ts": "5b95ab1ce256b7ccac9f3576c8f4b15751c982dbc8863d029475eac1a94c28bf",
+    "app/game/data/biomaskSocket.json": "f5309c1aaaef1e6001332badbba9b107db1191a31fe3e738a8cca3d9866f6840",
+    "app/game/hunterDreadColorsV145.ts": "13133c7568a4caf86270cd2c324a158ebee2e3e2188fb45efb386ed92381c3ea",
+    "app/game/systems/spaceRoutesV159.ts": "60a4267ab7d988feaaf0e1c6fd0b7e7a483e7c6cd48ef327e6b4ee2c505eea70",
+    "app/game/systems/additionalCanonicalHeroesV20.ts": "a8cc6e00efb72895bf66305de9e4dece9092f33a8d4a5ad0996032f63bb70614",
+    "app/game/systems/galaxySurveyV1.ts": "5ec88b33a1a4080fd4ef7893c9608c39b83f1a2d927c0f3b6e006ebfbab874e4",
+    "app/game/systems/spaceStationOpsV3.ts": "9296839a77853c1c40f2d3cb7b6888754cb050660c6275ddb0956a3cee9fbc49",
+    "app/game/systems/spaceTrafficPatrolV3.ts": "dcf82c494e8d6bc78246633799bf47b5469b03f6992f3d3076cfcb7d0d7d1957",
+    "app/game/systems/spaceHuntCampaignV4.ts": "d83d87ac76c80568b9fa20e6b7514e9b00ab868b3adeba11d5a06a45fdad517a",
+    "app/game/systems/spaceHullSupplyR1D.ts": "e0ec626c22d5c1e704d5fbedc3e8c412223d4d23fe62dd9c34446b11f04e9269",
+    "app/game/systems/spaceRescueTransferR1EE.ts": "2ec486a4fd6aedcd494a2424ccb6951148f1743103bbe870903e39f3a3aaecd8",
+    "app/game/systems/spaceRescuePresenceR1EF.ts": "04571aa3bbe479efb7c94df5d92b2e86bb3ef208eabb8a269116d3afdd43e4bd",
+    "app/game/systems/spaceRescueTransportR1EG.ts": "0de9944f846cb3267b969263005b92e58ebcd0e8c39f250ff813c2b6f9bd8035",
+    "app/game/systems/spaceRescueRecoveryR1EH.ts": "4fec10a3de96c43487231849f28281e2b092fe43abb6d49662f31ac53e886165",
+    "app/game/systems/spaceRescueSortieR1EB.ts": "ea05f41879d9e1936034a72bb28fbaef145fbf61341fa426116fc6841866bfe3",
+    "app/game/galaxyRegistry.ts": "21db0d9a687214aeabfe8640442e4633a261fbbb9d3595f0ad3e04f3479abec7",
+    "app/game/systems/spaceStationPortV6.ts": "7b8d59950edf806ac691238e5a0235dd0cc3f858ab0edaf4b993aa484c909dec",
+    "app/game/systems/spaceRescueHomingR1E.ts": "b51df26e527c7e93fc7e5d8a851f95a517eaabf46bd86eb3fb13d7bc63aa3f4d",
+    "app/game/systems/shipReceiptV161.ts": "682aad133a60d4b73b5dfeaf7e3f3e7d7f9f568f55215fbbdf71635db8494115",
+    "app/game/systems/spaceRouteHullR1C.ts": "aca294b3de22a08eb0d768201c6f11fae5288bd8e70990605d48c47abe693462",
+    "app/game/systems/shipBoardingAftermathV9.ts": "7e7bcd3a9f04d5d17ebe718e7dd6b1916e2d524dd9acd823aa6045f2e4eb45e7",
+    "app/game/data/spaceRoutesSourceV159.json": "33b93a14e721c08a22a76d7dcd79090e02663b786f53506da924b4e3eace201a",
+    "app/game/systems/w3S18RoutePost.ts": "cfd37e5b4339114956147d749c7f0f8d6a29a9e63c432d3bc6f119d2a9989705",
+    "app/game/shipCatalogue.ts": "be2238f785d100b4f10b6cf450f943553ed7468d684361c5713e7d6e0d8cf8a5",
+    "app/game/systems/clanShipDocking.ts": "6b884c585170865a8c621e4d43f7ab6876fa9901a63de2065658231a80e26c8b",
+    "app/game/systems/orbitalSignalsV175.ts": "8a2cd09257933a997e9b453b85f361ff9cf62a9a5faf41aab9cff22c2fe473ed",
+    "app/game/galaxyFlight.ts": "730979e6d7bdcfde32734a9e8660a0490c156c12aad350e0a4b464e5d57b2bec",
+    "app/game/systems/spaceRescueWalkR1EE.ts": "3d58c9f4a1fd1ee3657acf1fa5dcdd27f0545dedc3968251c8b8fd86dfd5945b",
+    "app/game/systems/clanShipInterior.ts": "3621ce6e04f8a20a3ada7058b540c5964d9d194e70f723fcf3371e1576d79219",
+    "app/game/systems/spaceRescueSafeReturnR1E.ts": "155dad2d7bef4b4334f279e5be35efe9d2772a80ed7537bdf4519da73d43ad09",
+    "app/game/systems/shipAcquisitionV89.ts": "3ae781adfdb217ca8a5dff01e1bbac6cf3efa4f151dffbc532af466cef7cae9b",
+    "app/game/systems/interstellarTrafficV2.ts": "642e8d07e1273fadda29e7db8c232e54d2661419fcf120a7a62564ebb2137075",
+    "app/game/systems/spaceRescueInterventionR1EF.ts": "9fbc6f44c42d3009ea9883faff8fc5ba109a2a77d3a0959e1668de019c6eeb4d",
+    "app/game/systems/shipBoardingEscapeV9.ts": "e3df467e95911b2b865b27de95d542f84fedf171727743f3b7e8006144aa6059",
+    "app/game/systems/stationRoomServicesV7.ts": "f6c812a80924dd434f0be68e9ffb0eca75388025e08b066b4aaba9d8ef3b7bf1",
+    "app/game/systems/stationInteriorTraversalV7.ts": "6a2e4f3c42cc79df5352c18e648d4e552fd74d6d46c8be8bf833afb2e45145f5",
+    "app/game/systems/spaceHuntSitesV4.ts": "61315e8b3209b65d4727b12d99d5c985b9b62e605ba21e2cd3c244842ab7905d",
+    "app/game/systems/spaceHuntPlayableV4.ts": "3f7cdf60c19b8b45a4c5ab1372564a2dfeeacf9c87d7f3b14e069641a29b3018",
+    "app/game/systems/spaceRescuePilotR1EC.ts": "4fa8ce67ca9c49524250aeb2e33ebc61c5c91aacdb81981c603042b7d7993576",
+    "app/game/systems/spaceRescueDockingR1ED.ts": "662737ac83ac79d7f9b1eee087706f0c61ab0b05ccaea00167dec5705aa2a623",
+    "app/game/systems/shipInterior25d.ts": "3b01f103a599ebd2152c47700be7f2f838c0403adfb2c7534d0b3cafc9f9a9c1",
+    "app/game/systems/clanChronicle.ts": "36d5cbf7faba91a4599c4797b668e22a1bd8f6f1e14b82fed15a5f4a5383dd77",
+    "app/game/data/shipAcquisitionSourceV89.json": "7db6ac73fdace045ed24b8dc9724db3e1104268bf0aab886e77f9f5c15c62fd8",
+    "app/game/systems/trophyWallPreyV5.ts": "908269b813435f3115586f455a9585d9ab8e0536d16300468be63351f3bfa87c",
+    "app/game/ecologyV8.ts": "b0d80a52defadd019591933408a753bc281cb683d7eec07a3dc77cc2e71b0339",
+    "app/game/systems/shipBoardingInteriorsV5.ts": "905627d34cb9c4c7ed9e2ce653b60d68b3ccf0a9fefe214d8942c2fe7a92fc35",
+    "app/game/systems/shipBoardingV1.ts": "1dfc38439fa362358670289d50efbb479faeddfc2e7936dd9b99b19b7ca4329d",
+    "app/game/systems/huntCustomLevelV1.ts": "e20231bcf0d80dc8cff880a7c77feeaf7465e772237fa719fc0ebaeebb328a69",
+    "app/game/systems/worldBlueprints.ts": "85908c5e64d5633e67600ed8956739a422f32dd49aaec37046e8a2403f60d949",
+    "app/game/systems/trophyWallPreyProfilesV5.ts": "04343f72672988d2b6d057dfd82ca617a026c4532125f74ad8b8d487bc06961f",
+    "app/game/systems/shipEscapeDeckV11.ts": "0af27ff85b6262f175feaf2feb104123b0339f32feb73dada472fdf167284633",
+    "app/game/systems/shipPressureNetworkV8.ts": "a868fc8093f764d9775527c5265d29e053ea7e0a2bb0ecdbd41420de5abe50db",
+    "app/game/systems/shipEscapeCrewV10.ts": "75fe186cbc3e11493447e5700ee3542f2b2da40a5ca935a446b8b5401248a062",
+    "app/game/systems/shipEscapeCloakV14.ts": "fff1743c913a1a0a99d872dfa013fbb160c0df892bd5650115daa14bbccff8e6",
+    "app/game/systems/shipEscapeBulkheadVisionV13.ts": "650b2dc8651a9fad3e890326a248a6ad71cff2ee75765afd75f9e4b654dc655d",
+    "app/game/systems/shipBoardingContinuityV12.ts": "9876c889bdaed54930cd17c8f6343d45a2abdc33232560c19ec70d62494357a8",
+    "app/game/systems/trophyWallHuntsV5.ts": "dde1e792e67e5e2441804a4064506a5ca66d6c9b444fb9090bda18abecd50b18",
+    "app/game/systems/homeworldGeometryV64.ts": "2ba2b827f2b541e3cc276825de339bcd9a51e9c723bd6116c7a5b0ab419ccbf3",
+    "app/game/badlandsFaunaV1.ts": "a46ab284f775371aa441a8afce5654ee4a915f58e0e27e40f931adc9eb0e3de8",
+    "app/game/systems/explorationRegions.ts": "df46a720f65ff45d182ad8a142b5530f42b292a10dd673775a521a429d4aaabc",
+    "app/game/worldScreens.ts": "04854a87a575630fedcc6b0ac641de942c7f04e87e448da0767ef558e930d495",
+    "app/game/systems/canopyTraversalV112.ts": "36bb5a753d6b2a5ecf04d793acfe5ac4a036808196f266c6aa4e2289f5c6ed01",
+    "app/game/systems/huntLevelCoherenceV157.ts": "9e3f50ed47108e37c84ae6b8070f748a81fd9fc9c926ff13b52a0d33b1191d75",
+    "app/game/systems/huntExpansionLayoutsV157.ts": "701e9dc4cc200f6a612aa68642e66e4fb4f0d71bf70b17c416c5715a9f2ea46e",
+    "app/game/systems/shipElevatorCabinV8.ts": "10d4cfe470616107865defb7e0f52562def72a28bd96f6ed48f46e21f88d15e0",
+    "app/game/trophyWallCreatureV6.ts": "adf73070ff9224e7e81dbf7bc91f308e1c25d7cbb57b25791c37c252d3ee17fe",
+    "app/game/systems/shipInteriorPlanV5.ts": "e6a3920e83c5cfe439a15d6215e2680fb28d6aaa771f067a4318dd7cc3a977b3",
+    "app/game/systems/huntAuthoredObjectivesV1.ts": "de7683c65fd11802e1dde2b289291bef7022b14c1e848661ec3e0632369d551a",
+    "app/game/systems/shipBoardingEcologyV6.ts": "dffd5b07b6a0c8018937f925e430691b83c03bfd46b0727300528a50ec1b7bcb",
+    "app/game/systems/expansionExplorationRegions.ts": "68fdd79d727f8f9dc27386825360c30d3a311f2b1d076f6938c1582b09a12a4a",
+    "app/game/systems/explorationProgress.ts": "8c53f0c6295ab468231ab267bad6c0e71639d331c77c45a403d46b69164f5bd5",
+    "app/game/systems/metroidvaniaPilot.ts": "ef26a4079788294739039a1ed1b8e6350bd83c603c453c46fb4a06608e30e4c7",
+    "app/game/systems/iceExplorationRegion.ts": "489e60132017385dd522f37c95e6075cbdae5e147b525ace3945fd5e984c4e71",
+    "app/game/systems/shipBoardingCaptivesV10.ts": "8445b16f332e4ff66330b5c1e95fdb181eec883b1cb64dd80b79bc7d0813d7aa",
+    "app/game/systems/platformCollision.ts": "9d385082c94c8f878eefd61b5216f93dd25db8b0a7f13008a30d86d92b767527",
+    "app/game/data/shipBoardingV1.json": "1b830b0b0fd899e4c71c5fd607b50cb518fab786828b79e4720cb7dbeb695f67",
+    "app/game/systems/shipBoardingCaptiveNavigationV11.ts": "99cd4e5e281acd46bcaee0e44efdfbbc8c98b478dc155af0d6f50c099376101e",
+    "app/game/systems/shipBoardingProtectionV17.ts": "22aafc788b1a16dfbe3453e9fa347a253d7388968708fa26660f642664f70b79",
+    "app/game/systems/shipBoardingReturnPhysicsV7.ts": "4944e3a682ca7d6c1147b00f840cbefeff00abda080ce142b74c54f4ce9832d1",
+    "app/game/systems/shipBoardingDeckNavigationV16.ts": "b1f49b36afbb60a76a10d82abd737e20487e18b983e88f4b63cd776daf37c796",
+    "app/game/systems/oserisLevelDesign.ts": "729c95996eb23391414f8e7e142e218ed059525e8d154ca167837e6d132e6d58",
+    "app/game/systems/shipBoardingFollowerNavigationV12.ts": "d35f35b8ea0314c15a04723bbe0ce383538b89288939270bf61925bae1c65e02",
+    "app/game/systems/huntSystems.ts": "4540ae7235d7708446a7607db9121f2b3bf79e496d24ccfa3f291f6f913753d2",
+    "app/game/systems/platformMotionTraceV13.ts": "6412ff345f23cca68987280066effb3f5173b668cf235ad946d35f4e500d26dd",
+    "scripts/qa-isles-vocal-occlusion-v281.mjs": "2c37ab0e0ec423ed98107996bd8f7c336d5f736db3d8a742d4a4afcb9e4ea03d"
+  },
+  "bundleSha256": "7688863860eb429eb050ee10105970c035acf2e7e1d9b447b68142a1293b8704",
+  "checks": [
+    {
+      "name": "cold scene creates no AudioContext before a real click",
+      "pass": true
+    },
+    {
+      "name": "native clear voice has measurable right-channel PCM",
+      "pass": true
+    },
+    {
+      "name": "solid column attenuates and filters the current native voice",
+      "pass": true
+    },
+    {
+      "name": "opening clears the filter and restores audible energy",
+      "pass": true
+    },
+    {
+      "name": "obstruction changes keep the same native sources and facial receipt",
+      "pass": true
+    },
+    {
+      "name": "voice age and facial performance progress through the wall change",
+      "pass": true
+    },
+    {
+      "name": "turning changes native stereo without restarting the voice",
+      "pass": true
+    },
+    {
+      "name": "native pause retires sources and their receipt",
+      "pass": true
+    },
+    {
+      "name": "native resume consumes old vocal event and returns the face to rest",
+      "pass": true
+    },
+    {
+      "name": "only a new event produces the next voice after resume",
+      "pass": true
+    },
+    {
+      "name": "confirmed death retires that actor's channel and audible signal",
+      "pass": true
+    },
+    {
+      "name": "disposal releases all remote ownership",
+      "pass": true
+    },
+    {
+      "name": "source bytes stayed stable and no browser exception occurred",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "browser": "158.0.8127.0",
+  "cold": {
+    "activated": false,
+    "contextCreated": false
+  },
+  "observed": {
+    "sampleRate": 44100,
+    "clear": {
+      "spatial": {
+        "id": "remote",
+        "session": "native-audio-room",
+        "sequence": 1,
+        "ready": true,
+        "cue": "roar",
+        "age": 0.1718471655325073,
+        "gain": 0.5964497041420119,
+        "pan": 1,
+        "lowpassHz": null,
+        "pending": false
+      },
+      "receiptAge": 0.1718471655325073,
+      "pcm": [
+        9.411459894998094e-19,
+        0.015370079727184299
+      ],
+      "cutoff": 22050,
+      "face": {
+        "cue": "roar",
+        "jawOpen": 0.7679228708341147,
+        "throatCompression": 0.39931989283373964
+      }
+    },
+    "blocked": {
+      "spatial": {
+        "id": "remote",
+        "session": "native-audio-room",
+        "sequence": 1,
+        "ready": true,
+        "cue": "roar",
+        "age": 0.31116689342366377,
+        "gain": 0.1908639053254438,
+        "pan": 1,
+        "lowpassHz": 1100,
+        "pending": false
+      },
+      "receiptAge": 0.31116689342366377,
+      "pcm": [
+        2.111811021488199e-19,
+        0.003448848974451834
+      ],
+      "cutoff": 1100,
+      "face": {
+        "cue": "roar",
+        "jawOpen": 1,
+        "throatCompression": 0.52
+      }
+    },
+    "reopened": {
+      "spatial": {
+        "id": "remote",
+        "session": "native-audio-room",
+        "sequence": 1,
+        "ready": true,
+        "cue": "roar",
+        "age": 0.4504866213148202,
+        "gain": 0.5964497041420119,
+        "pan": 1,
+        "lowpassHz": null,
+        "pending": false
+      },
+      "receiptAge": 0.4504866213148202,
+      "pcm": [
+        4.361683407532167e-19,
+        0.00712316926413687
+      ],
+      "cutoff": 22050,
+      "face": {
+        "cue": "roar",
+        "jawOpen": 1,
+        "throatCompression": 0.52
+      }
+    },
+    "turned": {
+      "spatial": {
+        "id": "remote",
+        "session": "native-audio-room",
+        "sequence": 1,
+        "ready": true,
+        "cue": "roar",
+        "age": 0.5898063492059766,
+        "gain": 0.5964497041420119,
+        "pan": -1,
+        "lowpassHz": null,
+        "pending": false
+      },
+      "receiptAge": 0.5898063492059766,
+      "pcm": [
+        0.004438893969380173,
+        0
+      ],
+      "cutoff": 22050,
+      "face": {
+        "cue": "roar",
+        "jawOpen": 1,
+        "throatCompression": 0.52
+      }
+    },
+    "paused": {
+      "context": "suspended",
+      "active": 0,
+      "receiptAge": null,
+      "sources": 0
+    },
+    "resumed": {
+      "context": "running",
+      "active": 0,
+      "started": 1,
+      "pcm": [
+        0,
+        0
+      ],
+      "face": {
+        "cue": "idle",
+        "jawOpen": 0,
+        "throatCompression": 0
+      }
+    },
+    "newVoice": {
+      "receipt": true,
+      "changed": true,
+      "started": 2,
+      "sample": {
+        "spatial": {
+          "id": "remote",
+          "session": "native-audio-room",
+          "sequence": 2,
+          "ready": true,
+          "cue": "growl",
+          "age": 0.15983718820787177,
+          "gain": 0.44799999999999995,
+          "pan": -1,
+          "lowpassHz": null,
+          "pending": false
+        },
+        "receiptAge": 0.15983718820787177,
+        "pcm": [
+          0.011129583002751008,
+          0
+        ],
+        "cutoff": 22050,
+        "face": {
+          "cue": "growl",
+          "jawOpen": 0.2858177278682196,
+          "throatCompression": 0.14862521849147417
+        }
+      },
+      "created": 1
+    },
+    "dead": {
+      "active": 0,
+      "channels": 0,
+      "receiptAge": null,
+      "pcm": [
+        0,
+        0
+      ]
+    },
+    "blockedContinuity": {
+      "sameReceipt": true,
+      "sameSources": true
+    },
+    "reopenedContinuity": {
+      "sameReceipt": true,
+      "sameSources": true
+    },
+    "turnedContinuity": true,
+    "sourceCount": 6,
+    "disposed": {
+      "slots": 0,
+      "channels": 0,
+      "creating": 0,
+      "active": 0,
+      "maximumPeers": 7,
+      "maximumVoices": 4,
+      "started": 2,
+      "suppressed": 0,
+      "expired": 0,
+      "released": 1,
+      "failures": 0,
+      "closed": true,
+      "lastUpdateMs": 1862,
+      "peers": []
+    }
+  },
+  "changedDuringRun": []
+}

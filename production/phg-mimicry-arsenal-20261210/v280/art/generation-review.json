@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "lot": "phg-arsenal-v280-revisions",
+  "nativePixelEditsApplied": false,
+  "pixelEditsApplied": false,
+  "images": [
+    {
+      "id": "elder-sword-phg-v280",
+      "targetEntryId": "elder-sword-phg",
+      "assetPath": "public/assets/produced-arsenal/elder-sword-phg-v280.png",
+      "generatedSource": "/workspace/scratch/56ef028fbb44/generated_images/exec-c37a4ba1-cc05-45b2-b4b3-3c3255d02182.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 626248,
+      "sha256": "259750797d8e0ffef7e560f9b6a6aa2a7c5b4a62ce1b5078acde4ef77e04d138",
+      "boundsAlphaMinimum": 128,
+      "alphaBounds": {
+        "x": 40,
+        "y": 266,
+        "width": 2082,
+        "height": 185
+      },
+      "pivot": {
+        "x": 335,
+        "y": 340
+      },
+      "pivotAlpha": 253,
+      "byteIdenticalToGeneratedSource": true,
+      "transparentPixels": 1311006,
+      "fullyOpaquePixels": 1276,
+      "semiTransparentPixels": 260246,
+      "alpha8Bounds": [
+        37,
+        265,
+        2123,
+        452
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtReviewGranted": false,
+      "runtimeRecommendation": {
+        "useAsDefaultCompleteWeapon": true,
+        "preserveEquipmentId": "elder-sword-phg",
+        "preserveHistoricalAsset": "elder-sword-phg"
+      },
+      "runtimePlacementReview": {
+        "reason": "The inherited zero-degree carrying angle made the complete blade leave the native hunt/Isles billboard at rest and walking. Use the existing sword carrying angle about the same opaque grip, preserving 150 rig-pixel length and all native PNG bytes.",
+        "rotationDegrees": -70,
+        "nativeSourceChanged": false,
+        "oldAssetRecordChanged": false,
+        "finalNativeBrowserProof": "native-render/report.json"
+      }
+    },
+    {
+      "id": "war-club-phg-v280",
+      "targetEntryId": "war-club-phg",
+      "assetPath": "public/assets/produced-arsenal/war-club-phg-v280.png",
+      "generatedSource": "/workspace/scratch/56ef028fbb44/generated_images/exec-1f932c97-edf4-44ce-966a-62f643e93dda.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "bytes": 1105098,
+      "sha256": "90a471ef2149c5028bcbf6751b6a681a49a70db30a56aed8f63cedf3f58ef381",
+      "boundsAlphaMinimum": 128,
+      "alphaBounds": {
+        "x": 37,
+        "y": 80,
+        "width": 1695,
+        "height": 729
+      },
+      "pivot": {
+        "x": 535,
+        "y": 650
+      },
+      "pivotAlpha": 253,
+      "byteIdenticalToGeneratedSource": true,
+      "transparentPixels": 1158337,
+      "fullyOpaquePixels": 1014,
+      "semiTransparentPixels": 414187,
+      "alpha8Bounds": [
+        35,
+        79,
+        1735,
+        810
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtReviewGranted": false,
+      "runtimeRecommendation": {
+        "useAsDefaultCompleteWeapon": true,
+        "preserveEquipmentId": "war-club-phg",
+        "preserveHistoricalAsset": "war-club-phg"
+      },
+      "toolRequest": {
+        "tool": "image_gen.imagegen",
+        "transparent_background": true,
+        "prompt": "Edit the first image as a production 2D game equipment sprite. Image 1 is the existing inaccurate War Club asset, and is ONLY a layout and game-style cue. Image 2 is the authoritative original PHG War Club model by Ophion Studios: use the LOWER view for orientation (grip on LEFT, striking head on RIGHT) and the upper view to understand its details. Faithfully reconstruct the complete single prop from that primary reference, with its exact observed silhouette and proportions, as a clean side elevation. Do not copy the inaccurate first image's shapes or red lamps.\n\nA single complete War Club, isolated on real transparent alpha. Broadside left-to-right, no characters or use scene, no blood. The short rough muted green-gray organic wrapped grip is at the left, its ornate pale silver hooked pommel is at the far left. The middle neck carries the exact overlapping angled silver metal fins from image 2 with dark teal recesses; retain the rough organic panel with an inset small mechanical motif between neck and head. At right reproduce the large asymmetrical sculpted double hooked head: the long tapering pierced hooked blade, its unequal oval cut-outs and shallow rim scallops, and the solid parallel sweeping prongs on the other side. Follow the actual source for each opening, point, contour and plate overlap. Metal is worn pale silver with dark recesses, not black fantasy engraving. NO red lights anywhere; no invented glyph bands or new ornaments.\n\nUse a wide landscape 2:1 transparent canvas with generous space all around the longest hook and both ends, complete uncut silhouette. Only ONE object and ONE view, handle horizontal. Dense high quality hand-painted realistic material detail compatible with the supplied game sprite. No background, frame, text, logo, label, reference collage, extra pieces, pedestal, floor, cast shadow, glow or perspective shortening. Preserve honest source geometry rather than making it stylistically more ornate.",
+        "referenced_image_paths": [
+          "/workspace/scratch/56ef028fbb44/v280-work/art/native-baseline/war-club-phg.png",
+          "/workspace/scratch/56ef028fbb44/v280-work/art/refs/ophion-warclub-technical.jpg"
+        ],
+        "result": {
+          "success": true,
+          "durationMs": 46966
+        },
+        "generatedPath": "/workspace/scratch/56ef028fbb44/generated_images/exec-1f932c97-edf4-44ce-966a-62f643e93dda.png"
+      }
+    },
+    {
+      "id": "feral-crossbolt-gun-phg-v280",
+      "targetEntryId": "feral-crossbolt-gun-phg",
+      "assetPath": "public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+      "generatedSource": "/workspace/scratch/56ef028fbb44/generated_images/exec-4de5e3f2-e929-4ee7-8e0d-f4cc2d6bf5fb.png",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "bytes": 913133,
+      "sha256": "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4",
+      "boundsAlphaMinimum": 128,
+      "alphaBounds": {
+        "x": 59,
+        "y": 155,
+        "width": 2059,
+        "height": 397
+      },
+      "pivot": {
+        "x": 300,
+        "y": 400
+      },
+      "pivotAlpha": 253,
+      "muzzle": {
+        "x": 2115,
+        "y": 260
+      },
+      "byteIdenticalToGeneratedSource": true,
+      "transparentPixels": 1129230,
+      "fullyOpaquePixels": 1187,
+      "semiTransparentPixels": 442111,
+      "alpha8Bounds": [
+        57,
+        154,
+        2121,
+        553
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtReviewGranted": false,
+      "runtimeRecommendation": {
+        "useAsDefaultCompleteWeapon": true,
+        "preserveEquipmentId": "feral-crossbolt-gun-phg",
+        "preserveHistoricalAsset": "feral-crossbolt-gun-phg"
+      },
+      "toolRequest": {
+        "tool": "image_gen.imagegen",
+        "transparent_background": true,
+        "prompt": "Edit the first image as a clean production 2D game equipment sprite of the Feral Crossbolt prop from Predator Hunting Grounds. Image 1 is the inaccurate current sprite and gives ONLY the horizontal layout, grip LEFT and muzzle RIGHT. Images 2, 3 and 4 are the authoritative official game screenshots. Faithfully reconstruct the exposed visible-side housing and rail from those official screenshots. Reverse their screen direction into the layout of image 1: grip at LEFT, long launch rail pointing RIGHT. One single complete equipment prop, detached from the character, on real transparent alpha.\n\nThe official prop is a slim dark metal rail launcher, not a decorated gold rifle. Reproduce the compact round dark rear housing with a plain concentric circular center and exactly THREE small red indicator lights around its lower-left edge in this orientation. Preserve the observed angular low top brackets, long narrow open rail, slim angular panels with fine linear geometric seams, the small successive light metal facets along the underside near the round housing, and the sharp restrained industrial silhouette. Remove image 1's large pale gold/white ornamental side plate, radial sun motifs, invented inset crest, four big grip studs, and oversized busy engravings. The entire exposed body should match the dark graphite/brown steel of the screenshots with narrow silver edges, small red lamps only. Use the three official angles jointly to infer the visible silhouette; do not invent extra barrels or a new weapon shape. The visible projectile in the screenshots is a thin dark bolt above the rail, and must NOT be turned into another barrel. Show the empty launcher only with the open rail clearly readable, no separate airborne bolt. Keep the obscured handle modest and functional without added decoration.\n\nStrict broadside side elevation, handle horizontal, full silhouette with clear transparent padding, no perspective foreshortening. Neutral readable lighting, crisp realistic material detail in the existing game's 2D sprite style. Wide landscape canvas. No hands, characters, laser beams, effects, action, background, floor, cast shadow, writing, labels, logos, border, multiple views or extra standalone parts. Output the finished isolated sprite.",
+        "referenced_image_paths": [
+          "/workspace/scratch/56ef028fbb44/yautja-vocalisations-v280/public/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+          "/workspace/scratch/56ef028fbb44/v280-work/art/refs/feral-steam-06.jpg",
+          "/workspace/scratch/56ef028fbb44/v280-work/art/refs/feral-steam-08.jpg",
+          "/workspace/scratch/56ef028fbb44/v280-work/art/refs/feral-steam-09.jpg"
+        ],
+        "result": {
+          "success": true,
+          "durationMs": 36563
+        },
+        "generatedPath": "/workspace/scratch/56ef028fbb44/generated_images/exec-4de5e3f2-e929-4ee7-8e0d-f4cc2d6bf5fb.png"
+      },
+      "runtimePlacementReview": {
+        "muzzle": {
+          "x": 2115,
+          "y": 260
+        },
+        "muzzleMeaning": "Inferred 2D bolt launch point above the long rail, based on the separate bolt visible in official Steam view 06; transparent alpha is expected here. Not a physical or orthographic PHG measurement.",
+        "nativeSourceChanged": false,
+        "oldAssetRecordChanged": false,
+        "finalNativeBrowserProof": "native-render/report.json"
+      }
+    }
+  ],
+  "toolRequest": {
+    "schemaVersion": 1,
+    "tool": "image_gen.imagegen",
+    "prompt": "Edit the first image into one clean horizontal inventory sprite of the fictional Elder Sword prop shown in reference images 2 and 3. References 2 and 3 are the authority for the object's silhouette, proportions and materials. The first image only supplies the isolated horizontal layout. Handle at the left, tip at the right, entire object visible. Recreate the long plain pale-silver worn metal face and narrow beveled edge seen in the production references; remove the invented band of engraved glyphs. Match the reference blade's gently curved outline, the small secondary recess near the handle, and its distinctive asymmetric scooped recess near the tip with the small pointed split projection visible in the reference. Do not retain the first image's smooth symmetric U notch. Replace the dark leather wrap with the reference's sand-beige woven cloth bands, with visible fine fabric weave and overlapping wraps. Match the reference's pale rounded irregular end cap, without the first image's grooved metal pommel. Strict broadside view with minimal perspective; neutral soft lighting suitable for a 2D game inventory. Single isolated prop, transparent background and clear padding around the complete outline. No characters, action scene, ground, cast shadow, labels, writing, logos, borders or duplicate objects. Preserve crisp small-scale legibility. Output only the finished sprite image.",
+    "referencedImagePaths": [
+      "/workspace/scratch/56ef028fbb44/v279-work/art/refs/elder-sword-phg-v275-current.png",
+      "/workspace/scratch/56ef028fbb44/v279-work/art/refs/elder-musaab-primary-1.jpg",
+      "/workspace/scratch/56ef028fbb44/v279-work/art/refs/elder-musaab-primary-2.jpg"
+    ],
+    "transparentBackground": true,
+    "result": {
+      "success": true,
+      "durationMs": 24409,
+      "output_hint": "Generated images are saved to /workspace/scratch/56ef028fbb44/generated_images as /workspace/scratch/56ef028fbb44/generated_images/exec-c37a4ba1-cc05-45b2-b4b3-3c3255d02182.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+    },
+    "generatedPath": "/workspace/scratch/56ef028fbb44/generated_images/exec-c37a4ba1-cc05-45b2-b4b3-3c3255d02182.png"
+  },
+  "primarySourcePage": "https://musaabalazawi.artstation.com/projects/e0OBaG",
+  "referenceImages": [
+    {
+      "file": "elder-musaab-primary-1.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/026/597/555/large/musaab-shukri-1.jpg?1589212806",
+      "role": "Profile A, complete sword, point to upper left, grip to lower right",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 171453,
+      "sha256": "53a5ba1fc97a6f2c753f06acff090d51db8e1f6533c69764e6a2b4c3de7d7abb"
+    },
+    {
+      "file": "elder-musaab-primary-2.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/026/597/779/large/musaab-shukri-2.jpg?1589213185",
+      "role": "Composite of two complete presentation orientations; not a separate close-up",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 232449,
+      "sha256": "da2c58cb26c7f99f583e3202d2fa4793125e574f74e632bbadb353d3b7eba465"
+    },
+    {
+      "file": "ophion-warclub-technical.jpg",
+      "url": "https://cdnb.artstation.com/p/assets/images/images/077/425/359/4k/ophion-studios-warclub-thecnical-01.jpg?1719414771",
+      "role": "Original production studio, two complete presentation faces of War Club",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 749271,
+      "sha256": "ae4084d23e1a683f3afa0e5ee942c1cec87f8a6dd1925be4e3151f8985de6c15"
+    },
+    {
+      "file": "feral-steam-06.jpg",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_7798b489ba651877473e4dd6cb0df44cfa6868c2.1920x1080.jpg?t=1764096521",
+      "role": "Official Feral PHG gameplay capture; visible crossbolt side/rail, grip partly occluded",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 401533,
+      "sha256": "2a0e535ae005f8b989d0746a77666c6c497e56c922da9f7efab1086c85214c05"
+    },
+    {
+      "file": "feral-steam-08.jpg",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_ad282e3c37b7edaf1bf4ec8c4005d8839b8e502d.1920x1080.jpg?t=1764096521",
+      "role": "Official Feral PHG gameplay capture; visible crossbolt side/rail, grip partly occluded",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 639176,
+      "sha256": "9de5a16f3689082d256274efa329ba7df8eae0fde178f540e92dd9ba475b35c0"
+    },
+    {
+      "file": "feral-steam-09.jpg",
+      "url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_54e75ac6e8eb37c3a8181a31fadab44e82dbb8a9.1920x1080.jpg?t=1764096521",
+      "role": "Official Feral PHG gameplay capture; visible crossbolt side/rail, grip partly occluded",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 514480,
+      "sha256": "71f82ced165ef4d44aab8710ef52d8c45f3909c54d87581b2179e4d4c10cd757"
+    }
+  ],
+  "referenceImagesBundledAsGameAssets": false,
+  "priorAttempt": "production/phg-mimicry-arsenal-20261210/v279/art/elder-generation-attempt.json",
+  "qualification": "Generated and inspected against primary presentation renders; native attachment/browser review remains a separate proof. No human art certification granted.",
+  "primarySourcePages": [
+    "https://musaabalazawi.artstation.com/projects/e0OBaG",
+    "https://ophionstudios.artstation.com/projects/ob43oB",
+    "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/"
+  ]
+}

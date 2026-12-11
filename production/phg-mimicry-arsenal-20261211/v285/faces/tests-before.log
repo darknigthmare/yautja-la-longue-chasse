@@ -1,0 +1,169 @@
+✖ each of the four scheduled click attacks has a visible articulation, including the first after rest (5.885639ms)
+✖ no extra mandibular click is invented in the three actual silent gaps (3.061188ms)
+✔ the audio timings, durations, pitch, noise and mask mix remain exactly the authored four-click pattern (1.179135ms)
+✖ a delayed received click joins its current accent, never a restarted or stretched scene-time pattern (1.162139ms)
+✖ pause freezes the exact displayed click and resumes a stopped receipt by relaxing without replay (7.275563ms)
+✔ natural end, pre-emption and future callback cannot resurrect a finished click (2.284339ms)
+✖ all native families keep explicit clicks with reduced motion and hide only the opaque lower face (0.337758ms)
+✖ look, deliberate eyelids and exertion stay independent of the four received accents (0.752163ms)
+✔ recordings without anatomical timing and silent previews retain their generic authored curve (0.334834ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 3
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 228.132016
+
+✖ failing tests:
+
+test at tests/yautja-click-articulation-v285.test.mjs:48:1
+✖ each of the four scheduled click attacks has a visible articulation, including the first after rest (5.885639ms)
+  AssertionError [ERR_ASSERTION]: actual audio attack at 0.015000000000000568s must open the mandibules: 0.00011479637818897818
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/yautja-click-articulation-v285.test.mjs:61:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/yautja-click-articulation-v285.test.mjs:70:1
+✖ no extra mandibular click is invented in the three actual silent gaps (3.061188ms)
+  AssertionError [ERR_ASSERTION]: silent gap at 0.13s must return to rest
+  + actual - expected
+  
+    {
+  +   jawOpen: 0.04632060160000041,
+  -   jawOpen: 0,
+      mandibles: {
+  +     lowerLeft: 0.012817609249036157,
+  +     lowerRight: -0.013477276539867682,
+  +     upperLeft: -0.010482326197674863,
+  +     upperRight: 0.008117819191056233
+  -     lowerLeft: 0,
+  -     lowerRight: 0,
+  -     upperLeft: 0,
+  -     upperRight: 0
+      },
+  +   throatCompression: 0.024086712832000215
+  -   throatCompression: 0
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/yautja-click-articulation-v285.test.mjs:77:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { jawOpen: 0.04632060160000041, throatCompression: 0.024086712832000215, mandibles: { upperLeft: -0.010482326197674863, upperRight: 0.008117819191056233, lowerLeft: 0.012817609249036157, lowerRight: -0.013477276539867682 } },
+    expected: { jawOpen: 0, throatCompression: 0, mandibles: { upperLeft: 0, upperRight: 0, lowerLeft: 0, lowerRight: 0 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/yautja-click-articulation-v285.test.mjs:96:1
+✖ a delayed received click joins its current accent, never a restarted or stretched scene-time pattern (1.162139ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   jawOpen: 0.3686598431710615,
+  -   jawOpen: 0,
+      mandibles: {
+  +     lowerLeft: 0.11979526039101993,
+  +     lowerRight: -0.09126058096045528,
+  +     upperLeft: -0.07098045185813188,
+  +     upperRight: 0.07587033158097929
+  -     lowerLeft: 0,
+  -     lowerRight: 0,
+  -     upperLeft: 0,
+  -     upperRight: 0
+      },
+  +   throatCompression: 0.191703118448952
+  -   throatCompression: 0
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/yautja-click-articulation-v285.test.mjs:100:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { jawOpen: 0.3686598431710615, throatCompression: 0.191703118448952, mandibles: { upperLeft: -0.07098045185813188, upperRight: 0.07587033158097929, lowerLeft: 0.11979526039101993, lowerRight: -0.09126058096045528 } },
+    expected: { jawOpen: 0, throatCompression: 0, mandibles: { upperLeft: 0, upperRight: 0, lowerLeft: 0, lowerRight: 0 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/yautja-click-articulation-v285.test.mjs:110:1
+✖ pause freezes the exact displayed click and resumes a stopped receipt by relaxing without replay (7.275563ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(before.jawOpen > .35)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/yautja-click-articulation-v285.test.mjs:115:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/yautja-click-articulation-v285.test.mjs:146:1
+✖ all native families keep explicit clicks with reduced motion and hide only the opaque lower face (0.337758ms)
+  AssertionError [ERR_ASSERTION]: classic retains deliberate clicks with reduced motion
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/yautja-click-articulation-v285.test.mjs:152:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/yautja-click-articulation-v285.test.mjs:168:1
+✖ look, deliberate eyelids and exertion stay independent of the four received accents (0.752163ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(face.jawOpen > .35)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/yautja-click-articulation-v285.test.mjs:176:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

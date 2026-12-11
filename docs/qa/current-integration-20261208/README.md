@@ -1,76 +1,72 @@
-# Inventaire courant — accès développeur du 10 décembre 2026
+# Inventaire courant admis — vocalisations et PHG V278
 
-L’inventaire courant reprend les **octets complets produits par le générateur
-officiel** sur `74a2032654278ad877e38f68ececc9d2a208ab14`, arbre
-`451cb3402f82044b38a07d0bb56f9fd7b04e70b7`. Cette mise à jour décrit les onze
-sources de la PR #313 qui ont changé ou ont été ajoutées. Elle ne modifie aucun
-générateur, aucune déclaration d’entrées, aucun test ni aucun workflow.
+10 décembre 2026. L’inventaire courant reproduit exactement le candidat du
+générateur officiel sur `648a12082152edb9309630912ac0dfdde391e50b`, arbre
+`194970d69621a43be1657eae22d6634e564cdb39`. Deux revues indépendantes ont
+contrôlé ses octets, ses sources et son ascendance avant cette admission.
 
-## Production officielle et revue
+## Production officielle et portée
 
-- [Exécution Ship interior 48504186288](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48504186288),
-  job `149005737455`, sur la source exacte ci-dessus.
-- Le programme `scripts/snapshot-runtime-v113.mjs --write` a produit le JSON de
-  **1 297 106 octets**, SHA-256
-  `2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de`.
-- L’artefact officiel `16383911463`, conservé dans
-  `official-artifact-74a20326.zip`, contient ce fichier intégral : **351 748
-  octets**, SHA-256
-  `00d191bc374fe114b73b60c5be5f762acef8c6be3bf9f7f19b09073722468399`.
-- L’inventaire contient **6 691 entrées**, soit **2 760 878 091 octets**
-  inventoriés : **5 ajouts, 6 modifications, aucun retrait**. Les **6 680 autres
-  lignes et objets Git** sont identiques, dont les **1 796 entrées publiques**.
-- La revue de préparation et la revue indépendante recalculent les onze
-  empreintes depuis les vrais contenus dont les objets Git correspondent à la
-  source publiée. La revue indépendante vérifie aussi les métadonnées et le
-  journal directement sur GitHub.
+- [Run 48503918465](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918465), tentative 1 ; job producteur `149004836012`.
+- Artefact `16384680268`, conservé dans `official-artifact-648a1208.zip` : 1 310 730 octets ; SHA-256 `d0936c1e477b37c0699770585245be25e07142b897842187138b2aa7e59816a6`.
+- Inventaire : **6 686 entrées**, 2 760 853 924 octets inventoriés ; JSON de 1 296 281 octets, SHA-256 `bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88`.
+- Différence depuis la précédente admission : **9 modifications**, aucun ajout ni retrait ; les 6 677 autres lignes conservent leurs objets Git.
+- Empreinte indépendante des sources : **6 319 fichiers**, 202 390 450 octets, SHA-256 `7b5422f075f57b9807af7f7fd399d398797c08bc047e297643d571e4806ce48b`, identique au journal officiel.
 
-Le ZIP ne contient aucun reçu de génération. `runtime-generator-receipt.json`
-est donc explicitement **dérivé du journal officiel et du ZIP téléchargé**, avec
-la fonction existante de reçu borné. Il conserve son statut
-`CANDIDATE_GENERATED_NOT_ADMITTED` et `pending-independent-review`. La décision
-documentaire ultérieure figure uniquement dans `admission.json` ; le reçu
-décrivant la génération n’a pas été réétiqueté.
+Le producteur a réussi la génération, la reproduction, le contrôle des sources,
+les régressions préalables et la publication de l’artefact. Sa dernière étape
+échoue sur l’inventaire précédent encore commité : cette conclusion demeure
+`failure` dans les preuves brutes. Elle ne constitue pas un succès du job entier.
 
-## Contrôle du gel et état du job
+Le reçu du générateur reste exactement `CANDIDATE_GENERATED_NOT_ADMITTED` et
+`pending-independent-review`. La décision ultérieure, après les deux revues,
+est portée uniquement par [admission.json](admission.json).
 
-Le `--write` a réussi. Le `--check` exécuté juste après a recalculé **exactement
-les mêmes octets**, puis a correctement refusé le précédent inventaire engagé,
-encore au SHA-256 `4c88f56e…`. Le job garde donc son résultat **failure**, le
-contrôle son **code 1**, et les étapes de build et navigateur leur état
-**skipped**. Les journaux bruts et les revues conservent cette distinction.
+## Modifications vérifiées
 
-Cette mise à jour place le JSON officiel revu à l’emplacement comparé par les
-gates. La reproduction sur le **commit documentaire correctif** doit encore
-passer ; elle ne se déduit pas d’un faux résultat vert du job antérieur. Les
-sources de jeu et le générateur gardent leurs octets de `74a20326`, et tout ce
-dossier d’admission est exclu des entrées afin d’éviter une autoréférence.
+Les quatre modules applicatifs sont `HuntCanvas`, `mimicryAudioV275`,
+`sceneAudio` et `yautjaVocalAudio`. Les cinq autres lignes déclarées sont le
+workflow Modular, le lanceur PHG, le test audio V275 et les deux documents
+de suivi V275/V277. Chaque version modifiée a été recalculée directement
+depuis ses octets et reliée à son objet Git.
 
-Commandes officielles observées sur la source de génération :
+Les deux nouveaux tests V278 sont inclus dans l’empreinte complète des sources
+et exécutés par le lanceur PHG. Ils ne sont pas déclarés individuellement dans
+V113 ; les revues conservent explicitement cette distinction.
 
-```sh
-node scripts/snapshot-runtime-v113.mjs --write outputs/qa-ship-interior-25d/runtime-inputs.json
-node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
-```
+## Conservation de l’historique
 
-Le même `--check`, inchangé, doit être exécuté par CI après publication du
-correctif documentaire. Il n’a pas été rejoué localement sur le checkout sparse,
-qui ne matérialise pas les 2,76 Go d’entrées natives ; aucune entrée fictive ni
-lecture substituée n’a été utilisée.
+Les **40 fichiers** de la précédente admission `daca980d` sont archivés
+octet pour octet dans `history/daca980d/`, avec leurs tailles, SHA-256 et objets
+Git dans `previous-admission-archive.json`. Les archives antérieures, les
+preuves cliniques, `post-admission-v274/` et l’inventaire du 3 novembre restent
+inchangés. Les 37 têtes de PR de l’admission précédente restent conservées
+par ascendance à travers son producteur, la consolidation #311 et cette source.
 
-## Conservation
+## Qualification PHG distincte
 
-Les **40 fichiers directs de l’admission précédente** sont conservés octet pour
-octet dans `history/daca980d/`, avec leurs tailles, SHA-256 et objets Git dans
-`previous-admission-archive.json`. Les archives plus anciennes, les preuves
-`post-admission-v274/` et l’inventaire historique du 3 novembre restent
-inchangés. Les anciens artefacts nommés par leur source qui restent à la racine
-conservent leur portée historique ; les preuves de cette admission sont
-énumérées dans son propre document.
+Le [complément de qualification](phg-v278-qualification/qualification.json)
+conserve les résultats sur la même source applicative : **227/227 tests locaux**,
+**16/16 contrôles navigateur natifs**, calibration Web Audio avec une seule
+lecture et 36 contrôles de pixels dans quatre visions. Le ZIP navigateur brut,
+les rapports et les empreintes des sources sont conservés dans ce sous-dossier.
 
-## Portée
+Le premier timeout local de 100 secondes et les deux essais navigateur locaux
+interrompus restent dans le lot initial V278. Le passage complet de 163,51
+secondes et la réussite du navigateur GitHub sont de nouvelles preuves datées,
+sans réécriture des tentatives précédentes.
 
-L’admission vérifie l’identité de l’inventaire V113 déclaré et sa correspondance
-avec les sources publiées. Elle ne qualifie ni une chasse complète, ni le build,
-ni un déploiement, ni la fidélité artistique. Les résultats des suites et des
-parcours navigateur restent des preuves séparées, liées à leur SHA d’exécution.
+Le [workflow Modular complet](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48503918686)
+a terminé ses quatre jobs avec succès sur cette source : **672/672 tests**
+(231 + 199 + 227 + 15), typage des graphes de combat et d’interface d’arsenal,
+lint sans avertissement, parcours PHG et réceptions The Isles. Ses métadonnées
+et son journal brut sont conservés dans `phg-v278-qualification/modular-ci/`.
+
+Ces recettes montent le vrai HuntCanvas et le callback de sauvegarde du
+GameClient dans des rencontres contrôlées. Elles ne constituent pas une
+traversée complète de campagne ni une validation de manette physique. Les
+cinq images V275 restent `generated-unvalidated` et `not-certified-1-to-1`.
+
+Le commit d’admission doit encore passer les contrôles de PR avec cette
+référence. L’inventaire ne vaut ni fusion, ni déploiement, ni validation 1:1.
+Les 11 exclusions V17 précédentes restent énumérées dans `admission.json`.

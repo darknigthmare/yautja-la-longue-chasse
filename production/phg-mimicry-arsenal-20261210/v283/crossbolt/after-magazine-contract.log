@@ -1,0 +1,69 @@
+/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1230
+      if (error) return callback(new Error(error), null);
+                                 ^
+
+Error: The service was stopped
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1230:34
+    at responseCallbacks.<computed> (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:884:9)
+    at Socket.afterClose (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:875:28)
+    at Socket.emit (node:events:526:24)
+    at endReadableNT (node:internal/streams/readable:1783:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+Node.js v24.22.3
+✖ tests/phg-arsenal-native-v275.test.mjs (944.795064ms)
+✔ the Dual Swords reference points to their Exalted announcement (0.843487ms)
+✔ portable PHG casters use smaller/faster-or-slower energy magazines, not a held charge (2.831673ms)
+✔ old Eye of Ra heat checkpoints survive the magazine migration without a free refill (0.185378ms)
+✔ Trident has one recoverable copy and falls back to blades; other polearms do not gain throwing (0.351598ms)
+✔ Crossbolt guidance requires a supplied visible target and preserves finite kinetic ammunition (0.433191ms)
+✔ Oni's distance pull remains distinct from the existing Wolf melee whip (0.181883ms)
+✔ Shock Gauntlet rejects an airborne request before changing weapon state or heat (0.222474ms)
+✔ Exalted secondary lunges only during contact, crosses guards and keeps a longer recovery (0.896807ms)
+✔ Battle Axe ends its light chain after two blows, while Alpha and Elder retain distinct three-hit timing (0.688233ms)
+✔ Wrist Launcher consumes a bounded reserve and both burning weapons cannot ignite through body throws (0.543326ms)
+✔ the separate native PNG is pinned and adds no equipment identity or replacement of the V280 gun (11.00508ms)
+✔ the loaded tip stays on the unchanged native muzzle for both facings, walking and aimed hand matrices (2.562289ms)
+✔ only the equipped Crossbolt queues the native component and mismatched dimensions remain unavailable (11.531611ms)
+✔ the real native shot removes the loaded bolt, then the native cooldown restores it even while the old projectile lives (24.09344ms)
+✔ a dry native weapon stays empty after cooldown and compact carry never exposes the loaded layer (19.383405ms)
+✔ V283: three paid shots empty the visible chamber until the real magazine rearm finishes (35.126342ms)
+✔ V283: interrupted rearm stays empty across native pause and weapon changes without inventing a deployment delay (45.503219ms)
+✔ V283: a native checkpoint preserves the empty chamber and the remaining magazine rearm (64.020258ms)
+✔ the same native sprite follows the paid projectile tip without changing its state or subsequent collision result (22.609371ms)
+✔ the native equipment preview is explicitly loaded by default and respects empty, recoil and folded presentation (62.851477ms)
+✔ the optional remote bit is bounded cosmetic state; stale and legacy peers cannot invent a loaded round (4.24116ms)
+✔ each installed weapon resolves its own durable model identity and documented game balance (4.600991ms)
+✔ unknown designs inherit their family while named mechanisms have explicit differences (0.768915ms)
+✔ the three AVP cannon identities keep distinct heat and trade-offs while supports never fire (0.691819ms)
+✔ new licensed weapon identities preserve side, blade-count and reconnaissance contracts (0.388013ms)
+✔ the six next-wave profiles use their documented family without hidden powered mechanisms (0.588634ms)
+✔ Scout, Renegade and wing gun A have useful distinct direct-fire roles at every upgrade level (0.331898ms)
+✔ Golden Angel preserves guided flight and a real return (0.157697ms)
+✔ scout-long-range-blaster-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.853142ms)
+✔ renegade-rifle-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.567232ms)
+✔ blade-fighter-wing-gun-a-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.510657ms)
+✔ Samurai wounds pulse in simulation time, cap stacks and refresh without delaying the next pulse (0.647553ms)
+✔ Samurai bleeding deals the same bounded damage under coarse and fine simulation steps (4.203745ms)
+✔ overheating blocks without spending again, survives slot changes, and cools only in simulation (0.339129ms)
+✔ a magazine swap never creates reserve ammunition and changing models cancels it (0.353261ms)
+✔ retracted blades must finish deploying before their next attack (0.221632ms)
+✔ mechanical snapshots round trip without shared references and reject malformed legacy additions (0.477888ms)
+✔ the shield absorbs only frontal hits, spends energy proportionally and collapses under overload (0.351328ms)
+✔ gauntlet cones have a real range and angle and retain impact identity (0.260461ms)
+✔ support activation expires in game time while ordinary melee remains available (0.234232ms)
+✔ the recon drone preserves legacy checkpoints and deploys and returns in simulation time (0.435164ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 41
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4915.922522
+
+✖ failing tests:
+
+test at tests/phg-arsenal-native-v275.test.mjs:1:1
+✖ tests/phg-arsenal-native-v275.test.mjs (944.795064ms)
+  'test failed'

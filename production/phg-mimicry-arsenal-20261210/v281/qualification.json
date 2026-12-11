@@ -1,0 +1,543 @@
+{
+  "schema": "yautja.phg-vocal-continuation-qualification.v281",
+  "recordedAtUtc": "2026-12-10T12:24:55.699491+00:00",
+  "status": "LOCAL_CODE_AND_AUDIO_PASS_NATIVE_HUNT_INCOMPLETE",
+  "sourceWorkingTreeParent": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "sourceIdentity": "The commit containing this receipt binds these exact source bytes. Local proofs were collected before its creation; no future commit SHA is invented.",
+  "productionInputsUnchangedSinceFullGateStart": {
+    "app/game/HuntCanvas.tsx": "1c6e1ab0ca5c47cfdb15be89a0fa28230dd8c3b68015b73093396de4266b3421",
+    "app/game/IslesModeV1.tsx": "7466478a981a811b024aa52110085b45a1375ecf7961f563a4ada5daaf454bc9",
+    "app/game/isles/islesRemoteAudioV270.ts": "93415ccd43137a71dc8977333a05345e9c3d0e65498b987b9293b47e2a4b4185",
+    "app/game/systems/huntDeviceRecoveryV276.ts": "7847ffd6169055fb26db451d92bae5cff3e1c22b098d1e1868e3514310d2fe4f",
+    "app/game/isles/islesVocalOcclusionV281.ts": "927a9947a5a6cf71ea847cf9dd6865e87f645ae6ca674701e9fd75d1974d448b"
+  },
+  "finalSourceFiles": [
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "bytes": 17594,
+      "sha256": "ed6ecac7e5b0d8ec63e3ff7c151cd2d168359a4a60ec5572ac103da3c73f044d"
+    },
+    {
+      "path": ".github/workflows/audit-v94.yml",
+      "bytes": 123853,
+      "sha256": "dd820a6ff5b99c1ec478409cbc2b0a006489b11da50c449421edc9e0a7ff7f66"
+    },
+    {
+      "path": ".github/workflows/clan-quest-dialogue.yml",
+      "bytes": 9091,
+      "sha256": "55ca2241943af60c1a5e64715e0bd960bbc8041f96eb6ad1647e4d262ff8aaba"
+    },
+    {
+      "path": ".github/workflows/hunt-closure-v112.yml",
+      "bytes": 26950,
+      "sha256": "bcaa1208705d1a3aaa8fdbefa3ae5073e9b2abe2b0203b79d6c56d61c8c58cb9"
+    },
+    {
+      "path": ".github/workflows/modular-weapons-gameplay.yml",
+      "bytes": 23002,
+      "sha256": "5ddb308c8bfabbb7a9055ea3407a678b3560cd88ea013ac2fad9e53f11768f9c"
+    },
+    {
+      "path": ".github/workflows/pod-systems.yml",
+      "bytes": 11196,
+      "sha256": "c3948771f95d8470b35afef736e19d9eccb8056cad3d727933d48210a80fd8a3"
+    },
+    {
+      "path": ".github/workflows/ship-interior-25d.yml",
+      "bytes": 9345,
+      "sha256": "576b158899ba4ecf9b92f56539d82e55398229c19367bdc2b1fd4d76631d30ca"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1037516,
+      "sha256": "1c6e1ab0ca5c47cfdb15be89a0fa28230dd8c3b68015b73093396de4266b3421"
+    },
+    {
+      "path": "app/game/IslesModeV1.tsx",
+      "bytes": 203995,
+      "sha256": "7466478a981a811b024aa52110085b45a1375ecf7961f563a4ada5daaf454bc9"
+    },
+    {
+      "path": "app/game/isles/islesRemoteAudioV270.ts",
+      "bytes": 14241,
+      "sha256": "93415ccd43137a71dc8977333a05345e9c3d0e65498b987b9293b47e2a4b4185"
+    },
+    {
+      "path": "app/game/isles/islesVocalOcclusionV281.ts",
+      "bytes": 3014,
+      "sha256": "927a9947a5a6cf71ea847cf9dd6865e87f645ae6ca674701e9fd75d1974d448b"
+    },
+    {
+      "path": "app/game/systems/huntDeviceRecoveryV276.ts",
+      "bytes": 14665,
+      "sha256": "7847ffd6169055fb26db451d92bae5cff3e1c22b098d1e1868e3514310d2fe4f"
+    },
+    {
+      "path": "docs/gameplay/reprise-vocalisations-phg-v281-20261210.md",
+      "bytes": 10122,
+      "sha256": "cfd67dd96ffbfe53345555f6ff622c4dc4d548ba960c2a7196d4367d9160d527"
+    },
+    {
+      "path": "scripts/lib/runtime-audio-sound-v281.mjs",
+      "bytes": 5506,
+      "sha256": "286734fe9de8de2366d6b9ea97f0ae16fb716e16acbc6985c53290f1013f02b5"
+    },
+    {
+      "path": "scripts/materialize-bible-runtime-20261203.mjs",
+      "bytes": 22347,
+      "sha256": "81fb6e6ee387855be4cb45463f8dec7561684998b9d4458384aad423519cc7b1"
+    },
+    {
+      "path": "scripts/materialize-current-source-inputs-v281.mjs",
+      "bytes": 1543,
+      "sha256": "3bf3091b5735fda4b7483be2a177d9284364170fb215637de5719baf60018ad4"
+    },
+    {
+      "path": "scripts/qa-hunt-mimicry-management-v276.mjs",
+      "bytes": 30311,
+      "sha256": "9ebacc8abc427631c07f865cfb82352f9010aa0925d251a9de76f391a585f026"
+    },
+    {
+      "path": "scripts/qa-isles-vocal-occlusion-v281.mjs",
+      "bytes": 12628,
+      "sha256": "2c37ab0e0ec423ed98107996bd8f7c336d5f736db3d8a742d4a4afcb9e4ea03d"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 250811,
+      "sha256": "08df58dfb0166846e3d345be00969c9bdeb161d81fcb5d8130fb0c628db6ba2e"
+    },
+    {
+      "path": "scripts/test-phg-continuation-v276.mjs",
+      "bytes": 2275,
+      "sha256": "54a5f4c588fc47d16c2b99a4d0ca0a93a14f2d3329dc0f5fb97b2dd55c1beb77"
+    },
+    {
+      "path": "tests/isles-vocal-occlusion-v281.test.mjs",
+      "bytes": 11214,
+      "sha256": "04bae060ee360b3d221c5728d6f5ba7b333eb3c59f6564da622588177101c0b9"
+    },
+    {
+      "path": "tests/phg-device-lifecycle-native-v281.test.mjs",
+      "bytes": 11501,
+      "sha256": "2399dc247fe9a2990d7cba8440996ec92b9762271c7d19d5d30017212aed5441"
+    },
+    {
+      "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
+      "bytes": 18753,
+      "sha256": "32439320fbab30d558a2207f1ddb1d9102e8b6dae2015b8584d76a10457e2283"
+    },
+    {
+      "path": "tests/runtime-declared-source-ci-v281.test.mjs",
+      "bytes": 6606,
+      "sha256": "57e3f88910e1c34ef69e08323eb37cf069c7c18eefd00686783473aa78494999"
+    }
+  ],
+  "checks": {
+    "phgContinuation": {
+      "command": "node scripts/test-phg-continuation-v276.mjs",
+      "passed": 382,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 346585.400746,
+      "log": "qualification/continuation-tests.log"
+    },
+    "nativeHunt": {
+      "command": "node scripts/qa-hunt-mimicry-management-v276.mjs",
+      "status": "INCOMPLETE_TARGET_CRASH",
+      "passedBeforeCrash": 16,
+      "expectedChecks": 18,
+      "exitCode": 1,
+      "failure": "Error: page.waitForFunction: Target crashed ",
+      "servedAssets": 244,
+      "missingAssets": 0,
+      "javascriptErrors": [],
+      "sourceFilesRechecked": 19,
+      "report": "native-mimicry/report.json",
+      "capturesReviewed": [
+        "native-mimicry/management-desktop.png",
+        "native-mimicry/management-mobile.png"
+      ]
+    },
+    "nativeIslesAudio": {
+      "command": "node scripts/qa-isles-vocal-occlusion-v281.mjs",
+      "passed": 13,
+      "exitCode": 0,
+      "sourceFilesRechecked": 156,
+      "report": "audio/native-occlusion.json"
+    },
+    "sparseMaterializationAndCandidateReceipts": {
+      "passed": 15,
+      "failed": 0,
+      "report": "ci/qualification.json",
+      "independentReview": "qualification/review-ci-audio-independent.json"
+    },
+    "audioSourceProvenance": {
+      "passed": 13,
+      "failed": 0,
+      "slotsPreserved": 81,
+      "recordingsPreserved": 41,
+      "report": "ci/audio-source-transition/qualification.json",
+      "independentReview": "qualification/review-audio-source-transition-independent.json"
+    },
+    "strictTargetedTypes": {
+      "targetModules": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/huntDeviceRecoveryV276.ts",
+        "app/game/isles/islesVocalOcclusionV281.ts",
+        "app/game/isles/islesRemoteAudioV270.ts",
+        "app/game/IslesModeV1.tsx"
+      ],
+      "diagnostics": 0,
+      "dependencyGraphFiles": [
+        1108,
+        1734
+      ],
+      "reports": [
+        "qualification/gameplay-typescript.json",
+        "qualification/audio-typescript-targeted.json"
+      ],
+      "wholeRepositoryBuild": false
+    },
+    "codeAndNativeAiIndependentReview": {
+      "report": "qualification/audio-and-gameplay-review-v281.json",
+      "nativeMemoryReport": "qualification/independent-gameplay-review-v281.json"
+    },
+    "geometricIndependentReview": {
+      "deterministicRays": 20000,
+      "divergences": 0,
+      "report": "audio/independent-audio-review-v281.json"
+    },
+    "qaDomSynchronizationReview": {
+      "decision": "APPROVED",
+      "assertionsRetained": 72,
+      "checksRetained": 18,
+      "report": "qualification/review-native-mimicry-wait-independent.json"
+    }
+  },
+  "groupsOverlapAndMustNotBeSummed": true,
+  "earlierAttempts": [
+    {
+      "path": "qualification/attempts/native-mimicry-first-crash",
+      "exitCode": 1,
+      "passedBeforeFailure": 11,
+      "reason": "Chromium target crashed; no missing asset or JS exception reported; original crash cause not diagnosed."
+    },
+    {
+      "path": "qualification/attempts/native-mimicry-second-dom-race",
+      "exitCode": 1,
+      "passedBeforeFailure": 8,
+      "reason": "Immediate isEnabled assertion raced the native asynchronous React refresh. Added a bounded wait for obstacle message removal; retained every assertion."
+    },
+    {
+      "path": "audio/attempts",
+      "reason": "Initial fixture, absent Next ambient declarations and interrupted whole-program typecheck attempts remain unchanged."
+    }
+  ],
+  "artwork": {
+    "modifiedByV281": false,
+    "v280BytesPreserved": true,
+    "status": "generated-unvalidated / not-certified-1-to-1 remains applicable",
+    "openItems": [
+      "Crossbolt loaded bolt",
+      "Oni chain tip details",
+      "City reload mechanism",
+      "Alpha Sickle close-ups",
+      "assembled Feral spear",
+      "individual PHG body silhouettes"
+    ]
+  },
+  "publicationAtReceiptCreation": {
+    "existingPullRequest": 312,
+    "officialV281Candidate": "PENDING_AFTER_SOURCE_PUSH",
+    "runtimeInventoryAdmittedByThisReceipt": false,
+    "merged": false,
+    "deployed": false
+  },
+  "limits": [
+    "Controlled mounted native HuntCanvas with production writer/provider and keyboard, virtual standard gamepad and touch; no full campaign journey or physical gamepad validation.",
+    "Isles audio proof uses actual receiver, native column parser, Web Audio PCM and facial mixer after user gesture, with an explicit empty optional recording manifest. It is not a full Isles UI/network test.",
+    "Obstruction head height and gain/cutoff values are authored game conventions, not film measurements or new AI perception rules.",
+    "Targeted strict diagnostics do not claim a full Next.js build; a separate whole-graph attempt exited137.",
+    "The runtime candidate still needs official generation and two independent byte reviews before a separate admission commit.",
+    "The mounted HuntCanvas recipe is incomplete locally: 16 of18 checks passed, then Chromium crashed while mounting the sensor-only hunt. No complete native-browser success is claimed; the unchanged strict recipe must finish on the official runner."
+  ],
+  "evidenceFiles": [
+    {
+      "path": "audio/README.md",
+      "bytes": 3080,
+      "sha256": "c1c7c3f97207802323ee7fd9524abcee7b73de4a6ec66e6265ae47d557cbce69"
+    },
+    {
+      "path": "audio/attempts/initial-fixture-tests.log",
+      "bytes": 6719,
+      "sha256": "32138b5f8472e0faeb5271a5b0eac6d14b4ca204120a3183cddf04e9914137e3"
+    },
+    {
+      "path": "audio/attempts/typescript-full-graph-exit137.json",
+      "bytes": 915,
+      "sha256": "079644c45c28840f4ea4e01073bebefd44d8500df54217887785d0bd46e7a917"
+    },
+    {
+      "path": "audio/attempts/typescript-without-next-ambient.json",
+      "bytes": 191,
+      "sha256": "f3dc95d3d489a889020704dfba0716d908435bbe4342725d4a0be44085751125"
+    },
+    {
+      "path": "audio/attempts/typescript-without-next-ambient.log",
+      "bytes": 6756,
+      "sha256": "6950da114b43306c6653beb60d12306a56cba5aea2090d4622ce1b3066eb667c"
+    },
+    {
+      "path": "audio/audio-baseline.log",
+      "bytes": 829,
+      "sha256": "522cc86e8a0c9207281c1586a1852e4267366659b462347ab5ffe40ef9864e78"
+    },
+    {
+      "path": "audio/audio-lint.log",
+      "bytes": 150,
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+    },
+    {
+      "path": "audio/audio-targeted-final.log",
+      "bytes": 6270,
+      "sha256": "59dda691fc600121eac46251a3db569e12db737c74fd6c09b8ced5f71d64f2bd"
+    },
+    {
+      "path": "audio/independent-audio-review-v281.json",
+      "bytes": 2831,
+      "sha256": "25b3ed3ef932025cd2e8a5f7c4786cd1a05e541a6de5c949027d70b57a964671"
+    },
+    {
+      "path": "audio/native-occlusion.json",
+      "bytes": 23839,
+      "sha256": "9f8fc9b6dfa4915c95b47fb534d4a8500eddd3fbe00725c077920d1a0d652429"
+    },
+    {
+      "path": "audio/probe-baseline.mjs",
+      "bytes": 2096,
+      "sha256": "a306d38411f7cb0d79ff91ce29d8623a53f6c01ac4fe16f3fff0fa8912328165"
+    },
+    {
+      "path": "ci/audio-source-transition/diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci/audio-source-transition/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci/audio-source-transition/provenance-tests.log",
+      "bytes": 1643,
+      "sha256": "a3791c681107b6dbc67bae85c7f81a02c4db10a2cf14e85904abeab9f95b61b3"
+    },
+    {
+      "path": "ci/audio-source-transition/qualification.json",
+      "bytes": 3157,
+      "sha256": "c46be4534d463a86735c2e0f5e51133e77b657f03fd9383b2a568bf7788da47a"
+    },
+    {
+      "path": "ci/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ci/qualification.json",
+      "bytes": 1936,
+      "sha256": "0c3d44d4a0b49c9fab8370a11903c81e868353d7179d37ae6a9f54fe13fcb949"
+    },
+    {
+      "path": "ci/sparse-and-admission-tests.log",
+      "bytes": 1754,
+      "sha256": "f01fc02f4503b1b7b418fcba95a852190247d13fb881df229945445cbcda51de"
+    },
+    {
+      "path": "ci/v280-official-runtime-blocker.json",
+      "bytes": 10888,
+      "sha256": "11011462a4c592cf4786752400ce3983e13ba81191245c47da8837a381bc3d81"
+    },
+    {
+      "path": "ci/v280-remote-baseline.json",
+      "bytes": 29512,
+      "sha256": "57ed79235737ca4102710460f0c5e864fb22caf6be7e0dad821ed9185d9e789d"
+    },
+    {
+      "path": "gameplay/after.log",
+      "bytes": 1031,
+      "sha256": "9351a7307c60b650ed848edf279ffb1f8b72f0e4137a49eaedf407325cff52d0"
+    },
+    {
+      "path": "gameplay/before.log",
+      "bytes": 9297,
+      "sha256": "322855d87f7c720d7b0d566eeb372d6121638b86f38a6733e36edfb5b2b2f14a"
+    },
+    {
+      "path": "gameplay/initial-fixture-attempt.log",
+      "bytes": 9315,
+      "sha256": "dfacad1e556315c80e7eea126b64d5c6b6dfef3408393e6a1046e45237de455d"
+    },
+    {
+      "path": "gameplay/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "gameplay/regression.log",
+      "bytes": 5257,
+      "sha256": "138c6a8c892b4426f7bdbaba850b6dea04f26bdac7204810622b7d72f77c6889"
+    },
+    {
+      "path": "gameplay/review.json",
+      "bytes": 4552,
+      "sha256": "0ceec23ed93528f1854181092fae83e8f2af3d6887a013b4f06a730364ed7ab3"
+    },
+    {
+      "path": "native-mimicry/corpse-lure-mobile.png",
+      "bytes": 144563,
+      "sha256": "1c5a54a8bc79c893353bb41cb10e7334354e9ecd65623a7bba6fde3a3d7b913b"
+    },
+    {
+      "path": "native-mimicry/management-desktop.png",
+      "bytes": 392495,
+      "sha256": "fd37255519fa3609ecea35d761e4c1bb04a8d0eebaf8aa93469052fd80d3aea2"
+    },
+    {
+      "path": "native-mimicry/management-mobile.png",
+      "bytes": 138810,
+      "sha256": "3e644b85812e8492f2cb3a625f42504322ecceffd2c93e10a42d213dc13dbbac"
+    },
+    {
+      "path": "native-mimicry/report.json",
+      "bytes": 22926,
+      "sha256": "a5c060e74ed2df94323bc57343fb8fd7a579a24c486daaa2e1a99b06b0bafad1"
+    },
+    {
+      "path": "qualification/attempts/native-mimicry-first-crash/management-desktop.png",
+      "bytes": 391863,
+      "sha256": "9613fbeec7fefb644393bf044e1bc74fe2ada5d70676b6d28cf5023690c653fc"
+    },
+    {
+      "path": "qualification/attempts/native-mimicry-first-crash/management-mobile.png",
+      "bytes": 138815,
+      "sha256": "fb0b5777cb3f326013e39529a943469e211b99641d0d39b9df14474b224748fe"
+    },
+    {
+      "path": "qualification/attempts/native-mimicry-first-crash/report.json",
+      "bytes": 17506,
+      "sha256": "654229f79a24dec1e2352144fa33d694c08b8be8d62089d96b7b6c5154f2eec8"
+    },
+    {
+      "path": "qualification/attempts/native-mimicry-first-crash.log",
+      "bytes": 2945,
+      "sha256": "879878f4f7a743165af5741bbdb3cb73609c122ff2bead44659ed4972a6d34b4"
+    },
+    {
+      "path": "qualification/attempts/native-mimicry-second-dom-race/failure.png",
+      "bytes": 414621,
+      "sha256": "0586093d4483ef7ca48773b9ecb58eeac7b954a6fee21e078dc09d41386609d5"
+    },
+    {
+      "path": "qualification/attempts/native-mimicry-second-dom-race/report.json",
+      "bytes": 22848,
+      "sha256": "d4d094f9bb4e8b58556dac66834c0f879496612419326c23504f35366a898d20"
+    },
+    {
+      "path": "qualification/attempts/native-mimicry-second-dom-race.log",
+      "bytes": 2207,
+      "sha256": "0887cabe7479a3015520d01eb051aa8596ac1021c572a4b77b3dfd5f57c65146"
+    },
+    {
+      "path": "qualification/attempts/review-native-ai-exact-position.log",
+      "bytes": 523,
+      "sha256": "cefcc55f5834b81804b9016af1a225f1ad2e5db20a4b285ef58e5f2becb66563"
+    },
+    {
+      "path": "qualification/audio-and-gameplay-review-v281.json",
+      "bytes": 7896,
+      "sha256": "2e9d34f0694dfa6866c7c171848dc59ab9cf6b1e38ac90457d0804193530f068"
+    },
+    {
+      "path": "qualification/audio-typescript-targeted.json",
+      "bytes": 162,
+      "sha256": "5e1dc45db5aa6f5b8b910c91066065f138a8f1e5947b37e4a2f83fc311a59f6f"
+    },
+    {
+      "path": "qualification/audio-typescript-targeted.log",
+      "bytes": 192,
+      "sha256": "6414a60b797cda0285465426074b000ab022f6ede5b6ea83eccdb3b54b100427"
+    },
+    {
+      "path": "qualification/continuation-tests.log",
+      "bytes": 41056,
+      "sha256": "c91277c92cea3dfcd27f931f28f60873530bba7c9c29e8bd70af33f90ef3724a"
+    },
+    {
+      "path": "qualification/final-production-inputs.json",
+      "bytes": 541,
+      "sha256": "6fc3787dabd65d8e18e67e00dfb6b942f12d43f8942e07a1e907c714e2408dfc"
+    },
+    {
+      "path": "qualification/gameplay-typescript.json",
+      "bytes": 121,
+      "sha256": "866f3d38024a72638b83e30da9049bbdaca0d5b7afb8f13592d812fa57c6b0ad"
+    },
+    {
+      "path": "qualification/gameplay-typescript.log",
+      "bytes": 151,
+      "sha256": "c2e5e77c1c11cf1a1c5c5419f693aebb37ffaa4837e7ca818e114d0d5083487a"
+    },
+    {
+      "path": "qualification/independent-audio-source-transition-tests.log",
+      "bytes": 1645,
+      "sha256": "32b0860c93c75da0e883d43986c4ccb734915489964bbd35d49ed82b948f87da"
+    },
+    {
+      "path": "qualification/independent-ci-audio-tests.log",
+      "bytes": 1759,
+      "sha256": "0afb75a8a4a3e33a56037cb985a7953f7d9245eabfab33983d9699aa52bf602d"
+    },
+    {
+      "path": "qualification/independent-gameplay-review-v281.json",
+      "bytes": 2489,
+      "sha256": "7f281882d81616d3fd142d7f1280bbe585765a0f00e75a5d4deb9206b7abaa24"
+    },
+    {
+      "path": "qualification/independent-native-mimicry-wait-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "qualification/native-mimicry.log",
+      "bytes": 4062,
+      "sha256": "c3efcd2a1ce5e4a125f5f8ed7c3ae3a72fbd69bd407806f7d12a99d6b2e14761"
+    },
+    {
+      "path": "qualification/review-audio-source-transition-independent.json",
+      "bytes": 5260,
+      "sha256": "46734380e971379da5a909faf9e1eea82f2479442e6b5d624d3b5c98c9dc91da"
+    },
+    {
+      "path": "qualification/review-ci-audio-independent.json",
+      "bytes": 5670,
+      "sha256": "85a453d65a5fbf070de651f47f7efd17dca093e341c25e36e4108d78eb031ad4"
+    },
+    {
+      "path": "qualification/review-native-ai-final.log",
+      "bytes": 906,
+      "sha256": "a6ee3231803b63dca9ae6fae4aeff02e7d776d00aa1625cfff306a765e037db3"
+    },
+    {
+      "path": "qualification/review-native-ai.mjs",
+      "bytes": 6283,
+      "sha256": "76a37768fac3b8bf291e040d38742e4dbf806842754e9b2e65700f792f2b8557"
+    },
+    {
+      "path": "qualification/review-native-mimicry-wait-independent.json",
+      "bytes": 3506,
+      "sha256": "6dd0838700b11e801d1c025275f0af11640fc16a17dd66b26079a4e8fbb2ebcf"
+    }
+  ]
+}

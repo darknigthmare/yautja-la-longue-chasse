@@ -19,6 +19,7 @@ const bundle = await build({
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/modularWeapons.ts";
     export { modularWeaponMeleePose } from "./app/game/systems/modularWeaponMeleePose.ts";
+    export * from "./app/game/systems/phgCrossboltV282.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/hunterFeralBackpackV253.ts";
     export * from "./app/game/hunterRig.ts";
@@ -32,6 +33,12 @@ const bundle = await build({
     export * from "./app/game/systems/medicompPresentationV270.ts";
     export * from "./app/game/systems/huntFieldPresentationV112.ts";
     export * from "./app/game/systems/huntFieldworkPresentationV272.ts";
+    export * from "./app/game/systems/huntFieldworkPresentationV281.ts";
+    export * from "./app/game/systems/huntCarcassCarryPresentationV278.ts";
+    export * from "./app/game/systems/huntRitualPresentationV270.ts";
+    export { huntBloodProfileV270 } from "./app/game/systems/huntBloodV270.ts";
+    export { ecologyV8EnemyForId } from "./app/game/ecologyV8.ts";
+    export { enemyV7ForId } from "./app/game/enemyRosterV7.ts";
     export * from "./app/game/systems/huntSuspensionPresentationV271.ts";
     export * from "./app/game/hunterLeapPose.ts";
     export { predatorLeapState } from "./app/game/systems/predatorLeapHunt.ts";
@@ -41,7 +48,7 @@ const bundle = await build({
     export { riteOperationSecondsV77, createRitesOfHuntV77, registerRitePreyV77, startHuntRiteV77, stepHuntRiteV77 } from "./app/game/systems/ritesOfHuntV77.ts";
     export { createHuntMeleeState } from "./app/game/systems/huntMeleeCombat.ts";
     export { hunterNativeArmorAsset } from "./app/game/hunterNativeOutfits.ts";
-    export { HUNTER_BODY_PART_IDS, HUNTER_GAUNTLET_HINGE, hunterArmorPlate, hunterMaskRigPlacement } from "./app/game/hunterVisuals.ts";
+    export { HUNTER_BODY_PART_IDS, HUNTER_GAUNTLET_HINGE, hunterArmorPlate, hunterMaskRigPlacement, hunterMaskFitV1 } from "./app/game/hunterVisuals.ts";
     export { gauntletFrontArmMatrixV145 } from "./app/game/systems/gauntletRigSpritesV139.ts";
     export { hunterWeaponIsCarried, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, hunterWeaponChargeRatio } from "./app/game/systems/huntSystems.ts";
     export { traversalAvatarLayersV246 } from "./app/game/homeworldTraversalAvatarV246.ts";
@@ -55,7 +62,9 @@ const m = loaded.exports;
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS",
-  "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112",
+  "externalHunterFrames", "externalCrossboltLoadedV282", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112",
+  "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
+  "huntFieldWorkSourceV281", "currentHuntCarcassCarryV278",
   "currentHuntFieldGadgetWorkV1", "currentHuntSuspensionV271", "drawHarvestedSkullInHandV270",
   "clamp", "selectedHandWeapon", "equippedWeapon", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer",
   "drawProducedArsenalLayer", "drawProducedHunterArsenal", "drawHunterHandWeapon", "drawHunterWristCannon",

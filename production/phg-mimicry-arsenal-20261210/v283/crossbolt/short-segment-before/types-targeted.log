@@ -1,0 +1,11 @@
+{
+  "roots": [
+    "app/game/isles/islesProjectileCollisionV283.ts"
+  ],
+  "scope": "new helper and its imported native map dependency only",
+  "diagnostics": [],
+  "sourceFiles": [
+    "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/app/game/isles/islesMapV1.ts",
+    "app/game/isles/islesProjectileCollisionV283.ts"
+  ]
+}

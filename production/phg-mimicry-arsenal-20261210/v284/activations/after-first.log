@@ -1,0 +1,26 @@
+✔ Jotun's accepted grounded cone uses actual visible 3D contacts, native costs and frozen model metadata (9.693518ms)
+✔ Jotun refuses airborne, jammed and busy activations before paying or heating; a removed mask does not disable its physical wave (1.562561ms)
+✔ Jotun's heat and cooldown persist through a slot change, reject overheating and cool only during simulation (16.170415ms)
+✔ Feral targeting marks only its two nearest visible signatures and never fabricates damage or a projectile (7.869714ms)
+✔ targeting requires a worn working mask and keeps immutable observed positions until their bounded expiry (18.002551ms)
+✔ the shield pays activation once and absorbs only hits with a real frontal attacker direction (1.169253ms)
+✔ shield overload spends only the available energy and collapses; switching and expiry also end the real guard (4.268547ms)
+✔ the independent arm requires its shoulder cannon, pays its own cost and exports the native temporary assistance (14.392691ms)
+✔ Witch deployment creates one physical scout, pays once and refuses repeated F without restoring stock or spending again (2.959676ms)
+✔ a recon pulse has real visible frozen observations and cannot tag a target through a wall (13.9119ms)
+✔ electronic recon rejects initial mask loss or jamming, and an actual link loss stops pulses before finite deactivation (7.278619ms)
+✔ Witch recall consumes its deployed unit; pause, switching and another deployment never create a third unit (16.950334ms)
+✔ Falconer returns physically with the battery it actually has and never recharges at the hunter (11.117372ms)
+✔ recon launch and point commands obey real geometry, range and reserve before any resource changes (4.255748ms)
+✔ a moving scout cannot cross a newly introduced wall or recover remotely through it (7.390256ms)
+✔ death cancels assistance and leaves a finite physical scout without observing or refunding costs (2.784664ms)
+✔ unknown and mismatched visual identities cannot acquire a Jotun wave or an invented recon model (0.508422ms)
+✔ support equipment keeps its genuine wristblade melee fallback instead of inventing damaging shield, arm or drone attacks (13.390688ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 342.36169

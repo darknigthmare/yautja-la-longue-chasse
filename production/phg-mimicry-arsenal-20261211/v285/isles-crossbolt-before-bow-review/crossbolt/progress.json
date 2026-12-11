@@ -1,0 +1,215 @@
+{
+  "case": "crossbolt",
+  "phases": [
+    {
+      "label": "pinned-v284-assets-prepared",
+      "at": "2026-12-11T10:42:41.106Z",
+      "pid": 48,
+      "memory": {
+        "rss": 133586944,
+        "heapTotal": 76713984,
+        "heapUsed": 49333152,
+        "external": 23770723,
+        "arrayBuffers": 19546813
+      },
+      "maxRssKiB": 130456,
+      "host": {
+        "freeBytes": 6767190016,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/production/phg-mimicry-arsenal-20261211/v285/isles-crossbolt",
+          "availableBytes": 1481510912,
+          "totalBytes": 20957446144
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-nMwQHU",
+          "availableBytes": 5207097344,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit."
+    },
+    {
+      "label": "before-browser-launch",
+      "at": "2026-12-11T10:42:41.107Z",
+      "pid": 48,
+      "memory": {
+        "rss": 133586944,
+        "heapTotal": 76713984,
+        "heapUsed": 49377784,
+        "external": 23770763,
+        "arrayBuffers": 19546813
+      },
+      "maxRssKiB": 130456,
+      "host": {
+        "freeBytes": 6767190016,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/production/phg-mimicry-arsenal-20261211/v285/isles-crossbolt",
+          "availableBytes": 1481506816,
+          "totalBytes": 20957446144
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-nMwQHU",
+          "availableBytes": 5207097344,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit."
+    },
+    {
+      "label": "document-loaded",
+      "at": "2026-12-11T10:42:42.621Z",
+      "pid": 48,
+      "memory": {
+        "rss": 120369152,
+        "heapTotal": 52195328,
+        "heapUsed": 47312072,
+        "external": 13756618,
+        "arrayBuffers": 9532668
+      },
+      "maxRssKiB": 136600,
+      "host": {
+        "freeBytes": 6581411840,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/production/phg-mimicry-arsenal-20261211/v285/isles-crossbolt",
+          "availableBytes": 1481506816,
+          "totalBytes": 20957446144
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-nMwQHU",
+          "availableBytes": 5206949888,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit.",
+      "browser": {
+        "Documents": 4,
+        "Nodes": 95,
+        "TaskDuration": 1.022613,
+        "JSHeapUsedSize": 30227596,
+        "JSHeapTotalSize": 40243200
+      }
+    },
+    {
+      "label": "native-hub-mounted",
+      "at": "2026-12-11T10:43:07.621Z",
+      "pid": 48,
+      "memory": {
+        "rss": 119767040,
+        "heapTotal": 51081216,
+        "heapUsed": 48129160,
+        "external": 4695685,
+        "arrayBuffers": 471735
+      },
+      "maxRssKiB": 136600,
+      "host": {
+        "freeBytes": 6489915392,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/production/phg-mimicry-arsenal-20261211/v285/isles-crossbolt",
+          "availableBytes": 1481408512,
+          "totalBytes": 20957446144
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-nMwQHU",
+          "availableBytes": 5206949888,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit.",
+      "browser": {
+        "Documents": 1,
+        "Nodes": 715,
+        "TaskDuration": 1.163544,
+        "JSHeapUsedSize": 23517168,
+        "JSHeapTotalSize": 41091072
+      }
+    },
+    {
+      "label": "native-scene-ready",
+      "at": "2026-12-11T10:43:15.965Z",
+      "pid": 48,
+      "memory": {
+        "rss": 128331776,
+        "heapTotal": 56651776,
+        "heapUsed": 49528520,
+        "external": 10218088,
+        "arrayBuffers": 5994138
+      },
+      "maxRssKiB": 136600,
+      "host": {
+        "freeBytes": 6225633280,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/production/phg-mimicry-arsenal-20261211/v285/isles-crossbolt",
+          "availableBytes": 1481371648,
+          "totalBytes": 20957446144
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-nMwQHU",
+          "availableBytes": 5206949888,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit.",
+      "browser": {
+        "Documents": 1,
+        "Nodes": 944,
+        "TaskDuration": 3.930903,
+        "JSHeapUsedSize": 37047092,
+        "JSHeapTotalSize": 51040256
+      }
+    },
+    {
+      "label": "crossbolt-empty",
+      "at": "2026-12-11T10:43:25.106Z",
+      "pid": 48,
+      "memory": {
+        "rss": 129245184,
+        "heapTotal": 55300096,
+        "heapUsed": 48515480,
+        "external": 11913992,
+        "arrayBuffers": 7694267
+      },
+      "maxRssKiB": 136600,
+      "host": {
+        "freeBytes": 6106038272,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/production/phg-mimicry-arsenal-20261211/v285/isles-crossbolt",
+          "availableBytes": 1480364032,
+          "totalBytes": 20957446144
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-nMwQHU",
+          "availableBytes": 5206949888,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit.",
+      "browser": {
+        "Documents": 1,
+        "Nodes": 951,
+        "TaskDuration": 11.906304,
+        "JSHeapUsedSize": 39846392,
+        "JSHeapTotalSize": 52875264
+      }
+    }
+  ],
+  "checks": 2,
+  "errors": []
+}

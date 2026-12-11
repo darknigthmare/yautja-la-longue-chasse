@@ -191,10 +191,15 @@ export class GameAudio {
     this.fileAudio = new OptionalAudioFiles(() => this.context && this.effects && this.music ? { context: this.context, effects: this.effects, music: this.music } : null, options.manifestUrl);
   }
 
-  /** A scene owns only its voices; the existing effects/master mix stays authoritative. */
-  createSceneAudio(): GameSceneAudio {
+  /** A scene owns only its voices; effects remains the default. Synthesized
+   * score layers can share the existing music/master mix without a second context. */
+  createSceneAudio(options: {bus?: "effects" | "music"} = {}): GameSceneAudio {
+    const bus = options.bus === "music" ? "music" : "effects";
     const voice = new GameSceneAudio({
-      graph: () => this.readyTime() === null || !this.context || !this.effects ? null : { context: this.context, effects: this.effects },
+      graph: () => {
+        const output = this[bus];
+        return this.readyTime() === null || !this.context || !output ? null : { context: this.context, effects: output };
+      },
       unlock: () => this.unlock(),
       sample: id => this.fileAudio.getRecordedSfx(id),
       released: () => this.sceneVoices.delete(voice),

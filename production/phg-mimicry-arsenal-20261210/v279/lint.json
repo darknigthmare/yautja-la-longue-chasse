@@ -1,0 +1,39 @@
+{
+  "schema": "phg-v279-lint-1",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/sceneAudio.ts",
+    "app/game/systems/yautjaVocalAudio.ts",
+    "app/game/systems/mimicryAudioV275.ts",
+    "app/game/systems/mimicryPreviewV277.ts",
+    "scripts/test-phg-continuation-v276.mjs",
+    "scripts/qa-hunt-mimicry-management-v276.mjs",
+    "tests/phg-device-contact-native-v279.test.mjs",
+    "tests/mimicry-lifecycle-v279.test.mjs",
+    "tests/hunt-melee-combat.test.mjs",
+    "tests/produced-arsenal-hunt-runtime.test.mjs",
+    "production/phg-mimicry-arsenal-20261210/v279/audio/verify-preview-end.mjs",
+    "production/phg-mimicry-arsenal-20261210/v279/audio/verify-audio-interruption.mjs",
+    "--max-warnings=0"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 15.807,
+  "sources": {
+    "app/game/HuntCanvas.tsx": "f38397df1df2b566021d0f9e67672af77e7d95cf9bf4b97f736eb5f5447a9d62",
+    "app/game/systems/sceneAudio.ts": "28630979b9619b42c18eb87f2523ccc4a963020418e5ea5fba372d3547812a79",
+    "app/game/systems/yautjaVocalAudio.ts": "02a4eca14f60c195950bf5ba2b44b2d8503b0a964dfe3aa60eb65baac05115f7",
+    "app/game/systems/mimicryAudioV275.ts": "0a3f36b253855abd606148e08341784a45487fdf8c2b0485935ee5b64bc5249a",
+    "app/game/systems/mimicryPreviewV277.ts": "e6c63f8ad0ea8613fc0f602148392a322a260aa8f8cc1e50539ec98ce92adb97",
+    "scripts/test-phg-continuation-v276.mjs": "560bb7bd04e92b0ed1edaa0ba0a4573aea738c40501dbf78a678134c79ef3c22",
+    "scripts/qa-hunt-mimicry-management-v276.mjs": "a2beb8250749a8addc0df3d4fe7f815b58217f6851a0d6b4b5ccc28c0cc36624",
+    "tests/phg-device-contact-native-v279.test.mjs": "2d01980f4505e1b4a7fe0235dac6b6505ed1c211540814c139b004821062af5d",
+    "tests/mimicry-lifecycle-v279.test.mjs": "21a7a711fa922971b5552bf5c850eda015d1b98596cdd41192c574978ac91e47",
+    "tests/hunt-melee-combat.test.mjs": "abad92b1c9c6c642079ebf0b396f3271e45ba4e2c9466ebb8870332017593227",
+    "tests/produced-arsenal-hunt-runtime.test.mjs": "db24fa84d3da1f233ad34ecca9a365863774431ecd6ed24ae61920736bda04ad",
+    "production/phg-mimicry-arsenal-20261210/v279/audio/verify-preview-end.mjs": "8cdb7fa3790ca1bf2bcb2cce2bf27e7126db0880bc939c18c91b8c42aa2e6cc9",
+    "production/phg-mimicry-arsenal-20261210/v279/audio/verify-audio-interruption.mjs": "d5007e0a552d773e32918d5a33299c6b068b315a0e26706ff6e2a0dd96a24b49"
+  },
+  "passed": true
+}

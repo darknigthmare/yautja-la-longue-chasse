@@ -1,0 +1,370 @@
+/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 3 errors:
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+    at failureErrorWithLog (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748:15)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1207:25
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1159:52
+    at buildResponseToResult (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1205:7)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1232:16
+    at responseCallbacks.<computed> (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:884:9)
+    at handleIncomingPacket (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:939:12)
+    at Socket.readFromStdout (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:862:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.3
+✖ tests/game-client-ship-flow.test.mjs (859.10522ms)
+✔ recovering an intact grounded trap refunds once, preserves cooldown and never rewrites its earlier checkpoint (2.556056ms)
+✔ ownership, real proximity, support, hands and clear access are required before any refund (1.495784ms)
+✔ a used sound trap is neutralized without refund and its pending audio is removed atomically (1.040601ms)
+✔ a snare that has captured a prey cannot be recovered as a fresh charge (0.317957ms)
+✔ a sensor is refundable before its first scan, never after its battery has emitted a pulse (0.938207ms)
+✔ full inventory, missing matching gear and duplicate device IDs cannot fabricate a charge (0.560592ms)
+✔ legacy traps and their effects are preserved when another owned device is collected (0.297847ms)
+/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 5 errors:
+app/game/enemyTrophyGameplayV18.ts:1:44: ERROR: Could not resolve "../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+app/game/systems/houndKennelV147.ts:10:24: ERROR: Could not resolve "../../../public/game/companions/actors-v1/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+    at failureErrorWithLog (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748:15)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1207:25
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1159:52
+    at buildResponseToResult (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1205:7)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1232:16
+    at responseCallbacks.<computed> (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:884:9)
+    at handleIncomingPacket (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:939:12)
+    at Socket.readFromStdout (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:862:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.3
+✖ tests/hunt-mimicry-native-v275.test.mjs (350.569558ms)
+/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 5 errors:
+app/game/enemyTrophyGameplayV18.ts:1:44: ERROR: Could not resolve "../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+app/game/systems/houndKennelV147.ts:10:24: ERROR: Could not resolve "../../../public/game/companions/actors-v1/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+    at failureErrorWithLog (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748:15)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1207:25
+    at runOnEndCallbacks (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1588:45)
+    at buildResponseToResult (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1205:7)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1232:16
+    at responseCallbacks.<computed> (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:884:9)
+    at handleIncomingPacket (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:939:12)
+    at Socket.readFromStdout (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:862:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.3
+✖ tests/hunt-mimicry-native-v276.test.mjs (956.531106ms)
+/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 5 errors:
+app/game/enemyTrophyGameplayV18.ts:1:44: ERROR: Could not resolve "../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+app/game/systems/houndKennelV147.ts:10:24: ERROR: Could not resolve "../../../public/game/companions/actors-v1/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+    at failureErrorWithLog (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748:15)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1207:25
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1159:52
+    at buildResponseToResult (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1205:7)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1232:16
+    at responseCallbacks.<computed> (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:884:9)
+    at handleIncomingPacket (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:939:12)
+    at Socket.readFromStdout (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:862:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.3
+✖ tests/hunt-weapon-effects-native-v276.test.mjs (341.04602ms)
+✔ the actual PHG wrist payload is hot but does not impersonate a plasma charge (2.882345ms)
+✔ paint, equipped slot and charge cannot reclassify an in-flight physical payload (2.205069ms)
+✔ burn VFX follows only a confirmed living target and never advances the damage clock (2.085779ms)
+✔ pause and serialization preserve geometry while simulation time animates and expires it (2.580651ms)
+✔ reduced motion removes sparks and freezes flame motion without claiming an absent effect (2.51284ms)
+✔ localized thermal flames restore the actor signature and do not become predtech (6.053071ms)
+✔ Hydra burns follow the selected live joint under motion and facing (2.614493ms)
+✔ trap speaker attenuation uses its world position, stereo bearing and real cover intersections (1.838559ms)
+✔ Yautja mimicry gets a dedicated speaker; the local actor receives no cue or audio receipt (0.824948ms)
+✔ each Congo capture plays its exact authored inventory sample with intact envelope on the trap bus (0.464677ms)
+✔ moving corpse sources update spatial gain and pan; obstacle changes attenuate active voices (0.462043ms)
+✔ one serial plays once, a later pulse replaces its channel, and distinct devices remain independent (0.28715ms)
+✔ pause, death, hidden pages, invalid time and backwards simulation clocks stop without replay (0.392669ms)
+✔ events emitted while blocked or out of range are consumed and cannot wait for later audibility (0.310386ms)
+✔ unavailable native recordings stay silent; there is no substitute or deferred unlock replay (0.297286ms)
+✔ the actual vocal receipt and bounded simulation window release finished speakers (0.309965ms)
+✔ channel failures are contained and every allocated speaker is released (0.370226ms)
+✔ twelve concurrent speakers bound resources and suppressed overflow emissions never replay (0.468683ms)
+✔ bounded consumed-device memory never evicts an old serial to replay it (10.533213ms)
+✔ malformed events do not allocate audio, fetch URLs or manufacture a voice (0.287511ms)
+✔ Congo captures are read only from the matching active, last and archived contract (0.467882ms)
+✔ malformed and inherited journal data cannot unlock Congo recordings (0.351107ms)
+✔ the three trap recordings are byte-identical to native Congo source blobs and remain declared manifest slots (11.679943ms)
+/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 3 errors:
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+    at failureErrorWithLog (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748:15)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1207:25
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1159:52
+    at buildResponseToResult (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1205:7)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1232:16
+    at responseCallbacks.<computed> (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:884:9)
+    at handleIncomingPacket (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:939:12)
+    at Socket.readFromStdout (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:862:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.3
+✖ tests/mimicry-campaign-write-v276.test.mjs (871.349658ms)
+✔ only the exact Congo contract grants captured voices from the active or last visit (1.435654ms)
+✔ captured frequencies survive later travel through the contract archive and stay deduplicated (0.280143ms)
+✔ missing, malformed and inherited completed fields never fabricate a recording (0.323157ms)
+✔ native recordings survive withdrawal, another visit replacing last and JSON reload (6.982425ms)
+✔ only the acquired frequency survives a replay that does not record anything new (1.416996ms)
+✔ historical movement-vision journals retain the native legacy capture contract (1.601704ms)
+✔ refused interaction or earlier preparation invalidates the historical proof (1.723688ms)
+✔ wrong campaign, unknown future format and superficial goal names grant no recording (2.537726ms)
+✔ natural recording completion releases a speaker before its simulation deadline without replaying its serial (2.957658ms)
+✔ a finished preview clears its status and one new click starts the same recording again (0.612684ms)
+✔ a click between native ended and the next render starts replay; a click on a live preview still stops it (0.453273ms)
+✔ completion of a retired source cannot end a newer preview or a world speaker (2.96845ms)
+✔ native cancellation ends preview state even when its presentation deadline has not elapsed (0.365891ms)
+✔ an observed audio interruption cancels the recording and cannot resume it after unlock (7.859622ms)
+✔ Yautja receipt survives partial layer endings and ends with the final native source (2.053195ms)
+✔ an ended high-priority vocal no longer blocks a fresh cue, while live layers retain their priority (5.126848ms)
+✔ the native face releases a finished voice without reconstructing the older simulation cue (1.591208ms)
+✔ lost-graph receipts cancel their actual sources without an obsolete receipt silencing its replacement (1.622686ms)
+✔ legacy recorded ports retain the bounded deadline when native liveness is unavailable (0.321625ms)
+✔ recorded mimicry follows a moving corpse and changed cover without restarting its recording (3.057639ms)
+✔ synthesized and recorded Yautja mimicry share dynamic occlusion while authored layers stay intact (5.198376ms)
+✔ independent speakers retain their own filters and removing one cannot release or replay another (0.569068ms)
+✔ pause and disposal release every owned filter exactly once and never replay a consumed emission (3.118812ms)
+✔ optional filtering uses one bounded live bus, supports mono contexts and respects Nyquist (0.398902ms)
+✔ two-argument spatial callers keep their original routing and authored sample filter (0.182475ms)
+✔ audition admits only the acquired inventory frozen at admission (2.014216ms)
+✔ recorded voices use their exact native sample and centred effects channel (1.169463ms)
+✔ the same button stops; a new voice replaces and disposes the previous channel (0.361895ms)
+✔ presentation time ends the audition while hunt simulation remains paused (0.257929ms)
+✔ resume, death, hidden pages and invalid clocks stop and never resume an old audition (0.44435ms)
+✔ unavailable sound requires a fresh explicit request and cannot change the active voice (0.161403ms)
+✔ audition stop does not silence deployed devices or consume their serials (0.248535ms)
+✔ closing the owner releases the channel once and blocks later requests (0.141613ms)
+✔ native factory failures remain recoverable without leaking channels or queuing audio (0.341154ms)
+✔ campaign profile keeps independent choices through JSON and rejects a different campaign (1.702607ms)
+✔ new hunt and resume retain confirmed campaign choices while retry keeps the active choice (0.541026ms)
+✔ missing profiles migrate conservatively and bad versions are distinguished (0.306732ms)
+✔ a profile never grants a captured voice or imports an arbitrary media path (0.186141ms)
+✔ a refused write can retain its proposal without changing the last confirmed profile (0.249636ms)
+✔ old saves and unknown program versions receive independent default choices (1.628435ms)
+✔ updating the decoy preserves the independently programmed capture trap (0.307463ms)
+✔ captured sound and separate placements survive a JSON checkpoint roundtrip (0.282606ms)
+✔ corrupt form options cannot assign a corpse to a snare or grant a missing voice (0.315836ms)
+✔ only captured Congo voices are offered; preset choice stays valid with no voice archive (1.917621ms)
+✔ unavailable clips and the device cap are rejected before inventory is charged (0.426323ms)
+✔ throw follows a visible arc, lands and arms silently before proximity can trigger (0.943393ms)
+✔ the first solid intersection ends flight and starts a fresh arming interval (0.419753ms)
+✔ proximity excludes the owner, dead, inactive, friendly and occluded targets (0.397459ms)
+✔ an armed snare restrains exactly once while its chosen voice finishes (0.361865ms)
+✔ strong prey resists a snare without bypassing the one-trigger ledger (0.225159ms)
+✔ selection is frozen at deployment and the original configuration object cannot change it (0.229256ms)
+✔ zero-delta pause and duplicate simulation timestamps cannot arm or replay (0.230738ms)
+✔ arming-triggered audio plays once without a prey nearby (0.238891ms)
+✔ repeat calls stay separated, survive a checkpoint, and never burst on a delayed step (0.379702ms)
+✔ repeating snare bait can attract prey and still catches only one on arrival (0.239561ms)
+✔ a corpse emitter moves with its real anchor and is disabled when the body disappears (0.355576ms)
+✔ destroying a flying or arming device prevents every later trigger (0.303558ms)
+✔ empty traps expire without inventing a trigger, sound or captured target (0.245991ms)
+✔ restore rejects corrupt phases, timers, unknown media, and unowned captured voices (0.469668ms)
+✔ a snare catching during a repeated call restrains once without restarting the current recording (0.257098ms)
+✔ corpse anchors are reserved for the audio decoy in creation and restore (0.268865ms)
+✔ detector travels to the requested point and arms without detecting during flight (1.865983ms)
+✔ contact with a surface interrupts the arc and begins a complete arming delay (0.333403ms)
+✔ only moving living visible hostile targets inside the sensor's own radius are observed (0.582268ms)
+✔ sampled marks do not track later hidden movement and their expiry is not renewed without detection (0.227433ms)
+✔ a restored detector keeps its pulse clock, with no replay on pause or duplicate timestamp (0.359422ms)
+✔ a delayed frame makes one current observation instead of recreating missed pulses (0.155945ms)
+✔ battery expiry and destruction cannot produce a final phantom detection (0.228565ms)
+✔ admission shares the twelve-device cap and rejects invalid geometry (0.238068ms)
+✔ strict checkpoint validation rejects impossible pulse, phase and timer combinations (0.371931ms)
+/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 5 errors:
+app/game/enemyTrophyGameplayV18.ts:1:44: ERROR: Could not resolve "../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+app/game/systems/houndKennelV147.ts:10:24: ERROR: Could not resolve "../../../public/game/companions/actors-v1/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+    at failureErrorWithLog (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748:15)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1207:25
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1159:52
+    at buildResponseToResult (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1205:7)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1232:16
+    at responseCallbacks.<computed> (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:884:9)
+    at handleIncomingPacket (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:939:12)
+    at Socket.readFromStdout (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:862:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.3
+✖ tests/phg-device-contact-native-v279.test.mjs (388.996568ms)
+/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 5 errors:
+app/game/enemyTrophyGameplayV18.ts:1:44: ERROR: Could not resolve "../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+app/game/systems/houndKennelV147.ts:10:24: ERROR: Could not resolve "../../../public/game/companions/actors-v1/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+    at failureErrorWithLog (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748:15)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1207:25
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1159:52
+    at buildResponseToResult (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1205:7)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1232:16
+    at responseCallbacks.<computed> (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:884:9)
+    at handleIncomingPacket (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:939:12)
+    at Socket.readFromStdout (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:862:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.3
+✖ tests/phg-device-flight-native-v278.test.mjs (345.089227ms)
+/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748
+  let error = new Error(text);
+              ^
+
+Error: Build failed with 5 errors:
+app/game/enemyTrophyGameplayV18.ts:1:44: ERROR: Could not resolve "../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+app/game/systems/houndKennelV147.ts:10:24: ERROR: Could not resolve "../../../public/game/companions/actors-v1/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+    at failureErrorWithLog (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1748:15)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1207:25
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1159:52
+    at buildResponseToResult (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1205:7)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:1232:16
+    at responseCallbacks.<computed> (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:884:9)
+    at handleIncomingPacket (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:939:12)
+    at Socket.readFromStdout (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/node_modules/esbuild/lib/main.js:862:7)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  errors: [Getter/Setter],
+  warnings: [Getter/Setter]
+}
+
+Node.js v24.22.3
+✖ tests/phg-disc-recovery-native-v277.test.mjs (589.543719ms)
+✔ recorded cues use a decoded sample and filter/pan through the shared bus (6.857086ms)
+✔ a refused recorded source is released without propagating an audio failure (0.614714ms)
+✔ repeated frame requests keep one ambience and every source routes through the effects bus (2.330853ms)
+✔ changing ambience retires the old loop once and natural endings disconnect every owned node (0.724468ms)
+✔ pause immediately cancels short, delayed, live and fading voices (1.770852ms)
+✔ short sounds release their graph after normal completion without touching the ambience (0.486852ms)
+✔ a delayed autoplay unlock cannot resurrect a scene after pause or disposal (2.204283ms)
+✔ out-of-order unlocks permit only the latest ambience and never queue a blocked impact (0.643688ms)
+✔ duplicate pending unlocks still create a single persistent voice (0.757829ms)
+✔ zero-gain layers allocate no sources and authored values stay bounded before scheduling (0.769767ms)
+✔ scene sounds obey master/effects zero and mute without changing the player mix (1.426915ms)
+✔ the owning engine pauses all scene voices and disposal releases every scene exactly once (0.868425ms)
+✔ spatial voices own one output bus; moving one does not change the local or another actor (6.387411ms)
+✔ elapsed click layers are skipped and noise resumes at its original sample offset (1.146012ms)
+✔ recorded take uses offset and full-duration receipt; no expired receipt can resurrect (0.578019ms)
+✔ natural synthesis expiry, reversed clocks and lost graph invalidate receipts permanently (1.682488ms)
+✔ invalid or fully elapsed playback allocates nothing and does not preempt a live voice (0.872952ms)
+✔ all delayed layers retain the shared spatial output until the last ending (0.410467ms)
+✔ unsupported stereo panning still applies bounded gain and releases on stop (0.784999ms)
+✔ priority pre-emption invalidates only the interrupted receipt (4.962368ms)
+✔ stop and dispose cancel delayed click layers and receipt clocks (2.614309ms)
+✔ unavailable graph never queues a one-shot or allocates a voice (0.134041ms)
+✔ only a real loaded take can replace synthesis and keeps its authored envelope (0.332159ms)
+✔ closed masks soften synthesis without muting Feral or altering cue duration (0.17315ms)
+ℹ tests 132
+ℹ suites 0
+ℹ pass 124
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8037.933942
+
+✖ failing tests:
+
+test at tests/game-client-ship-flow.test.mjs:1:1
+✖ tests/game-client-ship-flow.test.mjs (859.10522ms)
+  'test failed'
+
+test at tests/hunt-mimicry-native-v275.test.mjs:1:1
+✖ tests/hunt-mimicry-native-v275.test.mjs (350.569558ms)
+  'test failed'
+
+test at tests/hunt-mimicry-native-v276.test.mjs:1:1
+✖ tests/hunt-mimicry-native-v276.test.mjs (956.531106ms)
+  'test failed'
+
+test at tests/hunt-weapon-effects-native-v276.test.mjs:1:1
+✖ tests/hunt-weapon-effects-native-v276.test.mjs (341.04602ms)
+  'test failed'
+
+test at tests/mimicry-campaign-write-v276.test.mjs:1:1
+✖ tests/mimicry-campaign-write-v276.test.mjs (871.349658ms)
+  'test failed'
+
+test at tests/phg-device-contact-native-v279.test.mjs:1:1
+✖ tests/phg-device-contact-native-v279.test.mjs (388.996568ms)
+  'test failed'
+
+test at tests/phg-device-flight-native-v278.test.mjs:1:1
+✖ tests/phg-device-flight-native-v278.test.mjs (345.089227ms)
+  'test failed'
+
+test at tests/phg-disc-recovery-native-v277.test.mjs:1:1
+✖ tests/phg-disc-recovery-native-v277.test.mjs (589.543719ms)
+  'test failed'

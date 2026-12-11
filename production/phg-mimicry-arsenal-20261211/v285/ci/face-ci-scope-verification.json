@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-11T10:42:53.289Z",
+  "baselineCommit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+  "scope": "Actual YAML workflow, Git sparse patterns and TypeScript root selection; no gameplay test or browser rerun",
+  "runner": {
+    "addedTest": "tests/yautja-click-articulation-v285.test.mjs",
+    "listedTests": 53,
+    "existingRunnerBytesAndTestsOtherwisePreserved": true,
+    "syntaxCheck": "pass",
+    "eslint": "pass"
+  },
+  "addedTriggerPaths": [
+    "app/game/facialMixerV269.ts",
+    "app/game/systems/yautjaVocalTimingV285.ts",
+    "tests/yautja-click-articulation-v285.test.mjs",
+    "tests/browser/yautja-click-articulation-v285.fixture.ts",
+    "scripts/qa-yautja-click-articulation-v285.mjs",
+    "public/game/sprites/v62/heads/classic-head.png",
+    "public/game/sprites/v62/heads/elder-head.png",
+    "public/game/sprites/v62/heads/super-head.png",
+    "public/game/sprites/v62/heads/feral-head.png"
+  ],
+  "addedLintPaths": [
+    "app/game/facialMixerV269.ts",
+    "app/game/systems/yautjaVocalTimingV285.ts",
+    "tests/yautja-click-articulation-v285.test.mjs",
+    "tests/browser/yautja-click-articulation-v285.fixture.ts",
+    "scripts/qa-yautja-click-articulation-v285.mjs"
+  ],
+  "sparseChecks": [
+    {
+      "job": "weapon-runtime",
+      "selectedBefore": 11298,
+      "selectedAfter": 11300,
+      "addedPaths": [
+        "scripts/qa-hunt-mimicry-management-v276.mjs",
+        "scripts/qa-yautja-click-articulation-v285.mjs"
+      ],
+      "removedPaths": [],
+      "allSevenFaceSourcesIncluded": true
+    },
+    {
+      "job": "phg-native-ui",
+      "selectedBefore": 9987,
+      "selectedAfter": 9988,
+      "addedPaths": [
+        "scripts/qa-yautja-click-articulation-v285.mjs"
+      ],
+      "removedPaths": [],
+      "allSevenFaceSourcesIncluded": true
+    }
+  ],
+  "newBrowserStep": {
+    "name": "Verify four native heads articulate the actual click attacks and silent gaps",
+    "env": {
+      "FACE_QA_OUTPUT": "${{ runner.temp }}/phg-native-ui-v285/click-articulation"
+    },
+    "run": "node scripts/qa-yautja-click-articulation-v285.mjs"
+  },
+  "temporaryArtifactName": "phg-native-ui-v285",
+  "oldScriptAndEnvironmentVariableNamesPreserved": true,
+  "allOtherWorkflowOptionsAndGatesStructurallyIdentical": true,
+  "typescript": {
+    "version": "5.9.3",
+    "parsedBefore": 2267,
+    "parsedAfter": 2266,
+    "configDiagnostics": 0,
+    "removedRoots": [
+      "production/phg-mimicry-arsenal-20261210/v284/isles/compile-diagnostic-01/harness-source/tests/browser/isles-phg-v284.fixture.tsx"
+    ],
+    "nativeV284AndV285FixturesIncluded": true,
+    "newVocalTimingIncluded": true
+  },
+  "nativeAssets": {
+    "transport": "Existing createPinnedNativePublicServerV94 reads exact HEAD Git blobs; no public checkout addition required",
+    "assets": [
+      {
+        "path": "public/game/sprites/v62/heads/classic-head.png",
+        "gitBlob": "8ffac7b45321c4b7912fd3bfaa16dd76079de972",
+        "bytes": 1434487
+      },
+      {
+        "path": "public/game/sprites/v62/heads/elder-head.png",
+        "gitBlob": "f4cd6a3db92c1a777126e6b9d5318881de83fcd9",
+        "bytes": 1581931
+      },
+      {
+        "path": "public/game/sprites/v62/heads/super-head.png",
+        "gitBlob": "cd4adfdaae857c8f50e70316aabd5e7fd0f19cec",
+        "bytes": 1802252
+      },
+      {
+        "path": "public/game/sprites/v62/heads/feral-head.png",
+        "gitBlob": "522b94378ec08531420429f8087f7406916b4b5a",
+        "bytes": 1228956
+      }
+    ]
+  },
+  "configuration": [
+    {
+      "path": ".github/workflows/modular-weapons-gameplay.yml",
+      "sha256": "9cecb59f4132353614b7fc6852e60840a87d65d5d9b03817271bc0e5c8b186fd"
+    },
+    {
+      "path": "scripts/test-phg-continuation-v276.mjs",
+      "sha256": "9d1ebe9919144746c8ca39ffa4bc719d5ad57ab25fbb19af1442eb24427d2e1a"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "0c16101da3a93cfd0d9b442dcc5b01eb7598050bdcfc08b3c3480ca100912849"
+    }
+  ],
+  "heavyTestsExecuted": false,
+  "browserExecuted": false,
+  "officialInventoryGenerated": false,
+  "officialInventoryAdmitted": false
+}

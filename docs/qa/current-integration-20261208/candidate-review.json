@@ -1,291 +1,84 @@
 {
-  "schemaVersion": 1,
-  "status": "PASS_READY_FOR_SEPARATE_ADMISSION",
-  "reviewedAtUtc": "2026-12-10T08:40:13.920674+00:00",
-  "reviewer": "independent local_audit agent",
-  "sourceCommit": "74a2032654278ad877e38f68ececc9d2a208ab14",
-  "sourceTree": "451cb3402f82044b38a07d0bb56f9fd7b04e70b7",
-  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
-  "baseTree": "1c8af6f0dd23d99e4f868a30f59582c4b3cfc118",
-  "officialRun": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48504186288",
-  "officialWorkflow": "Physical ship interior 2.5D",
-  "officialJobId": "149005737455",
-  "officialJobConclusion": "failure",
-  "officialCheckExitCode": 1,
-  "producerExitCode": 0,
-  "producerAndCheckExplanation": "Official --write succeeded. Official --check recomputed the identical new bytes and correctly rejected the old admitted inventory. Build and browser steps were skipped. This review does not change the job outcome.",
-  "artifact": {
-    "path": "/workspace/scratch/f11ad19fed5f/yautja-delivery/outputs/qa-dev-inventory-20261210/official-ship-source74a/official-artifact-74a20326.zip",
-    "id": "16383911463",
-    "bytes": 351748,
-    "sha256": "00d191bc374fe114b73b60c5be5f762acef8c6be3bf9f7f19b09073722468399",
-    "gitBlob": "4244871786227aa122bad5e6e926d852a9868fd6"
+  "status": "INDEPENDENT_REVIEW_COMPLETE_NO_ADMISSION_WRITTEN",
+  "reviewedAtUtc": "2026-12-10T08:39:09.468939+00:00",
+  "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+  "sourceTree": "194970d69621a43be1657eae22d6634e564cdb39",
+  "previousSourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+  "previousSourceIsAncestor": true,
+  "officialArtifact": {
+    "id": 16384680268,
+    "name": "asset-raccords-runtime-648a12082152edb9309630912ac0dfdde391e50b",
+    "bytes": 1310730,
+    "sha256": "d0936c1e477b37c0699770585245be25e07142b897842187138b2aa7e59816a6",
+    "workflowRunId": 48503918465,
+    "workflowRunAttempt": 1,
+    "workflowStatus": "in_progress",
+    "workflowConclusion": null
   },
-  "officialLog": {
-    "independentlyFetchedIdentical": true,
-    "compressedFile": {
-      "path": "/workspace/scratch/f11ad19fed5f/yautja-delivery/outputs/qa-dev-inventory-20261210/official-ship-source74a/official-job.log.gz",
-      "encoding": "gzip",
-      "bytes": 8745,
-      "sha256": "cbd3ea40e0960e26bf5de8cc7d6d486dcb6d4f1fc43716fcb5a600355c363e33",
-      "gitBlob": "f3c5f13bb5f495af3d322af5cc7b2bc642ca277e"
-    },
-    "decodedLog": {
-      "encoding": "UTF-8",
-      "bytes": 33537,
-      "sha256": "59110b6993e001dbd1f78f604639b71b05d3653e152cc295dee7d35bc31b6eba",
-      "gitBlob": "649e57a4151d482cd6f2abf29e6a82ea377d2203"
-    }
-  },
-  "candidate": {
-    "path": "/workspace/scratch/f11ad19fed5f/yautja-delivery/outputs/qa-dev-inventory-20261210/official-ship-source74a/runtime-inputs.candidate.json",
-    "bytes": 1297106,
-    "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
-    "gitBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1",
-    "runtimeFiles": 6691,
-    "runtimeBytes": 2760878091
-  },
-  "baseInventory": {
-    "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+  "officialCandidate": {
+    "member": "qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+    "files": 6686,
+    "runtimeBytes": 2760853924,
     "bytes": 1296281,
-    "sha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
-    "gitBlob": "0a0b9564592ef029549f930abaf7eed107316787",
-    "runtimeFiles": 6686,
-    "runtimeBytes": 2760850042
-  },
-  "generatorReceipt": {
-    "path": "/workspace/scratch/f11ad19fed5f/yautja-delivery/outputs/qa-dev-inventory-20261210/official-ship-source74a/runtime-generator-receipt.json",
-    "bytes": 1798,
-    "sha256": "b68a4de6b3361bb7b83c890b961607ceda0610952d1fcd43202e659a88029379",
-    "gitBlob": "405ed4cafe85a55ca1cf493c798a1b9fe65047d1",
-    "statusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "kind": "DERIVED_FROM_OFFICIAL_CI_LOG_AND_DOWNLOADED_ARTIFACT",
-    "rawReceiptInArtifact": false
+    "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "gitBlob": "120d1cd6594e203d472ca25b4e84b36af900851f"
   },
   "comparison": {
-    "added": 5,
-    "modified": 6,
+    "unchangedSameGitObject": 6677,
+    "added": 0,
+    "modified": 9,
     "removed": 0,
-    "identicalInventoryRowsAndGitObjects": 6680,
-    "unchangedPublicEntries": 1796,
-    "entryByteDelta": 28049,
-    "scopeAndBaselineIdentical": true,
-    "allElevenSourceBlobsVerified": true,
-    "historicalInventoryUnchanged": true,
-    "candidateDoesNotAdmitItself": true,
-    "allOtherRuntimeEntriesIdentical": true
+    "allChangedInputsDirectlyHashed": true,
+    "allPreviousChangedInputsDirectlyVerified": true
   },
-  "changedSources": [
+  "sourceFingerprint": {
+    "files": 6319,
+    "bytes": 202390450,
+    "inventorySha256": "7b5422f075f57b9807af7f7fd399d398797c08bc047e297643d571e4806ce48b",
+    "matchesOfficialCurrentLog": true
+  },
+  "newTestsReviewedSeparately": [
     {
-      "path": "app/dev/client.tsx",
-      "change": "modified",
-      "before": {
-        "path": "app/dev/client.tsx",
-        "bytes": 11862,
-        "sha256": "32a342d4391b3ae3673f18c73fb2df4f1f5619669c90ed894654a63745f431e2"
-      },
-      "after": {
-        "path": "app/dev/client.tsx",
-        "bytes": 12301,
-        "sha256": "b8c44181e7fc3cb3f8e3c19b59b6872569462a48b72e668cccc2e1ae70694f3e"
-      },
-      "publishedGitBlob": "f8427745e139230209b08ba1945eae31f07bcda4",
-      "localMatchesPublishedBlob": true
+      "path": "tests/mimicry-occlusion-v278.test.mjs",
+      "bytes": 10790,
+      "sha256": "0ed4842125451d42315ea1ff6bfaee3e27dd3e75ccf32a10c34948bb2be564e7",
+      "gitBlob": "9daf06424357fd57ef5c9cf74f47d1a7b8834c10",
+      "inV113Candidate": false,
+      "inCompleteSourceFingerprint": true,
+      "readFrom": "regular-checkout-file"
     },
     {
-      "path": "app/dev/exercise-fixtures.ts",
-      "change": "modified",
-      "before": {
-        "path": "app/dev/exercise-fixtures.ts",
-        "bytes": 13459,
-        "sha256": "3fb1f9ff60af36ba716cf3144236a9d1f8d6ab712724bf597163073d24bdcf5d"
-      },
-      "after": {
-        "path": "app/dev/exercise-fixtures.ts",
-        "bytes": 13587,
-        "sha256": "d154da371db5310413ce5ad88e2dab457078af5d6c30d732aef62d61e8c8b453"
-      },
-      "publishedGitBlob": "d6faaa696c713cd59dd6ee587458b2da625f59fa",
-      "localMatchesPublishedBlob": true
-    },
-    {
-      "path": "app/dev/exercise.tsx",
-      "change": "modified",
-      "before": {
-        "path": "app/dev/exercise.tsx",
-        "bytes": 13142,
-        "sha256": "fe95f8e6120a9454311cba5605dbf40b29d9875d339d2fd6ced40b61aba97b49"
-      },
-      "after": {
-        "path": "app/dev/exercise.tsx",
-        "bytes": 13447,
-        "sha256": "8e8c58171fc6ad48fec44d7b7e4ccba7de69bd07a2038500389062927de40e21"
-      },
-      "publishedGitBlob": "0b62b00592693faebe5462f0b3d2d5d46e6f0297",
-      "localMatchesPublishedBlob": true
-    },
-    {
-      "path": "app/dev/recent-additions-panel.tsx",
-      "change": "added",
-      "before": null,
-      "after": {
-        "path": "app/dev/recent-additions-panel.tsx",
-        "bytes": 3564,
-        "sha256": "5b7d07a8590b61e336e4a8225879f9afd187f1e4b6a26ee25e89bdae7b8a9cd7"
-      },
-      "publishedGitBlob": "92f2ec971edc99887e608f0d700fc558a2181937",
-      "localMatchesPublishedBlob": true
-    },
-    {
-      "path": "app/dev/recent-additions.module.css",
-      "change": "added",
-      "before": null,
-      "after": {
-        "path": "app/dev/recent-additions.module.css",
-        "bytes": 3531,
-        "sha256": "18b0bb4eac0e743ca3ac4db0a4a5fdaa58eb5baaf4802bd356368e8dba7e7690"
-      },
-      "publishedGitBlob": "bd3f2317b19d95471d77ef1825dc81ed21f0b05e",
-      "localMatchesPublishedBlob": true
-    },
-    {
-      "path": "app/dev/recent-additions.ts",
-      "change": "added",
-      "before": null,
-      "after": {
-        "path": "app/dev/recent-additions.ts",
-        "bytes": 14184,
-        "sha256": "02971df154e59d977f7a8d3d9c9455bedaf9b4e48950448923f0918d6b8ab5dc"
-      },
-      "publishedGitBlob": "476f5317673619faa101d281b9c5bbfe8ac0353a",
-      "localMatchesPublishedBlob": true
-    },
-    {
-      "path": "app/dev/reserve-exercise.tsx",
-      "change": "added",
-      "before": null,
-      "after": {
-        "path": "app/dev/reserve-exercise.tsx",
-        "bytes": 2826,
-        "sha256": "6c52dd05b7df28844c9d99073422a896975c6f05a921a929ed245212f14a7e24"
-      },
-      "publishedGitBlob": "edfab7cc756cb8df64af4f178e46e388e7052bb4",
-      "localMatchesPublishedBlob": true
-    },
-    {
-      "path": "app/dev/reserve-fixture.ts",
-      "change": "added",
-      "before": null,
-      "after": {
-        "path": "app/dev/reserve-fixture.ts",
-        "bytes": 707,
-        "sha256": "5f764b1cce3ceb68ed391b3dba13847e62fcdc62f501ffdbbd362f73bdf41894"
-      },
-      "publishedGitBlob": "dc01e5973e06f8f76d9f47f15bfbe67957dfcf94",
-      "localMatchesPublishedBlob": true
-    },
-    {
-      "path": "app/dev/updates.ts",
-      "change": "modified",
-      "before": {
-        "path": "app/dev/updates.ts",
-        "bytes": 26737,
-        "sha256": "78113f0c42d22c2a9f075963d734338b77ddac90c32fa3019610bc61cdebd881"
-      },
-      "after": {
-        "path": "app/dev/updates.ts",
-        "bytes": 27767,
-        "sha256": "34eca43a98f6934080ec645e726e6fa8ab2fb024c8b3f136fc130ad721053c52"
-      },
-      "publishedGitBlob": "eebc81690fd4800c9b50d150aeddf813c0670a4d",
-      "localMatchesPublishedBlob": true
-    },
-    {
-      "path": "app/game/ReserveHuntCommandV1.tsx",
-      "change": "modified",
-      "before": {
-        "path": "app/game/ReserveHuntCommandV1.tsx",
-        "bytes": 48544,
-        "sha256": "22e33182783995fa74944a795e9d636161883af80f933da73d7376535cc5099d"
-      },
-      "after": {
-        "path": "app/game/ReserveHuntCommandV1.tsx",
-        "bytes": 49307,
-        "sha256": "31fb245140ce053c35b574845e6bcfd3fd5fd9fb6df162951c326d2986b35a5a"
-      },
-      "publishedGitBlob": "f83ad344be91d64c786d507d2415e58e85a0fdca",
-      "localMatchesPublishedBlob": true
-    },
-    {
-      "path": "app/game/ReserveHuntFieldV2.tsx",
-      "change": "modified",
-      "before": {
-        "path": "app/game/ReserveHuntFieldV2.tsx",
-        "bytes": 103625,
-        "sha256": "4e95d178234aaedf559224920a9abf3e1636f559c76c0550c0b6eaeb9b8bf48c"
-      },
-      "after": {
-        "path": "app/game/ReserveHuntFieldV2.tsx",
-        "bytes": 104197,
-        "sha256": "441d1fa00ad773c8e46c0efc2128e5a50dd846d492df9d1338eace46396fe9df"
-      },
-      "publishedGitBlob": "b1ae80656bd51548d4923b05b03a8ef487ba5e1d",
-      "localMatchesPublishedBlob": true
+      "path": "tests/phg-device-flight-native-v278.test.mjs",
+      "bytes": 11936,
+      "sha256": "ae288d900b59c42837a16a7b0662b2122ea0c5bcfc82f73351cb275742a9c876",
+      "gitBlob": "77e30b0d83d39f7b3ac3e5dfbe72cd0661b534a0",
+      "inV113Candidate": false,
+      "inCompleteSourceFingerprint": true,
+      "readFrom": "regular-checkout-file"
     }
   ],
-  "unchangedGates": [
-    {
-      "path": "scripts/snapshot-runtime-v113.mjs",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "4650faf9454874622ee96af1dbd7f60165a5fbf7"
-    },
-    {
-      "path": "scripts/snapshot-runtime-v112.mjs",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "64c4c41362a126cb1d5b630bb06791dae8fab27d"
-    },
-    {
-      "path": "scripts/runtime-v113-inputs.json",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "954518fb03cc893c66d929c1272ef23b58f51bcf"
-    },
-    {
-      "path": "docs/v113-runtime-public-inputs.json",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "1cceabe1fa9977b0b7191044331d0a43c710c9aa"
-    },
-    {
-      "path": ".github/workflows/assets-raccords-20261120.yml",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "a023f7eade7bdcf4722270c36e5aa063b3ea6cf1"
-    },
-    {
-      "path": "scripts/materialize-asset-raccords-20261120.mjs",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "12a63b4132dbf065f907cc47e71b03e0b3557f71"
-    },
-    {
-      "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a"
-    },
-    {
-      "path": ".github/workflows/ship-interior-25d.yml",
-      "mode": "100644",
-      "type": "blob",
-      "sha": "9e5b7055bcfbeb7ea6f88f5a976788ff0699cd8f"
-    }
-  ],
-  "method": "Independently fetch GitHub artifact metadata, job outcome and full log; verify downloaded ZIP digest and extracted bytes; read the official candidate; compare every row to the admitted base Git blob; compare all unchanged mode/type/blob triples; recalculate changed SHA-256 from local bytes whose full Git blob IDs equal the published source tree. No candidate reconstruction.",
-  "admissionBoundary": "This approves the exact deterministic inventory update after separate documentary admission. It does not qualify browser behavior, gameplay, artwork, build, deployment, or all CI gates. Original generator receipt remains unchanged and not-admitted.",
-  "mutations": [
-    "This independent receipt only, outside the checkout"
-  ]
+  "generatorReceipt": {
+    "member": "qa-asset-raccords-20261120/runtime-generator-receipt.json",
+    "sha256": "133d2e029fedaf027943e69e036149bfb34bfbe3d3734614d0d2c26ffd936270",
+    "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "admission": "pending-independent-review",
+    "preservedRaw": true
+  },
+  "officialReproductionConfirmed": true,
+  "declaredSourceCoverageConfirmed": true,
+  "independentRemoteArtifactMetadataMatched": true,
+  "officialGeneratorJob": {
+    "id": 149004836012,
+    "status": "completed",
+    "conclusion": "failure",
+    "requiredProducerStepsAllSucceeded": true,
+    "onlyFailedStep": "Require the committed current inventory to match the official generator",
+    "wholeJobSuccessClaimed": false
+  },
+  "candidateManufacturedLocally": false,
+  "gitRefsModified": false,
+  "repositoryFilesModified": false,
+  "runtimeGameplayExecutedByThisReview": false,
+  "humanArtReview": false,
+  "admissionDecisionWritten": false
 }

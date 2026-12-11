@@ -1,0 +1,52 @@
+{
+  "schema": "yautja.face-deferred-independent-review.v282",
+  "reviewedAtUtc": "2026-12-10T13:24:47.243225+00:00",
+  "status": "PASS_INDEPENDENT_EXTENSION_REVIEW",
+  "sourceBaseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "authorship": "Reviewer authored the initial scene-rewind patch. This independent review concerns the later death/deferred-gesture extension and receipt-disposal repair authored by phg_gameplay_audit.",
+  "initialFinding": {
+    "status": "RESOLVED",
+    "reproduction": "After a dead sample at 5, defer roar at .2 with receipt R. Refuse it with attach(null), or replace it with a silent pain request. After another dead sample at 5.1 and a living rewind, reattaching R previously reopened the jaw to 1 because the removed receipt had not been invalidated.",
+    "controlledReceiptClock": true,
+    "browserPlaybackClaimed": false
+  },
+  "findings": [
+    "The deferred structure is bounded to face, observe and blink.",
+    "Only the next actually rewound living render can admit a due new deferred gesture. A continuing/dead render consumes it, and clears no death watermark by receipt arrival alone.",
+    "discardDeferredHuntFaceCue consumes rejected, released and replaced receipts before their slot disappears. An invalid receipt cannot become valid by reattachment.",
+    "The exact same receipt object remains admissible only when attach accepts it and it is not already invalidated. Its actual clock keeps advancing.",
+    "Idle clears every deferred gesture; explicit voice release cancels only the voice, retaining the existing additive observation/blink semantics.",
+    "No save fields, audio channels, transport format or native artwork were modified for this extension."
+  ],
+  "blockingFindings": [],
+  "verification": {
+    "command": "node --experimental-strip-types --test --test-reporter=spec tests/yautja-face-timeline-v282.test.mjs",
+    "passed": 16,
+    "failed": 0,
+    "exitCode": 0,
+    "sourceHashesMatchAuthorFreeze": true
+  },
+  "sources": [
+    {
+      "path": "app/game/huntFacePerformance.ts",
+      "bytes": 12711,
+      "sha256": "7ce4124b94df4b479a226d7c3dd92c23d3287485cf0302e1ac350fc18430067d"
+    },
+    {
+      "path": "tests/yautja-face-timeline-v282.test.mjs",
+      "bytes": 11075,
+      "sha256": "797e35493108f38c9b34e5239a56c6d70d306dae15969d01928779ce182d0d64"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "face-deferred-independent.log",
+      "bytes": 1796,
+      "sha256": "71d7a1a91c1c4cb09f054c07175e2f6d64c8cfe84345d806340bbd705067fa83"
+    }
+  ],
+  "limits": [
+    "These are production facial-runtime tests with controlled receipt clocks. They do not measure newly rendered browser pixels or PCM output."
+  ],
+  "reviewModifiedFaceSources": false
+}

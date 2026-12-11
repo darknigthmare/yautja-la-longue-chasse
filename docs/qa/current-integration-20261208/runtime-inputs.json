@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 6691,
-  "bytes": 2760878091,
+  "files": 6686,
+  "bytes": 2760853924,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -185,8 +185,8 @@
     },
     {
       "path": ".github/workflows/modular-weapons-gameplay.yml",
-      "bytes": 17964,
-      "sha256": "fe77675bcf33ccd88b3b620e886778e34af85b52674db855477dd3f85939ac28"
+      "bytes": 18833,
+      "sha256": "a29c0e198c7ee997c523a675ef5b6565388826fad09f2405741dfdc96ab53447"
     },
     {
       "path": ".github/workflows/outer-inspection-reconciliation.yml",
@@ -390,8 +390,8 @@
     },
     {
       "path": "app/dev/client.tsx",
-      "bytes": 12301,
-      "sha256": "b8c44181e7fc3cb3f8e3c19b59b6872569462a48b72e668cccc2e1ae70694f3e"
+      "bytes": 11862,
+      "sha256": "32a342d4391b3ae3673f18c73fb2df4f1f5619669c90ed894654a63745f431e2"
     },
     {
       "path": "app/dev/customization-production-v22.tsx",
@@ -415,13 +415,13 @@
     },
     {
       "path": "app/dev/exercise-fixtures.ts",
-      "bytes": 13587,
-      "sha256": "d154da371db5310413ce5ad88e2dab457078af5d6c30d732aef62d61e8c8b453"
+      "bytes": 13459,
+      "sha256": "3fb1f9ff60af36ba716cf3144236a9d1f8d6ab712724bf597163073d24bdcf5d"
     },
     {
       "path": "app/dev/exercise.tsx",
-      "bytes": 13447,
-      "sha256": "8e8c58171fc6ad48fec44d7b7e4ccba7de69bd07a2038500389062927de40e21"
+      "bytes": 13142,
+      "sha256": "fe95f8e6120a9454311cba5605dbf40b29d9875d339d2fd6ced40b61aba97b49"
     },
     {
       "path": "app/dev/face-fx/lab.tsx",
@@ -459,21 +459,6 @@
       "sha256": "d5d70598faf63d77755ed6c82e82459451132bf43202a2d95baa4194743c9b91"
     },
     {
-      "path": "app/dev/recent-additions-panel.tsx",
-      "bytes": 3564,
-      "sha256": "5b7d07a8590b61e336e4a8225879f9afd187f1e4b6a26ee25e89bdae7b8a9cd7"
-    },
-    {
-      "path": "app/dev/recent-additions.module.css",
-      "bytes": 3531,
-      "sha256": "18b0bb4eac0e743ca3ac4db0a4a5fdaa58eb5baaf4802bd356368e8dba7e7690"
-    },
-    {
-      "path": "app/dev/recent-additions.ts",
-      "bytes": 14184,
-      "sha256": "02971df154e59d977f7a8d3d9c9455bedaf9b4e48950448923f0918d6b8ab5dc"
-    },
-    {
       "path": "app/dev/reference-parts-exercise.module.css",
       "bytes": 2008,
       "sha256": "fb79433ec3576cdf474fc26125e0297baf2bad669959f4c1d4c70f37f3d12efc"
@@ -482,16 +467,6 @@
       "path": "app/dev/reference-parts-exercise.tsx",
       "bytes": 3551,
       "sha256": "08d9029e5931dbcf4c331f1a686aed80de72a7fbd6442f09915075d273e752e9"
-    },
-    {
-      "path": "app/dev/reserve-exercise.tsx",
-      "bytes": 2826,
-      "sha256": "6c52dd05b7df28844c9d99073422a896975c6f05a921a929ed245212f14a7e24"
-    },
-    {
-      "path": "app/dev/reserve-fixture.ts",
-      "bytes": 707,
-      "sha256": "5f764b1cce3ceb68ed391b3dba13847e62fcdc62f501ffdbbd362f73bdf41894"
     },
     {
       "path": "app/dev/services.tsx",
@@ -520,8 +495,8 @@
     },
     {
       "path": "app/dev/updates.ts",
-      "bytes": 27767,
-      "sha256": "34eca43a98f6934080ec645e726e6fa8ab2fb024c8b3f136fc130ad721053c52"
+      "bytes": 26737,
+      "sha256": "78113f0c42d22c2a9f075963d734338b77ddac90c32fa3019610bc61cdebd881"
     },
     {
       "path": "app/dev/vision/page.tsx",
@@ -2895,8 +2870,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1029972,
-      "sha256": "7af81ab7a273adb244836e5319668a796771b3ee9d6f358f1cb5147dd0351bfa"
+      "bytes": 1030084,
+      "sha256": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -4120,8 +4095,8 @@
     },
     {
       "path": "app/game/ReserveHuntCommandV1.tsx",
-      "bytes": 49307,
-      "sha256": "31fb245140ce053c35b574845e6bcfd3fd5fd9fb6df162951c326d2986b35a5a"
+      "bytes": 48544,
+      "sha256": "22e33182783995fa74944a795e9d636161883af80f933da73d7376535cc5099d"
     },
     {
       "path": "app/game/ReserveHuntDeploymentSceneV1.module.css",
@@ -4150,8 +4125,8 @@
     },
     {
       "path": "app/game/ReserveHuntFieldV2.tsx",
-      "bytes": 104197,
-      "sha256": "441d1fa00ad773c8e46c0efc2128e5a50dd846d492df9d1338eace46396fe9df"
+      "bytes": 103625,
+      "sha256": "4e95d178234aaedf559224920a9abf3e1636f559c76c0550c0b6eaeb9b8bf48c"
     },
     {
       "path": "app/game/ReserveHuntHabitatLayerV1.module.css",
@@ -11990,8 +11965,8 @@
     },
     {
       "path": "app/game/systems/mimicryAudioV275.ts",
-      "bytes": 9489,
-      "sha256": "29d6437541cc3537d7ab689b606acd1cc88e581dd4185dd5f0e13b7d7189779d"
+      "bytes": 9813,
+      "sha256": "a51af857010426185d181bc2c1d36c286cdbffa4ee367e5a6c83cad738ec7f97"
     },
     {
       "path": "app/game/systems/mimicryCapturedGoalsV275.ts",
@@ -13215,8 +13190,8 @@
     },
     {
       "path": "app/game/systems/sceneAudio.ts",
-      "bytes": 14466,
-      "sha256": "b4dced5c9b340a8a79cddd5deff3982e94bf5f1f85b991891c95c0a5929e02f4"
+      "bytes": 16309,
+      "sha256": "3173cba7ed7b6b4704d00f9c6b3811cd2e2bee9b3103b3de565804b8d4ed3875"
     },
     {
       "path": "app/game/systems/shipAcquisitionV89.ts",
@@ -13915,8 +13890,8 @@
     },
     {
       "path": "app/game/systems/yautjaVocalAudio.ts",
-      "bytes": 6455,
-      "sha256": "8ce3f2d64d3fef76bab196c3d5231ab249e7562a5c5c2e0695485243dab07f08"
+      "bytes": 6639,
+      "sha256": "0cd125615a4f0395e7f8cf6c25192e3153c3b700d84092802b098ece0c234785"
     },
     {
       "path": "app/game/systems/youthCage.ts",
@@ -20460,8 +20435,8 @@
     },
     {
       "path": "docs/gameplay/mimicry-audio-v275-20261209.md",
-      "bytes": 7379,
-      "sha256": "21b1730c5db52293d1b907330d03b3b9d5e6beec1989009fe09412655ede34e2"
+      "bytes": 7594,
+      "sha256": "78c054d1b7c99a8c633936e5bacce656c58dab10cfff6331b588c2953403266d"
     },
     {
       "path": "docs/gameplay/parcours-vie-audit-20261209.md",
@@ -20500,8 +20475,8 @@
     },
     {
       "path": "docs/gameplay/reprise-vocalisations-phg-v277-20261209.md",
-      "bytes": 7054,
-      "sha256": "9338c0a12d52f6b93b5fe2690d6f6295800b5fc6dcd9eaa6cc721f22f6892e9d"
+      "bytes": 7156,
+      "sha256": "799c3c3effb21574963d253b1efe92e4dc08beaba3288c6024e2e8ae3a175768"
     },
     {
       "path": "docs/gameplay/reserve-capture-and-deployment-v2-validation-20261209.md",
@@ -31360,8 +31335,8 @@
     },
     {
       "path": "scripts/test-phg-continuation-v276.mjs",
-      "bytes": 1240,
-      "sha256": "59d68e69d37ecfbcdbad113b4416681dbb2b508754a8deab6d2b1c69cea68940"
+      "bytes": 1456,
+      "sha256": "b36b2dda504872921ecd28c8d7c707723c883b44dfbdbd5eab76f1e75d1f2907"
     },
     {
       "path": "scripts/test-phg-mimicry-v275.mjs",
@@ -32985,8 +32960,8 @@
     },
     {
       "path": "tests/mimicry-audio-v275.test.mjs",
-      "bytes": 15011,
-      "sha256": "d4b3af593070d30e0ce38d4401af22d30ddbe262fc943fca06e60ed50e51bf24"
+      "bytes": 15028,
+      "sha256": "a8ed56021341acfc5af094ff78f2a7953300d74fb05e44982a26e5cac8e1ba76"
     },
     {
       "path": "tests/mimicry-campaign-write-v276.test.mjs",

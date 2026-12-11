@@ -1,0 +1,21 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 1071.4639539159891
+- 1066
+
+    at file:///workspace/scratch/5909d0da3cca/v281-audio/review-native-ai.mjs:86:8
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1071.4639539159891,
+  expected: 1066,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

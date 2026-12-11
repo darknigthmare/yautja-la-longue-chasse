@@ -1,0 +1,23 @@
+{
+  "schema": "elder-sword-reference-edit-attempt-v279-1",
+  "date": "2026-12-10",
+  "status": "blocked-no-image-produced",
+  "mode": "built-in-imagegen",
+  "requestId": "8dea0162-ded8-46f3-aac5-05c2e5106ade",
+  "httpStatus": 400,
+  "reason": "moderation_blocked",
+  "categories": [
+    "violence"
+  ],
+  "sourceCommit": "145ab27bdcbde05a74589a08af264ba67c287207",
+  "referencedFiles": [
+    "elder-sword-phg-v275-current.png",
+    "elder-musaab-primary-3.jpg",
+    "elder-musaab-primary-1.jpg"
+  ],
+  "transparentBackground": true,
+  "prompt": "Edit reference image 1 (the existing transparent 2D game weapon sprite), correcting it against the actual Predator Hunting Grounds Elder Sword production references supplied as images 2 and 3. Image 1 is the target sprite and establishes only the horizontal layout: handle on the left, tip on the right, entire object visible, transparent canvas, one sword only. Image 2 is the authoritative full opposite-side production model view; image 3 is the authoritative other side. Reproduce their exact observable shape and materials in an orthographic side elevation, rotating the reference object into a horizontal pose without changing its proportions. This is a faithful reference-based game prop, not a redesign. IMPORTANT corrections to image 1: REMOVE ALL engraved glyphs or decorative markings from the blade, which is plain silvery gray brushed and scratched steel. Replace its dark leather grip and grooved metal pommel with the light beige tan woven cloth wrapping and pale rounded irregular bone-colored end cap clearly seen in the production references; do not add a metal ring or crossguard. Match the precise tapered blade outline, broad sharpened bevel along its lower edge, hooked notch/step on the lower edge near the transition to the grip, and the elongated upper hooked recess near the tip with its narrow diagonal split separating two sharp little prongs. The terminal recess is asymmetric and bifid as in the actual reference, not the simple smooth U of the old sprite. Keep the very long clean broad steel blade, slim neck next to the handle and curved sharply rising terminal point from the actual reference. No fantasy additions, no teeth, no luminous parts, no blood. Keep the same overall presentation as an isolated photorealistic detailed game inventory sprite usable as a held modular weapon, soft even lighting, full readable silhouette, no cast shadow outside the object, no text, no watermark, no frame, no logos, no labels. Wide landscape canvas approximately 3:1 aspect ratio with generous transparent padding and sword occupying about 92% of canvas width. True transparent background; do not draw a checkerboard or black/white backdrop. Produce only the single corrected sword, horizontal and straight, not a comparison sheet.",
+  "publishedAssetChanged": false,
+  "visualFidelityStatus": "not-certified-1-to-1",
+  "attempts": 1
+}

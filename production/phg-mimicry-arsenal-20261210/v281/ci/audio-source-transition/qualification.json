@@ -1,0 +1,87 @@
+{
+  "schema": "yautja.audio-source-transition-qualification.v1",
+  "status": "PASS",
+  "baseCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "observedAtUtc": "2026-12-10T12:18:57.960670+00:00",
+  "checks": [
+    {
+      "name": "provenance-tests",
+      "command": [
+        "node",
+        "--test",
+        "tests/runtime-audio-mimicry-20261209.test.mjs"
+      ],
+      "exitCode": 0,
+      "log": "production/phg-mimicry-arsenal-20261210/v281/ci/audio-source-transition/provenance-tests.log",
+      "logBytes": 1643,
+      "logSha256": "a3791c681107b6dbc67bae85c7f81a02c4db10a2cf14e85904abeab9f95b61b3"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--max-warnings=0",
+        "scripts/lib/runtime-audio-sound-v281.mjs",
+        "scripts/materialize-bible-runtime-20261203.mjs",
+        "tests/runtime-audio-mimicry-20261209.test.mjs"
+      ],
+      "exitCode": 0,
+      "log": "production/phg-mimicry-arsenal-20261210/v281/ci/audio-source-transition/lint.log",
+      "logBytes": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "scripts/lib/runtime-audio-sound-v281.mjs",
+        "scripts/materialize-bible-runtime-20261203.mjs",
+        "tests/runtime-audio-mimicry-20261209.test.mjs",
+        ".github/workflows/hunt-closure-v112.yml",
+        ".github/workflows/assets-raccords-20261120.yml"
+      ],
+      "exitCode": 0,
+      "log": "production/phg-mimicry-arsenal-20261210/v281/ci/audio-source-transition/diff-check.log",
+      "logBytes": 0,
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "scripts/lib/runtime-audio-sound-v281.mjs",
+      "bytes": 5506,
+      "sha256": "286734fe9de8de2366d6b9ea97f0ae16fb716e16acbc6985c53290f1013f02b5"
+    },
+    {
+      "path": "scripts/materialize-bible-runtime-20261203.mjs",
+      "bytes": 22347,
+      "sha256": "81fb6e6ee387855be4cb45463f8dec7561684998b9d4458384aad423519cc7b1"
+    },
+    {
+      "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
+      "bytes": 18753,
+      "sha256": "32439320fbab30d558a2207f1ddb1d9102e8b6dae2015b8584d76a10457e2283"
+    },
+    {
+      "path": ".github/workflows/hunt-closure-v112.yml",
+      "bytes": 26950,
+      "sha256": "bcaa1208705d1a3aaa8fdbefa3ae5073e9b2abe2b0203b79d6c56d61c8c58cb9"
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "bytes": 17594,
+      "sha256": "ed6ecac7e5b0d8ec63e3ff7c151cd2d168359a4a60ec5572ac103da3c73f044d"
+    }
+  ],
+  "initialAttempt": {
+    "tests": 13,
+    "passed": 12,
+    "failed": 1,
+    "cause": "Historical inventory docs/qa/current-integration-20261103/runtime-inputs.json absent from local sparse checkout. Materialized exact HEAD; no bytes edited or assertion relaxed."
+  },
+  "scope": "Exact source and real producer reproduction only. This does not admit a runtime inventory or certify gameplay, browser audio, artwork or deployment."
+}

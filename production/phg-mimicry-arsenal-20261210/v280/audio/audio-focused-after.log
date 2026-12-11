@@ -1,0 +1,610 @@
+TAP version 13
+# Subtest: the unchanged Isles scene restores each persistent bed after the native pause/resume transport
+ok 1 - the unchanged Isles scene restores each persistent bed after the native pause/resume transport
+  ---
+  duration_ms: 22.030038
+  type: 'test'
+  ...
+# Subtest: the first successful user unlock starts the existing scene after its pre-gesture request was refused
+ok 2 - the first successful user unlock starts the existing scene after its pre-gesture request was refused
+  ---
+  duration_ms: 2.303537
+  type: 'test'
+  ...
+# Subtest: pause ignores environment/one-shot updates and cannot defer a burst, alarm or footstep into resume
+ok 3 - pause ignores environment/one-shot updates and cannot defer a burst, alarm or footstep into resume
+  ---
+  duration_ms: 5.273637
+  type: 'test'
+  ...
+# Subtest: the real engine and rotor panners follow the listener and nearest source without restarting their loops
+ok 4 - the real engine and rotor panners follow the listener and nearest source without restarting their loops
+  ---
+  duration_ms: 1.585296
+  type: 'test'
+  ...
+# Subtest: synthesized Isles music and beats follow the music bus while effects remain independently muted
+ok 5 - synthesized Isles music and beats follow the music bus while effects remain independently muted
+  ---
+  duration_ms: 1.249761
+  type: 'test'
+  ...
+# Subtest: scene channel bus selection preserves the default effects route, shared pause and disposal ownership
+ok 6 - scene channel bus selection preserves the default effects route, shared pause and disposal ownership
+  ---
+  duration_ms: 0.295234
+  type: 'test'
+  ...
+# Subtest: a pause/dispose while unlock is pending cannot bring an obsolete loop back
+ok 7 - a pause/dispose while unlock is pending cannot bring an obsolete loop back
+  ---
+  duration_ms: 1.552437
+  type: 'test'
+  ...
+# Subtest: a legacy facial cue observed while paused is consumed and cannot reopen the mouth on return
+ok 8 - a legacy facial cue observed while paused is consumed and cannot reopen the mouth on return
+  ---
+  duration_ms: 2.248284
+  type: 'test'
+  ...
+# Subtest: a legacy facial cue observed while dead is consumed and cannot reopen the mouth on return
+ok 9 - a legacy facial cue observed while dead is consumed and cannot reopen the mouth on return
+  ---
+  duration_ms: 0.408284
+  type: 'test'
+  ...
+# Subtest: a legacy facial cue observed while stale is consumed and cannot reopen the mouth on return
+ok 10 - a legacy facial cue observed while stale is consumed and cannot reopen the mouth on return
+  ---
+  duration_ms: 0.265409
+  type: 'test'
+  ...
+# Subtest: pause interrupts an already visible legacy face permanently while fresh receipt-driven voices remain independent
+ok 11 - pause interrupts an already visible legacy face permanently while fresh receipt-driven voices remain independent
+  ---
+  duration_ms: 0.400232
+  type: 'test'
+  ...
+# Subtest: an absent presentation or expired event cannot later restore its old facial anchor
+ok 12 - an absent presentation or expired event cannot later restore its old facial anchor
+  ---
+  duration_ms: 0.240361
+  type: 'test'
+  ...
+# Subtest: normal frames retain one facial anchor across jitter, and a new session owns independent events
+ok 13 - normal frames retain one facial anchor across jitter, and a new session owns independent events
+  ---
+  duration_ms: 0.725321
+  type: 'test'
+  ...
+# Subtest: realtime: a voice received at 244.9ms starts in onChange; waiting 16ms loses admission without replay
+ok 14 - realtime: a voice received at 244.9ms starts in onChange; waiting 16ms loses admission without replay
+  ---
+  duration_ms: 21.189192
+  type: 'test'
+  ...
+# Subtest: realtime: stop and a newer refused future event notify after their tombstone and silence the owned receipt
+ok 15 - realtime: stop and a newer refused future event notify after their tombstone and silence the owned receipt
+  ---
+  duration_ms: 7.031903
+  type: 'test'
+  ...
+# Subtest: realtime: accepted coalesced presentation notifies even when the actual store says publishable=false
+ok 16 - realtime: accepted coalesced presentation notifies even when the actual store says publishable=false
+  ---
+  duration_ms: 2.876079
+  type: 'test'
+  ...
+# Subtest: realtime: pause and hidden callbacks consume their events and the first resumed event, then accept a new cue
+ok 17 - realtime: pause and hidden callbacks consume their events and the first resumed event, then accept a new cue
+  ---
+  duration_ms: 4.52441
+  type: 'test'
+  ...
+# Subtest: realtime: departure and closure callbacks release their voice; a late message cannot restart a closed client
+ok 18 - realtime: departure and closure callbacks release their voice; a late message cannot restart a closed client
+  ---
+  duration_ms: 2.803589
+  type: 'test'
+  ...
+# Subtest: local: a voice received at 244.9ms starts in onChange; waiting 16ms loses admission without replay
+ok 19 - local: a voice received at 244.9ms starts in onChange; waiting 16ms loses admission without replay
+  ---
+  duration_ms: 6.701686
+  type: 'test'
+  ...
+# Subtest: local: stop and a newer refused future event notify after their tombstone and silence the owned receipt
+ok 20 - local: stop and a newer refused future event notify after their tombstone and silence the owned receipt
+  ---
+  duration_ms: 30.526466
+  type: 'test'
+  ...
+# Subtest: local: accepted coalesced presentation notifies even when the actual store says publishable=false
+ok 21 - local: accepted coalesced presentation notifies even when the actual store says publishable=false
+  ---
+  duration_ms: 6.506603
+  type: 'test'
+  ...
+# Subtest: local: pause and hidden callbacks consume their events and the first resumed event, then accept a new cue
+ok 22 - local: pause and hidden callbacks consume their events and the first resumed event, then accept a new cue
+  ---
+  duration_ms: 4.306602
+  type: 'test'
+  ...
+# Subtest: local: departure and closure callbacks release their voice; a late message cannot restart a closed client
+ok 23 - local: departure and closure callbacks release their voice; a late message cannot restart a closed client
+  ---
+  duration_ms: 2.085469
+  type: 'test'
+  ...
+# Subtest: a real Realtime join reannounces only a silent baseline; a later live cue reaches both existing observers once
+ok 24 - a real Realtime join reannounces only a silent baseline; a later live cue reaches both existing observers once
+  ---
+  duration_ms: 4.94235
+  type: 'test'
+  ...
+# Subtest: a join consumes its first event; V269 visual cues alone never start or prolong audio
+ok 25 - a join consumes its first event; V269 visual cues alone never start or prolong audio
+  ---
+  duration_ms: 2.277859
+  type: 'test'
+  ...
+# Subtest: source variant, filter state and start offset reach the owned channel and the face follows its receipt clock
+ok 26 - source variant, filter state and start offset reach the owned channel and the face follows its receipt clock
+  ---
+  duration_ms: 0.512701
+  type: 'test'
+  ...
+# Subtest: distance attenuation and stereo use world metres and the same camera-right vector as the Isles view
+ok 27 - distance attenuation and stereo use world metres and the same camera-right vector as the Isles view
+  ---
+  duration_ms: 0.82373
+  type: 'test'
+  ...
+# Subtest: inaudible starts are consumed; walking into range never replays them, and leaving range stops an active voice
+ok 28 - inaudible starts are consumed; walking into range never replays them, and leaving range stops an active voice
+  ---
+  duration_ms: 0.41867
+  type: 'test'
+  ...
+# Subtest: seven peers and four simultaneous remote voices are hard bounds; peer replacements never touch the local voice
+ok 29 - seven peers and four simultaneous remote voices are hard bounds; peer replacements never touch the local voice
+  ---
+  duration_ms: 0.72413
+  type: 'test'
+  ...
+# Subtest: death, leave, revision change and final disposal release exactly their owned channels
+ok 30 - death, leave, revision change and final disposal release exactly their owned channels
+  ---
+  duration_ms: 0.431209
+  type: 'test'
+  ...
+# Subtest: pause, hidden and explicit suspension silence immediately and consume both in-pause and first resumed cues
+ok 31 - pause, hidden and explicit suspension silence immediately and consume both in-pause and first resumed cues
+  ---
+  duration_ms: 0.456958
+  type: 'test'
+  ...
+# Subtest: stale peers, a session replacement and backwards observer time establish silent baselines
+ok 32 - stale peers, a session replacement and backwards observer time establish silent baselines
+  ---
+  duration_ms: 0.243497
+  type: 'test'
+  ...
+# Subtest: out-of-order stops cannot cancel a later start and rejected sequences cannot be repaired into a replay
+ok 33 - out-of-order stops cannot cancel a later start and rejected sequences cannot be repaired into a replay
+  ---
+  duration_ms: 0.31892
+  type: 'test'
+  ...
+# Subtest: slow asynchronous channel preparation never starts on resolution or restarts an expired cue from its beginning
+ok 34 - slow asynchronous channel preparation never starts on resolution or restarts an expired cue from its beginning
+  ---
+  duration_ms: 0.397979
+  type: 'test'
+  ...
+# Subtest: a pending channel may serve a fresh replacement only, while stop, pause, departure and disposal cancel its original request
+ok 35 - a pending channel may serve a fresh replacement only, while stop, pause, departure and disposal cancel its original request
+  ---
+  duration_ms: 0.641816
+  type: 'test'
+  ...
+# Subtest: pending factory work stays bounded across rapid membership churn and every orphan channel is disposed once
+ok 36 - pending factory work stays bounded across rapid membership churn and every orphan channel is disposed once
+  ---
+  duration_ms: 3.08274
+  type: 'test'
+  ...
+# Subtest: live channels and orphaned asynchronous work share the same total peer resource budget
+ok 37 - live channels and orphaned asynchronous work share the same total peer resource budget
+  ---
+  duration_ms: 0.884421
+  type: 'test'
+  ...
+# Subtest: synchronous factory delays, failed preparation and unavailable unlock consume the event without future retries
+ok 38 - synchronous factory delays, failed preparation and unavailable unlock consume the event without future retries
+  ---
+  duration_ms: 0.754084
+  type: 'test'
+  ...
+# Subtest: actual receipt expiry, invalidated audio graphs and source duration caps release the face and voice together
+ok 39 - actual receipt expiry, invalidated audio graphs and source duration caps release the face and voice together
+  ---
+  duration_ms: 0.290978
+  type: 'test'
+  ...
+# Subtest: nonfinite listener state blocks playback and the first valid frame consumes any intervening cue
+ok 40 - nonfinite listener state blocks playback and the first valid frame consumes any intervening cue
+  ---
+  duration_ms: 0.309816
+  type: 'test'
+  ...
+# Subtest: native remote keeps equipped identity and observer-relative rig, without gameplay fields
+ok 41 - native remote keeps equipped identity and observer-relative rig, without gameplay fields
+  ---
+  duration_ms: 2.606022
+  type: 'test'
+  ...
+# Subtest: cue clocks stay stable across fixed-step jitter and change only on a new event
+ok 42 - cue clocks stay stable across fixed-step jitter and change only on a new event
+  ---
+  duration_ms: 0.356106
+  type: 'test'
+  ...
+# Subtest: stale peers settle to idle without replaying optics, voice, aim, leap or blade motion
+ok 43 - stale peers settle to idle without replaying optics, voice, aim, leap or blade motion
+  ---
+  duration_ms: 0.203957
+  type: 'test'
+  ...
+# Subtest: legacy peers retain their existing volume; membership and session changes release cue anchors
+ok 44 - legacy peers retain their existing volume; membership and session changes release cue anchors
+  ---
+  duration_ms: 0.391759
+  type: 'test'
+  ...
+# Subtest: local eight-seat room bounds cue memory to its seven other participants
+ok 45 - local eight-seat room bounds cue memory to its seven other participants
+  ---
+  duration_ms: 0.519131
+  type: 'test'
+  ...
+# Subtest: native thermal death age begins on observed death and clears on revival
+ok 46 - native thermal death age begins on observed death and clears on revival
+  ---
+  duration_ms: 0.229445
+  type: 'test'
+  ...
+# Subtest: V270 remote receipt drives the native face without replaying the old visual cue after stop
+ok 47 - V270 remote receipt drives the native face without replaying the old visual cue after stop
+  ---
+  duration_ms: 0.284769
+  type: 'test'
+  ...
+# Subtest: observer pause, death and stale presentation never pass an audible receipt or optics to the native face
+ok 48 - observer pause, death and stale presentation never pass an audible receipt or optics to the native face
+  ---
+  duration_ms: 0.363898
+  type: 'test'
+  ...
+# Subtest: appearance revision resets transient event anchors for the newly equipped mask
+ok 49 - appearance revision resets transient event anchors for the newly equipped mask
+  ---
+  duration_ms: 0.303147
+  type: 'test'
+  ...
+# Subtest: a fresh public onset after stalled pose publication reaches the real receiver with its current pose first
+ok 50 - a fresh public onset after stalled pose publication reaches the real receiver with its current pose first
+  ---
+  duration_ms: 7.051974
+  type: 'test'
+  ...
+# Subtest: a recent pose rejected by the unchanged 75ms send cadence does not suppress the new voice
+ok 51 - a recent pose rejected by the unchanged 75ms send cadence does not suppress the new voice
+  ---
+  duration_ms: 1.862323
+  type: 'test'
+  ...
+# Subtest: a stop remains immediate with an old pose and cannot invoke a frame sampler
+ok 52 - a stop remains immediate with an old pose and cannot invoke a frame sampler
+  ---
+  duration_ms: 2.77041
+  type: 'test'
+  ...
+# Subtest: a stopped or absent transport owns no deferred onset and cannot replay it after reopening
+ok 53 - a stopped or absent transport owns no deferred onset and cannot replay it after reopening
+  ---
+  duration_ms: 3.613399
+  type: 'test'
+  ...
+# Subtest: recorded cues use a decoded sample and filter/pan through the shared bus
+ok 54 - recorded cues use a decoded sample and filter/pan through the shared bus
+  ---
+  duration_ms: 4.47911
+  type: 'test'
+  ...
+# Subtest: a refused recorded source is released without propagating an audio failure
+ok 55 - a refused recorded source is released without propagating an audio failure
+  ---
+  duration_ms: 0.391149
+  type: 'test'
+  ...
+# Subtest: repeated frame requests keep one ambience and every source routes through the effects bus
+ok 56 - repeated frame requests keep one ambience and every source routes through the effects bus
+  ---
+  duration_ms: 2.474353
+  type: 'test'
+  ...
+# Subtest: changing ambience retires the old loop once and natural endings disconnect every owned node
+ok 57 - changing ambience retires the old loop once and natural endings disconnect every owned node
+  ---
+  duration_ms: 0.654736
+  type: 'test'
+  ...
+# Subtest: pause immediately cancels short, delayed, live and fading voices
+ok 58 - pause immediately cancels short, delayed, live and fading voices
+  ---
+  duration_ms: 0.813975
+  type: 'test'
+  ...
+# Subtest: short sounds release their graph after normal completion without touching the ambience
+ok 59 - short sounds release their graph after normal completion without touching the ambience
+  ---
+  duration_ms: 0.640153
+  type: 'test'
+  ...
+# Subtest: a delayed autoplay unlock cannot resurrect a scene after pause or disposal
+ok 60 - a delayed autoplay unlock cannot resurrect a scene after pause or disposal
+  ---
+  duration_ms: 1.984987
+  type: 'test'
+  ...
+# Subtest: out-of-order unlocks permit only the latest ambience and never queue a blocked impact
+ok 61 - out-of-order unlocks permit only the latest ambience and never queue a blocked impact
+  ---
+  duration_ms: 0.620333
+  type: 'test'
+  ...
+# Subtest: duplicate pending unlocks still create a single persistent voice
+ok 62 - duplicate pending unlocks still create a single persistent voice
+  ---
+  duration_ms: 0.73731
+  type: 'test'
+  ...
+# Subtest: zero-gain layers allocate no sources and authored values stay bounded before scheduling
+ok 63 - zero-gain layers allocate no sources and authored values stay bounded before scheduling
+  ---
+  duration_ms: 1.160677
+  type: 'test'
+  ...
+# Subtest: scene sounds obey master/effects zero and mute without changing the player mix
+ok 64 - scene sounds obey master/effects zero and mute without changing the player mix
+  ---
+  duration_ms: 1.059595
+  type: 'test'
+  ...
+# Subtest: the owning engine pauses all scene voices and disposal releases every scene exactly once
+ok 65 - the owning engine pauses all scene voices and disposal releases every scene exactly once
+  ---
+  duration_ms: 0.643087
+  type: 'test'
+  ...
+# Subtest: confirmed death settles the last visible voice, gaze and effort, then becomes exactly still
+ok 66 - confirmed death settles the last visible voice, gaze and effort, then becomes exactly still
+  ---
+  duration_ms: 3.437392
+  type: 'test'
+  ...
+# Subtest: a first observed dead head does not begin a spontaneous blink or invent an expression
+ok 67 - a first observed dead head does not begin a spontaneous blink or invent an expression
+  ---
+  duration_ms: 0.27932
+  type: 'test'
+  ...
+# Subtest: a receipt consumed at death cannot resume after revival, but a fresh audible receipt can
+ok 68 - a receipt consumed at death cannot resume after revival, but a fresh audible receipt can
+  ---
+  duration_ms: 0.481825
+  type: 'test'
+  ...
+# Subtest: death also invalidates the still-audible predecessor of an asynchronous pending request
+ok 69 - death also invalidates the still-audible predecessor of an asynchronous pending request
+  ---
+  duration_ms: 0.36546
+  type: 'test'
+  ...
+# Subtest: gestures observed before or during death are consumed, while a new living gesture works
+ok 70 - gestures observed before or during death are consumed, while a new living gesture works
+  ---
+  duration_ms: 0.323366
+  type: 'test'
+  ...
+# Subtest: death does not advance through pause, and resume completes the release without replay
+ok 71 - death does not advance through pause, and resume completes the release without replay
+  ---
+  duration_ms: 0.333782
+  type: 'test'
+  ...
+# Subtest: revival during facial release begins at the displayed articulation and accepts a new voice
+ok 72 - revival during facial release begins at the displayed articulation and accepts a new voice
+  ---
+  duration_ms: 0.316546
+  type: 'test'
+  ...
+# Subtest: closed masks contain the settling lower face and a fresh owner has independent life state
+ok 73 - closed masks contain the settling lower face and a fresh owner has independent life state
+  ---
+  duration_ms: 0.344719
+  type: 'test'
+  ...
+# Subtest: all native morphologies preserve positive face-mesh winding throughout death relaxation
+ok 74 - all native morphologies preserve positive face-mesh winding throughout death relaxation
+  ---
+  duration_ms: 33.382201
+  type: 'test'
+  ...
+# Subtest: look and deliberate blink overlap an audible roar without replacing its receipt or clock
+ok 75 - look and deliberate blink overlap an audible roar without replacing its receipt or clock
+  ---
+  duration_ms: 3.996689
+  type: 'test'
+  ...
+# Subtest: natural eyelids use scene time while mandibles follow a received sound at low simulation FPS
+ok 76 - natural eyelids use scene time while mandibles follow a received sound at low simulation FPS
+  ---
+  duration_ms: 0.561775
+  type: 'test'
+  ...
+# Subtest: voice pre-emption starts at the last displayed articulation and then follows the new receipt
+ok 77 - voice pre-emption starts at the last displayed articulation and then follows the new receipt
+  ---
+  duration_ms: 0.748266
+  type: 'test'
+  ...
+# Subtest: entry from a visible neutral face is continuous even when its first received frame is late
+ok 78 - entry from a visible neutral face is continuous even when its first received frame is late
+  ---
+  duration_ms: 0.329676
+  type: 'test'
+  ...
+# Subtest: invalidated receipt releases in 160 ms and can never fall back to replaying its old scene cue
+ok 79 - invalidated receipt releases in 160 ms and can never fall back to replaying its old scene cue
+  ---
+  duration_ms: 0.364989
+  type: 'test'
+  ...
+# Subtest: finished, nonfinite, reversed and throwing audio clocks cannot produce NaNs or restart a vocal
+ok 80 - finished, nonfinite, reversed and throwing audio clocks cannot produce NaNs or restart a vocal
+  ---
+  duration_ms: 0.719513
+  type: 'test'
+  ...
+# Subtest: a rejected lower-priority request preserves an audible pose even while gaze is changing
+ok 81 - a rejected lower-priority request preserves an audible pose even while gaze is changing
+  ---
+  duration_ms: 0.242715
+  type: 'test'
+  ...
+# Subtest: a pending asynchronous vocal request cannot erase the still-audible expression between renders
+ok 82 - a pending asynchronous vocal request cannot erase the still-audible expression between renders
+  ---
+  duration_ms: 0.247903
+  type: 'test'
+  ...
+# Subtest: breath receipts articulate softly without borrowing the roar curve or inventing a sixth voice
+ok 83 - breath receipts articulate softly without borrowing the roar curve or inventing a sixth voice
+  ---
+  duration_ms: 0.595246
+  type: 'test'
+  ...
+# Subtest: physical effort is visual intent only, relaxes smoothly, and respects opaque versus open masks
+ok 84 - physical effort is visual intent only, relaxes smoothly, and respects opaque versus open masks
+  ---
+  duration_ms: 0.433252
+  type: 'test'
+  ...
+# Subtest: pause freezes all four layers and resumes by settling an invalidated voice without replay
+ok 85 - pause freezes all four layers and resumes by settling an invalidated voice without replay
+  ---
+  duration_ms: 0.408975
+  type: 'test'
+  ...
+# Subtest: reduced motion removes automatic blink and breathing oscillation but retains explicit intent
+ok 86 - reduced motion removes automatic blink and breathing oscillation but retains explicit intent
+  ---
+  duration_ms: 0.270327
+  type: 'test'
+  ...
+# Subtest: owner disposal, timeline reversal and invalid intents retain finite independent state
+ok 87 - owner disposal, timeline reversal and invalid intents retain finite independent state
+  ---
+  duration_ms: 0.617779
+  type: 'test'
+  ...
+# Subtest: every native family retains positive mesh winding with voice, gaze, blink and effort combined
+ok 88 - every native family retains positive mesh winding with voice, gaze, blink and effort combined
+  ---
+  duration_ms: 16.826449
+  type: 'test'
+  ...
+# Subtest: spatial voices own one output bus; moving one does not change the local or another actor
+ok 89 - spatial voices own one output bus; moving one does not change the local or another actor
+  ---
+  duration_ms: 7.196027
+  type: 'test'
+  ...
+# Subtest: elapsed click layers are skipped and noise resumes at its original sample offset
+ok 90 - elapsed click layers are skipped and noise resumes at its original sample offset
+  ---
+  duration_ms: 1.10922
+  type: 'test'
+  ...
+# Subtest: recorded take uses offset and full-duration receipt; no expired receipt can resurrect
+ok 91 - recorded take uses offset and full-duration receipt; no expired receipt can resurrect
+  ---
+  duration_ms: 0.774024
+  type: 'test'
+  ...
+# Subtest: natural synthesis expiry, reversed clocks and lost graph invalidate receipts permanently
+ok 92 - natural synthesis expiry, reversed clocks and lost graph invalidate receipts permanently
+  ---
+  duration_ms: 1.427919
+  type: 'test'
+  ...
+# Subtest: invalid or fully elapsed playback allocates nothing and does not preempt a live voice
+ok 93 - invalid or fully elapsed playback allocates nothing and does not preempt a live voice
+  ---
+  duration_ms: 0.666973
+  type: 'test'
+  ...
+# Subtest: all delayed layers retain the shared spatial output until the last ending
+ok 94 - all delayed layers retain the shared spatial output until the last ending
+  ---
+  duration_ms: 0.303347
+  type: 'test'
+  ...
+# Subtest: unsupported stereo panning still applies bounded gain and releases on stop
+ok 95 - unsupported stereo panning still applies bounded gain and releases on stop
+  ---
+  duration_ms: 0.830119
+  type: 'test'
+  ...
+# Subtest: priority pre-emption invalidates only the interrupted receipt
+ok 96 - priority pre-emption invalidates only the interrupted receipt
+  ---
+  duration_ms: 5.98172
+  type: 'test'
+  ...
+# Subtest: stop and dispose cancel delayed click layers and receipt clocks
+ok 97 - stop and dispose cancel delayed click layers and receipt clocks
+  ---
+  duration_ms: 2.134091
+  type: 'test'
+  ...
+# Subtest: unavailable graph never queues a one-shot or allocates a voice
+ok 98 - unavailable graph never queues a one-shot or allocates a voice
+  ---
+  duration_ms: 0.137027
+  type: 'test'
+  ...
+# Subtest: only a real loaded take can replace synthesis and keeps its authored envelope
+ok 99 - only a real loaded take can replace synthesis and keeps its authored envelope
+  ---
+  duration_ms: 0.466612
+  type: 'test'
+  ...
+# Subtest: closed masks soften synthesis without muting Feral or altering cue duration
+ok 100 - closed masks soften synthesis without muting Feral or altering cue duration
+  ---
+  duration_ms: 0.173021
+  type: 'test'
+  ...
+1..100
+# tests 100
+# suites 0
+# pass 100
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5102.040471

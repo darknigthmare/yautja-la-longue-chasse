@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "role": "Independent CI and native audio proof reviewer; not author of the reviewed CI wrapper, workflows or browser script",
+  "reviewedAtUtc": "2026-12-10T12:14:03.932692+00:00",
+  "sourceBaseCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "decision": "APPROVED",
+  "blockingFindings": [],
+  "reviewedSourceHashes": {
+    "scripts/materialize-current-source-inputs-v281.mjs": "3bf3091b5735fda4b7483be2a177d9284364170fb215637de5719baf60018ad4",
+    "scripts/lib/exact-runtime-materialization-20261209.mjs": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb",
+    "scripts/lib/runtime-candidate-receipt-20261208.mjs": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de",
+    "tests/runtime-declared-source-ci-v281.test.mjs": "57e3f88910e1c34ef69e08323eb37cf069c7c18eefd00686783473aa78494999",
+    "tests/runtime-candidate-receipt-20261208.test.mjs": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e",
+    "scripts/qa-isles-vocal-occlusion-v281.mjs": "2c37ab0e0ec423ed98107996bd8f7c336d5f736db3d8a742d4a4afcb9e4ea03d",
+    "scripts/runtime-v113-inputs.json": "af83cbcb0b4cb51bdbc9347713b335f61b1f104759f6a3549c60c0abbcee7648",
+    ".github/workflows/audit-v94.yml": "dd820a6ff5b99c1ec478409cbc2b0a006489b11da50c449421edc9e0a7ff7f66",
+    ".github/workflows/clan-quest-dialogue.yml": "55ca2241943af60c1a5e64715e0bd960bbc8041f96eb6ad1647e4d262ff8aaba",
+    ".github/workflows/modular-weapons-gameplay.yml": "5ddb308c8bfabbb7a9055ea3407a678b3560cd88ea013ac2fad9e53f11768f9c",
+    ".github/workflows/pod-systems.yml": "c3948771f95d8470b35afef736e19d9eccb8056cad3d727933d48210a80fd8a3",
+    ".github/workflows/ship-interior-25d.yml": "576b158899ba4ecf9b92f56539d82e55398229c19367bdc2b1fd4d76631d30ca"
+  },
+  "executedChecks": {
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "command": "node --test --test-reporter=spec tests/runtime-declared-source-ci-v281.test.mjs tests/runtime-candidate-receipt-20261208.test.mjs",
+    "log": "independent-ci-audio-tests.log",
+    "logSha256": "0afb75a8a4a3e33a56037cb985a7953f7d9245eabfab33983d9699aa52bf602d",
+    "yamlParsed": 5
+  },
+  "declaration": {
+    "added": [
+      ".github/workflows/clan-quest-dialogue.yml",
+      ".github/workflows/pod-systems.yml",
+      ".github/workflows/ship-interior-25d.yml",
+      "app/game/isles/islesVocalOcclusionV281.ts",
+      "scripts/materialize-current-source-inputs-v281.mjs",
+      "scripts/qa-isles-vocal-occlusion-v281.mjs",
+      "tests/isles-vocal-occlusion-v281.test.mjs",
+      "tests/phg-device-lifecycle-native-v281.test.mjs",
+      "tests/runtime-declared-source-ci-v281.test.mjs"
+    ],
+    "removed": [],
+    "duplicateCount": 0,
+    "count": 3066
+  },
+  "reviewConclusions": [
+    "Current materialization resolves the declaration from exact HEAD, requires non-cone sparse checkout, exact regular blob bytes, safe local paths and stable HEAD before/after. It does not write an admission inventory.",
+    "Each affected workflow hydrates its current declaration before the current inventory comparison; required prop-catalogue materialization and official snapshot checks remain in place. Workflow paths needed by the sparse regression are now declared.",
+    "Both historical and current admission paths have zero working diff from HEAD. No previous test receipt or current admission was rewritten by this change.",
+    "New browser recipe is present in both relevant sparse checkout sets, obtains CHROMIUM_PATH from the installed browser, runs after locked dependency installation, and saves its report under the already uploaded native-ui artifact.",
+    "Browser proof invokes production remote receiver, column sampler, GameAudio, native AudioContext/AnalyserNode and facial mixer after a real Playwright click. It keeps native source/receipt identity through obstruction and orientation changes rather than mocking measured PCM.",
+    "The browser proof explicitly limits itself to controlled original synthesis without optional recordings or network/full-UI claims; its existing 13 checks passed with no browser exception and all recorded source hashes still match."
+  ],
+  "browserEvidenceRead": {
+    "path": "production/phg-mimicry-arsenal-20261210/v281/audio/native-occlusion.json",
+    "sha256": "9f8fc9b6dfa4915c95b47fb534d4a8500eddd3fbe00725c077920d1a0d652429",
+    "passed": true,
+    "checks": 13,
+    "sourceMismatches": [],
+    "rerunByReviewer": false
+  },
+  "coverageNote": {
+    "severity": "nonblocking",
+    "path": ".github/workflows/modular-weapons-gameplay.yml",
+    "issue": "The audio typecheck root list still names sound.ts, islesAudioEngineV1.ts and islesRemoteHunterV269.ts only. The new remote receiver and occlusion module are tested/linted, but should be explicit roots to make their strict type coverage direct. IslesModeV1.tsx is the production composition entry point.",
+    "recommendedRoots": [
+      "app/game/isles/islesRemoteAudioV270.ts",
+      "app/game/isles/islesVocalOcclusionV281.ts",
+      "app/game/IslesModeV1.tsx"
+    ],
+    "status": "resolved",
+    "resolution": "All three recommended modules are now explicit roots in the audio TypeScript process; the modified workflow was reparsed and its exact hunk reviewed.",
+    "resolvedAtUtc": "2026-12-10T12:14:10.912357+00:00"
+  },
+  "limits": [
+    "The isolated sparse Git fixture is exercised; the full multi-gigabyte GitHub checkout was not replayed locally.",
+    "This is a source/receipt review of the Chromium script and its current report, not a second browser execution.",
+    "No independent official candidate byte admission is claimed by this review."
+  ]
+}

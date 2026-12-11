@@ -1,0 +1,15 @@
+{
+  "scope": "Small prepublication addendum after the earlier independent CI-input review. Adds the unchanged GameClient fixture to explicit lint coverage; no check is removed.",
+  "workflow": {
+    "path": ".github/workflows/modular-weapons-gameplay.yml",
+    "sha256": "b6a21b529bd198a018e9e99eed989ead33fbd1cdd6cbe77944a428cabeb371f4",
+    "yamlValid": true
+  },
+  "gameClientTest": {
+    "path": "tests/game-client-ship-flow.test.mjs",
+    "sha256": "a0700baa826672e7d55b40b698f22208d30d1653edc860cb669ca99ade82e48b",
+    "restoredExactlyToSourceBase": true
+  },
+  "expectedOfficialPhgTests": 421,
+  "localCompletePhgPassClaimed": false
+}

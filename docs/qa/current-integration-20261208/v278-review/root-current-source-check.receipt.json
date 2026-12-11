@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+  "command": [
+    "node",
+    "scripts/check-hunt-integration-source-v112.mjs",
+    "--current"
+  ],
+  "exitCode": 0,
+  "seconds": 5.197787442999925,
+  "exactSourceFilesMaterialized": [
+    {
+      "path": ".openai/hosting.json",
+      "gitBlob": "ecdc0cb703ed188553901cc89620bcb3b9b6fdbd",
+      "bytes": 91
+    },
+    {
+      "path": "build/sites-vite-plugin.ts",
+      "gitBlob": "26563fdd77ff1027eeb08917d15d733da79a560a",
+      "bytes": 1254
+    },
+    {
+      "path": "worker/index.ts",
+      "gitBlob": "b3cd137862c517c1053481cf6efdf6dd4d423cdc",
+      "bytes": 1731
+    }
+  ]
+}

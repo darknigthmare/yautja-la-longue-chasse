@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "preparedAtUtc": "2026-12-10T15:24:08.297382+00:00",
+  "status": "PREPARED_NOT_APPLIED_NOT_EXECUTED",
+  "testFile": "tests/isles-parity-v268.test.mjs",
+  "headAtPreparation": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+  "originalSha256": "27f1027cdc92225cb84b624cb1f9a8d5676151090d2aab6e1b329876ec1078f5",
+  "proposedSha256": "3034973573572f3dafc8e7c3fb41e19a7eaf4a0df563100ce498803e40455138",
+  "patchSha256": "822a13c148d057d1e3d5744f070954f1c61cdf626e4a413a82a90d34788cf61d",
+  "preservedTestLoopAndNames": true,
+  "existingAssertionsRemoved": false,
+  "productionEdited": false,
+  "testsExecuted": false,
+  "supportFamilies": [
+    "wrist-gauntlet",
+    "wrist-shield",
+    "articulated-arm",
+    "recon-drone"
+  ],
+  "sourceReferences": {
+    "originalV268Controller": "a93b61871:app/game/isles/islesEquipmentV268.ts",
+    "originalTestLoop": "a93b61871:tests/isles-parity-v268.test.mjs",
+    "preV284Controller": "8c5957a4:app/game/isles/islesEquipmentV268.ts",
+    "currentNativeSelector": "app/game/systems/huntSystems.ts#hunterMeleeWeaponFor",
+    "currentModelSelector": "app/game/systems/weaponModelGameplay.ts#weaponModelMeleeWeaponFor",
+    "nativePrimaryActions": "app/game/HuntCanvas.tsx#playerWeapon",
+    "islesPrimaryActions": "app/game/isles/islesWeaponActivationsV284.ts#activateIslesWeaponV284"
+  },
+  "qualification": "The old generic test loop predates these four support families. V268 already delegates melee selection to the shared fallback. The four support families exist in the pre-V284 catalogue; the unchanged test wrongly classifies zero projectile speed as a damaging own-family melee action. This preparation changes tests only and retains strict positive wristblade damage plus actual model-specific activation costs, effects and refusal cases. Before/after execution awaits parent authorization after browser QA."
+}

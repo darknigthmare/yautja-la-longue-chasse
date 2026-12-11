@@ -1,0 +1,55 @@
+{
+  "sourceCommit": "1c23e1f21ea03f189f118fa2b54896fb91181e95",
+  "existingTestsByteIdentical": [
+    {
+      "test": "test_exact_current_files_accept_an_independently_evolving_current_inventory",
+      "bodySha256": "6570a88999b39ee9be69d072c145e32c6913de97cab3deb00ec30a477fd83986",
+      "byteIdentical": true
+    },
+    {
+      "test": "test_same_size_corruption_is_rejected",
+      "bodySha256": "862babb75bf4ef298ccbbc91b37dfe0f52dbbd6598fb98bbfb61d4e67d29bc00",
+      "byteIdentical": true
+    },
+    {
+      "test": "test_truncated_config_is_rejected",
+      "bodySha256": "54824e677e9522075316ea88dec04c65ec64767a8cf6eff06df5a1468530b3e3",
+      "byteIdentical": true
+    },
+    {
+      "test": "test_rewritten_historical_admission_is_rejected",
+      "bodySha256": "f7a25c3a2cb52cd3a5a6d2e9370bb2c7f81f92f4090690b0fa92b73870a5dc53",
+      "byteIdentical": true
+    },
+    {
+      "test": "test_matching_mutated_file_and_pin_cannot_replace_the_published_source",
+      "bodySha256": "e1f5701f9df84f00916bef0e8966e8842fa635689e90af3157257448f7fa568d",
+      "byteIdentical": true
+    },
+    {
+      "test": "test_tsconfig_retains_its_reviewed_exact_pin",
+      "bodySha256": "a1afeb4b3980fff7f5020e3c00eed21e1c978300ad23adbd329be95e5ddc2c25",
+      "byteIdentical": true
+    },
+    {
+      "test": "test_rewritten_historical_typescript_pin_is_rejected",
+      "bodySha256": "7eee41a3c812ba3b0b2218f611b88da36a78e2a10057f1bd6a564dc5c348b6d6",
+      "byteIdentical": true
+    },
+    {
+      "test": "test_matching_mutated_typescript_and_pin_cannot_replace_the_published_source",
+      "bodySha256": "c7c28451249a89fda41c61bf9dd4a38719d8975458437fe2794cd89860cd44eb",
+      "byteIdentical": true
+    },
+    {
+      "test": "test_unreviewed_typescript_source_is_rejected",
+      "bodySha256": "06e4dac972bc9a13738f0bda4c4fdfd2261e336aabe4a4cdfe4f4e48f1cd0ffb",
+      "byteIdentical": true
+    }
+  ],
+  "existingCount": 9,
+  "newCount": 9,
+  "totalTests": 18,
+  "historicalPinFilesUnchanged": true,
+  "currentTsconfigUnchangedFromS": true
+}

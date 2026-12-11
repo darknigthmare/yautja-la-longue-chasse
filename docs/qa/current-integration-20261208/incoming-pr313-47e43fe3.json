@@ -1,0 +1,702 @@
+{
+  "schemaVersion": 1,
+  "status": "MERGE_HISTORY_PRESERVED_COMBINED_CANDIDATE_PENDING",
+  "preparedAtUtc": "2026-12-10T10:05:59.774867+00:00",
+  "scope": "Preservation of both documentary parents during a source merge. This document generates no runtime inventory and does not admit the combined source.",
+  "sourceMergeParents": [
+    "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1",
+    "47e43fe35612d761af98f25980b3b424db43290c"
+  ],
+  "incomingMainPr": 313,
+  "retainedCurrentAdmission": {
+    "readFromCommit": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1",
+    "producerSourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+    "inventorySha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "inventoryGitBlob": "120d1cd6594e203d472ca25b4e84b36af900851f",
+    "inventoryBytes": 1296281,
+    "meaning": "Previously admitted 648a1208 bytes retained while the combined-source candidate remains pending; not an admission of either V279 e7eca60e or the future merge."
+  },
+  "incomingAdmission": {
+    "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+    "producerSourceCommit": "74a2032654278ad877e38f68ececc9d2a208ab14",
+    "originalStatus": "ADMITTED_FOR_CURRENT_INTEGRATION",
+    "inventorySha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
+    "inventoryGitBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1",
+    "inventoryBytes": 1297106,
+    "archivedUnder": "history/74a20326",
+    "archiveFileCount": 61,
+    "archiveBytes": 20747075,
+    "archiveFiles": [
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/README.md",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/README.md",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "5dff9f5e20bf8cf47d38f68b6f79f2d885a38177",
+        "bytes": 4329,
+        "sha256": "7008797587550051fa0821fcba34d59fddcefe11eeb9ded70434f344fdbfbbd3"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/admission.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/admission.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "16f0d3bc52d298cabb8d952758be9a9d6339aa67",
+        "bytes": 6315,
+        "sha256": "4d106b6728002fd771e2380fce7d96276a21d477fb441088fbb692308d0dd815"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/ancestry-f10d72cb-addendum.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/ancestry-f10d72cb-addendum.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "4973659a701b299b75012fea6690ba99d8d0efd4",
+        "bytes": 2230,
+        "sha256": "b90e4d2dd5e8fea4864493cc4b8b9e842f52e165a70d061ad0b6ff574160ff3f"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/candidate-git-byte-review.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/candidate-git-byte-review.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "4070508b7420a1f3e6d6725db8d0e350a6a3939c",
+        "bytes": 2461,
+        "sha256": "091281edad3f657c8d8a050e5925c863e540a47c01da8d92bc013bd37c73e4fc"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/candidate-review.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/candidate-review.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "6c535f57eae1b4131a302731a7db3a82801ea25a",
+        "bytes": 11085,
+        "sha256": "fc764a8881b641afb6ae84a7a8fdf7ec5393b389e15a2c4ab2441f9a41cf95e2"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/clinical-6e95ebd5/README.md",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/clinical-6e95ebd5/README.md",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "614409a5e1eb49a698f0dc5275782218c95fbb02",
+        "bytes": 1261,
+        "sha256": "631a42f4a854572a255219954c7221bc0173a4df842fc79300c8bb4c1dc00341"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/clinical-6e95ebd5/artifact-verified.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/clinical-6e95ebd5/artifact-verified.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "0d49cf11e1b142a6e0c2bb284af7bd19756b7724",
+        "bytes": 322,
+        "sha256": "1e044a732813080b6e3e673123487239563ebb35823ebfa3249eb43be42f7744"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/clinical-6e95ebd5/ci-context.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/clinical-6e95ebd5/ci-context.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "d7d68b0c55063e39d86945bfc5002edf282590ba",
+        "bytes": 1877,
+        "sha256": "b1513da691d2997d2aaae3f46c8db8f9edf0212175144c61563cc3070ee0fe40"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/clinical-6e95ebd5/historical-interactions-report.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/clinical-6e95ebd5/historical-interactions-report.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "2f3d2d9fbd5fe12f1ba3ed84bbe73f19c5890b57",
+        "bytes": 23201,
+        "sha256": "4072886b6610c8677e7e618664ac6acab9f88a66996b25a28e1e278ddebb3eee"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/clinical-6e95ebd5/index.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/clinical-6e95ebd5/index.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "c32c6bbe672aab88be74a1e18bc45735e6aa6905",
+        "bytes": 2119,
+        "sha256": "d24ae7c96701f65b3c9e533b1af94d872d0db3657e0a4398732ee171ca86abee"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/clinical-6e95ebd5/input-identity-F-to-G.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/clinical-6e95ebd5/input-identity-F-to-G.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "69177a4213282f4667c12691987fa8e91887d21b",
+        "bytes": 1116,
+        "sha256": "05e5c55fbe595b1d363237b6901fed9139ab9285909c18a5e249cf060a8547cd"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/clinical-6e95ebd5/medical-6e95ebd5.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/clinical-6e95ebd5/medical-6e95ebd5.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "b63af6b386c4e7583a785cf2069f52dbf4f59fb7",
+        "bytes": 2519996,
+        "sha256": "6225c601be3edc35abc79555b645d1923de58b7dbdc2b25ce3ec3c39f267a819"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/clinical-6e95ebd5/native-journey-report.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/clinical-6e95ebd5/native-journey-report.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "6a098a292349bb6517f0bc8076f3a306745e1b1d",
+        "bytes": 98077,
+        "sha256": "9b9cb86c0e09f25ac353b5faf9c91862035ba159d95d508ec40d3327c700d666"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/clinical-6e95ebd5/source-verified.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/clinical-6e95ebd5/source-verified.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "e730d4ef6fb7fbf22136183e8c41d964a377dc34",
+        "bytes": 444167,
+        "sha256": "1dd173fff2c9d5fac92aac70679568bf789275779de8434473580c66eea8a303"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/clinical-6e95ebd5/transaction-tests.log",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/clinical-6e95ebd5/transaction-tests.log",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "7fb57dc4fd0446b087c11e2d855a9322eda48983",
+        "bytes": 4496,
+        "sha256": "8782dd6d84b113207a0f8a03292b4b80b1df29c9f33197a4275446be62910293"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/consolidation-regressions.log",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/consolidation-regressions.log",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "8e8e4489ec82d316259c568333732c4f7d734812",
+        "bytes": 10187,
+        "sha256": "60cfc23687027b949bea006b28b93aa5628be1595e85fa5f8af5a0543ec5e0fc"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/current-source-check.log",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/current-source-check.log",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "5f9dd8ac666f3ef5dc6642b515f20e59877a2300",
+        "bytes": 300,
+        "sha256": "99fb16523632e9ecca7fa924cae24b4b75d41553d12d9dfa892a178ad3c9a18e"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/incoming-pr307-5cbc1dbf.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/incoming-pr307-5cbc1dbf.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "814b7e5e52a26bb929bdf3c84d900257bf9ba02e",
+        "bytes": 1252,
+        "sha256": "c5817e7783f63e72983cc5cf7a83c8366d8cd3b003313defb3fd656d1d986a27"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-11ddb605.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-11ddb605.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "83389ca8e3501099d2de95a3573685bea55c21e6",
+        "bytes": 1288880,
+        "sha256": "0d945d4afe7d54b88f58f1589f056ba959bc5cfb56eda6893b81d16694d45e8b"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-1c60a7b9.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-1c60a7b9.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "f77d48b5bec8fbcf48ce6307c109b5449e8f0ed5",
+        "bytes": 1242183,
+        "sha256": "67276b0e1e5e0164bfdb4f938284d8fef374429ee53604e161dce0007bbd5819"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-1e3f1ed4.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-1e3f1ed4.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "569fa283b4ac8cb388e6294f5dc4aa71d242a8e8",
+        "bytes": 1218667,
+        "sha256": "2c2491847ce50bf5d64780660ff57d881497a88b733d9094567c8978c27e9cf0"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-2bb340e4.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-2bb340e4.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "f25831ff4e2db5319830c00551f180da49d7d8d6",
+        "bytes": 1296541,
+        "sha256": "863a68e34b6f2bcac9c4a1afc8c98d8d52a22e58f344a555865ed6f2043173f0"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-5397f06e.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-5397f06e.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "9a0e64805c8627863a644cfc764dc9032095c133",
+        "bytes": 1309450,
+        "sha256": "c49b745ea102384fc8c300471b95f028ea5bd3232f4b065824ec7f92af0cc6e8"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-5ad1aa6b.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-5ad1aa6b.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "263ed2726d284911f30ac53a82abd1f8cb0b813f",
+        "bytes": 1308825,
+        "sha256": "4eed9446a82df2969ccef129cdb915767111e1f9da2d424c8cceb452d2e8b0b5"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-74a20326.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-74a20326.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "4244871786227aa122bad5e6e926d852a9868fd6",
+        "bytes": 351748,
+        "sha256": "00d191bc374fe114b73b60c5be5f762acef8c6be3bf9f7f19b09073722468399"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-75986d47.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-75986d47.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "6b80232249d9777ce08e6924ba8bc12c3cd3e321",
+        "bytes": 1288480,
+        "sha256": "bd7d837de7a77648874728df3ec05604eeb130f83a12a0c39d8555ab4855e1d5"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-9a09e65a.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-9a09e65a.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "3ca6dd2f28c17080e13f39b2bf1e584900c5c51f",
+        "bytes": 1296535,
+        "sha256": "172c1f192bf3903550bd6523b1e16b4d18062ebe63f24f25cee609a2c36861df"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-b03ae7f0.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-b03ae7f0.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "688160a1eb34e342bd2f8e7846b0738a24289dd3",
+        "bytes": 1309564,
+        "sha256": "81a5eab4322e4313ebff494807a81a20f66bebc01ab4eb06a79d2a9caa7c6df2"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-bb237ada.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-bb237ada.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "ecff2ff51fb699f841c1be6a953954d7e5129435",
+        "bytes": 1309425,
+        "sha256": "300388bc1f4d4c0b2901e8c603ba744b55478bf9a8837c2fc904e80985d918e9"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-daca980d.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-daca980d.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "c2bccb0aa06d3f7ab175a7aa41a2119a7da7a264",
+        "bytes": 1310737,
+        "sha256": "ebb4d0a6d72d01cc4aefb8632035cb1fa335723c56b1d8759eba19911a71702a"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-artifact-f33a2902.zip",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-artifact-f33a2902.zip",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "288d1847e24654d44c26059aa9d871aba7e72f4f",
+        "bytes": 1296526,
+        "sha256": "5dbb0e5246d9fb9f4d71a3d28f50ea5c11c6dbd221a4671671acff565e074174"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-evidence-74a20326.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-evidence-74a20326.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "4955f70f3e8abc5988a5669073ca4ddadcad2b61",
+        "bytes": 4778,
+        "sha256": "97745ea74f45a1c2a2c9b3b2538c781efd900fb844fb136ede771ee50e11e389"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-job-74a20326.log.gz",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-job-74a20326.log.gz",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "f3c5f13bb5f495af3d322af5cc7b2bc642ca277e",
+        "bytes": 8745,
+        "sha256": "cbd3ea40e0960e26bf5de8cc7d6d486dcb6d4f1fc43716fcb5a600355c363e33"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-job.log.gz",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-job.log.gz",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "6d8695b63cfbff86faa462b6ace49bdcf8f63fe4",
+        "bytes": 15528,
+        "sha256": "709f0a37eb37eabefe271020b882fbf3700cb272df1a99de2d4593e1617f2024"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-job.receipt.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-job.receipt.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "aea1072f0467d62eeb7c81641a1debb578b00a2f",
+        "bytes": 123,
+        "sha256": "c55a48ab5ddc7598a480eb8ad30d2fe35293011f0dea1350cf832270b848e788"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/official-jobs.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/official-jobs.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "f8cd4893aa3a03ada2758e4902b55083206f752c",
+        "bytes": 7188,
+        "sha256": "a18361f4b09e7eeb4058a33fe0d527625ec9f2a9fb4cbc10ed3175cf48e340d6"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/post-admission-v274/README.md",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/post-admission-v274/README.md",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "dc4b151bd76c4c62a302f7d090f8292a720c00d2",
+        "bytes": 3389,
+        "sha256": "f0dab28a90b3282d029105605f564b11358f0991a27d536ce5f64cb1b5a2b34e"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/post-admission-v274/eslint.log",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/post-admission-v274/eslint.log",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/post-admission-v274/historical-cli.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/post-admission-v274/historical-cli.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "3c244563afbfb0d35d196ab923dd7ff1b9bdf276",
+        "bytes": 39053,
+        "sha256": "9e749b782654c81cf3a6f8df010417eff9f4be8ab32d1f605ac96b8b247a39b2"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/post-admission-v274/historical-source-proof.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/post-admission-v274/historical-source-proof.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "aaabbd9db84d22c820ac301c8972705fa6b2ad57",
+        "bytes": 616,
+        "sha256": "e9dd88c6196d0186c2d02332ff06701f38d6a3b6fc1459f384f836aeeca9f4ce"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/post-admission-v274/initial-verifier-tests.log",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/post-admission-v274/initial-verifier-tests.log",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "0b8096a1558ca85a16880fc18633008c1397ed31",
+        "bytes": 1611,
+        "sha256": "db7f3681c7d53ecf729d7a31c939b6a23714c128709403df2c51524fc380cdf7"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/post-admission-v274/node-tests.log",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/post-admission-v274/node-tests.log",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "3d56c889cf583f98a26db01609f85a4f020a9cef",
+        "bytes": 1051,
+        "sha256": "5f092bbd59bec0b5ae1bb7cb3ea8b82cc38785f871fd385bce6ec1357645ac91"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/post-admission-v274/publication-scope.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/post-admission-v274/publication-scope.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "57d90d58f10335efdb319bd53d7c7de50111c58e",
+        "bytes": 16251,
+        "sha256": "3774eee90380f020e75c7deb61c958481518e456218f90b192839ab62a61c09a"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/post-admission-v274/verification.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/post-admission-v274/verification.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "a746bc1b321ee2885507cb3c7ad387ca4e8ade1c",
+        "bytes": 3288,
+        "sha256": "60e1f4e184cb4951d156a7f6c7c60ae0867bc96541529e6c3f4d63db696a0b99"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/previous-admission-archive.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/previous-admission-archive.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "d19c6ba8141f18ee1e8a1a1a1e5c35839d814faf",
+        "bytes": 13288,
+        "sha256": "b611f6b1c8f48506848956e8dc9f25bc0f14b6789b73663b2703144347d14977"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/recovery-proof-attachment.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/recovery-proof-attachment.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "c17c9d1764f61625b50f1c3eb0b2c76dacc85bf0",
+        "bytes": 1945,
+        "sha256": "7af24f759c2c5fe5ef724d65c5cd1f74531ad8a1d6f6a5f84ffef56adb85cb86"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/recovery-provenance.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/recovery-provenance.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "c9ba8b28a1c95d2bae1edd04f31be01f19382c96",
+        "bytes": 820,
+        "sha256": "48efdd1240b5814057839d4d92fbdb93d84fca7c49fb0b751a0726c331725ee0"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/recovery-published-admission.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/recovery-published-admission.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "e30865c16755bbf4b8ac963b6d24431cd261954f",
+        "bytes": 618,
+        "sha256": "58679f0dd93d21b091b8a9f1168f25142921c7863184bc001d502c03eed3a61e"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/recovery-spec.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/recovery-spec.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "e2a6aceebe2c589d089f9493dcf1bdc9193b3d81",
+        "bytes": 1254,
+        "sha256": "dd5c92da7888fd6fc4b75d105bd5a52b0c3dd2803623cb820336acd899b0a2d3"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/remote-evidence.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/remote-evidence.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "f41a0927fea32a4c87c659048cc617f959fe960b",
+        "bytes": 17401,
+        "sha256": "3ac84b585d1a4f7e4ac2d3669828872a3c2a1d4c34ef6c722ae9b4e5c5536cb3"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/root-review.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/root-review.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "31c98d53de2589375a5420851c8173d3b671e1de",
+        "bytes": 3876,
+        "sha256": "3a461c321ab95b49a374c39c6229c6a2268bef969cfd0e121a7c75a2e20912b9"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/runtime-generator-receipt.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "405ed4cafe85a55ca1cf493c798a1b9fe65047d1",
+        "bytes": 1798,
+        "sha256": "b68a4de6b3361bb7b83c890b961607ceda0610952d1fcd43202e659a88029379"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/runtime-generator.log",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/runtime-generator.log",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "e17e889c73e3fbb6529085604d78e0b4e15f267f",
+        "bytes": 345,
+        "sha256": "8d60a9211cfbf47cf2e199af72373020b259daefa160000ecd64063a6b0fc967"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/runtime-inputs.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1",
+        "bytes": 1297106,
+        "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/runtime-reproduction.log",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/runtime-reproduction.log",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "1c0620e0031700c805d81a1de4a65f0ffa78efc5",
+        "bytes": 430,
+        "sha256": "17cf4b12b87829033f1ac4dfacc6d9853a375ce51f9dec10857293d04b5ede7b"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/secondary-current-source-check.log",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/secondary-current-source-check.log",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "5bc031ece2d157880ae034cf616d11c721be7389",
+        "bytes": 300,
+        "sha256": "a1f8ef624929146a8ce06bf551be17d14f8727b1b54c3488fe39541e94942971"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/secondary-delta-git-byte-checks.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/secondary-delta-git-byte-checks.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "ac2f7fbabbe75f29d9b43ef87ec9a0653ca1c1fc",
+        "bytes": 501,
+        "sha256": "1ffb5a9490008d1c6689b5c7c56ab5ec89e2b7d534b37807728d64b4cd917b53"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/secondary-generator-receipt.json",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/secondary-generator-receipt.json",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "c55e12f831cee19a0e4dc71c0da09cbc888c8a2f",
+        "bytes": 1437,
+        "sha256": "22765c75a610a16defe72827d48f43d64536f6ca2aa61c0462f682bffb5ea644"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/secondary-runtime-reproduction.log",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/secondary-runtime-reproduction.log",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "40695cfc8caa51bdea01dcb66c84e8db4795498d",
+        "bytes": 184,
+        "sha256": "ef19c72ab462f6b47ba274e03787852cccde82c5002a059cc641831d5d706360"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/secondary-source-inputs.json.gz",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/secondary-source-inputs.json.gz",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "f2a4c98a6fd5927c7dac2fc5381aca2f2886f177",
+        "bytes": 341499,
+        "sha256": "e6609b8c1004ca66afdfd098f0be388b7f72cf18f0f357d1026068e0e7b832c0"
+      },
+      {
+        "sourcePath": "docs/qa/current-integration-20261208/source-check-recovery.log",
+        "archivePath": "docs/qa/current-integration-20261208/history/74a20326/source-check-recovery.log",
+        "readFromCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+        "mode": "100644",
+        "gitBlob": "5bc031ece2d157880ae034cf616d11c721be7389",
+        "bytes": 300,
+        "sha256": "a1f8ef624929146a8ce06bf551be17d14f8727b1b54c3488fe39541e94942971"
+      }
+    ]
+  },
+  "conflictResolution": {
+    "strategy": "Exact existing e7eca60e bytes for all nine current conflicting files; all non-conflicting merge additions retained.",
+    "files": [
+      {
+        "path": "docs/qa/current-integration-20261208/README.md",
+        "mode": "100644",
+        "gitBlob": "c0547c1dd17e2068a95d7f8c33f927fc64e967a8",
+        "bytes": 4592,
+        "sha256": "74d0800e0792255d9e9f38372372f05a32a2a925b999fa2b8d56dc9fbab4e946",
+        "selectedParent": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/admission.json",
+        "mode": "100644",
+        "gitBlob": "b115b0b1d9457f158ef47f959be7b8fc33e120f8",
+        "bytes": 18211,
+        "sha256": "27a3a68c0ae11f2a902c25408475aaeca04e6c23fba15f80af10338fe2d17d2c",
+        "selectedParent": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/candidate-review.json",
+        "mode": "100644",
+        "gitBlob": "24350e886cb861d74d289455e0c4a7e91c62bb27",
+        "bytes": 3147,
+        "sha256": "270bf958aee20c4011e0858fe9ae08c3e46cc0f928c8d79f1a69d4b700e2208e",
+        "selectedParent": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/previous-admission-archive.json",
+        "mode": "100644",
+        "gitBlob": "697bf1d235960f0fe531c7f0e1075d88ccdfcc3e",
+        "bytes": 16270,
+        "sha256": "27e55f802d13bd95e7134ccdb8a875d597a7b8bfec189673bb9ee21ea10088d3",
+        "selectedParent": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/root-review.json",
+        "mode": "100644",
+        "gitBlob": "813d4ba04a7c717c780bf9d705c7ac2efbf096b9",
+        "bytes": 2978,
+        "sha256": "d55d95d6bf5510ce2915bb347f6f82cf63914938b294d640f0ff0f29573ce483",
+        "selectedParent": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+        "mode": "100644",
+        "gitBlob": "3049b6cba863eff40776f23dc7772eb67c2a21ce",
+        "bytes": 1437,
+        "sha256": "133d2e029fedaf027943e69e036149bfb34bfbe3d3734614d0d2c26ffd936270",
+        "selectedParent": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/runtime-generator.log",
+        "mode": "100644",
+        "gitBlob": "4066b70e32ce1f684f2150fbbbbc5d0cf195e23d",
+        "bytes": 262,
+        "sha256": "c1f259845b4ee2875798f16d569ae708df35b83afda8a8d4e57f72a160c17558",
+        "selectedParent": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "mode": "100644",
+        "gitBlob": "120d1cd6594e203d472ca25b4e84b36af900851f",
+        "bytes": 1296281,
+        "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+        "selectedParent": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/runtime-reproduction.log",
+        "mode": "100644",
+        "gitBlob": "201ddcd68108052d8ad3231e3e6392e97c0d5f1c",
+        "bytes": 184,
+        "sha256": "11983b9b5cd13c191e2f23419df5a8d79879365159854792018ca5caade35f93",
+        "selectedParent": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1"
+      }
+    ]
+  },
+  "nonconflictingMainAdditionsRetained": [
+    {
+      "path": "docs/qa/current-integration-20261208/official-artifact-74a20326.zip",
+      "mode": "100644",
+      "gitBlob": "4244871786227aa122bad5e6e926d852a9868fd6",
+      "bytes": 351748,
+      "sha256": "00d191bc374fe114b73b60c5be5f762acef8c6be3bf9f7f19b09073722468399"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-evidence-74a20326.json",
+      "mode": "100644",
+      "gitBlob": "4955f70f3e8abc5988a5669073ca4ddadcad2b61",
+      "bytes": 4778,
+      "sha256": "97745ea74f45a1c2a2c9b3b2538c781efd900fb844fb136ede771ee50e11e389"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/official-job-74a20326.log.gz",
+      "mode": "100644",
+      "gitBlob": "f3c5f13bb5f495af3d322af5cc7b2bc642ca277e",
+      "bytes": 8745,
+      "sha256": "cbd3ea40e0960e26bf5de8cc7d6d486dcb6d4f1fc43716fcb5a600355c363e33"
+    }
+  ],
+  "priorHistory": {
+    "bothParentHistoriesIdentical": true,
+    "files": 624,
+    "directories": 16,
+    "rewritten": false,
+    "deleted": false,
+    "nestedInsideIncomingArchive": false
+  },
+  "combinedCandidate": {
+    "status": "NOT_GENERATED",
+    "sourceCommit": null,
+    "officialArtifact": null,
+    "twoIndependentReviewsCompleted": false,
+    "independentReviewsRequired": 2,
+    "admitted": false,
+    "nextStep": "Commit the combined source with both parents, generate its exact official candidate, obtain the two independent reviews, then perform a separate current-inventory admission."
+  },
+  "runtimeGameplayExecutedByThisPreservation": false,
+  "humanArtReviewGranted": false,
+  "sourceMergeCommittedByThisDocument": false,
+  "publishedByThisDocument": false
+}

@@ -1,148 +1,419 @@
 {
   "schemaVersion": 1,
   "status": "ADMITTED_FOR_CURRENT_INTEGRATION",
-  "reviewedAtUtc": "2026-12-10T08:46:10.529473+00:00",
+  "reviewedAtUtc": "2026-12-10T08:41:29.901949+00:00",
   "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
-  "sourceCommit": "74a2032654278ad877e38f68ececc9d2a208ab14",
-  "sourceTree": "451cb3402f82044b38a07d0bb56f9fd7b04e70b7",
-  "sourceAppTree": "be5efd0eff5693df75a7ba650f1800a692518f22",
-  "sourcePullRequest": 313,
-  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
-  "directParentIsBaseCommit": true,
-  "previousGenerationSource": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
-  "previousAdmission": "history/daca980d/admission.json",
-  "previousSourceAncestryEvidencePreserved": true,
+  "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+  "sourceTree": "194970d69621a43be1657eae22d6634e564cdb39",
   "rootReview": "root-review.json",
   "secondaryReview": "candidate-review.json",
   "candidate": {
-    "path": "runtime-inputs.json",
-    "bytes": 1297106,
-    "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
-    "gitBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1",
-    "runtimeFiles": 6691,
-    "runtimeBytes": 2760878091
+    "bytes": 1296281,
+    "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88",
+    "gitBlob": "120d1cd6594e203d472ca25b4e84b36af900851f",
+    "files": 6686,
+    "entryBytes": 2760853924
+  },
+  "remoteEvidence": "remote-evidence.json",
+  "officialArtifactId": 16384680268,
+  "workflowRunId": 48503918465,
+  "workflowRunAttempt": 1,
+  "generatorJobId": 149004836012,
+  "producerQualification": {
+    "generation": "success",
+    "candidateReproduction": "success",
+    "currentSourceCheck": "success",
+    "artifactUpload": "success",
+    "wholeJobConclusion": "failure",
+    "onlyFailedStep": "Require the committed current inventory to match the official generator",
+    "reason": "The source still carried the previous reviewed inventory. The failed final comparison is preserved and is not relabelled as a passed job."
   },
   "comparisonToPreviousAdmission": {
-    "added": 5,
-    "modified": 6,
-    "removed": 0,
-    "identicalInventoryRowsAndGitObjects": 6680,
-    "unchangedPublicEntries": 1796,
-    "entryByteDelta": 28049,
-    "scopeAndBaselineIdentical": true,
-    "allElevenSourceBlobsVerified": true,
-    "historicalInventoryUnchanged": true,
-    "candidateDoesNotAdmitItself": true,
-    "allOtherRuntimeEntriesIdentical": true
+    "sourceCommit": "daca980d071ca43e1b1a2656bd7d34f39136dc9c",
+    "inventorySha256": "4c88f56e0f52ac36b9cbd1099ab2fc1b743ac62685b794db0bf7ca69e481d029",
+    "unchangedRowsAndExactGitObjects": 6677,
+    "added": [],
+    "removed": [],
+    "changed": [
+      ".github/workflows/modular-weapons-gameplay.yml",
+      "app/game/HuntCanvas.tsx",
+      "app/game/systems/mimicryAudioV275.ts",
+      "app/game/systems/sceneAudio.ts",
+      "app/game/systems/yautjaVocalAudio.ts",
+      "docs/gameplay/mimicry-audio-v275-20261209.md",
+      "docs/gameplay/reprise-vocalisations-phg-v277-20261209.md",
+      "scripts/test-phg-continuation-v276.mjs",
+      "tests/mimicry-audio-v275.test.mjs"
+    ],
+    "deltaGitBlobsHashed": 9,
+    "deltaBytesHashed": 1112912,
+    "nativeUnchanged": 2946,
+    "nativeAdded": [],
+    "nativeChanged": []
   },
-  "officialGeneration": {
-    "runId": 48504186288,
-    "jobId": 149005737455,
-    "artifactId": 16383911463,
-    "producerExitCode": 0,
-    "overallJobConclusion": "failure",
-    "inventoryCheckExitCode": 1,
-    "buildAndBrowser": "skipped",
-    "checkRecomputedCandidateSha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
-    "checkFailureCause": "The subsequent official check recomputed the same new inventory and rejected the old committed inventory.",
-    "postAdmissionCommitCheck": "PENDING_ON_CORRECTIVE_COMMIT"
+  "currentSourceFingerprint": {
+    "result": "PASS_CURRENT_SOURCE_INPUTS",
+    "sourceRef": "648a12082152edb9309630912ac0dfdde391e50b",
+    "files": 6319,
+    "bytes": 202390450,
+    "inventorySha256": "7b5422f075f57b9807af7f7fd399d398797c08bc047e297643d571e4806ce48b",
+    "currentSourceCovered": true,
+    "runtimeExecuted": false,
+    "historicalInventoryRewritten": false
   },
-  "generatorReceipt": {
-    "path": "runtime-generator-receipt.json",
-    "kind": "DERIVED_FROM_OFFICIAL_CI_LOG_AND_DOWNLOADED_ARTIFACT",
-    "rawReceiptInArtifact": false,
-    "receiptBytesPreservedAfterIndependentReview": true,
-    "statusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED"
+  "sourceDeclaration": {
+    "declaredFiles": 3037,
+    "allCovered": true,
+    "allCurrentAppFilesCovered": true,
+    "currentAppFiles": 2813
   },
-  "logExcerpts": {
-    "runtime-generator.log": "Exact selected --write command and success line from the full decoded official job log.",
-    "runtime-reproduction.log": "Exact selected --check command and old-inventory mismatch line from the same full log. This is not a successful check receipt.",
-    "fullLog": "official-job-74a20326.log.gz",
-    "decodedLog": {
-      "bytes": 33537,
-      "sha256": "59110b6993e001dbd1f78f604639b71b05d3653e152cc295dee7d35bc31b6eba"
+  "newTestsReviewedSeparately": [
+    {
+      "path": "tests/mimicry-occlusion-v278.test.mjs",
+      "bytes": 10790,
+      "sha256": "0ed4842125451d42315ea1ff6bfaee3e27dd3e75ccf32a10c34948bb2be564e7",
+      "gitBlob": "9daf06424357fd57ef5c9cf74f47d1a7b8834c10",
+      "inV113Candidate": false,
+      "inCompleteSourceFingerprint": true,
+      "readFrom": "regular-checkout-file"
+    },
+    {
+      "path": "tests/phg-device-flight-native-v278.test.mjs",
+      "bytes": 11936,
+      "sha256": "ae288d900b59c42837a16a7b0662b2122ea0c5bcfc82f73351cb275742a9c876",
+      "gitBlob": "77e30b0d83d39f7b3ac3e5dfbe72cd0661b534a0",
+      "inV113Candidate": false,
+      "inCompleteSourceFingerprint": true,
+      "readFrom": "regular-checkout-file"
     }
-  },
-  "previousAdmissionArchivedByteForByte": {
-    "path": "previous-admission-archive.json",
-    "files": 40
-  },
+  ],
+  "retainedSourcePrHeads": 37,
+  "sourceHeads": [
+    {
+      "number": 231,
+      "head": "332343cb2fac64a05a6748e1fa418efc5a5f0008",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 252,
+      "head": "e509330c016fe38ff6dff4f32bc380632f25e6c1",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 264,
+      "head": "e9adfef579b2b290d6e709976b3ee1d231e473d5",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 265,
+      "head": "35fe86b1b28f458b3d086fe79f97b704bade1ddc",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 266,
+      "head": "c082a3b50d151f07856d4307a94f8ec6cbf89892",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 267,
+      "head": "6dba1779ac733f1c1893a4b5de2642891e1ae2e4",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 268,
+      "head": "582cfbdae292e6f0556a55760891b437371b55db",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 269,
+      "head": "9aa0c4a1bdce9655d46c5b06d5b3ecfa899d9bf4",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 270,
+      "head": "c0194a9020bf558e621d0930eb703f64c6e66b88",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 278,
+      "head": "2401e5deb66362e79923b4b6aa7dbf9cf13c3cbc",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 279,
+      "head": "88ca2a3e0a5b97cfd90353a9450bde44624602d1",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 280,
+      "head": "1d0f21456add215cf3b14cbb1df7a263b02a633a",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 281,
+      "head": "d24c1e4dfabac3243a5ab9a28b30413cb7b5180d",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 282,
+      "head": "ed96b2ab1039013e0119c39b58b4b91dc519e3d2",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 283,
+      "head": "33220c2076147dc45b5c0e594bf39873a42279b7",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 284,
+      "head": "83f9fdc2942f3b44ffd5a0e81fd0e04698851519",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 285,
+      "head": "d9ec4fa3a23149bab47498bc272b4db9bdbc8b55",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 287,
+      "head": "cf14bccebc86dd692415ffb444cefc86a84ef201",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 288,
+      "head": "05fb8d1dd35936e743440a5ddb0a2c20b7d601f9",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 289,
+      "head": "99489b58ce7e626a1ca0e66cb51f15cf798bd23d",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 290,
+      "head": "8d82b8977787bfda693502f35849f412cec5a3fe",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 292,
+      "head": "f42716b0187e5d555828020953809e407c070e6e",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 293,
+      "head": "a95e472a36dfe45818dd47ca11e0d85c6587f4b0",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 294,
+      "head": "f305d2e1b3f15c892ab2811c6a151bb1d87cdf94",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 295,
+      "head": "ba3d4340d1787fd05c2f9fad08062765f8f1ac46",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 296,
+      "head": "d1931effbb491a6f3a667d66b6941ddc9a29f1ef",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 298,
+      "head": "b365b59cfc6bc5b2a423d6acf3612ae5c9d09800",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 299,
+      "head": "a17400c39c648524de5febb160fbd6954a6adaec",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 300,
+      "head": "512abc8f8fb072610d182e327ba7a9e9fa10116c",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 301,
+      "head": "bc371ce5ec9a05b6293bc98e5fa6ba38ea2733fd",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 302,
+      "head": "c3857b55ffa144aaa92fe68a828ddac14988471d",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 303,
+      "head": "5995d718ede15852bba072e5a8230fa580f45224",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 304,
+      "head": "2ff5cdd226b0d27cb380e76ebdfc54437954aeaf",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 307,
+      "head": "5cbc1dbfab3122d64bb184c08f475cfc627c8bc4",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 308,
+      "head": "636432384922ca3858512948148b37dfa4bb7f83",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 309,
+      "head": "07b90735663adae2a94fa65cdc34b1321772ec35",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    },
+    {
+      "number": 310,
+      "head": "4424afec33262f5b02f1e099a0a2cae6e0196885",
+      "retainedInAncestry": true,
+      "verification": "Transitive through the byte-preserved previous admission and git merge-base proving its producer is an ancestor of this source."
+    }
+  ],
+  "generatorReceiptPreservedRaw": true,
+  "previousAdmissionArchivedByteForByte": true,
   "earlierAdmissionHistoryPreservedByteForByte": true,
   "historical20261103InventoryUntouched": true,
   "postAdmissionV274Untouched": true,
   "admissionFolderExcludedFromInventory": true,
   "onlyAdmissionFolderChangedAfterGeneration": true,
-  "runtimeInputsAndGateSourcesUnchangedByThisAdmission": true,
-  "fullPrQualification": "PENDING_ON_CORRECTIVE_COMMIT",
+  "v17RemainingDeclaredExclusions": [
+    "public/game/ships/boarding-v17/captive-brace-01.png",
+    "public/game/ships/boarding-v17/captive-brace-02.png",
+    "public/game/ships/boarding-v17/breach-vacuum.png",
+    "public/game/ships/boarding-v17/breach-fire.png",
+    "public/game/ships/boarding-v17/breach-cryo.png",
+    "scripts/qa-ship-boarding-v17.mjs",
+    "scripts/fixtures/ship-boarding-v17.tsx",
+    "tests/ship-boarding-atmosphere-v17.test.mjs",
+    "tests/ship-boarding-hazard-resume-v17.test.mjs",
+    "tests/ship-boarding-protection-v17.test.mjs",
+    "production/ship-boarding-v2-20261207/art-v17/manifest.json"
+  ],
+  "fullPrQualification": "PENDING_ON_ADMISSION_COMMIT",
   "humanArtReview": "NOT_GRANTED_BY_THIS_ADMISSION",
   "runtimeGameplayExecutedByThisAdmission": false,
-  "scope": "Exact official V113 inventory bytes at the published PR313 source, checked against Git contents by two independent reviews. This documentary admission does not relabel the generator receipt or the failed original jobs.",
+  "separateGameplayProof": "phg-v278-qualification/qualification.json",
+  "scope": "Exact official V113 declared current runtime bytes after two independent reviews, plus separately hashed current sources and retained ancestry. Gameplay and browser results are separate receipts tied to their own source commit.",
+  "limits": [
+    "The raw producer receipt remains CANDIDATE_GENERATED_NOT_ADMITTED / pending-independent-review. This file alone records the subsequent admission decision.",
+    "The two new V278 test files are verified in the complete source fingerprint and executed by the PHG runner; they are not individually declared in V113.",
+    "The earlier failed job and incomplete local attempts remain preserved. A source-inventory admission does not grant artistic fidelity, campaign, merge or deployment approval.",
+    "The following commit must be limited to this admission folder; application, scripts, tests and workflows must retain the exact reviewed bytes."
+  ],
   "evidenceFiles": [
     {
-      "path": "runtime-inputs.json",
-      "bytes": 1297106,
-      "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
-      "gitBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1"
-    },
-    {
-      "path": "runtime-generator-receipt.json",
-      "bytes": 1798,
-      "sha256": "b68a4de6b3361bb7b83c890b961607ceda0610952d1fcd43202e659a88029379",
-      "gitBlob": "405ed4cafe85a55ca1cf493c798a1b9fe65047d1"
-    },
-    {
-      "path": "official-artifact-74a20326.zip",
-      "bytes": 351748,
-      "sha256": "00d191bc374fe114b73b60c5be5f762acef8c6be3bf9f7f19b09073722468399",
-      "gitBlob": "4244871786227aa122bad5e6e926d852a9868fd6"
-    },
-    {
-      "path": "official-job-74a20326.log.gz",
-      "bytes": 8745,
-      "sha256": "cbd3ea40e0960e26bf5de8cc7d6d486dcb6d4f1fc43716fcb5a600355c363e33",
-      "gitBlob": "f3c5f13bb5f495af3d322af5cc7b2bc642ca277e"
-    },
-    {
-      "path": "official-evidence-74a20326.json",
-      "bytes": 4778,
-      "sha256": "97745ea74f45a1c2a2c9b3b2538c781efd900fb844fb136ede771ee50e11e389",
-      "gitBlob": "4955f70f3e8abc5988a5669073ca4ddadcad2b61"
-    },
-    {
-      "path": "previous-admission-archive.json",
-      "bytes": 13288,
-      "sha256": "b611f6b1c8f48506848956e8dc9f25bc0f14b6789b73663b2703144347d14977",
-      "gitBlob": "d19c6ba8141f18ee1e8a1a1a1e5c35839d814faf"
+      "path": "root-review.json",
+      "bytes": 2978,
+      "sha256": "d55d95d6bf5510ce2915bb347f6f82cf63914938b294d640f0ff0f29573ce483"
     },
     {
       "path": "candidate-review.json",
-      "bytes": 11085,
-      "sha256": "fc764a8881b641afb6ae84a7a8fdf7ec5393b389e15a2c4ab2441f9a41cf95e2",
-      "gitBlob": "6c535f57eae1b4131a302731a7db3a82801ea25a"
+      "bytes": 3147,
+      "sha256": "270bf958aee20c4011e0858fe9ae08c3e46cc0f928c8d79f1a69d4b700e2208e"
     },
     {
-      "path": "root-review.json",
-      "bytes": 3876,
-      "sha256": "3a461c321ab95b49a374c39c6229c6a2268bef969cfd0e121a7c75a2e20912b9",
-      "gitBlob": "31c98d53de2589375a5420851c8173d3b671e1de"
+      "path": "candidate-git-byte-review.json",
+      "bytes": 2214,
+      "sha256": "5779c540c710f51ca2bf311f67dbb85838099ceda2e7b3243f63f415c9ece06c"
+    },
+    {
+      "path": "runtime-inputs.json",
+      "bytes": 1296281,
+      "sha256": "bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88"
+    },
+    {
+      "path": "runtime-generator-receipt.json",
+      "bytes": 1437,
+      "sha256": "133d2e029fedaf027943e69e036149bfb34bfbe3d3734614d0d2c26ffd936270"
     },
     {
       "path": "runtime-generator.log",
-      "bytes": 345,
-      "sha256": "8d60a9211cfbf47cf2e199af72373020b259daefa160000ecd64063a6b0fc967",
-      "gitBlob": "e17e889c73e3fbb6529085604d78e0b4e15f267f"
+      "bytes": 262,
+      "sha256": "c1f259845b4ee2875798f16d569ae708df35b83afda8a8d4e57f72a160c17558"
     },
     {
       "path": "runtime-reproduction.log",
-      "bytes": 430,
-      "sha256": "17cf4b12b87829033f1ac4dfacc6d9853a375ce51f9dec10857293d04b5ede7b",
-      "gitBlob": "1c0620e0031700c805d81a1de4a65f0ffa78efc5"
+      "bytes": 184,
+      "sha256": "11983b9b5cd13c191e2f23419df5a8d79879365159854792018ca5caade35f93"
+    },
+    {
+      "path": "current-source-check.log",
+      "bytes": 300,
+      "sha256": "f2c40986e2629f965a9a2356a88991adfd2ae20936f555037996d616789098b6"
+    },
+    {
+      "path": "consolidation-regressions.log",
+      "bytes": 10187,
+      "sha256": "ed700fdf4538342c49eab60e5f4354d6852db036bfa9b4cb7363d5730c3ffae7"
+    },
+    {
+      "path": "remote-evidence.json",
+      "bytes": 32318,
+      "sha256": "0dd00d5a3fe64ff74fd9b42474a2fb81218526398c385126362776f9198be02f"
+    },
+    {
+      "path": "previous-admission-archive.json",
+      "bytes": 16270,
+      "sha256": "27e55f802d13bd95e7134ccdb8a875d597a7b8bfec189673bb9ee21ea10088d3"
+    },
+    {
+      "path": "official-artifact-648a1208.zip",
+      "bytes": 1310730,
+      "sha256": "d0936c1e477b37c0699770585245be25e07142b897842187138b2aa7e59816a6"
+    },
+    {
+      "path": "phg-v278-qualification/qualification.json",
+      "bytes": 1929,
+      "sha256": "6396c15dd37885e163f040c61378cc439d83ed733e60c2fd2de4b845df5c1591"
+    },
+    {
+      "path": "v278-review/composition-review.json",
+      "bytes": 5194,
+      "sha256": "ab8181e2033d8859d2b41bbb635161f8f801d4ef1cfa320459ab0fd88ed67ef1"
     }
   ],
-  "limits": [
-    "The earlier inventory mismatch failures remain failures; their skipped gameplay/build/browser steps are not successes.",
-    "The unchanged official --check must pass on the forthcoming documentary correction commit.",
-    "No local full snapshot execution is claimed: the sparse checkout lacks the full native asset graph.",
-    "Application tests, browser journeys, build, deployment and artistic review retain their separate source-specific evidence."
-  ]
+  "compositionReview": "v278-review/composition-review.json"
 }

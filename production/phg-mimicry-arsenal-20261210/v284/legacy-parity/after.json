@@ -1,0 +1,47 @@
+{
+  "startedAt": "2026-12-10T15:26:00.666749+00:00",
+  "endedAt": "2026-12-10T15:26:06.380023+00:00",
+  "durationSeconds": 5.713,
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "tests/isles-parity-v268.test.mjs"
+  ],
+  "environment": {
+    "GOMAXPROCS": "2"
+  },
+  "exitCode": 0,
+  "timedOut": false,
+  "sourcesBefore": {
+    "tests/isles-parity-v268.test.mjs": "3034973573572f3dafc8e7c3fb41e19a7eaf4a0df563100ce498803e40455138",
+    "app/game/isles/islesEquipmentV268.ts": "d7fc8d62b7211af17388e0cfa0b1f7b9960678388731d6d95e3f4ef7b1c6932d",
+    "app/game/isles/islesWeaponActivationsV284.ts": "4bc8c680991211ebbe976b0a30231cbeb08bb258624c60602d43315007367ee0",
+    "app/game/systems/huntSystems.ts": "4540ae7235d7708446a7607db9121f2b3bf79e496d24ccfa3f291f6f913753d2",
+    "app/game/systems/weaponModelGameplay.ts": "846357a10c2b381a16792cc6e2d5c346b3f4736593da4d5a5e8087fa059f7b23",
+    "app/game/data.ts": "b9a1f74bb0824a92f73e2d73ba10f91c0efb3d17c3932542642abb99fa1e7846"
+  },
+  "sourcesAfter": {
+    "tests/isles-parity-v268.test.mjs": "3034973573572f3dafc8e7c3fb41e19a7eaf4a0df563100ce498803e40455138",
+    "app/game/isles/islesEquipmentV268.ts": "d7fc8d62b7211af17388e0cfa0b1f7b9960678388731d6d95e3f4ef7b1c6932d",
+    "app/game/isles/islesWeaponActivationsV284.ts": "4bc8c680991211ebbe976b0a30231cbeb08bb258624c60602d43315007367ee0",
+    "app/game/systems/huntSystems.ts": "4540ae7235d7708446a7607db9121f2b3bf79e496d24ccfa3f291f6f913753d2",
+    "app/game/systems/weaponModelGameplay.ts": "846357a10c2b381a16792cc6e2d5c346b3f4736593da4d5a5e8087fa059f7b23",
+    "app/game/data.ts": "b9a1f74bb0824a92f73e2d73ba10f91c0efb3d17c3932542642abb99fa1e7846"
+  },
+  "tapSummary": [
+    "# tests 43",
+    "# suites 0",
+    "# pass 43",
+    "# fail 0",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0",
+    "# duration_ms 5594.60083"
+  ],
+  "failedTitles": [],
+  "logSha256": "9f672d3a7bfc8791844c064352212f53205ee74b504e96fe7ded96d8bdb6dc76"
+}

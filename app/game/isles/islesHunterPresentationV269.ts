@@ -31,6 +31,8 @@ export interface IslesHunterPresentationFrameV269 {
   pose: HunterRigPose; phase: number; speed: number; verticalVelocity: number;
   maskWorn: boolean; weaponSlot: 0 | 1; aiming: boolean; aimAngle: number; bladeExtension: number;
   cloakProfile: YautjaCloakStyleV267; cloakAmount: number; mud?: number; weaponChargeSeconds?: number; weaponHeat?: number; plasmaHeat?: number;
+  /** Cosmetic loaded-round bit only. It never grants ammunition or a shot. */
+  crossboltLoaded?: boolean;
   leap?: {phase: "aim" | "flight" | "land"; charge: number; elapsedSeconds: number};
   /** Keep a monotonically increasing sequence for each cue stream. No timestamps from the save. */
   maskFlash?: {seq: number}; faceCue?: {seq: number; cue: IslesFaceCueV269};
@@ -155,12 +157,13 @@ export function parseIslesAppearancePacketV269(value: unknown): IslesAppearanceP
 }
 export function parseIslesPresentationFrameV269(value: unknown): IslesHunterPresentationFrameV269 | null {
   if (!islesRecordV269(value) || !bounded(value, ISLES_PRESENTATION_LIMITS_V269.frameBytes) ||
-    !keys(value, ["pose", "phase", "speed", "verticalVelocity", "maskWorn", "weaponSlot", "aiming", "aimAngle", "bladeExtension", "cloakProfile", "cloakAmount", "mud", "weaponChargeSeconds", "weaponHeat", "plasmaHeat", "leap", "maskFlash", "faceCue"]) ||
+    !keys(value, ["pose", "phase", "speed", "verticalVelocity", "maskWorn", "weaponSlot", "aiming", "aimAngle", "bladeExtension", "cloakProfile", "cloakAmount", "mud", "weaponChargeSeconds", "weaponHeat", "plasmaHeat", "crossboltLoaded", "leap", "maskFlash", "faceCue"]) ||
     !["idle", "run", "jump", "fall", "climb", "extract"].includes(value.pose as string) || !number(value.phase, -1e6, 1e6) ||
     !number(value.speed, 0, 100) || !number(value.verticalVelocity, -100, 100) || typeof value.maskWorn !== "boolean" ||
     !(value.weaponSlot === 0 || value.weaponSlot === 1) || typeof value.aiming !== "boolean" || !number(value.aimAngle, -Math.PI * 2, Math.PI * 2) ||
     !number(value.bladeExtension, 0, 1) || typeof value.cloakProfile !== "string" || !Object.hasOwn(YAUTJA_CLOAK_PROFILES_V267, value.cloakProfile) || !number(value.cloakAmount, 0, 1)) return null;
   if (value.weaponChargeSeconds !== undefined && !number(value.weaponChargeSeconds, 0, 10)) return null;
+  if (value.crossboltLoaded !== undefined && typeof value.crossboltLoaded !== "boolean") return null;
   if (value.plasmaHeat !== undefined && !number(value.plasmaHeat, 0, 1)) return null;
   if (value.weaponHeat !== undefined && !number(value.weaponHeat, 0, 1)) return null;
   if (value.mud !== undefined && !number(value.mud, 0, 1)) return null;

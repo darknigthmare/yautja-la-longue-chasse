@@ -1,0 +1,8 @@
+{
+  "tests/produced-bow-nocking-lot16.test.mjs": "6f208d33bda7501d510973c913541fa88f413457444e0e6d574b237376e56020",
+  "tests/modular-weapon-melee-render.test.mjs": "692c6d8a7c9b23caf8abaadb732b391877f7d797d8c127fb4197a0c836b48308",
+  "tests/produced-arsenal-aim.test.mjs": "2706c6a7161aba80845fa47cfdc58b74d3bbfb14c1981ec90d396972a5384555",
+  "tests/golden-angel-scabbard-render-v252.test.mjs": "4a4a20d62131bf3b4f1deb78646a63d406245ed05a74b35e4df3418e6586bc8b",
+  "tests/produced-arsenal-hunt-runtime.test.mjs": "7cfa930f5aea95521b7fb0c537fca8b8346de4cca0ed6f97fdc4969e008de312",
+  "app/game/HuntCanvas.tsx": "365398954698d73113acfc9ff84dddeaee01ec160aeae9aa8728758d6015453c"
+}

@@ -1,0 +1,155 @@
+{
+  "output": "/workspace/scratch/56ef028fbb44/v280-work/audio/isles-browser-after.json",
+  "passed": true,
+  "checks": [
+    {
+      "name": "initial request obeys the actual browser gesture policy",
+      "pass": true
+    },
+    {
+      "name": "first trusted click starts every unchanged requested bed",
+      "pass": true
+    },
+    {
+      "name": "real context pause releases all owned loop sources",
+      "pass": true
+    },
+    {
+      "name": "real resume restores all unchanged beds",
+      "pass": true
+    },
+    {
+      "name": "resume creates current sources once and never restarts retired nodes",
+      "pass": true
+    },
+    {
+      "name": "engine: native stereo follows a half-turn",
+      "pass": true
+    },
+    {
+      "name": "engine: movement retains the current source, removal is silent",
+      "pass": true
+    },
+    {
+      "name": "rotor: native stereo follows a half-turn",
+      "pass": true
+    },
+    {
+      "name": "rotor: movement retains the current source, removal is silent",
+      "pass": true
+    },
+    {
+      "name": "music is audible with effects volume zero",
+      "pass": true
+    },
+    {
+      "name": "music volume zero is silent with effects enabled",
+      "pass": true
+    },
+    {
+      "name": "bus volume updates preserve the actual pad sources",
+      "pass": true
+    },
+    {
+      "name": "native musical signal returns after pause",
+      "pass": true
+    }
+  ],
+  "cases": {
+    "unlocked": {
+      "state": "running",
+      "live": {
+        "wind": 2,
+        "surf": 2,
+        "jungle": 3,
+        "city": 2,
+        "rain": 2,
+        "pines": 0,
+        "engine": 3,
+        "rotor": 4,
+        "pad": 2
+      }
+    },
+    "transport": {
+      "initial": {
+        "wind": 2,
+        "surf": 2,
+        "jungle": 3,
+        "city": 2,
+        "rain": 2,
+        "pines": 0,
+        "engine": 3,
+        "rotor": 4,
+        "pad": 2
+      },
+      "paused": {
+        "state": "suspended",
+        "live": {
+          "wind": 0,
+          "surf": 0,
+          "jungle": 0,
+          "city": 0,
+          "rain": 0,
+          "pines": 0,
+          "engine": 0,
+          "rotor": 0,
+          "pad": 0
+        }
+      },
+      "restored": {
+        "wind": 2,
+        "surf": 2,
+        "jungle": 3,
+        "city": 2,
+        "rain": 2,
+        "pines": 0,
+        "engine": 3,
+        "rotor": 4,
+        "pad": 2
+      },
+      "oldSourceReused": false,
+      "stable": true
+    },
+    "spatial": [
+      {
+        "kind": "engine",
+        "before": [
+          2.3806620948825357e-18,
+          0.03887916083158209
+        ],
+        "after": [
+          0.06315165076985145,
+          0
+        ],
+        "held": true,
+        "removed": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "rotor",
+        "before": [
+          6.080820237167155e-18,
+          0.0993073264684488
+        ],
+        "after": [
+          0.11398448196005341,
+          0
+        ],
+        "held": true,
+        "removed": [
+          0,
+          0
+        ]
+      }
+    ],
+    "score": {
+      "musicWithEffectsZero": 0.0024031620819068775,
+      "effectsWithMusicZero": 0,
+      "identityAfterMix": true,
+      "beforePause": 0.004673371204926993,
+      "afterResume": 0.0022505548442119648
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "status": "FAIL",
+  "phase": "before-compile",
+  "error": "ENOSPC: no space left on device, write",
+  "operation": "initial run.json write",
+  "compileStarted": false,
+  "browserStarted": false,
+  "scenarioChecks": 0,
+  "observedRunFileBytes": 0,
+  "scope": "First V284 final attempt failed while opening its report on the workspace volume; this is not a gameplay or memory failure."
+}

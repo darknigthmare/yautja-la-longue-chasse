@@ -70,9 +70,24 @@ interface Voice {
   context: AudioContext;
 }
 
+interface SpatialOutput {
+  context: AudioContext;
+  destination: AudioNode;
+  gain: GainNode;
+  pan: StereoPannerNode | null;
+  lowpass: BiquadFilterNode | null;
+  /** Source coloration is independent of distance and world obstruction. */
+  voiceGain: GainNode | null;
+  voiceLowpass: BiquadFilterNode | null;
+}
+
 const SILENCE = .0001;
 const finite = (value: number | undefined, fallback: number, minimum: number, maximum: number) =>
   Number.isFinite(value) ? Math.max(minimum, Math.min(maximum, value!)) : fallback;
+const spatialCutoff = (value: number | null, context: AudioContext) => {
+  const nyquist = Number.isFinite(context.sampleRate) && context.sampleRate > 0 ? context.sampleRate / 2 : 14_000;
+  return value === null ? nyquist : Math.min(value, nyquist);
+};
 
 const progressedFrequency = (from: number, to: number, progress: number) => from * Math.pow(to / from, progress);
 function progressedGain(gain: number, duration: number, elapsed: number): number {
@@ -90,8 +105,9 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
   private generation = 0;
   private unlockAttempt = -1;
   private disposed = false;
-  private spatial: {gain: number; pan: number} | null = null;
-  private spatialOutput: {context: AudioContext; destination: AudioNode; gain: GainNode; pan: StereoPannerNode | null} | null = null;
+  private spatial: {gain: number; pan: number; lowpassHz?: number | null} | null = null;
+  private spatialOutput: SpatialOutput | null = null;
+  private voiceFilter: {gain: number; lowpassHz: number | null} | null = null;
 
   constructor(owner: SceneAudioOwner) { this.owner = owner; }
 
@@ -113,16 +129,66 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
     return this.addSound(graph, sound, false, playback.offsetSeconds ?? 0);
   }
 
-  /** One owned spatial bus for all layers, without touching another actor or the master mix. */
-  setSpatial(gain: number, pan: number): void {
+  /** Actual owned sources, including delayed layers, rather than a presentation
+   * deadline. Observing an unavailable owner cancels suspended sources so an
+   * obsolete one-shot cannot resume later with an already invalid receipt. */
+  isPlaying(): boolean {
+    if (this.disposed || this.voices.size === 0) return false;
+    const graph = this.owner.graph();
+    if (!graph || [...this.voices].some(voice => voice.context !== graph.context)) {
+      this.stop();
+      return false;
+    }
+    return true;
+  }
+
+  /** One owned spatial bus for all layers, without touching another actor or the master mix.
+   * Optional obstruction filtering follows this channel only; null bypasses it
+   * at Nyquist, and gain/pan-only calls retain its chosen cutoff. Channels never
+   * opting in keep their original graph. */
+  setSpatial(gain: number, pan: number, lowpassHz?: number | null): void {
     if (this.disposed) return;
-    const next = {gain: finite(gain, 0, 0, 1), pan: finite(pan, 0, -1, 1)};
-    if (this.spatial && Math.abs(next.gain - this.spatial.gain) < .0001 && Math.abs(next.pan - this.spatial.pan) < .0001) return;
+    const next = {gain: finite(gain, 0, 0, 1), pan: finite(pan, 0, -1, 1),
+      lowpassHz: lowpassHz === undefined ? this.spatial?.lowpassHz : lowpassHz === null ? null : finite(lowpassHz, 14_000, 40, 14_000)};
+    if (this.spatial && Math.abs(next.gain - this.spatial.gain) < .0001 && Math.abs(next.pan - this.spatial.pan) < .0001 &&
+        next.lowpassHz === this.spatial.lowpassHz) return;
     this.spatial = next;
     const output = this.spatialOutput;
     if (!output) return;
+    if (next.lowpassHz !== undefined && !output.lowpass) {
+      output.lowpass = this.createSpatialLowpass(output.context, next.lowpassHz);
+      output.gain.disconnect();
+      output.gain.connect(output.lowpass);
+      output.lowpass.connect(output.pan ?? output.destination);
+    }
     const now = output.context.currentTime;
-    for (const [parameter, value] of [[output.gain.gain, next.gain], ...(output.pan ? [[output.pan.pan, next.pan]] : [])] as [AudioParam, number][]) {
+    const parameters: [AudioParam, number][] = [[output.gain.gain, next.gain]];
+    if (output.pan) parameters.push([output.pan.pan, next.pan]);
+    if (output.lowpass && next.lowpassHz !== undefined)
+      parameters.push([output.lowpass.frequency, spatialCutoff(next.lowpassHz, output.context)]);
+    for (const [parameter, value] of parameters) {
+      parameter.cancelScheduledValues(now);
+      parameter.setValueAtTime(parameter.value, now);
+      parameter.linearRampToValueAtTime(value, now + .03);
+    }
+  }
+
+  /** A continuous source filter, before the independent spatial bus. Existing
+   * scheduled sources are rerouted only when first opting in; their envelopes,
+   * start/stop times and playback offsets remain untouched. */
+  protected setVoiceFilter(gain: number, lowpassHz: number | null): void {
+    if (this.disposed) return;
+    const next = {gain: finite(gain, 1, 0, 1), lowpassHz: lowpassHz === null ? null : finite(lowpassHz, 14_000, 40, 14_000)};
+    if (this.voiceFilter?.gain === next.gain && this.voiceFilter.lowpassHz === next.lowpassHz) return;
+    this.voiceFilter = next;
+    // Choosing an equipment state while silent never allocates audio resources.
+    if (!this.isPlaying()) return;
+    const graph = this.soundGraph(), output = this.spatialOutput;
+    if (!graph || !output?.voiceGain || !output.voiceLowpass) return;
+    const now = graph.context.currentTime;
+    if (!Number.isFinite(now) || now < 0) { this.stop(); return; }
+    for (const [parameter, value] of [[output.voiceGain.gain, next.gain],
+      [output.voiceLowpass.frequency, spatialCutoff(next.lowpassHz, graph.context)]] as const) {
       parameter.cancelScheduledValues(now);
       parameter.setValueAtTime(parameter.value, now);
       parameter.linearRampToValueAtTime(value, now + .03);
@@ -213,7 +279,7 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
 
   private soundGraph(): SceneAudioGraph | null {
     const graph = this.owner.graph();
-    if (!graph || !this.spatial) return graph;
+    if (!graph || !this.spatial && !this.voiceFilter) return graph;
     if (this.spatialOutput && (this.spatialOutput.context !== graph.context || this.spatialOutput.destination !== graph.effects)) {
       for (const voice of [...this.voices]) this.stopVoice(voice, 0);
       this.releaseSpatialOutput();
@@ -221,18 +287,43 @@ export class GameSceneAudio implements SceneAudioPort, RecordedSceneAudioPort {
     if (!this.spatialOutput) {
       const gain = graph.context.createGain();
       const pan = typeof graph.context.createStereoPanner === "function" ? graph.context.createStereoPanner() : null;
-      gain.gain.value = this.spatial.gain;
-      if (pan) { pan.pan.value = this.spatial.pan; gain.connect(pan); pan.connect(graph.effects); }
-      else gain.connect(graph.effects);
-      this.spatialOutput = {context: graph.context, destination: graph.effects, gain, pan};
+      const lowpass = this.spatial?.lowpassHz === undefined ? null : this.createSpatialLowpass(graph.context, this.spatial.lowpassHz);
+      gain.gain.value = this.spatial?.gain ?? 1;
+      const output: AudioNode = lowpass ?? gain;
+      if (lowpass) gain.connect(lowpass);
+      if (pan) { pan.pan.value = this.spatial?.pan ?? 0; output.connect(pan); pan.connect(graph.effects); }
+      else output.connect(graph.effects);
+      this.spatialOutput = {context: graph.context, destination: graph.effects, gain, pan, lowpass, voiceGain: null, voiceLowpass: null};
     }
-    return {context: graph.context, effects: this.spatialOutput.gain};
+    const output = this.spatialOutput;
+    if (this.voiceFilter && !output.voiceGain) {
+      output.voiceGain = graph.context.createGain();
+      output.voiceLowpass = this.createSpatialLowpass(graph.context, this.voices.size ? null : this.voiceFilter.lowpassHz);
+      output.voiceGain.gain.value = this.voices.size ? 1 : this.voiceFilter.gain;
+      output.voiceGain.connect(output.voiceLowpass); output.voiceLowpass.connect(output.gain);
+      for (const voice of this.voices) {
+        const tail = voice.nodes[voice.nodes.length - 1];
+        tail.disconnect(); tail.connect(output.voiceGain);
+      }
+    }
+    return {context: graph.context, effects: output.voiceGain ?? output.gain};
   }
 
   private releaseSpatialOutput(): void {
+    this.spatialOutput?.voiceGain?.disconnect();
+    this.spatialOutput?.voiceLowpass?.disconnect();
     this.spatialOutput?.gain.disconnect();
+    this.spatialOutput?.lowpass?.disconnect();
     this.spatialOutput?.pan?.disconnect();
     this.spatialOutput = null;
+  }
+
+  private createSpatialLowpass(context: AudioContext, cutoff: number | null): BiquadFilterNode {
+    const filter = context.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = spatialCutoff(cutoff, context);
+    filter.Q.value = .707;
+    return filter;
   }
 
   private addSound(graph: SceneAudioGraph, sound: SceneAudioSound, loop: boolean, offset = 0): boolean {
