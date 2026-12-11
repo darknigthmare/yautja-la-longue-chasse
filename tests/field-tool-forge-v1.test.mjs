@@ -149,7 +149,9 @@ test("armory user interface uses physical forge gate and the existing durable co
   assert.match(panel,/data-field-tool-forge-v1/);
   assert.match(panel,/atForge=false/);
   assert.match(panel,/fieldToolForgeQuoteV1/);
-  assert.match(game,/forgeReinforcedFieldToolV1\(current,id,\{atForge:screen==="armory"\}\)/);
+  assert.match(game,/forgeReinforcedFieldToolV1\(current,id,context\)/);
+  assert.match(game,/atForge:screen==="armory"&&!!post,post/);
+  assert.match(game,/fieldToolPostPresenceV2\(current,/);
   assert.match(game,/persistSocialProgress\(\{profile:result.save.profile,inventory:result.save.inventory\}\)/);
   assert.equal((game.match(/<ConservationPanelV112 inventory=/g)||[]).length,2);
 });

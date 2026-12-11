@@ -1,4 +1,5 @@
 "use client";
+import type { FieldToolPostV2 } from "./systems/fieldToolPostV2";
 /**
  * V146 customisation workshop (campaign bible, "Personnalisation"):
  * per-piece colours in three zones plus light, glowing effects, skin pattern,
@@ -101,13 +102,16 @@ function earnedForSave(save: SaveGame) {
 export type CustomizationApplyV146 = (save: SaveGame) => SaveGame | null;
 
 export default function HunterPieceForgeV146({
-  save, disabled = false, allowEquipmentUpgrades = false, atFieldToolForge = false, onPreview, onInspectMask, onCommit, onToolUpgrade, onOpenGauntletLocker,
+  save, disabled = false, allowEquipmentUpgrades = false, atFieldToolForge = false, fieldToolPost, resolveFieldToolPost, onPreview, onInspectMask, onCommit, onToolUpgrade, onOpenGauntletLocker,
 }: {
   save: SaveGame;
   disabled?: boolean;
   allowEquipmentUpgrades?: boolean;
   /** The Homeworld forge; the ship quarter and medical lab do not receive this order. */
   atFieldToolForge?: boolean;
+  fieldToolPost?: FieldToolPostV2|null;
+  /** Re-read the live host at the actual commit, never trust the display snapshot. */
+  resolveFieldToolPost?: (current:SaveGame)=>FieldToolPostV2|null;
   /** Draft appearance for the preview; null restores the saved one. */
   onPreview?: (appearance: HunterAppearance | null) => void;
   /** Show the equipped draft mask when opening or changing its fit controls. */
@@ -856,16 +860,19 @@ export default function HunterPieceForgeV146({
               : "Amélioration d’arme non enregistrée. Vérifie la réserve et la chasse en cours.");
           }} />
       </>}
-      <FieldToolServicePanelV1 inventory={save.inventory} atForge={atFieldToolForge}
+      <FieldToolServicePanelV1 inventory={save.inventory} atForge={atFieldToolForge} post={fieldToolPost}
         disabled={disabled||!onToolUpgrade} onAction={(action,request)=>{
           const message=action==="tool-service-receive"?"Flaying Tool remis et renfort installé.":
+            action==="tool-service-take-charge"?"Commande reprise ici ; origine non consignée.":
             action==="tool-service-pause"?"Travail de forge suspendu.":action==="tool-service-resume"?"Travail repris sans frais.":"Geste de forge enregistré.";
           setMessage(onToolUpgrade?.(current=>{
-            const result=actFieldToolServiceV1(current,action,request,{atForge:atFieldToolForge});
+            const post=resolveFieldToolPost?.(current);
+            const result=actFieldToolServiceV1(current,action,request,{atForge:atFieldToolForge,
+              ...(resolveFieldToolPost?{post:post??null}:{})});
             return result.ok?result.save:null;
           },message)?message:"Geste non confirmé. Relis la commande au poste avant de poursuivre.");
         }} />
-      {onToolUpgrade && <FieldToolForgeV112 save={save} disabled={disabled} atForge={atFieldToolForge} onUpgrade={(apply, confirmation) => {
+      {onToolUpgrade && <FieldToolForgeV112 save={save} disabled={disabled} atForge={atFieldToolForge} resolveFieldToolPost={resolveFieldToolPost} onUpgrade={(apply, confirmation) => {
         setMessage(onToolUpgrade(apply, confirmation) ? confirmation : "Renfort non enregistré. Vérifie la réserve et la chasse en cours.");
       }} />}
       <p className={styles.note}>Prépare puis archive les prises de chasse pour remplir la réserve de la forge.
@@ -1049,10 +1056,11 @@ function WeaponForgeMaterialsV146({ save, disabled, huntBlocksUpgrade, onUpgrade
   </fieldset>;
 }
 
-function FieldToolForgeV112({ save, disabled, atForge, onUpgrade }: {
+function FieldToolForgeV112({ save, disabled, atForge, resolveFieldToolPost, onUpgrade }: {
   save: SaveGame;
   disabled: boolean;
   atForge: boolean;
+  resolveFieldToolPost?: (current:SaveGame)=>FieldToolPostV2|null;
   onUpgrade: (apply: CustomizationApplyV146, confirmation: string) => void;
 }) {
   const [material, setMaterial] = useState("");
@@ -1088,7 +1096,8 @@ function FieldToolForgeV112({ save, disabled, atForge, onUpgrade }: {
         : "Choisis la répartition ou un lot contenant assez d’os."}
     </small>
     <button type="button" data-forge-tool-apply disabled={disabled || !payment}
-      onClick={() => payment && onUpgrade(current => applyHunterForgeToolReinforcementV146(current, payment.quote, {atForge}), "Flaying Tool déposé. Matières payées ; trois gestes puis une remise restent nécessaires.")}>
+      onClick={() => payment && onUpgrade(current => applyHunterForgeToolReinforcementV146(current, payment.quote, {atForge,
+        ...(resolveFieldToolPost?{post:resolveFieldToolPost(current)}:{})}), "Flaying Tool déposé. Matières payées ; trois gestes puis une remise restent nécessaires.")}>
       Déposer l’outil et payer les matières
     </button>
   </fieldset>;

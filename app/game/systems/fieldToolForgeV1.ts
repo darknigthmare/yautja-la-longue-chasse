@@ -1,7 +1,7 @@
 import type { PlayerInventory, SaveGame } from "../types";
 import { fieldToolWearPerUseV112, normalizeHarvestInventoryV112,
 } from "./harvestInventoryV112";
-import { depositFieldToolServiceV1 } from "./fieldToolServiceV1";
+import { depositFieldToolServiceV1, type FieldToolServiceContextV1 } from "./fieldToolServiceV1";
 import { EXCHANGE_MATERIAL_SPECIES_V147, TROPHY_EXCHANGE_CLANS_V147 } from "./trophyUsagesV147";
 
 /**
@@ -77,7 +77,7 @@ export interface FieldToolForgeResultV1 {
 }
 
 export function forgeReinforcedFieldToolV1(
-  save: SaveGame, clanId: string, context: { atForge: boolean },
+  save: SaveGame, clanId: string, context: FieldToolServiceContextV1,
 ): FieldToolForgeResultV1 {
   const quote = fieldToolForgeQuoteV1(save.inventory, clanId, context.atForge);
   const refuse = (message: string): FieldToolForgeResultV1 => ({ ok: false, save, message });
