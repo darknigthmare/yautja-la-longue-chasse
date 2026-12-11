@@ -5,15 +5,14 @@
 import type { ArmorId, SaveGame, UpgradeLevel } from "../types";
 import type { SaveWriteFailure, SaveWriteResult, SaveWriteReconciliation } from "../save";
 import type { HunterPieceIdV146 } from "../hunterPiecesV146";
-import { normalizeHarvestInventoryV112, type HarvestInventoryV112 } from "./harvestInventoryV112";
+import { normalizeHarvestInventoryV112, harvestArchiveKeyV285, type HarvestInventoryV112 } from "./harvestInventoryV112";
 import { payRepairFromArchiveV146, repairCostV146, repairPieceV146 } from "./hunterCustomizationV146";
 import { quoteUpgrade } from "./arsenal";
 import { ownsFieldToolV111 } from "./fieldToolsV111";
 
 type ArchivedMaterialV146 = HarvestInventoryV112["archive"][number];
 
-export const forgeMaterialKeyV146 = ({ speciesId, partId }: ArchivedMaterialV146): string =>
-  JSON.stringify([speciesId, partId]);
+export const forgeMaterialKeyV146 = (entry: ArchivedMaterialV146): string => harvestArchiveKeyV285(entry);
 
 export const FORGE_COMBINED_LOTS_V146 = "combined-lots";
 

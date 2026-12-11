@@ -1,0 +1,82 @@
+✔ native new anatomical choices really settle in the bag for five prey families (85.089689ms)
+✔ a child followed by its parent retains missing anatomy through field, checkpoint and preview (21.681396ms)
+✔ occasional native victory holds the actual received specimen and emits one audible roar (23.421257ms)
+✖ pause and resume retain the same victory pose and never repeat its crossed voice marker (26.149668ms)
+✔ movement and damage cancel presentation immediately while preserving the rewarded item (60.487636ms)
+✔ a nearby live threat suppresses automatic celebration and forged bag identity draws nothing (39.183936ms)
+✔ small source masks and the held part switch at the same admitted release marker (4.945567ms)
+✔ native secondary trophies and field anatomy cannot award the same xenomorph head in either order (26.127675ms)
+✔ native shared anatomy rechecks the final gesture and cancels an incompatible field operation on resume (16.162649ms)
+✔ native historical equipment remains independent of the body anatomy it is attached to (12.019657ms)
+✔ inspected synthetic and xenomorph death sprites keep their body and share the real cut socket (8.653508ms)
+✔ workshop stages retain a different registered geometry for every admitted prey family (20.188898ms)
+✔ workshop displays real absent components and never replaces a partial head with its intact image (3.011486ms)
+✔ unknown glyphs stay absent and optional descriptive SVGs expose an accessible label (0.649725ms)
+✔ registered source masks intersect for parent and child without toggling missing pixels back on (0.356815ms)
+✔ a lowered long trophy keeps every segment length and rests above the real floor in both directions (4.418707ms)
+✔ native quick/careful clocks, preview quality and settled specimen agree without changing the existing main trophy (88.449362ms)
+✔ each native held piece and corpse mask switch together at the admitted method’s release boundary (36.690176ms)
+✔ interrupting a careful native take cancels its hand attachment without an inventory reward or anatomical receipt (8.019739ms)
+✔ a saved native careful operation resumes the same method, duration, choreography and progress (10.373848ms)
+✔ suspended careful work uses the actual neck, mirrored support side and existing world attachment (67.853464ms)
+✔ one raw native body can be carried, hung and carefully flayed in place without creating a duplicate body (65.350829ms)
+✔ removing the human forearm masks only its measured source and never redraws it during sway (2.078027ms)
+✔ native human exposure is local to normal vision and includes both articulated forearms (1.47363ms)
+✔ four held anatomy choices use distinct native sources and leave inherited Canvas state unchanged (1.250756ms)
+✔ reduced gore and missing images keep a nontextured part marker, without inventing anatomical textures (0.664236ms)
+✔ the detailed workshop art is restricted to the same 34 allowed human skull sources across the actual enemy catalogs (50.505066ms)
+✔ default and explicit reduced violence omit anatomical resources for raw, prepared and archived human previews (235.728253ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 27
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12458.168258
+
+✖ failing tests:
+
+test at tests/hunt-anatomy-native-v282.test.mjs:159:1
+✖ pause and resume retain the same victory pose and never repeat its crossed voice marker (26.149668ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+
+    {
+      duration: 3.5,
+      elapsed: 0.9000000000000002,
+      entryHeldRotation: -0.06,
+      entryPose: {
+  ...
+          handFront: 0,
+  +       head: 0.020000000000000025,
+  -       head: 0.02000000000000002,
+          legBackLower: -0.538707138264265,
+          legBackUpper: 0.2986245605076914,
+          legFrontLower: 0.42892749021089077,
+          legFrontUpper: -0.21693082377970452,
+          pelvis: 0,
+  +       torso: 0.014999999999999989
+  -       torso: 0.01499999999999999
+        },
+        rootOffset: {
+          x: 9.094947017729282e-13,
+          y: 4.999999999999545
+        }
+
+      at TestContext.<anonymous> (file:///workspace/scratch/ca73ac7f3d23/yautja-gore-v282/tests/hunt-anatomy-native-v282.test.mjs:168:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { version: 1, receiptId: 'jungle-vey:0:body:head', specimenId: 'jungle-vey:0:body:head', sourceId: 'jungle-vey:0:body', speciesId: 'colonial-marine', partId: 'head', shape: 'head', variant: 'raise', elapsed: 0.9000000000000002, duration: 3.5, roarConsumed: true, origin: { x: 1100, y: 508 }, facing: 1, startHealth: 160, startDamage: 0, entryPose: { rootOffset: [Object], joints: [Object] }, entryHeldRotation: -0.06 },
+    expected: { version: 1, receiptId: 'jungle-vey:0:body:head', specimenId: 'jungle-vey:0:body:head', sourceId: 'jungle-vey:0:body', speciesId: 'colonial-marine', partId: 'head', shape: 'head', variant: 'raise', elapsed: 0.9000000000000002, duration: 3.5, roarConsumed: true, origin: { x: 1100, y: 508 }, facing: 1, startHealth: 160, startDamage: 0, entryPose: { rootOffset: [Object], joints: [Object] }, entryHeldRotation: -0.06 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

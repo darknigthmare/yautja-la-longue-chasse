@@ -14,6 +14,7 @@ export * from './app/game/systems/huntRitesRuntimeV77';
 export * from './app/game/systems/harvestInventoryV112';
 export * from './app/game/systems/anatomyHarvestV112';
 export * from './app/game/systems/huntRiteMethodsV281';
+export {anatomyProfileForSpeciesV282} from './app/game/systems/anatomyProfilesV282';
 export {default as Menu} from './app/game/HuntRitesMenuV77';
 `,resolveDir:process.cwd(),loader:'tsx'},bundle:true,write:false,platform:'node',format:'cjs',jsx:'automatic',
   loader:{'.module.css':'empty'},external:['react','react/jsx-runtime','react-dom'],logLevel:'silent'});
@@ -23,7 +24,7 @@ const api=loaded.exports;
 const plain=value=>JSON.parse(JSON.stringify(value));
 function scene(condition=100,species='hell-hound-stalker'){
   const proof={id:'body',sourceEnemyId:species,label:'Proie de contrôle',
-    kind:api.HUMAN_SKULL_PREY_IDS_V270.includes(species)?'human':'beast',x:130,y:600,
+    kind:api.anatomyProfileForSpeciesV282(species)?.kind??(api.HUMAN_SKULL_PREY_IDS_V270.includes(species)?'human':'beast'),x:130,y:600,
     defeated:true,active:true,health:0,worthy:true,protectedPrey:false,defeatedAt:1,integrity:84,massKg:70};
   const facts={grounded:true,climbing:false,blocked:false,reachable:true,toolOwned:true};
   const supports=[{id:'hook',x:140,y:450,suitable:true,maximumMass:170}];
@@ -168,6 +169,7 @@ test('every species part shares its catalogue work clock across preview, saved p
     const method=selectedMethod??api.defaultHuntRiteMethodV281(part.action);
     const expected=legacy*(method===undefined?1:api.HUNT_RITE_METHOD_TIME_V281[method]);
     const partPreview=f.menu().parts.find(value=>value.action===part.action);
+    assert.ok(partPreview,species+':'+part.partId+' is offered for its real actor kind');
     const preview=selectedMethod===undefined?partPreview:partPreview.methodsV281.find(entry=>entry.method===selectedMethod);
     assert.equal(preview.seconds,expected);
     assert.equal(f.start(part.action,selectedMethod).accepted,true);
@@ -187,18 +189,24 @@ test('every species part shares its catalogue work clock across preview, saved p
 });
 
 test('finite anatomical stock is tied to irreversible source receipts and survives serialization',()=>{
-  const f=scene();assert.deepEqual(plain(f.menu().stock),{total:2,remaining:2});
+  const f=scene();assert.deepEqual(plain(f.menu().stock),{total:5,remaining:5});
   f.complete('analyze');f.complete('flay');f.complete('harvest-hide');
   const expected=plain(f.state.specimensV112[0]);
-  assert.deepEqual(plain(f.menu().stock),{total:2,remaining:1});
+  assert.deepEqual(plain(f.menu().stock),{total:5,remaining:4});
   assert.equal(f.menu().parts.find(part=>part.action==='harvest-hide').harvested,true);
   assert.equal(f.start('harvest-hide').accepted,false);
   const restored=api.normalizeRitesOfHuntV77(JSON.parse(JSON.stringify(f.state)),f.state.runId,f.state.missionId);
   assert.ok(restored);f.state=restored;
   assert.deepEqual(plain(f.state.specimensV112[0]),expected);
-  assert.deepEqual(plain(f.menu().stock),{total:2,remaining:1});
-  f.complete('harvest-tissue');assert.deepEqual(plain(f.menu().stock),{total:2,remaining:0});
-  assert.equal(f.state.specimensV112.length,2);assert.equal(f.uses(),3);
+  assert.deepEqual(plain(f.menu().stock),{total:5,remaining:4});
+  for(const [index,action] of ['harvest-tissue','harvest-tooth','harvest-jaw','harvest-claw'].entries()){
+    f.complete(action);assert.deepEqual(plain(f.menu().stock),{total:5,remaining:3-index});
+  }
+  assert.equal(f.state.specimensV112.length,5);assert.equal(f.uses(),6);
+  assert.equal(new Set(f.state.specimensV112.map(item=>item.id)).size,5);
+  assert.deepEqual(plain(f.state.specimensV112.find(item=>item.partId==='jaw').anatomyV282.excludedPartIds),['tooth']);
+  const final=plain(f.state);assert.equal(f.start('harvest-tooth').accepted,false);
+  assert.deepEqual(plain(f.state),final,'The jaw cannot recreate its previously collected tooth');
 });
 
 test('the actual menu exposes physical refusals, tool cost, stock and a named progress control',()=>{
@@ -206,7 +214,7 @@ test('the actual menu exposes physical refusals, tool cost, stock and a named pr
   const markup=renderToStaticMarkup(createElement(api.Menu,{menu:f.menu(),onOpen(){},onClose(){},onAction(){}}));
   assert.match(markup,/data-rite-worksite-v112/);assert.match(markup,/Un obstacle sépare la proie/);
   assert.match(markup,/data-rite-tool-preview-v112/);assert.match(markup,/État : 40\/100/);
-  assert.match(markup,/35\/100/);assert.match(markup,/data-rite-stock-v112="true">Choix de prélèvement restants : 2 \/ 2/);
+  assert.match(markup,/35\/100/);assert.match(markup,/data-rite-stock-v112="true">Choix de prélèvement restants : 5 \/ 5/);
   const flay=/<button\b[^>]*data-rite-action-v112="flay"[^>]*>/.exec(markup)?.[0];
   assert.ok(flay);assert.match(flay,/disabled/);
   const described=/aria-describedby="([^"]+)"/.exec(flay)?.[1].split(' ');

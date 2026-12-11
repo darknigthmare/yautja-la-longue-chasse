@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "scope": "Native Canvas zoom 8 of exact death-cell pixels and four work contacts.",
+  "baseCommit": "7f7c6b76bdf4554be04779d9360c9ca4f11fd86d",
+  "limitations": [
+    "Technical source-point inspection, not gameplay or human artistic approval.",
+    "Contact registration does not expose hidden anatomy or establish a removable source mask."
+  ],
+  "sources": [
+    {
+      "speciesId": "bad-blood-duelist",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/bad-blood-duelist-sheet.png",
+      "sha256": "0a5c0bd72b7ac615ffc46c72ed137c6bc932b9b73f9f68138982f549a0820d4b",
+      "points": [
+        {
+          "partId": "mandible",
+          "x": 184,
+          "y": 173
+        }
+      ],
+      "observation": "Lower mandible is hidden by the biomask. This is the lower mask/face contact; no removal polygon.",
+      "inspection": {
+        "file": "bad-blood-duelist-work-points.png",
+        "width": 920,
+        "height": 738,
+        "sha256": "8d8a9f1f74bf74b186ad8f2cd2daa0c087cb0ab5cf1c553f01a1bd3ef3db24a9"
+      }
+    },
+    {
+      "speciesId": "xeno-drone",
+      "path": "/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+      "sha256": "5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9",
+      "points": [
+        {
+          "partId": "jaw",
+          "x": 183,
+          "y": 170
+        }
+      ],
+      "observation": "Inner mechanism is not exposed. This is the lower mouth boundary below the dome; no removal polygon.",
+      "inspection": {
+        "file": "xeno-drone-work-points.png",
+        "width": 720,
+        "height": 690,
+        "sha256": "968c3b0f231abcd832ab26fbf4d0216ee0cad1ba0e9543f9da200944eada5482"
+      }
+    },
+    {
+      "speciesId": "weyland-synth",
+      "path": "/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png",
+      "sha256": "33f43fc22a82f48dfa9d90f89878a8d59c6f1759e3316e79437b8c58f62ba752",
+      "points": [
+        {
+          "partId": "eye",
+          "x": 134,
+          "y": 81
+        },
+        {
+          "partId": "component",
+          "x": 111,
+          "y": 105
+        }
+      ],
+      "observation": "Eye work uses the near face of the kneeling pose. Component uses the existing V283 torso surface, not a visible internal module.",
+      "inspection": {
+        "file": "weyland-synth-work-points.png",
+        "width": 880,
+        "height": 930,
+        "sha256": "5863239fd3f206fe5a6ae8f9db3d9bb1157b242cb785de1349ac6a3cd949ca21"
+      }
+    }
+  ]
+}

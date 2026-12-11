@@ -1,0 +1,26 @@
+Starting TypeScript worker remaining: 6 target(s), base 7f7c6b76bdf4554be04779d9360c9ca4f11fd86d
+{"kind":"typescript-memory","worker":"remaining","stage":"beforeCreateProgram","seconds":0.415038218,"rss":105697280,"heapTotal":25993216,"heapUsed":17487008,"external":31559626,"arrayBuffers":9259475}
+{"kind":"typescript-memory","worker":"remaining","stage":"afterCreateProgram","seconds":3.677142571,"rss":908701696,"heapTotal":799289344,"heapUsed":709255528,"external":39763243,"arrayBuffers":2466132}
+Checked app/game/AnatomyTrophyGlyphV282.tsx
+Checked app/game/ConservationSpecimenV271.tsx
+Checked app/game/HuntCanvas.tsx
+Checked app/game/systems/huntCorpseSourceWorkPointsV284.ts
+Checked app/game/systems/huntTrophySpriteArtV284.ts
+Checked app/game/systems/huntTrophySpriteDataV284.ts
+{"kind":"typescript-memory","worker":"remaining","stage":"afterDiagnostics","seconds":9.906185579,"rss":1293398016,"heapTotal":1167880192,"heapUsed":1055381928,"external":43946367,"arrayBuffers":6649256}
+{
+  "status": "PASS",
+  "checkedFiles": 6,
+  "sourceFiles": 1125,
+  "diagnostics": [],
+  "changedDuringCheck": [],
+  "uncheckedTargets": [],
+  "workers": [
+    {
+      "id": "remaining",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

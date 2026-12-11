@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "version": "V286",
+  "artStatus": "generated-review-draft",
+  "createdAt": "2026-12-11T15:20:53.981Z",
+  "identity": {
+    "speciesId": "bad-blood-duelist",
+    "partId": "mandible",
+    "stage": "raw",
+    "excludedPartIds": [
+      "tooth"
+    ]
+  },
+  "semanticDecision": {
+    "catalogue": "app/game/systems/anatomyProfilesV282.ts",
+    "geometry": "app/game/systems/anatomyTrophyGeometryV282.ts",
+    "parentSlot": "left-lower-mandible",
+    "removedResourceId": "selected-tooth",
+    "proceduralShape": "mandible-tooth",
+    "decision": "Remove the single large ivory terminal tusk emerging from the lower collar. Retain the mandibular support and its existing collar; leave the tooth socket empty. No other tooth is selected or removed.",
+    "approximateSourceToothRoot": {
+      "x": 590,
+      "y": 900
+    },
+    "sourceToothTip": {
+      "x": 400,
+      "y": 1260
+    },
+    "sourceWholeHeadSelector": "predatorHead index 2: selected lower-left mandible"
+  },
+  "source": {
+    "path": "public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+    "sha256": "2e02768c99bccee73dedae66709502837cb17ebc6fcfebb138b690d6c13e5a58",
+    "bytes": 1428393,
+    "imageWidth": 1024,
+    "imageHeight": 1536,
+    "alphaBounds": {
+      "left": 267,
+      "top": 124,
+      "width": 408,
+      "height": 1155
+    },
+    "alphaBoundsThreshold": 24,
+    "pivot": {
+      "x": 520,
+      "y": 238
+    },
+    "tip": {
+      "x": 400,
+      "y": 1260
+    },
+    "referenceHeightAtSize62": 9.98293
+  },
+  "generation": {
+    "tool": "image_gen.imagegen",
+    "mode": "referenced-edit",
+    "prompt": "Use case: precise-object-edit. Asset type: transparent game inventory sprite, a single RAW left lower Bad Blood Yautja mandible. Input image is the EXACT edit target, not a loose style reference. Make one narrowly localized change: remove ONLY the large ivory curved terminal tusk/selected tooth that emerges from the lower scaly collar around x590,y900 and curves to x400,y1260 on the 1024x1536 source. Leave an empty recessed tooth socket inside the existing lower collar; no replacement tooth, no stump of ivory, no detached tooth elsewhere. Preserve the entire remaining S-curved ochre/scaly mandibular support, the top cut base, the existing texture, ridges, spots, tiny existing fluid details, and lighting as closely as possible. Do not add blood, wounds, tissue, gore, teeth, decorations or other objects. Crucial framing invariant: retain the original 1024x1536 canvas, original scale, original position, original orientation, and all original margins. Do not enlarge or recenter the shortened piece; the region formerly occupied by the tusk below approximately y960 must now be transparent empty space. The surviving support must occupy approximately x267..675 and y124..960; the attachment anchor at (520,238) must stay in the same place. Keep the same realistic hand-painted sprite style and muted colors. Actual transparent background with alpha; no colored backdrop, checkerboard, added shadow, labels or watermark. Output only this one edited RAW sprite.",
+    "referencedImagePaths": [
+      "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png"
+    ],
+    "transparentBackground": true,
+    "originalOutputPath": "/workspace/scratch/d052a02814c0/generated_images/exec-9b0b002a-fdbc-4d92-884c-89c7f03ab4aa.png",
+    "outputCopiedWithoutPixelEditing": true,
+    "cliUsed": false
+  },
+  "output": {
+    "path": "public/game/assets/v286/hunt-trophy-art/raw-badblood-left-mandible-without-tooth.png",
+    "sha256": "3350c6045711886d44e92cffb62ea35c099eefb67ab328dfaf05c7818e794470",
+    "bytes": 1236386,
+    "imageWidth": 1024,
+    "imageHeight": 1536,
+    "mode": "RGBA",
+    "alphaBounds": {
+      "left": 267,
+      "top": 123,
+      "width": 411,
+      "height": 830
+    },
+    "alphaBoundsThreshold": 24,
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "fullyTransparentPixels": 1392784,
+    "fullyOpaquePixels": 0,
+    "alpha24PixelsBelowY1000": 0
+  },
+  "placementCandidates": {
+    "pivot": {
+      "x": 520,
+      "y": 238,
+      "alpha": 253,
+      "kind": "same-parent-attachment-point"
+    },
+    "tip": {
+      "x": 400,
+      "y": 1260,
+      "alpha": 0,
+      "kind": "inherited-virtual-axis-endpoint"
+    },
+    "visibleSocketCenter": {
+      "x": 590,
+      "y": 920,
+      "alpha": 252,
+      "kind": "candidate-visible-empty-socket"
+    },
+    "visibleLowerSupportEdge": {
+      "x": 590,
+      "y": 940,
+      "alpha": 252,
+      "kind": "candidate-visible-edge-not-orientation-axis"
+    },
+    "orientation": "Keep the parent pivot-to-tip axis even though its endpoint is now transparent. Do not orient from the shorter visible edge.",
+    "scale": "Keep the parent source-pixel scale derived from the intact parent. Do not normalize the shorter alpha height to the intact display height."
+  },
+  "measurement": {
+    "method": "Pillow RGBA decode and NumPy read-only measurements; no output PNG was re-encoded or altered by script.",
+    "preservedSupportRegion": {
+      "left": 0,
+      "top": 0,
+      "width": 1024,
+      "height": 860
+    },
+    "supportMaskThreshold": 24,
+    "supportMaskIoU": 0.988892618283981,
+    "supportCentroidDisplacementPixels": {
+      "x": 0.38032329893650285,
+      "y": 0.3324422566636258
+    },
+    "rowEdgeComparisonYRange": [
+      160,
+      860
+    ],
+    "rowEdgeAbsoluteDisplacementMedianPx": 1,
+    "rowEdgeAbsoluteDisplacementP95Px": 4,
+    "exactRGBAMatchFractionVisibleSupport": 0.000031427368209331415,
+    "meanAbsoluteRGBDifferenceVisibleSupport": 13.241194575217216,
+    "sourceAlpha24PixelsBelowY1000": 23743,
+    "outputAlpha24PixelsBelowY1000": 0
+  },
+  "review": {
+    "inspectedReferenceAndOutput": true,
+    "retainedCanvasDimensions": true,
+    "obviousRecenterOrEnlargement": false,
+    "singleTerminalToothRemoved": true,
+    "emptySocketVisible": true,
+    "remainingSupportRecognizable": true,
+    "noExtraObjectsOrTeethObserved": true,
+    "stageSpecific": "Original raw top-cut treatment and existing fluid cue remain; no new gore was requested.",
+    "quality": "Suitable generated draft for parent-relative placement review; human artistic approval remains pending.",
+    "deviations": [
+      "The image generator reinterpreted texture and color throughout the support. This is not a pixel-identical localized edit.",
+      "The alpha>=24 envelope is 411px wide versus 408px for the intact parent; preserved-support median row-edge displacement is 1px and P95 is 4px.",
+      "Low-alpha residual edge/halo pixels exist, as in the parent. Bounds and placement measurements use alpha>=24.",
+      "The apparent height decreases intentionally because the terminal tusk is absent; the remaining piece must not be enlarged."
+    ],
+    "limitations": "No registry, runtime, browser, test, source-cell or canonical approval claim is made by this art-only handoff."
+  }
+}

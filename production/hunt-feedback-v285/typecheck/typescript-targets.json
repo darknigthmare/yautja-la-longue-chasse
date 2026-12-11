@@ -1,0 +1,40 @@
+{
+  "baseRef": "HEAD",
+  "base": "5b7d112d05c21a0375431c5bbcd84f374ad9324c",
+  "head": "5b7d112d05c21a0375431c5bbcd84f374ad9324c",
+  "targets": [
+    "app/game/ConservationPanelV112.tsx",
+    "app/game/ConservationSpecimenV271.tsx",
+    "app/game/HunterPieceForgeV146.tsx",
+    "app/game/systems/harvestInventoryV112.ts",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+    "app/game/systems/huntTrophySpriteDataV284.ts",
+    "app/game/systems/huntTrophySpriteDataV285.ts",
+    "app/game/systems/hunterCustomizationPersistenceV146.ts"
+  ],
+  "sourceSha256": {
+    "app/game/ConservationPanelV112.tsx": "95c1be7df829ef00f85e602b0c24e70d0b1efc96ae59ea3ef64fbd5cc37ee749",
+    "app/game/ConservationSpecimenV271.tsx": "1b1a66b91bdf4fbfdbff27bf2f421c0a994a13ffdf65d1d2623c9055af424a4a",
+    "app/game/HunterPieceForgeV146.tsx": "4c1218014f9c84b38b5d7d349a966bddaffd8dcfe732860929436976ede9e275",
+    "app/game/systems/harvestInventoryV112.ts": "304d90c62970fb9c36f2e84f9807c9198531d0f80e77f53f561ca83504d49cb5",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts": "78a2bd4a1d756a80c53badf12f2111d5263be1e18873723c242a912f16fcd80c",
+    "app/game/systems/huntTrophySpriteDataV284.ts": "ea21f5f3005298aa88e52f60832e1dd7d33356e45ba1d178da6a90d4ccff538b",
+    "app/game/systems/huntTrophySpriteDataV285.ts": "aeaa73ab32c786503dc6cef2c7473caaab718a11631eb5c8513d513ec63310db",
+    "app/game/systems/hunterCustomizationPersistenceV146.ts": "2fe42de73f1003aac2886b8abd3eab048c9150cad9a274ac27d5ba43ab369018"
+  },
+  "workers": [
+    {
+      "id": "remaining",
+      "targets": [
+        "app/game/ConservationPanelV112.tsx",
+        "app/game/ConservationSpecimenV271.tsx",
+        "app/game/HunterPieceForgeV146.tsx",
+        "app/game/systems/harvestInventoryV112.ts",
+        "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+        "app/game/systems/huntTrophySpriteDataV284.ts",
+        "app/game/systems/huntTrophySpriteDataV285.ts",
+        "app/game/systems/hunterCustomizationPersistenceV146.ts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "status": "generated-and-inspected; runtime-registration-pending",
+  "measurementTool": "sharp, raw alpha channel",
+  "alphaThreshold": 24,
+  "notes": [
+    "Files are exact byte copies of image_gen outputs. No image editing, resampling, matting or colour changes were performed.",
+    "Zero-alpha RGB colours are not visible content; transparency is measured from the alpha channel.",
+    "Proposed anchors are art integration candidates, not an in-game validation.",
+    "These are original adaptations of repository artwork. No film-exact anatomy or human artistic approval is claimed."
+  ],
+  "assets": [
+    {
+      "file": "raw-badblood-left-mandible.png",
+      "path": "public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+      "speciesId": "bad-blood-duelist",
+      "partId": "mandible",
+      "stage": "raw",
+      "sha256": "2e02768c99bccee73dedae66709502837cb17ebc6fcfebb138b690d6c13e5a58",
+      "bytes": 1428393,
+      "width": 1024,
+      "height": 1536,
+      "hasAlpha": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "zero": 1345239,
+        "partial": 227625,
+        "opaque": 0,
+        "alpha240": 200609,
+        "transparentFraction": 0.85528,
+        "visibleFraction": 0.14472,
+        "edgePixelsAtThreshold24": 0
+      },
+      "alphaBounds": {
+        "threshold": 24,
+        "x": 267,
+        "y": 124,
+        "width": 408,
+        "height": 1155
+      },
+      "transparentMargins": {
+        "left": 267,
+        "top": 124,
+        "right": 349,
+        "bottom": 257
+      },
+      "proposedAnchor": {
+        "x": 520,
+        "y": 238,
+        "alpha": 253,
+        "role": "solid proximal grip point",
+        "validatedAtRuntime": false
+      },
+      "visualInspection": {
+        "tool": "view_image",
+        "singleObject": true,
+        "wholeObject": true,
+        "subjectMatchesRequestedSlot": true,
+        "canonicalApproval": false
+      },
+      "transformations": []
+    },
+    {
+      "file": "raw-xeno-drone-inner-jaw.png",
+      "path": "public/game/assets/v284/hunt-trophy-art/raw-xeno-drone-inner-jaw.png",
+      "speciesId": "xeno-drone",
+      "partId": "jaw",
+      "stage": "raw",
+      "sha256": "ac70a1cd88586663e4d69d4f782eb993fd605af333f7017dd573d056024c3c2c",
+      "bytes": 1219027,
+      "width": 1024,
+      "height": 1536,
+      "hasAlpha": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 254,
+        "zero": 1393251,
+        "partial": 179613,
+        "opaque": 0,
+        "alpha240": 166093,
+        "transparentFraction": 0.885805,
+        "visibleFraction": 0.114195,
+        "edgePixelsAtThreshold24": 0
+      },
+      "alphaBounds": {
+        "threshold": 24,
+        "x": 339,
+        "y": 134,
+        "width": 376,
+        "height": 1219
+      },
+      "transparentMargins": {
+        "left": 339,
+        "top": 134,
+        "right": 309,
+        "bottom": 183
+      },
+      "proposedAnchor": {
+        "x": 496,
+        "y": 300,
+        "alpha": 252,
+        "role": "solid proximal grip point",
+        "validatedAtRuntime": false
+      },
+      "visualInspection": {
+        "tool": "view_image",
+        "singleObject": true,
+        "wholeObject": true,
+        "subjectMatchesRequestedSlot": true,
+        "canonicalApproval": false
+      },
+      "transformations": []
+    },
+    {
+      "file": "raw-weyland-synth-optic.png",
+      "path": "public/game/assets/v284/hunt-trophy-art/raw-weyland-synth-optic.png",
+      "speciesId": "weyland-synth",
+      "partId": "eye",
+      "stage": "raw",
+      "sha256": "45f1309c62302aee4ffea6ef08dcb391a396645478f9777b3222abef30ee2416",
+      "bytes": 910175,
+      "width": 1199,
+      "height": 1312,
+      "hasAlpha": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero": 1227186,
+        "partial": 345685,
+        "opaque": 217,
+        "alpha240": 330201,
+        "transparentFraction": 0.780113,
+        "visibleFraction": 0.219887,
+        "edgePixelsAtThreshold24": 0
+      },
+      "alphaBounds": {
+        "threshold": 24,
+        "x": 296,
+        "y": 121,
+        "width": 600,
+        "height": 978
+      },
+      "transparentMargins": {
+        "left": 296,
+        "top": 121,
+        "right": 303,
+        "bottom": 213
+      },
+      "proposedAnchor": {
+        "x": 575,
+        "y": 436,
+        "alpha": 252,
+        "role": "solid proximal grip point",
+        "validatedAtRuntime": false
+      },
+      "visualInspection": {
+        "tool": "view_image",
+        "singleObject": true,
+        "wholeObject": true,
+        "subjectMatchesRequestedSlot": true,
+        "canonicalApproval": false
+      },
+      "transformations": []
+    },
+    {
+      "file": "raw-weyland-synth-secondary-coupler.png",
+      "path": "public/game/assets/v284/hunt-trophy-art/raw-weyland-synth-secondary-coupler.png",
+      "speciesId": "weyland-synth",
+      "partId": "component",
+      "stage": "raw",
+      "sha256": "59b29bba141d714f072542e749b4ce3b3067353a6510656bef5f0c0d3a763ec9",
+      "bytes": 971247,
+      "width": 1312,
+      "height": 1199,
+      "hasAlpha": true,
+      "alpha": {
+        "minimum": 0,
+        "maximum": 255,
+        "zero": 1205175,
+        "partial": 367477,
+        "opaque": 436,
+        "alpha240": 345317,
+        "transparentFraction": 0.766121,
+        "visibleFraction": 0.233879,
+        "edgePixelsAtThreshold24": 0
+      },
+      "alphaBounds": {
+        "threshold": 24,
+        "x": 310,
+        "y": 148,
+        "width": 662,
+        "height": 940
+      },
+      "transparentMargins": {
+        "left": 310,
+        "top": 148,
+        "right": 340,
+        "bottom": 111
+      },
+      "proposedAnchor": {
+        "x": 626,
+        "y": 196,
+        "alpha": 252,
+        "role": "solid proximal grip point",
+        "validatedAtRuntime": false
+      },
+      "visualInspection": {
+        "tool": "view_image",
+        "singleObject": true,
+        "wholeObject": true,
+        "subjectMatchesRequestedSlot": true,
+        "canonicalApproval": false
+      },
+      "transformations": []
+    }
+  ]
+}

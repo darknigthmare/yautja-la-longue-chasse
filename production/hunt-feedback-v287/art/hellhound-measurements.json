@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "version": "V287",
+  "originCommit": "23c9fd6984a389f34b1eec67e8bc7f662b3c418f",
+  "createdAt": "2026-12-11 16:11:40 UTC",
+  "alphaThreshold": 24,
+  "coordinateSystem": "Original PNG pixels; top-left origin, x rightward and y downward.",
+  "landmarkUncertainty": "Visible crown anchors are author-selected surface landmarks, not a reconstruction of the hidden tooth root. Source and output samples are inside opaque material (alpha >= 244).",
+  "assets": [
+    {
+      "id": "raw-hell-hound-selected-tooth",
+      "stage": "raw",
+      "path": "public/game/assets/v287/hunt-trophy-art/raw-hell-hound-selected-tooth.png",
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-d872fb9b-3437-4f68-b949-8178e7ef4d2e.png",
+      "copiedByteForByte": true,
+      "measurements": {
+        "sha256": "701dec172be64a6b51bb41ad71482d30ed92c081bf96f2e603056faf322cff94",
+        "gitBlobSha": "116fca986cd3f8d3ba1461834e598a3a6ef7e752",
+        "bytes": 97684,
+        "imageWidth": 1254,
+        "imageHeight": 1254,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 383,
+          "top": 702,
+          "width": 92,
+          "height": 268
+        },
+        "alphaThreshold": 24,
+        "transparentFraction": 0.9897419167754096,
+        "occupiedPixels": 14943,
+        "edgePixelsAtLeast24": 0,
+        "maxBorderAlpha": 0
+      },
+      "source": {
+        "path": "public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+        "measurements": {
+          "sha256": "8fb5971eacd713d23b0df630fd0da4841cda2a9f5be40c2b6e8979e2042a5918",
+          "gitBlobSha": "5e40be7989bb71d33fea139bf8aeead3b9148de1",
+          "bytes": 898959,
+          "imageWidth": 1254,
+          "imageHeight": 1254,
+          "mode": "RGBA",
+          "alphaBounds": {
+            "left": 200,
+            "top": 103,
+            "width": 946,
+            "height": 955
+          },
+          "alphaThreshold": 24,
+          "transparentFraction": 0.7916758875585368,
+          "occupiedPixels": 310891,
+          "edgePixelsAtLeast24": 0,
+          "maxBorderAlpha": 1
+        }
+      },
+      "selectionGuide": {
+        "path": "public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png",
+        "sha256": "a255e143bc560ba4e7f2ce8420733ff18888accb766154f7f5405eade28d7c39"
+      },
+      "points": {
+        "sourceRoot": {
+          "x": 415,
+          "y": 943,
+          "alpha": 253,
+          "rgb": [
+            55,
+            39,
+            28
+          ]
+        },
+        "sourceTip": {
+          "x": 464,
+          "y": 707,
+          "alpha": 250,
+          "rgb": [
+            225,
+            207,
+            188
+          ]
+        },
+        "outputRoot": {
+          "x": 408,
+          "y": 959,
+          "alpha": 252,
+          "rgb": [
+            61,
+            41,
+            28
+          ]
+        },
+        "outputTip": {
+          "x": 464,
+          "y": 707,
+          "alpha": 252,
+          "rgb": [
+            213,
+            195,
+            174
+          ]
+        }
+      },
+      "calibration": {
+        "parentPixelWorldScaleAtSize62": 0.009329002551816951,
+        "sourceVisibleAxisLengthPixels": 241.03319273494262,
+        "outputVisibleAxisLengthPixels": 258.14724480420085,
+        "sourceVisibleAxisLengthWorldAtSize62": 2.2485992700968667,
+        "outputPixelWorldScaleAtSize62": 0.008710529805585883,
+        "uprightRotationRadians": 2.922923707715851,
+        "outputProjectedBoundsHeightPixels": 281.57573424861573,
+        "referenceHeightAtSize62": 2.452673825702297,
+        "physicalAxisResidual": 0
+      }
+    },
+    {
+      "id": "cleaned-hell-hound-selected-tooth",
+      "stage": "cleaned",
+      "path": "public/game/assets/v287/hunt-trophy-art/cleaned-hell-hound-selected-tooth.png",
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-c8bc6391-b2b3-488e-a6c2-144bafd9a702.png",
+      "copiedByteForByte": true,
+      "measurements": {
+        "sha256": "04cdea22fa0416b49c7e581a16c639fd1f42eeb3972dfde7f98e3fb1c1194ec0",
+        "gitBlobSha": "f681e497a8c6b44eadd8bdcfd828c0782099b163",
+        "bytes": 97189,
+        "imageWidth": 1254,
+        "imageHeight": 1254,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 382,
+          "top": 703,
+          "width": 87,
+          "height": 264
+        },
+        "alphaThreshold": 24,
+        "transparentFraction": 0.9902659178030621,
+        "occupiedPixels": 14102,
+        "edgePixelsAtLeast24": 0,
+        "maxBorderAlpha": 0
+      },
+      "source": {
+        "path": "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+        "measurements": {
+          "sha256": "6ff636e06cb2d91f86fa58fab4a89c339a374b14f427ee9a38ea97c358e9cfab",
+          "gitBlobSha": "6be581eb9e4155dd74df9ed183304b8324bb908f",
+          "bytes": 909540,
+          "imageWidth": 1254,
+          "imageHeight": 1254,
+          "mode": "RGBA",
+          "alphaBounds": {
+            "left": 201,
+            "top": 110,
+            "width": 940,
+            "height": 943
+          },
+          "alphaThreshold": 24,
+          "transparentFraction": 0.8045005583409008,
+          "occupiedPixels": 290989,
+          "edgePixelsAtLeast24": 0,
+          "maxBorderAlpha": 1
+        }
+      },
+      "selectionGuide": {
+        "path": "public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png",
+        "sha256": "702644b3d42d7115675d484cc4fe21d28a1f0d26ccd108cfed026fa29da6aba1"
+      },
+      "points": {
+        "sourceRoot": {
+          "x": 415,
+          "y": 943,
+          "alpha": 252,
+          "rgb": [
+            51,
+            41,
+            31
+          ]
+        },
+        "sourceTip": {
+          "x": 464,
+          "y": 707,
+          "alpha": 250,
+          "rgb": [
+            207,
+            182,
+            147
+          ]
+        },
+        "outputRoot": {
+          "x": 406,
+          "y": 956,
+          "alpha": 252,
+          "rgb": [
+            94,
+            67,
+            48
+          ]
+        },
+        "outputTip": {
+          "x": 461,
+          "y": 708,
+          "alpha": 252,
+          "rgb": [
+            229,
+            214,
+            185
+          ]
+        }
+      },
+      "calibration": {
+        "parentPixelWorldScaleAtSize62": 0.00943837813107546,
+        "sourceVisibleAxisLengthPixels": 241.03319273494262,
+        "outputVisibleAxisLengthPixels": 254.02558926218438,
+        "sourceVisibleAxisLengthWorldAtSize62": 2.2749624151727788,
+        "outputPixelWorldScaleAtSize62": 0.0089556427042661,
+        "uprightRotationRadians": 2.923350693172396,
+        "outputProjectedBoundsHeightPixels": 276.5744986718109,
+        "referenceHeightAtSize62": 2.4769023912162575,
+        "physicalAxisResidual": 0
+      }
+    }
+  ]
+}

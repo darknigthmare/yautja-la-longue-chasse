@@ -3,7 +3,20 @@ name: V94 campaign routes and bounded cloud transport
 on:
   pull_request:
     branches: [main]
-    paths: ['app/**', 'tests/**', 'scripts/**', 'package*.json', '.github/workflows/gameplay-cloud-v94.yml']
+    paths:
+      - 'app/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'public/game/assets/v284/hunt-trophy-art/**'
+      - 'public/game/assets/v285/hunt-trophy-art/**'
+      - 'public/game/assets/v286/hunt-trophy-art/**'
+      - 'public/game/assets/v287/hunt-trophy-art/**'
+      - 'public/game/assets/v288/hunt-trophy-art/**'
+      - 'production/hunt-feedback-v288/art/hellhound-source-clips.json'
+      - 'production/hunt-feedback-v288/art/integration.json'
+      - 'production/hunt-feedback-v288/art/badblood-provenance.json'
+      - 'package*.json'
+      - '.github/workflows/gameplay-cloud-v94.yml'
   workflow_dispatch:
 
 permissions:
@@ -41,8 +54,20 @@ jobs:
             /docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx
             /public/game/ui/v112/
             /public/game/assets/v112/discovery/
+            /public/game/assets/v284/hunt-trophy-art/
+            /public/game/assets/v285/hunt-trophy-art/
+            /public/game/assets/v286/hunt-trophy-art/
+            /public/game/assets/v287/hunt-trophy-art/
+            /public/game/assets/v288/hunt-trophy-art/
+            /production/hunt-feedback-v288/art/hellhound-source-clips.json
+            /production/hunt-feedback-v288/art/integration.json
+            /production/hunt-feedback-v288/art/badblood-provenance.json
             /public/**/manifest.json
             /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-duelist-sheet.png
+            /public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -111,6 +136,49 @@ jobs:
           tests/hunt-trophy-cue-v278.test.mjs
           tests/hunt-trophy-cue-v279.test.mjs
           tests/isles-fieldcraft-v268.test.mjs
+      - name: Exercise V282 anatomy stock, native victories, smooth rig and workshop identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/hunt-anatomy-profiles-v282.test.mjs
+          tests/hunt-shared-anatomy-stock-v282.test.mjs
+          tests/hunt-fieldwork-presentation-v282.test.mjs
+          tests/hunt-trophy-floor-v282.test.mjs
+          tests/anatomy-trophy-geometry-v282.test.mjs
+          tests/hunt-corpse-source-masks-v282.test.mjs
+          tests/hunt-anatomy-native-v282.test.mjs
+          tests/hunt-anatomy-ui-v282.test.mjs
+          tests/trophy-conservation-presentation-v271.test.mjs
+      - name: Exercise V283 source fragments, suspended bodies and real jungle checkpoints
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/hunt-corpse-source-fragments-v283.test.mjs
+          tests/hunt-corpse-source-fallback-v283.test.mjs
+          tests/hunt-suspended-source-v283.test.mjs
+          tests/hunt-rite-checkpoint-v283.test.mjs
+      - name: Exercise V284 generated trophy art and registered work contacts
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/hunt-trophy-sprite-art-v284.test.mjs
+          tests/hunt-corpse-source-work-points-v284.test.mjs
+      - name: Exercise V285 conservation, archive identity and forge debits
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test --test-reporter=spec tests/hunt-trophy-conservation-v285.test.mjs
+      - name: Exercise V286 exact partial trophy art and physical conservation
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test --test-reporter=spec --test-concurrency=1 tests/hunt-trophy-partial-art-v286.test.mjs
+      - name: Exercise V287 reference-calibrated selected teeth and complete conservation
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test --test-reporter=spec --test-concurrency=1 tests/hunt-trophy-teeth-art-v287.test.mjs
+      - name: Exercise V288 measured tooth contacts, reference clips and selected tooth art
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/hunt-tooth-work-contacts-v288.test.mjs
+          tests/hunt-trophy-reference-clips-v288.test.mjs
+          tests/hunt-trophy-teeth-art-v288.test.mjs
       - name: Cloud account, archive, controller and response bounds (offline fixtures)
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test --test-reporter=spec tests/cloud*.test.mjs

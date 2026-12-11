@@ -1,0 +1,16 @@
+{
+  "version": 286,
+  "attempt": 2,
+  "stage": "cleaned",
+  "reason": "Attempt01 retained the selected tooth and was rejected after x6 pixel inspection.",
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "referenced_image_paths": [
+    "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-xeno-drone-inner-jaw.png",
+    "/workspace/scratch/d052a02814c0/generated_images/exec-1391298f-6e66-4dac-83c1-15842b94d269.png",
+    "/workspace/scratch/d052a02814c0/yautja-gore/production/hunt-feedback-v286/art/xeno-source-tooth-inspection.png"
+  ],
+  "prompt": "Precisely edit the FIRST reference only: the existing CLEANED xenomorph INNER jaw game sprite, 1024x1536 portrait with transparent background. Preserve its full curved ribbed shaft, dry upper attachment, complete distal jaw, clean graphite/chrome material, lighting, position, scale, camera and generous transparent margins.\n\nMANDATORY SINGLE LOCAL CHANGE: one selected upper tooth must be completely absent. At the little mouth near the bottom, find the near-side UPPER row. Count from the REAR LEFT end: the first is a tiny tooth near x612; the SECOND is a small tapered tooth around (621,1218), immediately to the left of the first LARGE upper fang around (636,1226). REMOVE THAT SECOND SMALL TOOTH IN ITS ENTIRETY, including its white projecting crown. Its original region is approximately x616..629, y1205..1232. Show an unmistakable EMPTY DARK SOCKET and visible dark gap where that crown used to be. If any little white triangular tooth still occupies this region, the edit is incorrect. Do not replace it with a smaller tooth, shortened fang, new tooth, stump, or white highlight.\n\nKeep the tiny first tooth immediately to the left at its ORIGINAL position in reference 1, every large upper fang to the right, and ALL lower teeth exactly retained. No other tooth may vanish, move, grow, or be added. Do not remove a row of teeth or any part of the jaw. Do not change the mouth opening or the shaft. Do not add blood, residue, fluids or damage. This is the CLEANED stage.\n\nREFERENCE 2 is the accepted RAW partial sprite: use it ONLY to identify the dark missing-tooth gap at the selected socket, NOT its raw materials and NOT its slightly displaced tiny neighbouring tooth. The tooth pattern and other tooth positions must come from reference 1.\nREFERENCE 3 is a magnified technical guide: the orange box marks the selected tooth on the original RAW (left panel) and CLEANED (right panel). The right panel confirms the exact tooth to remove. Ignore all guide lettering, layout, orange marks and grey background.\n\nThe final output is one full-size standalone CLEANED sprite, in precisely the same 1024x1536 framing as reference 1, real transparent alpha, no background or glow, no text or guides. Preserve the virtual registration axis (496,300) to (621,1260). Only the selected tooth/socket area changes.",
+  "previousRejectedOutput": "/workspace/scratch/d052a02814c0/generated_images/exec-027f6f26-b934-4211-ac9e-1e57c8f2e421.png",
+  "primarySourceSha256": "34e78f5b198e60d865c7821ea2ae95ffdd406aaae32b1dd21702a2731e3c6470"
+}

@@ -61,6 +61,8 @@ const bundle = await build({
     export { modularWeaponKit } from "./app/game/modularWeapons.ts";
     export { sampleMedicompV270 } from "./app/game/systems/medicompPresentationV270.ts";
     export * from "./app/game/systems/huntCarcassCarryPresentationV278.ts";
+    export { carriedFieldSpecimensV112 } from "./app/game/systems/fieldStashV112.ts";
+    export { createRitesOfHuntV77 } from "./app/game/systems/ritesOfHuntV77.ts";
     export { huntBloodProfileV270 } from "./app/game/systems/huntBloodV270.ts";
     export { ecologyV8EnemyForId } from "./app/game/ecologyV8.ts";
     export { enemyV7ForId } from "./app/game/enemyRosterV7.ts";
@@ -611,7 +613,7 @@ test("the actual GameClient confirmation wears a new native mask and removes it 
 
 const huntSource = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", huntSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
+const names = ["queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant", "hunterInitialMaskState", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "currentFieldTrophyVictoryV282", "drawUserHunterInHunt", "hunterWeaponProjectileOrigin"];
 const extracted = names.map(name => ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name).getText(ast));
 const nativeCode = ts.transpileModule(extracted.join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
 const bindFrame = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });
@@ -650,6 +652,39 @@ test("mission loads the equipped components only, rejects empty images and falls
   calls.length = 0;
   assert.equal(runtime.drawUserHunterInHunt(context, state, loadout, appearance, bank, bindFrame, 1, false), true);
   assert.equal(draws.length, fixture.variants[0].defaultPartIds.length);
+  assert.deepEqual(calls, ["wrist-cannon", "hand-weapon", "gear"]);
+});
+
+test("the native trophy guard releases custom rendering after a deposit or a foreign source", () => {
+  const appearance = chosen(), bank = { hunterUserVariants: {} }, requests = [];
+  runtime.queueUserHunterVariantRuntime(appearance, bank, (path, assign) => requests.push({ path, assign }));
+  for (const request of requests) request.assign({ naturalWidth: 200, naturalHeight: 300, src: request.path });
+  const item = { id: "jungle-vey:0:source:tooth", sourceId: "jungle-vey:0:source", speciesId: "hell-hound-stalker", partId: "tooth" };
+  const state = { player: { maskOn: true, bladeExtension: 1 }, phase: "hunt",
+    huntRites: { ...m.createRitesOfHuntV77("jungle-vey:0", "jungle-vey"), specimensV112: [item] },
+    fieldTrophyVictoryV282: { specimenId: item.id, sourceId: item.sourceId, speciesId: item.speciesId, partId: item.partId } };
+  const draws = [], context = { save() {}, restore() {}, transform() {}, drawImage(image) { draws.push(image.src); } };
+  const draw = () => {
+    calls.length = 0; draws.length = 0;
+    const before = clone(state);
+    assert.equal(runtime.drawUserHunterInHunt(context, state, { weaponIds: [], gearIds: [] }, appearance, bank, bindFrame, 1, false), true);
+    assert.deepEqual(state, before, "Drawing may not alter the actual possession guard");
+  };
+  assert.equal(runtime.currentFieldTrophyVictoryV282(state), state.fieldTrophyVictoryV282);
+  // This VM tests component loading and the real possession guard. Drawing an
+  // active trophy belongs to the native field recipes; it is not replaced here
+  // by a fake drawFieldVictoryTrophyV282 or a guard that always returns null.
+  assert.equal(runtime.currentFieldTrophyVictoryV282(state, { ...state.player }), null,
+    "The receipt belongs to the actual controlled hunter");
+  state.huntRites.stashedSpecimensV112 = [{ specimenId: item.id }];
+  assert.equal(runtime.currentFieldTrophyVictoryV282(state), null, "A deposited specimen is no longer carried");
+  draw();
+  assert.deepEqual(calls, ["wrist-cannon", "hand-weapon", "gear"]);
+  assert.ok(draws.some(path => path.endsWith("/shield.png")) && draws.some(path => path.endsWith("/held-trophy.png")));
+  state.huntRites.stashedSpecimensV112 = [];
+  state.fieldTrophyVictoryV282.sourceId = "jungle-vey:0:another-source";
+  assert.equal(runtime.currentFieldTrophyVictoryV282(state), null, "A different source cannot reserve these hands");
+  draw();
   assert.deepEqual(calls, ["wrist-cannon", "hand-weapon", "gear"]);
 });
 

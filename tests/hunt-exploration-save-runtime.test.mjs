@@ -27,6 +27,7 @@ const nativeBundle = await build({ stdin: {
   contents: `${source.replace("export default function HuntCanvas", "function HuntCanvas")}
 export {huntFieldLoadV112,discoveryActorsV112,riteSourceLabelV77,riteRuntimeOptionsV112,routeCorpseRiteGamepadV112,makeGameState,stepGame};
 export {huntRetreatCheckpointValidV1} from "./systems/huntRetreatV1";
+export {restoreFieldTrophyVictoryV282};
 export {restoredHoundFieldV147,updateHoundV147};
 export {restoreHoundMarkV147} from "./systems/huntingHoundsV147";
 export {cloneHuntInsertion,restoreHuntInsertion,samePlanetInsertion,insertionCheckpointConsistent,updateHuntInsertionCompanions,updateHuntPodRecovery};
@@ -54,6 +55,7 @@ loader:{".module.css":"empty"},external:["react","react/jsx-runtime","react-dom"
 const nativeCompiled={exports:{}};
 runInNewContext(nativeBundle.outputFiles[0].text,{module:nativeCompiled,exports:nativeCompiled.exports,require:createRequire(import.meta.url)});
 const nativeHelpers=nativeCompiled.exports;
+assert.equal(typeof nativeHelpers.restoreFieldTrophyVictoryV282,"function","Bind the actual HuntCanvas restoration helper");
 
 const names = ["clonePlayerState", "cloneEnemyState", "cloneProjectileState", "cloneTrophyRitual", "cloneAiBrains", "cloneBossMechanics", "cloneArsenalRuntime", "captureCheckpoint", "isJsonObject", "isFiniteJsonNumber", "isStringArray", "hasFiniteFields", "isValidSerializedHuntActor", "isValidSerializedHuntProjectile", "activeHuntSnapshotChecksum", "isValidSerializedAiBrains", "isValidSerializedArsenal", "serializeActiveHuntCheckpoint", "deserializeActiveHuntCheckpoint", "restoreCheckpoint"];
 function codeFor(names) {

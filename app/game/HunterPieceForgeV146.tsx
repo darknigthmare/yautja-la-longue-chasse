@@ -27,6 +27,7 @@ import {
 } from "./systems/hunterCustomizationV146";
 import { normalizeHunterAppearanceV146 } from "./save";
 import { fieldToolWearPerUseV112, harvestInventoryForV112 } from "./systems/harvestInventoryV112";
+import { anatomyMissingPartsLabelV282 } from "./AnatomyTrophyGlyphV282";
 import {
   applyHunterForgeArmorUpgradeV146, applyHunterForgeRepairV146, forgeArmorRecipeV146,
   applyHunterForgeToolReinforcementV146, FORGE_COMBINED_LOTS_V146, FORGE_FIELD_TOOL_BONE_COST_V146, forgeMaterialKeyV146,
@@ -845,7 +846,10 @@ function forgeMaterialSpeciesV146(entry: ArchiveMaterialV146): string {
 }
 
 function forgeMaterialLabelV146(entry: ArchiveMaterialV146): string {
-  return `${entry.label} · ${forgeMaterialSpeciesV146(entry)} · ${entry.count} · qualité ${Math.round(entry.qualityTotal / entry.count)}`;
+  const missing=entry.anatomyV282?.excludedPartIds;
+  const anatomy=missing?.length?` · parties absentes : ${anatomyMissingPartsLabelV282(missing)}`
+    :missing?' · pièce complète':'';
+  return `${entry.label} · ${forgeMaterialSpeciesV146(entry)} · ${entry.count} · qualité ${Math.round(entry.qualityTotal / entry.count)}${anatomy}`;
 }
 
 function ForgeCombinedLotsOptionV146({ lots, cost }: { lots: readonly ArchiveMaterialV146[]; cost: number }) {
@@ -857,7 +861,8 @@ function ForgeCombinedLotsOptionV146({ lots, cost }: { lots: readonly ArchiveMat
 
 function forgeMaterialDebitV146(quote: { units: ForgeRepairQuoteV146["units"] }, combined: boolean): string {
   return quote.units.map(entry =>
-    `${entry.consumed} × ${entry.label}${combined ? ` (${forgeMaterialSpeciesV146(entry)})` : ""}`,
+    `${entry.consumed} × ${entry.label}${combined ? ` (${forgeMaterialSpeciesV146(entry)})` : ""}`+
+      (entry.anatomyV282?.excludedPartIds.length?` · parties absentes : ${anatomyMissingPartsLabelV282(entry.anatomyV282.excludedPartIds)}`:''),
   ).join(" · ");
 }
 

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "version": "V287",
+  "originCommit": "23c9fd6984a389f34b1eec67e8bc7f662b3c418f",
+  "createdAt": "2026-12-11 16:11:40 UTC",
+  "speciesId": "hell-hound-stalker",
+  "partId": "tooth",
+  "excludedPartIds": [],
+  "tool": "image_gen.imagegen",
+  "skill": "e0/.system/imagegen",
+  "referenceFidelityTarget": "1:1 to the already-selected visible crown, without inventing a concealed root.",
+  "assets": [
+    {
+      "id": "raw-hell-hound-selected-tooth",
+      "stage": "raw",
+      "output": "public/game/assets/v287/hunt-trophy-art/raw-hell-hound-selected-tooth.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "rejected-for-fidelity",
+          "prompt": "Use case: precise-object-edit / background-extraction.\nAsset type: one transparent game sprite, hell-hound-stalker / tooth / raw.\nImage 1 is the PRIMARY EDIT TARGET: the exact RAW Hell-Hound lower-jaw sprite. Image 2 is ONLY a selection guide: it is the matching jaw with one tooth missing. Isolate ONLY the single large anterior central canine that exists in Image 1 and is missing in Image 2. Do not isolate the other large canine at far image-left or any small tooth.\nThe selected visible crown occupies approximately x391..474, y703..952 in the ORIGINAL 1254x1254 image. Its pointed apex is around (464,703); the basal visible enamel lies around (420,930). Existing confirmation points (438,735) and (427,783) are inside this selected crown.\nMake the entire jaw, gum, tissue, other teeth and every other pixel outside that ONE tooth transparent. Preserve only the exact existing VISIBLE tooth crown. Faithfulness target 1:1 to image 1: trace and preserve its same slightly curved slender silhouette, pointed tip, asymmetric base, exact tilt toward image-right, warm worn ivory enamel, distinctive ochre branching cracks, dark basal shading and original surface marks. Do not redraw it as a different generic fang or add detail.\nPreserve the ORIGINAL 1254x1254 transparent canvas, the tooth's ORIGINAL position and ORIGINAL pixel size, including all the surrounding empty space. The tooth must remain approximately 83 pixels wide and 249 pixels tall at the stated coordinates. Do not center, enlarge, rotate, mirror or stretch it.\nOnly the crown surface actually visible in image 1 is known: end at its visible basal enamel boundary. Do NOT invent a long concealed root, sharpen a second tip, attach gum or jaw fragments, add exposed tissue, blood, fluids, holes, a mounting peg, text, labels or shadows. This RAW version derives its texture exclusively from RAW image 1; image 2 must not supply a replacement texture.\nOutput one complete standalone transparent RGBA PNG of this exact selected tooth, with antialiased edges and no opaque backdrop. No collage or before-and-after.",
+          "referencedImages": [
+            "public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+            "public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png"
+          ],
+          "transparentBackground": true
+        },
+        {
+          "attempt": 2,
+          "status": "superseded-for-closer-source-alignment",
+          "prompt": "Use case: background-extraction with identity preservation.\nThe input is the exact RAW Hell-Hound lower-jaw sprite. Return ONLY the single existing foreground central canine tooth whose pointed top is near (464,704) and whose visible basal end is near (415,949) on this 1254x1254 image. This is the tall ivory tooth just to the RIGHT of the three small front teeth, not the tall canine at far image-left.\nThis is a faithful extraction request, not a new tooth design. Preserve the selected tooth's original visible contour and internal enamel pixels as closely as possible: its slight rightward tilt, narrow curved taper, asymmetry, thin warm-ivory bright ridge, exact branching ochre fissures and dark brown basal edge. Preserve the source's existing RAW appearance; do not clean, bleach or change it.\nMake EVERYTHING ELSE transparent: jaw, gum, all other teeth, and background. There must be precisely one isolated visible crown.\nThe tooth's ORIGINAL visible footprint must stay near x391..474 and y703..952. Keep the 1254x1254 canvas and the original tooth position and original size; leave the approximately 300-pixel bottom margin completely empty. There must be no opaque tooth pixels below y956. The last visible enamel at the gum line is the end of the asset. Do not reveal or invent any root that was concealed by gum. Do not add a rounded bulb, long root, new second point or any length beyond that original basal boundary.\nDo not enlarge or recenter the tooth. Do not change the tooth's aspect ratio or orientation. Do not improve, repaint or add cracks, and do not substitute a generic fang. No gum, bone fragment, blood, tissue, drop, label, guide mark or shadow. Output the one original selected crown alone on true transparent RGBA, matching the reference 1:1 as closely as possible.",
+          "referencedImages": [
+            "public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png"
+          ],
+          "transparentBackground": true
+        },
+        {
+          "attempt": 3,
+          "status": "selected-with-documented-generative-deviations",
+          "prompt": "Use case: precise-object-edit.\nImage 1 is the exact RAW Hell-Hound jaw reference. Image 2 is the EDIT TARGET: one already isolated selected canine on transparency. Correct ONLY the slight geometric oversizing and tilt of Image 2 so that it matches the visible foreground central canine in Image 1.\nKeep the 1254x1254 canvas unchanged. Keep only the tooth, no jaw or other object.\nThe source crown's upper point is around (464,704) and its lowest visible basal endpoint is around (416,949). The target's upper point is already near the correct location, but the basal end currently reaches approximately (406,968). Bring the lower endpoint UP and slightly RIGHT to (416,949), without moving the upper point. In other words, gently reduce the isolated crown's overall scale to roughly 93% and correct its lean by about 2 degrees toward the source. It must end at the visible original basal contour: no tooth pixels below y953 and no hidden-root extension.\nDo not grow, rebuild or reshape a new root. Do not invent any unseen surface. Match the exact single tooth chosen from Image 1, not the other large canine at far image-left. Keep the existing narrow, curved silhouette, pointed apex, asymmetry, original ivory and ochre material, existing cracks and shaded visible base as closely as possible. Preserve texture and all existing surface markings; this is a geometric alignment correction, not a repaint or redesign. The raw source appearance must remain.\nNo blood, gum, bone fragment, additional cracks, extra tooth, text, marking, glow, shadow or background. True transparent RGBA PNG, one standalone tooth and the original empty margins.",
+          "referencedImages": [
+            "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+            "/workspace/scratch/d052a02814c0/generated_images/exec-bd38a17d-fbcb-4e15-a58e-db47e43e93b5.png"
+          ],
+          "transparentBackground": true
+        }
+      ]
+    },
+    {
+      "id": "cleaned-hell-hound-selected-tooth",
+      "stage": "cleaned",
+      "output": "public/game/assets/v287/hunt-trophy-art/cleaned-hell-hound-selected-tooth.png",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "rejected-for-fidelity",
+          "prompt": "Use case: precise-object-edit / background-extraction.\nAsset type: one transparent game sprite, hell-hound-stalker / tooth / cleaned.\nImage 1 is the PRIMARY EDIT TARGET: the exact CLEANED Hell-Hound lower-jaw sprite. Image 2 is ONLY a selection guide: it is the matching jaw with one tooth missing. Isolate ONLY the single large anterior central canine that exists in Image 1 and is missing in Image 2. Do not isolate the other large canine at far image-left or any small tooth.\nThe selected visible crown occupies approximately x391..474, y704..952 in the ORIGINAL 1254x1254 image. Its pointed apex is around (463,704); the basal visible enamel lies around (420,930). Existing confirmation points (438,735) and (427,783) are inside this selected crown.\nMake the entire jaw, other teeth and every other pixel outside that ONE tooth transparent. Preserve only the exact existing VISIBLE tooth crown. Faithfulness target 1:1 to image 1: trace and preserve its same slightly curved slender silhouette, pointed tip, asymmetric base, exact tilt toward image-right, dry worn ivory enamel, distinctive ochre branching cracks, dark basal shading and original surface marks. Do not redraw it as a different generic fang, bleach or polish it.\nPreserve the ORIGINAL 1254x1254 transparent canvas, the tooth's ORIGINAL position and ORIGINAL pixel size, including all the surrounding empty space. The tooth must remain approximately 83 pixels wide and 248 pixels tall at the stated coordinates. Do not center, enlarge, rotate, mirror or stretch it.\nOnly the crown surface actually visible in image 1 is known: end at its visible basal enamel boundary. Do NOT invent a long concealed root, sharpen a second tip, attach bone or gum fragments, add tissue, blood, fluids, holes, a mounting peg, text, labels or shadows. This CLEANED version derives its dry texture exclusively from CLEANED image 1; image 2 must not supply a replacement texture. Keep the same tooth as the raw version, with only the source's existing preparation appearance.\nOutput one complete standalone transparent RGBA PNG of this exact selected tooth, with antialiased edges and no opaque backdrop. No collage or before-and-after.",
+          "referencedImages": [
+            "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+            "public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png"
+          ],
+          "transparentBackground": true
+        },
+        {
+          "attempt": 2,
+          "status": "superseded-for-closer-source-alignment",
+          "prompt": "Use case: background-extraction with identity preservation.\nThe input is the exact CLEANED Hell-Hound lower-jaw sprite. Return ONLY the single existing foreground central canine tooth whose pointed top is near (464,704) and whose visible basal end is near (415,949) on this 1254x1254 image. This is the tall ivory tooth just to the RIGHT of the three small front teeth, not the tall canine at far image-left.\nThis is a faithful extraction request, not a new tooth design. Preserve the selected tooth's original visible contour and internal enamel pixels as closely as possible: its slight rightward tilt, narrow curved taper, asymmetry, thin warm-ivory bright ridge, exact branching ochre fissures and dark brown basal edge. Preserve the source's dry CLEANED appearance; do not add wetness or change it.\nMake EVERYTHING ELSE transparent: jaw, gum, all other teeth, and background. There must be precisely one isolated visible crown.\nThe tooth's ORIGINAL visible footprint must stay near x391..474 and y703..952. Keep the 1254x1254 canvas and the original tooth position and original size; leave the approximately 300-pixel bottom margin completely empty. There must be no opaque tooth pixels below y956. The last visible enamel at the gum line is the end of the asset. Do not reveal or invent any root that was concealed by gum. Do not add a rounded bulb, long root, new second point or any length beyond that original basal boundary.\nDo not enlarge or recenter the tooth. Do not change the tooth's aspect ratio or orientation. Do not improve, repaint or add cracks, and do not substitute a generic fang. No gum, bone fragment, blood, tissue, drop, label, guide mark or shadow. Output the one original selected crown alone on true transparent RGBA, matching the reference 1:1 as closely as possible.",
+          "referencedImages": [
+            "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png"
+          ],
+          "transparentBackground": true
+        },
+        {
+          "attempt": 3,
+          "status": "selected-with-documented-generative-deviations",
+          "prompt": "Use case: precise-object-edit.\nImage 1 is the exact CLEANED Hell-Hound jaw reference. Image 2 is the EDIT TARGET: one already isolated selected canine on transparency. Correct ONLY the slight geometric oversizing and tilt of Image 2 so that it matches the visible foreground central canine in Image 1.\nKeep the 1254x1254 canvas unchanged. Keep only the tooth, no jaw or other object.\nThe source crown's upper point is around (464,704) and its lowest visible basal endpoint is around (416,949). The target's upper point is already near the correct location, but the basal end currently reaches approximately (406,968). Bring the lower endpoint UP and slightly RIGHT to (416,949), without moving the upper point. In other words, gently reduce the isolated crown's overall scale to roughly 93% and correct its lean by about 2 degrees toward the source. It must end at the visible original basal contour: no tooth pixels below y953 and no hidden-root extension.\nDo not grow, rebuild or reshape a new root. Do not invent any unseen surface. Match the exact single tooth chosen from Image 1, not the other large canine at far image-left. Keep the existing narrow, curved silhouette, pointed apex, asymmetry, original ivory and ochre material, existing cracks and shaded visible base as closely as possible. Preserve texture and all existing surface markings; this is a geometric alignment correction, not a repaint or redesign. The dry cleaned source appearance must remain.\nNo blood, gum, bone fragment, additional cracks, extra tooth, text, marking, glow, shadow or background. True transparent RGBA PNG, one standalone tooth and the original empty margins.",
+          "referencedImages": [
+            "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+            "/workspace/scratch/d052a02814c0/generated_images/exec-b9cac90a-1eee-4e07-a6f2-f96ae17a2271.png"
+          ],
+          "transparentBackground": true
+        }
+      ]
+    }
+  ]
+}

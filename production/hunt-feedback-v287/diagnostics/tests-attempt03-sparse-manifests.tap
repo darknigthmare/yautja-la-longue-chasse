@@ -1,0 +1,818 @@
+TAP version 13
+# Subtest: all admitted species parts have bounded finite geometry; unknown identities never get a human fallback
+ok 1 - all admitted species parts have bounded finite geometry; unknown identities never get a human fallback
+  ---
+  duration_ms: 71.404374
+  type: 'test'
+  ...
+# Subtest: human, synthetic, xenomorph and Yautja heads have distinct structures, not palette-only variants
+ok 2 - human, synthetic, xenomorph and Yautja heads have distinct structures, not palette-only variants
+  ---
+  duration_ms: 1.151053
+  type: 'test'
+  ...
+# Subtest: consumed index, hand, tooth, jaw and mandibule remain absent inside later parent pieces
+ok 3 - consumed index, hand, tooth, jaw and mandibule remain absent inside later parent pieces
+  ---
+  duration_ms: 0.923179
+  type: 'test'
+  ...
+# Subtest: small parts, synthetic optics, thoracic spur and caudal segment stay distinguishable
+ok 4 - small parts, synthetic optics, thoracic spur and caudal segment stay distinguishable
+  ---
+  duration_ms: 0.812333
+  type: 'test'
+  ...
+# Subtest: field proportions keep small pieces smaller than a head without enlarging missing-child pieces
+ok 5 - field proportions keep small pieces smaller than a head without enlarging missing-child pieces
+  ---
+  duration_ms: 1.117272
+  type: 'test'
+  ...
+# Subtest: Canvas consumes geometry commands and preserves state, mirrored attachment and reduced motion
+ok 6 - Canvas consumes geometry commands and preserves state, mirrored attachment and reduced motion
+  ---
+  duration_ms: 2.449367
+  type: 'test'
+  ...
+# Subtest: only intact raw human head/limb and human bone pieces may reuse legacy textures
+ok 7 - only intact raw human head/limb and human bone pieces may reuse legacy textures
+  ---
+  duration_ms: 3.612689
+  type: 'test'
+  ...
+# Subtest: invalid draw inputs do not mutate context and interruptions restore existing vision state
+ok 8 - invalid draw inputs do not mutate context and interruptions restore existing vision state
+  ---
+  duration_ms: 0.782488
+  type: 'test'
+  ...
+# /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748
+#   let error = new Error(text);
+#               ^
+# Error: Build failed with 3 errors:
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+# app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+#     at failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+#     at buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+#     at responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+#     at handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+#     at Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+#     at Socket.emit (node:events:514:28)
+#     at addChunk (node:internal/streams/readable:575:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v24.24.0
+# Subtest: tests/conservation-persistence-ui-v112.test.mjs
+not ok 2 - tests/conservation-persistence-ui-v112.test.mjs
+  ---
+  duration_ms: 1073.213703
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/conservation-persistence-ui-v112.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748
+#   let error = new Error(text);
+#               ^
+# Error: Build failed with 3 errors:
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+# app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+#     at failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+#     at buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+#     at responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+#     at handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+#     at Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+#     at Socket.emit (node:events:514:28)
+#     at addChunk (node:internal/streams/readable:575:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v24.24.0
+# Subtest: tests/harvest-inventory-v112.test.mjs
+not ok 3 - tests/harvest-inventory-v112.test.mjs
+  ---
+  duration_ms: 358.063463
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/harvest-inventory-v112.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748
+#   let error = new Error(text);
+#               ^
+# Error: Build failed with 5 errors:
+# app/game/enemyTrophyGameplayV18.ts:1:44: ERROR: Could not resolve "../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+# app/game/systems/houndKennelV147.ts:10:24: ERROR: Could not resolve "../../../public/game/companions/actors-v1/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+# app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+#     at failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+#     at buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+#     at responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+#     at handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+#     at Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+#     at Socket.emit (node:events:514:28)
+#     at addChunk (node:internal/streams/readable:575:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v24.24.0
+# Subtest: tests/hunt-anatomy-native-v282.test.mjs
+not ok 4 - tests/hunt-anatomy-native-v282.test.mjs
+  ---
+  duration_ms: 428.899752
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunt-anatomy-native-v282.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: workshop stages retain a different registered geometry for every admitted prey family
+ok 12 - workshop stages retain a different registered geometry for every admitted prey family
+  ---
+  duration_ms: 27.997143
+  type: 'test'
+  ...
+# Subtest: workshop displays real absent components and never replaces a partial head with its intact image
+ok 13 - workshop displays real absent components and never replaces a partial head with its intact image
+  ---
+  duration_ms: 3.56709
+  type: 'test'
+  ...
+# Subtest: unknown glyphs stay absent and optional descriptive SVGs expose an accessible label
+ok 14 - unknown glyphs stay absent and optional descriptive SVGs expose an accessible label
+  ---
+  duration_ms: 1.253867
+  type: 'test'
+  ...
+# Subtest: registered source masks intersect for parent and child without toggling missing pixels back on
+ok 15 - registered source masks intersect for parent and child without toggling missing pixels back on
+  ---
+  duration_ms: 0.42469
+  type: 'test'
+  ...
+# Subtest: a lowered long trophy keeps every segment length and rests above the real floor in both directions
+ok 16 - a lowered long trophy keeps every segment length and rests above the real floor in both directions
+  ---
+  duration_ms: 5.683166
+  type: 'test'
+  ...
+# Subtest: five exact source sheets, not aliases, match fingerprints and measured alpha bounds
+ok 17 - five exact source sheets, not aliases, match fingerprints and measured alpha bounds
+  ---
+  duration_ms: 460.455361
+  type: 'test'
+  ...
+# Subtest: raw pieces share the exact corpse scale, source pixels and incision point before lifting
+ok 18 - raw pieces share the exact corpse scale, source pixels and incision point before lifting
+  ---
+  duration_ms: 2.899935
+  type: 'test'
+  ...
+# Subtest: an articulation never invents a whole-part harvest or replaces a prepared or incomplete piece
+ok 19 - an articulation never invents a whole-part harvest or replaces a prepared or incomplete piece
+  ---
+  duration_ms: 0.866535
+  type: 'test'
+  ...
+# Subtest: held silhouette fallback shares the real part transform and clip without an image or stale SHA
+ok 20 - held silhouette fallback shares the real part transform and clip without an image or stale SHA
+  ---
+  duration_ms: 0.731231
+  type: 'test'
+  ...
+# Subtest: caudal bone removes only the terminal segment and preserves the remaining tail and forearm
+ok 21 - caudal bone removes only the terminal segment and preserves the remaining tail and forearm
+  ---
+  duration_ms: 0.606824
+  type: 'test'
+  ...
+# Subtest: nested removals intersect safely and the anatomical hand excludes wrist blades and shoulder
+ok 22 - nested removals intersect safely and the anatomical hand excludes wrist blades and shoulder
+  ---
+  duration_ms: 0.307713
+  type: 'test'
+  ...
+# Subtest: an interrupted draw restores the real canvas state and unknown fragments do not mutate it
+ok 23 - an interrupted draw restores the real canvas state and unknown fragments do not mutate it
+  ---
+  duration_ms: 0.598832
+  type: 'test'
+  ...
+# Subtest: five work contacts lie on opaque pixels of the exact pinned death sources
+ok 24 - five work contacts lie on opaque pixels of the exact pinned death sources
+  ---
+  duration_ms: 82.000216
+  type: 'test'
+  ...
+# Subtest: unregistered species, aliases and slots receive no inferred work contacts
+ok 25 - unregistered species, aliases and slots receive no inferred work contacts
+  ---
+  duration_ms: 0.399972
+  type: 'test'
+  ...
+# Subtest: changed source SHA or death-cell layout disables nominal contacts
+ok 26 - changed source SHA or death-cell layout disables nominal contacts
+  ---
+  duration_ms: 0.234352
+  type: 'test'
+  ...
+# Subtest: ground contacts use the real source pivot and scale without mutating the caller
+ok 27 - ground contacts use the real source pivot and scale without mutating the caller
+  ---
+  duration_ms: 2.201124
+  type: 'test'
+  ...
+# Subtest: the kneeling optic stays on the face and the torso contact matches V283 in both coordinate spaces
+ok 28 - the kneeling optic stays on the face and the torso contact matches V283 in both coordinate spaces
+  ---
+  duration_ms: 2.383248
+  type: 'test'
+  ...
+# Subtest: invalid ground placement is rejected without changing corpse state
+ok 29 - invalid ground placement is rejected without changing corpse state
+  ---
+  duration_ms: 0.39192
+  type: 'test'
+  ...
+# /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748
+#   let error = new Error(text);
+#               ^
+# Error: Build failed with 5 errors:
+# app/game/enemyTrophyGameplayV18.ts:1:44: ERROR: Could not resolve "../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+# app/game/systems/houndKennelV147.ts:10:24: ERROR: Could not resolve "../../../public/game/companions/actors-v1/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+# app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+#     at failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+#     at buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+#     at responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+#     at handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+#     at Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+#     at Socket.emit (node:events:514:28)
+#     at addChunk (node:internal/streams/readable:575:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v24.24.0
+# Subtest: tests/hunt-exploration-save-runtime.test.mjs
+not ok 8 - tests/hunt-exploration-save-runtime.test.mjs
+  ---
+  duration_ms: 1216.964289
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunt-exploration-save-runtime.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748
+#   let error = new Error(text);
+#               ^
+# Error: Build failed with 5 errors:
+# app/game/enemyTrophyGameplayV18.ts:1:44: ERROR: Could not resolve "../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+# app/game/systems/houndKennelV147.ts:10:24: ERROR: Could not resolve "../../../public/game/companions/actors-v1/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+# app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+#     at failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+#     at buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+#     at responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+#     at handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+#     at Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+#     at Socket.emit (node:events:514:28)
+#     at addChunk (node:internal/streams/readable:575:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v24.24.0
+# Subtest: tests/hunt-field-stash-runtime-v112.test.mjs
+not ok 9 - tests/hunt-field-stash-runtime-v112.test.mjs
+  ---
+  duration_ms: 880.882389
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunt-field-stash-runtime-v112.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748
+#   let error = new Error(text);
+#               ^
+# Error: Build failed with 5 errors:
+# app/game/enemyTrophyGameplayV18.ts:1:44: ERROR: Could not resolve "../../public/game/assets/v18/enemy-trophy-gameplay/manifest.json"
+# app/game/systems/houndKennelV147.ts:10:24: ERROR: Could not resolve "../../../public/game/companions/actors-v1/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+# app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+#     at failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+#     at buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+#     at responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+#     at handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+#     at Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+#     at Socket.emit (node:events:514:28)
+#     at addChunk (node:internal/streams/readable:575:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v24.24.0
+# Subtest: tests/hunt-harvest-runtime-v111.test.mjs
+not ok 10 - tests/hunt-harvest-runtime-v111.test.mjs
+  ---
+  duration_ms: 834.567277
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunt-harvest-runtime-v111.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748
+#   let error = new Error(text);
+#               ^
+# Error: Build failed with 3 errors:
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+# app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+#     at failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+#     at buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+#     at responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+#     at handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+#     at Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+#     at Socket.emit (node:events:514:28)
+#     at addChunk (node:internal/streams/readable:575:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v24.24.0
+# Subtest: tests/hunt-trophy-conservation-v285.test.mjs
+not ok 11 - tests/hunt-trophy-conservation-v285.test.mjs
+  ---
+  duration_ms: 399.809366
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunt-trophy-conservation-v285.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748
+#   let error = new Error(text);
+#               ^
+# Error: Build failed with 3 errors:
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+# app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+#     at failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+#     at buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+#     at responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+#     at handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+#     at Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+#     at Socket.emit (node:events:514:28)
+#     at addChunk (node:internal/streams/readable:575:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v24.24.0
+# Subtest: tests/hunt-trophy-partial-art-v286.test.mjs
+not ok 12 - tests/hunt-trophy-partial-art-v286.test.mjs
+  ---
+  duration_ms: 593.416559
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunt-trophy-partial-art-v286.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: unit: closed species, admitted part, exact stages and missing children keep existing fallbacks
+ok 35 - unit: closed species, admitted part, exact stages and missing children keep existing fallbacks
+  ---
+  duration_ms: 2.336136
+  type: 'test'
+  ...
+# Subtest: unit: preview uses the same registered alpha bounds and retains the draft art status
+ok 36 - unit: preview uses the same registered alpha bounds and retains the draft art status
+  ---
+  duration_ms: 0.772323
+  type: 'test'
+  ...
+# Subtest: unit: no painting starts for absent, unloaded, wrong-path or wrong-dimension PNGs
+ok 37 - unit: no painting starts for absent, unloaded, wrong-path or wrong-dimension PNGs
+  ---
+  duration_ms: 0.791222
+  type: 'test'
+  ...
+# Subtest: unit: the native queue loads only admitted raw bases and rejects invalid loaded images
+ok 38 - unit: the native queue loads only admitted raw bases and rejects invalid loaded images
+  ---
+  duration_ms: 0.261373
+  type: 'test'
+  ...
+# Subtest: unit: source pivot remains in the hand; authored axis, facing and world scale stay coherent
+ok 39 - unit: source pivot remains in the hand; authored axis, facing and world scale stay coherent
+  ---
+  duration_ms: 1.353327
+  type: 'test'
+  ...
+# Subtest: unit: interrupted painting restores state for later game renderers
+ok 40 - unit: interrupted painting restores state for later game renderers
+  ---
+  duration_ms: 0.41169
+  type: 'test'
+  ...
+# Subtest: eleven V284–V285 intact PNG bases match exact identities, SHA, dimensions and measured transparent bounds
+ok 41 - eleven V284–V285 intact PNG bases match exact identities, SHA, dimensions and measured transparent bounds
+  ---
+  duration_ms: 326.940293
+  type: 'test'
+  ...
+# /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748
+#   let error = new Error(text);
+#               ^
+# Error: Build failed with 3 errors:
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+# app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+# app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+#     at failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+#     at buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+#     at /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+#     at responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+#     at handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+#     at Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+#     at Socket.emit (node:events:514:28)
+#     at addChunk (node:internal/streams/readable:575:12) {
+#   errors: [Getter/Setter],
+#   warnings: [Getter/Setter]
+# }
+# Node.js v24.24.0
+# Subtest: tests/hunt-trophy-teeth-art-v287.test.mjs
+not ok 14 - tests/hunt-trophy-teeth-art-v287.test.mjs
+  ---
+  duration_ms: 370.302921
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunt-trophy-teeth-art-v287.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: V146 piece colours are normalised per zone the piece really has
+not ok 43 - V146 piece colours are normalised per zone the piece really has
+  ---
+  duration_ms: 246.334689
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunter-customization-v146.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Build failed with 3 errors:
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+    app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+    buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+    responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+    handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+    Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:575:12)
+  ...
+# Subtest: V146 a piece colour replaces its channel colour for that layer only
+not ok 44 - V146 a piece colour replaces its channel colour for that layer only
+  ---
+  duration_ms: 1.103241
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunter-customization-v146.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Build failed with 3 errors:
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+    app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+    buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+    responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+    handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+    Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:575:12)
+  ...
+# Subtest: V146 zone recolouring keeps volumes: 50 % grey takes exactly the chosen colour
+not ok 45 - V146 zone recolouring keeps volumes: 50 % grey takes exactly the chosen colour
+  ---
+  duration_ms: 0.191178
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunter-customization-v146.test.mjs:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Build failed with 3 errors:
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+    app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+    buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+    responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+    handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+    Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:575:12)
+  ...
+# Subtest: V146 multiplayer readability lifts near-black colours, team outline is fixed
+not ok 46 - V146 multiplayer readability lifts near-black colours, team outline is fixed
+  ---
+  duration_ms: 0.09974
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunter-customization-v146.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Build failed with 3 errors:
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+    app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+    buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+    responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+    handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+    Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:575:12)
+  ...
+# Subtest: V146 biome camouflage only counts in solo and coop, capped at 10 %
+not ok 47 - V146 biome camouflage only counts in solo and coop, capped at 10 %
+  ---
+  duration_ms: 0.15966
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunter-customization-v146.test.mjs:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Build failed with 3 errors:
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+    app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+    buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+    responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+    handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+    Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:575:12)
+  ...
+# Subtest: V146 outfits: ten slots, one per mode, delete clears the mode
+not ok 48 - V146 outfits: ten slots, one per mode, delete clears the mode
+  ---
+  duration_ms: 0.179821
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunter-customization-v146.test.mjs:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Build failed with 3 errors:
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+    app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+    buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+    responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+    handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+    Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:575:12)
+  ...
+# Subtest: V146 share codes round-trip and never grant unearned marks
+not ok 49 - V146 share codes round-trip and never grant unearned marks
+  ---
+  duration_ms: 0.15302
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunter-customization-v146.test.mjs:105:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Build failed with 3 errors:
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+    app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+    buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+    responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+    handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+    Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:575:12)
+  ...
+# Subtest: V146 cosmetics are earned by play and stay earned
+not ok 50 - V146 cosmetics are earned by play and stay earned
+  ---
+  duration_ms: 0.174082
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunter-customization-v146.test.mjs:119:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Build failed with 3 errors:
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+    app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+    buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+    responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+    handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+    Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:575:12)
+  ...
+# Subtest: V146 wear: mission wear from damage, heavy hits crack pieces until a paid repair
+not ok 51 - V146 wear: mission wear from damage, heavy hits crack pieces until a paid repair
+  ---
+  duration_ms: 0.349296
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunter-customization-v146.test.mjs:135:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Build failed with 3 errors:
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+    app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+    buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+    responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+    handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+    Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:575:12)
+  ...
+# Subtest: V146 clan palette gives each NPC a small, stable variation
+not ok 52 - V146 clan palette gives each NPC a small, stable variation
+  ---
+  duration_ms: 0.203276
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunter-customization-v146.test.mjs:152:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Build failed with 3 errors:
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+    app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+    buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+    responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+    handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+    Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:575:12)
+  ...
+# Subtest: V146 save: appearance fields survive, preset becomes custom, mission wear and marks are recorded
+not ok 53 - V146 save: appearance fields survive, preset becomes custom, mission wear and marks are recorded
+  ---
+  duration_ms: 0.181613
+  type: 'test'
+  location: '/workspace/scratch/d052a02814c0/yautja-gore/tests/hunter-customization-v146.test.mjs:164:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Build failed with 3 errors:
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:7:26: ERROR: Could not resolve "../../../public/game/amengi-v1/runtime/manifest.json"
+    app/game/systems/reserveCaptureAmengiSourcesV2.ts:8:30: ERROR: Could not resolve "../../../public/game/amengi-v1/production-v2/manifest.json"
+    app/game/trophyVisualRegistry.ts:1:31: ERROR: Could not resolve "../../public/game/assets/v15/trophies/manifest.json"
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    failureErrorWithLog (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1748:15)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1207:25
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1159:52
+    buildResponseToResult (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1205:7)
+    /workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:1232:16
+    responseCallbacks.<computed> (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:884:9)
+    handleIncomingPacket (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:939:12)
+    Socket.readFromStdout (/workspace/scratch/991fff2178cc/yautja-modular/node_modules/esbuild/lib/main.js:862:7)
+    Socket.emit (node:events:514:28)
+    addChunk (node:internal/streams/readable:575:12)
+  ...
+# Subtest: V146 renderers and campaign use the per-piece contract
+ok 54 - V146 renderers and campaign use the per-piece contract
+  ---
+  duration_ms: 9.854335
+  type: 'test'
+  ...
+# Subtest: the detailed workshop art is restricted to the same 34 allowed human skull sources across the actual enemy catalogs
+ok 55 - the detailed workshop art is restricted to the same 34 allowed human skull sources across the actual enemy catalogs
+  ---
+  duration_ms: 229.401433
+  type: 'test'
+  ...
+# Subtest: default and explicit reduced violence omit anatomical resources for raw, prepared and archived human previews
+ok 56 - default and explicit reduced violence omit anatomical resources for raw, prepared and archived human previews
+  ---
+  duration_ms: 337.36435
+  type: 'test'
+  ...
+# Subtest: an old counted reserve without an anatomical record never invents a detailed intact specimen
+ok 57 - an old counted reserve without an anatomical record never invents a detailed intact specimen
+  ---
+  duration_ms: 0.745022
+  type: 'test'
+  ...
+# Subtest: preparing a human forearm retires its raw flesh crop and preserves the registered anatomy
+ok 58 - preparing a human forearm retires its raw flesh crop and preserves the registered anatomy
+  ---
+  duration_ms: 65.027713
+  type: 'test'
+  ...
+1..58
+# tests 58
+# suites 0
+# pass 38
+# fail 20
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9183.366401

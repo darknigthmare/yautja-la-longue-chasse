@@ -150,7 +150,19 @@ import {drawFieldStashesV112} from "./fieldStashRenderingV112";
 import {carriedFieldSpecimensV112,moveFieldSpecimenV112,fieldStashCanTakeV112,stepFieldStashesV112,fieldStashGeometryValidV112} from "./systems/fieldStashV112";
 import { stepCarcassTransportV277 } from "./systems/carcassTransportV277";
 import { ownsFieldToolV111 } from "./systems/fieldToolsV111";
-import { applyAnatomyDamageV112, anatomyIntegrityV112 } from "./systems/anatomyHarvestV112";
+import { applyAnatomyDamageV112, anatomyIntegrityV112, anatomyPartsV112 } from "./systems/anatomyHarvestV112";
+import { anatomyPartDescriptorV282, anatomyFootprintV282 } from "./systems/anatomyProfilesV282";
+import { sharedAnatomyFieldLockedReasonV282, sharedAnatomyTrophyLockedReasonV282 } from "./systems/sharedAnatomyStockV282";
+import { resolveHuntCorpseSourceMaskV282, huntCorpseSourceHeadSocketV282,
+  huntCorpseSourceRegistrationV282 } from "./systems/huntCorpseSourceMasksV282";
+import { drawHuntCorpseSourceFallbackV283 } from "./systems/huntCorpseSourceFallbackV283";
+import { huntCorpseSourceWorkPointV284, huntCorpseSourceWorkSocketV284 } from "./systems/huntCorpseSourceWorkPointsV284";
+import { clipHuntCorpseSourcePartsV283, drawHuntCorpseSourcePartV283, drawHuntCorpseSourceFallbackPartV283,
+  huntCorpseSourcePartRegistrationV283, huntCorpseSourcePartSocketV283,
+  resolveHuntCorpseSourcePartV283 } from "./systems/huntCorpseSourceFragmentsV283";
+import { resolveHuntSuspendedSourceV283, projectHuntSuspendedSourcePointV283,
+  drawHuntSuspendedSourceBodyV283, drawHuntSuspendedSourceFallbackV283,
+  huntCorpseSourceTorsoSocketV283 } from "./systems/huntSuspendedSourceV283";
 import { carcassSupportsForWorldV112, carcassSupportAccessibleV112, carcassFitsSocketV112, carcassGeometryV112, CARCASS_HANG_DROP_V112 } from "./systems/carcassSupportsV112";
 import { fieldLoadV112, harvestInventoryForV112, tryCarrySpecimenV112, HARVEST_DEPOT_LIMIT_V112, flayingToolWorkMultiplierV112, toolConditionAfterUsesV112 } from "./systems/harvestInventoryV112";
 import { trophyHarvestPoint, trophyHarvestSourceForDrop, trophyHarvestInReach,
@@ -228,7 +240,14 @@ import { describePreparedCorpseV112, drawPreparedCorpseV112, huntFieldWorkReacha
 } from "./systems/huntFieldPresentationV112";
 import { describeHuntFieldWorkV281, solveHuntFieldWorkRigV281, drawHuntFieldWorkV281,
   huntFieldWorkCutEventsV281, huntFieldWorkReleaseProgressV281, huntFieldWorkReachableV281, type HuntFieldWorkPresentationV281 } from "./systems/huntFieldworkPresentationV281";
-import { drawFieldTrophyPartV281, type HeldTrophyPartV281 } from "./systems/huntTrophyPartsV281";
+import { drawAnatomyTrophyV282 } from "./systems/huntAnatomyTrophyV282";
+import { huntTrophySpriteArtV284, drawHuntTrophySpriteArtV284,
+  queueHuntTrophySpriteArtV284 } from "./systems/huntTrophySpriteArtV284";
+import { humanPartSocketV282 } from "./systems/huntHumanPartMasksV282";
+import { beginHuntTrophyVictoryV282, stepHuntTrophyVictoryV282, normalizeHuntTrophyVictoryV282,
+  captureHuntTrophyVictoryEntryV282, solveHuntTrophyVictoryRigV282,
+  sampleHuntTrophyRotationV282,
+  type HuntTrophyVictoryStateV282, type HuntTrophyVictoryContextV282 } from "./systems/huntTrophyVictoryV282";
 import type { HuntRiteMethodV281, HuntRiteTechniqueV281 } from "./systems/huntRiteMethodsV281";
 import { drawFlexibleCanopySupportV112, drawCanopyRestSurfaceV112, drawCanopyNavigationMarkersV112 } from "./systems/canopySupportRendererV112";
 import { advancePredatorLeapMotion, interruptPredatorLeap, predatorLeapPreview, predatorLeapState, updatePredatorLeap, type PredatorLeapWorld } from "./systems/predatorLeapHunt";
@@ -976,6 +995,7 @@ interface MissionCheckpointPayload {
   boardingRaisedAlertIdsV13?: string[];
   ecosystem?: CorpseDiscoveryStateV112;
   huntRites?: RitesOfHuntV77;
+  fieldTrophyVictoryV282?: HuntTrophyVictoryStateV282 | null;
   riteOperationDamageStart?: number | null;
   exploration?: ExplorationProgress;
   visitedScreenIds?: string[];
@@ -1234,6 +1254,7 @@ interface AssetBank {
   hunterTrophies: Record<HunterTrophyVisualId, HTMLImageElement | null>;
   flayedHumanV270: HTMLImageElement | null;
   humanSkullV270: HTMLImageElement | null;
+  huntTrophyArtV284: Record<string, HTMLImageElement | null>;
   treeTrunk: HTMLImageElement | null;
   vineLadder: HTMLImageElement | null;
   platformRoot: HTMLImageElement | null;
@@ -1375,6 +1396,9 @@ interface GameState {
   riteToolInitialConditionV112: number;
   riteToolReinforcedV112?: boolean;
   huntRites: RitesOfHuntV77;
+  /** Presentation of a confirmed field specimen; never owns a second reward. */
+  fieldTrophyVictoryV282?: HuntTrophyVictoryStateV282 | null;
+  cancelFieldVictoryVoiceV282?: boolean;
   riteMenuCorpseId: string | null;
   riteOperationDamageStart: number | null;
   /** Read-only entry memory. Recreate only on a fresh campaign attempt. */
@@ -1778,19 +1802,78 @@ function clamp(value: number, minimum: number, maximum: number): number {
  */
 /** Registered work points are shared by admission and painting. A suspended
  * body uses its actual neck/elbow; ground legacy work retains its near edge. */
+function huntUsesFlayedHumanArtV283(state:GameState,corpse:GameState['huntRites']['corpses'][number]) {
+  const definition=ecologyV8EnemyForId(corpse.sourceEnemyId)??enemyV7ForId(corpse.sourceEnemyId);
+  return corpse.flayed&&!state.reducedGore&&huntBloodProfileV270({kind:corpse.kind,
+    archetype:corpse.sourceEnemyId,category:definition?.category}).id==='human';
+}
+
+function huntRawSuspendedSourceV283(state:GameState,corpse:GameState['huntRites']['corpses'][number],body:EnemyState,
+  pose:NonNullable<ReturnType<typeof describeSuspendedCorpseV270>>) {
+  if(huntUsesFlayedHumanArtV283(state,corpse))return null;
+  const operation=state.huntRites.operation;
+  const working=operation?.corpseId===corpse.id&&(operation.action==='flay'||operation.action.startsWith('harvest-'));
+  const baseDuration=working?riteOperationSecondsV77(operation.action,corpse.sourceEnemyId):0;
+  const phase=working&&baseDuration>0?clamp(operation.elapsed/baseDuration/.12,0,1):0;
+  const settle=phase*phase*(3-2*phase);
+  // The working palm gently arrests the secondary sway before its first cut.
+  // Both source sockets and pixels sample this pose from simulation time.
+  return resolveHuntSuspendedSourceV283({speciesId:corpse.sourceEnemyId,width:body.width,height:body.height,
+    pose:{...pose,limbSway:pose.limbSway*(1-settle)}});
+}
+
 function huntFieldWorkSourceV281(state:GameState,corpse:GameState['huntRites']['corpses'][number],body:EnemyState,
   action:HuntRiteActionV77,player:PlayerState=state.player,reducedMotion=state.reducedMotionV270??false) {
+  const part = anatomyPartsV112(corpse.sourceEnemyId).find(entry => entry.action === action);
+  const anatomy = part && anatomyPartDescriptorV282(corpse.sourceEnemyId, part.partId);
   const suspended = corpse.supportId ? describeSuspendedCorpseV270({ corpse, width:body.width, height:body.height,
     elapsed:state.elapsed,reducedMotion }) : null;
   const facing = corpse.x < player.x+player.width/2 ? -1 : 1;
   const atBody = (x:number,y:number) => suspended ? ({x:suspended.ankles.x+Math.cos(suspended.rotation)*x-Math.sin(suspended.rotation)*y,
     y:suspended.ankles.y+Math.sin(suspended.rotation)*x+Math.cos(suspended.rotation)*y}) : undefined;
-  const incision = suspended ? action === 'harvest-head' || action === 'harvest-skull' || action === 'harvest-spine'
+  let incision = suspended ? action === 'harvest-head' || action === 'harvest-skull' || action === 'harvest-spine'
     ? suspended.neck : action === 'harvest-limb'
       ? atBody(-suspended.bodyHeight*152/1484,suspended.bodyHeight*1170/1484)
       : atBody(0,suspended.bodyHeight*.58) : undefined;
+  // These sockets belong to the suspended humanoid drawing. Beast death
+  // sprites retain their admitted near-side work point until measured sockets
+  // exist; an arbitrary sprite is never treated as a human face.
+  if (suspended && corpse.kind !== 'beast' && anatomy) {
+    const h = suspended.bodyHeight, w = suspended.bodyWidth;
+    const points: Partial<Record<typeof anatomy.regionId, readonly [number, number]>> = {
+      'left-hand': [-w*.40,h*.96], 'left-finger': [-w*.40,h*1.01],
+      'left-eye': [-w*.08,h*.90], 'left-ear': [-w*.24,h*.88],
+      jaw: [0,h*.96], tooth: [w*.06,h*.95], mandible: [-w*.20,h*.96],
+      core: [0,h*.57], torso: [0,h*.58], spine: [0,h*.62],
+    };
+    const socket = points[anatomy.regionId];
+    if (socket) incision = atBody(socket[0],socket[1]);
+    const humanSocket = corpse.flayed && anatomy.anatomyId==='human-combatant' && part
+      ? humanPartSocketV282(part.partId,h) : null;
+    if(humanSocket)incision=atBody(humanSocket.x,humanSocket.y);
+  }
+  const rawSuspension=suspended?huntRawSuspendedSourceV283(state,corpse,body,suspended):null;
+  if(rawSuspension&&action==='flay')incision=rawSuspension.torsoCutPoint;
+  if(rawSuspension&&part){
+    const sourcePart=huntCorpseSourcePartRegistrationV283(corpse.sourceEnemyId,part.partId);
+    const sourceContact=huntCorpseSourceWorkPointV284(corpse.sourceEnemyId,part.partId);
+    if(sourcePart)incision=projectHuntSuspendedSourcePointV283(rawSuspension,sourcePart.joint);
+    else if(sourceContact)incision=projectHuntSuspendedSourcePointV283(rawSuspension,sourceContact);
+    else if(part.partId==='skull')incision=rawSuspension.headCutPoint;
+  }
+  if (!suspended && !huntUsesFlayedHumanArtV283(state,corpse) && part) {
+    const placement={speciesId:corpse.sourceEnemyId,corpse,width:body.width,height:body.height};
+    incision = huntCorpseSourcePartSocketV283({...placement,partId:part.partId}) ??
+      huntCorpseSourceWorkSocketV284({...placement,partId:part.partId}) ??
+      (part.partId==='skull'?huntCorpseSourceHeadSocketV282(placement):null) ?? incision;
+  }
+  if(!suspended&&action==='flay'&&!huntUsesFlayedHumanArtV283(state,corpse)){
+    incision=huntCorpseSourceTorsoSocketV283({speciesId:corpse.sourceEnemyId,corpse,
+      width:body.width,height:body.height})??incision;
+  }
   return {suspendedV281:!!suspended,incisionPointV281:incision,
-    bracePointV281:suspended?atBody(-facing*suspended.bodyWidth*.25,suspended.bodyHeight*.64):undefined};
+    anatomySpeciesIdV282:corpse.sourceEnemyId,anatomyPartIdV282:part?.partId,heldShapeV282:anatomy?.shape,
+    bracePointV281:rawSuspension?.bracePoint ?? (suspended?atBody(-facing*suspended.bodyWidth*.25,suspended.bodyHeight*.64):undefined)};
 }
 
 function currentHuntFieldWorkV112(state: GameState, player: PlayerState = state.player,
@@ -1814,6 +1897,8 @@ function currentHuntFieldWorkV112(state: GameState, player: PlayerState = state.
 /** The visible separation happens during the admitted gesture, before its
  * final receipt. The body mask and its drip emitter must share that boundary. */
 function huntCorpseSkullRemovedV274(state: GameState, corpseId: string): boolean {
+  const corpse=state.huntRites.corpses.find(entry=>entry.id===corpseId);
+  if(corpse&&sharedAnatomyFieldLockedReasonV282(state.huntRites.runId,corpse,'harvest-head',state.regularTrophyDrops))return true;
   if (state.huntRites.completedEventIds.includes(`harvest-skull:${corpseId}`) ||
     state.huntRites.completedEventIds.includes(`harvest-head:${corpseId}`)) return true;
   const operation = state.huntRites.operation;
@@ -1826,6 +1911,18 @@ function huntCorpseLimbRemovedV281(state: GameState, corpseId: string): boolean 
   const operation = state.huntRites.operation, work = currentHuntFieldWorkV112(state);
   return operation?.corpseId === corpseId && operation.action === 'harvest-limb' &&
     !!work && work.progress >= huntFieldWorkReleaseProgressV281(work);
+}
+
+function huntCorpseMissingPartsV282(state: GameState, corpseId: string): string[] {
+  const removed=(state.huntRites.specimensV112??[]).filter(item=>item.sourceId===`${state.huntRites.runId}:${corpseId}`)
+    .map(item=>item.partId);
+  const operation=state.huntRites.operation,work=currentHuntFieldWorkV112(state);
+  if(operation?.corpseId===corpseId&&work&&work.progress>=huntFieldWorkReleaseProgressV281(work)) {
+    const corpse=state.huntRites.corpses.find(entry=>entry.id===corpseId);
+    const part=corpse&&anatomyPartsV112(corpse.sourceEnemyId).find(entry=>entry.action===operation.action);
+    if(part)removed.push(part.partId);
+  }
+  return [...new Set(removed)];
 }
 
 /** The current admitted hang owns this pose; a corpse drawn in the background
@@ -1886,7 +1983,15 @@ function currentHuntTrophyCueV278(state: GameState, drop: RegularTrophyDrop, sou
   const pose = corpse ? describeSuspendedCorpseV270({ corpse, width: source.width, height: source.height,
     elapsed: state.elapsed, reducedMotion: true,
     hoist: suspension ? { support: suspension.anchor, progress: suspension.progress, dropHeight: CARCASS_HANG_DROP_V112 } : undefined }) : null;
-  let bounds = pose ? suspendedCorpseVisualBoundsV277(pose) : null;
+  const sourceBounds=(sample:NonNullable<typeof pose>)=>{
+    const generic=suspendedCorpseVisualBoundsV277(sample);
+    const raw=corpse?huntRawSuspendedSourceV283(state,corpse,source,sample)?.bounds:null;
+    if(!raw)return generic;
+    const left=Math.min(generic.x,raw.x),top=Math.min(generic.y,raw.y);
+    return {x:left,y:top,width:Math.max(generic.x+generic.width,raw.x+raw.width)-left,
+      height:Math.max(generic.y+generic.height,raw.y+raw.height)-top};
+  };
+  let bounds = pose ? sourceBounds(pose) : null;
   if (bounds && pose) {
     const horizontalTravel = (pose.cableLength + pose.bodyHeight) * .12 + 4;
     bounds.x -= horizontalTravel; bounds.width += horizontalTravel * 2;
@@ -1901,7 +2006,7 @@ function currentHuntTrophyCueV278(state: GameState, drop: RegularTrophyDrop, sou
         elapsed: state.elapsed, reducedMotion: true,
         hoist: { support: suspension.anchor, progress, dropHeight: CARCASS_HANG_DROP_V112 } });
       if (!endpoint) return [];
-      const box = suspendedCorpseVisualBoundsV277(endpoint);
+      const box = sourceBounds(endpoint);
       const travel = (endpoint.cableLength + endpoint.bodyHeight) * .18 + 4;
       box.x -= travel; box.width += travel * 2; box.y -= 4; box.height += 8;
       return [box];
@@ -2025,6 +2130,12 @@ function solvePlayerRigFrame(
     const workAppearance = appearance ?? state.fieldWorkAppearanceV270;
     return solveHuntFieldWorkRigV281(rigInput, fieldWork, workAppearance?.userVariant
       ? frame => retargetUserHunterRigFrame(workAppearance, frame) : undefined);
+  }
+  const fieldVictory = currentFieldTrophyVictoryV282(state, player);
+  if (fieldVictory) {
+    const workAppearance = appearance ?? state.fieldWorkAppearanceV270;
+    return solveHuntTrophyVictoryRigV282(rigInput, fieldVictory, workAppearance?.userVariant
+      ? frame => retargetUserHunterRigFrame(workAppearance, frame) : undefined, { reducedMotion });
   }
   if (gadgetWork) {
     const workAppearance = appearance ?? state.fieldWorkAppearanceV270;
@@ -3372,6 +3483,7 @@ function captureCheckpoint(
     } : {}),
     ecosystem: state.ecosystem ? JSON.parse(JSON.stringify(state.ecosystem)) : undefined,
     huntRites: state.huntRites ? JSON.parse(JSON.stringify(state.huntRites)) : undefined,
+    fieldTrophyVictoryV282: state.fieldTrophyVictoryV282 ? JSON.parse(JSON.stringify(state.fieldTrophyVictoryV282)) : null,
     ...(state.fieldGadgetsV1 ? { fieldGadgetsV1: normalizeFieldGadgetsV1(state.fieldGadgetsV1,
       state.huntRites.runId, state.world.missionId)! } : {}),
     ...(state.houndTrackingV4 ? { houndTrackingV4: snapshotHoundTrackingV4(state.houndTrackingV4) } : {}),
@@ -4028,6 +4140,9 @@ function deserializeActiveHuntCheckpoint(
       (checkpoint.riteOperationDamageStart as number)<0||(checkpoint.riteOperationDamageStart as number)>(checkpoint.damageTaken as number)))return null;
     if(raw.operation===null&&checkpoint.riteOperationDamageStart!==undefined&&checkpoint.riteOperationDamageStart!==null)return null;
   }
+  if (checkpoint.fieldTrophyVictoryV282 !== undefined && checkpoint.fieldTrophyVictoryV282 !== null &&
+    (!checkpoint.huntRites || !restoreFieldTrophyVictoryV282(checkpoint.fieldTrophyVictoryV282,
+      checkpoint.huntRites as unknown as RitesOfHuntV77))) return null;
   if(checkpoint.ecosystem!==undefined){
     if(!isJsonObject(checkpoint.huntRites)||!Array.isArray(checkpoint.huntRites.corpses)||
       !restoreCorpseDiscoveryV112(checkpoint.ecosystem,checkpoint.huntRites.runId as string,
@@ -4140,8 +4255,14 @@ function restoreCheckpoint(
   const restoredRites = checkpoint.huntRites===undefined
     ? state.huntRites ? {...state.huntRites,elapsed:checkpoint.elapsed,corpses:[],operation:null,honorDelta:0,awareness:0,fear:0,completedEventIds:[],carryingCorpseId:null,specimensV112:[],stashedSpecimensV112:[]} : undefined
     : restoreRitesRuntimeV77(checkpoint.huntRites, state.huntRites.runId,
-    state.world.missionId, checkpoint.enemies, checkpoint.elapsed, riteSourceLabelV77, {flayingToolOwned:state.flayingToolOwned,maximumSpecimens:state.harvestDepotFreeV112,harvestArmorId:state.harvestArmorIdV112,...carcassGeometryV112(restoredWorldV112)});
+    state.world.missionId, checkpoint.enemies, checkpoint.elapsed, riteSourceLabelV77, {
+      flayingToolOwned:state.flayingToolOwned,maximumSpecimens:state.harvestDepotFreeV112,harvestArmorId:state.harvestArmorIdV112,
+      sharedAnatomyLockedReasonV282:(corpse,action)=>sharedAnatomyFieldLockedReasonV282(
+        state.huntRites.runId,corpse,action,checkpoint.regularTrophyDrops),...carcassGeometryV112(restoredWorldV112)});
   if (checkpoint.huntRites!==undefined&&(!restoredRites||!fieldStashGeometryValidV112(restoredRites,restoredWorldV112))) return {...state, paused:true, message:'Les traces de chasse ne correspondent pas à cette rencontre ; reprise refusée.', messageTimer:5};
+  const restoredSecondaryDrop = checkpoint.regularTrophyDrops.find(drop=>drop.id===checkpoint.regularTrophyDropId);
+  const restoredSecondaryBlocked = !!restoredSecondaryDrop && !!sharedAnatomyTrophyLockedReasonV282(
+    state.huntRites.runId,restoredSecondaryDrop,restoredRites?.specimensV112??[]);
   const restoredFieldGadgets = checkpoint.fieldGadgetsV1 === undefined ? undefined :
     normalizeFieldGadgetsV1(checkpoint.fieldGadgetsV1, state.huntRites.runId, state.world.missionId);
   if (checkpoint.fieldGadgetsV1 !== undefined && (!restoredFieldGadgets || restoredFieldGadgets.elapsed > checkpoint.elapsed)) {
@@ -4249,6 +4370,8 @@ function restoreCheckpoint(
     plasmaLock: null,
     ecosystem: restoredEcosystem,
     huntRites: restoredRites ?? state.huntRites,
+    fieldTrophyVictoryV282: restoredRites ? restoreFieldTrophyVictoryV282(checkpoint.fieldTrophyVictoryV282,restoredRites) : null,
+    cancelFieldVictoryVoiceV282: false,
     fieldGadgetsV1: restoredFieldGadgets ?? undefined,
     houndFieldV147: houndField,
     houndMovingV1: false,
@@ -4257,7 +4380,7 @@ function restoreCheckpoint(
     houndMarkV147: houndField && houndOrderModeV147(houndField.order, houndField.aptitude) === "track" ? null :
       restoreHoundMarkV147(checkpoint.houndMarkV147, houndField, checkpoint.elapsed, checkpoint.enemies),
     riteMenuCorpseId: null,
-    riteOperationDamageStart: checkpoint.riteOperationDamageStart ?? null,
+    riteOperationDamageStart: restoredRites?.operation ? checkpoint.riteOperationDamageStart ?? null : null,
     exploration,
     jumpAssist: freshJumpAssistState({ requireRelease: true }),
     canopyTransfer: undefined,
@@ -4323,7 +4446,7 @@ function restoreCheckpoint(
       ...drop,
       claim: { ...drop.claim },
     })),
-    regularTrophyDropId: checkpoint.regularTrophyDropId,
+    regularTrophyDropId: restoredSecondaryBlocked ? null : checkpoint.regularTrophyDropId,
     spawnedWaves: new Set(checkpoint.spawnedWaves),
     ecologySpawnIndex: checkpoint.ecologySpawnIndex,
     completedObjectives: new Set(checkpoint.completedObjectives),
@@ -4365,14 +4488,14 @@ function restoreCheckpoint(
     trophyClaim: checkpoint.trophyClaim
       ? { ...checkpoint.trophyClaim }
       : null,
-    trophyExtracting: checkpoint.trophyExtracting,
-    trophyExtraction: checkpoint.trophyExtraction,
+    trophyExtracting: restoredSecondaryBlocked ? false : checkpoint.trophyExtracting,
+    trophyExtraction: restoredSecondaryBlocked ? 0 : checkpoint.trophyExtraction,
     trophyCarried: checkpoint.trophyCarried,
     retreatRequestedV1: checkpoint.retreatRequestedV1 === true,
     preyFlightV1: checkpoint.preyFlightV1 ? { ...checkpoint.preyFlightV1 } : null,
     preyEscapeCountV1: checkpoint.preyEscapeCountV1 ?? state.preyEscapeCountV1 ?? 0,
     preyReengagedV1: checkpoint.preyReengagedV1 === true,
-    trophyRitual: cloneTrophyRitual(checkpoint.trophyRitual),
+    trophyRitual: restoredSecondaryBlocked ? null : cloneTrophyRitual(checkpoint.trophyRitual),
     trophyVictory: checkpoint.trophyVictory
       ? { ...checkpoint.trophyVictory }
       : null,
@@ -6717,7 +6840,7 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
     const renderState = views.get(member.id) ?? { ...state };
     Object.assign(renderState, { ...state, player, projectiles: [], huntRites: { ...state.huntRites, operation: null, carryingCorpseId: null },
       fieldGadgetsV1: undefined,
-      trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, trophyCarried: false });
+      trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, fieldTrophyVictoryV282: null, trophyCarried: false });
     views.set(member.id, renderState);
     const definition = expeditionMember(member.id)!;
     const centerX = member.x + member.width / 2;
@@ -6762,7 +6885,7 @@ function drawNativePredationTargetV3(context: CanvasRenderingContext2D, state: G
     dreadVelocities: Array.from({ length: 8 }, () => 0) };
   const view = nativePredationRenderStateV3.get(state) ?? { ...state };
   Object.assign(view, { ...state, player, projectiles: [], huntRites: { ...state.huntRites, operation: null },
-    fieldGadgetsV1: undefined, trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, trophyCarried: false });
+    fieldGadgetsV1: undefined, trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, fieldTrophyVictoryV282: null, trophyCarried: false });
   nativePredationRenderStateV3.set(state, view);
   context.save();
   if (!enemy.alive) {
@@ -6794,7 +6917,8 @@ function drawUserHunterInHunt(
   const fieldWork = currentHuntFieldWorkV112(state, state.player, reducedMotion);
   const suspension = currentHuntSuspensionV271(state, state.player);
   const carry = currentHuntCarcassCarryV278(state, state.player, !!assets.flayedHumanV270);
-  const handsBusy = medicomp || fieldWork || suspension || carry;
+  const victory = currentFieldTrophyVictoryV282(state);
+  const handsBusy = medicomp || fieldWork || suspension || carry || victory;
   const layers = userHunterVariantLayers(appearance, frame, state.player.maskOn, renderedCasterEntry ? [renderedCasterEntry.id] : [])
     .filter(layer => !blades.some(visual => modularWeaponKit(visual.id)?.includesHousing
       && layer.part.slot === (producedArsenalWristbladeBone(visual) === "armFrontLower" ? "gauntlet-front" : "gauntlet-back")))
@@ -6893,6 +7017,10 @@ function drawUserHunterInHunt(
       if (hand) drawLayer(hand);
     }
   }
+  if (victory && drawFieldVictoryTrophyV282(context, state, assets, frame)) {
+    const hand = layers.find(layer => layer.part.slot === "hand-front");
+    if (hand) drawLayer(hand);
+  }
   if (suspension) {
     withVisionSignature(context, { material: "metal", heat: .08, electrical: 0, predtech: 0 }, () =>
       drawHuntSuspensionV271(context, suspension, frame));
@@ -6937,7 +7065,13 @@ function drawHunterLayered(
   bindHunterMask(performanceOwner, {maskId: appearance.biomaskId, worn: state.player.maskOn && state.phase !== "dead" && state.phase !== "finished",
     now: state.elapsed, opticsNow: getHuntFacePerformance(performanceOwner).maskOpticsNow});
   if (state.paused || state.phase === "dead" || state.phase === "finished") clearHunterMask(performanceOwner);
-  if (!externalHunterFrames.has(state)) setHuntFaceIntent(performanceOwner, hunterFaceIntentForPlayer(state.player));
+  if (!externalHunterFrames.has(state)) {
+    const victory=currentFieldTrophyVictoryV282(state);
+    const intent=hunterFaceIntentForPlayer(state.player);
+    setHuntFaceIntent(performanceOwner,victory&&victory.variant!=='secure'?{...intent,
+      gaze:{x:.62,y:victory.variant==='raise'?-.55:.14,weight:.72},
+      exertion:victory.variant==='inspect'?.12:.38}:intent);
+  }
   withHunterVisionSignalsV269(context, {
     alive: state.phase !== "dead",
     deadFor: state.phase === "dead" ? Math.max(0, state.elapsed - (hunterDeathVisionAtV269.get(performanceOwner) ?? state.elapsed)) : 0,
@@ -6997,11 +7131,12 @@ function drawHunterLayeredParts(
   if (drawUserHunterInHunt(context, state, loadout, appearance, assets, frame, alpha, reducedMotion)) return;
   const backpack = feralBackpackV253(appearance, frame);
   const fieldWork = currentHuntFieldWorkV112(state, player, reducedMotion);
+  const victory = currentFieldTrophyVictoryV282(state, player);
   const medicomp = sampleMedicompV270(player.medicompTreatment, { reducedMotion });
   const suspension = currentHuntSuspensionV271(state, player);
   const carry = currentHuntCarcassCarryV278(state, player, !!assets.flayedHumanV270);
   const scabbard = goldenAngelScabbardV252(appearance, loadout.weaponIds, frame,
-    { activeWeaponId: loadout.weaponIds[player.activeWeaponSlot], handsOccupied: !!(fieldWork || medicomp || suspension || carry) });
+    { activeWeaponId: loadout.weaponIds[player.activeWeaponSlot], handsOccupied: !!(fieldWork || medicomp || suspension || carry || victory) });
   const atomicBodyReady = HUNTER_BODY_PART_IDS.every(
     (partId) => assets.hunterBodyParts[partId],
   );
@@ -7206,7 +7341,7 @@ function drawHunterLayeredParts(
 
   // L'arme secondaire suit la main avant. La main est redessinée ensuite
   // pour que la poignée reste réellement prise dans les doigts.
-  if (!fieldWork && !medicomp && !suspension && !carry && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
+  if (!fieldWork && !medicomp && !suspension && !carry && !victory && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
     drawHunterHandWeapon(context, state, loadout, assets, frame, appearance);
   if (atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "hand-front");
@@ -7366,12 +7501,15 @@ function drawHunterLayeredParts(
   }, 2);
   for (const attachment of headAttachments.sort((a, b) => a.depth - b.depth || a.tieOrder - b.tieOrder)) attachment.draw();
 
-  if (!medicomp && !fieldWork && !suspension && !carry && state.trophyCarried && state.trophyClaim) {
+  if (!medicomp && !fieldWork && !suspension && !carry && !victory && state.trophyCarried && state.trophyClaim) {
     drawClaimedTrophyLayers(context, assets, frame, state.trophyClaim, state);
   }
   // The lifted anatomy belongs in front of the knee/armor, with the gripping
   // fingers above it. Drawing it with the ground corpse hid the middle of the lift.
   if (fieldWork && drawHarvestedSkullInHandV270(context, state, assets, frame, fieldWork) && atomicBodyReady) {
+    drawAtomicBodyPart(context, assets, frame, appearance, "hand-front");
+  }
+  if (victory && drawFieldVictoryTrophyV282(context, state, assets, frame) && atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "hand-front");
   }
   if (suspension) {
@@ -9476,7 +9614,7 @@ function renderGame(
     for (const id of cueSides.keys()) if (!remaining.has(id)) cueSides.delete(id);
   }
   for (const drop of state.regularTrophyDrops) {
-    const source = trophyHarvestSourceForDrop(drop, state.enemies);
+    const source = availableSecondaryTrophySourceV282(state, drop);
     if (!source) continue;
     const trophyPoint = trophyHarvestPoint(source);
     const isActive =
@@ -10882,6 +11020,8 @@ function riteRuntimeOptionsV112(state:GameState) {
   };
   const toolCondition = toolConditionAfterUsesV112(state.riteToolInitialConditionV112 ?? 100, uses, state.riteToolReinforcedV112);
   return {flayingToolOwned:state.flayingToolOwned,maximumSpecimens:state.harvestDepotFreeV112,world:state.world,
+    sharedAnatomyLockedReasonV282:(corpse:{id:string;sourceEnemyId:string},action:HuntRiteActionV77)=>
+      sharedAnatomyFieldLockedReasonV282(state.huntRites.runId,corpse,action,state.regularTrophyDrops),
     grounded:state.player.grounded,climbing:state.player.climbing,toolCondition,
     reinforcedTool:state.riteToolReinforcedV112,
     worksiteBlocked:(corpse:{x:number;y:number})=>Boolean(huntStructuralBarrierV94(
@@ -10938,7 +11078,56 @@ function riteContextV77(state:GameState) {
 function ritePersistenceKeyV77(state:RitesOfHuntV77):string {
   return state.corpses.length+':'+state.completedEventIds.length+':'+state.corpses.reduce((count,c)=>count+c.witnesses.length,0)+':'+(state.carryingCorpseId??'')+':'+state.corpses.map(c=>c.supportId??'').join(',');
 }
+function fieldVictoryRigInputV282(state: GameState, facing = state.player.facing): HunterRigInput {
+  const player = state.player;
+  return {pose:'idle',phase:0,facing,scale:player.height/HUNTER_RIG_CANVAS.height,
+    worldX:player.x+player.width/2-HUNTER_RIG_CANVAS.width/2,
+    worldY:player.y+player.height-HUNTER_RIG_CANVAS.groundY};
+}
+function fieldVictoryContextV282(state: GameState): HuntTrophyVictoryContextV282 {
+  const player = state.player, point = {x:player.x+player.width/2,y:player.y+player.height*.5};
+  const danger = [...state.enemies,state.boss].some(enemy => enemy.active && enemy.alive &&
+    Math.hypot(enemy.x+enemy.width/2-point.x,enemy.y+enemy.height/2-point.y) < 280 &&
+    riteLineOfSightV77(point,{x:enemy.x+enemy.width/2,y:enemy.y+enemy.height/2},state.world.platforms)) ||
+    state.projectiles.some(projectile => projectile.hostile && Math.hypot(projectile.x-point.x,projectile.y-point.y)<240) ||
+    state.world.hazards.some(hazard => isHazardActive(hazard,state.elapsed) && overlaps(player,hazard));
+  return {x:player.x,y:player.y,facing:player.facing,health:player.health,damage:state.damageTaken,
+    grounded:player.grounded,climbing:player.climbing,moving:Math.abs(player.velocityX)>4||Math.abs(player.velocityY)>4,
+    combat:player.melee.phase!=='idle'||player.weaponCooldown>0||player.aiming||
+      (state.phase!=='tracking'&&state.phase!=='target'),danger,paused:state.paused,
+    healing:!!player.medicompTreatment,handsBusy:!!state.huntRites.operation||!!state.huntRites.carryingCorpseId||
+      !!state.fieldGadgetsV1?.operation||state.trophyExtracting||!!state.trophyVictory&&!state.trophyVictory.complete};
+}
+function cancelFieldTrophyVictoryV282(state: GameState): void {
+  const victory = state.fieldTrophyVictoryV282;
+  if (victory && victory.roarConsumed && (victory.variant==='raise'||victory.variant==='present')) {
+    state.cancelFieldVictoryVoiceV282 = true;
+    releaseHuntFaceVoice(state);
+  }
+  state.fieldTrophyVictoryV282 = null;
+}
+function restoreFieldTrophyVictoryV282(value: unknown, rites: RitesOfHuntV77): HuntTrophyVictoryStateV282 | null {
+  const victory = normalizeHuntTrophyVictoryV282(value);
+  if (!victory || victory.receiptId !== victory.specimenId) return null;
+  return carriedFieldSpecimensV112(rites).some(item => item.id===victory.specimenId &&
+    item.sourceId===victory.sourceId && item.speciesId===victory.speciesId && item.partId===victory.partId)
+    ? victory : null;
+}
+function updateFieldTrophyVictoryV282(state: GameState, delta: number): void {
+  if (!state.fieldTrophyVictoryV282) return;
+  if (!currentFieldTrophyVictoryV282(state)) { cancelFieldTrophyVictoryV282(state); return; }
+  const next = stepHuntTrophyVictoryV282(state.fieldTrophyVictoryV282,delta,fieldVictoryContextV282(state));
+  if (next.interrupted) { cancelFieldTrophyVictoryV282(state); return; }
+  state.fieldTrophyVictoryV282 = next.state;
+  if (next.roar) {
+    triggerHuntFaceCue(state,'roar',state.elapsed);
+    queueSound(state,'yautja-roar');
+    emitNoise(state,'vocalization',.86,560,
+      {x:state.player.x+state.player.width/2,y:state.player.y+state.player.height*.2});
+  }
+}
 function updateHuntRitesV77(state:GameState,delta:number):void {
+  updateFieldTrophyVictoryV282(state,delta);
   const hangingCorpse = state.huntRites.operation?.action === "hang"
     ? state.huntRites.corpses.find(corpse => corpse.id === state.huntRites.operation?.corpseId) : undefined;
   const feedbackBefore = { operation: state.huntRites.operation, completedEventIds: state.huntRites.completedEventIds,
@@ -10992,17 +11181,43 @@ function updateHuntRitesV77(state:GameState,delta:number):void {
     const cuts = huntFieldWorkCutEventsV281({ corpseId: before.corpseId, work: workBefore },
       workAfter ? { corpseId: before.corpseId, work: workAfter } : null);
     const corpse = state.huntRites.corpses.find(entry => entry.id === before.corpseId);
+    if (completed && corpse && before.action.startsWith('harvest-') &&
+      !feedbackBefore.completedEventIds.includes(`${before.action}:${before.corpseId}`)) {
+      const part = anatomyPartsV112(corpse.sourceEnemyId).find(entry => entry.action === before.action);
+      const item = part && carriedFieldSpecimensV112(state.huntRites).find(entry =>
+        entry.sourceId === `${state.huntRites.runId}:${corpse.id}` && entry.partId === part.partId);
+      if (item) {
+        // Re-evaluate the exact endpoint rather than changing only a progress
+        // number on the preceding frame's already sampled hand targets.
+        const finishState = {...state,huntRites:{...state.huntRites,operation:{...before,
+          elapsed:riteOperationSecondsV77(before.action,corpse.sourceEnemyId)}}};
+        const finalWork = currentHuntFieldWorkV112(finishState) ?? workAfter;
+        if (finalWork) {
+          const input = fieldVictoryRigInputV282(state,finalWork.facing), appearance = state.fieldWorkAppearanceV270;
+          const retarget = appearance?.userVariant ? (frame:HunterRigFrame)=>retargetUserHunterRigFrame(appearance,frame) : undefined;
+          const entry = captureHuntTrophyVictoryEntryV282(input,solveHuntFieldWorkRigV281(input,finalWork,retarget),retarget);
+          const victory = beginHuntTrophyVictoryV282({accepted:true,receiptId:item.id,specimenId:item.id,
+            sourceId:item.sourceId,speciesId:item.speciesId,partId:item.partId,
+            heldRotation:'heldRotationV281' in finalWork&&typeof finalWork.heldRotationV281==='number'?finalWork.heldRotationV281:0,
+            shape:anatomyPartDescriptorV282(item.speciesId,item.partId)?.shape},
+            {...fieldVictoryContextV282(state),facing:finalWork.facing},entry);
+          if (victory) { state.fieldTrophyVictoryV282= victory;state.player.facing=finalWork.facing;state.riteMenuCorpseId=null; }
+        }
+      }
+    }
     if (corpse && cuts.length) {
       queueSound(state, "field-work");
       const source = ecologyV8EnemyForId(corpse.sourceEnemyId) ?? enemyV7ForId(corpse.sourceEnemyId);
       const seed = Array.from(`${before.corpseId}/${before.action}`).reduce(
         (value, character) => Math.imul(value ^ character.charCodeAt(0), 16777619) >>> 0, 2166136261);
       for (const cut of cuts) {
+        const part = anatomyPartsV112(corpse.sourceEnemyId).find(entry => entry.action === before.action);
+        const small = part && anatomyPartDescriptorV282(corpse.sourceEnemyId,part.partId)?.shape==='small';
         // The incision and separation own these effects. Repainting, settling
         // the receipt or lifting the held head cannot create another cut.
         state.goreParticles = appendHuntBloodV270(state.goreParticles, createHuntBloodBurstV270({
           ...cut.point, source: { kind: corpse.kind, archetype: corpse.sourceEnemyId, category: source?.category },
-          intensity: cut.kind === "release" ? "trophy" : "flay", seed: seed ^ ((cut.index + 1) * 65537),
+          intensity: small ? cut.kind==='release'?'hit':'drip' : cut.kind === "release" ? "trophy" : "flay", seed: seed ^ ((cut.index + 1) * 65537),
           direction: workBefore.facing, reducedGore: state.reducedGore, reducedMotion: state.reducedMotionV270,
         }));
       }
@@ -11121,33 +11336,118 @@ function enemyVisionSignature(enemy: EnemyState, elapsed: number, defeatedAt?: n
   return signature;
 }
 
+/** Exact raw pixels keep the source's native scale and its release angle.
+ * Unregistered, prepared or incomplete specimens use their existing anatomy
+ * geometry. Rendering never changes the source identity or the harvest stock. */
+function drawRawHuntSourcePartV283(context:CanvasRenderingContext2D,state:GameState,assets:AssetBank,
+  corpse:GameState['huntRites']['corpses'][number],enemy:EnemyState,
+  input:{partId:string;anchor:RigPoint;rotation:number;lift?:number;stage:string;excludedPartIds?:readonly string[]}) {
+  if(huntUsesFlayedHumanArtV283(state,corpse)||state.reducedGore)return false;
+  const v8=ecologyV8EnemyForId(enemy.archetype),v7=enemyV7ForId(enemy.archetype);
+  const image=v8?assets.enemyV8[v8.id]:v7?assets.enemyV7[v7.id]:null;
+  const registration=huntCorpseSourceRegistrationV282(corpse.sourceEnemyId);
+  if(!registration)return false;
+  const sourceInput={speciesId:corpse.sourceEnemyId,corpse,width:enemy.width,height:enemy.height,
+    imageSrc:registration.imageSrc,imageWidth:registration.imageWidth,imageHeight:registration.imageHeight,
+    partId:input.partId};
+  const part=resolveHuntCorpseSourcePartV283(sourceInput);
+  if(!part)return false;
+  const pose=corpse.supportId?describeSuspendedCorpseV270({corpse,width:enemy.width,height:enemy.height,
+    elapsed:state.elapsed,reducedMotion:state.reducedMotionV270}):null;
+  const suspended=pose?huntRawSuspendedSourceV283(state,corpse,enemy,pose):null;
+  const from=suspended?.bodyAngle??0,to=part.verticalRotation+input.rotation;
+  const rotation=input.lift===undefined?to:from+Math.atan2(Math.sin(to-from),Math.cos(to-from))*clamp(input.lift,0,1);
+  const drawInput={...sourceInput,anchor:input.anchor,rotation,facing:1 as const,
+    stage:input.stage,excludedPartIds:input.excludedPartIds,reducedGore:state.reducedGore};
+  const loadedInput=image?{...drawInput,imageSrc:image.currentSrc||image.src,
+    imageWidth:image.naturalWidth,imageHeight:image.naturalHeight}:null;
+  return image&&loadedInput&&drawHuntCorpseSourcePartV283(context,image,loadedInput)
+    ||drawHuntCorpseSourceFallbackPartV283(context,drawInput);
+}
+
 /** Held anatomy shares the hunter's solved frame, but keeps the dead prey's
  * vision signature. The caller draws its front hand again to close the grip. */
 function drawHarvestedSkullInHandV270(context: CanvasRenderingContext2D, state: GameState, assets: AssetBank,
   frame: HunterRigFrame, work: HuntFieldWorkPresentationV281): boolean {
   const operation = state.huntRites.operation;
-  const part: HeldTrophyPartV281 | null = 'heldPartV281' in work ? work.heldPartV281
-    : work.action === 'harvest-skull' ? 'skull-spine' : null;
-  if (!part || work.progress < huntFieldWorkReleaseProgressV281(work) || operation?.action !== work.action) return false;
+  if (!operation || operation.action !== work.action || work.progress < huntFieldWorkReleaseProgressV281(work)) return false;
   const corpse = state.huntRites.corpses.find(entry => entry.id === operation.corpseId && !entry.erased);
   if (!corpse) return false;
+  const part = anatomyPartsV112(corpse.sourceEnemyId).find(entry => entry.action === operation.action);
+  if (!part) return false;
   const enemy = state.enemies.find(entry => entry.id === corpse.id && !entry.alive && entry.active && entry.health === 0 &&
     entry.archetype === corpse.sourceEnemyId);
-  if (!enemy || huntBloodProfileV270({ kind: corpse.kind, archetype: corpse.sourceEnemyId,
-    category: (ecologyV8EnemyForId(corpse.sourceEnemyId) ?? enemyV7ForId(corpse.sourceEnemyId))?.category }).id !== "human") return false;
-  const hand = frame.anchors.handGrip;
+  if (!enemy) return false;
+  const claim = anatomyFootprintV282(corpse.sourceEnemyId,part.partId,(state.huntRites.specimensV112 ?? [])
+    .filter(item => item.sourceId === `${state.huntRites.runId}:${corpse.id}`));
+  const excludedPartIds = claim?.excludedPartIds ?? [];
   context.save();
-  // Parts not yet clear of the body remain below its ground plane. The same
-  // release boundary drives the source mask, held object and blood cue.
-  context.beginPath(); context.rect(corpse.x - 240, corpse.y - 240, 480, 236); context.clip();
+  // Source masks, held geometry and contact effects share this release boundary.
+  clipFieldTrophyGroundV282(context,state);
+  let drawn = false;
   withVisionSignature(context, enemyVisionSignature(enemy, state.elapsed, corpse.defeatedAt), () => {
-    drawFieldTrophyPartV281(context,{human:assets.flayedHumanV270??null,skull:assets.humanSkullV270??null,
-      spine:assets.hunterTrophies["trophy-spine"]??null},{part,anchor:hand,size:62,elapsed:state.elapsed,
-      progress:work.progress,facing:work.facing,rotation:'heldRotationV281' in work?work.heldRotationV281:0,
+    drawn = drawRawHuntSourcePartV283(context,state,assets,corpse,enemy,{partId:part.partId,
+      anchor:frame.anchors.handGrip,rotation:'heldRotationV281' in work?work.heldRotationV281:0,
+      lift:'liftProgressV282' in work?work.liftProgressV282:clamp((work.progress-.44)/.56,0,1),stage:'raw',excludedPartIds});
+    const spriteOptions={stage:'raw',excludedPartIds,reducedGore:state.reducedGore};
+    const sprite=huntTrophySpriteArtV284(corpse.sourceEnemyId,part.partId,spriteOptions);
+    if(!drawn&&sprite)drawn=drawHuntTrophySpriteArtV284(context,assets.huntTrophyArtV284?.[sprite.id]??null,
+      {...spriteOptions,speciesId:corpse.sourceEnemyId,partId:part.partId,anchor:frame.anchors.handGrip,
+        size:62,elapsed:state.elapsed,progress:work.progress,facing:work.facing,
+        rotation:'heldRotationV281' in work?work.heldRotationV281:0,reducedMotion:state.reducedMotionV270});
+    if(!drawn)drawn = drawAnatomyTrophyV282(context,{human:assets.flayedHumanV270??null,skull:assets.humanSkullV270??null,
+      spine:assets.hunterTrophies["trophy-spine"]??null},{speciesId:corpse.sourceEnemyId,partId:part.partId,
+      anchor:frame.anchors.handGrip,size:62,elapsed:state.elapsed,progress:work.progress,facing:work.facing,
+      rotation:'heldRotationV281' in work?work.heldRotationV281:0,excludedPartIds,stage:'raw',
+      floorY:state.player.y+state.player.height-3,
       reducedMotion:state.reducedMotionV270,reducedGore:state.reducedGore});
   });
   context.restore();
-  return true;
+  return drawn;
+}
+
+/** A victory references the actual bag item. Dropping, depositing or loading a
+ * different source cannot leave a phantom trophy in the hunter's hand. */
+function currentFieldTrophyVictoryV282(state: GameState, player: PlayerState = state.player) {
+  const victory = state.fieldTrophyVictoryV282;
+  if (!victory || player !== state.player || state.phase === 'dead' || state.phase === 'finished') return null;
+  return carriedFieldSpecimensV112(state.huntRites).some(item => item.id === victory.specimenId &&
+    item.sourceId === victory.sourceId && item.speciesId === victory.speciesId && item.partId === victory.partId)
+    ? victory : null;
+}
+function clipFieldTrophyGroundV282(context: CanvasRenderingContext2D,state:GameState): void {
+  const player=state.player;
+  context.beginPath();context.rect(player.x-400,player.y-600,player.width+800,player.height+597);context.clip();
+}
+function drawFieldVictoryTrophyV282(context: CanvasRenderingContext2D, state: GameState, assets: AssetBank,
+  frame: HunterRigFrame): boolean {
+  const victory = currentFieldTrophyVictoryV282(state);
+  const item = victory && carriedFieldSpecimensV112(state.huntRites).find(entry => entry.id === victory.specimenId);
+  if (!victory || !item) return false;
+  context.save();clipFieldTrophyGroundV282(context,state);
+  let drawn = false;
+  const corpse = state.huntRites.corpses.find(entry => `${state.huntRites.runId}:${entry.id}` === item.sourceId);
+  const enemy = corpse && state.enemies.find(entry => entry.id === corpse.id);
+  const paint = () => {
+    if(corpse&&enemy)drawn=drawRawHuntSourcePartV283(context,state,assets,corpse,enemy,
+      {partId:item.partId,anchor:frame.anchors.handGrip,rotation:sampleHuntTrophyRotationV282(victory),
+        stage:item.stage,excludedPartIds:item.anatomyV282?.excludedPartIds});
+    const spriteOptions={stage:item.stage,excludedPartIds:item.anatomyV282?.excludedPartIds,reducedGore:state.reducedGore};
+    const sprite=huntTrophySpriteArtV284(item.speciesId,item.partId,spriteOptions);
+    if(!drawn&&sprite)drawn=drawHuntTrophySpriteArtV284(context,assets.huntTrophyArtV284?.[sprite.id]??null,
+      {...spriteOptions,speciesId:item.speciesId,partId:item.partId,anchor:frame.anchors.handGrip,
+        size:62,elapsed:state.elapsed,progress:1,facing:victory.facing,
+        rotation:sampleHuntTrophyRotationV282(victory),reducedMotion:state.reducedMotionV270});
+    if(!drawn)drawn = drawAnatomyTrophyV282(context,
+    {human:assets.flayedHumanV270??null,skull:assets.humanSkullV270??null,spine:assets.hunterTrophies['trophy-spine']??null},
+    {speciesId:item.speciesId,partId:item.partId,anchor:frame.anchors.handGrip,size:62,
+      elapsed:state.elapsed,progress:1,facing:victory.facing,stage:item.stage,rotation:sampleHuntTrophyRotationV282(victory),
+      floorY:state.player.y+state.player.height-3,
+      excludedPartIds:item.anatomyV282?.excludedPartIds,reducedMotion:state.reducedMotionV270,reducedGore:state.reducedGore}); };
+  if (enemy) withVisionSignature(context,enemyVisionSignature(enemy,state.elapsed,corpse?.defeatedAt),paint);
+  else paint();
+  context.restore();
+  return drawn;
 }
 
 function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState,assets:AssetBank,pass?:HuntCorpseRenderPassV277):void {
@@ -11171,8 +11471,17 @@ function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState
     const human = huntBloodProfileV270({ kind: corpse.kind, archetype: corpse.sourceEnemyId, category: (v8 ?? v7)?.category }).id === "human";
     const skullRemoved = huntCorpseSkullRemovedV274(state, corpse.id);
     const limbRemoved = huntCorpseLimbRemovedV281(state, corpse.id);
+    const removedPartIds = huntCorpseMissingPartsV282(state,corpse.id);
     const nativeFlayedBody = human && corpse.flayed && !state.reducedGore && assets.flayedHumanV270;
     const image=v8?assets.enemyV8[v8.id]:v7?assets.enemyV7[v7.id]:null,cell=image?riteDeathCellV77(image):null;
+    const sourceRegistration=huntCorpseSourceRegistrationV282(corpse.sourceEnemyId);
+    const sourceMaskInput = sourceRegistration ? {speciesId:corpse.sourceEnemyId,imageSrc:sourceRegistration.imageSrc,
+      imageWidth:sourceRegistration.imageWidth,imageHeight:sourceRegistration.imageHeight,
+      corpse,width:enemy.width,height:enemy.height} : null;
+    const sourceMask = sourceMaskInput ? resolveHuntCorpseSourceMaskV282(sourceMaskInput) : null;
+    const loadedSourceInput=image&&sourceMaskInput?{...sourceMaskInput,imageSrc:image.currentSrc||image.src,
+      imageWidth:image.naturalWidth,imageHeight:image.naturalHeight}:null;
+    const sourceImage=image&&loadedSourceInput&&resolveHuntCorpseSourceMaskV282(loadedSourceInput)?image:null;
     const operation = state.huntRites.operation?.corpseId === corpse.id && state.huntRites.operation.action === "hang"
       ? state.huntRites.operation : null;
     const support = operation ? carcassSupportsForWorldV112(state.world).find(entry => entry.id === operation.supportId) : null;
@@ -11187,22 +11496,51 @@ function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState
         if (nativeFlayedBody) {
           const length = Math.min(92, enemy.height * .8);
           context.save(); context.translate(corpse.x - length / 2, corpse.y - 7); context.rotate(-Math.PI / 2);
-          drawFlayedHumanBodyV270(context, nativeFlayedBody, length, skullRemoved, 0, limbRemoved); context.restore();
+          drawFlayedHumanBodyV270(context, nativeFlayedBody, length, skullRemoved, 0, limbRemoved,removedPartIds); context.restore();
+        } else if(sourceMask&&sourceMaskInput){
+          // Exact inspected death cells keep their original body pixels when
+          // the head is removed. Never replace a complete body by an ellipse.
+          context.save();clipHuntCorpseSourcePartsV283(context,sourceMaskInput,
+            [...removedPartIds,...(skullRemoved?['head']:[]),...(limbRemoved?['limb']:[])]);
+          const source=sourceMask.sourceRect,bounds=sourceMask.bounds;
+          if(sourceImage)context.drawImage(sourceImage,source.x,source.y,source.width,source.height,bounds.x,bounds.y,bounds.width,bounds.height);
+          else{
+            context.translate(sourceMask.origin.x,sourceMask.origin.y);context.scale(sourceMask.scale,sourceMask.scale);
+            drawHuntCorpseSourceFallbackV283(context,corpse.sourceEnemyId);
+          }
+          context.restore();
         } else if(image&&cell&&!skullRemoved&&!limbRemoved){const sourceWidth=image.naturalWidth/6,scale=Math.min(enemy.width/cell.width,enemy.height/cell.height);
           context.drawImage(image,sourceWidth*5,0,sourceWidth,image.naturalHeight,
             corpse.x-cell.pivotX*scale,corpse.y-cell.pivotY*scale,sourceWidth*scale,image.naturalHeight*scale);
         }else{context.fillStyle='#24312ee6';context.strokeStyle='#879183';context.lineWidth=1;
           context.beginPath();context.ellipse(corpse.x,corpse.y-7,Math.max(15,enemy.width*.4),7,0,0,Math.PI*2);context.fill();context.stroke();}
         const prepared = describePreparedCorpseV112(corpse, state.huntRites.completedEventIds);
-        drawPreparedCorpseV112(context, nativeFlayedBody ? { ...prepared, prepared: false } : prepared,
+        const sourceItems=(state.huntRites.specimensV112??[]).filter(item=>item.sourceId===`${state.huntRites.runId}:${corpse.id}`);
+        const stockPrepared={...prepared,prepared:nativeFlayedBody?false:prepared.prepared,
+          parts:prepared.parts.map(part=>({...part,harvested:part.harvested||
+            !!sharedAnatomyFieldLockedReasonV282(state.huntRites.runId,corpse,part.action,state.regularTrophyDrops)||
+            anatomyFootprintV282(corpse.sourceEnemyId,part.action.slice('harvest-'.length),sourceItems)===null}))};
+        const handlingSource=state.huntRites.operation?.corpseId===corpse.id||
+          currentFieldTrophyVictoryV282(state)?.sourceId===`${state.huntRites.runId}:${corpse.id}`;
+        // The interaction menu keeps the complete ledger during the gesture.
+        // Its world badge must not cover the hands or the presented specimen.
+        if(!handlingSource)drawPreparedCorpseV112(context, stockPrepared,
           { x: corpse.x - enemy.width / 2, y: corpse.y - Math.min(50, enemy.height), width: enemy.width, height: Math.min(50, enemy.height) });
       });
       context.restore();
     }
     if (suspended) {
+      const rawSource=huntRawSuspendedSourceV283(state,corpse,enemy,suspended);
       withVisionSignature(context, enemyVisionSignature(enemy, state.elapsed, corpse.defeatedAt), () =>
         drawSuspendedCorpseV270(context, suspended, { kind: corpse.kind, flayed: corpse.flayed,
-          reducedGore: state.reducedGore, humanImage: assets.flayedHumanV270, skullRemoved, limbRemoved, occluders,
+          reducedGore: state.reducedGore, humanImage: assets.flayedHumanV270, skullRemoved, limbRemoved, removedPartIds, occluders,
+          bodyBounds:rawSource?.bounds,
+          drawBody:rawSource?target=>{
+            const removals={removedPartIds:[...removedPartIds,...(limbRemoved?['limb']:[])],skullRemoved};
+            const drawn=sourceImage&&loadedSourceInput&&drawHuntSuspendedSourceBodyV283(target,sourceImage,rawSource,
+              {...loadedSourceInput,...removals});
+            if(!drawn)drawHuntSuspendedSourceFallbackV283(target,rawSource,removals);
+          }:undefined,
           profile: huntBloodProfileV270({ kind: corpse.kind, archetype: corpse.sourceEnemyId, category: (v8 ?? v7)?.category }) }));
     }
     if(corpse.marked){context.strokeStyle='#e5c282';context.lineWidth=2;context.beginPath();
@@ -12411,10 +12749,17 @@ function uniqueTrophyClaimId(
     .slice(2, 10)}`.slice(0, 128);
 }
 
+/** Both field systems consume the same inspected anatomical resource. Their
+ * receipts stay in their original ledgers; no duplicate reward is fabricated. */
+function availableSecondaryTrophySourceV282(state: GameState, drop: RegularTrophyDrop): EnemyState | null {
+  if (sharedAnatomyTrophyLockedReasonV282(state.huntRites.runId,drop,state.huntRites.specimensV112??[])) return null;
+  return trophyHarvestSourceForDrop(drop,state.enemies);
+}
+
 /** Secondary positions are checkpoint-compatible, but their live source owns the anchor. */
 function syncSecondaryTrophyAnchorsV111(state: GameState): void {
   for (const drop of state.regularTrophyDrops) {
-    const source = trophyHarvestSourceForDrop(drop, state.enemies);
+    const source = availableSecondaryTrophySourceV282(state, drop);
     if (source) Object.assign(drop, trophyHarvestPoint(source));
   }
 }
@@ -12422,7 +12767,7 @@ function syncSecondaryTrophyAnchorsV111(state: GameState): void {
 function activeTrophyHarvestTargetV111(state: GameState): { point: Vec2; reach: number } | null {
   if (state.regularTrophyDropId) {
     const drop = state.regularTrophyDrops.find(entry => entry.id === state.regularTrophyDropId);
-    const source = drop ? trophyHarvestSourceForDrop(drop, state.enemies) : null;
+    const source = drop ? availableSecondaryTrophySourceV282(state, drop) : null;
     return source ? { point: trophyHarvestPoint(source), reach: SECONDARY_TROPHY_REACH } : null;
   }
   return state.phase === "trophy" && state.boss.active && !state.boss.alive &&
@@ -12473,7 +12818,7 @@ function finishTrophyExtraction(
     state.trophyExtraction = 0;
     state.trophyRitual = null;
     state.regularTrophyDropId = null;
-    if (!drop || drop.collected) {
+    if (!drop || drop.collected || sharedAnatomyTrophyLockedReasonV282(state.huntRites.runId,drop,state.huntRites.specimensV112??[])) {
       announce(state, "Cette prise n’est plus disponible.", 1.6);
       return;
     }
@@ -12718,7 +13063,7 @@ function interact(
     const nearbyDrop = state.regularTrophyDrops
       .filter(
         (drop) =>
-          trophyHarvestSourceForDrop(drop, state.enemies) !== null &&
+          availableSecondaryTrophySourceV282(state, drop) !== null &&
           trophyHarvestInReach(state.player, drop, state.world.platforms),
       )
       .reduce<RegularTrophyDrop | null>(
@@ -13440,6 +13785,14 @@ function updatePlayer(
     (isHeld(input, "right") ? 1 : 0) - (isHeld(input, "left") ? 1 : 0);
   const climbAxis =
     (isHeld(input, "down") ? 1 : 0) - (isHeld(input, "up") ? 1 : 0);
+  if (state.fieldTrophyVictoryV282 && (moveAxis !== 0 || climbAxis !== 0 ||
+    (['melee','weapon','weaponOne','weaponTwo','weaponNext','aim','heal','gearOne','gearTwo',
+      'cloak','mask','scan','interact','jump','leap','yautjaRoar','yautjaGrowl','yautjaClick'] as const)
+      .some(action => input.pressed.has(action) || isHeld(input,action)))) {
+    // Cancel only the presentation. Preserve the input edge and the confirmed
+    // bag item, so movement/combat keeps its ordinary costs and response time.
+    cancelFieldTrophyVictoryV282(state);
+  }
   const medicompBusy = (player.medicompTreatment !== undefined || input.pressed.has("heal")) &&
     (moveAxis !== 0 || climbAxis !== 0 || isHeld(input, "aim") ||
       MEDICOMP_INTERRUPTING_ACTIONS.some(action => input.pressed.has(action)));
@@ -17968,6 +18321,7 @@ function createEmptyHunterAssetBank(): AssetBank {
     ) as Record<HunterTrophyVisualId, HTMLImageElement | null>,
     flayedHumanV270: null,
     humanSkullV270: null,
+    huntTrophyArtV284: {},
     treeTrunk: null,
     vineLadder: null,
     platformRoot: null,
@@ -18686,6 +19040,7 @@ export default function HuntCanvas({
     queueHuntEffectsV209(mission.id, assets.huntEffectsV209, queueImage);
     if (!reducedGore) queueImage("/game/rituals/v270/flayed-human.png", image => { assets.flayedHumanV270 = image; });
     if (!reducedGore) queueImage("/game/rituals/v270/human-skull.png", image => { assets.humanSkullV270 = image; });
+    queueHuntTrophySpriteArtV284(assets.huntTrophyArtV284,queueImage,reducedGore);
     const environmentPropLoads = new Map<string, Promise<void>>();
     const worldScreenLayout = worldScreensFor(mission.id);
     let lastEnvironmentPreloadScreenId = "";
@@ -19583,14 +19938,20 @@ export default function HuntCanvas({
       if(!game.paused||game.phase==="dead"||game.phase==="finished"||game.player.health<=0)return;
       const moved=moveFieldSpecimenV112(game.huntRites,action,id,game.player,game.world,game.harvestArmorIdV112??"hunter",
         {suspended:false,operationActive:!!game.huntRites.operation||!!game.huntRites.carryingCorpseId||game.trophyExtracting,depotFreeSlots:game.harvestDepotFreeV112??256});
-      if(moved.accepted)game.huntRites=moved.state;
+      if(moved.accepted){
+        game.huntRites=moved.state;
+        // A deposited piece cannot remain attached to its paused victory.
+        // Release that presentation before either snapshot or persistence.
+        if(action==='drop'&&game.fieldTrophyVictoryV282?.specimenId===id)
+          cancelFieldTrophyVictoryV282(game);
+      }
       announce(game,moved.message,4);setUi(snapshot(game,mission));emitPersistence(persistHuntRef.current);
     };
     riteMenuActionRef.current = (action,method) => {
       if(game.paused||game.phase!=='tracking'&&game.phase!=='target'||game.trophyExtracting||game.player.health<=0)return;
       const context=riteContextV77(game),menu=huntRiteMenuSnapshotV77(game.huntRites,context.actor,game.riteMenuCorpseId,true,riteRuntimeOptionsV112(game));
       if(action==='close'){game.riteMenuCorpseId=null;game.huntRites={...game.huntRites,operation:null};game.riteOperationDamageStart=null;}
-      else if(action==='open'){if(menu)game.riteMenuCorpseId=menu.corpseId;}
+      else if(action==='open'){if(menu){cancelFieldTrophyVictoryV282(game);game.riteMenuCorpseId=menu.corpseId;}}
       else if(action==='next-corpse'){
         if(!menu?.nextCorpseId)return;
         game.riteMenuCorpseId=menu.nextCorpseId;
@@ -19612,6 +19973,7 @@ export default function HuntCanvas({
         game.huntRites=started.state;
         syncCarcassTransportV112(game);
         if(started.accepted&&started.state.operation){
+          cancelFieldTrophyVictoryV282(game);
           game.riteOperationDamageStart=game.damageTaken;
           if(action==='flay'||action==='hang'||action.startsWith('harvest-'))forceDecloak(game);
         }
@@ -19851,6 +20213,9 @@ export default function HuntCanvas({
         );
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         const deviceAudioFrame = mimicryAudioFrameV275();
+        if (game.cancelFieldVictoryVoiceV282) {
+          vocalAudio?.stop();releaseHuntFaceVoice(game);game.cancelFieldVictoryVoiceV282=false;
+        }
         mimicryAudioV275.update(deviceAudioFrame);
         for (const event of game.mimicryAudioEventsV275.splice(0)) mimicryAudioV275.play(event,deviceAudioFrame);
         for (const sound of game.soundEvents.splice(0)) {

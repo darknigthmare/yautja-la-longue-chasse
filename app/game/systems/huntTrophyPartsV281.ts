@@ -26,6 +26,7 @@ export interface FieldTrophyDrawV281 {
   rotation?: number;
   reducedMotion?: boolean;
   reducedGore?: boolean;
+  floorY?: number;
 }
 /** One attachment in the actual solved hand. A missing texture or reduced
  * gore uses a distinct small symbol; a spine never grows a replacement head. */

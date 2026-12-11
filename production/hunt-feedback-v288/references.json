@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "date": "2026-12-11",
+  "scope": "V288 read-only source audit plus explicitly delegated correction of three regression fixtures. No production rules, historical freezes or global workbook changed.",
+  "workbooks": [
+    {
+      "path": "docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx",
+      "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+      "gitBlob": "3df5e2b3e2119f5497fb799e70abcafb6726e20e",
+      "sha256": "39f9470537721b13766bf4436d0f43623e06d1bee8c860ec570a4ab1f4f867ec",
+      "bytes": 740369,
+      "role": "Historical V112 anatomy and conservation contract. It does not enumerate the added V282 teeth.",
+      "sheetRows": {
+        "Sources": [
+          11
+        ],
+        "Anatomie": [
+          5,
+          9,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          32
+        ],
+        "Conservation": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "Restant": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "path": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_REPRISE2_20261209.xlsx",
+      "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+      "gitBlob": "3b4f4c1891de9ea174b667e2406530208bc78092",
+      "sha256": "2d6181d9a28c80040068dc357b0bb79b2ee7eec317fdde29bc03ab493b5241ae",
+      "bytes": 37664,
+      "role": "Bounded native motion/contact QA priorities.",
+      "sheetRows": {
+        "Priorités": [
+          11
+        ],
+        "Constats": [
+          7
+        ],
+        "Actualisation": [
+          80
+        ]
+      }
+    },
+    {
+      "path": "production/INVENTAIRE_BIBLE_20261203.xlsx",
+      "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+      "gitBlob": "93220182b6c6f8bd96853a4020688d267a7f449c",
+      "sha256": "480cf2bb67a2bcded428424fadf02c75e1c384e06d4ae6655d120f381aeb09c0",
+      "bytes": 121499,
+      "role": "Campaign provenance/exhibition and preserved partial completion.",
+      "sheetRows": {
+        "Campagne": [
+          50,
+          54
+        ],
+        "Transverses": [
+          34
+        ]
+      }
+    }
+  ],
+  "bible": [
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/01-chasse-de-la-traque-au-trophee.md",
+      "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+      "gitBlob": "b80248ad7dbcf20c4079f387ae0e231a3ee7acde",
+      "sha256": "6f885617f82bf6add0d48ccf0d46a2d265f6e3d0790eef668306b199f06622a6",
+      "bytes": 10452,
+      "role": "Scale/orientation/pivots, real return, identity and separate evidence categories.",
+      "lines": [
+        39,
+        41,
+        42,
+        48,
+        53,
+        58,
+        68,
+        72,
+        80,
+        84,
+        85
+      ]
+    },
+    {
+      "path": "docs/campagne/culture-yautja/PROVENANCE_DES_TROPHEES.md",
+      "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+      "gitBlob": "6da175998aafdd7184efb9ea2b993f9969b79eac",
+      "sha256": "ae63815e165b24253f78aa0504febacab178b7b3a54cdffdecbc8a18239ab3f2",
+      "bytes": 7632,
+      "role": "Possession, killing, attribution and right to give remain distinct.",
+      "lines": [
+        31,
+        37,
+        39
+      ]
+    },
+    {
+      "path": "docs/campagne/culture-yautja/README.md",
+      "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+      "gitBlob": "b7fd18f90b6df587fff23762ff6fbc4f3d87c555",
+      "sha256": "d2cbed2eb257391f61c3759dfa9582a3c9bf34770b2d2b53d096dbc802c9b70b",
+      "bytes": 24279,
+      "role": "Choose character/variant, preserve reference provenance and distinguish possession from honour.",
+      "lines": [
+        22,
+        41,
+        61,
+        90
+      ]
+    },
+    {
+      "path": "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md",
+      "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+      "gitBlob": "0acc5b4b87411a50d3c6be30f941262b8ce70598",
+      "sha256": "8612ddbbc27ee332b49705d0233328951f8172be150f447cb44210ba63794ff5",
+      "bytes": 50085,
+      "role": "Visible gestures and local adaptation; do not make a single behaviour universal.",
+      "lines": [
+        107,
+        125,
+        133,
+        211,
+        213
+      ]
+    },
+    {
+      "path": "docs/AUDIT_ANATOMIE_SOURCES_V282.md",
+      "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+      "gitBlob": "e4c5eed6364f5e3fed61905919b2bf7f5e10f73c",
+      "sha256": "54063e11618013fad9f0292c2384ef9f8a65c6bbe9bbb79939cb837e43ddc9d9",
+      "bytes": 18466,
+      "role": "Existing asset identities and exact anatomical limits; project-generated archives are not film stills."
+    },
+    {
+      "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+      "gitBlob": "f2c8e36c3a8e339800b2c6af0da7ca9bd8f0b941",
+      "sha256": "4956c304f8e8e02b3e04a8e9f6faa55923bd33e185a3b54a7419f7cea750c46b",
+      "bytes": 425328,
+      "role": "Campaign source and chronology.",
+      "lines": [
+        266,
+        270,
+        294,
+        302,
+        304,
+        313
+      ]
+    }
+  ],
+  "multipleProjectImageReferences": {
+    "bad-blood-duelist": [
+      {
+        "path": "public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "de3313668c65df47458c3228d896e4542955d3ab",
+        "sha256": "2e02768c99bccee73dedae66709502837cb17ebc6fcfebb138b690d6c13e5a58",
+        "bytes": 1428393,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      },
+      {
+        "path": "public/game/assets/v284/hunt-trophy-art/cleaned-badblood-left-mandible.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "36dbc29b654384680725364472868e59d24b7ea5",
+        "sha256": "d227b652da406e3435099f6b3b3bd092d999048a613e209bcfbb16e2a6cdaeda",
+        "bytes": 1406994,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      },
+      {
+        "path": "public/game/assets/v286/hunt-trophy-art/raw-badblood-left-mandible-without-tooth.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "a04adf8ac726f05516f6540711377f2f1e940244",
+        "sha256": "3350c6045711886d44e92cffb62ea35c099eefb67ab328dfaf05c7818e794470",
+        "bytes": 1236386,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      },
+      {
+        "path": "public/game/assets/v286/hunt-trophy-art/cleaned-badblood-left-mandible-without-tooth.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "fd3caa347a92ef2c57aa89bbb9fc69c11a6a943c",
+        "sha256": "b1073647869f3d8af718fc7926420c7f02c9bc173215d1b676365dbb79a980e7",
+        "bytes": 1298556,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      }
+    ],
+    "xeno-drone": [
+      {
+        "path": "public/game/assets/v284/hunt-trophy-art/raw-xeno-drone-inner-jaw.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "3772472135ac11204d9eba1eba7f5d8acf7ef7f7",
+        "sha256": "ac70a1cd88586663e4d69d4f782eb993fd605af333f7017dd573d056024c3c2c",
+        "bytes": 1219027,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      },
+      {
+        "path": "public/game/assets/v284/hunt-trophy-art/cleaned-xeno-drone-inner-jaw.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "0f186d94735da571572a4784c2dc304d1ffcaa9a",
+        "sha256": "34e78f5b198e60d865c7821ea2ae95ffdd406aaae32b1dd21702a2731e3c6470",
+        "bytes": 1233547,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      },
+      {
+        "path": "public/game/assets/v286/hunt-trophy-art/raw-xeno-drone-inner-jaw-without-tooth.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "abc8b8845da0406ecf37afa1a202b8f5da41b8d4",
+        "sha256": "fdfa7613c664048ebc00ca0e4a2920be1c6d0cbbd4668cf7b029dc3aa05992d9",
+        "bytes": 1395966,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      },
+      {
+        "path": "public/game/assets/v286/hunt-trophy-art/cleaned-xeno-drone-inner-jaw-without-tooth.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "05d3a4d2111f2a80c7a83f5e19e35b69277df9db",
+        "sha256": "0810943d03802182695cf56b5ebbe2482e5528ac6e2405e4f17b6197cbfe26ca",
+        "bytes": 1234003,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      }
+    ],
+    "hell-hound-stalker": [
+      {
+        "path": "public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "5e40be7989bb71d33fea139bf8aeead3b9148de1",
+        "sha256": "8fb5971eacd713d23b0df630fd0da4841cda2a9f5be40c2b6e8979e2042a5918",
+        "bytes": 898959,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      },
+      {
+        "path": "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "6be581eb9e4155dd74df9ed183304b8324bb908f",
+        "sha256": "6ff636e06cb2d91f86fa58fab4a89c339a374b14f427ee9a38ea97c358e9cfab",
+        "bytes": 909540,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      },
+      {
+        "path": "public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "92a5ca328e6f5585c107db73fbe2650d767d8b98",
+        "sha256": "a255e143bc560ba4e7f2ce8420733ff18888accb766154f7f5405eade28d7c39",
+        "bytes": 862178,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      },
+      {
+        "path": "public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png",
+        "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+        "gitBlob": "0780ccb5c6ec15a1e16a396ccb52857c0da4792b",
+        "sha256": "702644b3d42d7115675d484cc4fe21d28a1f0d26ccd108cfed026fa29da6aba1",
+        "bytes": 867930,
+        "role": "Existing project reference. Generated-review-draft; no new canonical or human visual validation from this read-only audit."
+      }
+    ]
+  },
+  "catalogueV9ExactFilenameInBase": false,
+  "catalogueV9Note": "The filename Yautja_Catalogue_Detaille_V9_2026-12-10.xlsx is not in this Git tree. This audit did not open a different conversation Library file.",
+  "recommendations": [
+    "Keep CAT112 historical39species/56parts separately traceable; the production V282+ catalogue is cumulative.",
+    "Document each new V288 tooth/workpoint with species, parent reference, side, frame, pivot, scale, depth, raw/prepared stage and source hash.",
+    "Measure source-visible material before a corpse-removal mask; never erase or reconstruct an occluded tooth without evidence.",
+    "Keep project-reference fidelity, runtime verification and human/canonical approval as separate statuses.",
+    "Use native in-game captures at true scale and label any inspection zoom.",
+    "Append an explicit V288 follow-up rather than silently marking the global bible/campaign complete."
+  ],
+  "ciCandidateReview": {
+    "sourceCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+    "artifactId": 16552393513,
+    "workflowRunId": 48825876721,
+    "candidateSha256": "8327f0d2bcf0ee73ea9daebccda6106498d0391c308df17201cde69bf567aba5",
+    "changedAndAddedGitReadbacks": [
+      {
+        "path": ".github/workflows/gameplay-cloud-v94.yml",
+        "kind": "changed",
+        "sha256": "a02f03c19d07dac8d33f6acb387aa0a626abf347165e388255ba7256b6da1791",
+        "bytes": 9111
+      },
+      {
+        "path": "app/game/AnatomyTrophyGlyphV282.tsx",
+        "kind": "added",
+        "sha256": "dc0122ecd25cefd10e8acfadad49ef72541040f642390c68c780f7ba333b78da",
+        "bytes": 3039
+      },
+      {
+        "path": "app/game/ConservationPanelV112.tsx",
+        "kind": "changed",
+        "sha256": "649f1a3c9eed2b2b5313ab36e8d60e40bebed1d546f92b11c48e9acd4d86eee8",
+        "bytes": 12080
+      },
+      {
+        "path": "app/game/ConservationSpecimenV271.tsx",
+        "kind": "changed",
+        "sha256": "1b1a66b91bdf4fbfdbff27bf2f421c0a994a13ffdf65d1d2623c9055af424a4a",
+        "bytes": 8934
+      },
+      {
+        "path": "app/game/HuntCanvas.tsx",
+        "kind": "changed",
+        "sha256": "85e6a68cb2afca396e40eb6facc5651cc0c1070e860fe09d051fda39ee0de006",
+        "bytes": 1056129
+      },
+      {
+        "path": "app/game/HuntRitesMenuV77.tsx",
+        "kind": "changed",
+        "sha256": "3e75f9a29ade14b769269667906858356543486e82540ff945c4a514fdc9b138",
+        "bytes": 16735
+      },
+      {
+        "path": "app/game/HunterPieceForgeV146.tsx",
+        "kind": "changed",
+        "sha256": "4c1218014f9c84b38b5d7d349a966bddaffd8dcfe732860929436976ede9e275",
+        "bytes": 74491
+      },
+      {
+        "path": "app/game/isles/islesFieldcraftV268.ts",
+        "kind": "changed",
+        "sha256": "01097d752adf2e126df78c8e2b3f444eda3c2f0d13b6a5b3e35f384acec0590c",
+        "bytes": 30294
+      },
+      {
+        "path": "app/game/systems/anatomyCatalogueDataV282.ts",
+        "kind": "added",
+        "sha256": "3a152b45451edb02bff65a380e17ce2e031a0639c428eeeb9c088b3218625c32",
+        "bytes": 9703
+      },
+      {
+        "path": "app/game/systems/anatomyHarvestV112.ts",
+        "kind": "changed",
+        "sha256": "b79d9a10c5ddc1d83255b0b650904849d11d82dcc4b78171cc2929b4310e2eb4",
+        "bytes": 7475
+      },
+      {
+        "path": "app/game/systems/anatomyProfilesV282.ts",
+        "kind": "added",
+        "sha256": "24175fd7645b0d88c5077612f80b153b062829d6d8f2606efd952647556a11e4",
+        "bytes": 20996
+      },
+      {
+        "path": "app/game/systems/anatomyTrophyGeometryV282.ts",
+        "kind": "added",
+        "sha256": "977f2b92bbb2595cbabb3cd8a4994ea93dc0cf949896aa76d29cd66509a85b46",
+        "bytes": 22058
+      },
+      {
+        "path": "app/game/systems/harvestInventoryV112.ts",
+        "kind": "changed",
+        "sha256": "304d90c62970fb9c36f2e84f9807c9198531d0f80e77f53f561ca83504d49cb5",
+        "bytes": 25486
+      },
+      {
+        "path": "app/game/systems/huntAnatomyPoseV282.ts",
+        "kind": "added",
+        "sha256": "3ec8a930028706b89b7bf3b26d705b503f465c7b3058d7b19cc310623d611279",
+        "bytes": 11789
+      },
+      {
+        "path": "app/game/systems/huntAnatomyTrophyV282.ts",
+        "kind": "added",
+        "sha256": "ae2f36993e98532957b1ff5f7e172b4288282c13cffa5a84dbe5ae1abf51536f",
+        "bytes": 3380
+      },
+      {
+        "path": "app/game/systems/huntCorpseSourceFallbackV283.ts",
+        "kind": "added",
+        "sha256": "681d2612f01c3b241ff2b6e71e237a5fb9f01532d97dc105d12f41f57673e3df",
+        "bytes": 12780
+      },
+      {
+        "path": "app/game/systems/huntCorpseSourceFragmentsV283.ts",
+        "kind": "added",
+        "sha256": "a2095d0ae873d6e4120ad200a6f5af56bb36af64a39d1429e4a3d824714f9fd1",
+        "bytes": 13794
+      },
+      {
+        "path": "app/game/systems/huntCorpseSourceMasksV282.ts",
+        "kind": "added",
+        "sha256": "08acf1bc4fbefc468c6725a599bc8d937e4802d828688644589c6004c11640df",
+        "bytes": 8604
+      },
+      {
+        "path": "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+        "kind": "added",
+        "sha256": "78a2bd4a1d756a80c53badf12f2111d5263be1e18873723c242a912f16fcd80c",
+        "bytes": 2989
+      },
+      {
+        "path": "app/game/systems/huntFieldPresentationV112.ts",
+        "kind": "changed",
+        "sha256": "d03d39af69384ff5efb8c9a8807c3ba76804e12499ebecadc632629de10479a0",
+        "bytes": 22834
+      },
+      {
+        "path": "app/game/systems/huntFieldworkPresentationV272.ts",
+        "kind": "changed",
+        "sha256": "1a67fd096bac5523207c9634eecb3d6dc7781c2d40701c18f5f35578ba757776",
+        "bytes": 9643
+      },
+      {
+        "path": "app/game/systems/huntFieldworkPresentationV281.ts",
+        "kind": "changed",
+        "sha256": "02596be590cc36d9eedad2f994a3fbe54d34638c2c91e02706993e84c3751c44",
+        "bytes": 20078
+      },
+      {
+        "path": "app/game/systems/huntFieldworkPresentationV282.ts",
+        "kind": "added",
+        "sha256": "6892c5bfaf1d65af16a1eac433d19760389780b211241e65f6bc7328c005e2d5",
+        "bytes": 4888
+      },
+      {
+        "path": "app/game/systems/huntHumanPartMasksV282.ts",
+        "kind": "added",
+        "sha256": "1e3fcb8e2335f05c3389e2f0d3f6407f2edb92e2b219f1bf966351bcd82244b3",
+        "bytes": 1744
+      },
+      {
+        "path": "app/game/systems/huntRiteMethodsV281.ts",
+        "kind": "changed",
+        "sha256": "d43bce4b80868808c1dc4e146a06f376c9d8e8be3f3ef3e5cb27d7f95c7f4200",
+        "bytes": 3703
+      },
+      {
+        "path": "app/game/systems/huntRitesRuntimeV77.ts",
+        "kind": "changed",
+        "sha256": "74307af6d3c5fc2b81390eeacce6a7100be7ad9b258ca4b1e8ee579b61966ac9",
+        "bytes": 24493
+      },
+      {
+        "path": "app/game/systems/huntRitualPresentationV270.ts",
+        "kind": "changed",
+        "sha256": "2546939ce56934f4cf0fd1f5f058f17ff8b2dbda58859fe96417b4e430f1eea1",
+        "bytes": 28247
+      },
+      {
+        "path": "app/game/systems/huntSuspendedSourceV283.ts",
+        "kind": "added",
+        "sha256": "635afdcd97d71948fe1a86a99b36bd55e49757958817a946e4acbb8075866895",
+        "bytes": 11973
+      },
+      {
+        "path": "app/game/systems/huntTrophyPartsV281.ts",
+        "kind": "changed",
+        "sha256": "254d41a25eaa3cdd61f2c2fe1d22e677becd82661d61a0e478f126af0402d243",
+        "bytes": 4534
+      },
+      {
+        "path": "app/game/systems/huntTrophySpriteArtV284.ts",
+        "kind": "added",
+        "sha256": "a76668f2ebb08feafd24776f8e2d1bc624f5752bf712e93e771a75ed10172e90",
+        "bytes": 10943
+      },
+      {
+        "path": "app/game/systems/huntTrophySpriteDataV284.ts",
+        "kind": "added",
+        "sha256": "91f2f0158f87ba64928cf3c25db6102216218498702f6ed5c4e3b260184eb954",
+        "bytes": 5227
+      },
+      {
+        "path": "app/game/systems/huntTrophySpriteDataV285.ts",
+        "kind": "added",
+        "sha256": "aeaa73ab32c786503dc6cef2c7473caaab718a11631eb5c8513d513ec63310db",
+        "bytes": 2061
+      },
+      {
+        "path": "app/game/systems/huntTrophySpriteDataV286.ts",
+        "kind": "added",
+        "sha256": "8e92fc465c1d01133514e29adefda148005cb5ea37c7d143c03c63b55c2ed812",
+        "bytes": 6383
+      },
+      {
+        "path": "app/game/systems/huntTrophySpriteDataV287.ts",
+        "kind": "added",
+        "sha256": "2ffe507dc0a8b3eb90f8562320fcbd94fd3004d8351aad854f065095c0aae4f4",
+        "bytes": 6336
+      },
+      {
+        "path": "app/game/systems/huntTrophyVictoryV282.ts",
+        "kind": "added",
+        "sha256": "608c8c225413afbb37dcdbab13cd306237549cb4de6e4124a49ce14a30a40976",
+        "bytes": 11918
+      },
+      {
+        "path": "app/game/systems/hunterCustomizationPersistenceV146.ts",
+        "kind": "changed",
+        "sha256": "2fe42de73f1003aac2886b8abd3eab048c9150cad9a274ac27d5ba43ab369018",
+        "bytes": 12633
+      },
+      {
+        "path": "app/game/systems/metroidvaniaPilot.ts",
+        "kind": "changed",
+        "sha256": "a6c8d1157217d254e1b8bfeaf4de791d03eb33117605f6ddb9413ba6ab92ee8a",
+        "bytes": 10114
+      },
+      {
+        "path": "app/game/systems/ritesOfHuntV77.ts",
+        "kind": "changed",
+        "sha256": "d5b1da25724c1a7e7dc9bd7c7b670005684699a2987c95425f11df84ebaaa30c",
+        "bytes": 34770
+      },
+      {
+        "path": "app/game/systems/sharedAnatomyStockV282.ts",
+        "kind": "added",
+        "sha256": "bcb9b91bc70acc0dfb2d692e14e81c28b9aae6e3c6d92520c5c9d1b90be7d17e",
+        "bytes": 6958
+      },
+      {
+        "path": "tests/carcass-anatomy-v112.test.mjs",
+        "kind": "changed",
+        "sha256": "37b2a697da7882aa21c87a19a5b79b4bbf167d39f2471db5c1ba9aaba66862d8",
+        "bytes": 15600
+      },
+      {
+        "path": "tests/hunt-exploration-save-runtime.test.mjs",
+        "kind": "changed",
+        "sha256": "c55a104693ce7026b44195d0dcbeb48e4fe16d00bd0fcdfc88115220d9d0eb02",
+        "bytes": 21167
+      },
+      {
+        "path": "tests/hunt-field-stash-runtime-v112.test.mjs",
+        "kind": "changed",
+        "sha256": "279f97912b124943a820bedb3fb0fe5b4411dcf7168472917ebeec7388434e95",
+        "bytes": 12009
+      },
+      {
+        "path": "tests/hunt-harvest-runtime-v111.test.mjs",
+        "kind": "changed",
+        "sha256": "4f0178a385d4b16415f9adeca009287e4f187ceb7ebf2a7052bc5aa19bcbfac0",
+        "bytes": 21104
+      },
+      {
+        "path": "tests/hunt-rite-methods-v281.test.mjs",
+        "kind": "changed",
+        "sha256": "e8917273a61a86bafa7337137dc7bc36ed936c9591dc69765a2fa3618ecd3fa6",
+        "bytes": 26527
+      }
+    ],
+    "unchangedEntries": 6662,
+    "deletedEntries": [],
+    "qualification": "Generated and reproduced by official CI producer; current-source fingerprint and86consolidation tests passed. Native browser workflow still queued at audit. Not admitted, not promoted, does not cover subsequent V288 edits."
+  },
+  "tests": {
+    "catalogue": {
+      "passed": 41,
+      "failed": 0,
+      "evidence": "production/hunt-feedback-v288/ci-reference-audit/three-banks-attempt02.tap"
+    },
+    "worksite": {
+      "passed": 10,
+      "failed": 0,
+      "evidence": "production/hunt-feedback-v288/ci-reference-audit/three-banks-attempt02.tap"
+    },
+    "variants": {
+      "passed": 31,
+      "failed": 0,
+      "evidence": "production/hunt-feedback-v288/ci-reference-audit/user-variants-final.tap"
+    },
+    "distinctPassedAtLatestState": 82,
+    "note": "The group attempt02 has81/82 because the then-new variants guard case was still incomplete. Its final31/31 run closes that one case. Do not claim a single82/82 TAP. Final integration needs the parent source freeze.",
+    "sourceSha256": {
+      "tests/hunt-catalogue-contract-v112.test.mjs": "bf5a8486bd7e122ed3df2169b61c1c9d87e7d0657ae219043a56d02b08b12873",
+      "tests/hunt-skinning-worksite-20261109.test.mjs": "662c63c92eec826b4eae2e827787438a9b859ec2de694c6921e5725ce122d593",
+      "tests/user-hunter-variants.test.mjs": "4608360499df92b240eb6355669a35224b7f92c44b03f537b803c70e2bfe11dc"
+    }
+  }
+}

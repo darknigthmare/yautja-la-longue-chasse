@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "files": [
+    "app/game/HuntCanvas.tsx",
+    "tests/hunt-field-stash-runtime-v112.test.mjs",
+    "tests/hunt-harvest-runtime-v111.test.mjs"
+  ],
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "--format",
+    "json",
+    "--max-warnings=0",
+    "app/game/HuntCanvas.tsx",
+    "tests/hunt-field-stash-runtime-v112.test.mjs",
+    "tests/hunt-harvest-runtime-v111.test.mjs"
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "85e6a68cb2afca396e40eb6facc5651cc0c1070e860fe09d051fda39ee0de006",
+    "tests/hunt-field-stash-runtime-v112.test.mjs": "279f97912b124943a820bedb3fb0fe5b4411dcf7168472917ebeec7388434e95",
+    "tests/hunt-harvest-runtime-v111.test.mjs": "4f0178a385d4b16415f9adeca009287e4f187ceb7ebf2a7052bc5aa19bcbfac0"
+  },
+  "changedDuringCheck": [],
+  "stderr": "[BABEL] Note: The code generator has deoptimised the styling of /workspace/scratch/d052a02814c0/yautja-gore/app/game/HuntCanvas.tsx as it exceeds the max of 500KB.\n"
+}
