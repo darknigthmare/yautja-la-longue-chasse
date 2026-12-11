@@ -42,7 +42,7 @@
       "env": {
         "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
         "NODE_OPTIONS": "--max-old-space-size=4096",
-        "MODULAR_EXPORT_PACKAGE_DIR": "outputs/modular-export-calibration-v258-package",
+        "MODULAR_EXPORT_PACKAGE_DIR": "/tmp/yautja-modular-export-calibration-v258-${{ github.run_id }}-${{ github.run_attempt }}",
         "MODULAR_EXPORT_REQUIRE_PACKAGE": "1",
         "MODULAR_EXPORT_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}",
         "MODULAR_EXPORT_RECEIPT_PATH": "outputs/qa-modular-export-calibration-v258/receipt.json"

@@ -74,6 +74,16 @@ try{
  };
  let receivedIds,receivedTimes,ackTimes;
  await scenario("mounted native loop queues, receives, acknowledges and keeps the original report",async()=>{
+  // Enter through the real opening dialog: until this action the native hunt
+  // clock and radio are intentionally held by missionOpeningActiveRef.
+  const opening=page.locator("[data-mission-opening-v78]");
+  await page.getByRole("button",{name:"Commencer la chasse",exact:true}).waitFor({timeout:60000});
+  await page.getByRole("button",{name:"Commencer la chasse",exact:true}).click();
+  await opening.waitFor({state:"hidden"});
+  await page.waitForFunction(()=>{
+   const state=window.__contactRadioQaV1?.read?.();
+   return state&&state.elapsed>0&&!state.paused;
+  });
   await page.waitForFunction(()=>window.__contactRadioQaV1?.read?.()?.network.messages.some(m=>m.acknowledgedAt!==null));
   const events=await page.evaluate(()=>window.__contactRadioQaV1.events);
   const queued=events.find(s=>s.network.messages.some(m=>m.receivedAt===null));
