@@ -1,0 +1,49 @@
+{
+  "name": "Materialize the bounded phase-three common workflow as one Git blob",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/materialize-bible-phase3-workflow-20261211"
+      ],
+      "paths": [
+        ".github/workflows/materialize-bible-phase3-workflow-20261211.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "write"
+  },
+  "jobs": {
+    "blobs": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 10,
+      "steps": [
+        {
+          "name": "Checkout fixed I5 workflow",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "821a91f9801583955348a1dfeef1d238adf35dc6",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/workflows/bible-continuation-20261210.yml"
+          }
+        },
+        {
+          "name": "Node 24",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Apply exact bounded workflow operations and store only its Git blob",
+          "env": {
+            "GITHUB_TOKEN": "${{ github.token }}"
+          },
+          "run": "node --input-type=module <<'NODE'\nimport assert from \"node:assert/strict\";\nimport {readFile} from \"node:fs/promises\";\nimport {createHash} from \"node:crypto\";\nimport {execFileSync} from \"node:child_process\";\nconst source=\"821a91f9801583955348a1dfeef1d238adf35dc6\";\nassert.equal(execFileSync(\"git\",[\"rev-parse\",\"HEAD\"],{encoding:\"utf8\"}).trim(),source);\nassert.equal(process.env.GITHUB_REPOSITORY,\"darknigthmare/yautja-la-longue-chasse\");\nconst path=\".github/workflows/bible-continuation-20261210.yml\";\nconst before={bytes:24030,sha256:\"906b62ae1a1c3a0ca38650501e63fe0fa18ad2b50852a20d75e12701cd3f9ba3\",sha:\"45ee05223e988a6304b1d55a5bc2852f810a9dd8\"};\nconst after={bytes:26543,sha256:\"20cbf9e7d35e452b87574988c7096fbe6021a39d58007e7066f531ed36eb8992\",sha:\"6ef1f5bda8bbf959127d15f2387e9be74e34a005\"};\nconst gitblob=raw=>createHash(\"sha1\").update(Buffer.from(\"blob \"+raw.length+\"\\0\")).update(raw).digest(\"hex\");\nconst digest=raw=>createHash(\"sha256\").update(raw).digest(\"hex\");\nlet raw=await readFile(path);assert.equal(raw.length,before.bytes);assert.equal(gitblob(raw),before.sha);assert.equal(digest(raw),before.sha256);\nfunction prepareWorkflow(w){\nconst j=w.jobs.targeted,s=j.steps,step=name=>{const x=s.find(x=>x.name===name);assert.ok(x,\"Missing step \"+name);return x;};\nw.on.push.branches.push(\"codex/bible-continuation-phase3-20261211\");\nw.on.pull_request.paths.push(\"docs/gameplay/field-tool-post-v2.md\",\"docs/clan-leader-right-wrist-v266.md\",\".github/workflows/official-arsenal-v266-20261211.yml\");\nj.env.CLAN_LEADER_QA_SOURCE_COMMIT=(\"$\"+\"{{ github.event.pull_request.head.sha || github.sha }}\");\nconst identity=s.find(x=>x.id===\"source_identity\"),match=identity.run.match(/const roles=(\\[[^\\n]+\\]);/);assert.ok(match);\nconst roles=JSON.parse(match[1]);roles.push(\"CLAN_LEADER_QA_SOURCE_COMMIT\");identity.run=identity.run.replace(match[0],\"const roles=\"+JSON.stringify(roles)+\";\");\nconst forge=step(\"Native gameplay and storage regressions\"),needle=\"  tests/field-tool-service-v1.test.mjs \\\\\\n\";assert.equal(forge.run.split(needle).length,2);forge.run=forge.run.replace(needle,needle+\"  tests/field-tool-post-v2.test.mjs \\\\\\n\");\nstep(\"Lint phase-two sources, fixtures, exporters and qualification recipes\").run+=\" \"+[\"app/game/systems/fieldToolPostV2.ts\",\"app/game/systems/fieldToolPostAccessV2.ts\",\"tests/helpers/field-tool-post-v2.ts\",\"tests/field-tool-post-v2.test.mjs\",\"app/game/hunterClanLeaderTentacleV266.ts\",\"app/game/hunterOfficialArsenalReferencesV266.ts\",\"app/game/producedArsenal.ts\",\"app/game/HunterRigPreview.tsx\",\"app/game/hunterMountedCarry.ts\",\"app/game/homeworldTraversalAvatarV246.ts\",\"tests/hunter-clan-leader-right-v266.test.mjs\",\"tests/browser/official-arsenal-v266.fixture.tsx\",\"scripts/qa-official-arsenal-v266.mjs\"].join(\" \");\nconst v265=step(\"Seven additional exact-edition V265 references without previous-lot duplicates\");\ns.splice(s.indexOf(v265)+1,0,{name:\"Clan Leader V266 wrist traces, atomic loading and native anatomy\",shell:\"bash\",run:[\"set -o pipefail\",\"mkdir -p outputs/qa-bible-continuation-20261211/sprites-v266-node\",\"node --experimental-strip-types --test --test-concurrency=1 \\\\\",\"  tests/hunter-clan-leader-right-v266.test.mjs \\\\\",\"  tests/player-prosthetics-native-combat-v1.test.mjs \\\\\",\"  tests/hunt-anatomy-native-v282.test.mjs \\\\\",\"  2>&1 | tee outputs/qa-bible-continuation-20261211/sprites-v266-node/tests.log\"].join(\"\\n\"),if:v265.if});\nconst browser=step(\"V265 Forge choices, confirmation, reload and exact-source rendering\");\ns.splice(s.indexOf(browser)+1,0,{name:\"Actual V266 exclusive wrists, eight anatomies and delayed seventh image\",run:\"node scripts/qa-official-arsenal-v266.mjs\",if:browser.if});\nstep(\"Preserve targeted receipts and screenshots\").with.path+=\"\\n\"+[\"outputs/qa-bible-continuation-20261211/sprites-v266-node/*.log\",\"outputs/qa-bible-continuation-20261211/sprites-v266-browser/**/*.json\",\"outputs/qa-bible-continuation-20261211/sprites-v266-browser/**/*.jpg\"].join(\"\\n\");\nreturn w;\n}\nraw=Buffer.from(JSON.stringify(prepareWorkflow(JSON.parse(raw)),null,2)+\"\\n\");\nassert.equal(raw.length,after.bytes);assert.equal(gitblob(raw),after.sha);assert.equal(digest(raw),after.sha256);\nconst endpoint=\"https://api.github.com/repos/\"+process.env.GITHUB_REPOSITORY+\"/git/blobs\";\nconst headers={\"Accept\":\"application/vnd.github+json\",\"Authorization\":\"Bearer \"+process.env.GITHUB_TOKEN,\"X-GitHub-Api-Version\":\"2022-11-28\",\"Content-Type\":\"application/json\"};\nconst request=async(url,options={})=>{const response=await fetch(url,{...options,headers,signal:AbortSignal.timeout(30000)});assert.ok(response.ok,\"Git blob HTTP \"+response.status);return response.json();};\nconst made=await request(endpoint,{method:\"POST\",body:JSON.stringify({encoding:\"base64\",content:raw.toString(\"base64\")})});assert.equal(made.sha,after.sha);\nconst checked=await request(endpoint+\"/\"+after.sha);assert.equal(checked.sha,after.sha);assert.deepEqual(Buffer.from(checked.content.replace(/\\s/g,\"\"),\"base64\"),raw);\nconsole.log(JSON.stringify({source,path,before,after,scope:\"Git blob only; no tree, commit, ref, admission or qualification update\"}));\nNODE"
+        }
+      ]
+    }
+  }
+}
