@@ -1,0 +1,144 @@
+name: I5 pigment Node bounded diagnosis
+on:
+  push:
+    branches:
+      - codex/diagnose-pigment-node-i5-20261211
+    paths:
+      - .github/workflows/diagnose-pigment-node-i5.yml
+permissions:
+  contents: read
+concurrency:
+  group: pigment-node-diagnostic-i5-20261211
+  cancel-in-progress: false
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+jobs:
+  diagnose:
+    name: DIAGNOSTIC_ONLY individual pigment Node files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout exact I5 source and original sparse asset set
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 821a91f9801583955348a1dfeef1d238adf35dc6
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /components/
+            /lib/
+            /types/
+            /tests/
+            /scripts/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /public/**/*.json
+            /public/assets/user-variants/
+            /public/assets/produced-arsenal/
+            /public/game/imports/v85/drive-latest/
+            /public/game/assets/v113/phg/
+            /public/game/assets/v125/phg-studies/
+            /public/game/assets/v126/phg-recent/
+            /public/game/assets/v127/phg-historical/
+            /public/game/assets/v128/phg-platform/
+            /public/game/assets/v129/phg-patches/
+            /public/game/assets/v132/phg-biomask/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/assets/v139/rig-gauntlets/jungle-hunter/
+            /public/game/sprites/v62/heads/
+            /public/game/sprites/v62/masks/
+            /public/game/sprites/v31/film-plates/city-hunter.png
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/customisation/biomasks/comics/captain-hunter/
+            /public/game/customisation/biomasks/comics/cracked-tusk/
+            /public/game/customisation/biomasks/comics/djinn-hunters-ii/
+            /public/game/customisation/biomasks/comics/djinn-kandahar/
+            /public/game/customisation/biomasks/comics/forest-devil/
+            /public/game/customisation/biomasks/comics/hishinde/
+            /public/game/customisation/biomasks/comics/hive-wars/
+            /public/game/customisation/biomasks/comics/killer-clan/
+            /public/game/customisation/biomasks/comics/mystery-competitor/
+            /public/game/customisation/biomasks/comics/north-am/
+            /public/game/customisation/biomasks/comics/ozarks/
+            /public/game/customisation/biomasks/comics/predator-x/
+            /public/game/customisation/biomasks/comics/sea-hunter/
+            /public/game/customisation/biomasks/comics/see-through-slasher/
+            /public/game/customisation/biomasks/comics/sky-devil/
+            /public/game/customisation/biomasks/comics/splitter/
+            /public/game/customisation/biomasks/comics/springheeled-jack/
+            /public/game/customisation/biomasks/comics/three-mandibled/
+            /public/game/customisation/biomasks/comics/three-spot/
+            /public/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/
+            /public/game/customisation/biomasks/legacy/biomask-avp2010-serpent-alien-avp-2010-precommande/
+            /public/game/customisation/biomasks/legacy/biomask-avp2010-stalker-demi-masque-avp-2010/
+            /production/yautja-colors-20261207/*.json
+            /production/yautja-colors-continuation-20261207/**/*.json
+            /production/yautja-colors-continuation-20261207/expanded-universe/
+            /production/yautja-colors-continuation-20261207/phg/
+            /production/yautja-colors-continuation-20261207/qa/pit/public-asset-paths.txt
+            /.github/workflows/yautja-universal-colors.yml
+      - name: Materialize the exact original Pit asset paths
+        run: sed 's#^#/#' production/yautja-colors-continuation-20261207/qa/pit/public-asset-paths.txt | git sparse-checkout add --stdin
+      - name: Assert exact source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "821a91f9801583955348a1dfeef1d238adf35dc6"
+          echo "DIAGNOSTIC_ONLY sourceRef=821a91f9801583955348a1dfeef1d238adf35dc6"
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install unchanged dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install original sampler dependencies required by the arsenal Node test
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/yautja-color-sampler"
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m pip install --disable-pip-version-check Pillow==13.0.0 numpy==2.3.5
+      - name: DIAGNOSTIC_ONLY stop at first failed or timed-out Node file
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const cp = require('node:child_process');
+          const source = "821a91f9801583955348a1dfeef1d238adf35dc6";
+          const files = ["tests/hunter-color-library.test.mjs","tests/yautja-archive-colors.test.mjs","tests/yautja-arsenal-colors.test.mjs","tests/yautja-extended-pigments.test.mjs","tests/yautja-expanded-universe-colors.test.mjs","tests/user-hunter-colors.test.mjs","tests/user-hunter-variants.test.mjs","tests/hunter-equipment-colors.test.mjs","tests/hunter-chromatic-canvas-v113.test.mjs","tests/hunter-chromatic-blend-v117.test.mjs","tests/hunter-chromatics-v113.test.mjs","tests/hunter-chromatic-grade-v114.test.mjs","tests/hunter-customization-v146.test.mjs","tests/hunter-caster-colors-lot14.test.mjs","tests/produced-arsenal-render.test.mjs","tests/produced-bow-nocking-lot16.test.mjs","tests/produced-arsenal-save.test.mjs","tests/hunter-armor-chromatic-clipping.test.mjs","tests/pit-personal-fighter-v147.test.mjs","tests/pit-personal-appearance.test.mjs","tests/pit-fighter-animation.test.mjs","tests/pit-fighter-rendering.test.mjs","tests/pit-finishers-v80.test.mjs","tests/pit-finishers-rendering-v80.test.mjs"];
+          const output = 'outputs/qa-pigment-node-diagnostic/report.json';
+          const temp = path.join(process.env.RUNNER_TEMP, 'pigment-node-diagnostic');
+          fs.mkdirSync(path.dirname(output), {recursive:true});
+          fs.mkdirSync(temp, {recursive:true});
+          const started = Date.now();
+          const report = {schemaVersion:1, classification:'DIAGNOSTIC_ONLY', sourceRef:source, checkoutHead:cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(), runId:process.env.GITHUB_RUN_ID, runAttempt:process.env.GITHUB_RUN_ATTEMPT, helperHead:process.env.GITHUB_SHA, nodeVersion:process.version, fileCount:files.length, perFileTimeoutSeconds:90, killAfterSeconds:5, stopAtFirstFailure:true, results:[], status:'IN_PROGRESS', limitations:['Individual files only; not combined qualification','No Chromium or Python prechecks','The arsenal Node test may invoke its own required Python unit test','No global PASS, visual review or admission is asserted']};
+          if(report.checkoutHead !== source) throw Error('Wrong checkout source');
+          function save(){ fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n'); }
+          function excerpt(filename){ const text=fs.readFileSync(filename,'utf8'); return text.split(/\r?\n/).filter(line=>line.length<=500&&!line.includes('base64')&&!/[A-Za-z0-9+/]{180}/.test(line)).slice(-14).map(line=>line.replace(/\u001b\[[0-9;]*m/g,'').slice(0,240)); }
+          save();
+          for(let i=0;i<files.length;i++){
+            if(Date.now()-started > 450000){ report.status='DIAGNOSTIC_BUDGET_STOP_NOT_QUALIFICATION'; save(); console.log(JSON.stringify({classification:report.classification,status:report.status,nextFile:files[i]})); process.exit(2); }
+            const file=files[i]; const logfile=path.join(temp,String(i).padStart(2,'0')+'.txt'); const fd=fs.openSync(logfile,'w'); const before=Date.now();
+            console.log(JSON.stringify({classification:'DIAGNOSTIC_ONLY',event:'FILE_START',file,timeoutSeconds:90}));
+            const result=cp.spawnSync('timeout',['--signal=TERM','--kill-after=5s','90s','node','--experimental-strip-types','--test','--test-concurrency=1',file],{stdio:['ignore',fd,fd],env:process.env});
+            fs.closeSync(fd);
+            const row={file,durationMs:Date.now()-before,exitCode:result.status,signal:result.signal,timedOut:result.status===124||result.status===137,error:result.error?String(result.error):null,lastStdout:excerpt(logfile)};
+            report.results.push(row); save(); console.log(JSON.stringify({classification:'DIAGNOSTIC_ONLY',...row}));
+            if(result.status!==0){ report.status=row.timedOut?'DIAGNOSTIC_TIMEOUT':'DIAGNOSTIC_FILE_FAILURE'; report.firstProblem=file; save(); process.exit(1); }
+          }
+          report.status='DIAGNOSTIC_FILES_COMPLETED_NOT_QUALIFICATION'; report.durationMs=Date.now()-started; save(); console.log(JSON.stringify({classification:'DIAGNOSTIC_ONLY',status:report.status,completedFiles:report.results.length,durationMs:report.durationMs}));
+          NODE
+      - name: Upload bounded metadata diagnosis only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pigment-node-i5-diagnostic-only
+          path: outputs/qa-pigment-node-diagnostic/report.json
+          if-no-files-found: warn
+          retention-days: 30
