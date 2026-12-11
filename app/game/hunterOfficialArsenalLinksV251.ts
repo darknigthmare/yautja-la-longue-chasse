@@ -7,6 +7,9 @@ import { hunterOfficialArsenalReferenceLinksV260, type HunterOfficialArsenalRefe
 import { hunterOfficialArsenalReferenceLinksV263 } from "./hunterOfficialArsenalReferencesV263";
 import { hunterOfficialArsenalReferenceLinksV264 } from "./hunterOfficialArsenalReferencesV264";
 import { hunterOfficialArsenalReferenceLinksV265 } from "./hunterOfficialArsenalReferencesV265";
+import { hunterOfficialArsenalReferenceLinksV266 } from "./hunterOfficialArsenalReferencesV266";
+import { CLAN_LEADER_TENTACLE_V264, applyClanLeaderTentacleSelectionV264,
+  normalizeClanLeaderTentacleMountV264 } from "./hunterClanLeaderTentacleV266";
 
 export interface HunterOfficialArsenalLinkV251 {
   readonly referenceId: string;
@@ -36,7 +39,7 @@ for (const entry of PRODUCED_ARSENAL) {
 for (const link of hunterOfficialEquipmentArsenalLinksV258()) {
   byReference.set(link.referenceId, Object.freeze([...(byReference.get(link.referenceId) ?? []), Object.freeze(link)]));
 }
-for (const link of [...hunterOfficialArsenalReferenceLinksV260(), ...hunterOfficialArsenalReferenceLinksV263(), ...hunterOfficialArsenalReferenceLinksV264(), ...hunterOfficialArsenalReferenceLinksV265()]) {
+for (const link of [...hunterOfficialArsenalReferenceLinksV260(), ...hunterOfficialArsenalReferenceLinksV263(), ...hunterOfficialArsenalReferenceLinksV264(), ...hunterOfficialArsenalReferenceLinksV265(), ...hunterOfficialArsenalReferenceLinksV266()]) {
   // An exact source link owns the reference if a future catalogue adds it.
   if (!byReference.has(link.referenceId)) byReference.set(link.referenceId, Object.freeze([Object.freeze(link)]));
 }
@@ -48,7 +51,10 @@ export function hunterOfficialArsenalLinksV251(referenceId: unknown): readonly H
 
 /** Explicit selections only: a previously recorded source never masks a changed model. */
 export function hunterOfficialArsenalSelectedV251(appearance: HunterAppearance, link: HunterOfficialArsenalLinkV251): boolean {
-  return appearance.producedArsenalSelections?.[link.entry.binding.id] === link.entry.id;
+  if (appearance.producedArsenalSelections?.[link.entry.binding.id] !== link.entry.id) return false;
+  if (link.entry.id !== CLAN_LEADER_TENTACLE_V264.modelId) return true;
+  const right = normalizeClanLeaderTentacleMountV264(appearance.clanLeaderTentacleMountV264, appearance) === "right";
+  return link.referenceId === CLAN_LEADER_TENTACLE_V264.rightReference ? right : !right;
 }
 
 /** Cosmetic draft selection only. Equipping, unlocks, capacity and inventory stay
@@ -60,10 +66,10 @@ export function applyHunterOfficialArsenalV251(
 ): HunterAppearance {
   const link = hunterOfficialArsenalLinksV251(reference.id).find(item => item.entry.id === modelId);
   if (!link) return appearance;
-  return {
+  return applyClanLeaderTentacleSelectionV264({
     ...appearance,
     presetId: "custom",
     officialSelectionsV181: { ...appearance.officialSelectionsV181, [reference.slot]: reference.id },
     producedArsenalSelections: { ...appearance.producedArsenalSelections, [link.entry.binding.id]: link.entry.id },
-  };
+  }, reference.id, modelId);
 }

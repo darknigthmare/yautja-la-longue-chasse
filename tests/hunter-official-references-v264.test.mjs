@@ -156,9 +156,9 @@ test("the added references count once each while their other states remain the s
   }
   assert.equal(studies.some(study => study.referenceId === "arme-phganubis-anubis-eye-of-ra"), false);
   const current = api.hunterCustomizationCoverageTotalsV258();
-  assert.equal(current.referenceOnlyCount, 228);
+  assert.equal(current.referenceOnlyCount, 227);
   assert.equal(current.producedStudyCount, 4);
-  assert.equal(current.missingArtCount, 224);
+  assert.equal(current.missingArtCount, 223);
   assert.equal(current.referenceOnlyCount, current.producedStudyCount + current.missingArtCount,
     "Ahab leaves an unlinked study; Anubis leaves the missing-art set");
   const three = api.producedArsenalById("ahab-wrist-blades-three-neca");

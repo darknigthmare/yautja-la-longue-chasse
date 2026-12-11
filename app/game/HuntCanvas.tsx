@@ -1,4 +1,5 @@
 "use client";
+import { producedArsenalWristOwnerV264 } from "./hunterClanLeaderTentacleV266";
 import { createHuntContactRadioV1, cloneHuntContactRadioV1, queueHuntContactRadioV1,
   stepHuntContactRadioV1, restoreHuntContactRadioV1,
   type HuntContactRadioV1, type HuntRadioActorV1 } from "./systems/huntContactRadioV1";
@@ -7010,7 +7011,7 @@ function drawHunterHandWeapon(
   if (produced) {
     const shoulder=produced.registration.anchor==='shoulder-cannon';
     const wrist=produced.registration.anchor==='wrist-gauntlet';
-    const bone=shoulder?'casterCannon':wrist?'armFrontLower':hand === "back" ? "handBack" : "handFront";
+    const bone=shoulder?'casterCannon':wrist?producedArsenalWristOwnerV264(produced):hand === "back" ? "handBack" : "handFront";
     const thrownOut = weaponProjectileInFlight && weaponId === "smart-disc" || handAmmo === 0 &&
       (weaponId === "combistick" || weaponId === "shuriken" || weaponId === "grappling-hook" ||
         handProfile.thrownAmmoCapacity !== null);

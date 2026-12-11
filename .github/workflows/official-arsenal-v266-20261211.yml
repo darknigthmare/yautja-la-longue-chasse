@@ -1,0 +1,87 @@
+{
+  "name": "V266 — Clan Leader exclusive right wrist and atomic seven-part loading",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/official-arsenal-v266-20261211"
+      ]
+    },
+    "workflow_dispatch": null
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "official-arsenal-v266-${{ github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "targeted": {
+      "name": "Persisted wrist choice, campaign matrices and real Forge",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "env": {
+        "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "CHROMIUM_EXECUTABLE": "/usr/bin/google-chrome",
+        "CHROMIUM_PATH": "/usr/bin/google-chrome",
+        "NODE_OPTIONS": "--max-old-space-size=4096"
+      },
+      "steps": [
+        {
+          "name": "Checkout exact source and bounded resources",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.event.pull_request.head.sha || github.sha }}",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/*\n!/*/\n/app/\n/tests/\n/scripts/\n/docs/\n/build/\n/worker/\n/.openai/\n/content/the-pit/les-masques-brises/art-index.v1.json\n/content/the-pit/les-masques-brises/extension.v1.json\n/content/the-pit/les-masques-brises/poses.v209.json\n/public/**/manifest.json\n/public/assets/produced-arsenal/anubis-eye-of-ra-phg.png\n/public/assets/produced-arsenal/ahab-wrist-blades-three-neca.png\n/public/assets/produced-arsenal/feral-gauntlet-neca.png\n/public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png\n/public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png\n/public/assets/produced-customisation/city-hand-open-lot08-r2.png\n/public/game/customisation/parts/v215/ahab-equipment-study-native.png\n/production/modular-weapons-20261207/specs/exalted-dual-swords-phg.json\n/public/assets/produced-arsenal/witch-scout-drone-phg.png\n/production/modular-weapons-20261207/specs/witch-scout-drone-phg.json\n/public/assets/produced-arsenal/lasershot-wrist-shield-neca.png\n/production/modular-weapons-20261207/specs/lasershot-wrist-shield-neca.json\n/public/assets/produced-arsenal/viper-wrist-gauntlet-right-neca.png\n/production/modular-weapons-20261207/specs/viper-wrist-gauntlet-right-neca.json\n/public/assets/produced-arsenal/viper-wrist-gauntlet-left-neca.png\n/production/modular-weapons-20261207/specs/viper-wrist-gauntlet-left-neca.json\n/public/assets/produced-arsenal/kwei-shield-badlands.png\n/production/modular-weapons-20261207/specs/kwei-shield-badlands.json\n/public/assets/produced-arsenal/cleopatra-ancient-disc-phg.png\n/production/modular-weapons-20261207/specs/cleopatra-ancient-disc-phg.json\n/public/assets/produced-arsenal/clan-leader-tentacle-neca.png\n/production/modular-weapons-20261207/specs/clan-leader-tentacle-neca.json"
+          }
+        },
+        {
+          "name": "Node 24",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Install unchanged lock without lifecycle scripts",
+          "run": "npm ci --ignore-scripts --no-audit --no-fund"
+        },
+        {
+          "name": "Typecheck complete source",
+          "run": "node node_modules/next/dist/bin/next typegen\nnpm run typecheck"
+        },
+        {
+          "name": "Exact-source selection regressions",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-bible-continuation-20261211/sprites-v266-node\nnode --experimental-strip-types --test --test-concurrency=1 tests/hunter-clan-leader-right-v266.test.mjs tests/hunter-official-references-v265.test.mjs tests/hunter-official-references-v264.test.mjs tests/hunter-official-references-v263.test.mjs tests/hunter-official-arsenal-v251.test.mjs tests/hunter-official-arsenal-references-v260.test.mjs tests/phg-exalted-paired-render-native-v280.test.mjs tests/player-prosthetics-native-combat-v1.test.mjs tests/hunt-anatomy-native-v282.test.mjs tests/hunt-contact-radio-runtime-v1.test.mjs tests/hunt-contact-radio-v1.test.mjs tests/hunt-harvest-runtime-v111.test.mjs tests/field-tool-service-v1.test.mjs 2>&1 | tee outputs/qa-bible-continuation-20261211/sprites-v266-node/tests.log"
+        },
+        {
+          "name": "Scoped lint",
+          "run": "npx eslint --max-warnings=0 app/game/hunterClanLeaderTentacleV266.ts app/game/hunterOfficialArsenalReferencesV266.ts app/game/hunterOfficialArsenalLinksV251.ts app/game/producedArsenal.ts app/game/HunterRigPreview.tsx app/game/hunterMountedCarry.ts app/game/homeworldTraversalAvatarV246.ts tests/hunter-clan-leader-right-v266.test.mjs tests/browser/official-arsenal-v266.fixture.tsx scripts/qa-official-arsenal-v266.mjs"
+        },
+        {
+          "name": "Actual Forge wrists, eight anatomies and delayed seventh decoded image",
+          "run": "node scripts/qa-official-arsenal-v266.mjs",
+          "env": {
+            "CLAN_LEADER_QA_SOURCE_COMMIT": "${{ github.sha }}"
+          }
+        },
+        {
+          "name": "Preserve original receipts and captures",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "official-arsenal-v266-${{ github.sha }}",
+            "path": "outputs/qa-bible-continuation-20261211/sprites-v266-*/**",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ]
+    }
+  }
+}
