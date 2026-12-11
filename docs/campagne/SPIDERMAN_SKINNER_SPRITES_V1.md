@@ -1,5 +1,8 @@
 # Predator vs Spider-Man — raccord des sprites
 
+État courant complété par la [reprise de fidélité V2](SPIDERMAN_SKINNER_FIDELITE_V2.md)
+du 11 décembre 2026. Les preuves V1 ci-dessous conservent leur périmètre historique.
+
 ## Catalogue actif
 
 Le catalogue `app/game/data/spidermanSkinnerVariantsV1.json` est chargé par
@@ -11,7 +14,7 @@ Le catalogue `app/game/data/spidermanSkinnerVariantsV1.json` est chargé par
 | `spiderman-hunter-02` | Chasseur 02, masque et armure propres |
 | `spiderman-hunter-03` | Chasseur 03, masque indépendant et armure propre |
 | `spiderman-skinner` | Skinner / Bad Blood |
-| `spiderman-skinner-rat-outfit` | Même Skinner, coiffe et écharpe en peaux de rats, sans biomask métallique par défaut |
+| `spiderman-skinner-rat-outfit` | Même Skinner, coiffe et cape en plusieurs peaux de rats attachées, écharpe séparée, sans biomask métallique par défaut |
 
 Les 170 pièces utilisent les slots du personnage modulaire. Chaque configuration
 garde quinze pièces anatomiques mobiles. Les PNG complets sont consultables dans
@@ -20,7 +23,10 @@ choix de pièces, couleurs, motifs et armes empruntent la sauvegarde existante.
 
 ## Sources et cadrages
 
-Les images de `public/assets/comics/spiderman-skinner/` restent intactes. Un
+Les anciennes images de `public/assets/comics/spiderman-skinner/` restent
+conservées ; les corrections V2 sont de nouvelles sources avec un suffixe `-v2`.
+Le manifeste compte 45 PNG historiques : 39 sources V1, cinq corrections et
+la nouvelle lame courbe. Un
 `sourceRect` en pixels isole un objet lors du rendu, sans créer de PNG découpé ni
 modifier ses pixels. Le DOM utilise une fenêtre à débordement masqué ; Canvas
 utilise les mêmes coordonnées. La coloration est appliquée après extraction de
@@ -31,6 +37,16 @@ Les masques 01 et 02 viennent de la première cellule de leur atlas d’équipem
 Le masque 03 et celui de Skinner sont indépendants. La cellule Skinner qui mélange
 masque et dreads est exclue. La tête corrigée, la coiffe frontale de rats isolée
 et la longue tresse isolée remplacent leurs premières versions dans le rig.
+La V2 emploie `skinner-rat-hood-front-v2.png` et `skinner-rat-cape-v2.png` :
+chaque assemblage montre plusieurs petites peaux distinctes. La première coiffe
+avec un seul gros museau et deux grandes oreilles symétriques est conservée
+pour l'historique, mais remplacée dans les sélections concernées. L'image complète
+`skinner-rat-outfit-full-v2.png` conserve une seule longue tresse latérale. Elle
+montre le harnais et le filet du torse ; l'ancienne couche modulaire du vêtement
+de visages demeure disponible séparément, sans être prétendue visible dans ce PNG.
+Les grandes pointes de l'épaulière ne font plus partie de la tenue rats par
+défaut ; les peaux recouvrent cette épaule dans le sprite complet final.
+La pièce d'armure reste sélectionnable, avec son identifiant conservé.
 La tenue de rats garde le biomask métallique dans ses choix facultatifs, sans
 le porter par défaut : dans `IMG_5660`, cet objet est tenu séparément à la main.
 Retirer ou remettre volontairement le masque conserve la coiffe, le visage et
@@ -57,6 +73,11 @@ en losanges.
 | `spiderman-hunter-03-polearm` | Arme d’hast | Vue principale |
 | `spiderman-skinner-sword` | Épée | Vue principale |
 | `spiderman-skinner-wristblade` | Lames de poignet | Ensemble complet et lame isolée examinable |
+| `spiderman-skinner-curved-hand-blade` | Épée | Nouvelle vue principale de la lame courbe de main |
+
+Le lot actif compte **six modèles et neuf vues**. La lame courbe de la couverture
+`IMG_5666.jpeg` reste une arme distincte de l'épée droite et de la lame de poignet.
+Son rattachement à la famille épée réemploie le comportement de mêlée existant.
 
 Les familles conservent leurs statistiques et leurs conditions d’accès. Les
 poignées et placements sont des réglages de travail. Les boîtiers complets des
@@ -74,7 +95,14 @@ les masque dans la chasse, dans le rig DOM et dans Homeworld (hub, régions,
 passages, expédition et déplacement à pied ou monté). Il conserve l’anatomie et
 la sélection en mémoire pour éviter de modifier la tenue sauvegardée.
 
-Les huit tests purs de `tests/spiderman-skinner-sprites-v1.test.mjs` couvrent :
+Les deux revêtements V2 sont des adaptations sèches sans sang. Ce traitement
+graphique ne change pas le filtrage des pièces ni la sélection déjà sauvegardée ;
+il ne constitue pas une reproduction 1:1 de tous les matériaux des photographies.
+
+### Preuves historiques V1
+
+Lors de la passe V1, les huit tests purs de
+`tests/spiderman-skinner-sprites-v1.test.mjs` couvraient :
 
 - le catalogue actif, les quinze slots anatomiques et la persistance ;
 - le rejet des fenêtres source invalides et des dimensions incohérentes ;
@@ -95,8 +123,16 @@ passage a chargé douze rigs et 353 cadrages, sans image manquante ni erreur de
 page. Les contrôles logiciels ne constituent pas une validation artistique : `generated-unvalidated`,
 `not-certified-1-to-1` et `working-placement` restent les statuts du pack.
 
-Les preuves du dernier passage, après le retrait du biomask métallique porté
+Les preuves du passage V1, après le retrait du biomask métallique porté
 par défaut sous la coiffe de rats, sont conservées avec cette documentation :
 
 - [Aperçu final des douze rigs](qa-spiderman-skinner-sprites-v1/rigs-and-weapons.png)
 - [Rapport de chargement : 353 cadrages, zéro erreur](qa-spiderman-skinner-sprites-v1/report.json)
+
+Les contrôles de la V2 ont leur propre suivi dans le
+[dossier de reprise](SPIDERMAN_SKINNER_FIDELITE_V2.md#vérification-et-portée).
+La passe finale réussit 30 tests, charge 15 rigs et 413 cadrages, et examine
+chaque masque sur les seuls quinze segments anatomiques. Elle comprend aussi
+le sprite complet final à sa taille native, avec l'épaule recouverte.
+Les résultats historiques ci-dessus ne sont pas une preuve de passage des
+nouveaux fichiers, cadrages ou placements.

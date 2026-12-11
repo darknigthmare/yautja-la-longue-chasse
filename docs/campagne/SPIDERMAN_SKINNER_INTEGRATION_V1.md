@@ -3,13 +3,15 @@
 Qualification du lot : **11 décembre 2026**. Ce document décrit les fichiers et
 les raccordements présents dans cette révision. La présence d'un PNG, son
 utilisation dans le jeu et sa validation artistique sont distinguées ci-dessous.
+La [reprise de fidélité V2](SPIDERMAN_SKINNER_FIDELITE_V2.md) complète les sources
+et les descriptions actives ; les preuves V1 gardent leur portée d'origine.
 
 ## Accès dans le jeu
 
 - **Personnalisation** : les trois chasseurs, Skinner et sa tenue de rats figurent
   dans le catalogue modulaire existant. Le banc `/dev?lieu=dev-hunter-appearance`
   permet de les examiner dans une session de test.
-- **Arsenal** : les cinq modèles du lot utilisent les familles d'armes existantes
+- **Arsenal** : les six modèles du lot utilisent les familles d'armes existantes
   et leurs conditions d'accès.
 - **Campagne → journal terrestre** : le contrat **T-NY-SKINNER · Tanière de Skinner**
   ouvre un terrain dans `HuntCanvas`, au rang Blooded. Le banc tactique historique
@@ -19,22 +21,28 @@ utilisation dans le jeu et sa validation artistique sont distinguées ci-dessous
 ## Contenu livré et utilisation réelle
 
 Le [manifeste des sources](../../public/assets/comics/spiderman-skinner/manifest.json)
-inventorie **39 PNG sources**, soit **74 780 830 octets**, avec dimensions,
-transparence, empreinte SHA-256 et références photographiques. Il rassemble
-23 images du premier lot et 16 compléments acceptés. Les copies servies par
+inventorie **45 PNG sources historiques**, soit **85 991 883 octets**, avec
+dimensions, transparence, empreinte SHA-256 et références photographiques.
+Il rassemble les 23 images du
+premier lot, les 16 compléments V1 et les six sources V2 : cinq corrections et
+la lame courbe de main désormais fournie. Les copies servies par
 l'arsenal réutilisent leurs pixels ; elles ne sont pas de nouvelles illustrations.
+
+Les six sources V2 représentent **11 211 053 octets**. Le
+[rapport des sources V2](qa-spiderman-skinner-fidelity-v2/asset-validation.json)
+conserve leur contrôle de copie et de transparence.
 
 | Ensemble | Livraison | Utilisation dans cette révision |
 | --- | --- | --- |
 | Trois chasseurs | Trois sprites complets et leurs équipements propres | Trois configurations du personnage modulaire |
 | Skinner / Bad Blood | Sprite complet corrigé, tête corrigée et équipement | Configuration modulaire et sprite complet du boss terrestre |
-| Skinner en tenue de rats | Sprite complet, cape, coiffe et écharpe | Cinquième configuration ; même individu, sans biomask métallique porté par défaut |
+| Skinner en tenue de rats | Sprite complet, cape et coiffe corrigés en plusieurs petites peaux ; écharpe séparée | Cinquième configuration ; même individu, une longue tresse, sans biomask métallique porté par défaut |
 | Anatomie et vêtements | 170 entrées de catalogue, avec quinze segments anatomiques par configuration | Composition par le rig existant, couleurs et motifs sauvegardés |
 | Quatre biomasks | Deux cadrages d'atlas et deux images indépendantes | Sélection des masques ; retrait/remise conserve les autres accessoires |
-| Revêtements de visage | Masque de peau, biomask recouvert et vêtement du torse | Pièces optionnelles, avec filtrage par la préférence Gore réduit |
+| Revêtements de visage | Masque et biomask V2 adaptés sans sang ; vêtement du torse conservé | Pièces optionnelles, avec filtrage par la préférence Gore réduit ; le vêtement du torse n'est pas dessiné dans le sprite complet V2 |
 | Longue tresse | Image isolée et atlas initial conservé | Tresse indépendante attachée au rig ; orientation commune aux deux moteurs de rendu |
 | Marque sur Kraven | Emblème séparé | Personnalisation de tête ; attribution à un clan non établie par la photo |
-| Armes | Cinq modèles et huit vues | Arsenal, aperçu équipé et rendu de chasse |
+| Armes | Six modèles et neuf vues | Arsenal, aperçu équipé et rendu de chasse ; lame courbe de main distincte de l'épée droite |
 | Ville et électricité | Panorama nocturne et poste électrique | Terrain de New York, commandes et appareils reliés au graphe électrique |
 | Vaisseau | Vue camouflée | Décor animé discrètement ; camouflage indépendant du courant de la ville |
 | Tanière | Fond, trône, tenture cousue, composition murale d'os, os au sol et support vide à chaînes | Décor du dernier secteur, derrière le terrain ou devant le sol selon l'objet |
@@ -55,6 +63,13 @@ réflexion ont lieu au rendu.
 
 La tenue de rats emploie la coiffe frontale et la longue tresse isolées. Le
 biomask métallique montré à la main dans `IMG_5660` reste un choix facultatif.
+La coiffe et la cape V2 reprennent l'assemblage de petites peaux des photos
+`IMG_5659` et `IMG_5660`. Elles remplacent le gros museau unique de la première
+coiffe. Les cinq corrections gardent les identifiants des pièces sélectionnées ;
+les anciennes sources restent présentes et les choix sauvegardés sont conservés.
+La tenue rats n'équipe plus les grandes pointes d'épaulière par défaut ; le
+sprite complet final recouvre aussi cette épaule de peaux. La pièce reste
+sélectionnable sous son identifiant existant.
 Les couleurs, motifs, pièces et armes suivent les sauvegardes déjà utilisées
 par la personnalisation. Le réglage Gore réduit masque les trois couches
 explicites dans la chasse et Homeworld, y compris les déplacements montés,
@@ -69,6 +84,7 @@ sans retirer ces choix de la tenue enregistrée.
 | Arme d'hast du chasseur 03 | Arme d'hast | Vue principale |
 | Épée de Skinner | Épée | Vue principale |
 | Lame de poignet de Skinner | Lames de poignet | Ensemble et vue de lame |
+| Lame courbe de main de Skinner | Épée | Nouvelle vue isolée d'après `IMG_5666.jpeg` |
 
 Les deux boîtiers complets de poignet remplacent le gantelet visible pendant
 leur déploiement, puis le gantelet revient. Ce sont des images fixes présentées
@@ -127,10 +143,15 @@ qu'individu ; ils ne sont pas présentés comme une coutume générale des Yautj
 
 | Demande | État exact |
 | --- | --- |
-| Nouvelle lame courbe tenue en main par Skinner | Nouvelle génération refusée ; la lame de poignet et l'épée livrées restent utilisables. |
+| Nouvelle lame courbe tenue en main par Skinner | Refus V1 résolu dans la V2 : PNG isolé fourni et modèle ajouté à l'arsenal. Poignée partiellement cachée dans la référence ; placement artistique encore à qualifier. |
 | Tête humaine écorchée dédiée | Génération refusée ; le rendu anatomique natif V270 est conservé. Aucun chemin d'image manquant n'a été ajouté. |
 | Groupe de corps humains suspendus | Première image rejetée à la relecture car elle représentait des Yautja ; correction refusée par la génération. Seul le support vide avec chaînes et bac est intégré. |
 | Corps et tête Yautja de l'atlas initial | Image fournie mais non raccordée : le corps est déjà sans tête, conserve peau/filet/armure et n'offre pas les poses ou le raccord anatomique requis. |
+
+Les **deux demandes humaines graphiques restent non fournies**. La reprise de
+la lame ne clôt donc pas tous les refus. Les revêtements de visage V2 emploient
+une adaptation sèche sans sang, explicitement distincte d'une reproduction
+matérielle 1:1 des références.
 
 Les détails cachés, les visages démasqués des trois chasseurs et certaines
 parties anatomiques ont été reconstruits. Les photos ne montrent pas toutes
@@ -140,9 +161,9 @@ du comic. Les statuts restent donc **`generated-unvalidated`**,
 **`not-certified-1-to-1`** et **`working-placement`**. Les contrôles logiciels
 ne valent pas approbation artistique d'une fidélité 1:1.
 
-## Preuves et portée de la vérification
+## Preuves V1 et portée de la vérification
 
-La passe groupée finale a réussi **53 tests, zéro échec et zéro test ignoré**.
+La passe groupée finale V1 a réussi **53 tests, zéro échec et zéro test ignoré**.
 Elle comprend les comportements natifs, la persistance, la comparaison de
 pixels des moteurs de rendu et les limites des sources d'image.
 
@@ -203,8 +224,17 @@ commit local contenant les nouveaux documents : destinations, recherche, rendu
 des seize cartes et isolation de la session de réserve.
 [Rapport de navigation](qa-spiderman-skinner-earth-v1/dev-navigation-tests.tap)
 
+Les nouvelles sources et leurs raccords sont suivis séparément dans la
+[vérification V2](SPIDERMAN_SKINNER_FIDELITE_V2.md#vérification-et-portée).
+Sa passe finale réussit 30 tests sur 30 et charge 15 rigs avec 413 cadrages,
+sans erreur ni image manquante ; les deux masques sont également examinés
+sur la seule anatomie, sans équipement ajouté. Les liens vers ces preuves et
+la galerie finale sont réunis dans ce dossier V2.
+Les résultats V1 ne sont pas réattribués aux fichiers ou placements V2.
+
 ## Dossiers détaillés
 
+- [Corrections de fidélité V2 et état des refus](SPIDERMAN_SKINNER_FIDELITE_V2.md)
 - [Sprites, anatomie, masques, couleurs et armes](SPIDERMAN_SKINNER_SPRITES_V1.md)
 - [Contrat terrestre, courant et reprise](SPIDERMAN_SKINNER_TERRE_V1.md)
 - [Présentations de peaux et limites de l'accessoire Yautja](SPIDERMAN_SKINNER_TROPHEES_V1.md)

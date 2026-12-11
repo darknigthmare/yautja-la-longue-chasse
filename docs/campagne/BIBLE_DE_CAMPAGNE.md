@@ -3616,11 +3616,21 @@ Le [raccord Badlands au jeu de base](../BADLANDS_BASE_INTEGRATION_20261209.md) d
 ## Predator vs. Spider-Man — Skinner et New York · 11 décembre 2026
 
 Le [bilan d'intégration](SPIDERMAN_SKINNER_INTEGRATION_V1.md) relie le lot de
-39 PNG aux trois chasseurs, à Skinner et à sa tenue de rats : cinq configurations,
-170 entrées modulaires, quatre biomasks et cinq armes. La longue tresse, les
+45 PNG historiques aux trois chasseurs, à Skinner et à sa tenue de rats : cinq
+configurations, 170 entrées modulaires, quatre biomasks et six armes en neuf vues.
+La longue tresse, les
 revêtements de visage et la marque visible sur Kraven sont des personnalisations
 séparées. Les surfaces cachées et les visages non montrés restent des
 reconstructions, avec une fidélité artistique à qualifier.
+
+La [reprise de fidélité V2](SPIDERMAN_SKINNER_FIDELITE_V2.md) corrige la coiffe
+et la cape comme des assemblages de plusieurs petites peaux de rats attachées.
+La tenue complète conserve une seule longue tresse et expose le harnais du torse.
+Les peaux recouvrent l'épaule à la place des grandes pointes de l'épaulière,
+retirée du préréglage rats mais toujours sélectionnable ;
+le vêtement de visages reste une couche modulaire séparée. Les deux revêtements
+de visage sont adaptés sans sang. Les sources précédentes sont conservées et
+les identifiants déjà sauvegardés restent stables.
 
 Le contrat terrestre **T-NY-SKINNER · Tanière de Skinner**, accessible au rang
 Blooded, utilise le terrain natif. Le poste principal et ses relais commandent
@@ -3633,13 +3643,16 @@ sources graphiques ; le camouflage reste un état du vaisseau.
 
 Les présentations de peaux sont attribuées à Skinner et réemploient les actions
 et reçus déjà admis. Le [dossier des trophées](SPIDERMAN_SKINNER_TROPHEES_V1.md)
-précise leurs états, les préférences d'affichage et les limites. Trois nouvelles
-images ont été refusées par la génération ; le corps/tête Yautja du premier lot
-est fourni comme accessoire statique sans raccord actif. Le lot conserve ces
-manques dans son manifeste au lieu de déclarer une livraison 1:1 complète.
+précise leurs états, les préférences d'affichage et les limites. La lame courbe
+de main initialement refusée est désormais fournie et ajoutée à l'arsenal.
+La tête humaine écorchée dédiée et le groupe humain suspendu restent non fournis ;
+le corps/tête Yautja du premier lot reste un accessoire statique sans raccord
+actif. Ces limites et les adaptations sèches sont conservées dans le suivi,
+sans déclaration de fidélité matérielle 1:1 intégrale.
 
-La vérification comprend 53 tests ciblés et les interactions navigateur de
+La vérification historique V1 comprend 53 tests ciblés et les interactions navigateur de
 coupure, porte manuelle, rechargement et reprise. Les captures de décor sont des
 placements de test ; le parcours complet à pied et l'équilibrage restent à
 qualifier. [Raccord terrestre](SPIDERMAN_SKINNER_TERRE_V1.md) ·
-[Raccord des sprites](SPIDERMAN_SKINNER_SPRITES_V1.md)
+[Raccord des sprites](SPIDERMAN_SKINNER_SPRITES_V1.md) ·
+[Vérification propre aux corrections V2](SPIDERMAN_SKINNER_FIDELITE_V2.md#vérification-et-portée)

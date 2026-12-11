@@ -356,6 +356,50 @@
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "spiderman-skinner-curved-hand-blade",
+      "src": "/assets/produced-arsenal/spiderman-skinner-curved-hand-blade.png",
+      "width": 724,
+      "height": 2172,
+      "sourceRect": {
+        "x": 23,
+        "y": 18,
+        "width": 633,
+        "height": 2134,
+        "imageWidth": 724,
+        "imageHeight": 2172
+      },
+      "bounds": {
+        "x": 25,
+        "y": 20,
+        "width": 629,
+        "height": 2130
+      },
+      "pivot": {
+        "x": 292,
+        "y": 190
+      },
+      "pivotStatus": "source-inspected-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 120,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "1499a5a04db58cbe81f9af3118052addd06a148a2534a5a9079b42cff0b3ce91",
+      "bytes": 910633,
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ],
   "entries": [
@@ -505,6 +549,33 @@
       ],
       "grouping": "single-model-with-source-components",
       "note": "Gantelet segmenté à ergot et longue lame ; lame isolée examinable. Le boîtier complet est une vue fixe ; sa rétraction interne n’est pas animée séparément. Source PNG intacte ; cadrage et poignée de travail, fidélité 1:1 non certifiée. Les statistiques et déverrouillages sont ceux de la famille existante. Le boîtier complet remplace le gantelet porté pendant la sortie des lames, puis le gantelet revient à la rétraction. La vue complète apparaît en fondu : son boîtier ne coulisse pas avec les lames ; aucune animation interne séparée n’est revendiquée.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "spiderman-skinner-curved-hand-blade",
+      "label": "Lame courbe de main — Skinner",
+      "family": "sword",
+      "character": "Skinner",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "spiderman-skinner-curved-hand-blade",
+      "visuals": [
+        {
+          "assetId": "spiderman-skinner-curved-hand-blade",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-model",
+      "note": "Lame courbe tenue en main dans IMG_5666.jpeg ; modèle distinct de l’épée droite et de la lame de poignet de Skinner. Cette vue isolée conserve les pixels générés, la poignée sombre et la lame large courbe. Le centre de prise est mesuré dans la source ; cadrage, échelle et orientation sur le rig restent des réglages de travail. La famille épée fournit le comportement de mêlée existant, ses statistiques et ses conditions d’accès ; ce rattachement fonctionnel ne fusionne pas les identités des deux armes. Aucun mécanisme caché, seconde vue ou animation dessinée n’est revendiqué.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

@@ -4,26 +4,41 @@
   "assets": [
     {
       "id": "human-face-biomask",
-      "src": "/assets/comics/spiderman-skinner/human-face-biomask.png",
-      "width": 1302,
-      "height": 1208,
+      "src": "/assets/comics/spiderman-skinner/human-face-biomask-v2.png",
+      "label": "Biomask à dôme clair et pics — revêtement non graphique",
+      "category": "masques",
+      "width": 1290,
+      "height": 1219,
       "bounds": {
-        "x": 280,
-        "y": 35,
-        "width": 963,
-        "height": 1149
+        "x": 191,
+        "y": 29,
+        "width": 985,
+        "height": 1041
       },
-      "artStatus": "generated-unvalidated",
-      "sha256": "50738c1af80d85a73c4fdad2f774eb7fb1399fd7fe7147289363ebf14a87d11b",
-      "bytes": 1461662,
+      "sha256": "f83742f9063a7f4308b985bea447abb813a48e998c106a6c4d82d82ef9bc12b3",
+      "bytes": 1734040,
       "references": [
         "IMG_5644.jpeg"
       ],
+      "observedFeatures": [
+        "Dôme métallique clair assez lisse, couronne de petits pics, visage plus large et pointe inférieure raccourcie."
+      ],
+      "notes": [
+        "Revêtement sec non graphique ; les détails sanglants ne sont pas reproduits.",
+        "Vue oblique et panneaux latéraux partiellement reconstruits, à qualifier sur rig frontal."
+      ],
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "corrected-awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
       "alphaRange": [
         0,
         255
       ],
-      "transparentPixelRatio": 0.6698
+      "transparentPixelRatio": 0.59303534,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 1,
+      "sourceAssetId": "human-face-biomask-v2"
     },
     {
       "id": "hunter-02-multiblade-v2",
@@ -50,26 +65,41 @@
     },
     {
       "id": "human-face-mask",
-      "src": "/assets/comics/spiderman-skinner/human-face-mask.png",
-      "width": 1199,
-      "height": 1312,
+      "src": "/assets/comics/spiderman-skinner/human-face-mask-v2.png",
+      "label": "Masque souple avec cheveux — adaptation non graphique",
+      "category": "masques",
+      "width": 1200,
+      "height": 1310,
       "bounds": {
-        "x": 81,
-        "y": 38,
-        "width": 1037,
-        "height": 1221
+        "x": 12,
+        "y": 8,
+        "width": 1181,
+        "height": 1289
       },
-      "artStatus": "generated-unvalidated",
-      "sha256": "8561780e0f810203da1b2c5ec23252d3b578d8bea299a57f9bdda489c6f823ae",
-      "bytes": 1854636,
+      "sha256": "171c426858f1c427045676ec5351e1e3604dcc26309f1bcb3fa9c778e89cf022",
+      "bytes": 2077576,
       "references": [
         "IMG_5641.jpeg"
       ],
+      "observedFeatures": [
+        "Cheveux conservés, larges ouvertures et surface souple étirée ; relief du nez adouci."
+      ],
+      "notes": [
+        "Adaptation sèche non graphique ; pas de reproduction des détails sanglants.",
+        "Découpe et plis restent partiellement reconstruits."
+      ],
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "corrected-awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
       "alphaRange": [
         0,
         255
       ],
-      "transparentPixelRatio": 0.5635
+      "transparentPixelRatio": 0.47754389,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 5,
+      "sourceAssetId": "human-face-mask-v2"
     },
     {
       "id": "skinner-head-corrected",
@@ -285,27 +315,42 @@
     },
     {
       "id": "skinner-rat-hood-front",
-      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front.png",
-      "width": 1312,
-      "height": 1199,
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png",
+      "label": "Coiffe assemblée en plusieurs peaux de rats",
+      "category": "vetements",
+      "width": 1326,
+      "height": 1187,
       "bounds": {
-        "x": 189,
-        "y": 30,
-        "width": 930,
-        "height": 1138
+        "x": 76,
+        "y": 29,
+        "width": 1178,
+        "height": 1127
       },
-      "artStatus": "generated-unvalidated",
-      "sha256": "252636e7078af72dcd7e6315c250ba793e4f0958b98abf5242d7223d4e0c8ae1",
-      "bytes": 2027916,
+      "sha256": "31f06077de1e378fe45d0a36d2c09b5dc9c9aee3a0bb415040e46d7e5199aa26",
+      "bytes": 1913876,
       "references": [
-        "IMG_5658.jpeg",
+        "IMG_5659.jpeg",
         "IMG_5660.jpeg"
       ],
+      "observedFeatures": [
+        "Petites peaux distinctes attachées entre elles ; museaux individuels, oreilles et queues à des endroits différents.",
+        "Ouverture du visage ; absence de tête de rat géante."
+      ],
+      "notes": [
+        "Disposition intégrale des peaux et attaches occultées reconstruite ; nombre exact non certifié."
+      ],
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "corrected-awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
       "alphaRange": [
         0,
         255
       ],
-      "transparentPixelRatio": 0.5909
+      "transparentPixelRatio": 0.56315146,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 1,
+      "sourceAssetId": "skinner-rat-hood-front-v2"
     },
     {
       "id": "skinner-single-braid",

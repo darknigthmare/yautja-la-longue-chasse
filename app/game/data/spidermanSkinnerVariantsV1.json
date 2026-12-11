@@ -439,17 +439,18 @@
       ],
       "weaponEntryIds": [
         "spiderman-skinner-sword",
-        "spiderman-skinner-wristblade"
+        "spiderman-skinner-wristblade",
+        "spiderman-skinner-curved-hand-blade"
       ]
     },
     {
       "id": "spiderman-skinner-rat-outfit",
-      "name": "Skinner — tenue de rats",
+      "name": "Skinner — tenue en peaux de rats",
       "referenceId": "predator-vs-spider-man-2025-user-photos",
-      "description": "Skinner avec coiffe et cape en peaux de rats, visage sous la coiffe et écharpe. Le biomask métallique reste une pièce facultative.",
-      "fullBodySrc": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full.png",
+      "description": "Skinner avec plusieurs petites peaux de rats assemblées en coiffe et mantelet, une grande tresse et une écharpe sombre. Le biomask reste facultatif.",
+      "fullBodySrc": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v2.png",
       "artStatus": "generated-unvalidated",
-      "fidelityNote": "Tête de Skinner corrigée d’après les nouvelles couvertures : calotte basse et crête centrale ; torse et jambes de l’atlas gardent un léger motif en losanges. Les PNG originaux restent inchangés. SourceRects mesurées sur objets et montage de travail ; articulations, surfaces cachées et petite échelle à revoir artistiquement. Aucun label de validation 1:1. Cette tenue est une configuration du même Skinner, pas un cinquième personnage. La tenue porte par défaut la coiffe et l’écharpe sans biomask métallique ; celui-ci reste sélectionnable séparément, comme l’objet distinct visible à la main dans IMG_5660.",
+      "fidelityNote": "Tête de Skinner corrigée d’après les nouvelles couvertures : calotte basse et crête centrale ; torse et jambes de l’atlas gardent un léger motif en losanges. Les PNG originaux restent inchangés. SourceRects mesurées sur objets et montage de travail ; articulations, surfaces cachées et petite échelle à revoir artistiquement. Aucun label de validation 1:1. Cette tenue est une configuration du même Skinner, pas un cinquième personnage. La tenue porte par défaut la coiffe et l’écharpe sans biomask métallique ; celui-ci reste sélectionnable séparément, comme l’objet distinct visible à la main dans IMG_5660. V2 : la tête de rat géante est rejetée ; la coiffe et le mantelet assemblent plusieurs petites peaux. Le sprite complet corrigé expose le harnais, tandis que le vêtement de visages reste une couche modulaire indépendante. Les attaches cachées et la longueur inférieure du mantelet restent interprétées. La grande épaulière à pointes est laissée hors de cette sélection par défaut, derrière le mantelet ; la pièce reste sélectionnable.",
       "bindPoints": {
         "root": {
           "x": 128,
@@ -534,7 +535,6 @@
         "spiderman-skinner-rat-outfit-foot-front",
         "spiderman-skinner-rat-outfit-dreads",
         "spiderman-skinner-rat-outfit-shoulder-back",
-        "spiderman-skinner-rat-outfit-shoulder-front",
         "spiderman-skinner-rat-outfit-gauntlet-back",
         "spiderman-skinner-rat-outfit-gauntlet-front",
         "spiderman-skinner-rat-outfit-chest",
@@ -552,7 +552,8 @@
       ],
       "weaponEntryIds": [
         "spiderman-skinner-sword",
-        "spiderman-skinner-wristblade"
+        "spiderman-skinner-wristblade",
+        "spiderman-skinner-curved-hand-blade"
       ]
     }
   ],
@@ -3671,39 +3672,40 @@
       "id": "spiderman-skinner-cape",
       "variantId": "spiderman-skinner",
       "slot": "cape",
-      "name": "Cape en peaux de rats",
-      "src": "/assets/comics/spiderman-skinner/skinner-rat-cape.png",
+      "name": "Mantelet assemblé en peaux de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png",
       "bone": "torso",
-      "z": 12,
+      "z": 47,
       "placement": {
-        "x": 67,
-        "y": 87,
-        "width": 122,
-        "height": 231
+        "x": 50,
+        "y": 76,
+        "width": 156,
+        "height": 144
       },
       "removable": true,
       "sourceRect": {
-        "x": 818,
-        "y": 43,
-        "width": 627,
-        "height": 946,
-        "imageWidth": 1536,
-        "imageHeight": 1024
-      }
+        "x": 25,
+        "y": 10,
+        "width": 1273,
+        "height": 1175,
+        "imageWidth": 1312,
+        "imageHeight": 1199
+      },
+      "registrationNote": "Mantelet devant le torse et derrière le gantelet/la plaque d’épaule avant ; longueur de travail jusqu’au haut des cuisses."
     },
     {
       "id": "spiderman-skinner-neck-wrap",
       "variantId": "spiderman-skinner",
       "slot": "neck-wrap",
-      "name": "Tour de cou en peau de rat",
+      "name": "Écharpe sombre autour du bas du visage",
       "src": "/assets/comics/spiderman-skinner/skinner-rat-hood.png",
       "bone": "torso",
       "z": 64,
       "placement": {
-        "x": 102,
-        "y": 88,
-        "width": 54,
-        "height": 35
+        "x": 98,
+        "y": 77,
+        "width": 60,
+        "height": 42
       },
       "removable": true,
       "sourceRect": {
@@ -3719,25 +3721,26 @@
       "id": "spiderman-skinner-head-crown",
       "variantId": "spiderman-skinner",
       "slot": "head-crown",
-      "name": "Coiffe de rat (vue de face)",
-      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front.png",
+      "name": "Coiffe assemblée en plusieurs peaux de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png",
       "bone": "head",
       "z": 74,
       "placement": {
-        "x": 92,
-        "y": 19,
-        "width": 73,
-        "height": 90
+        "x": 72,
+        "y": 2,
+        "width": 112,
+        "height": 107
       },
       "removable": true,
       "sourceRect": {
-        "x": 187,
-        "y": 28,
-        "width": 934,
-        "height": 1142,
-        "imageWidth": 1312,
-        "imageHeight": 1199
-      }
+        "x": 74,
+        "y": 27,
+        "width": 1182,
+        "height": 1131,
+        "imageWidth": 1326,
+        "imageHeight": 1187
+      },
+      "registrationNote": "Plusieurs petites peaux ; ouverture du visage conservée. Placement de travail sur le rig, à valider dans les poses."
     },
     {
       "id": "spiderman-skinner-rat-outfit-head",
@@ -4558,39 +4561,40 @@
       "id": "spiderman-skinner-rat-outfit-cape",
       "variantId": "spiderman-skinner-rat-outfit",
       "slot": "cape",
-      "name": "Cape en peaux de rats",
-      "src": "/assets/comics/spiderman-skinner/skinner-rat-cape.png",
+      "name": "Mantelet assemblé en peaux de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png",
       "bone": "torso",
-      "z": 12,
+      "z": 47,
       "placement": {
-        "x": 67,
-        "y": 87,
-        "width": 122,
-        "height": 231
+        "x": 50,
+        "y": 76,
+        "width": 156,
+        "height": 144
       },
       "removable": true,
       "sourceRect": {
-        "x": 818,
-        "y": 43,
-        "width": 627,
-        "height": 946,
-        "imageWidth": 1536,
-        "imageHeight": 1024
-      }
+        "x": 25,
+        "y": 10,
+        "width": 1273,
+        "height": 1175,
+        "imageWidth": 1312,
+        "imageHeight": 1199
+      },
+      "registrationNote": "Mantelet devant le torse et derrière le gantelet/la plaque d’épaule avant ; longueur de travail jusqu’au haut des cuisses."
     },
     {
       "id": "spiderman-skinner-rat-outfit-neck-wrap",
       "variantId": "spiderman-skinner-rat-outfit",
       "slot": "neck-wrap",
-      "name": "Tour de cou en peau de rat",
+      "name": "Écharpe sombre autour du bas du visage",
       "src": "/assets/comics/spiderman-skinner/skinner-rat-hood.png",
       "bone": "torso",
       "z": 64,
       "placement": {
-        "x": 102,
-        "y": 88,
-        "width": 54,
-        "height": 35
+        "x": 98,
+        "y": 77,
+        "width": 60,
+        "height": 42
       },
       "removable": true,
       "sourceRect": {
@@ -4606,25 +4610,26 @@
       "id": "spiderman-skinner-rat-outfit-head-crown",
       "variantId": "spiderman-skinner-rat-outfit",
       "slot": "head-crown",
-      "name": "Coiffe de rat (vue de face)",
-      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front.png",
+      "name": "Coiffe assemblée en plusieurs peaux de rats",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png",
       "bone": "head",
       "z": 74,
       "placement": {
-        "x": 92,
-        "y": 19,
-        "width": 73,
-        "height": 90
+        "x": 72,
+        "y": 2,
+        "width": 112,
+        "height": 107
       },
       "removable": true,
       "sourceRect": {
-        "x": 187,
-        "y": 28,
-        "width": 934,
-        "height": 1142,
-        "imageWidth": 1312,
-        "imageHeight": 1199
-      }
+        "x": 74,
+        "y": 27,
+        "width": 1182,
+        "height": 1131,
+        "imageWidth": 1326,
+        "imageHeight": 1187
+      },
+      "registrationNote": "Plusieurs petites peaux ; ouverture du visage conservée. Placement de travail sur le rig, à valider dans les poses."
     },
     {
       "id": "spiderman-skinner-head-mark",
@@ -4656,51 +4661,52 @@
       "variantId": "spiderman-skinner",
       "slot": "face-cover",
       "name": "Peau de visage humain avec scalp",
-      "src": "/assets/comics/spiderman-skinner/human-face-mask.png",
+      "src": "/assets/comics/spiderman-skinner/human-face-mask-v2.png",
       "bone": "head",
       "z": 73,
       "placement": {
-        "x": 101,
+        "x": 98,
         "y": 24,
-        "width": 55,
-        "height": 74
+        "width": 60,
+        "height": 72
       },
       "removable": true,
       "sourceRect": {
-        "x": 79,
-        "y": 36,
-        "width": 1041,
-        "height": 1225,
-        "imageWidth": 1199,
-        "imageHeight": 1312
+        "x": 10,
+        "y": 6,
+        "width": 1185,
+        "height": 1293,
+        "imageWidth": 1200,
+        "imageHeight": 1310
       },
-      "goreLevel": "explicit"
+      "goreLevel": "explicit",
+      "registrationNote": "Version sèche non graphique ; le filtrage gore réduit de la couche est conservé."
     },
     {
       "id": "spiderman-skinner-human-face-biomask",
       "variantId": "spiderman-skinner",
       "slot": "mask",
       "name": "Biomask revêtu de peau humaine (vue oblique)",
-      "src": "/assets/comics/spiderman-skinner/human-face-biomask.png",
+      "src": "/assets/comics/spiderman-skinner/human-face-biomask-v2.png",
       "bone": "head",
       "z": 70,
       "placement": {
-        "x": 101,
-        "y": 22,
-        "width": 58,
-        "height": 77
+        "x": 96,
+        "y": 21,
+        "width": 65,
+        "height": 69
       },
       "removable": true,
       "sourceRect": {
-        "x": 278,
-        "y": 33,
-        "width": 967,
-        "height": 1153,
-        "imageWidth": 1302,
-        "imageHeight": 1208
+        "x": 189,
+        "y": 27,
+        "width": 989,
+        "height": 1045,
+        "imageWidth": 1290,
+        "imageHeight": 1219
       },
       "goreLevel": "explicit",
-      "registrationNote": "Étude oblique : registration de travail sur rig frontal, pas une vue frontale attestée."
+      "registrationNote": "Dôme clair et pics corrigés ; adaptation sèche non graphique. Vue oblique sur rig frontal, placement de travail."
     },
     {
       "id": "spiderman-skinner-dreads-opposite",
@@ -4760,6 +4766,9 @@
     "La marque personnalisable suit le motif visible sur Kraven dans la référence fournie ; aucun emblème de clan de Kraken n’est attesté par cette vue.",
     "L’anatomie de Skinner conserve une texture résiduelle en losanges. Les sourceRects bornent les objets et le montage reste de travail ; aucun pixel de PNG source n’a été modifié.",
     "Les revêtements de visage et le vêtement en peaux de visages sont masqués par le réglage gore réduit en chasse, dans le rig DOM et dans Homeworld à pied ou monté. Les quinze pièces anatomiques restent rendues.",
-    "Les tests automatiques de catalogues, sauvegarde, cadres source, boîtiers et gore réduit vérifient le raccord logiciel. Ils ne certifient ni la fidélité artistique 1:1, ni toutes les poses, ni les raccords à petite échelle."
+    "Les tests automatiques de catalogues, sauvegarde, cadres source, boîtiers et gore réduit vérifient le raccord logiciel. Ils ne certifient ni la fidélité artistique 1:1, ni toutes les poses, ni les raccords à petite échelle.",
+    "V2 — Correction utilisateur du 11 décembre 2026 : coiffe et mantelet constitués de plusieurs peaux de rats attachées ; le dessin en grosse tête de rat est écarté. Cinq images corrigées et une lame de main ajoutée ; anciennes images conservées pour traçabilité, IDs de pièces et sauvegardes inchangés.",
+    "La planche historique skinner-rat-hood.png ne fournit plus que son cadrage d’écharpe. Ses deux coiffes erronées ne sont pas utilisées. La tenue complète corrigée ne comprend pas le vêtement de visages, toujours présent dans la composition modulaire.",
+    "V2, relecture en rig : la grande épaulière à pointes de Skinner ne dépasse plus de la tenue de rats par défaut. Son ID et la pièce restent disponibles comme option ; le sprite complet montre la même épaule recouverte de peaux."
   ]
 }

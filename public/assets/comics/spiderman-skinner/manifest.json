@@ -138,7 +138,10 @@
       "notes": [
         "Tenue alternative du même personnage ; ce n’est pas un cinquième Yautja."
       ],
-      "artStatus": "generated-unvalidated"
+      "artStatus": "generated-unvalidated",
+      "supersededBy": "skinner-rat-outfit-full-v2",
+      "runtimeUse": "historical-reference-only",
+      "artReviewStatus": "superseded-after-reference-review"
     },
     {
       "id": "hunters-shared-anatomy-clean",
@@ -243,7 +246,7 @@
       "notes": [
         "Biomask du chasseur 02 livré dans la cellule 1 de cet atlas.",
         "Trois crânes de trophées placés en courbe peu profonde.",
-        "L’arme multiple du chasseur 02 n’a pas été générée avec succès."
+        "L’arme multiple dédiée est fournie depuis hunter-02-multiblade-v2 ; l’ancien refus initial est résolu."
       ],
       "artStatus": "generated-unvalidated"
     },
@@ -372,9 +375,11 @@
       "observedFeatures": [],
       "notes": [
         "Vue de face à gauche, profil à droite, tour de cou séparé sous les vues.",
-        "Distinct du biomask métallique."
+        "Distinct du biomask métallique.",
+        "V2 : les deux coiffes en tête de rat unique sont rejetées. Seul le cadrage d’écharpe est utilisé ; coiffe active remplacée par skinner-rat-hood-front-v2."
       ],
-      "artStatus": "generated-unvalidated"
+      "artStatus": "generated-unvalidated",
+      "runtimeUse": "neck-wrap-crop-only"
     },
     {
       "id": "skinner-rat-cape",
@@ -399,7 +404,10 @@
       "notes": [
         "Dos à gauche, face à droite ; couture et placement des peaux interprétés depuis les photos."
       ],
-      "artStatus": "generated-unvalidated"
+      "artStatus": "generated-unvalidated",
+      "supersededBy": "skinner-rat-cape-v2",
+      "runtimeUse": "historical-reference-only",
+      "artReviewStatus": "superseded-after-reference-review"
     },
     {
       "id": "skinner-dreads-atlas",
@@ -648,7 +656,10 @@
         0,
         255
       ],
-      "transparentPixelRatio": 0.6698
+      "transparentPixelRatio": 0.6698,
+      "supersededBy": "human-face-biomask-v2",
+      "runtimeUse": "historical-reference-only",
+      "artReviewStatus": "superseded-after-reference-review"
     },
     {
       "id": "hunter-02-multiblade-v2",
@@ -694,7 +705,10 @@
         0,
         255
       ],
-      "transparentPixelRatio": 0.5635
+      "transparentPixelRatio": 0.5635,
+      "supersededBy": "human-face-mask-v2",
+      "runtimeUse": "historical-reference-only",
+      "artReviewStatus": "superseded-after-reference-review"
     },
     {
       "id": "skinner-head-corrected",
@@ -930,7 +944,10 @@
         0,
         255
       ],
-      "transparentPixelRatio": 0.5909
+      "transparentPixelRatio": 0.5909,
+      "supersededBy": "skinner-rat-hood-front-v2",
+      "runtimeUse": "historical-reference-only",
+      "artReviewStatus": "superseded-after-reference-review"
     },
     {
       "id": "skinner-single-braid",
@@ -1001,14 +1018,236 @@
         255
       ],
       "transparentPixelRatio": 0.7489
+    },
+    {
+      "id": "skinner-rat-hood-front-v2",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front-v2.png",
+      "label": "Coiffe assemblée en plusieurs peaux de rats",
+      "category": "vetements",
+      "width": 1326,
+      "height": 1187,
+      "bounds": {
+        "x": 76,
+        "y": 29,
+        "width": 1178,
+        "height": 1127
+      },
+      "sha256": "31f06077de1e378fe45d0a36d2c09b5dc9c9aee3a0bb415040e46d7e5199aa26",
+      "bytes": 1913876,
+      "references": [
+        "IMG_5659.jpeg",
+        "IMG_5660.jpeg"
+      ],
+      "observedFeatures": [
+        "Petites peaux distinctes attachées entre elles ; museaux individuels, oreilles et queues à des endroits différents.",
+        "Ouverture du visage ; absence de tête de rat géante."
+      ],
+      "notes": [
+        "Disposition intégrale des peaux et attaches occultées reconstruite ; nombre exact non certifié."
+      ],
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "corrected-awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.56315146,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 1
+    },
+    {
+      "id": "skinner-rat-cape-v2",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-cape-v2.png",
+      "label": "Mantelet irrégulier en plusieurs peaux de rats",
+      "category": "vetements",
+      "width": 1312,
+      "height": 1199,
+      "bounds": {
+        "x": 27,
+        "y": 12,
+        "width": 1269,
+        "height": 1171
+      },
+      "sha256": "1c77e546a4a8e0024c59828fd51fb53d0e583050e2a8a3e3a6e934590d04fdf4",
+      "bytes": 1941217,
+      "references": [
+        "IMG_5659.jpeg",
+        "IMG_5660.jpeg"
+      ],
+      "observedFeatures": [
+        "Masse épaisse et irrégulière sur les épaules ; petites peaux individualisées."
+      ],
+      "notes": [
+        "La longueur inférieure et les attaches au dos restent interprétées : les photos les cachent partiellement."
+      ],
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "corrected-awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.52209158,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "skinner-rat-outfit-full-v2",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v2.png",
+      "label": "Skinner — tenue de rats corrigée, tresse unique",
+      "category": "personnages",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 118,
+        "y": 6,
+        "width": 752,
+        "height": 1525
+      },
+      "sha256": "dc6a1543964c54f9112d337e174a72302afebe6522199ade8331102e8c308e5c",
+      "bytes": 2633711,
+      "references": [
+        "IMG_5645.jpeg",
+        "IMG_5659.jpeg",
+        "IMG_5660.jpeg"
+      ],
+      "observedFeatures": [
+        "Coiffe et mantelet composés de petites peaux distinctes ; une seule grande tresse latérale.",
+        "Écharpe sombre indépendante du biomask métallique.",
+        "La grande plaque à pointes est couverte par les peaux sur l’épaule, conformément à la silhouette visible de IMG_5660."
+      ],
+      "notes": [
+        "Le sprite complet expose le harnais : le vêtement de visages de IMG_5658 reste une couche modulaire indépendante et ne figure pas sur cette image.",
+        "Anatomie et pose frontale héritées de skinner-full-v3 ; aucun label 1:1."
+      ],
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "corrected-awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixelRatio": 0.56781642,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 2
+    },
+    {
+      "id": "human-face-biomask-v2",
+      "src": "/assets/comics/spiderman-skinner/human-face-biomask-v2.png",
+      "label": "Biomask à dôme clair et pics — revêtement non graphique",
+      "category": "masques",
+      "width": 1290,
+      "height": 1219,
+      "bounds": {
+        "x": 191,
+        "y": 29,
+        "width": 985,
+        "height": 1041
+      },
+      "sha256": "f83742f9063a7f4308b985bea447abb813a48e998c106a6c4d82d82ef9bc12b3",
+      "bytes": 1734040,
+      "references": [
+        "IMG_5644.jpeg"
+      ],
+      "observedFeatures": [
+        "Dôme métallique clair assez lisse, couronne de petits pics, visage plus large et pointe inférieure raccourcie."
+      ],
+      "notes": [
+        "Revêtement sec non graphique ; les détails sanglants ne sont pas reproduits.",
+        "Vue oblique et panneaux latéraux partiellement reconstruits, à qualifier sur rig frontal."
+      ],
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "corrected-awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.59303534,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 1
+    },
+    {
+      "id": "human-face-mask-v2",
+      "src": "/assets/comics/spiderman-skinner/human-face-mask-v2.png",
+      "label": "Masque souple avec cheveux — adaptation non graphique",
+      "category": "masques",
+      "width": 1200,
+      "height": 1310,
+      "bounds": {
+        "x": 12,
+        "y": 8,
+        "width": 1181,
+        "height": 1289
+      },
+      "sha256": "171c426858f1c427045676ec5351e1e3604dcc26309f1bcb3fa9c778e89cf022",
+      "bytes": 2077576,
+      "references": [
+        "IMG_5641.jpeg"
+      ],
+      "observedFeatures": [
+        "Cheveux conservés, larges ouvertures et surface souple étirée ; relief du nez adouci."
+      ],
+      "notes": [
+        "Adaptation sèche non graphique ; pas de reproduction des détails sanglants.",
+        "Découpe et plis restent partiellement reconstruits."
+      ],
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "corrected-awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.47754389,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 5
+    },
+    {
+      "id": "skinner-curved-hand-blade",
+      "src": "/assets/comics/spiderman-skinner/skinner-curved-hand-blade.png",
+      "label": "Lame courbe de main — Skinner",
+      "category": "armes",
+      "width": 724,
+      "height": 2172,
+      "bounds": {
+        "x": 136,
+        "y": 23,
+        "width": 439,
+        "height": 2123
+      },
+      "sha256": "1499a5a04db58cbe81f9af3118052addd06a148a2534a5a9079b42cff0b3ce91",
+      "bytes": 910633,
+      "references": [
+        "IMG_5666.jpeg"
+      ],
+      "observedFeatures": [
+        "Lame indépendante tenue de la main gauche, à droite de la couverture ; dos convexe et pointe courbe."
+      ],
+      "notes": [
+        "Poignée largement cachée par les doigts dans la source ; reconstruction sobre.",
+        "Arme distincte de l’épée droite et de la lame de poignet."
+      ],
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "corrected-awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.74737811,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 0
     }
   ],
   "rejectedOrUnavailable": [
-    {
-      "id": "skinner-curved-hand-blade",
-      "status": "generation-refused-again",
-      "supplied": false
-    },
     {
       "id": "human-flayed-head",
       "status": "generation-refused",
@@ -1027,17 +1266,32 @@
     "Le motif visible sur Kraven est une personnalisation; son attribution à un clan n’est pas établie.",
     "Le panorama urbain et la mise en scène jouable sont une adaptation originale, pas une reproduction métrique des cases.",
     "Le vaisseau camouflé est un état visuel, pas une variante distincte.",
-    "Les boîtiers de poignet et le boss complet sont des vues fixes, pas des animations dessinées image par image."
+    "Les boîtiers de poignet et le boss complet sont des vues fixes, pas des animations dessinées image par image.",
+    "V2 : plusieurs petites peaux de rats assemblées ; nombre total, attaches cachées et longueur inférieure du mantelet non certifiés.",
+    "V2 : les deux revêtements de visage sont des adaptations non graphiques ; la poignée masquée de la lame courbe est reconstruite."
   ],
   "integrationNotes": {
     "activePresetCatalogue": "app/game/data/spidermanSkinnerVariantsV1.json",
     "modularCatalogueEntryCount": 170,
-    "activeWeaponModelCount": 5,
-    "weaponViewCount": 8,
-    "sourceImageCount": 39,
-    "sourceImageBytes": 74780830,
+    "activeWeaponModelCount": 6,
+    "weaponViewCount": 9,
+    "sourceImageCount": 45,
+    "sourceImageBytes": 85991883,
     "levelId": "earth-field-t-ny-skinner",
     "documentation": "docs/campagne/SPIDERMAN_SKINNER_INTEGRATION_V1.md",
-    "notes": "Les entrées modulaires comprennent des cadrages et des réemplois; elles ne correspondent pas à 170 illustrations distinctes. Les premiers sprites remplacés sont conservés comme références."
-  }
+    "notes": "Les entrées modulaires comprennent des cadrages et des réemplois; elles ne correspondent pas à 170 illustrations distinctes. Les premiers sprites remplacés sont conservés comme références.",
+    "correctionDocumentation": "docs/campagne/SPIDERMAN_SKINNER_FIDELITE_V2.md",
+    "correctionImageCount": 6
+  },
+  "resolvedGenerationFailures": [
+    {
+      "id": "skinner-curved-hand-blade",
+      "status": "resolved",
+      "supplied": true,
+      "resolvedOn": "2026-12-11",
+      "resolution": "delivered-and-connected",
+      "resolvedAssetId": "skinner-curved-hand-blade",
+      "previousStatus": "generation-refused-again"
+    }
+  ]
 }

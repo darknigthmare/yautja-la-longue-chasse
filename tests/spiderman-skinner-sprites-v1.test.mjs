@@ -74,7 +74,7 @@ test('the rat outfit starts with its face, hood and scarf while its metal biomas
     appearance: value, armorId: 'hunter', weaponIds: [], gearIds: [], size: 256,
   }));
   assert.doesNotMatch(render(selected), /skinner-mask\.png/);
-  assert.match(render(selected), /skinner-rat-hood-front\.png/);
+  assert.match(render(selected), /skinner-rat-hood-front-v2\.png/);
   const worn = m.selectUserHunterPart(selected, 'mask', 'spiderman-skinner-rat-outfit-mask');
   const restored = m.normalizeSave({ ...save, appearance: worn }).appearance;
   assert.equal(m.hunterAppearanceHasMask(restored), true);
@@ -101,8 +101,8 @@ test('marks and independent face coverings persist while reduced gore retains th
   assert.ok(sober.some(l => l.part.id === mark.id));
 });
 
-test('the five real arsenal models expose only their own native views and retain exact bytes', async () => {
-  assert.equal(arms.entries.length, 5);
+test('the six real arsenal models expose only their own native views and retain exact bytes', async () => {
+  assert.equal(arms.entries.length, 6);
   for (const rawEntry of arms.entries) {
     const entry = m.producedArsenalById(rawEntry.id); assert.ok(entry, rawEntry.id);
     const chosen = m.selectedProducedArsenal({ producedArsenalSelections: { [entry.binding.id]: entry.id } }, entry.binding.id);
@@ -172,8 +172,8 @@ test('Homeworld DOM and foot or mounted Canvas respect reduced gore without drop
     appearance: selected, morphId: selected.bodyMorphId, dreadStyleId: selected.dreadStyleId,
     showArmor: true, weaponIds: [], animated: true, reducedGore,
   }));
-  assert.match(render(false), /human-face-mask\.png/);
-  assert.doesNotMatch(render(true), /human-face-(?:mask|biomask)\.png|skinner-face-pelt-torso\.png/);
+  assert.match(render(false), /human-face-mask-v2\.png/);
+  assert.doesNotMatch(render(true), /human-face-(?:mask|biomask)-v2\.png|skinner-face-pelt-torso\.png/);
   assert.match(render(true), /skinner-head-corrected\.png/);
 });
 
