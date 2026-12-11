@@ -1,4 +1,5 @@
 "use client";
+import type { FieldToolPostV2 } from "./systems/fieldToolPostV2";
 import {useEffect,useState} from "react";
 import type {PlayerInventory} from "./types";
 import FieldToolServicePanelV1 from "./FieldToolServicePanelV1";
@@ -21,6 +22,7 @@ export interface ConservationPanelV112Props {
   disabled?: boolean;
   /** True only when this panel is physically opened at the armory. */
   atForge?: boolean;
+  fieldToolPost?: FieldToolPostV2|null;
   reducedGore?: boolean;
   reducedMotion?: boolean;
   gamepadButtons?: HuntGamepadButtonsV112;
@@ -33,7 +35,7 @@ const LEGACY_PREY_LABELS_V112:Readonly<Record<string,string>>=Object.freeze({
   "razor-hound":"Limier rasoir","bad-blood-initiate":"Initié Bad Blood",
 });
 const speciesLabelV112=(id:string)=>ecologyV8EnemyForId(id)?.name??enemyV7ForId(id)?.name??LEGACY_PREY_LABELS_V112[id]??"Proie de terrain";
-export default function ConservationPanelV112({inventory,clanMarks,disabled=false,atForge=false,reducedGore=true,reducedMotion=false,onAction,gamepadButtons=DEFAULT_HUNT_GAMEPAD_V112,onClose}:ConservationPanelV112Props) {
+export default function ConservationPanelV112({inventory,clanMarks,disabled=false,atForge=false,fieldToolPost,reducedGore=true,reducedMotion=false,onAction,gamepadButtons=DEFAULT_HUNT_GAMEPAD_V112,onClose}:ConservationPanelV112Props) {
   const [feedback,setFeedback]=useState("");
   const [gesture,setGesture]=useState<(ConservationGestureV271&{specimenId:string})|null>(null);
   const ledger=harvestInventoryForV112(inventory),owned=inventory.fieldToolIds.includes("flaying-tool");
@@ -59,7 +61,7 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
       <p>Une opération achevée use de {fieldToolWearPerUseV112(ledger.reinforcedTool)} points{ledger.reinforcedTool?" avec votre outil renforcé":""}. Un geste interrompu ne coûte rien. Un outil émoussé reste utilisable ; l’affûtage au poste est gratuit.</p>
       </div><button type="button" className="button" disabled={disabled||!toolAvailable||ledger.toolCondition===100}
         onClick={()=>act("repair","flaying-tool")}>Affûter gratuitement</button></div>
-    <FieldToolServicePanelV1 inventory={inventory} atForge={atForge} disabled={disabled}
+    <FieldToolServicePanelV1 inventory={inventory} atForge={atForge} post={fieldToolPost} disabled={disabled}
       onAction={(action,request)=>act(action,request)} />
     <section className={styles.tool} data-field-tool-forge-v1 aria-label="Forge du Flaying Tool">
       <div>

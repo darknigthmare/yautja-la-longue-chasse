@@ -1,9 +1,10 @@
 {
-  "name": "Forge — Flaying Tool service",
+  "name": "Forge — physical post and native service",
   "on": {
     "push": {
       "branches": [
-        "feature/field-tool-service-v1-20261210"
+        "feature/field-tool-service-v1-20261210",
+        "feature/field-tool-post-v2-20261211"
       ]
     },
     "workflow_dispatch": null
@@ -54,11 +55,11 @@
         {
           "name": "Native gameplay and storage regressions",
           "shell": "bash",
-          "run": "set -o pipefail\nmkdir -p outputs/phase2-forge\nnode --experimental-strip-types --test --test-concurrency=1 \\\n  tests/field-tool-service-v1.test.mjs \\\n  tests/field-tool-forge-v1.test.mjs \\\n  tests/field-tool-purchase-ui-v111.test.mjs \\\n  tests/field-tools-rites-v111.test.mjs \\\n  tests/harvest-inventory-v112.test.mjs \\\n  tests/conservation-persistence-ui-v112.test.mjs \\\n  tests/hunter-customization-v146.test.mjs \\\n  tests/hunt-harvest-runtime-v111.test.mjs \\\n  tests/trophy-harvest-v111.test.mjs 2>&1 | tee outputs/phase2-forge/node-tests.log"
+          "run": "set -o pipefail\nmkdir -p outputs/phase2-forge\nnode --experimental-strip-types --test --test-concurrency=1 \\\n  tests/field-tool-service-v1.test.mjs \\\n  tests/field-tool-post-v2.test.mjs \\\n  tests/field-tool-forge-v1.test.mjs \\\n  tests/field-tool-purchase-ui-v111.test.mjs \\\n  tests/field-tools-rites-v111.test.mjs \\\n  tests/harvest-inventory-v112.test.mjs \\\n  tests/conservation-persistence-ui-v112.test.mjs \\\n  tests/hunter-customization-v146.test.mjs \\\n  tests/hunt-harvest-runtime-v111.test.mjs \\\n  tests/trophy-harvest-v111.test.mjs 2>&1 | tee outputs/phase2-forge/node-tests.log"
         },
         {
           "name": "Scoped lint",
-          "run": "npx eslint --max-warnings=0 app/game/systems/harvestInventoryV112.ts app/game/systems/fieldToolsV111.ts app/game/systems/fieldToolServiceV1.ts app/game/systems/fieldToolServiceSaveGuardV1.ts app/game/systems/fieldToolForgeV1.ts app/game/systems/hunterCustomizationPersistenceV146.ts app/game/FieldToolServicePanelV1.tsx app/game/ConservationPanelV112.tsx app/game/HunterPieceForgeV146.tsx tests/browser/field-tool-service-v1.fixture.tsx scripts/qa-field-tool-service-v1.mjs app/game/HuntFieldGuideV112.tsx"
+          "run": "npx eslint --max-warnings=0 app/game/systems/harvestInventoryV112.ts app/game/systems/fieldToolsV111.ts app/game/systems/fieldToolServiceV1.ts app/game/systems/fieldToolServiceSaveGuardV1.ts app/game/systems/fieldToolForgeV1.ts app/game/systems/hunterCustomizationPersistenceV146.ts app/game/FieldToolServicePanelV1.tsx app/game/ConservationPanelV112.tsx app/game/HunterPieceForgeV146.tsx tests/browser/field-tool-service-v1.fixture.tsx scripts/qa-field-tool-service-v1.mjs app/game/HuntFieldGuideV112.tsx app/game/systems/fieldToolPostV2.ts app/game/systems/fieldToolPostAccessV2.ts tests/helpers/field-tool-post-v2.ts tests/field-tool-post-v2.test.mjs"
         },
         {
           "name": "Typecheck source",

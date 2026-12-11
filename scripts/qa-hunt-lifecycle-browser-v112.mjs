@@ -196,6 +196,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'import {inspectSpaceRoutesV159} from "./systems/spaceRoutesV159";\n'+
     'import {forgeReinforcedFieldToolV1} from "./systems/fieldToolForgeV1";\n'+
     'import {actFieldToolServiceV1} from "./systems/fieldToolServiceV1";\n'+
+    'import {fieldToolPostPresenceV2} from "./systems/fieldToolPostAccessV2";\n'+
     'import {loadActiveHuntSave} from "./systems/activeHuntSave";\n'+
     'import {settleCampaignHuntSupportV2} from "./huntSupportCampaignV2";\n'+
     'import {settleCampaignFieldSupplyV3} from "./fieldSupplyCampaignV3";\n'+
@@ -217,6 +218,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'const {reserveCapturePendingUpdateRefV1,setReserveCaptureWritePendingV1}=h;\n'+
     'const entry={ownerCreatedAt:saveRef.current.createdAt},mimicryWriteAttemptRefV276={current:null};\n'+
     'const screen="trophies",settingsOpen=false,archiveTransferBusy=false,archiveRecoveryIssue=null,campaignSaveBusy=false;\n'+
+    'const readFieldToolPostV2=current=>fieldToolPostPresenceV2(current,{site:"remote",selectedShipId:"",observation:null});\n'+
     'const pendingTrophyCommitRef={current:null},pendingTerminalRunRef={current:null},pendingTerminalWriteAttemptRef={current:null},pendingSocialWriteRef={current:null},missionSettlementRef={current:false};\n'+
     'const pendingTemporalProgressionRefV1={current:null},setPendingTemporalProgressionV1=value=>{pendingTemporalProgressionRefV1.current=value;};\n'+
     '// Fixture admits one owned encounter; no whole-GameClient session claim.\n'+

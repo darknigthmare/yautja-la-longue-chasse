@@ -9,7 +9,7 @@ import { normalizeHarvestInventoryV112, type HarvestInventoryV112 } from "./harv
 import { payRepairFromArchiveV146, repairCostV146, repairPieceV146 } from "./hunterCustomizationV146";
 import { quoteUpgrade } from "./arsenal";
 import { ownsFieldToolV111 } from "./fieldToolsV111";
-import { depositFieldToolServiceV1 } from "./fieldToolServiceV1";
+import { depositFieldToolServiceV1, type FieldToolServiceContextV1 } from "./fieldToolServiceV1";
 
 type ArchivedMaterialV146 = HarvestInventoryV112["archive"][number];
 
@@ -241,7 +241,7 @@ export function planForgeToolReinforcementV146(current: SaveGame, materialKey: s
 }
 
 export function applyHunterForgeToolReinforcementV146(
-  current: SaveGame, expected: ForgeRepairQuoteV146, context:{atForge:boolean},
+  current: SaveGame, expected: ForgeRepairQuoteV146, context:FieldToolServiceContextV1,
 ): SaveGame | null {
   const plan = planForgeToolReinforcementV146(current, expected.materialKey);
   if (!plan || JSON.stringify(plan.quote) !== JSON.stringify(expected)) return null;
