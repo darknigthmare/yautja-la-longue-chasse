@@ -16,7 +16,8 @@ La suite V3 raccorde **deux espèces voyageuses existantes à 120 individus rég
 | [Régions et camps V2](REGIONS_ET_CAMPS_V2.md) | Les trois régions par monde, leurs accès et la logistique du camp |
 | [Catalogue régional JSON](catalogue-regions-v2.json) | Les 120 régions et les géométries de leurs 240 voies |
 | [Faune régionale V3](FAUNE_REGIONALE_V3.md) | Deux espèces, individus stables, scans vivants, combat, persistance et preuve du rendu |
-| [Reprise du 11 décembre](v3/reprise-20261211/README.md) | Résultats actuels, ressources restaurées, CI de la base et contrôles V3 restant ouverts |
+| [Reprise locale du 11 décembre](v3/reprise-20261211/README.md) | Journaux locaux, ressources restaurées et limites historiques |
+| [Validation distante du 11 décembre](v3/VALIDATION_DISTANTE_20261211.md) | Source V3 publiée, typage, build Next, inventaire officiel et contrôles suivants |
 | [Suivi d’implémentation](SUIVI_IMPLEMENTATION.md) | Ce qui est raccordé, ce qui a été exécuté et les limites restantes |
 | [Recettes et preuves](RECETTES.md) | Commandes de tests et parcours de vérification |
 | [Images et sprites](ART_ET_SPRITES.md) | Atlas, cadres, pivots, sources, fallback et revue à l’échelle réelle |
@@ -51,6 +52,10 @@ Les neuf scénarios natifs V3 comprennent sept extractions physiques représenta
 
 Les qualifications restent attachées à leurs sources. V1 `b07e940` a passé typage et build ; le premier source V2 `ea096803` conserve son échec historique. Le source corrigé S2 `70d8f6f5` a ensuite passé le typage complet et le build. La base **D `d390d16e99d6abdd9d750ed6e2830df5ee2c6b22`** a également passé ses jobs officiels d’inventaire, de typage/build et de recettes, dont les étapes ont été relues. Ces succès V2 ne qualifient pas le source V3.
 
-**Le typage complet et le build de production V3 restent à qualifier.** Après l’ancien arrêt mémoire du 10 décembre, une nouvelle tentative avec un heap de 3 584 Mio a reçu `SIGKILL` (sortie `-9`) après 56,53 secondes, sans diagnostic TypeScript ni contenu dans le log. La cause de ce signal n’est pas établie. Le build V3 n’a pas été exécuté ; le lint des grands fichiers GameClient/HuntCanvas n’est pas déclaré réussi. Le banc utilise les vrais composants dans une campagne de contrôle isolée. Il ne certifie pas tout le parcours GameClient, tous les équipements ou une validation artistique humaine. La publication V3 est préparée ; aucune fusion ni aucun déploiement n’est attesté.
+**Le typage complet V3 et le build de production Next ont maintenant réussi sur GitHub.** Le [bilan distant du 11 décembre](v3/VALIDATION_DISTANTE_20261211.md) rattache les 451 tests planétaires, les 56 contrôles navigateur et les parcours médicaux à la source publiée `8b231da0`. L’admission documentaire `e50e7439` a ensuite passé le contrôle officiel d’inventaire, le typage/lint, les régressions, le vrai build Next et la recette navigateur du [job capsules 149646022690](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48685204524/job/149646022690).
+
+Les tentatives locales du 10 et du 11 décembre gardent leurs résultats historiques : arrêt mémoire, puis `SIGKILL` sans diagnostic après 56,53 secondes avec un heap de 3 584 Mio. Le succès distant ultérieur ne réécrit pas ces rapports. Le banc faune utilise les vrais composants dans une campagne de contrôle isolée ; il ne certifie pas tout le parcours GameClient, tous les équipements ou une validation artistique humaine. La source V3 et son admission sont publiées ; aucune fusion ni aucun déploiement n’est attesté.
+
+Le contrôle Wolf/arrivée a révélé une image planétaire existante omise par sa liste de ressources. Le correctif ajoute uniquement `planetary-new-worlds-a-v1.png` à la fixture, qui passe de 390 à 391 chemins. Les 522 tests et 31 contrôles navigateur avaient déjà réussi ; la recette complète avec cette ressource doit encore être rejouée sur la version corrigée.
 
 Les villes, populations, réserves, quêtes longues, complexes souterrains à plusieurs étages, montures, économies locales et conséquences de guerre décrits dans la bible forment la suite de production. Les camps de ce lot ont une utilité d’insertion et de reconnaissance ; le dépôt d’objets, les soins et le commerce local ne sont pas encore raccordés à ces régions.
