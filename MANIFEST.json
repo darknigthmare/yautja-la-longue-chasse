@@ -3,9 +3,9 @@
   "repository": "darknigthmare/yautja-la-longue-chasse",
   "branch": "archive/gpt-yautja-100-humains-original-20261211",
   "prepared_at": "2026-12-11T16:21:57.952351+00:00",
-  "status": "PUBLISHED_AWAITING_REMOTE_READBACK",
-  "complete": false,
-  "remote_verified": false,
+  "status": "REMOTE_BYTES_INDEPENDENTLY_VERIFIED",
+  "complete": true,
+  "remote_verified": true,
   "archive_count": 1,
   "archives": [
     {
@@ -378,11 +378,20 @@
       "member_count": 452,
       "uncompressed_bytes": 421071400,
       "members_manifest": "MEMBERS.json",
-      "complete": false,
-      "remote_verified": false
+      "complete": true,
+      "remote_verified": true
     }
   ],
   "restore_script": "restore_archives.py",
   "original_zip_preserved_without_modification": true,
-  "public_metadata_omits_private_source_identifiers": true
+  "public_metadata_omits_private_source_identifiers": true,
+  "remote_verification": {
+    "payload_commit": "3ff6621e963efe7791d99ba48769aaaa6d420c8d",
+    "verified_at": "2026-12-11T16:51:38.104447+00:00",
+    "proof_file": "REMOTE-VERIFICATION.json",
+    "chunks_verified": 51,
+    "members_verified": 452,
+    "source_bytes_compared": 419604043,
+    "method": "Official GitHub API readback at immutable commit, exact base64-to-byte comparison of every complete block, recomputed source hashes and all member CRC32 checks."
+  }
 }

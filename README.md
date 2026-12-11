@@ -4,7 +4,11 @@ Cette branche d’archive conserve exactement le fichier `Yautja_100_Humains_200
 
 ## État de vérification
 
-Archive publiée ; relecture binaire distante encore à effectuer. `complete` et `remote_verified` restent faux jusqu’à la fin du contrôle.
+Sauvegarde complète et relecture distante terminée. `complete=true` et `remote_verified=true`.
+
+Les 419 604 043 octets des 51 blocs ont été relus par le connecteur GitHub officiel, au commit immuable `3ff6621e963efe7791d99ba48769aaaa6d420c8d`, puis comparés intégralement au ZIP source par leur encodage base64 canonique. Les plages, longueurs et empreintes Git retournées ont été contrôlées. Toutes les empreintes des blocs et du ZIP source ont ensuite été recalculées ; les 452 membres ont passé les contrôles de taille, SHA-256, empreinte Git et CRC32.
+
+La preuve publique détaillée figure dans `REMOTE-VERIFICATION.json`. Le premier fetch Git, trop lent, a expiré ; il ne constitue pas un clone complet et ne sert pas de preuve complète. La preuve finale repose sur les 51 relectures API intégrales. Le commit de preuve ne change aucun bloc binaire de l’archive.
 
 ## Contenu
 
