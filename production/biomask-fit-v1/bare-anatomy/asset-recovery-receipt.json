@@ -1,0 +1,2521 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-10T08:07:39.575013+00:00",
+  "completedAt": "2026-12-10T08:07:40.481408+00:00",
+  "verificationSeconds": 0.906,
+  "sourceRef": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "status": "complete",
+  "summary": {
+    "native": {
+      "requested": 107,
+      "verified": 107,
+      "bytes": 16405709
+    },
+    "modular-spiked-tail": {
+      "requested": 16,
+      "verified": 16,
+      "bytes": 698676
+    }
+  },
+  "filesRequested": 123,
+  "filesVerified": 123,
+  "totalBytes": 17104385,
+  "missing": [],
+  "fetchNotes": [
+    "Three targeted git fetch operations exited 0; each reported two unavailable ancestor commit objects. Every requested blob was independently read and rehashed with lazy fetching disabled. No source or public image file was edited."
+  ],
+  "records": [
+    {
+      "path": "/game/sprites/v62/heads/classic-head.png",
+      "kind": "head",
+      "file": "public/game/sprites/v62/heads/classic-head.png",
+      "sha": "8ffac7b45321c4b7912fd3bfaa16dd76079de972",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 1434487,
+      "treeBlobSha": "8ffac7b45321c4b7912fd3bfaa16dd76079de972",
+      "gitHashObjectSha": "8ffac7b45321c4b7912fd3bfaa16dd76079de972",
+      "independentBlobSha": "8ffac7b45321c4b7912fd3bfaa16dd76079de972",
+      "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd",
+      "verifiedAt": "2026-12-10T08:07:39.615325+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+      "sha": "a3f9c2dd309561d4b58a1ccdb096ee6e19aa9d25",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 14142,
+      "treeBlobSha": "a3f9c2dd309561d4b58a1ccdb096ee6e19aa9d25",
+      "gitHashObjectSha": "a3f9c2dd309561d4b58a1ccdb096ee6e19aa9d25",
+      "independentBlobSha": "a3f9c2dd309561d4b58a1ccdb096ee6e19aa9d25",
+      "sha256": "a7e6741ff184bde8af00b25867c675b1c10835935004f32308dc049c5f50297e",
+      "verifiedAt": "2026-12-10T08:07:39.622217+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+      "sha": "ea7a5352b3096f3e09a77dd4aa48b7c5612936d3",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 9576,
+      "treeBlobSha": "ea7a5352b3096f3e09a77dd4aa48b7c5612936d3",
+      "gitHashObjectSha": "ea7a5352b3096f3e09a77dd4aa48b7c5612936d3",
+      "independentBlobSha": "ea7a5352b3096f3e09a77dd4aa48b7c5612936d3",
+      "sha256": "0d34e7d21f68366fbc0159395e66798452cea56a731b591b62c4f001a79af681",
+      "verifiedAt": "2026-12-10T08:07:39.628936+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "sha": "8afd4fa9bca4b076852b8cc7c25a36a8aeda0164",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5454,
+      "treeBlobSha": "8afd4fa9bca4b076852b8cc7c25a36a8aeda0164",
+      "gitHashObjectSha": "8afd4fa9bca4b076852b8cc7c25a36a8aeda0164",
+      "independentBlobSha": "8afd4fa9bca4b076852b8cc7c25a36a8aeda0164",
+      "sha256": "a6c83af29fdb0a346b49f5827088afa17708b434d011b8e3029588d5b400c8d7",
+      "verifiedAt": "2026-12-10T08:07:39.634872+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+      "sha": "082f74ab5a3ba5c3da1606332fd91f805069b204",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5770,
+      "treeBlobSha": "082f74ab5a3ba5c3da1606332fd91f805069b204",
+      "gitHashObjectSha": "082f74ab5a3ba5c3da1606332fd91f805069b204",
+      "independentBlobSha": "082f74ab5a3ba5c3da1606332fd91f805069b204",
+      "sha256": "ebdb67e2130b46c3892552d3b77103c2e9c387cbf6616313b1e10c70fbc148de",
+      "verifiedAt": "2026-12-10T08:07:39.640311+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+      "sha": "b6e478f804781820aba77f812243df1bec334374",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 3834,
+      "treeBlobSha": "b6e478f804781820aba77f812243df1bec334374",
+      "gitHashObjectSha": "b6e478f804781820aba77f812243df1bec334374",
+      "independentBlobSha": "b6e478f804781820aba77f812243df1bec334374",
+      "sha256": "fda2af229ced15fe2dd1e00392c0c8a04d149e81ac6a80132e72b8873afb0c46",
+      "verifiedAt": "2026-12-10T08:07:39.645848+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+      "sha": "ba86131e09a33dc1fdaee4a95bf8669f0e212032",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 9632,
+      "treeBlobSha": "ba86131e09a33dc1fdaee4a95bf8669f0e212032",
+      "gitHashObjectSha": "ba86131e09a33dc1fdaee4a95bf8669f0e212032",
+      "independentBlobSha": "ba86131e09a33dc1fdaee4a95bf8669f0e212032",
+      "sha256": "a530fcb2b93dadd0753e7a2ce325cd2d77aca2a3f997e9786d65b501671411ac",
+      "verifiedAt": "2026-12-10T08:07:39.651999+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+      "sha": "2256707151db47455f938897b5b84d42f511cde0",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6562,
+      "treeBlobSha": "2256707151db47455f938897b5b84d42f511cde0",
+      "gitHashObjectSha": "2256707151db47455f938897b5b84d42f511cde0",
+      "independentBlobSha": "2256707151db47455f938897b5b84d42f511cde0",
+      "sha256": "c8e43e27fb057de7048346b3f3b176029860b32a3c8ce2fec365fe6ea77fe4e4",
+      "verifiedAt": "2026-12-10T08:07:39.657264+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+      "sha": "2e651826b4dfdf4abcc4d2c136a4c56d9fa8835c",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2906,
+      "treeBlobSha": "2e651826b4dfdf4abcc4d2c136a4c56d9fa8835c",
+      "gitHashObjectSha": "2e651826b4dfdf4abcc4d2c136a4c56d9fa8835c",
+      "independentBlobSha": "2e651826b4dfdf4abcc4d2c136a4c56d9fa8835c",
+      "sha256": "27545f03f48de88c5f64634f7372e36fd503c0077f6ad39413c4035a0d8b2435",
+      "verifiedAt": "2026-12-10T08:07:39.662537+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "sha": "51bb49a4335b774a5ecc8877ac3308de97fffd0d",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6364,
+      "treeBlobSha": "51bb49a4335b774a5ecc8877ac3308de97fffd0d",
+      "gitHashObjectSha": "51bb49a4335b774a5ecc8877ac3308de97fffd0d",
+      "independentBlobSha": "51bb49a4335b774a5ecc8877ac3308de97fffd0d",
+      "sha256": "4ebbab85960059eee93d4f64f246fab27c6ace6f041dfb20368fa1512777f92a",
+      "verifiedAt": "2026-12-10T08:07:39.668014+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "sha": "31b3b1528ad48caf949558a06597a334206dcdba",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6838,
+      "treeBlobSha": "31b3b1528ad48caf949558a06597a334206dcdba",
+      "gitHashObjectSha": "31b3b1528ad48caf949558a06597a334206dcdba",
+      "independentBlobSha": "31b3b1528ad48caf949558a06597a334206dcdba",
+      "sha256": "15d09331c50d9dc59828c69dc44de5a6cebff322a6107911555cbcb1eb5492d1",
+      "verifiedAt": "2026-12-10T08:07:39.673705+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+      "sha": "e9db04a05b6b7d90ea91f43cbbf00920709439a4",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2462,
+      "treeBlobSha": "e9db04a05b6b7d90ea91f43cbbf00920709439a4",
+      "gitHashObjectSha": "e9db04a05b6b7d90ea91f43cbbf00920709439a4",
+      "independentBlobSha": "e9db04a05b6b7d90ea91f43cbbf00920709439a4",
+      "sha256": "ea30cb687a1e6eb28762dec97495e39951dc655179d8a9270c1b95cffa8ad1b9",
+      "verifiedAt": "2026-12-10T08:07:39.678540+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+      "sha": "598dae7e5d22f32098e15efc04d2ecd907577a8e",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6402,
+      "treeBlobSha": "598dae7e5d22f32098e15efc04d2ecd907577a8e",
+      "gitHashObjectSha": "598dae7e5d22f32098e15efc04d2ecd907577a8e",
+      "independentBlobSha": "598dae7e5d22f32098e15efc04d2ecd907577a8e",
+      "sha256": "7d3a8803e0877655c455914f07dd01738c9d40ef4a7fb2051a660b5d89cdee0e",
+      "verifiedAt": "2026-12-10T08:07:39.683692+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "sha": "33f23f18242ff7df706d185437c03b6beb4ae8cd",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5694,
+      "treeBlobSha": "33f23f18242ff7df706d185437c03b6beb4ae8cd",
+      "gitHashObjectSha": "33f23f18242ff7df706d185437c03b6beb4ae8cd",
+      "independentBlobSha": "33f23f18242ff7df706d185437c03b6beb4ae8cd",
+      "sha256": "ac103c84c6adb451e4779ff4c28ca6965cd4484cc96213d90a68fe0a34d75064",
+      "verifiedAt": "2026-12-10T08:07:39.688998+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+      "sha": "da389f92f0b47b7b9523ace10012f36463f544f4",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2970,
+      "treeBlobSha": "da389f92f0b47b7b9523ace10012f36463f544f4",
+      "gitHashObjectSha": "da389f92f0b47b7b9523ace10012f36463f544f4",
+      "independentBlobSha": "da389f92f0b47b7b9523ace10012f36463f544f4",
+      "sha256": "412becddc6cd2b4bf78f61f848fe847afff6ad682850eb430672a498e54ec544",
+      "verifiedAt": "2026-12-10T08:07:39.694307+00:00"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "kind": "head",
+      "file": "public/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "sha": "9ce410ea16c825d2ca11d181c0324839f81f90c7",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 905282,
+      "treeBlobSha": "9ce410ea16c825d2ca11d181c0324839f81f90c7",
+      "gitHashObjectSha": "9ce410ea16c825d2ca11d181c0324839f81f90c7",
+      "independentBlobSha": "9ce410ea16c825d2ca11d181c0324839f81f90c7",
+      "sha256": "be437baf62b45a8485339d746537316a82ea6a06a37953d5e20577d0801c0206",
+      "verifiedAt": "2026-12-10T08:07:39.712500+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/head.webp",
+      "kind": "head",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/head.webp",
+      "sha": "a847e6ef7f893abe54f5ba9f3cfc85a42afb27e5",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 14936,
+      "treeBlobSha": "a847e6ef7f893abe54f5ba9f3cfc85a42afb27e5",
+      "gitHashObjectSha": "a847e6ef7f893abe54f5ba9f3cfc85a42afb27e5",
+      "independentBlobSha": "a847e6ef7f893abe54f5ba9f3cfc85a42afb27e5",
+      "sha256": "84cbd3b70a450f15542649bd9fffdf9c886bafbf9152ceff83154e24d7a3ee10",
+      "verifiedAt": "2026-12-10T08:07:39.718244+00:00"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/classic-legacy-clan.webp",
+      "kind": "head",
+      "file": "public/game/customisation/biomasks/rig-heads/classic-legacy-clan.webp",
+      "sha": "b546b8dc78ad45ddacc8d47177844773484eaa0e",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 12708,
+      "treeBlobSha": "b546b8dc78ad45ddacc8d47177844773484eaa0e",
+      "gitHashObjectSha": "b546b8dc78ad45ddacc8d47177844773484eaa0e",
+      "independentBlobSha": "b546b8dc78ad45ddacc8d47177844773484eaa0e",
+      "sha256": "bc0a41b70ae3334c2a387ea3d039f2e257b7563ac7b1355a6589f27a9461779c",
+      "verifiedAt": "2026-12-10T08:07:39.723106+00:00"
+    },
+    {
+      "path": "/game/sprites/v62/heads/elder-head.png",
+      "kind": "head",
+      "file": "public/game/sprites/v62/heads/elder-head.png",
+      "sha": "f4cd6a3db92c1a777126e6b9d5318881de83fcd9",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 1581931,
+      "treeBlobSha": "f4cd6a3db92c1a777126e6b9d5318881de83fcd9",
+      "gitHashObjectSha": "f4cd6a3db92c1a777126e6b9d5318881de83fcd9",
+      "independentBlobSha": "f4cd6a3db92c1a777126e6b9d5318881de83fcd9",
+      "sha256": "f9aae9ef9723b7bf20002a66b75130c34c8898ba49ceab91fa9b4b870103d12a",
+      "verifiedAt": "2026-12-10T08:07:39.742282+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/torso.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/torso.webp",
+      "sha": "fc27b84c5a09887c115a8cf3d4fb60805b4848f1",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 14356,
+      "treeBlobSha": "fc27b84c5a09887c115a8cf3d4fb60805b4848f1",
+      "gitHashObjectSha": "fc27b84c5a09887c115a8cf3d4fb60805b4848f1",
+      "independentBlobSha": "fc27b84c5a09887c115a8cf3d4fb60805b4848f1",
+      "sha256": "15c7303dbd9ad9b9b0b34e264b984f47b77a55078be670f126533cb7372fcd28",
+      "verifiedAt": "2026-12-10T08:07:39.747967+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/pelvis.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/pelvis.webp",
+      "sha": "3cceaeaba1d77c842a1ef758761a44773460c74f",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 9060,
+      "treeBlobSha": "3cceaeaba1d77c842a1ef758761a44773460c74f",
+      "gitHashObjectSha": "3cceaeaba1d77c842a1ef758761a44773460c74f",
+      "independentBlobSha": "3cceaeaba1d77c842a1ef758761a44773460c74f",
+      "sha256": "9ed00a1d27fb0b529c7ab9148a9d8c62675c572b3772176473c656d0043ff557",
+      "verifiedAt": "2026-12-10T08:07:39.753405+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-front.webp",
+      "sha": "e46292e96211cb1d6b59d75a758cbe9706e86379",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5350,
+      "treeBlobSha": "e46292e96211cb1d6b59d75a758cbe9706e86379",
+      "gitHashObjectSha": "e46292e96211cb1d6b59d75a758cbe9706e86379",
+      "independentBlobSha": "e46292e96211cb1d6b59d75a758cbe9706e86379",
+      "sha256": "9b4cc3715f8d1aab0e848092a58090699457e55b772e1859657ee807addcd0e5",
+      "verifiedAt": "2026-12-10T08:07:39.758756+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/lower-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/lower-arm-front.webp",
+      "sha": "5ef9650696f48461a124de5d4c20965f4200e4d9",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5370,
+      "treeBlobSha": "5ef9650696f48461a124de5d4c20965f4200e4d9",
+      "gitHashObjectSha": "5ef9650696f48461a124de5d4c20965f4200e4d9",
+      "independentBlobSha": "5ef9650696f48461a124de5d4c20965f4200e4d9",
+      "sha256": "3579c5b6df057707085ed67767b96d0c2b16ee0e10703455fc42048674c63836",
+      "verifiedAt": "2026-12-10T08:07:39.764812+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/hand-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/hand-front.webp",
+      "sha": "af973e8d83a406c07168b682a66b2debd2afc71a",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 3410,
+      "treeBlobSha": "af973e8d83a406c07168b682a66b2debd2afc71a",
+      "gitHashObjectSha": "af973e8d83a406c07168b682a66b2debd2afc71a",
+      "independentBlobSha": "af973e8d83a406c07168b682a66b2debd2afc71a",
+      "sha256": "a5328b461cd2582374a304a90a22c12a1718ae2f0087e443c1c6f867fb5b5f0c",
+      "verifiedAt": "2026-12-10T08:07:39.769898+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-back.webp",
+      "sha": "782b8acf7d3a93428bb1904b8aad1d54ffe124d9",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 10186,
+      "treeBlobSha": "782b8acf7d3a93428bb1904b8aad1d54ffe124d9",
+      "gitHashObjectSha": "782b8acf7d3a93428bb1904b8aad1d54ffe124d9",
+      "independentBlobSha": "782b8acf7d3a93428bb1904b8aad1d54ffe124d9",
+      "sha256": "7968d9427ab8d533256dc680e0fc722ede1751bbc18673091d602962c244c790",
+      "verifiedAt": "2026-12-10T08:07:39.775307+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/lower-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/lower-arm-back.webp",
+      "sha": "b5692855f3319375e23e8acc738f0992bacce06a",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6984,
+      "treeBlobSha": "b5692855f3319375e23e8acc738f0992bacce06a",
+      "gitHashObjectSha": "b5692855f3319375e23e8acc738f0992bacce06a",
+      "independentBlobSha": "b5692855f3319375e23e8acc738f0992bacce06a",
+      "sha256": "ebc1dd5ccd67edc945c0b0a71828c05bc095d8d80ceb5f4a69f2423a227a60e4",
+      "verifiedAt": "2026-12-10T08:07:39.782368+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/hand-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/hand-back.webp",
+      "sha": "1aae863d53915b7d811a9962a4d83024f6684c75",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 3132,
+      "treeBlobSha": "1aae863d53915b7d811a9962a4d83024f6684c75",
+      "gitHashObjectSha": "1aae863d53915b7d811a9962a4d83024f6684c75",
+      "independentBlobSha": "1aae863d53915b7d811a9962a4d83024f6684c75",
+      "sha256": "9fd939384b34601a0dc380d2956f474e5dec3e3181cf6d07c840d420aaf5230b",
+      "verifiedAt": "2026-12-10T08:07:39.788701+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/thigh-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/thigh-front.webp",
+      "sha": "d79b71e968d28f4ecaf2ed136d3458024c06e58e",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6678,
+      "treeBlobSha": "d79b71e968d28f4ecaf2ed136d3458024c06e58e",
+      "gitHashObjectSha": "d79b71e968d28f4ecaf2ed136d3458024c06e58e",
+      "independentBlobSha": "d79b71e968d28f4ecaf2ed136d3458024c06e58e",
+      "sha256": "db8e4723d1fcab57a1f830a143123bba09406a151d8ca76e23572dc134057e4e",
+      "verifiedAt": "2026-12-10T08:07:39.794298+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/shin-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/shin-front.webp",
+      "sha": "7a00b8a606f6b84a2d5b81f1b4e4b4fc705aeceb",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6512,
+      "treeBlobSha": "7a00b8a606f6b84a2d5b81f1b4e4b4fc705aeceb",
+      "gitHashObjectSha": "7a00b8a606f6b84a2d5b81f1b4e4b4fc705aeceb",
+      "independentBlobSha": "7a00b8a606f6b84a2d5b81f1b4e4b4fc705aeceb",
+      "sha256": "bc5be303a37d9fc022bfdc34e3395caf2cbfef65aa46129f33934512afe34d59",
+      "verifiedAt": "2026-12-10T08:07:39.806229+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/foot-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/foot-front.webp",
+      "sha": "2d51eb8c197e0f6c6aa198aa2dc786cadc08e06c",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2392,
+      "treeBlobSha": "2d51eb8c197e0f6c6aa198aa2dc786cadc08e06c",
+      "gitHashObjectSha": "2d51eb8c197e0f6c6aa198aa2dc786cadc08e06c",
+      "independentBlobSha": "2d51eb8c197e0f6c6aa198aa2dc786cadc08e06c",
+      "sha256": "67619a739e949378c70aff7e3b1c78a9c37f25fb35add9c3e52569235314255a",
+      "verifiedAt": "2026-12-10T08:07:39.813360+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/thigh-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/thigh-back.webp",
+      "sha": "e8e9d6ad7d299044dc964a240fcda84bd10f6021",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6606,
+      "treeBlobSha": "e8e9d6ad7d299044dc964a240fcda84bd10f6021",
+      "gitHashObjectSha": "e8e9d6ad7d299044dc964a240fcda84bd10f6021",
+      "independentBlobSha": "e8e9d6ad7d299044dc964a240fcda84bd10f6021",
+      "sha256": "d4dc9e5cafe7e206f977cf414ec9af1af4569b06b3c88245cb24ed7ea3bdae0e",
+      "verifiedAt": "2026-12-10T08:07:39.819632+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/shin-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/shin-back.webp",
+      "sha": "639cac3c8e9e7e3c0f2a30aba9d7094e74cb92b8",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5670,
+      "treeBlobSha": "639cac3c8e9e7e3c0f2a30aba9d7094e74cb92b8",
+      "gitHashObjectSha": "639cac3c8e9e7e3c0f2a30aba9d7094e74cb92b8",
+      "independentBlobSha": "639cac3c8e9e7e3c0f2a30aba9d7094e74cb92b8",
+      "sha256": "831e7352b2f1445795d0885d72622535e6500888a2620ce591b1f9d7ca1f92fc",
+      "verifiedAt": "2026-12-10T08:07:39.828489+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/foot-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/foot-back.webp",
+      "sha": "cd6f160f5d67876de860f50046e338af4b8efb54",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2964,
+      "treeBlobSha": "cd6f160f5d67876de860f50046e338af4b8efb54",
+      "gitHashObjectSha": "cd6f160f5d67876de860f50046e338af4b8efb54",
+      "independentBlobSha": "cd6f160f5d67876de860f50046e338af4b8efb54",
+      "sha256": "3fed8ffb627f3b82db450e65a3630a1e521bd9b1e95df108a6445ef5dab27e7f",
+      "verifiedAt": "2026-12-10T08:07:39.833744+00:00"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/elder-reference.webp",
+      "kind": "head",
+      "file": "public/game/customisation/biomasks/rig-heads/elder-reference.webp",
+      "sha": "8bb31a2a017132b8d07f8d039d40920431d99cfa",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 941830,
+      "treeBlobSha": "8bb31a2a017132b8d07f8d039d40920431d99cfa",
+      "gitHashObjectSha": "8bb31a2a017132b8d07f8d039d40920431d99cfa",
+      "independentBlobSha": "8bb31a2a017132b8d07f8d039d40920431d99cfa",
+      "sha256": "10d157b53786b42ca0a1823a5ea81fed03a726b05e1623a5a09394af5f5c0ab4",
+      "verifiedAt": "2026-12-10T08:07:39.846501+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/elder/parts/head.webp",
+      "kind": "head",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/head.webp",
+      "sha": "cd0274c854378b4a65947a6b005c54c8a2c49ca9",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 15792,
+      "treeBlobSha": "cd0274c854378b4a65947a6b005c54c8a2c49ca9",
+      "gitHashObjectSha": "cd0274c854378b4a65947a6b005c54c8a2c49ca9",
+      "independentBlobSha": "cd0274c854378b4a65947a6b005c54c8a2c49ca9",
+      "sha256": "ab3a84fcbacef538e03134128d567dc38e8b63ab8423879fd6186eca780327eb",
+      "verifiedAt": "2026-12-10T08:07:39.853980+00:00"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/elder-legacy-clan.webp",
+      "kind": "head",
+      "file": "public/game/customisation/biomasks/rig-heads/elder-legacy-clan.webp",
+      "sha": "e9c7b0adf87e35d1fd2e398814648a459ee65c73",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 12990,
+      "treeBlobSha": "e9c7b0adf87e35d1fd2e398814648a459ee65c73",
+      "gitHashObjectSha": "e9c7b0adf87e35d1fd2e398814648a459ee65c73",
+      "independentBlobSha": "e9c7b0adf87e35d1fd2e398814648a459ee65c73",
+      "sha256": "36e655eb336bf903c63b736d1fae99ec481775d5acad872646117488d8835faa",
+      "verifiedAt": "2026-12-10T08:07:39.859469+00:00"
+    },
+    {
+      "path": "/game/sprites/v62/heads/super-head.png",
+      "kind": "head",
+      "file": "public/game/sprites/v62/heads/super-head.png",
+      "sha": "cd4adfdaae857c8f50e70316aabd5e7fd0f19cec",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 1802252,
+      "treeBlobSha": "cd4adfdaae857c8f50e70316aabd5e7fd0f19cec",
+      "gitHashObjectSha": "cd4adfdaae857c8f50e70316aabd5e7fd0f19cec",
+      "independentBlobSha": "cd4adfdaae857c8f50e70316aabd5e7fd0f19cec",
+      "sha256": "8d6009d77cbd860a67b2adec2864c15b0ad998aa15cd9034284091b603f399d9",
+      "verifiedAt": "2026-12-10T08:07:39.883711+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+      "sha": "904c283f8a5e6de8667f785ca6d24c5a52d3abae",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 14662,
+      "treeBlobSha": "904c283f8a5e6de8667f785ca6d24c5a52d3abae",
+      "gitHashObjectSha": "904c283f8a5e6de8667f785ca6d24c5a52d3abae",
+      "independentBlobSha": "904c283f8a5e6de8667f785ca6d24c5a52d3abae",
+      "sha256": "0613a4b390845add9c1c555e9a748b5e4ded352598bd871d1a7ac0be79b8ce3e",
+      "verifiedAt": "2026-12-10T08:07:39.888506+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/pelvis.webp",
+      "sha": "12582bb20612fa8ab96b93b786e9fcb78c40b346",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 9304,
+      "treeBlobSha": "12582bb20612fa8ab96b93b786e9fcb78c40b346",
+      "gitHashObjectSha": "12582bb20612fa8ab96b93b786e9fcb78c40b346",
+      "independentBlobSha": "12582bb20612fa8ab96b93b786e9fcb78c40b346",
+      "sha256": "33ceaf45be04aec72cf9dffa10bcc7bc926d5c8cc78b70cbb35db87a9abafa1b",
+      "verifiedAt": "2026-12-10T08:07:39.894098+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+      "sha": "48964a1968973286845d3466400f82d70a579bce",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5642,
+      "treeBlobSha": "48964a1968973286845d3466400f82d70a579bce",
+      "gitHashObjectSha": "48964a1968973286845d3466400f82d70a579bce",
+      "independentBlobSha": "48964a1968973286845d3466400f82d70a579bce",
+      "sha256": "a3ebfff4bac56eb182e9e3eb48d307633b5e09a13259e5b9ba15101aac4dfca2",
+      "verifiedAt": "2026-12-10T08:07:39.900607+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-front.webp",
+      "sha": "44cf85afee6f08064216d9e0f2a23cdc7fbcf1cd",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5392,
+      "treeBlobSha": "44cf85afee6f08064216d9e0f2a23cdc7fbcf1cd",
+      "gitHashObjectSha": "44cf85afee6f08064216d9e0f2a23cdc7fbcf1cd",
+      "independentBlobSha": "44cf85afee6f08064216d9e0f2a23cdc7fbcf1cd",
+      "sha256": "1656861f1ea89ca8d0649112364535f36f01c8bfc30fd62e7a45a181494c9b49",
+      "verifiedAt": "2026-12-10T08:07:39.908039+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+      "sha": "c9390321817a3cc4f6ed717f1b16780f46c484f5",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 3374,
+      "treeBlobSha": "c9390321817a3cc4f6ed717f1b16780f46c484f5",
+      "gitHashObjectSha": "c9390321817a3cc4f6ed717f1b16780f46c484f5",
+      "independentBlobSha": "c9390321817a3cc4f6ed717f1b16780f46c484f5",
+      "sha256": "0561f9040e7cef83b92d39d31d4bf253807c232f42eaba934a30065159b06f79",
+      "verifiedAt": "2026-12-10T08:07:39.913501+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-back.webp",
+      "sha": "6abcc542eb916c50f55492ba0064473113fb8fa0",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 10750,
+      "treeBlobSha": "6abcc542eb916c50f55492ba0064473113fb8fa0",
+      "gitHashObjectSha": "6abcc542eb916c50f55492ba0064473113fb8fa0",
+      "independentBlobSha": "6abcc542eb916c50f55492ba0064473113fb8fa0",
+      "sha256": "524b2d6730f7075ccb05ee0364bc3844da5803d0887e78c88764e9621f389d25",
+      "verifiedAt": "2026-12-10T08:07:39.919404+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/lower-arm-back.webp",
+      "sha": "39241579cc1c16f6d3bf5132e43f4bcb727f6d09",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6972,
+      "treeBlobSha": "39241579cc1c16f6d3bf5132e43f4bcb727f6d09",
+      "gitHashObjectSha": "39241579cc1c16f6d3bf5132e43f4bcb727f6d09",
+      "independentBlobSha": "39241579cc1c16f6d3bf5132e43f4bcb727f6d09",
+      "sha256": "062138a3a779a98d2c008e23419b93d8661ec1216c4874941fbf1412efa4cb8a",
+      "verifiedAt": "2026-12-10T08:07:39.926754+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+      "sha": "5aee757f5db1562b118e80a7a7a388eec8bb4aa7",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 3514,
+      "treeBlobSha": "5aee757f5db1562b118e80a7a7a388eec8bb4aa7",
+      "gitHashObjectSha": "5aee757f5db1562b118e80a7a7a388eec8bb4aa7",
+      "independentBlobSha": "5aee757f5db1562b118e80a7a7a388eec8bb4aa7",
+      "sha256": "f8b761ee11d88e170eda7b93d85b05723e99b77b837b3d105308af1fe9f16d99",
+      "verifiedAt": "2026-12-10T08:07:39.931857+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-front.webp",
+      "sha": "7896bb0a89e8a5f6bf18b54212d7c113862ea1e2",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 7558,
+      "treeBlobSha": "7896bb0a89e8a5f6bf18b54212d7c113862ea1e2",
+      "gitHashObjectSha": "7896bb0a89e8a5f6bf18b54212d7c113862ea1e2",
+      "independentBlobSha": "7896bb0a89e8a5f6bf18b54212d7c113862ea1e2",
+      "sha256": "e896561eb3d3f90850eeb8abb344b428262cdbc8b2c6710b0f5597805a860f04",
+      "verifiedAt": "2026-12-10T08:07:39.937908+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-front.webp",
+      "sha": "6639a2d4ad0e73f70d0fdd37483ad0711b945795",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6756,
+      "treeBlobSha": "6639a2d4ad0e73f70d0fdd37483ad0711b945795",
+      "gitHashObjectSha": "6639a2d4ad0e73f70d0fdd37483ad0711b945795",
+      "independentBlobSha": "6639a2d4ad0e73f70d0fdd37483ad0711b945795",
+      "sha256": "f7399c729ae833497af231eda02e658d98c8bce0eff9069baeeac9b92aa21e42",
+      "verifiedAt": "2026-12-10T08:07:39.944012+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-front.webp",
+      "sha": "a18e7fbefc40b262b71c40974e8d9d3ad15d5529",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2326,
+      "treeBlobSha": "a18e7fbefc40b262b71c40974e8d9d3ad15d5529",
+      "gitHashObjectSha": "a18e7fbefc40b262b71c40974e8d9d3ad15d5529",
+      "independentBlobSha": "a18e7fbefc40b262b71c40974e8d9d3ad15d5529",
+      "sha256": "468bdb32873f0fb7b398d6827ab26f9ef9be87729c982ef50711e4116385ea56",
+      "verifiedAt": "2026-12-10T08:07:39.951024+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/thigh-back.webp",
+      "sha": "30f56e60c9ae885296fe8f3abd66457e5d6e70d4",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6664,
+      "treeBlobSha": "30f56e60c9ae885296fe8f3abd66457e5d6e70d4",
+      "gitHashObjectSha": "30f56e60c9ae885296fe8f3abd66457e5d6e70d4",
+      "independentBlobSha": "30f56e60c9ae885296fe8f3abd66457e5d6e70d4",
+      "sha256": "35f9cd0404c217046b0e3f9f71b089d9b1c4b229947cb738c2620a52c10099cd",
+      "verifiedAt": "2026-12-10T08:07:39.956540+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/shin-back.webp",
+      "sha": "fb43818f52e527e910197297220d9b96068fb41d",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5710,
+      "treeBlobSha": "fb43818f52e527e910197297220d9b96068fb41d",
+      "gitHashObjectSha": "fb43818f52e527e910197297220d9b96068fb41d",
+      "independentBlobSha": "fb43818f52e527e910197297220d9b96068fb41d",
+      "sha256": "ba66532112beb58663dc860b80e8241887d720de2068ed35216d33a6f71a82a2",
+      "verifiedAt": "2026-12-10T08:07:39.962769+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/foot-back.webp",
+      "sha": "8be38ce1c737ce3b98678672b156fdf4161c650e",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2888,
+      "treeBlobSha": "8be38ce1c737ce3b98678672b156fdf4161c650e",
+      "gitHashObjectSha": "8be38ce1c737ce3b98678672b156fdf4161c650e",
+      "independentBlobSha": "8be38ce1c737ce3b98678672b156fdf4161c650e",
+      "sha256": "fd354e5af0c2f387e33da69b43c74f6783710f81e013062279cb0aee643cd3b4",
+      "verifiedAt": "2026-12-10T08:07:39.972092+00:00"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/super-reference.webp",
+      "kind": "head",
+      "file": "public/game/customisation/biomasks/rig-heads/super-reference.webp",
+      "sha": "c8e828982665c04052c942e9f3131af8bc1e8954",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 942392,
+      "treeBlobSha": "c8e828982665c04052c942e9f3131af8bc1e8954",
+      "gitHashObjectSha": "c8e828982665c04052c942e9f3131af8bc1e8954",
+      "independentBlobSha": "c8e828982665c04052c942e9f3131af8bc1e8954",
+      "sha256": "bc2e6a696fa9278a1780206edc67906450ab10cb48b4dd1269d3bfe4f9a7df15",
+      "verifiedAt": "2026-12-10T08:07:39.986884+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/super/parts/head.webp",
+      "kind": "head",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/head.webp",
+      "sha": "63a7f504e48ae4a5d8d04fd75ce145f8040efd4b",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 16836,
+      "treeBlobSha": "63a7f504e48ae4a5d8d04fd75ce145f8040efd4b",
+      "gitHashObjectSha": "63a7f504e48ae4a5d8d04fd75ce145f8040efd4b",
+      "independentBlobSha": "63a7f504e48ae4a5d8d04fd75ce145f8040efd4b",
+      "sha256": "45055e6e2fb39bad33b058763c92ec0bb011bf1e76c53f9546eda1c86b6205a1",
+      "verifiedAt": "2026-12-10T08:07:39.997233+00:00"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/super-legacy-clan.webp",
+      "kind": "head",
+      "file": "public/game/customisation/biomasks/rig-heads/super-legacy-clan.webp",
+      "sha": "d1795afc46ff8466df954f53bbdd47af91ca9ddd",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 14558,
+      "treeBlobSha": "d1795afc46ff8466df954f53bbdd47af91ca9ddd",
+      "gitHashObjectSha": "d1795afc46ff8466df954f53bbdd47af91ca9ddd",
+      "independentBlobSha": "d1795afc46ff8466df954f53bbdd47af91ca9ddd",
+      "sha256": "51eabde5ac1fdca981bebfc3735d54aaaa5ed33a02a33e5a70b7601110a17f67",
+      "verifiedAt": "2026-12-10T08:07:40.005398+00:00"
+    },
+    {
+      "path": "/game/sprites/v62/heads/feral-head.png",
+      "kind": "head",
+      "file": "public/game/sprites/v62/heads/feral-head.png",
+      "sha": "522b94378ec08531420429f8087f7406916b4b5a",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 1228956,
+      "treeBlobSha": "522b94378ec08531420429f8087f7406916b4b5a",
+      "gitHashObjectSha": "522b94378ec08531420429f8087f7406916b4b5a",
+      "independentBlobSha": "522b94378ec08531420429f8087f7406916b4b5a",
+      "sha256": "98e248ad3fce6d6157f8b0d79593dbe822dd9b09652eff84cb6ba3527852ec0c",
+      "verifiedAt": "2026-12-10T08:07:40.020622+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/torso.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/torso.webp",
+      "sha": "71e17374449124fb79f80615d8bca49ecddc72a2",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 16012,
+      "treeBlobSha": "71e17374449124fb79f80615d8bca49ecddc72a2",
+      "gitHashObjectSha": "71e17374449124fb79f80615d8bca49ecddc72a2",
+      "independentBlobSha": "71e17374449124fb79f80615d8bca49ecddc72a2",
+      "sha256": "2c08496ebd901bc89ceff6fca8dafcecae992891d1131973d281dd8af2e22636",
+      "verifiedAt": "2026-12-10T08:07:40.026402+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/pelvis.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/pelvis.webp",
+      "sha": "56bae10720dc2b37497858e1cdf275c35898f79e",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 8730,
+      "treeBlobSha": "56bae10720dc2b37497858e1cdf275c35898f79e",
+      "gitHashObjectSha": "56bae10720dc2b37497858e1cdf275c35898f79e",
+      "independentBlobSha": "56bae10720dc2b37497858e1cdf275c35898f79e",
+      "sha256": "45e94dc3b79b92cf17248325be5b4fa3b3b7b253b19ec183564552a0cea09ef2",
+      "verifiedAt": "2026-12-10T08:07:40.034533+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-front.webp",
+      "sha": "13233beb9bfcfddaeaeb697c6cdea0f815fd634d",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5578,
+      "treeBlobSha": "13233beb9bfcfddaeaeb697c6cdea0f815fd634d",
+      "gitHashObjectSha": "13233beb9bfcfddaeaeb697c6cdea0f815fd634d",
+      "independentBlobSha": "13233beb9bfcfddaeaeb697c6cdea0f815fd634d",
+      "sha256": "0d34cfa1a55d912830d3079037996b61e14096894b2e265d2c426ba5b44d5f75",
+      "verifiedAt": "2026-12-10T08:07:40.040353+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/lower-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/lower-arm-front.webp",
+      "sha": "00ea371231e970b6cc4f9dd4bfecdfa7254f5ea0",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5640,
+      "treeBlobSha": "00ea371231e970b6cc4f9dd4bfecdfa7254f5ea0",
+      "gitHashObjectSha": "00ea371231e970b6cc4f9dd4bfecdfa7254f5ea0",
+      "independentBlobSha": "00ea371231e970b6cc4f9dd4bfecdfa7254f5ea0",
+      "sha256": "5505f73ec097ca8f8be3a727d915b6689eb2a2ad9536361d55e5a2c998b62473",
+      "verifiedAt": "2026-12-10T08:07:40.045915+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-front.webp",
+      "sha": "b6c35712e5bf608bdf8cbfb8b81e699e10db5187",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2912,
+      "treeBlobSha": "b6c35712e5bf608bdf8cbfb8b81e699e10db5187",
+      "gitHashObjectSha": "b6c35712e5bf608bdf8cbfb8b81e699e10db5187",
+      "independentBlobSha": "b6c35712e5bf608bdf8cbfb8b81e699e10db5187",
+      "sha256": "ec12aeff761ef1af95ad32d312f6a84098b48b0b028f35f9aa5d10a699cb006a",
+      "verifiedAt": "2026-12-10T08:07:40.053707+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-back.webp",
+      "sha": "97a4f307bb6bd52c9b9ca4ff78ea83b29f021980",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 10188,
+      "treeBlobSha": "97a4f307bb6bd52c9b9ca4ff78ea83b29f021980",
+      "gitHashObjectSha": "97a4f307bb6bd52c9b9ca4ff78ea83b29f021980",
+      "independentBlobSha": "97a4f307bb6bd52c9b9ca4ff78ea83b29f021980",
+      "sha256": "67fefabfb7e494f5ad1bed1e9be1d371daa716b2f0f4d329b71d4c1be1d2c696",
+      "verifiedAt": "2026-12-10T08:07:40.058258+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/lower-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/lower-arm-back.webp",
+      "sha": "2927daec7097bb3fc5f1544cf143aed72d566b5f",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6588,
+      "treeBlobSha": "2927daec7097bb3fc5f1544cf143aed72d566b5f",
+      "gitHashObjectSha": "2927daec7097bb3fc5f1544cf143aed72d566b5f",
+      "independentBlobSha": "2927daec7097bb3fc5f1544cf143aed72d566b5f",
+      "sha256": "6ec082122fa4f0290ae970ceb9001f9d058224e6cdb016d8e71c88f30e5a97e9",
+      "verifiedAt": "2026-12-10T08:07:40.062988+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-back.webp",
+      "sha": "85770a005ebac90247d290420d8a337cda10e100",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2546,
+      "treeBlobSha": "85770a005ebac90247d290420d8a337cda10e100",
+      "gitHashObjectSha": "85770a005ebac90247d290420d8a337cda10e100",
+      "independentBlobSha": "85770a005ebac90247d290420d8a337cda10e100",
+      "sha256": "183d935718d7c4bccae45a922b8113252ddd1690b19d03a4b62922c192d6ac90",
+      "verifiedAt": "2026-12-10T08:07:40.068351+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/thigh-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/thigh-front.webp",
+      "sha": "ae206fa8c836ddef5c987a19f7f03b15e710b66f",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6648,
+      "treeBlobSha": "ae206fa8c836ddef5c987a19f7f03b15e710b66f",
+      "gitHashObjectSha": "ae206fa8c836ddef5c987a19f7f03b15e710b66f",
+      "independentBlobSha": "ae206fa8c836ddef5c987a19f7f03b15e710b66f",
+      "sha256": "fe800ef6432c00494d767a60323b6c716980979b43cb4f53add2e1f0a9ec1ef0",
+      "verifiedAt": "2026-12-10T08:07:40.073346+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/shin-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/shin-front.webp",
+      "sha": "c3e616534a851c30926c1d550be6ebc60a8e6c0c",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6428,
+      "treeBlobSha": "c3e616534a851c30926c1d550be6ebc60a8e6c0c",
+      "gitHashObjectSha": "c3e616534a851c30926c1d550be6ebc60a8e6c0c",
+      "independentBlobSha": "c3e616534a851c30926c1d550be6ebc60a8e6c0c",
+      "sha256": "6c96d058ee5665bf3d03513586b4cb1b30a06f1799ad292a79c780a56fe61d52",
+      "verifiedAt": "2026-12-10T08:07:40.077978+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/foot-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/foot-front.webp",
+      "sha": "523d36f50af877ef2c2ae12fe47020695c1a110d",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2454,
+      "treeBlobSha": "523d36f50af877ef2c2ae12fe47020695c1a110d",
+      "gitHashObjectSha": "523d36f50af877ef2c2ae12fe47020695c1a110d",
+      "independentBlobSha": "523d36f50af877ef2c2ae12fe47020695c1a110d",
+      "sha256": "68de5e15de74e7c11d956bac8a003b0b3500c11ae9e9b3761afb39682621d2ae",
+      "verifiedAt": "2026-12-10T08:07:40.087671+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/thigh-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/thigh-back.webp",
+      "sha": "fe9a6175154eb7c33a436178e14a00813e007f5c",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6438,
+      "treeBlobSha": "fe9a6175154eb7c33a436178e14a00813e007f5c",
+      "gitHashObjectSha": "fe9a6175154eb7c33a436178e14a00813e007f5c",
+      "independentBlobSha": "fe9a6175154eb7c33a436178e14a00813e007f5c",
+      "sha256": "dcd07f8e01150d271b0ae0148ddda5971b5a9015c96ae4fa796d9a24ceeb71a8",
+      "verifiedAt": "2026-12-10T08:07:40.092481+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/shin-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/shin-back.webp",
+      "sha": "d6b2fc5358b4a905df0c179facd4808fa1bf8cd6",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5268,
+      "treeBlobSha": "d6b2fc5358b4a905df0c179facd4808fa1bf8cd6",
+      "gitHashObjectSha": "d6b2fc5358b4a905df0c179facd4808fa1bf8cd6",
+      "independentBlobSha": "d6b2fc5358b4a905df0c179facd4808fa1bf8cd6",
+      "sha256": "a6077a2460b8c503a95446d304d8aab9722e377c49555b25a6123dc8f300bf08",
+      "verifiedAt": "2026-12-10T08:07:40.097601+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/foot-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/foot-back.webp",
+      "sha": "46e485dfd1a3d5b44b2ab7b6ebfbc53af291572d",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 3382,
+      "treeBlobSha": "46e485dfd1a3d5b44b2ab7b6ebfbc53af291572d",
+      "gitHashObjectSha": "46e485dfd1a3d5b44b2ab7b6ebfbc53af291572d",
+      "independentBlobSha": "46e485dfd1a3d5b44b2ab7b6ebfbc53af291572d",
+      "sha256": "5d2004bf26a86bbd44d2fe84b1e2d9f04cfff7a65f1e3008e24dfcf5c3998908",
+      "verifiedAt": "2026-12-10T08:07:40.102922+00:00"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/feral-reference.webp",
+      "kind": "head",
+      "file": "public/game/customisation/biomasks/rig-heads/feral-reference.webp",
+      "sha": "a7549cf1a1a569ad2ebee09380ec3426817bed13",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 674026,
+      "treeBlobSha": "a7549cf1a1a569ad2ebee09380ec3426817bed13",
+      "gitHashObjectSha": "a7549cf1a1a569ad2ebee09380ec3426817bed13",
+      "independentBlobSha": "a7549cf1a1a569ad2ebee09380ec3426817bed13",
+      "sha256": "0526c823f8636ff8b7c668125d03c7aeb7236e38c792b0b9e657332609ad0ca2",
+      "verifiedAt": "2026-12-10T08:07:40.122595+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/feral/parts/head.webp",
+      "kind": "head",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/head.webp",
+      "sha": "7bf0d1c1f7800a5d1b16e84f6831536c60b19a86",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 16078,
+      "treeBlobSha": "7bf0d1c1f7800a5d1b16e84f6831536c60b19a86",
+      "gitHashObjectSha": "7bf0d1c1f7800a5d1b16e84f6831536c60b19a86",
+      "independentBlobSha": "7bf0d1c1f7800a5d1b16e84f6831536c60b19a86",
+      "sha256": "5c1a11e91073b2049aa5921eafab0d29dbfc35815145a7acfc4f5728b3666d7a",
+      "verifiedAt": "2026-12-10T08:07:40.127740+00:00"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/feral-legacy-clan.webp",
+      "kind": "head",
+      "file": "public/game/customisation/biomasks/rig-heads/feral-legacy-clan.webp",
+      "sha": "27a6fd8fee75f5612f9d1978416a81cb0ba82c4e",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 13218,
+      "treeBlobSha": "27a6fd8fee75f5612f9d1978416a81cb0ba82c4e",
+      "gitHashObjectSha": "27a6fd8fee75f5612f9d1978416a81cb0ba82c4e",
+      "independentBlobSha": "27a6fd8fee75f5612f9d1978416a81cb0ba82c4e",
+      "sha256": "6cad400277647f769b1d0e40bd5857031391cf343f793362444cc733f1882353",
+      "verifiedAt": "2026-12-10T08:07:40.132225+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/torso.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/torso.webp",
+      "sha": "5904408b3a6124f63c48cfee535f07bd7b014872",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 13416,
+      "treeBlobSha": "5904408b3a6124f63c48cfee535f07bd7b014872",
+      "gitHashObjectSha": "5904408b3a6124f63c48cfee535f07bd7b014872",
+      "independentBlobSha": "5904408b3a6124f63c48cfee535f07bd7b014872",
+      "sha256": "d12326939b52003df4914ea43c15de21681aa1133c048f5fa5ad02a36fcd135e",
+      "verifiedAt": "2026-12-10T08:07:40.137895+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/pelvis.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/pelvis.webp",
+      "sha": "3a2c19ba1a7c776d01de87fb223b3f33a4e529f9",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 8712,
+      "treeBlobSha": "3a2c19ba1a7c776d01de87fb223b3f33a4e529f9",
+      "gitHashObjectSha": "3a2c19ba1a7c776d01de87fb223b3f33a4e529f9",
+      "independentBlobSha": "3a2c19ba1a7c776d01de87fb223b3f33a4e529f9",
+      "sha256": "6a4f75e2cf71941525b2c1173570e16947c639732bd9ca5390abebc5c8def23a",
+      "verifiedAt": "2026-12-10T08:07:40.143152+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/upper-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/upper-arm-front.webp",
+      "sha": "3a11ef73598eaf2bf7f165e80565e34c4f0dc62b",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5156,
+      "treeBlobSha": "3a11ef73598eaf2bf7f165e80565e34c4f0dc62b",
+      "gitHashObjectSha": "3a11ef73598eaf2bf7f165e80565e34c4f0dc62b",
+      "independentBlobSha": "3a11ef73598eaf2bf7f165e80565e34c4f0dc62b",
+      "sha256": "0a094863d96cbb8b73ae8345fe830fd355612bf8639a8982fe1698dac76cd61c",
+      "verifiedAt": "2026-12-10T08:07:40.148558+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/lower-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/lower-arm-front.webp",
+      "sha": "ae2ce71060ed48fa5f6d663c4e2bc819ab2e4487",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5474,
+      "treeBlobSha": "ae2ce71060ed48fa5f6d663c4e2bc819ab2e4487",
+      "gitHashObjectSha": "ae2ce71060ed48fa5f6d663c4e2bc819ab2e4487",
+      "independentBlobSha": "ae2ce71060ed48fa5f6d663c4e2bc819ab2e4487",
+      "sha256": "9d57c6088f0c2304c29425ac53bbf2f297fd6d429e6ee30d1f5cca536b17da4e",
+      "verifiedAt": "2026-12-10T08:07:40.153262+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/hand-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/hand-front.webp",
+      "sha": "a8686f7ff62bda9d1fb89e07859678e7d17be573",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2698,
+      "treeBlobSha": "a8686f7ff62bda9d1fb89e07859678e7d17be573",
+      "gitHashObjectSha": "a8686f7ff62bda9d1fb89e07859678e7d17be573",
+      "independentBlobSha": "a8686f7ff62bda9d1fb89e07859678e7d17be573",
+      "sha256": "84b4a010ecdb7ca83c87886acf0c826afc2de8b2bf7779102f4685d3d5f837bf",
+      "verifiedAt": "2026-12-10T08:07:40.158460+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/upper-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/upper-arm-back.webp",
+      "sha": "6661aef4d728509761fce72d11a2049708f6af94",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 9964,
+      "treeBlobSha": "6661aef4d728509761fce72d11a2049708f6af94",
+      "gitHashObjectSha": "6661aef4d728509761fce72d11a2049708f6af94",
+      "independentBlobSha": "6661aef4d728509761fce72d11a2049708f6af94",
+      "sha256": "09658f7459d15b044710373c581bba6be475b8de88620bcfec5625bbc367f864",
+      "verifiedAt": "2026-12-10T08:07:40.163137+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/lower-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/lower-arm-back.webp",
+      "sha": "53282c5c211d69034c7d3fefa9268e605cce2539",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6630,
+      "treeBlobSha": "53282c5c211d69034c7d3fefa9268e605cce2539",
+      "gitHashObjectSha": "53282c5c211d69034c7d3fefa9268e605cce2539",
+      "independentBlobSha": "53282c5c211d69034c7d3fefa9268e605cce2539",
+      "sha256": "2a1b75d28ed92e6f4c3f87eb638510bccf656ef22cd1bc22d1cd71bb173056bc",
+      "verifiedAt": "2026-12-10T08:07:40.168381+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/hand-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/hand-back.webp",
+      "sha": "bdd43d59c751939c7ee451ffdd723b69a8dc3049",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2464,
+      "treeBlobSha": "bdd43d59c751939c7ee451ffdd723b69a8dc3049",
+      "gitHashObjectSha": "bdd43d59c751939c7ee451ffdd723b69a8dc3049",
+      "independentBlobSha": "bdd43d59c751939c7ee451ffdd723b69a8dc3049",
+      "sha256": "f18f66dd9ba0ac98e4b1779de73143cce5d805ac17a931a9faa88aaba492abd7",
+      "verifiedAt": "2026-12-10T08:07:40.173406+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/thigh-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/thigh-front.webp",
+      "sha": "8ffbeb8d03ad10c36b19f342e8137a6ad34136a2",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6512,
+      "treeBlobSha": "8ffbeb8d03ad10c36b19f342e8137a6ad34136a2",
+      "gitHashObjectSha": "8ffbeb8d03ad10c36b19f342e8137a6ad34136a2",
+      "independentBlobSha": "8ffbeb8d03ad10c36b19f342e8137a6ad34136a2",
+      "sha256": "bf37b8256ef0d2b2d8a7944b98b231d2fc0f69cabfa1eb5662abfb92c1ddb028",
+      "verifiedAt": "2026-12-10T08:07:40.177789+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/shin-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/shin-front.webp",
+      "sha": "9cf13e1026cd942160a53eee8dd94839cf65c6e3",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6596,
+      "treeBlobSha": "9cf13e1026cd942160a53eee8dd94839cf65c6e3",
+      "gitHashObjectSha": "9cf13e1026cd942160a53eee8dd94839cf65c6e3",
+      "independentBlobSha": "9cf13e1026cd942160a53eee8dd94839cf65c6e3",
+      "sha256": "6efe87a054af9059caeeebfff83876b0210289948333885d2588b28b8f263172",
+      "verifiedAt": "2026-12-10T08:07:40.182650+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/foot-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/foot-front.webp",
+      "sha": "046c1bb9d2209af43a71637d853bd5732be0594d",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2612,
+      "treeBlobSha": "046c1bb9d2209af43a71637d853bd5732be0594d",
+      "gitHashObjectSha": "046c1bb9d2209af43a71637d853bd5732be0594d",
+      "independentBlobSha": "046c1bb9d2209af43a71637d853bd5732be0594d",
+      "sha256": "7fb3c5e10c867676b20aa168a3d26ab9be827c61b48170a269b9f88812478ed0",
+      "verifiedAt": "2026-12-10T08:07:40.187708+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/thigh-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/thigh-back.webp",
+      "sha": "da840cfce3d3e2b2be192beb1268cae1707c1add",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6392,
+      "treeBlobSha": "da840cfce3d3e2b2be192beb1268cae1707c1add",
+      "gitHashObjectSha": "da840cfce3d3e2b2be192beb1268cae1707c1add",
+      "independentBlobSha": "da840cfce3d3e2b2be192beb1268cae1707c1add",
+      "sha256": "97151a5649b9160542ca3d5df1432f2a7ef0a660c2e334ba5f92df8e418186e8",
+      "verifiedAt": "2026-12-10T08:07:40.193645+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/shin-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/shin-back.webp",
+      "sha": "033b23f7a02c349fc34015fe0c28f43dd0a36bd6",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5404,
+      "treeBlobSha": "033b23f7a02c349fc34015fe0c28f43dd0a36bd6",
+      "gitHashObjectSha": "033b23f7a02c349fc34015fe0c28f43dd0a36bd6",
+      "independentBlobSha": "033b23f7a02c349fc34015fe0c28f43dd0a36bd6",
+      "sha256": "3fe9d6fb853fb0579b4f46b038f16c4c5b2300fc47fee3aa4ee37e9b1defb354",
+      "verifiedAt": "2026-12-10T08:07:40.198795+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/foot-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/foot-back.webp",
+      "sha": "ce60f3e7e0584641d0d115c3223d390d91a77500",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 3114,
+      "treeBlobSha": "ce60f3e7e0584641d0d115c3223d390d91a77500",
+      "gitHashObjectSha": "ce60f3e7e0584641d0d115c3223d390d91a77500",
+      "independentBlobSha": "ce60f3e7e0584641d0d115c3223d390d91a77500",
+      "sha256": "970718cb2f9eaf9ae488b3032307c48b3df9da375631e67fa2da15c7373303a3",
+      "verifiedAt": "2026-12-10T08:07:40.203671+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/huntress/parts/head.webp",
+      "kind": "head",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/head.webp",
+      "sha": "82bddded4827352c99237edee71e659b3805fbff",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 14598,
+      "treeBlobSha": "82bddded4827352c99237edee71e659b3805fbff",
+      "gitHashObjectSha": "82bddded4827352c99237edee71e659b3805fbff",
+      "independentBlobSha": "82bddded4827352c99237edee71e659b3805fbff",
+      "sha256": "0e5c41252b91fb3d84b71c0c57cb1e07402a5681d4e2315efbd95a87beefc83e",
+      "verifiedAt": "2026-12-10T08:07:40.208541+00:00"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/huntress-legacy-clan.webp",
+      "kind": "head",
+      "file": "public/game/customisation/biomasks/rig-heads/huntress-legacy-clan.webp",
+      "sha": "814dcbd90d834f6f88674e74da48e3ce18b5a082",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 12090,
+      "treeBlobSha": "814dcbd90d834f6f88674e74da48e3ce18b5a082",
+      "gitHashObjectSha": "814dcbd90d834f6f88674e74da48e3ce18b5a082",
+      "independentBlobSha": "814dcbd90d834f6f88674e74da48e3ce18b5a082",
+      "sha256": "37c4645f1e186cb775c047860bc94141d70291812bd8e06c68b8a3cc4c37e754",
+      "verifiedAt": "2026-12-10T08:07:40.214330+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/torso.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/torso.webp",
+      "sha": "912a447dd3620de955af797d2f6f25c597bbb27a",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 13144,
+      "treeBlobSha": "912a447dd3620de955af797d2f6f25c597bbb27a",
+      "gitHashObjectSha": "912a447dd3620de955af797d2f6f25c597bbb27a",
+      "independentBlobSha": "912a447dd3620de955af797d2f6f25c597bbb27a",
+      "sha256": "b966fa4d49dd182b2ea9603857ea022fd2397fa74bfb03a0cce08cbfd12e346b",
+      "verifiedAt": "2026-12-10T08:07:40.221493+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/pelvis.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/pelvis.webp",
+      "sha": "fb0636dc7850efe3cc96ce1a2814466197519efc",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 8976,
+      "treeBlobSha": "fb0636dc7850efe3cc96ce1a2814466197519efc",
+      "gitHashObjectSha": "fb0636dc7850efe3cc96ce1a2814466197519efc",
+      "independentBlobSha": "fb0636dc7850efe3cc96ce1a2814466197519efc",
+      "sha256": "397ac1a0dc6daed4bd9c7d39391108ff141de453689973c2378a3552b6cac307",
+      "verifiedAt": "2026-12-10T08:07:40.227524+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/upper-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/upper-arm-front.webp",
+      "sha": "5073083ab681aadbb4d7f6aada8cecb84d579542",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5298,
+      "treeBlobSha": "5073083ab681aadbb4d7f6aada8cecb84d579542",
+      "gitHashObjectSha": "5073083ab681aadbb4d7f6aada8cecb84d579542",
+      "independentBlobSha": "5073083ab681aadbb4d7f6aada8cecb84d579542",
+      "sha256": "615c250552f31496762fe86154ebc2fc767c5d5992ed65e9248d160c1b2c4200",
+      "verifiedAt": "2026-12-10T08:07:40.232400+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-front.webp",
+      "sha": "f03b21a1bd403a5c854d01943d63796f132b2c80",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5284,
+      "treeBlobSha": "f03b21a1bd403a5c854d01943d63796f132b2c80",
+      "gitHashObjectSha": "f03b21a1bd403a5c854d01943d63796f132b2c80",
+      "independentBlobSha": "f03b21a1bd403a5c854d01943d63796f132b2c80",
+      "sha256": "88ac6bb26a83e8ffd517ff2409c2acdf2fa163c5443e45b7280ad8c3082fe43b",
+      "verifiedAt": "2026-12-10T08:07:40.237346+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-front.webp",
+      "sha": "cd85c80f592a91f6562464e9e1740fe7526d6861",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 3012,
+      "treeBlobSha": "cd85c80f592a91f6562464e9e1740fe7526d6861",
+      "gitHashObjectSha": "cd85c80f592a91f6562464e9e1740fe7526d6861",
+      "independentBlobSha": "cd85c80f592a91f6562464e9e1740fe7526d6861",
+      "sha256": "fa761ceffae3593e948a1096a32c15c0df2b596d2f0081b0bf68d4756564f614",
+      "verifiedAt": "2026-12-10T08:07:40.242031+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/upper-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/upper-arm-back.webp",
+      "sha": "aa4983f19b10be75d647cba023d78217d472caaa",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 9802,
+      "treeBlobSha": "aa4983f19b10be75d647cba023d78217d472caaa",
+      "gitHashObjectSha": "aa4983f19b10be75d647cba023d78217d472caaa",
+      "independentBlobSha": "aa4983f19b10be75d647cba023d78217d472caaa",
+      "sha256": "c4343ce28a7cdc807ee47801a966bf177aadccc46d0cc2398ed0d45634345c62",
+      "verifiedAt": "2026-12-10T08:07:40.247455+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-back.webp",
+      "sha": "b668c9af019e5f081b1b5b1d6e3203e62001f837",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6558,
+      "treeBlobSha": "b668c9af019e5f081b1b5b1d6e3203e62001f837",
+      "gitHashObjectSha": "b668c9af019e5f081b1b5b1d6e3203e62001f837",
+      "independentBlobSha": "b668c9af019e5f081b1b5b1d6e3203e62001f837",
+      "sha256": "84a228261db557b501aa306dbae301d85a0f0e563429bf6e91e480ac79700e7e",
+      "verifiedAt": "2026-12-10T08:07:40.256352+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-back.webp",
+      "sha": "83c2346ed952d0bcabfe1d32643129f4c56e1431",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2642,
+      "treeBlobSha": "83c2346ed952d0bcabfe1d32643129f4c56e1431",
+      "gitHashObjectSha": "83c2346ed952d0bcabfe1d32643129f4c56e1431",
+      "independentBlobSha": "83c2346ed952d0bcabfe1d32643129f4c56e1431",
+      "sha256": "45eddd1ba476ba36216ab1f98a8c5a7c9d00456bf257c85584bdd153b3ed60bb",
+      "verifiedAt": "2026-12-10T08:07:40.262231+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-front.webp",
+      "sha": "9154f533d5fbe6569b7d78352afbe48649981d83",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6588,
+      "treeBlobSha": "9154f533d5fbe6569b7d78352afbe48649981d83",
+      "gitHashObjectSha": "9154f533d5fbe6569b7d78352afbe48649981d83",
+      "independentBlobSha": "9154f533d5fbe6569b7d78352afbe48649981d83",
+      "sha256": "cd5b4a79f5150c5e3ac6435a45943e17c48d85755a7e5f9028d70da5401b8f3f",
+      "verifiedAt": "2026-12-10T08:07:40.268674+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/shin-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/shin-front.webp",
+      "sha": "a5a62506359c25a0a14c38c78966bbeac65fac39",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6498,
+      "treeBlobSha": "a5a62506359c25a0a14c38c78966bbeac65fac39",
+      "gitHashObjectSha": "a5a62506359c25a0a14c38c78966bbeac65fac39",
+      "independentBlobSha": "a5a62506359c25a0a14c38c78966bbeac65fac39",
+      "sha256": "5ae5fc54bc824d5264b3328a30274f480b47405c9ee246d7f7941b658d6d0f10",
+      "verifiedAt": "2026-12-10T08:07:40.278902+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/foot-front.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/foot-front.webp",
+      "sha": "7bc48e20ee5da906dbaf46ea519e808d51dbb280",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2752,
+      "treeBlobSha": "7bc48e20ee5da906dbaf46ea519e808d51dbb280",
+      "gitHashObjectSha": "7bc48e20ee5da906dbaf46ea519e808d51dbb280",
+      "independentBlobSha": "7bc48e20ee5da906dbaf46ea519e808d51dbb280",
+      "sha256": "57840a16ccee00250978f85c85871730a5a1d044c6fe92a39bc3ad542e370ed0",
+      "verifiedAt": "2026-12-10T08:07:40.284626+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-back.webp",
+      "sha": "59a62781b43b7450cd385c9cf3955a36d6a3d758",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 6532,
+      "treeBlobSha": "59a62781b43b7450cd385c9cf3955a36d6a3d758",
+      "gitHashObjectSha": "59a62781b43b7450cd385c9cf3955a36d6a3d758",
+      "independentBlobSha": "59a62781b43b7450cd385c9cf3955a36d6a3d758",
+      "sha256": "dc2ae8eb254985ac4ff31e5eea455356366bb55da541b3863765db0a71a6334e",
+      "verifiedAt": "2026-12-10T08:07:40.290845+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/shin-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/shin-back.webp",
+      "sha": "3a963888f4782afeac8bd76d4e4af3e432639147",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 5610,
+      "treeBlobSha": "3a963888f4782afeac8bd76d4e4af3e432639147",
+      "gitHashObjectSha": "3a963888f4782afeac8bd76d4e4af3e432639147",
+      "independentBlobSha": "3a963888f4782afeac8bd76d4e4af3e432639147",
+      "sha256": "121ff1f8eed41b43c448da0cfc7124b1363eee9fa420c833b09a74035342b450",
+      "verifiedAt": "2026-12-10T08:07:40.298941+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/foot-back.webp",
+      "kind": "body",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/foot-back.webp",
+      "sha": "365847332ba6b4a6716185b616e1f53521e96814",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 3192,
+      "treeBlobSha": "365847332ba6b4a6716185b616e1f53521e96814",
+      "gitHashObjectSha": "365847332ba6b4a6716185b616e1f53521e96814",
+      "independentBlobSha": "365847332ba6b4a6716185b616e1f53521e96814",
+      "sha256": "f6011083e86567bb3701095ce58ff88f2d959383584c505b26b0d75bcdff05a6",
+      "verifiedAt": "2026-12-10T08:07:40.304452+00:00"
+    },
+    {
+      "path": "/game/assets/v3/actors/yautja/hunter/body/young/parts/head.webp",
+      "kind": "head",
+      "file": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/head.webp",
+      "sha": "d5f39c795c46293363ac6daeb9e0650ef492094f",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 15110,
+      "treeBlobSha": "d5f39c795c46293363ac6daeb9e0650ef492094f",
+      "gitHashObjectSha": "d5f39c795c46293363ac6daeb9e0650ef492094f",
+      "independentBlobSha": "d5f39c795c46293363ac6daeb9e0650ef492094f",
+      "sha256": "08fc005377f5c438b7f5a5ed616d7e23e15e6c092273e4e4bc290dbe57d91893",
+      "verifiedAt": "2026-12-10T08:07:40.310162+00:00"
+    },
+    {
+      "path": "/game/customisation/biomasks/rig-heads/young-legacy-clan.webp",
+      "kind": "head",
+      "file": "public/game/customisation/biomasks/rig-heads/young-legacy-clan.webp",
+      "sha": "1f3205c5cdc18510938b13e2339fd0ec8089b280",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 12572,
+      "treeBlobSha": "1f3205c5cdc18510938b13e2339fd0ec8089b280",
+      "gitHashObjectSha": "1f3205c5cdc18510938b13e2339fd0ec8089b280",
+      "independentBlobSha": "1f3205c5cdc18510938b13e2339fd0ec8089b280",
+      "sha256": "fec104f839f6162c20c8a184307135bee78198b1134a3731a666ac0a5d560fd5",
+      "verifiedAt": "2026-12-10T08:07:40.315112+00:00"
+    },
+    {
+      "path": "/game/sprites/v62/masks/jungle.png",
+      "kind": "mask",
+      "file": "public/game/sprites/v62/masks/jungle.png",
+      "sha": "1b8a159cc88b2b34fe5aa1ae3e5e1c2452f539dd",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 2624929,
+      "treeBlobSha": "1b8a159cc88b2b34fe5aa1ae3e5e1c2452f539dd",
+      "gitHashObjectSha": "1b8a159cc88b2b34fe5aa1ae3e5e1c2452f539dd",
+      "independentBlobSha": "1b8a159cc88b2b34fe5aa1ae3e5e1c2452f539dd",
+      "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709",
+      "verifiedAt": "2026-12-10T08:07:40.359138+00:00"
+    },
+    {
+      "path": "/game/sprites/v62/masks/city.png",
+      "kind": "mask",
+      "file": "public/game/sprites/v62/masks/city.png",
+      "sha": "5e135658f324f48d40c617c70c765be94ad4c7e0",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 1959679,
+      "treeBlobSha": "5e135658f324f48d40c617c70c765be94ad4c7e0",
+      "gitHashObjectSha": "5e135658f324f48d40c617c70c765be94ad4c7e0",
+      "independentBlobSha": "5e135658f324f48d40c617c70c765be94ad4c7e0",
+      "sha256": "012836522b6e78090d272d26cc452c61050df6d3cb71148862b26959a608ca12",
+      "verifiedAt": "2026-12-10T08:07:40.380195+00:00"
+    },
+    {
+      "path": "/game/sprites/v62/masks/feral.png",
+      "kind": "mask",
+      "file": "public/game/sprites/v62/masks/feral.png",
+      "sha": "75cdda9666f1bee51012e438474842908d62179e",
+      "group": "native",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 1609827,
+      "treeBlobSha": "75cdda9666f1bee51012e438474842908d62179e",
+      "gitHashObjectSha": "75cdda9666f1bee51012e438474842908d62179e",
+      "independentBlobSha": "75cdda9666f1bee51012e438474842908d62179e",
+      "sha256": "ceba366a222414c5e078baa16b02ac5d1e010a641368e56a4c14ba3bf2e9aebc",
+      "verifiedAt": "2026-12-10T08:07:40.400097+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/thigh-back.png",
+      "kind": "body",
+      "slot": "thigh-back",
+      "partId": "observations-spiked-tail-thigh-back",
+      "sha": "bd88591fda3d08ad2f923bba950a4f879589e5b9",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 54142,
+      "treeBlobSha": "bd88591fda3d08ad2f923bba950a4f879589e5b9",
+      "gitHashObjectSha": "bd88591fda3d08ad2f923bba950a4f879589e5b9",
+      "independentBlobSha": "bd88591fda3d08ad2f923bba950a4f879589e5b9",
+      "sha256": "9d04fb3a6aa9fe0e014136d68da1647227c169611587b0bc604b8699ec787e04",
+      "verifiedAt": "2026-12-10T08:07:40.406178+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/shin-back.png",
+      "kind": "body",
+      "slot": "shin-back",
+      "partId": "observations-spiked-tail-shin-back",
+      "sha": "0c23ce5d2b4fb67e0444e8265e751a562b3eb731",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 50246,
+      "treeBlobSha": "0c23ce5d2b4fb67e0444e8265e751a562b3eb731",
+      "gitHashObjectSha": "0c23ce5d2b4fb67e0444e8265e751a562b3eb731",
+      "independentBlobSha": "0c23ce5d2b4fb67e0444e8265e751a562b3eb731",
+      "sha256": "3cd4a90cab10e538fdca1c7dc4bae730a8132e8b54340614d92a7a0a1ad26afa",
+      "verifiedAt": "2026-12-10T08:07:40.411146+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/foot-back.png",
+      "kind": "body",
+      "slot": "foot-back",
+      "partId": "observations-spiked-tail-foot-back",
+      "sha": "291f62bd268ce443a2665ab78db124fb1db741eb",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 18423,
+      "treeBlobSha": "291f62bd268ce443a2665ab78db124fb1db741eb",
+      "gitHashObjectSha": "291f62bd268ce443a2665ab78db124fb1db741eb",
+      "independentBlobSha": "291f62bd268ce443a2665ab78db124fb1db741eb",
+      "sha256": "d6499b3f7bae23f07b4a717883518de113abb2b30fd0d512dcbfd6d762a463e7",
+      "verifiedAt": "2026-12-10T08:07:40.417182+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+      "kind": "body",
+      "slot": "upper-arm-back",
+      "partId": "observations-spiked-tail-upper-arm-back",
+      "sha": "82fe2b4a65b85f318f8973a8d563b16e366068c6",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 31475,
+      "treeBlobSha": "82fe2b4a65b85f318f8973a8d563b16e366068c6",
+      "gitHashObjectSha": "82fe2b4a65b85f318f8973a8d563b16e366068c6",
+      "independentBlobSha": "82fe2b4a65b85f318f8973a8d563b16e366068c6",
+      "sha256": "ccb55dc9a67e62d2f04e84d399303fedadfa5db7031ef2974a5fc4f29a0c58f2",
+      "verifiedAt": "2026-12-10T08:07:40.422098+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/forearm-back.png",
+      "kind": "body",
+      "slot": "forearm-back",
+      "partId": "observations-spiked-tail-forearm-back",
+      "sha": "e5694fdba85567e5d923c3a21f0c5698ea343d56",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 25251,
+      "treeBlobSha": "e5694fdba85567e5d923c3a21f0c5698ea343d56",
+      "gitHashObjectSha": "e5694fdba85567e5d923c3a21f0c5698ea343d56",
+      "independentBlobSha": "e5694fdba85567e5d923c3a21f0c5698ea343d56",
+      "sha256": "962d5541108ff391c1f935b1f669d047b488f5e365029612e985ba36d67203b3",
+      "verifiedAt": "2026-12-10T08:07:40.426932+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/torso.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/torso.png",
+      "kind": "body",
+      "slot": "torso",
+      "partId": "observations-spiked-tail-torso",
+      "sha": "86f89d29fd2d6896ad6f788ca993e5a2b46ef9fe",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 123663,
+      "treeBlobSha": "86f89d29fd2d6896ad6f788ca993e5a2b46ef9fe",
+      "gitHashObjectSha": "86f89d29fd2d6896ad6f788ca993e5a2b46ef9fe",
+      "independentBlobSha": "86f89d29fd2d6896ad6f788ca993e5a2b46ef9fe",
+      "sha256": "76c061ac37893e11345e16f8eb219098d35a0d9999b9e7224fde421615584296",
+      "verifiedAt": "2026-12-10T08:07:40.432276+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/pelvis.png",
+      "kind": "body",
+      "slot": "pelvis",
+      "partId": "observations-spiked-tail-pelvis",
+      "sha": "38ad86fc68d823de7b0859044a3a975ec80b6871",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 74798,
+      "treeBlobSha": "38ad86fc68d823de7b0859044a3a975ec80b6871",
+      "gitHashObjectSha": "38ad86fc68d823de7b0859044a3a975ec80b6871",
+      "independentBlobSha": "38ad86fc68d823de7b0859044a3a975ec80b6871",
+      "sha256": "3f2970b41eb86b4559ae9aa39062afc81c8fb1b2013572200213883fd6019d1d",
+      "verifiedAt": "2026-12-10T08:07:40.437656+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/thigh-front.png",
+      "kind": "body",
+      "slot": "thigh-front",
+      "partId": "observations-spiked-tail-thigh-front",
+      "sha": "da1d814b74cba7cd5b5d0bddeb7ce893c2ec410f",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 56823,
+      "treeBlobSha": "da1d814b74cba7cd5b5d0bddeb7ce893c2ec410f",
+      "gitHashObjectSha": "da1d814b74cba7cd5b5d0bddeb7ce893c2ec410f",
+      "independentBlobSha": "da1d814b74cba7cd5b5d0bddeb7ce893c2ec410f",
+      "sha256": "720ca68a042ceb00d2d95d954bf111dcd6b3dd54cb2a953199540fd3b76eb3d7",
+      "verifiedAt": "2026-12-10T08:07:40.442511+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/shin-front.png",
+      "kind": "body",
+      "slot": "shin-front",
+      "partId": "observations-spiked-tail-shin-front",
+      "sha": "301c225ce9f26808f53a29e6252e370a21d04bda",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 50094,
+      "treeBlobSha": "301c225ce9f26808f53a29e6252e370a21d04bda",
+      "gitHashObjectSha": "301c225ce9f26808f53a29e6252e370a21d04bda",
+      "independentBlobSha": "301c225ce9f26808f53a29e6252e370a21d04bda",
+      "sha256": "8f9842efc31a36272e12d14d2c4330efc956e90391a55a28c510cd1cd0926786",
+      "verifiedAt": "2026-12-10T08:07:40.447668+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/foot-front.png",
+      "kind": "body",
+      "slot": "foot-front",
+      "partId": "observations-spiked-tail-foot-front",
+      "sha": "d50d902e9c8540ae075c8888db1df7471b7171d2",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 18335,
+      "treeBlobSha": "d50d902e9c8540ae075c8888db1df7471b7171d2",
+      "gitHashObjectSha": "d50d902e9c8540ae075c8888db1df7471b7171d2",
+      "independentBlobSha": "d50d902e9c8540ae075c8888db1df7471b7171d2",
+      "sha256": "fb5c0b08eec5379bf5f0fe8bca65ff8d91db59d24e631f5bb56156a6b4fca259",
+      "verifiedAt": "2026-12-10T08:07:40.452402+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+      "kind": "body",
+      "slot": "upper-arm-front",
+      "partId": "observations-spiked-tail-upper-arm-front",
+      "sha": "a04d0b21d90051f6717f6845aef0308cbc833105",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 29574,
+      "treeBlobSha": "a04d0b21d90051f6717f6845aef0308cbc833105",
+      "gitHashObjectSha": "a04d0b21d90051f6717f6845aef0308cbc833105",
+      "independentBlobSha": "a04d0b21d90051f6717f6845aef0308cbc833105",
+      "sha256": "fb6dd24df4f1bffa068ad474d0a0250a6508068c766ac47d2df69a822a2c484c",
+      "verifiedAt": "2026-12-10T08:07:40.457352+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/forearm-front.png",
+      "kind": "body",
+      "slot": "forearm-front",
+      "partId": "observations-spiked-tail-forearm-front",
+      "sha": "6f2f2d30a632bab4ab8184cdfa2a9bdd9778256d",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 25299,
+      "treeBlobSha": "6f2f2d30a632bab4ab8184cdfa2a9bdd9778256d",
+      "gitHashObjectSha": "6f2f2d30a632bab4ab8184cdfa2a9bdd9778256d",
+      "independentBlobSha": "6f2f2d30a632bab4ab8184cdfa2a9bdd9778256d",
+      "sha256": "f947e452d0ed394ff556327f74e713b3ce87e4f6cda3d9bb9b88d13bf71f1697",
+      "verifiedAt": "2026-12-10T08:07:40.461892+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/head.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/head.png",
+      "kind": "body",
+      "slot": "head",
+      "partId": "observations-spiked-tail-head",
+      "sha": "41982e6c3a461c4598fb838a441c12506cc9bee8",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 87952,
+      "treeBlobSha": "41982e6c3a461c4598fb838a441c12506cc9bee8",
+      "gitHashObjectSha": "41982e6c3a461c4598fb838a441c12506cc9bee8",
+      "independentBlobSha": "41982e6c3a461c4598fb838a441c12506cc9bee8",
+      "sha256": "8db830d998fe83476636998f4d913b338f0bfd2b431140a8d74b4e5700b87667",
+      "verifiedAt": "2026-12-10T08:07:40.467017+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/hand-back.png",
+      "kind": "body",
+      "slot": "hand-back",
+      "partId": "observations-spiked-tail-hand-back",
+      "sha": "1d61336e88dbc28b821c5e93b634bfed3c6ceec5",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 13498,
+      "treeBlobSha": "1d61336e88dbc28b821c5e93b634bfed3c6ceec5",
+      "gitHashObjectSha": "1d61336e88dbc28b821c5e93b634bfed3c6ceec5",
+      "independentBlobSha": "1d61336e88dbc28b821c5e93b634bfed3c6ceec5",
+      "sha256": "e57ede957406ff53073ab753d30ac4a25d6f87cd901203c52d53bb752d3819dd",
+      "verifiedAt": "2026-12-10T08:07:40.471626+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/hand-front.png",
+      "kind": "body",
+      "slot": "hand-front",
+      "partId": "observations-spiked-tail-hand-front",
+      "sha": "a294050feee9289dd9381c738e51bc583bcca565",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 13036,
+      "treeBlobSha": "a294050feee9289dd9381c738e51bc583bcca565",
+      "gitHashObjectSha": "a294050feee9289dd9381c738e51bc583bcca565",
+      "independentBlobSha": "a294050feee9289dd9381c738e51bc583bcca565",
+      "sha256": "c40e2ce671e013b869b00d0eb1ee334cc7cb8ca87f362e38e0a2135a8ddb9eb9",
+      "verifiedAt": "2026-12-10T08:07:40.476339+00:00"
+    },
+    {
+      "path": "/assets/user-variants/observations-spiked-tail/mask.png",
+      "file": "public/assets/user-variants/observations-spiked-tail/mask.png",
+      "kind": "mask",
+      "slot": "mask",
+      "partId": "observations-spiked-tail-mask",
+      "sha": "4b5a701b04691413ea9afc11d78d45e5064ba8d6",
+      "group": "modular-spiked-tail",
+      "provenance": {
+        "repository": "darknigthmare/yautja-la-longue-chasse",
+        "ref": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+        "method": "git fetch origin exact blob SHA; no image edits",
+        "storage": "isolated checkout Git object database"
+      },
+      "status": "verified",
+      "bytes": 26067,
+      "treeBlobSha": "4b5a701b04691413ea9afc11d78d45e5064ba8d6",
+      "gitHashObjectSha": "4b5a701b04691413ea9afc11d78d45e5064ba8d6",
+      "independentBlobSha": "4b5a701b04691413ea9afc11d78d45e5064ba8d6",
+      "sha256": "899b115b4505829051afe76834d6f5f5646f2e94759976da2fd556261a017e05",
+      "verifiedAt": "2026-12-10T08:07:40.481339+00:00"
+    }
+  ]
+}

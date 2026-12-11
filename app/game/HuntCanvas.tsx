@@ -6932,13 +6932,13 @@ function drawHunterLayered(
   heavyWearV146?: CustomizationV146["heavyWear"],
   visionSignals?: HunterVisionSignalsV269,
   performanceOwner: object = state,
-): void {
+): HunterRigFrame {
   const activeWeaponId = loadout.weaponIds[state.player.activeWeaponSlot];
   bindHunterMask(performanceOwner, {maskId: appearance.biomaskId, worn: state.player.maskOn && state.phase !== "dead" && state.phase !== "finished",
     now: state.elapsed, opticsNow: getHuntFacePerformance(performanceOwner).maskOpticsNow});
   if (state.paused || state.phase === "dead" || state.phase === "finished") clearHunterMask(performanceOwner);
   if (!externalHunterFrames.has(state)) setHuntFaceIntent(performanceOwner, hunterFaceIntentForPlayer(state.player));
-  withHunterVisionSignalsV269(context, {
+  return withHunterVisionSignalsV269(context, {
     alive: state.phase !== "dead",
     deadFor: state.phase === "dead" ? Math.max(0, state.elapsed - (hunterDeathVisionAtV269.get(performanceOwner) ?? state.elapsed)) : 0,
     mud: 1 - state.mud.thermalVisibility, activeWeaponId,
@@ -6967,7 +6967,7 @@ function drawHunterLayeredParts(
   reducedMotion = false,
   heavyWearV146?: CustomizationV146["heavyWear"],
   performanceOwner: object = state,
-): void {
+): HunterRigFrame {
   const player = state.player;
   const hasPlasmaCaster = loadout.weaponIds.includes("plasma-caster");
   const hasWristblades = loadout.weaponIds.includes("wristblades");
@@ -6994,7 +6994,7 @@ function drawHunterLayeredParts(
     reducedMotion,
     !!assets.flayedHumanV270,
   );
-  if (drawUserHunterInHunt(context, state, loadout, appearance, assets, frame, alpha, reducedMotion)) return;
+  if (drawUserHunterInHunt(context, state, loadout, appearance, assets, frame, alpha, reducedMotion)) return frame;
   const backpack = feralBackpackV253(appearance, frame);
   const fieldWork = currentHuntFieldWorkV112(state, player, reducedMotion);
   const medicomp = sampleMedicompV270(player.medicompTreatment, { reducedMotion });
@@ -7400,11 +7400,14 @@ function drawHunterLayeredParts(
     }
   }
   context.restore();
+  return frame;
 }
 
 function drawHuntMaskLenses(context: CanvasRenderingContext2D, state: GameState, appearance: HunterAppearance,
   frame: HunterRigFrame, reducedMotion: boolean, multiplier = 1, performanceOwner: object = state): number {
-  if (!state.player.maskOn || !appearance.biomaskId || !yautjaMaskHasLensesV267(appearance.biomaskId)) return 0;
+  // Modular masks have their own source identity. A latent native biomaskId
+  // must never project native lens artwork over a different selected shell.
+  if (normalizeUserHunterVariant(appearance.userVariant) || !state.player.maskOn || !appearance.biomaskId || !yautjaMaskHasLensesV267(appearance.biomaskId)) return 0;
   const preferences = normalizeYautjaEffectsPreferences(appearance.effectsV267);
   const flash = sampleHunterMask(performanceOwner, { now: state.elapsed, aiming: state.player.aiming,
     scanning: state.scanPulse > 0, reducedFlashes: reducedMotion,
@@ -7463,6 +7466,7 @@ function drawAimAssist(
   state: GameState,
   loadout: Loadout,
   appearance: HunterAppearance,
+  renderedRigFrame?: HunterRigFrame,
 ): void {
   const player = state.player;
   if (!player.aiming) return;
@@ -7473,10 +7477,10 @@ function drawAimAssist(
   const color = hunterLaserHex(appearance);
   context.save();
   if (!normalizeUserHunterVariant(appearance.userVariant) && player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
-    const frame = solvePlayerRigFrame(state, player,
+    const frame = renderedRigFrame ?? solvePlayerRigFrame(state, player,
       hunterWeaponUsesHandAim(activeWeaponId) || resolveWeaponModelGameplay(activeWeaponId,
         selectedProducedArsenal(appearance, activeWeaponId)?.id).rangedPrimary ? player.aimAngle : undefined,
-      hunterModelUsesWristAimV275(activeWeaponId, appearance) ? wristCannonAimAngle(state) : undefined);
+      hunterModelUsesWristAimV275(activeWeaponId, appearance) ? wristCannonAimAngle(state) : undefined, appearance);
     const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId, appearance.biomaskFitsV1), target);
     context.strokeStyle = color;
     context.fillStyle = color;
@@ -9719,22 +9723,25 @@ function renderGame(
       const bottom = Math.max(cloakBounds.y + cloakBounds.height, carry.anchor.y + 8);
       Object.assign(cloakBounds, { x: left, y: top, width: right - left, height: bottom - top });
     }
+    // The emissive mask pass and laser must reuse the exact visible skeleton,
+    // including mounted projection, reduced-motion actions and carried anatomy.
+    let renderedRigFrame: HunterRigFrame | undefined;
     compositeHunterCloak(unwrapVisionCanvasContext(context), {
       bounds: cloakBounds,
       profile: cloakProfile, amount: vision === "normal" ? visibleCloakAmount : 0, now: state.elapsed,
       reduceMotion: reducedMotion, rupture: facePerformance.cloakRupture,
       drawHunter(target) {
         const spectral = createVisionCanvasContext(target, vision);
-        withVisionSignature(spectral, { material: "yautja", mud: 1 - state.mud.thermalVisibility }, () =>
+        renderedRigFrame = withVisionSignature(spectral, { material: "yautja", mud: 1 - state.mud.thermalVisibility }, () =>
           drawHunterLayered(spectral, renderedHunterState, loadout, appearance, assets, 1, reducedMotion, heavyWearV146, undefined, state));
       },
     });
     // A lens flash is emissive, including while the physical mask is camouflaged.
-    if (assets.hunterMask && visibleCloakAmount > 0) {
-      drawHuntMaskLenses(context, renderedHunterState, appearance, solvePlayerRigFrame(renderedHunterState), reducedMotion, visibleCloakAmount * .92, state);
+    if (assets.hunterMask && visibleCloakAmount > 0 && renderedRigFrame) {
+      drawHuntMaskLenses(context, renderedHunterState, appearance, renderedRigFrame, reducedMotion, visibleCloakAmount * .92, state);
     }
     if (riderPoseV1) context.restore();
-    drawAimAssist(context, state, loadout, appearance);
+    drawAimAssist(context, state, loadout, appearance, renderedRigFrame);
     drawHuntFieldGadgetsV1(context, assets.huntSupportV1 ?? {}, state,
       solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.handGrip);
     drawHuntScoutTargetV4(context, state);

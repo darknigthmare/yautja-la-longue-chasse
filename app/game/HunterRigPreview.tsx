@@ -4,6 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantById, userHunterVariantLayers } from "./userHunterVariants";
+import { biomaskInspectionAllowsUserSlotV1, type HunterInspectionModeV1 } from "./hunterBiomaskInspectionV1";
 import HunterFaceLayer from "./HunterFaceLayer";
 import HunterMaskEyeOverlay from "./HunterMaskEyeOverlay";
 import type { YautjaFaceSampleV267 } from "./facialPerformanceV267";
@@ -94,6 +95,8 @@ export interface HunterRigPreviewProps {
   armorId: ArmorId;
   /** Unarmoured residents reuse the same anatomical animation without acquiring a kit. */
   showNativeArmor?: boolean;
+  /** Transient anatomy/biomask inspection; does not modify the owned appearance or loadout. */
+  inspectionMode?: HunterInspectionModeV1;
   weaponIds: readonly WeaponId[];
   gearIds?: readonly GearId[];
   size?: number | string;
@@ -395,6 +398,7 @@ export function HunterRigPreview({
   appearance,
   armorId,
   showNativeArmor = true,
+  inspectionMode,
   weaponIds,
   gearIds = [],
   size = 240,
@@ -433,6 +437,7 @@ export function HunterRigPreview({
   dreadAngles,
   facePerformance,
 }: HunterRigPreviewProps) {
+  const inspectingBiomask = inspectionMode === "biomask";
   const viewportRef = useRef<HTMLDivElement>(null);
   const [viewport, setViewport] = useState<HunterPreviewViewport | null>(null);
   const [failedAccessoryCuts, setFailedAccessoryCuts] = useState<Readonly<Record<string, true>>>({});
@@ -569,15 +574,17 @@ export function HunterRigPreview({
   const boneMatrix = (boneId: HunterRigBoneId) =>
     relativeBoneMatrix(frame, BIND_FRAME, boneId);
   const [failedUserAssets, setFailedUserAssets] = useState<Readonly<Record<string, true>>>({});
+  const [userAssetRetryAttempt, setUserAssetRetryAttempt] = useState(0);
   const selectedUserVariant = userHunterVariantById(normalizeUserHunterVariant(appearance.userVariant)?.variantId);
   const replacesBackpack = feralBackpackSelectedV253(appearance);
-  const gripHands = mountedGripHands ? mountedGripHandSelections(appearance) : [];
-  const bodyProfile = mountedBodyProfileAmount > 0 && rigFrame ? mountedBodyProfileFor(appearance) : null;
+  const gripHands = !inspectingBiomask && mountedGripHands ? mountedGripHandSelections(appearance) : [];
+  const bodyProfile = !inspectingBiomask && mountedBodyProfileAmount > 0 && rigFrame ? mountedBodyProfileFor(appearance) : null;
   const renderedCasterEntry = weaponIds.includes("plasma-caster") && producedCaster
     ? selectedProducedArsenal(appearance, "plasma-caster") : null;
   const userLayers = mountedBodyProfileLayers(userHunterVariantLayers(appearance, frame, maskWorn,
     renderedCasterEntry ? [renderedCasterEntry.id] : []), frame, bodyProfile, mountedBodyProfileAmount)
     .filter(layer => {
+      if (inspectingBiomask) return biomaskInspectionAllowsUserSlotV1(layer.part.slot);
       if (layer.part.slot === "gauntlet-front" || layer.part.slot === "gauntlet-back") return showGauntlet;
       return showArmor || userHunterColorDescriptor(appearance, layer.part).channel !== "armor";
     })
@@ -588,11 +595,13 @@ export function HunterRigPreview({
     .map(layer => {
       const grip = gripHands.find(hand => hand.asset.sourcePartId === layer.part.id)?.asset;
       if (grip) return { ...layer, part: { ...layer.part, src: grip.src, placement: grip.placement } };
-      return userMaskFrame && layer.part.slot === "mask" && layer.part.id === userMaskFrame.partId
+      return !inspectingBiomask && userMaskFrame && layer.part.slot === "mask" && layer.part.id === userMaskFrame.partId
         ? { ...layer, part: { ...layer.part, src: userMaskFrame.src, placement: userMaskFrame.placement } } : layer;
     });
   const userVariantFailed = userLayers.some(layer => failedUserAssets[layer.part.src]);
-  const userVariantActive = !!selectedUserVariant && !userVariantFailed;
+  // Inspection must never replace a missing selected head/body with another
+  // anatomy. The normal preview retains its existing recoverable fallback.
+  const userVariantActive = !!selectedUserVariant && (inspectingBiomask || !userVariantFailed);
   const userLayerGroups = new Map<string, typeof userLayers>();
   for (const layer of userLayers.filter(layer => hunterMountedBoneVisible(layer.part.bone, layerVisibility))) {
     const group = userLayerGroups.get(layer.part.id);
@@ -600,10 +609,10 @@ export function HunterRigPreview({
     else userLayerGroups.set(layer.part.id, [layer]);
   }
   if (userVariantActive) frame = retargetUserHunterRigFrame(appearance, frame);
-  const backpack = feralBackpackV253(appearance, frame);
-  const scabbard = goldenAngelScabbardV252(appearance, weaponIds, frame,
+  const backpack = inspectingBiomask ? null : feralBackpackV253(appearance, frame);
+  const scabbard = inspectingBiomask ? null : goldenAngelScabbardV252(appearance, weaponIds, frame,
     { activeWeaponId: carriedWeaponId, handsOccupied: mountedCarry });
-  const stowedWeapons = mountedCarry ? mountedHunterCarryLayers(appearance,
+  const stowedWeapons = !inspectingBiomask && mountedCarry ? mountedHunterCarryLayers(appearance,
     scabbard ? weaponIds.filter(id => id !== "sword") : weaponIds, frame) : [];
   if (hunterMountedBoneVisible("torso", layerVisibility)) {
     if (backpack) includeFrameLayer(backpack.matrix, backpack.sourceVisibleBounds);
@@ -680,7 +689,8 @@ export function HunterRigPreview({
         : 0.9;
   const resolvedLabel =
     label ??
-    (userVariantActive ? `${selectedUserVariant?.name} — personnage modulaire d’après votre référence.` : `${buildAccessibleLabel({
+    (inspectingBiomask ? `Inspection du biomask sur l’anatomie sélectionnée${selectedUserVariant ? ` : ${selectedUserVariant.name}. Les éléments déjà peints dans les pièces restent visibles.` : "."}`
+      : userVariantActive ? `${selectedUserVariant?.name} — personnage modulaire d’après votre référence.` : `${buildAccessibleLabel({
       appearance,
       armorId,
       weaponIds,
@@ -781,16 +791,58 @@ export function HunterRigPreview({
   const maskLayerDepth = (original: number) => maskDepthOffset === 0 ? original : original - 70;
   const maskStack = (children: React.ReactNode) => maskDepthOffset === 0 ? children
     : <span data-biomask-depth-v1 style={{ ...fullCanvasImage, zIndex: 70 + maskDepthOffset }}>{children}</span>;
-  const ports = !userVariantActive && maskWorn && appearance.biomaskId ? hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId, appearance.biomaskFitsV1) : null;
+  const ports = !inspectingBiomask && !userVariantActive && maskWorn && appearance.biomaskId ? hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId, appearance.biomaskFitsV1) : null;
   const laserRays = ports && aiming && showsCaster ? hunterLaserRays(ports, reticle) : null;
   if (framing === "contain") {
     if (!userVariantActive && maskWorn && appearance.biomaskId) includeFrameLayer(maskMatrix, maskPlacement);
     for (const point of ports ?? []) includeFrameLayer(translation(0, 0), { x: point.x - 3, y: point.y - 3, width: 6, height: 6 });
     // Include the reticle's pulse and glow, as well as the ray endpoint.
-    if (aiming && showsCaster) includeFrameLayer(translation(0, 0), { x: reticle.x - 25, y: reticle.y - 25, width: 50, height: 50 });
+    if (!inspectingBiomask && aiming && showsCaster) includeFrameLayer(translation(0, 0), { x: reticle.x - 25, y: reticle.y - 25, width: 50, height: 50 });
   }
 
-  const contents = (
+  const contents = inspectingBiomask ? (
+    <>
+      {userVariantFailed && <span role="status" data-user-variant-error style={{ position: "absolute", insetInline: 0,
+        bottom: 0, zIndex: 110, background: "#16241ee8", color: "#ffe2ac", fontSize: "12px", padding: "6px" }}>
+        Une pièce sélectionnée n’a pas pu être chargée. Aucune autre anatomie ne la remplace.
+        <button type="button" data-user-variant-retry onClick={() => setUserAssetRetryAttempt(attempt => attempt + 1)}
+          style={{ marginInlineStart: "8px", cursor: "pointer", pointerEvents: "auto" }}>Réessayer les pièces</button>
+      </span>}
+      {userVariantActive && [...userLayerGroups].map(([partId, layers]) => {
+        const blending = layers.length > 1;
+        const images = layers.map(layer => {
+          includeFrameLayer(layer.matrix, layer.part.placement, layer.opacity);
+          const base = registeredLayerBase(layer.part.src, layer.matrix, layer.part.z,
+            `user-variant-${layer.part.slot}`, undefined, blending ? 1 : layer.opacity, layer.part.placement, undefined,
+            () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }),
+            () => setFailedUserAssets(current => {
+              if (!current[layer.part.src]) return current;
+              const next = { ...current };
+              delete next[layer.part.src];
+              return next;
+            }));
+          return <span key={`${layer.renderKey}:retry-${userAssetRetryAttempt}`} data-mounted-body-layer={layer.renderKey}
+            style={blending ? { ...fullCanvasImage, mixBlendMode: "plus-lighter", opacity: layer.opacity } : undefined}>{base}</span>;
+        });
+        return blending ? <span key={partId} data-mounted-body-crossfade={partId}
+          style={{ ...fullCanvasImage, zIndex: layers[0].part.z, isolation: "isolate" }}>{images}</span> : images;
+      })}
+      {!userVariantActive && BODY_LAYER_ORDER.map((partId, index) => {
+        const boneId = HUNTER_BODY_PART_BONES[partId] as HunterRigBoneId;
+        if (!hunterMountedBoneVisible(boneId, layerVisibility)) return null;
+        const matrix = boneMatrix(boneId);
+        const path = hunterBodyPartPath(appearance.bodyMorphId, partId, appearance.headStyleId, wornMask);
+        const placement = hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId);
+        includeFrameLayer(matrix, placement);
+        return registeredLayerBase(path, matrix, 20 + index * 2, `body-${partId}`,
+          hunterBodyPartColorV62(appearance.bodyMorphId, partId, HUNTER_SKIN_FILTERS_V114[appearance.skinId]),
+          undefined, placement, hunterBodyPartClipCssV62(appearance.bodyMorphId, partId));
+      })}
+      {!userVariantActive && hunterMountedBoneVisible("head", layerVisibility) && maskWorn && appearance.biomaskId &&
+        registeredLayerBase(hunterMaskRigPath(appearance.biomaskId), maskMatrix, 70 + maskDepthOffset,
+          `mask-${appearance.biomaskId}`, undefined, undefined, maskPlacement)}
+    </>
+  ) : (
     <>
       {hunterMountedBoneVisible("torso", layerVisibility) && <FeralBackpackLayerV253 layer={backpack} />}
       {hunterMountedBoneVisible("torso", layerVisibility) && <GoldenAngelScabbardLayersV252 assembly={scabbard} />}
@@ -1276,11 +1328,13 @@ export function HunterRigPreview({
         ? `${resolvedLabel} Étude de corpulence ${previewBodyBuildAxesV186.label}, proportions approximatives du sprite déjà présent, non certifiées 1:1.`
         : resolvedLabel}
       data-hunter-rig=""
+      data-inspection-mode={inspectionMode}
       data-rig-version="3"
       data-rig-layer-pass={layerVisibility}
       data-rig-pose-source={rigFrame ? `external-${rigFrameSource}` : "native"}
       data-user-variant={userVariantActive ? selectedUserVariant?.id : undefined}
-      data-user-variant-status={selectedUserVariant ? userVariantFailed ? "asset-error-legacy-fallback" : "modular" : undefined}
+      data-user-variant-status={selectedUserVariant ? userVariantFailed
+        ? inspectingBiomask ? "asset-error-selected-anatomy" : "asset-error-legacy-fallback" : "modular" : undefined}
       data-rig-framing={framing}
       data-rig-frame-ready={framing === "contain" ? camera ? "true" : "false" : undefined}
       data-rig-content-bounds={contentBounds ? JSON.stringify(contentBounds) : undefined}
@@ -1294,8 +1348,8 @@ export function HunterRigPreview({
       data-head-style={appearance.headStyleId ?? "reference"}
       data-armor={armorId}
       data-armor-style={appearance.armorStyleId}
-      data-gauntlet-equipped={showGauntlet ? selectedGauntlet?.id ?? "jungle-hunter" : "none"}
-      data-armor-equipped={showArmor ? armorId : "none"}
+      data-gauntlet-equipped={!inspectingBiomask && showGauntlet ? selectedGauntlet?.id ?? "jungle-hunter" : "none"}
+      data-armor-equipped={!inspectingBiomask && showArmor ? armorId : "none"}
       data-gauntlet-visual-validation="individual-v139-rig-blockout-not-film-approved"
       data-gauntlet-rig-registration="back-lower-arm-256x384"
       data-mask={maskWorn ? userVariantActive

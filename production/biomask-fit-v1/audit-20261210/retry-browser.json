@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-12-10T09:31:09Z",
+  "status": "TARGETED_RETRY_CORRECTION_VERIFIED",
+  "recordType": "Transcription of browser metrics observed in this audit session; not an output retroactively attributed to the persisted reproduction script.",
+  "executedAtUtc": null,
+  "executionTimestampNote": "The inline browser probes did not record UTC start/end timestamps. recordedAtUtc is the later evidence-recording time.",
+  "scope": {
+    "component": "HunterRigPreview",
+    "inspectionMode": "biomask",
+    "variantId": "observations-spiked-tail",
+    "expectedSelectedImages": 16,
+    "imageResponses": "Synthetic valid image/png responses of 1 by 1 pixel, generated with sharp in the successful recovery probe.",
+    "originalArtLoaded": false,
+    "visualQualification": false,
+    "canvasRendererExercised": false,
+    "fullGameExercised": false,
+    "sourceUrlsChangedByRetry": false
+  },
+  "source": {
+    "branch": "fix/biomask-bare-anatomy-fit-20261210",
+    "baselineCommit": "38257758c6870b68e0a5063f4f77e03a44a5e851",
+    "before": {
+      "app/game/HunterRigPreview.tsx": "d8e3d2710d544b12c14d6c6e0d58c5e09cdd4c883c389a47a08b20ced84241fd",
+      "tests/biomask-inspection-v1.test.mjs": "e0cc8308a234d638a99b1ea4bfb78500a167c731b4366244f1ad46b9ab138b7c"
+    },
+    "after": {
+      "state": "Working-tree correction on the same baseline; no new commit assigned by this probe.",
+      "app/game/HunterRigPreview.tsx": "3d1ae8480c6632a3d2ae10ac818b885b982774b4d01112dffed942ac5b698774",
+      "tests/biomask-inspection-v1.test.mjs": "5856c206eeee877372c0033ee6cfdaebb511352a96b8ce5d22a721d86ae40f29"
+    }
+  },
+  "environment": {
+    "nodeVersion": "v24.22.3",
+    "browserVersionRecordedByInlineProbe": false,
+    "launchConfigurationSource": "production/biomask-fit-v1/bare-anatomy/bare-final-20261210/report-all.json#browserLaunch",
+    "executablePath": "/tmp/chromium",
+    "headless": true,
+    "args": [
+      "--ash-no-nudges",
+      "--disable-domain-reliability",
+      "--disable-print-preview",
+      "--disk-cache-size=33554432",
+      "--no-default-browser-check",
+      "--no-pings",
+      "--font-render-hinting=none",
+      "--disable-features=AudioServiceOutOfProcess",
+      "--enable-features=SharedArrayBuffer",
+      "--ignore-gpu-blocklist",
+      "--in-process-gpu",
+      "--disable-webgl",
+      "--disable-setuid-sandbox",
+      "--headless='shell'",
+      "--no-sandbox",
+      "--no-zygote",
+      "--disable-dev-shm-usage"
+    ]
+  },
+  "beforeCorrection": {
+    "method": "Bundle the real component with React, serve all 16 selected image URLs as HTTP 503 with Cache-Control no-store, then restore image responses before clicking Retry. Observe after the React update and a 100 ms settling interval.",
+    "before": {
+      "requests": 16,
+      "status": "asset-error-selected-anatomy",
+      "imageCount": 16
+    },
+    "after": {
+      "requests": 16,
+      "status": "modular",
+      "errorShown": 0,
+      "head": {
+        "sameElement": true,
+        "complete": true,
+        "naturalWidth": 0
+      }
+    },
+    "finding": "Retry cleared the error state without remounting an image or issuing a replacement request; the head remained broken."
+  },
+  "afterCorrection": {
+    "method": "Repeat the HTTP 503 failures. Hold new image responses after Retry, observe the pending state, then release valid synthetic 1x1 PNG responses. Assert that all 16 selected images loaded and the head node was replaced.",
+    "before": {
+      "requests": 16,
+      "status": "asset-error-selected-anatomy"
+    },
+    "whileLoading": {
+      "requests": 22,
+      "status": "asset-error-selected-anatomy",
+      "errorShown": 1
+    },
+    "after": {
+      "requests": 32,
+      "status": "modular",
+      "errorShown": 0,
+      "head": {
+        "sameElement": false,
+        "complete": true,
+        "naturalWidth": 1
+      },
+      "loadedImages": 16
+    },
+    "finding": "Retry remounted the unchanged selected sources. The warning stayed visible while requests were pending and cleared only after successful image load events."
+  },
+  "discardedIntermediateProbe": {
+    "status": "ABORTED_NOT_USED_AS_PASSING_EVIDENCE",
+    "reason": "A probe that attempted to return local original artwork stopped with ENOENT for public/assets/user-variants/observations-spiked-tail/thigh-back.png. The successful recovery probe deliberately uses synthetic images and makes no artwork availability claim."
+  },
+  "targetedChecksObserved": {
+    "command": "node --test --test-concurrency=1 tests/biomask-inspection-v1.test.mjs tests/biomask-native-render-fit-v1.test.mjs",
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 1980.028192,
+    "eslint": "Passed for app/game/HunterRigPreview.tsx and tests/biomask-inspection-v1.test.mjs.",
+    "diffCheck": "git diff --check passed."
+  },
+  "reproduction": {
+    "script": "scripts/qa-biomask-retry-v1.mjs",
+    "scriptStatusAtRecording": "Persisted after the inline probes; syntax-checked only. The metrics above belong to the executed inline probes, not a new execution of this file.",
+    "fixedCommand": "CHROMIUM_PATH=/path/to/chromium node scripts/qa-biomask-retry-v1.mjs",
+    "baselineCommand": "BIOMASK_RETRY_QA_SOURCE_ROOT=/path/to/clean-baseline-checkout BIOMASK_RETRY_QA_EXPECT=broken CHROMIUM_PATH=/path/to/chromium node scripts/qa-biomask-retry-v1.mjs",
+    "baselineRequirement": "The other checkout must be at 38257758c6870b68e0a5063f4f77e03a44a5e851 with its locked dependencies available. The script does not reset or modify either checkout.",
+    "optionalLaunchConfig": "BIOMASK_RETRY_QA_LAUNCH_CONFIG points to JSON containing executablePath and args.",
+    "optionalOutput": "BIOMASK_RETRY_QA_REPORT names a new JSON file; an existing report is never overwritten.",
+    "assertions": [
+      "The first 16 image requests fail with HTTP 503.",
+      "Retry issues new requests for the same selected sources and remounts the head image.",
+      "The error status remains present while replacement image responses are held.",
+      "After all responses succeed, 32 image requests have occurred and all 16 images have naturalWidth greater than zero.",
+      "No substitution of another anatomy or artwork qualification is claimed."
+    ]
+  }
+}

@@ -4,6 +4,31 @@ on:
   pull_request:
     paths:
       - 'app/game/biomaskFitProfilesV1.ts'
+      - 'app/game/BiomaskInspectionPreviewV1*'
+      - 'app/game/hunterAnatomyReadinessV1.ts'
+      - 'app/game/data/hunterHeadDistinctRegistrationV1.json'
+      - 'app/game/data/biomaskSocket.json'
+      - 'app/game/facialPerformanceV267.ts'
+      - 'app/globals.css'
+      - 'public/game/sprites/v62/heads/*'
+      - 'public/game/customisation/biomasks/rig-heads/*'
+      - 'scripts/qa-biomask-workbench-v1.mjs'
+      - 'scripts/audit-hunter-head-readiness-v1.mjs'
+      - 'tests/biomask-motion-fit-v1.test.mjs'
+      - 'tests/biomask-head-registration-v2.test.mjs'
+      - 'tests/hunter-distinct-head-facial-v1.test.mjs'
+      - 'tests/hunter-anatomy-readiness-v1.test.mjs'
+      - 'tests/hunter-head-v62.test.mjs'
+      - 'tests/hunter-rig-origin.test.mjs'
+      - 'tests/isles-optics-clock-v272.test.mjs'
+      - 'docs/v62-head-native-measurements.json'
+      - 'scripts/qa-biomask-facial-heads-v2.mjs'
+      - 'tests/yautja-face-*.test.mjs'
+      - 'app/game/hunterBiomaskInspectionV1.ts'
+      - 'app/game/hunterHeadArtV62.ts'
+      - 'public/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-front.webp'
+      - 'public/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-front.webp'
+      - 'public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp'
       - 'app/game/data/biomaskFitCatalogueV1.json'
       - 'app/game/BiomaskFitEditorV1*'
       - 'app/game/hunterVisuals.ts'
@@ -22,11 +47,21 @@ on:
       - 'app/game/save.ts'
       - 'app/game/types.ts'
       - 'app/dev/appearance-exercise.tsx'
+      - 'app/dev/face-fx/lab.tsx'
+      - 'tests/browser/yautja-face-mixer-v269.fixture.tsx'
+      - 'scripts/qa-yautja-face-mixer-v269.mjs'
       - 'tests/biomask-*fit-v1.test.mjs'
       - 'tests/biomask-fit-profiles-v1.test.mjs'
+      - 'tests/biomask-fit-editor-v1.test.mjs'
+      - 'tests/biomask-inspection-v1.test.mjs'
       - 'tests/user-hunter-part-fit-v251.test.mjs'
       - 'tests/biomask-socket-fit.test.mjs'
+      - 'tests/clan-war-gauntlets-v133.test.mjs'
       - 'tsconfig.biomask-fit-v1.json'
+      - 'scripts/qa-biomask-fit-v1.mjs'
+      - 'scripts/qa-biomask-retry-v1.mjs'
+      - 'scripts/qa-biomask-fit-editor-v1.mjs'
+      - 'scripts/audit-biomask-fit-coverage-v1.mjs'
       - '.github/workflows/biomask-fit-v1.yml'
   workflow_dispatch:
 
@@ -51,12 +86,46 @@ jobs:
             /*
             !/*/
             /app/
+            /scripts/qa-biomask-workbench-v1.mjs
+            /scripts/qa-yautja-face-mixer-v269.mjs
+            /scripts/audit-hunter-head-readiness-v1.mjs
+            /scripts/qa-biomask-facial-heads-v2.mjs
+            /tests/biomask-motion-fit-v1.test.mjs
+            /tests/biomask-head-registration-v2.test.mjs
+            /tests/hunter-distinct-head-facial-v1.test.mjs
+            /tests/hunter-anatomy-readiness-v1.test.mjs
+            /tests/hunter-head-v62.test.mjs
+            /tests/hunter-rig-origin.test.mjs
+            /tests/isles-optics-clock-v272.test.mjs
+            /tests/yautja-face-stealth-audio-v267.test.mjs
+            /tests/yautja-face-mixer-v269.test.mjs
+            /tests/yautja-face-restoration.test.mjs
+            /tests/yautja-face-lifecycle-v271.test.mjs
+            /public/game/sprites/v62/heads/
+            /public/game/customisation/biomasks/rig-heads/
+            /docs/v62-head-native-measurements.json
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/head.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/elder/parts/head.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/head.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/head.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/young/parts/head.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/head.webp
             /types/
             /tests/biomask-fit-profiles-v1.test.mjs
+            /tests/biomask-fit-editor-v1.test.mjs
+            /tests/biomask-inspection-v1.test.mjs
             /tests/biomask-modular-fit-v1.test.mjs
             /tests/biomask-native-render-fit-v1.test.mjs
             /tests/biomask-socket-fit.test.mjs
+            /tests/clan-war-gauntlets-v133.test.mjs
             /tests/user-hunter-part-fit-v251.test.mjs
+            /scripts/qa-biomask-fit-v1.mjs
+            /scripts/qa-biomask-retry-v1.mjs
+            /scripts/qa-biomask-fit-editor-v1.mjs
+            /scripts/audit-biomask-fit-coverage-v1.mjs
+            /public/game/assets/v3/actors/yautja/hunter/body/elder/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/feral/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp
             /public/game/amengi-v1/runtime/manifest.json
             /public/game/amengi-v1/production-v2/manifest.json
             /public/game/assets/v15/trophies/manifest.json
@@ -82,6 +151,20 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=4096
         run: node node_modules/typescript/bin/tsc --project tsconfig.biomask-fit-v1.json --pretty false
       - name: Check fitting, persistence and existing limb retargeting
-        run: node --test --test-concurrency=1 tests/biomask-fit-profiles-v1.test.mjs tests/biomask-modular-fit-v1.test.mjs tests/biomask-native-render-fit-v1.test.mjs tests/user-hunter-part-fit-v251.test.mjs
+        run: node --test --test-concurrency=1 tests/biomask-fit-profiles-v1.test.mjs tests/biomask-fit-editor-v1.test.mjs tests/biomask-modular-fit-v1.test.mjs tests/biomask-native-render-fit-v1.test.mjs tests/biomask-inspection-v1.test.mjs tests/user-hunter-part-fit-v251.test.mjs
+      - name: Check motion, source-bound heads and facial performance
+        run: node --test --test-concurrency=1 tests/biomask-motion-fit-v1.test.mjs tests/biomask-head-registration-v2.test.mjs tests/hunter-distinct-head-facial-v1.test.mjs tests/hunter-anatomy-readiness-v1.test.mjs tests/hunter-head-v62.test.mjs tests/hunter-rig-origin.test.mjs tests/isles-optics-clock-v272.test.mjs tests/yautja-face-stealth-audio-v267.test.mjs tests/yautja-face-mixer-v269.test.mjs tests/yautja-face-restoration.test.mjs tests/yautja-face-lifecycle-v271.test.mjs
+      - name: Check browser harness syntax
+        run: |
+          node --check scripts/qa-biomask-fit-v1.mjs
+          node --check scripts/qa-biomask-retry-v1.mjs
+          node --check scripts/qa-biomask-fit-editor-v1.mjs
+          node --check scripts/audit-biomask-fit-coverage-v1.mjs
+          node --check scripts/qa-biomask-workbench-v1.mjs
+          node --check scripts/audit-hunter-head-readiness-v1.mjs
+          node --check scripts/qa-yautja-face-mixer-v269.mjs
+          node --check scripts/qa-biomask-facial-heads-v2.mjs
       - name: Preserve historical sockets and open mandibles
         run: node --test --test-name-pattern='every wearable|full shells' tests/biomask-socket-fit.test.mjs
+      - name: Preserve adjacent gauntlet equipment and inspection contracts
+        run: node --test tests/clan-war-gauntlets-v133.test.mjs
