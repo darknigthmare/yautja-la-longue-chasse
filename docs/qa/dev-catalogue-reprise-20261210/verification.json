@@ -1,0 +1,68 @@
+{
+  "baseCommit": "78cd94e850deb8d8873b9b5ec7ca0b04c23ed048",
+  "recordedAt": "2026-12-10T13:24:23.523616+00:00",
+  "sourceFiles": [
+    {
+      "path": "app/dev/development-workstreams.ts",
+      "bytes": 6935,
+      "sha256": "b976c9668688cbd8af1fab63f985638d6b9ad718a1abb00c4f4326b50e68dc8c"
+    },
+    {
+      "path": "app/dev/recent-additions-panel.tsx",
+      "bytes": 6266,
+      "sha256": "ab802b895b0ed484e3df80c0bf4ac60a4a5421da9336c41153a2a3b0c612baa1"
+    },
+    {
+      "path": "app/dev/recent-additions.ts",
+      "bytes": 27106,
+      "sha256": "9325d0f7ae38aabe884a34aa0dc7f881391c9e9b189f258eb2b7a7e2dd9c2280"
+    },
+    {
+      "path": "scripts/qa-dev-catalogue-browser-20261210.mjs",
+      "bytes": 11936,
+      "sha256": "725655f31dd8c0e214782f074c2e80d40d447563da677ece9ba2515b0446d47e"
+    },
+    {
+      "path": "tests/dev-travel-recent-additions-20261210.test.mjs",
+      "bytes": 11984,
+      "sha256": "f4254be78ea0c6fb34e32b495cce6c2213551c25f7fc18a6bde630eac5b79ce6"
+    }
+  ],
+  "checks": [
+    {
+      "command": "node --test --test-concurrency=1 tests/dev-travel-recent-additions-20261210.test.mjs tests/dev-travel-hydration.test.mjs tests/dev-travel-destinations.test.mjs",
+      "exitCode": 0,
+      "tests": 25,
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js --max-warnings=0 app/dev/client.tsx app/dev/recent-additions.ts app/dev/recent-additions-panel.tsx app/dev/search.ts app/dev/development-workstreams.ts tests/dev-travel-recent-additions-20261210.test.mjs scripts/qa-dev-catalogue-browser-20261210.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "CHROMIUM_PATH=/tmp/chromium node scripts/qa-dev-catalogue-browser-20261210.mjs",
+      "exitCode": 0,
+      "checks": 9,
+      "report": "report.json"
+    }
+  ],
+  "existingAsset": {
+    "path": "public/game/customisation/parts/v215/ahab-equipment-study-native.png",
+    "bytes": 1863733,
+    "gitBlob": "095d9d544c483a4eaaf851df08a14fb02947d459",
+    "changed": false
+  },
+  "limits": [
+    "No Next production build qualification",
+    "No gameplay or artistic certification",
+    "V113 inventory generation, review and admission still required",
+    "PR statuses are observed at 2026-12-10T13:21:07Z and are not live"
+  ],
+  "initialAttempts": [
+    "Sparse checkout missing the trophy manifests; original tracked manifest inputs were materialized without changing them",
+    "Recovered SSR test expected lowercase datetime; corrected to the actual React SSR dateTime attribute, preserving exact timestamp verification",
+    "System Chromium wrapper did not contain its binary; existing available Chromium selected with CHROMIUM_PATH"
+  ]
+}

@@ -1,4 +1,8 @@
+import { devSearchMatches } from "./search";
+
 export type DevRecentAccess = "session" | "lab" | "campaign" | "reference";
+export type DevRecentFilter = DevRecentAccess | "development" | "all";
+export interface DevRecentFilters { query: string; access: DevRecentFilter }
 
 export const DEV_RECENT_ACCESS_LABELS: Record<DevRecentAccess, string> = {
   session: "Essai temporaire",
@@ -19,7 +23,7 @@ export interface DevRecentAddition {
   action: { destinationId: string; label: string } | { href: string; label: string };
 }
 
-/** Navigation reviewed against main c8345f74 on 10 December 2026.
+/** Navigation reviewed against main 47e43fe3 on 10 December 2026.
  * Presence here describes an entry point, never a new production qualification. */
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
@@ -95,6 +99,51 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     action: { href: "/game/amengi-v1/index.html", label: "Ouvrir le dossier Amengi" },
   },
   {
+    id: "amengi-campaigns", title: "Amengi · Camps et mémoire ancestrale", access: "campaign",
+    summary: "Retrouver les deux arcs natifs : dix parcours Sous les idoles et dix souvenirs de La Première Chasse.",
+    keywords: ["Alpha", "parias", "camps", "Rive des Idoles", "désert", "flash-back", "P01", "A01"],
+    steps: ["Sur le Monde natal, rejoins le seuil du Désert de Verre et choisis Rejoindre la Rive des Idoles. Le départ du littoral propose aussi Suivre la piste des Amengi.", "Accomplis les objectifs de terrain, rejoins la sortie et confirme le rapport pour ouvrir la suite.", "Après la réussite enregistrée de P-M07, rejoins le Mausolée et choisis Revivre La Première Chasse pour ouvrir l’arc ancestral."],
+    scope: "La reprise relance le départ engagé à son insertion. P01 et A01 ont une recette de parcours complet ; les dix-huit autres parcours, les cinématiques et les animations individuelles gardent leurs propres travaux de qualification.",
+    source: "docs/campagne/amengi/INTEGRATION_NATIVE_V2.md",
+    action: { href: "/", label: "Reprendre les arcs Amengi" },
+  },
+  {
+    id: "arsenal-articulated", title: "Arsenal · Pièces et coups articulés", access: "campaign",
+    summary: "Examiner les kits d’armes modulaires et les phases de frappe du fouet Wolf et du tentacule Clan Leader.",
+    keywords: ["arme", "63 kits", "62 modèles", "Wolf", "Clan Leader", "fouet", "tentacule", "mêlée", "pivot"],
+    steps: ["Dans l’armurerie de campagne, ouvre la galerie des armes produites et l’inspecteur du modèle choisi.", "Sur le fouet Wolf ou le tentacule Clan Leader, ouvre Aperçu du coup et compare Coup simple et Coup lourd.", "Mets la lecture en pause ou déplace le curseur pour examiner Préparation, Frappe, Retour et Repos."],
+    scope: "L’aperçu ne dépense aucune ressource. Les 63 kits documentés ne désignent pas tout le catalogue ; les pièces fixes d’Assassin et Warrior et la Capture Jaw conservent leurs limites de raccordement.",
+    source: "production/modular-weapons-20261207/continuation-20261208c.md",
+    action: { href: "/", label: "Rejoindre l’arsenal en campagne" },
+  },
+  {
+    id: "hunt-support-facilities", title: "Soutiens · Volière, drones et mallette Wolf", access: "campaign",
+    summary: "Préparer les éclaireurs aux postes du Clan Ship, choisir leurs zones de reconnaissance et suivre les preuves de terrain avec le molosse.",
+    keywords: ["Falconer", "Witch", "drone", "volière", "reconnaissance", "Wolf", "mallette", "pistage", "chaîne"],
+    steps: ["À bord du Clan Ship, rejoins la volière pour l’animal ailé ou la baie de reconnaissance pour les machines et la mallette Wolf.", "Au poste, relis les réserves, les soins ou recharges et l’affectation avant la sortie. Une opération commencée se reprend au même service.", "En chasse, choisis puis confirme un point pour l’éclaireur. Pour le chien, compare Pister sur une preuve observée et les limites imposées par les obstacles ou la laisse."],
+    scope: "Machines, animal et doses Wolf gardent leurs registres distincts. L’éclaireur Witch reste consommable ; une sélection de point seule n’envoie pas d’ordre. Ces services ne sont pas préremplis par l’essai d’équipement.",
+    source: "docs/gameplay/hunt-support-continuation-v4.md",
+    action: { href: "/", label: "Préparer les soutiens au clan" },
+  },
+  {
+    id: "companion-departure", title: "Compagnons · Des soins à l’embarquement", access: "campaign",
+    summary: "Retrouver le guidage du briefing vers les soins, les quartiers et le véritable quai de départ des partenaires.",
+    keywords: ["triade", "compagnon", "soins", "réserve", "quartier", "alcôve", "amarrage", "embarquement", "V29"],
+    steps: ["Dans le briefing d’une chasse compatible, examine la disponibilité des partenaires et le motif d’un refus de départ.", "Si un résident soigné est sans affectation, utilise Préparer son quartier de départ, puis les commandes réelles d’approche et d’amarrage du Clan Ship.", "Au registre du sas, planifie, finance et confirme l’installation requise. Reviens au briefing après les manœuvres de départ et relis la disponibilité."],
+    scope: "Les soins ne donnent pas automatiquement une place de terrain. Une alcôve déjà équipée suit son inscription existante ; les anciennes triades conservent leurs droits. Le parcours utilise les ressources et sauvegardes de la campagne.",
+    source: "docs/gameplay/preparation-depart-compagnons-v29.md",
+    action: { href: "/", label: "Préparer la triade en campagne" },
+  },
+  {
+    id: "predator-1987", title: "Predator 1987 · Bivouac, filet et feuillage", access: "campaign",
+    summary: "Retrouver les raccords du briefing, du Médicomp et du camp, la veille de Mac et les effets de sortie du filet dans les deux parcours du film.",
+    keywords: ["Dutch", "Jungle Hunter", "Mac", "Hawkins", "vautours", "hélicoptère", "DLC", "candidate.11"],
+    steps: ["Depuis ta campagne, ouvre le Mausolée des Grandes Chasses, puis la première galerie et le masque de Jungle Hunter / Predator.", "Lance la chronique disponible et choisis son parcours humain ou Yautja. Compare les scènes du bivouac, le piège et la réaction du feuillage.", "Utilise pause et reprise pour observer les poses de veille, les oiseaux et les effets synchronisés avec la scène."],
+    scope: "Le lecteur candidate.11 est déclaré dans le catalogue DLC ; son installation et les conditions du Mausolée restent nécessaires. Les 198 images indexées ne constituent ni 198 animations ni une validation artistique intégrale du film.",
+    source: "dlc/predator-1987/v0.4.0/docs/DELIVERY_FILM_CONTINUATION_20261207E.md",
+    action: { href: "/", label: "Rejoindre la chronique Predator" },
+  },
+  {
     id: "childhood", title: "Parcours de vie · Enfance et Bad Blood", access: "campaign",
     summary: "Reprendre les départs par morphotype et origine, les scènes d’enfance et les conséquences de la prédation hors du Code.",
     keywords: ["naissance", "race", "clan", "mentor", "alignement", "justice", "V3"],
@@ -148,15 +197,83 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     source: "docs/campagne/quetes-regionales-v245/forbidden-reserve.md",
     action: { destinationId: "dev-homeworld-open", label: "Ouvrir la traversée libre" },
   },
+  {
+    id: "isles", title: "The Isles · Archipel, Verdant et transports", access: "session",
+    summary: "Retrouver l’archipel, la chasse libre, la chasse inversée et les transports dans leur session temporaire.",
+    keywords: ["îles", "carte", "bus", "ferry", "repaire", "trophées", "V277"],
+    steps: ["Choisis l’archipel ou Verdant, explore la carte avec M et rejoins un arrêt de transport.", "Approche le point d’accès d’un véhicule, utilise G, puis compare le toit du bus et le pont du ferry.", "Rapporte une prise au repaire. Recommencer restaure le départ de l’essai et sa graine."],
+    scope: "Le profil des Îles reste temporaire. Cet accès permet les essais locaux ; une session réseau et la continuité audio ont leurs vérifications distinctes.",
+    source: "docs/gameplay/isles-v277-20261209.md",
+    action: { destinationId: "dev-isles-world", label: "Ouvrir The Isles" },
+  },
+  {
+    id: "clan-war", title: "Guerre des clans · Quatre modes", access: "session",
+    summary: "Accéder aux modes assaut, RTS, Outer Ops et raid classique avec leurs préparatifs et services.",
+    keywords: ["stratégie", "déploiement", "recrutement", "soins", "archives", "doctrine", "radio"],
+    steps: ["Choisis un mode, un théâtre et tes détachements depuis le poste de commandement.", "Compare les doctrines et rassemblements en RTS, les contacts de l’assaut et le dossier radio Outer Ops.", "Ouvre les services de recrutement, de soins et d’archives, puis reviens au terrain."],
+    scope: "Cet exercice garde ses opérations en mémoire. Les archives et conséquences d’une véritable guerre de clan se poursuivent en campagne.",
+    source: "docs/clan-war-four-modes-v147.md",
+    action: { destinationId: "dev-war-operations", label: "Ouvrir le poste de guerre" },
+  },
+  {
+    id: "orbital-signals", title: "Carte stellaire · Douze systèmes", access: "session",
+    summary: "Piloter entre les signaux orbitaux, accomplir leurs gestes à portée et retrouver le carnet de vol.",
+    keywords: ["espace", "vaisseau", "orbital", "balises", "navigation", "galaxie", "journal"],
+    steps: ["Choisis un système, repère un signal et rejoins sa première balise en pilotant.", "Effectue les trois gestes à portée, change de système puis reviens relire le rapport.", "Ouvre un service pour suspendre le vol ; recommencer crée un carnet vierge."],
+    scope: "La coque et le départ sont préparés pour l’essai. Les rapports restent dans cette session et n’accordent pas de progression à une campagne.",
+    source: "docs/qa/orbital-signals-all-systems-20261203.md",
+    action: { destinationId: "dev-orbital-signals", label: "Ouvrir la carte de vol" },
+  },
+  {
+    id: "mount-terrain", title: "Montures · Vol, fouissage et escorte", access: "session",
+    summary: "Comparer les parcours du Razorwing et du Burrow Wyrm, puis accompagner le guide dans une galerie ouverte.",
+    keywords: ["monture", "cavalier", "Razorwing", "Burrow", "galeries", "atterrissage", "tunnel", "BOND"],
+    steps: ["Choisis le Razorwing, décolle vers le courant, franchis l’éperon et pose-toi sur le perchoir.", "Avec le Burrow Wyrm, fouis dans le sol meuble, suis la veine et émerge dans la poche d’argile.", "Essaie Passage du guide : immobilise la monture près de lui, ouvre le tunnel et donne le signal depuis la sortie."],
+    scope: "Ces deux montures sont recrutées à BOND 50 dans l’essai. Leurs sorties et l’escorte restent à accomplir ; aucun recrutement n’est ajouté à la campagne.",
+    source: "docs/campagne/mobilite/MONTURES_TERRAINS_XVIII.md",
+    action: { destinationId: "dev-mount-terrain", label: "Essayer les terrains des montures" },
+  },
+  {
+    id: "vehicles", title: "Véhicules · Apprentissage et échange", access: "session",
+    summary: "Retrouver le hangar des convois, l’engin d’apprentissage et le glisseur du clan avec leur retour au sas.",
+    keywords: ["véhicule", "garage", "glisseur", "pilotage", "marques", "distance", "mobilité"],
+    steps: ["Au hangar, reçois l’engin d’apprentissage confié par le clan et prends une sortie.", "Reviens au sas, rends-le, puis examine l’échange permettant d’obtenir le glisseur du clan.", "Après la conduite, relis le compteur de distance et l’état de l’engin au retour."],
+    scope: "L’essai prépare 500 marques et une marque de pilote. Les dépenses et acquisitions de ce registre temporaire ne modifient pas les véhicules de campagne.",
+    source: "docs/campagne/mobilite/LIVRAISON_DES_FORGES.md",
+    action: { destinationId: "dev-vehicles", label: "Ouvrir le hangar des convois" },
+  },
+  {
+    id: "reference-parts", title: "Ahab · Références et pièces séparées", access: "session",
+    summary: "Retrouver les cinq études de pièces Ahab et leurs photographies dans l’atelier de comparaison.",
+    keywords: ["arme", "équipement", "canon", "armure", "fixations", "assemblage", "fidélité"],
+    steps: ["Choisis une étude et agrandis-la pour comparer silhouette, formes et matières à la photographie de référence.", "Relis les notes sur les fixations masquées, puis ferme l’agrandissement avec Échap ou le bouton."],
+    scope: "Les études visuelles et les pièces équipables conservent leurs états de production propres. La comparaison ne vaut pas validation artistique 1:1.",
+    source: "docs/dev-travel.md",
+    action: { destinationId: "dev-reference-parts", label: "Comparer les pièces Ahab" },
+  },
+  {
+    id: "kennel", title: "Chenil · Adoption, soins et ordres", access: "session",
+    summary: "Rencontrer les responsables du chenil, soigner le chien blessé et essayer les ordres d’un compagnon en chasse.",
+    keywords: ["chien", "compagnon", "pisteur", "adopter", "blessure", "commandes", "soin"],
+    steps: ["Parle au personnel du chenil et compare les choix d’adoption et de soins du chien blessé préparé pour l’essai.", "Choisis le compagnon, ouvre Chasser avec ce compagnon et vérifie les ordres, leurs refus et les commandes de terrain."],
+    scope: "L’essai prépare des marques et un chien blessé. Ce compagnon et ses soins appartiennent à la session temporaire ; le chenil de campagne reste indépendant.",
+    source: "docs/campagne/CHENIL_SPECIALITES_V147.md",
+    action: { destinationId: "dev-kennel", label: "Ouvrir le chenil de test" },
+  },
+  {
+    id: "pit-lab", title: "The Pit · Atelier d’animation", access: "lab",
+    summary: "Rejoindre l’atelier existant pour examiner les poses et les animations des Masques brisés.",
+    keywords: ["combat", "arène", "Masques brisés", "poses", "sprites", "animation"],
+    steps: ["Ouvre l’atelier et compare les poses et les animations proposées.", "Pour suivre le scénario jouable, reprends son accès dans le menu du jeu selon ta progression."],
+    scope: "Ce lien ouvre l’atelier de présentation. Il ne valide pas à lui seul tous les combattants, leurs effets, leurs sons ou les scènes de la campagne.",
+    source: "docs/the-pit/LES_MASQUES_BRISES_V1.md",
+    action: { href: "/pit-lab", label: "Ouvrir l’atelier The Pit" },
+  },
 ];
 
-const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
-
-export function filterDevRecentAdditions(query: string, access: DevRecentAccess | "all" = "all") {
-  const terms = fold(query).trim().split(/\s+/).filter(Boolean);
+export function filterDevRecentAdditions(query: string, access: DevRecentFilter = "all") {
   return DEV_RECENT_ADDITIONS.filter(item => {
     if (access !== "all" && item.access !== access) return false;
-    const text = fold([item.title, item.summary, ...item.keywords, ...item.steps, item.scope].join(" "));
-    return terms.every(term => text.includes(term));
+    return devSearchMatches(query, [item.id, item.title, item.summary, ...item.keywords, ...item.steps, item.scope].join(" "));
   });
 }
