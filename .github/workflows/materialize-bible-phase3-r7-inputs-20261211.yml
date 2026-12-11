@@ -1,0 +1,49 @@
+{
+  "name": "Materialize the two canonical R7 dependencies as one Git blob",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/materialize-bible-phase3-r7-inputs-20261211"
+      ],
+      "paths": [
+        ".github/workflows/materialize-bible-phase3-r7-inputs-20261211.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "write"
+  },
+  "jobs": {
+    "blobs": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 10,
+      "steps": [
+        {
+          "name": "Checkout fixed I6 input declaration",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "11014c2db38928b0743f797b8121c793ac2b68f9",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/scripts/runtime-v113-inputs.json"
+          }
+        },
+        {
+          "name": "Node 24",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Create and read back only the exact R7 closure blob",
+          "env": {
+            "GITHUB_TOKEN": "${{ github.token }}"
+          },
+          "run": "node --input-type=module <<'NODE'\nimport assert from \"node:assert/strict\";\nimport {readFile} from \"node:fs/promises\";\nimport {createHash} from \"node:crypto\";\nimport {execFileSync} from \"node:child_process\";\nconst source=\"11014c2db38928b0743f797b8121c793ac2b68f9\";\nassert.equal(execFileSync(\"git\",[\"rev-parse\",\"HEAD\"],{encoding:\"utf8\"}).trim(),source);\nassert.equal(process.env.GITHUB_REPOSITORY,\"darknigthmare/yautja-la-longue-chasse\");\nconst path=\"scripts/runtime-v113-inputs.json\";\nconst before={bytes:299529,sha256:\"d937cc6d1423ea92c937c59d635d9fd7a55a006fc320e283fba593826d32f514\",sha:\"a159f612c22749dc7227893edd2d293f381def4c\"};\nconst after={bytes:299751,sha256:\"83a48c26c01b3fe0d6d06c4a41be40890e831699867740cd53bdd2dbd469bb82\",sha:\"dee09b66a31774a1c7c400689530faa906706aaf\"};\nconst gitblob=raw=>createHash(\"sha1\").update(Buffer.from(\"blob \"+raw.length+\"\\0\")).update(raw).digest(\"hex\");\nconst digest=raw=>createHash(\"sha256\").update(raw).digest(\"hex\");\nlet raw=await readFile(path);assert.equal(raw.length,before.bytes);assert.equal(gitblob(raw),before.sha);assert.equal(digest(raw),before.sha256);\nconst value=JSON.parse(raw);assert.equal(value.sourceInputs.length,3776);\nconst additions=[\"docs/campagne/approfondissement-systemique-20261207/SYS08-ARMES-MODULES-USURE-RECUPERATION-R6-20261208.md\",\"docs/campagne/approfondissement-systemique-20261207/SYS09-ECONOMIE-PROVENANCE-ATELIERS-R3-20261208.md\"];\nfor(const entry of additions)assert.ok(!value.sourceInputs.includes(entry));\nvalue.sourceInputs=[...new Set([...value.sourceInputs,...additions])].sort();assert.equal(value.sourceInputs.length,3778);\nraw=Buffer.from(JSON.stringify(value,null,2)+\"\\n\");assert.equal(raw.length,after.bytes);assert.equal(gitblob(raw),after.sha);assert.equal(digest(raw),after.sha256);\nconst endpoint=\"https://api.github.com/repos/\"+process.env.GITHUB_REPOSITORY+\"/git/blobs\";\nconst headers={\"Accept\":\"application/vnd.github+json\",\"Authorization\":\"Bearer \"+process.env.GITHUB_TOKEN,\"X-GitHub-Api-Version\":\"2022-11-28\",\"Content-Type\":\"application/json\"};\nconst request=async(url,options={})=>{const response=await fetch(url,{...options,headers,signal:AbortSignal.timeout(30000)});assert.ok(response.ok,\"Git blob HTTP \"+response.status);return response.json();};\nconst made=await request(endpoint,{method:\"POST\",body:JSON.stringify({encoding:\"base64\",content:raw.toString(\"base64\")})});assert.equal(made.sha,after.sha);\nconst checked=await request(endpoint+\"/\"+after.sha);assert.equal(checked.sha,after.sha);assert.deepEqual(Buffer.from(checked.content.replace(/\\s/g,\"\"),\"base64\"),raw);\nconsole.log(JSON.stringify({source,path,before,after,counts:{before:3776,after:3778},scope:\"Git blob only; no tree, commit, ref, admission or qualification update\"}));\nNODE"
+        }
+      ]
+    }
+  }
+}
