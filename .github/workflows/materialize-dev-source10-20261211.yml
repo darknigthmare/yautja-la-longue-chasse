@@ -1,0 +1,42 @@
+{
+  "name": "Materialize the five exact source-ten Dev blobs",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/materialize-dev-source10-20261211"
+      ],
+      "paths": [
+        ".github/workflows/materialize-dev-source10-20261211.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "write"
+  },
+  "concurrency": {
+    "group": "materialize-dev-source10-20261211",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "materialize": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 8,
+      "steps": [
+        {
+          "name": "Use Node 22",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "22"
+          }
+        },
+        {
+          "name": "Verify exact source and patch, create and read back only Git blobs",
+          "env": {
+            "GITHUB_TOKEN": "${{ github.token }}"
+          },
+          "run": "node --input-type=module <<'NODE'\nimport assert from \"node:assert/strict\";\nimport { createHash } from \"node:crypto\";\nconst repo = \"darknigthmare/yautja-la-longue-chasse\";\nconst source = \"36f57f053426b37d22a29c24d566822d1e07a097\";\nconst sourceTree = \"ef980658d279e176c2e783d030c9896c56ea483a\";\nconst sourceParent = \"c5366fea71bd2b9fa360a94ed41920078c763086\";\nconst patchSHA = \"3664bc214f66e3ac51e8e12812da640386ebaa81\";\nconst patchDigest = \"36d84e692854989dc530fc3e5eb257e5e6e2917e7ddf98b0bf01fc27427f9218\";\nconst allowedPaths = [\n  \"app/dev/recent-additions.ts\",\n  \"app/dev/development-workstreams.ts\",\n  \"app/dev/recent-additions-panel.tsx\",\n  \"tests/dev-travel-recent-additions-20261210.test.mjs\",\n  \"scripts/qa-dev-catalogue-browser-20261210.mjs\",\n];\nconst digest = b => createHash(\"sha256\").update(b).digest(\"hex\");\nconst gitSHA = b => createHash(\"sha1\").update(Buffer.from(\"blob \" + b.length + \"\\0\")).update(b).digest(\"hex\");\nasync function api(path, method = \"GET\", data) {\n  assert.ok(path.startsWith(\"/git/blobs\") || (method === \"GET\" && (path.startsWith(\"/git/commits/\") || path.startsWith(\"/contents/\"))));\n  assert.ok(method === \"GET\" || (method === \"POST\" && path === \"/git/blobs\"));\n  const response = await fetch(\"https://api.github.com/repos/\" + repo + path, {\n    method, headers: { Accept: \"application/vnd.github+json\", Authorization: \"Bearer \" + process.env.GITHUB_TOKEN, \"X-GitHub-Api-Version\": \"2022-11-28\" },\n    body: data === undefined ? undefined : JSON.stringify(data), signal: AbortSignal.timeout(30000),\n  });\n  if (!response.ok) throw new Error(\"bounded Git blob request status \" + response.status);\n  return response.json();\n}\nasync function blob(sha) {\n  const item = await api(\"/git/blobs/\" + sha);\n  assert.equal(item.sha, sha);\n  assert.equal(item.encoding, \"base64\");\n  const raw = Buffer.from(item.content, \"base64\");\n  assert.equal(raw.length, item.size);\n  assert.equal(gitSHA(raw), sha);\n  return raw;\n}\nfunction verify(raw, expected) {\n  assert.equal(raw.length, expected.bytes, \"byte count mismatch\");\n  assert.equal(digest(raw), expected.sha256, \"SHA256 mismatch\");\n  assert.equal(gitSHA(raw), expected.sha, \"Git SHA mismatch\");\n}\nasync function main() {\n  const commit = await api(\"/git/commits/\" + source);\n  assert.equal(commit.sha, source);\n  assert.equal(commit.tree.sha, sourceTree);\n  assert.deepEqual(commit.parents.map(p => p.sha), [sourceParent]);\n  const patchRaw = await blob(patchSHA);\n  assert.equal(patchRaw.length, 21029);\n  assert.equal(digest(patchRaw), patchDigest);\n  const patch = JSON.parse(patchRaw.toString(\"utf8\"));\n  assert.equal(patch.schemaVersion, 1);\n  assert.equal(patch.sourceCommit, source);\n  assert.equal(patch.sourceTree, sourceTree);\n  assert.equal(patch.sourceParent, sourceParent);\n  assert.equal(patch.documentPin, source);\n  assert.deepEqual(patch.patches.map(p => p.path), allowedPaths);\n  const manifest = await api(\"/contents/\" + patch.manifest.path + \"?ref=\" + source);\n  assert.equal(manifest.type, \"file\");\n  assert.equal(manifest.sha, \"dee09b66a31774a1c7c400689530faa906706aaf\");\n  assert.equal(patch.manifest.count, 3778);\n  const results = [];\n  for (const entry of patch.patches) {\n    const file = await api(\"/contents/\" + entry.path + \"?ref=\" + source);\n    assert.equal(file.type, \"file\");\n    assert.equal(file.sha, entry.before.sha);\n    const before = await blob(entry.before.sha);\n    verify(before, entry.before);\n    const lines = before.toString(\"utf8\").split(\"\\n\");\n    let previousEnd = -1;\n    for (const hunk of entry.hunks) {\n      assert.ok(Number.isInteger(hunk.start) && hunk.start >= 0 && hunk.start >= previousEnd);\n      assert.ok(hunk.start + hunk.old.length <= lines.length);\n      assert.ok(hunk.old.every(v => typeof v === \"string\") && hunk.lines.every(v => typeof v === \"string\"));\n      assert.deepEqual(lines.slice(hunk.start, hunk.start + hunk.old.length), hunk.old);\n      previousEnd = hunk.start + hunk.old.length;\n    }\n    for (const hunk of [...entry.hunks].reverse()) lines.splice(hunk.start, hunk.old.length, ...hunk.lines);\n    const after = Buffer.from(lines.join(\"\\n\"), \"utf8\");\n    verify(after, entry.after);\n    const created = await api(\"/git/blobs\", \"POST\", { content: after.toString(\"base64\"), encoding: \"base64\" });\n    assert.equal(created.sha, entry.after.sha);\n    const readback = await blob(created.sha);\n    verify(readback, entry.after);\n    assert.ok(readback.equals(after), \"blob readback mismatch\");\n    results.push({ path: entry.path, sha: created.sha, bytes: after.length, sha256: digest(after) });\n  }\n  console.log(JSON.stringify({ sourceCommit: source, documentPin: source, manifestSHA: manifest.sha, inputCount: 3778, patchSHA, blobs: results }));\n}\nawait main().catch(() => { console.error(\"Bounded Dev blob materialization failed\"); process.exitCode = 1; });\nNODE\n"
+        }
+      ]
+    }
+  }
+}
