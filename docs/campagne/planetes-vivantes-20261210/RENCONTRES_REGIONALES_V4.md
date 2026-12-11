@@ -1,10 +1,25 @@
 # Rencontres régionales V4 — suite additive de la faune
 
-**État au gel source local du 11 décembre 2026 : 92 tests unitaires réussis, navigateur et CI en attente.** La base est
-[`2678629878aa8983c9c9f3e447a47a278a08c7bf`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/2678629878aa8983c9c9f3e447a47a278a08c7bf),
-l'admission documentaire de la recharge au camp. Son arbre applicatif est
-`17a5e08f0600498f49af30dc5dcc16878ad19d5b`. Les résultats de cette base restent
-distincts des vérifications à produire pour la V4.
+## État courant qualifié — 11 décembre 2026
+
+Le source correctif **[`d1224cc4a2b20de44df9972c663fe23a199b0552`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d1224cc4a2b20de44df9972c663fe23a199b0552)** est publié et qualifié sur son propre checkout. Son parent `d0029e98` conserve ses échecs historiques ; la base recharge `26786298` n'est pas le source de cette validation V4.
+
+| Contrôle sur d122 | Résultat acquis le 11 décembre 2026 |
+| --- | --- |
+| Régressions planétaires | **513 tests dans 28 suites**, tous réussis ; 513 cas JUnit concordants |
+| Navigateur faune V3 | **56 contrôles**, 10 captures |
+| Navigateur cargo régional | **106 contrôles**, 9 captures |
+| Navigateur recharge Wolf | **111 contrôles**, 7 captures |
+| Navigateur rencontres V4 | **110 contrôles**, **4 cas et 19 PNG** |
+| TypeScript global et vraie production Next | **PASS**, avec smoke HTTP, dans le job raccords indiqué ci-dessous |
+
+Le [run planétaire 48798758118, job 150030802477](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48798758118/job/150030802477) a entièrement réussi. Le [job raccords 150030799432 du run 48798757627](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48798757627/job/150030799432) a réussi le typage de toute l'application, la construction Next de production, le smoke HTTP et ses parcours GameClient propres. Ces parcours ne transforment pas le banc V4 isolé en exploration exhaustive des menus ou de la campagne.
+
+La V4 ne signale aucune erreur JavaScript, console, ressource manquante ou crash ; ses quatre cas partagent 889 empreintes sources stables. Les **cinq vues d'observation montrent les acteurs**. Les **cinq vues de blessure sont masquées par la pause** : la santé réelle et la frame de blessure sont établies par les contrôles natifs et `drawImage`, pas par ces cinq PNG. Les quatre carnets mobiles et la vue du dépôt sont lisibles. Le cargo historique conserve **un 404 console générique sans URL**, non attribué ; aucun « zéro console » global n'est revendiqué.
+
+Les **240 compositions de voie** contrôlées par le domaine ne constituent pas 240 parcours V4 joués. Les préparations de campagne et les placements géométriques du banc restent déclarés ; ses retours sont des abandons, tandis que les extractions physiques sont testées séparément par le moteur natif. Aucune approbation artistique humaine ni fidélité **1:1** n'est attribuée.
+
+L'[admission documentaire séparée](../../qa/current-integration-20261208/README.md), parent de ces notes, conserve le candidat exact `f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514` et les preuves CI. Son contrôle officiel `--check` sur la tête documentaire finale reste **à observer au gel de ces notes**. La [PR #322](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322) reste **en brouillon, sans fusion ni déploiement**.
 
 ## But et périmètre retenu
 
@@ -28,8 +43,7 @@ supplémentaire n'est attribuée aux régions de Vardos III ou de Vardos VII.
 | `common--bad-blood-scout` | Éclaireur Bad Blood nomade | Contact supplémentaire d'un site explicitement hostile |
 
 La provenance des noms et des profils reste le [catalogue existant](../../../app/game/ecologyV8.ts).
-Le tableau des sites du domaine V4 détermine leur implantation avant la
-qualification. La description narrative d'un profil ne constitue pas à elle seule
+Le tableau des sites du domaine V4 détermine leur implantation. La description narrative d'un profil ne constitue pas à elle seule
 une preuve de renforts, de grimpe, de pièges ou de vol de trophée dans cette scène.
 
 ## Implantations du domaine V4
@@ -115,16 +129,32 @@ découvre déjà toutes les suites `tests/planetary-*.test.mjs`. La V4 conserve 
 découverte, le checkout du SHA source exact, l'exécution séquentielle et les journaux
 JUnit séparés. Les suites historiques continuent à être exécutées sous leurs noms.
 
-| Vérification | Point d'entrée | État V4 local |
+| Vérification | Point d'entrée | Résultat sur le source d122 |
 | --- | --- | --- |
-| Liste de contacts, sites, migration et validation des rapports | `tests/planetary-fauna-v4.test.mjs` | 11 tests réussis |
-| Départ, writer, migrations, cargaison et recharge | `tests/planetary-v4-integration.test.mjs` | 7 tests V4 réussis, inclus dans le passage commun de 69 tests |
+| Liste de contacts, sites, migration et validation des rapports | `tests/planetary-fauna-v4.test.mjs` | 11 tests réussis, inclus dans les 513 |
+| Départ, writer, migrations, cargaison et recharge | `tests/planetary-v4-integration.test.mjs` | 7 tests V4 réussis, inclus dans les 513 |
 | Acteurs multiples, scans indépendants, santé/mort, reprises et mauvais hôtes | `tests/planetary-native-fauna-v4.test.mjs` et `tests/helpers/planetary-native-v4.mjs` | 7 tests réussis, dont trois extractions physiques représentatives |
-| Six PNG exacts, cadres, pivots et distinction anticipation/tir réel | `tests/planetary-fauna-sprites-v4.test.mjs` | 5 tests réussis |
-| Observation, blessure, reprise et revisite par l'interface | `scripts/qa-planetary-fauna-browser-v4.mjs` | Qualification CI attendue : trois tentatives locales non qualifiantes |
-| Lint des sources, tests natifs, fixture, recette et entrée `/dev` | Journaux séparés dans les preuves locales | Réussi sur les fichiers ciblés et la recette supervisée finale ; note Babel pour le moteur volumineux |
-| TypeScript de toute l'application et construction Next de production | Contrôles de la future source exacte | À exécuter en CI après publication |
-| Inventaire officiel et admission distincte | Producteurs CI existants et revues des octets | À produire après publication source |
+| Six PNG exacts, cadres, pivots et distinction anticipation/tir réel | `tests/planetary-fauna-sprites-v4.test.mjs` | 5 tests réussis, inclus dans les 513 |
+| Ensemble planétaire et contrats historiques | `tests/planetary-*.test.mjs` | **28 suites / 513 tests PASS**, 513 cas JUnit |
+| Anciens parcours faune, cargo et recharge | Recettes historiques du même job planétaire | **56 / 106 / 111 contrôles PASS** ; le cargo conserve son 404 console générique sans URL |
+| Observation, blessure, reprise et revisite V4 par l'interface | `scripts/qa-planetary-fauna-browser-v4.mjs` | **110 contrôles PASS, quatre cas, 19 PNG** |
+| TypeScript global, vraie production Next et HTTP | [Job 150030799432, run 48798757627](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48798757627/job/150030799432) | **PASS** ; ses parcours GameClient propres sont également réussis |
+| Inventaire officiel et admission distincte | Producteurs CI existants et revues des octets | Candidat d122 exact conservé dans le parent documentaire ; contrôle final `--check` à observer au gel, gardes inchangées |
+
+Le [job planétaire 150030802477](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48798758118/job/150030802477) rattache ces résultats au checkout direct d122. Les quatre cas V4 sont :
+
+| Cas navigateur V4 | Profils supplémentaires exercés | Contrôles | PNG |
+| --- | --- | ---: | ---: |
+| Nivalis-C, région 1 | Deux patrouilleurs distincts | 29 | 6 |
+| Ferrum-6, région 1 | Synthétique ; dépôt et refus de recharge d'un outil plein | 28 | 5 |
+| Acheron-Tau, région 1 | Éclaireur Bad Blood | 26 | 4 |
+| Ferrum-6, région 3 | Drone xénomorphe ; entrée intérieure native | 26 | 4 |
+| Cohérence globale des sources et planches | Quatre cas et 889 empreintes sources concordantes | 1 | — |
+| **Total** | **Quatre cas réussis** | **110** | **19** |
+
+Les scans dépensent l'énergie native et enregistrent les individus ; les attaques blessent les acteurs réels. Le refus de checkpoint, le réessai du candidat exact, le rechargement complet et la revisite conservent leurs identités et conséquences. Les retours de ce banc sont des abandons, pas des extractions physiques. Les préparations de rang, équipement, arrivée antérieure, camps et caches restent déclarées. Les placements après départ ne concernent que la géométrie du joueur, sans injection de santé, d'observation, d'objectifs, d'horloge, d'identité ou de checkpoint.
+
+La relecture distingue **cinq observations visibles** et **cinq blessures masquées par Pause**. Les contrôles natifs et `drawImage` établissent la blessure et sa frame ; les PNG masqués ne valent pas une inspection visuelle de cette pose. Les quatre carnets mobiles et la vue dépôt sont lisibles ; l'absence de débordement horizontal est vérifiée à 320 px. Les fichiers de reprise ne sont pas présentés comme des vues sans surcouche. Aucun nouveau geste de recharge ni accord artistique humain 1:1 n'est déclaré.
 
 La recette navigateur utilise `tests/browser/planetary-fauna-v4.fixture.tsx`.
 Son répertoire est défini par `PLANETARY_FAUNA_V4_QA_OUT` et son navigateur par
@@ -135,15 +165,19 @@ captures, `observed-assets.json` et limites du parcours réellement joué. Chaqu
 scénario dispose de son processus Node/Chromium et d'une garde de 240 secondes ;
 un échec ou un dépassement reste un échec dans l'agrégation.
 L'artefact dédié conserve aussi le journal, même en cas d'échec. La recette finale
-a réussi sa vérification de syntaxe et son lint ; ce contrôle n'est pas un PASS
-du navigateur.
+avait réussi sa vérification de syntaxe et son lint avant publication. Le PASS
+navigateur repose désormais sur les quatre cas complets du run d122, pas sur ces
+seuls contrôles de source.
+
+### Historique local du 11 décembre 2026 — avant publication
 
 Les [preuves locales conservées](v4/validation-20261211/README.md) totalisent
 **92 tests unitaires distincts** : 11 de domaine V4, 7 natifs V4, 5 de sprites et
 69 de raccord et de compatibilité. Ces 69 remplacent les passages précédents de
-23 et de 46 ; ils ne s'y ajoutent pas. Le total attendu de la découverte CI est
-513 tests dans 28 suites si les suites historiques restent inchangées. Ce dernier
-nombre est une attente, pas un résultat CI déjà obtenu.
+23 et de 46 ; ils ne s'y ajoutent pas. Le total attendu de la découverte CI était
+513 tests dans 28 suites si les suites historiques restaient inchangées. Ce nombre
+était alors une attente ; il a ensuite été obtenu et relu dans la CI d122. Les
+92 tests locaux ne s'ajoutent pas aux 513 tests distants.
 
 Le premier parcours navigateur V4 s'est interrompu au quatrième scénario après
 65 contrôles et trois scénarios achevés ; il ne qualifie pas la V4. Les 71 ressources
@@ -155,9 +189,9 @@ isole un processus par scénario et conserve des observations de ressources.
 Le passage V4-02 a ensuite été interrompu après 31 contrôles partiels au second
 patrouilleur de Nivalis, sans rapport final ni cause établie. Le diagnostic natif
 ponctuel de ce double contact a réussi 12 étapes en 3,12 secondes ; il ne teste
-ni le rendu ni le navigateur et ne s'ajoute pas aux 92 tests unitaires. La source
-pourra être publiée en brouillon avec son navigateur explicitement en attente,
-afin d'obtenir la qualification du vrai SHA sur un runner CI indépendant.
+ni le rendu ni le navigateur et ne s'ajoute pas aux 92 tests unitaires. À ce stade,
+la publication en brouillon devait permettre la qualification du vrai SHA sur un
+runner CI indépendant ; le navigateur local restait explicitement non qualifiant.
 La troisième tentative supervisée reste globalement FAILED : Nivalis réussit
 29 contrôles et six captures sans erreur JS/console/ressource manquante, puis
 Ferrum/synth rencontre un crash Chromium après deux contrôles à l'entrée native.
@@ -165,14 +199,18 @@ Les deux derniers cas ne sont pas joués. Le nettoyage est terminé, la cause re
 inconnue et les 31 contrôles partiels ne constituent pas une qualification V4
 complète. Les rapports et journaux diagnostiques sont conservés sans leurs captures.
 
-Les rapports locaux peuvent indiquer `sourceCommit: 26786298…`, car HEAD désigne
-encore la base pendant que la V4 est dans l'arbre de travail. Leurs empreintes de
-fichiers identifient le contenu réellement testé et devront correspondre au futur
-commit source. Aucun résultat V4 n'est imputé au commit de base. Les parcours
-historiques V3, cargaison et recharge rejoués sur la V4 seront rapportés séparément
-lorsqu'ils seront terminés ; les preuves précédentes restent celles de leur source.
+Les rapports locaux peuvent indiquer `sourceCommit: 26786298…`, car HEAD désignait
+encore la base pendant que la V4 était dans l'arbre de travail. Leurs empreintes de
+fichiers identifient le contenu réellement testé. Aucun résultat V4 n'est imputé
+au commit de base. Les parcours historiques V3, cargaison et recharge ont ensuite
+été rejoués sur d122 avec 56/106/111 contrôles réussis ; les preuves précédentes
+restent attachées à leur propre source.
 
-## Qualification de la base conservée
+### Historique distant du 11 décembre 2026 — source d002
+
+Le premier source V4 `d0029e98450a982659b99e319528736cbfd984e3` conserve son échec de qualification : 513 tests et les parcours historiques avaient réussi, puis la garde d'attribution console avait refusé le favicon 404 après les actions de Nivalis. Aucun crash n'est déduit de cet échec CI. Le typage global refusait aussi les affinements du lecteur JSON et de deux fixtures historiques ; Next avait été sauté. Le [correctif ciblé](CORRECTION_CI_V4_20261211.md) a conservé les gardes et ajouté la réponse HTTP 204 à la seule route favicon. Les succès de d122 ne réécrivent ni d002 ni les essais locaux.
+
+## Historique du 11 décembre 2026 — qualification de la base recharge
 
 La [source recharge `359cec26`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/359cec2608c572e363d158f4eb7e42177fb87166)
 a réussi **482 tests dans 24 suites**, puis les parcours faune **56**, cargaison **106**
@@ -190,21 +228,20 @@ Le [job raccords complet](https://github.com/darknigthmare/yautja-la-longue-chas
 et les [capsules](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48779966907/job/149965521064)
 sont également terminés avec succès selon leurs métadonnées API.
 Les [preuves admises de la recharge](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/2678629878aa8983c9c9f3e447a47a278a08c7bf/docs/qa/current-integration-20261208)
-restent inchangées. Ces résultats qualifient la base ; le complément V4 devra être
-rattaché à ses propres sources et preuves.
+restent inchangées. Ces résultats qualifient cette base historique ; les preuves
+V4 acquises ensuite sur d122 sont identifiées séparément dans l'état courant.
 
 ## Publication et limites de portée
 
-La source V4 devra être publiée avant la production de son candidat officiel.
-L'inventaire courant ne sera pas recalculé depuis le checkout local partiel.
-Son éventuel remplacement demandera les octets CI exacts, la comparaison avec la
-base, les revues indépendantes et une admission documentaire séparée. Les gardes
-d'inventaire et leurs assertions restent intactes.
+Le source correctif d122 est publié et possède ses résultats propres. Le candidat officiel a été produit par CI et fait l'objet de revues séparées. Dans le run raccords `48798757627`, le job de vérification `150030799432` est réussi ; le job producteur `150030798613` a conservé le candidat, puis le contrôle de concordance avec l'ancien inventaire commité a échoué. Le run complet n'est donc pas annoncé réussi.
+
+L'[admission documentaire](../../qa/current-integration-20261208/README.md) constitue le parent distinct de ces notes et conserve le candidat exact `f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514` avec ses preuves. Son contrôle officiel `--check` sur la tête documentaire finale reste à observer au gel de ces notes. L'inventaire n'est pas recalculé depuis le checkout local partiel : ses octets CI exacts, leur delta et les revues sont conservés sans modifier les gardes ni leurs assertions.
 
 La suite porte sur des rencontres de reconnaissance, leur identité et leur
 persistance. Les communautés civiles, le commerce, les services, les migrations de
 populations et les quêtes de faction gardent leurs propres travaux de production.
-La PR reste en brouillon pendant ce complément ; aucun déploiement n'est décrit ici.
+La PR #322 reste en brouillon ; aucune fusion ni aucun déploiement n’est déclaré.
 
-Ce bilan décrit le gel local. Les [preuves distantes ultérieures](../../qa/current-integration-20261208/README.md)
-identifient leur SHA source et l'admission correspondante.
+Ce bilan courant qualifie le source d122 dans les limites exposées. Les sections
+historiques conservent les gels locaux, d002 et l'ancienne base avec leurs dates et
+résultats propres ; elles ne décrivent plus une qualification V4 encore à produire.
