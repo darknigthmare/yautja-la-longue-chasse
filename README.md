@@ -4,7 +4,11 @@ Cette branche isolée préserve les octets du ZIP `YAUTJA_HOMEWORLD_233_SPRITES_
 
 ## État
 
-Archive publiée ; relecture binaire distante encore à effectuer. `complete` et `remote_verified` restent faux jusqu’à la fin du contrôle.
+Sauvegarde complète et relecture distante terminée. `complete=true` et `remote_verified=true`.
+
+Les 505 609 499 octets ont été relus depuis GitHub dans un dépôt bare neuf, sans objets partagés, puis comparés octet par octet au ZIP source. Les 61 blocs et le ZIP entier ont passé les contrôles de taille, SHA-256 et empreinte Git ; les 438 membres ont passé les contrôles de taille, SHA-256 et CRC32.
+
+Commit dont le contenu a été relu : `b30706dd40aca1f6109bdd31f95e9ee540e36fea`. La preuve publique détaillée est dans `REMOTE-VERIFICATION.json`. Elle omet les identifiants privés de la source et les chemins locaux du contrôle. Le commit de preuve ne change aucun bloc binaire de l’archive.
 
 ## Contenu
 

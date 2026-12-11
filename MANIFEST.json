@@ -3,9 +3,9 @@
   "repository": "darknigthmare/yautja-la-longue-chasse",
   "branch": "archive/gpt-homeworld-233-original-20261211",
   "prepared_at": "2026-12-11T14:21:16.643625+00:00",
-  "status": "PUBLISHED_AWAITING_REMOTE_READBACK",
-  "complete": false,
-  "remote_verified": false,
+  "status": "REMOTE_BYTES_INDEPENDENTLY_VERIFIED",
+  "complete": true,
+  "remote_verified": true,
   "archive_count": 1,
   "archives": [
     {
@@ -448,11 +448,20 @@
       "member_count": 438,
       "uncompressed_bytes": 512557597,
       "members_manifest": "MEMBERS.json",
-      "complete": false,
-      "remote_verified": false
+      "complete": true,
+      "remote_verified": true
     }
   ],
   "restore_script": "restore_archives.py",
   "original_zip_preserved_without_modification": true,
-  "public_metadata_omits_private_source_identifiers": true
+  "public_metadata_omits_private_source_identifiers": true,
+  "remote_verification": {
+    "payload_commit": "b30706dd40aca1f6109bdd31f95e9ee540e36fea",
+    "verified_at": "2026-12-11T14:34:04.984720+00:00",
+    "proof_file": "REMOTE-VERIFICATION.json",
+    "chunks_verified": 61,
+    "members_verified": 438,
+    "source_bytes_compared": 505609499,
+    "method": "Independent depth-one network fetch into a fresh bare Git repository, followed by byte-for-byte comparison, SHA-256, Git blob identity and all member CRC32 checks."
+  }
 }
