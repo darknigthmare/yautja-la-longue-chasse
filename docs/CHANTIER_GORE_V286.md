@@ -4,6 +4,8 @@ Continuation du 11 décembre 2026 de **« Améliorer les animations gore 7-Old �
 après [V285](CHANTIER_GORE_V285.md). Base publiée utilisée :
 `73bec51f16140f36da23068f2cdbf814f1f8ecc5`, même PR #317.
 
+Suite : [V287 — les trois dents séparées, brutes et nettoyées](CHANTIER_GORE_V287.md).
+
 ## Sept nouvelles images correspondant à une absence réelle
 
 Le registre V285 disposait d’images de pièces entières. Dès qu’un enfant

@@ -1,6 +1,7 @@
 import type { HuntTrophySpriteRegistrationV284 } from './huntTrophySpriteArtV284.ts';
 import { HUNT_TROPHY_SPRITE_DATA_V285 } from './huntTrophySpriteDataV285.ts';
 import { HUNT_TROPHY_SPRITE_DATA_V286 } from './huntTrophySpriteDataV286.ts';
+import { HUNT_TROPHY_SPRITE_DATA_V287 } from './huntTrophySpriteDataV287.ts';
 
 const preparedStages = ['cleaned', 'treated', 'dried', 'mounted'] as const;
 
@@ -79,4 +80,5 @@ export const HUNT_TROPHY_SPRITE_BASES_V284: readonly HuntTrophySpriteRegistratio
 /** Cumulative data behind the existing V284 renderer API. */
 export const HUNT_TROPHY_SPRITE_DATA_V284: readonly HuntTrophySpriteRegistrationV284[] = Object.freeze([
   ...HUNT_TROPHY_SPRITE_BASES_V284, ...HUNT_TROPHY_SPRITE_DATA_V285, ...HUNT_TROPHY_SPRITE_DATA_V286,
+  ...HUNT_TROPHY_SPRITE_DATA_V287,
 ]);

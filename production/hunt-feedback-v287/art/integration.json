@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "23c9fd6984a389f34b1eec67e8bc7f662b3c418f",
+  "scope": "Selected visible crown isolated from exact project references; generated drafts, not pixel-identical cutouts or canonical approval.",
+  "formula": "childPixelToWorld = (parent.referenceHeightAtSize62 / parentAlignedBBoxHeight) * sourceCrownSpan / generatedCrownSpan; child.referenceHeightAtSize62 = childPixelToWorld * childAlignedBBoxHeight",
+  "generatedPixelsModified": false,
+  "entries": [
+    {
+      "spriteId": "raw-badblood-selected-tooth",
+      "parentSpriteId": "raw-badblood-left-mandible",
+      "sourcePivot": {
+        "x": 592,
+        "y": 902
+      },
+      "sourceTip": {
+        "x": 392,
+        "y": 1272
+      },
+      "imageSrc": "/game/assets/v287/hunt-trophy-art/raw-badblood-selected-tooth.png",
+      "sha256": "19ed686f5bc6ef6a40869c8caa0b9084c686033063427e63759e87acdcad7882",
+      "bytes": 811025,
+      "imageWidth": 1024,
+      "imageHeight": 1536,
+      "sourceImageSrc": "/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+      "sourceSha256": "2e02768c99bccee73dedae66709502837cb17ebc6fcfebb138b690d6c13e5a58",
+      "pivot": {
+        "x": 592,
+        "y": 902
+      },
+      "tip": {
+        "x": 392,
+        "y": 1272
+      },
+      "alphaBounds": {
+        "left": 386,
+        "top": 897,
+        "width": 273,
+        "height": 379
+      },
+      "sourceCrownSpan": 420.5948168962619,
+      "generatedCrownSpan": 420.5948168962619,
+      "sourcePixelsPerGeneratedPixel": 1,
+      "parentAlignedHeight": 1194.6987736942,
+      "parentPixelToWorld": 0.008356022639188939,
+      "childPixelToWorld": 0.008356022639188939,
+      "crownWorldSpanAtSize62": 3.514499811910691,
+      "referenceHeightAtSize62": 3.8707179104271328,
+      "occupiedAlpha24": 35521,
+      "transparentPixels": 1534506,
+      "occupiedEdgePixels": 0,
+      "artStatus": "generated-review-draft"
+    },
+    {
+      "spriteId": "cleaned-badblood-selected-tooth",
+      "parentSpriteId": "cleaned-badblood-left-mandible",
+      "sourcePivot": {
+        "x": 592,
+        "y": 902
+      },
+      "sourceTip": {
+        "x": 392,
+        "y": 1272
+      },
+      "imageSrc": "/game/assets/v287/hunt-trophy-art/cleaned-badblood-selected-tooth.png",
+      "sha256": "86b9ea8328df9d61b933ff422dea44feddf1b2a32b14267b83a9057db73a6e2f",
+      "bytes": 994494,
+      "imageWidth": 1024,
+      "imageHeight": 1536,
+      "sourceImageSrc": "/game/assets/v284/hunt-trophy-art/cleaned-badblood-left-mandible.png",
+      "sourceSha256": "d227b652da406e3435099f6b3b3bd092d999048a613e209bcfbb16e2a6cdaeda",
+      "pivot": {
+        "x": 592,
+        "y": 902
+      },
+      "tip": {
+        "x": 392,
+        "y": 1272
+      },
+      "alphaBounds": {
+        "left": 385,
+        "top": 888,
+        "width": 275,
+        "height": 390
+      },
+      "sourceCrownSpan": 420.5948168962619,
+      "generatedCrownSpan": 420.5948168962619,
+      "sourcePixelsPerGeneratedPixel": 1,
+      "parentAlignedHeight": 1196.685127919072,
+      "parentPixelToWorld": 0.008342152640736346,
+      "childPixelToWorld": 0.008342152640736346,
+      "crownWorldSpanAtSize62": 3.508666162451171,
+      "referenceHeightAtSize62": 3.952951759053241,
+      "occupiedAlpha24": 36815,
+      "transparentPixels": 1533556,
+      "occupiedEdgePixels": 0,
+      "artStatus": "generated-review-draft"
+    },
+    {
+      "spriteId": "raw-xeno-drone-selected-tooth",
+      "parentSpriteId": "raw-xeno-drone-inner-jaw",
+      "sourcePivot": {
+        "x": 624,
+        "y": 1213
+      },
+      "sourceTip": {
+        "x": 621,
+        "y": 1229
+      },
+      "imageSrc": "/game/assets/v287/hunt-trophy-art/raw-xeno-drone-selected-tooth.png",
+      "sha256": "244c79442596099be78b059a473421e97979b33adcc39f0c945bcfbc4627c317",
+      "bytes": 277913,
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceImageSrc": "/game/assets/v284/hunt-trophy-art/raw-xeno-drone-inner-jaw.png",
+      "sourceSha256": "ac70a1cd88586663e4d69d4f782eb993fd605af333f7017dd573d056024c3c2c",
+      "pivot": {
+        "x": 645,
+        "y": 215
+      },
+      "tip": {
+        "x": 498,
+        "y": 938
+      },
+      "alphaBounds": {
+        "left": 452,
+        "top": 213,
+        "width": 354,
+        "height": 727
+      },
+      "sourceCrownSpan": 16.278820596099706,
+      "generatedCrownSpan": 737.7926537991551,
+      "sourcePixelsPerGeneratedPixel": 0.022064221583495452,
+      "parentAlignedHeight": 1257.3444902740002,
+      "parentPixelToWorld": 0.01012278265698397,
+      "childPixelToWorld": 0.00022335131958525913,
+      "crownWorldSpanAtSize62": 0.16478696280635155,
+      "referenceHeightAtSize62": 0.17487419975778695,
+      "occupiedAlpha24": 175598,
+      "transparentPixels": 1392359,
+      "occupiedEdgePixels": 0,
+      "artStatus": "generated-review-draft"
+    },
+    {
+      "spriteId": "cleaned-xeno-drone-selected-tooth",
+      "parentSpriteId": "cleaned-xeno-drone-inner-jaw",
+      "sourcePivot": {
+        "x": 624,
+        "y": 1213
+      },
+      "sourceTip": {
+        "x": 621,
+        "y": 1229
+      },
+      "imageSrc": "/game/assets/v287/hunt-trophy-art/cleaned-xeno-drone-selected-tooth.png",
+      "sha256": "8558feb00592420ef53b3aa30df2ac8a9e70be31dcc0f3d7a1405a9594f5d01f",
+      "bytes": 309652,
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceImageSrc": "/game/assets/v284/hunt-trophy-art/cleaned-xeno-drone-inner-jaw.png",
+      "sourceSha256": "34e78f5b198e60d865c7821ea2ae95ffdd406aaae32b1dd21702a2731e3c6470",
+      "pivot": {
+        "x": 650,
+        "y": 281
+      },
+      "tip": {
+        "x": 496,
+        "y": 941
+      },
+      "alphaBounds": {
+        "left": 452,
+        "top": 279,
+        "width": 362,
+        "height": 664
+      },
+      "sourceCrownSpan": 16.278820596099706,
+      "generatedCrownSpan": 677.728559232972,
+      "sourcePixelsPerGeneratedPixel": 0.024019676276477813,
+      "parentAlignedHeight": 1254.7156399833857,
+      "parentPixelToWorld": 0.010143991669832484,
+      "childPixelToWorld": 0.0002436553960606639,
+      "crownWorldSpanAtSize62": 0.1651322205215329,
+      "referenceHeightAtSize62": 0.17759741735752943,
+      "occupiedAlpha24": 178543,
+      "transparentPixels": 1389628,
+      "occupiedEdgePixels": 0,
+      "artStatus": "generated-review-draft"
+    },
+    {
+      "spriteId": "raw-hell-hound-selected-tooth",
+      "parentSpriteId": "raw-hell-hound-lower-jaw",
+      "sourcePivot": {
+        "x": 415,
+        "y": 943
+      },
+      "sourceTip": {
+        "x": 464,
+        "y": 707
+      },
+      "imageSrc": "/game/assets/v287/hunt-trophy-art/raw-hell-hound-selected-tooth.png",
+      "sha256": "701dec172be64a6b51bb41ad71482d30ed92c081bf96f2e603056faf322cff94",
+      "bytes": 97684,
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceImageSrc": "/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+      "sourceSha256": "8fb5971eacd713d23b0df630fd0da4841cda2a9f5be40c2b6e8979e2042a5918",
+      "pivot": {
+        "x": 408,
+        "y": 959
+      },
+      "tip": {
+        "x": 464,
+        "y": 707
+      },
+      "alphaBounds": {
+        "left": 383,
+        "top": 702,
+        "width": 92,
+        "height": 268
+      },
+      "sourceCrownSpan": 241.03319273494262,
+      "generatedCrownSpan": 258.14724480420085,
+      "sourcePixelsPerGeneratedPixel": 0.9337043008836338,
+      "parentAlignedHeight": 1113.3612561802845,
+      "parentPixelToWorld": 0.009329002551816951,
+      "childPixelToWorld": 0.008710529805585883,
+      "crownWorldSpanAtSize62": 2.2485992700968667,
+      "referenceHeightAtSize62": 2.452673825702297,
+      "occupiedAlpha24": 14943,
+      "transparentPixels": 1556385,
+      "occupiedEdgePixels": 0,
+      "artStatus": "generated-review-draft"
+    },
+    {
+      "spriteId": "cleaned-hell-hound-selected-tooth",
+      "parentSpriteId": "cleaned-hell-hound-lower-jaw",
+      "sourcePivot": {
+        "x": 415,
+        "y": 943
+      },
+      "sourceTip": {
+        "x": 464,
+        "y": 707
+      },
+      "imageSrc": "/game/assets/v287/hunt-trophy-art/cleaned-hell-hound-selected-tooth.png",
+      "sha256": "04cdea22fa0416b49c7e581a16c639fd1f42eeb3972dfde7f98e3fb1c1194ec0",
+      "bytes": 97189,
+      "imageWidth": 1254,
+      "imageHeight": 1254,
+      "sourceImageSrc": "/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+      "sourceSha256": "6ff636e06cb2d91f86fa58fab4a89c339a374b14f427ee9a38ea97c358e9cfab",
+      "pivot": {
+        "x": 406,
+        "y": 956
+      },
+      "tip": {
+        "x": 461,
+        "y": 708
+      },
+      "alphaBounds": {
+        "left": 382,
+        "top": 703,
+        "width": 87,
+        "height": 264
+      },
+      "sourceCrownSpan": 241.03319273494262,
+      "generatedCrownSpan": 254.02558926218438,
+      "sourcePixelsPerGeneratedPixel": 0.9488539852816479,
+      "parentAlignedHeight": 1100.4591949757473,
+      "parentPixelToWorld": 0.00943837813107546,
+      "childPixelToWorld": 0.0089556427042661,
+      "crownWorldSpanAtSize62": 2.2749624151727788,
+      "referenceHeightAtSize62": 2.4769023912162575,
+      "occupiedAlpha24": 14102,
+      "transparentPixels": 1557209,
+      "occupiedEdgePixels": 0,
+      "artStatus": "generated-review-draft"
+    }
+  ]
+}

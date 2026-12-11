@@ -33,11 +33,13 @@ test('workshop stages retain a different registered geometry for every admitted 
     const rawMandible=speciesId==='bad-blood-duelist'&&stage==='raw';
     const cleanedMandible=speciesId==='bad-blood-duelist'&&stage!=='raw';
     const cleanedSynth=speciesId==='weyland-synth'&&stage!=='raw';
+    const houndTooth=speciesId==='hell-hound-stalker'&&partId==='tooth';
     const expected=rawMandible?'raw-badblood-left-mandible.png'
       :cleanedMandible?'cleaned-badblood-left-mandible.png'
-        :cleanedSynth?'cleaned-weyland-synth-head.png':null;
-    assert.equal((html.match(/<image /g)??[]).length,expected?1:0,'only the exact new V284 slot receives its own raster');
-    if(expected)assert.ok(html.includes('/game/assets/v284/hunt-trophy-art/'+expected));
+        :cleanedSynth?'cleaned-weyland-synth-head.png'
+          :houndTooth?(stage==='raw'?'raw':'cleaned')+'-hell-hound-selected-tooth.png':null;
+    assert.equal((html.match(/<image /g)??[]).length,expected?1:0,'only the exact registered slot receives its own raster');
+    if(expected)assert.ok(html.includes('/game/assets/'+(houndTooth?'v287':'v284')+'/hunt-trophy-art/'+expected));
     assert.equal(html.includes('data-conservation-mounted'),stage==='mounted');
   }
 });

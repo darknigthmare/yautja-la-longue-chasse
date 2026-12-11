@@ -1,0 +1,23 @@
+Starting TypeScript worker remaining: 3 target(s), base 23c9fd6984a389f34b1eec67e8bc7f662b3c418f
+{"kind":"typescript-memory","worker":"remaining","stage":"beforeCreateProgram","seconds":0.323704306,"rss":96952320,"heapTotal":26255360,"heapUsed":15620800,"external":31559626,"arrayBuffers":146867}
+{"kind":"typescript-memory","worker":"remaining","stage":"afterCreateProgram","seconds":3.622024707,"rss":914055168,"heapTotal":803745792,"heapUsed":687026328,"external":38491693,"arrayBuffers":1194004}
+Checked app/game/ConservationPanelV112.tsx
+Checked app/game/systems/huntTrophySpriteDataV284.ts
+Checked app/game/systems/huntTrophySpriteDataV287.ts
+{"kind":"typescript-memory","worker":"remaining","stage":"afterDiagnostics","seconds":5.732267076,"rss":1192452096,"heapTotal":1080569856,"heapUsed":974650264,"external":38491693,"arrayBuffers":1194004}
+{
+  "status": "PASS",
+  "checkedFiles": 3,
+  "sourceFiles": 1130,
+  "diagnostics": [],
+  "changedDuringCheck": [],
+  "uncheckedTargets": [],
+  "workers": [
+    {
+      "id": "remaining",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}
