@@ -2,6 +2,10 @@
 
 **11 décembre 2026 — continuation de « Améliorer les animations gore 7-Old ».**
 
+**Complément final : [dépôt pendant une victoire et raccord des anciens tests](ci-followup/README.md).**
+La recette finale après ce correctif est `conservation/attempt05` ; les résultats
+initialement consignés ci-dessous restent ceux de la première publication V285.
+
 Base publiée : `5b7d112d05c21a0375431c5bbcd84f374ad9324c`.
 Branche : `feat/hunt-anatomy-victory-v282-20261210`.
 Publication dans la [PR #317](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/317).

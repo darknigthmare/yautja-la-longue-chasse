@@ -80,6 +80,14 @@ historiques sans empreinte conservent leur identité.
 
 ## Vérification du parcours réel
 
+Un [complément après lecture de la CI](../production/hunt-feedback-v285/ci-followup/README.md)
+corrige également le dépôt terrain pendant une victoire suspendue. La pause
+conserve la pose, mais déposer effectivement son trophée termine désormais
+cette présentation avant l’enregistrement de la chasse. Le rechargement ne
+retrouve plus une victoire attachée à un objet qui n’est plus porté. Un dépôt
+refusé conserve la pose ; les reçus, le stock et les contrôles de sauvegarde
+gardent leurs règles. Ce dépôt terrain est distinct de la réserve d’atelier.
+
 La recette V285 prélève les six sujets entiers du registre ainsi qu’une
 mandibule partielle, dont la dent est réellement prélevée en premier. Elle
 produit huit spécimens, leurs huit reçus, une seule usure de terrain et un

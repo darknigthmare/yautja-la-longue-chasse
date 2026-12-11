@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "strict": true,
+  "baseRef": "b0e1d1af03a3f3b27cba692e41832bb583cad14f",
+  "base": "b0e1d1af03a3f3b27cba692e41832bb583cad14f",
+  "targets": [
+    "app/game/HuntCanvas.tsx"
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "85e6a68cb2afca396e40eb6facc5651cc0c1070e860fe09d051fda39ee0de006"
+  },
+  "changedDuringCheck": [],
+  "checkedTargets": [
+    "app/game/HuntCanvas.tsx"
+  ],
+  "uncheckedTargets": [],
+  "sourceFiles": 1125,
+  "diagnostics": [],
+  "workers": [
+    {
+      "status": "PASS",
+      "id": "remaining",
+      "base": "b0e1d1af03a3f3b27cba692e41832bb583cad14f",
+      "targets": [
+        "app/game/HuntCanvas.tsx"
+      ],
+      "sourceSha256": {
+        "app/game/HuntCanvas.tsx": "85e6a68cb2afca396e40eb6facc5651cc0c1070e860fe09d051fda39ee0de006"
+      },
+      "checkedTargets": [
+        "app/game/HuntCanvas.tsx"
+      ],
+      "changedDuringCheck": [],
+      "diagnostics": [],
+      "sourceFiles": 1125,
+      "memory": [
+        {
+          "stage": "beforeCreateProgram",
+          "seconds": 0.265368937,
+          "rss": 97058816,
+          "heapTotal": 26517504,
+          "heapUsed": 15622640,
+          "external": 31559626,
+          "arrayBuffers": 146867
+        },
+        {
+          "stage": "afterCreateProgram",
+          "seconds": 3.248265821,
+          "rss": 894119936,
+          "heapTotal": 787492864,
+          "heapUsed": 695149896,
+          "external": 37812472,
+          "arrayBuffers": 514783
+        },
+        {
+          "stage": "afterDiagnostics",
+          "seconds": 8.887054355,
+          "rss": 1272000512,
+          "heapTotal": 1150038016,
+          "heapUsed": 1039452992,
+          "external": 38631757,
+          "arrayBuffers": 1334068
+        }
+      ],
+      "typescript": "5.9.3",
+      "strict": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build.",
+  "typescript": "5.9.3",
+  "sourceFilesComplete": true
+}

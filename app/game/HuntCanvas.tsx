@@ -19938,7 +19938,13 @@ export default function HuntCanvas({
       if(!game.paused||game.phase==="dead"||game.phase==="finished"||game.player.health<=0)return;
       const moved=moveFieldSpecimenV112(game.huntRites,action,id,game.player,game.world,game.harvestArmorIdV112??"hunter",
         {suspended:false,operationActive:!!game.huntRites.operation||!!game.huntRites.carryingCorpseId||game.trophyExtracting,depotFreeSlots:game.harvestDepotFreeV112??256});
-      if(moved.accepted)game.huntRites=moved.state;
+      if(moved.accepted){
+        game.huntRites=moved.state;
+        // A deposited piece cannot remain attached to its paused victory.
+        // Release that presentation before either snapshot or persistence.
+        if(action==='drop'&&game.fieldTrophyVictoryV282?.specimenId===id)
+          cancelFieldTrophyVictoryV282(game);
+      }
       announce(game,moved.message,4);setUi(snapshot(game,mission));emitPersistence(persistHuntRef.current);
     };
     riteMenuActionRef.current = (action,method) => {
