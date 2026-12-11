@@ -1,7 +1,23 @@
 # Predator vs Spider-Man — raccord des sprites
 
-État courant complété par la [reprise de fidélité V2](SPIDERMAN_SKINNER_FIDELITE_V2.md)
-du 11 décembre 2026. Les preuves V1 ci-dessous conservent leur périmètre historique.
+État courant complété par le [couvre-bouche et les compléments V3](SPIDERMAN_SKINNER_FIDELITE_V3.md)
+du 11 décembre 2026, après la [reprise de fidélité V2](SPIDERMAN_SKINNER_FIDELITE_V2.md).
+Les preuves V1 et V2 ci-dessous conservent leur périmètre historique.
+
+## Addendum V3 — matière, couverture et suivi de tête
+
+`skinner-rat-mouth-cover-front-v1.png` fournit le couvre-bouche en peaux de rats
+cousues demandé par l'utilisateur. Il remplace l'écharpe textile de l'ancien
+atlas sous les deux identifiants `spiderman-skinner-neck-wrap` et
+`spiderman-skinner-rat-outfit-neck-wrap`. Sa position couvre la bouche et les
+mandibules inférieures ; son rattachement à la tête permet de suivre leurs
+changements d'orientation. Le slot `neck-wrap` conserve aussi le rattachement au
+torse pour les autres pièces qui l'utilisent.
+
+Le vêtement de visages est retiré du seul préréglage rats par défaut, afin de
+retrouver le torse visible de `IMG_5660`. Il reste sélectionnable et une tenue
+enregistrée peut le conserver. Les identifiants, les couleurs et les choix
+de pièces déjà sauvegardés ne sont pas réinitialisés.
 
 ## Catalogue actif
 
@@ -14,7 +30,7 @@ Le catalogue `app/game/data/spidermanSkinnerVariantsV1.json` est chargé par
 | `spiderman-hunter-02` | Chasseur 02, masque et armure propres |
 | `spiderman-hunter-03` | Chasseur 03, masque indépendant et armure propre |
 | `spiderman-skinner` | Skinner / Bad Blood |
-| `spiderman-skinner-rat-outfit` | Même Skinner, coiffe et cape en plusieurs peaux de rats attachées, écharpe séparée, sans biomask métallique par défaut |
+| `spiderman-skinner-rat-outfit` | Même Skinner, coiffe et cape en plusieurs peaux de rats attachées, couvre-bouche cousu séparé, sans biomask métallique ni vêtement de visages par défaut |
 
 Les 170 pièces utilisent les slots du personnage modulaire. Chaque configuration
 garde quinze pièces anatomiques mobiles. Les PNG complets sont consultables dans
@@ -25,8 +41,8 @@ choix de pièces, couleurs, motifs et armes empruntent la sauvegarde existante.
 
 Les anciennes images de `public/assets/comics/spiderman-skinner/` restent
 conservées ; les corrections V2 sont de nouvelles sources avec un suffixe `-v2`.
-Le manifeste compte 45 PNG historiques : 39 sources V1, cinq corrections et
-la nouvelle lame courbe. Un
+La V2 comptait 45 PNG historiques : 39 sources V1, cinq corrections et
+la nouvelle lame courbe ; les ajouts V3 sont suivis dans leur propre dossier. Un
 `sourceRect` en pixels isole un objet lors du rendu, sans créer de PNG découpé ni
 modifier ses pixels. Le DOM utilise une fenêtre à débordement masqué ; Canvas
 utilise les mêmes coordonnées. La coloration est appliquée après extraction de
@@ -50,7 +66,7 @@ La pièce d'armure reste sélectionnable, avec son identifiant conservé.
 La tenue de rats garde le biomask métallique dans ses choix facultatifs, sans
 le porter par défaut : dans `IMG_5660`, cet objet est tenu séparément à la main.
 Retirer ou remettre volontairement le masque conserve la coiffe, le visage et
-l’écharpe ; le comportement général du bouton de masque ne change pas.
+le couvre-bouche ; le comportement général du bouton de masque ne change pas.
 La tresse est réfléchie autour de son placement avant la transformation de la
 tête, afin que son attache reste à la nuque et sa longueur visible derrière le
 bras. Cette réflexion est commune au DOM et au Canvas.
@@ -136,3 +152,10 @@ chaque masque sur les seuls quinze segments anatomiques. Elle comprend aussi
 le sprite complet final à sa taille native, avec l'épaule recouverte.
 Les résultats historiques ci-dessus ne sont pas une preuve de passage des
 nouveaux fichiers, cadrages ou placements.
+
+La [passe V3](SPIDERMAN_SKINNER_FIDELITE_V3.md#vérification-et-portée) compte
+40 tests ciblés réussis et 20 rigs chargés avec 547 cadrages, sans image cassée,
+ressource manquante ni erreur JavaScript. Le couvre-bouche est examiné seul sur
+l'anatomie, puis avec la coiffe dans les deux orientations et à deux angles
+de tête. Les preuves et le sprite complet V3 sont conservés dans le dossier
+`qa-spiderman-skinner-fidelity-v3/` ; les résultats V1 et V2 restent historiques.

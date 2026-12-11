@@ -159,8 +159,10 @@ export function compileUserHunterVariants(raw: unknown): UserHunterCatalogue {
   const uniqueParts = uniqueIds(raw.parts), uniqueOwners = uniqueIds([...raw.variants, ...rawCollections]);
   const parts: UserHunterPart[] = [];
   for (const value of raw.parts) {
+    // A raised mouth covering follows the head; shoulder cloths keep their torso anchor.
     if (!object(value) || !id(value.id) || !uniqueParts.has(value.id) || !id(value.variantId) || !slot(value.slot)
-      || !text(value.name) || !asset(value.src) || value.bone !== SLOT_BONES[value.slot]
+      || !text(value.name) || !asset(value.src)
+      || (value.bone !== SLOT_BONES[value.slot] && !(value.slot === "neck-wrap" && value.bone === "head"))
       || typeof value.bone !== "string" || !Object.hasOwn(HUNTER_RIG_BIND_POINTS, value.bone) || !finite(value.z) || value.z < 0 || value.z > 100
       || typeof value.removable !== "boolean" || (bodySlot(value.slot) && value.removable)) continue;
     if (value.goreLevel !== undefined && (value.goreLevel !== "explicit" || !value.removable || bodySlot(value.slot))) continue;

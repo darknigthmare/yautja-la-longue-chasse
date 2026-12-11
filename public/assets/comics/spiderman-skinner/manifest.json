@@ -376,10 +376,15 @@
       "notes": [
         "Vue de face à gauche, profil à droite, tour de cou séparé sous les vues.",
         "Distinct du biomask métallique.",
-        "V2 : les deux coiffes en tête de rat unique sont rejetées. Seul le cadrage d’écharpe est utilisé ; coiffe active remplacée par skinner-rat-hood-front-v2."
+        "V2 : les deux coiffes en tête de rat unique sont rejetées. Seul le cadrage d’écharpe est utilisé ; coiffe active remplacée par skinner-rat-hood-front-v2.",
+        "V3 : le dernier cadrage textile est remplacé par le couvre-bouche cousu ; aucun consommateur modulaire actif de cet ancien atlas."
       ],
       "artStatus": "generated-unvalidated",
-      "runtimeUse": "neck-wrap-crop-only"
+      "runtimeUse": "historical-only",
+      "supersededBy": [
+        "skinner-rat-hood-front-v2",
+        "skinner-rat-mouth-cover-front-v1"
+      ]
     },
     {
       "id": "skinner-rat-cape",
@@ -1133,7 +1138,9 @@
       ],
       "transparentPixelRatio": 0.56781642,
       "edgePixelsAbove10": 0,
-      "maximumEdgeAlpha": 2
+      "maximumEdgeAlpha": 2,
+      "runtimeUse": "superseded-full-body-preview",
+      "supersededBy": "skinner-rat-outfit-full-v3"
     },
     {
       "id": "human-face-biomask-v2",
@@ -1245,6 +1252,205 @@
       "transparentPixelRatio": 0.74737811,
       "edgePixelsAbove10": 0,
       "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "skinner-rat-mouth-cover-front-v1",
+      "label": "Couvre-bouche en peaux de rats cousues",
+      "category": "vetements",
+      "references": [
+        "IMG_5660.jpeg"
+      ],
+      "observedFeatures": [
+        "Bande gris-violet sombre, plis horizontaux et couture de petites pièces de peau.",
+        "La pièce remonte sur la bouche et les mandibules inférieures ; elle suit la tête."
+      ],
+      "notes": [
+        "Matière en peaux de rats cousues précisée par l'utilisateur ; chaque couture n'est pas lisible dans la photo.",
+        "Placement frontal reconstruit, aucune certification artistique 1:1."
+      ],
+      "runtimeUse": "active-modular-neck-wrap-head",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 75,
+        "y": 134,
+        "width": 1097,
+        "height": 959
+      },
+      "sha256": "265f4218d7d3d8a6e904ec7054e5beab2240a239b8b372270b27b40e184222f0",
+      "bytes": 1563221,
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.60926185,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 1
+    },
+    {
+      "id": "skinner-rat-outfit-full-v3",
+      "label": "Skinner — tenue de rats avec couvre-bouche remonté",
+      "category": "personnages",
+      "references": [
+        "IMG_5645.jpeg",
+        "IMG_5659.jpeg",
+        "IMG_5660.jpeg"
+      ],
+      "observedFeatures": [
+        "La bouche est couverte par le revêtement cousu ; yeux et crête restent visibles.",
+        "Tresse unique, épaule recouverte et torse au harnais et au filet conservés."
+      ],
+      "notes": [
+        "Le couvre-bouche est placé un peu plus haut que sur la photographie.",
+        "L'édition générative conserve la composition globale ; quelques textures et détails du pagne ont été régénérés."
+      ],
+      "runtimeUse": "active-full-body-preview",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v3.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 116,
+        "y": 5,
+        "width": 756,
+        "height": 1529
+      },
+      "sha256": "c590ecf8d488e649f5dca495b4dab302399e42f075f552f7cb7d8b3ab7baf34d",
+      "bytes": 2625175,
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixelRatio": 0.5559686,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 2
+    },
+    {
+      "id": "skinner-rat-cape-back-v1",
+      "label": "Mantelet de peaux de rats — arrière trois-quarts",
+      "category": "vetements",
+      "references": [
+        "IMG_5659.jpeg"
+      ],
+      "observedFeatures": [
+        "Petites peaux distinctes, coutures croisées, oreilles et queues réparties.",
+        "Vue arrière trois-quarts et silhouette asymétrique."
+      ],
+      "notes": [
+        "Angle arrière visible dans la case de gauche ; disposition complète et attaches occultées reconstruites.",
+        "Illustration statique livrée, sans vue arrière automatiquement montée sur le rig."
+      ],
+      "runtimeUse": "static-reference-preview-only",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-cape-back-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 76,
+        "y": 23,
+        "width": 1096,
+        "height": 1215
+      },
+      "sha256": "697b0f9b4125935500cd4578037b3c84952e6ea55026e3d8a44f001ddcb1fcd3",
+      "bytes": 1697092,
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.59201242,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 0
+    },
+    {
+      "id": "human-obscured-portrait-v1",
+      "label": "Portrait humain au visage dans l'ombre — adaptation non graphique",
+      "category": "adaptations",
+      "references": [
+        "IMG_5642.jpeg"
+      ],
+      "observedFeatures": [
+        "La tête est reliée au cou et au torse ; veste brune et tête relevée.",
+        "Visage entièrement masqué par l'ombre ; aucune mutilation montrée."
+      ],
+      "notes": [
+        "Adaptation originale non graphique de la pose générale ; ne résout pas la demande exacte human-flayed-head.",
+        "La référence montre une face sur un corps, pas un trophée de tête séparée ; aucun raccord de prélèvement ajouté."
+      ],
+      "runtimeUse": "static-reference-preview-only",
+      "src": "/assets/comics/spiderman-skinner/human-obscured-portrait-v1.png",
+      "width": 1261,
+      "height": 1247,
+      "bounds": {
+        "x": 14,
+        "y": 6,
+        "width": 1229,
+        "height": 1240
+      },
+      "sha256": "d9c4357919858e9e9f8cf66d3cb96920d43f9f2a079515c5682db1738b6ec430",
+      "bytes": 1735194,
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.47970164,
+      "edgePixelsAbove10": 0,
+      "maximumEdgeAlpha": 5
+    },
+    {
+      "id": "hanging-shrouded-silhouettes-v1",
+      "label": "Silhouettes suspendues couvertes — adaptation non graphique",
+      "category": "adaptations",
+      "references": [
+        "IMG_5643.jpeg"
+      ],
+      "observedFeatures": [
+        "Trois silhouettes de taille humaine entièrement couvertes, à différentes hauteurs.",
+        "Chaînes et sangles extérieures ; aucune anatomie exposée."
+      ],
+      "notes": [
+        "Adaptation originale non graphique ; les enveloppes opaques ne permettent pas de certifier visuellement l'espèce.",
+        "Ne remplace aucun corps simulé ni reçu de suspension ; demande exacte hanging-human-trophies toujours non fournie.",
+        "Les chaînes continuent au bord supérieur : 128 pixels de bord d'alpha supérieur à 10, ancrage hors cadre à prévoir."
+      ],
+      "runtimeUse": "static-reference-preview-only",
+      "src": "/assets/comics/spiderman-skinner/hanging-shrouded-silhouettes-v1.png",
+      "width": 1199,
+      "height": 1312,
+      "bounds": {
+        "x": 187,
+        "y": 0,
+        "width": 849,
+        "height": 1310
+      },
+      "sha256": "a85845f2efe352c4070119f5fc2245705e22900dc781c78f516b739351e4a764",
+      "bytes": 1386237,
+      "artStatus": "generated-unvalidated",
+      "artReviewStatus": "awaiting-human-review",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "sourcePixelsEdited": false,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.67356753,
+      "edgePixelsAbove10": 128,
+      "maximumEdgeAlpha": 255,
+      "edgeContactIntent": "top-chain-continuation-outside-frame"
     }
   ],
   "rejectedOrUnavailable": [
@@ -1252,13 +1458,18 @@
       "id": "human-flayed-head",
       "status": "generation-refused",
       "supplied": false,
-      "runtimeFallback": "existing V270 renderer"
+      "runtimeFallback": "existing V270 renderer",
+      "nonGraphicAlternativeId": "human-obscured-portrait-v1",
+      "nonGraphicAlternativeStatus": "supplied-static-preview-only",
+      "referenceClarification": "IMG_5642 depicts the face still connected to a human body, not a detached trophy; the exact graphic request remains unavailable."
     },
     {
       "id": "hanging-human-trophies",
       "status": "generation-refused-after-identity-correction",
       "supplied": false,
-      "notes": "The first generated group incorrectly depicted Yautja; excluded. Only an empty support, chains and trough are delivered."
+      "notes": "The exact graphic group remains unavailable. A covered human-scale silhouette adaptation is supplied for static review only; the active lair still uses the empty rack.",
+      "nonGraphicAlternativeId": "hanging-shrouded-silhouettes-v1",
+      "nonGraphicAlternativeStatus": "supplied-static-preview-only"
     }
   ],
   "reconstructionNotes": [
@@ -1268,20 +1479,26 @@
     "Le vaisseau camouflé est un état visuel, pas une variante distincte.",
     "Les boîtiers de poignet et le boss complet sont des vues fixes, pas des animations dessinées image par image.",
     "V2 : plusieurs petites peaux de rats assemblées ; nombre total, attaches cachées et longueur inférieure du mantelet non certifiés.",
-    "V2 : les deux revêtements de visage sont des adaptations non graphiques ; la poignée masquée de la lame courbe est reconstruite."
+    "V2 : les deux revêtements de visage sont des adaptations non graphiques ; la poignée masquée de la lame courbe est reconstruite.",
+    "V3 : le couvre-bouche en peaux de rats cousues suit la tête ; le torse au filet est le choix par défaut de la tenue rats, le vêtement de visages reste optionnel.",
+    "V3 : la vue arrière du mantelet et les deux adaptations non graphiques sont des illustrations statiques livrées, sans consommateur gameplay.",
+    "V3 : les coutures exactes et certains détails sont reconstruits ; la face humaine de IMG_5642 reste reliée au corps, aucune tête détachée n’est déduite de cette photo."
   ],
   "integrationNotes": {
     "activePresetCatalogue": "app/game/data/spidermanSkinnerVariantsV1.json",
     "modularCatalogueEntryCount": 170,
     "activeWeaponModelCount": 6,
     "weaponViewCount": 9,
-    "sourceImageCount": 45,
-    "sourceImageBytes": 85991883,
+    "sourceImageCount": 50,
+    "sourceImageBytes": 94998802,
     "levelId": "earth-field-t-ny-skinner",
     "documentation": "docs/campagne/SPIDERMAN_SKINNER_INTEGRATION_V1.md",
-    "notes": "Les entrées modulaires comprennent des cadrages et des réemplois; elles ne correspondent pas à 170 illustrations distinctes. Les premiers sprites remplacés sont conservés comme références.",
-    "correctionDocumentation": "docs/campagne/SPIDERMAN_SKINNER_FIDELITE_V2.md",
-    "correctionImageCount": 6
+    "notes": "Les 170 entrées modulaires comprennent des cadrages et réemplois. Les deux sources actives V3 corrigent le couvre-bouche et le sprite complet ; les trois autres ajouts sont des illustrations statiques. Les images historiques remplacées restent conservées.",
+    "correctionDocumentation": "docs/campagne/SPIDERMAN_SKINNER_FIDELITE_V3.md",
+    "correctionImageCount": 5,
+    "correctionVersion": 3,
+    "previousCorrectionDocumentation": "docs/campagne/SPIDERMAN_SKINNER_FIDELITE_V2.md",
+    "previousCorrectionImageCount": 6
   },
   "resolvedGenerationFailures": [
     {

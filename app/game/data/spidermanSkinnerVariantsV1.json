@@ -447,10 +447,10 @@
       "id": "spiderman-skinner-rat-outfit",
       "name": "Skinner — tenue en peaux de rats",
       "referenceId": "predator-vs-spider-man-2025-user-photos",
-      "description": "Skinner avec plusieurs petites peaux de rats assemblées en coiffe et mantelet, une grande tresse et une écharpe sombre. Le biomask reste facultatif.",
-      "fullBodySrc": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v2.png",
+      "description": "Skinner avec plusieurs petites peaux de rats assemblées en coiffe et mantelet, une grande tresse et un couvre-bouche gris-violet en peaux cousues. Le biomask reste facultatif.",
+      "fullBodySrc": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v3.png",
       "artStatus": "generated-unvalidated",
-      "fidelityNote": "Tête de Skinner corrigée d’après les nouvelles couvertures : calotte basse et crête centrale ; torse et jambes de l’atlas gardent un léger motif en losanges. Les PNG originaux restent inchangés. SourceRects mesurées sur objets et montage de travail ; articulations, surfaces cachées et petite échelle à revoir artistiquement. Aucun label de validation 1:1. Cette tenue est une configuration du même Skinner, pas un cinquième personnage. La tenue porte par défaut la coiffe et l’écharpe sans biomask métallique ; celui-ci reste sélectionnable séparément, comme l’objet distinct visible à la main dans IMG_5660. V2 : la tête de rat géante est rejetée ; la coiffe et le mantelet assemblent plusieurs petites peaux. Le sprite complet corrigé expose le harnais, tandis que le vêtement de visages reste une couche modulaire indépendante. Les attaches cachées et la longueur inférieure du mantelet restent interprétées. La grande épaulière à pointes est laissée hors de cette sélection par défaut, derrière le mantelet ; la pièce reste sélectionnable.",
+      "fidelityNote": "Tête de Skinner corrigée d’après les nouvelles couvertures : calotte basse et crête centrale ; torse et jambes de l’atlas gardent un léger motif en losanges. Les PNG originaux restent inchangés. SourceRects mesurées sur objets et montage de travail ; articulations, surfaces cachées et petite échelle à revoir artistiquement. Aucun label de validation 1:1. Cette tenue est une configuration du même Skinner, pas un cinquième personnage. La tenue porte par défaut la coiffe et le couvre-bouche sans biomask métallique ; celui-ci reste sélectionnable séparément, comme l’objet distinct visible à la main dans IMG_5660. V2 : la tête de rat géante est rejetée ; la coiffe et le mantelet assemblent plusieurs petites peaux. V3 : le couvre-bouche en peaux cousues est remonté devant les mandibules inférieures. Le préréglage expose désormais le torse et ses sangles ; le vêtement de visages reste une couche optionnelle indépendante, d’après IMG_5658. Les attaches cachées et la longueur inférieure du mantelet restent interprétées. La grande épaulière à pointes est laissée hors de cette sélection par défaut, derrière le mantelet ; la pièce reste sélectionnable.",
       "bindPoints": {
         "root": {
           "x": 128,
@@ -545,7 +545,6 @@
         "spiderman-skinner-rat-outfit-greave-front",
         "spiderman-skinner-rat-outfit-trophies",
         "spiderman-skinner-rat-outfit-upper-arm-armor-back",
-        "spiderman-skinner-rat-outfit-chest-accent",
         "spiderman-skinner-rat-outfit-cape",
         "spiderman-skinner-rat-outfit-neck-wrap",
         "spiderman-skinner-rat-outfit-head-crown"
@@ -3697,25 +3696,26 @@
       "id": "spiderman-skinner-neck-wrap",
       "variantId": "spiderman-skinner",
       "slot": "neck-wrap",
-      "name": "Écharpe sombre autour du bas du visage",
-      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood.png",
-      "bone": "torso",
+      "name": "Couvre-bouche en peaux de rats cousues",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+      "bone": "head",
       "z": 64,
       "placement": {
-        "x": 98,
-        "y": 77,
-        "width": 60,
-        "height": 42
+        "x": 96,
+        "y": 56,
+        "width": 64,
+        "height": 56
       },
       "removable": true,
       "sourceRect": {
-        "x": 565,
-        "y": 735,
-        "width": 405,
-        "height": 265,
-        "imageWidth": 1536,
-        "imageHeight": 1024
-      }
+        "x": 75,
+        "y": 134,
+        "width": 1097,
+        "height": 959,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "registrationNote": "V3 : couvre la bouche et les mandibules inférieures ; suit la tête, sous la coiffe. Gris-violet, petites peaux cousues d’après IMG_5660 et la précision utilisateur ; coutures détaillées reconstruites."
     },
     {
       "id": "spiderman-skinner-head-crown",
@@ -4586,25 +4586,26 @@
       "id": "spiderman-skinner-rat-outfit-neck-wrap",
       "variantId": "spiderman-skinner-rat-outfit",
       "slot": "neck-wrap",
-      "name": "Écharpe sombre autour du bas du visage",
-      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood.png",
-      "bone": "torso",
+      "name": "Couvre-bouche en peaux de rats cousues",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+      "bone": "head",
       "z": 64,
       "placement": {
-        "x": 98,
-        "y": 77,
-        "width": 60,
-        "height": 42
+        "x": 96,
+        "y": 56,
+        "width": 64,
+        "height": 56
       },
       "removable": true,
       "sourceRect": {
-        "x": 565,
-        "y": 735,
-        "width": 405,
-        "height": 265,
-        "imageWidth": 1536,
-        "imageHeight": 1024
-      }
+        "x": 75,
+        "y": 134,
+        "width": 1097,
+        "height": 959,
+        "imageWidth": 1254,
+        "imageHeight": 1254
+      },
+      "registrationNote": "V3 : couvre la bouche et les mandibules inférieures ; suit la tête, sous la coiffe. Gris-violet, petites peaux cousues d’après IMG_5660 et la précision utilisateur ; coutures détaillées reconstruites."
     },
     {
       "id": "spiderman-skinner-rat-outfit-head-crown",
@@ -4768,7 +4769,8 @@
     "Les revêtements de visage et le vêtement en peaux de visages sont masqués par le réglage gore réduit en chasse, dans le rig DOM et dans Homeworld à pied ou monté. Les quinze pièces anatomiques restent rendues.",
     "Les tests automatiques de catalogues, sauvegarde, cadres source, boîtiers et gore réduit vérifient le raccord logiciel. Ils ne certifient ni la fidélité artistique 1:1, ni toutes les poses, ni les raccords à petite échelle.",
     "V2 — Correction utilisateur du 11 décembre 2026 : coiffe et mantelet constitués de plusieurs peaux de rats attachées ; le dessin en grosse tête de rat est écarté. Cinq images corrigées et une lame de main ajoutée ; anciennes images conservées pour traçabilité, IDs de pièces et sauvegardes inchangés.",
-    "La planche historique skinner-rat-hood.png ne fournit plus que son cadrage d’écharpe. Ses deux coiffes erronées ne sont pas utilisées. La tenue complète corrigée ne comprend pas le vêtement de visages, toujours présent dans la composition modulaire.",
-    "V2, relecture en rig : la grande épaulière à pointes de Skinner ne dépasse plus de la tenue de rats par défaut. Son ID et la pièce restent disponibles comme option ; le sprite complet montre la même épaule recouverte de peaux."
+    "Historique V2 : la planche skinner-rat-hood.png fournissait encore son cadrage d’écharpe ; le vêtement de visages restait sélectionné dans la tenue de rats. Ces deux usages sont corrigés en V3.",
+    "V2, relecture en rig : la grande épaulière à pointes de Skinner ne dépasse plus de la tenue de rats par défaut. Son ID et la pièce restent disponibles comme option ; le sprite complet montre la même épaule recouverte de peaux.",
+    "V3 : les deux identifiants neck-wrap conservent leur emplacement de personnalisation et leurs couleurs, mais utilisent une source dédiée en peaux de rats cousues, attachée à la tête. L’ancien atlas skinner-rat-hood.png ne fournit plus aucune pièce active. Le vêtement de visages devient optionnel dans la seule tenue de rats ; les choix explicites de sauvegarde sont conservés."
   ]
 }

@@ -3615,8 +3615,8 @@ Le [raccord Badlands au jeu de base](../BADLANDS_BASE_INTEGRATION_20261209.md) d
 
 ## Predator vs. Spider-Man — Skinner et New York · 11 décembre 2026
 
-Le [bilan d'intégration](SPIDERMAN_SKINNER_INTEGRATION_V1.md) relie le lot de
-45 PNG historiques aux trois chasseurs, à Skinner et à sa tenue de rats : cinq
+Le [bilan d'intégration](SPIDERMAN_SKINNER_INTEGRATION_V1.md) relie les 50 sources
+graphiques aux trois chasseurs, à Skinner et à sa tenue de rats : cinq
 configurations, 170 entrées modulaires, quatre biomasks et six armes en neuf vues.
 La longue tresse, les
 revêtements de visage et la marque visible sur Kraven sont des personnalisations
@@ -3631,6 +3631,13 @@ retirée du préréglage rats mais toujours sélectionnable ;
 le vêtement de visages reste une couche modulaire séparée. Les deux revêtements
 de visage sont adaptés sans sang. Les sources précédentes sont conservées et
 les identifiants déjà sauvegardés restent stables.
+
+La [reprise V3](SPIDERMAN_SKINNER_FIDELITE_V3.md) fournit le couvre-bouche en
+peaux de rats cousues comme pièce indépendante. Il suit la tête et monte devant
+la bouche dans le montage et dans la tenue complète. Le simple textile du
+premier atlas n'est plus utilisé. Le vêtement de visages issu de `IMG_5658`
+reste sélectionnable, mais la tenue rats de `IMG_5660` laisse désormais le
+filet et les sangles visibles par défaut. Les 170 identifiants restent conservés.
 
 Le contrat terrestre **T-NY-SKINNER · Tanière de Skinner**, accessible au rang
 Blooded, utilise le terrain natif. Le poste principal et ses relais commandent
@@ -3650,9 +3657,21 @@ le corps/tête Yautja du premier lot reste un accessoire statique sans raccord
 actif. Ces limites et les adaptations sèches sont conservées dans le suivi,
 sans déclaration de fidélité matérielle 1:1 intégrale.
 
+La V3 livre aussi une vue de dos trois-quarts du mantelet et deux adaptations
+non graphiques : un portrait humain au visage dans l'ombre, encore relié au
+cou et au buste, ainsi que trois silhouettes suspendues entièrement couvertes.
+Ces trois images restent des illustrations statiques consultables dans le
+suivi. Elles n'ajoutent ni corps à la simulation, ni collision, ni nouvelle
+prise ; les deux refus graphiques exacts restent ouverts.
+
 La vérification historique V1 comprend 53 tests ciblés et les interactions navigateur de
 coupure, porte manuelle, rechargement et reprise. Les captures de décor sont des
 placements de test ; le parcours complet à pied et l'équilibrage restent à
 qualifier. [Raccord terrestre](SPIDERMAN_SKINNER_TERRE_V1.md) ·
 [Raccord des sprites](SPIDERMAN_SKINNER_SPRITES_V1.md) ·
 [Vérification propre aux corrections V2](SPIDERMAN_SKINNER_FIDELITE_V2.md#vérification-et-portée)
+
+La V3 dispose de ses propres preuves : 40 tests ciblés réussis, 20 rigs,
+547 cadrages, trois couvre-visages isolés et quatre poses de tête pour le
+couvre-bouche. Aucun fichier manquant ni erreur de page n'est relevé dans ce
+contrôle. [Vérification V3](SPIDERMAN_SKINNER_FIDELITE_V3.md#vérification-et-portée)

@@ -3,8 +3,31 @@
 Qualification du lot : **11 décembre 2026**. Ce document décrit les fichiers et
 les raccordements présents dans cette révision. La présence d'un PNG, son
 utilisation dans le jeu et sa validation artistique sont distinguées ci-dessous.
-La [reprise de fidélité V2](SPIDERMAN_SKINNER_FIDELITE_V2.md) complète les sources
-et les descriptions actives ; les preuves V1 gardent leur portée d'origine.
+La [reprise du couvre-bouche V3](SPIDERMAN_SKINNER_FIDELITE_V3.md) prolonge la
+[reprise de fidélité V2](SPIDERMAN_SKINNER_FIDELITE_V2.md). Les preuves V1 et V2
+gardent leur portée d'origine ; les nouveaux raccords ont leur propre suivi.
+
+## Addendum V3 — couvre-bouche cousu
+
+Le couvre-bouche de `IMG_5660` est une pièce distincte de la coiffe. Sa nouvelle
+source `skinner-rat-mouth-cover-front-v1.png` remplace le simple textile prélevé
+dans l'ancien atlas. Les deux identifiants `neck-wrap` de Skinner sont conservés.
+La pièce suit désormais la tête, avec les mêmes cadrages dans les rendus DOM et
+Canvas ; son rôle est de couvrir la bouche et les mandibules inférieures.
+
+Le préréglage rats n'équipe plus le vêtement de visages au torse. Cette couche
+reste disponible, d'après `IMG_5658`, et les sélections volontaires sauvegardées
+sont conservées. Le changement de préréglage laisse voir le filet et les sangles
+de `IMG_5660`. Les 170 entrées modulaires, les cinq configurations et les six
+modèles d'armes restent les mêmes.
+
+Les sources complémentaires, les adaptations non graphiques et la qualification
+propre à cette passe sont décrites dans le [dossier V3](SPIDERMAN_SKINNER_FIDELITE_V3.md).
+Le lot atteint 50 PNG sources : cinq ajouts V3, dont le couvre-bouche et la
+tenue complète sont utilisés par le personnage. Le mantelet de dos trois-quarts,
+le portrait humain dans l'ombre et les trois silhouettes couvertes sont des
+illustrations statiques de consultation, sans remplacement de corps ou de
+cinématique et sans ajout de collision ou de trophée.
 
 ## Accès dans le jeu
 
@@ -21,9 +44,9 @@ et les descriptions actives ; les preuves V1 gardent leur portée d'origine.
 ## Contenu livré et utilisation réelle
 
 Le [manifeste des sources](../../public/assets/comics/spiderman-skinner/manifest.json)
-inventorie **45 PNG sources historiques**, soit **85 991 883 octets**, avec
-dimensions, transparence, empreinte SHA-256 et références photographiques.
-Il rassemble les 23 images du
+porte l'inventaire courant, avec dimensions, transparence, empreinte SHA-256 et
+références photographiques. Au terme de la V2, il réunissait **45 PNG sources
+historiques**, soit **85 991 883 octets** : les 23 images du
 premier lot, les 16 compléments V1 et les six sources V2 : cinq corrections et
 la lame courbe de main désormais fournie. Les copies servies par
 l'arsenal réutilisent leurs pixels ; elles ne sont pas de nouvelles illustrations.
@@ -36,7 +59,7 @@ conserve leur contrôle de copie et de transparence.
 | --- | --- | --- |
 | Trois chasseurs | Trois sprites complets et leurs équipements propres | Trois configurations du personnage modulaire |
 | Skinner / Bad Blood | Sprite complet corrigé, tête corrigée et équipement | Configuration modulaire et sprite complet du boss terrestre |
-| Skinner en tenue de rats | Sprite complet, cape et coiffe corrigés en plusieurs petites peaux ; écharpe séparée | Cinquième configuration ; même individu, une longue tresse, sans biomask métallique porté par défaut |
+| Skinner en tenue de rats | Sprite complet, cape et coiffe corrigés en plusieurs petites peaux ; couvre-bouche cousu séparé en V3 | Cinquième configuration ; même individu, une longue tresse, sans biomask métallique ni vêtement de visages porté par défaut |
 | Anatomie et vêtements | 170 entrées de catalogue, avec quinze segments anatomiques par configuration | Composition par le rig existant, couleurs et motifs sauvegardés |
 | Quatre biomasks | Deux cadrages d'atlas et deux images indépendantes | Sélection des masques ; retrait/remise conserve les autres accessoires |
 | Revêtements de visage | Masque et biomask V2 adaptés sans sang ; vêtement du torse conservé | Pièces optionnelles, avec filtrage par la préférence Gore réduit ; le vêtement du torse n'est pas dessiné dans le sprite complet V2 |
@@ -144,14 +167,17 @@ qu'individu ; ils ne sont pas présentés comme une coutume générale des Yautj
 | Demande | État exact |
 | --- | --- |
 | Nouvelle lame courbe tenue en main par Skinner | Refus V1 résolu dans la V2 : PNG isolé fourni et modèle ajouté à l'arsenal. Poignée partiellement cachée dans la référence ; placement artistique encore à qualifier. |
-| Tête humaine écorchée dédiée | Génération refusée ; le rendu anatomique natif V270 est conservé. Aucun chemin d'image manquant n'a été ajouté. |
-| Groupe de corps humains suspendus | Première image rejetée à la relecture car elle représentait des Yautja ; correction refusée par la génération. Seul le support vide avec chaînes et bac est intégré. |
+| Tête humaine écorchée dédiée | Génération refusée ; le rendu anatomique natif V270 est conservé. Le portrait V3 dans l'ombre est une adaptation statique distincte, avec cou et buste ; il ne résout pas la demande exacte. |
+| Groupe de corps humains suspendus | Première image rejetée à la relecture car elle représentait des Yautja ; correction refusée par la génération. Le support vide avec chaînes et bac reste seul intégré au terrain. Les silhouettes couvertes V3 sont une illustration statique distincte. |
 | Corps et tête Yautja de l'atlas initial | Image fournie mais non raccordée : le corps est déjà sans tête, conserve peau/filet/armure et n'offre pas les poses ou le raccord anatomique requis. |
 
 Les **deux demandes humaines graphiques restent non fournies**. La reprise de
 la lame ne clôt donc pas tous les refus. Les revêtements de visage V2 emploient
 une adaptation sèche sans sang, explicitement distincte d'une reproduction
 matérielle 1:1 des références.
+Les deux adaptations humaines V3 sont livrées sous leurs propres noms et
+identifiants ; les refus exacts restent inscrits comme non fournis. Leurs
+éléments occultés ne sont pas présentés comme une restitution anatomique.
 
 Les détails cachés, les visages démasqués des trois chasseurs et certaines
 parties anatomiques ont été reconstruits. Les photos ne montrent pas toutes
@@ -232,8 +258,17 @@ sur la seule anatomie, sans équipement ajouté. Les liens vers ces preuves et
 la galerie finale sont réunis dans ce dossier V2.
 Les résultats V1 ne sont pas réattribués aux fichiers ou placements V2.
 
+La [vérification V3](SPIDERMAN_SKINNER_FIDELITE_V3.md#vérification-et-portée)
+réussit 40 tests ciblés sur les sprites et les variantes du personnage, puis
+charge 20 rigs et 547 cadrages sans image manquante ni erreur de page. Elle
+ajoute le couvre-bouche isolé et quatre poses avec coiffe : deux orientations
+et deux inclinaisons de tête. Les trois couvre-visages sont examinés sur les
+quinze segments anatomiques, sans autre équipement amovible. Les suites
+d'arsenal inchangées n'ont pas été réexécutées pour cette passe.
+
 ## Dossiers détaillés
 
+- [Couvre-bouche cousu et compléments V3](SPIDERMAN_SKINNER_FIDELITE_V3.md)
 - [Corrections de fidélité V2 et état des refus](SPIDERMAN_SKINNER_FIDELITE_V2.md)
 - [Sprites, anatomie, masques, couleurs et armes](SPIDERMAN_SKINNER_SPRITES_V1.md)
 - [Contrat terrestre, courant et reprise](SPIDERMAN_SKINNER_TERRE_V1.md)

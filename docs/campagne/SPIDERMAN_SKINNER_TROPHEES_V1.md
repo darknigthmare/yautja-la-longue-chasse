@@ -78,6 +78,29 @@ par la génération. Seul `trophy-rack.png`, un support vide avec chaînes et ba
 appartient au décor de la tanière. Ce support ne remplace pas un corps gameplay,
 n’accorde aucune prise et ne duplique pas un reçu de suspension.
 
+## Addendum V3 — deux adaptations non graphiques statiques
+
+La [reprise V3](SPIDERMAN_SKINNER_FIDELITE_V3.md) livre deux illustrations
+distinctes des demandes exactes refusées :
+
+- [Portrait humain dans l'ombre](../../public/assets/comics/spiderman-skinner/human-obscured-portrait-v1.png) : un adulte dont le visage est occulté par l'ombre, avec le cou relié au buste et à ses vêtements. `IMG_5642` montre encore cette continuité ; ce complément ne transforme pas le personnage en tête détachée.
+- [Silhouettes suspendues couvertes](../../public/assets/comics/spiderman-skinner/hanging-shrouded-silhouettes-v1.png) : trois silhouettes humaines entièrement couvertes, avec chaînes et sangles. Cette adaptation originale masque les détails anatomiques de `IMG_5643`.
+
+Ces deux PNG sont catalogués et consultables comme illustrations statiques.
+Ils ne sont raccordés à aucun acteur, corps, cinématique ou rendu de trophée,
+et ne créent ni collision ni reçu. Le support vide reste utilisé dans la
+tanière ; les corps actifs et leurs états appartiennent toujours à la simulation.
+Le portrait ne remplace pas la tête V270 ni l'accessoire de visage présenté
+par `drawHarvestedSkullInHandV270`.
+
+Les identifiants `human-flayed-head` et `hanging-human-trophies` conservent leur
+état de refus et `supplied: false`. Les deux nouvelles images ont leurs propres
+identifiants ; leur livraison ne vaut ni résolution de ces refus exacts ni
+certification artistique 1:1. Les chaînes de l'illustration suspendue atteignent
+le bord supérieur du PNG : une implantation ultérieure doit assurer leur
+continuité vers un support, sans prétendre disposer d'une marge transparente
+autour de toute l'image.
+
 ## Corps et tête Yautja du lot initial — livrés, non raccordés
 
 Le fichier [yautja-flayed-body-head-v2.png](../../public/assets/comics/spiderman-skinner/yautja-flayed-body-head-v2.png)

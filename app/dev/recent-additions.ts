@@ -24,13 +24,13 @@ export interface DevRecentAddition {
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
     id: "spiderman-skinner-sprites", title: "Predator vs Spider-Man · Chasseurs et Skinner", access: "session",
-    summary: "La coiffe et la cape de Skinner assemblent plusieurs petites peaux de rats. Les revêtements de visage sont corrigés et la lame courbe rejoint l’arsenal du lot.",
-    keywords: ["Skinner", "Bad Blood", "Spider-Man", "rats", "cape", "tresse", "marque", "biomask", "peaux", "lame courbe"],
+    summary: "Skinner dispose d’un couvre-bouche en peaux de rats cousues, distinct de sa coiffe et de son mantelet. La tenue de rats laisse voir le filet et les sangles du torse.",
+    keywords: ["Skinner", "Bad Blood", "Spider-Man", "rats", "cape", "tresse", "marque", "biomask", "peaux", "lame courbe", "couvre-bouche", "coutures"],
     steps: ["Dans la personnalisation, choisis Chasseur 01, 02, 03 ou Skinner. Compare les pièces puis la tenue de rats.",
-      "Essaie la longue tresse, les marques et les revêtements de visage. Choisis ensuite l’une des six armes du lot, dont la lame courbe de main, dans l’arsenal.",
+      "Active ou retire séparément le couvre-bouche, la coiffe et le biomask. Le vêtement de visages reste un choix facultatif. Essaie ensuite l’une des six armes du lot dans l’arsenal.",
       "Compare les gestes et le réglage Gore réduit. La sélection des pièces reste enregistrée lorsque ce réglage les masque."],
-    scope: "Quatre identités, cinq configurations et 170 entrées modulaires. Les anciennes sélections sont conservées. Les revêtements de visage sont des adaptations sèches ; les parties cachées et la fidélité artistique restent à qualifier.",
-    source: "docs/campagne/SPIDERMAN_SKINNER_FIDELITE_V2.md",
+    scope: "Quatre identités, cinq configurations et 170 entrées modulaires. Le couvre-bouche suit la tête et conserve son identifiant ; les anciennes sélections restent enregistrées. Les coutures cachées et la fidélité artistique restent à qualifier.",
+    source: "docs/campagne/SPIDERMAN_SKINNER_FIDELITE_V3.md",
     action: { destinationId: "dev-hunter-appearance", label: "Ouvrir les personnages modulaires" },
   },
   {
@@ -40,8 +40,8 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     steps: ["Dans le journal terrestre de ta campagne, choisis T-NY-SKINNER · Tanière de Skinner. Le contrat demande le rang Blooded.",
       "Approche une commande électrique et utilise la touche d’interaction affichée pour couper puis rétablir les appareils reliés.",
       "Essaie le passage manuel d’une porte hors tension. La reprise conserve les circuits coupés et les portes ouvertes manuellement."],
-    scope: "Adaptation jouable originale du comic. La ville, le vaisseau camouflé et les éléments de tanière ont leurs sprites ; deux demandes humaines graphiques restent non fournies et l’accessoire Yautja reste statique. La lame courbe initialement refusée est disponible.",
-    source: "docs/campagne/SPIDERMAN_SKINNER_TERRE_V1.md",
+    scope: "Adaptation jouable originale du comic. Le décor conserve le support vide ; le dossier du lot présente aussi le mantelet de dos et deux illustrations non graphiques, encore statiques. Les deux demandes humaines graphiques exactes restent non fournies.",
+    source: "docs/campagne/SPIDERMAN_SKINNER_INTEGRATION_V1.md",
     action: { href: "/", label: "Ouvrir la campagne" },
   },
   {

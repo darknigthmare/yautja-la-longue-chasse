@@ -64,17 +64,20 @@ test('out-of-atlas, fractional and mismatched source declarations fail closed', 
   assert.equal(calls.length, 1);
 });
 
-test('the rat outfit starts with its face, hood and scarf while its metal biomask stays optional', () => {
+test('the rat outfit starts with its sewn mouth covering and hood while its metal biomask and face garment stay optional', () => {
   const selected = appearance('spiderman-skinner-rat-outfit');
   const defaults = m.userHunterVariantParts(selected);
   assert.equal(m.hunterAppearanceHasMask(selected), false);
   assert.equal(defaults.some(p => p.slot === 'mask'), false);
+  assert.equal(defaults.some(p => p.slot === 'chest-accent'), false);
   for (const slot of ['head', 'head-crown', 'neck-wrap']) assert.ok(defaults.some(p => p.slot === slot));
   const render = value => renderToStaticMarkup(createElement(m.HunterRigPreview, {
     appearance: value, armorId: 'hunter', weaponIds: [], gearIds: [], size: 256,
   }));
   assert.doesNotMatch(render(selected), /skinner-mask\.png/);
   assert.match(render(selected), /skinner-rat-hood-front-v2\.png/);
+  assert.match(render(selected), /skinner-rat-mouth-cover-front-v1\.png/);
+  assert.doesNotMatch(render(selected), /skinner-rat-hood\.png/);
   const worn = m.selectUserHunterPart(selected, 'mask', 'spiderman-skinner-rat-outfit-mask');
   const restored = m.normalizeSave({ ...save, appearance: worn }).appearance;
   assert.equal(m.hunterAppearanceHasMask(restored), true);
@@ -82,6 +85,41 @@ test('the rat outfit starts with its face, hood and scarf while its metal biomas
   const removed = m.userHunterVariantParts(restored, false);
   assert.equal(removed.some(p => p.slot === 'mask'), false);
   for (const slot of ['head', 'head-crown', 'neck-wrap']) assert.ok(removed.some(p => p.slot === slot));
+  const garmentId = 'spiderman-skinner-rat-outfit-chest-accent';
+  const garment = m.normalizeSave({ ...save, appearance: m.selectUserHunterPart(selected, 'chest-accent', garmentId) }).appearance;
+  assert.ok(m.userHunterVariantParts(garment).some(p => p.id === garmentId));
+});
+
+test('the sewn mouth covering keeps saved slot choices and follows head inclination in both facings', () => {
+  for (const id of ['spiderman-skinner', 'spiderman-skinner-rat-outfit']) {
+    const partId = id + '-neck-wrap';
+    const colors = { primary: '#596474', secondary: '#302c39', accent: '#c4b392' };
+    const selected = m.selectUserHunterSlotColors(m.selectUserHunterPart(appearance(id), 'neck-wrap', partId), 'neck-wrap', colors);
+    const restored = m.normalizeSave({ ...save, appearance: selected }).appearance;
+    assert.equal(m.userHunterVariantParts(restored).find(p => p.slot === 'neck-wrap').id, partId);
+    assert.deepEqual(restored.userVariant.slotColors['neck-wrap'], colors);
+    for (const facing of [1, -1]) for (const headAngle of [-.3, .3]) {
+      const frame = m.solveHunterRig({ pose: 'idle', facing, phase: 0, jointRotations: { head: headAngle } });
+      const layers = m.userHunterVariantLayers(restored, frame);
+      const cover = layers.find(layer => layer.part.id === partId);
+      const head = layers.find(layer => layer.part.slot === 'head');
+      const torso = layers.find(layer => layer.part.slot === 'torso');
+      assert.deepEqual(cover.matrix, head.matrix, id + ' follows the same head transform');
+      assert.notDeepEqual(cover.matrix, torso.matrix, id + ' does not remain fixed to the torso');
+      assert.ok(m.userHunterVariantLayers(restored, frame, true, [], true).some(layer => layer.part.id === partId));
+    }
+    const removed = m.normalizeSave({ ...save, appearance: m.selectUserHunterPart(restored, 'neck-wrap', null) }).appearance;
+    assert.equal(m.userHunterVariantParts(removed).some(p => p.id === partId), false);
+  }
+  const legacy = structuredClone(raw);
+  const oldWrap = legacy.parts.find(p => p.id === 'spiderman-skinner-neck-wrap');
+  oldWrap.bone = 'torso';
+  assert.ok(m.compileUserHunterVariants(legacy).parts.some(p => p.id === oldWrap.id));
+  oldWrap.bone = 'handFront';
+  assert.equal(m.compileUserHunterVariants(legacy).parts.some(p => p.id === oldWrap.id), false);
+  const badHead = legacy.parts.find(p => p.id === 'spiderman-skinner-head');
+  badHead.bone = 'torso';
+  assert.equal(m.compileUserHunterVariants(legacy).parts.some(p => p.id === badHead.id), false);
 });
 
 test('marks and independent face coverings persist while reduced gore retains the anatomy', () => {
