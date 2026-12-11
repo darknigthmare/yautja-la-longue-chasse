@@ -1,27 +1,29 @@
-# Yautja — original YAUTJA_CUSTOMISATION_SPRITES_20261204.zip
+# Sauvegarde exacte Yautja — lot03
 
-Sauvegarde exacte du ZIP d’origine, dont la publication publique a été approuvée le 10 décembre 2026.
+Cette branche d’archives conserve intégralement `YAUTJA_CUSTOMISATION_LOT03_20261204.zip` sous forme de 18 blocs binaires ordonnés d’au plus 8 Mio. Elle constitue une sauvegarde et ne représente pas une intégration dans le jeu.
 
-Cette branche d’archives est indépendante du jeu et ne doit pas être fusionnée dans `main`.
-La sauvegarde conserve toutes les variantes et tous les documents de l’original ; elle ne vaut ni intégration ni validation artistique.
+## Identité de l’original
 
-- Octets du ZIP : 53992491
-- SHA-256 : `bddf3421483349b33038664fac773a58063240691ecb499b5161e75141f63066`
-- Membres : 32
-- Blocs : 7, chacun d’au plus 8 Mio
+- Taille : **144107910 octets**.
+- SHA-256 : `6f3633e7892476c881f62364a11968e2d05ff86c9e3b0a3540c3533736906e9d`.
+- Blob Git du ZIP reconstitué : `52d127c290ad28fce61489d24d17578a4dd00cb2`.
+- Membres : **117**, total décompressé : **172950286 octets**.
 
-## Restaurer
+## État de vérification
 
-Télécharger cette branche, puis exécuter :
+La préparation locale a relu tous les membres du ZIP, vérifié leurs tailles, SHA-256 et CRC, puis contrôlé chaque bloc contre le plan du 10 décembre 2026. `LOCAL-VERIFICATION.json` décrit ces contrôles. À cet instant, la publication et la relecture indépendante depuis GitHub restent à effectuer : `remote_verified` est donc `false` et `complete` est `false`. Aucune suppression de l’original n’est effectuée par cette préparation.
+
+Le document de validation historique et le plan complet sous `provenance/` sont conservés sans modification. Leurs anciens statuts de publication concernent la préparation du 10 décembre ; l’état de cette reprise figure dans `MANIFEST.json`.
+
+## Vérifier ou restaurer
+
+Après téléchargement complet de cette branche, depuis son dossier :
 
 ```bash
-python3 restore_archives.py --destination ./archives-restaurees
+python3 restore_archives.py --check-only
+python3 restore_archives.py --output /chemin/existant/YAUTJA_CUSTOMISATION_LOT03_20261204.zip
 ```
 
-Le script reconstitue le ZIP dans l’ordre du manifeste et vérifie chaque bloc, l’empreinte du ZIP final et tous ses CRC. Il refuse de remplacer un fichier existant.
-Le fichier `lot01-validation-public.json` énumère les membres avec leurs tailles et empreintes.
+La première commande relit tous les blocs sans créer de ZIP. La seconde écrit le ZIP original uniquement si chaque bloc, la taille finale, le SHA-256 final et l’identité Git correspondent au manifeste. Le dossier de sortie doit déjà exister. Aucun fichier existant n’est écrasé. Le script ne décompresse ni n’exécute aucun membre de l’archive.
 
-## Vérification
-
-Le ZIP original et tous ses membres ont été vérifiés avant publication. La relecture distante indépendante sera enregistrée dans `REMOTE-READBACK.json` ; tant que le manifeste ne porte pas `remote_verified: true`, cette relecture n’est pas déclarée terminée.
-Aucune suppression des fichiers du compte n’est effectuée par ce dépôt ou par le script de restauration.
+La suppression d’une copie source exige une relecture indépendante de la sauvegarde publiée et une nouvelle comparaison avec l’original ciblé.
