@@ -139,7 +139,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
   if (tentacle?.id === CLAN_LEADER_TENTACLE_V264.visualId && tentacle.registration.wristSide === 'right') {
     const owner = producedArsenalWristOwnerV264(tentacle);
     if (!playerMissingArmForBoneV1(visual.prostheticsVisualV1, owner)) layers.push({
-      id: 'clan-leader-right-wrist-v266', src: tentacle.src, bone: owner, z: 31,
+      id: 'clan-leader-right-wrist-v266', src: tentacle.src, bone: owner, z: 24,
       matrix: multiplyAffine(bone(owner), producedArsenalRigPlacement(tentacle).sourceToRig),
       placement: { x: 0, y: 0, width: tentacle.width, height: tentacle.height }, tentacleV266: tentacle });
   }

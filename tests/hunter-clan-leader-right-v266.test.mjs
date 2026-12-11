@@ -72,10 +72,10 @@ function bodyAppearance(appearance, body) {
     ? m.applyHunterMorphologyProfileV185(appearance, body)
     : { ...appearance, bodyMorphId: body, userVariant: undefined, morphologyProfileIdV185: undefined };
 }
-function fixture(body, facing, pose, complete = true) {
+function fixture(body, facing, pose, complete = true, mount = C.rightReference) {
   const save = m.defaultSave("2026-12-11T12:00:00.000Z");
   save.loadout.weaponIds = ["wristblades", "whip"]; save.loadout.gearIds = [];
-  save.appearance = pick(bodyAppearance(save.appearance, body));
+  save.appearance = pick(bodyAppearance(save.appearance, body), mount);
   save.appearance.biomaskId = null; save.appearance.trophyAdornmentId = "none";
   const state = m.makeGameState(m.MISSION_BY_ID["jungle-vey"], save.loadout, save.inventory, "hunter", save.appearance, false, false, 1, save.exploration);
   state.player.activeWeaponSlot = 1;
@@ -89,10 +89,13 @@ function fixture(body, facing, pose, complete = true) {
   for (const part of m.userHunterVariantParts(save.appearance)) assets.hunterUserVariants[part.id] = image(part.id);
   return { save, state, frame, visual, kit, assets };
 }
-function draws(f) {
+function allDraws(f) {
   const canvas = recorder();
   m.drawHunterLayeredParts(canvas.context, f.state, f.save.loadout, f.save.appearance, f.assets, 1);
-  return canvas.draws.filter(draw => draw.id === f.visual.id || f.kit.parts.some(part => part.src === draw.id));
+  return canvas.draws;
+}
+function draws(f) {
+  return allDraws(f).filter(draw => draw.id === f.visual.id || f.kit.parts.some(part => part.src === draw.id));
 }
 function close(actual, expected, message) {
   for (const key of ["a", "b", "c", "d", "e", "f"])
@@ -204,4 +207,39 @@ test("campaign and server preview retain the complete master while any source pi
   const html = renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance: f.save.appearance,
     armorId: "scout", weaponIds: ["whip"], gearIds: [], pose: "idle", facing: 1, rigFrame: f.frame, showGauntlet: true }));
   assert.ok(html.includes(raw.src)); assert.ok(!html.includes('data-modular-model="clan-leader-tentacle-neca"'));
+});
+
+test("the actual far pass occludes the right wrist behind its torso while the historical left stays in front", () => {
+  let cases = 0;
+  for (const body of ["classic", "bone-crown-user-reference"]) for (const facing of [-1, 1])
+    for (const pose of ["idle", "run", "climb"]) for (const complete of [false, true])
+      for (const mount of [C.leftReference, C.rightReference]) {
+        const f = fixture(body, facing, pose, complete, mount), rendered = allDraws(f);
+        const torsoId = f.save.appearance.userVariant
+          ? m.userHunterVariantParts(f.save.appearance, false).find(part => part.slot === "torso")?.id : "torso";
+        assert.ok(torsoId, "the selected catalogue owns its torso");
+        const torso = rendered.findIndex(draw => draw.id === torsoId);
+        const weapons = rendered.flatMap((draw, index) => draw.id === f.visual.id || f.kit.parts.some(part => part.src === draw.id) ? [index] : []);
+        assert.ok(torso >= 0); assert.equal(weapons.length, complete ? 7 : 1, "one complete item, never both passes");
+        const rear = mount === C.rightReference;
+        assert.ok(rear ? Math.max(...weapons) < torso : Math.min(...weapons) > torso,
+          body + "/" + facing + "/" + pose + ": actual campaign order relative to its own torso");
+        const html = renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance: f.save.appearance,
+          armorId: "scout", weaponIds: ["whip"], gearIds: [], pose, facing, rigFrame: f.frame, showGauntlet: true }));
+        const depth = slot => {
+          const tag = html.match(new RegExp('<span\\b[^>]*data-rig-placement="' + slot + '"[^>]*>'))?.[0];
+          assert.ok(tag, slot); const value = tag.match(/z-index:([-\d.]+)/)?.[1];
+          assert.ok(value); return Number(value);
+        };
+        const weaponDepth = depth("produced-weapon-whip"), torsoDepth = depth(f.save.appearance.userVariant ? "user-variant-torso" : "body-torso");
+        assert.ok(rear ? weaponDepth < torsoDepth : weaponDepth > torsoDepth, "DOM master shares the real torso order");
+        if (rear) {
+          const layers = m.traversalAvatarLayersV246({ appearance: f.save.appearance, armorId: "scout", weaponIds: ["whip"], gearIds: [] }, f.frame, true);
+          const torsoLayer = layers.find(layer => layer.userPartSlot === "torso" || layer.id === "body-torso");
+          const tentacle = layers.find(layer => layer.tentacleV266);
+          assert.ok(torsoLayer && tentacle); assert.ok(tentacle.z < torsoLayer.z, "traversal uses its own catalogue torso depth");
+        }
+        cases++;
+      }
+  assert.equal(cases, 48);
 });

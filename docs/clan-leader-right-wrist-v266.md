@@ -15,7 +15,9 @@ Les maîtres et kits d'arsenal restent inchangés : SHA256
 sept pièces natives et leur échelle. Les pins V265 valident le master brut et sa
 registration gauche avant une copie avec rotation et pivot droits calculés à partir
 de `HUNTER_RIG_BIND_POINTS`, sans arrondi. Le propriétaire droit est
-`armBackLower` dans le DOM, la chasse et la traversée. La traversée ne crée pas
+`armBackLower` dans le DOM, la chasse et la traversée. Il utilise leur passe lointaine,
+avant le torse réel ; le côté gauche garde son ordre frontal historique. La profondeur
+24 reste inférieure au torse personnalisé à 25 et au torse natif à 34. La traversée ne crée pas
 de seconde copie dorsale du montage droit.
 
 Le nouveau module `hunterOfficialArsenalReferencesV266.ts` complète V265.
@@ -50,7 +52,10 @@ les régressions ciblées et un lint borné. Le test V266 appelle le renderer de
 campagne réel sur 96 compositions imposées : huit anatomies, six poses et deux
 directions. Il compare les matrices des sept pièces, le choix gauche/droit,
 la persistance, l'exclusivité, les épaules refusées, les données invalides
-et le repli master. Ces compositions imposent les frames du rig ; elles ne
+et le repli master. Un contrôle d'occlusion complémentaire exerce 48 compositions
+sur Classique et Couronne osseuse : gauche/droit, maître/sept pièces, trois poses,
+deux directions ; il compare l'ordre réel des appels Canvas et les profondeurs
+DOM/traversée au torse issu du catalogue. Ces compositions imposent les frames du rig ; elles ne
 constituent pas 96 scènes jouées ni une nouvelle validation de campagne.
 
 La recette navigateur monte la Forge de production : huit sélections, confirmations

@@ -64,6 +64,10 @@ const capture = async name => {
   captures.push({ name, path: relative(root, path), sha256: sha(bytes) });
 };
 const observe = () => page.locator("[data-rig-inspection]").evaluate(node => ({
+  torsoDepth: (() => {
+    const torso = node.querySelector('[data-rig-placement="user-variant-torso"], [data-rig-placement="body-torso"]');
+    return torso ? Number(getComputedStyle(torso).zIndex) : null;
+  })(),
   masters: [...node.querySelectorAll('[data-rig-placement="produced-weapon-whip"] img')].map(image => ({
     src: image.getAttribute("src"), complete: image.complete, width: image.naturalWidth, height: image.naturalHeight })),
   kits: [...node.querySelectorAll('[data-modular-model="clan-leader-tentacle-neca"]')].map(group => ({
@@ -150,7 +154,10 @@ try {
       await page.reload({ waitUntil: "domcontentloaded" });
       assert.deepEqual(await saved(), accepted);
       const evidence = await readyKit();
-      assert.equal(evidence.kits[0].depth, referenceId === right ? "31" : "49");
+      assert.equal(evidence.kits[0].depth, referenceId === right ? "24" : "49");
+      assert.ok(evidence.torsoDepth !== null);
+      assert.ok(referenceId === right ? Number(evidence.kits[0].depth) < evidence.torsoDepth
+        : Number(evidence.kits[0].depth) > evidence.torsoDepth, "actual DOM torso occludes the rear wrist and leaves the historical left in front");
       results.push({ name: scenario, status: "PASS", persistedReference: referenceId,
         mount: accepted.appearance.clanLeaderTentacleMountV264 ?? "historical-left", inventoryUnchanged: true, loadoutUnchanged: true, evidence });
     }
@@ -165,7 +172,8 @@ try {
     await page.waitForFunction(([body, pose, facing]) => {
       const main = document.querySelector("main"); return main.dataset.currentBody === body && main.dataset.currentPose === pose && main.dataset.currentFacing === facing;
     }, [body, pose, facing]);
-    const evidence = await readyKit(); assert.equal(evidence.kits[0].depth, "31");
+    const evidence = await readyKit(); assert.equal(evidence.kits[0].depth, "24");
+    assert.ok(evidence.torsoDepth !== null && Number(evidence.kits[0].depth) < evidence.torsoDepth);
     results.push({ name: scenario, status: "PASS", body, pose, facing: Number(facing), evidence });
     if (pose === "idle" && facing === "1") { await page.locator("[data-rig-inspection]").scrollIntoViewIfNeeded(); await capture(body + "-anatomy"); }
   }
