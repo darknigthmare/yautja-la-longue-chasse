@@ -1,0 +1,135 @@
+name: Materialize exact 5a runtime Git blob
+
+on:
+  push:
+    branches: [codex/materialize-runtime-blob5a-20261211]
+    paths: ['.github/workflows/materialize-runtime-blob5a-20261211.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: materialize-runtime-blob5a
+  cancel-in-progress: false
+
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+  ASSET_RACCORDS_SOURCE_COMMIT: '5a4032f98a243af54e027cfc46b95e7204f9c915'
+  RUNTIME_CANDIDATE_ONLY: 'true'
+
+jobs:
+  materialize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout the exact source head and bounded current inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5a4032f98a243af54e027cfc46b95e7204f9c915
+          persist-credentials: false
+          fetch-depth: 3
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /desktop/
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/interface/v200/
+            /app/
+            /dlc/predator-badlands/runtime/new-backdrops.json
+            /dlc/predator-badlands/runtime/tests/test_codex_player.py
+            /dlc/predator-badlands/runtime/tests/test_player.py
+            /docs/BADLANDS_PRODUCTION_20261209.json
+            /docs/BADLANDS_REFERENCES_20261209.md
+            /public/game/badlands-codex-20261209/amber-cave.png
+            /tests/
+            /scripts/
+            /build/
+            /worker/
+            /.openai/
+            /.github/workflows/
+            /docs/
+            /public/**/manifest.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/the-pit/campaign-rivals/
+            /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
+            /production/RUNTIME_REPLACEMENTS_20261203.json
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Reproduce the official candidate on the fixed source
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec 3>&1
+          trap 'echo "::error::Exact-source official candidate production failed." >&3' ERR
+          {
+            node scripts/materialize-bible-runtime-20261203.mjs
+            node --test tests/materialize-declared-runtime-inputs-v113.test.mjs
+            mkdir -p outputs/qa-asset-raccords-20261120
+            node scripts/materialize-declared-runtime-inputs-v113.mjs
+            npm ci --ignore-scripts --no-audit --no-fund
+            node --test tests/runtime-candidate-receipt-20261208.test.mjs tests/runtime-fingerprint-bounds-v113.test.mjs
+            NODE_OPTIONS=--max-old-space-size=1024 node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 \
+              tests/runtime-audio-mimicry-20261209.test.mjs \
+              tests/isles-optics-clock-v272.test.mjs \
+              tests/isles-vocal-onset-v272.test.mjs \
+              tests/isles-remote-audio-dispatch-v272.test.mjs \
+              tests/isles-vision-render-v272.test.mjs \
+              tests/isles-presentation-v269.test.mjs \
+              tests/isles-remote-hunter-v269.test.mjs \
+              tests/isles-shadow-reuse-v274.test.mjs \
+              tests/hunt-carcass-transport-v277.test.mjs \
+              tests/hunt-ritual-visibility-v277.test.mjs \
+              tests/hunt-blood-motion-preference-v277.test.mjs \
+              tests/hunt-physical-signatures-integration-v1.test.mjs
+            node scripts/materialize-current-prop-catalogue-20261203.mjs
+            node scripts/materialize-asset-raccords-20261120.mjs candidate
+            node scripts/snapshot-runtime-v113.mjs --check outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json
+            node scripts/check-hunt-integration-source-v112.mjs --current
+            git diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json docs/qa/current-integration-20261208/
+          } >"$RUNNER_TEMP/materialize-runtime-blob5a.log" 2>&1
+          trap - ERR
+          exec 3>&-
+      - name: Store only the reproduced candidate as a Git blob
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import {readFile} from "node:fs/promises";
+          import {createHash} from "node:crypto";
+          import {execFileSync} from "node:child_process";
+          const expectedSource="5a4032f98a243af54e027cfc46b95e7204f9c915";
+          assert.equal(execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),expectedSource);
+          const raw=await readFile("outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json");
+          const candidate=JSON.parse(raw);
+          const digest=createHash("sha256").update(raw).digest("hex");
+          const blob=createHash("sha1").update(Buffer.from("blob "+raw.length+"\0")).update(raw).digest("hex");
+          assert.equal(raw.length,1454379);
+          assert.equal(digest,"29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a");
+          assert.equal(blob,"28036550379f787000772121f18248e99c2481fc");
+          assert.equal(candidate.files,7507);
+          assert.equal(candidate.bytes,2976931932);
+          assert.equal(candidate.entries.length,7507);
+          assert.ok(candidate.entries.every(row=>typeof row.path==="string"&&Number.isSafeInteger(row.bytes)&&/^[a-f0-9]{64}$/.test(row.sha256)));
+          const endpoint="https://api.github.com/repos/"+process.env.GITHUB_REPOSITORY+"/git/blobs";
+          const headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+process.env.GITHUB_TOKEN,"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};
+          const made=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({encoding:"base64",content:raw.toString("base64")}),signal:AbortSignal.timeout(30000)});
+          if(!made.ok)throw new Error("Git blob creation HTTP "+made.status);
+          const result=await made.json();
+          assert.equal(result.sha,blob);
+          const checked=await fetch(endpoint+"/"+blob,{headers,signal:AbortSignal.timeout(30000)});
+          if(!checked.ok)throw new Error("Git blob readback HTTP "+checked.status);
+          const saved=await checked.json();
+          assert.equal(saved.sha,blob);
+          assert.equal(saved.size,raw.length);
+          assert.equal(saved.encoding,"base64");
+          assert.deepEqual(Buffer.from(saved.content.replace(/\s/g,""),"base64"),raw);
+          console.log(JSON.stringify({gitBlob:blob,sha256:digest,bytes:raw.length,files:candidate.files,runtimeBytes:candidate.bytes}));
+          
+          NODE
