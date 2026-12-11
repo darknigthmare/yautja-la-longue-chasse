@@ -1,0 +1,38 @@
+{
+  "artifact": {
+    "id": 16465446047,
+    "path": "official-artifact-70d8f6f5.zip",
+    "bytes": 352707,
+    "sha256": "a87ec67416cd0bfe4f2cf0cd6e3e737c0802e8c8b0fe2553de70e12b7109eda8",
+    "gitBlob": "edc1ec3ff7af9a613211edbe12b0b3543003a727"
+  },
+  "members": [
+    {
+      "name": "runtime-inputs.json",
+      "bytes": 1300420,
+      "compressedBytes": 352555,
+      "crc32": "b1660131"
+    }
+  ],
+  "zipCrcVerified": true,
+  "candidate": {
+    "member": "runtime-inputs.json",
+    "path": "runtime-inputs.candidate.json",
+    "bytes": 1300420,
+    "sha256": "078087e36b5f8daf4cf2bd18388b9003809275dfd73d008e313a8d797d037242",
+    "gitBlob": "6d92749665140aca44b6b9e134ababf6e3bf3ec0"
+  },
+  "rawGeneratorReceiptInArtifact": false,
+  "decodedOfficialLog": {
+    "path": "official-job-149555763461.log",
+    "bytes": 33694,
+    "sha256": "6ae4d6a7ef1ca36c3d1c852b25de89f002bebdfe63b989e2645a09e62a31305a",
+    "gitBlob": "f6266d7069fd05f0b866eeb6d76f40c38e354dca"
+  },
+  "compressedOfficialLog": {
+    "path": "official-job-149555763461.log.gz",
+    "bytes": 8778,
+    "sha256": "a6dca64ef40d18a06badc21585be5c7125f7348156677e68ce0f4cf36ecb8839",
+    "gitBlob": "33c487e825046751f106ea64615fa627348a9705"
+  }
+}

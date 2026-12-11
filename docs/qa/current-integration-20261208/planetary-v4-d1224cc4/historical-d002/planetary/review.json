@@ -1,0 +1,379 @@
+{
+  "status": "complete-review-of-failed-run",
+  "reviewedAt": "2026-12-11T13:56:14.344777+00:00",
+  "sourceCommit": "d0029e98450a982659b99e319528736cbfd984e3",
+  "sourceTree": "6d8434e5107172f3e86dc064d2d7b8a00979dd11",
+  "sourceAppTree": "db43f0798085de76b95cea19ccde7671773e949f",
+  "pullRequest": 322,
+  "observedTechnicalMergeCommit": "0dbad61f10f7cc5d3bb207f95bb8481bc67a7404",
+  "testedCheckout": "source-commit.txt and V4 summary both identify the direct source d002, not the technical merge",
+  "workflowRun": 48792847105,
+  "runAttempt": 1,
+  "jobId": 150010161996,
+  "workflowConclusion": "failure",
+  "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48792847105",
+  "suiteTotals": {
+    "tests": 513,
+    "pass": 513,
+    "fail": 0,
+    "skipped": 0,
+    "junitTestcases": 513
+  },
+  "suites": [
+    {
+      "name": "planetary-art-v1",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 4
+    },
+    {
+      "name": "planetary-camp-cargo-v1",
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 18
+    },
+    {
+      "name": "planetary-camp-level-v2",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 1
+    },
+    {
+      "name": "planetary-camp-reload-v1",
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 10
+    },
+    {
+      "name": "planetary-campaign-access-v1",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 6
+    },
+    {
+      "name": "planetary-catalogue-v1",
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 8
+    },
+    {
+      "name": "planetary-cavern-backdrop-v2",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 3
+    },
+    {
+      "name": "planetary-clock-checkpoint-v1",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 4
+    },
+    {
+      "name": "planetary-clock-session-v1",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 1
+    },
+    {
+      "name": "planetary-expeditions-v1",
+      "tests": 17,
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 17
+    },
+    {
+      "name": "planetary-fauna-sprites-v3",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 7
+    },
+    {
+      "name": "planetary-fauna-sprites-v4",
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 5
+    },
+    {
+      "name": "planetary-fauna-v3",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 9
+    },
+    {
+      "name": "planetary-fauna-v4",
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 11
+    },
+    {
+      "name": "planetary-journal-save-v2",
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 5
+    },
+    {
+      "name": "planetary-native-fauna-v3",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 9
+    },
+    {
+      "name": "planetary-native-fauna-v4",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 7
+    },
+    {
+      "name": "planetary-native-regions-v2",
+      "tests": 245,
+      "pass": 245,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 245
+    },
+    {
+      "name": "planetary-native-scene-v1",
+      "tests": 83,
+      "pass": 83,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 83
+    },
+    {
+      "name": "planetary-navigation-live-v1",
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 5
+    },
+    {
+      "name": "planetary-orbits-v1",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 6
+    },
+    {
+      "name": "planetary-pending-retry-v2",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 6
+    },
+    {
+      "name": "planetary-persistence-v1",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 7
+    },
+    {
+      "name": "planetary-regions-v2",
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 12
+    },
+    {
+      "name": "planetary-replacement-guards-v1",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 4
+    },
+    {
+      "name": "planetary-root-dispatch-v3",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 9
+    },
+    {
+      "name": "planetary-routes-v1",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 4
+    },
+    {
+      "name": "planetary-v4-integration",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "junitTestcases": 7
+    }
+  ],
+  "browsers": [
+    {
+      "recipe": "fauna-v3",
+      "report": "regressions/fauna-ui-v3/report.json",
+      "status": "passed",
+      "checks": 56,
+      "screenshots": 10,
+      "javascriptErrors": [],
+      "consoleErrors": null,
+      "missingAssets": [],
+      "failure": null,
+      "sourceCommit": null,
+      "unattributedConsoleErrors": null,
+      "crashes": []
+    },
+    {
+      "recipe": "camp-cargo-v1",
+      "report": "regressions/camp-cargo-v1/report.json",
+      "status": "passed",
+      "checks": 106,
+      "screenshots": 9,
+      "javascriptErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "missingAssets": [],
+      "failure": null,
+      "sourceCommit": null,
+      "unattributedConsoleErrors": null,
+      "crashes": []
+    },
+    {
+      "recipe": "camp-reload-v1",
+      "report": "reload/browser/report.json",
+      "status": "passed",
+      "checks": 111,
+      "screenshots": 7,
+      "javascriptErrors": [],
+      "consoleErrors": [],
+      "missingAssets": [],
+      "failure": null,
+      "sourceCommit": null,
+      "unattributedConsoleErrors": null,
+      "crashes": []
+    },
+    {
+      "recipe": "fauna-v4",
+      "report": "fauna-v4/browser/summary.json",
+      "status": "failed",
+      "checks": 26,
+      "screenshots": 6,
+      "javascriptErrors": [],
+      "consoleErrors": [
+        {
+          "scenario": "nivalis-patrol",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://127.0.0.1:43321/favicon.ico",
+          "path": "/favicon.ico",
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      ],
+      "missingAssets": [],
+      "failure": "AssertionError [ERR_ASSERTION]: Every console error is attributed to its observed failed HTTP resource",
+      "sourceCommit": "d0029e98450a982659b99e319528736cbfd984e3",
+      "unattributedConsoleErrors": [
+        {
+          "scenario": "nivalis-patrol",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://127.0.0.1:43321/favicon.ico",
+          "path": "/favicon.ico",
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      ],
+      "crashes": []
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16526843761,
+      "name": "planetary-fauna-v4-d0029e98450a982659b99e319528736cbfd984e3-1",
+      "file": "artifact-fauna-v4.zip",
+      "bytes": 2400635,
+      "sha256": "0eacd1ed21926794672fa0ae8730689d2327c1204721d94d101c38eab4f48e5f",
+      "members": 13,
+      "uncompressedBytes": 3329465,
+      "crc": "Passed during original extraction",
+      "expiresAt": "2026-12-25T13:39:27Z"
+    },
+    {
+      "id": 16526447837,
+      "name": "planetary-camp-reload-v1-d0029e98450a982659b99e319528736cbfd984e3-1",
+      "file": "artifact-reload.zip",
+      "bytes": 1797399,
+      "sha256": "e2ae36981bbb41d95e30435099bdd3e0a6625d1b1fd7c612f0dc7b60c3877d16",
+      "members": 11,
+      "uncompressedBytes": 1962902,
+      "crc": "Passed during original extraction",
+      "expiresAt": "2026-12-25T13:38:32Z"
+    },
+    {
+      "id": 16525559218,
+      "name": "planetary-regressions-v2-d0029e98450a982659b99e319528736cbfd984e3-1",
+      "file": "artifact-regressions.zip",
+      "bytes": 5713419,
+      "sha256": "4df2a82bafbc0b518cbe52ead4d3219c15378ceb4b5bd3b5d9d2592a778a703c",
+      "members": 91,
+      "uncompressedBytes": 7693141,
+      "crc": "Passed during original extraction",
+      "expiresAt": "2026-12-25T13:37:21Z"
+    }
+  ],
+  "runtime": {
+    "node-version": "v24.22.3",
+    "browser-version": "Google Chrome 158.0.8127.88",
+    "npm-version": "11.19.1"
+  },
+  "rawJobLog": {
+    "file": "workflow-job-150010161996.log",
+    "bytes": 172901,
+    "sha256": "d8af0ef881d27bcd5cfc87103f2635761ce46e7e066baacd664b21aa39f9bb3b",
+    "gzip": "workflow-job-150010161996.log.gz"
+  },
+  "limits": [
+    "V4 remains failed with 26 partial checks on Nivalis; the three later sites were not executed.",
+    "The single V4 console error is an implicit /favicon.ico 404; no game asset, JavaScript error or Chromium crash is reported in this CI run.",
+    "The historical cargo report preserves a generic console 404 without a URL, so this review does not attribute it or claim zero console errors for every old recipe.",
+    "A small corrective harness patch is validated separately; none of its changes are retroactively attributed to d002.",
+    "This receipt covers the planetary workflow. Full-project TypeScript and Next checks have their own workflow evidence."
+  ]
+}

@@ -110,7 +110,7 @@ test("GameClient resumes exact normalized configuration without applying a resul
 test("terminal paths clear a durably settled hunt and reset uses explicit replacement", () => {
   assert.match(source, /const completeMission = useCallback[\s\S]*?clearHuntSession\(\)/);
   assert.match(source, /onAbort=\{\(result\) => completeMission\(result, true\)\}/);
-  assert.match(source, /const resetProgress = useCallback[\s\S]*?replaceSaveWithStatus\(fresh\)[\s\S]*?if \(!written\.persisted\)[\s\S]*?clearHuntSession\(\)/);
+  assert.match(source, /const resetProgress = useCallback[\s\S]*?replaceSaveWithStatus\(fresh\)[\s\S]*?if \(!written\.persisted \|\| written\.failure\)[\s\S]*?clearHuntSession\(\)/);
 });
 
 test("HuntCanvas captures bounded snapshots at safe lifecycle boundaries", () => {

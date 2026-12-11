@@ -1,0 +1,135 @@
+{
+  "retrieved_at": "2026-12-11T09:17:57.251Z",
+  "data": {
+    "total_count": 2,
+    "jobs": [
+      {
+        "id": 149862731008,
+        "run_id": 48749883651,
+        "workflow_name": "Reserve hunts — tactics, persistence and browser recipe",
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48749883651",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTcpPaM8AAAAi5IPNAA",
+        "head_sha": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/149862731008",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48749883651/job/149862731008",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-11T08:59:53Z",
+        "started_at": "2026-12-11T08:59:53Z",
+        "completed_at": null,
+        "name": "Reserve and legacy regressions, then the real browser recipe",
+        "steps": [],
+        "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/149862731008",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 0,
+        "runner_name": "",
+        "runner_group_id": 0,
+        "runner_group_name": ""
+      },
+      {
+        "id": 149862731633,
+        "run_id": 48749883651,
+        "workflow_name": "Reserve hunts — tactics, persistence and browser recipe",
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48749883651",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTcpPaM8AAAAi5IPPcQ",
+        "head_sha": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/149862731633",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48749883651/job/149862731633",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-11T08:59:53Z",
+        "started_at": "2026-12-11T09:15:03Z",
+        "completed_at": "2026-12-11T09:17:23Z",
+        "name": "Full repository TypeScript graph",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-11T09:15:04Z",
+            "completed_at": "2026-12-11T09:15:05Z"
+          },
+          {
+            "name": "Checkout the complete source graph and selected runtime assets",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-11T09:15:05Z",
+            "completed_at": "2026-12-11T09:15:17Z"
+          },
+          {
+            "name": "Use Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-11T09:15:17Z",
+            "completed_at": "2026-12-11T09:15:17Z"
+          },
+          {
+            "name": "Install the locked dependency tree",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-11T09:15:17Z",
+            "completed_at": "2026-12-11T09:15:28Z"
+          },
+          {
+            "name": "Typecheck the existing global project",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-11T09:15:28Z",
+            "completed_at": "2026-12-11T09:17:19Z"
+          },
+          {
+            "name": "Preserve the global typecheck result",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-11T09:17:19Z",
+            "completed_at": "2026-12-11T09:17:20Z"
+          },
+          {
+            "name": "Post Use Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-11T09:17:20Z",
+            "completed_at": "2026-12-11T09:17:20Z"
+          },
+          {
+            "name": "Post Checkout the complete source graph and selected runtime assets",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-11T09:17:20Z",
+            "completed_at": "2026-12-11T09:17:20Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-11T09:17:20Z",
+            "completed_at": "2026-12-11T09:17:20Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/149862731633",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000080235,
+        "runner_name": "GitHub Actions 1000080235",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

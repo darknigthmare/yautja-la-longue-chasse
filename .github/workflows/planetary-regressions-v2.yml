@@ -1,0 +1,329 @@
+name: Planetary V1/V2/V3/V4 focused regressions
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/game/**'
+      - 'tests/planetary-*.test.mjs'
+      - 'tests/helpers/**'
+      - 'tests/browser/planetary-*'
+      - 'scripts/qa-planetary-*.mjs'
+      - 'public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/spore-tick-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/weyland-security-synth-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/bad-blood-scout-sheet.png'
+      - 'public/game/planetary-*/**'
+      - 'public/assets/produced-arsenal/wolf-*.png'
+      - 'public/assets/hunt-support-v1/wolf-*.png'
+      - 'content/the-pit/les-masques-brises/*.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - '.github/workflows/planetary-regressions-v2.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app/game/**'
+      - 'tests/planetary-*.test.mjs'
+      - 'tests/helpers/**'
+      - 'tests/browser/planetary-*'
+      - 'scripts/qa-planetary-*.mjs'
+      - 'public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/spore-tick-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/weyland-security-synth-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/bad-blood-scout-sheet.png'
+      - 'public/game/planetary-*/**'
+      - 'public/assets/produced-arsenal/wolf-*.png'
+      - 'public/assets/hunt-support-v1/wolf-*.png'
+      - 'content/the-pit/les-masques-brises/*.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - '.github/workflows/planetary-regressions-v2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: planetary-regressions-v2-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  planetary-regressions:
+    name: Planetary clock, travel, saves and native regions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: '1'
+      NODE_OPTIONS: '--max-old-space-size=1536'
+      YAUTJA_PLANETARY_NATIVE_COVERAGE: all-destinations
+    steps:
+      - name: Checkout the active source and planetary art
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/workflows/planetary-regressions-v2.yml
+            /app/
+            /types/
+            /scripts/
+            /tests/planetary-*.test.mjs
+            /tests/helpers/
+            /tests/browser/planetary-*
+            /public/**/manifest.json
+            /public/game/planetary-*/
+            /public/assets/produced-arsenal/wolf-trace-syringe.png
+            /public/assets/produced-arsenal/wolf-cleaner.png
+            /public/assets/hunt-support-v1/wolf-trace-syringe.png
+            /public/assets/hunt-support-v1/wolf-cleaner.png
+            /public/game/assets/v139/rig-gauntlets/jungle-hunter/
+            /public/game/assets/v18/enemy-trophy-gameplay/
+            /public/game/assets/v2/environments/jungle/
+            /public/game/assets/v3/actors/yautja/hunter/*/classic/
+            /public/game/assets/v3/actors/yautja/hunter/*/registered/
+            /public/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp
+            /public/game/backgrounds/jungle-multiscreen-v6.png
+            /public/game/customisation/biomasks/rig-heads/classic-reference.webp
+            /public/game/hud/field/
+            /public/game/hud/v202/
+            /public/game/interface/v213/biomasks/jungle.webp
+            /public/game/planet-arrival/v[123]/
+            /public/game/props/v4/
+            /public/game/rituals/v270/
+            /public/game/sprites/*.webp
+            /public/game/sprites/v4/
+            /public/game/sprites/v6/
+            /public/game/sprites/v62/heads/classic-head.png
+            /public/game/sprites/v62/masks/jungle.png
+            /public/game/sprites/v7/enemies/
+            /public/game/vfx/v209/oseris-iv/
+            /public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png
+            /public/game/sprites/v8/ecology/common/spore-tick-sheet.png
+            /public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png
+            /public/game/sprites/v8/ecology/common/weyland-security-synth-sheet.png
+            /public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png
+            /public/game/sprites/v8/ecology/common/bad-blood-scout-sheet.png
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-biomask-fendu.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-bulbe-contractile.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-c-ur-de-glyphes.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-canon-dorsal-profane.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-carapace-thoracique-ailee.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-collier-de-prises-volees.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-couronne-chitineuse.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crane-canin-a-crete.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crete-d-impact.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crocs-vitrifies.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-double-machoire-fossilisee.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-generateur-de-cape-instable.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-iris-thermosensible.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-mandibule-membraneuse.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-omoplate-dentelee.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-de-gorge-cryogene.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-frontale-regenerative.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-catalytique.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-projecteur-de-filet-dentele.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-rhizome-tranchant.webp
+            /public/game/assets/v19/biome-decor/ice/orn/orn-emergency-beacon-01-single.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-glacier-shelf-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-mine-gantry-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/volcano/orn/orn-fallen-hunter-marker-01-single.webp
+            /public/game/assets/v3/actors/yautja/hunter/trophies/trophy-bindings.webp
+            /public/game/backgrounds/ice-depth-v4.webp
+            /public/game/backgrounds/ruins-depth-v8.png
+            /public/game/backgrounds/volcanic-depth-v4.webp
+            /public/game/hud/field/sentinel-clear.webp
+            /public/game/hud/field/sentinel-energy.webp
+            /public/game/interface/v208/campaign-signals/chiffres-purge.webp
+            /public/game/interface/v209/climat/arme-combistick.webp
+            /public/game/interface/v209/climat/arme-plasma-caster.webp
+            /public/game/sprites/v7/enemies/fauna/amber-mire-lurker-sheet.png
+            /public/game/sprites/v7/enemies/fauna/bonecrest-ravager-sheet.png
+            /public/game/sprites/v7/enemies/fauna/cryostalker-alpha-sheet.png
+            /public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png
+            /public/game/sprites/v7/enemies/fauna/kalisk-juvenile-sheet.png
+            /public/game/sprites/v7/enemies/fauna/lv1201-winged-vermin-sheet.png
+            /public/game/sprites/v7/enemies/fauna/razorback-grazer-sheet.png
+            /public/game/sprites/v7/enemies/fauna/river-ghost-brute-sheet.png
+            /public/game/sprites/v7/enemies/fauna/volcanic-ashmaw-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/acid-pitcher-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/ancient-guardian-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/grapple-root-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/razor-reed-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/sentinel-orchid-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/xeno-praetorian-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-cloaked-stalker-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-duelist-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-netmaster-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-plasma-gunner-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-trophy-butcher-sheet.png
+            /public/game/sprites/v8/ecology/acheron-sigma/ancient-guardian-sheet.png
+            /public/game/vfx/v209/acheron-sigma/ambiance.webp
+            /public/game/vfx/v209/acheron-sigma/annonce-attaque.webp
+            /public/game/vfx/v209/acheron-sigma/extraction.webp
+            /public/game/vfx/v209/acheron-sigma/impact.webp
+            /public/game/vfx/v209/acheron-sigma/mort-boss.webp
+            /public/game/vfx/v209/cinder-12/ambiance.webp
+            /public/game/vfx/v209/cinder-12/annonce-attaque.webp
+            /public/game/vfx/v209/cinder-12/extraction.webp
+            /public/game/vfx/v209/cinder-12/impact.webp
+            /public/game/vfx/v209/cinder-12/mort-boss.webp
+            /public/game/vfx/v209/nivalis-k/ambiance.webp
+            /public/game/vfx/v209/nivalis-k/annonce-attaque.webp
+            /public/game/vfx/v209/nivalis-k/extraction.webp
+            /public/game/vfx/v209/nivalis-k/impact.webp
+            /public/game/vfx/v209/nivalis-k/mort-boss.webp
+            /content/the-pit/les-masques-brises/*.json
+      - name: Setup Node 24 and npm cache
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Record the tested revision and install locked dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/planetary-regressions-v2
+          git rev-parse HEAD > outputs/planetary-regressions-v2/source-commit.txt
+          node --version > outputs/planetary-regressions-v2/node-version.txt
+          npm --version > outputs/planetary-regressions-v2/npm-version.txt
+          npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee outputs/planetary-regressions-v2/npm-ci.log
+      - name: Require a real browser for the React clock session proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          qa_browser_path="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [ -z "$qa_browser_path" ]; then
+            node node_modules/playwright-core/cli.js install --with-deps chromium 2>&1 | tee outputs/planetary-regressions-v2/browser-install.log
+            qa_browser_path="$(node --input-type=module -e 'import { chromium } from "playwright-core"; process.stdout.write(chromium.executablePath());')"
+          fi
+          test -x "$qa_browser_path"
+          printf 'PLANETARY_QA_CHROMIUM_PATH=%s\n' "$qa_browser_path" >> "$GITHUB_ENV"
+          "$qa_browser_path" --version | tee outputs/planetary-regressions-v2/browser-version.txt
+      - name: Run every planetary suite sequentially and retain separate native proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          qa_test_files=(tests/planetary-*.test.mjs)
+          if [ "${#qa_test_files[@]}" -eq 0 ]; then
+            printf 'No planetary regression suites were checked out.\n' >&2
+            exit 1
+          fi
+          qa_report_dir=outputs/planetary-regressions-v2
+          printf 'suite\tresult\n' > "$qa_report_dir/results.tsv"
+          printf '%s\n' "${qa_test_files[@]}" > "$qa_report_dir/test-files.txt"
+          qa_failures=0
+          for qa_test_file in "${qa_test_files[@]}"; do
+            qa_suite="${qa_test_file##*/}"
+            qa_suite="${qa_suite%.test.mjs}"
+            if YAUTJA_PLANETARY_NATIVE_REPORT="$qa_report_dir/$qa_suite.native.json" \
+              node --test --test-concurrency=1 \
+                --test-reporter=spec --test-reporter-destination=stdout \
+                --test-reporter=junit --test-reporter-destination="$qa_report_dir/$qa_suite.junit.xml" \
+                "$qa_test_file" 2>&1 | tee "$qa_report_dir/$qa_suite.log"; then
+              printf '%s\tPASS\n' "$qa_suite" >> "$qa_report_dir/results.tsv"
+            else
+              qa_failures=$((qa_failures + 1))
+              printf '%s\tFAIL\n' "$qa_suite" >> "$qa_report_dir/results.tsv"
+            fi
+          done
+          {
+            printf '## Planetary V1/V2/V3/V4 regressions\n\n'
+            printf 'Revision: `%s`\n\n' "$(cat "$qa_report_dir/source-commit.txt")"
+            printf '%s suites executed sequentially; %s failed.\n\n' "${#qa_test_files[@]}" "$qa_failures"
+            printf '```text\n'
+            cat "$qa_report_dir/results.tsv"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          test "$qa_failures" -eq 0
+      - name: Run the native fauna browser path and preserve screenshots
+        shell: bash
+        env:
+          PLANETARY_FAUNA_UI_QA_OUT: outputs/planetary-regressions-v2/fauna-ui-v3
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=768 scripts/qa-planetary-fauna-browser-v3.mjs 2>&1 | tee outputs/planetary-regressions-v2/fauna-ui-v3.log
+      - name: Traverse the camp depot and confirm sealed cargo transfers
+        shell: bash
+        env:
+          PLANETARY_CAMP_CARGO_QA_OUT: outputs/planetary-regressions-v2/camp-cargo-v1
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=768 scripts/qa-planetary-camp-cargo-browser-v1.mjs 2>&1 | tee outputs/planetary-regressions-v2/camp-cargo-v1.log
+      - name: Upload planetary logs, JUnit results and native traversal reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planetary-regressions-v2-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: outputs/planetary-regressions-v2/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Recharge carried Wolf tools from the regional camp depot
+        if: success()
+        shell: bash
+        env:
+          PLANETARY_CAMP_RELOAD_QA_OUT: outputs/planetary-camp-reload-v1/browser
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/planetary-camp-reload-v1
+          node --max-old-space-size=768 scripts/qa-planetary-camp-reload-browser-v1.mjs 2>&1 | tee outputs/planetary-camp-reload-v1/browser.log
+      - name: Upload camp reload interaction evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planetary-camp-reload-v1-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: outputs/planetary-camp-reload-v1/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Observe and revisit the persistent regional encounters
+        if: success()
+        shell: bash
+        env:
+          PLANETARY_FAUNA_V4_QA_OUT: outputs/planetary-fauna-v4/browser
+          PLANETARY_UI_QA_CHROMIUM: ${{ env.PLANETARY_QA_CHROMIUM_PATH }}
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/planetary-fauna-v4
+          node --max-old-space-size=768 scripts/qa-planetary-fauna-browser-v4.mjs 2>&1 | tee outputs/planetary-fauna-v4/browser.log
+      - name: Upload regional encounter V4 interaction evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planetary-fauna-v4-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: outputs/planetary-fauna-v4/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Store regional Medicomp charges and use the native treatment
+        if: success()
+        shell: bash
+        env:
+          GOMAXPROCS: '2'
+          PLANETARY_CAMP_MEDICAL_QA_OUT: outputs/planetary-camp-medical-v1/browser
+          PLANETARY_UI_QA_CHROMIUM: ${{ env.PLANETARY_QA_CHROMIUM_PATH }}
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/planetary-camp-medical-v1
+          node --max-old-space-size=768 scripts/qa-planetary-camp-medical-browser-v1.mjs 2>&1 | tee outputs/planetary-camp-medical-v1/browser.log
+      - name: Upload camp medical transfer and treatment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planetary-camp-medical-v1-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: outputs/planetary-camp-medical-v1/
+          retention-days: 14
+          if-no-files-found: warn

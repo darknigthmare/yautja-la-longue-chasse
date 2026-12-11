@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="legacy saves migrate only the active clock and retain optional reconnaissance absence" time="0.015805" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="foreign, future or malformed planetary fields are refused and never repaired into empty progress" time="0.003965" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="invalid planetary journal preserves the primary and refuses an older automatic backup" time="0.002333" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="failed confirmation retains the exact departure and another action cannot overwrite it" time="0.006613" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="a concurrent campaign writer prevents the retained candidate from replacing foreign progress" time="0.002791" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="ordinary writers cannot rewind astronomy, delete a sortie or mint a completed visit" time="0.004922" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="a refused contract returning the previous save cannot be acknowledged as the requested action" time="0.000221" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-persistence-v1.test.mjs"/>
+	<!-- tests 7 -->
+	<!-- suites 0 -->
+	<!-- pass 7 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 1464.320425 -->
+</testsuites>

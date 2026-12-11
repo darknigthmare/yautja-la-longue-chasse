@@ -1,0 +1,1154 @@
+{
+  "date": "2026-12-10",
+  "scope": "real-dossier-regional-host-native-checkpoint-and-writer-in-isolated-campaign",
+  "fixturePreparation": "Blooded fixture; ship acquisition and orbital scan use their real reducers. Earlier regional returns are explicit reducer fixtures, not browser-played extractions.",
+  "checks": [
+    "The real dossier accepts the acquired ship and scanned current approach",
+    "The dossier displays three distinct regional choices",
+    "Selecting region two reveals its lock and disables both departures",
+    "No camp insertion or kit is offered before the resource exists",
+    "A confirmed reducer fixture return unlocks region two and one actual kit balance",
+    "Region three stays locked until the second region is reported",
+    "The real departure preserves selected region, route and reserved kit",
+    "The real eight-second native hold and checkpoint establish the reserved camp",
+    "The native retreat report is accepted without a false rewind rejection",
+    "A confirmed retreat preserves the installed camp and consumes its kit once",
+    "The dossier now offers the established camp and prevents a second kit allocation",
+    "The next departure explicitly selects the same persistent camp"
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "scenario": "camp",
+      "path": "/game/planetary-v1/expedition-props-atlas.png",
+      "status": 200
+    }
+  ],
+  "missingAssets": [
+    {
+      "scenario": "camp",
+      "path": "/game/interface/v213/biomasks/jungle.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/vfx/v209/oseris-iv/ambiance.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/vfx/v209/oseris-iv/annonce-attaque.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/rituals/v270/human-skull.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/vfx/v209/oseris-iv/impact.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/vfx/v209/oseris-iv/mort-boss.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/backgrounds/jungle-multiscreen-v6.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/vfx/v209/oseris-iv/extraction.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v2/environments/jungle/layers/far-lake.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/rituals/v270/flayed-human.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/full.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v62/masks/jungle.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/planet-arrival/v1/pod-ground.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/planet-arrival/v2/pod-hatch-interior.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/planet-arrival/v3/pod-destruction-core.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/planet-arrival/v3/pod-destruction-pressure-ring.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/planet-arrival/v3/pod-destruction-scorch.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/planet-arrival/v3/pod-destruction-metal-shard.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/planet-arrival/v3/pod-destruction-smoke.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v2/environments/jungle/climbables/vine-ladder.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/props/v4/tree-trunk.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/props/v4/root-platform.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/props/v4/ruin-platform.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/props/v4/crown-platform.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/props/v4/expedition-platform.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/props/v4/foreground-ferns.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/mercenary.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/cryostalker.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/bad-blood.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v6/ships-atlas.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v6/prey-atlas.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v6/masks-trophies-atlas.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v6/ranks-lasers-atlas.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v4/scout.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v4/rifle-soldier.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v4/heavy.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v4/cryostalker-runner.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v4/cryostalker-brute.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v4/bad-blood-initiate.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v4/commandante-vey.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v7/enemies/fauna/canopy-razorwing-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-serre-membraneuse.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v7/enemies/flora-other/carnivore-vine-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-n-ud-sensoriel.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v7/enemies/flora-other/spore-bloom-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-sac-pollinique-intact.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-d-unite.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/owlf-commando-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-viseur-anti-camouflage.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/colonial-sniper-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-optique-balistique.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/frontier-raider-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-masque-de-raid.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/corporate-heavy-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-de-servomoteur.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-mnesique.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/hud/field/integrity.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/hud/field/endurance.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/hud/field/energy.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/hud/field/cloak-off.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/hud/field/chronometer.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/hud/v202/objective-traquer.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-base.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-lid.png",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/gauntlet-base.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/gauntlet-lid.webp",
+      "status": 404
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/hud/v202/objective-scanner.webp",
+      "status": 404
+    }
+  ],
+  "screenshots": [
+    "01-region-verrouillee.png",
+    "02-installation-native.png",
+    "03-camp-retrouve-dossier.png"
+  ],
+  "sourceHashes": {
+    "app/game/PlanetaryExpeditionV1.tsx": "3d332361b459b16405cb59cccba3ba66015a24d9131c20776cba3201e88d478d",
+    "app/game/HuntCanvas.tsx": "99d4e43e3bf92882a97f191d62fd207146cae7ae9114a6bcb1987f8bdae949b1",
+    "app/game/systems/planetaryRegionsV2.ts": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+    "app/game/systems/planetaryExpeditionV2.ts": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+    "app/game/systems/planetarySceneCheckpointV1.ts": "8cf72abfe1177f9a7fc233ae64e91bcc911c93dee2310a5b781f62a295e1843e",
+    "app/game/systems/planetaryJournalV2.ts": "8e81b21fb70af2935bdf90d81a93ce25f72c9b62edbc4832f96c5092e3faaade",
+    "app/game/systems/planetaryPersistenceV1.ts": "e8820fe15ad9986c72303af4c3307a14607bc99cd99d17b27aa93ce4346cafbf",
+    "app/game/systems/huntCustomLevelV1.ts": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1",
+    "app/game/systems/huntAuthoredObjectivesV1.ts": "32cd28f84415010f20d3f24372c8d3d0542da0f17325a7480c71473252af5550",
+    "app/game/huntCustomBackdropV1.ts": "a9484fdbd851b05cc82d41a7cb80ddfd463cda935a50651b00c87f49880c9630",
+    "app/game/save.ts": "48c7de5241776ab89b57e4228d9eee29774b381ea087c75956fa51e2a9585490",
+    "tests/browser/planetary-expedition-v2.fixture.tsx": "c2e34455205f346a1f925d9c96142d3ab98fd79c7c21caca7398c33fea63d5b3"
+  },
+  "steps": [
+    "native camp checkpoint confirmed",
+    "retreat report visible",
+    "report confirmation clicked"
+  ],
+  "heapSamples": [
+    {
+      "scenario": "camp",
+      "at": 1796940373424,
+      "used": 32060192,
+      "total": 48607232,
+      "nodeRss": 121667584,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 29,
+          "rssKiB": 92928
+        },
+        {
+          "type": "renderer",
+          "pid": 87,
+          "rssKiB": 233104
+        },
+        {
+          "type": "GPU",
+          "pid": 49,
+          "rssKiB": 80300
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 51,
+          "rssKiB": 71960
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940374928,
+      "used": 40672880,
+      "total": 65830912,
+      "nodeRss": 132022272,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 29,
+          "rssKiB": 93976
+        },
+        {
+          "type": "renderer",
+          "pid": 87,
+          "rssKiB": 303736
+        },
+        {
+          "type": "GPU",
+          "pid": 49,
+          "rssKiB": 124856
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 51,
+          "rssKiB": 77068
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940376429,
+      "used": 48738308,
+      "total": 66093056,
+      "nodeRss": 133201920,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 29,
+          "rssKiB": 93980
+        },
+        {
+          "type": "renderer",
+          "pid": 87,
+          "rssKiB": 308036
+        },
+        {
+          "type": "GPU",
+          "pid": 49,
+          "rssKiB": 122232
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 51,
+          "rssKiB": 77068
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940377928,
+      "used": 41945516,
+      "total": 67403776,
+      "nodeRss": 133726208,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 29,
+          "rssKiB": 94276
+        },
+        {
+          "type": "renderer",
+          "pid": 87,
+          "rssKiB": 313000
+        },
+        {
+          "type": "GPU",
+          "pid": 49,
+          "rssKiB": 124856
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 51,
+          "rssKiB": 77068
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940379428,
+      "used": 48495864,
+      "total": 67665920,
+      "nodeRss": 133726208,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 29,
+          "rssKiB": 94276
+        },
+        {
+          "type": "renderer",
+          "pid": 87,
+          "rssKiB": 305996
+        },
+        {
+          "type": "GPU",
+          "pid": 49,
+          "rssKiB": 116252
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 51,
+          "rssKiB": 76660
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940380927,
+      "used": 41009084,
+      "total": 67928064,
+      "nodeRss": 133726208,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 29,
+          "rssKiB": 94276
+        },
+        {
+          "type": "renderer",
+          "pid": 87,
+          "rssKiB": 309320
+        },
+        {
+          "type": "GPU",
+          "pid": 49,
+          "rssKiB": 115636
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 51,
+          "rssKiB": 76660
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940382430,
+      "used": 46797280,
+      "total": 68190208,
+      "nodeRss": 133726208,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 29,
+          "rssKiB": 94276
+        },
+        {
+          "type": "renderer",
+          "pid": 87,
+          "rssKiB": 312752
+        },
+        {
+          "type": "GPU",
+          "pid": 49,
+          "rssKiB": 115124
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 51,
+          "rssKiB": 76660
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940383930,
+      "used": 39900896,
+      "total": 68714496,
+      "nodeRss": 133726208,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 29,
+          "rssKiB": 94280
+        },
+        {
+          "type": "renderer",
+          "pid": 87,
+          "rssKiB": 317204
+        },
+        {
+          "type": "GPU",
+          "pid": 49,
+          "rssKiB": 115128
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 51,
+          "rssKiB": 76660
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940385424,
+      "used": 50057132,
+      "total": 71860224,
+      "nodeRss": 136626176,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 29,
+          "rssKiB": 94172
+        },
+        {
+          "type": "renderer",
+          "pid": 87,
+          "rssKiB": 369504
+        },
+        {
+          "type": "GPU",
+          "pid": 49,
+          "rssKiB": 135360
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 51,
+          "rssKiB": 76392
+        }
+      ]
+    }
+  ],
+  "canvasBackend": "software-2d (--disable-gpu --disable-accelerated-2d-canvas)",
+  "lastBriefing": {
+    "phase": "briefing",
+    "text": "Reconnaissance planétaireOseris-VIOseris-VI — Contreforts racinairesBanquettes et corniches de racines Relever, récupérer la cache si elle est encore présente, puis revenir à la navette.Nuit locale · Rafales locales : 14 unités de traverséeRacines humides en bas ; appuis élevés à rejoindre par les troncs.Insertion près du camp établi. L’abri du camp est déjà préparé.Arrivée au camp établiVérifier le camp établiRelevé du passage — banquettes et corniches de racinesBanquettes et corniches de racinesRécupérer la cache de matériel du relevéActiver la balise de retourEmbarquer à bord de la navette après avoir activé la balise de retour.Commencer la descenteConserver et revenir à la carte",
+    "errors": [],
+    "checkpoint": false
+  },
+  "campTraceBeforeRetreat": [
+    {
+      "kind": "fixture-campaign",
+      "bloodedStartingFixture": true,
+      "realShipReducer": true,
+      "realOrbitalSurvey": true
+    },
+    {
+      "kind": "fixture-begin",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-1-planet-oseris-vi-r1-low",
+      "regionId": "planet-oseris-vi-region-1"
+    },
+    {
+      "kind": "fixture-return",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-1-planet-oseris-vi-r1-low"
+    },
+    {
+      "kind": "begin",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 0,
+      "checksum": "42j9s5"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 0.55,
+      "checksum": "11tlkg1"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 9.983333333333409,
+      "checksum": "8z3auh"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 10.350000000000094,
+      "checksum": "iapxfk"
+    }
+  ],
+  "campAfterReportClick": {
+    "trace": [
+      {
+        "kind": "fixture-campaign",
+        "bloodedStartingFixture": true,
+        "realShipReducer": true,
+        "realOrbitalSurvey": true
+      },
+      {
+        "kind": "fixture-begin",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-1-planet-oseris-vi-r1-low",
+        "regionId": "planet-oseris-vi-region-1"
+      },
+      {
+        "kind": "fixture-return",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-1-planet-oseris-vi-r1-low"
+      },
+      {
+        "kind": "begin",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "regionId": "planet-oseris-vi-region-2"
+      },
+      {
+        "kind": "checkpoint",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "regionId": "planet-oseris-vi-region-2",
+        "elapsed": 0,
+        "checksum": "42j9s5"
+      },
+      {
+        "kind": "checkpoint",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "regionId": "planet-oseris-vi-region-2",
+        "elapsed": 0.55,
+        "checksum": "11tlkg1"
+      },
+      {
+        "kind": "checkpoint",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "regionId": "planet-oseris-vi-region-2",
+        "elapsed": 9.983333333333409,
+        "checksum": "8z3auh"
+      },
+      {
+        "kind": "checkpoint",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "regionId": "planet-oseris-vi-region-2",
+        "elapsed": 10.350000000000094,
+        "checksum": "iapxfk"
+      },
+      {
+        "kind": "native-report",
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "outcome": "abandoned",
+        "elapsed": 10.350000000000094,
+        "checkpointElapsed": 10.350000000000094,
+        "completed": [
+          "exp2-planet-oseris-vi-region-2-low-insertion",
+          "exp2-planet-oseris-vi-region-2-low-camp"
+        ]
+      },
+      {
+        "kind": "report",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low"
+      }
+    ],
+    "activeRunId": null
+  },
+  "browserCrash": "camp",
+  "status": "failed",
+  "failure": "Error: page.waitForFunction: Target crashed ",
+  "nativeAtFailure": null,
+  "traceAtFailure": null,
+  "visibleText": "unavailable",
+  "browser": "158.0.8127.0",
+  "assetScope": "Planetary props and cave renderer are checked. Historical resources missing from this local overlay are listed, not certified."
+}

@@ -1,0 +1,63 @@
+STEP charognard: real dossier
+PASS charognard: real acquired-ship approach opens the V3 dossier
+PASS charognard: the dossier describes living visible observation as optional
+PASS charognard: departure freezes exactly one existing local individual
+PASS charognard: the real enemy is alive but dormant before its actual camp prerequisite
+PASS charognard: a real scan cannot record the dormant distant animal
+CAMP_ACTIVATION_WAIT {"scenario":"charognard","before":{"elapsed":3.1999999999999935,"paused":false,"blocked":false,"identity":{"version":3,"runId":"px3-xnbufi-1-planet-oseris-vi-r1-low","bodyId":"planet-oseris-vi","regionId":"planet-oseris-vi-region-1","routeId":"low"},"floorY":624,"completed":["exp3-planet-oseris-vi-region-1-low-insertion"],"camp":{"objectiveId":"exp3-planet-oseris-vi-region-1-low-camp","action":"hold","siteId":"planet-oseris-vi-region-1-camp","x":790,"y":624,"radius":76,"holdSeconds":4,"heldSeconds":0.31666666666666665,"completed":false,"siteCompleted":false},"player":{"x":764.5023708687901,"y":508,"width":72,"height":116,"health":160,"energy":100,"scanCooldown":0,"grounded":true,"meleePhase":"idle","defensePhase":"neutral"},"enemy":{"id":"planet-oseris-vi-region-1-fauna","rosterId":"common--interplanetary-scavenger","archetype":"common--interplanetary-scavenger","x":3143,"y":542,"width":98,"height":82,"facing":-1,"health":71.28,"maxHealth":71.28,"alive":true,"active":false,"scanned":false,"observedAtSeconds":null},"lineOfSight":true,"range":2391.5580507569116},"nativeBudgetSeconds":3.9333333333333336,"nativeDeadline":7.1333333333333275,"wallGuardMs":60000,"status":"complete","after":{"elapsed":6.949999999999981,"paused":false,"blocked":false,"identity":{"version":3,"runId":"px3-xnbufi-1-planet-oseris-vi-r1-low","bodyId":"planet-oseris-vi","regionId":"planet-oseris-vi-region-1","routeId":"low"},"floorY":624,"completed":["exp3-planet-oseris-vi-region-1-low-insertion","exp3-planet-oseris-vi-region-1-low-camp"],"camp":{"objectiveId":"exp3-planet-oseris-vi-region-1-low-camp","action":"hold","siteId":"planet-oseris-vi-region-1-camp","x":790,"y":624,"radius":76,"holdSeconds":4,"heldSeconds":4,"completed":true,"siteCompleted":true},"player":{"x":768.3464011794592,"y":508,"width":72,"height":116,"health":160,"energy":100,"scanCooldown":0,"grounded":true,"meleePhase":"idle","defensePhase":"neutral"},"enemy":{"id":"planet-oseris-vi-region-1-fauna","rosterId":"common--interplanetary-scavenger","archetype":"common--interplanetary-scavenger","x":3144.19364,"y":542,"width":98,"height":82,"facing":1,"health":71.28,"maxHealth":71.28,"alive":true,"active":true,"scanned":false,"observedAtSeconds":null},"lineOfSight":true,"range":2388.9077274814367},"wallElapsedMs":10583,"nativeElapsedSeconds":3.749999999999987}
+PASS charognard: walking and the real camp hold activate that same individual
+PASS charognard: temporary physical obstacle blocks LOS while the living animal is in scan range
+PASS charognard: the actual V key scan refuses observation through the obstacle
+PASS charognard: removing only the fixture obstacle restores a nearby native line of sight
+PASS charognard: V records the live native individual and consumes real scan energy
+PASS charognard: the real Canvas draws the correct loaded species sheet visibly
+PASS charognard: native facing selects both source-right and mirrored-left display
+PASS charognard: native locomotion uses both existing movement poses
+PASS charognard: visible feet use the fixed source pivot on the real ground support
+PASS charognard: a real J melee attack wounds without replacing or killing the animal
+PASS charognard: the native hit state draws the existing hurt pose
+PASS charognard: real suspension confirms the checkpoint before unmounting the native Canvas
+PASS charognard: page reload preserves the exact V3 active run and native checkpoint
+PASS charognard: native restore keeps individual, species, wounds and live observation
+PASS charognard: the real scene reports no checkpoint recovery error
+PASS charognard: the real return report identifies the observed animal
+PASS charognard: confirmed native withdrawal preserves the same living wound and observation in the journal
+PASS charognard: an animal encounter does not fabricate a successful extraction or a cache
+PASS charognard: the real dossier displays the stored species and persistent injury
+PASS charognard: the high route revisits the same individual with its confirmed departure state
+PASS charognard: the next real native body starts with the retained species, wound and observation
+STEP charognard: completed native scan/combat/resume/return/revisit
+STEP tique: real dossier
+PASS tique: real acquired-ship approach opens the V3 dossier
+PASS tique: the dossier describes living visible observation as optional
+PASS tique: departure freezes exactly one existing local individual
+PASS tique: the real enemy is alive but dormant before its actual camp prerequisite
+PASS tique: a real scan cannot record the dormant distant animal
+CAMP_ACTIVATION_WAIT {"scenario":"tique","before":{"elapsed":3.1999999999999935,"paused":false,"blocked":false,"identity":{"version":3,"runId":"px3-xnbufi-1-planet-oseris-ii-r1-low","bodyId":"planet-oseris-ii","regionId":"planet-oseris-ii-region-1","routeId":"low"},"floorY":624,"completed":["exp3-planet-oseris-ii-region-1-low-insertion"],"camp":{"objectiveId":"exp3-planet-oseris-ii-region-1-low-camp","action":"hold","siteId":"planet-oseris-ii-region-1-camp","x":790,"y":624,"radius":76,"holdSeconds":4,"heldSeconds":0.31666666666666665,"completed":false,"siteCompleted":false},"player":{"x":764.5023708687901,"y":508,"width":72,"height":116,"health":160,"energy":100,"scanCooldown":0,"grounded":true,"meleePhase":"idle","defensePhase":"neutral"},"enemy":{"id":"planet-oseris-ii-region-1-fauna","rosterId":"common--spore-tick","archetype":"common--spore-tick","x":3179,"y":549,"width":90,"height":75,"facing":-1,"health":38.28,"maxHealth":38.28,"alive":true,"active":false,"scanned":false,"observedAtSeconds":null},"lineOfSight":true,"range":2423.5843307804657},"nativeBudgetSeconds":3.9333333333333336,"nativeDeadline":7.1333333333333275,"wallGuardMs":60000,"status":"complete","after":{"elapsed":6.949999999999981,"paused":false,"blocked":false,"identity":{"version":3,"runId":"px3-xnbufi-1-planet-oseris-ii-r1-low","bodyId":"planet-oseris-ii","regionId":"planet-oseris-ii-region-1","routeId":"low"},"floorY":624,"completed":["exp3-planet-oseris-ii-region-1-low-insertion","exp3-planet-oseris-ii-region-1-low-camp"],"camp":{"objectiveId":"exp3-planet-oseris-ii-region-1-low-camp","action":"hold","siteId":"planet-oseris-ii-region-1-camp","x":790,"y":624,"radius":76,"holdSeconds":4,"heldSeconds":4,"completed":true,"siteCompleted":true},"player":{"x":768.3464011794592,"y":508,"width":72,"height":116,"health":160,"energy":100,"scanCooldown":0,"grounded":true,"meleePhase":"idle","defensePhase":"neutral"},"enemy":{"id":"planet-oseris-ii-region-1-fauna","rosterId":"common--spore-tick","archetype":"common--spore-tick","x":3179.9080399999993,"y":549,"width":90,"height":75,"facing":1,"health":38.28,"maxHealth":38.28,"alive":true,"active":true,"scanned":false,"observedAtSeconds":null},"lineOfSight":true,"range":2420.64844562972},"wallElapsedMs":10054,"nativeElapsedSeconds":3.749999999999987}
+PASS tique: walking and the real camp hold activate that same individual
+PASS tique: temporary physical obstacle blocks LOS while the living animal is in scan range
+PASS tique: the actual V key scan refuses observation through the obstacle
+PASS tique: removing only the fixture obstacle restores a nearby native line of sight
+PASS tique: V records the live native individual and consumes real scan energy
+PASS tique: the real Canvas draws the correct loaded species sheet visibly
+PASS tique: native facing selects both source-right and mirrored-left display
+PASS tique: native locomotion uses both existing movement poses
+PASS tique: visible feet use the fixed source pivot on the real ground support
+PASS tique: a real J melee attack wounds without replacing or killing the animal
+PASS tique: the native hit state draws the existing hurt pose
+PASS tique: real suspension confirms the checkpoint before unmounting the native Canvas
+PASS tique: page reload preserves the exact V3 active run and native checkpoint
+PASS tique: native restore keeps individual, species, wounds and live observation
+PASS tique: the real scene reports no checkpoint recovery error
+PASS tique: the real return report identifies the observed animal
+PASS tique: confirmed native withdrawal preserves the same living wound and observation in the journal
+PASS tique: an animal encounter does not fabricate a successful extraction or a cache
+PASS tique: the real dossier displays the stored species and persistent injury
+PASS tique: the high route revisits the same individual with its confirmed departure state
+PASS tique: the next real native body starts with the retained species, wound and observation
+STEP tique: completed native scan/combat/resume/return/revisit
+PASS Both existing fauna PNGs and the required planetary props load successfully
+PASS No resource belonging to the regional props or the two chosen fauna is missing
+PASS Real dossier, scans, combat, save reloads and revisits raise no JavaScript error
+PASS The compiled production source set remains unchanged throughout the proof
+Report: /workspace/scratch/4d274cd880e5/planetary-fauna-camp-wait-20261211-pcz5wc8u/browser/report.json

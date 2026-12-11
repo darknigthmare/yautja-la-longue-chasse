@@ -1,0 +1,1198 @@
+{
+  "schemaVersion": 1,
+  "status": "GIT_BYTE_REVIEW_PASS_PENDING_OFFICIAL_PROVENANCE",
+  "reviewer": "planet_repo_audit independent agent",
+  "sourceCommit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "sourceTree": "45bb4a74646d21cb58617f093d4083ee68c41ad9",
+  "sourceAppTree": "f67b2ff1e9b8ac76a194f8e494abf076f14434ef",
+  "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "previousGenerationSource": "74a2032654278ad877e38f68ececc9d2a208ab14",
+  "candidate": {
+    "path": "/workspace/scratch/60a4955ce4c8/planetary-v2-independent-review-s2/runtime-inputs.candidate.json",
+    "bytes": 1300420,
+    "sha256": "078087e36b5f8daf4cf2bd18388b9003809275dfd73d008e313a8d797d037242",
+    "gitBlob": "6d92749665140aca44b6b9e134ababf6e3bf3ec0",
+    "runtimeFiles": 6710,
+    "runtimeBytes": 2761159104
+  },
+  "previousInventory": {
+    "bytes": 1297106,
+    "sha256": "2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de",
+    "gitBlob": "2091d60d9c7d5977767e55cbfec5b2a48c8d2ca1"
+  },
+  "comparison": {
+    "added": 19,
+    "modified": 41,
+    "removed": 0,
+    "identicalInventoryRowsAndGitObjects": 6650,
+    "unchangedPublicEntries": 1796,
+    "entryByteDelta": 281013,
+    "scopeAndBaselineIdentical": true,
+    "allChangedSourceBlobsVerified": true,
+    "completeApplicationSourceCoverage": true,
+    "candidateDoesNotAdmitItself": true
+  },
+  "added": [
+    "app/game/PlanetaryBodySpriteV1.module.css",
+    "app/game/PlanetaryBodySpriteV1.tsx",
+    "app/game/PlanetaryClockContextV1.tsx",
+    "app/game/PlanetaryExpeditionV1.module.css",
+    "app/game/PlanetaryExpeditionV1.tsx",
+    "app/game/systems/planetaryArtV1.ts",
+    "app/game/systems/planetaryCampaignV1.ts",
+    "app/game/systems/planetaryClockV1.ts",
+    "app/game/systems/planetaryDestinationsV1.ts",
+    "app/game/systems/planetaryExpeditionV1.ts",
+    "app/game/systems/planetaryExpeditionV2.ts",
+    "app/game/systems/planetaryJournalV2.ts",
+    "app/game/systems/planetaryOrbitCatalogueV1.ts",
+    "app/game/systems/planetaryOrbitV1.ts",
+    "app/game/systems/planetaryPersistenceV1.ts",
+    "app/game/systems/planetaryRegionsV2.ts",
+    "app/game/systems/planetarySceneCheckpointV1.ts",
+    "app/game/usePlanetaryClockV1.ts",
+    "tests/helpers/game-client-planetary-write-v1.mjs"
+  ],
+  "modified": [
+    "app/dev/recent-additions.ts",
+    "app/game/GalaxyMapPanel.tsx",
+    "app/game/GameClient.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/SpaceHuntBoardV4.tsx",
+    "app/game/SpaceStationPortV6.tsx",
+    "app/game/galaxyNavigation.ts",
+    "app/game/galaxyRegistry.ts",
+    "app/game/huntCustomBackdropV1.ts",
+    "app/game/save.ts",
+    "app/game/systems/galaxyOperationalRadarV4.ts",
+    "app/game/systems/galaxySurveyV1.ts",
+    "app/game/systems/huntAuthoredObjectivesV1.ts",
+    "app/game/systems/huntCustomLevelV1.ts",
+    "app/game/systems/spaceHuntCampaignV4.ts",
+    "app/game/systems/spaceRoutesV159.ts",
+    "app/game/systems/spaceStationOpsV3.ts",
+    "app/game/systems/spaceStationPortV6.ts",
+    "app/game/types.ts",
+    "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+    "tests/amengi-game-client-v1.test.mjs",
+    "tests/campaign-menu-ui.test.mjs",
+    "tests/clan-ship-return-escort-ui.test.mjs",
+    "tests/conservation-persistence-ui-v112.test.mjs",
+    "tests/field-tool-purchase-ui-v111.test.mjs",
+    "tests/game-client-active-hunt.test.mjs",
+    "tests/game-client-exploration-persistence.test.mjs",
+    "tests/game-client-ship-flow.test.mjs",
+    "tests/game-client-solo-v70-integration.test.mjs",
+    "tests/game-client-solo-v90-integration.test.mjs",
+    "tests/helpers/companion-care-session-v28.mjs",
+    "tests/homeworld-continuation-integration-v111.test.mjs",
+    "tests/homeworld-contracts-v68-integration.test.mjs",
+    "tests/homeworld-region-return-game-client-v1.test.mjs",
+    "tests/homeworld-region-return-v68.test.mjs",
+    "tests/hunt-support-game-client-v2.test.mjs",
+    "tests/life-activities-v2.test.mjs",
+    "tests/mimicry-campaign-write-v276.test.mjs",
+    "tests/player-prosthetics-return-v1.test.mjs",
+    "tests/save-social-reconciliation.test.mjs",
+    "tests/trophy-workshop-commit-v94.test.mjs"
+  ],
+  "removed": [],
+  "verifiedSourceBlobs": [
+    {
+      "path": "app/dev/recent-additions.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/dev/recent-additions.ts",
+        "bytes": 14184,
+        "sha256": "02971df154e59d977f7a8d3d9c9455bedaf9b4e48950448923f0918d6b8ab5dc"
+      },
+      "after": {
+        "path": "app/dev/recent-additions.ts",
+        "bytes": 15440,
+        "sha256": "0e9ae36dad949d26d2232970ebdd718167d260e0f5d2c5917e375d0d9c4b549f"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "fc75020a8ddc1ff44b6dc80f276d671b89a6646c",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/GalaxyMapPanel.tsx",
+      "change": "modified",
+      "before": {
+        "path": "app/game/GalaxyMapPanel.tsx",
+        "bytes": 91278,
+        "sha256": "768e3cb6fc99ba0176aeb83e11839ad28783840f0180e4e16240651b28e8861b"
+      },
+      "after": {
+        "path": "app/game/GalaxyMapPanel.tsx",
+        "bytes": 94906,
+        "sha256": "32d25d54aabcd6461ef9b41fcfe0b1e5839d2a9627553c99fe6bda9a2dd4ab50"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "707aa07b8479fe59253a45e8bddda18b54396fed",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "change": "modified",
+      "before": {
+        "path": "app/game/GameClient.tsx",
+        "bytes": 714375,
+        "sha256": "f928ff06e4cb15e2d42e2b86c06c839f8f5af6988da8f2d6edbc910af013f8ea"
+      },
+      "after": {
+        "path": "app/game/GameClient.tsx",
+        "bytes": 729095,
+        "sha256": "a81bab8f6ea6e0de33a5b4a2075d60c89e73562b29483b61aaa5ebeb399ed743"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "6ff73bddf7e209117006ab962e38d9fa838e5f19",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "change": "modified",
+      "before": {
+        "path": "app/game/HuntCanvas.tsx",
+        "bytes": 1029972,
+        "sha256": "7af81ab7a273adb244836e5319668a796771b3ee9d6f358f1cb5147dd0351bfa"
+      },
+      "after": {
+        "path": "app/game/HuntCanvas.tsx",
+        "bytes": 1037565,
+        "sha256": "99d4e43e3bf92882a97f191d62fd207146cae7ae9114a6bcb1987f8bdae949b1"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "11ac5e850c299dffdc751a67e8b1cc7b1ec81c62",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/PlanetaryBodySpriteV1.module.css",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/PlanetaryBodySpriteV1.module.css",
+        "bytes": 1037,
+        "sha256": "73273f24e00030bddd6f668c00ebdf673d8a03bc2fe3c9febfdc14dd14514f49"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "4f9debaa5d98c6d3889736cd0be672845794a96e",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/PlanetaryBodySpriteV1.tsx",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/PlanetaryBodySpriteV1.tsx",
+        "bytes": 6294,
+        "sha256": "457f7e989a14a715810ec4791553744d2792be90852f3912067787e873e5bcf8"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "af73a1cdde18e71beb44dd1de68752b4923986e2",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/PlanetaryClockContextV1.tsx",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/PlanetaryClockContextV1.tsx",
+        "bytes": 636,
+        "sha256": "ba3f1a328a5c725b53a80b2aeb49e88ad439900f2849755aa1f83c4477f04394"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "d0c63f4c1794b6bda57c2eaa137c8219b422c53f",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/PlanetaryExpeditionV1.module.css",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/PlanetaryExpeditionV1.module.css",
+        "bytes": 2608,
+        "sha256": "a1492f0f8262e480620895ac3ebb6bae4cb2adaea5a5cb2a24ed2c1ab2164bca"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "f87e167670f0dfd9baf3f9970b5fb4cb7dffdc29",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/PlanetaryExpeditionV1.tsx",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/PlanetaryExpeditionV1.tsx",
+        "bytes": 16931,
+        "sha256": "3d332361b459b16405cb59cccba3ba66015a24d9131c20776cba3201e88d478d"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "88ba83a0810fde8043c93333a3c4816258a61da9",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/SpaceHuntBoardV4.tsx",
+      "change": "modified",
+      "before": {
+        "path": "app/game/SpaceHuntBoardV4.tsx",
+        "bytes": 6816,
+        "sha256": "cf9f3a64a235ed48d1ce3e430669522ab171690d2a639d83a2742cc8676860d1"
+      },
+      "after": {
+        "path": "app/game/SpaceHuntBoardV4.tsx",
+        "bytes": 7052,
+        "sha256": "ddcf9f57d7d6a05f52a12425e2319cef47e4e498e2ec8317c9664cf55f9e4c5f"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "5e20ba981783bd9b53043ff1b4fac4b056708af0",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/SpaceStationPortV6.tsx",
+      "change": "modified",
+      "before": {
+        "path": "app/game/SpaceStationPortV6.tsx",
+        "bytes": 9863,
+        "sha256": "5833acb19be9fa69a186b40a4d69dd1e4e310f1a96b6d502d986c7af0a8d5c82"
+      },
+      "after": {
+        "path": "app/game/SpaceStationPortV6.tsx",
+        "bytes": 9902,
+        "sha256": "a4ab9ad5ae753d78e88fd722ce627147347c68dea8ee0a14f1390921ba33a302"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "fda989df5059cf6a54cfdbb316006daf9ef4fc95",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/galaxyNavigation.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/galaxyNavigation.ts",
+        "bytes": 24156,
+        "sha256": "722bc71b282bb0c5014967e1cbadb6b5c2c6b2c14135d0632375bce2f59e95cc"
+      },
+      "after": {
+        "path": "app/game/galaxyNavigation.ts",
+        "bytes": 25409,
+        "sha256": "09fe1238a7033caefaeab7cdf096c9a62881ffdc6f1143c5cb41a4be0eb9ba88"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "484c4854b9ef26d50fe3cb47f9d7f08fdaebbf8a",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/galaxyRegistry.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/galaxyRegistry.ts",
+        "bytes": 38002,
+        "sha256": "21db0d9a687214aeabfe8640442e4633a261fbbb9d3595f0ad3e04f3479abec7"
+      },
+      "after": {
+        "path": "app/game/galaxyRegistry.ts",
+        "bytes": 38392,
+        "sha256": "eb0f3f9db1b7cfd175c01554f4feb2b0ea830c719a610fa141e553041533b32e"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "29b1e2c42985eb9bc642fdd5dc12a7cd405c0f40",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/huntCustomBackdropV1.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/huntCustomBackdropV1.ts",
+        "bytes": 9754,
+        "sha256": "754d148fb4f93ff91c367ad44ef134bf3490a612beb87fab30eae63657b819ac"
+      },
+      "after": {
+        "path": "app/game/huntCustomBackdropV1.ts",
+        "bytes": 25222,
+        "sha256": "a9484fdbd851b05cc82d41a7cb80ddfd463cda935a50651b00c87f49880c9630"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "8de56f199192544fbc15b69f22d1d71a263b282f",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/save.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/save.ts",
+        "bytes": 183457,
+        "sha256": "0616f2168762eb5b1fc4f21793a86a5dba370342f5e061874707975aa6c02944"
+      },
+      "after": {
+        "path": "app/game/save.ts",
+        "bytes": 186110,
+        "sha256": "48c7de5241776ab89b57e4228d9eee29774b381ea087c75956fa51e2a9585490"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "feaa56200d677b5c370e4ddf0b00999f58ceb006",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/galaxyOperationalRadarV4.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/systems/galaxyOperationalRadarV4.ts",
+        "bytes": 8868,
+        "sha256": "ab74c45025009dd8c8b60e20826d4de302c5ee823e854ad8e3758319a7406dec"
+      },
+      "after": {
+        "path": "app/game/systems/galaxyOperationalRadarV4.ts",
+        "bytes": 9089,
+        "sha256": "b61198a6ee9e98681b79d9f8f83e3c7978572f828a421d0db9830fe75a24378f"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "c431745514e59e61ffb25de61a25b75d60cb4d0f",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/galaxySurveyV1.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/systems/galaxySurveyV1.ts",
+        "bytes": 6837,
+        "sha256": "5ec88b33a1a4080fd4ef7893c9608c39b83f1a2d927c0f3b6e006ebfbab874e4"
+      },
+      "after": {
+        "path": "app/game/systems/galaxySurveyV1.ts",
+        "bytes": 7141,
+        "sha256": "fea5efc9a801654208cd1d66f89ed474e5b86030c8bc2ae1793935127016209a"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "4ba166c707a90d88f901ebf29e8d317d3b85c89c",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+        "bytes": 19152,
+        "sha256": "de7683c65fd11802e1dde2b289291bef7022b14c1e848661ec3e0632369d551a"
+      },
+      "after": {
+        "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+        "bytes": 19433,
+        "sha256": "32cd28f84415010f20d3f24372c8d3d0542da0f17325a7480c71473252af5550"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "757d8cd78651d73d6398be892475af14a91340a1",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/huntCustomLevelV1.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/systems/huntCustomLevelV1.ts",
+        "bytes": 56848,
+        "sha256": "e20231bcf0d80dc8cff880a7c77feeaf7465e772237fa719fc0ebaeebb328a69"
+      },
+      "after": {
+        "path": "app/game/systems/huntCustomLevelV1.ts",
+        "bytes": 59621,
+        "sha256": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "c4dafd36bfe86c2d2faacaf9759b1af1fa989c83",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetaryArtV1.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetaryArtV1.ts",
+        "bytes": 18566,
+        "sha256": "11a47268c9db6dfdba5df5b0b810961f3ba70b722a96e9ee747db70a8267b6de"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "0de0a6d026d875f28a70014e0d967a9edb537b50",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetaryCampaignV1.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetaryCampaignV1.ts",
+        "bytes": 4351,
+        "sha256": "6647e576814ce41a0a6aaaf45f6cc7e315ab3b4fa5662aa16be3d3a16da20490"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "298c1228aced239a03ae5e276c9eae7b00f58bc4",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetaryClockV1.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetaryClockV1.ts",
+        "bytes": 4306,
+        "sha256": "e88c4159be1c0f1abbb5609bd91d3465c1602d44d8cd3d4851a7ea8b88efb798"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "18f605a328cd1ee3a270b81661f2bbdaf25cad9d",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetaryDestinationsV1.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetaryDestinationsV1.ts",
+        "bytes": 52816,
+        "sha256": "80a9a78e63a0755a98b90ee3fddbcbffa546a326d47fd7f3d801fd081a232e9f"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "49df0e7c3c2c35499eb43b2a098dfc16fa71fa00",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetaryExpeditionV1.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetaryExpeditionV1.ts",
+        "bytes": 41548,
+        "sha256": "90db33d54c7b5a35434cd767ed59f6079dfdb0e3f3d4581f7fae268f083abfdc"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "c035cddd62eb787a51e09a016fdc6c6253a7bbda",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetaryExpeditionV2.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetaryExpeditionV2.ts",
+        "bytes": 35807,
+        "sha256": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "9926fbd2c114c37cbe684aae7dbe233c1b4bef5f",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetaryJournalV2.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetaryJournalV2.ts",
+        "bytes": 1145,
+        "sha256": "8e81b21fb70af2935bdf90d81a93ce25f72c9b62edbc4832f96c5092e3faaade"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "3e33fb62ba1ec1b87702ca2037e6086b18b79dcc",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetaryOrbitCatalogueV1.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetaryOrbitCatalogueV1.ts",
+        "bytes": 2698,
+        "sha256": "94465adbf6f19c4e82fe4b6488d2eccddd37cbae0241209889b4245f726dbfe0"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "e4750c475cddc320cd73fc842259865f085636c8",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetaryOrbitV1.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetaryOrbitV1.ts",
+        "bytes": 8012,
+        "sha256": "64c83b898d5d3ccc7556073f8877662efca932ab294caaec3a4ad3e65cd306fb"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "e85b7fc4fd96470e286f1d7c72e2c083e2aabaeb",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetaryPersistenceV1.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetaryPersistenceV1.ts",
+        "bytes": 5663,
+        "sha256": "e8820fe15ad9986c72303af4c3307a14607bc99cd99d17b27aa93ce4346cafbf"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "b1b17b4d7b88a1cfb0cbbdad80f47065c97cacf7",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetaryRegionsV2.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetaryRegionsV2.ts",
+        "bytes": 4702,
+        "sha256": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "81de15b066cd9d79353b3b5c248ddb6eb09fab12",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/planetarySceneCheckpointV1.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/systems/planetarySceneCheckpointV1.ts",
+        "bytes": 9354,
+        "sha256": "8cf72abfe1177f9a7fc233ae64e91bcc911c93dee2310a5b781f62a295e1843e"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "94f07e67ec4be734b19b1d3d3bccc1c3f2d9c3f4",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/spaceHuntCampaignV4.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/systems/spaceHuntCampaignV4.ts",
+        "bytes": 12209,
+        "sha256": "d83d87ac76c80568b9fa20e6b7514e9b00ab868b3adeba11d5a06a45fdad517a"
+      },
+      "after": {
+        "path": "app/game/systems/spaceHuntCampaignV4.ts",
+        "bytes": 12621,
+        "sha256": "728d314e8d5da71a980f369015b24a4302c80c44cd74e44e54bb2ba71e7eba86"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "fc21850c2d473690a4c2242f58451884fe7e68b1",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/spaceRoutesV159.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/systems/spaceRoutesV159.ts",
+        "bytes": 98098,
+        "sha256": "60a4267ab7d988feaaf0e1c6fd0b7e7a483e7c6cd48ef327e6b4ee2c505eea70"
+      },
+      "after": {
+        "path": "app/game/systems/spaceRoutesV159.ts",
+        "bytes": 99281,
+        "sha256": "b6fe783bed26c959deca04c74f349050697bfc1708abd64d0ba3208c7eab2c0b"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "d3ca00ddf0a7e1a33bf63688c413545abd979ada",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/spaceStationOpsV3.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/systems/spaceStationOpsV3.ts",
+        "bytes": 9294,
+        "sha256": "9296839a77853c1c40f2d3cb7b6888754cb050660c6275ddb0956a3cee9fbc49"
+      },
+      "after": {
+        "path": "app/game/systems/spaceStationOpsV3.ts",
+        "bytes": 10425,
+        "sha256": "44256f631d3b2e771df321a4ca442feabc82807c0229914cc1f3470b0c269178"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "a38c62f0c5c00c5dc1df01bfb7ac10bce3560ed7",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/systems/spaceStationPortV6.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/systems/spaceStationPortV6.ts",
+        "bytes": 19031,
+        "sha256": "7b8d59950edf806ac691238e5a0235dd0cc3f858ab0edaf4b993aa484c909dec"
+      },
+      "after": {
+        "path": "app/game/systems/spaceStationPortV6.ts",
+        "bytes": 19274,
+        "sha256": "3e48d89d4bc52b52784a47b454fc4918ac3f12a0e66dfdf95c2cdaa13470d90f"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "e639b8010167cf2b3bc521d6a0bd19c0e6f30077",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/types.ts",
+      "change": "modified",
+      "before": {
+        "path": "app/game/types.ts",
+        "bytes": 41572,
+        "sha256": "640ed2aa05925902c3cb94aa4cec74772c4fe8c0da46fd1214e3f4baa54122b6"
+      },
+      "after": {
+        "path": "app/game/types.ts",
+        "bytes": 41915,
+        "sha256": "88f9a332d88f82be3f1e6748d47ae728a763f4a7dfbe10b046635a61034361ef"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "933c59b43d101d2a4062b4153cca0823b5056486",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "app/game/usePlanetaryClockV1.ts",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "app/game/usePlanetaryClockV1.ts",
+        "bytes": 5827,
+        "sha256": "0f4f20d0c59aeb7a1b0bf40738b5cdd9d8e339c8c7654171ae91d130e2b4eebf"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "1bdbe3b83cfb4af42c181b83e66995dcdf8bf345",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+      "change": "modified",
+      "before": {
+        "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+        "bytes": 41668,
+        "sha256": "879e62f038cf87ca9dc41f86e1131a2b8268c52cac0e59932183ca7f5fdd889f"
+      },
+      "after": {
+        "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+        "bytes": 41927,
+        "sha256": "c12b8aa170a7968b112d7284b3ce6fb765e0890533023c08e0b593707dfdaf59"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "4dc776033ea0e88bf44efef4c9e3d8b5780cd8c4",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/amengi-game-client-v1.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/amengi-game-client-v1.test.mjs",
+        "bytes": 27509,
+        "sha256": "c2ca44d4c6d15f887cf54f88e1c62203e27e1727c547825eb7268a2bcae54303"
+      },
+      "after": {
+        "path": "tests/amengi-game-client-v1.test.mjs",
+        "bytes": 27656,
+        "sha256": "bc8a7eefed626ed069d88b03c905e477eea81bd21ea5eb98b743ed127f41808e"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "1cbe71f48c234e17319e3610cf513f1b26b0ae35",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/campaign-menu-ui.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/campaign-menu-ui.test.mjs",
+        "bytes": 7933,
+        "sha256": "430c322782c0fe6f43d072774d21dc68c4d0c1741d7f119ee3e77c76f484211d"
+      },
+      "after": {
+        "path": "tests/campaign-menu-ui.test.mjs",
+        "bytes": 8080,
+        "sha256": "79d5d183b9662b5a25ea1a7f35a34b0552c6ce4dd2df957ffdeb87d97ef6e502"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "5b41ea6bd99a847566fd3cc98b15079612a55f1f",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/clan-ship-return-escort-ui.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/clan-ship-return-escort-ui.test.mjs",
+        "bytes": 15238,
+        "sha256": "d26dc525e5574d8501c2587ea197e74527d9bcca3717662f85c23474dd8608b9"
+      },
+      "after": {
+        "path": "tests/clan-ship-return-escort-ui.test.mjs",
+        "bytes": 15385,
+        "sha256": "6f459a7fc2149500d7f6c778ce3b89b022d9bb5148afa5aca05f07874436723f"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "fabc3be896fb23b3b46016bc9b0c1d5149407c24",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/conservation-persistence-ui-v112.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/conservation-persistence-ui-v112.test.mjs",
+        "bytes": 22249,
+        "sha256": "7c3aa8ef093678bb3fd2bfe7e5e709dd8a6e29b36476ec67f701dd4021c44333"
+      },
+      "after": {
+        "path": "tests/conservation-persistence-ui-v112.test.mjs",
+        "bytes": 22393,
+        "sha256": "d10d942c51063f2c7ca1270d36a955c6274ebab1d9f63f840812b4bf103a5614"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "7a51ae685449502b840edc740bec8063d73f5b05",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/field-tool-purchase-ui-v111.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/field-tool-purchase-ui-v111.test.mjs",
+        "bytes": 11520,
+        "sha256": "e296a7a7cac38582b741b83a345779478fb6658be58f6f4621977e8205c88d27"
+      },
+      "after": {
+        "path": "tests/field-tool-purchase-ui-v111.test.mjs",
+        "bytes": 11664,
+        "sha256": "7813d68b4a2bf59b71e3a601fa64a6e7a560556ffef98a47a647a56657d193b1"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "b6d514b49e41909600cfffa634548db78cdba1bd",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/game-client-active-hunt.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/game-client-active-hunt.test.mjs",
+        "bytes": 13345,
+        "sha256": "206a263c61471f3fc6398fec54d0966d2a3cec7056689c6d47372ea54941ba3a"
+      },
+      "after": {
+        "path": "tests/game-client-active-hunt.test.mjs",
+        "bytes": 13367,
+        "sha256": "f2fef51b16e082fb8fc01da4c135c8d9d9e25b8c53191d81b3e3973fe2e2ecf0"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "eb09b26ecd0a261baa506530adf23b415295c81f",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/game-client-exploration-persistence.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/game-client-exploration-persistence.test.mjs",
+        "bytes": 21597,
+        "sha256": "697a8da65026ff9c5d2e72cb5b27e8f269ef738020a82e197ff50f49fdfd38e8"
+      },
+      "after": {
+        "path": "tests/game-client-exploration-persistence.test.mjs",
+        "bytes": 21744,
+        "sha256": "6e7adcc0a4100cc7219119cf815466d5e4cb8633d90f377a2e4101cb64580af7"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "2d9fa75fb6a1e4bdd1459724dc700ed1e2f44d07",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/game-client-ship-flow.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/game-client-ship-flow.test.mjs",
+        "bytes": 116385,
+        "sha256": "a0700baa826672e7d55b40b698f22208d30d1653edc860cb669ca99ade82e48b"
+      },
+      "after": {
+        "path": "tests/game-client-ship-flow.test.mjs",
+        "bytes": 116532,
+        "sha256": "cc6d770aea9482d8f7e82c5d6168bd06209b9b91bedc8aa8c0ba1f9382017a32"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "947b0216bf12d1795f05fc173ce8bfa30b771a14",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/game-client-solo-v70-integration.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/game-client-solo-v70-integration.test.mjs",
+        "bytes": 12534,
+        "sha256": "01207d2f034738471c3177bb0a0ff8f71d40d379bf27ccc507946591fc3bc996"
+      },
+      "after": {
+        "path": "tests/game-client-solo-v70-integration.test.mjs",
+        "bytes": 12681,
+        "sha256": "c48e9a645bc303d90b8c2b591e8933409f22be28c8e8d735a81882c85baa03d7"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "ad009b0c18255c5bfe4442d50c17eb6670c613bf",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/game-client-solo-v90-integration.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/game-client-solo-v90-integration.test.mjs",
+        "bytes": 7559,
+        "sha256": "b6daf4f163c4259c5e7e658756a03663d6b11a91e7f64b500e9c6d9a0540b96b"
+      },
+      "after": {
+        "path": "tests/game-client-solo-v90-integration.test.mjs",
+        "bytes": 7706,
+        "sha256": "016e2f1dafae69b71b3aad4f46771a94f40dd6506ada36e5644e73e32eab6d32"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "b412b1ee70332c51080670c307cc12803208c04a",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/helpers/companion-care-session-v28.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/helpers/companion-care-session-v28.mjs",
+        "bytes": 14401,
+        "sha256": "7ae24724e24d5ce3c9a127fe471394a75ef117c997ad3b315261cec3b84d746e"
+      },
+      "after": {
+        "path": "tests/helpers/companion-care-session-v28.mjs",
+        "bytes": 14605,
+        "sha256": "ba5f58cef1c80c264e5e0598161ea1dfd08236e653223e43d7d6948a0d376855"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "cc2507b0529bdce3cd517701dacceca5eb54db7d",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/helpers/game-client-planetary-write-v1.mjs",
+      "change": "added",
+      "before": null,
+      "after": {
+        "path": "tests/helpers/game-client-planetary-write-v1.mjs",
+        "bytes": 934,
+        "sha256": "e9db3c03e67b70724bf4ed08e83b5bf57e88fda8528bfd853a9f201c2991b54d"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "6e5bcdd9f7e66feb00cc625518aba8085bfa2341",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/homeworld-continuation-integration-v111.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/homeworld-continuation-integration-v111.test.mjs",
+        "bytes": 34875,
+        "sha256": "353a7da770efd688bc9a0aa65ba1b97ac60ffed3c0b4c318450a6b062c20f767"
+      },
+      "after": {
+        "path": "tests/homeworld-continuation-integration-v111.test.mjs",
+        "bytes": 35017,
+        "sha256": "f7f3d79afcaa827171935c9f2b6ef25400d989d07e13ade80efecb1195fa6d6a"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "199f69b36b3eeb17c76a73d288a73a0d5a4788e9",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/homeworld-contracts-v68-integration.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/homeworld-contracts-v68-integration.test.mjs",
+        "bytes": 30894,
+        "sha256": "6849c313c285f8fb621e629eb603df333f61b84794a247cd9572ad6a0ff5323f"
+      },
+      "after": {
+        "path": "tests/homeworld-contracts-v68-integration.test.mjs",
+        "bytes": 31041,
+        "sha256": "50368a26599098293a9ced6d110a0a1b6bb9e401370b50d815b0cf4a1b32c949"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "ce5c670743d9226ec53479a778fe94868f0c6aca",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/homeworld-region-return-game-client-v1.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/homeworld-region-return-game-client-v1.test.mjs",
+        "bytes": 17173,
+        "sha256": "b17cb51e3276b8ac85dfd7975ec3866723d6369f5b8cbf0e860b5778fb3e60e5"
+      },
+      "after": {
+        "path": "tests/homeworld-region-return-game-client-v1.test.mjs",
+        "bytes": 17320,
+        "sha256": "1238e36fbc15d13354b331c92139cadb43b60422e24742de5a23b2189d968a1e"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "da27194627ebb2880643254f41bde848c594ff31",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/homeworld-region-return-v68.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/homeworld-region-return-v68.test.mjs",
+        "bytes": 15414,
+        "sha256": "7609b882bb0f8f2ffe843d5d636453e13ff285b09fa78b1dc78ea50bb033910b"
+      },
+      "after": {
+        "path": "tests/homeworld-region-return-v68.test.mjs",
+        "bytes": 15561,
+        "sha256": "02409e72858c28e3364e5340eef54db86ea5dd282820b23054e964725b94cb57"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "a868fbc17aefd6772d1dfd2c88ace915abf813af",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/hunt-support-game-client-v2.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/hunt-support-game-client-v2.test.mjs",
+        "bytes": 15999,
+        "sha256": "b3affbdb87a26704b707165182aa9f290666261eb20571ae69cf723506fbd904"
+      },
+      "after": {
+        "path": "tests/hunt-support-game-client-v2.test.mjs",
+        "bytes": 16146,
+        "sha256": "05f7263c9638434b0a3d8c62429d7129d31696cf949b48a03ff636342ea81f12"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "825731d23bb7a9b65e5634b60b85c1f1eba5c5b8",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/life-activities-v2.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/life-activities-v2.test.mjs",
+        "bytes": 30152,
+        "sha256": "45a55aa06c1b8a300625c6731e20ca235f13a5eae852bf1a8af51063367c28d6"
+      },
+      "after": {
+        "path": "tests/life-activities-v2.test.mjs",
+        "bytes": 30442,
+        "sha256": "cb3a311f9928f5fa283cfc371caec8776999ebec89a07ed6d87c9aaf5e7660c1"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "3770372dc4242de1c345072b2a8351da6f3b96a2",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/mimicry-campaign-write-v276.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/mimicry-campaign-write-v276.test.mjs",
+        "bytes": 17855,
+        "sha256": "46c21484e0179a37d57088ae18ac8b52d5db2be6b9e74ad3e851fa951b6164eb"
+      },
+      "after": {
+        "path": "tests/mimicry-campaign-write-v276.test.mjs",
+        "bytes": 18101,
+        "sha256": "f16df9d0ac4642f2c5d3f4a8b3232bbbcfd68a5023d68cbdb16ddaa69aa0c85f"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "5652b926074e3f3e36f8bd59d155c7b3367644a4",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/player-prosthetics-return-v1.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/player-prosthetics-return-v1.test.mjs",
+        "bytes": 14512,
+        "sha256": "39110f38e3d6a53fa8cef8c7a74f4a62db6dc5aaa3ae548d8e79ae7dc61938e8"
+      },
+      "after": {
+        "path": "tests/player-prosthetics-return-v1.test.mjs",
+        "bytes": 14659,
+        "sha256": "57f964a4a645648ee03ce55fed330ee4a8380e685c8ca7b7f2f19376a609c219"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "5eafe3099b86dbf13b74605ceeb23561c5b5c317",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/save-social-reconciliation.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/save-social-reconciliation.test.mjs",
+        "bytes": 30407,
+        "sha256": "11a411fbd6f2aeee014a86a4de668cba490f53593da963e62321fd87716e9ec4"
+      },
+      "after": {
+        "path": "tests/save-social-reconciliation.test.mjs",
+        "bytes": 30706,
+        "sha256": "2f56d56e8b2829999f99925564ba0bb5bd6cac2771656057769fb076a08663a0"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "a2f5b4cdd864be9c3a3bae648f0c4374957a45a3",
+      "rawSourceBytesRehashed": true
+    },
+    {
+      "path": "tests/trophy-workshop-commit-v94.test.mjs",
+      "change": "modified",
+      "before": {
+        "path": "tests/trophy-workshop-commit-v94.test.mjs",
+        "bytes": 22141,
+        "sha256": "15561d59c45a2f6c6e924246ab0d598b634849d8a8f6f473ee431c3de3e12f08"
+      },
+      "after": {
+        "path": "tests/trophy-workshop-commit-v94.test.mjs",
+        "bytes": 22278,
+        "sha256": "ccb34ac2ae1a81351abeddf1adf31137165eebbabf715d327251be809df8a3c6"
+      },
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "edd6ae17137bb156eed5942a72072dc93103e61d",
+      "rawSourceBytesRehashed": true
+    }
+  ],
+  "unchangedProtectedGates": [
+    {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7"
+    },
+    {
+      "path": "scripts/snapshot-runtime-v112.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "954518fb03cc893c66d929c1272ef23b58f51bcf"
+    },
+    {
+      "path": "docs/v113-runtime-public-inputs.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "1cceabe1fa9977b0b7191044331d0a43c710c9aa"
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "a023f7eade7bdcf4722270c36e5aa063b3ea6cf1"
+    },
+    {
+      "path": "scripts/materialize-asset-raccords-20261120.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "12a63b4132dbf065f907cc47e71b03e0b3557f71"
+    },
+    {
+      "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a"
+    },
+    {
+      "path": ".github/workflows/ship-interior-25d.yml",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "9e5b7055bcfbeb7ea6f88f5a976788ff0699cd8f"
+    },
+    {
+      "path": "scripts/lib/exact-runtime-materialization-20261209.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "2a64f38313cbfe9eaeabd62e72cfd5f14da871b7"
+    },
+    {
+      "path": "tests/runtime-candidate-receipt-20261208.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "3c8d588c3a07bb24c611e3a1b4f7e0d9514255ec"
+    },
+    {
+      "path": "tests/runtime-fingerprint-bounds-v113.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "267caaa994110cbc15e68399cf9fde7657e7f491"
+    },
+    {
+      "path": "tests/production-evidence-v112.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "ac38e57811b163d7afb62857632609897c4bd3db"
+    },
+    {
+      "path": "tests/production-evidence-v113.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "5ef4704e733e2501dbb3a628f50e82d234bfde54"
+    }
+  ],
+  "previousAdmissionArchiveVerified": {
+    "files": 43,
+    "bytes": 17585184,
+    "sourceV2StillNull": true
+  },
+  "historical20261103InventoryUnchanged": true,
+  "previousAdmissionTreeUnchanged": true,
+  "sourceReadMethod": "Read exact changed Git blobs; compare every unchanged row and its mode/type/blob triple to the admitted source. No substitute inputs and no local snapshot generation.",
+  "planetaryPublicPathsInCandidate": [],
+  "planetaryTestPathsInCandidate": [],
+  "localFullSnapshotExecuted": false,
+  "admissionPerformed": false
+}

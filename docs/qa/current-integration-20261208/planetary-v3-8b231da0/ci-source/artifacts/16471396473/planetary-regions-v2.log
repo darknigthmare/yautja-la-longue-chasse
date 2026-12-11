@@ -1,0 +1,20 @@
+✔ 40 worlds expose 120 distinct regions and 240 validated physical approaches, with exterior return from 40 roofed interiors (514.721268ms)
+✔ historical hunts, orbital bodies and unknown regions cannot become regional expeditions (0.350091ms)
+✔ an active V1 keeps its exact scene and checkpoint contract; only a closed V1 journal migrates, without retroactive kits (1.319594ms)
+✔ regions unlock only after an extracted predecessor, and caches are credited once per region across both approaches (5.877372ms)
+✔ a duplicate departure retains exactly one kit reservation, immutable lighting and scene fingerprint (7.945234ms)
+✔ an unused reserved kit returns on failure; an observed installation survives failure and serves a later insertion (10.165303ms)
+✔ three region caches can establish exactly three camps, without producing a fourth kit on repeat visits (15.276444ms)
+✔ regional native envelopes reject missing, foreign and cross-region ownership while preserving partial hold observations (5.378844ms)
+✔ save successor guard reproduces actual begin, checkpoint and settle operations and rejects forged idle grants or regressions (9.17441ms)
+✔ success requires all observations, paired interior return and actual extraction; no honor, money, trophy or legacy hunt is granted (7.096967ms)
+✔ malformed, future, foreign, cyclic, accessor and overdrawn journals are refused without mutating the caller (0.797665ms)
+✔ bounded receipts remain replay-safe and fractional elapsed time remains acceptable to the exact writer (180.695958ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 873.865622

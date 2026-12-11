@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "d0029e98450a982659b99e319528736cbfd984e3",
+  "files": [
+    {
+      "path": "scripts/qa-planetary-fauna-browser-v4.mjs",
+      "sha256": "5e18755238e41502d73a44483af50b121f166006d67fb0ed2a479f53ba1c63da",
+      "beforeCopy": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/before-qa-planetary-fauna-browser-v4.mjs"
+    },
+    {
+      "path": "tests/browser/planetary-camp-cargo-v1.fixture.tsx",
+      "sha256": "a9de99adf7b380cc1afeb7ca02c7403c376cc587c0e4dcc138a498b862c92a32",
+      "beforeCopy": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/before-planetary-camp-cargo-v1.fixture.tsx"
+    },
+    {
+      "path": "tests/browser/planetary-camp-reload-v1.fixture.tsx",
+      "sha256": "fbb8ea15800178ddd667099428a33cf9d07d4896f208e3ea229b241a703fdcce",
+      "beforeCopy": "/workspace/scratch/4d274cd880e5/planetary-v4-favicon-and-fixture-fix-20261211/before-planetary-camp-reload-v1.fixture.tsx"
+    }
+  ]
+}

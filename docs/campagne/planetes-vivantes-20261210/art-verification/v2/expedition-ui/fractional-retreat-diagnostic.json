@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-10",
+  "status": "confirmed-defect-before-fix",
+  "finding": "The actual native retreat report was rejected after a fractional confirmed checkpoint. The precise elapsed producer was subsequently fixed; this file is historical evidence of that regression, not the final QA status.",
+  "sourceHashes": {
+    "app/game/PlanetaryExpeditionV1.tsx": "3d332361b459b16405cb59cccba3ba66015a24d9131c20776cba3201e88d478d",
+    "app/game/HuntCanvas.tsx": "e61fe189072dcedf7b3edd6cdebb04835050c58a42582ba681f0b5cfeb3f95bb",
+    "app/game/systems/planetaryRegionsV2.ts": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+    "app/game/systems/planetaryExpeditionV2.ts": "1cefc72b00e58d9756992de4e8310a6d5b5caf8a92df16e6b80a511c98cdbd68",
+    "app/game/systems/planetarySceneCheckpointV1.ts": "8cf72abfe1177f9a7fc233ae64e91bcc911c93dee2310a5b781f62a295e1843e",
+    "app/game/systems/planetaryJournalV2.ts": "8e81b21fb70af2935bdf90d81a93ce25f72c9b62edbc4832f96c5092e3faaade",
+    "app/game/systems/planetaryPersistenceV1.ts": "e8820fe15ad9986c72303af4c3307a14607bc99cd99d17b27aa93ce4346cafbf",
+    "app/game/huntCustomBackdropV1.ts": "a9484fdbd851b05cc82d41a7cb80ddfd463cda935a50651b00c87f49880c9630",
+    "app/game/save.ts": "48c7de5241776ab89b57e4228d9eee29774b381ea087c75956fa51e2a9585490",
+    "tests/browser/planetary-expedition-v2.fixture.tsx": "60a731b488282c4fb0e14e3d20b65b6839ee9e831a8a61d837df123f4271210d"
+  },
+  "checkpointElapsed": 10.333333333333426,
+  "trace": [
+    {
+      "kind": "fixture-campaign",
+      "bloodedStartingFixture": true,
+      "realShipReducer": true,
+      "realOrbitalSurvey": true
+    },
+    {
+      "kind": "fixture-begin",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-1-planet-oseris-vi-r1-low",
+      "regionId": "planet-oseris-vi-region-1"
+    },
+    {
+      "kind": "fixture-return",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-1-planet-oseris-vi-r1-low"
+    },
+    {
+      "kind": "begin",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 0,
+      "checksum": "1lnpxha"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 0.55,
+      "checksum": "1cvmxa8"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 9.983333333333409,
+      "checksum": "erxm86"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 10.333333333333426,
+      "checksum": "179p5y6"
+    },
+    {
+      "kind": "report-rejected",
+      "reason": "Retour incomplet ou antérieur aux observations sauvegardées."
+    }
+  ],
+  "reportText": "Journal du retourOseris-VIOseris-VI — Contreforts racinairesLa sortie est terminée. Les observations faites sur place sont prêtes à rejoindre le carnet.Les camps installés restent sur place. Toute réservation inutilisée est libérée ; aucune nouvelle cache n’est créditée sans extraction.Approche de contreforts racinairesInstaller durablement le kit réservéLe rapport attend son enregistrement. Réessaie pour conserver ces mêmes observations.Réessayer l’enregistrement du rapport",
+  "browser": "158.0.8127.0"
+}

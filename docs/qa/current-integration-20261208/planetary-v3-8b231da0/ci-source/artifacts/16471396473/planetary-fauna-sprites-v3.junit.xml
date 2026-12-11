@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="the two exact existing cargo identities select their original PNGs; unknown species have no borrowed sprite" time="0.001220" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-fauna-sprites-v3.test.mjs"/>
+	<testcase name="the materialized sources preserve Git and SHA256 identities, RGBA dimensions and all twelve measured alpha bounds" time="0.022213" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-fauna-sprites-v3.test.mjs"/>
+	<testcase name="native death, hurt and attack states take precedence over locomotion" time="0.000353" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-fauna-sprites-v3.test.mjs"/>
+	<testcase name="locomotion uses the two existing frames at each species cadence and freezes only the loop for reduced motion" time="0.000158" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-fauna-sprites-v3.test.mjs"/>
+	<testcase name="a real authored contact retains its impact pose briefly after the telegraph ends" time="0.000166" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-fauna-sprites-v3.test.mjs"/>
+	<testcase name="the existing authored Canvas renderer keeps one scale and the same ground anchor for every pose in either direction" time="0.000800" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-fauna-sprites-v3.test.mjs"/>
+	<testcase name="a missing or wrong-size image is refused by the native renderer without drawing a substitute" time="0.000139" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-fauna-sprites-v3.test.mjs"/>
+	<!-- tests 7 -->
+	<!-- suites 0 -->
+	<!-- pass 7 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 476.271702 -->
+</testsuites>

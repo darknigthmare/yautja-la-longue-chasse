@@ -1,0 +1,15 @@
+2:16:51 AM [vite] (client) [optimizer] scanning dependencies...
+2:16:53 AM [vite] (client) [optimizer] bundling dependencies...
+page.goto: Page crashed
+Call log:
+[2m  - navigating to "http://127.0.0.1:4387/", waiting until "networkidle"[22m
+
+    at openApp (/tmp/wolf-v3-local-24f872a9a2b1/checkout/scripts/qa-wolf-arrival-browser.mjs:133:44)
+    at /tmp/wolf-v3-local-24f872a9a2b1/checkout/scripts/qa-wolf-arrival-browser.mjs:427:11
+    at check (/tmp/wolf-v3-local-24f872a9a2b1/checkout/scripts/qa-wolf-arrival-browser.mjs:48:17)
+    at /tmp/wolf-v3-local-24f872a9a2b1/checkout/scripts/qa-wolf-arrival-browser.mjs:426:9 {
+  log: [
+    '  - navigating to "http://127.0.0.1:4387/", waiting until "networkidle"'
+  ]
+}
+{"passed":false,"checks":1,"output":"/tmp/wolf-v3-local-24f872a9a2b1/results","missingAssets":0,"assetGateRequired":true}

@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
@@ -50,6 +51,8 @@ const trees = await Promise.all(['HomeworldHub.tsx', 'GameClient.tsx'].map(async
   return ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 }));
 function callback(name, environment) {
+  attachGameClientPlanetaryWriteV1(environment);
+
   let implementation, foundTree;
   for (const tree of trees) {
     function visit(node) {

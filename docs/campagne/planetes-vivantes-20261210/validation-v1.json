@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "automatedTests": {
+    "distinctPassed": 168,
+    "distinctFailed": 0,
+    "combinedBeforeFinalCheckpointReview": 167,
+    "finalNativeSuitePassed": 83,
+    "nativeApproaches": 80,
+    "nativeWorlds": 40,
+    "nativeTerrainFamilies": 12,
+    "note": "85 unchanged non-native tests passed in the combined run; the 83 native tests, including one new refusal-input case, passed after final engine changes."
+  },
+  "browserComponentChecks": {
+    "passed": 30,
+    "report": "art-verification/expedition-ui/report.json",
+    "scope": "real PlanetaryExpeditionV1 + HuntCanvas + reducers + writeSaveWithStatus, isolated QA storage key",
+    "limits": [
+      "Not a complete GameClient navigation test",
+      "134 historical asset paths unavailable in local overlay",
+      "No physical controller tested"
+    ]
+  },
+  "moduleAssembly": {
+    "tool": "esbuild",
+    "entry": "app/game/GameClient.tsx",
+    "success": true,
+    "outputBytes": 69212559,
+    "limits": [
+      "CSS omitted",
+      "Existing case-distinct biomask modules resolved explicitly",
+      "Not TypeScript",
+      "Not Next/Vinext production build"
+    ]
+  },
+  "remainingGates": [
+    "Global TypeScript exceeded resources (exit 137; bounded attempt exhausted heap)",
+    "Production build not certified",
+    "Full GameClient route and physical devices not certified",
+    "Human art approval remains false"
+  ],
+  "historicalSuitesWithUpdatedExpectationsNotRun": [
+    "tests/space-stations-recon-v3.test.mjs",
+    "tests/space-traffic-patrol-v3.test.mjs",
+    "tests/dev-travel-recent-additions-20261210.test.mjs"
+  ],
+  "sourceSha256": {
+    "app/game/GameClient.tsx": "0d2d7cb0d701d20a33227f729f09e83559d575963a9f40f9c26f783ace914be4",
+    "app/game/HuntCanvas.tsx": "e61fe189072dcedf7b3edd6cdebb04835050c58a42582ba681f0b5cfeb3f95bb",
+    "app/game/save.ts": "ce69c423916c414a0197599b5a518ea3e25187400ad4a939d513abeece4926a3",
+    "tests/planetary-native-scene-v1.test.mjs": "cafbce73ff98f4480f544428044e458e1f4c4c026bba4a67407079b08b7b58ba"
+  },
+  "nativeReport": "native-scene-validation-v1.json"
+}

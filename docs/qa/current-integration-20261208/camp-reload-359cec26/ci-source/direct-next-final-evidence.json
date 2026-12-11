@@ -1,0 +1,303 @@
+{
+  "sourceCommit": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "runId": 48769284473,
+  "job": {
+    "id": 149929045845,
+    "run_id": 48769284473,
+    "workflow_name": "Current asset raccords - equipment and physical supports",
+    "head_branch": "feature/planetes-vivantes-suite-20261210",
+    "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48769284473",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOTcpPaM8AAAAi6HevVQ",
+    "head_sha": "359cec2608c572e363d158f4eb7e42177fb87166",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/149929045845",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48769284473/job/149929045845",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-11T11:02:37Z",
+    "started_at": "2026-12-11T11:45:29Z",
+    "completed_at": "2026-12-11T11:55:52Z",
+    "name": "Equipment continuity, physical support bindings and native browser evidence",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-11T11:45:29Z",
+        "completed_at": "2026-12-11T11:45:31Z"
+      },
+      {
+        "name": "Checkout the exact source head",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-11T11:45:31Z",
+        "completed_at": "2026-12-11T11:46:39Z"
+      },
+      {
+        "name": "Node 22",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-11T11:46:39Z",
+        "completed_at": "2026-12-11T11:46:39Z"
+      },
+      {
+        "name": "Materialize exact official current inputs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-11T11:46:39Z",
+        "completed_at": "2026-12-11T11:47:15Z"
+      },
+      {
+        "name": "Install the unchanged dependency lock without lifecycle scripts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-11T11:47:15Z",
+        "completed_at": "2026-12-11T11:47:25Z"
+      },
+      {
+        "name": "Materialize only available V19 pairs and native adjacent-suite imagery",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-11T11:47:25Z",
+        "completed_at": "2026-12-11T11:47:50Z"
+      },
+      {
+        "name": "Prepare exact GameClient resources without claiming a browser pass",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-11T11:47:50Z",
+        "completed_at": "2026-12-11T11:48:12Z"
+      },
+      {
+        "name": "Prepare only the physical support images resolved by current production exports",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-11T11:48:12Z",
+        "completed_at": "2026-12-11T11:48:18Z"
+      },
+      {
+        "name": "Fingerprint the current source before qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-11T11:48:18Z",
+        "completed_at": "2026-12-11T11:48:19Z"
+      },
+      {
+        "name": "Generate Next types and check the whole application",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-11T11:48:19Z",
+        "completed_at": "2026-12-11T11:49:50Z"
+      },
+      {
+        "name": "Strict lint of changed presentation, registry, test and QA sources",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-11T11:49:50Z",
+        "completed_at": "2026-12-11T11:50:50Z"
+      },
+      {
+        "name": "Execute current parent rendering, real selectors and adjacent regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-11T11:50:50Z",
+        "completed_at": "2026-12-11T11:51:21Z"
+      },
+      {
+        "name": "Materialize exact DLC inputs and every declared native PIT pack",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-11T11:51:21Z",
+        "completed_at": "2026-12-11T11:51:37Z"
+      },
+      {
+        "name": "Build the actual Next production application",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-11T11:51:37Z",
+        "completed_at": "2026-12-11T11:54:33Z"
+      },
+      {
+        "name": "Smoke the compiled Next HTTP server and required resources",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-11T11:54:33Z",
+        "completed_at": "2026-12-11T11:54:38Z"
+      },
+      {
+        "name": "Verify real Next delivery of the City and Jungle gauntlet sources",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-11T11:54:38Z",
+        "completed_at": "2026-12-11T11:54:42Z"
+      },
+      {
+        "name": "Play the real GameClient equipment continuity journeys",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-11T11:54:42Z",
+        "completed_at": "2026-12-11T11:55:39Z"
+      },
+      {
+        "name": "Render actual rigid support plans and record flexible binding metadata separately",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-11T11:55:39Z",
+        "completed_at": "2026-12-11T11:55:41Z"
+      },
+      {
+        "name": "Replay the original 2026-11-20 regression recipe on its unchanged historical baseline",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-11T11:55:41Z",
+        "completed_at": "2026-12-11T11:55:47Z"
+      },
+      {
+        "name": "Fingerprint final source and reject tracked changes from verification",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-11T11:55:47Z",
+        "completed_at": "2026-12-11T11:55:48Z"
+      },
+      {
+        "name": "Preserve raw receipts, dated historical regression failures and original captures",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-11T11:55:48Z",
+        "completed_at": "2026-12-11T11:55:50Z"
+      },
+      {
+        "name": "Post Node 22",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 41,
+        "started_at": "2026-12-11T11:55:50Z",
+        "completed_at": "2026-12-11T11:55:50Z"
+      },
+      {
+        "name": "Post Checkout the exact source head",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 42,
+        "started_at": "2026-12-11T11:55:50Z",
+        "completed_at": "2026-12-11T11:55:50Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 43,
+        "started_at": "2026-12-11T11:55:50Z",
+        "completed_at": "2026-12-11T11:55:50Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/149929045845",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000080572,
+    "runner_name": "GitHub Actions 1000080572",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "artifacts": [
+    {
+      "id": 16519172776,
+      "name": "asset-raccords-native-359cec2608c572e363d158f4eb7e42177fb87166",
+      "size_in_bytes": 15402798,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16519172776",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16519172776/zip",
+      "expired": false,
+      "created_at": "2026-12-11T11:55:50Z",
+      "expires_at": "2027-01-10T11:55:48Z",
+      "updated_at": "2026-12-11T11:55:50Z",
+      "digest": "sha256:800b30654030d569a06d83cb1392a8534a15cf0453f4e2d2043d27448cf84b6c",
+      "workflow_run": {
+        "id": 48769284473,
+        "repository_id": 1305104232,
+        "head_repository_id": 1305104232,
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "head_sha": "359cec2608c572e363d158f4eb7e42177fb87166"
+      }
+    }
+  ],
+  "observedCheckout": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "sourceTree": "573c232f6075cb2fe12ad6651afbdddae23a7c33",
+  "sourceAppTree": "17a5e08f0600498f49af30dc5dcc16878ad19d5b",
+  "checkoutAndBuildLogExcerpts": [
+    "2026-12-11T11:45:31.2086511Z   ref: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:45:31.2116852Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:45:31.2120089Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:45:31.6015872Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=3 origin 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:45:32.2069976Z [command]/usr/bin/git checkout --progress --force 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:46:38.8679453Z [command]/usr/bin/git log -1 --format=%H",
+    "2026-12-11T11:46:38.8713041Z 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:46:39.2512259Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:46:39.2513132Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:46:39.8545916Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:46:39.8547267Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:47:15.9466871Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:47:15.9467739Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:47:25.4675065Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:47:25.4676187Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:47:50.9829690Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:47:50.9830552Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:48:12.6187723Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:48:12.6188542Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:48:18.0398064Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:48:18.0399124Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:48:19.5602095Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:48:19.5602904Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:49:50.1511570Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:49:50.1512489Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:50:50.7064833Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:50:50.7065652Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:51:21.3783025Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:51:21.3783833Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:51:37.6743809Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:51:37.6744630Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:52:46.8248185Z \u2713 Compiled successfully in 65s",
+    "2026-12-11T11:54:22.6304858Z   Finished TypeScript in 96s ...",
+    "2026-12-11T11:54:33.9347484Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:54:33.9348590Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:54:38.5378728Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:54:38.5379544Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:54:42.0915057Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:54:42.0915861Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:55:39.0959707Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:55:39.0960598Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:55:41.8550595Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:55:41.8559818Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:55:47.2123383Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:55:47.2124212Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:55:48.5133443Z   name: asset-raccords-native-359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:55:48.5135453Z   ASSET_RACCORDS_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166",
+    "2026-12-11T11:55:48.5136282Z   ENVIRONMENT_PROP_RACCORD_SOURCE_COMMIT: 359cec2608c572e363d158f4eb7e42177fb87166"
+  ],
+  "log": {
+    "gzip": "direct-next-job.log.gz",
+    "uncompressedBytes": 403177,
+    "uncompressedSHA256": "627889d717f1af2121e688e03eaf85d194d38b3262d0c937acba4d21ed76aa5a"
+  }
+}

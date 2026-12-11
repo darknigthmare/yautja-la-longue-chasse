@@ -1,4 +1,9 @@
 import { inspectMimicryProfileV276, normalizeMimicryProfileV276 } from "./systems/mimicryProfileV276";
+import { createPlanetaryClockV1, readPlanetaryClockV1 } from './systems/planetaryClockV1';
+import { normalizePlanetaryExpeditionJournalV2 } from './systems/planetaryJournalV2';
+import { keepsPlanetaryProgressV1 } from './systems/planetaryPersistenceV1';
+import { readPlanetaryCampCargoV1, validatePlanetaryCampCargoSaveV1,
+  keepsPlanetaryCampCargoV1 } from './systems/planetaryCampCargoV1';
 import { mimicryCapturedGoalsV276 } from "./systems/mimicryCapturedGoalsV276";
 import { availableMimicryClipsV275 } from "./systems/mimicryTrapsV275";
 import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
@@ -470,6 +475,7 @@ export function defaultSave(now = new Date().toISOString()): SaveGame {
     gameReserveV66: null,
     gauntletV134: emptyGauntletCampaignV134(now),
     createdAt: now,
+    planetaryClockV1: createPlanetaryClockV1(now),
     updatedAt: now,
     profile: {
       hunterName: "Chasseur sans nom",
@@ -1395,9 +1401,21 @@ export function normalizeSave(value: unknown): SaveGame {
   }
 
   const trophies = normalizeTrophies(source.trophies);
-  return {
+  const planetaryOwnerV1 = validIsoDate(source.createdAt, fallback.createdAt);
+  const planetaryClockV1 = source.planetaryClockV1 === undefined ? createPlanetaryClockV1(planetaryOwnerV1)
+    : readPlanetaryClockV1(source.planetaryClockV1, planetaryOwnerV1);
+  const planetaryExpeditionsV1 = source.planetaryExpeditionsV1 === undefined ? undefined
+    : normalizePlanetaryExpeditionJournalV2(source.planetaryExpeditionsV1, planetaryOwnerV1);
+  const planetaryCampCargoV1 = source.planetaryCampCargoV1 === undefined ? undefined
+    : readPlanetaryCampCargoV1(source.planetaryCampCargoV1, planetaryOwnerV1);
+  if (!planetaryClockV1 || planetaryExpeditionsV1 === null || planetaryCampCargoV1 === null)
+    throw new Error("Invalid planetary campaign state");
+  const normalized: SaveGame = {
     version: SAVE_VERSION,
     createdAt: validIsoDate(source.createdAt, fallback.createdAt),
+    planetaryClockV1,
+    ...(planetaryExpeditionsV1 ? { planetaryExpeditionsV1 } : {}),
+    ...(planetaryCampCargoV1 ? { planetaryCampCargoV1 } : {}),
     updatedAt: validIsoDate(source.updatedAt, fallback.updatedAt),
     profile: {
       hunterName: stringValue(
@@ -1757,6 +1775,8 @@ export function normalizeSave(value: unknown): SaveGame {
       tantalusV164: normalizeTantalusLedgerV164(source.tantalusV164, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
   };
+  if (!validatePlanetaryCampCargoSaveV1(normalized)) throw new Error("Invalid planetary camp cargo");
+  return normalized;
 }
 
 function browserStorage(): Storage | null {
@@ -1787,6 +1807,8 @@ export interface SaveImportParseResult {
   protectedFieldSupplyV3?: true;
   /** Source capture consumption must not rewind to a pre-admission backup. */
   protectedReserveCaptureIntakeV1?: true;
+  /** An unreadable planetary checkpoint cannot silently become an older visit. */
+  protectedPlanetaryV1?: true;
 }
 
 export type SaveLoadFailure =
@@ -1885,12 +1907,35 @@ export function reconcileSaveWrite(
   return refused("save-conflict");
 }
 
+function inspectPlanetarySaveFieldsV1(value: unknown): SaveImportParseResult | null {
+  if (!isRecord(value)) return null;
+  for (const key of ['planetaryClockV1', 'planetaryExpeditionsV1', 'planetaryCampCargoV1'] as const) {
+    const raw = value[key];
+    if (raw === undefined) continue;
+    const supportedVersion = key === 'planetaryExpeditionsV1' ? 4 : key === 'planetaryCampCargoV1' ? 2 : 1;
+    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > supportedVersion)
+      return { save: null, failure: 'future-version', protectedPlanetaryV1: true };
+    if (typeof value.createdAt !== 'string' || validIsoDate(value.createdAt, '') !== value.createdAt ||
+      !(key === 'planetaryClockV1' ? readPlanetaryClockV1(raw, value.createdAt)
+        : key === 'planetaryCampCargoV1' ? readPlanetaryCampCargoV1(raw, value.createdAt)
+          : normalizePlanetaryExpeditionJournalV2(raw, value.createdAt))) return { save: null, failure: 'invalid-save', protectedPlanetaryV1: true };
+  }
+  if (!validatePlanetaryCampCargoSaveV1(value)) return { save: null, failure: 'invalid-save', protectedPlanetaryV1: true };
+  return null;
+}
+
 function inspectSavePayload(value: unknown): SaveImportParseResult {
-  const result = inspectSavePayloadContent(value);
+  const planetaryFailure = inspectPlanetarySaveFieldsV1(value);
+  // Keep the established future-format diagnosis ahead of a missing owner.
+  // A malformed planetary extension stays protected even if another field
+  // supplies the earlier failure; an older backup must not erase that state.
+  let result = planetaryFailure?.failure === 'future-version'
+    ? planetaryFailure : inspectSavePayloadContent(value, planetaryFailure);
+  if (!result.save && planetaryFailure) result = { ...result, protectedPlanetaryV1: true };
   return !result.save && (reserveHuntIntakeHasProofV1(value) || reserveCaptureIntakeHasProofV2(value)) ? { ...result, protectedReserveCaptureIntakeV1: true } : result;
 }
 
-function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
+function inspectSavePayloadContent(value: unknown, planetaryFailure: SaveImportParseResult | null): SaveImportParseResult {
   if (!isRecord(value)) return { save: null, failure: "invalid-save" };
   if (value.version !== undefined &&
       (!Number.isInteger(value.version) || Number(value.version) < 0)) {
@@ -2429,6 +2474,7 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   if (isRecord(selectedChildhood) && Number(selectedChildhood.version) > CHILDHOOD_LEDGER_VERSION_V175) return { save: null, failure: "future-version" };
   const selectedAdjutant = isRecord(value.homeworld) ? value.homeworld.adjutantM029 : undefined;
   if (isRecord(selectedAdjutant) && Number(selectedAdjutant.version) > 1) return { save: null, failure: "future-version" };
+  if (planetaryFailure) return planetaryFailure;
   const save = normalizeSave(value);
   if (!tribunalEvidenceMatchesCampaignV147(save)) {
     return { save: null, failure: "invalid-save" };
@@ -2608,7 +2654,7 @@ export function loadSaveWithStatus(
   // back a valid future campaign. Keep both files untouched instead.
   if (primary?.failure === "future-version") return fresh("future-version");
   if (primary?.protectedHonorLedger || primary?.protectedSupportFacilitiesV2 || primary?.protectedFieldSupplyV3 ||
-      primary?.protectedReserveCaptureIntakeV1) return fresh("invalid-save");
+      primary?.protectedReserveCaptureIntakeV1 || primary?.protectedPlanetaryV1) return fresh("invalid-save");
   try {
     const backup = storage.getItem(saveBackupKey(key));
     const recovered = backup === null ? null : parseSaveImport(backup).save;
@@ -2647,7 +2693,7 @@ function persistCampaign(
     // Keep an invalid reserve reviewable in the refused result. Normalizing it
     // would either throw or erase stock before the caller can inspect the issue.
     ...(validated.save ?? (validated.protectedSupportFacilitiesV2 || validated.protectedFieldSupplyV3 ||
-      validated.protectedReserveCaptureIntakeV1 ? save : normalizeSave(save))),
+      validated.protectedReserveCaptureIntakeV1 || validated.protectedPlanetaryV1 ? save : normalizeSave(save))),
     updatedAt: new Date().toISOString(),
   };
   const failed = (failure: SaveWriteFailure, retryable = requested): SaveWriteResult =>
@@ -2671,7 +2717,7 @@ function persistCampaign(
       previous = parsed.save;
       if (!replaceExisting && !previous) {
         if (parsed.failure === "future-version" || parsed.protectedHonorLedger || parsed.protectedSupportFacilitiesV2 ||
-            parsed.protectedFieldSupplyV3 || parsed.protectedReserveCaptureIntakeV1) return failed("protected-save");
+            parsed.protectedFieldSupplyV3 || parsed.protectedReserveCaptureIntakeV1 || parsed.protectedPlanetaryV1) return failed("protected-save");
         const recovered = loadSaveWithStatus(storage, key);
         if (recovered.source !== "backup" || recovered.save.createdAt !== requested.createdAt) {
           return failed("protected-save");
@@ -2682,6 +2728,8 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      if (!keepsPlanetaryCampCargoV1(previous, requested)) return failed('save-conflict', previous);
+      if (!keepsPlanetaryProgressV1(previous, requested)) return failed('save-conflict', previous);
       if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
         return failed("save-conflict", previous);
       if (!apprenticeMentorshipSuccessorV2(previous, requested) || !badBloodPredationSuccessorV2(previous, requested) ||

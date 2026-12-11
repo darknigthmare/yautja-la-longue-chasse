@@ -1,0 +1,61 @@
+{
+  "observedAtUtc": "2026-12-10 22:44:33 UTC",
+  "attempt": 6,
+  "sourceCommit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "records": [
+    {
+      "i": 0,
+      "data": {
+        "jobs": [
+          {
+            "id": 149555767194,
+            "name": "Equipment continuity, physical support bindings and native browser evidence",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 48659347697,
+            "logs_url": null,
+            "steps": null
+          },
+          {
+            "id": 149555768547,
+            "name": "Official current runtime candidate and required inventory check",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 48659347697,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "data": {
+        "jobs": [
+          {
+            "id": 149555763461,
+            "name": "interior",
+            "status": "queued",
+            "conclusion": null,
+            "run_id": 48659347368,
+            "logs_url": null,
+            "steps": null
+          }
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "data": {
+        "artifacts": []
+      }
+    },
+    {
+      "i": 3,
+      "data": {
+        "artifacts": []
+      }
+    }
+  ],
+  "officialArtifacts": []
+}

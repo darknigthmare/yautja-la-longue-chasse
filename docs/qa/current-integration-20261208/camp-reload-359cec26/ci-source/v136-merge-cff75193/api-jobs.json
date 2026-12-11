@@ -1,0 +1,208 @@
+{
+  "provenance": "Latest-attempt jobs and step summaries returned by github_fetch_workflow_run_jobs; this is the response already read.",
+  "endpoint": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48769283408/jobs",
+  "jobs": [
+    {
+      "id": 149928947211,
+      "name": "Full repository typecheck and production frontend build",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48769283408,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout complete TypeScript graph without 13GB art archives",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install pinned dependency tree",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Full TypeScript graph, including GameClient, save and live scenarios",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Realistic artwork audit lives in sparse dedicated workflow",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Real V13 campaign export-import and multitab conflict tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Ensure QA galleries are private in non-local environments",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Exercise actual Next QA proxy deny logic in Node",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify 54 actor-rig gauntlet identities and exact source regeneration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "V140 geometry across 360 real rig configurations and 720 hinge states",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Check V141 equipped gauntlet during live missions and V3 fallback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Confirm V142 active hunt sidecar preserves the captured cosmetic on resume",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Real HuntCanvas mission, V1 suspension, two-tab preference and V3 fallback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Preserve exact mission visual and suspend/resume browser evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Browser QA of production actor rig across models, morphologies, poses and facing",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Preserve real actor pose captures and checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Browser interactions on all 54 models (real Chrome, not screenshots-only)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Preserve evidence for browser UI and mobile layouts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Browser contract of real V131 wrapper, single mounted atlas and mobile skins",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Preserve screenshots from dual-view and camera-state regression",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "V144 owner-bound challenge preference preserves earned studies without granting new rights",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "V144 true campaign trophy claim in live clan-war armory, SaveGame V13 reload and second-tab forgery test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Preserve V144 real campaign / war armory screenshot evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Real V143 clan-war panel, fenced turn, two views and world sessions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Preserve actual strategic panel UI and archive-turn screenshots",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Materialize the current local DLC producer inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Frontend production build (code-only checkout, diagnostic)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Sanity check real campaign persistence test bundle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        },
+        {
+          "name": "Post Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 57
+        },
+        {
+          "name": "Post Checkout complete TypeScript graph without 13GB art archives",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 58
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 59
+        }
+      ]
+    }
+  ]
+}

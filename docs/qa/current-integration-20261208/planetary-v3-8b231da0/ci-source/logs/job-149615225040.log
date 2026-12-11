@@ -1,0 +1,1149 @@
+﻿2026-12-11T00:08:28.7488207Z Current runner version: '2.338.2'
+2026-12-11T00:08:28.7511612Z ##[group]Runner Image Provisioner
+2026-12-11T00:08:28.7512384Z Hosted Compute Agent
+2026-12-11T00:08:28.7512993Z Version: 20261111.635
+2026-12-11T00:08:28.7513648Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T00:08:28.7514343Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T00:08:28.7515018Z Worker ID: {8d6f2534-2b93-461e-8f4d-096539fb77f1}
+2026-12-11T00:08:28.7515963Z Region: us-east-1
+2026-12-11T00:08:28.7516641Z Cloud: AWS
+2026-12-11T00:08:28.7517185Z ##[endgroup]
+2026-12-11T00:08:28.7518689Z ##[group]Operating System
+2026-12-11T00:08:28.7519341Z Ubuntu
+2026-12-11T00:08:28.7519833Z 24.04.5
+2026-12-11T00:08:28.7520339Z LTS
+2026-12-11T00:08:28.7520883Z ##[endgroup]
+2026-12-11T00:08:28.7521406Z ##[group]Runner Image
+2026-12-11T00:08:28.7521994Z Image: ubuntu-24.04
+2026-12-11T00:08:28.7522538Z Version: 20261129.29.1
+2026-12-11T00:08:28.7523794Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T00:08:28.7525314Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T00:08:28.7526550Z ##[endgroup]
+2026-12-11T00:08:28.7527711Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T00:08:28.7529788Z Contents: read
+2026-12-11T00:08:28.7530499Z Metadata: read
+2026-12-11T00:08:28.7531052Z ##[endgroup]
+2026-12-11T00:08:28.7533191Z Secret source: Actions
+2026-12-11T00:08:28.7534080Z Cache mode: write
+2026-12-11T00:08:28.7534760Z Prepare workflow directory
+2026-12-11T00:08:28.7910177Z Prepare all required actions
+2026-12-11T00:08:28.7982846Z Getting action download info
+2026-12-11T00:08:29.0795296Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T00:08:29.8719818Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-11T00:08:30.0346507Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T00:08:30.3628359Z Complete job name: Planetary clock, travel, saves and native regions
+2026-12-11T00:08:30.4364415Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-11T00:08:30.4365950Z with:
+2026-12-11T00:08:30.4366793Z   ref: 8b231da0f4eb6768df0185f0a6de7b266b076617
+2026-12-11T00:08:30.4367807Z   persist-credentials: false
+2026-12-11T00:08:30.4368624Z   filter: blob:none
+2026-12-11T00:08:30.4369506Z   sparse-checkout-cone-mode: false
+2026-12-11T00:08:30.4380998Z   sparse-checkout: /*
+!/*/
+/app/
+/types/
+/scripts/
+/tests/planetary-*.test.mjs
+/tests/helpers/
+/tests/browser/planetary-*
+/public/**/manifest.json
+/public/game/planetary-*/
+/public/game/assets/v139/rig-gauntlets/jungle-hunter/
+/public/game/assets/v18/enemy-trophy-gameplay/
+/public/game/assets/v2/environments/jungle/
+/public/game/assets/v3/actors/yautja/hunter/*/classic/
+/public/game/assets/v3/actors/yautja/hunter/*/registered/
+/public/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp
+/public/game/backgrounds/jungle-multiscreen-v6.png
+/public/game/customisation/biomasks/rig-heads/classic-reference.webp
+/public/game/hud/field/
+/public/game/hud/v202/
+/public/game/interface/v213/biomasks/jungle.webp
+/public/game/planet-arrival/v[123]/
+/public/game/props/v4/
+/public/game/rituals/v270/
+/public/game/sprites/*.webp
+/public/game/sprites/v4/
+/public/game/sprites/v6/
+/public/game/sprites/v62/heads/classic-head.png
+/public/game/sprites/v62/masks/jungle.png
+/public/game/sprites/v7/enemies/
+/public/game/vfx/v209/oseris-iv/
+/public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png
+/public/game/sprites/v8/ecology/common/spore-tick-sheet.png
+/content/the-pit/les-masques-brises/*.json
+
+2026-12-11T00:08:30.4393076Z   repository: darknigthmare/yautja-la-longue-chasse
+2026-12-11T00:08:30.4400085Z   token: ***
+2026-12-11T00:08:30.4400820Z   ssh-strict: true
+2026-12-11T00:08:30.4401616Z   ssh-user: git
+2026-12-11T00:08:30.4402561Z   clean: true
+2026-12-11T00:08:30.4403295Z   fetch-depth: 1
+2026-12-11T00:08:30.4404053Z   fetch-tags: false
+2026-12-11T00:08:30.4404811Z   show-progress: true
+2026-12-11T00:08:30.4405917Z   lfs: false
+2026-12-11T00:08:30.4406737Z   submodules: false
+2026-12-11T00:08:30.4407519Z   set-safe-directory: true
+2026-12-11T00:08:30.4408413Z   allow-unsafe-pr-checkout: false
+2026-12-11T00:08:30.4409603Z env:
+2026-12-11T00:08:30.4410367Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-11T00:08:30.4411587Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T00:08:30.4412400Z   CI: 1
+2026-12-11T00:08:30.4413157Z   NODE_OPTIONS: --max-old-space-size=1536
+2026-12-11T00:08:30.4414216Z   YAUTJA_PLANETARY_NATIVE_COVERAGE: all-destinations
+2026-12-11T00:08:30.4415222Z ##[endgroup]
+2026-12-11T00:08:32.7699409Z Syncing repository: darknigthmare/yautja-la-longue-chasse
+2026-12-11T00:08:32.7700698Z ##[group]Getting Git version info
+2026-12-11T00:08:32.7701159Z Working directory is '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-11T00:08:32.7701860Z [command]/usr/bin/git version
+2026-12-11T00:08:32.9523556Z git version 2.56.1
+2026-12-11T00:08:32.9542148Z ##[endgroup]
+2026-12-11T00:08:32.9549650Z Temporarily overriding HOME='/home/runner/work/_temp/d44281c1-15ec-44bf-91a2-26fc0dac9ab2' before making global git config changes
+2026-12-11T00:08:32.9550651Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T00:08:32.9554430Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-11T00:08:33.0035897Z Deleting the contents of '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-11T00:08:33.0040450Z ##[group]Initializing the repository
+2026-12-11T00:08:33.0043098Z [command]/usr/bin/git init /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-11T00:08:33.1238938Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T00:08:33.1239602Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T00:08:33.1240275Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T00:08:33.1240682Z hint: call:
+2026-12-11T00:08:33.1240924Z hint:
+2026-12-11T00:08:33.1241285Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T00:08:33.1241614Z hint:
+2026-12-11T00:08:33.1241921Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T00:08:33.1242386Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T00:08:33.1242750Z hint:
+2026-12-11T00:08:33.1242989Z hint: 	git branch -m <name>
+2026-12-11T00:08:33.1243490Z hint:
+2026-12-11T00:08:33.1243823Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T00:08:33.1253695Z Initialized empty Git repository in /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/.git/
+2026-12-11T00:08:33.1261249Z [command]/usr/bin/git remote add origin https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-11T00:08:33.1318853Z ##[endgroup]
+2026-12-11T00:08:33.1319616Z ##[group]Disabling automatic garbage collection
+2026-12-11T00:08:33.1321884Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T00:08:33.1344408Z ##[endgroup]
+2026-12-11T00:08:33.1345024Z ##[group]Setting up auth
+2026-12-11T00:08:33.1349707Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T00:08:33.1377448Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T00:08:33.3500165Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T00:08:33.3528411Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T00:08:33.3684243Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T00:08:33.3709487Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T00:08:33.3858042Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T00:08:33.3884215Z ##[endgroup]
+2026-12-11T00:08:33.3884859Z ##[group]Fetching the repository
+2026-12-11T00:08:33.3897241Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 8b231da0f4eb6768df0185f0a6de7b266b076617
+2026-12-11T00:08:33.7435439Z From https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-11T00:08:33.7436479Z  * branch            8b231da0f4eb6768df0185f0a6de7b266b076617 -> FETCH_HEAD
+2026-12-11T00:08:33.7439734Z ##[endgroup]
+2026-12-11T00:08:33.7440252Z ##[group]Determining the checkout info
+2026-12-11T00:08:33.7441916Z ##[endgroup]
+2026-12-11T00:08:33.7442358Z ##[group]Setting up sparse checkout
+2026-12-11T00:08:33.7446978Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-11T00:08:33.7472605Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-11T00:08:33.7490216Z .git/info/sparse-checkout
+2026-12-11T00:08:33.7495076Z ##[endgroup]
+2026-12-11T00:08:33.7495635Z ##[group]Checking out the ref
+2026-12-11T00:08:33.7498885Z [command]/usr/bin/git checkout --progress --force 8b231da0f4eb6768df0185f0a6de7b266b076617
+2026-12-11T00:08:40.1617283Z Updating files:   0% (1/5097)
+2026-12-11T00:08:40.1636528Z Updating files:   1% (51/5097)
+2026-12-11T00:08:40.1671000Z Updating files:   2% (102/5097)
+2026-12-11T00:08:40.1704834Z Updating files:   3% (153/5097)
+2026-12-11T00:08:40.1731665Z Updating files:   4% (204/5097)
+2026-12-11T00:08:40.1752522Z Updating files:   5% (255/5097)
+2026-12-11T00:08:40.1796233Z Updating files:   6% (306/5097)
+2026-12-11T00:08:40.1826697Z Updating files:   7% (357/5097)
+2026-12-11T00:08:40.1843685Z Updating files:   8% (408/5097)
+2026-12-11T00:08:40.1864016Z Updating files:   9% (459/5097)
+2026-12-11T00:08:40.1935634Z Updating files:  10% (510/5097)
+2026-12-11T00:08:40.1957827Z Updating files:  11% (561/5097)
+2026-12-11T00:08:40.1983245Z Updating files:  12% (612/5097)
+2026-12-11T00:08:40.2021456Z Updating files:  13% (663/5097)
+2026-12-11T00:08:40.2042081Z Updating files:  14% (714/5097)
+2026-12-11T00:08:40.2076547Z Updating files:  15% (765/5097)
+2026-12-11T00:08:40.2097886Z Updating files:  16% (816/5097)
+2026-12-11T00:08:40.2122405Z Updating files:  17% (867/5097)
+2026-12-11T00:08:40.2161172Z Updating files:  18% (918/5097)
+2026-12-11T00:08:40.2215119Z Updating files:  18% (947/5097)
+2026-12-11T00:08:40.2252554Z Updating files:  19% (969/5097)
+2026-12-11T00:08:40.2392426Z Updating files:  20% (1020/5097)
+2026-12-11T00:08:40.2455353Z Updating files:  21% (1071/5097)
+2026-12-11T00:08:40.2497669Z Updating files:  22% (1122/5097)
+2026-12-11T00:08:40.2627266Z Updating files:  23% (1173/5097)
+2026-12-11T00:08:40.2782366Z Updating files:  24% (1224/5097)
+2026-12-11T00:08:40.2907804Z Updating files:  25% (1275/5097)
+2026-12-11T00:08:40.2934798Z Updating files:  26% (1326/5097)
+2026-12-11T00:08:40.2957733Z Updating files:  27% (1377/5097)
+2026-12-11T00:08:40.2990933Z Updating files:  28% (1428/5097)
+2026-12-11T00:08:40.3019500Z Updating files:  29% (1479/5097)
+2026-12-11T00:08:40.3069107Z Updating files:  30% (1530/5097)
+2026-12-11T00:08:40.3110043Z Updating files:  31% (1581/5097)
+2026-12-11T00:08:40.3138208Z Updating files:  32% (1632/5097)
+2026-12-11T00:08:40.3172058Z Updating files:  33% (1683/5097)
+2026-12-11T00:08:40.3203480Z Updating files:  34% (1733/5097)
+2026-12-11T00:08:40.3231958Z Updating files:  35% (1784/5097)
+2026-12-11T00:08:40.3277825Z Updating files:  36% (1835/5097)
+2026-12-11T00:08:40.3311510Z Updating files:  37% (1886/5097)
+2026-12-11T00:08:40.3340441Z Updating files:  38% (1937/5097)
+2026-12-11T00:08:40.3364581Z Updating files:  39% (1988/5097)
+2026-12-11T00:08:40.3387694Z Updating files:  40% (2039/5097)
+2026-12-11T00:08:40.3414194Z Updating files:  41% (2090/5097)
+2026-12-11T00:08:40.3441753Z Updating files:  42% (2141/5097)
+2026-12-11T00:08:40.3465502Z Updating files:  43% (2192/5097)
+2026-12-11T00:08:40.3497600Z Updating files:  44% (2243/5097)
+2026-12-11T00:08:40.3527741Z Updating files:  45% (2294/5097)
+2026-12-11T00:08:40.3554132Z Updating files:  46% (2345/5097)
+2026-12-11T00:08:40.3585831Z Updating files:  47% (2396/5097)
+2026-12-11T00:08:40.3622448Z Updating files:  48% (2447/5097)
+2026-12-11T00:08:40.3651029Z Updating files:  49% (2498/5097)
+2026-12-11T00:08:40.3691269Z Updating files:  50% (2549/5097)
+2026-12-11T00:08:40.3720112Z Updating files:  51% (2600/5097)
+2026-12-11T00:08:40.3751117Z Updating files:  52% (2651/5097)
+2026-12-11T00:08:40.3778224Z Updating files:  53% (2702/5097)
+2026-12-11T00:08:40.3804413Z Updating files:  54% (2753/5097)
+2026-12-11T00:08:40.3832283Z Updating files:  55% (2804/5097)
+2026-12-11T00:08:40.3896358Z Updating files:  56% (2855/5097)
+2026-12-11T00:08:40.3929119Z Updating files:  57% (2906/5097)
+2026-12-11T00:08:40.3959689Z Updating files:  58% (2957/5097)
+2026-12-11T00:08:40.3992117Z Updating files:  59% (3008/5097)
+2026-12-11T00:08:40.4036761Z Updating files:  60% (3059/5097)
+2026-12-11T00:08:40.4044629Z Updating files:  61% (3110/5097)
+2026-12-11T00:08:40.4074400Z Updating files:  62% (3161/5097)
+2026-12-11T00:08:40.4230536Z Updating files:  63% (3212/5097)
+2026-12-11T00:08:40.4246130Z Updating files:  64% (3263/5097)
+2026-12-11T00:08:40.4258875Z Updating files:  65% (3314/5097)
+2026-12-11T00:08:40.4273117Z Updating files:  66% (3365/5097)
+2026-12-11T00:08:40.4301327Z Updating files:  67% (3415/5097)
+2026-12-11T00:08:40.5771044Z Updating files:  68% (3466/5097)
+2026-12-11T00:08:40.6379325Z Updating files:  69% (3517/5097)
+2026-12-11T00:08:40.6430398Z Updating files:  70% (3568/5097)
+2026-12-11T00:08:40.6455000Z Updating files:  71% (3619/5097)
+2026-12-11T00:08:40.6489933Z Updating files:  72% (3670/5097)
+2026-12-11T00:08:40.6518401Z Updating files:  73% (3721/5097)
+2026-12-11T00:08:40.6547291Z Updating files:  74% (3772/5097)
+2026-12-11T00:08:40.6568758Z Updating files:  75% (3823/5097)
+2026-12-11T00:08:40.6591158Z Updating files:  76% (3874/5097)
+2026-12-11T00:08:40.6614104Z Updating files:  77% (3925/5097)
+2026-12-11T00:08:40.6639210Z Updating files:  78% (3976/5097)
+2026-12-11T00:08:40.6660257Z Updating files:  79% (4027/5097)
+2026-12-11T00:08:40.6682194Z Updating files:  80% (4078/5097)
+2026-12-11T00:08:40.6714216Z Updating files:  81% (4129/5097)
+2026-12-11T00:08:40.6754576Z Updating files:  82% (4180/5097)
+2026-12-11T00:08:40.6785027Z Updating files:  83% (4231/5097)
+2026-12-11T00:08:40.6822004Z Updating files:  84% (4282/5097)
+2026-12-11T00:08:40.6860156Z Updating files:  85% (4333/5097)
+2026-12-11T00:08:40.6894320Z Updating files:  86% (4384/5097)
+2026-12-11T00:08:40.6927921Z Updating files:  87% (4435/5097)
+2026-12-11T00:08:40.6978078Z Updating files:  88% (4486/5097)
+2026-12-11T00:08:40.7018951Z Updating files:  89% (4537/5097)
+2026-12-11T00:08:40.7050527Z Updating files:  90% (4588/5097)
+2026-12-11T00:08:40.7076580Z Updating files:  91% (4639/5097)
+2026-12-11T00:08:40.7104794Z Updating files:  92% (4690/5097)
+2026-12-11T00:08:40.7132027Z Updating files:  93% (4741/5097)
+2026-12-11T00:08:40.7156908Z Updating files:  94% (4792/5097)
+2026-12-11T00:08:40.7184389Z Updating files:  95% (4843/5097)
+2026-12-11T00:08:40.7205663Z Updating files:  96% (4894/5097)
+2026-12-11T00:08:40.7222871Z Updating files:  97% (4945/5097)
+2026-12-11T00:08:40.7238883Z Updating files:  98% (4996/5097)
+2026-12-11T00:08:40.7252750Z Updating files:  99% (5047/5097)
+2026-12-11T00:08:40.7253248Z Updating files: 100% (5097/5097)
+2026-12-11T00:08:40.7253587Z Updating files: 100% (5097/5097), done.
+2026-12-11T00:08:40.7700804Z Note: switching to '8b231da0f4eb6768df0185f0a6de7b266b076617'.
+2026-12-11T00:08:40.7701088Z 
+2026-12-11T00:08:40.7701242Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T00:08:40.7701919Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T00:08:40.7702345Z state without impacting any branches by switching back to a branch.
+2026-12-11T00:08:40.7702559Z 
+2026-12-11T00:08:40.7702757Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T00:08:40.7703121Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T00:08:40.7703332Z 
+2026-12-11T00:08:40.7703445Z   git switch -c <new-branch-name>
+2026-12-11T00:08:40.7703637Z 
+2026-12-11T00:08:40.7703729Z Or undo this operation with:
+2026-12-11T00:08:40.7703885Z 
+2026-12-11T00:08:40.7703967Z   git switch -
+2026-12-11T00:08:40.7704105Z 
+2026-12-11T00:08:40.7704279Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T00:08:40.7704539Z 
+2026-12-11T00:08:40.7704774Z HEAD is now at 8b231da feat(planets): persist native regional fauna and qualify survey returns
+2026-12-11T00:08:40.7729111Z ##[endgroup]
+2026-12-11T00:08:40.7770354Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T00:08:40.7794177Z 8b231da0f4eb6768df0185f0a6de7b266b076617
+2026-12-11T00:08:40.7802168Z ##[group]Removing auth
+2026-12-11T00:08:40.7805086Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T00:08:40.7828245Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T00:08:40.8044539Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T00:08:40.8066052Z http.https://github.com/.extraheader
+2026-12-11T00:08:40.8072224Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T00:08:40.8095221Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T00:08:40.8319546Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T00:08:40.8341515Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T00:08:40.8557957Z ##[endgroup]
+2026-12-11T00:08:40.8743843Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-11T00:08:40.8744175Z with:
+2026-12-11T00:08:40.8744389Z   node-version: 24
+2026-12-11T00:08:40.8744595Z   cache: npm
+2026-12-11T00:08:40.8744807Z   always-auth: false
+2026-12-11T00:08:40.8745039Z   check-latest: false
+2026-12-11T00:08:40.8747279Z   token: ***
+2026-12-11T00:08:40.8747489Z env:
+2026-12-11T00:08:40.8747700Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-11T00:08:40.8747963Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T00:08:40.8748201Z   CI: 1
+2026-12-11T00:08:40.8748405Z   NODE_OPTIONS: --max-old-space-size=1536
+2026-12-11T00:08:40.8748723Z   YAUTJA_PLANETARY_NATIVE_COVERAGE: all-destinations
+2026-12-11T00:08:40.8748996Z ##[endgroup]
+2026-12-11T00:08:41.0829601Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-11T00:08:41.0832842Z (node:2239) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:08:41.0833685Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:08:41.0834362Z ##[group]Environment details
+2026-12-11T00:08:43.6867466Z node: v24.22.3
+2026-12-11T00:08:43.6868039Z npm: 11.19.1
+2026-12-11T00:08:43.6868295Z yarn: 1.22.22
+2026-12-11T00:08:43.6869051Z ##[endgroup]
+2026-12-11T00:08:43.6880066Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+2026-12-11T00:08:44.0361305Z /home/runner/.npm
+2026-12-11T00:08:44.1319575Z Cache hit for: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-11T00:08:44.1399960Z (node:2239) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T00:08:45.1934870Z Received 205520896 of 213540764 (96.2%), 195.8 MBs/sec
+2026-12-11T00:08:45.2596629Z Received 213540764 of 213540764 (100.0%), 190.9 MBs/sec
+2026-12-11T00:08:45.2636747Z Cache Size: ~204 MB (213540764 B)
+2026-12-11T00:08:45.2696179Z [command]/usr/bin/tar -xf /home/runner/work/_temp/53b41b07-4520-4ea0-a2d8-1c9971833db5/cache.tzst -P -C /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse --use-compress-program unzstd
+2026-12-11T00:08:45.4176106Z Cache restored successfully
+2026-12-11T00:08:45.4248992Z Cache restored from key: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-11T00:08:45.4392235Z ##[group]Run set -euo pipefail
+2026-12-11T00:08:45.4392653Z [36;1mset -euo pipefail[0m
+2026-12-11T00:08:45.4392939Z [36;1mmkdir -p outputs/planetary-regressions-v2[0m
+2026-12-11T00:08:45.4393375Z [36;1mgit rev-parse HEAD > outputs/planetary-regressions-v2/source-commit.txt[0m
+2026-12-11T00:08:45.4393835Z [36;1mnode --version > outputs/planetary-regressions-v2/node-version.txt[0m
+2026-12-11T00:08:45.4394252Z [36;1mnpm --version > outputs/planetary-regressions-v2/npm-version.txt[0m
+2026-12-11T00:08:45.4394738Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee outputs/planetary-regressions-v2/npm-ci.log[0m
+2026-12-11T00:08:45.8547371Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T00:08:45.8547706Z env:
+2026-12-11T00:08:45.8548010Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-11T00:08:45.8548304Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T00:08:45.8548559Z   CI: 1
+2026-12-11T00:08:45.8548797Z   NODE_OPTIONS: --max-old-space-size=1536
+2026-12-11T00:08:45.8549224Z   YAUTJA_PLANETARY_NATIVE_COVERAGE: all-destinations
+2026-12-11T00:08:45.8550513Z ##[endgroup]
+2026-12-11T00:08:50.1209117Z npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+2026-12-11T00:08:50.1839035Z npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+2026-12-11T00:08:53.8388261Z 
+2026-12-11T00:08:53.8389322Z added 551 packages in 8s
+2026-12-11T00:08:53.8920424Z ##[group]Run set -euo pipefail
+2026-12-11T00:08:53.8920752Z [36;1mset -euo pipefail[0m
+2026-12-11T00:08:53.8921219Z [36;1mqa_browser_path="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"[0m
+2026-12-11T00:08:53.8921698Z [36;1mif [ -z "$qa_browser_path" ]; then[0m
+2026-12-11T00:08:53.8922211Z [36;1m  node node_modules/playwright-core/cli.js install --with-deps chromium 2>&1 | tee outputs/planetary-regressions-v2/browser-install.log[0m
+2026-12-11T00:08:53.8922984Z [36;1m  qa_browser_path="$(node --input-type=module -e 'import { chromium } from "playwright-core"; process.stdout.write(chromium.executablePath());')"[0m
+2026-12-11T00:08:53.8923467Z [36;1mfi[0m
+2026-12-11T00:08:53.8923735Z [36;1mtest -x "$qa_browser_path"[0m
+2026-12-11T00:08:53.8924082Z [36;1mprintf 'PLANETARY_QA_CHROMIUM_PATH=%s\n' "$qa_browser_path" >> "$GITHUB_ENV"[0m
+2026-12-11T00:08:53.8924649Z [36;1m"$qa_browser_path" --version | tee outputs/planetary-regressions-v2/browser-version.txt[0m
+2026-12-11T00:08:53.8953842Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T00:08:53.8954166Z env:
+2026-12-11T00:08:53.8954391Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-11T00:08:53.8954686Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T00:08:53.8954911Z   CI: 1
+2026-12-11T00:08:53.8955177Z   NODE_OPTIONS: --max-old-space-size=1536
+2026-12-11T00:08:53.8955476Z   YAUTJA_PLANETARY_NATIVE_COVERAGE: all-destinations
+2026-12-11T00:08:53.8956125Z ##[endgroup]
+2026-12-11T00:08:57.5903515Z Google Chrome 158.0.8127.88 
+2026-12-11T00:08:57.8643162Z ##[group]Run set -euo pipefail
+2026-12-11T00:08:57.8643512Z [36;1mset -euo pipefail[0m
+2026-12-11T00:08:57.8643764Z [36;1mshopt -s nullglob[0m
+2026-12-11T00:08:57.8644046Z [36;1mqa_test_files=(tests/planetary-*.test.mjs)[0m
+2026-12-11T00:08:57.8644478Z [36;1mif [ "${#qa_test_files[@]}" -eq 0 ]; then[0m
+2026-12-11T00:08:57.8644836Z [36;1m  printf 'No planetary regression suites were checked out.\n' >&2[0m
+2026-12-11T00:08:57.8645168Z [36;1m  exit 1[0m
+2026-12-11T00:08:57.8645357Z [36;1mfi[0m
+2026-12-11T00:08:57.8645866Z [36;1mqa_report_dir=outputs/planetary-regressions-v2[0m
+2026-12-11T00:08:57.8646233Z [36;1mprintf 'suite\tresult\n' > "$qa_report_dir/results.tsv"[0m
+2026-12-11T00:08:57.8646624Z [36;1mprintf '%s\n' "${qa_test_files[@]}" > "$qa_report_dir/test-files.txt"[0m
+2026-12-11T00:08:57.8646981Z [36;1mqa_failures=0[0m
+2026-12-11T00:08:57.8647235Z [36;1mfor qa_test_file in "${qa_test_files[@]}"; do[0m
+2026-12-11T00:08:57.8647723Z [36;1m  qa_suite="${qa_test_file##*/}"[0m
+2026-12-11T00:08:57.8647997Z [36;1m  qa_suite="${qa_suite%.test.mjs}"[0m
+2026-12-11T00:08:57.8648373Z [36;1m  if YAUTJA_PLANETARY_NATIVE_REPORT="$qa_report_dir/$qa_suite.native.json" \[0m
+2026-12-11T00:08:57.8648763Z [36;1m    node --test --test-concurrency=1 \[0m
+2026-12-11T00:08:57.8649127Z [36;1m      --test-reporter=spec --test-reporter-destination=stdout \[0m
+2026-12-11T00:08:57.8649593Z [36;1m      --test-reporter=junit --test-reporter-destination="$qa_report_dir/$qa_suite.junit.xml" \[0m
+2026-12-11T00:08:57.8650166Z [36;1m      "$qa_test_file" 2>&1 | tee "$qa_report_dir/$qa_suite.log"; then[0m
+2026-12-11T00:08:57.8650564Z [36;1m    printf '%s\tPASS\n' "$qa_suite" >> "$qa_report_dir/results.tsv"[0m
+2026-12-11T00:08:57.8651136Z [36;1m  else[0m
+2026-12-11T00:08:57.8651393Z [36;1m    qa_failures=$((qa_failures + 1))[0m
+2026-12-11T00:08:57.8651748Z [36;1m    printf '%s\tFAIL\n' "$qa_suite" >> "$qa_report_dir/results.tsv"[0m
+2026-12-11T00:08:57.8652075Z [36;1m  fi[0m
+2026-12-11T00:08:57.8652271Z [36;1mdone[0m
+2026-12-11T00:08:57.8652457Z [36;1m{[0m
+2026-12-11T00:08:57.8652749Z [36;1m  printf '## Planetary V1/V2/V3 regressions\n\n'[0m
+2026-12-11T00:08:57.8653117Z [36;1m  printf 'Revision: `%s`\n\n' "$(cat "$qa_report_dir/source-commit.txt")"[0m
+2026-12-11T00:08:57.8653597Z [36;1m  printf '%s suites executed sequentially; %s failed.\n\n' "${#qa_test_files[@]}" "$qa_failures"[0m
+2026-12-11T00:08:57.8654000Z [36;1m  printf '```text\n'[0m
+2026-12-11T00:08:57.8654250Z [36;1m  cat "$qa_report_dir/results.tsv"[0m
+2026-12-11T00:08:57.8654520Z [36;1m  printf '```\n'[0m
+2026-12-11T00:08:57.8654756Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-11T00:08:57.8655062Z [36;1mtest "$qa_failures" -eq 0[0m
+2026-12-11T00:08:57.8683652Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T00:08:57.8683971Z env:
+2026-12-11T00:08:57.8684266Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-11T00:08:57.8684545Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T00:08:57.8684792Z   CI: 1
+2026-12-11T00:08:57.8685032Z   NODE_OPTIONS: --max-old-space-size=1536
+2026-12-11T00:08:57.8685353Z   YAUTJA_PLANETARY_NATIVE_COVERAGE: all-destinations
+2026-12-11T00:08:57.8685804Z   PLANETARY_QA_CHROMIUM_PATH: /usr/bin/google-chrome
+2026-12-11T00:08:57.8686107Z ##[endgroup]
+2026-12-11T00:08:58.3084037Z ✔ 92 identities keep 44 historical portraits, 26 explicit atlas portraits and 22 honest symbols (1.307931ms)
+2026-12-11T00:08:58.4872362Z ✔ source images match the recorded hashes, dimensions and alpha; every used frame contains its visible subject (145.839735ms)
+2026-12-11T00:08:58.4888331Z ✔ native clipping remains bounded and preserves the separately measured giant ring (0.388589ms)
+2026-12-11T00:08:58.4889513Z ✔ the real component preserves old images and renders new auxiliaries as symbols without a borrowed portrait (38.80879ms)
+2026-12-11T00:08:58.5014038Z ℹ tests 4
+2026-12-11T00:08:58.5014417Z ℹ suites 0
+2026-12-11T00:08:58.5030316Z ℹ pass 4
+2026-12-11T00:08:58.5030644Z ℹ fail 0
+2026-12-11T00:08:58.5031211Z ℹ cancelled 0
+2026-12-11T00:08:58.5031545Z ℹ skipped 0
+2026-12-11T00:08:58.5031841Z ℹ todo 0
+2026-12-11T00:08:58.5032123Z ℹ duration_ms 601.622408
+2026-12-11T00:08:58.6340843Z ✔ a declared authored camp return is hosted without weakening old hunts or unsafe support checks (8.379679ms)
+2026-12-11T00:08:58.6402006Z ℹ tests 1
+2026-12-11T00:08:58.6402443Z ℹ suites 0
+2026-12-11T00:08:58.6402782Z ℹ pass 1
+2026-12-11T00:08:58.6403811Z ℹ fail 0
+2026-12-11T00:08:58.6404357Z ℹ cancelled 0
+2026-12-11T00:08:58.6404774Z ℹ skipped 0
+2026-12-11T00:08:58.6405343Z ℹ todo 0
+2026-12-11T00:08:58.6405902Z ℹ duration_ms 108.524955
+2026-12-11T00:09:00.6891283Z ✔ real acquisition, travelled arrival, scanner receipt and current approach authorize reconnaissance together (1.482084ms)
+2026-12-11T00:09:00.6895495Z ✔ a merely unlocked or selected hull, incomplete acquisition or foreign receipt cannot authorize landing (6.70559ms)
+2026-12-11T00:09:00.6919379Z ✔ displaying a distant system and targeting an old orbital point cannot replace physical arrival and approach (0.756156ms)
+2026-12-11T00:09:00.6920716Z ✔ a real pending journey and a real station docking block reconnaissance until their own return (3.60879ms)
+2026-12-11T00:09:00.6922038Z ✔ native space hunts and active planetary expeditions preserve their exclusive departure ownership (4.980316ms)
+2026-12-11T00:09:00.6923283Z ✔ invalid clocks, projected coordinates and non-reconnaissance bodies fail closed without throwing (0.800226ms)
+2026-12-11T00:09:00.7117332Z ℹ tests 6
+2026-12-11T00:09:00.7117968Z ℹ suites 0
+2026-12-11T00:09:00.7118293Z ℹ pass 6
+2026-12-11T00:09:00.7121763Z ℹ fail 0
+2026-12-11T00:09:00.7122139Z ℹ cancelled 0
+2026-12-11T00:09:00.7122558Z ℹ skipped 0
+2026-12-11T00:09:00.7122937Z ℹ todo 0
+2026-12-11T00:09:00.7123312Z ℹ duration_ms 2043.492742
+2026-12-11T00:09:00.8204264Z ✔ assembled catalogue contains the complete 92 bodies, 18 systems and seven sectors (1.669592ms)
+2026-12-11T00:09:00.8206498Z ✔ all 44 historical identities and their ordering survive the additive extension (0.489529ms)
+2026-12-11T00:09:00.8210741Z ✔ only the eight historical worlds expose campaign mission bridges (0.792465ms)
+2026-12-11T00:09:00.8213663Z ✔ every destination has one physical body and every system has exactly one authored sector (0.674303ms)
+2026-12-11T00:09:00.8215595Z ✔ all twenty moons orbit a real planet or giant in their own system (0.235162ms)
+2026-12-11T00:09:00.8217851Z ✔ extension is idempotent and does not mutate supplied registry or sector collections (1.564911ms)
+2026-12-11T00:09:00.8221644Z ✔ validation catches identity drift, duplicate IDs, foreign parents and missing sector membership (4.691203ms)
+2026-12-11T00:09:00.8224001Z ✔ unknown and non-string identifiers cannot resolve or manufacture a destination (0.15454ms)
+2026-12-11T00:09:00.8292582Z ℹ tests 8
+2026-12-11T00:09:00.8293373Z ℹ suites 0
+2026-12-11T00:09:00.8293809Z ℹ pass 8
+2026-12-11T00:09:00.8294223Z ℹ fail 0
+2026-12-11T00:09:00.8294683Z ℹ cancelled 0
+2026-12-11T00:09:00.8295110Z ℹ skipped 0
+2026-12-11T00:09:00.8295525Z ℹ todo 0
+2026-12-11T00:09:00.8296301Z ℹ duration_ms 88.04483
+2026-12-11T00:09:00.9770997Z ✔ the twelve cavern families accept a bounded span without mutating a valid native level (8.850147ms)
+2026-12-11T00:09:00.9775938Z ✔ malformed cave family, seed, panorama or extent cannot enter the level contract (0.894423ms)
+2026-12-11T00:09:00.9791112Z ✔ historical backdrops remain valid and a decorative cave does not change collision identity (2.435538ms)
+2026-12-11T00:09:00.9849336Z ℹ tests 3
+2026-12-11T00:09:00.9849786Z ℹ suites 0
+2026-12-11T00:09:00.9850175Z ℹ pass 3
+2026-12-11T00:09:00.9850439Z ℹ fail 0
+2026-12-11T00:09:00.9851568Z ℹ cancelled 0
+2026-12-11T00:09:00.9854586Z ℹ skipped 0
+2026-12-11T00:09:00.9854980Z ℹ todo 0
+2026-12-11T00:09:00.9855354Z ℹ duration_ms 126.52338
+2026-12-11T00:09:01.3138868Z ✔ a busy writer retains the entire interval and retries after one second, not another thirty (0.654431ms)
+2026-12-11T00:09:01.3146109Z ✔ a refused suspension checkpoint is confirmed while paused without creating game time (0.315713ms)
+2026-12-11T00:09:01.3147434Z ✔ an exception, non-confirming callback or disabled session cannot consume pending time (0.615265ms)
+2026-12-11T00:09:01.3148476Z ✔ invalid timestamps and a session clock rollback do not strand a refused checkpoint (0.145923ms)
+2026-12-11T00:09:01.3246803Z ℹ tests 4
+2026-12-11T00:09:01.3247342Z ℹ suites 0
+2026-12-11T00:09:01.3247845Z ℹ pass 4
+2026-12-11T00:09:01.3248215Z ℹ fail 0
+2026-12-11T00:09:01.3248588Z ℹ cancelled 0
+2026-12-11T00:09:01.3249078Z ℹ skipped 0
+2026-12-11T00:09:01.3249411Z ℹ todo 0
+2026-12-11T00:09:01.3249804Z ℹ duration_ms 309.79191
+2026-12-11T00:09:10.3988992Z ✔ confirmed same-owner replacement resets the real React clock, ordinary save updates do not (8781.670203ms)
+2026-12-11T00:09:10.4112140Z ℹ tests 1
+2026-12-11T00:09:10.4112675Z ℹ suites 0
+2026-12-11T00:09:10.4113225Z ℹ pass 1
+2026-12-11T00:09:10.4113774Z ℹ fail 0
+2026-12-11T00:09:10.4114102Z ℹ cancelled 0
+2026-12-11T00:09:10.4114520Z ℹ skipped 0
+2026-12-11T00:09:10.4114954Z ℹ todo 0
+2026-12-11T00:09:10.4115311Z ℹ duration_ms 9056.646955
+2026-12-11T00:09:10.6424951Z ✔ 40 original reconnaissance destinations expose 80 supported low/high routes across 12 terrain families (27.307681ms)
+2026-12-11T00:09:10.6438325Z ✔ historical hunts and orbital-only bodies never alias a reconnaissance host (0.516441ms)
+2026-12-11T00:09:10.6440251Z ✔ new and legacy campaigns migrate additively, without simulating an absence (0.385905ms)
+2026-12-11T00:09:10.6441574Z ✔ foreign, future, malformed, cyclic and accessor-based journals are refused without erasing the original (0.629782ms)
+2026-12-11T00:09:10.6457323Z ✔ departure retains one immutable light and time sample through duplicate launch and reload (0.844846ms)
+2026-12-11T00:09:10.6473234Z ✔ invalid light samples and nonfinite departure clocks are refused before launch (0.315009ms)
+2026-12-11T00:09:10.6477332Z ✔ a different orbital departure changes lighting and local cycles while preserving terrain geometry (0.426106ms)
+2026-12-11T00:09:10.6478876Z ✔ actual authored operations require location, standing, prerequisite, observed hold time and the appropriate input (0.606505ms)
+2026-12-11T00:09:10.6480349Z ✔ a completed return records knowledge once and awards no historical hunt, honor, currency or trophy (0.815282ms)
+2026-12-11T00:09:10.6482206Z ✔ abandonment preserves only completed observations and a second route revisits the same prepared camp (0.665153ms)
+2026-12-11T00:09:10.6485502Z ✔ success without return, foreign host, wrong route, missing prerequisites and instant camp receipts are rejected (0.709718ms)
+2026-12-11T00:09:10.6487267Z ✔ native snapshots preserve player state, actual authored operations and partial hold across JSON reload (3.940807ms)
+2026-12-11T00:09:10.6488614Z ✔ foreign identity, route, terrain fingerprint, corrupt checksum and authored progress disagreement reject restore (5.524423ms)
+2026-12-11T00:09:10.6489851Z ✔ stale snapshots and regressed observations cannot overwrite a more advanced saved position (4.171242ms)
+2026-12-11T00:09:10.6491506Z ✔ return cannot precede saved elapsed time or erase observations already checkpointed (2.142291ms)
+2026-12-11T00:09:10.6500678Z ✔ bounded receipt history remains replay-safe after more than 64 returns (12.388673ms)
+2026-12-11T00:09:10.6501698Z ✔ all 40 body ledgers remain independent after both approaches and exact JSON roundtrip (33.849631ms)
+2026-12-11T00:09:10.6583791Z ℹ tests 17
+2026-12-11T00:09:10.6584190Z ℹ suites 0
+2026-12-11T00:09:10.6584564Z ℹ pass 17
+2026-12-11T00:09:10.6584838Z ℹ fail 0
+2026-12-11T00:09:10.6585176Z ℹ cancelled 0
+2026-12-11T00:09:10.6585518Z ℹ skipped 0
+2026-12-11T00:09:10.6585933Z ℹ todo 0
+2026-12-11T00:09:10.6586259Z ℹ duration_ms 215.079959
+2026-12-11T00:09:11.1309930Z ✔ the two exact existing cargo identities select their original PNGs; unknown species have no borrowed sprite (1.219892ms)
+2026-12-11T00:09:11.1515030Z ✔ the materialized sources preserve Git and SHA256 identities, RGBA dimensions and all twelve measured alpha bounds (22.213488ms)
+2026-12-11T00:09:11.1527777Z ✔ native death, hurt and attack states take precedence over locomotion (0.353424ms)
+2026-12-11T00:09:11.1528755Z ✔ locomotion uses the two existing frames at each species cadence and freezes only the loop for reduced motion (0.158062ms)
+2026-12-11T00:09:11.1530191Z ✔ a real authored contact retains its impact pose briefly after the telegraph ends (0.165864ms)
+2026-12-11T00:09:11.1531139Z ✔ the existing authored Canvas renderer keeps one scale and the same ground anchor for every pose in either direction (0.799543ms)
+2026-12-11T00:09:11.1532185Z ✔ a missing or wrong-size image is refused by the native renderer without drawing a substitute (0.138747ms)
+2026-12-11T00:09:11.1644302Z ℹ tests 7
+2026-12-11T00:09:11.1644629Z ℹ suites 0
+2026-12-11T00:09:11.1645074Z ℹ pass 7
+2026-12-11T00:09:11.1645336Z ℹ fail 0
+2026-12-11T00:09:11.1645637Z ℹ cancelled 0
+2026-12-11T00:09:11.1646122Z ℹ skipped 0
+2026-12-11T00:09:11.1646326Z ℹ todo 0
+2026-12-11T00:09:11.1646615Z ℹ duration_ms 476.271702
+2026-12-11T00:09:12.5908216Z ✔ 120 persistent individuals across 240 valid layouts use precisely two existing species, with no mandatory fauna objective (1055.058129ms)
+2026-12-11T00:09:12.5937525Z ✔ closed V1/V2 migrate knowledge and kits without retrospective fauna; active scenes are strictly refused (2.89084ms)
+2026-12-11T00:09:12.5939007Z ✔ observation requires a living nearby body and true LOS; pure predicate does not replace native scan proof (6.189359ms)
+2026-12-11T00:09:12.5940269Z ✔ remaining health persists across returns and difficulty scales; zero never resurrects and death does not block extraction (15.706252ms)
+2026-12-11T00:09:12.5941412Z ✔ float tolerance never heals and an inherited observation never fabricates a fresh timestamp (6.253324ms)
+2026-12-11T00:09:12.5942476Z ✔ reports reject foreign identity, absent or duplicated fauna, forged observation time and malformed native state (6.289457ms)
+2026-12-11T00:09:12.5943566Z ✔ exact terminal receipt gates writer, rejects replay and cannot mint idle knowledge, kits or health (8.080433ms)
+2026-12-11T00:09:12.5944603Z ✔ camp kits retain the V2 bound and an abandoned optional encounter cannot award material (10.651127ms)
+2026-12-11T00:09:12.5945591Z ✔ V3 envelope does not bypass the complete native decoder at the campaign write boundary (5.202523ms)
+2026-12-11T00:09:12.6131779Z ℹ tests 9
+2026-12-11T00:09:12.6132265Z ℹ suites 0
+2026-12-11T00:09:12.6132591Z ℹ pass 9
+2026-12-11T00:09:12.6132845Z ℹ fail 0
+2026-12-11T00:09:12.6133170Z ℹ cancelled 0
+2026-12-11T00:09:12.6133569Z ℹ skipped 0
+2026-12-11T00:09:12.6133872Z ℹ todo 0
+2026-12-11T00:09:12.6134183Z ℹ duration_ms 1420.669377
+2026-12-11T00:09:14.1090496Z ✔ real campaign writer imports, persists and reloads three regions without automatic cache awards (44.083279ms)
+2026-12-11T00:09:14.1096690Z ✔ V1 active sorties round-trip unchanged and migrate only after their confirmed legacy return (7.561286ms)
+2026-12-11T00:09:14.1101791Z ✔ failed readback keeps exactly the reserved kit and reconciles the same departure without a second debit (16.711594ms)
+2026-12-11T00:09:14.1103336Z ✔ V2 corrupt or future primary remains protected against normalization, backup and ordinary writes (9.180357ms)
+2026-12-11T00:09:14.1104464Z ✔ ordinary campaign writes cannot fabricate a region report or drop a V2 journal (8.098584ms)
+2026-12-11T00:09:14.1287010Z ℹ tests 5
+2026-12-11T00:09:14.1287669Z ℹ suites 0
+2026-12-11T00:09:14.1288006Z ℹ pass 5
+2026-12-11T00:09:14.1288327Z ℹ fail 0
+2026-12-11T00:09:14.1288609Z ℹ cancelled 0
+2026-12-11T00:09:14.1288944Z ℹ skipped 0
+2026-12-11T00:09:14.1289207Z ℹ todo 0
+2026-12-11T00:09:14.1289450Z ℹ duration_ms 1486.303639
+2026-12-11T00:09:17.8406238Z ✔ native V3 scans a living individual, wounds it with inputs, resumes exact actor/AI and abandons through the writer (266.523821ms)
+2026-12-11T00:09:17.8408963Z ✔ native V3 revisits the same wounded animal, neutralizes it through combat and still physically extracts (368.020112ms)
+2026-12-11T00:09:17.8413825Z ✔ native V3 high approach installs a durable camp, saves the dead individual and does not resurrect or rescan it (236.790402ms)
+2026-12-11T00:09:17.8415164Z ✔ native V3 established camp insertion retains modern scans and can return west without duplicate material (168.679467ms)
+2026-12-11T00:09:17.8423501Z ✔ native V3 region-2/low observes optional fauna and physically returns (311.519771ms)
+2026-12-11T00:09:17.8424860Z ✔ native V3 region-2/high observes optional fauna and physically returns (316.097263ms)
+2026-12-11T00:09:17.8427148Z ✔ native V3 region-3/low observes optional fauna and physically returns (343.486249ms)
+2026-12-11T00:09:17.8428808Z ✔ native V3 region-3/high observes optional fauna and physically returns (320.150144ms)
+2026-12-11T00:09:17.8439564Z ✔ native V3 actual LOS refuses an alive nearby contact behind a physical test wall, then permits observation after jumping it (116.882059ms)
+2026-12-11T00:09:17.8447801Z PLANETARY_NATIVE_FAUNA_REPORT:{"schemaVersion":3,"date":"2026-12-10","scope":"native-fauna-observation-combat-persistence-and-return","sourceSha256":{"huntCanvas":"c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61","domain":"34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c","fauna":"5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11","codec":"76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d","nativeDecoder":"fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc","test":"2db3a5cb1cf7b799f3a49fb698d02d7a33b87ce54a127e2a5300989ba76a0383"},"completedApproaches":7,"expectedApproaches":7,"regionKindsCovered":["first-surface","second-surface","interior"],"speciesCovered":["common--interplanetary-scavenger","common--spore-tick"],"success":true,"limits":["representative native paths, not 240 full native fauna traversals","fixed departure conditions and seeded randomness","memory-backed real campaign writer, no browser UI or physical devices","explicit added-wall fixture isolates native LOS and is never persisted","two existing species; 120 regional identities are not 120 visual models"],"failures":[]}
+2026-12-11T00:09:17.8680631Z ℹ tests 9
+2026-12-11T00:09:17.8681081Z ℹ suites 0
+2026-12-11T00:09:17.8681416Z ℹ pass 9
+2026-12-11T00:09:17.8681676Z ℹ fail 0
+2026-12-11T00:09:17.8682043Z ℹ cancelled 0
+2026-12-11T00:09:17.8682341Z ℹ skipped 0
+2026-12-11T00:09:17.8682665Z ℹ todo 0
+2026-12-11T00:09:17.8682961Z ℹ duration_ms 3711.06293
+2026-12-11T00:09:42.1915161Z ✔ V2 partial camp observation resumes the real player and hold progress before installation or extraction (99.364809ms)
+2026-12-11T00:09:42.1917911Z ✔ native V2 planet-oseris-ii/region-1/low (savanna) walks, saves and physically extracts (213.470923ms)
+2026-12-11T00:09:42.1919145Z ✔ native V2 planet-oseris-ii/region-1/high (savanna) walks, saves and physically extracts (181.549366ms)
+2026-12-11T00:09:42.1920469Z ✔ native V2 planet-oseris-ii/region-2/low (savanna) walks, saves and physically extracts (132.202665ms)
+2026-12-11T00:09:42.1923869Z ✔ native V2 planet-oseris-ii/region-2/high (savanna) walks, saves and physically extracts (124.702538ms)
+2026-12-11T00:09:42.1926262Z ✔ native V2 planet-oseris-ii/region-3/low (savanna) walks, saves and physically extracts (116.448307ms)
+2026-12-11T00:09:42.1927823Z ✔ native V2 planet-oseris-ii/region-3/high (savanna) walks, saves and physically extracts (130.007096ms)
+2026-12-11T00:09:42.1928952Z ✔ native V2 planet-nivalis-c/region-1/low (ice-shelf) walks, saves and physically extracts (111.160753ms)
+2026-12-11T00:09:42.1930278Z ✔ native V2 planet-nivalis-c/region-1/high (ice-shelf) walks, saves and physically extracts (101.717336ms)
+2026-12-11T00:09:42.1931432Z ✔ native V2 planet-nivalis-c/region-2/low (ice-shelf) walks, saves and physically extracts (91.102225ms)
+2026-12-11T00:09:42.1932603Z ✔ native V2 planet-nivalis-c/region-2/high (ice-shelf) walks, saves and physically extracts (109.110747ms)
+2026-12-11T00:09:42.1933796Z ✔ native V2 planet-nivalis-c/region-3/low (ice-shelf) walks, saves and physically extracts (138.529629ms)
+2026-12-11T00:09:42.1935245Z ✔ native V2 planet-nivalis-c/region-3/high (ice-shelf) walks, saves and physically extracts (155.017564ms)
+2026-12-11T00:09:42.1936723Z ✔ native V2 planet-ferrum-6/region-1/low (basalt) walks, saves and physically extracts (104.341515ms)
+2026-12-11T00:09:42.1938817Z ✔ native V2 planet-ferrum-6/region-1/high (basalt) walks, saves and physically extracts (105.031548ms)
+2026-12-11T00:09:42.1958381Z ✔ native V2 planet-ferrum-6/region-2/low (basalt) walks, saves and physically extracts (101.616137ms)
+2026-12-11T00:09:42.1977829Z ✔ native V2 planet-ferrum-6/region-2/high (basalt) walks, saves and physically extracts (125.056447ms)
+2026-12-11T00:09:42.1989459Z ✔ native V2 planet-ferrum-6/region-3/low (basalt) walks, saves and physically extracts (99.834834ms)
+2026-12-11T00:09:42.1990550Z ✔ native V2 planet-ferrum-6/region-3/high (basalt) walks, saves and physically extracts (107.049831ms)
+2026-12-11T00:09:42.1991598Z ✔ native V2 planet-naraka-theta/region-1/low (marsh) walks, saves and physically extracts (137.510297ms)
+2026-12-11T00:09:42.1992536Z ✔ native V2 planet-naraka-theta/region-1/high (marsh) walks, saves and physically extracts (121.934749ms)
+2026-12-11T00:09:42.1993413Z ✔ native V2 planet-naraka-theta/region-2/low (marsh) walks, saves and physically extracts (94.99853ms)
+2026-12-11T00:09:42.1994158Z ✔ native V2 planet-naraka-theta/region-2/high (marsh) walks, saves and physically extracts (125.441759ms)
+2026-12-11T00:09:42.1994838Z ✔ native V2 planet-naraka-theta/region-3/low (marsh) walks, saves and physically extracts (103.956722ms)
+2026-12-11T00:09:42.1995525Z ✔ native V2 planet-naraka-theta/region-3/high (marsh) walks, saves and physically extracts (111.632109ms)
+2026-12-11T00:09:42.1996599Z ✔ native V2 planet-serekh-prime/region-1/low (savanna) walks, saves and physically extracts (87.546356ms)
+2026-12-11T00:09:42.1997268Z ✔ native V2 planet-serekh-prime/region-1/high (savanna) walks, saves and physically extracts (107.864258ms)
+2026-12-11T00:09:42.1997933Z ✔ native V2 planet-serekh-prime/region-2/low (savanna) walks, saves and physically extracts (91.465923ms)
+2026-12-11T00:09:42.1998738Z ✔ native V2 planet-serekh-prime/region-2/high (savanna) walks, saves and physically extracts (101.719346ms)
+2026-12-11T00:09:42.1999681Z ✔ native V2 planet-serekh-prime/region-3/low (savanna) walks, saves and physically extracts (91.783672ms)
+2026-12-11T00:09:42.2000686Z ✔ native V2 planet-serekh-prime/region-3/high (savanna) walks, saves and physically extracts (118.743552ms)
+2026-12-11T00:09:42.2001691Z ✔ native V2 planet-thalassa-8/region-1/low (tidal) walks, saves and physically extracts (100.451088ms)
+2026-12-11T00:09:42.2002602Z ✔ native V2 planet-thalassa-8/region-1/high (tidal) walks, saves and physically extracts (97.476557ms)
+2026-12-11T00:09:42.2003598Z ✔ native V2 planet-thalassa-8/region-2/low (tidal) walks, saves and physically extracts (89.817076ms)
+2026-12-11T00:09:42.2004602Z ✔ native V2 planet-thalassa-8/region-2/high (tidal) walks, saves and physically extracts (107.151947ms)
+2026-12-11T00:09:42.2005601Z ✔ native V2 planet-thalassa-8/region-3/low (tidal) walks, saves and physically extracts (91.061349ms)
+2026-12-11T00:09:42.2006874Z ✔ native V2 planet-thalassa-8/region-3/high (tidal) walks, saves and physically extracts (104.360391ms)
+2026-12-11T00:09:42.2007884Z ✔ native V2 planet-mycora-nox/region-1/low (fungal) walks, saves and physically extracts (82.688569ms)
+2026-12-11T00:09:42.2008836Z ✔ native V2 planet-mycora-nox/region-1/high (fungal) walks, saves and physically extracts (93.407975ms)
+2026-12-11T00:09:42.2009834Z ✔ native V2 planet-mycora-nox/region-2/low (fungal) walks, saves and physically extracts (88.131284ms)
+2026-12-11T00:09:42.2010965Z ✔ native V2 planet-mycora-nox/region-2/high (fungal) walks, saves and physically extracts (100.445446ms)
+2026-12-11T00:09:42.2011928Z ✔ native V2 planet-mycora-nox/region-3/low (fungal) walks, saves and physically extracts (90.080486ms)
+2026-12-11T00:09:42.2012963Z ✔ native V2 planet-mycora-nox/region-3/high (fungal) walks, saves and physically extracts (102.998505ms)
+2026-12-11T00:09:42.2014114Z ✔ native V2 planet-acheron-tau/region-1/low (ruins) walks, saves and physically extracts (78.843413ms)
+2026-12-11T00:09:42.2015102Z ✔ native V2 planet-acheron-tau/region-1/high (ruins) walks, saves and physically extracts (91.416975ms)
+2026-12-11T00:09:42.2016834Z ✔ native V2 planet-acheron-tau/region-2/low (ruins) walks, saves and physically extracts (83.339701ms)
+2026-12-11T00:09:42.2017650Z ✔ native V2 planet-acheron-tau/region-2/high (ruins) walks, saves and physically extracts (89.270088ms)
+2026-12-11T00:09:42.2018607Z ✔ native V2 planet-acheron-tau/region-3/low (ruins) walks, saves and physically extracts (86.552917ms)
+2026-12-11T00:09:42.2019538Z ✔ native V2 planet-acheron-tau/region-3/high (ruins) walks, saves and physically extracts (100.600716ms)
+2026-12-11T00:09:42.2020907Z ✔ native V2 planet-kaail-prime/region-1/low (savanna) walks, saves and physically extracts (86.412865ms)
+2026-12-11T00:09:42.2021873Z ✔ native V2 planet-kaail-prime/region-1/high (savanna) walks, saves and physically extracts (97.852953ms)
+2026-12-11T00:09:42.2022813Z ✔ native V2 planet-kaail-prime/region-2/low (savanna) walks, saves and physically extracts (84.077484ms)
+2026-12-11T00:09:42.2023892Z ✔ native V2 planet-kaail-prime/region-2/high (savanna) walks, saves and physically extracts (98.259965ms)
+2026-12-11T00:09:42.2030285Z ✔ native V2 planet-kaail-prime/region-3/low (savanna) walks, saves and physically extracts (86.626878ms)
+2026-12-11T00:09:42.2032291Z ✔ native V2 planet-kaail-prime/region-3/high (savanna) walks, saves and physically extracts (99.790084ms)
+2026-12-11T00:09:42.2033357Z ✔ native V2 planet-kaail-rook/region-1/low (industrial) walks, saves and physically extracts (80.978303ms)
+2026-12-11T00:09:42.2034485Z ✔ native V2 planet-kaail-rook/region-1/high (industrial) walks, saves and physically extracts (86.028738ms)
+2026-12-11T00:09:42.2035546Z ✔ native V2 planet-kaail-rook/region-2/low (industrial) walks, saves and physically extracts (81.161335ms)
+2026-12-11T00:09:42.2036830Z ✔ native V2 planet-kaail-rook/region-2/high (industrial) walks, saves and physically extracts (91.486765ms)
+2026-12-11T00:09:42.2037886Z ✔ native V2 planet-kaail-rook/region-3/low (industrial) walks, saves and physically extracts (83.927059ms)
+2026-12-11T00:09:42.2038936Z ✔ native V2 planet-kaail-rook/region-3/high (industrial) walks, saves and physically extracts (96.579472ms)
+2026-12-11T00:09:42.2040201Z ✔ native V2 planet-vardos-iii/region-1/low (industrial) walks, saves and physically extracts (71.328091ms)
+2026-12-11T00:09:42.2041419Z ✔ native V2 planet-vardos-iii/region-1/high (industrial) walks, saves and physically extracts (80.93458ms)
+2026-12-11T00:09:42.2057512Z ✔ native V2 planet-vardos-iii/region-2/low (industrial) walks, saves and physically extracts (79.08157ms)
+2026-12-11T00:09:42.2059042Z ✔ native V2 planet-vardos-iii/region-2/high (industrial) walks, saves and physically extracts (87.889291ms)
+2026-12-11T00:09:42.2061355Z ✔ native V2 planet-vardos-iii/region-3/low (industrial) walks, saves and physically extracts (84.366488ms)
+2026-12-11T00:09:42.2062667Z ✔ native V2 planet-vardos-iii/region-3/high (industrial) walks, saves and physically extracts (94.9581ms)
+2026-12-11T00:09:42.2063801Z ✔ native V2 planet-carcer-7/region-1/low (dunes) walks, saves and physically extracts (89.71498ms)
+2026-12-11T00:09:42.2065102Z ✔ native V2 planet-carcer-7/region-1/high (dunes) walks, saves and physically extracts (99.982319ms)
+2026-12-11T00:09:42.2066560Z ✔ native V2 planet-carcer-7/region-2/low (dunes) walks, saves and physically extracts (88.330446ms)
+2026-12-11T00:09:42.2067718Z ✔ native V2 planet-carcer-7/region-2/high (dunes) walks, saves and physically extracts (103.026701ms)
+2026-12-11T00:09:42.2068919Z ✔ native V2 planet-carcer-7/region-3/low (dunes) walks, saves and physically extracts (92.777552ms)
+2026-12-11T00:09:42.2070034Z ✔ native V2 planet-carcer-7/region-3/high (dunes) walks, saves and physically extracts (111.615964ms)
+2026-12-11T00:09:42.2071370Z ✔ native V2 planet-umbra-terminus/region-1/low (fungal) walks, saves and physically extracts (82.493575ms)
+2026-12-11T00:09:42.2072571Z ✔ native V2 planet-umbra-terminus/region-1/high (fungal) walks, saves and physically extracts (95.120311ms)
+2026-12-11T00:09:42.2073852Z ✔ native V2 planet-umbra-terminus/region-2/low (fungal) walks, saves and physically extracts (87.704498ms)
+2026-12-11T00:09:42.2075187Z ✔ native V2 planet-umbra-terminus/region-2/high (fungal) walks, saves and physically extracts (100.726442ms)
+2026-12-11T00:09:42.2076369Z ✔ native V2 planet-umbra-terminus/region-3/low (fungal) walks, saves and physically extracts (88.706421ms)
+2026-12-11T00:09:42.2077298Z ✔ native V2 planet-umbra-terminus/region-3/high (fungal) walks, saves and physically extracts (101.276923ms)
+2026-12-11T00:09:42.2077998Z ✔ native V2 planet-noctis-4/region-1/low (ice-shelf) walks, saves and physically extracts (81.855444ms)
+2026-12-11T00:09:42.2078688Z ✔ native V2 planet-noctis-4/region-1/high (ice-shelf) walks, saves and physically extracts (95.69631ms)
+2026-12-11T00:09:42.2079325Z ✔ native V2 planet-noctis-4/region-2/low (ice-shelf) walks, saves and physically extracts (84.77122ms)
+2026-12-11T00:09:42.2079983Z ✔ native V2 planet-noctis-4/region-2/high (ice-shelf) walks, saves and physically extracts (98.727181ms)
+2026-12-11T00:09:42.2080632Z ✔ native V2 planet-noctis-4/region-3/low (ice-shelf) walks, saves and physically extracts (88.52365ms)
+2026-12-11T00:09:42.2081259Z ✔ native V2 planet-noctis-4/region-3/high (ice-shelf) walks, saves and physically extracts (104.335282ms)
+2026-12-11T00:09:42.2081908Z ✔ native V2 planet-aeris/region-1/low (storm) walks, saves and physically extracts (87.691213ms)
+2026-12-11T00:09:42.2082589Z ✔ native V2 planet-aeris/region-1/high (storm) walks, saves and physically extracts (99.94455ms)
+2026-12-11T00:09:42.2083468Z ✔ native V2 planet-aeris/region-2/low (storm) walks, saves and physically extracts (86.114152ms)
+2026-12-11T00:09:42.2084387Z ✔ native V2 planet-aeris/region-2/high (storm) walks, saves and physically extracts (102.737661ms)
+2026-12-11T00:09:42.2085295Z ✔ native V2 planet-aeris/region-3/low (storm) walks, saves and physically extracts (90.361312ms)
+2026-12-11T00:09:42.2086435Z ✔ native V2 planet-aeris/region-3/high (storm) walks, saves and physically extracts (106.066435ms)
+2026-12-11T00:09:42.2087380Z ✔ native V2 planet-fulmen/region-1/low (storm) walks, saves and physically extracts (81.732064ms)
+2026-12-11T00:09:42.2088326Z ✔ native V2 planet-fulmen/region-1/high (storm) walks, saves and physically extracts (102.227333ms)
+2026-12-11T00:09:42.2089225Z ✔ native V2 planet-fulmen/region-2/low (storm) walks, saves and physically extracts (90.411366ms)
+2026-12-11T00:09:42.2090066Z ✔ native V2 planet-fulmen/region-2/high (storm) walks, saves and physically extracts (110.483876ms)
+2026-12-11T00:09:42.2090786Z ✔ native V2 planet-fulmen/region-3/low (storm) walks, saves and physically extracts (91.536965ms)
+2026-12-11T00:09:42.2091431Z ✔ native V2 planet-fulmen/region-3/high (storm) walks, saves and physically extracts (100.620333ms)
+2026-12-11T00:09:42.2092083Z ✔ native V2 planet-oseris-vi/region-1/low (canopy) walks, saves and physically extracts (80.833785ms)
+2026-12-11T00:09:42.2092699Z ✔ native V2 planet-oseris-vi/region-1/high (canopy) walks, saves and physically extracts (96.428306ms)
+2026-12-11T00:09:42.2093375Z ✔ native V2 planet-oseris-vi/region-2/low (canopy) walks, saves and physically extracts (84.115322ms)
+2026-12-11T00:09:42.2094446Z ✔ native V2 planet-oseris-vi/region-2/high (canopy) walks, saves and physically extracts (98.517735ms)
+2026-12-11T00:09:42.2095205Z ✔ native V2 planet-oseris-vi/region-3/low (canopy) walks, saves and physically extracts (86.727142ms)
+2026-12-11T00:09:42.2096397Z ✔ native V2 planet-oseris-vi/region-3/high (canopy) walks, saves and physically extracts (102.283992ms)
+2026-12-11T00:09:42.2097077Z ✔ native V2 planet-nivalis-r/region-1/low (ice-shelf) walks, saves and physically extracts (79.209835ms)
+2026-12-11T00:09:42.2097910Z ✔ native V2 planet-nivalis-r/region-1/high (ice-shelf) walks, saves and physically extracts (93.81511ms)
+2026-12-11T00:09:42.2098577Z ✔ native V2 planet-nivalis-r/region-2/low (ice-shelf) walks, saves and physically extracts (85.872636ms)
+2026-12-11T00:09:42.2108866Z ✔ native V2 planet-nivalis-r/region-2/high (ice-shelf) walks, saves and physically extracts (97.905587ms)
+2026-12-11T00:09:42.2110449Z ✔ native V2 planet-nivalis-r/region-3/low (ice-shelf) walks, saves and physically extracts (86.304463ms)
+2026-12-11T00:09:42.2111659Z ✔ native V2 planet-nivalis-r/region-3/high (ice-shelf) walks, saves and physically extracts (100.208256ms)
+2026-12-11T00:09:42.2112691Z ✔ native V2 planet-cinder-ashen/region-1/low (basalt) walks, saves and physically extracts (77.955453ms)
+2026-12-11T00:09:42.2113796Z ✔ native V2 planet-cinder-ashen/region-1/high (basalt) walks, saves and physically extracts (118.523154ms)
+2026-12-11T00:09:42.2114810Z ✔ native V2 planet-cinder-ashen/region-2/low (basalt) walks, saves and physically extracts (85.521191ms)
+2026-12-11T00:09:42.2115988Z ✔ native V2 planet-cinder-ashen/region-2/high (basalt) walks, saves and physically extracts (100.802955ms)
+2026-12-11T00:09:42.2117084Z ✔ native V2 planet-cinder-ashen/region-3/low (basalt) walks, saves and physically extracts (87.673271ms)
+2026-12-11T00:09:42.2118080Z ✔ native V2 planet-cinder-ashen/region-3/high (basalt) walks, saves and physically extracts (99.570877ms)
+2026-12-11T00:09:42.2119116Z ✔ native V2 planet-naraka-rho/region-1/low (marsh) walks, saves and physically extracts (82.512464ms)
+2026-12-11T00:09:42.2122076Z ✔ native V2 planet-naraka-rho/region-1/high (marsh) walks, saves and physically extracts (92.6778ms)
+2026-12-11T00:09:42.2123295Z ✔ native V2 planet-naraka-rho/region-2/low (marsh) walks, saves and physically extracts (86.523145ms)
+2026-12-11T00:09:42.2124270Z ✔ native V2 planet-naraka-rho/region-2/high (marsh) walks, saves and physically extracts (98.850616ms)
+2026-12-11T00:09:42.2125263Z ✔ native V2 planet-naraka-rho/region-3/low (marsh) walks, saves and physically extracts (91.205356ms)
+2026-12-11T00:09:42.2126484Z ✔ native V2 planet-naraka-rho/region-3/high (marsh) walks, saves and physically extracts (104.159458ms)
+2026-12-11T00:09:42.2127444Z ✔ native V2 planet-serekh-kyre/region-1/low (dunes) walks, saves and physically extracts (81.912801ms)
+2026-12-11T00:09:42.2129095Z ✔ native V2 planet-serekh-kyre/region-1/high (dunes) walks, saves and physically extracts (96.258582ms)
+2026-12-11T00:09:42.2129990Z ✔ native V2 planet-serekh-kyre/region-2/low (dunes) walks, saves and physically extracts (84.009063ms)
+2026-12-11T00:09:42.2131933Z ✔ native V2 planet-serekh-kyre/region-2/high (dunes) walks, saves and physically extracts (97.690075ms)
+2026-12-11T00:09:42.2133130Z ✔ native V2 planet-serekh-kyre/region-3/low (dunes) walks, saves and physically extracts (88.003487ms)
+2026-12-11T00:09:42.2197190Z ✔ native V2 planet-serekh-kyre/region-3/high (dunes) walks, saves and physically extracts (100.583844ms)
+2026-12-11T00:09:42.2237711Z ✔ native V2 planet-pelagos-n/region-1/low (tidal) walks, saves and physically extracts (81.66424ms)
+2026-12-11T00:09:42.2239033Z ✔ native V2 planet-pelagos-n/region-1/high (tidal) walks, saves and physically extracts (95.198982ms)
+2026-12-11T00:09:42.2239977Z ✔ native V2 planet-pelagos-n/region-2/low (tidal) walks, saves and physically extracts (88.472858ms)
+2026-12-11T00:09:42.2240847Z ✔ native V2 planet-pelagos-n/region-2/high (tidal) walks, saves and physically extracts (98.59589ms)
+2026-12-11T00:09:42.2241740Z ✔ native V2 planet-pelagos-n/region-3/low (tidal) walks, saves and physically extracts (89.759212ms)
+2026-12-11T00:09:42.2242676Z ✔ native V2 planet-pelagos-n/region-3/high (tidal) walks, saves and physically extracts (102.684996ms)
+2026-12-11T00:09:42.2243572Z ✔ native V2 planet-mycora-delta/region-1/low (fungal) walks, saves and physically extracts (80.30592ms)
+2026-12-11T00:09:42.2244466Z ✔ native V2 planet-mycora-delta/region-1/high (fungal) walks, saves and physically extracts (92.980058ms)
+2026-12-11T00:09:42.2245607Z ✔ native V2 planet-mycora-delta/region-2/low (fungal) walks, saves and physically extracts (83.422243ms)
+2026-12-11T00:09:42.2246792Z ✔ native V2 planet-mycora-delta/region-2/high (fungal) walks, saves and physically extracts (98.437593ms)
+2026-12-11T00:09:42.2247701Z ✔ native V2 planet-mycora-delta/region-3/low (fungal) walks, saves and physically extracts (87.546129ms)
+2026-12-11T00:09:42.2248911Z ✔ native V2 planet-mycora-delta/region-3/high (fungal) walks, saves and physically extracts (102.935603ms)
+2026-12-11T00:09:42.2249826Z ✔ native V2 planet-acheron-eta/region-1/low (ruins) walks, saves and physically extracts (69.158413ms)
+2026-12-11T00:09:42.2250842Z ✔ native V2 planet-acheron-eta/region-1/high (ruins) walks, saves and physically extracts (79.35444ms)
+2026-12-11T00:09:42.2251706Z ✔ native V2 planet-acheron-eta/region-2/low (ruins) walks, saves and physically extracts (72.693625ms)
+2026-12-11T00:09:42.2252645Z ✔ native V2 planet-acheron-eta/region-2/high (ruins) walks, saves and physically extracts (85.129511ms)
+2026-12-11T00:09:42.2253520Z ✔ native V2 planet-acheron-eta/region-3/low (ruins) walks, saves and physically extracts (80.490005ms)
+2026-12-11T00:09:42.2254387Z ✔ native V2 planet-acheron-eta/region-3/high (ruins) walks, saves and physically extracts (93.019376ms)
+2026-12-11T00:09:42.2255317Z ✔ native V2 planet-kaail-mora/region-1/low (savanna) walks, saves and physically extracts (78.861791ms)
+2026-12-11T00:09:42.2256337Z ✔ native V2 planet-kaail-mora/region-1/high (savanna) walks, saves and physically extracts (92.833164ms)
+2026-12-11T00:09:42.2257215Z ✔ native V2 planet-kaail-mora/region-2/low (savanna) walks, saves and physically extracts (84.68304ms)
+2026-12-11T00:09:42.2258118Z ✔ native V2 planet-kaail-mora/region-2/high (savanna) walks, saves and physically extracts (98.107048ms)
+2026-12-11T00:09:42.2258964Z ✔ native V2 planet-kaail-mora/region-3/low (savanna) walks, saves and physically extracts (86.568833ms)
+2026-12-11T00:09:42.2259886Z ✔ native V2 planet-kaail-mora/region-3/high (savanna) walks, saves and physically extracts (100.291924ms)
+2026-12-11T00:09:42.2260858Z ✔ native V2 planet-vardos-vii/region-1/low (industrial) walks, saves and physically extracts (68.769768ms)
+2026-12-11T00:09:42.2261783Z ✔ native V2 planet-vardos-vii/region-1/high (industrial) walks, saves and physically extracts (79.311605ms)
+2026-12-11T00:09:42.2262702Z ✔ native V2 planet-vardos-vii/region-2/low (industrial) walks, saves and physically extracts (72.092945ms)
+2026-12-11T00:09:42.2263644Z ✔ native V2 planet-vardos-vii/region-2/high (industrial) walks, saves and physically extracts (83.465303ms)
+2026-12-11T00:09:42.2264552Z ✔ native V2 planet-vardos-vii/region-3/low (industrial) walks, saves and physically extracts (78.817865ms)
+2026-12-11T00:09:42.2265455Z ✔ native V2 planet-vardos-vii/region-3/high (industrial) walks, saves and physically extracts (90.323654ms)
+2026-12-11T00:09:42.2311571Z ✔ native V2 planet-umbra-vesper/region-1/low (fungal) walks, saves and physically extracts (79.074373ms)
+2026-12-11T00:09:42.2312523Z ✔ native V2 planet-umbra-vesper/region-1/high (fungal) walks, saves and physically extracts (90.819863ms)
+2026-12-11T00:09:42.2313521Z ✔ native V2 planet-umbra-vesper/region-2/low (fungal) walks, saves and physically extracts (82.105344ms)
+2026-12-11T00:09:42.2314385Z ✔ native V2 planet-umbra-vesper/region-2/high (fungal) walks, saves and physically extracts (96.823377ms)
+2026-12-11T00:09:42.2315300Z ✔ native V2 planet-umbra-vesper/region-3/low (fungal) walks, saves and physically extracts (85.612887ms)
+2026-12-11T00:09:42.2316411Z ✔ native V2 planet-umbra-vesper/region-3/high (fungal) walks, saves and physically extracts (99.744666ms)
+2026-12-11T00:09:42.2317335Z ✔ native V2 planet-tempest-ravel/region-1/low (storm) walks, saves and physically extracts (81.054003ms)
+2026-12-11T00:09:42.2318329Z ✔ native V2 planet-tempest-ravel/region-1/high (storm) walks, saves and physically extracts (93.613792ms)
+2026-12-11T00:09:42.2319306Z ✔ native V2 planet-tempest-ravel/region-2/low (storm) walks, saves and physically extracts (83.27108ms)
+2026-12-11T00:09:42.2320534Z ✔ native V2 planet-tempest-ravel/region-2/high (storm) walks, saves and physically extracts (97.213533ms)
+2026-12-11T00:09:42.2321713Z ✔ native V2 planet-tempest-ravel/region-3/low (storm) walks, saves and physically extracts (87.191497ms)
+2026-12-11T00:09:42.2322782Z ✔ native V2 planet-tempest-ravel/region-3/high (storm) walks, saves and physically extracts (100.535912ms)
+2026-12-11T00:09:42.2323783Z ✔ native V2 planet-eryndor-v/region-1/low (karst) walks, saves and physically extracts (83.447598ms)
+2026-12-11T00:09:42.2324765Z ✔ native V2 planet-eryndor-v/region-1/high (karst) walks, saves and physically extracts (99.553759ms)
+2026-12-11T00:09:42.2325950Z ✔ native V2 planet-eryndor-v/region-2/low (karst) walks, saves and physically extracts (91.12468ms)
+2026-12-11T00:09:42.2326940Z ✔ native V2 planet-eryndor-v/region-2/high (karst) walks, saves and physically extracts (102.409905ms)
+2026-12-11T00:09:42.2327965Z ✔ native V2 planet-eryndor-v/region-3/low (karst) walks, saves and physically extracts (91.321804ms)
+2026-12-11T00:09:42.2328947Z ✔ native V2 planet-eryndor-v/region-3/high (karst) walks, saves and physically extracts (102.818357ms)
+2026-12-11T00:09:42.2329878Z ✔ native V2 planet-eryndor-ii/region-1/low (marsh) walks, saves and physically extracts (83.609113ms)
+2026-12-11T00:09:42.2331008Z ✔ native V2 planet-eryndor-ii/region-1/high (marsh) walks, saves and physically extracts (96.764629ms)
+2026-12-11T00:09:42.2331943Z ✔ native V2 planet-eryndor-ii/region-2/low (marsh) walks, saves and physically extracts (86.603785ms)
+2026-12-11T00:09:42.2332941Z ✔ native V2 planet-eryndor-ii/region-2/high (marsh) walks, saves and physically extracts (100.728441ms)
+2026-12-11T00:09:42.2333910Z ✔ native V2 planet-eryndor-ii/region-3/low (marsh) walks, saves and physically extracts (102.138736ms)
+2026-12-11T00:09:42.2334905Z ✔ native V2 planet-eryndor-ii/region-3/high (marsh) walks, saves and physically extracts (102.332447ms)
+2026-12-11T00:09:42.2377642Z ✔ native V2 planet-sequoia-ix/region-1/low (canopy) walks, saves and physically extracts (81.028079ms)
+2026-12-11T00:09:42.2378801Z ✔ native V2 planet-sequoia-ix/region-1/high (canopy) walks, saves and physically extracts (96.34144ms)
+2026-12-11T00:09:42.2379932Z ✔ native V2 planet-sequoia-ix/region-2/low (canopy) walks, saves and physically extracts (84.822255ms)
+2026-12-11T00:09:42.2380959Z ✔ native V2 planet-sequoia-ix/region-2/high (canopy) walks, saves and physically extracts (99.785218ms)
+2026-12-11T00:09:42.2382091Z ✔ native V2 planet-sequoia-ix/region-3/low (canopy) walks, saves and physically extracts (87.768087ms)
+2026-12-11T00:09:42.2383037Z ✔ native V2 planet-sequoia-ix/region-3/high (canopy) walks, saves and physically extracts (101.0443ms)
+2026-12-11T00:09:42.2383790Z ✔ native V2 planet-sequoia-vi/region-1/low (storm) walks, saves and physically extracts (80.852808ms)
+2026-12-11T00:09:42.2384466Z ✔ native V2 planet-sequoia-vi/region-1/high (storm) walks, saves and physically extracts (93.7506ms)
+2026-12-11T00:09:42.2385079Z ✔ native V2 planet-sequoia-vi/region-2/low (storm) walks, saves and physically extracts (85.929789ms)
+2026-12-11T00:09:42.2385898Z ✔ native V2 planet-sequoia-vi/region-2/high (storm) walks, saves and physically extracts (99.540116ms)
+2026-12-11T00:09:42.2386972Z ✔ native V2 planet-sequoia-vi/region-3/low (storm) walks, saves and physically extracts (87.617001ms)
+2026-12-11T00:09:42.2387933Z ✔ native V2 planet-sequoia-vi/region-3/high (storm) walks, saves and physically extracts (101.433093ms)
+2026-12-11T00:09:42.2389018Z ✔ native V2 planet-khar-sul/region-1/low (karst) walks, saves and physically extracts (70.615491ms)
+2026-12-11T00:09:42.2389989Z ✔ native V2 planet-khar-sul/region-1/high (karst) walks, saves and physically extracts (81.001659ms)
+2026-12-11T00:09:42.2390990Z ✔ native V2 planet-khar-sul/region-2/low (karst) walks, saves and physically extracts (71.626874ms)
+2026-12-11T00:09:42.2391959Z ✔ native V2 planet-khar-sul/region-2/high (karst) walks, saves and physically extracts (83.911005ms)
+2026-12-11T00:09:42.2394491Z ✔ native V2 planet-khar-sul/region-3/low (karst) walks, saves and physically extracts (79.988689ms)
+2026-12-11T00:09:42.2395545Z ✔ native V2 planet-khar-sul/region-3/high (karst) walks, saves and physically extracts (95.490637ms)
+2026-12-11T00:09:42.2396983Z ✔ native V2 planet-khar-sul-vesh/region-1/low (dunes) walks, saves and physically extracts (85.825145ms)
+2026-12-11T00:09:42.2398041Z ✔ native V2 planet-khar-sul-vesh/region-1/high (dunes) walks, saves and physically extracts (97.609274ms)
+2026-12-11T00:09:42.2399126Z ✔ native V2 planet-khar-sul-vesh/region-2/low (dunes) walks, saves and physically extracts (90.765152ms)
+2026-12-11T00:09:42.2400056Z ✔ native V2 planet-khar-sul-vesh/region-2/high (dunes) walks, saves and physically extracts (105.875952ms)
+2026-12-11T00:09:42.2401093Z ✔ native V2 planet-khar-sul-vesh/region-3/low (dunes) walks, saves and physically extracts (92.956145ms)
+2026-12-11T00:09:42.2402102Z ✔ native V2 planet-khar-sul-vesh/region-3/high (dunes) walks, saves and physically extracts (104.307238ms)
+2026-12-11T00:09:42.2403053Z ✔ native V2 planet-aruun-prime/region-1/low (tidal) walks, saves and physically extracts (85.357472ms)
+2026-12-11T00:09:42.2404108Z ✔ native V2 planet-aruun-prime/region-1/high (tidal) walks, saves and physically extracts (97.286841ms)
+2026-12-11T00:09:42.2405076Z ✔ native V2 planet-aruun-prime/region-2/low (tidal) walks, saves and physically extracts (88.281469ms)
+2026-12-11T00:09:42.2406259Z ✔ native V2 planet-aruun-prime/region-2/high (tidal) walks, saves and physically extracts (104.515234ms)
+2026-12-11T00:09:42.2407294Z ✔ native V2 planet-aruun-prime/region-3/low (tidal) walks, saves and physically extracts (91.213016ms)
+2026-12-11T00:09:42.2408255Z ✔ native V2 planet-aruun-prime/region-3/high (tidal) walks, saves and physically extracts (104.679738ms)
+2026-12-11T00:09:42.2409134Z ✔ native V2 planet-aruun-sere/region-1/low (savanna) walks, saves and physically extracts (79.625852ms)
+2026-12-11T00:09:42.2409787Z ✔ native V2 planet-aruun-sere/region-1/high (savanna) walks, saves and physically extracts (92.502051ms)
+2026-12-11T00:09:42.2410535Z ✔ native V2 planet-aruun-sere/region-2/low (savanna) walks, saves and physically extracts (82.579294ms)
+2026-12-11T00:09:42.2411187Z ✔ native V2 planet-aruun-sere/region-2/high (savanna) walks, saves and physically extracts (99.26018ms)
+2026-12-11T00:09:42.2412044Z ✔ native V2 planet-aruun-sere/region-3/low (savanna) walks, saves and physically extracts (86.025967ms)
+2026-12-11T00:09:42.2412926Z ✔ native V2 planet-aruun-sere/region-3/high (savanna) walks, saves and physically extracts (100.474215ms)
+2026-12-11T00:09:42.2413807Z ✔ native V2 planet-velsith-iv/region-1/low (fungal) walks, saves and physically extracts (80.276066ms)
+2026-12-11T00:09:42.2414737Z ✔ native V2 planet-velsith-iv/region-1/high (fungal) walks, saves and physically extracts (92.700698ms)
+2026-12-11T00:09:42.2415467Z ✔ native V2 planet-velsith-iv/region-2/low (fungal) walks, saves and physically extracts (83.114008ms)
+2026-12-11T00:09:42.2416323Z ✔ native V2 planet-velsith-iv/region-2/high (fungal) walks, saves and physically extracts (96.774295ms)
+2026-12-11T00:09:42.2416991Z ✔ native V2 planet-velsith-iv/region-3/low (fungal) walks, saves and physically extracts (86.822437ms)
+2026-12-11T00:09:42.2417990Z ✔ native V2 planet-velsith-iv/region-3/high (fungal) walks, saves and physically extracts (98.889982ms)
+2026-12-11T00:09:42.2418984Z ✔ native V2 planet-velsith-rim/region-1/low (basalt) walks, saves and physically extracts (79.046361ms)
+2026-12-11T00:09:42.2419984Z ✔ native V2 planet-velsith-rim/region-1/high (basalt) walks, saves and physically extracts (93.566133ms)
+2026-12-11T00:09:42.2421007Z ✔ native V2 planet-velsith-rim/region-2/low (basalt) walks, saves and physically extracts (83.920928ms)
+2026-12-11T00:09:42.2421993Z ✔ native V2 planet-velsith-rim/region-2/high (basalt) walks, saves and physically extracts (97.580779ms)
+2026-12-11T00:09:42.2423051Z ✔ native V2 planet-velsith-rim/region-3/low (basalt) walks, saves and physically extracts (87.016282ms)
+2026-12-11T00:09:42.2424294Z ✔ native V2 planet-velsith-rim/region-3/high (basalt) walks, saves and physically extracts (100.506674ms)
+2026-12-11T00:09:42.2425277Z ✔ native V2 planet-thren-ii/region-1/low (savanna) walks, saves and physically extracts (80.831683ms)
+2026-12-11T00:09:42.2426577Z ✔ native V2 planet-thren-ii/region-1/high (savanna) walks, saves and physically extracts (93.87719ms)
+2026-12-11T00:09:42.2427557Z ✔ native V2 planet-thren-ii/region-2/low (savanna) walks, saves and physically extracts (84.880497ms)
+2026-12-11T00:09:42.2428542Z ✔ native V2 planet-thren-ii/region-2/high (savanna) walks, saves and physically extracts (102.267157ms)
+2026-12-11T00:09:42.2429576Z ✔ native V2 planet-thren-ii/region-3/low (savanna) walks, saves and physically extracts (88.461183ms)
+2026-12-11T00:09:42.2430521Z ✔ native V2 planet-thren-ii/region-3/high (savanna) walks, saves and physically extracts (101.141756ms)
+2026-12-11T00:09:42.2431199Z ✔ native V2 planet-thren-vaal/region-1/low (ruins) walks, saves and physically extracts (68.62591ms)
+2026-12-11T00:09:42.2431824Z ✔ native V2 planet-thren-vaal/region-1/high (ruins) walks, saves and physically extracts (80.35453ms)
+2026-12-11T00:09:42.2432488Z ✔ native V2 planet-thren-vaal/region-2/low (ruins) walks, saves and physically extracts (71.838482ms)
+2026-12-11T00:09:42.2433369Z ✔ native V2 planet-thren-vaal/region-2/high (ruins) walks, saves and physically extracts (84.266882ms)
+2026-12-11T00:09:42.2434336Z ✔ native V2 planet-thren-vaal/region-3/low (ruins) walks, saves and physically extracts (79.350256ms)
+2026-12-11T00:09:42.2435400Z ✔ native V2 planet-thren-vaal/region-3/high (ruins) walks, saves and physically extracts (92.03927ms)
+2026-12-11T00:09:42.2436621Z ✔ an established regional camp serves a real second insertion and route without yielding another cache (117.704207ms)
+2026-12-11T00:09:42.2437881Z ✔ native V1 abandonment immediately after a fractional checkpoint keeps its precise duration through the real campaign writer (57.877268ms)
+2026-12-11T00:09:42.2439186Z ✔ native V2 abandonment immediately after a fractional checkpoint keeps its precise duration through the real campaign writer (172.938816ms)
+2026-12-11T00:09:42.3208373Z ✔ regional props retain the real PNG bounds and original pivots through new regions and camps (138.314448ms)
+2026-12-11T00:09:42.3240382Z PLANETARY_NATIVE_REGIONS_REPORT:{"schemaVersion":2,"date":"2026-12-10","scope":"native-engine-regions-camps-and-JSON-checkpoint","coverage":"all-destinations","attemptedApproaches":240,"completedApproaches":240,"completedDestinations":40,"completedRegions":120,"completedTerrainFamilies":["basalt","canopy","dunes","fungal","ice-shelf","industrial","karst","marsh","ruins","savanna","storm","tidal"],"success":true,"limits":["fixed departure conditions; no exhaustive weather-cycle coverage","no browser storage or GameClient UI test","no physical device","no manual 1:1 art calibration","native visual dreadlock drive restarts on resume"],"sourceSha256":{"huntCanvas":"c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61","domain":"bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa","regions":"0ee397069b839a434e2a815474946a8ed5a91dfd8c95395c22105c63043e1a6c","codec":"8cf72abfe1177f9a7fc233ae64e91bcc911c93dee2310a5b781f62a295e1843e","test":"77f072d20c410c3974c0a1c61d0a033399ceff7c9bbf885b4ea959650a13b1c9"},"atlasVerified":true,"partialHoldVerified":true,"campRevisitVerified":true,"fractionalReturnsVerified":{"v1":true,"v2":true},"failures":[]}
+2026-12-11T00:09:42.3592740Z ℹ tests 245
+2026-12-11T00:09:42.3593282Z ℹ suites 0
+2026-12-11T00:09:42.3593698Z ℹ pass 245
+2026-12-11T00:09:42.3594064Z ℹ fail 0
+2026-12-11T00:09:42.3594413Z ℹ cancelled 0
+2026-12-11T00:09:42.3594778Z ℹ skipped 0
+2026-12-11T00:09:42.3595139Z ℹ todo 0
+2026-12-11T00:09:48.4583688Z ℹ duration_ms 24462.127612
+2026-12-11T00:09:48.4584800Z ✔ native partial camp observation persists and resumes its actual player, hold progress and departure identity (84.754144ms)
+2026-12-11T00:09:48.4592706Z ✔ a refused planetary checkpoint freezes native state under keyboard and gamepad inputs while Retry navigation survives (63.142178ms)
+2026-12-11T00:09:48.4594151Z ✔ native planet-oseris-ii/low (savanna) walks, observes, resumes and physically extracts (157.596101ms)
+2026-12-11T00:09:48.4596689Z ✔ native planet-oseris-ii/high (savanna) walks, observes, resumes and physically extracts (117.580333ms)
+2026-12-11T00:09:48.4597881Z ✔ native planet-nivalis-c/low (ice-shelf) walks, observes, resumes and physically extracts (150.295804ms)
+2026-12-11T00:09:48.4603100Z ✔ native planet-nivalis-c/high (ice-shelf) walks, observes, resumes and physically extracts (123.545189ms)
+2026-12-11T00:09:48.4604473Z ✔ native planet-ferrum-6/low (basalt) walks, observes, resumes and physically extracts (79.003981ms)
+2026-12-11T00:09:48.4605571Z ✔ native planet-ferrum-6/high (basalt) walks, observes, resumes and physically extracts (77.409187ms)
+2026-12-11T00:09:48.4607040Z ✔ native planet-naraka-theta/low (marsh) walks, observes, resumes and physically extracts (104.819427ms)
+2026-12-11T00:09:48.4608178Z ✔ native planet-naraka-theta/high (marsh) walks, observes, resumes and physically extracts (97.674744ms)
+2026-12-11T00:09:48.4614340Z ✔ native planet-serekh-prime/low (savanna) walks, observes, resumes and physically extracts (65.817815ms)
+2026-12-11T00:09:48.4615334Z ✔ native planet-serekh-prime/high (savanna) walks, observes, resumes and physically extracts (60.931881ms)
+2026-12-11T00:09:48.4616691Z ✔ native planet-thalassa-8/low (tidal) walks, observes, resumes and physically extracts (68.811542ms)
+2026-12-11T00:09:48.4617626Z ✔ native planet-thalassa-8/high (tidal) walks, observes, resumes and physically extracts (75.727706ms)
+2026-12-11T00:09:48.4647575Z ✔ native planet-mycora-nox/low (fungal) walks, observes, resumes and physically extracts (68.29312ms)
+2026-12-11T00:09:48.4648644Z ✔ native planet-mycora-nox/high (fungal) walks, observes, resumes and physically extracts (63.72844ms)
+2026-12-11T00:09:48.4649739Z ✔ native planet-acheron-tau/low (ruins) walks, observes, resumes and physically extracts (55.254004ms)
+2026-12-11T00:09:48.4651028Z ✔ native planet-acheron-tau/high (ruins) walks, observes, resumes and physically extracts (56.376529ms)
+2026-12-11T00:09:48.4656377Z ✔ native planet-kaail-prime/low (savanna) walks, observes, resumes and physically extracts (60.328854ms)
+2026-12-11T00:09:48.4657725Z ✔ native planet-kaail-prime/high (savanna) walks, observes, resumes and physically extracts (55.124318ms)
+2026-12-11T00:09:48.4658887Z ✔ native planet-kaail-rook/low (industrial) walks, observes, resumes and physically extracts (47.335889ms)
+2026-12-11T00:09:48.4670257Z ✔ native planet-kaail-rook/high (industrial) walks, observes, resumes and physically extracts (47.587512ms)
+2026-12-11T00:09:48.4673127Z ✔ native planet-vardos-iii/low (industrial) walks, observes, resumes and physically extracts (47.024663ms)
+2026-12-11T00:09:48.4674515Z ✔ native planet-vardos-iii/high (industrial) walks, observes, resumes and physically extracts (49.332364ms)
+2026-12-11T00:09:48.4676087Z ✔ native planet-carcer-7/low (dunes) walks, observes, resumes and physically extracts (66.335399ms)
+2026-12-11T00:09:48.4677280Z ✔ native planet-carcer-7/high (dunes) walks, observes, resumes and physically extracts (61.515405ms)
+2026-12-11T00:09:48.4678444Z ✔ native planet-umbra-terminus/low (fungal) walks, observes, resumes and physically extracts (57.655565ms)
+2026-12-11T00:09:48.4679657Z ✔ native planet-umbra-terminus/high (fungal) walks, observes, resumes and physically extracts (57.609341ms)
+2026-12-11T00:09:48.4680716Z ✔ native planet-noctis-4/low (ice-shelf) walks, observes, resumes and physically extracts (54.192136ms)
+2026-12-11T00:09:48.4681845Z ✔ native planet-noctis-4/high (ice-shelf) walks, observes, resumes and physically extracts (55.187542ms)
+2026-12-11T00:09:48.4687263Z ✔ native planet-aeris/low (storm) walks, observes, resumes and physically extracts (60.279204ms)
+2026-12-11T00:09:48.4688608Z ✔ native planet-aeris/high (storm) walks, observes, resumes and physically extracts (58.642459ms)
+2026-12-11T00:09:48.4689924Z ✔ native planet-fulmen/low (storm) walks, observes, resumes and physically extracts (54.658094ms)
+2026-12-11T00:09:48.4691075Z ✔ native planet-fulmen/high (storm) walks, observes, resumes and physically extracts (58.34028ms)
+2026-12-11T00:09:48.4692209Z ✔ native planet-oseris-vi/low (canopy) walks, observes, resumes and physically extracts (54.584402ms)
+2026-12-11T00:09:48.4692964Z ✔ native planet-oseris-vi/high (canopy) walks, observes, resumes and physically extracts (54.621324ms)
+2026-12-11T00:09:48.4693796Z ✔ native planet-nivalis-r/low (ice-shelf) walks, observes, resumes and physically extracts (54.980033ms)
+2026-12-11T00:09:48.4694713Z ✔ native planet-nivalis-r/high (ice-shelf) walks, observes, resumes and physically extracts (51.715077ms)
+2026-12-11T00:09:48.4695582Z ✔ native planet-cinder-ashen/low (basalt) walks, observes, resumes and physically extracts (50.728181ms)
+2026-12-11T00:09:48.4696860Z ✔ native planet-cinder-ashen/high (basalt) walks, observes, resumes and physically extracts (51.231013ms)
+2026-12-11T00:09:48.4697928Z ✔ native planet-naraka-rho/low (marsh) walks, observes, resumes and physically extracts (55.452744ms)
+2026-12-11T00:09:48.4699028Z ✔ native planet-naraka-rho/high (marsh) walks, observes, resumes and physically extracts (54.909154ms)
+2026-12-11T00:09:48.4707938Z ✔ native planet-serekh-kyre/low (dunes) walks, observes, resumes and physically extracts (55.866498ms)
+2026-12-11T00:09:48.4709979Z ✔ native planet-serekh-kyre/high (dunes) walks, observes, resumes and physically extracts (56.293013ms)
+2026-12-11T00:09:48.4711030Z ✔ native planet-pelagos-n/low (tidal) walks, observes, resumes and physically extracts (53.284487ms)
+2026-12-11T00:09:48.4712771Z ✔ native planet-pelagos-n/high (tidal) walks, observes, resumes and physically extracts (52.935467ms)
+2026-12-11T00:09:48.4713715Z ✔ native planet-mycora-delta/low (fungal) walks, observes, resumes and physically extracts (52.207845ms)
+2026-12-11T00:09:48.4714674Z ✔ native planet-mycora-delta/high (fungal) walks, observes, resumes and physically extracts (57.150544ms)
+2026-12-11T00:09:48.4715576Z ✔ native planet-acheron-eta/low (ruins) walks, observes, resumes and physically extracts (58.802119ms)
+2026-12-11T00:09:48.4716694Z ✔ native planet-acheron-eta/high (ruins) walks, observes, resumes and physically extracts (44.391774ms)
+2026-12-11T00:09:48.4717612Z ✔ native planet-kaail-mora/low (savanna) walks, observes, resumes and physically extracts (49.479185ms)
+2026-12-11T00:09:48.4718507Z ✔ native planet-kaail-mora/high (savanna) walks, observes, resumes and physically extracts (50.300735ms)
+2026-12-11T00:09:48.4719436Z ✔ native planet-vardos-vii/low (industrial) walks, observes, resumes and physically extracts (42.113395ms)
+2026-12-11T00:09:48.4720291Z ✔ native planet-vardos-vii/high (industrial) walks, observes, resumes and physically extracts (42.579209ms)
+2026-12-11T00:09:48.4721153Z ✔ native planet-umbra-vesper/low (fungal) walks, observes, resumes and physically extracts (50.842747ms)
+2026-12-11T00:09:48.4722049Z ✔ native planet-umbra-vesper/high (fungal) walks, observes, resumes and physically extracts (49.75397ms)
+2026-12-11T00:09:48.4722966Z ✔ native planet-tempest-ravel/low (storm) walks, observes, resumes and physically extracts (50.84252ms)
+2026-12-11T00:09:48.4723812Z ✔ native planet-tempest-ravel/high (storm) walks, observes, resumes and physically extracts (51.082305ms)
+2026-12-11T00:09:48.4724636Z ✔ native planet-eryndor-v/low (karst) walks, observes, resumes and physically extracts (49.621198ms)
+2026-12-11T00:09:48.4725502Z ✔ native planet-eryndor-v/high (karst) walks, observes, resumes and physically extracts (50.244545ms)
+2026-12-11T00:09:48.4726600Z ✔ native planet-eryndor-ii/low (marsh) walks, observes, resumes and physically extracts (50.853973ms)
+2026-12-11T00:09:48.4727459Z ✔ native planet-eryndor-ii/high (marsh) walks, observes, resumes and physically extracts (51.701726ms)
+2026-12-11T00:09:48.4728345Z ✔ native planet-sequoia-ix/low (canopy) walks, observes, resumes and physically extracts (49.588028ms)
+2026-12-11T00:09:48.4729412Z ✔ native planet-sequoia-ix/high (canopy) walks, observes, resumes and physically extracts (52.248689ms)
+2026-12-11T00:09:48.4730430Z ✔ native planet-sequoia-vi/low (storm) walks, observes, resumes and physically extracts (51.802219ms)
+2026-12-11T00:09:48.4731346Z ✔ native planet-sequoia-vi/high (storm) walks, observes, resumes and physically extracts (52.021027ms)
+2026-12-11T00:09:48.4732187Z ✔ native planet-khar-sul/low (karst) walks, observes, resumes and physically extracts (43.736534ms)
+2026-12-11T00:09:48.4733060Z ✔ native planet-khar-sul/high (karst) walks, observes, resumes and physically extracts (42.520325ms)
+2026-12-11T00:09:48.4733898Z ✔ native planet-khar-sul-vesh/low (dunes) walks, observes, resumes and physically extracts (55.453055ms)
+2026-12-11T00:09:48.4734810Z ✔ native planet-khar-sul-vesh/high (dunes) walks, observes, resumes and physically extracts (52.037703ms)
+2026-12-11T00:09:48.4736158Z ✔ native planet-aruun-prime/low (tidal) walks, observes, resumes and physically extracts (54.331055ms)
+2026-12-11T00:09:48.4737079Z ✔ native planet-aruun-prime/high (tidal) walks, observes, resumes and physically extracts (55.115646ms)
+2026-12-11T00:09:48.4737934Z ✔ native planet-aruun-sere/low (savanna) walks, observes, resumes and physically extracts (50.220858ms)
+2026-12-11T00:09:48.4738862Z ✔ native planet-aruun-sere/high (savanna) walks, observes, resumes and physically extracts (50.816752ms)
+2026-12-11T00:09:48.4739687Z ✔ native planet-velsith-iv/low (fungal) walks, observes, resumes and physically extracts (50.910466ms)
+2026-12-11T00:09:48.4740547Z ✔ native planet-velsith-iv/high (fungal) walks, observes, resumes and physically extracts (49.910639ms)
+2026-12-11T00:09:48.4741405Z ✔ native planet-velsith-rim/low (basalt) walks, observes, resumes and physically extracts (50.162978ms)
+2026-12-11T00:09:48.4742259Z ✔ native planet-velsith-rim/high (basalt) walks, observes, resumes and physically extracts (53.30008ms)
+2026-12-11T00:09:48.4743145Z ✔ native planet-thren-ii/low (savanna) walks, observes, resumes and physically extracts (51.855232ms)
+2026-12-11T00:09:48.4743986Z ✔ native planet-thren-ii/high (savanna) walks, observes, resumes and physically extracts (52.088061ms)
+2026-12-11T00:09:48.4744830Z ✔ native planet-thren-vaal/low (ruins) walks, observes, resumes and physically extracts (43.811447ms)
+2026-12-11T00:09:48.4745871Z ✔ native planet-thren-vaal/high (ruins) walks, observes, resumes and physically extracts (42.640123ms)
+2026-12-11T00:09:48.4839808Z ✔ all authored reconnaissance props bind to the real PNG dimensions and measured source bounds (29.373793ms)
+2026-12-11T00:09:48.4919466Z PLANETARY_NATIVE_SCENE_REPORT:{"schemaVersion":1,"date":"2026-12-10","scope":"native-engine-and-JSON-checkpoint","coverage":"all-destinations","attemptedApproaches":80,"completedApproaches":80,"completedDestinations":40,"completedTerrainFamilies":["basalt","canopy","dunes","fungal","ice-shelf","industrial","karst","marsh","ruins","savanna","storm","tidal"],"success":true,"physicalRoutes":["planet-oseris-ii:low","planet-oseris-ii:high","planet-nivalis-c:low","planet-nivalis-c:high","planet-ferrum-6:low","planet-ferrum-6:high","planet-naraka-theta:low","planet-naraka-theta:high","planet-serekh-prime:low","planet-serekh-prime:high","planet-thalassa-8:low","planet-thalassa-8:high","planet-mycora-nox:low","planet-mycora-nox:high","planet-acheron-tau:low","planet-acheron-tau:high","planet-kaail-prime:low","planet-kaail-prime:high","planet-kaail-rook:low","planet-kaail-rook:high","planet-vardos-iii:low","planet-vardos-iii:high","planet-carcer-7:low","planet-carcer-7:high","planet-umbra-terminus:low","planet-umbra-terminus:high","planet-noctis-4:low","planet-noctis-4:high","planet-aeris:low","planet-aeris:high","planet-fulmen:low","planet-fulmen:high","planet-oseris-vi:low","planet-oseris-vi:high","planet-nivalis-r:low","planet-nivalis-r:high","planet-cinder-ashen:low","planet-cinder-ashen:high","planet-naraka-rho:low","planet-naraka-rho:high","planet-serekh-kyre:low","planet-serekh-kyre:high","planet-pelagos-n:low","planet-pelagos-n:high","planet-mycora-delta:low","planet-mycora-delta:high","planet-acheron-eta:low","planet-acheron-eta:high","planet-kaail-mora:low","planet-kaail-mora:high","planet-vardos-vii:low","planet-vardos-vii:high","planet-umbra-vesper:low","planet-umbra-vesper:high","planet-tempest-ravel:low","planet-tempest-ravel:high","planet-eryndor-v:low","planet-eryndor-v:high","planet-eryndor-ii:low","planet-eryndor-ii:high","planet-sequoia-ix:low","planet-sequoia-ix:high","planet-sequoia-vi:low","planet-sequoia-vi:high","planet-khar-sul:low","planet-khar-sul:high","planet-khar-sul-vesh:low","planet-khar-sul-vesh:high","planet-aruun-prime:low","planet-aruun-prime:high","planet-aruun-sere:low","planet-aruun-sere:high","planet-velsith-iv:low","planet-velsith-iv:high","planet-velsith-rim:low","planet-velsith-rim:high","planet-thren-ii:low","planet-thren-ii:high","planet-thren-vaal:low","planet-thren-vaal:high"],"limits":["fixed departure conditions; no exhaustive weather-cycle coverage","no browser storage or GameClient UI test","no physical device","no manual 1:1 art calibration","native visual dreadlock drive restarts on resume"],"sourceSha256":{"huntCanvas":"c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61","test":"cafbce73ff98f4480f544428044e458e1f4c4c026bba4a67407079b08b7b58ba"},"atlasVerified":true,"blockedCheckpointInputsVerified":true,"failures":[]}
+2026-12-11T00:09:48.5161931Z ℹ tests 83
+2026-12-11T00:09:48.5162404Z ℹ suites 0
+2026-12-11T00:09:48.5162896Z ℹ pass 83
+2026-12-11T00:09:48.5163201Z ℹ fail 0
+2026-12-11T00:09:48.5163573Z ℹ cancelled 0
+2026-12-11T00:09:48.5163895Z ℹ skipped 0
+2026-12-11T00:09:48.5164178Z ℹ todo 0
+2026-12-11T00:09:48.5164560Z ℹ duration_ms 6123.417554
+2026-12-11T00:09:49.7774095Z ✔ all body markers, orbital rings and radar anchors agree on one active-time projection (13.515807ms)
+2026-12-11T00:09:49.7778716Z ✔ a survey pulse measures the current body position instead of its old chart coordinate (3.234786ms)
+2026-12-11T00:09:49.7780286Z ✔ station observations retain their own orbital times through reload and lead to physical live docking (2.705671ms)
+2026-12-11T00:09:49.7781941Z ✔ untimed historical station proofs still reload and cannot authorize one of the seven chart-only stations (2.316867ms)
+2026-12-11T00:09:49.7783046Z ✔ native space hunt departures require the live anchor after a real survey pulse (4.078786ms)
+2026-12-11T00:09:49.7993678Z ℹ tests 5
+2026-12-11T00:09:49.7994570Z ℹ suites 0
+2026-12-11T00:09:49.7994938Z ℹ pass 5
+2026-12-11T00:09:49.7995253Z ℹ fail 0
+2026-12-11T00:09:49.7995623Z ℹ cancelled 0
+2026-12-11T00:09:49.7996175Z ℹ skipped 0
+2026-12-11T00:09:49.7996511Z ℹ todo 0
+2026-12-11T00:09:49.7996900Z ℹ duration_ms 1252.986437
+2026-12-11T00:09:50.1286495Z ✔ absolute time reproduces orbit positions after serialization and projection of an existing tree (1.723238ms)
+2026-12-11T00:09:50.1287588Z ✔ satellites orbit their moving parent independently from catalogue order (0.361431ms)
+2026-12-11T00:09:50.1292040Z ✔ invalid clocks and ambiguous orbital parentage are rejected explicitly (0.475565ms)
+2026-12-11T00:09:50.1293776Z ✔ day, twilight and night depend on local rotation, independent from the longer orbital period (0.330348ms)
+2026-12-11T00:09:50.1300094Z ✔ tilt and orbital phase produce opposite polar seasons without invalid sunrise values (0.360339ms)
+2026-12-11T00:09:50.1304652Z ✔ different active frame rates and a suspended session produce the same orbital state (0.982365ms)
+2026-12-11T00:09:50.1392585Z ℹ tests 6
+2026-12-11T00:09:50.1393049Z ℹ suites 0
+2026-12-11T00:09:50.1393452Z ℹ pass 6
+2026-12-11T00:09:50.1393751Z ℹ fail 0
+2026-12-11T00:09:50.1394114Z ℹ cancelled 0
+2026-12-11T00:09:50.1394490Z ℹ skipped 0
+2026-12-11T00:09:50.1394853Z ℹ todo 0
+2026-12-11T00:09:50.1395192Z ℹ duration_ms 311.816154
+2026-12-11T00:09:52.0199609Z ✔ the actual root retry confirms exactly the already-written departure without a second write or new access check (22.460764ms)
+2026-12-11T00:09:52.0249870Z ✔ an unreadable retry retains the identical candidate and keeps the scene closed until exact readback succeeds (4.1565ms)
+2026-12-11T00:09:52.0277642Z ✔ a clock retry outside any expedition confirms its retained active time without opening a scene (2.732288ms)
+2026-12-11T00:09:52.0317314Z ✔ native checkpoint and report keys keep their own retry owner and cannot pass through the generic callback (0.914021ms)
+2026-12-11T00:09:52.0318592Z ✔ an in-flight campaign operation prevents retry without releasing the retained departure (3.111451ms)
+2026-12-11T00:09:52.0326667Z ✔ a conflicting primary never opens a retained departure or rewrites the other session (2.525207ms)
+2026-12-11T00:09:52.0804316Z ℹ tests 6
+2026-12-11T00:09:52.0804933Z ℹ suites 0
+2026-12-11T00:09:52.0805237Z ℹ pass 6
+2026-12-11T00:09:52.0805532Z ℹ fail 0
+2026-12-11T00:09:52.0805916Z ℹ cancelled 0
+2026-12-11T00:09:52.0806200Z ℹ skipped 0
+2026-12-11T00:09:52.0806542Z ℹ todo 0
+2026-12-11T00:09:52.0806776Z ℹ duration_ms 1913.638969
+2026-12-11T00:09:53.5318530Z ✔ legacy saves migrate only the active clock and retain optional reconnaissance absence (15.80497ms)
+2026-12-11T00:09:53.5332417Z ✔ foreign, future or malformed planetary fields are refused and never repaired into empty progress (3.964815ms)
+2026-12-11T00:09:53.5366694Z ✔ invalid planetary journal preserves the primary and refuses an older automatic backup (2.33309ms)
+2026-12-11T00:09:53.5380738Z ✔ failed confirmation retains the exact departure and another action cannot overwrite it (6.612854ms)
+2026-12-11T00:09:53.5400366Z ✔ a concurrent campaign writer prevents the retained candidate from replacing foreign progress (2.791351ms)
+2026-12-11T00:09:53.5403547Z ✔ ordinary writers cannot rewind astronomy, delete a sortie or mint a completed visit (4.921616ms)
+2026-12-11T00:09:53.5404595Z ✔ a refused contract returning the previous save cannot be acknowledged as the requested action (0.221463ms)
+2026-12-11T00:09:53.5724863Z ℹ tests 7
+2026-12-11T00:09:53.5725406Z ℹ suites 0
+2026-12-11T00:09:53.5725837Z ℹ pass 7
+2026-12-11T00:09:53.5726110Z ℹ fail 0
+2026-12-11T00:09:53.5726487Z ℹ cancelled 0
+2026-12-11T00:09:53.5726930Z ℹ skipped 0
+2026-12-11T00:09:53.5727235Z ℹ todo 0
+2026-12-11T00:09:53.5727572Z ℹ duration_ms 1464.320425
+2026-12-11T00:09:54.4580214Z ✔ 40 worlds expose 120 distinct regions and 240 validated physical approaches, with exterior return from 40 roofed interiors (514.721268ms)
+2026-12-11T00:09:54.4581766Z ✔ historical hunts, orbital bodies and unknown regions cannot become regional expeditions (0.350091ms)
+2026-12-11T00:09:54.4607840Z ✔ an active V1 keeps its exact scene and checkpoint contract; only a closed V1 journal migrates, without retroactive kits (1.319594ms)
+2026-12-11T00:09:54.4608986Z ✔ regions unlock only after an extracted predecessor, and caches are credited once per region across both approaches (5.877372ms)
+2026-12-11T00:09:54.4610155Z ✔ a duplicate departure retains exactly one kit reservation, immutable lighting and scene fingerprint (7.945234ms)
+2026-12-11T00:09:54.4611665Z ✔ an unused reserved kit returns on failure; an observed installation survives failure and serves a later insertion (10.165303ms)
+2026-12-11T00:09:54.4612712Z ✔ three region caches can establish exactly three camps, without producing a fourth kit on repeat visits (15.276444ms)
+2026-12-11T00:09:54.4614042Z ✔ regional native envelopes reject missing, foreign and cross-region ownership while preserving partial hold observations (5.378844ms)
+2026-12-11T00:09:54.4625519Z ✔ save successor guard reproduces actual begin, checkpoint and settle operations and rejects forged idle grants or regressions (9.17441ms)
+2026-12-11T00:09:54.4627830Z ✔ success requires all observations, paired interior return and actual extraction; no honor, money, trophy or legacy hunt is granted (7.096967ms)
+2026-12-11T00:09:54.4629363Z ✔ malformed, future, foreign, cyclic, accessor and overdrawn journals are refused without mutating the caller (0.797665ms)
+2026-12-11T00:09:54.4633625Z ✔ bounded receipts remain replay-safe and fractional elapsed time remains acceptable to the exact writer (180.695958ms)
+2026-12-11T00:09:54.4749099Z ℹ tests 12
+2026-12-11T00:09:54.4749454Z ℹ suites 0
+2026-12-11T00:09:54.4751520Z ℹ pass 12
+2026-12-11T00:09:54.4751807Z ℹ fail 0
+2026-12-11T00:09:54.4752320Z ℹ cancelled 0
+2026-12-11T00:09:54.4752678Z ℹ skipped 0
+2026-12-11T00:09:54.4753000Z ℹ todo 0
+2026-12-11T00:09:54.4753278Z ℹ duration_ms 873.865622
+2026-12-11T00:09:54.9553012Z ✔ a pending planetary result blocks all replacement entry points before any storage or file access (1.260524ms)
+2026-12-11T00:09:54.9560443Z ✔ failed import and reset confirmations preserve the old clock and never clear planetary runtime state (0.557109ms)
+2026-12-11T00:09:54.9564918Z ✔ an integral import rechecks pending planetary writes after acquiring its asynchronous archive lock (0.328208ms)
+2026-12-11T00:09:54.9567319Z ✔ clock confirmation only acknowledges the requested active time after an older write is reconciled (0.194247ms)
+2026-12-11T00:09:54.9682950Z ℹ tests 4
+2026-12-11T00:09:54.9683379Z ℹ suites 0
+2026-12-11T00:09:54.9683640Z ℹ pass 4
+2026-12-11T00:09:54.9683955Z ℹ fail 0
+2026-12-11T00:09:54.9684356Z ℹ cancelled 0
+2026-12-11T00:09:54.9684696Z ℹ skipped 0
+2026-12-11T00:09:54.9684965Z ℹ todo 0
+2026-12-11T00:09:54.9685305Z ℹ duration_ms 465.06237
+2026-12-11T00:09:56.8313647Z ✔ the real campaign departure writes V3 before opening, with the exact active clock and orbital conditions (20.833583ms)
+2026-12-11T00:09:56.8322674Z ✔ an unconfirmed V3 departure never opens the field or replaces the current campaign (0.61564ms)
+2026-12-11T00:09:56.8340559Z ✔ a V3 source cannot use an empty checkpoint or a V2-shaped terminal report to erase its animal (4.462912ms)
+2026-12-11T00:09:56.8353660Z ✔ the actual root still settles an active V1 through its original reducer (2.138233ms)
+2026-12-11T00:09:56.8356829Z ✔ the actual root still settles an active V2 through its original reducer (3.245818ms)
+2026-12-11T00:09:56.8923407Z ℹ tests 5
+2026-12-11T00:09:56.8923837Z ℹ suites 0
+2026-12-11T00:09:56.8924093Z ℹ pass 5
+2026-12-11T00:09:56.8924375Z ℹ fail 0
+2026-12-11T00:09:56.8924700Z ℹ cancelled 0
+2026-12-11T00:09:56.8924970Z ℹ skipped 0
+2026-12-11T00:09:56.8925270Z ℹ todo 0
+2026-12-11T00:09:56.8925520Z ℹ duration_ms 1896.25469
+2026-12-11T00:09:58.1662759Z ✔ all eighteen systems are connected through twenty-four distinct real links and return paths (7.453711ms)
+2026-12-11T00:09:58.1670363Z ✔ historical route identities, costs and shortest travel distances are unchanged (3.29815ms)
+2026-12-11T00:09:58.1671225Z ✔ native journeys reach every system and return to Oseris with reloaded manifests at every step (40.971807ms)
+2026-12-11T00:09:58.1673279Z ✔ frontier routes preserve acquisition, presence, owner and active-trip guards (6.548054ms)
+2026-12-11T00:09:58.1883079Z ℹ tests 4
+2026-12-11T00:09:58.1883388Z ℹ suites 0
+2026-12-11T00:09:58.1883790Z ℹ pass 4
+2026-12-11T00:09:58.1884057Z ℹ fail 0
+2026-12-11T00:09:58.1884381Z ℹ cancelled 0
+2026-12-11T00:09:58.1884701Z ℹ skipped 0
+2026-12-11T00:09:58.1884970Z ℹ todo 0
+2026-12-11T00:09:58.1885294Z ℹ duration_ms 1267.062999
+2026-12-11T00:09:58.1998740Z ##[group]Run set -euo pipefail
+2026-12-11T00:09:58.1999051Z [36;1mset -euo pipefail[0m
+2026-12-11T00:09:58.1999620Z [36;1mnode --max-old-space-size=768 scripts/qa-planetary-fauna-browser-v3.mjs 2>&1 | tee outputs/planetary-regressions-v2/fauna-ui-v3.log[0m
+2026-12-11T00:09:58.2028074Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T00:09:58.2028419Z env:
+2026-12-11T00:09:58.2028713Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-11T00:09:58.2029000Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T00:09:58.2029249Z   CI: 1
+2026-12-11T00:09:58.2029468Z   NODE_OPTIONS: --max-old-space-size=1536
+2026-12-11T00:09:58.2029776Z   YAUTJA_PLANETARY_NATIVE_COVERAGE: all-destinations
+2026-12-11T00:09:58.2030132Z   PLANETARY_QA_CHROMIUM_PATH: /usr/bin/google-chrome
+2026-12-11T00:09:58.2030486Z   PLANETARY_FAUNA_UI_QA_OUT: outputs/planetary-regressions-v2/fauna-ui-v3
+2026-12-11T00:09:58.2030828Z ##[endgroup]
+2026-12-11T00:09:59.1356143Z STEP charognard: real dossier
+2026-12-11T00:10:00.1430948Z PASS charognard: real acquired-ship approach opens the V3 dossier
+2026-12-11T00:10:00.1468976Z PASS charognard: the dossier describes living visible observation as optional
+2026-12-11T00:10:00.2055906Z PASS charognard: departure freezes exactly one existing local individual
+2026-12-11T00:10:03.4638248Z PASS charognard: the real enemy is alive but dormant before its actual camp prerequisite
+2026-12-11T00:10:04.4793577Z PASS charognard: a real scan cannot record the dormant distant animal
+2026-12-11T00:10:20.4054214Z PASS charognard: walking and the real camp hold activate that same individual
+2026-12-11T00:10:21.6554567Z PASS charognard: temporary physical obstacle blocks LOS while the living animal is in scan range
+2026-12-11T00:10:22.4245903Z PASS charognard: the actual V key scan refuses observation through the obstacle
+2026-12-11T00:10:26.8925387Z PASS charognard: removing only the fixture obstacle restores a nearby native line of sight
+2026-12-11T00:10:27.5625084Z PASS charognard: V records the live native individual and consumes real scan energy
+2026-12-11T00:10:31.4141350Z PASS charognard: the real Canvas draws the correct loaded species sheet visibly
+2026-12-11T00:10:31.4142480Z PASS charognard: native facing selects both source-right and mirrored-left display
+2026-12-11T00:10:31.4143609Z PASS charognard: native locomotion uses both existing movement poses
+2026-12-11T00:10:31.4144413Z PASS charognard: visible feet use the fixed source pivot on the real ground support
+2026-12-11T00:10:33.0682660Z PASS charognard: a real J melee attack wounds without replacing or killing the animal
+2026-12-11T00:10:36.0388257Z PASS charognard: the native hit state draws the existing hurt pose
+2026-12-11T00:10:38.9182671Z PASS charognard: real suspension confirms the checkpoint before unmounting the native Canvas
+2026-12-11T00:10:39.6387024Z PASS charognard: page reload preserves the exact V3 active run and native checkpoint
+2026-12-11T00:10:40.4669085Z PASS charognard: native restore keeps individual, species, wounds and live observation
+2026-12-11T00:10:40.6014024Z PASS charognard: the real scene reports no checkpoint recovery error
+2026-12-11T00:10:42.2250292Z PASS charognard: the real return report identifies the observed animal
+2026-12-11T00:10:42.2998139Z PASS charognard: confirmed native withdrawal preserves the same living wound and observation in the journal
+2026-12-11T00:10:42.2999534Z PASS charognard: an animal encounter does not fabricate a successful extraction or a cache
+2026-12-11T00:10:42.3029099Z PASS charognard: the real dossier displays the stored species and persistent injury
+2026-12-11T00:10:42.4369148Z PASS charognard: the high route revisits the same individual with its confirmed departure state
+2026-12-11T00:10:44.4447775Z PASS charognard: the next real native body starts with the retained species, wound and observation
+2026-12-11T00:10:46.0309639Z STEP charognard: completed native scan/combat/resume/return/revisit
+2026-12-11T00:10:46.0337473Z STEP tique: real dossier
+2026-12-11T00:10:46.8685566Z PASS tique: real acquired-ship approach opens the V3 dossier
+2026-12-11T00:10:46.8708563Z PASS tique: the dossier describes living visible observation as optional
+2026-12-11T00:10:46.9177021Z PASS tique: departure freezes exactly one existing local individual
+2026-12-11T00:10:49.7045138Z PASS tique: the real enemy is alive but dormant before its actual camp prerequisite
+2026-12-11T00:10:50.7132072Z PASS tique: a real scan cannot record the dormant distant animal
+2026-12-11T00:11:06.3726490Z PASS tique: walking and the real camp hold activate that same individual
+2026-12-11T00:11:07.6213853Z PASS tique: temporary physical obstacle blocks LOS while the living animal is in scan range
+2026-12-11T00:11:08.3725998Z PASS tique: the actual V key scan refuses observation through the obstacle
+2026-12-11T00:11:12.7993570Z PASS tique: removing only the fixture obstacle restores a nearby native line of sight
+2026-12-11T00:11:13.4676688Z PASS tique: V records the live native individual and consumes real scan energy
+2026-12-11T00:11:17.2666448Z PASS tique: the real Canvas draws the correct loaded species sheet visibly
+2026-12-11T00:11:17.2672643Z PASS tique: native facing selects both source-right and mirrored-left display
+2026-12-11T00:11:17.2673261Z PASS tique: native locomotion uses both existing movement poses
+2026-12-11T00:11:17.2673891Z PASS tique: visible feet use the fixed source pivot on the real ground support
+2026-12-11T00:11:18.8979611Z PASS tique: a real J melee attack wounds without replacing or killing the animal
+2026-12-11T00:11:21.8241776Z PASS tique: the native hit state draws the existing hurt pose
+2026-12-11T00:11:24.8206329Z PASS tique: real suspension confirms the checkpoint before unmounting the native Canvas
+2026-12-11T00:11:25.5236520Z PASS tique: page reload preserves the exact V3 active run and native checkpoint
+2026-12-11T00:11:26.6321911Z PASS tique: native restore keeps individual, species, wounds and live observation
+2026-12-11T00:11:26.7583159Z PASS tique: the real scene reports no checkpoint recovery error
+2026-12-11T00:11:29.4695486Z PASS tique: the real return report identifies the observed animal
+2026-12-11T00:11:29.5308432Z PASS tique: confirmed native withdrawal preserves the same living wound and observation in the journal
+2026-12-11T00:11:29.5309371Z PASS tique: an animal encounter does not fabricate a successful extraction or a cache
+2026-12-11T00:11:29.5330364Z PASS tique: the real dossier displays the stored species and persistent injury
+2026-12-11T00:11:29.6520522Z PASS tique: the high route revisits the same individual with its confirmed departure state
+2026-12-11T00:11:31.6428436Z PASS tique: the next real native body starts with the retained species, wound and observation
+2026-12-11T00:11:33.2568344Z STEP tique: completed native scan/combat/resume/return/revisit
+2026-12-11T00:11:33.2570137Z PASS Both existing fauna PNGs and the required planetary props load successfully
+2026-12-11T00:11:33.2571279Z PASS No resource belonging to the regional props or the two chosen fauna is missing
+2026-12-11T00:11:33.2572246Z PASS Real dossier, scans, combat, save reloads and revisits raise no JavaScript error
+2026-12-11T00:11:33.2667502Z PASS The compiled production source set remains unchanged throughout the proof
+2026-12-11T00:11:33.3123597Z Report: /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/planetary-regressions-v2/fauna-ui-v3/report.json
+2026-12-11T00:11:33.3338988Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T00:11:33.3339312Z with:
+2026-12-11T00:11:33.3339664Z   name: planetary-regressions-v2-8b231da0f4eb6768df0185f0a6de7b266b076617-1
+2026-12-11T00:11:33.3340065Z   path: outputs/planetary-regressions-v2/
+2026-12-11T00:11:33.3340337Z   retention-days: 14
+2026-12-11T00:11:33.3340556Z   if-no-files-found: warn
+2026-12-11T00:11:33.3340860Z   compression-level: 6
+2026-12-11T00:11:33.3341086Z   overwrite: false
+2026-12-11T00:11:33.3341326Z   include-hidden-files: false
+2026-12-11T00:11:33.3341558Z env:
+2026-12-11T00:11:33.3341800Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-11T00:11:33.3342116Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T00:11:33.3342344Z   CI: 1
+2026-12-11T00:11:33.3342830Z   NODE_OPTIONS: --max-old-space-size=1536
+2026-12-11T00:11:33.3343158Z   YAUTJA_PLANETARY_NATIVE_COVERAGE: all-destinations
+2026-12-11T00:11:33.3343611Z   PLANETARY_QA_CHROMIUM_PATH: /usr/bin/google-chrome
+2026-12-11T00:11:33.3343891Z ##[endgroup]
+2026-12-11T00:11:33.4556194Z (node:3258) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:11:33.4557317Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:11:33.4672639Z With the provided path, there will be 66 files uploaded
+2026-12-11T00:11:33.4673356Z Artifact name is valid!
+2026-12-11T00:11:33.4673734Z Root directory input is valid!
+2026-12-11T00:11:33.8163814Z Beginning upload of artifact content to blob storage
+2026-12-11T00:11:33.9758589Z (node:3258) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T00:11:34.2056631Z Uploaded bytes 4005247
+2026-12-11T00:11:34.2254020Z Finished uploading artifact content to blob storage!
+2026-12-11T00:11:34.2255064Z SHA256 digest of uploaded artifact zip is ea7d1bc6f75984ebfd7ff56090706e5a8b989ca7beb10cec21a50d7fc3123b88
+2026-12-11T00:11:34.2255857Z Finalizing artifact upload
+2026-12-11T00:11:34.5738851Z Artifact planetary-regressions-v2-8b231da0f4eb6768df0185f0a6de7b266b076617-1.zip successfully finalized. Artifact ID 16471396473
+2026-12-11T00:11:34.5740044Z Artifact planetary-regressions-v2-8b231da0f4eb6768df0185f0a6de7b266b076617-1 has been successfully uploaded! Final size is 4005247 bytes. Artifact ID is 16471396473
+2026-12-11T00:11:34.5743758Z Artifact download URL: https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48676331225/artifacts/16471396473
+2026-12-11T00:11:34.6012605Z Post job cleanup.
+2026-12-11T00:11:34.6911159Z (node:3271) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:11:34.6911719Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:11:34.6913902Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336, not saving cache.
+2026-12-11T00:11:34.6995154Z Post job cleanup.
+2026-12-11T00:11:34.7606091Z [command]/usr/bin/git version
+2026-12-11T00:11:34.7634286Z git version 2.56.1
+2026-12-11T00:11:34.7659252Z Temporarily overriding HOME='/home/runner/work/_temp/1c6280c2-0114-495d-aa19-1fa94b651886' before making global git config changes
+2026-12-11T00:11:34.7660164Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T00:11:34.7663398Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-11T00:11:34.7691529Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T00:11:34.7714956Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T00:11:34.7978677Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T00:11:34.8008155Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T00:11:34.8226990Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T00:11:34.8250899Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T00:11:34.8589989Z Cleaning up orphan processes
+2026-12-11T00:11:34.8824078Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

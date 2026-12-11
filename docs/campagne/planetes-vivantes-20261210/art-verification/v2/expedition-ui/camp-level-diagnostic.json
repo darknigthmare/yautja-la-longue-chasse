@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-10",
+  "status": "confirmed-defect-before-fix",
+  "finding": "The actual host rejected a return from the established camp: extraction x610 lies west of camp spawn x720. The UI camp rights and departure were accepted, but the level validation prevented the field from opening.",
+  "sourceHashes": {
+    "app/game/PlanetaryExpeditionV1.tsx": "3d332361b459b16405cb59cccba3ba66015a24d9131c20776cba3201e88d478d",
+    "app/game/HuntCanvas.tsx": "99d4e43e3bf92882a97f191d62fd207146cae7ae9114a6bcb1987f8bdae949b1",
+    "app/game/systems/planetaryRegionsV2.ts": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+    "app/game/systems/planetaryExpeditionV2.ts": "1cefc72b00e58d9756992de4e8310a6d5b5caf8a92df16e6b80a511c98cdbd68",
+    "app/game/systems/planetarySceneCheckpointV1.ts": "8cf72abfe1177f9a7fc233ae64e91bcc911c93dee2310a5b781f62a295e1843e",
+    "app/game/systems/planetaryJournalV2.ts": "8e81b21fb70af2935bdf90d81a93ce25f72c9b62edbc4832f96c5092e3faaade",
+    "app/game/systems/planetaryPersistenceV1.ts": "e8820fe15ad9986c72303af4c3307a14607bc99cd99d17b27aa93ce4346cafbf",
+    "app/game/huntCustomBackdropV1.ts": "a9484fdbd851b05cc82d41a7cb80ddfd463cda935a50651b00c87f49880c9630",
+    "app/game/save.ts": "48c7de5241776ab89b57e4228d9eee29774b381ea087c75956fa51e2a9585490",
+    "tests/browser/planetary-expedition-v2.fixture.tsx": "c2e34455205f346a1f925d9c96142d3ab98fd79c7c21caca7398c33fea63d5b3"
+  },
+  "lastBriefing": {
+    "text": "Le relevé du terrain ne peut pas être ouvertLa sortie reste conservée. Aucun nouveau départ n’a remplacé sa progression.Revenir à la carte",
+    "errors": [
+      "extraction must lie east of the spawn"
+    ],
+    "checkpoint": false
+  },
+  "checks": [
+    "The real dossier accepts the acquired ship and scanned current approach",
+    "The dossier displays three distinct regional choices",
+    "Selecting region two reveals its lock and disables both departures",
+    "No camp insertion or kit is offered before the resource exists",
+    "A confirmed reducer fixture return unlocks region two and one actual kit balance",
+    "Region three stays locked until the second region is reported",
+    "The real departure preserves selected region, route and reserved kit",
+    "The real eight-second native hold and checkpoint establish the reserved camp",
+    "The native retreat report is accepted without a false rewind rejection",
+    "A confirmed retreat preserves the installed camp and consumes its kit once",
+    "The dossier now offers the established camp and prevents a second kit allocation",
+    "The next departure explicitly selects the same persistent camp"
+  ],
+  "browser": "158.0.8127.0",
+  "screenshot": "camp-level-before-fix.png"
+}

@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "sourceTree": "573c232f6075cb2fe12ad6651afbdddae23a7c33",
+  "sourceAppTree": "17a5e08f0600498f49af30dc5dcc16878ad19d5b",
+  "oldDirectFiles": 43,
+  "unchangedNestedFiles": 969,
+  "historicalInventory": {
+    "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+    "gitBlob": "9864243b7bd6f9675a4a40f6d7466f167afd3b13"
+  },
+  "sourceCurrentAdmissionTree": "36c9db077a363820f3601ba3d03a8ba7c68a8484",
+  "intendedAdmissionOnlyScope": "docs/qa/current-integration-20261208/",
+  "worktreeUntouched": true
+}

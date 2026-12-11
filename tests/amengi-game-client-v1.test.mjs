@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -44,6 +45,8 @@ function attribute(root, element, name) {
   return attr.initializer.expression;
 }
 function execute(node, root, environment, statement = false) {
+  attachGameClientPlanetaryWriteV1(environment);
+
   const compiled = ts.transpileModule(statement ? `return () => {${node.getText(root)}};` : `return (${node.getText(root)});`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   });

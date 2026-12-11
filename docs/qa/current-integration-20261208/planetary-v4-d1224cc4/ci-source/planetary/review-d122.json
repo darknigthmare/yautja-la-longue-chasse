@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/planet_reload_browser",
+  "createdAtUtc": "2026-12-11T14:50:16.687612+00:00",
+  "status": "passed",
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "sourceTree": "b9052af701fee374930a1cb3e7beb37f3e7b178e",
+  "sourceParents": [
+    "d0029e98450a982659b99e319528736cbfd984e3"
+  ],
+  "expectedAppTreeProvidedByPublicationReview": "bd2af478e1c57338e061749391c6b8347c7eddf6",
+  "workflow": {
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "path": ".github/workflows/planetary-regressions-v2.yml",
+    "runId": 48798758118,
+    "attempt": 1,
+    "jobId": 150030802477,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48798758118",
+    "headSha": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "createdAt": "2026-12-11T14:06:13Z",
+    "updatedAt": "2026-12-11T14:41:13Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Checkout the active source and planetary art",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Setup Node 24 and npm cache",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Record the tested revision and install locked dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Require a real browser for the React clock session proof",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Run every planetary suite sequentially and retain separate native proofs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Run the native fauna browser path and preserve screenshots",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Traverse the camp depot and confirm sealed cargo transfers",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Upload planetary logs, JUnit results and native traversal reports",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "Recharge carried Wolf tools from the regional camp depot",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "Upload camp reload interaction evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Observe and revisit the persistent regional encounters",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Upload regional encounter V4 interaction evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Post Setup Node 24 and npm cache",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 25
+      },
+      {
+        "name": "Post Checkout the active source and planetary art",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 26
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 27
+      }
+    ]
+  },
+  "sourceVersusTechnicalMerge": {
+    "executedSource": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "evidence": [
+      "Checkout job log explicitly fetches and checks out d1224cc4a2b20de44df9972c663fe23a199b0552.",
+      "Regression artifact source-commit.txt contains that exact SHA.",
+      "The V4 summary and each of the four subreports contain that exact source SHA.",
+      "All three official artifact API records bind to that head SHA."
+    ],
+    "technicalMergeObservedAtReview": "6cf32041015e26a1a392573c89e826f238d15dee",
+    "technicalMergeTree": "a58d22fd9f5f59edbcea58979744b6adedb379b1",
+    "technicalMergeParents": [
+      "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+      "d1224cc4a2b20de44df9972c663fe23a199b0552"
+    ],
+    "technicalMergeWasUsedToClaimThisPass": false,
+    "note": "The observed PR technical merge is context only; these results qualify the explicit source checkout, not a local or later documentary admission."
+  },
+  "officialArtifacts": [
+    {
+      "artifactId": 16531821753,
+      "file": "/tmp/planetary-v4-ci-d1224cc4-20261211/artifact-regressions.zip",
+      "bytes": 5712791,
+      "sha256": "37a22b5f15fe79acc42fbb465f86c77756a4d7d1c3061774a8d32bde8f41a7a5",
+      "crc": "passed",
+      "members": 91,
+      "uncompressedBytes": 7689235
+    },
+    {
+      "artifactId": 16533890664,
+      "file": "/tmp/planetary-v4-ci-d1224cc4-20261211/artifact-reload.zip",
+      "bytes": 1797446,
+      "sha256": "363b423b606f3cfc11bc9004f834ebdac722168c787066cd1f3f539be6e56571",
+      "crc": "passed",
+      "members": 11,
+      "uncompressedBytes": 1962918
+    },
+    {
+      "artifactId": 16532862004,
+      "file": "/tmp/planetary-v4-ci-d1224cc4-20261211/artifact-fauna-v4.zip",
+      "bytes": 7049573,
+      "sha256": "b28018f38e39246c90f069a447e85e7c96ed65d2532a9af8576698df8fab01a1",
+      "crc": "passed",
+      "members": 35,
+      "uncompressedBytes": 9727541
+    }
+  ],
+  "suiteTotals": {
+    "suites": 28,
+    "tests": 513,
+    "pass": 513,
+    "fail": 0,
+    "skipped": 0,
+    "junitTestcases": 513
+  },
+  "historicalBrowsers": [
+    {
+      "name": "fauna-ui-v3",
+      "status": "passed",
+      "checks": 56,
+      "screenshots": 10,
+      "errors": [],
+      "consoleErrors": null,
+      "missingAssets": []
+    },
+    {
+      "name": "camp-cargo-v1",
+      "status": "passed",
+      "checks": 106,
+      "screenshots": 9,
+      "errors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "missingAssets": []
+    },
+    {
+      "name": "camp-reload-v1",
+      "status": "passed",
+      "checks": 111,
+      "screenshots": 7,
+      "errors": [],
+      "consoleErrors": [],
+      "missingAssets": [],
+      "changedSources": []
+    }
+  ],
+  "historicalConsoleCaveat": {
+    "faunaV3": "The historical report has no consoleErrors field; no claim of zero console errors is derived from its absence.",
+    "campCargo": "The exact historical report contains one generic console 404 without a resource URL. missingAssets and JS errors are empty. This review does not attribute or suppress that line, and does not claim zero console errors for all historical recipes.",
+    "campCargoExactLines": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "campReload": "No JS errors, console errors, missing assets or changed sources are reported."
+  },
+  "faunaV4": {
+    "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "validation": {
+      "artifactId": 16532862004,
+      "file": "/tmp/planetary-v4-ci-d1224cc4-20261211/artifact-fauna-v4.zip",
+      "bytes": 7049573,
+      "sha256": "b28018f38e39246c90f069a447e85e7c96ed65d2532a9af8576698df8fab01a1",
+      "crc": "passed",
+      "members": 35,
+      "uncompressedBytes": 9727541
+    },
+    "status": "passed",
+    "checks": 110,
+    "screenshots": 19,
+    "sourceFiles": 889,
+    "sourceSetsAgree": true,
+    "recipeSha256": "e2bef8d1b46de2e32182cc3fa9be4bcff813dc088804468a1b5030ffdef892b3",
+    "cases": [
+      {
+        "scenario": "nivalis-patrol",
+        "status": "passed",
+        "checks": 29,
+        "screenshots": [
+          "nivalis-patrol-02-observation-0.png",
+          "nivalis-patrol-03-blessure-0.png",
+          "nivalis-patrol-02-observation-1.png",
+          "nivalis-patrol-03-blessure-1.png",
+          "nivalis-patrol-04-reprise.png",
+          "nivalis-patrol-05-carnet-mobile.png"
+        ],
+        "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+        "temporaryRemaining": [],
+        "errors": [],
+        "consoleErrors": [],
+        "missingAssets": [],
+        "crashes": []
+      },
+      {
+        "scenario": "ferrum-synth",
+        "status": "passed",
+        "checks": 28,
+        "screenshots": [
+          "ferrum-synth-01-depot.png",
+          "ferrum-synth-02-observation-0.png",
+          "ferrum-synth-03-blessure-0.png",
+          "ferrum-synth-04-reprise.png",
+          "ferrum-synth-05-carnet-mobile.png"
+        ],
+        "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+        "temporaryRemaining": [],
+        "errors": [],
+        "consoleErrors": [],
+        "missingAssets": [],
+        "crashes": []
+      },
+      {
+        "scenario": "acheron-scout",
+        "status": "passed",
+        "checks": 26,
+        "screenshots": [
+          "acheron-scout-02-observation-0.png",
+          "acheron-scout-03-blessure-0.png",
+          "acheron-scout-04-reprise.png",
+          "acheron-scout-05-carnet-mobile.png"
+        ],
+        "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+        "temporaryRemaining": [],
+        "errors": [],
+        "consoleErrors": [],
+        "missingAssets": [],
+        "crashes": []
+      },
+      {
+        "scenario": "ferrum-drone",
+        "status": "passed",
+        "checks": 26,
+        "screenshots": [
+          "ferrum-drone-02-observation-0.png",
+          "ferrum-drone-03-blessure-0.png",
+          "ferrum-drone-04-reprise.png",
+          "ferrum-drone-05-carnet-mobile.png"
+        ],
+        "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+        "temporaryRemaining": [],
+        "errors": [],
+        "consoleErrors": [],
+        "missingAssets": [],
+        "crashes": []
+      }
+    ],
+    "contactAssetHashes": {
+      "common--colonial-patrol": {
+        "path": "public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png",
+        "bytes": 227568,
+        "sha256": "8dad30a111f3f2af5c35611d9b89c4b7955042548dc49375408d47b25eb34a03"
+      },
+      "common--weyland-security-synth": {
+        "path": "public/game/sprites/v8/ecology/common/weyland-security-synth-sheet.png",
+        "bytes": 192730,
+        "sha256": "2140ca707d2e3c9ae488cbe29de88e88ab41cfc881b3bd58fddf726cd96ecef8"
+      },
+      "common--bad-blood-scout": {
+        "path": "public/game/sprites/v8/ecology/common/bad-blood-scout-sheet.png",
+        "bytes": 199754,
+        "sha256": "170729b9eb2d576901f645ff0642981d7316b47dbd79bfe3f7d1dd16cb0a932f"
+      },
+      "common--wandering-xeno-drone": {
+        "path": "public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png",
+        "bytes": 246865,
+        "sha256": "6e2998625c3065eda68f18deb0335a502017cfe2461efa15118a51cf71d90861"
+      }
+    },
+    "preparation": "Rank, unlocked/equipped Wolf tools, earlier system arrival and historical camps/caches are declared fixtures. Ship acquisition and orbital survey use their reducers. Recorded player placements isolate contact geometry; no health, observation, objectives, native clock, actor identity or checkpoint is injected.",
+    "limits": [
+      "This is not the complete GameClient menu route or a production Next build.",
+      "Earlier intersystem travel, camp/cache acquisition and gear acquisition are not played.",
+      "Four fixed sites cover the four added V8 profiles; the whole campaign is not traversed.",
+      "No human art approval, physical-device behavior or audio listening is inferred."
+    ]
+  },
+  "staticImageReview": {
+    "allPngFilesHashed": 19,
+    "filesVisuallyInspected": 16,
+    "observationImagesInspectedAndVisible": 5,
+    "hurtImagesInspectedButCoveredByPause": 5,
+    "mobileDossiersInspectedAndReadable": 4,
+    "depotImagesInspectedAndReadable": 1,
+    "resumeImagesInspectedWithExpectedPause": 1,
+    "remainingResumeImagesNotVisuallyInspected": 3,
+    "note": "Only the five hurt captures are generalized as covered by Pause. The five observation captures do show the four added profiles (two separate patrol observations). Native hurt rendering is supported by successful drawImage/frame checks, not by the covered PNGs. No human art approval or 1:1 visual fidelity is inferred.",
+    "files": [
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/acheron-scout/acheron-scout-02-observation-0.png",
+        "bytes": 461307,
+        "sha256": "bd71c308e9c7d582d224a82b0c598b34f38125ba6d2413e801d3b8dad1a9165c",
+        "relativePath": "acheron-scout/acheron-scout-02-observation-0.png",
+        "width": 1358,
+        "height": 765,
+        "visuallyInspected": true,
+        "finding": "Actor visible in the native scene; no pause overlay covers this capture."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/acheron-scout/acheron-scout-03-blessure-0.png",
+        "bytes": 230013,
+        "sha256": "a8c5d6612b96880b85170f516acc0fdfff4e2e359b30ccb847bc901df3ab1e94",
+        "relativePath": "acheron-scout/acheron-scout-03-blessure-0.png",
+        "width": 1358,
+        "height": 765,
+        "visuallyInspected": true,
+        "finding": "Pause overlay covers the canvas capture. This PNG is not visual proof of the actor hurt frame; the successful native-state and drawImage assertions provide that technical evidence."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/acheron-scout/acheron-scout-04-reprise.png",
+        "bytes": 455408,
+        "sha256": "5498c3f2ec1db44d7c0fd03e6b8840504c3090372a381097948d51de02a37851",
+        "relativePath": "acheron-scout/acheron-scout-04-reprise.png",
+        "width": 1440,
+        "height": 1886,
+        "visuallyInspected": false,
+        "finding": "PNG existence, dimensions and digest recorded; no additional visual claim."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/acheron-scout/acheron-scout-05-carnet-mobile.png",
+        "bytes": 164749,
+        "sha256": "cc20d5594d75cafd4ab8ef6c8a4ee2c39e61ff92b94298939886a30981d510d2",
+        "relativePath": "acheron-scout/acheron-scout-05-carnet-mobile.png",
+        "width": 272,
+        "height": 2447,
+        "visuallyInspected": true,
+        "finding": "Regional dossier and observed/wounded contact entries are readable. The browser independently checked absence of horizontal overflow at a 320 px viewport."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-drone/ferrum-drone-02-observation-0.png",
+        "bytes": 491462,
+        "sha256": "a611af7fb4534794481994d17ec518adacf63fd659cfc3145c06a1951da90a7b",
+        "relativePath": "ferrum-drone/ferrum-drone-02-observation-0.png",
+        "width": 1358,
+        "height": 765,
+        "visuallyInspected": true,
+        "finding": "Actor visible in the native scene; no pause overlay covers this capture."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-drone/ferrum-drone-03-blessure-0.png",
+        "bytes": 257326,
+        "sha256": "e008b95042c129dfa4a7f3f76f6cd1f84384513b5d6d795f5560a180de5231ad",
+        "relativePath": "ferrum-drone/ferrum-drone-03-blessure-0.png",
+        "width": 1358,
+        "height": 765,
+        "visuallyInspected": true,
+        "finding": "Pause overlay covers the canvas capture. This PNG is not visual proof of the actor hurt frame; the successful native-state and drawImage assertions provide that technical evidence."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-drone/ferrum-drone-04-reprise.png",
+        "bytes": 480876,
+        "sha256": "16259ea85c354b433183ccce223962dfd7d5bfddfabaed10ff71ece3d64cb94d",
+        "relativePath": "ferrum-drone/ferrum-drone-04-reprise.png",
+        "width": 1440,
+        "height": 1844,
+        "visuallyInspected": false,
+        "finding": "PNG existence, dimensions and digest recorded; no additional visual claim."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-drone/ferrum-drone-05-carnet-mobile.png",
+        "bytes": 167660,
+        "sha256": "a215f3d79cc8e267b158fd21cabf8a25b1fff9d5f484eee91635d1a4f4ccd34f",
+        "relativePath": "ferrum-drone/ferrum-drone-05-carnet-mobile.png",
+        "width": 272,
+        "height": 2475,
+        "visuallyInspected": true,
+        "finding": "Regional dossier and observed/wounded contact entries are readable. The browser independently checked absence of horizontal overflow at a 320 px viewport."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/ferrum-synth-01-depot.png",
+        "bytes": 393972,
+        "sha256": "1209d98988bfb0863858a5a345ba114cd20787af50890fa984f8453abf360683",
+        "relativePath": "ferrum-synth/ferrum-synth-01-depot.png",
+        "width": 1440,
+        "height": 1844,
+        "visuallyInspected": true,
+        "finding": "Camp depot is readable: one trace dose stored, native tools full at 3/3 and 2/2, reload buttons disabled with explanatory text."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/ferrum-synth-02-observation-0.png",
+        "bytes": 442987,
+        "sha256": "24de2b68bceee1e7805d84c5ddaeacbc5bab9b3e3fe00ba03c094ecfa1e67422",
+        "relativePath": "ferrum-synth/ferrum-synth-02-observation-0.png",
+        "width": 1358,
+        "height": 765,
+        "visuallyInspected": true,
+        "finding": "Actor visible in the native scene; no pause overlay covers this capture."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/ferrum-synth-03-blessure-0.png",
+        "bytes": 220545,
+        "sha256": "0adde09a9045888dcd97679c86ce9213222c2d43a04c04c0510968f8a2e180dd",
+        "relativePath": "ferrum-synth/ferrum-synth-03-blessure-0.png",
+        "width": 1358,
+        "height": 765,
+        "visuallyInspected": true,
+        "finding": "Pause overlay covers the canvas capture. This PNG is not visual proof of the actor hurt frame; the successful native-state and drawImage assertions provide that technical evidence."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/ferrum-synth-04-reprise.png",
+        "bytes": 442413,
+        "sha256": "dbc9455c657c1e0d7864029e348ebff09efd48f16bc26116aa2127dc9086cb08",
+        "relativePath": "ferrum-synth/ferrum-synth-04-reprise.png",
+        "width": 1440,
+        "height": 1886,
+        "visuallyInspected": false,
+        "finding": "PNG existence, dimensions and digest recorded; no additional visual claim."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/ferrum-synth/ferrum-synth-05-carnet-mobile.png",
+        "bytes": 164201,
+        "sha256": "6411858ceb12bf3bba97bf9e2b94a14e6facd77305d0d84033406e97a9ba94f3",
+        "relativePath": "ferrum-synth/ferrum-synth-05-carnet-mobile.png",
+        "width": 272,
+        "height": 2447,
+        "visuallyInspected": true,
+        "finding": "Regional dossier and observed/wounded contact entries are readable. The browser independently checked absence of horizontal overflow at a 320 px viewport."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-02-observation-0.png",
+        "bytes": 536655,
+        "sha256": "2d5306605afbf7976ef9278483fc0c167e3825107237ad66b314bf6ea03062f6",
+        "relativePath": "nivalis-patrol/nivalis-patrol-02-observation-0.png",
+        "width": 1358,
+        "height": 765,
+        "visuallyInspected": true,
+        "finding": "Actor visible in the native scene; no pause overlay covers this capture."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-02-observation-1.png",
+        "bytes": 520504,
+        "sha256": "f57e1a905f99ee4f077d813664fe422dbef9e9ea14152b4b66c8f3102044d598",
+        "relativePath": "nivalis-patrol/nivalis-patrol-02-observation-1.png",
+        "width": 1358,
+        "height": 765,
+        "visuallyInspected": true,
+        "finding": "Actor visible in the native scene; no pause overlay covers this capture."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-03-blessure-0.png",
+        "bytes": 262302,
+        "sha256": "90221df6f0b8af55c49894803a72d0592ac8ab2528c7e42ac2533b1a1023a3a8",
+        "relativePath": "nivalis-patrol/nivalis-patrol-03-blessure-0.png",
+        "width": 1358,
+        "height": 765,
+        "visuallyInspected": true,
+        "finding": "Pause overlay covers the canvas capture. This PNG is not visual proof of the actor hurt frame; the successful native-state and drawImage assertions provide that technical evidence."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-03-blessure-1.png",
+        "bytes": 263059,
+        "sha256": "d2112be4e2825683a838c81ac25f263dcb349d859b22bfefff52d1661cc0606a",
+        "relativePath": "nivalis-patrol/nivalis-patrol-03-blessure-1.png",
+        "width": 1358,
+        "height": 765,
+        "visuallyInspected": true,
+        "finding": "Pause overlay covers the canvas capture. This PNG is not visual proof of the actor hurt frame; the successful native-state and drawImage assertions provide that technical evidence."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-04-reprise.png",
+        "bytes": 493593,
+        "sha256": "cf441dc28a9347a6df7ab5285e3dee9cd3537ecb2050242827c8e46e3ebd421b",
+        "relativePath": "nivalis-patrol/nivalis-patrol-04-reprise.png",
+        "width": 1440,
+        "height": 1958,
+        "visuallyInspected": true,
+        "finding": "Paused scene after reload, as intended by the resume contract; not an unobscured actor view."
+      },
+      {
+        "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/fauna-v4/browser/nivalis-patrol/nivalis-patrol-05-carnet-mobile.png",
+        "bytes": 175966,
+        "sha256": "f2d58d68f7ae8a3f24e34f9fdd9c2406c451623951a51b4ffa622eec83330ea6",
+        "relativePath": "nivalis-patrol/nivalis-patrol-05-carnet-mobile.png",
+        "width": 272,
+        "height": 2632,
+        "visuallyInspected": true,
+        "finding": "Regional dossier and observed/wounded contact entries are readable. The browser independently checked absence of horizontal overflow at a 320 px viewport."
+      }
+    ]
+  },
+  "proofScope": [
+    "The isolated host runs the production regional dossier, PlanetaryExpeditionV1, HuntCanvas, real native inputs, domain reducers and campaign writer.",
+    "All four cases activate the camp by native walk/hold; the interior drone case also performs the native entry action.",
+    "Native scan records each selected actor and consumes native energy; native melee wounds the actual target.",
+    "The original V8 sheet bytes and native drawImage hurt frame are checked. The recipe remains unchanged except for its already reviewed explicit HTTP 204 favicon response.",
+    "A failed checkpoint write preserves durable bytes and a paused scene; retry uses the exact held candidate. Page reload restores actor identities, rosters, health and observations.",
+    "Native abandonment/return retains independent encounter outcomes without an extra reward; high-route revisit restores the same identities and persistent state.",
+    "Ferrum/synth additionally performs a real depot deposit and checks that full native tools cannot be reloaded.",
+    "All four 320 px dossiers pass the horizontal-overflow assertion; all four cases use the same 889 compiled source hashes."
+  ],
+  "declaredPreparation": "Rank, unlocked/equipped Wolf tools, earlier system arrival and historical camps/caches are declared fixtures. Ship acquisition and orbital survey use their reducers. Recorded player placements isolate contact geometry; no health, observation, objectives, native clock, actor identity or checkpoint is injected.",
+  "limits": [
+    "This is not the complete GameClient menu route or a production Next build.",
+    "Earlier intersystem travel, camp/cache acquisition and gear acquisition are not played.",
+    "Four fixed sites cover the four added V8 profiles; the whole campaign is not traversed.",
+    "No human art approval, physical-device behavior or audio listening is inferred.",
+    "The V4 browser return is abandonment, not physical extraction. Separate native tests exercise physical extraction.",
+    "The V4 browser does not claim to play the initial Wolf charge spending or a new dose recharge; separate reload browser and native/integration suites cover those contracts.",
+    "Five hurt PNGs are obscured by Pause; the five observation PNGs show actors. The distinction is preserved per file above.",
+    "The historical cargo recipe retains one unattributed generic console 404; only V4 and reload have explicitly empty console error lists here.",
+    "Separate TypeScript, actual Next build, HTTP smoke and GameClient workflow results are owned and reviewed by the publisher; this receipt does not substitute for those proofs."
+  ],
+  "earlierFailuresPreservedSeparately": {
+    "source": "d0029e98450a982659b99e319528736cbfd984e3",
+    "runId": 48792847105,
+    "jobId": 150010161996,
+    "review": "/workspace/scratch/4d274cd880e5/planetary-v4-ci-monitor-20261211/review-d002.json",
+    "note": "The prior favicon attribution failure and earlier incomplete local runs are not retrospectively marked as passed."
+  },
+  "evidenceFiles": {
+    "api": {
+      "path": "/workspace/scratch/4d274cd880e5/planetary-v4-ci-monitor-d1224cc4-20261211/final-api-evidence.json",
+      "bytes": 65701,
+      "sha256": "9ddac5a2c453ec238fa8ed9069572abf4219e11174d90ce88791a985775aed5f"
+    },
+    "rawJobLog": {
+      "path": "/tmp/planetary-v4-ci-d1224cc4-20261211/workflow-job-150030802477.log",
+      "bytes": 185999,
+      "sha256": "ef23147a87ea291c6c47228b32a740df35d29b6f6f986b299d340087aa76d2ab"
+    },
+    "gzipJobLog": {
+      "path": "/workspace/scratch/4d274cd880e5/planetary-v4-ci-monitor-d1224cc4-20261211/workflow-job-150030802477.log.gz",
+      "bytes": 41374,
+      "sha256": "1db16c0839ee15dc211d3425426d5acc22d44969484955225258f23f9bc85d6b"
+    },
+    "downloadManifest": {
+      "path": "/workspace/scratch/4d274cd880e5/planetary-v4-ci-monitor-d1224cc4-20261211/downloaded-file-manifest.json",
+      "bytes": 40705,
+      "sha256": "e364b28f0239aa835617452ccc93fafb7dfd54ec0a37752fbfab722ca167c74b"
+    },
+    "artifactReviews": [
+      {
+        "path": "/workspace/scratch/4d274cd880e5/planetary-v4-ci-monitor-d1224cc4-20261211/regressions-artifact-review.json",
+        "bytes": 998,
+        "sha256": "7d18bf98508a67cfa659300271497db8142bfeaa9699bf494f4819730f71285f"
+      },
+      {
+        "path": "/workspace/scratch/4d274cd880e5/planetary-v4-ci-monitor-d1224cc4-20261211/reload-artifact-review.json",
+        "bytes": 563,
+        "sha256": "814aa552a8f032456d86fa464399c87a14b529e5b755077dc6da59597290420e"
+      },
+      {
+        "path": "/workspace/scratch/4d274cd880e5/planetary-v4-ci-monitor-d1224cc4-20261211/fauna-v4-artifact-review.json",
+        "bytes": 4345,
+        "sha256": "3ee0010d1b5a49148c732427a55a7ca928e9b5a1c0eb17f796a03357fb1f841e"
+      }
+    ]
+  },
+  "actionsDuringThisFinalReview": [
+    "Read official GitHub run, PR and Git commit APIs.",
+    "Read and checksum the already downloaded official artifacts, reports, logs and images.",
+    "Write review evidence outside the repository."
+  ],
+  "noLocalRerun": true,
+  "noWorkflowDispatch": true,
+  "noSourceMutation": true
+}

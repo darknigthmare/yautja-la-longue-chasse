@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
@@ -11,7 +12,9 @@ const tribunal=homeworldQaModelV64(process.cwd(),['honorTribunalV147.ts','spaceR
 
 const source=await readFile(new URL('../app/game/GameClient.tsx',import.meta.url),'utf8'),tree=ts.createSourceFile('GameClient.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 function find(name){let found;function visit(n){if(ts.isVariableDeclaration(n)&&n.name.getText(tree)===name)found=n;ts.forEachChild(n,visit);}visit(tree);assert(found,'actual GameClient declaration '+name);return found;}
-function implementation(name,environment){const decl=find(name),fn=decl.initializer.arguments[0],compiled=ts.transpileModule('const handler='+fn.getText(tree)+';',{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;return runInNewContext('(()=>{'+compiled+';return handler;})()',environment);}
+function implementation(name,environment){
+  attachGameClientPlanetaryWriteV1(environment);
+const decl=find(name),fn=decl.initializer.arguments[0],compiled=ts.transpileModule('const handler='+fn.getText(tree)+';',{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;return runInNewContext('(()=>{'+compiled+';return handler;})()',environment);}
 let route;const played=()=>route??=formationCampaignRoute();let n=0;
 function fixture(save){const key='solo-runtime-v90-'+n++,values=new Map([[key,JSON.stringify(save)]]),screens=[],notices=[];let quota=false,afterWrite=false,badRead=false;
  const store={getItem(k){if(k===key&&badRead){badRead=false;throw Error('readback interrupted');}return values.get(k)??null;},setItem(k,v){if(k===key&&quota)throw new DOMException('quota','QuotaExceededError');values.set(k,v);if(k===key&&afterWrite){afterWrite=false;badRead=true;}},removeItem:k=>values.delete(k)};
