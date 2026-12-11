@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 6717,
-  "bytes": 2761302077,
+  "files": 6721,
+  "bytes": 2761388199,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -470,8 +470,8 @@
     },
     {
       "path": "app/dev/recent-additions.ts",
-      "bytes": 16256,
-      "sha256": "62da0b413ae23d5390d573ab04b31bf47646fbb249340c3be8c12cd01b05531f"
+      "bytes": 17626,
+      "sha256": "2193463dca7c6ce6c9f5dd43c2fd3e211c8f6dfe425e9c1b192b08f93d0f3c5d"
     },
     {
       "path": "app/dev/reference-parts-exercise.module.css",
@@ -2020,8 +2020,8 @@
     },
     {
       "path": "app/game/GameClient.tsx",
-      "bytes": 731462,
-      "sha256": "18bdb9e686518d46e01d8539786316d39e75d8485ec1dc75be06c27e39854e39"
+      "bytes": 731921,
+      "sha256": "561e2fb7d477eee4b6e726976cd52791a32517a69dd38ecbaab899b8ba6ecf83"
     },
     {
       "path": "app/game/GameReserveEntryV104.module.css",
@@ -2895,8 +2895,8 @@
     },
     {
       "path": "app/game/HuntCanvas.tsx",
-      "bytes": 1044877,
-      "sha256": "eddf2d475f9d666e42cbda018b67ba9a32ac3dc781ab0a0569f473fc1828d6f6"
+      "bytes": 1047746,
+      "sha256": "1db43369cd690b8b0ecb0c86c2bad7ca0702f44cdc5c7fa23c0871e9d5bd58c5"
     },
     {
       "path": "app/game/HuntFieldAudioContextV275.tsx",
@@ -4005,8 +4005,8 @@
     },
     {
       "path": "app/game/PlanetaryExpeditionV1.tsx",
-      "bytes": 25573,
-      "sha256": "2b4887f20f8a69a137837d70e4fd480b0ba882396cdbb8722d4e2057f277f282"
+      "bytes": 29659,
+      "sha256": "e2b27b4409e857cadfadf3d59566561b3aa26d50897289c793ba065fc1a69c19"
     },
     {
       "path": "app/game/PlayerAnchorage.module.css",
@@ -7214,6 +7214,11 @@
       "sha256": "dd363799cce722ddfee91b20837755bc1a0296f520022f4c1531155dfc96a640"
     },
     {
+      "path": "app/game/huntPlanetaryFaunaSpriteV4.ts",
+      "bytes": 5123,
+      "sha256": "309689447a9af6e6d3339b6f9595a02c1f7f980d731a0967cce5938cc620d10e"
+    },
+    {
       "path": "app/game/huntScoutRenderingV1.ts",
       "bytes": 4648,
       "sha256": "befaeedac31051a52df91e80241be6c22868e7b3c9f218fa7d668075fb1915a5"
@@ -8366,7 +8371,7 @@
     {
       "path": "app/game/save.ts",
       "bytes": 187004,
-      "sha256": "365c5fae0a9e5720c485d03b3a45ab4c07b6c737f2cdad1f6e550b41dc9deaad"
+      "sha256": "8080c7f043c02101adfb8c17ca0d4e2ae4d214f0a62597c88bc03bbcabe8c26a"
     },
     {
       "path": "app/game/ship-level.css",
@@ -11640,8 +11645,8 @@
     },
     {
       "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
-      "bytes": 20277,
-      "sha256": "3091c97783e4c5765fce9b6c39824855988e60b091914af6313708b5da1d9c02"
+      "bytes": 21242,
+      "sha256": "f2723120a8c20cebd695952839175117bc3295c71c8257b5d8465c53396d8556"
     },
     {
       "path": "app/game/systems/huntBloodV270.ts",
@@ -11655,8 +11660,8 @@
     },
     {
       "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
-      "bytes": 39101,
-      "sha256": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc"
+      "bytes": 39886,
+      "sha256": "2674370ad03a56cfc4f8419b507511d6716edf81cc086a33962cfb55005a0c81"
     },
     {
       "path": "app/game/systems/huntCaptureReturnV2.ts",
@@ -13020,8 +13025,8 @@
     },
     {
       "path": "app/game/systems/planetaryCampCargoV1.ts",
-      "bytes": 34103,
-      "sha256": "75cbf3e418caa35c31a1d69f350908407e1e71f151e8fb4b9ed2aa9e76c3602a"
+      "bytes": 35458,
+      "sha256": "55e9f2d04d5871e6e331d92f77eec3bd5f4010b4156db061dd076f6fd582de99"
     },
     {
       "path": "app/game/systems/planetaryCampaignV1.ts",
@@ -13054,14 +13059,24 @@
       "sha256": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c"
     },
     {
+      "path": "app/game/systems/planetaryExpeditionV4.ts",
+      "bytes": 37407,
+      "sha256": "17c55a514a726a93aa2c9ab2fe33995f5585f551f28f5dd417ae8f3e5293a59d"
+    },
+    {
       "path": "app/game/systems/planetaryFaunaV3.ts",
       "bytes": 13971,
       "sha256": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11"
     },
     {
+      "path": "app/game/systems/planetaryFaunaV4.ts",
+      "bytes": 19373,
+      "sha256": "a5bd1082b7c4ed54c5370c5b72d48a882d0a3e6dd6fd8c88d07cc01739123aa2"
+    },
+    {
       "path": "app/game/systems/planetaryJournalV2.ts",
-      "bytes": 1731,
-      "sha256": "dd2ab1980341b53d455015a4afea000a10c64a9e38470a7b100b638ea8ce18d8"
+      "bytes": 2317,
+      "sha256": "e44c6b1760f30d132071d3439d1406e83f3d0a1dbc068ab9272475c52348e80b"
     },
     {
       "path": "app/game/systems/planetaryOrbitCatalogueV1.ts",
@@ -13075,8 +13090,8 @@
     },
     {
       "path": "app/game/systems/planetaryPersistenceV1.ts",
-      "bytes": 5888,
-      "sha256": "b02e04af530a8e48d72db71f09b2db256e6be03ff7eae7e5b9cb4502ab1b63bf"
+      "bytes": 6113,
+      "sha256": "933b5e96a9a146d076947cf97ab9b9f459545b382c8020ecb90b19ad7b3f2014"
     },
     {
       "path": "app/game/systems/planetaryRegionsV2.ts",
@@ -13092,6 +13107,11 @@
       "path": "app/game/systems/planetarySceneCheckpointV3.ts",
       "bytes": 10493,
       "sha256": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d"
+    },
+    {
+      "path": "app/game/systems/planetarySceneCheckpointV4.ts",
+      "bytes": 11336,
+      "sha256": "524c7d4dbebcf4dce4ddf6be8245b61de92808e4437ea8e4bf53122bcd90f2d3"
     },
     {
       "path": "app/game/systems/platformCollision.ts",
@@ -14140,8 +14160,8 @@
     },
     {
       "path": "app/game/types.ts",
-      "bytes": 42282,
-      "sha256": "e08e26513a6324097e1ab21ecfda2986d83a3fc029e00987a619668a88c43682"
+      "bytes": 42465,
+      "sha256": "e8bdaaad96b5b69033dd19175eff6500e48ab8d1a946f52286200dc13acc546e"
     },
     {
       "path": "app/game/useGeneratedWarCatalogV102.ts",

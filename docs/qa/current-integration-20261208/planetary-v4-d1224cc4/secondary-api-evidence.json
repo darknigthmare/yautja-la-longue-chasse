@@ -1,0 +1,928 @@
+{
+  "retrievedAtUtc": "2026-12-11T14:32:32.422Z",
+  "purpose": "Independent secondary review of official d122 candidate; read-only API calls",
+  "retrieval": {
+    "sourceCommit": "github_fetch git/commits/d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "sourceRootTree": "github_fetch git/trees/b9052af701fee374930a1cb3e7beb37f3e7b178e",
+    "artifacts": "github_fetch_workflow_run_artifacts 48798757627",
+    "jobs": "github_fetch_workflow_run_jobs 48798757627"
+  },
+  "sourceCommit": {
+    "sha": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "node_id": "C_kwDOTcpPaNoAKGQxMjI0Y2M0YTJiMjBkZTQ0ZGY5OTcyYzY2M2ZlMjNhMTk5YjA1NTI",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d1224cc4a2b20de44df9972c663fe23a199b0552",
+    "author": {
+      "name": "darknigthmare",
+      "email": "chuckykill@hotmail.fr",
+      "date": "2026-12-11T14:05:55Z"
+    },
+    "committer": {
+      "name": "darknigthmare",
+      "email": "chuckykill@hotmail.fr",
+      "date": "2026-12-11T14:05:55Z"
+    },
+    "tree": {
+      "sha": "b9052af701fee374930a1cb3e7beb37f3e7b178e",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/b9052af701fee374930a1cb3e7beb37f3e7b178e"
+    },
+    "message": "fix(planets): narrow saved contacts and fixture routes",
+    "parents": [
+      {
+        "sha": "d0029e98450a982659b99e319528736cbfd984e3",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/d0029e98450a982659b99e319528736cbfd984e3",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d0029e98450a982659b99e319528736cbfd984e3"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "sourceRootTree": {
+    "sha": "b9052af701fee374930a1cb3e7beb37f3e7b178e",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/b9052af701fee374930a1cb3e7beb37f3e7b178e",
+    "tree": [
+      {
+        "path": ".agents",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ce435cf9f1a7af6d416f4b08c3211aad5ae0e98c",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/ce435cf9f1a7af6d416f4b08c3211aad5ae0e98c"
+      },
+      {
+        "path": ".ai-tools",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a4f385825f86b2f5d376cfbbad2affbeb8aa855c",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/a4f385825f86b2f5d376cfbbad2affbeb8aa855c"
+      },
+      {
+        "path": ".claude",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "564c31d46917a23235757ecf5303829250ae437d",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/564c31d46917a23235757ecf5303829250ae437d"
+      },
+      {
+        "path": ".external-sources",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b1c73e2b23f830a8dfa760a5a31b7a852410a2b7",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/b1c73e2b23f830a8dfa760a5a31b7a852410a2b7"
+      },
+      {
+        "path": ".gitattributes",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6d8d6b98590f57391f74ee30ceb7963e22fd6f53",
+        "size": 1795,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/6d8d6b98590f57391f74ee30ceb7963e22fd6f53"
+      },
+      {
+        "path": ".github",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e6530a9c26ef879873a4ea1df56b17a678aca12f",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/e6530a9c26ef879873a4ea1df56b17a678aca12f"
+      },
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "652b439eb7cbf32fe621a42a34f71efaeaa96e0d",
+        "size": 2047,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/652b439eb7cbf32fe621a42a34f71efaeaa96e0d"
+      },
+      {
+        "path": ".gitmodules",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "69761af5d356bbb85ab6fa399ad107e70d1d8c7d",
+        "size": 633,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/69761af5d356bbb85ab6fa399ad107e70d1d8c7d"
+      },
+      {
+        "path": ".openai",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "4acd47b85fe270bed5004fc41745ef488efe4f69",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/4acd47b85fe270bed5004fc41745ef488efe4f69"
+      },
+      {
+        "path": ".vercelignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "503e6b9c384d2d4ba1e668eb836b2419eb7dc8b2",
+        "size": 1979,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/503e6b9c384d2d4ba1e668eb836b2419eb7dc8b2"
+      },
+      {
+        "path": ".worktreeinclude",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "65968cdff0196416fb4b044cdce516f1d75afaab",
+        "size": 417,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/65968cdff0196416fb4b044cdce516f1d75afaab"
+      },
+      {
+        "path": "AGENTS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5bd5902696d6b4403e9c154933edf6d53a23c8e0",
+        "size": 4263,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/5bd5902696d6b4403e9c154933edf6d53a23c8e0"
+      },
+      {
+        "path": "CLAUDE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a1200b5803716ecb3ac1218c48f16ad882a0fc57",
+        "size": 4352,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/a1200b5803716ecb3ac1218c48f16ad882a0fc57"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7f87391df3cacf677f19243ec0931bcb10c8f190",
+        "size": 19927,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/7f87391df3cacf677f19243ec0931bcb10c8f190"
+      },
+      {
+        "path": "app",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "bd2af478e1c57338e061749391c6b8347c7eddf6",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/bd2af478e1c57338e061749391c6b8347c7eddf6"
+      },
+      {
+        "path": "archives",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "47dd7bc6ffaf50d6d61e85c2131890a472e5cfa6",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/47dd7bc6ffaf50d6d61e85c2131890a472e5cfa6"
+      },
+      {
+        "path": "art-source",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "dbe5aedea137023fa88c163b3da01824af21ff93",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/dbe5aedea137023fa88c163b3da01824af21ff93"
+      },
+      {
+        "path": "assets",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a80af532b7c254a369d71848f712304b0edd390c",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/a80af532b7c254a369d71848f712304b0edd390c"
+      },
+      {
+        "path": "build",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e4caf579c58061db70eac981f9475c4b07b702f8",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/e4caf579c58061db70eac981f9475c4b07b702f8"
+      },
+      {
+        "path": "content",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "93bfb49bd95a085842f101477fef866b241f549e",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/93bfb49bd95a085842f101477fef866b241f549e"
+      },
+      {
+        "path": "db",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "3292512192d38a154f3085afbc831fa0d5c10078",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/3292512192d38a154f3085afbc831fa0d5c10078"
+      },
+      {
+        "path": "design-qa.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5685cbd56f4b5b129c4aa709c3968b27496ff127",
+        "size": 3035,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/5685cbd56f4b5b129c4aa709c3968b27496ff127"
+      },
+      {
+        "path": "design",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "982b24c04f7641deae8ab1a497d1e3cd54cc5830",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/982b24c04f7641deae8ab1a497d1e3cd54cc5830"
+      },
+      {
+        "path": "desktop",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "b65b3e06e6cc91b8619f895ff73f3c89c7516ed7",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/b65b3e06e6cc91b8619f895ff73f3c89c7516ed7"
+      },
+      {
+        "path": "dlc",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e8db49ae29d376349a1157ea3d2b40c6c55afb21",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/e8db49ae29d376349a1157ea3d2b40c6c55afb21"
+      },
+      {
+        "path": "docs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c39d6ff820e5a2f0f0c1ad1d0460956a26d70cc2",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/c39d6ff820e5a2f0f0c1ad1d0460956a26d70cc2"
+      },
+      {
+        "path": "drizzle.config.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c2b2f34376984744343453838ce66658ad9d9b6a",
+        "size": 148,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/c2b2f34376984744343453838ce66658ad9d9b6a"
+      },
+      {
+        "path": "drizzle",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "94094670afd3a1249945ed806f797828b31ae5fd",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/94094670afd3a1249945ed806f797828b31ae5fd"
+      },
+      {
+        "path": "eslint.config.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3673e524f355a53b40589cbce82eed1e35d044d9",
+        "size": 3839,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/3673e524f355a53b40589cbce82eed1e35d044d9"
+      },
+      {
+        "path": "examples",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e987e3414dd5725d636da9be199bbb35bc0fc640",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/e987e3414dd5725d636da9be199bbb35bc0fc640"
+      },
+      {
+        "path": "next.config.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fcf676861a702c5d12075fcc37dd66e363159039",
+        "size": 1775,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/fcf676861a702c5d12075fcc37dd66e363159039"
+      },
+      {
+        "path": "outputs",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "22f3dc1a0daa0644d9dcdbf7c2fef09a1386a59c",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/22f3dc1a0daa0644d9dcdbf7c2fef09a1386a59c"
+      },
+      {
+        "path": "package-lock.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7f2e99740b4466cd8494d48c5457d92cccd5d0c2",
+        "size": 392816,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/7f2e99740b4466cd8494d48c5457d92cccd5d0c2"
+      },
+      {
+        "path": "package.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c0ea5d23fa26ed10b5bb96a18bac4831bb2f9aa0",
+        "size": 14564,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/c0ea5d23fa26ed10b5bb96a18bac4831bb2f9aa0"
+      },
+      {
+        "path": "postcss.config.mjs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "61e36849cf7cfa9f1f71b4a3964a4953e3e243d3",
+        "size": 94,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/61e36849cf7cfa9f1f71b4a3964a4953e3e243d3"
+      },
+      {
+        "path": "production",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "25e26b82fbd28adb8690eb6b3b9cadd92f1a4c35",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/25e26b82fbd28adb8690eb6b3b9cadd92f1a4c35"
+      },
+      {
+        "path": "project.yaml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "008e93e66785f1ae79c287fc3e0a528e2ebe1fea",
+        "size": 1323,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/008e93e66785f1ae79c287fc3e0a528e2ebe1fea"
+      },
+      {
+        "path": "proxy.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ffaac7288a454aba120944a161a390381ec8e19",
+        "size": 677,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/2ffaac7288a454aba120944a161a390381ec8e19"
+      },
+      {
+        "path": "public",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "22c65f0e6c254737f85146085ddfaa857337ff5f",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/22c65f0e6c254737f85146085ddfaa857337ff5f"
+      },
+      {
+        "path": "scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ee8bee28b35c2de6c39dfe13a5aa2bbe594f974c",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/ee8bee28b35c2de6c39dfe13a5aa2bbe594f974c"
+      },
+      {
+        "path": "studio-tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9ab38fc0a4b0862f4773bece9609f61fea917d85",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/9ab38fc0a4b0862f4773bece9609f61fea917d85"
+      },
+      {
+        "path": "supabase",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "9e57f38a74bfce8057c7e4e7f72303c2c45c41c9",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/9e57f38a74bfce8057c7e4e7f72303c2c45c41c9"
+      },
+      {
+        "path": "tests",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1fec3bce51d2241b2a0c1fcd01854f399169ea6d",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/1fec3bce51d2241b2a0c1fcd01854f399169ea6d"
+      },
+      {
+        "path": "tools",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "59a036c2bc344410efe9082c2b644970973f61ef",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/59a036c2bc344410efe9082c2b644970973f61ef"
+      },
+      {
+        "path": "tsconfig.biomask-fit-v1.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b02767734efdd65c451924c6b08775c237d7ad1",
+        "size": 776,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/2b02767734efdd65c451924c6b08775c237d7ad1"
+      },
+      {
+        "path": "tsconfig.clan-field-20261103.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d7975b61e38e00d72804991281eaa7f272a56b48",
+        "size": 355,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/d7975b61e38e00d72804991281eaa7f272a56b48"
+      },
+      {
+        "path": "tsconfig.clan-war-rts25d-v241.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee9862e6416f0cca2ecf684b2d50645dadfff141",
+        "size": 997,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/ee9862e6416f0cca2ecf684b2d50645dadfff141"
+      },
+      {
+        "path": "tsconfig.clan-war-rts25d-v242.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0d91950a6d5c1b8eec5d39fc408387d43bfe13b7",
+        "size": 1068,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/0d91950a6d5c1b8eec5d39fc408387d43bfe13b7"
+      },
+      {
+        "path": "tsconfig.clan-war-rts25d-v243.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a00292c7dc3f6271713745bbc5703d57a4457dae",
+        "size": 1155,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/a00292c7dc3f6271713745bbc5703d57a4457dae"
+      },
+      {
+        "path": "tsconfig.clan-war-v126.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b2d9599f5d44169db31f4f488b0a1eaa0c68950e",
+        "size": 575,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/b2d9599f5d44169db31f4f488b0a1eaa0c68950e"
+      },
+      {
+        "path": "tsconfig.clan-war-v127.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ba3a50bb57ce8f46d47b734a05f544d844158634",
+        "size": 653,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/ba3a50bb57ce8f46d47b734a05f544d844158634"
+      },
+      {
+        "path": "tsconfig.clan-war-v128.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b719dd20e42ae829f4a1ca9facf21a6779a4b09c",
+        "size": 346,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/b719dd20e42ae829f4a1ca9facf21a6779a4b09c"
+      },
+      {
+        "path": "tsconfig.clan-war-v129.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "915ec6344a432eb128cd84f4a20f16b9f47a65af",
+        "size": 403,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/915ec6344a432eb128cd84f4a20f16b9f47a65af"
+      },
+      {
+        "path": "tsconfig.clan-war-v131.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "810c8f2f65323ef1e8627e8f8abee251c52a4770",
+        "size": 617,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/810c8f2f65323ef1e8627e8f8abee251c52a4770"
+      },
+      {
+        "path": "tsconfig.clan-war-v133.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "59b95bda722c90c4c927465af4cb28cf699b0a4e",
+        "size": 425,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/59b95bda722c90c4c927465af4cb28cf699b0a4e"
+      },
+      {
+        "path": "tsconfig.clan-war-v135.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57916c3aad701273b4ec64e2232d0c24ae45f1fb",
+        "size": 451,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/57916c3aad701273b4ec64e2232d0c24ae45f1fb"
+      },
+      {
+        "path": "tsconfig.clan-war-v136.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "46c71dbc276d46c34d3fc6d7bc80d47e883f6399",
+        "size": 458,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/46c71dbc276d46c34d3fc6d7bc80d47e883f6399"
+      },
+      {
+        "path": "tsconfig.clan-war-v137.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "103069fc270843b744815b3e645101732b7eb588",
+        "size": 458,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/103069fc270843b744815b3e645101732b7eb588"
+      },
+      {
+        "path": "tsconfig.clan-war-v138.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3939c665c1415fee21463c14f9c6fb4842f5f4ae",
+        "size": 562,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/3939c665c1415fee21463c14f9c6fb4842f5f4ae"
+      },
+      {
+        "path": "tsconfig.clan-war-v139.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6a6fc35a8dda7dc00ce0086e6c3ed7b9ac1b5a36",
+        "size": 544,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/6a6fc35a8dda7dc00ce0086e6c3ed7b9ac1b5a36"
+      },
+      {
+        "path": "tsconfig.clan-war-v140.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "07d5e5ae53319d240db9f1c932d310ee58ab519c",
+        "size": 838,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/07d5e5ae53319d240db9f1c932d310ee58ab519c"
+      },
+      {
+        "path": "tsconfig.clan-war-v141.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d7fcaa2c5758196596fa8e7b02650c702681a90d",
+        "size": 898,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/d7fcaa2c5758196596fa8e7b02650c702681a90d"
+      },
+      {
+        "path": "tsconfig.clan-war-v142.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "52e7c84fa41a27cf49d2d3d1d0cc22b1ae1281ea",
+        "size": 1094,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/52e7c84fa41a27cf49d2d3d1d0cc22b1ae1281ea"
+      },
+      {
+        "path": "tsconfig.clan-war-v143.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d2bd73857a8fcdb879382db204662440df2c944e",
+        "size": 1287,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/d2bd73857a8fcdb879382db204662440df2c944e"
+      },
+      {
+        "path": "tsconfig.clan-war-v144.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ca065c4de0a0005813c9814f19a8d30f660af15",
+        "size": 1693,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/2ca065c4de0a0005813c9814f19a8d30f660af15"
+      },
+      {
+        "path": "tsconfig.clan-war-v145.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "179a0adf0d8d9a173ab009cd34f943cdc1fcdadb",
+        "size": 1672,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/179a0adf0d8d9a173ab009cd34f943cdc1fcdadb"
+      },
+      {
+        "path": "tsconfig.clan-war-v146.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8405a34f8d816926f8e84fe1c039ce365e83a016",
+        "size": 1773,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/8405a34f8d816926f8e84fe1c039ce365e83a016"
+      },
+      {
+        "path": "tsconfig.clan-war-v147.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0dcc20484d776e63328f22eaa2a14441a0061009",
+        "size": 1929,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/0dcc20484d776e63328f22eaa2a14441a0061009"
+      },
+      {
+        "path": "tsconfig.clan-war-v152.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "214b18ca38eca93379d576203aa084819c6de07f",
+        "size": 1786,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/214b18ca38eca93379d576203aa084819c6de07f"
+      },
+      {
+        "path": "tsconfig.clan-war-variants-v120.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cb60889aa8ce67100948d32114b9fd22b75eac50",
+        "size": 345,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/cb60889aa8ce67100948d32114b9fd22b75eac50"
+      },
+      {
+        "path": "tsconfig.freeroam-v246.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96bcc382ce46704c9ead80b779f7d043af776cea",
+        "size": 3320,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/96bcc382ce46704c9ead80b779f7d043af776cea"
+      },
+      {
+        "path": "tsconfig.freeroam-v253.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "941aaeb5036e6bcd95a59e35710dee9a8f43b7cc",
+        "size": 1047,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/941aaeb5036e6bcd95a59e35710dee9a8f43b7cc"
+      },
+      {
+        "path": "tsconfig.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "68d47ab7e92e05354c6c37a6ae71ece5ae33a879",
+        "size": 985,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/68d47ab7e92e05354c6c37a6ae71ece5ae33a879"
+      },
+      {
+        "path": "tsconfig.main-rts-integration.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "906801a7db0bdc373fdc27f2c62db4900199453c",
+        "size": 245,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/906801a7db0bdc373fdc27f2c62db4900199453c"
+      },
+      {
+        "path": "types",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "f5f5c5ecbe26096d22b84cb2affd9f1f6147d5ba",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/f5f5c5ecbe26096d22b84cb2affd9f1f6147d5ba"
+      },
+      {
+        "path": "vercel.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "299847552a0de5cff806e73a7f7b46b144ade264",
+        "size": 441,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/299847552a0de5cff806e73a7f7b46b144ade264"
+      },
+      {
+        "path": "vite.config.ts",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d4119815c243a853e091180c96c6c72a85e1e2d9",
+        "size": 2908,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs/d4119815c243a853e091180c96c6c72a85e1e2d9"
+      },
+      {
+        "path": "worker",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "534262246ef7d02635110a3989accfbd8a3494c9",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/534262246ef7d02635110a3989accfbd8a3494c9"
+      }
+    ],
+    "truncated": false
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 16530656146,
+        "name": "asset-raccords-runtime-d1224cc4a2b20de44df9972c663fe23a199b0552",
+        "size_in_bytes": 1312444,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16530656146",
+        "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16530656146/zip",
+        "expired": false,
+        "created_at": "2026-12-11T14:19:10Z",
+        "expires_at": "2027-01-10T14:19:09Z",
+        "updated_at": "2026-12-11T14:19:10Z",
+        "digest": "sha256:c0fcabbb4dfcc68fdda5bfeb122051370c53d7d78d50b388924768c681e748ab",
+        "workflow_run": {
+          "id": 48798757627,
+          "repository_id": 1305104232,
+          "head_repository_id": 1305104232,
+          "head_branch": "feature/planetes-vivantes-suite-20261210",
+          "head_sha": "d1224cc4a2b20de44df9972c663fe23a199b0552"
+        }
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 150030798613,
+        "name": "Official current runtime candidate and required inventory check",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 48798757627,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout the exact source head and bounded current inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Materialize exact official paths and preserve historical public bytes",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install the unchanged dependency lock without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Check bounded candidate receipts and input scope before production",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Check merged optics, voices, carcass transport and physical signatures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Hydrate the exact current V19 pairs and original batch before the official snapshot",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Generate the candidate only through the official V113 program",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Reproduce the candidate and fingerprint the exact current source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "State the generation-only qualification boundary",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 11
+          },
+          {
+            "name": "Preserve the official bytes, generator receipt and materialization pins",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Require the committed current inventory to match the official generator",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 13
+          },
+          {
+            "name": "Post Node 22",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 25
+          },
+          {
+            "name": "Post Checkout the exact source head and bounded current inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          }
+        ]
+      },
+      {
+        "id": 150030799432,
+        "name": "Equipment continuity, physical support bindings and native browser evidence",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 48798757627,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout the exact source head",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Materialize exact official current inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install the unchanged dependency lock without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Materialize only available V19 pairs and native adjacent-suite imagery",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Prepare exact GameClient resources without claiming a browser pass",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Prepare only the physical support images resolved by current production exports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Fingerprint the current source before qualification",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Generate Next types and check the whole application",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Strict lint of changed presentation, registry, test and QA sources",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Execute current parent rendering, real selectors and adjacent regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Materialize exact DLC inputs and every declared native PIT pack",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Build the actual Next production application",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 14
+          },
+          {
+            "name": "Smoke the compiled Next HTTP server and required resources",
+            "status": "pending",
+            "conclusion": null,
+            "number": 15
+          },
+          {
+            "name": "Verify real Next delivery of the City and Jungle gauntlet sources",
+            "status": "pending",
+            "conclusion": null,
+            "number": 16
+          },
+          {
+            "name": "Play the real GameClient equipment continuity journeys",
+            "status": "pending",
+            "conclusion": null,
+            "number": 17
+          },
+          {
+            "name": "Render actual rigid support plans and record flexible binding metadata separately",
+            "status": "pending",
+            "conclusion": null,
+            "number": 18
+          },
+          {
+            "name": "Replay the original 2026-11-20 regression recipe on its unchanged historical baseline",
+            "status": "pending",
+            "conclusion": null,
+            "number": 19
+          },
+          {
+            "name": "Fingerprint final source and reject tracked changes from verification",
+            "status": "pending",
+            "conclusion": null,
+            "number": 20
+          },
+          {
+            "name": "Preserve raw receipts, dated historical regression failures and original captures",
+            "status": "pending",
+            "conclusion": null,
+            "number": 21
+          },
+          {
+            "name": "Post Node 22",
+            "status": "pending",
+            "conclusion": null,
+            "number": 41
+          },
+          {
+            "name": "Post Checkout the exact source head",
+            "status": "pending",
+            "conclusion": null,
+            "number": 42
+          }
+        ]
+      }
+    ]
+  }
+}

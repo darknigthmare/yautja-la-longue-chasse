@@ -1,611 +1,566 @@
 {
   "schemaVersion": 1,
   "status": "ADMITTED_FOR_CURRENT_INTEGRATION",
-  "reviewedAtUtc": "2026-12-11T12:07:11.350149+00:00",
-  "sourceCommit": "359cec2608c572e363d158f4eb7e42177fb87166",
-  "sourceTree": "573c232f6075cb2fe12ad6651afbdddae23a7c33",
-  "sourceAppTree": "17a5e08f0600498f49af30dc5dcc16878ad19d5b",
+  "reviewedAtUtc": "2026-12-11T14:57:18.589915+00:00",
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "sourceTree": "b9052af701fee374930a1cb3e7beb37f3e7b178e",
+  "sourceAppTree": "bd2af478e1c57338e061749391c6b8347c7eddf6",
   "sourcePullRequest": 322,
-  "admissionDirectParent": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "admissionDirectParent": "d1224cc4a2b20de44df9972c663fe23a199b0552",
   "onlyAdmissionFolderChangedAfterGeneration": true,
   "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
-  "previousGenerationSource": "323774a60313772dfe65fc0eaafb34eeff3630ad",
-  "previousAdmissionCommit": "b281d31fac0823dd44636b9988153128db9fb7dd",
-  "previousAdmission": "history/323774a6/admission.json",
+  "previousGenerationSource": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "previousAdmissionCommit": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+  "previousAdmission": "history/359cec26/admission.json",
   "rootReview": "root-review.json",
-  "primaryReview": "camp-reload-359cec26/primary-candidate-review.json",
-  "secondaryReview": "camp-reload-359cec26/secondary-candidate-review.json",
+  "primaryReview": "planetary-v4-d1224cc4/primary-candidate-review.json",
+  "secondaryReview": "planetary-v4-d1224cc4/secondary-candidate-review.json",
   "candidate": {
     "path": "runtime-inputs.json",
-    "bytes": 1301654,
-    "sha256": "779c42cba2c86d9c86953841108795ae075d47d725ede61b4ba756c879b4166c",
-    "gitBlob": "6857a09036712e6fdcff28fc0310cce57bdb9c7d",
-    "runtimeFiles": 6717,
-    "runtimeBytes": 2761302077,
+    "bytes": 1302358,
+    "sha256": "f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514",
+    "gitBlob": "3567c83a5d3f8b19b3d7a98255f8f387e4fb3a68",
+    "runtimeFiles": 6721,
+    "runtimeBytes": 2761388199,
     "exactZipMember": true,
     "reserialized": false
   },
   "comparisonToPreviousAdmission": {
-    "added": 0,
-    "modified": 5,
+    "added": 4,
+    "modified": 11,
     "removed": 0,
-    "identicalInventoryRowsAndGitObjects": 6712,
+    "identicalInventoryRowsAndGitObjects": 6706,
     "unchangedPublicEntries": 1796,
     "scopeAndBaselineIdentical": true,
-    "allFiveSourceBlobsVerified": true,
-    "allApplicationFilesIncluded": true
+    "allFifteenSourceBlobsVerified": true,
+    "allApplicationFilesIncluded": true,
+    "canonicalInventoryIsNotAllRepositoryPNGs": true
   },
   "officialGeneration": {
-    "runId": 48769284754,
+    "runId": 48798757627,
     "runAttempt": 1,
-    "jobId": 149928950765,
-    "artifactId": 16519706915,
+    "jobId": 150030798613,
+    "artifactId": 16530656146,
     "producerExitCode": 0,
     "overallJobConclusion": "failure",
     "inventoryCheckExitCode": 1,
-    "postAdmissionCommitCheck": "PENDING_ON_DOCUMENTARY_COMMIT"
+    "postAdmissionCommitCheck": "PENDING_ON_FINAL_DOCUMENTARY_HEAD"
   },
   "generatorReceipt": {
     "path": "runtime-generator-receipt.json",
-    "kind": "DERIVED_FROM_OFFICIAL_CI_LOG_AND_DOWNLOADED_ARTIFACT",
-    "rawReceiptInArtifact": false,
+    "kind": "EXACT_OFFICIAL_ARTIFACT_MEMBER",
+    "rawReceiptInArtifact": true,
     "receiptBytesPreservedAfterIndependentReview": true,
     "statusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED"
   },
   "previousAdmissionArchivedByteForByte": {
     "path": "previous-admission-archive.json",
     "files": 43,
-    "bytes": 17603244
+    "bytes": 17616903
   },
   "earlierAdmissionHistoryPreservedByteForByte": true,
+  "unchangedNestedEvidenceFiles": 1094,
   "historical20261103InventoryUntouched": true,
   "postAdmissionV274Untouched": true,
   "admissionFolderExcludedFromInventory": true,
   "runtimeInputsAndGateSourcesUnchangedByThisAdmission": true,
-  "fullPrQualification": "PENDING_POST_ADMISSION_CHECK_AND_REMAINING_REQUIRED_QUALIFICATION",
+  "fullPrQualification": "SOURCE_QUALIFIED_PENDING_POST_ADMISSION_INVENTORY_CHECK",
   "humanArtReview": "NOT_GRANTED_BY_THIS_ADMISSION",
   "runtimeGameplayExecutedByThisAdmission": false,
-  "sourceCiEvidence": "camp-reload-359cec26/source-ci-summary.json",
+  "sourceCiEvidence": "planetary-v4-d1224cc4/source-ci-summary.json",
+  "plannedDocumentarySuccessor": {
+    "scope": "Four campaign Markdown notes only, outside canonical inputs",
+    "admissionFolderUnchanged": true,
+    "runtimeInputsUnchanged": true,
+    "firstOfficialCheckTarget": "FINAL_DOCUMENTARY_HEAD",
+    "guardReview": "planetary-v4-d1224cc4/documentary-successor-guard-review.json"
+  },
   "evidenceFiles": [
     {
       "path": "README.md",
-      "bytes": 4355,
-      "sha256": "ac3ce6ca7c92c4cc46042bf75d92c339a2cd0c509b7f042fe226b4be5097ad4c",
-      "gitBlob": "09b35f7dd0201c9eac673a6f89a8691eea8404b9"
-    },
-    {
-      "path": "camp-reload-359cec26/README.md",
-      "bytes": 2926,
-      "sha256": "617502021f6ed620aa72a7b35fd5c099a99e5668ec04be98b3ead601107530db",
-      "gitBlob": "41712a0b5102e24ca68a8640b622c4aec2ea1dbd"
-    },
-    {
-      "path": "camp-reload-359cec26/admission-preparation-source.json",
-      "bytes": 583,
-      "sha256": "c4a52221c51879cee31ff165078e2852b0342fabc70c56870d83988216f3c1ac",
-      "gitBlob": "eba407b4f668aefdd7450b06eee5dcf9c8edf3a0"
-    },
-    {
-      "path": "camp-reload-359cec26/artifact-extraction.json",
-      "bytes": 605,
-      "sha256": "612db4c67259d29cb87080c47308c4dce22f68922ed2654e5125b9e2fddde3a2",
-      "gitBlob": "79e4a18de94fe5419d49a6075020a30879cadb7f"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/browser-source-binding-review.json",
-      "bytes": 91802,
-      "sha256": "aa341aa9f94d6cdc72261d91947147cc7ddc366418e9f217f2f64de545d42ab7",
-      "gitBlob": "a24fc8c74f5f7d10a9165e42d4ddf859d2f6270f"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/browser-version.txt.gz",
-      "bytes": 49,
-      "sha256": "c0848c0b7ee6ecf1cb8ae8a7e67d1ab29d01198fa4878baee2f416b1480e8410",
-      "gitBlob": "c19dc7da82953712f57c86cfa88059e19a030273"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/camp-cargo-v1--report.json.gz",
-      "bytes": 52345,
-      "sha256": "11607bf74d8fd2cc59c58a640823a848b06e7b30bd42b4613742f0c9006fc4e4",
-      "gitBlob": "5dfff603eab68ef84b08cb81d7c001731b4474a7"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/direct-next-final-evidence.json",
-      "bytes": 14522,
-      "sha256": "a75b8f5b58b66b764ceefd89ffba79554310c3b6676e4d5d2de07e22afa58d8b",
-      "gitBlob": "a07fb0e39e1bdd2d66949f30fbad0e9fad7ae20e"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/direct-next-job.log.gz",
-      "bytes": 256214,
-      "sha256": "089e58e51e5ad4db9c0878f700bb80d07b55a6c5e476aa94a317c501e0e47f9b",
-      "gitBlob": "f6edf731e5f9d94d92a62182b01ffb063acfe98d"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/direct-next-stage-snapshot.json",
-      "bytes": 14326,
-      "sha256": "6766b75cc6c81bc65549baaa5b394e76c70a4908975da73786c241fe5a55a096",
-      "gitBlob": "e7d6e74c0791333c5a08be82cd4eae57fd7058d5"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/fauna-ui-v3--report.json.gz",
-      "bytes": 55443,
-      "sha256": "5ac2b04985112a4b51a880031f6e13b865d1dd12d553d8350d22c0b8d23cb76f",
-      "gitBlob": "b9dda79de47dc4958667e2e5dd76599579f34110"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/node-version.txt",
-      "bytes": 9,
-      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
-      "gitBlob": "22fbfc060a4e628c604aabc07ac2f2a5fdc51fb6"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/npm-version.txt",
-      "bytes": 8,
-      "sha256": "acb90e420303a6e949fec90f74faf64cc372894b3964e310a261689b898f41b0",
-      "gitBlob": "dd8634530ddecc4beb3e6692d9f9bc0d211839b9"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/official-api-evidence.json",
-      "bytes": 22034,
-      "sha256": "bfb133c911229287df0d957742ebfa11dd8c40dad36425a8b5cf76a18951e31c",
-      "gitBlob": "77765f2ee0afa34e7a48c83096839f45edebf8ad"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-art-v1.junit.xml.gz",
-      "bytes": 493,
-      "sha256": "2259956d2b44975e008afd85b65cfb86a5d6fe4e5cc1daf796b54af4c9a4bda0",
-      "gitBlob": "191cb704704cc4c1ce087c7e09dc1c59bfbfa159"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-camp-cargo-v1.junit.xml.gz",
-      "bytes": 1171,
-      "sha256": "e60d293b851679e6203faf7b21e0c2656ff38342b73161469bc7f655dc9676b5",
-      "gitBlob": "a3d7495e070382d1a50225179b82de542580e62b"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-camp-level-v2.junit.xml.gz",
-      "bytes": 300,
-      "sha256": "4d60ac4f064e44ee6d3a0c858eb6aed6655a3f8adc3cbb057b59cdf91ad2ce45",
-      "gitBlob": "60cb66b586501d542649404ee1076af0ddf47c23"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-camp-reload-v1.junit.xml.gz",
-      "bytes": 728,
-      "sha256": "6773719f63714b23f3ad8d19140ceefa113c88a82b8109f072f3386a4afe7136",
-      "gitBlob": "c63a4cf5b4cc0746a01d7ecd339f4920a6af1f7b"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-campaign-access-v1.junit.xml.gz",
-      "bytes": 601,
-      "sha256": "0108c89285c83194e29a388625cd7549544a786e5004ce39b1c80551f7604cdd",
-      "gitBlob": "ae966d7f1f83f7362baeca9718238611713984db"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-catalogue-v1.junit.xml.gz",
-      "bytes": 643,
-      "sha256": "8765ddc34bfee083bd1d2c6c3479bb4a017e3f99fb56ba6fa1641b8cdab44a76",
-      "gitBlob": "604895df4cfd5a76cf030cc1309efec329e51075"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-cavern-backdrop-v2.junit.xml.gz",
-      "bytes": 411,
-      "sha256": "8a6f7e9ceb37b01b7c85f600805fb7e4dbaccf6ba43f0c6b5941c93b89ce8a8c",
-      "gitBlob": "66eee3bf1a86bdb3f3385b7c0433852700ebf40b"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-clock-checkpoint-v1.junit.xml.gz",
-      "bytes": 446,
-      "sha256": "be93f70b78b4b568d8255d7add2fdfc32137a4bf551ea89e8c6c7757ef0425a0",
-      "gitBlob": "d2c5d4147e3940ec1021a68840af29eef3327358"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-clock-session-v1.junit.xml.gz",
-      "bytes": 301,
-      "sha256": "4557c8d5df1cf1733d00948a50cea6c442ddd1122ca9fe78d6f52a9eca09c9a2",
-      "gitBlob": "c2571559073b565ff9798e7f78205f018606427d"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-expeditions-v1.junit.xml.gz",
-      "bytes": 1168,
-      "sha256": "989fddd8f330191dfbef900abb7159aa1c7f919b6a9f83dbb051a9738cd7046f",
-      "gitBlob": "ded6cfc619cb88b80cb5d346aedcab3279cecf36"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-fauna-sprites-v3.junit.xml.gz",
-      "bytes": 672,
-      "sha256": "8da389b848458b1f0ce94e872336a46caf8f428aadf341586438624006fbcddb",
-      "gitBlob": "c4a912acb1462dec7bb385ca65830afed0dd6021"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-fauna-v3.junit.xml.gz",
-      "bytes": 815,
-      "sha256": "078130e6f61659e08de410fd7586d9672554c11ef5ba46ffd2b931e5125cf9e3",
-      "gitBlob": "a80f04bb8a9af57f5414c1d48a4cc896500b7107"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-job-log-receipt.json",
-      "bytes": 151,
-      "sha256": "790233c7d655e36da1c6803ae54da7dfa0e3a09ccb9740d0c06d0f63fca7f670",
-      "gitBlob": "38e31476f3e4b38de7b4332b625ed5b71a512314"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-job.log.gz",
-      "bytes": 34741,
-      "sha256": "040e25806192076f3c2dc6f9871aad69e4bfbc3504c6f324a3b62000a0c5338d",
-      "gitBlob": "d4b69720db14e55122e2a4ad70b02f7de063a881"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-journal-save-v2.junit.xml.gz",
-      "bytes": 542,
-      "sha256": "3cf8c954798af764d6d12171e464644c503a0cdbf63454f00adafa8d75dd5bb8",
-      "gitBlob": "4565f611336c75a65fb9d215591f421d6f49da58"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-native-fauna-v3.junit.xml.gz",
-      "bytes": 656,
-      "sha256": "039979b61be09c61a62f3715469a4979b781a4adc8abd6a399d9fa86c0edef88",
-      "gitBlob": "98cdbd584e04766f54a77aac2249ca8dad80e109"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-native-fauna-v3.native.json.gz",
-      "bytes": 1281,
-      "sha256": "9a106466eda1703e2087aff40ee22fc6f09f6cd504b7dd0ab028fb036573ee9b",
-      "gitBlob": "3957534003591ee79a752beb88fe9a22e4709f11"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-native-regions-v2.junit.xml.gz",
-      "bytes": 2914,
-      "sha256": "416110ca0d8846fb6550319d5bb33ab597252a3fd378f6d7fc81db6cbf05f1e5",
-      "gitBlob": "793bd4c9d69d81cec973a81ea6a61ae71008cf0b"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-native-regions-v2.native.json.gz",
-      "bytes": 15533,
-      "sha256": "468dabb9680c71e76757ff1980a5958e48f27ca44aed853f0986197ea8a3799d",
-      "gitBlob": "86ee6f8c5caa41da4eec01b1bf80adf72b5b97fa"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-native-scene-v1.junit.xml.gz",
-      "bytes": 1485,
-      "sha256": "180fd694014fb81fd8a442262a251831662dbb756894764ab4fc1a28c95be1e2",
-      "gitBlob": "af7a5aa2db37e444077e9e4afe0d0e1bc072b702"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-native-scene-v1.native.json.gz",
-      "bytes": 5297,
-      "sha256": "29214c383fa68d7931160f4bbb39fec713812e77534eed1c071b1ed2b54bac36",
-      "gitBlob": "d224ba90b3e84c800248f6e6648b0ca36e60d0f8"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-navigation-live-v1.junit.xml.gz",
-      "bytes": 525,
-      "sha256": "1d4768374f896b34760d62d344e31a895947650c12f33d55bd7f152d5f3663f0",
-      "gitBlob": "7022ff5e41965fdffba3749720b32ec2849e3ffe"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-orbits-v1.junit.xml.gz",
-      "bytes": 541,
-      "sha256": "4c82f3362467193f2ad524dc28d0cf69607c8e92b2a027335195f1d5b3fbbd39",
-      "gitBlob": "d35e2fdb1703822abf7b2ca954e49119cce46525"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-pending-retry-v2.junit.xml.gz",
-      "bytes": 594,
-      "sha256": "f0e5b3f2da9b2d83399dd16a088d988cc095066c425517d1b79eedae201d4a7b",
-      "gitBlob": "9c4399867f879d8f195485b09325b18767853108"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-persistence-v1.junit.xml.gz",
-      "bytes": 625,
-      "sha256": "abb0241b4199b1c75d9dc886dca644dad00a8afb99014b0e916fd6b57b85f676",
-      "gitBlob": "948bbb6a4edccc9f86aec776a888666a957c4897"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-regions-v2.junit.xml.gz",
-      "bytes": 1021,
-      "sha256": "2097c8195500e5e7652ecad34795e68716e26abacc09989a462bd7efc7a40620",
-      "gitBlob": "44d3600d67eb63033e4385f73531ed8be3b6da29"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-replacement-guards-v1.junit.xml.gz",
-      "bytes": 473,
-      "sha256": "6bb4167ff9487b9a8de54678691fef7fade56687af40932779b9883b1eedcb53",
-      "gitBlob": "21940910295611bc1ef835444e43158921e07dfc"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-root-dispatch-v3.junit.xml.gz",
-      "bytes": 605,
-      "sha256": "bff4ae9762afdb3cf9246caeb8a03ecf884447182b2c7ee1c9ee65d8b2f4949c",
-      "gitBlob": "e48c38a5ae065a489a19104d60d7c97dce69605c"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/planetary-routes-v1.junit.xml.gz",
-      "bytes": 462,
-      "sha256": "92b2ebf7b4e95c23c7f6392ed5b5f221a4ce972469de79f3e3477a92e4e25592",
-      "gitBlob": "35e842dd220bf67bd54626bb71af393ce5ebc3ba"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/reload-browser--report.json.gz",
-      "bytes": 51104,
-      "sha256": "8e708094f5a75edc01d5b975dcf72243d50ec10c03306fc64f2b153299f5d162",
-      "gitBlob": "737e7738e3ecfbe3b9923c90c02cf06eebf8c9b7"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/results.tsv",
-      "bytes": 739,
-      "sha256": "6cdbcf49c91c9243c2228fe1e2559b944d376355b5c83262cc228015f29408ea",
-      "gitBlob": "a81328e1896a02c3923ae68ad59f8704cd35adfe"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/second-producer-corroboration.json",
-      "bytes": 12125,
-      "sha256": "11b83ba676dfda6c925d4ebda2d32f5a9a6148307efa1dc009bb9baf420d1263",
-      "gitBlob": "f9bfee2198c273ac7a82f523caa60f8b239aa37f"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/second-producer-job.log.gz",
-      "bytes": 15811,
-      "sha256": "c1d246894c894e028edf7767f65d3437ec35b50c64a608ad2c9cd1cb96d99ef6",
-      "gitBlob": "d22bc56b19e92003084f5b0bc03bd5d7d857554e"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/source-commit.txt",
-      "bytes": 41,
-      "sha256": "207a85082d35680d9cebc04b1d1f777054b6c2f132da1f239c82117c9a9c76d5",
-      "gitBlob": "c4a023164c34e584bc1dde62498767a01aa568ef"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/test-files.txt",
-      "bytes": 966,
-      "sha256": "8b2f7172b7cd5b59f0996aedef40fed8619d51821e80f60475a562e01fafb8bc",
-      "gitBlob": "8628d860a2e864c60b98364769134aa3457bccb3"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/v136-merge-cff75193/SHA256SUMS",
-      "bytes": 494,
-      "sha256": "b78405ed53b3f7d42f8a8ff74ad9b40ef1a3612b08dfe88a5f81ad31d45d5191",
-      "gitBlob": "65b52fc95a19f565b67b02ed673bedd3697b042b"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/v136-merge-cff75193/api-commits.json",
-      "bytes": 2512,
-      "sha256": "144d8e80bcce844eb4ab5266a6352466867e0e186ea14233599e137320ae702c",
-      "gitBlob": "40539cf1fc0c02b9bd6cb73d9bc2fcf23891dc17"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/v136-merge-cff75193/api-jobs.json",
-      "bytes": 6628,
-      "sha256": "414a9273e581d2b771a17a700b3fe18d7a7dfca2ba1b38a4b43450e8508ea07a",
-      "gitBlob": "d3863f31f82ec66442b37b8a8956ed553eeae64b"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/v136-merge-cff75193/api-run.json",
-      "bytes": 638,
-      "sha256": "d8dd3876c0c553a1d5ed8a7cccaec51b9faa8656c52a154563421fbab0d4d091",
-      "gitBlob": "975366188d628d6dd1a54f57471b2c5151bbab8d"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/v136-merge-cff75193/job-149928947211.log.gz",
-      "bytes": 74643,
-      "sha256": "1ff0669f098b4ef2cdb343b1fd9deb07090b84a1ebd500cee83223b00b649eb1",
-      "gitBlob": "971e05fd48a4dd003288dd624c39b6bfe9f95c2b"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/v136-merge-cff75193/log-excerpts.txt.gz",
-      "bytes": 897,
-      "sha256": "018651aba1351f7ca9e6890ee7b818d793f0058e4bb6559657a241e130f79f3d",
-      "gitBlob": "9e15d9abfe788f9d054a83a918ea5437420e4a2b"
-    },
-    {
-      "path": "camp-reload-359cec26/ci-source/v136-merge-cff75193/summary.json",
-      "bytes": 3659,
-      "sha256": "0219cd76ce1b9a9a3c64f378c817b12420a2fb4dd86c77e57391ab1fc69e29f0",
-      "gitBlob": "87dc7bd17530b42cba795dc882aae56b6ccd3bf6"
-    },
-    {
-      "path": "camp-reload-359cec26/derive-receipt.mjs",
-      "bytes": 5864,
-      "sha256": "6cd28a22de59e5f187ce156b28fd0d9ea7164d18633adbbfa0f786d2c6aef638",
-      "gitBlob": "53208055fe43421c5958cf2bc4665540f5e46a05"
-    },
-    {
-      "path": "camp-reload-359cec26/derived-receipt-metadata.json",
-      "bytes": 1623,
-      "sha256": "083574f8a5b52244b236e0d13d060f6e96725c800a366670c44dbf4165e5daa4",
-      "gitBlob": "2ae3db69227a9e8d88ac020d28aea7cd8c5694b9"
-    },
-    {
-      "path": "camp-reload-359cec26/expected-source-delta.json",
-      "bytes": 1540,
-      "sha256": "a46def6e227ecc7a34d0672c85868ab4f294c180a0aeab00fb245f09289c817c",
-      "gitBlob": "388d2dcc032c4a2ca8e3857a4feff85be5f8a79e"
-    },
-    {
-      "path": "camp-reload-359cec26/official-api-evidence.json",
-      "bytes": 22527,
-      "sha256": "0a7e1f66715c3b48a64c0a5fc3a9a7db5dfbd714341ece09952e321237d64a89",
-      "gitBlob": "c107fc7c5a241038b3dae6db0ef875d9e1489b5c"
-    },
-    {
-      "path": "camp-reload-359cec26/official-artifact.zip",
-      "bytes": 353066,
-      "sha256": "355659ac242d5ca3222c7c796dc845e2668e2c076a055cbde065ce5df3d032a0",
-      "gitBlob": "5edb4fd883298d0a9b165460c5229452a376f89d"
-    },
-    {
-      "path": "camp-reload-359cec26/official-job-log-receipt.json",
-      "bytes": 174,
-      "sha256": "61286d6fcf1136905d730c32324c518114765a781dd6339c0a1d908c12a29a7a",
-      "gitBlob": "5cf8490012e948c38485fa2e7727a0a9bd8a14fe"
-    },
-    {
-      "path": "camp-reload-359cec26/official-job.log.gz",
-      "bytes": 8770,
-      "sha256": "ac15554ab80a3c8acd6b37240a019f5a5b9621816fa0235e3cd3bcf8e04d4f0e",
-      "gitBlob": "07b8fc97f9db49dcd258b394f29657106d5d1c3b"
-    },
-    {
-      "path": "camp-reload-359cec26/original-artifacts/official-planetary-artifact-16515472942.zip",
-      "bytes": 5704177,
-      "sha256": "de4e54c722ffce51c7e6b17922f492b236b76804eee17dcf219f33071a7b1a10",
-      "gitBlob": "f48f6d2e0e834aca1f7c01c4893b3e0a631bac33"
-    },
-    {
-      "path": "camp-reload-359cec26/original-artifacts/official-reload-artifact-16515852651.zip",
-      "bytes": 1800051,
-      "sha256": "debc2edbdd9d0d36990586e0f65a58395f93030c9de4506bc925e8a862703adc",
-      "gitBlob": "ee56408c90902b23b1ebc4b4386e4b6353c19785"
-    },
-    {
-      "path": "camp-reload-359cec26/parent-b281/official-evidence.json",
-      "bytes": 1055,
-      "sha256": "a3378f74b0ffd6846884985c8e6039891c621507e0ee0bf8acd819fcca407dd6",
-      "gitBlob": "4d8fd4e9d761eac6d88db9f259fab448d6c27fd5"
-    },
-    {
-      "path": "camp-reload-359cec26/parent-b281/pod-final-jobs.json",
-      "bytes": 3332,
-      "sha256": "e31a68ffcafc8768fa2add36ebb02ed3cc7396d2f48c72023256e209aa8babe7",
-      "gitBlob": "81f576989179b76e1a49e7cd1cf6bfade7d0a771"
-    },
-    {
-      "path": "camp-reload-359cec26/parent-b281/pod-job-149916194034.log.gz",
-      "bytes": 51616,
-      "sha256": "6db4c75e5a93fd26b36e4ce9f86ed4af1cfadafabddad19143b31e12fb764ea7",
-      "gitBlob": "7fddb08018658bc90af366af64135d3bfe621f81"
-    },
-    {
-      "path": "camp-reload-359cec26/parent-b281/pod-report.json.gz",
-      "bytes": 32676,
-      "sha256": "03ea90ca2cc25348d23b04c86d5f44189bc44753a562746f6cdd2997520f88be",
-      "gitBlob": "523b9c1ae2262abc048547c28d9a08dbf66bba59"
-    },
-    {
-      "path": "camp-reload-359cec26/parent-b281/summary.json",
-      "bytes": 1243,
-      "sha256": "84ca1a3d1cd7ddde4af1fa374fd679cb51e38f4e20155571ade1eaa1e2723f0c",
-      "gitBlob": "91620bbb611c3551ceeddccd17408b3e78b74076"
-    },
-    {
-      "path": "camp-reload-359cec26/primary-candidate-review.json",
-      "bytes": 7148,
-      "sha256": "e147a4f1577ce7c36cd50d64532a1398f2509d505249f5b31596fff1978b90ef",
-      "gitBlob": "e2940cd27ad596346075940f0655a03bd7ff9121"
-    },
-    {
-      "path": "camp-reload-359cec26/raw-text-packaging.json",
-      "bytes": 1302,
-      "sha256": "b4a8b7f437d7ec71f50156341a8702ea75f5a344d4c73e55f51474bf7a23b371",
-      "gitBlob": "557445cf3ea368d34212b266215aabbb43553f71"
-    },
-    {
-      "path": "camp-reload-359cec26/review-candidate.py",
-      "bytes": 14999,
-      "sha256": "38434a3267bc67d15078da26b34a29527e1b9e80613a5e39908b3aaee5ee0edd",
-      "gitBlob": "436bd18edade7f65988b51e95a574a35806624a8"
-    },
-    {
-      "path": "camp-reload-359cec26/review-input-map.json",
-      "bytes": 1104,
-      "sha256": "c6a1f2c75408f6541e3920aa8d61ca132e0a6ef5eb45b33913f7207d07f36e99",
-      "gitBlob": "0b1fadca830db7c90e70822a8546d837d848ce75"
-    },
-    {
-      "path": "camp-reload-359cec26/root-official-api-evidence.json",
-      "bytes": 24249,
-      "sha256": "9dda99bfdb00a043e39c603fe995abba0b42cf792269b4355164e4ebefd2928e",
-      "gitBlob": "1b7aebe04365620f76d5e7013c8c0b97250a056a"
-    },
-    {
-      "path": "camp-reload-359cec26/root-review-candidate.py",
-      "bytes": 10808,
-      "sha256": "ec47a6bf47c956fe8b4bda85598d633d008708674b912b9696c48a00aebb54c1",
-      "gitBlob": "f94265940ef5e62f6a4e06e394af5415271ff4d2"
-    },
-    {
-      "path": "camp-reload-359cec26/root-review.json",
-      "bytes": 6992,
-      "sha256": "3aa7e95fd3a5db394fd612b752f8faa4166f3a70c83a6c98ac669d27f46f6d35",
-      "gitBlob": "327a538f70e7fb0263d62ee74c3312a4055ce3eb"
-    },
-    {
-      "path": "camp-reload-359cec26/secondary-api-evidence.json.gz",
-      "bytes": 5349,
-      "sha256": "aa142260513c8acc2bb45e05556a6b42f710f3ed98bc4b4dbf2ae7a2babf4221",
-      "gitBlob": "9d6ab083c555a8e007e16176fd9578678d686f8d"
-    },
-    {
-      "path": "camp-reload-359cec26/secondary-candidate-review.json",
-      "bytes": 12061,
-      "sha256": "620be15f0ef9b6b07ae1e1e97b36bbf56fe8f5cae1e408b4be7038d903784b16",
-      "gitBlob": "5a5fa30b1346ecce67859fa9a011e69e80ff7b64"
-    },
-    {
-      "path": "camp-reload-359cec26/secondary-review-candidate.attempt1.py",
-      "bytes": 20282,
-      "sha256": "e1ba59c60b1f2cef2b0202a66de10f79e53ec2e665de04e8d88777b24370ee6e",
-      "gitBlob": "77661af4e2c49fe476ea6cc267d6235fc0b172fc"
-    },
-    {
-      "path": "camp-reload-359cec26/secondary-review-candidate.py",
-      "bytes": 20807,
-      "sha256": "b97c2b5843c159668c4d8ceddf7afc08cf1c14d6e75966959cab4ec76227ef46",
-      "gitBlob": "b7585eb73f9aac0841b4d14a4f247872c49a4de3"
-    },
-    {
-      "path": "camp-reload-359cec26/source-ci-summary.json",
-      "bytes": 8284,
-      "sha256": "446ab61503f15c2e3c68b30be2b577cc06d48089760fabaab0ca2a0bacfad78a",
-      "gitBlob": "08bd931390105f4a86fcdf022e83d57b88498d25"
-    },
-    {
-      "path": "camp-reload-359cec26/source-publication-freeze.json",
-      "bytes": 18418,
-      "sha256": "bf798b9b5da8dc5f3802071ab83e35e2ee86397a669117044bf3bce5449c12fd",
-      "gitBlob": "c46173ea2c051d857c6e43cc382dc47873efa70a"
+      "bytes": 4717,
+      "sha256": "d1795bf979e369c2ce7844e3bd504c35a79e0d4e55a8a92c682dcd885299bc90",
+      "gitBlob": "4cd4878e52f138bc5adee4ae25b29c819de9d57f"
     },
     {
       "path": "candidate-git-byte-review.json",
-      "bytes": 12061,
-      "sha256": "620be15f0ef9b6b07ae1e1e97b36bbf56fe8f5cae1e408b4be7038d903784b16",
-      "gitBlob": "5a5fa30b1346ecce67859fa9a011e69e80ff7b64"
+      "bytes": 25221,
+      "sha256": "fbff9aa5038af1745b37c21e758c83f9fb6227e6c9fbfcc0f541166a152e6518",
+      "gitBlob": "ff2f659432b5d5473f811711250b7571c1393b60"
     },
     {
       "path": "candidate-review.json",
-      "bytes": 644,
-      "sha256": "225d44d64e145642f34081623a8aa29e892d995b03b539804414857b223de630",
-      "gitBlob": "7730ff756f15ef0b745ad19ed5f8b7bb795cf920"
+      "bytes": 624,
+      "sha256": "2e465ed3072e7b7ecf63c7e274ef49cdbe7d6d51ac25174a6d6a0c8a80fd36f5",
+      "gitBlob": "e8a99d0b30e0ce517879eb0fb84d757a0a6aed79"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/README.md",
+      "bytes": 2685,
+      "sha256": "384536dd7d74c22f6dc88f7a8b4444c3f322a6975b153f5275225f7d65941c2b",
+      "gitBlob": "2d02d8771fe9cd1d178498364f24f25d72e2f620"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/artifact-extraction.json",
+      "bytes": 2555,
+      "sha256": "5623115d267245b3b0d8a726b873dcb4c60842b53af1dab85fff0ae04ee90dc2",
+      "gitBlob": "db0d76297f7b071b4e24b3d4c10fca35f57cf0a0"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/direct-next-final-evidence.json",
+      "bytes": 27140,
+      "sha256": "ae4bca535999372589176234bca41ef35828b2bf8c802c96ea56a616552cdedb",
+      "gitBlob": "ac0559a3c51cb82dfec6b42e65a4e35f6157f8b8"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/direct-next-job-log-receipt.json",
+      "bytes": 247,
+      "sha256": "a8b2b8a5a12df126eb3358d2fb868ece11fb4f22c8e5ba5f29acf92e9a43c52b",
+      "gitBlob": "b3878cb612b4c09743e6eaa61fa42a69728121d4"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/direct-next-job.log.gz",
+      "bytes": 256251,
+      "sha256": "1cdd0f477f01d5f2a3dc5272a9b138398cfddc3cc23179ee1dddda2a8b698102",
+      "gitBlob": "856b8afba644bb0cf7c17484a554a63979097c63"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary-source-fingerprint-review.json",
+      "bytes": 292828,
+      "sha256": "2406c52543664303ad6bd5e61667cdba10da851b5688ea4e8bf0b887d39141c3",
+      "gitBlob": "aa8f808c3db689116ec99ee7813d2df42264df9d"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/downloaded-file-manifest.json",
+      "bytes": 40705,
+      "sha256": "e364b28f0239aa835617452ccc93fafb7dfd54ec0a37752fbfab722ca167c74b",
+      "gitBlob": "9c6f12eec790c16897c2916077516f06060d88f0"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/fauna-v4-artifact-review.json",
+      "bytes": 4345,
+      "sha256": "3ee0010d1b5a49148c732427a55a7ca928e9b5a1c0eb17f796a03357fb1f841e",
+      "gitBlob": "bac29c4490852b53d3719511dc282202375ed530"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/fauna-v4/acheron-scout/summary.json",
+      "bytes": 231314,
+      "sha256": "7e833039cbde0774c787fce73851031438136232554f290c02fe23ec071c749f",
+      "gitBlob": "6653829812534c01365f14e8fa734f882f66e179"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/fauna-v4/ferrum-drone/summary.json",
+      "bytes": 243056,
+      "sha256": "2d6308dc273097a1097dbbe7d42d4bf1aa656d46734f5cea7aa0017375b21e9b",
+      "gitBlob": "6dcebcb2f93b4f2d45adf97a891a55dd52486761"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/fauna-v4/ferrum-synth/summary.json",
+      "bytes": 285294,
+      "sha256": "ae5a1bb6e9e0bcb0f8ae970424d96b142aa6ba3cabeb3162b18ed89d783b921e",
+      "gitBlob": "6c31fee8714f4148c332abf0b9d83bfb79c04d96"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/fauna-v4/nivalis-patrol/summary.json",
+      "bytes": 345322,
+      "sha256": "dc5e2b7424049c8bd563d53d1d8935c0e9186db4c5ff5dcb3c503073d742e17e",
+      "gitBlob": "1abe15fab32979962b351979649615022bab03d7"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/fauna-v4/summary.json",
+      "bytes": 770420,
+      "sha256": "5ed3e3fb9768d50d1928f0c7959100bdeaa8dd3f9f1131aa8f3654916827b4af",
+      "gitBlob": "2e14057360ad85fa0e23dbc337b4e0a6d4688ac0"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/fauna-v4/supervisor.json",
+      "bytes": 57596,
+      "sha256": "71ed93e0ee2a37193c74a5d63f94777660a2cfb2143749076a689c8c0507c321",
+      "gitBlob": "313cea1525d3dd59edfe0211d4520cf400059f14"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/final-api-evidence.json",
+      "bytes": 65701,
+      "sha256": "9ddac5a2c453ec238fa8ed9069572abf4219e11174d90ce88791a985775aed5f",
+      "gitBlob": "0e96cc2df984254f020afd3e3f0bcead3fa0efde"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/final-evidence-sha256.txt",
+      "bytes": 368,
+      "sha256": "b78467a1dd116a16af1a37121ccaa11b29a61890946011040cfa2b2309ee6736",
+      "gitBlob": "3e2dc723a4d9b25553122b80b4768e3d6dbb075c"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/official-fauna-v4-16532862004.zip",
+      "bytes": 7049573,
+      "sha256": "b28018f38e39246c90f069a447e85e7c96ed65d2532a9af8576698df8fab01a1",
+      "gitBlob": "b0d3d0c60a1dd133b818b9a4fe1f69901c7610bb"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/official-regressions-16531821753.zip",
+      "bytes": 5712791,
+      "sha256": "37a22b5f15fe79acc42fbb465f86c77756a4d7d1c3061774a8d32bde8f41a7a5",
+      "gitBlob": "2f91df27c4f47fed0930d71a1bf38ca0eddd5522"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/official-reload-16533890664.zip",
+      "bytes": 1797446,
+      "sha256": "363b423b606f3cfc11bc9004f834ebdac722168c787066cd1f3f539be6e56571",
+      "gitBlob": "f4c60c15fa933d1c7e58ecd64eab0f3fa452773c"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/regressions-artifact-review.json",
+      "bytes": 998,
+      "sha256": "7d18bf98508a67cfa659300271497db8142bfeaa9699bf494f4819730f71285f",
+      "gitBlob": "334eebc263198859c24997e48be725d3fc9e0808"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/regressions/camp-cargo-v1/report.json",
+      "bytes": 179947,
+      "sha256": "bb592be74bce0ac92c9871de7160093b242f261583fec0b334c45af1bb7b1e0b",
+      "gitBlob": "ab67670caedab3ba4a6bc51ae314a4e53d4bb029"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/regressions/fauna-ui-v3/report.json",
+      "bytes": 1364267,
+      "sha256": "1fb9e265415a4a6fc50abf6edd2ff961e9c677da5178530f5b3f4bf92311d4c1",
+      "gitBlob": "103ff30727654cbac8cc63b85572ea85b7434b5a"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/regressions/results.tsv",
+      "bytes": 856,
+      "sha256": "fbd43ebf9ce2b851d806858748bf7e349860b8182c9b81dc20a16dbcd147a8b7",
+      "gitBlob": "27cd2275749ce69992deb39e0ae48cc49c33173a"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/regressions/source-commit.txt",
+      "bytes": 41,
+      "sha256": "03307cdc89f4ae51c3426c7a7a63cd09608e92619a7bf2907820b2e3ae1267b4",
+      "gitBlob": "d59513f11ecb13b2883fc21cb45c252261f9ac57"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/reload-artifact-review.json",
+      "bytes": 563,
+      "sha256": "814aa552a8f032456d86fa464399c87a14b529e5b755077dc6da59597290420e",
+      "gitBlob": "7b4531c2ccab99dd0a122f1afe5603218143bc79"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/reload/report.json",
+      "bytes": 167051,
+      "sha256": "e42098e2139aa81df69baa86abd5548a1dd101a7660ab76e6ae09680ff1fffd3",
+      "gitBlob": "cda0d835355df2f69d12bf2e0ea711deea77bf6b"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/review-d122.json",
+      "bytes": 27984,
+      "sha256": "e333bc1119ec4637449d717788851f0121b926a6a0bcaa577e547a2cdbb71b8e",
+      "gitBlob": "c8ddb4a654e37dbf3e7dd45ab2afc48643a5f4b3"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/root-planetary-api-evidence.json",
+      "bytes": 8520,
+      "sha256": "248f907dc969e63ec8d7a52332d77e67d1f553b926989894e85dbf8980a62036",
+      "gitBlob": "1d0724038d4d16c58b49e188b0f70d9e67651281"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/root-qualifying-planetary-review.json",
+      "bytes": 220948,
+      "sha256": "70f182e1b1ea48c53d80d2d648af778ef6e46829b26cbaf29e6612a8cb43c3ee",
+      "gitBlob": "ce2bca6ca60bc4529d8a70b73dcc417ca8c8562b"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/root-review-qualifying-browsers.py",
+      "bytes": 6389,
+      "sha256": "35ebb84680219c4a32abfe4a79ef27b90fabdd6b38927af2a75eadbd5db64c1e",
+      "gitBlob": "44f91a1b878115758504aa54beca2f20100c2a63"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/planetary/workflow-job-150030802477.log.gz",
+      "bytes": 41374,
+      "sha256": "1db16c0839ee15dc211d3425426d5acc22d44969484955225258f23f9bc85d6b",
+      "gitBlob": "a96687c5d0cce4054513b60b3f93e14df368e3e7"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/review-source-ci.py",
+      "bytes": 2961,
+      "sha256": "d908767398d3a4c2a0b9bcb47ee97789b154128010144de7e84d51bca4241202",
+      "gitBlob": "aff5fcd3a2fd88632e474041ee2556e3d71b4f93"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/root-direct-next-api-evidence.json.gz",
+      "bytes": 257931,
+      "sha256": "5186f06c3f4fbe91f8b9dd8f01a355b058dd4cea327099a115121131271717e2",
+      "gitBlob": "61b65a5a17fb5e1c3a3e92f2e4ddf72cc6bc37d5"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/root-direct-next-api-packaging.json",
+      "bytes": 428,
+      "sha256": "82151609a4a693d47c3132af342fd2795adce2fb0be87e1e4df1741133f0a684",
+      "gitBlob": "a3e0aeceb1b41855b768734a9487c93c5de16649"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/second-producer-corroboration.json",
+      "bytes": 7260,
+      "sha256": "d4fefc1aee31946ac3183a457181d1944647ac3309209b95ebfbc884a8144a9b",
+      "gitBlob": "3e93eb968f01db42408f14b1622ecd50a0736e67"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/second-producer-job-log-receipt.json",
+      "bytes": 244,
+      "sha256": "66cc1a6910c5129508f82552f599b80e00814ba36779fc35affba222e1aa8a77",
+      "gitBlob": "98d9069859a79a455cf089e5a09ae09586dd2e31"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/ci-source/second-producer-job.log.gz",
+      "bytes": 8788,
+      "sha256": "64ebeabd67d8ec1aa8eb11189c28206b50ca04028f0b14978b291c2a06ba653a",
+      "gitBlob": "c0c61416dcd233f26c5689aa82099ffec7beed5c"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/documentary-successor-guard-review.json",
+      "bytes": 3529,
+      "sha256": "439f1fc09cec83800e777f1759ce1d2490f339987cee4947e30deeadd1661d5d",
+      "gitBlob": "5a232756714f5010e45c4c22f11d2a65c3265955"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/expected-source-delta.json",
+      "bytes": 1599,
+      "sha256": "8d8b59a83fcc94e5762b4c5ffa1f81a40fe41171651f03ab4d3fdd4ad400f2d9",
+      "gitBlob": "39a37afafec40d004da57ac46f23fd65008e6f92"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/README.md",
+      "bytes": 1584,
+      "sha256": "23d734032fa748ec56f8cc3069466554d9c6c1cb9ff04d72dd6bc5e9c658ee76",
+      "gitBlob": "d3b4c03682b33b6336dca1b35f5c2500090c04d2"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/candidate-not-admitted/artifact-extraction.json",
+      "bytes": 3399,
+      "sha256": "530c4367fbdfea952ce926388cfd69010aa62f726e4351c7725cb6adbf858197",
+      "gitBlob": "1bca57dfac87ff9f55226bab3749da139bdfc661"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/candidate-not-admitted/independent-diagnostic-review.json",
+      "bytes": 21174,
+      "sha256": "b0077663a28ed11fb2ed798b51d696acf86d98c0b954d9a36ebc4dcf72c89bdd",
+      "gitBlob": "52660eddb0bf09d2e95f6eb26d882f6c662bdad0"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/candidate-not-admitted/official-api-evidence.json",
+      "bytes": 36311,
+      "sha256": "154a442c69dff8afcdbc799d2e0e80c97a4a40986036abb87ce0f749846a2b29",
+      "gitBlob": "3367465fa68b8aa6534582b05a5d7c1fd2157932"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/candidate-not-admitted/official-candidate-16526493876.zip",
+      "bytes": 1312449,
+      "sha256": "8b187bafaf6184ff3fa7661e69fb690fde010e109bfb11978c6b675ae834005b",
+      "gitBlob": "7ff021df222bcce6c9b262ac86d0f9db4e8d16d5"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/candidate-not-admitted/official-job.log.gz",
+      "bytes": 15936,
+      "sha256": "9f48f1656a39ca375633dfa6414852557763d1e7586b417295297bf7e2ee9e94",
+      "gitBlob": "e8e1ba9e5f73ed3d5609d87c221dc448a81ecd5a"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/candidate-not-admitted/runtime-generator-receipt.json",
+      "bytes": 1437,
+      "sha256": "73b1249f46187bfa51ebf9b3630680e04d8b54f3253b3dbabbc69f63954bf943",
+      "gitBlob": "6ead0fd7448a14e81a9dd15f2d093043f3d485ec"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/candidate-not-admitted/runtime-generator.log",
+      "bytes": 262,
+      "sha256": "03972ea8469381b5a6d5fdd3d819015d4aaf6dcabbc743876f501fc9e9c5da51",
+      "gitBlob": "ff136f5f171477db514087ef70bf07b1afd7fd3d"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/planetary/official-api-evidence.json",
+      "bytes": 39225,
+      "sha256": "607b90a65bfd85836f5ad565980e4f96c3f1a6605f858b0bac712347f6969dc2",
+      "gitBlob": "1ee642f7b461f39acfd40ebf7160d949798ab29c"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/planetary/official-fauna-v4-16526843761.zip",
+      "bytes": 2400635,
+      "sha256": "0eacd1ed21926794672fa0ae8730689d2327c1204721d94d101c38eab4f48e5f",
+      "gitBlob": "7010917189c3fcb06460855981682bba748c73e2"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/planetary/official-job.log.gz",
+      "bytes": 39724,
+      "sha256": "b93e576840f6d86146b26e01f243719056dff84bed331ea42e0546c346667c13",
+      "gitBlob": "eb15d8d0438e391e5742b11b69946bd70b3be2ea"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/planetary/official-regressions-16525559218.zip",
+      "bytes": 5713419,
+      "sha256": "4df2a82bafbc0b518cbe52ead4d3219c15378ceb4b5bd3b5d9d2592a778a703c",
+      "gitBlob": "30e355fd094b58f9512f68d6beb1e4486edb68bd"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/planetary/official-reload-16526447837.zip",
+      "bytes": 1797399,
+      "sha256": "e2ae36981bbb41d95e30435099bdd3e0a6625d1b1fd7c612f0dc7b60c3877d16",
+      "gitBlob": "b3b953ba2aa7db07f97b55e59f6d5c3302aac6eb"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/historical-d002/planetary/review.json",
+      "bytes": 9792,
+      "sha256": "56ac1d16d2eab72de79ad49688ef9b8c09d7f5421db946f47087e392af9a9fee",
+      "gitBlob": "56672f8d59a602dfcc1119d9a2055ea7a6f90919"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/official-api-evidence.json",
+      "bytes": 32575,
+      "sha256": "02d38b8db7821a5fd2a831a5eacf0839087c68127d584c8fef245e51c9722e02",
+      "gitBlob": "4711ea56b81efc326cfc33434f076846c7557d9c"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/official-artifact.zip",
+      "bytes": 1312444,
+      "sha256": "c0fcabbb4dfcc68fdda5bfeb122051370c53d7d78d50b388924768c681e748ab",
+      "gitBlob": "000fa53e18371cd6804d35f6803a2e3f047c54f6"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/official-job-log-receipt.json",
+      "bytes": 332,
+      "sha256": "7145c5b56db9f2ab8bb8bc50d60f1f78278df8dd84989800839bb3a4ea59f9e3",
+      "gitBlob": "77e44ecc2187a76441d1782db7cd327b1bd58824"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/official-job.log.gz",
+      "bytes": 15901,
+      "sha256": "8849dfe13cab3ae629f2349e7ddaedf5da3ccbe96f2c51546f2e43fb4ab62dee",
+      "gitBlob": "9315a2ac26b116874d08f1bc4fa3fe9273745819"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/prepare-admission.py",
+      "bytes": 25220,
+      "sha256": "a611ca288daaaeaae779526b1c6babced2a46122de4487693ed7803be54303d9",
+      "gitBlob": "c03394b2a9ec959441767ecd45468479900c03ba"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/primary-candidate-review.json",
+      "bytes": 12916,
+      "sha256": "87b5ddb8eb0d11891bd48c87d37bd261e9cb8f32cd7e7515729f9fd707c2bf9a",
+      "gitBlob": "66bc51aad44260e6f97412e21338eb57d42ad92c"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/review-candidate.py",
+      "bytes": 16182,
+      "sha256": "27725ce1aca568d380b13854b8cbef625df62cc9637691442c0fbbd2aede4845",
+      "gitBlob": "17e81169b22ec89d51706bab283c1a3088d8d7a4"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/review-input-map.json",
+      "bytes": 1790,
+      "sha256": "690bd52aefaf153d3cec7a0c27a336af577ac13f0126595d5a493da62459811b",
+      "gitBlob": "eba97636be4cc4848fa86f7a49b0276796803c5a"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/root-candidate-review.json",
+      "bytes": 11803,
+      "sha256": "8501b4527eddce27b1b4579625cea447c66a44dcbebd31c0c203c16d404a4487",
+      "gitBlob": "e0d04eb2b5a5376f07c541a0fd7c5a3f819270d4"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/root-official-api-evidence.json",
+      "bytes": 63509,
+      "sha256": "d7fe3365ced8ee4a9962723a4d1195cca9e68c6b905323fb92b31a7bb5291528",
+      "gitBlob": "c3bdff8007f4ca60486de650389b142020273073"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/root-review-candidate.py",
+      "bytes": 8159,
+      "sha256": "07f4ce37990c88707faf7ed151032dc7a319fc49db7c3ded6a6878765fcde5e3",
+      "gitBlob": "9c1002baebf4a815f0586efdf8cc5b316932d393"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/root-review.json",
+      "bytes": 11803,
+      "sha256": "8501b4527eddce27b1b4579625cea447c66a44dcbebd31c0c203c16d404a4487",
+      "gitBlob": "e0d04eb2b5a5376f07c541a0fd7c5a3f819270d4"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/secondary-SHA256SUMS",
+      "bytes": 375,
+      "sha256": "dc1ebbb9788585a85a84aed6855ecd08c45c498bc1e31b982e601e309e136439",
+      "gitBlob": "548991d5b3c2f4700e5b8256ef630bf440455550"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/secondary-api-evidence.json",
+      "bytes": 35764,
+      "sha256": "e0c58acaa251c9704668c60474d3aba3a1e82a6a1dfc46cc8de0ba5646b95390",
+      "gitBlob": "bb309623fec6f1d4a2b987540f966fa427477493"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/secondary-candidate-review.json",
+      "bytes": 25221,
+      "sha256": "fbff9aa5038af1745b37c21e758c83f9fb6227e6c9fbfcc0f541166a152e6518",
+      "gitBlob": "ff2f659432b5d5473f811711250b7571c1393b60"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/secondary-review-candidate.py",
+      "bytes": 19446,
+      "sha256": "cd1f68f0217a943c0cfe4924938a3bd4352dde20fb9e5d68e29dd2d892422291",
+      "gitBlob": "acbd1a4983c582907a1a3c897e6ed0fe0adaf4d0"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/secondary-review.log",
+      "bytes": 1055,
+      "sha256": "6f0ab3295606e343e3fbe4ccead973db0d61c706f564d7e3a3d4b0d6f334c1f6",
+      "gitBlob": "80ba0ddc3e555ceb696ac24d6590f254f344c0e2"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/source-ci-summary.json",
+      "bytes": 8838,
+      "sha256": "52987d79734baf10db51e45e530e0899b5a7630d7953080fdd04b272786ab0cf",
+      "gitBlob": "c73c7f3c86cfcdc9916c8fd1d4593caadf72b35a"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/source-proof-manifest.json",
+      "bytes": 18827,
+      "sha256": "ac62108d3727db5934d8864a5727b2d8a7957dee2b0ac7f7040e74cc31b82cdf",
+      "gitBlob": "28a07f873dab58fe3c5590142d1aa5b1138273bb"
+    },
+    {
+      "path": "planetary-v4-d1224cc4/summarize-source-ci.py",
+      "bytes": 6987,
+      "sha256": "f76c941eaf01d6a5596233d65b3004534e39bb7400816d934cfb81783582c238",
+      "gitBlob": "f063b3cc782e798228cea6c1ed9be661033125a4"
     },
     {
       "path": "previous-admission-archive.json",
-      "bytes": 17313,
-      "sha256": "910f3466cbc465d9d2e2fbfe24baf70074632f8166d77b596c4024fbd2406de6",
-      "gitBlob": "e3e23681134c74bdd0611281b50008846cb6cb31"
+      "bytes": 267851,
+      "sha256": "9f69d07019cc8a4e9b1b162c3f810eb7847afdc440bda56e67496d9e595d36fa",
+      "gitBlob": "ebf768f4a1bc1fe14600f9deba1ae378bda58c89"
     },
     {
       "path": "root-review.json",
-      "bytes": 6992,
-      "sha256": "3aa7e95fd3a5db394fd612b752f8faa4166f3a70c83a6c98ac669d27f46f6d35",
-      "gitBlob": "327a538f70e7fb0263d62ee74c3312a4055ce3eb"
+      "bytes": 11803,
+      "sha256": "8501b4527eddce27b1b4579625cea447c66a44dcbebd31c0c203c16d404a4487",
+      "gitBlob": "e0d04eb2b5a5376f07c541a0fd7c5a3f819270d4"
     },
     {
       "path": "runtime-generator-receipt.json",
-      "bytes": 2031,
-      "sha256": "9e4a780260f34b3cd361637af6dd10cab0e59c465d7860b1148446c6ae601c24",
-      "gitBlob": "f08fd313c05c6aafda1ef364f7722cc7124bd6d1"
+      "bytes": 1437,
+      "sha256": "090fbb7e1c103fdc3d7336dd1284ffbfa2d48a25c8aa7d7a76cd9679b4164ccb",
+      "gitBlob": "64f7a3cfb2f599dfb71af4ea67c9df0204b6743c"
     },
     {
       "path": "runtime-generator.log",
-      "bytes": 1845,
-      "sha256": "dc40613068c031cb78965d9cc2f5fbbb5f6ac9d831361861051ae0532a7bd8ae",
-      "gitBlob": "1576f0a406bce7fb0219b6fa6d4be5b059c7f43f"
+      "bytes": 262,
+      "sha256": "d8b99f476093b6aa6866007dbbd25a08e1ba5c70e9379b0098cd45e0313f0898",
+      "gitBlob": "5dbd070263f57a6adbe2565c6092402ff53419ee"
     },
     {
       "path": "runtime-inputs.json",
-      "bytes": 1301654,
-      "sha256": "779c42cba2c86d9c86953841108795ae075d47d725ede61b4ba756c879b4166c",
-      "gitBlob": "6857a09036712e6fdcff28fc0310cce57bdb9c7d"
+      "bytes": 1302358,
+      "sha256": "f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514",
+      "gitBlob": "3567c83a5d3f8b19b3d7a98255f8f387e4fb3a68"
     }
   ]
 }

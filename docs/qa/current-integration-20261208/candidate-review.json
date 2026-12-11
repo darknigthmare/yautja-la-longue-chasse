@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "status": "PASS_REVIEWED_OFFICIAL_CANDIDATE",
-  "sourceCommit": "359cec2608c572e363d158f4eb7e42177fb87166",
-  "primaryReview": "camp-reload-359cec26/primary-candidate-review.json",
-  "secondaryReview": "camp-reload-359cec26/secondary-candidate-review.json",
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "primaryReview": "planetary-v4-d1224cc4/primary-candidate-review.json",
+  "secondaryReview": "planetary-v4-d1224cc4/secondary-candidate-review.json",
   "rootReview": "root-review.json",
   "candidate": {
-    "bytes": 1301654,
-    "sha256": "779c42cba2c86d9c86953841108795ae075d47d725ede61b4ba756c879b4166c",
-    "gitBlobSha": "6857a09036712e6fdcff28fc0310cce57bdb9c7d"
+    "bytes": 1302358,
+    "sha256": "f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514",
+    "gitBlobSha": "3567c83a5d3f8b19b3d7a98255f8f387e4fb3a68"
   },
-  "decision": "Admission decision is recorded separately in admission.json; the official receipt keeps its original candidate status."
+  "decision": "The original candidate receipt is preserved; admission is recorded separately in admission.json."
 }
