@@ -4,10 +4,9 @@
   "repository": "darknigthmare/yautja-la-longue-chasse",
   "repository_visibility": "public",
   "branch": "archive/gpt-customisation-originals-20261210-lot02",
-  "publication_state": "PREPARED_LOCALLY_VERIFIED_NOT_PUBLISHED",
-  "complete": false,
-  "remote_verified": false,
-  "originals_in_library_preserved": true,
+  "publication_state": "PUBLISHED_AND_INDEPENDENTLY_VERIFIED",
+  "complete": true,
+  "remote_verified": true,
   "archive_count": 1,
   "total_archive_bytes": 115366998,
   "chunk_bytes_max": 8388608,
@@ -31,8 +30,8 @@
       "text_entries_scanned": 42,
       "secret_pattern_findings": 0,
       "branch": "archive/gpt-customisation-originals-20261210-lot02",
-      "remote_verified": false,
-      "publication_state": "PREPARED_LOCALLY_VERIFIED_NOT_PUBLISHED",
+      "remote_verified": true,
+      "publication_state": "PUBLISHED_AND_INDEPENDENTLY_VERIFIED",
       "chunks": [
         {
           "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0001.bin",
@@ -121,5 +120,11 @@
       ],
       "members_manifest": "lot02-validation-public.json"
     }
-  ]
+  ],
+  "remote_verification": {
+    "payload_commit": "6569c0c40aed4cc42102a942bd07f3d1afe1dfac",
+    "verified_at": "2026-12-11T14:00:13.627856+00:00",
+    "proof": "REMOTE-VERIFICATION.json",
+    "method": "Independent depth-one Git fetch and complete byte-for-byte comparison, followed by member size/SHA-256/CRC32 checks."
+  }
 }

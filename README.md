@@ -11,9 +11,14 @@ Cette branche d’archives conserve intégralement `YAUTJA_CUSTOMISATION_LOT02_2
 
 ## État de vérification
 
-La préparation locale a relu tous les membres du ZIP, vérifié leurs tailles, SHA-256 et CRC, puis contrôlé chaque bloc contre le plan du 10 décembre 2026. `LOCAL-VERIFICATION.json` décrit ces contrôles. À cet instant, la publication et la relecture indépendante depuis GitHub restent à effectuer : `remote_verified` est donc `false` et `complete` est `false`. Aucune suppression de l’original n’est effectuée par cette préparation.
+**Publication complète et relecture indépendante réussies.** Le commit `6569c0c40aed4cc42102a942bd07f3d1afe1dfac` a été téléchargé dans un dépôt Git temporaire neuf, sans magasin partagé ni objets locaux réutilisés. Les **14 blocs** ont été comparés octet par octet au ZIP source actuel : taille, SHA-256 et empreintes Git correspondent. Les **75 membres** ont ensuite été vérifiés par taille, SHA-256 et CRC32.
 
-Le document de validation historique et le plan complet sous `provenance/` sont conservés sans modification. Leurs anciens statuts de publication concernent la préparation du 10 décembre ; l’état de cette reprise figure dans `MANIFEST.json`.
+- Vérification terminée : `2026-12-11T14:00:13.627856+00:00`.
+- Taille exacte du ZIP : **115366998 octets**.
+- SHA-256 du ZIP reconstitué : `10d579f58b6ca747bc938167cd398867e4359356d031c4f86f372baf3f13990e`.
+- Preuve publique complète : [REMOTE-VERIFICATION.json](REMOTE-VERIFICATION.json).
+
+`MANIFEST.json` indique désormais `complete: true` et `remote_verified: true`. Les documents `LOCAL-VERIFICATION.json`, la validation historique et le plan sous `provenance/` conservent leurs états de préparation d'origine. Le retrait des copies sources est suivi séparément, après vérification de leur identité actuelle.
 
 ## Vérifier ou restaurer
 
