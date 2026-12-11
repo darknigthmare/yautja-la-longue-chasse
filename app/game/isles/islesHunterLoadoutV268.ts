@@ -1,5 +1,5 @@
 import type { GameSettings, HunterAppearance, Loadout, PlayerInventory, SaveGame } from "../types";
-import { appearanceForModeV147 } from "../systems/hunterModeAppearanceV147";
+import { resolveHunterPresentationV3, type HunterAppearanceIdentityV3 } from "../systems/hunterAppearanceIdentityV3";
 import { normalizeHunterAppearanceV146 } from "../save";
 import { mainMenuShipContextV81 } from "../systems/mainMenuModesV81";
 import { normalizeShipProgression,SHIP_PROGRESSION_STORAGE_KEY } from "../systems/progression";
@@ -12,6 +12,8 @@ import type {CustomizationV146} from "../systems/hunterCustomizationV146";
 /** Read-only snapshot. Equipment use and Isles rewards never mutate this campaign object. */
 export interface IslesHunterLoadoutV268 {
   appearance: HunterAppearance;
+  /** Local campaign identity; the network keeps its independent session/player IDs. */
+  appearanceIdentityV3?: HunterAppearanceIdentityV3;
   loadout: Loadout;
   settings: GameSettings;
   upgrades: Pick<PlayerInventory,"weaponUpgrades"|"armorUpgrades"|"gearUpgrades">;
@@ -23,9 +25,10 @@ export interface IslesHunterLoadoutV268 {
   outfitName: string | null;
 }
 export function islesHunterLoadoutV268(save: SaveGame,options:{shipId?:ShipId;storage?:Pick<Storage,"getItem">|null}={}): IslesHunterLoadoutV268 {
-  const worn = appearanceForModeV147(save,"campaign",normalizeHunterAppearanceV146);
+  const worn = resolveHunterPresentationV3(save,"campaign",normalizeHunterAppearanceV146);
   return {
     appearance:structuredClone(worn.appearance),
+    appearanceIdentityV3:{...worn.identity},
     loadout:{armorId:save.loadout.armorId,weaponIds:[...save.loadout.weaponIds],gearIds:[...save.loadout.gearIds]},
     settings:structuredClone(save.settings),outfitName:worn.outfitName,
     upgrades:{weaponUpgrades:{...save.inventory.weaponUpgrades},armorUpgrades:{...save.inventory.armorUpgrades},gearUpgrades:{...save.inventory.gearUpgrades}},

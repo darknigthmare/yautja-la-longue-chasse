@@ -1,6 +1,8 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
+import { useMemo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 import HunterRigPreview from './HunterRigPreview';
 import { HUNTER_RIG_CANVAS } from './hunterRig';
 import { controlActionShortcut } from './controlBindingLabels';
@@ -151,6 +153,7 @@ function RecoveryFlight({ readout, suspended = false, onAction }: SpaceRescueRec
  * reverse passage and never gives the flight planner authority to walk. */
 function RecoveryWalk({ save, readout, suspended = false, onAction, space }:
   SpaceRescueRecoverySceneR1EHProps & { space: RescueWalkSpaceR1EE }) {
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   const checkpoint = readout.player.checkpoint;
   const initial: RescueWalkActorR1EE = { ...rescueWalkCheckpointR1EE(space, checkpoint)!, facing: -1 };
   const titleId = useId(), helpId = useId(), hatchId = useId().replace(/:/g, '');
@@ -393,7 +396,7 @@ function RecoveryWalk({ save, readout, suspended = false, onAction, space }:
         <div className={walkStyles.actor} data-recovery-walk-actor data-moving={frame.moving}
           style={{ left: feet.x, top: WALL_HEIGHT + feet.y, zIndex: Math.round(frame.actor.y) }}>
           <span className={walkStyles.shadow} aria-hidden="true" />
-          <HunterRigPreview appearance={save.appearance} armorId={save.loadout.armorId} weaponIds={save.loadout.weaponIds}
+          <HunterRigPreview appearance={wornAppearance} armorId={save.loadout.armorId} weaponIds={save.loadout.weaponIds}
             gearIds={save.loadout.gearIds} size={ACTOR_WIDTH} pose={frame.moving && !reducedMotion ? 'run' : 'idle'}
             phase={reducedMotion ? 0 : frame.phase} speed={frame.moving ? RESCUE_WALK_METRICS_R1EE.speed : 0} facing={frame.actor.facing}
             style={{ position: 'absolute', left: -ACTOR_WIDTH / 2, top: -ACTOR_FOOT }} />
