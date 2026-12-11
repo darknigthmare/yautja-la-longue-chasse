@@ -1,70 +1,125 @@
 {
   "schema_version": 1,
+  "prepared_at": "2026-12-11T12:30:11.858728+00:00",
   "repository": "darknigthmare/yautja-la-longue-chasse",
-  "branch": "archive/gpt-customisation-originals-20261210-lot01",
+  "repository_visibility": "public",
+  "branch": "archive/gpt-customisation-originals-20261210-lot02",
+  "publication_state": "PREPARED_LOCALLY_VERIFIED_NOT_PUBLISHED",
   "complete": false,
+  "remote_verified": false,
+  "originals_in_library_preserved": true,
+  "archive_count": 1,
+  "total_archive_bytes": 115366998,
+  "chunk_bytes_max": 8388608,
+  "provenance": {
+    "plan": "provenance/LOT_C_MANIFEST_PREPARED_20261210.json",
+    "plan_sha256": "38dd48c1323a7f093bae324fcca7a7920d542ec430dd5e85e8c0ab99dd055d44",
+    "members_validation": "lot02-validation-public.json",
+    "members_validation_sha256": "e1bb963d6b477dfeaa8b5d206dee720f12f6a5cd598b253f349b941fbab1f635",
+    "note": "Historical preparation documents are preserved verbatim; their publication-state labels describe 10 December only."
+  },
   "archives": [
     {
-      "lot": "lot01",
-      "name": "YAUTJA_CUSTOMISATION_SPRITES_20261204.zip",
-      "bytes": 53992491,
-      "sha256": "bddf3421483349b33038664fac773a58063240691ecb499b5161e75141f63066",
-      "original_git_blob_sha": "37aec680e98821740e85c51982adf6dd00082448",
+      "lot": "lot02",
+      "name": "YAUTJA_CUSTOMISATION_LOT02_20261204.zip",
+      "bytes": 115366998,
+      "sha256": "10d579f58b6ca747bc938167cd398867e4359356d031c4f86f372baf3f13990e",
+      "original_git_blob_sha": "dbb38b237008846c055bc3197352f1c009c94835",
       "zip_crc_verified": true,
-      "member_count": 32,
-      "uncompressed_bytes": 64676901,
-      "text_entries_scanned": 19,
+      "member_count": 75,
+      "uncompressed_bytes": 137802694,
+      "text_entries_scanned": 42,
       "secret_pattern_findings": 0,
-      "branch": "archive/gpt-customisation-originals-20261210-lot01",
+      "branch": "archive/gpt-customisation-originals-20261210-lot02",
       "remote_verified": false,
-      "publication_state": "PUBLISHED_AWAITING_INDEPENDENT_BYTE_READBACK",
+      "publication_state": "PREPARED_LOCALLY_VERIFIED_NOT_PUBLISHED",
       "chunks": [
         {
-          "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0001.bin",
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0001.bin",
           "bytes": 8388608,
-          "sha256": "0e5da17216d83ba8816f7637115846aa49593dbe52dfdf3b682f9313586be1df",
-          "git_blob_sha": "53e4508056e605cd9dea4538b1c2942b86fecfab"
+          "sha256": "50d648818276e896dfec79bff667e6a6a763da5d723cdc3fd01f2021d5dcbc93",
+          "git_blob_sha": "1fe3ece70ae79d7c9952777fdb4c1816f3a6a856"
         },
         {
-          "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0002.bin",
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0002.bin",
           "bytes": 8388608,
-          "sha256": "3830e7525c8e8573c9714526a1b608e5d86ea0f6b919b2cc79c5957388e56df9",
-          "git_blob_sha": "e7f0566398f84ffebd64fb44943854acbbe8e89f"
+          "sha256": "7c2980c2fbce44e38effd6b8faeae9ae8bcdad09763a21d685ca1e4bc4598cbd",
+          "git_blob_sha": "b728ef202c8934cb3139e153f82b925b434f08d8"
         },
         {
-          "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0003.bin",
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0003.bin",
           "bytes": 8388608,
-          "sha256": "c2ba868109e23345e08417ca765ea56c13b1d217808e5c3a936eb8dd9d7e4679",
-          "git_blob_sha": "303cc79d4ffb306108aa8f79e440f0f6da3d523d"
+          "sha256": "e888f2236a03102fbf925a0f94deafcd087451d44b58f91110b2764609438375",
+          "git_blob_sha": "b8ba78f4295a49083845d74ab834f8bf0998255a"
         },
         {
-          "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0004.bin",
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0004.bin",
           "bytes": 8388608,
-          "sha256": "9987dc61996b11f35d3d3af31cd9b6f050b07f3c093169bbfe73eb97dd164b5d",
-          "git_blob_sha": "ddaf5be41be46374f7d5ea591d0ced844b76d605"
+          "sha256": "d0ed382e2247f3120b7ec915a50ba5cff17734230ee532270f42e144ea38e74d",
+          "git_blob_sha": "7b99cb728cf9a57db4466f3347fa50c6d112cec0"
         },
         {
-          "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0005.bin",
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0005.bin",
           "bytes": 8388608,
-          "sha256": "228174ce22e8672cecf3ac2951c5ccca5b5c2b3ce36e03906dfd7498d3c6654b",
-          "git_blob_sha": "f3ac5c8f42e8e556853d45b3c78fe1c653e95732"
+          "sha256": "4cfb6af0a526d17e43aac13fe5e08117f007a83d7ab5a1ca91776055f12e05a5",
+          "git_blob_sha": "662d6e7954f7e6e8497741afeb637c27c1eba7f7"
         },
         {
-          "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0006.bin",
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0006.bin",
           "bytes": 8388608,
-          "sha256": "04f466fb501e78092451a42fc610710f091f601ca4d385ceba476adce04b85f9",
-          "git_blob_sha": "512a661d0585501ebb4b2225bd21377aad3dfd99"
+          "sha256": "2a355d1c9404a708760af1ef65b2c933cd1a5f4030a0700ec7b9bfa84ea337c1",
+          "git_blob_sha": "69bc1ef2d01aef6e7dd9363cebedb9c04b1eb05e"
         },
         {
-          "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0007.bin",
-          "bytes": 3660843,
-          "sha256": "c4ec5a078497bc171e9f1b4e7cf8bd38414edc7c3e7fcf343f89e4c4cede272e",
-          "git_blob_sha": "f7c3c5d99a6731b34b82f25a985ea19027e1830f"
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0007.bin",
+          "bytes": 8388608,
+          "sha256": "61b6c3ed2e7f07226fd7a6408d8b4d6e2fb2c592f23c9c8193653ed5899a3497",
+          "git_blob_sha": "8f11a8f1d32e9fc306d5e916d016581e24b8a1da"
+        },
+        {
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0008.bin",
+          "bytes": 8388608,
+          "sha256": "0d3ad17507cb05f8e4f69897b1aebc518a6f7b2765f0e305050f86aeda2bf8ac",
+          "git_blob_sha": "271c2a368452898ad29648db01a43fc838172d89"
+        },
+        {
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0009.bin",
+          "bytes": 8388608,
+          "sha256": "dc05660b22a6f3b873044d8abcc6b80070d52c19c569d3f5fa3d75119ef0ea92",
+          "git_blob_sha": "251c6c08c6119df47eed9df9eef449275e1f3102"
+        },
+        {
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0010.bin",
+          "bytes": 8388608,
+          "sha256": "9702bdabfd06b6685a00712f9cd995fcd044a8d95d62c14149ee8a8c6dfe0162",
+          "git_blob_sha": "f808ba115adfb275e77330b88449ea45ef620726"
+        },
+        {
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0011.bin",
+          "bytes": 8388608,
+          "sha256": "8b5e1559146da197dee9097a7c3de07ff353363dc4efa9f90c362ba0666f3c83",
+          "git_blob_sha": "1c9fe156670dfc9c4c6c0c63e06c98b0b67846cf"
+        },
+        {
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0012.bin",
+          "bytes": 8388608,
+          "sha256": "50cc92fab8d61151efacc09d1b76b7a21ac152514dfd8d7c8e266b7e5ee4442b",
+          "git_blob_sha": "c6d787aa9e83ed72603c35dec728c9310550aa9c"
+        },
+        {
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0013.bin",
+          "bytes": 8388608,
+          "sha256": "2cda913687150a38e50ec024ba1050b1ddf2b5e100401c5d8afc1204dabb25b3",
+          "git_blob_sha": "7f527235da0d2693b4cd587e1d87f0d74464f4a5"
+        },
+        {
+          "path": "archives/YAUTJA_CUSTOMISATION_LOT02_20261204.zip/part-0014.bin",
+          "bytes": 6315094,
+          "sha256": "a23d330c9d41de758e60c0d239dbb1f74f7854cf9ba0a409984210e32f094ff0",
+          "git_blob_sha": "eb54760fff159dbacf1e26bbbaa91a977cd20dac"
         }
       ],
-      "members_manifest": "lot01-validation-public.json"
+      "members_manifest": "lot02-validation-public.json"
     }
-  ],
-  "authorization": "Explicit user approval in this conversation: public publication of the seven original YAUTJA_CUSTOMISATION archives and cleanup after independent GitHub verification.",
-  "chunk_bytes_max": 8388608
+  ]
 }
