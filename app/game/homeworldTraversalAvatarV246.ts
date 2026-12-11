@@ -8,7 +8,7 @@ import { hunterNativeArmorAsset } from './hunterNativeOutfits';
 import { hunterNativeAccessoryAsset, type HunterNativeAccessoryKey } from './hunterNativeAccessories';
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from './hunterPaletteFiltersV114';
 import { solveHunterDreadsV63, solveHunterSideDreadsV145 } from './hunterDreadsV63';
-import { retargetUserHunterRigFrame, userHunterVariantLayers, type UserHunterSlot } from './userHunterVariants';
+import { retargetUserHunterRigFrame, userHunterVariantLayers, type UserHunterSlot, type UserHunterPart } from './userHunterVariants';
 import { mountedGripHandSelections, nativeMountedGripHand } from './mountedGripHands';
 import { hunterMountedBoneVisible, type HunterMountedLayerVisibility } from './hunterMountedPose';
 import { mountedHunterCarryLayers } from './hunterMountedCarry';
@@ -29,13 +29,15 @@ import { markColorV146, markLayerV146, markStrokesV146 } from './hunterMarksArtV
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV139 } from './systems/gauntletRigSpritesV139';
 import { hunterWorldMorphologyV1 } from './hunterWorldMorphologyV1';
 import { userHunterPartChromaticsV250 } from './userHunterPartChromaticsV250';
-import { paintedUserHunterPartV251 } from './userHunterPartCanvasV251';
+import { paintedUserHunterPartV251, drawPaintedUserHunterLayerV251 } from './userHunterPartCanvasV251';
+import { userHunterSourceBitmapV1, type UserHunterSourceRectV1 } from './userHunterSourceRectV1';
 import type { HunterMarkIdV146 } from './systems/hunterCustomizationV146';
 import type { ArmorId, GearId, HunterAppearance, WeaponId } from './types';
 
 export interface TraversalPlayerVisualV246 {
   appearance: HunterAppearance; armorId: ArmorId; weaponIds: readonly WeaponId[]; gearIds?: readonly GearId[];
   gauntletVariantId?: string;
+  reducedGore?: boolean;
 }
 export interface TraversalAvatarLayerV246 {
   id: string; src: string; bone: HunterRigBoneId; matrix: AffineMatrix; z: number;
@@ -43,6 +45,8 @@ export interface TraversalAvatarLayerV246 {
   piece?: HunterPieceIdV146 | null; decal?: YautjaDecalZoneV133; alpha?: number;
   clip?: readonly (readonly [number, number, number, number])[]; skinPattern?: boolean;
   userPartSlot?: UserHunterSlot;
+  userPart?: UserHunterPart;
+  sourceRect?: UserHunterSourceRectV1;
   scabbard?: GoldenAngelScabbardLayerV252;
   backpack?: FeralBackpackLayerV253;
   /** Full rig-frame silhouette, used to wrap the front of a plate onto its limb. */
@@ -63,7 +67,8 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
   for (const layer of scabbard?.layers ?? []) layers.push({ id: layer.id, src: layer.visual.src,
     bone: layer.ownerBone, matrix: layer.matrix, z: layer.z, placement: layer.placement, scabbard: layer });
   const bone = (id: HunterRigBoneId) => relativeBoneMatrix(frame, BIND, id);
-  const user = userHunterVariantLayers(a, frame, true).filter(layer => !backpack || layer.part.slot !== "backpack");
+  const user = userHunterVariantLayers(a, frame, true, [], visual.reducedGore ?? false)
+    .filter(layer => !backpack || layer.part.slot !== "backpack");
   const grips = mounted ? mountedGripHandSelections(a) : [];
   if (!user.length && a.trophyAdornmentId === 'skull-spine') {
     for (const [index, [part, px, py, x, y, scale]] of ([
@@ -77,6 +82,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
       const grip = grips.find(grip => grip.asset.sourcePartId === layer.part.id)?.asset;
       layers.push({ id: layer.part.id, src: grip?.src ?? layer.part.src, placement: grip?.placement ?? layer.part.placement,
         bone: layer.part.bone, matrix: layer.matrix, z: layer.part.z, userPartSlot: layer.part.slot,
+        userPart: grip ? { ...layer.part, src: grip.src, placement: grip.placement, sourceRect: undefined } : layer.part,
         ...userHunterPartChromaticsV250(layer.part.slot, a) });
     }
   } else {
@@ -160,7 +166,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
   }
   // Traversal keeps hands free (reins, controls, climbing); the selected weapons remain visibly stowed.
   for (const carried of mountedHunterCarryLayers(a, scabbard ? weaponIds.filter(id => id !== 'sword') : weaponIds, frame)) layers.push({ id: carried.assetId,
-    src: carried.src, placement: carried.placement, bone: carried.ownerBone, matrix: carried.matrix,
+    src: carried.src, placement: carried.placement, sourceRect: carried.sourceRect, bone: carried.ownerBone, matrix: carried.matrix,
     z: carried.position === 'back' ? 12 : 54, piece: carried.produced ? undefined : 'weapons' });
   for (const [index, id] of gearIds.slice(0, 2).entries()) {
     const offset = { a: 1, b: 0, c: 0, d: 1, e: index ? 24 : -24, f: index ? 7 : 5 };
@@ -241,6 +247,18 @@ export function drawTraversalAvatarV246(g: CanvasRenderingContext2D, visual: Tra
       continue;
     }
     if (layer.scabbard) { drawGoldenAngelScabbardLayerV252(g, layer.scabbard, image); continue; }
+    if (layer.userPart) {
+      if (!drawPaintedUserHunterLayerV251(g, image, { part: layer.userPart, matrix: layer.matrix }, a)) ready--;
+      continue;
+    }
+    if (layer.sourceRect && layer.placement) {
+      const source = userHunterSourceBitmapV1(image, layer.sourceRect);
+      if (!source) { ready--; continue; }
+      const m = layer.matrix, p = layer.placement;
+      g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f); g.globalAlpha *= layer.alpha ?? 1;
+      g.drawImage(source, p.x, p.y, p.width, p.height); g.restore();
+      continue;
+    }
     const chromatics = layer.channel === 'biomask' ? maskChromaticsForAppearanceV131(a)
       : layer.piece ? chromaticsForPieceV146(a, layer.piece) : a.chromaticsV113;
     const colors = layer.channel === 'biomask' ? biomaskZoneColorsV148(a, chromatics?.maskHex ?? null) : pieceZoneColorsV148(a, layer.piece);

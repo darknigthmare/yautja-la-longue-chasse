@@ -44,8 +44,12 @@ function ProducedArsenalCard({ entry, save, disabled, onEquip, viewId, onView }:
   return <article className={`${styles.card} ${equipped ? styles.equipped : ""}`} data-produced-arsenal={entry.id}>
     <div className={styles.art}>
       <a href={visual.src} target="_blank" rel="noreferrer" aria-label={`Ouvrir la vue complète de ${entry.label}`}>
-        <img src={`/assets/produced-arsenal/previews/${visual.id}.webp`} alt={entry.label} width={visual.width} height={visual.height}
-          loading="lazy" decoding="async" data-produced-asset={visual.id} />
+        {visual.sourceRect ? <svg role="img" aria-label={entry.label} width="100%" height="166"
+          data-produced-asset={visual.id}
+          viewBox={`${visual.sourceRect.x} ${visual.sourceRect.y} ${visual.sourceRect.width} ${visual.sourceRect.height}`}>
+          <image href={visual.src} width={visual.width} height={visual.height} />
+        </svg> : <img src={`/assets/produced-arsenal/previews/${visual.id}.webp`} alt={entry.label} width={visual.width} height={visual.height}
+          loading="lazy" decoding="async" data-produced-asset={visual.id} />}
       </a>
     </div>
     <p className={styles.family}>{equipment.name}</p>

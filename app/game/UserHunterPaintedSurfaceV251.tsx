@@ -31,14 +31,16 @@ function PaintedSurface({ appearance, part, style, base, slot }: Props) {
   const paintKey = JSON.stringify({ presetId: appearance.presetId, biomaskId: appearance.biomaskId,
     chromaticsV113: appearance.chromaticsV113, piecesV146: appearance.piecesV146,
     skinPatternIdV146: appearance.skinPatternIdV146, userVariant: appearance.userVariant } satisfies UserHunterPaintAppearanceV251);
-  const key = JSON.stringify([src, partSlot, carriedWeaponEntryId, x, y, width, height, paintKey]);
+  const sourceRectKey = JSON.stringify(part.sourceRect ?? null);
+  const key = JSON.stringify([src, partSlot, carriedWeaponEntryId, x, y, width, height, sourceRectKey, paintKey]);
   const ready = rendered === key;
   const descriptor = userHunterColorDescriptor(appearance, part);
   const pattern = userHunterPartSkinPatternV251(part, appearance, descriptor);
   useEffect(() => {
     let active = true;
     const paintAppearance: UserHunterPaintAppearanceV251 = JSON.parse(paintKey);
-    const paintPart = { slot: partSlot, carriedWeaponEntryId, placement: { x, y, width, height } };
+    const paintPart: UserHunterPaintPartV251 = { slot: partSlot, carriedWeaponEntryId, placement: { x, y, width, height },
+      ...(sourceRectKey !== 'null' ? { sourceRect: JSON.parse(sourceRectKey) } : {}) };
     const image = new Image(); image.decoding = 'async';
     image.onload = async () => {
       const options = userHunterColorDescriptor(paintAppearance, paintPart);
@@ -54,7 +56,7 @@ function PaintedSurface({ appearance, part, style, base, slot }: Props) {
     // The parent's registered image retains its asset-error/retry behavior.
     image.src = src;
     return () => { active = false; image.onload = null; };
-  }, [src, partSlot, carriedWeaponEntryId, x, y, width, height, paintKey, key]);
+  }, [src, partSlot, carriedWeaponEntryId, x, y, width, height, sourceRectKey, paintKey, key]);
   return <>
     {!ready && base}
     <span aria-hidden="true" data-rig-placement={ready ? slot : undefined}

@@ -207,7 +207,7 @@ export default function HomeworldExpedition({save,suspended=false,onComplete,onE
         <div className={styles.grazer} data-grazer-frame={grazerVisual.frame} style={grazerVisual.style}/>
         {state.grazer.phase==="telegraph"?<div className={styles.warning} style={{left:state.grazer.x-100,top:685}}>CHARGE {state.grazer.direction===1?"→":"←"}<small>{Math.ceil((75-state.grazer.ticks)/60)} s · quitter la ligne</small></div>:null}
         <div className={styles.actor} style={{left:actor.x-60,top:actor.y-171.5625,opacity:actor.invulnerableTicks>0&&state.tick%8<4?.5:1}}>
-          <HunterRigPreview appearance={save.appearance} armorId={save.loadout.armorId} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} size={120}
+          <HunterRigPreview appearance={save.appearance} armorId={save.loadout.armorId} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} size={120} reducedGore={save.settings.reducedGore}
             pose={actor.grounded?Math.abs(actor.vx)>0?"run":"idle":actor.vy<0?"jump":"fall"} phase={state.tick/60} facing={actor.facing} speed={Math.abs(actor.vx)/300}/>
         </div>
         {state.scanTicks>0?<div className={styles.scan} style={{left:actor.x-230,top:actor.y-250,width:460,height:310}}/>:null}

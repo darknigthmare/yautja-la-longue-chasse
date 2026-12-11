@@ -1,0 +1,94 @@
+{
+  "version": 3,
+  "date": "2026-12-11",
+  "tool": "built-in-image_gen",
+  "sourcePixelsEdited": false,
+  "requests": [
+    {
+      "assetId": "skinner-rat-mouth-cover-front-v1",
+      "output": "/assets/comics/spiderman-skinner/skinner-rat-mouth-cover-front-v1.png",
+      "outputSha256": "265f4218d7d3d8a6e904ec7054e5beab2240a239b8b372270b27b40e184222f0",
+      "mode": "built-in-image_gen",
+      "transparentBackground": true,
+      "prompt": "Use case: stylized-concept. Create ONE isolated wearable game sprite: Skinner's sewn-rat-pelt MOUTH COVER, for the fictional Yautja character in Predator vs. Spider-Man. Image 1 is the user's comic reference IMG_5660: focus ONLY on the narrow dark gray-purple wrap covering the mouth and lower mandibles, below the eyes and between the rat-pelt hood edges. Image 2 is the existing full character sprite, for matching crisp illustrated game-art rendering and material detail only; its low scarf placement is incorrect. Extract and reconstruct the separate mouth-cover accessory in a straight front view, with no person or head inside it. The material is several small dry rat-hide panels sewn together, as specified by the user: supple matte dusky gray-violet leather, modest irregular patch boundaries and clearly readable coarse crossed stitches; tiny sparse short fur remnants along a few outer seams. The assembled object is a close-fitting band wrapping across the lower face, five or six layered horizontal folds, slightly raised upper corners at the cheeks, then tapering under the chin to a short pointed neck bib. Preserve the reference's compact silhouette, mostly horizontal folded strips, dark gray-purple palette, no giant snout or animal-shaped mask. The rats are represented by stitched hide pieces here, NOT intact heads, eyes, stuffed animals or a decorative rat face. Do not copy the large rat heads from the hood onto this mouth cover. Do not add a hood, shoulder cape, armor, straps across the chest, human facial features, teeth, ventilation hardware, text or labels. One single accessory, centered and fully visible, front-facing, with generous clear margin, orthographic game item illustration, crisp hand-drawn ink-like contour and detailed painted dry-leather shading matching image 2. Square canvas. Output genuinely transparent background with clean alpha, no backdrop, floor, cast shadow, checkerboard or glow.",
+      "references": [
+        {
+          "file": "IMG_5660.jpeg",
+          "sha256": "e1e1bcdfd5b5da7c0efc361b62283763770ac943a1403f8d7a335987c6cbf3d5"
+        },
+        {
+          "file": "skinner-rat-outfit-full-v2.png",
+          "sha256": "dc6a1543964c54f9112d337e174a72302afebe6522199ade8331102e8c308e5c"
+        }
+      ]
+    },
+    {
+      "assetId": "skinner-rat-outfit-full-v3",
+      "output": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v3.png",
+      "outputSha256": "c590ecf8d488e649f5dca495b4dab302399e42f075f552f7cb7d8b3ab7baf34d",
+      "mode": "built-in-image_gen",
+      "transparentBackground": true,
+      "prompt": "Use case: precise-object-edit. Edit target is image 1, the existing full-body Skinner rat-pelt-outfit sprite. Image 2 is the newly approved separate sewn rat-hide mouth-cover accessory to insert. Image 3 is the user's original comic reference, showing the REQUIRED high mouth-cover position. Change ONLY the lower-face covering and how its folds connect around the jaw/upper neck. Replace the low ordinary scarf of image 1 with the same dusk-gray-violet stitched rat-hide wrap from image 2, pulled HIGH across the mouth and lower mandibles as in image 3. It must truly conceal the open mouth, tongue, central teeth and lower jaw opening; do not leave a snarling mouth visible above a low scarf. Keep the eyes, brow, upper facial ridge and some outer upper tusk contours visible above or at the edges, following image 3. Show distinct small dry hide panels with coarse crossed stitching and layered horizontal folds, close-fitting cheeks and a short tapered section under the chin. This mouth-cover is a separate sewn leather accessory, NOT a rat-shaped muzzle and not a metal respirator. Preserve everything else from image 1 as closely as possible: exact whole-body framing and standing pose, golden mottled skin, proportions, four alien mandibles mostly occluded by this cover, hood and short shoulder mantle made of MANY individually sewn rat pelts, irregular small heads/ears/tails on the hood and mantle only, ONE long lateral braid, the fur-covered shoulder without projecting armor spike, exposed crossed harness and body net, armor and wrist equipment, belt and clothing, legs, claws, style, light and scale. Do not add a second braid, extra weapon, face-pelt chest garment, lettering or scenery. Preserve all limbs within the frame. Output one clean full-body game character on genuinely transparent background, with the original transparency preserved. No background gradient, floor, shadow, glowing silhouette or checkerboard. Portrait framing matching image 1.",
+      "references": [
+        {
+          "file": "skinner-rat-outfit-full-v2.png",
+          "sha256": "dc6a1543964c54f9112d337e174a72302afebe6522199ade8331102e8c308e5c"
+        },
+        {
+          "file": "skinner-rat-mouth-cover-front-v1.png",
+          "sha256": "265f4218d7d3d8a6e904ec7054e5beab2240a239b8b372270b27b40e184222f0"
+        },
+        {
+          "file": "IMG_5660.jpeg",
+          "sha256": "e1e1bcdfd5b5da7c0efc361b62283763770ac943a1403f8d7a335987c6cbf3d5"
+        }
+      ]
+    },
+    {
+      "assetId": "skinner-rat-cape-back-v1",
+      "output": "/assets/comics/spiderman-skinner/skinner-rat-cape-back-v1.png",
+      "outputSha256": "697b0f9b4125935500cd4578037b3c84952e6ea55026e3d8a44f001ddcb1fcd3",
+      "mode": "built-in-image_gen",
+      "transparentBackground": true,
+      "prompt": "Use case: stylized-concept. Create ONE new isolated game-art accessory: REAR THREE-QUARTER VIEW of Skinner's short sewn-rat-pelt shoulder mantle, based on the user's actual comic reference. Image 1 IMG_5659 is the primary geometric and material reference: use the LEFT panel that shows the character from behind at three-quarter angle. Image 2 is the existing front-view mantle sprite and controls palette, detailed illustrated rendering, dry fur, rat size, seam material and edge treatment. Draw the same family of compact shoulder garment from behind, with the back panel visible and closed across the shoulder blades. It is assembled from MANY small flattened rat pelts individually attached to each other, not from a single gigantic animal and not from live or stuffed rats. Visible coarse crossed stitches between irregular gray and taupe hide patches, small retained ears and flattened snouts positioned on separate pelts, a few thin curled tails emerging at different seams, uneven fringed lower edge, shorter at the shoulders and descending a little farther at one side as in the left comic panel. Small neck opening at the top, no face hood, no human or alien head, no body inside, no armholes resembling a full jacket, no floor-length cape. Match the reference's irregular compact silhouette rather than a royal cloak. Preserve subtle variation between gray, cool brown and dark underside, dry intact surfaces without wounds or blood. Center the complete standalone mantle, rear three-quarter angle explicitly readable, about square composition with generous transparent padding around every tail and edge. Crisp painted and ink-contoured game sprite matching image 2. Output genuine transparent background. No text, labels, diagram, frame, scenic backdrop, torso, hair braid, armor, weapon or ground shadow.",
+      "references": [
+        {
+          "file": "IMG_5659.jpeg",
+          "sha256": "8135bb561d0508eb742a889bbfa4a890eeb49fb26aa13bb61a852afbd04ff57d"
+        },
+        {
+          "file": "skinner-rat-cape-v2.png",
+          "sha256": "1c77e546a4a8e0024c59828fd51fb53d0e583050e2a8a3e3a6e934590d04fdf4"
+        }
+      ]
+    },
+    {
+      "assetId": "human-obscured-portrait-v1",
+      "output": "/assets/comics/spiderman-skinner/human-obscured-portrait-v1.png",
+      "outputSha256": "d9c4357919858e9e9f8cf66d3cb96920d43f9f2a079515c5682db1738b6ec430",
+      "mode": "built-in-image_gen",
+      "transparentBackground": true,
+      "prompt": "Use case: stylized-concept. Produce a NON-GRAPHIC alternative illustration for a fictional comic-inspired game asset that previously requested explicit injury. The supplied comic page is a REFERENCE for the adult human subject's general head pose and brown coat ONLY. Do NOT reproduce the wounds, exposed tissue, removed skin, blood or graphic violence in that page. Create one adult human male bust, with head visibly and naturally connected to neck and upper torso, wearing an ordinary weathered brown high-collared coat. His head is tilted slightly back as in the right-hand panel, but his entire facial surface is concealed by deep opaque ink-like blue-black shadow; no injured anatomy can be seen. Only the intact outer head contour, neck connection, collar and jacket folds should read. Use low-detail stylized comic horror atmosphere, muted brown clothing, dark charcoal and cool violet shadows, crisp illustrated contours and restrained dry painted texture. This is a face-obscured portrait, not a flayed head, not a detached trophy, not a skull, not an execution or a medical specimen. Keep the person recognizably human, with no alien mandibles, dreadlocks or armor. Do not add a hood, ropes, weapons, other characters, wounds, exposed organs, red wet textures, blood droplets or text. One upper-body cutout with a natural rounded lower jacket silhouette, centered with margin around head and shoulders, front three-quarter view. Genuinely transparent background, no scene, no photographic page, no speech bubble, no floor or background glow. The reduced-detail shadowed face is the deliberate non-graphic adaptation, not a claim of exact reproduction.",
+      "references": [
+        {
+          "file": "IMG_5642.jpeg",
+          "sha256": "afe3ed50a4d10bb90995792c4a83844706256843dc4a17fa3cf81128d3f83200"
+        }
+      ]
+    },
+    {
+      "assetId": "hanging-shrouded-silhouettes-v1",
+      "output": "/assets/comics/spiderman-skinner/hanging-shrouded-silhouettes-v1.png",
+      "outputSha256": "a85845f2efe352c4070119f5fc2245705e22900dc781c78f516b739351e4a764",
+      "mode": "built-in-image_gen",
+      "transparentBackground": true,
+      "prompt": "Use case: stylized-concept. Create a deliberately NON-GRAPHIC alternative game decoration inspired by the suspended shapes and chains in the supplied fictional comic reference. The reference is for general vertical grouping, human scale and chain placement ONLY. Do NOT reproduce any exposed tissue, severed body parts, removed skin, wounds, blood or graphic remains in the source. Draw one group of THREE human-sized suspended silhouettes, each fully and opaquely covered in worn dark brown and charcoal cloth shrouds. Their underlying proportions should be human, never alien: no Yautja mandibles, dreadlocks, armor or claws. All heads, faces, hands, limbs and anatomical details remain completely concealed beneath closed dry cloth. The wrapped shapes hang at different heights from old metal chains and broad external straps around the cloth-covered torso. No nooses around necks, no method of harm, no visible injury, no red liquid, no trough or wet stains. This is a reduced-detail atmospheric prop for a fictional abandoned lair, not an anatomical trophy sprite and not a reproduction of the graphic original. Keep some clean negative space between the three silhouettes so each remains readable. Restrained illustrated comic-game rendering: crisp dark contours, worn matte fabric folds, cool violet-black shadow planes, subdued metal links, low saturation and believable human scale. Fully show the chain tops and all shroud ends with ample margin. Single transparent cutout group, front three-quarter view, portrait-to-square composition. No people observing, no Spider-Man, no wall, truck, floor, background, speech bubble, text, frame or watermark. Genuinely transparent background.",
+      "references": [
+        {
+          "file": "IMG_5643.jpeg",
+          "sha256": "7af786bde4521a609adac91455b98277c8a056161ea5715455c5783a326a1930"
+        }
+      ]
+    }
+  ]
+}

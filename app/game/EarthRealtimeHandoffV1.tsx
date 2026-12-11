@@ -5,7 +5,7 @@ import type { EarthRealtimeResultV1 } from './systems/earthRealtimeV1';
 
 /** The hunter and settings the real-time Earth missions need, taken from the campaign save by the owner. */
 export type EarthRealtimeHunterV1 = Pick<EarthRealtimeV1Props, 'loadout' | 'inventory' | 'appearance' | 'difficulty'
-  | 'controlBindings' | 'huntAccessibility' | 'reducedGore' | 'screenShake' | 'highContrastVision' | 'onSound' | 'onMusicContext'>;
+  | 'ownerSaveCreatedAt' | 'controlBindings' | 'huntAccessibility' | 'reducedGore' | 'screenShake' | 'highContrastVision' | 'onSound' | 'onMusicContext'>;
 
 /**
  * Hand-off from the Earth register to a mission played in real time. Covers

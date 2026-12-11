@@ -1,0 +1,328 @@
+TAP version 13
+# Subtest: only the authored New York level requests scenery; culling avoids offscreen loads
+ok 1 - only the authored New York level requests scenery; culling avoids offscreen loads
+  ---
+  duration_ms: 3.023522
+  type: 'test'
+  ...
+# Subtest: throne, canopy and bone mural remain separate; only the delivered empty rack is placed
+ok 2 - throne, canopy and bone mural remain separate; only the delivered empty rack is placed
+  ---
+  duration_ms: 1.055439
+  type: 'test'
+  ...
+# Subtest: camouflage stays stable with reduced motion and is independent of city supply
+ok 3 - camouflage stays stable with reduced motion and is independent of city supply
+  ---
+  duration_ms: 1.117462
+  type: 'test'
+  ...
+# Subtest: loading art returns to native renderer without retry loops or context damage
+ok 4 - loading art returns to native renderer without retry loops or context damage
+  ---
+  duration_ms: 0.948598
+  type: 'test'
+  ...
+# Subtest: boss art preserves aspect ratio, feet and caller alpha; scenery also restores state
+ok 5 - boss art preserves aspect ratio, feet and caller alpha; scenery also restores state
+  ---
+  duration_ms: 1.516703
+  type: 'test'
+  ...
+# Subtest: displayed scene assets exist and source bounds remain inside their real PNG
+ok 6 - displayed scene assets exist and source bounds remain inside their real PNG
+  ---
+  duration_ms: 15.835872
+  type: 'test'
+  ...
+# Subtest: native interaction cuts and restores the nearest source exactly once per input press
+ok 7 - native interaction cuts and restores the nearest source exactly once per input press
+  ---
+  duration_ms: 42.932813
+  type: 'test'
+  ...
+# Subtest: native checkpoint codec restores city circuits and manual exits, rejecting another graph
+ok 8 - native checkpoint codec restores city circuits and manual exits, rejecting another graph
+  ---
+  duration_ms: 25.273007
+  type: 'test'
+  ...
+# Subtest: native sight responds to a blackout while thermal contact remains unchanged
+ok 9 - native sight responds to a blackout while thermal contact remains unchanged
+  ---
+  duration_ms: 1.673971
+  type: 'test'
+  ...
+# Subtest: native camera reports a witnessed street position; a cut stops fresh alarm reports without erasing memory
+ok 10 - native camera reports a witnessed street position; a cut stops fresh alarm reports without erasing memory
+  ---
+  duration_ms: 1.867802
+  type: 'test'
+  ...
+# Subtest: New York is in the real Earth register and builds a valid Yautja hunt with local power
+ok 11 - New York is in the real Earth register and builds a valid Yautja hunt with local power
+  ---
+  duration_ms: 9.338779
+  type: 'test'
+  ...
+# Subtest: changing the power topology invalidates an old terrain binding
+ok 12 - changing the power topology invalidates an old terrain binding
+  ---
+  duration_ms: 2.431761
+  type: 'test'
+  ...
+# Subtest: a completed native New York sortie settles through the ordinary Earth journal
+ok 13 - a completed native New York sortie settles through the ordinary Earth journal
+  ---
+  duration_ms: 1148.584805
+  type: 'test'
+  ...
+# Subtest: a feeder affects its branch; the source affects all branches and restores them immutably
+ok 14 - a feeder affects its branch; the source affects all branches and restores them immutably
+  ---
+  duration_ms: 2.548767
+  type: 'test'
+  ...
+# Subtest: a second live source supplies a branch; relay cycles cannot invent power
+ok 15 - a second live source supplies a branch; relay cycles cannot invent power
+  ---
+  duration_ms: 0.801847
+  type: 'test'
+  ...
+# Subtest: the blackout changes optical visibility, preserving an emergency lamp and lift
+ok 16 - the blackout changes optical visibility, preserving an emergency lamp and lift
+  ---
+  duration_ms: 0.834867
+  type: 'test'
+  ...
+# Subtest: interaction is local and grounded; a powerless manual exit opens from either side and stays open
+ok 17 - interaction is local and grounded; a powerless manual exit opens from either side and stays open
+  ---
+  duration_ms: 0.686243
+  type: 'test'
+  ...
+# Subtest: hazards without electrical bindings keep their behavior, including legacy levels
+ok 18 - hazards without electrical bindings keep their behavior, including legacy levels
+  ---
+  duration_ms: 0.289506
+  type: 'test'
+  ...
+# Subtest: cameras require a visible body, active field and live local alarm before reporting a position
+ok 19 - cameras require a visible body, active field and live local alarm before reporting a position
+  ---
+  duration_ms: 1.740431
+  type: 'test'
+  ...
+# Subtest: JSON restoration preserves cuts and open exits but rejects malformed or foreign state
+ok 20 - JSON restoration preserves cuts and open exits but rejects malformed or foreign state
+  ---
+  duration_ms: 0.473964
+  type: 'test'
+  ...
+# Subtest: untrusted graphs reject missing links, out-of-world sensors, unsafe exits and duplicate IDs
+ok 21 - untrusted graphs reject missing links, out-of-world sensors, unsafe exits and duplicate IDs
+  ---
+  duration_ms: 0.706123
+  type: 'test'
+  ...
+# Subtest: authored city cameras sit over their real detection fields and use valid graph bindings
+ok 22 - authored city cameras sit over their real detection fields and use valid graph bindings
+  ---
+  duration_ms: 0.685582
+  type: 'test'
+  ...
+# Subtest: a city resume roundtrips the real bounded envelope and stays scoped to campaign + level
+ok 23 - a city resume roundtrips the real bounded envelope and stays scoped to campaign + level
+  ---
+  duration_ms: 4.39041
+  type: 'test'
+  ...
+# Subtest: claiming resume or winning the first write prevents a stale tab from writing or settling the newer run
+ok 24 - claiming resume or winning the first write prevents a stale tab from writing or settling the newer run
+  ---
+  duration_ms: 1.723024
+  type: 'test'
+  ...
+# Subtest: a rejected native settle returns to the briefing without a receipt and keeps the winning checkpoint
+ok 25 - a rejected native settle returns to the briefing without a receipt and keeps the winning checkpoint
+  ---
+  duration_ms: 15.045771
+  type: 'test'
+  ...
+# Subtest: another checkpoint written since the briefing cannot be resumed or erased using stale observations
+ok 26 - another checkpoint written since the briefing cannot be resumed or erased using stale observations
+  ---
+  duration_ms: 0.558521
+  type: 'test'
+  ...
+# Subtest: changed equipment or difficulty never silently resets the city; explicit restart is possible
+ok 27 - changed equipment or difficulty never silently resets the city; explicit restart is possible
+  ---
+  duration_ms: 0.734045
+  type: 'test'
+  ...
+# Subtest: future or corrupt sidecars are preserved, with no silent overwrite
+ok 28 - future or corrupt sidecars are preserved, with no silent overwrite
+  ---
+  duration_ms: 0.387914
+  type: 'test'
+  ...
+# Subtest: an unavailable store is explicitly volatile and a write failure retains the older snapshot
+ok 29 - an unavailable store is explicitly volatile and a write failure retains the older snapshot
+  ---
+  duration_ms: 0.461284
+  type: 'test'
+  ...
+# Subtest: a closed sealed door holds a hostile walking into it, on the side it came from
+ok 30 - a closed sealed door holds a hostile walking into it, on the side it came from
+  ---
+  duration_ms: 1.452477
+  type: 'test'
+  ...
+# Subtest: an opened sealed door lets hostiles through, like the hunter
+ok 31 - an opened sealed door lets hostiles through, like the hunter
+  ---
+  duration_ms: 0.541305
+  type: 'test'
+  ...
+# Subtest: an unpowered door ignores its plate, opens when power returns, and never recloses an acquired opening
+ok 32 - an unpowered door ignores its plate, opens when power returns, and never recloses an acquired opening
+  ---
+  duration_ms: 0.375966
+  type: 'test'
+  ...
+# Subtest: an enclosure gate holds hostiles until fully lifted
+ok 33 - an enclosure gate holds hostiles until fully lifted
+  ---
+  duration_ms: 0.178148
+  type: 'test'
+  ...
+# Subtest: observation glass holds a hostile on the floor; one passing above its top is not held
+ok 34 - observation glass holds a hostile on the floor; one passing above its top is not held
+  ---
+  duration_ms: 0.166591
+  type: 'test'
+  ...
+# Subtest: a low ceiling holds only hostiles taller than its clearance
+ok 35 - a low ceiling holds only hostiles taller than its clearance
+  ---
+  duration_ms: 0.184337
+  type: 'test'
+  ...
+# Subtest: no barrier, no change; the hunter's own barrier list is unchanged (no low ceiling in it)
+ok 36 - no barrier, no change; the hunter's own barrier list is unchanged (no low ceiling in it)
+  ---
+  duration_ms: 0.128183
+  type: 'test'
+  ...
+# Subtest: HuntCanvas holds regular hostiles at barriers after their update, only on hosted levels with primitives
+ok 37 - HuntCanvas holds regular hostiles at barriers after their update, only on hosted levels with primitives
+  ---
+  duration_ms: 7.194762
+  type: 'test'
+  ...
+# Subtest: only the two explicit Skinner variants and a matched admitted human corpse receive the new presentation
+ok 38 - only the two explicit Skinner variants and a matched admitted human corpse receive the new presentation
+  ---
+  duration_ms: 2.179642
+  type: 'test'
+  ...
+# Subtest: the existing quick/careful choice and real support select stable modes without touching their inputs or cuts
+ok 39 - the existing quick/careful choice and real support select stable modes without touching their inputs or cuts
+  ---
+  duration_ms: 2.821528
+  type: 'test'
+  ...
+# Subtest: the existing release boundary gates the held face and rig solves preserve both soles
+ok 40 - the existing release boundary gates the held face and rig solves preserve both soles
+  ---
+  duration_ms: 5.644968
+  type: 'test'
+  ...
+# Subtest: gore reduction or missing art keeps an opaque prop and never samples anatomical artwork
+ok 41 - gore reduction or missing art keeps an opaque prop and never samples anatomical artwork
+  ---
+  duration_ms: 1.595973
+  type: 'test'
+  ...
+# Subtest: reduced motion removes display sway and the whole/suspended modes do not invent a full hide image
+ok 42 - reduced motion removes display sway and the whole/suspended modes do not invent a full hide image
+  ---
+  duration_ms: 0.51134
+  type: 'test'
+  ...
+# Subtest: actual Canvas entry points present the quick face, honor live gore reduction and stop on interruption
+ok 43 - actual Canvas entry points present the quick face, honor live gore reduction and stop on interruption
+  ---
+  duration_ms: 2464.417185
+  type: 'test'
+  ...
+# Subtest: completing either actual method keeps the single existing flay receipt and no extra specimen
+ok 44 - completing either actual method keeps the single existing flay receipt and no extra specimen
+  ---
+  duration_ms: 64.061168
+  type: 'test'
+  ...
+# Subtest: four identities and the named Skinner outfit use complete movable anatomy in the live catalogue
+ok 45 - four identities and the named Skinner outfit use complete movable anatomy in the live catalogue
+  ---
+  duration_ms: 31.085429
+  type: 'test'
+  ...
+# Subtest: out-of-atlas, fractional and mismatched source declarations fail closed
+ok 46 - out-of-atlas, fractional and mismatched source declarations fail closed
+  ---
+  duration_ms: 8.138823
+  type: 'test'
+  ...
+# Subtest: the rat outfit starts with its face, hood and scarf while its metal biomask stays optional
+ok 47 - the rat outfit starts with its face, hood and scarf while its metal biomask stays optional
+  ---
+  duration_ms: 65.574683
+  type: 'test'
+  ...
+# Subtest: marks and independent face coverings persist while reduced gore retains the anatomy
+ok 48 - marks and independent face coverings persist while reduced gore retains the anatomy
+  ---
+  duration_ms: 14.922105
+  type: 'test'
+  ...
+# Subtest: the five real arsenal models expose only their own native views and retain exact bytes
+ok 49 - the five real arsenal models expose only their own native views and retain exact bytes
+  ---
+  duration_ms: 19.120926
+  type: 'test'
+  ...
+# Subtest: the real DOM rig uses source viewports for selected parts instead of whole atlas sheets
+ok 50 - the real DOM rig uses source viewports for selected parts instead of whole atlas sheets
+  ---
+  duration_ms: 9.388525
+  type: 'test'
+  ...
+# Subtest: complete static wristblade housings replace borrowed gauntlets only while deployed
+ok 51 - complete static wristblade housings replace borrowed gauntlets only while deployed
+  ---
+  duration_ms: 53.356257
+  type: 'test'
+  ...
+# Subtest: Homeworld DOM and foot or mounted Canvas respect reduced gore without dropping anatomy
+ok 52 - Homeworld DOM and foot or mounted Canvas respect reduced gore without dropping anatomy
+  ---
+  duration_ms: 83.009655
+  type: 'test'
+  ...
+# Subtest: browser: DOM, hunting cutouts and Homeworld traversal share atlas cells, pigments and mirrored poses
+ok 53 - browser: DOM, hunting cutouts and Homeworld traversal share atlas cells, pigments and mirrored poses
+  ---
+  duration_ms: 5317.155265
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17084.279567

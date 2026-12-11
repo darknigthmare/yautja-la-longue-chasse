@@ -8398,6 +8398,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             blocked={settingsOpen || !earthAccessV171.allowed || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
             notice={earthNoticeV171} onOrder={commandEarthV171}
             inPerson={{ onSettle: settleEarthRealtime, hunter: { loadout: save.loadout, inventory: save.inventory, appearance: save.appearance,
+              ownerSaveCreatedAt: save.createdAt,
               difficulty: save.settings.difficultyId, controlBindings: save.settings.controlBindings,
               huntAccessibility: save.settings.huntAccessibility, reducedGore: save.settings.reducedGore,
               screenShake: save.settings.screenShake, highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound } }}

@@ -18,6 +18,7 @@ import { producedArsenalById } from "./producedArsenal";
 import { userHunterMountParts } from "./userHunterMountParts";
 import type { HunterAppearance, Loadout } from "./types";
 import styles from "./UserHunterVariantEditor.module.css";
+import { UserHunterPartThumbnailV1 } from "./UserHunterSourceImageV1";
 
 interface Props {
   appearance: HunterAppearance;
@@ -154,7 +155,7 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
           const override = selected!.partOverrides[key];
           return <div className={styles.part} key={key}>
             <span>{USER_HUNTER_SLOT_LABELS[key]}</span>
-            {current ? <img src={current.src} alt="" loading="lazy" /> : <span className={styles.absent}>Retiré</span>}
+            {current ? <UserHunterPartThumbnailV1 src={current.src} sourceRect={current.sourceRect} /> : <span className={styles.absent}>Retiré</span>}
             <select aria-label={USER_HUNTER_SLOT_LABELS[key]} disabled={disabled} value={override === undefined ? "default" : override ?? "none"}
               data-user-part-slot={key} onChange={event => onChange(selectUserHunterPart(appearance, key,
                 event.target.value === "default" ? undefined : event.target.value === "none" ? null : event.target.value))}>
