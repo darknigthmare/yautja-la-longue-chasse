@@ -83,6 +83,16 @@ jobs:
             /tests/helpers/
             /tests/browser/planetary-*
             /public/**/manifest.json
+            /public/assets/comics/spiderman-skinner/human-face-mask.png
+            /public/game/assets/fps/hands-v1/classic-arms.png
+            /public/game/assets/v2/actors/yautja/hunter/equipment/plasma-caster.webp
+            /public/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp
+            /public/game/assets/v2/actors/yautja/hunter/equipment/wristblades-retracted.webp
+            /public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png
+            /public/game/assets/v284/hunt-trophy-art/raw-weyland-synth-optic.png
+            /public/game/assets/v284/hunt-trophy-art/raw-weyland-synth-secondary-coupler.png
+            /public/game/assets/v284/hunt-trophy-art/raw-xeno-drone-inner-jaw.png
+            /public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png
             /public/game/planetary-*/
             /public/assets/produced-arsenal/wolf-trace-syringe.png
             /public/assets/produced-arsenal/wolf-cleaner.png

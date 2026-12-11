@@ -54,6 +54,29 @@ assert.deepEqual(cases.map(spec => spec.referenceId).sort(), [
   "arme-phganubis-anubis-eye-of-ra",
   "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
 ].sort(), "the browser must exercise V264 rather than a previous reference lot");
+const historicalRecordsV263 = JSON.parse(await readFile(resolve(root, "app/game/data/officialArsenalReferenceLinksV263.json"), "utf8")).links;
+const composedBundle = await build({ stdin: { contents:
+  'export { hunterOfficialArsenalLinksV251 } from "./app/game/hunterOfficialArsenalLinksV251.ts";',
+  resolveDir: root, loader: "ts" }, bundle: true, write: false, platform: "node", format: "esm", target: "es2022", logLevel: "silent" });
+const composedApi = await import("data:text/javascript;base64," + Buffer.from(composedBundle.outputFiles[0].text).toString("base64"));
+const sourcePinFields = ["referenceId", "slot", "modelId", "assetId", "assetSha256", "sourceReferenceId",
+  "referenceSourceUrl", "assetSourceUrl", "primaryEvidenceUrl", "weaponId", "state"];
+const composedSourceBindings = cases.map(spec => {
+  const links = composedApi.hunterOfficialArsenalLinksV251(spec.referenceId);
+  assert.equal(links.length, 1, "Each reviewed V264 reference resolves exactly once in the composed catalogue");
+  assert.equal(links[0].entry.id, spec.modelId);
+  const current = links[0].sourceLinkV260;
+  assert.ok(current, "The composed model keeps its real source binding");
+  for (const field of sourcePinFields) assert.equal(current[field], spec[field], `${spec.referenceId}: historical ${field}`);
+  const authored = [...historicalRecordsV263, ...records].find(record =>
+    sourcePinFields.every(field => record[field] === current[field]) && record.note === current.note);
+  assert.ok(authored, "The composed note must come from an unchanged source record with the same eleven identity pins");
+  assert.equal(typeof current.note, "string");
+  assert.ok(current.note.length > 0);
+  return { referenceId: spec.referenceId, modelId: spec.modelId,
+    sourcePins: Object.fromEntries(sourcePinFields.map(field => [field, current[field]])), note: current.note };
+});
+const displayNotes = new Map(composedSourceBindings.map(record => [record.referenceId, record.note]));
 const manifest = JSON.parse(await readFile(resolve(root, "app/game/data/producedArsenal.json"), "utf8"));
 const types = { ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".jpg": "image/jpeg" };
 let browser, context, server, page, failure, scenario = "", failureEvidence;
@@ -120,7 +143,7 @@ try {
     const before = await saved();
     const card = await openCatalogue(spec);
     assert.match(await card.textContent(), /Modèle d’arsenal disponible/);
-    if (spec.note) assert.ok((await card.textContent()).includes(spec.note));
+    assert.ok((await card.textContent()).includes(displayNotes.get(spec.referenceId)));
     const button = card.locator(`[data-official-arsenal-model-v251="${spec.modelId}"] button`);
     const wasSelected = await button.isDisabled();
     if (!wasSelected) {
@@ -175,7 +198,7 @@ try {
   if (changedSources.length) { failure ??= "Production sources changed during the browser run"; process.exitCode = 1; }
   const report = { scope: "Actual HunterPieceForgeV146 catalogue action and confirmation, exact arsenal source selection, localStorage-backed normalized SaveGame after reload, native and Hornhead body previews through the existing V260 inspection appearance, with native armor disabled through the unchanged inspection policy. Two V264 references: Anubis Eye of Ra and Ahab three-blade wrist weapon. Exalted remains reference-only because its complete pair is unconfirmed. Isolated component recipe, not full campaign or human artistic 1:1 validation.",
     startedAt, finishedAt: new Date().toISOString(), status: failure ? "FAIL" : "PASS", scenario, failure, failureEvidence,
-    results, captures, errors, missing, httpFailures, sourceHashes, changedSources, bundleSha256: sha(js), assets: Object.fromEntries(assets) };
+    results, captures, errors, missing, httpFailures, sourceHashes, changedSources, composedSourceBindings, bundleSha256: sha(js), assets: Object.fromEntries(assets) };
   await writeFile(resolve(attempt, "report.json"), JSON.stringify(report, null, 2) + "\n");
   await writeFile(resolve(output, "latest-report.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify({ status: report.status, scenarios: results.length, captures: captures.length,

@@ -42,7 +42,7 @@
     "app/game/data/yautjaExpandedUniverseColorContinuation.json": "f268017bee1788f3d922b02c15eeb2d171f666d111edcd044b9adfa45c934234",
     "app/game/data/yautjaColorReferenceLinks.json": "09291fd5c81a6091c6e27e6b32d598a22e393057e8e1c04fa1eda4370c8a515a",
     "app/game/data/userHunterVariants.json": "aaf7c4756dfc21827b4f2c43cc0bb25f6949a005e5d4d87b13152d8cb6e5620e",
-    "app/game/data/producedArsenal.json": "6f6d85e3dee26cd738b89e554aa381d13a8108119550072dec1d85c5cecc3d73",
+    "app/game/data/producedArsenal.json": "df92998cabea14544341d6a8c7043ac73f2179519284a287896e7511ff6a45dd",
     "app/game/hunterColorCatalog.ts": "83d9f561a71904d6c55924af707355cc790632cb93845234d766aa973117d24c",
     "app/game/hunterLore.ts": "ebdc28324dcee3885fd95776ae304245048d64058c0093ef6eb56070b5e87c0a",
     "app/game/hunterSkinTones.ts": "ce6af68185b0ac609340c9bfb685fcbb65aa5ea31a8bc357205f4d6c4e8e312d",
@@ -54,8 +54,8 @@
     "app/game/producedArsenal.ts": "a748de0a33d099da646fc730021707c88ed133cdd7ee32d19e4a4349e8607428",
     "app/game/userHunterColors.ts": "3903388f41be839bd3da1471e8e55d125c98bf44712f798aca2de23faa59ac62",
     "production/yautja-colors-20261207/sampling-receipt.json": "f0880383bf371c3d1a1db5e2b3036ce121e21ca72a88175fde9df38f1761080a",
-    "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json": "3aa325006a65b4b28671b6ce8e264f798075bad1fd0792a22ba0ed3c08600a5a",
-    "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json": "dbfd83a8fa8bf3a15f275511ab297fd481831e75e3e7650e728556bd68a3f8f0"
+    "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json": "5437dc97aee21f8edd8e73f1284f6dd0d7aaaf4fcf0eef0d5e95a87437575268",
+    "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json": "79505ee7b7ec14aa3b8c91bd1299d4d9d9bd2bddf2cafa6d7c36f947586af9f6"
   },
   "palettes": [
     {

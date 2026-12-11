@@ -154,9 +154,9 @@ try {
   await page.evaluate(() => { localStorage.setItem("catalogue-proof", "campaign-kept"); sessionStorage.setItem("catalogue-proof", "session-kept"); });
   await page.goto(baseUrl + "/dev");
   await page.locator('[data-dev-travel][data-dev-interactive="true"]').waitFor();
-  assert.equal(await page.locator("[data-dev-recent-card]").count(), 36);
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 38);
   assert.equal(await page.locator("[data-dev-workstream]").count(), 16);
-  report.checks.push("36 available entries and 16 dated source or composed checkpoints");
+  report.checks.push("38 available entries and 16 dated source or composed checkpoints");
   for (const id of ["amengi-campaigns", "arsenal-articulated", "hunt-support-facilities", "companion-departure", "predator-1987", "planetary-reconnaissance", "planetary-encounters-v4"]) {
     const card = page.locator(`[data-dev-recent-card="${id}"]`);
     assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
@@ -188,7 +188,7 @@ try {
     .evaluateAll(elements => elements.map(element => element.getAttribute("href")).sort());
   assert.deepEqual(sourceLinks, expectedEntries.map(item =>
     `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${item.sourceCommit ?? review.catalogueCommit}/${item.source}`).sort());
-  report.checks.push("All 36 rendered source links resolve at their exact source commit");
+  report.checks.push("All 38 rendered source links resolve at their exact source commit");
   for (const id of ["contact-radio-v1", "field-tool-service-v1"]) {
     const card = page.locator('[data-dev-recent-card="' + id + '"]');
     assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
@@ -276,7 +276,7 @@ try {
   await page.locator("[data-dev-recent-search]").fill("");
   await page.locator("[data-dev-recent-access]").selectOption("all");
   await page.locator("[data-dev-search]").fill("");
-  assert.equal(await page.locator("[data-dev-recent-card]").count(), 36);
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 38);
   assert.equal(await page.locator("[data-dev-workstream]").count(), 16);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("[data-dev-recent-additions] h2").scrollIntoViewIfNeeded();
@@ -285,7 +285,7 @@ try {
   await page.locator('[data-dev-recent-card="contact-radio-v1"]').evaluate(element => element.scrollIntoView({ block: "start" }));
   await page.screenshot({ path: path.join(output, "catalogue-mobile.png") });
   report.captures.push("catalogue-mobile.png");
-  report.checks.push("390px full catalogue (36 entries and 16 checkpoints) has no horizontal overflow");
+  report.checks.push("390px full catalogue (38 entries and 16 checkpoints) has no horizontal overflow");
 
   const storage = await page.evaluate(() => ({ local: localStorage.getItem("catalogue-proof"), session: sessionStorage.getItem("catalogue-proof") }));
   assert.deepEqual(storage, { local: "campaign-kept", session: "session-kept" });

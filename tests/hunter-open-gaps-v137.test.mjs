@@ -5,11 +5,14 @@ import {createHash} from "node:crypto";
 import {conceptMaskRigPlacementV137,conceptMaskAlignedBoundsV137,
   CONCEPT_MASK_ALPHA_BOUNDS_V137} from "../app/game/conceptMaskFitV137.ts";
 import {Y_A_U_T_J_A_CONCEPT_MASKS_V133} from "../app/game/conceptBiomasksV133.ts";
-import {hunterMaskRigPlacement,hunterMaskRigPath} from "../app/game/hunterVisuals.ts";
+import {homeworldSceneSsrV78} from "./helpers/homeworld-scene-ssr-v78.mjs";
 import {DEFAULT_CHROMATICS_V113,normalizeHunterChromaticsV113,
   migrateLegacyPhgAppearanceV115} from "../app/game/hunterChromaticsV113.ts";
 import {commitHunterChromaticsV116} from "../app/game/systems/hunterChromaticPersistenceV116.ts";
 import {maskMaterialAllowedV132} from "../app/game/phgBiomaskStudiesV132.ts";
+// Execute the real TypeScript dependency graph, including extensionless
+// registered anatomy imports, with the same loader as the adjacent rig tests.
+const {hunterMaskRigPlacement,hunterMaskRigPath} = homeworldSceneSsrV78().load("app/game/hunterVisuals.ts");
 const owner="2026-10-31T09:00:00Z";
 
 test("V137: 7 real mask alphas aligned to V62 historic head socket without rescaling",()=>{

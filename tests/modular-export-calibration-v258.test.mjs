@@ -6,6 +6,9 @@ import { execFileSync } from "node:child_process";
 import { dirname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { calibrateModularExportV258 } from "../scripts/lib/modular-export-calibration-v258.mjs";
+import { CITY_SUPPORT_V261, composeCitySupportV261, includeCitySupportCatalogueV261,
+  includeCitySupportKitsV261, readCitySupportV261 } from "../scripts/lib/modular-city-support-v261.mjs";
+import sharp from "sharp";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const historicalPath = "production/modular-weapons-20261207/compiled-arsenal.json";
@@ -21,6 +24,11 @@ const blob = bytes => createHash("sha1").update("blob " + bytes.length + "\0").u
 const copy = value => structuredClone(value);
 const targetId = "jungle-plasmacaster-barrel";
 const compile = (catalogue = historical, source = calibration) => calibrateModularExportV258(catalogue, source);
+const cityRecordsBytes = await readFile(resolve(root, CITY_SUPPORT_V261.recordsPath));
+const cityExtractionBytes = await readFile(resolve(root, CITY_SUPPORT_V261.extractionPath));
+const cityRecords = JSON.parse(cityRecordsBytes);
+const city = composeCitySupportV261(cityRecordsBytes, cityExtractionBytes);
+const compileCurrent = () => includeCitySupportCatalogueV261(compile(), city);
 const packageDirectory = process.env.MODULAR_EXPORT_PACKAGE_DIR;
 if (process.env.MODULAR_EXPORT_REQUIRE_PACKAGE === "1") assert.ok(packageDirectory, "CI must provide its actual portable package");
 
@@ -91,6 +99,54 @@ test("an unrelated asset mismatch remains visible to the unchanged complete cata
   });
 });
 
+test("the later City study preserves both exact source receipts and every historical export record", async () => {
+  assert.equal(sha(cityRecordsBytes), "b5ada53e4f6c3e913601353d3274e1bd1fb3f2ef25889a03ab655ef4a907e614");
+  assert.equal(sha(cityExtractionBytes), "dbf0220c1f31b137ea429e0c4c21bb879b2fcb25ff6ba20978b8718632ae5baa");
+  const { boundsAlphaMinimum, ...authoredAsset } = city.asset;
+  assert.equal(boundsAlphaMinimum, 24);
+  assert.deepEqual(authoredAsset, cityRecords.asset);
+  assert.deepEqual(city.entry, cityRecords.entry);
+  assert.deepEqual(city.kit, cityRecords.kit);
+  const historicalBefore = JSON.stringify(historical), current = compileCurrent(), calibrated = compile();
+  assert.deepEqual(current.assets.slice(0, -1), calibrated.assets);
+  assert.deepEqual(current.entries.slice(0, -1), calibrated.entries);
+  assert.deepEqual(current.assets.at(-1), installedById.get(CITY_SUPPORT_V261.id));
+  assert.deepEqual(current.entries.at(-1), installed.entries.find(entry => entry.id === CITY_SUPPORT_V261.id));
+  assert.equal(JSON.stringify(historical), historicalBefore);
+  const installedKits = JSON.parse(await readFile(resolve(root, "app/game/data/modularWeaponKits.json"))).kits;
+  const historicalKits = installedKits.filter(kit => kit.id !== CITY_SUPPORT_V261.id);
+  const spec = JSON.parse(await readFile(resolve(root, "production/modular-weapons-20261207/spec.json")));
+  assert.deepEqual(new Set(historicalKits.map(kit => kit.id)), new Set(spec.weapons.map(weapon => weapon.id)));
+  assert.deepEqual(includeCitySupportKitsV261(historicalKits, city), installedKits);
+});
+
+test("a changed or foreign City receipt and duplicate source identities are refused", () => {
+  for (const change of [
+    record => { record.asset.bounds.x++; },
+    record => { record.kit.parts[0].joint = { type: "rotate" }; },
+    record => { record.entry.binding.id = "rifle"; },
+    record => { record.asset.sha256 = "0".repeat(64); },
+  ]) {
+    const changed = copy(cityRecords); change(changed);
+    assert.throws(() => composeCitySupportV261(Buffer.from(JSON.stringify(changed)), cityExtractionBytes));
+  }
+  assert.throws(() => composeCitySupportV261(cityRecordsBytes, Buffer.from("{}")));
+  assert.throws(() => includeCitySupportCatalogueV261(compileCurrent(), city));
+  assert.throws(() => includeCitySupportKitsV261([city.kit], city));
+  const duplicated = copy(historical); duplicated.entries.push(copy(duplicated.entries[0]));
+  assert.throws(() => includeCitySupportCatalogueV261(duplicated, city));
+});
+
+test("the three actual City PNG pieces reconstruct every native RGBA pixel and alpha-24 bound", async () => {
+  const verified = await readCitySupportV261(root, sharp);
+  assert.deepEqual(verified.asset, city.asset);
+  assert.deepEqual(verified.kit, cityRecords.kit);
+  assert.equal(verified.nativeVerification.status, "PASS_EXACT_NATIVE_REASSEMBLY");
+  assert.equal(verified.nativeVerification.boundsAlphaMinimum, 24);
+  assert.deepEqual(verified.nativeVerification.parts,
+    cityRecords.kit.parts.map(({ id, sha256, bytes }) => ({ id, sha256, bytes })));
+});
+
 test("the actual portable package retains every native byte and the original historical snapshot",
   { skip: !packageDirectory }, async () => {
     const out = resolve(packageDirectory);
@@ -109,8 +165,26 @@ test("the actual portable package retains every native byte and the original his
     assert.deepEqual(receipt.barrel, calibration.barrel);
     assert.equal(receipt.artStatus, "generated-unvalidated");
     assert.equal(receipt.canonicalFidelity, "not-certified-1-to-1");
-    const expectedMasters = new Set(compile().entries.flatMap(entry => entry.visuals.map(view => view.assetId)));
+    const expectedMasters = new Set(compileCurrent().entries.flatMap(entry => entry.visuals.map(view => view.assetId)));
     assert.deepEqual(new Set(geometry.masters.map(master => master.id)), expectedMasters);
+    assert.deepEqual(geometry.catalogueEntries, compileCurrent().entries);
+    const cityReceipt = JSON.parse(await readLocal("export-city-support-v261.json"));
+    assert.deepEqual(await readLocal(cityReceipt.sourceRecords.archive), cityRecordsBytes);
+    assert.deepEqual(await readLocal(cityReceipt.sourceExtraction.archive), cityExtractionBytes);
+    assert.equal(cityReceipt.sourceRecords.sha256, sha(cityRecordsBytes));
+    assert.equal(cityReceipt.sourceExtraction.sha256, sha(cityExtractionBytes));
+    assert.deepEqual(cityReceipt.composition, { assetId: CITY_SUPPORT_V261.id, entryId: CITY_SUPPORT_V261.id,
+      kitId: CITY_SUPPORT_V261.id, boundsAlphaMinimum: 24 });
+    assert.equal(cityReceipt.nativeVerification.status, "PASS_EXACT_NATIVE_REASSEMBLY");
+    assert.equal(cityReceipt.artStatus, "generated-unvalidated");
+    assert.equal(cityReceipt.canonicalFidelity, "not-certified-1-to-1");
+    const exportedGameplay = JSON.parse(await readLocal("gameplay.json"));
+    const originalGameplay = JSON.parse(await readFile(resolve(root, "production/modular-weapons-20261207/gameplay/profiles.json")));
+    const historicalModelIds = new Set(historical.entries.map(entry => entry.id));
+    assert.deepEqual(exportedGameplay.models, originalGameplay.models.filter(model => historicalModelIds.has(model.id)));
+    assert.deepEqual(exportedGameplay.cosmeticModelBindings, [{ modelId: CITY_SUPPORT_V261.id, weaponId: "plasma-caster",
+      policy: "inherit-base-weapon-profile", source: "app/game/systems/weaponModelGameplay.ts" }]);
+    assert.deepEqual(cityReceipt.gameplay, exportedGameplay.cosmeticModelBindings[0]);
     for (const master of geometry.masters) {
       const { projectSrc, ...record } = master;
       record.src = projectSrc;
@@ -143,6 +217,7 @@ test("the actual portable package retains every native byte and the original his
       await mkdir(dirname(target), { recursive: true });
       await writeFile(target, JSON.stringify({ status: "PASS_NATIVE_PACKAGE_BYTES", sourceCommit,
         historicalGitBlob, calibrationSha256: sha(calibrationBytes), geometrySha256: sha(geometryBytes),
+        cityRecordsSha256: sha(cityRecordsBytes), cityExtractionSha256: sha(cityExtractionBytes),
         masters: geometry.masters.length, kits: geometry.kits.length, parts,
         humanArtReview: false, campaignQualified: false }, null, 2) + "\n");
     }

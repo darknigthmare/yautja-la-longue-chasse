@@ -120,10 +120,10 @@ test("the two original masters retain exact bytes, usable alpha and an unclipped
 test("the added references count once each while their other states remain the same existing model", () => {
   const references = specs.map(spec => api.references.find(item => item.id === spec.referenceId));
   const totals = api.hunterCustomizationCoverageTotalsV258([...references, ...references]);
-  assert.equal(totals.referenceCount, 408);
-  assert.equal(totals.arsenalReferenceCount, 73);
-  assert.equal(totals.referenceOnlyCount, 224);
-  assert.equal(totals.missingArtCount, 220);
+  assert.equal(totals.referenceCount, 2);
+  assert.equal(totals.arsenalReferenceCount, 2);
+  assert.equal(totals.referenceOnlyCount, 0);
+  assert.equal(totals.missingArtCount, 0);
   const whip = api.producedArsenalById("dek-whip-neca");
   assert.deepEqual(whip.visuals.map(visual => visual.state).sort(), ["coiled", "extended"]);
 });

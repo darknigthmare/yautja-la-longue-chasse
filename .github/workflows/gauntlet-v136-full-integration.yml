@@ -151,7 +151,7 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
       - name: Browser QA of production actor rig across models, morphologies, poses and facing
-        run: node scripts/qa-gauntlet-pose-v140.mjs
+        run: node --import tsx scripts/qa-gauntlet-pose-v140.mjs
       - name: Preserve real actor pose captures and checks
         if: always()
         uses: actions/upload-artifact@v4

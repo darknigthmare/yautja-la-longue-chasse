@@ -10,7 +10,10 @@
         "app/game/data/producedArsenal.json",
         "app/game/data/modularWeaponKits.json",
         "production/modular-weapons-20261207/**",
-        ".github/workflows/modular-export-calibration-v258.yml"
+        ".github/workflows/modular-export-calibration-v258.yml",
+        "scripts/lib/modular-city-support-v261.mjs",
+        "production/freeroam-continuation-v261/city-support/integration-records.json",
+        "production/freeroam-continuation-v261/city-support/native-extraction.json"
       ]
     },
     "pull_request": {
@@ -22,7 +25,10 @@
         "app/game/data/producedArsenal.json",
         "app/game/data/modularWeaponKits.json",
         "production/modular-weapons-20261207/**",
-        ".github/workflows/modular-export-calibration-v258.yml"
+        ".github/workflows/modular-export-calibration-v258.yml",
+        "scripts/lib/modular-city-support-v261.mjs",
+        "production/freeroam-continuation-v261/city-support/integration-records.json",
+        "production/freeroam-continuation-v261/city-support/native-extraction.json"
       ]
     },
     "workflow_dispatch": {}
@@ -56,7 +62,7 @@
             "persist-credentials": false,
             "filter": "blob:none",
             "sparse-checkout-cone-mode": false,
-            "sparse-checkout": "/*\n!/*/\n/app/\n/types/\n/content/**/*.json\n/public/**/*.json\n/public/assets/produced-arsenal/\n/public/assets/modular-weapons/\n/production/modular-weapons-20261207/\n/docs/**/*.md\n/docs/**/*.json\n/scripts/\n/tests/modular-export-calibration-v258.test.mjs\n/tests/game-client-code-splitting.test.mjs\n/tests/phg-exalted-paired-render-native-v280.test.mjs\n"
+            "sparse-checkout": "/*\n!/*/\n/app/\n/types/\n/content/**/*.json\n/public/**/*.json\n/public/assets/produced-arsenal/\n/public/assets/modular-weapons/\n/production/modular-weapons-20261207/\n/docs/**/*.md\n/docs/**/*.json\n/scripts/\n/tests/modular-export-calibration-v258.test.mjs\n/tests/game-client-code-splitting.test.mjs\n/tests/phg-exalted-paired-render-native-v280.test.mjs\n/production/freeroam-continuation-v261/city-support/integration-records.json\n/production/freeroam-continuation-v261/city-support/native-extraction.json\n"
           }
         },
         {
@@ -72,7 +78,7 @@
         },
         {
           "name": "Lint the current exporter and its targeted contract",
-          "run": "npx eslint --max-warnings=0 scripts/export-modular-weapons.mjs scripts/lib/modular-export-calibration-v258.mjs tests/modular-export-calibration-v258.test.mjs tests/game-client-code-splitting.test.mjs tests/phg-exalted-paired-render-native-v280.test.mjs"
+          "run": "npx eslint --max-warnings=0 scripts/export-modular-weapons.mjs scripts/lib/modular-export-calibration-v258.mjs scripts/lib/modular-city-support-v261.mjs tests/modular-export-calibration-v258.test.mjs tests/game-client-code-splitting.test.mjs tests/phg-exalted-paired-render-native-v280.test.mjs"
         },
         {
           "name": "Check deferred loading and exact modular ownership in the native renderers",
@@ -93,7 +99,7 @@
           "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
           "with": {
             "name": "modular-export-calibration-v258-${{ github.event.pull_request.head.sha || github.sha }}",
-            "path": "outputs/qa-modular-export-calibration-v258/\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/native-geometry.json\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/export-calibration-v258.json\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/historical-compiled-arsenal.json\n",
+            "path": "outputs/qa-modular-export-calibration-v258/\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/native-geometry.json\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/export-calibration-v258.json\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/historical-compiled-arsenal.json\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/export-city-support-v261.json\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/city-support-v261/*.json\n",
             "if-no-files-found": "warn",
             "retention-days": 30
           }

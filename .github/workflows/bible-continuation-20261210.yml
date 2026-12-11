@@ -191,7 +191,10 @@
         {
           "name": "Forge reference choices and persistent appearance",
           "run": "node scripts/qa-official-arsenal-v263.mjs",
-          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}",
+          "env": {
+            "OFFICIAL_ARSENAL_QA_OUTPUT": "outputs/qa-bible-continuation-20261210/sprites-v263-browser"
+          }
         },
         {
           "name": "Mounted production HuntCanvas radio and native checkpoint",

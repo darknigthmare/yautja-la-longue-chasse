@@ -1146,11 +1146,49 @@ def include_phg_visual_revisions_v280(result, root=ROOT):
     return retain_installed_arsenal_order(combined, root)
 
 
+CITY_SHORT_MOUNT_V261_SOURCES = {
+    "production/freeroam-continuation-v261/city-support/integration-records.json":
+        "b5ada53e4f6c3e913601353d3274e1bd1fb3f2ef25889a03ab655ef4a907e614",
+    "production/freeroam-continuation-v261/city-support/native-extraction.json":
+        "dbf0220c1f31b137ea429e0c4c21bb879b2fcb25ff6ba20978b8718632ae5baa",
+}
+
+
+def include_city_short_mount_v261(result, root=ROOT):
+    """Retain the inspected City study from its original extraction records.
+
+    The installed catalogue only controls ordering. The immutable extraction
+    measures alpha >= 24, unlike the default alpha >= 128 used by older lots;
+    this explicit metadata preserves its existing native bounds and pixels.
+    """
+    sources = []
+    for relative, expected in CITY_SHORT_MOUNT_V261_SOURCES.items():
+        data = accessory_source_file(root, relative, "production", "City V261 pinned source").read_bytes()
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError("City V261 source pin mismatch: " + relative)
+        sources.append(json.loads(data))
+    records, extraction = sources
+    ident = "city-neca-short-mount-study-v261"
+    if (set(records) != {"asset", "entry", "kit"} or extraction.get("version") != 261
+            or extraction.get("operation") != "native-rectangle-extraction-no-resampling-no-alpha-change"
+            or extraction.get("master") != records["asset"] or extraction.get("kit") != records["kit"]
+            or any(records[key].get("id") != ident for key in ("asset", "entry", "kit"))):
+        raise ValueError("Invalid City V261 extraction identity")
+    asset = {**records["asset"], "boundsAlphaMinimum": 24}
+    verify_native_png_records([asset], root)
+    combined = {**result, "assets": [*result["assets"], asset],
+                "entries": [*result["entries"], records["entry"]]}
+    for field in ("assets", "entries"):
+        unique_by(combined[field], "id", "City V261 " + field)
+    return retain_installed_arsenal_order(combined, root)
+
+
 def build_runtime_catalogue(inventory, assets, root=ROOT):
     variants = include_user_variant_arsenal(build(inventory, assets), root)
     models = include_explicit_view_models_v251(variants, root)
-    return include_muzzle_calibration_v258(include_phg_visual_revisions_v280(include_phg_arsenal_v275(
-        include_hunt_support_arsenal(include_modular_weapon_arsenal(models, root), root), root), root), root)
+    return include_city_short_mount_v261(include_muzzle_calibration_v258(
+        include_phg_visual_revisions_v280(include_phg_arsenal_v275(
+            include_hunt_support_arsenal(include_modular_weapon_arsenal(models, root), root), root), root), root), root)
 
 
 def include_muzzle_calibration_v258(result, root=ROOT):
@@ -1285,15 +1323,69 @@ def png_alpha_summary(data, include_legacy_stats=False, bounds_alpha_min=128, sa
     return result
 
 
+SUPPLEMENTAL_ARSENAL_V1 = "app/game/data/spidermanSkinnerArsenalV1.json"
+SUPPLEMENTAL_ARSENAL_V1_SHA256 = "6bc13034ba3596278080c0f17cc0038d28ec72ad35d635610407d3e61ca18032"
+
+
+def verify_supplemental_arsenal_v1(root=ROOT):
+    """Verify the separate published atlas catalogue without merging its identities.
+
+    These drawings have declared source windows, so their bounds describe a
+    selected cell rather than the alpha rectangle of the entire PNG. Verify
+    pinned catalogue bytes, complete native PNG bytes, dimensions and window
+    containment; do not reinterpret a neighbouring cell as part of the weapon.
+    """
+    data = accessory_source_file(root, SUPPLEMENTAL_ARSENAL_V1, "app/game/data", "supplemental arsenal").read_bytes()
+    if hashlib.sha256(data).hexdigest() != SUPPLEMENTAL_ARSENAL_V1_SHA256:
+        raise ValueError("Supplemental arsenal source pin mismatch")
+    source = json.loads(data)
+    if (source.get("schemaVersion") != 1 or source.get("sourcePixelsEdited") is not False
+            or len(source.get("assets", [])) != 9 or len(source.get("entries", [])) != 6):
+        raise ValueError("Invalid supplemental arsenal source")
+    assets = unique_by(source["assets"], "id", "supplemental arsenal asset")
+    entries = unique_by(source["entries"], "id", "supplemental arsenal model")
+    if {v["assetId"] for e in entries.values() for v in e["visuals"]} != set(assets):
+        raise ValueError("Supplemental arsenal has an unbound or missing native view")
+    total_bytes = 0
+    for asset in assets.values():
+        ident, rect, bounds = asset["id"], asset["sourceRect"], asset["bounds"]
+        if (not ID_PATTERN.fullmatch(ident) or asset["src"] != f"/assets/produced-arsenal/{ident}.png"
+                or asset["artStatus"] != "generated-unvalidated"
+                or asset["canonicalFidelity"] != "not-certified-1-to-1"
+                or set(rect) != {"x", "y", "width", "height", "imageWidth", "imageHeight"}
+                or any(type(value) is not int for value in rect.values())
+                or rect["imageWidth"] != asset["width"] or rect["imageHeight"] != asset["height"]
+                or min(rect["x"], rect["y"]) < 0 or min(rect["width"], rect["height"]) <= 0
+                or rect["x"] + rect["width"] > asset["width"] or rect["y"] + rect["height"] > asset["height"]
+                or bounds["x"] < rect["x"] or bounds["y"] < rect["y"]
+                or bounds["x"] + bounds["width"] > rect["x"] + rect["width"]
+                or bounds["y"] + bounds["height"] > rect["y"] + rect["height"]):
+            raise ValueError("Invalid supplemental arsenal source window: " + ident)
+        native = accessory_source_file(root, "public" + asset["src"], "public/assets/produced-arsenal",
+                                       "supplemental native PNG").read_bytes()
+        if len(native) != asset["bytes"] or hashlib.sha256(native).hexdigest() != asset["sha256"]:
+            raise ValueError("Supplemental native byte integrity mismatch: " + ident)
+        measured = png_alpha_summary(native)
+        if measured["width"] != asset["width"] or measured["height"] != asset["height"]:
+            raise ValueError("Supplemental native dimensions mismatch: " + ident)
+        total_bytes += len(native)
+    return source, {"verifiedSupplementalPngFiles": len(assets), "supplementalNativeBytes": total_bytes,
+                    "supplementalModels": len(entries)}
+
+
 def verify_native_files(result, root=ROOT):
     directory = root / "public/assets/produced-arsenal"
-    declared = {asset["id"] + ".png" for asset in result["assets"]}
+    supplemental, supplemental_report = verify_supplemental_arsenal_v1(root)
+    for field in ("assets", "entries"):
+        unique_by([*result[field], *supplemental[field]], "id", "composed arsenal " + field)
+    declared = {asset["id"] + ".png" for asset in [*result["assets"], *supplemental["assets"]]}
     present = {path.relative_to(directory).as_posix() for path in directory.rglob("*")
                if path.is_file() and path.suffix.lower() == ".png"}
     if present != declared:
         missing, extra = sorted(declared - present), sorted(present - declared)
         raise ValueError(f"PNG coverage mismatch; missing={missing}; unregistered={extra}")
-    return verify_native_png_records(result["assets"], root)
+    return {**verify_native_png_records(result["assets"], root), **supplemental_report,
+            "completeNativePngFiles": len(declared)}
 
 
 def verify_native_png_records(assets, root=ROOT, pivot_alphas=None):

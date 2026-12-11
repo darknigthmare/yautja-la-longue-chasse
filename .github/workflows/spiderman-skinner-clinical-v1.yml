@@ -9,6 +9,7 @@ on:
       - 'tests/**'
       - 'scripts/qa-spiderman-skinner-clinical-v1.mjs'
       - 'scripts/materialize-spiderman-skinner-v1.mjs'
+      - 'scripts/homeworld-qa-model-v64.mjs'
       - 'scripts/lib/**'
       - 'public/assets/comics/spiderman-skinner/**'
       - 'public/assets/produced-arsenal/spiderman-*.png'
@@ -23,6 +24,7 @@ on:
       - 'tests/**'
       - 'scripts/qa-spiderman-skinner-clinical-v1.mjs'
       - 'scripts/materialize-spiderman-skinner-v1.mjs'
+      - 'scripts/homeworld-qa-model-v64.mjs'
       - 'scripts/lib/**'
       - 'public/assets/comics/spiderman-skinner/**'
       - 'public/assets/produced-arsenal/spiderman-*.png'
@@ -83,6 +85,7 @@ jobs:
             /scripts/lib/
             /scripts/qa-spiderman-skinner-clinical-v1.mjs
             /scripts/materialize-spiderman-skinner-v1.mjs
+            /scripts/homeworld-qa-model-v64.mjs
             /content/the-pit/les-masques-brises/*.json
             /public/**/manifest.json
       - name: Bind exact checkout and materialize declared artwork

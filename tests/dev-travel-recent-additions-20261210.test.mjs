@@ -24,10 +24,12 @@ test("recent entries resolve existing destinations and source documents, with di
   const planetary = recent.DEV_RECENT_ADDITIONS.find(item => item.id === "planetary-reconnaissance");
   assert.equal(planetary.sourceCommit, "2678629878aa8983c9c9f3e447a47a278a08c7bf");
   assert.equal(planetary.source, "docs/campagne/planetes-vivantes-20261210/README.md");
-  for (const [id, source] of [["spiderman-skinner-sprites", "SPIDERMAN_SKINNER_INTEGRATION_V1.md"],
-    ["skinner-new-york", "SPIDERMAN_SKINNER_TERRE_V1.md"]]) {
+  for (const [id, source, sourceCommit] of [
+    ["spiderman-skinner-sprites", "SPIDERMAN_SKINNER_FIDELITE_V2.md", "5660c429a5a6b46d7b8f767a2421b8f85d2b2757"],
+    ["skinner-new-york", "SPIDERMAN_SKINNER_TERRE_V1.md", "112bc979b3a87de5b7ec384e0e5aa41f9b524c8a"],
+  ]) {
     const item = recent.DEV_RECENT_ADDITIONS.find(entry => entry.id === id);
-    assert.equal(item.sourceCommit, "112bc979b3a87de5b7ec384e0e5aa41f9b524c8a");
+    assert.equal(item.sourceCommit, sourceCommit);
     assert.equal(item.source, `docs/campagne/${source}`);
   }
   for (const item of recent.DEV_RECENT_ADDITIONS) {

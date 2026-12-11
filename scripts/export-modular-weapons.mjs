@@ -8,6 +8,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
 import {calibrateModularExportV258} from './lib/modular-export-calibration-v258.mjs';
+import {CITY_SUPPORT_V261,readCitySupportV261,includeCitySupportCatalogueV261} from './lib/modular-city-support-v261.mjs';
 import sharp from 'sharp';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const destination=process.argv[2];
@@ -19,7 +20,8 @@ const historicalBytes=await readFile(path.join(production,'compiled-arsenal.json
 const historicalCatalog=JSON.parse(historicalBytes.toString('utf8'));
 const calibrationBytes=await readFile(path.join(root,'app/game/data/hunterMuzzleFlashV258.json'));
 const calibration=JSON.parse(calibrationBytes.toString('utf8'));
-const catalog=calibrateModularExportV258(historicalCatalog,calibration);
+const citySupport=await readCitySupportV261(root,sharp);
+const catalog=includeCitySupportCatalogueV261(calibrateModularExportV258(historicalCatalog,calibration),citySupport);
 const installedCatalog=await readJson(path.join(root,'app/game/data/producedArsenal.json'));
 const exportAssetIds=new Set(catalog.entries.flatMap(entry=>entry.visuals.map(view=>view.assetId)));
 const installedAssets=new Map(installedCatalog.assets.map(asset=>[asset.id,asset]));
@@ -40,7 +42,14 @@ const kits=await readJson(path.join(root,'app/game/data/modularWeaponKits.json')
 const gameplay=await readJson(path.join(production,'gameplay/profiles.json'));
 const kitIds=new Set(spec.weapons.map(w=>w.id));
 const modelIds=new Set(spec.weapons.map(w=>w.modelId??w.id));
-if(kits.kits.length!==kitIds.size||kits.kits.some(k=>!kitIds.has(k.id)||!modelIds.has(k.modelId))
+const expectedKitIds=new Set([...kitIds,citySupport.kit.id]);
+const visualModelIds=new Set([...modelIds,citySupport.entry.id]);
+const historicalKits=kits.kits.filter(k=>k.id!==citySupport.kit.id);
+if(kitIds.has(citySupport.kit.id)||modelIds.has(citySupport.entry.id)
+  ||kits.kits.length!==expectedKitIds.size||new Set(kits.kits.map(k=>k.id)).size!==expectedKitIds.size
+  ||kits.kits.some(k=>!expectedKitIds.has(k.id))
+  ||!isDeepStrictEqual(kits.kits.find(k=>k.id===citySupport.kit.id),citySupport.kit)
+  ||historicalKits.some(k=>!kitIds.has(k.id)||!modelIds.has(k.modelId))
   ||gameplay.models.filter(w=>modelIds.has(w.id)).length!==modelIds.size)throw Error('Export source is stale');
 await mkdir(out,{recursive:true});
 await mkdir(path.join(out,'masters'),{recursive:true});
@@ -68,7 +77,20 @@ await writeFile(path.join(out,'export-calibration-v258.json'),JSON.stringify({
   barrel:calibration.barrel,artStatus:'generated-unvalidated',canonicalFidelity:'not-certified-1-to-1',
 },null,2)+'\n');
 await copyFile(path.join(production,'compiled-arsenal.json'),path.join(out,'historical-compiled-arsenal.json'));
-await writeFile(path.join(out,'gameplay.json'),JSON.stringify({...gameplay,models:gameplay.models.filter(m=>modelIds.has(m.id))},null,2)+'\n');
+const cityGameplayBinding={modelId:citySupport.entry.id,weaponId:citySupport.entry.binding.id,
+  policy:'inherit-base-weapon-profile',source:'app/game/systems/weaponModelGameplay.ts'};
+await mkdir(path.join(out,'city-support-v261'),{recursive:true});
+for(const source of [CITY_SUPPORT_V261.recordsPath,CITY_SUPPORT_V261.extractionPath])
+  await copyFile(path.join(root,source),path.join(out,'city-support-v261',path.basename(source)));
+await writeFile(path.join(out,'export-city-support-v261.json'),JSON.stringify({schemaVersion:1,
+  scope:'One later City study beside the unchanged historical extraction; three fixed native pieces and the existing plasma-caster mechanics.',
+  sourceRecords:{path:CITY_SUPPORT_V261.recordsPath,sha256:CITY_SUPPORT_V261.recordsSha256,archive:'city-support-v261/integration-records.json'},
+  sourceExtraction:{path:CITY_SUPPORT_V261.extractionPath,sha256:CITY_SUPPORT_V261.extractionSha256,archive:'city-support-v261/native-extraction.json'},
+  composition:{assetId:citySupport.asset.id,entryId:citySupport.entry.id,kitId:citySupport.kit.id,
+    boundsAlphaMinimum:CITY_SUPPORT_V261.boundsAlphaMinimum},nativeVerification:citySupport.nativeVerification,
+  gameplay:cityGameplayBinding,artStatus:'generated-unvalidated',canonicalFidelity:'not-certified-1-to-1'},null,2)+'\n');
+await writeFile(path.join(out,'gameplay.json'),JSON.stringify({...gameplay,models:gameplay.models.filter(m=>modelIds.has(m.id)),
+  cosmeticModelBindings:[cityGameplayBinding]},null,2)+'\n');
 await copyFile(path.join(production,'verification.json'),path.join(out,'pixel-verification.json'));
 await copyFile(path.join(production,'gameplay/model-register.md'),path.join(out,'GAMEPLAY.md'));
 await copyFile(path.join(production,'gameplay/README.md'),path.join(out,'GAMEPLAY-MECANIQUES.md'));
@@ -153,14 +175,14 @@ for(const [source,target] of reportFiles){
 await writeFile(path.join(out,'GAMEPLAY-MECANIQUES.md'),await reportText('gameplay/README.md'));
 const references=catalog.entries.map(w=>`## ${w.label}\n\n${w.note}\n\n${w.sourceUrls.map(u=>'- '+u).join('\n')}`).join('\n\n');
 await writeFile(path.join(out,'REFERENCES.md'),'# Références et limites artistiques\n\nAucun de ces maîtres générés ne porte une certification canonique 1:1.\n\n'+references+'\n');
-await writeFile(path.join(out,'LIRE_MOI.md'),`# Yautja — arsenal modulaire\n\n${modelIds.size} modèles équipables, ${kits.kits.length} kits de vues, ${catalog.assets.length} images maîtres/compagnons et ${kits.kits.reduce((n,k)=>n+k.parts.length,0)} pièces PNG séparées. Un modèle peut posséder plusieurs états et un compagnon ne devient pas une nouvelle arme.\n\nLe bilan actuel se trouve dans **BILAN-20261208C.md**, avec ses reçus locaux dans **VERIFICATION-20261208C.json**, **TESTS-20261208C.json** et **NAVIGATEUR-20261208C.json**. Les résultats distants postérieurs sont liés depuis ce bilan ; les reçus locaux conservent leur périmètre et leur date. Les documents des vagues antérieures sont conservés comme historique et portent leurs propres périmètres.\n\nLa calibration de bouche V258 est explicitée dans **export-calibration-v258.json**. Le catalogue de découpe daté est conservé octet pour octet dans **historical-compiled-arsenal.json** ; seul le point déjà installé du canon Jungle est ajouté aux métadonnées exportées. Aucun pixel, pivot ou montage n’est modifié.\n\nOuvrir **index.html** pour examiner les assemblages, écarter les pièces, afficher les pivots et tester le déploiement. Ce fichier fonctionne avec les dossiers voisins ; conserver leur organisation.\n\n## Importer dans un logiciel d’animation\n\n- Chaque PNG de pièce conserve les pixels de son maître : une unité source = un pixel, sans redimensionnement individuel.\n- Le rectangle source donne la position du coin supérieur gauche de chaque découpe dans le maître.\n- Le pivot est exprimé dans les coordonnées du maître ; le pivot local d’une découpe vaut pivot − sourceRect.xy.\n- Les relations parentId et joint définissent les mouvements proposés. L’assemblage au déploiement 1 reconstitue exactement l’image source.\n- Appliquer le même facteur de taille à toutes les pièces d’un modèle.\n\nLes valeurs du jeu, les amplitudes d’animation et les placements sur le personnage sont des choix de La Longue Chasse. Les faces cachées absentes des références restent absentes. Le contrôle pixel par pixel ne certifie pas la fidélité aux œuvres.\n\n**planche-apercu.png** est une planche de vignettes réduites, chacune ajustée à sa case. Pour l’échelle de travail, utiliser exclusivement les PNG natifs et les coordonnées JSON.\n\nLes références et les réserves sont dans REFERENCES.md ; les actions et valeurs réellement implémentées sont dans GAMEPLAY.md et gameplay.json.\n\n## Capture Jaw, module véhicule séparé\n\nLe dossier **vehicle-capture-jaw** contient un maître complet, quatre pièces natives supplémentaires et son propre **index.html**. La fiche de gameplay de ce module est une proposition détaillée ; son attaque véhicule reste non raccordée au jeu. Ses quatre pièces ne sont pas incluses dans le total des pièces équipables ci-dessus. L’inspecteur ne simule aucun mouvement mécanique non vérifié.\n`);
+await writeFile(path.join(out,'LIRE_MOI.md'),`# Yautja — arsenal modulaire\n\n${visualModelIds.size} modèles visuels (${modelIds.size} profils historiques et une étude City utilisant le profil de base plasma-caster), ${kits.kits.length} kits de vues, ${catalog.assets.length} images maîtres/compagnons et ${kits.kits.reduce((n,k)=>n+k.parts.length,0)} pièces PNG séparées. Un modèle peut posséder plusieurs états et un compagnon ne devient pas une nouvelle arme.\n\nL’étude City V261 et ses trois pièces fixes sont décrites dans **export-city-support-v261.json** ; les deux reçus sources exacts sont conservés dans **city-support-v261/**. Le catalogue et la vérification d’extraction historiques restent inchangés.\n\nLe bilan actuel se trouve dans **BILAN-20261208C.md**, avec ses reçus locaux dans **VERIFICATION-20261208C.json**, **TESTS-20261208C.json** et **NAVIGATEUR-20261208C.json**. Les résultats distants postérieurs sont liés depuis ce bilan ; les reçus locaux conservent leur périmètre et leur date. Les documents des vagues antérieures sont conservés comme historique et portent leurs propres périmètres.\n\nLa calibration de bouche V258 est explicitée dans **export-calibration-v258.json**. Le catalogue de découpe daté est conservé octet pour octet dans **historical-compiled-arsenal.json** ; seul le point déjà installé du canon Jungle est ajouté aux métadonnées exportées. Aucun pixel, pivot ou montage n’est modifié.\n\nOuvrir **index.html** pour examiner les assemblages, écarter les pièces, afficher les pivots et tester le déploiement. Ce fichier fonctionne avec les dossiers voisins ; conserver leur organisation.\n\n## Importer dans un logiciel d’animation\n\n- Chaque PNG de pièce conserve les pixels de son maître : une unité source = un pixel, sans redimensionnement individuel.\n- Le rectangle source donne la position du coin supérieur gauche de chaque découpe dans le maître.\n- Le pivot est exprimé dans les coordonnées du maître ; le pivot local d’une découpe vaut pivot − sourceRect.xy.\n- Les relations parentId et joint définissent les mouvements proposés. L’assemblage au déploiement 1 reconstitue exactement l’image source.\n- Appliquer le même facteur de taille à toutes les pièces d’un modèle.\n\nLes valeurs du jeu, les amplitudes d’animation et les placements sur le personnage sont des choix de La Longue Chasse. Les faces cachées absentes des références restent absentes. Le contrôle pixel par pixel ne certifie pas la fidélité aux œuvres.\n\n**planche-apercu.png** est une planche de vignettes réduites, chacune ajustée à sa case. Pour l’échelle de travail, utiliser exclusivement les PNG natifs et les coordonnées JSON.\n\nLes références et les réserves sont dans REFERENCES.md ; les actions et valeurs réellement implémentées sont dans GAMEPLAY.md et gameplay.json.\n\n## Capture Jaw, module véhicule séparé\n\nLe dossier **vehicle-capture-jaw** contient un maître complet, quatre pièces natives supplémentaires et son propre **index.html**. La fiche de gameplay de ce module est une proposition détaillée ; son attaque véhicule reste non raccordée au jeu. Ses quatre pièces ne sont pas incluses dans le total des pièces équipables ci-dessus. L’inspecteur ne simule aucun mouvement mécanique non vérifié.\n`);
 const entryTitles=Object.fromEntries(catalog.entries.map(e=>[e.id,e.label]));
 const stateTitles={folded:'replié',extended:'déployé',deployed:'déployé',coiled:'enroulé',alternate:'autre vue',default:'vue principale'};
 const titles=Object.fromEntries(kits.kits.map(k=>[k.id,`${entryTitles[k.modelId]}${k.id!==k.modelId?' · '+(stateTitles[catalog.entries.find(e=>e.id===k.modelId)?.visuals.find(v=>v.assetId===k.visualId)?.state]??'vue principale'):''}`]));
 const source=`import React,{useState} from 'react';import{createRoot}from'react-dom/client';
 import Inspector from './app/game/ModularWeaponInspector';import{MODULAR_WEAPON_KITS}from'./app/game/modularWeapons';
 const titles=${JSON.stringify(titles)};function Pack(){const[id,setId]=useState(MODULAR_WEAPON_KITS[0].id);return <main>
-<header><p>YAUTJA · LA LONGUE CHASSE</p><h1>Arsenal modulaire</h1><p>${modelIds.size} modèles · ${kits.kits.length} kits · ${kits.kits.reduce((n,k)=>n+k.parts.length,0)} pièces natives</p></header>
+<header><p>YAUTJA · LA LONGUE CHASSE</p><h1>Arsenal modulaire</h1><p>${visualModelIds.size} modèles · ${kits.kits.length} kits · ${kits.kits.reduce((n,k)=>n+k.parts.length,0)} pièces natives</p></header>
 <label>Équipement <select value={id} onChange={e=>setId(e.target.value)}>{MODULAR_WEAPON_KITS.map(k=><option key={k.id} value={k.id}>{titles[k.id]}</option>)}</select></label>
 <Inspector key={id} visualId={id}/><footer>Coordonnées communes aux pièces ; fidélité aux œuvres à valider avec les références. <a href="LIRE_MOI.md">Guide d’importation</a> · <a href="GAMEPLAY.md">Gameplay</a> · <a href="REFERENCES.md">Références</a> · <a href="vehicle-capture-jaw/index.html">Capture Jaw — module véhicule en attente</a></footer></main>}createRoot(document.getElementById('root')).render(<Pack/>);`;
 const bundle=await build({stdin:{contents:source,loader:'tsx',resolveDir:root},bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',target:'es2022',minify:true,outfile:'pack.js',logLevel:'silent'});
@@ -182,4 +204,5 @@ labels+=`<text x="38" y="${height-28}" class="muted" font-size="16">Chaque déco
 await sharp({create:{width,height,channels:4,background:'#0c1510'}}).composite([{input:Buffer.from(labels)},...overlays]).png().toFile(path.join(out,'planche-apercu.png'));
 const vehicleSource=path.join(production,'continuation-20261208/capture-jaw');
 if(existsSync(path.join(vehicleSource,'manifest.json')))await cp(vehicleSource,path.join(out,'vehicle-capture-jaw'),{recursive:true});
-console.log(JSON.stringify({directory:out,models:modelIds.size,kits:kits.kits.length,views:catalog.assets.length,parts:kits.kits.reduce((n,k)=>n+k.parts.length,0)}));
+console.log(JSON.stringify({directory:out,models:visualModelIds.size,gameplayProfiles:modelIds.size,
+  cosmeticStudies:1,kits:kits.kits.length,views:catalog.assets.length,parts:kits.kits.reduce((n,k)=>n+k.parts.length,0)}));

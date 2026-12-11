@@ -10035,7 +10035,8 @@
       ],
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
+      "canonicalFidelity": "not-certified-1-to-1",
+      "boundsAlphaMinimum": 24
     }
   ],
   "entries": [

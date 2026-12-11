@@ -233,6 +233,37 @@ test("arsenal CI retains every pinned V264 body authority, native PNG and negati
 });
 
 
+test("the retained City study sources and native geometry are included in both CI triggers and checkout", () => {
+  const source = "production/freeroam-continuation-v261/city-support/integration-records.json";
+  const records = JSON.parse(readFileSync(join(root, source), "utf8"));
+  const inputs = [source, "production/freeroam-continuation-v261/city-support/native-extraction.json",
+    "tests/test_city_short_mount_source_v261.py", `public${records.asset.src}`];
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse);
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), []);
+  const triggers = [...workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)];
+  assert.equal(triggers.length, 2);
+  for (const trigger of triggers) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), []);
+  }
+  assert.ok(workflow.includes("run: python3 tests/test_city_short_mount_source_v261.py"));
+});
+
+test("the separate Skinner atlas catalogue is checked with its complete native file set", () => {
+  const source = "app/game/data/spidermanSkinnerArsenalV1.json";
+  const manifest = JSON.parse(readFileSync(join(root, source), "utf8"));
+  const inputs = [source, "tests/test_supplemental_arsenal_v1.py", ...manifest.assets.map(asset => `public${asset.src}`)];
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse);
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), []);
+  for (const trigger of workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), []);
+  }
+  assert.ok(workflow.includes("run: python3 tests/test_supplemental_arsenal_v1.py"));
+});
+
 test("PHG source composition preserves historical records before exhaustive PNG validation", () => {
   const script = String.raw`
 import copy, importlib.util, json, shutil, sys, tempfile
@@ -264,6 +295,12 @@ with tempfile.TemporaryDirectory(prefix="phg-arsenal-composition-") as temporary
     catalogue_path.write_text(json.dumps(installed))
     native = fixture / "public/assets/produced-arsenal"
     native.mkdir(parents=True)
+    # The separate atlas catalogue is part of complete folder coverage, even
+    # when this fixture intentionally omits most historical primary images.
+    supplemental = json.loads((root / builder.SUPPLEMENTAL_ARSENAL_V1).read_text())
+    shutil.copyfile(root / builder.SUPPLEMENTAL_ARSENAL_V1, fixture / builder.SUPPLEMENTAL_ARSENAL_V1)
+    for asset in supplemental["assets"]:
+        shutil.copyfile(root / "public" / asset["src"].lstrip("/"), native / (asset["id"] + ".png"))
     # The complete folder contains earlier lots too. A lot-level check must not
     # mistake their presence for unregistered files or erase their records.
     (native / (historical["assets"][0]["id"] + ".png")).write_bytes(b"historical-fixture")

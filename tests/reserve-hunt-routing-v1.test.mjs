@@ -5,6 +5,7 @@ import { runInNewContext } from 'node:vm';
 import { build } from 'esbuild';
 import ts from 'typescript';
 import { activeLifeActivityV2 } from '../app/game/systems/lifeActivitiesV2.ts';
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 
 const warpSearchBundle = await build({
   stdin: { contents: "export { activeWarpPrototypeSearchV10 } from './app/game/systems/warpPrototypeSearchCampaignV10';",
@@ -29,6 +30,7 @@ function nodeWhere(predicate) {
 }
 
 function actualFunction(node, environment) {
+  attachGameClientPlanetaryWriteV1(environment);
   environment.activeLifeActivityV2 = activeLifeActivityV2;
   environment.activeWarpPrototypeSearchV10 = activeWarpPrototypeSearchV10;
   const compiled = ts.transpileModule(`const actual = ${node.getText(tree)};`, {
@@ -128,6 +130,24 @@ test('navigation réelle : une capture attend sa confirmation avant tout changem
   for (const notice of notices) assert.match(notice, /Confirme l’enregistrement de la capture/);
   assert.equal(pending.current, 'exact pending capture update', 'navigation cannot consume the proposal');
   assert.deepEqual(current, {}, 'routing does not manufacture capture proof or modify the campaign');
+});
+
+test('navigation réelle : une écriture planétaire fournie garde la priorité sur la capture', () => {
+  const screens = [], notices = [], pending = { key: 'planetary-routing-fixture' };
+  const state = { current: { pending } };
+  const environment = { saveRef: { current: {} }, planetaryWriteStateRefV1: state,
+    reserveCapturePendingUpdateRefV1: { current: 'capture-routing-fixture' },
+    setScreen: value => screens.push(value), setToast: value => notices.push(value) };
+  const go = callback('go', environment);
+  go('deck');
+  assert.equal(environment.planetaryWriteStateRefV1, state);
+  assert.equal(state.current.pending, pending, 'la fixture conserve exactement la proposition fournie');
+  assert.deepEqual(screens, []);
+  assert.match(notices.at(-1), /Confirme la sauvegarde planétaire/);
+  state.current.pending = null;
+  go('deck');
+  assert.deepEqual(screens, []);
+  assert.match(notices.at(-1), /Confirme l’enregistrement de la capture/);
 });
 
 test('capture non confirmée et opération de vie conservent leurs deux protections de navigation', () => {

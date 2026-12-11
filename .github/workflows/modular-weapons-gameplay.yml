@@ -140,6 +140,9 @@ on:
       - 'app/game/ProducedArsenalSection.module.css'
       - 'scripts/build-produced-arsenal-previews.mjs'
       - 'scripts/export-modular-weapons.mjs'
+      - 'scripts/lib/modular-city-support-v261.mjs'
+      - 'production/freeroam-continuation-v261/city-support/integration-records.json'
+      - 'production/freeroam-continuation-v261/city-support/native-extraction.json'
       - 'scripts/qa-modular-weapons.mjs'
       - 'public/assets/modular-weapons/**'
       - 'production/modular-weapons-20261207/**'
@@ -193,6 +196,7 @@ jobs:
             /scripts/build-produced-arsenal-manifest.py
             /scripts/export-modular-weapons.mjs
             /scripts/lib/modular-export-calibration-v258.mjs
+            /scripts/lib/modular-city-support-v261.mjs
             /scripts/qa-modular-weapons.mjs
             /scripts/test-phg-continuation-v276.mjs
             /scripts/qa-hunt-mimicry-management-v276.mjs
@@ -218,6 +222,8 @@ jobs:
             /public/audio/sfx/mimicry-congo-pirogue/
             /public/audio/sfx/mimicry-congo-guetteur/
             /production/modular-weapons-20261207/
+            /production/freeroam-continuation-v261/city-support/integration-records.json
+            /production/freeroam-continuation-v261/city-support/native-extraction.json
             /production/phg-mimicry-arsenal-20261209/art/
             /production/phg-mimicry-arsenal-20261210/v280/art/
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
