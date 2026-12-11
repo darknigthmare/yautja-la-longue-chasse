@@ -246,7 +246,7 @@ async function runBrowser(caseName){
     await page.locator(`[data-isles-start="${fixture.mode}"]`).click({timeout:45000});
     await wait(()=>window.__islesV1?.hunterVisuals().some(v=>v.id==="me"&&v.native&&v.missing===0));
     await page.locator("[data-isles-play-v1] > canvas").click({position:{x:550,y:400}});await observe("native-scene-ready");
-    if(caseName==="crossbolt")await crossbolt({page,wait,key,snapshot,capture,check,observe});
+    if(caseName==="crossbolt")await crossbolt({page,wait,key,snapshot,capture,check,observe,report});
     else if(caseName==="burn")await burn({page,wait,key,snapshot,capture,check,observe,fixture,report});
     else await activation({page,wait,key,snapshot,capture,check,observe,fixture});
     await page.getByRole("button",{name:"Quitter",exact:true}).click();await wait(()=>!window.__islesV1);
@@ -270,7 +270,7 @@ async function runBrowser(caseName){
   if(failure)process.exitCode=1;
 }
 
-async function crossbolt({page,wait,key,snapshot,capture,check,observe}){
+async function crossbolt({page,wait,key,snapshot,capture,check,observe,report}){
   const model="feral-crossbolt-gun-phg";
   await key("u");await wait(()=>document.querySelector("[data-isles-weapon]")?.textContent.includes("Crossbolt"));
   const initial=await snapshot(),reserve=initial.equipment.ammo["spear-gun"];
@@ -296,12 +296,51 @@ async function crossbolt({page,wait,key,snapshot,capture,check,observe}){
   await key("u");await wait(()=>window.__islesV1.equipment().selected===1);
   const switched=await snapshot();assert.equal(switched.equipment.weaponMechanics.models[model].magazineRemaining,0);assert.equal(switched.visual.crossboltLoaded,false);
   check("switching away and back preserves the empty magazine",switched);
-  await key("f");await wait(id=>window.__islesV1.equipment().weaponMechanics.models[id].reloadRemainingSeconds>0,model);
-  const reloading=await snapshot();assert.equal(reloading.visual.crossboltLoaded,false);assert.equal(reloading.equipment.ammo["spear-gun"],reserve-3);
-  await wait(id=>window.__islesV1.equipment().weaponMechanics.models[id].magazineRemaining===3,model);
-  await wait(()=>window.__islesV1.hunterVisuals().find(v=>v.id==="me")?.crossboltLoaded===true);
-  const ready=await snapshot();assert.equal(ready.equipment.ammo["spear-gun"],reserve-3);assert.ok(ready.seconds-reloading.seconds>1);
-  check("only the completed native reload restores the loaded component",{reloading,ready});await capture("crossbolt-rearmed");
+  // Observe the actual public key event before native input consumes it. A Node
+  // snapshot requested after the key can arrive part-way through the reload.
+  // Neither this listener nor its frame sampler writes to the game or its clock.
+  const reloadObserver=await page.evaluateHandle(id=>{
+    let inputAt=null,frame=0,stopped=false;
+    const trace=[];
+    const sample=()=>{
+      if(stopped)return;
+      const q=window.__islesV1,e=q.equipment(),m=e.weaponMechanics.models[id];
+      const row={seconds:q.seconds(),remaining:m.reloadRemainingSeconds,magazine:m.magazineRemaining,
+        loaded:q.hunterVisuals().find(v=>v.id==="me")?.crossboltLoaded,ammo:e.ammo["spear-gun"]};
+      trace.push(row);
+      if(row.magazine===3&&row.remaining===0&&row.loaded===true||trace.length>=600)return;
+      frame=requestAnimationFrame(sample);
+    };
+    const onKey=event=>{
+      if(event.code!=="KeyF"||inputAt!==null)return;
+      inputAt=window.__islesV1.seconds();frame=requestAnimationFrame(sample);
+    };
+    window.addEventListener("keydown",onKey,true);
+    return{evidence:()=>({inputAt,trace}),stop:()=>{
+      stopped=true;cancelAnimationFrame(frame);window.removeEventListener("keydown",onKey,true);
+    }};
+  },model);
+  try{
+    await key("f");await wait(id=>window.__islesV1.equipment().weaponMechanics.models[id].reloadRemainingSeconds>0,model);
+    const reloading=await snapshot();assert.equal(reloading.visual.crossboltLoaded,false);assert.equal(reloading.equipment.ammo["spear-gun"],reserve-3);
+    await wait(id=>window.__islesV1.equipment().weaponMechanics.models[id].magazineRemaining===3,model);
+    await wait(()=>window.__islesV1.hunterVisuals().find(v=>v.id==="me")?.crossboltLoaded===true);
+    const ready=await snapshot(),timing=await reloadObserver.evaluate(observer=>observer.evidence());
+    report.reloadTimingV285={...timing,lateSnapshotElapsed:ready.seconds-reloading.seconds};
+    assert.equal(ready.equipment.ammo["spear-gun"],reserve-3);
+    assert.notEqual(timing.inputAt,null,"The real public rearm key must be observed");
+    assert.ok(ready.seconds-timing.inputAt>1,"The full native reload still takes more than one second");
+    assert.ok(ready.seconds-timing.inputAt>=1.25-1/60-.0001,"The authored 1.25 s rearm cannot finish early");
+    const active=timing.trace.filter(row=>row.remaining>0),completed=timing.trace.find(row=>row.magazine===3&&row.remaining===0);
+    assert.ok(active.length>0&&completed,"Real active and completed states must both be sampled");
+    assert.ok(active.every(row=>row.magazine===0&&row.loaded===false&&row.ammo===reserve-3));
+    assert.ok(completed.seconds-active[0].seconds>=active[0].remaining-1/60-.0001,
+      "The first observed remaining time must fully elapse before a chamber is restored");
+    check("only the completed native reload restores the loaded component",{reloading,ready,timing:report.reloadTimingV285});await capture("crossbolt-rearmed");
+  }finally{
+    if(!report.reloadTimingV285)report.reloadTimingV285=await reloadObserver.evaluate(observer=>observer.evidence());
+    await reloadObserver.evaluate(observer=>observer.stop());await reloadObserver.dispose();
+  }
   await key("Backslash");await wait(()=>window.__islesV1.face().cue==="roar"&&window.__islesV1.face().audioAge!==null);
   const voice=await snapshot();await key("o");await wait(()=>!window.__islesV1.mask());
   const unmasked=await snapshot();assert.equal(unmasked.face.vocalStartedAt,voice.face.vocalStartedAt);

@@ -1962,6 +1962,16 @@ function currentCanopyNavigationV112(state: GameState): CanopyNavigationV112 {
 
 const externalHunterFrames = new WeakMap<object, HunterRigFrame>();
 const externalCrossboltLoadedV282 = new WeakMap<object, boolean>();
+const externalWeaponRecoilSecondsV285 = new WeakMap<object, number>();
+
+/** A presentation snapshot may override recoil, never the simulation's shot timer. */
+function hunterWeaponRecoilSecondsV285(player: PlayerState): number {
+  return externalWeaponRecoilSecondsV285.get(player) ?? player.weaponCooldown;
+}
+
+function hunterWeaponRecoilV285(player: PlayerState): number {
+  return clamp(hunterWeaponRecoilSecondsV285(player) * 8, 0, 1);
+}
 
 function solvePlayerRigFrame(
   state: GameState,
@@ -2014,7 +2024,7 @@ function solvePlayerRigFrame(
     aimAngle: player.aiming ? player.aimAngle : undefined,
     handAimAngle,
     wristAimAngle,
-    recoil: clamp(player.weaponCooldown * 8, 0, 1),
+    recoil: hunterWeaponRecoilV285(player),
     extractionProgress,
     scale,
     worldX:
@@ -6399,7 +6409,7 @@ function drawHunterHandWeapon(
       const attacksThisModel = meleeProfile?.weaponId === weaponId &&
         (!meleeProfile.modelId || meleeProfile.modelId === modularWeaponKit(produced.id)?.modelId);
       drawProducedArsenalLayer(context, assets, produced, frame, bone, {
-        modularPose: { deployment: compact ? 0 : 1, recoil: clamp(state.player.weaponCooldown * 8, 0, 1),
+        modularPose: { deployment: compact ? 0 : 1, recoil: hunterWeaponRecoilV285(state.player),
           ...modularWeaponMeleePose(!compact && attacksThisModel ? state.player.melee : null),
           projectileVisible: !weaponProjectileInFlight&&handAmmo!==0 },
         registration, appearance,
@@ -6416,7 +6426,7 @@ function drawHunterHandWeapon(
       }
       // The native model replaces the bow body, not its existing nocked arrow.
       if (weaponId === "yautja-bow" && !modularWeaponKit(produced.id)?.parts.some(p=>p.role==='projectile') && !weaponProjectileInFlight &&
-        (state.player.aiming || state.player.weaponCooldown > 0.08)) {
+        (state.player.aiming || hunterWeaponRecoilSecondsV285(state.player) > 0.08)) {
         const arrowRegistration = producedArsenalNockedArrowRegistration(produced);
         drawRegisteredLayer(context, assets.hunterWeapons.arrow, frame, "handFront", {
           registration: registration ? multiplyAffine(registration, arrowRegistration) : arrowRegistration,
@@ -6453,7 +6463,7 @@ function drawHunterHandWeapon(
   if (
     weaponId === "yautja-bow" &&
     !weaponProjectileInFlight &&
-    (state.player.aiming || state.player.weaponCooldown > 0.08)
+    (state.player.aiming || hunterWeaponRecoilSecondsV285(state.player) > 0.08)
   ) {
     drawRegisteredLayer(
       context,
@@ -6504,7 +6514,7 @@ function drawHunterWeaponMechanisms(context: CanvasRenderingContext2D, state: Ga
         relativeBoneMatrix(frame,HUNTER_BIND_FRAME,'armFrontLower'),
         appearance.userVariant&&normalizeUserHunterVariant(appearance.userVariant)?'classic':appearance.bodyMorphId,
         loadout.weaponIds[state.player.activeWeaponSlot]===id?wristCannonAimAngle(state):undefined):undefined,
-      modularPose:{deployment,recoil:clamp(state.player.weaponCooldown*8,0,1),phase:state.elapsed},
+      modularPose:{deployment,recoil:hunterWeaponRecoilV285(state.player),phase:state.elapsed},
     });
   }
 
@@ -18034,7 +18044,9 @@ export async function createModularHunterCanvasRenderer(options: {
       player.aiming = frame.aiming ?? false; player.aimAngle = frame.aimAngle ?? (player.facing > 0 ? 0 : Math.PI);
       player.bladeExtension = frame.bladeExtension ?? 0; player.activeWeaponSlot = frame.weaponSlot ?? 0;
       player.weaponChargeSeconds = Number.isFinite(frame.weaponChargeSeconds) ? Math.max(0, frame.weaponChargeSeconds!) : 0;
-      player.weaponCooldown = Number.isFinite(frame.weaponRecoilSecondsV284) ? Math.max(0,Math.min(.12,frame.weaponRecoilSecondsV284!)) : 0;
+      if (Number.isFinite(frame.weaponRecoilSecondsV284))
+        externalWeaponRecoilSecondsV285.set(player, Math.max(0, Math.min(.12, frame.weaponRecoilSecondsV284!)));
+      else externalWeaponRecoilSecondsV285.delete(player);
       if (typeof frame.crossboltLoaded === "boolean") externalCrossboltLoadedV282.set(game, frame.crossboltLoaded);
       else externalCrossboltLoadedV282.delete(game);
       const mechanismPose = frame.weaponMechanismPoseV284;
@@ -18079,7 +18091,7 @@ export async function createModularHunterCanvasRenderer(options: {
         maskOpticsIntensity = drawHuntMaskLenses(opticsContext, game, visualAppearance, externalHunterFrames.get(game)!, options.reducedMotion ?? false);
       }
     },
-    dispose() { if (disposed) return; disposed = true; externalHunterFrames.delete(game); externalCrossboltLoadedV282.delete(game); hunterDeathVisionAtV269.delete(game); clearHuntFacePerformance(game); canvas.width = 1; canvas.height = 1; maskOpticsCanvas.width = 1; maskOpticsCanvas.height = 1; maskOpticsIntensity = 0; },
+    dispose() { if (disposed) return; disposed = true; externalHunterFrames.delete(game); externalCrossboltLoadedV282.delete(game); externalWeaponRecoilSecondsV285.delete(player); hunterDeathVisionAtV269.delete(game); clearHuntFacePerformance(game); canvas.width = 1; canvas.height = 1; maskOpticsCanvas.width = 1; maskOpticsCanvas.height = 1; maskOpticsIntensity = 0; },
   };
 }
 

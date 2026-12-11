@@ -63,6 +63,7 @@ const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS",
   "externalHunterFrames", "externalCrossboltLoadedV282", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112",
+  "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "huntFieldWorkSourceV281", "currentHuntCarcassCarryV278",
   "currentHuntFieldGadgetWorkV1", "currentHuntSuspensionV271", "drawHarvestedSkullInHandV270",
   "clamp", "selectedHandWeapon", "equippedWeapon", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer",

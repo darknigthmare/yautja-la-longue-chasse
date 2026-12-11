@@ -38,6 +38,7 @@ const api = loaded.exports;
 const source = readFileSync(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_LOADOUT_ASSET_ROOT", "externalCrossboltLoadedV282", "hunterRegisteredAssetPath", "selectedHandWeapon",
+  "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "clamp", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal", "drawHunterHandWeapon"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
@@ -218,6 +219,38 @@ test("LOT16 produced and legacy bows use the same aiming, cooldown and in-flight
     assert.equal(canvas.draws.filter(draw => draw.image === f.arrow).length, state.shown ? 1 : 0,
       `${model ?? "legacy"} ${JSON.stringify(state)}`);
     assert.deepEqual(f.state, before, "drawing must not mutate charge, ammunition, projectiles or cooldown");
+  }
+});
+
+test("V285 native and legacy bows retain presentation recoil without modifying the real shot cooldown", () => {
+  for (const model of [null, "yautja-bow-phg"]) for (const facing of [-1, 1]) {
+    const f = fixture(model, { aiming: false, weaponCooldown: .68 });
+    const frame = api.solveHunterRig({ pose: "idle", phase: 0, facing });
+    const draw = (value, expected, label) => {
+      if (value === undefined) runtime.externalWeaponRecoilSecondsV285.delete(f.state.player);
+      else runtime.externalWeaponRecoilSecondsV285.set(f.state.player, value);
+      const before = structuredClone(f.state), canvas = canvasRecorder();
+      runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+      assert.equal(canvas.draws.filter(row => row.image === f.arrow).length, expected,
+        `${model ?? "legacy"} facing ${facing}: ${label}`);
+      assert.deepEqual(f.state, before, "the painter cannot change ammunition, projectiles, pose or the .68 s simulation timer");
+      assert.equal(f.state.player.weaponCooldown, .68);
+    };
+    draw(.12, 1, "presentation recoil keeps the existing nocked-arrow guard without aiming");
+    close(runtime.hunterWeaponRecoilV285(f.state.player), .96, 1e-10, "the same presentation seconds reach the modular recoil");
+    draw(0, 0, "an explicit zero takes precedence over the nonzero gameplay timer");
+    draw(.08, 0, "the original visibility threshold is strict");
+    draw(.081, 1, "a presentation value above the threshold keeps the arrow");
+    draw(undefined, 1, "removing the presentation snapshot restores the native timer fallback");
+    f.state.projectiles.push({ hostile: false, life: 1, weaponId: "yautja-bow" });
+    draw(.12, 0, "a real arrow in flight still suppresses the carried arrow");
+    const other = fixture(model, { aiming: false, weaponCooldown: 0 }), canvas = canvasRecorder();
+    const otherBefore = structuredClone(other.state);
+    runtime.drawHunterHandWeapon(canvas.context, other.state, other.loadout, other.assets, frame, other.appearance);
+    assert.equal(canvas.draws.filter(row => row.image === other.arrow).length, 0,
+      "another player without a presentation snapshot cannot inherit recoil");
+    assert.deepEqual(other.state, otherBefore);
+    runtime.externalWeaponRecoilSecondsV285.delete(f.state.player);
   }
 });
 

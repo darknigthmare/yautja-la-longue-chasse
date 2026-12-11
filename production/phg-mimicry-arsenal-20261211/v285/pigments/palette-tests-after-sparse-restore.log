@@ -1,0 +1,15 @@
+✔ every produced model has exactly one searchable palette with its existing name and identity (18.188209ms)
+✔ all visual states and companion equipment retain distinct samples covering every produced sprite (3.97219ms)
+✔ the three preserved PHG sources remain historical pigments of their original models after V280 (0.889269ms)
+✔ all source PNG bytes, dimensions and provenance match the immutable arsenal catalogue (164.452226ms)
+✔ all arsenal swatches are valid reference pigments without body assignments or official colour claims (1.958568ms)
+✔ selecting an arsenal reference as a whole palette leaves appearance and model ownership untouched (1.975394ms)
+✔ every produced sprite contributes a reusable armour pigment while geometry and equipment remain unchanged (12.650669ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2705.968563

@@ -1,0 +1,546 @@
+{
+  "source": "synth",
+  "sampleRate": 48000,
+  "renderedSeconds": 1.2,
+  "trace": [
+    {
+      "actualTime": 0,
+      "audioAge": 0,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.016,
+      "audioAge": 0.016,
+      "jawOpen": 0.3798434520659475,
+      "throatCompression": 0.1975185950742927
+    },
+    {
+      "actualTime": 0.032,
+      "audioAge": 0.032,
+      "jawOpen": 0.34048000000000006,
+      "throatCompression": 0.17704960000000003
+    },
+    {
+      "actualTime": 0.048,
+      "audioAge": 0.048,
+      "jawOpen": 0.25264485243232243,
+      "throatCompression": 0.13137532326480766
+    },
+    {
+      "actualTime": 0.06666666666666667,
+      "audioAge": 0.06666666666666667,
+      "jawOpen": 0.12948262734544033,
+      "throatCompression": 0.06733096621962897
+    },
+    {
+      "actualTime": 0.08266666666666667,
+      "audioAge": 0.08266666666666667,
+      "jawOpen": 0.04096106143187765,
+      "throatCompression": 0.02129975194457638
+    },
+    {
+      "actualTime": 0.09866666666666667,
+      "audioAge": 0.09866666666666667,
+      "jawOpen": 0.0002775740853819441,
+      "throatCompression": 0.00014433852439861092
+    },
+    {
+      "actualTime": 0.11466666666666667,
+      "audioAge": 0.11466666666666667,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.128,
+      "audioAge": 0.128,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.13333333333333333,
+      "audioAge": 0.13333333333333333,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.14933333333333335,
+      "audioAge": 0.14933333333333335,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.16533333333333333,
+      "audioAge": 0.16533333333333333,
+      "jawOpen": 0.08031296042269967,
+      "throatCompression": 0.04176273941980383
+    },
+    {
+      "actualTime": 0.176,
+      "audioAge": 0.176,
+      "jawOpen": 0.36696844993141275,
+      "throatCompression": 0.19082359396433463
+    },
+    {
+      "actualTime": 0.18133333333333335,
+      "audioAge": 0.18133333333333335,
+      "jawOpen": 0.37891662155109235,
+      "throatCompression": 0.19703664320656802
+    },
+    {
+      "actualTime": 0.2,
+      "audioAge": 0.2,
+      "jawOpen": 0.338413018971579,
+      "throatCompression": 0.1759747698652211
+    },
+    {
+      "actualTime": 0.216,
+      "audioAge": 0.216,
+      "jawOpen": 0.2702598521031507,
+      "throatCompression": 0.14053512309363836
+    },
+    {
+      "actualTime": 0.232,
+      "audioAge": 0.232,
+      "jawOpen": 0.18733652614642912,
+      "throatCompression": 0.09741499359614314
+    },
+    {
+      "actualTime": 0.248,
+      "audioAge": 0.248,
+      "jawOpen": 0.1048896569344913,
+      "throatCompression": 0.05454262160593548
+    },
+    {
+      "actualTime": 0.26666666666666666,
+      "audioAge": 0.26666666666666666,
+      "jawOpen": 0.029644416714503238,
+      "throatCompression": 0.015415096691541685
+    },
+    {
+      "actualTime": 0.2826666666666667,
+      "audioAge": 0.2826666666666667,
+      "jawOpen": 0.0005342330991797937,
+      "throatCompression": 0.0002778012115734927
+    },
+    {
+      "actualTime": 0.2986666666666667,
+      "audioAge": 0.2986666666666667,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.31466666666666665,
+      "audioAge": 0.31466666666666665,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.32,
+      "audioAge": 0.32,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.3333333333333333,
+      "audioAge": 0.3333333333333333,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.34933333333333333,
+      "audioAge": 0.34933333333333333,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.36533333333333334,
+      "audioAge": 0.36533333333333334,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.38133333333333336,
+      "audioAge": 0.38133333333333336,
+      "jawOpen": 0.3229822770919075,
+      "throatCompression": 0.1679507840877919
+    },
+    {
+      "actualTime": 0.38666666666666666,
+      "audioAge": 0.38666666666666666,
+      "jawOpen": 0.3795674363555495,
+      "throatCompression": 0.19737506690488577
+    },
+    {
+      "actualTime": 0.4,
+      "audioAge": 0.4,
+      "jawOpen": 0.34867494402605326,
+      "throatCompression": 0.1813109708935477
+    },
+    {
+      "actualTime": 0.416,
+      "audioAge": 0.416,
+      "jawOpen": 0.2652355139426013,
+      "throatCompression": 0.1379224672501527
+    },
+    {
+      "actualTime": 0.432,
+      "audioAge": 0.432,
+      "jawOpen": 0.15993629961327094,
+      "throatCompression": 0.08316687579890089
+    },
+    {
+      "actualTime": 0.448,
+      "audioAge": 0.448,
+      "jawOpen": 0.06319091390189287,
+      "throatCompression": 0.03285927522898429
+    },
+    {
+      "actualTime": 0.4666666666666667,
+      "audioAge": 0.4666666666666667,
+      "jawOpen": 0.0017073372986257148,
+      "throatCompression": 0.0008878153952853717
+    },
+    {
+      "actualTime": 0.4826666666666667,
+      "audioAge": 0.4826666666666667,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.49866666666666665,
+      "audioAge": 0.49866666666666665,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.5146666666666667,
+      "audioAge": 0.5146666666666667,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.5333333333333333,
+      "audioAge": 0.5333333333333333,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.5386666666666666,
+      "audioAge": 0.5386666666666666,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.5493333333333333,
+      "audioAge": 0.5493333333333333,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.5653333333333334,
+      "audioAge": 0.5653333333333334,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.5813333333333334,
+      "audioAge": 0.5813333333333334,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.6,
+      "audioAge": 0.6,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.616,
+      "audioAge": 0.616,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.632,
+      "audioAge": 0.632,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.648,
+      "audioAge": 0.648,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.6666666666666666,
+      "audioAge": 0.6666666666666666,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.6826666666666666,
+      "audioAge": 0.6826666666666666,
+      "jawOpen": 0.2996870395772986,
+      "throatCompression": 0.15583726058019526
+    },
+    {
+      "actualTime": 0.688,
+      "audioAge": 0.688,
+      "jawOpen": 0.38,
+      "throatCompression": 0.1976
+    },
+    {
+      "actualTime": 0.6986666666666667,
+      "audioAge": 0.6986666666666667,
+      "jawOpen": 0.36942383670220985,
+      "throatCompression": 0.19210039508514912
+    },
+    {
+      "actualTime": 0.7146666666666667,
+      "audioAge": 0.7146666666666667,
+      "jawOpen": 0.3209575978300506,
+      "throatCompression": 0.16689795087162632
+    },
+    {
+      "actualTime": 0.7333333333333333,
+      "audioAge": 0.7333333333333333,
+      "jawOpen": 0.2331667662398915,
+      "throatCompression": 0.12124671844474358
+    },
+    {
+      "actualTime": 0.7493333333333333,
+      "audioAge": 0.7493333333333333,
+      "jawOpen": 0.14856922422163846,
+      "throatCompression": 0.077255996595252
+    },
+    {
+      "actualTime": 0.7653333333333333,
+      "audioAge": 0.7653333333333333,
+      "jawOpen": 0.07143617120499592,
+      "throatCompression": 0.03714680902659788
+    },
+    {
+      "actualTime": 0.7813333333333333,
+      "audioAge": 0.7813333333333333,
+      "jawOpen": 0.017014223023040793,
+      "throatCompression": 0.008847395971981213
+    },
+    {
+      "actualTime": 0.8,
+      "audioAge": 0.8,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.816,
+      "audioAge": 0.816,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.832,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.848,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.8666666666666667,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.8826666666666667,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.8986666666666666,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.9146666666666666,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.9333333333333333,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.9493333333333334,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.9653333333333334,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 0.9813333333333333,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 1,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 1.016,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 1.032,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 1.048,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 1.0666666666666667,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 1.0826666666666667,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 1.0986666666666667,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 1.1146666666666667,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "actualTime": 1.1333333333333333,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    }
+  ],
+  "marked": [
+    {
+      "requestedTime": 0.018,
+      "actualTime": 0.016,
+      "audioAge": 0.016,
+      "jawOpen": 0.3798434520659475,
+      "throatCompression": 0.1975185950742927
+    },
+    {
+      "requestedTime": 0.13,
+      "actualTime": 0.128,
+      "audioAge": 0.128,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "requestedTime": 0.178,
+      "actualTime": 0.176,
+      "audioAge": 0.176,
+      "jawOpen": 0.36696844993141275,
+      "throatCompression": 0.19082359396433463
+    },
+    {
+      "requestedTime": 0.32,
+      "actualTime": 0.32,
+      "audioAge": 0.32,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "requestedTime": 0.388,
+      "actualTime": 0.38666666666666666,
+      "audioAge": 0.38666666666666666,
+      "jawOpen": 0.3795674363555495,
+      "throatCompression": 0.19737506690488577
+    },
+    {
+      "requestedTime": 0.54,
+      "actualTime": 0.5386666666666666,
+      "audioAge": 0.5386666666666666,
+      "jawOpen": 0,
+      "throatCompression": 0
+    },
+    {
+      "requestedTime": 0.688,
+      "actualTime": 0.688,
+      "audioAge": 0.688,
+      "jawOpen": 0.38,
+      "throatCompression": 0.1976
+    },
+    {
+      "requestedTime": 0.85,
+      "actualTime": 0.848,
+      "audioAge": null,
+      "jawOpen": 0,
+      "throatCompression": 0
+    }
+  ],
+  "acousticWindows": [
+    {
+      "time": 0.018,
+      "rms": 0.01459980051520663
+    },
+    {
+      "time": 0.178,
+      "rms": 0.015646452852229004
+    },
+    {
+      "time": 0.388,
+      "rms": 0.014379226839660562
+    },
+    {
+      "time": 0.688,
+      "rms": 0.014998511229942734
+    },
+    {
+      "time": 0.13,
+      "rms": 0.0000015836004097746852
+    },
+    {
+      "time": 0.32,
+      "rms": 0
+    },
+    {
+      "time": 0.54,
+      "rms": 0
+    }
+  ],
+  "scope": "Actual production YautjaVocalAudio in OfflineAudioContext; face samples follow its immutable receipt at real suspended audio times."
+}

@@ -163,7 +163,7 @@ export function sampleHuntFace(owner:object,args:Parameters<typeof sampleYautjaF
     const validCue=receipt.cue==="breath"||receipt.cue==="click"||receipt.cue==="growl"||receipt.cue==="roar"||receipt.cue==="pain";
     const valid=validCue&&!runtime.invalidReceipts?.has(receipt)&&Number.isFinite(receipt.duration)&&receipt.duration>0&&age!==null&&Number.isFinite(age)&&age>=0&&age<receipt.duration&&
       (runtime.receiptIdentity!==receipt||runtime.receiptAge===undefined||age>=runtime.receiptAge);
-    if(valid){voice={token:receipt,cue:receipt.cue,age:age!,duration:receipt.duration};runtime.receiptIdentity=receipt;runtime.receiptAge=age!;}
+    if(valid){voice={token:receipt,cue:receipt.cue,source:receipt.source,age:age!,duration:receipt.duration};runtime.receiptIdentity=receipt;runtime.receiptAge=age!;}
     else{runtime.invalidReceipts??=new WeakSet();runtime.invalidReceipts.add(receipt);runtime.vocalReceipt=undefined;runtime.faceCue=undefined;}
   }else if(event&&event.cue!=="idle"&&event.cue!=="observe"&&event.cue!=="blink"){
     // Deliberately silent preview/network event; never a fallback for an invalidated receipt.

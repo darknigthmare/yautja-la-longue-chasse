@@ -1,4 +1,5 @@
 import { GameSceneAudio, type SceneAudioOwner, type SceneAudioSound } from "./sceneAudio.ts";
+import { YAUTJA_SYNTH_CLICK_ACCENTS_V285 } from "./yautjaVocalTimingV285.ts";
 export type YautjaVocalCue = "click" | "growl" | "roar" | "pain" | "breath";
 export interface YautjaVocalReceipt {
   cue:YautjaVocalCue;startedAt:number;duration:number;source:"synth"|"recording";
@@ -24,8 +25,8 @@ export function yautjaVocalSynthesis(cue:YautjaVocalCue,maskClosed=false,variant
   const pitch=1+(((Math.trunc(variant)%3)+3)%3-1)*.045;
   const cutoff=maskClosed?1050:3400,gain=maskClosed?.84:1;
   if(cue==="click")return{
-    tones:[0,.16,.37,.67].map((delay,i)=>({frequency:(185+i*26)*pitch,endFrequency:(125+i*12)*pitch,delay,duration:.10+(i%2)*.025,gain:.05*gain,type:"triangle" as const,filterFrequency:cutoff})),
-    noises:[0,.16,.37,.67].map((delay,i)=>({delay,duration:.073,gain:.055*gain,filterType:"bandpass" as const,filterFrequency:Math.min(cutoff,1450+i*190),endFilterFrequency:620})),
+    tones:YAUTJA_SYNTH_CLICK_ACCENTS_V285.map(({delay,toneDuration},i)=>({frequency:(185+i*26)*pitch,endFrequency:(125+i*12)*pitch,delay,duration:toneDuration,gain:.05*gain,type:"triangle" as const,filterFrequency:cutoff})),
+    noises:YAUTJA_SYNTH_CLICK_ACCENTS_V285.map(({delay,noiseDuration},i)=>({delay,duration:noiseDuration,gain:.055*gain,filterType:"bandpass" as const,filterFrequency:Math.min(cutoff,1450+i*190),endFilterFrequency:620})),
   };
   if(cue==="breath")return{noises:[{duration:1.32,gain:.032*gain,filterType:"bandpass",filterFrequency:maskClosed?430:750,endFilterFrequency:310}],tones:[{frequency:69*pitch,endFrequency:61*pitch,duration:.95,gain:.012*gain,type:"sine",filterFrequency:400}]};
   const roar=cue==="roar",pain=cue==="pain",duration=YAUTJA_VOCAL_PRESETS[cue].duration-.09;

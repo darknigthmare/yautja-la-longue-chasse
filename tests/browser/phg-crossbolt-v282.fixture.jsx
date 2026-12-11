@@ -65,7 +65,7 @@ window.runCrossboltV282 = async () => {
     return original.call(this, image, ...args);
   };
   const combat = () => JSON.stringify({ ammo: game.player.weaponAmmo, projectiles: game.projectiles,
-    mechanisms: game.player.weaponMechanics });
+    mechanisms: game.player.weaponMechanics, weaponCooldown: game.player.weaponCooldown });
   function tile(canvas, label, index) {
     const x = index % 4 * 512, y = Math.floor(index / 4) * 552;
     out.drawImage(canvas, x + (512 - canvas.width) / 2, y + 36);
@@ -112,6 +112,14 @@ window.runCrossboltV282 = async () => {
     render("cycle-loaded", {}, true);
     fire(); const paidShot = plain(game.projectiles.at(-1)), paidAmmo = game.player.weaponAmmo[slot];
     render("cycle-fired", {}, false);
+    const recoilGuards = [];
+    for (const weaponRecoilSecondsV284 of [0, .12]) {
+      const before = combat(), cooldown = game.player.weaponCooldown;
+      render(`cycle-recoil-${weaponRecoilSecondsV284}`, { weaponRecoilSecondsV284 }, false);
+      // Re-rendering a replicated recoil frame must never allow an early shot.
+      fire();
+      recoilGuards.push({ weaponRecoilSecondsV284, cooldown, unchanged: before === combat() });
+    }
     const reloadSteps = reload(); render("cycle-reloaded", {}, true);
     const liveAfterReload = game.projectiles.filter(shot => shot.life > 0).length;
     fire(); reload(); fire(); reload();
@@ -161,7 +169,7 @@ window.runCrossboltV282 = async () => {
         projectileUnchanged: before === JSON.stringify(paidShot), projectile: plain(paidShot) });
       tile(canvas, `paid projectile · ${visionMode}`, rows.length + flights.length - 1);
     }
-    return { cases: rows, flights, differences, lifecycle: { startAmmo, paidAmmo, reloadSteps, liveAfterReload, magazinePaidAmmo, paidShot },
+    return { cases: rows, flights, differences, lifecycle: { startAmmo, paidAmmo, reloadSteps, liveAfterReload, magazinePaidAmmo, paidShot, recoilGuards },
       missingAssets: [...renderer.missingAssets], component: plain(bolt), weapon: { id: weapon.id, sha256: weapon.sha256 },
       scope: "Actual createModularHunterCanvasRenderer and native PNGs; native playerWeapon/updatePlayer for payment, cooldown and last-round boundary; actual magazine rearm, interruption and deployment via the production mechanism and slot handlers; actual projectile wrapper in all four visions. Observation-only exports and a controlled empty encounter. No DOM game navigation, damage rebalance, Isles 3D projectile replacement or canon certification." };
   } finally {

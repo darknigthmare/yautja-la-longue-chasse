@@ -78,7 +78,7 @@ try {
   const report = await page.evaluate(() => window.runCrossboltV282());
   Object.assign(final, report);
   const checks = [
-    { name: "all thirty-four carried cases and four native projectile visions rendered", pass: report.cases.length === 34 && report.flights.length === 4 },
+    { name: "all thirty-six carried cases and four native projectile visions rendered", pass: report.cases.length === 36 && report.flights.length === 4 },
     { name: "all native body and equipment assets loaded", pass: !missing.size && !report.missingAssets.length },
     { name: "the new source bytes are the pinned native PNG", pass: served.get(report.component.src)?.sha256 === report.component.sha256 && served.get(report.component.src)?.bytes === report.component.bytes },
     { name: "loaded, empty, compact and remote cases paint exactly the required component count", pass: report.cases.every(row => row.componentDraws === Number(row.expectedLoaded)) },
@@ -100,7 +100,9 @@ try {
       report.cases.find(row => row.label === "cycle-switched-loaded")?.mechanism?.deployment < 1 &&
       report.cases.find(row => row.label === "cycle-switch-settled")?.componentDraws === 1 &&
       report.cases.find(row => row.label === "cycle-switch-settled")?.ammo === report.lifecycle.magazinePaidAmmo },
-    { name: "carried drawing never changes ammunition or projectile simulation", pass: report.cases.every(row => row.combatUnchangedByRendering) },
+    { name: "carried drawing never changes ammunition, projectile simulation or the shot cooldown", pass: report.cases.every(row => row.combatUnchangedByRendering) },
+    { name: "zero and maximum presentation recoil cannot bypass the native shot cooldown", pass: report.lifecycle.recoilGuards.length === 2 &&
+      report.lifecycle.recoilGuards.every(row => row.cooldown > 0 && row.unchanged) },
     { name: "actual spectral wrappers visibly process loaded versus empty pixels", pass: report.differences.length === 3 && report.differences.every(row => row.changedPixels > 0) },
     { name: "all four projectile visions paint the same PNG exactly once with its tip at the paid native point", pass: report.flights.every(row => row.componentDraws === 1 && row.visible > 0 && row.border === 0 && row.tipError !== null && row.tipError < .0001 && row.projectileUnchanged) },
     { name: "no browser exception", pass: errors.length === 0 },

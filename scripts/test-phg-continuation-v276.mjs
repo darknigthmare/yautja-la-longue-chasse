@@ -38,6 +38,7 @@ const tests = [
   "tests/isles-face-continuity-v280.test.mjs",
   "tests/yautja-face-timeline-v282.test.mjs",
   "tests/hunt-face-actor-lifecycle-v283.test.mjs",
+  "tests/yautja-click-articulation-v285.test.mjs",
   "tests/isles-phg-models-v283.test.mjs",
   "tests/isles-projectile-collision-v283.test.mjs",
   "tests/isles-weapon-activations-v284.test.mjs",

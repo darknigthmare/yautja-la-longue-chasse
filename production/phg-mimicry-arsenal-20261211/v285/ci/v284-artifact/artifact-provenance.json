@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+  "workflowRunId": 48581837076,
+  "jobId": 149277414400,
+  "artifactId": 16427272961,
+  "artifactName": "phg-native-ui-v284",
+  "archiveBytes": 4849414,
+  "archiveSha256": "8b5711dbec635138ec4720c3b98dda1d5f1d7a96c480e2aed1154e499f96808a",
+  "workflowUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48581837076/job/149277414400",
+  "copiedWithoutModification": true,
+  "currentRuntimeQualification": false,
+  "files": [
+    {
+      "archivePath": "_temp/phg-native-ui-v284/crossbolt-v284/report.json",
+      "path": "production/phg-mimicry-arsenal-20261211/v285/ci/v284-artifact/crossbolt-v284/report.json",
+      "bytes": 176842,
+      "sha256": "1312293842927bc802e05451f98549b861f306b7a3fb469b77c2e22a51d09470"
+    },
+    {
+      "archivePath": "_temp/phg-native-ui-v284/crossbolt-v284/crossbolt-native.png",
+      "path": "production/phg-mimicry-arsenal-20261211/v285/ci/v284-artifact/crossbolt-v284/crossbolt-native.png",
+      "bytes": 1850493,
+      "sha256": "3a7ecceb23aec84fb036c213984782d2619948b4308b3571ab156263d32066ae"
+    }
+  ]
+}
