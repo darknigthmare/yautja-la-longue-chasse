@@ -4,10 +4,9 @@
   "repository": "darknigthmare/yautja-la-longue-chasse",
   "repository_visibility": "public",
   "branch": "archive/gpt-customisation-originals-20261210-lot06",
-  "publication_state": "PREPARED_LOCALLY_VERIFIED_NOT_PUBLISHED",
-  "complete": false,
-  "remote_verified": false,
-  "originals_in_library_preserved": true,
+  "publication_state": "PUBLISHED_REMOTE_BYTES_VERIFIED",
+  "complete": true,
+  "remote_verified": true,
   "archive_count": 1,
   "total_archive_bytes": 276219307,
   "chunk_bytes_max": 8388608,
@@ -31,8 +30,8 @@
       "text_entries_scanned": 208,
       "secret_pattern_findings": 0,
       "branch": "archive/gpt-customisation-originals-20261210-lot06",
-      "remote_verified": false,
-      "publication_state": "PREPARED_LOCALLY_VERIFIED_NOT_PUBLISHED",
+      "remote_verified": true,
+      "publication_state": "PUBLISHED_REMOTE_BYTES_VERIFIED",
       "chunks": [
         {
           "path": "archives/YAUTJA_CUSTOMISATION_LOT06_20261204.zip/part-0001.bin",
@@ -235,5 +234,9 @@
       ],
       "members_manifest": "lot06-validation-public.json"
     }
-  ]
+  ],
+  "remote_verified_at": "2026-12-11T14:05:49.242432+00:00",
+  "remote_verified_commit": "410e2366bce8d5b1eff9da66288b3d291c524519",
+  "remote_verification_proof": "REMOTE_READBACK.json",
+  "source_preserved_during_verification": true
 }
