@@ -586,8 +586,9 @@ export function HunterRigPreview({
     const meleeProfile = weaponMeleeState?.profile;
     const attacksThisModel = visual.id === producedHand?.id && meleeProfile?.weaponId === carriedWeaponId &&
       (!meleeProfile?.modelId || meleeProfile.modelId === kit?.modelId);
+    const tentacleAssembly = visual.id === CLAN_LEADER_TENTACLE_V264.visualId;
     const handAssembly = hunterLasershotVisualV258(visual);
-    const tentacleReady = visual.id !== CLAN_LEADER_TENTACLE_V264.visualId
+    const tentacleReady = !tentacleAssembly
       || clanLeaderTentacleImagesReadyV266(visual, tentacleRecovery.imageFor);
     if (kit && tentacleReady && (handAssembly || !kit.parts.some(part => failedModularAssets[part.src]))) return <span key={slot} data-modular-visual={visual.src} data-modular-model={kit.modelId}
       style={{ position: "absolute", inset: 0, zIndex: Math.round(z), pointerEvents: "none" }}>
@@ -606,7 +607,7 @@ export function HunterRigPreview({
         includeFrameLayer(transform, placement, opacity);
         const base = registeredLayerBase(part.src, transform, partZ, partSlot,
           undefined, opacity, placement, undefined, () => handAssembly ? lasershotRecovery.invalidate(part.src)
-            : visual.id === CLAN_LEADER_TENTACLE_V264.visualId ? tentacleRecovery.invalidate(part.src)
+            : tentacleAssembly ? tentacleRecovery.invalidate(part.src)
             : setFailedModularAssets(old => ({ ...old, [part.src]: true })));
         return piece ? <HunterEquipmentColorLayer key={partSlot} src={part.src} colors={producedArsenalZoneColors(appearance, visual)}
           chromatics={appearance.chromaticsV113} piece={piece} slot={partSlot} base={base} placement={placement}
