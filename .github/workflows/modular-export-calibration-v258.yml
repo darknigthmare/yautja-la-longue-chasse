@@ -80,7 +80,7 @@
         },
         {
           "name": "Build the actual portable package with the unchanged complete asset comparison",
-          "run": "node scripts/export-modular-weapons.mjs \"$MODULAR_EXPORT_PACKAGE_DIR\""
+          "run": "test ! -e \"$MODULAR_EXPORT_PACKAGE_DIR\"\nnode scripts/export-modular-weapons.mjs \"$MODULAR_EXPORT_PACKAGE_DIR\""
         },
         {
           "name": "Verify current calibration, refusal cases, archived metadata and every native PNG",
