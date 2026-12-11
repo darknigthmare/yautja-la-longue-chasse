@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-12-11T01:16:50.529Z",
+  "checkoutCommit": "71c55f15722b0b7cad3264535c14950b07da59b7",
+  "workingTreeDirty": false,
+  "sourceCommit": "71c55f15722b0b7cad3264535c14950b07da59b7",
+  "runtime": "actual desktop GameClient via Vite",
+  "headed": false,
+  "assetGateRequired": true,
+  "checks": [
+    {
+      "name": "Main menu resumes the existing campaign on the personal deck",
+      "passed": false,
+      "message": "page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4387/\", waiting until \"networkidle\"\u001b[22m\n"
+    }
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "requestedAssets": [],
+  "screenshots": [],
+  "focusTransitions": [],
+  "viewportTransitions": [],
+  "stationClickAttempts": [],
+  "passed": false,
+  "failure": "page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4387/\", waiting until \"networkidle\"\u001b[22m\n\n    at openApp (/tmp/wolf-v3-local-24f872a9a2b1/checkout/scripts/qa-wolf-arrival-browser.mjs:133:44)\n    at /tmp/wolf-v3-local-24f872a9a2b1/checkout/scripts/qa-wolf-arrival-browser.mjs:427:11\n    at check (/tmp/wolf-v3-local-24f872a9a2b1/checkout/scripts/qa-wolf-arrival-browser.mjs:48:17)\n    at /tmp/wolf-v3-local-24f872a9a2b1/checkout/scripts/qa-wolf-arrival-browser.mjs:426:9",
+  "failureState": null,
+  "finishedAt": "2026-12-11T01:16:57.714Z"
+}

@@ -1,0 +1,10 @@
+{
+  "strategy": "all application sources, desktop Vite dependencies, all 391 declared assets, public manifests; no disabled checks",
+  "selectedFiles": 4906,
+  "checkoutBytes": 300410484,
+  "objectBytes": 223218455,
+  "estimatedTotalBytes": 523628939,
+  "packObjects": 349,
+  "budgetBytes": 700000000,
+  "sourceRepoModified": false
+}
