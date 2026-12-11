@@ -1,10 +1,53 @@
 # Suivi — planètes vivantes
 
-État courant actualisé le **11 décembre 2026** sur le source correctif V4 `d1224cc4a2b20de44df9972c663fe23a199b0552`. Les bases du premier lot, de V2/V3 et de la recharge sont conservées plus bas comme historique, sans transfert automatique de qualification.
+État actualisé le **11 décembre 2026** : la réserve régionale de Medicomp est
+préparée sur `52666602`, dont la qualification V4 et l’admission sont acquises.
+Les bases du premier lot, de V2/V3 et de la recharge restent des historiques,
+sans transfert automatique de qualification au nouveau service.
 
 Les résultats courants identifient le SHA réellement exécuté par chaque job. Les sections historiques gardent leurs propres sources et dates ; elles ne s’additionnent pas au bilan courant. La fusion et le déploiement ne sont déduits ni des tests ni de la publication du source.
 
-## État courant qualifié — 11 décembre 2026
+## Réserve de Medicomp — qualification locale avant publication
+
+Le [nouveau contrat](RESERVE_MEDICALE_V1.md) relie les charges du personnage au
+dépôt régional : dépôt et reprise d’une charge, six places communes avec Wolf,
+capacité native, réserve partagée entre les voies et soin par la commande
+existante. Les deux transferts mettent à jour le snapshot confirmé du personnage.
+
+Le registre de dépôt passe à V2 uniquement au premier transfert médical.
+Le lecteur de sauvegarde accepte cette V2 et protège la V3 future. Une hausse
+de charges sans retrait correspondant est refusée ; le premier checkpoint ne
+peut pas dépasser la dotation de l’armure et de la difficulté précédentes.
+Les anciennes sorties sans manifeste ne reçoivent pas cette nouvelle borne.
+
+| Contrôle local final | Résultat |
+| --- | --- |
+| Domaine médical et vrai moteur/writer | **16/16 PASS** |
+| Cargo historique, recharge Wolf et intégration V4 | **35/35 PASS** |
+| Total ciblé | **51/51 PASS**, sans échec, annulation ni saut |
+| Syntaxe des composants et de la nouvelle recette | PASS sur les transformations isolées exécutées |
+| Lint local ciblé | Arrêt `137`, sans diagnostic ; aucun succès déclaré |
+| Navigateur médical local | Arrêt `SIGKILL` après 6,34 s, **avant tout contrôle navigateur** |
+| Typage global, production Next et navigateur distant | À exécuter sur le source publié exact |
+
+Les [preuves locales](camp-medical-v1/prepublication-20261211/README.md) conservent
+les tentatives antérieures. Le premier bundler a été arrêté ; le passage suivant
+a révélé le plafond cargo V1 encore présent dans `save.ts`. Après sa correction,
+15 tests passaient. La revue indépendante a ensuite reproduit une permissivité
+du premier checkpoint ; la borne ajoutée et son test portent la suite finale à
+16 cas. Ces corrections ne suppriment aucun journal d’échec.
+
+Les traitements sont exécutés par le moteur : préparation, consommation au
+passage à l’application, reprise interrompue sans second débit, guérison finale
+et réemploi d’une charge reprise au dépôt. Les camps et blessures historiques
+des fixtures sont déclarés. Les nouveaux retours testés sont des abandons ;
+aucune nouvelle extraction physique médicale n’est revendiquée.
+
+La dotation médicale native est renouvelée à chaque nouveau départ ; le lot
+ne crée pas un stock médical fini au vaisseau. Il utilise les ressources du
+Medicomp déjà présentes, sans nouvelle planche ni validation artistique 1:1.
+
+## Qualification V4 acquise — base du service médical
 
 Le source correctif **[`d1224cc4a2b20de44df9972c663fe23a199b0552`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d1224cc4a2b20de44df9972c663fe23a199b0552)** est publié et qualifié sur son propre checkout. Son parent `d0029e98` conserve ses échecs historiques ; la base recharge `26786298` n'est pas le source de cette validation V4.
 
@@ -23,11 +66,11 @@ La V4 ne signale aucune erreur JavaScript, console, ressource manquante ou crash
 
 Les **240 compositions de voie** contrôlées par le domaine ne constituent pas 240 parcours V4 joués. Les préparations de campagne et les placements géométriques du banc restent déclarés ; ses retours sont des abandons, tandis que les extractions physiques sont testées séparément par le moteur natif. Aucune approbation artistique humaine ni fidélité **1:1** n'est attribuée.
 
-L'[admission documentaire séparée](../../qa/current-integration-20261208/README.md), parent de ces notes, conserve le candidat exact `f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514` et les preuves CI. Son contrôle officiel `--check` sur la tête documentaire finale reste **à observer au gel de ces notes**. La [PR #322](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322) reste **en brouillon, sans fusion ni déploiement**.
+L'[admission documentaire séparée](../../qa/current-integration-20261208/README.md), parent de ces notes, conserve le candidat exact `f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514` et les preuves CI. Le contrôle officiel `--check` a ensuite réussi sur la tête documentaire `52666602`, dans le [run raccords 48811746162](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48811746162), avec les runs [capsules 48811745771](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48811745771) et [intérieur 48811747458](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48811747458) également réussis. Ces succès qualifient cette base antérieure, pas automatiquement le nouveau service médical. La [PR #322](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322) reste **en brouillon, sans fusion ni déploiement**.
 
-## Admission documentaire distincte — contrôle final à observer au gel
+## Admission documentaire V4 — contrôle final acquis sur 52666602
 
-Le job de vérification raccords `150030799432` est **SUCCESS**. Dans le même run `48798757627`, le job producteur `150030798613` a produit et conservé le candidat officiel, puis son contrôle de concordance avec l'ancien inventaire commité a échoué. Le run complet n'est donc pas présenté comme réussi. Les revues des octets et l'admission sont conservées dans le parent documentaire de ces notes, décrit dans le [dossier d'intégration](../../qa/current-integration-20261208/README.md), sans modification des gardes ni recalcul depuis le checkout partiel.
+Le job de vérification raccords `150030799432` est **SUCCESS**. Dans le même run `48798757627`, le job producteur `150030798613` a produit et conservé le candidat officiel, puis son contrôle de concordance avec l'ancien inventaire commité a échoué. Le run complet n'est donc pas présenté comme réussi. Les revues des octets et l'admission sont conservées dans le parent documentaire de ces notes, décrit dans le [dossier d'intégration](../../qa/current-integration-20261208/README.md), sans modification des gardes ni recalcul depuis le checkout partiel. Le contrôle de l’inventaire engagé a depuis réussi sur `52666602` ; les trois runs de cette tête documentaire sont entièrement réussis. Le statut brut du reçu producteur demeure inchangé.
 
 ## Historique du 11 décembre 2026 — première CI V4 d002 et correctif
 

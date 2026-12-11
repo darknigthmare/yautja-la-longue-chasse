@@ -460,12 +460,14 @@ test('ordinary writer replays the exact cargo and case delta and refuses deletio
 
 test('malformed, future and foreign cargo remains protected instead of loading an older empty backup', () => {
   const good = transferred(atCamp(), 'deposit', S);
-  for (const cargo of [null, { ...good.planetaryCampCargoV1, version: 2 }, { ...good.planetaryCampCargoV1, ownerCreatedAt: 'foreign' },
+  for (const cargo of [null, { ...good.planetaryCampCargoV1, version: 2 }, { ...good.planetaryCampCargoV1, version: 3 },
+    { ...good.planetaryCampCargoV1, ownerCreatedAt: 'foreign' },
     { ...good.planetaryCampCargoV1, revision: 0 }]) {
     const c = campaign(atCamp()); c.write(good);
     const bad = { ...good, planetaryCampCargoV1: cargo }, serialized = JSON.stringify(bad);
     const parsed = api.parseSaveImport(serialized);
     assert.equal(parsed.save, null); assert.equal(parsed.protectedPlanetaryV1, true);
+    if (cargo?.version === 3) assert.equal(parsed.failure, 'future-version');
     assert.throws(() => api.normalizeSave(bad));
     c.storage.data.set(KEY, serialized);
     const loaded = api.loadSaveWithStatus(c.storage, KEY);

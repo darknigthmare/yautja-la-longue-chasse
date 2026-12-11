@@ -23,6 +23,18 @@ export interface DevRecentAddition {
  * Presence here describes an entry point, never a new production qualification. */
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
+    id: 'planetary-medicomp', title: 'Planètes · Réserve de Medicomp', access: 'campaign',
+    summary: 'Laisse une charge de ton équipement dans un camp établi, puis retrouve-la lors d’une autre visite pour alimenter ton Medicomp.',
+    keywords: ['planète', 'camp', 'Medicomp', 'soin', 'réserve médicale', 'dépôt', 'reprise'],
+    steps: ['Rejoins un camp établi dans une région de reconnaissance, vérifie l’abri puis ouvre le dépôt depuis la pause.',
+      'Dépose une charge de ton Medicomp porté. Le camp partage ses six places avec les doses de traçage et de dissolvant de Wolf.',
+      'Reprends une charge lorsque ton équipement a de la place, puis ferme le dépôt et utilise la commande Medicomp pour te soigner.',
+      'Lors d’un retour par l’autre voie, le dossier et le dépôt retrouvent la réserve de cette région.'],
+    scope: 'Réserve initialement vide, transferts d’une charge et soin existant avec préparation, application et interruption. La dotation habituelle de chaque nouvelle sortie reste attribuée selon l’armure et la difficulté ; aucun stock médical fini à bord n’est ajouté.',
+    source: 'docs/campagne/planetes-vivantes-20261210/RESERVE_MEDICALE_V1.md',
+    action: { href: '/', label: 'Reprendre la carte en campagne' },
+  },
+  {
     id: 'planetary-encounters-v4', title: 'Planètes · Rencontres régionales', access: 'campaign',
     summary: 'Retrouve les patrouilles, synthétiques, drones errants et rivaux Bad Blood de huit sites, avec leurs blessures et observations persistantes.',
     keywords: ['planète', 'rencontres', 'patrouille', 'synthétique', 'xénomorphe', 'Bad Blood', 'Ferrum', 'Nivalis', 'Acheron', 'observation', 'reprise'],

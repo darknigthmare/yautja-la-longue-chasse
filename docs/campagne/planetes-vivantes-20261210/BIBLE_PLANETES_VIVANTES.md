@@ -4,7 +4,7 @@
 
 Les nouveaux noms, écosystèmes, structures orbitales, équipements de terrain et situations ci-dessous sont **des créations de La Longue Chasse**. Les corps de la franchise conservent leur œuvre, leur version, leur époque et leurs références propres. Une ressemblance avec un décor filmique ne transforme pas un monde procédural en adaptation fidèle de ce décor.
 
-## État courant qualifié — 11 décembre 2026
+## Qualification V4 acquise — base du service médical
 
 Le source correctif **[`d1224cc4a2b20de44df9972c663fe23a199b0552`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d1224cc4a2b20de44df9972c663fe23a199b0552)** est publié et qualifié sur son propre checkout. Son parent `d0029e98` conserve ses échecs historiques ; la base recharge `26786298` n'est pas le source de cette validation V4.
 
@@ -23,7 +23,7 @@ La V4 ne signale aucune erreur JavaScript, console, ressource manquante ou crash
 
 Les **240 compositions de voie** contrôlées par le domaine ne constituent pas 240 parcours V4 joués. Les préparations de campagne et les placements géométriques du banc restent déclarés ; ses retours sont des abandons, tandis que les extractions physiques sont testées séparément par le moteur natif. Aucune approbation artistique humaine ni fidélité **1:1** n'est attribuée.
 
-L'[admission documentaire séparée](../../qa/current-integration-20261208/README.md), parent de ces notes, conserve le candidat exact `f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514` et les preuves CI. Son contrôle officiel `--check` sur la tête documentaire finale reste **à observer au gel de ces notes**. La [PR #322](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322) reste **en brouillon, sans fusion ni déploiement**.
+L'[admission documentaire séparée](../../qa/current-integration-20261208/README.md), parent de ces notes, conserve le candidat exact `f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514` et les preuves CI. Le contrôle officiel `--check` a ensuite réussi sur la tête documentaire `52666602`, dans le [run raccords 48811746162](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48811746162), avec les runs [capsules 48811745771](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48811745771) et [intérieur 48811747458](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48811747458) également réussis. Ces succès qualifient cette base antérieure, pas automatiquement le nouveau service médical. La [PR #322](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322) reste **en brouillon, sans fusion ni déploiement**.
 
 Les sections de conception ci-dessous conservent les décisions du 10 décembre et leurs ambitions. Leur présence dans la bible ne vaut pas livraison : le §9.3 et le [suivi](SUIVI_IMPLEMENTATION.md) relient la V4 effectivement qualifiée à ses limites. Les essais locaux du 11 décembre et d002 restent des étapes historiques ; leurs attentes de CI ne décrivent plus l'état courant de d122.
 
@@ -294,7 +294,7 @@ Dans le dossier de départ, le joueur choisit combien de doses réellement poss�
 
 Sur le terrain, le chasseur doit rejoindre l’abri d’un camp établi, accomplir sa vérification et rester vivant sur son appui. L’accès exige la proximité réelle et un passage dégagé. Depuis la pause, **Ouvrir le dépôt du camp** confirme d’abord cette position puis présente le stock local et le chargement porté. Déposer ou retirer une dose conserve les quantités totales et la capacité disponible. Le retrait réserve aussi la place nécessaire dans la mallette pour le futur retour. Les deux voies retrouvent exactement le même dépôt ; les autres régions gardent leur propre stock.
 
-Les doses restent scellées pendant le transport. Le service de recharge décrit au §10.3 ouvre explicitement une dose déjà déposée pour alimenter l’outil porté. Le camp ne rétablit ni santé, ni énergie, ni Medicomp. Une extraction réussie par la navette rend les doses encore portées à la mallette, une seule fois. Un abandon hors navette ou une défaite perd ce seul chargement ; les doses déjà déposées restent dans leur région. La récupération ultérieure du chargement perdu n’est pas encore raccordée.
+Les doses Wolf restent scellées pendant le transport. Le service de recharge décrit au §10.3 ouvre explicitement une dose déjà déposée pour alimenter l’outil porté. Le dépôt scellé ne rétablit ni santé ni énergie ; la réserve de Medicomp du §10.4 suit son transfert propre. Une extraction réussie par la navette rend les doses Wolf encore portées à la mallette, une seule fois. Un abandon hors navette ou une défaite perd ce seul chargement ; les doses déjà déposées restent dans leur région. La récupération ultérieure du chargement perdu n’est pas encore raccordée.
 
 Une suspension ou un rechargement conserve le manifeste et les dépôts. Si la confirmation d’un transfert échoue, le panneau garde exactement cette opération, affiche les derniers compteurs confirmés et propose son réessai. Les autres manipulations et la fermeture restent bloquées. Un changement d’onglet ne remplace pas cette opération par un checkpoint concurrent. Après confirmation, fermer le dépôt revient à la pause ; le joueur choisit quand reprendre.
 
@@ -307,6 +307,37 @@ Le chasseur peut rendre une charge à sa seringue de traçage ou à son dissolva
 Le dépôt perd une dose dans la même sauvegarde où le checkpoint natif gagne une charge. La mallette centrale et le cargo scellé restent leurs propres stocks. Un outil plein, un stock vide ou une sauvegarde refusée n’annonce aucune recharge réussie. Le réessai conserve exactement la commande, y compris lorsque l’écriture a réussi mais que sa confirmation a échoué.
 
 Après confirmation, la scène reçoit une seule reprise native en pause. Un checkpoint ordinaire ne reconstruit pas la scène. Les positions, la santé, le temps, les objectifs et la faune restent ceux du point enregistré. Ce service constitue une règle originale de logistique de la campagne ; aucune nouvelle pose de recharge, coutume universelle ou scène canonique 1:1 n’est revendiquée. Le contrat complet est dans [Recharge au camp V1](RECHARGE_AU_CAMP_V1.md).
+
+### 10.4 Laisser une charge de Medicomp pour une autre visite
+
+La réserve médicale reçoit une charge prise dans le Medicomp réellement porté.
+Le chasseur peut la reprendre quand son équipement a une place disponible. Le
+dépôt partage ses **six places totales** entre les deux consommables Wolf et les
+charges médicales. Un dépôt initialement vide ne reçoit aucune dotation gratuite
+lors de sa migration ; chaque nouvelle charge stockée débite le personnage.
+
+Le même accès physique au camp est requis. Un soin en cours ou interrompu, une
+manipulation, un prélèvement, une récupération d’arme ou un embarquement bloque
+le service. Déposer sa dernière charge reste possible : le panneau montre le
+coût sur la réserve d’urgence portée. Le choix n’entraîne aucune pénalité
+d’honneur inventée.
+
+La sauvegarde confirme ensemble les deux côtés du transfert. Dépôt et reprise
+fournissent chacun une seule restauration du checkpoint natif en pause. Un
+checkpoint ordinaire peut consommer des charges, mais ne peut pas augmenter ce
+nombre sans le retrait confirmé du dépôt. Les pannes et réessais conservent le
+même candidat, sans crédit ni débit répété.
+
+Le joueur utilise ensuite sa commande Medicomp pour se soigner. Préparation,
+application, douleur, sons et interruption restent ceux du moteur. Aucun
+transfert n’écrit directement la santé ni ne protège le chasseur.
+
+La réserve reste partagée entre les voies, et conservée après un repli. **La
+dotation native en charges est toujours renouvelée à chaque nouvelle sortie
+selon l’armure et la difficulté.** Le joueur peut donc préparer un camp sur
+plusieurs départs ; cette tranche ne prétend pas simuler un stock médical fini
+à bord. La [fiche médicale](RESERVE_MEDICALE_V1.md) documente cette limite,
+la lecture stricte des versions 1 et 2 du dépôt et les points d’intégration.
 
 ## 11. Revenir dans le même monde
 

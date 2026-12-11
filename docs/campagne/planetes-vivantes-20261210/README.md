@@ -12,7 +12,15 @@ La reprise suivante raccorde les **dépôts régionaux de doses scellées** : ch
 
 La suite permet la **recharge des outils Wolf au camp** : une dose déposée rend une charge à l’outil correspondant réellement porté, après confirmation de la sauvegarde. Le panneau présente les charges et les motifs de refus ; la scène reprend son checkpoint en pause uniquement après ce service. Les ressources, les pannes de confirmation et les limites sont décrites dans [Recharge au camp V1](RECHARGE_AU_CAMP_V1.md).
 
-## État courant qualifié — 11 décembre 2026
+La nouvelle **réserve de Medicomp** permet de laisser une charge réellement portée
+au camp puis de la reprendre, y compris lors d’une visite par l’autre voie.
+Elle partage les six places avec les doses Wolf. Le soin utilise ensuite la
+commande, les phases et les interruptions déjà présentes dans le moteur. La
+[fiche médicale](RESERVE_MEDICALE_V1.md) précise la migration du dépôt et la
+dotation habituelle renouvelée à chaque nouveau départ ; le [suivi](SUIVI_IMPLEMENTATION.md)
+identifie séparément les vérifications de cette tranche.
+
+## Qualification V4 acquise — base du service médical
 
 Le source correctif **[`d1224cc4a2b20de44df9972c663fe23a199b0552`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d1224cc4a2b20de44df9972c663fe23a199b0552)** est publié et qualifié sur son propre checkout. Son parent `d0029e98` conserve ses échecs historiques ; la base recharge `26786298` n'est pas le source de cette validation V4.
 
@@ -31,7 +39,7 @@ La V4 ne signale aucune erreur JavaScript, console, ressource manquante ou crash
 
 Les **240 compositions de voie** contrôlées par le domaine ne constituent pas 240 parcours V4 joués. Les préparations de campagne et les placements géométriques du banc restent déclarés ; ses retours sont des abandons, tandis que les extractions physiques sont testées séparément par le moteur natif. Aucune approbation artistique humaine ni fidélité **1:1** n'est attribuée.
 
-L'[admission documentaire séparée](../../qa/current-integration-20261208/README.md), parent de ces notes, conserve le candidat exact `f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514` et les preuves CI. Son contrôle officiel `--check` sur la tête documentaire finale reste **à observer au gel de ces notes**. La [PR #322](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322) reste **en brouillon, sans fusion ni déploiement**.
+L'[admission documentaire séparée](../../qa/current-integration-20261208/README.md), parent de ces notes, conserve le candidat exact `f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514` et les preuves CI. Le contrôle officiel `--check` a ensuite réussi sur la tête documentaire `52666602`, dans le [run raccords 48811746162](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48811746162), avec les runs [capsules 48811745771](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48811745771) et [intérieur 48811747458](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48811747458) également réussis. Ces succès qualifient cette base antérieure, pas automatiquement le nouveau service médical. La [PR #322](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322) reste **en brouillon, sans fusion ni déploiement**.
 
 ## Lire le chantier
 
@@ -48,6 +56,7 @@ La [fiche des rencontres régionales V4](RENCONTRES_REGIONALES_V4.md) décrit le
 | [Rencontres régionales V4](RENCONTRES_REGIONALES_V4.md) | Contacts ordonnés, sites hostiles, migrations et qualification distante acquise sur d122 |
 | [Dépôts régionaux V1](DEPOTS_REGIONAUX_V1.md) | Doses possédées, chargement, accès physique, transferts confirmés et retour à bord |
 | [Recharge au camp V1](RECHARGE_AU_CAMP_V1.md) | Consommation d’une dose régionale, charge native, capacité, confirmation et reprise de la scène |
+| [Réserve médicale V1](RESERVE_MEDICALE_V1.md) | Dépôt et reprise de charges Medicomp portées, six places partagées et soin natif |
 | [Reprise locale du 11 décembre](v3/reprise-20261211/README.md) | Journaux locaux, ressources restaurées et limites historiques |
 | [Validation distante du 11 décembre](v3/VALIDATION_DISTANTE_20261211.md) | Source V3 publiée, typage, build Next, inventaire officiel et contrôles suivants |
 | [Preuves après admission](v3/PROUVES_APRES_ADMISSION_20261211.md) | Build Next, capsules et parcours Wolf/arrivée requalifié sur la fixture corrigée |
@@ -64,7 +73,7 @@ La [fiche des rencontres régionales V4](RENCONTRES_REGIONALES_V4.md) décrit le
 4. Choisir une région ouverte, sa voie basse ou haute, une arrivée, éventuellement un kit et des doses possédées à transporter. Le départ et le débit du chargement sont enregistrés avant l’ouverture de la scène. Les quarante mondes utilisent douze familles de terrain et quatre accessoires de reconnaissance.
 5. Se rendre à l’insertion, reconnaître ou installer l’abri, scanner l’indice et le repère, récupérer la cache encore présente, revenir à la balise puis embarquer. La voie haute demande une véritable grimpe. Les intérieurs exigent l’entrée et le retour par le même porche, avant la navette extérieure.
 6. Après la halte ou le franchissement du seuil, observer à vue les contacts actifs avec le scan, les contourner ou les affronter. Leur observation et leur combat restent facultatifs pour le relevé et l’extraction. Un obstacle bloque l’observation ; un acteur mort ne fournit pas de nouvelle observation.
-7. La pause permet de suspendre et reprendre la même sortie, avec position, état physique, blessures des contacts, observations et cargo. Près de l’abri d’un camp établi et vérifié, elle donne accès à son dépôt de traçage et de dissolvant. Une dose déposée peut recharger l’outil Wolf correspondant porté. Le transfert, la recharge et le rapport restent présents jusqu’à confirmation de leur enregistrement.
+7. La pause permet de suspendre et reprendre la même sortie, avec position, état physique, blessures des contacts, observations et cargo. Près de l’abri d’un camp établi et vérifié, elle donne accès à son dépôt de traçage, de dissolvant et de Medicomp. Une dose Wolf déposée peut recharger l’outil correspondant porté ; une charge médicale peut quitter ou rejoindre le Medicomp dans sa capacité actuelle. Le transfert, la recharge et le rapport restent présents jusqu’à confirmation de leur enregistrement.
 8. Un retour réussi ouvre la région suivante et crédite une seule fois la cache de cette région. Un camp établi permet une arrivée plus proche lors des revisites ; les deux voies partagent ses réserves, ses installations et les mêmes individus locaux. Un retrait peut conserver une observation et une blessure sans valider l’extraction.
 
 Ces reconnaissances remplissent leur propre carnet. Leurs missions adaptatrices ne versent pas les récompenses des huit chasses historiques. Les relais annexes ajoutés à la carte n’obtiennent pas automatiquement un intérieur ni une boutique ; les six ports opérationnels historiques restent identifiés par leurs protocoles existants.
@@ -97,4 +106,4 @@ La recharge au camp possède ses [preuves locales distinctes](camp-reload-v1/val
 
 ## Suite de production encore ouverte
 
-Les villes, populations, réserves, quêtes longues, complexes souterrains à plusieurs étages, montures, économies locales et conséquences de guerre décrits dans la bible forment la suite de production. Les camps proposent l’insertion, la reconnaissance, le dépôt de doses scellées et la recharge confirmée des outils Wolf équipés. Les objets libres, les trophées, les réparations, les soins et le commerce local restent à raccorder à ces régions.
+Les villes, populations, réserves, quêtes longues, complexes souterrains à plusieurs étages, montures, économies locales et conséquences de guerre décrits dans la bible forment la suite de production. Les camps proposent l’insertion, la reconnaissance, le dépôt de doses scellées, la recharge confirmée des outils Wolf et la réserve de Medicomp portée. Les objets libres, les trophées, les réparations, un personnel soignant, une économie médicale finie et le commerce local restent à raccorder à ces régions.

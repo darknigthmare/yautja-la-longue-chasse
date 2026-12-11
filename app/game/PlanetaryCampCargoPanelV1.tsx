@@ -7,6 +7,7 @@ import {
   PLANETARY_CAMP_CARGO_CAPACITY_V1,
   PLANETARY_CAMP_CARGO_LABELS_V1,
   type PlanetaryCampCargoCommandV1,
+  type PlanetaryCampMedicalAccessV1,
   type PlanetaryCampReloadAccessV1,
 } from "./systems/planetaryCampCargoV1";
 import styles from "./PlanetaryCampCargoPanelV1.module.css";
@@ -20,6 +21,7 @@ export interface PlanetaryCampCargoPanelV1Props {
   depositLimits: FieldSupplyAmountsV3;
   withdrawLimits: FieldSupplyAmountsV3;
   reload?: PlanetaryCampReloadAccessV1;
+  medical?: PlanetaryCampMedicalAccessV1;
   suspended: boolean;
   onTransfer(command: PlanetaryCampCargoCommandV1): boolean;
   onClose(): void;
@@ -27,11 +29,13 @@ export interface PlanetaryCampCargoPanelV1Props {
 
 const isAmount = (value: number) => Number.isSafeInteger(value) && value >= 0;
 const displayAmount = (value: number) => isAmount(value) ? String(value) : "—";
+const transferLabel = (gearId: PlanetaryCampCargoCommandV1["gearId"]) => gearId === "medicomp"
+  ? "Medicomp" : PLANETARY_CAMP_CARGO_LABELS_V1[gearId];
 
 /** The campaign owner supplies confirmed quantities and commits every transfer.
  * A refused write retains its exact command; this view never predicts stock. */
 export default function PlanetaryCampCargoPanelV1({
-  regionName, runId, revision, carried, stored, depositLimits, withdrawLimits, reload,
+  regionName, runId, revision, carried, stored, depositLimits, withdrawLimits, reload, medical,
   suspended, onTransfer, onClose,
 }: PlanetaryCampCargoPanelV1Props) {
   const [portal, setPortal] = useState<HTMLDivElement | null>(null);
@@ -112,9 +116,12 @@ export default function PlanetaryCampCargoPanelV1({
     };
   }, [portal, suspended, onClose]);
 
-  const validAmounts = FIELD_SUPPLY_IDS_V3.every(gearId =>
+  const validMedical = !medical || [medical.charges, medical.maxCharges, medical.stored,
+    medical.depositLimit, medical.reloadLimit].every(isAmount)
+    && medical.charges <= medical.maxCharges && medical.depositLimit <= 1 && medical.reloadLimit <= 1;
+  const validAmounts = validMedical && FIELD_SUPPLY_IDS_V3.every(gearId =>
     [carried[gearId], stored[gearId], depositLimits[gearId], withdrawLimits[gearId]].every(isAmount));
-  const storedTotal = validAmounts ? FIELD_SUPPLY_IDS_V3.reduce((sum, gearId) => sum + stored[gearId], 0) : 0;
+  const storedTotal = validAmounts ? FIELD_SUPPLY_IDS_V3.reduce((sum, gearId) => sum + stored[gearId], medical?.stored ?? 0) : 0;
   const validSnapshot = validAmounts && storedTotal <= PLANETARY_CAMP_CARGO_CAPACITY_V1
     && Boolean(runId) && isAmount(revision);
   const blocked = suspended || pending !== null || !validSnapshot;
@@ -132,7 +139,10 @@ export default function PlanetaryCampCargoPanelV1({
     if (confirmed) {
       pendingRef.current = null;
       setPending(null);
-      setNotice(PLANETARY_CAMP_CARGO_LABELS_V1[request.gearId] + (request.direction === "reload"
+      setNotice(request.gearId === "medicomp" ? (request.direction === "deposit"
+        ? "Medicomp : une charge de ton équipement est maintenant conservée dans ce camp."
+        : "Medicomp : une charge du camp a rejoint ton équipement. Utilise la commande Medicomp pour te soigner.")
+        : PLANETARY_CAMP_CARGO_LABELS_V1[request.gearId] + (request.direction === "reload"
         ? " : une dose du camp a rechargé l’outil porté."
         : " : 1 dose " + (request.direction === "deposit" ? "déposée au camp." : "placée dans le cargo scellé.")));
     } else {
@@ -151,6 +161,16 @@ export default function PlanetaryCampCargoPanelV1({
       || direction === "deposit" && storedTotal >= PLANETARY_CAMP_CARGO_CAPACITY_V1) return;
     const request: PlanetaryCampCargoCommandV1 = Object.freeze({
       runId, expectedRevision: revision, direction, gearId, quantity: 1,
+    });
+    dispatch(request);
+  };
+  const transferMedical = (direction: "deposit" | "reload") => {
+    if (blocked || !medical?.allowed || pendingRef.current || dispatching.current) return;
+    const limit = direction === "deposit" ? medical.depositLimit : medical.reloadLimit;
+    if (limit !== 1 || direction === "deposit" && (medical.charges < 1 || storedTotal >= PLANETARY_CAMP_CARGO_CAPACITY_V1)
+      || direction === "reload" && (medical.stored < 1 || medical.charges >= medical.maxCharges)) return;
+    const request: PlanetaryCampCargoCommandV1 = Object.freeze({
+      runId, expectedRevision: revision, direction, gearId: "medicomp", quantity: 1,
     });
     dispatch(request);
   };
@@ -174,9 +194,10 @@ export default function PlanetaryCampCargoPanelV1({
       </header>
 
       <p id={descriptionId} className={styles.description}>
-        Conserve ici tes doses de traçage et de dissolvant de Wolf.
-        Les deux voies de cette région partagent le même dépôt. Une dose déposée
-        peut aussi recharger l’outil correspondant que tu portes.
+        Conserve ici tes réserves pour une prochaine visite.
+        Les deux voies de cette région partagent le même dépôt.
+        {medical ? " Les charges de Medicomp et les doses de Wolf occupent les mêmes six places."
+          : " Une dose de Wolf déposée peut aussi recharger l’outil correspondant que tu portes."}
       </p>
 
       <div className={styles.capacity}>
@@ -188,6 +209,36 @@ export default function PlanetaryCampCargoPanelV1({
             <span key={index} data-filled={validAmounts && index < storedTotal} />)}
         </div>
       </div>
+
+      {medical && <section className={`${styles.stock} ${styles.medical}`} aria-labelledby={id + "-medicomp"}
+        data-camp-medical-service data-transfer-pending={pending?.gearId === "medicomp"}>
+        <h3 id={id + "-medicomp"}>Réserve de Medicomp</h3>
+        <p className={styles.medicalDescription}>Déposer une charge la retire de ton équipement.
+          Tu pourras la reprendre ici, puis te soigner avec ton Medicomp.</p>
+        <dl className={styles.counts}>
+          <div><dt>Medicomp porté</dt><dd>
+            <span data-camp-medical-charges>{displayAmount(medical.charges)}</span>
+            <span className={styles.maximum}> / <span data-camp-medical-max>{displayAmount(medical.maxCharges)}</span></span>
+          </dd></div>
+          <div><dt>Dans ce camp</dt><dd data-camp-medical-stored>{displayAmount(medical.stored)}</dd></div>
+        </dl>
+        <div className={styles.transfers}>
+          <button type="button" disabled={blocked || !medical.allowed || medical.depositLimit !== 1}
+            data-camp-cargo-deposit="medicomp" aria-label="Déposer 1 charge de Medicomp"
+            onClick={() => transferMedical("deposit")}>Déposer 1 charge</button>
+          <button type="button" disabled={blocked || !medical.allowed || medical.reloadLimit !== 1}
+            data-camp-cargo-reload="medicomp" aria-label="Reprendre 1 charge de Medicomp"
+            onClick={() => transferMedical("reload")}>Reprendre 1 charge</button>
+        </div>
+        <p className={styles.limit} data-camp-medical-deposit-reason>
+          {medical.depositLimit === 1 ? "Cette charge restera au camp, disponible lors d’une autre visite."
+            : medical.depositReason || medical.reason}
+        </p>
+        <p className={styles.limit} data-camp-medical-reload-reason>
+          {medical.reloadLimit === 1 ? "Une charge du camp rejoint ton équipement, dans sa capacité actuelle."
+            : medical.reloadReason || medical.reason}
+        </p>
+      </section>}
 
       <div className={styles.stocks}>
         {FIELD_SUPPLY_IDS_V3.map(gearId => {
@@ -246,7 +297,7 @@ export default function PlanetaryCampCargoPanelV1({
       </div>
 
       <div className={styles.transport}>
-        <h3>Ramener les doses au vaisseau</h3>
+        <h3>Ramener les doses de Wolf au vaisseau</h3>
         <p>Les doses qui restent dans le cargo scellé sont rapportées par la navette.
           Elles rejoindront alors la mallette du vaisseau.</p>
         <p className={styles.warning}>Un abandon hors navette ou une défaite fait perdre le cargo porté.
@@ -260,7 +311,8 @@ export default function PlanetaryCampCargoPanelV1({
           : !validSnapshot && !pending ? "Le dépôt ne peut pas être consulté pour le moment. Ferme ce panneau puis réessaie."
           : notice}</p>
         {pending && <p className={styles.pendingDetail}>
-          À confirmer : {pending.direction === "reload" ? "recharger l’outil avec" : pending.direction === "deposit" ? "déposer" : "retirer"} 1 dose · {PLANETARY_CAMP_CARGO_LABELS_V1[pending.gearId]}.
+          À confirmer : {pending.direction === "reload" ? pending.gearId === "medicomp" ? "reprendre" : "recharger l’outil avec"
+            : pending.direction === "deposit" ? "déposer" : "retirer"} 1 {pending.gearId === "medicomp" ? "charge" : "dose"} · {transferLabel(pending.gearId)}.
           {" "}Les compteurs présentent le dernier état confirmé.
         </p>}
       </div>

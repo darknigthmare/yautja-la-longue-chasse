@@ -307,3 +307,22 @@ jobs:
           path: outputs/planetary-fauna-v4/
           retention-days: 14
           if-no-files-found: warn
+      - name: Store regional Medicomp charges and use the native treatment
+        if: success()
+        shell: bash
+        env:
+          GOMAXPROCS: '2'
+          PLANETARY_CAMP_MEDICAL_QA_OUT: outputs/planetary-camp-medical-v1/browser
+          PLANETARY_UI_QA_CHROMIUM: ${{ env.PLANETARY_QA_CHROMIUM_PATH }}
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/planetary-camp-medical-v1
+          node --max-old-space-size=768 scripts/qa-planetary-camp-medical-browser-v1.mjs 2>&1 | tee outputs/planetary-camp-medical-v1/browser.log
+      - name: Upload camp medical transfer and treatment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planetary-camp-medical-v1-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: outputs/planetary-camp-medical-v1/
+          retention-days: 14
+          if-no-files-found: warn
