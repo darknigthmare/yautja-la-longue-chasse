@@ -1,0 +1,49 @@
+{
+  "scope": "Measured occluder diagnosis on actual native production preview. DOM-only layer overrides; no runtime edit.",
+  "browserAttempt": "2026-12-10T09:55:49.150Z",
+  "source": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+  "sourceSha256": "fda2af229ced15fe2dd1e00392c0c8a04d149e81ac6a80132e72b8873afb0c46",
+  "alphaThreshold": 8,
+  "components": [
+    {
+      "role": "detached leg island",
+      "opaquePixels": 583,
+      "bounds": [
+        180,
+        221,
+        201,
+        281
+      ]
+    },
+    {
+      "role": "actual hand",
+      "opaquePixels": 522,
+      "bounds": [
+        195,
+        210,
+        225,
+        242
+      ]
+    }
+  ],
+  "baselineDepth": 43,
+  "probeRectangle": [
+    421,
+    600,
+    490,
+    663
+  ],
+  "changedPixelsByProbe": {
+    "native-front-depth43-without-foot": 0,
+    "native-front-depth43-without-front-arm": 1897,
+    "native-front-depth60-dom-comparison": 1278,
+    "native-front-depth43-without-body-upper-arm-front": 0,
+    "native-front-depth43-without-net-upper-arm-front": 0,
+    "native-front-depth43-without-body-lower-arm-front": 0,
+    "native-front-depth43-without-net-lower-arm-front": 0,
+    "native-front-depth43-without-body-hand-front": 1254,
+    "native-front-depth43-without-net-hand-front": 1642
+  },
+  "finding": "Front hand and its net occlude the knee; foot and other front-arm layers do not. Raising 42 to 43 yields an identical screenshot and does not resolve it.",
+  "sourceUnchangedDuringRun": true
+}

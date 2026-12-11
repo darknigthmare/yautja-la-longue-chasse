@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "date": "2026-12-10",
+  "reviewer": "/root/phg_gameplay_audit",
+  "baseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "worktreeBranch": "feat/phg-vocalisations-v282-20261210",
+  "nodeVersion": "v24.22.3",
+  "sourceSnapshot": "Uncommitted V282 working source at review time. This is not a candidate or admission certificate.",
+  "verdict": "INDEPENDENT_FINDINGS_REPAIRED_SECOND_REVIEW_REQUIRED",
+  "independentInitialReview": true,
+  "repairAuthor": "/root/phg_gameplay_audit",
+  "finalRepairIndependentlyApproved": false,
+  "scope": [
+    {
+      "path": "app/game/huntFacePerformance.ts",
+      "bytes": 12116,
+      "sha256": "e5b72770ed21cea455c39a39a4ab70d8c479516f43fe770a3032c9619de9f71f"
+    },
+    {
+      "path": "tests/yautja-face-timeline-v282.test.mjs",
+      "bytes": 8913,
+      "sha256": "4911dcc9750761290cec35d7514a6fc45343c928adc1279499f7fd993f4f1c53"
+    },
+    {
+      "path": "tests/yautja-face-lifecycle-v271.test.mjs",
+      "bytes": 7645,
+      "sha256": "622e30d5d58f6a30eea086f45345dd067cb63c6fbee858fd26b474a724709558"
+    },
+    {
+      "path": "tests/yautja-face-mixer-v269.test.mjs",
+      "bytes": 9441,
+      "sha256": "e92131d967c22f1da4b017810c06be0aaf316d0e728b280eeea83cb21ee6a824"
+    }
+  ],
+  "initialFindings": [
+    {
+      "id": "fresh-gestures-after-death-and-rewind",
+      "status": "repaired",
+      "reproduction": [
+        "sampleHuntFace(owner, {now:5, alive:false, morph:\"classic\", reduceMotion:true})",
+        "trigger new growl/observe/blink at .2 before the next render",
+        "sample the same owner at .3 with alive:true"
+      ],
+      "before": "The inactiveFaceAt=5 guard discarded all three cues before sample could observe the clock rewind; the face remained idle.",
+      "after": "The first living rewound sample admits all three new due gestures. A later sample shows the observation gaze."
+    },
+    {
+      "id": "received-voice-consumption-on-dead-rewind",
+      "status": "repaired",
+      "reproduction": [
+        "Sample the owner dead at 5.",
+        "Deliver a roar receipt with a new scene cue at .2 and sample still dead at .3.",
+        "Reattach that same receipt on revival; advance the real receipt age from .7 to .9."
+      ],
+      "before": "The early return discarded the cue without consuming its receipt; explicitly reattaching it after revival reopened the face.",
+      "after": "A deferred receipt that is not admitted on a living rewind is marked invalid, so it cannot reopen the face later."
+    }
+  ],
+  "repair": {
+    "mechanism": "At most one face, one observe and one blink event are held until the next sample. The trigger does not clear death state or animate anything. Only an actual finite rewind observed by a living sample admits due deferred events. Dead, continuous-clock and future events are consumed. Idle, explicit release and an asynchronous receipt answer cancel the deferred voice. Independent accepted audio receipts keep their own monotonic age; receipts consumed at death stay invalid.",
+    "filesChanged": [
+      "app/game/huntFacePerformance.ts",
+      "tests/yautja-face-timeline-v282.test.mjs"
+    ],
+    "newRegressionTests": 5
+  },
+  "validation": {
+    "before": {
+      "command": "node --test tests/yautja-face-timeline-v282.test.mjs",
+      "exitCode": 1,
+      "tests": 13,
+      "passed": 11,
+      "failed": 2,
+      "source": {
+        "path": "face-before-death-rewind.txt",
+        "bytes": 10685,
+        "sha256": "6b99b156b210acc9a3ef4f3b59169e52cb30c972c3ccbc24c7b5633448e3a4ab"
+      },
+      "log": {
+        "path": "face-death-rewind-before.log",
+        "bytes": 4085,
+        "sha256": "8505069a12201b17112842a3b79b12ba79e08dca27fb431e6978213f74991ed3"
+      }
+    },
+    "after": {
+      "command": "node --test --test-concurrency=1 tests/yautja-face-timeline-v282.test.mjs tests/yautja-face-lifecycle-v271.test.mjs tests/yautja-face-mixer-v269.test.mjs",
+      "exitCode": 0,
+      "tests": 36,
+      "passed": 36,
+      "failed": 0,
+      "log": {
+        "path": "face-death-rewind-after.log",
+        "bytes": 3954,
+        "sha256": "e1e0aabccbd96cc5920414888c513cd797d44f1abbafd1eebb4bb9cfff566496"
+      }
+    },
+    "lint": {
+      "command": "node_modules/.bin/eslint app/game/huntFacePerformance.ts tests/yautja-face-timeline-v282.test.mjs",
+      "exitCode": 0,
+      "log": {
+        "path": "face-death-rewind-lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "diffCheckExitCode": 0
+  },
+  "limitations": [
+    "The initial review was independent; the final repair is authored by this reviewer and still requires another reviewer.",
+    "No browser was launched and no broad gate was claimed.",
+    "The before snapshot is the original V282 facial patch before this review repair, not the clean e719cf69 module."
+  ]
+}

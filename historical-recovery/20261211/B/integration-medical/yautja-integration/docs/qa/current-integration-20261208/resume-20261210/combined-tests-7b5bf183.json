@@ -1,0 +1,19 @@
+{
+  "status": "PASS_SCOPED_LOCAL_REGRESSIONS",
+  "sourceCommit": "7b5bf18335b2c4c7baa088667b45818d0c917c99",
+  "sourceTree": "c58273255dfc28e35eda085bf428d91c916252bc",
+  "cleanAtExecutionStart": true,
+  "tests": 247,
+  "pass": 247,
+  "fail": 0,
+  "skipped": 0,
+  "durationMs": 177433.134508,
+  "log": {
+    "path": "combined-tests-7b5bf183.log",
+    "bytes": 28661,
+    "sha256": "2a776d778d36a6ea1076949a33bc54eb4d981d85aa6e7bf4657cf6211d96c1dd"
+  },
+  "scope": "Combined anatomy, clinical persistence, biomask inspection, Reserve V3, life/companions, trophy V282 and equipment V258. Precedes the later V279 and Reserve V4 upstream deltas; no transfer of this qualification to their new code.",
+  "globalTypeScript": "NOT_REPEATED_LOCALLY_AFTER_PREVIOUS_MEMORY_EXIT_137",
+  "remoteCI": "PENDING"
+}

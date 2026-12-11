@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-11T13:02:39.213962+00:00",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "archive/gpt-local-files-20261210",
+  "commit": "a15fd26513361e048bf08d8190209b016316e85b",
+  "commit_tree": "b09f52f97b5c8f138e88a54c066feffef407d4f1",
+  "remote_source_prefix": "complements/20261211-recovered-screenshots-and-image/",
+  "method": "GitHub commit tree plus fresh independent Git object download; complete binary equality, size, SHA-256 and Git blob SHA-1; verification script executed from downloaded files",
+  "status": "ALL_REMOTE_BYTES_VERIFIED",
+  "source_file_count": 17,
+  "source_bytes": 27196278,
+  "metadata_file_count": 3,
+  "all_files": [
+    {
+      "path": "B/files/integration-medical/audit_sources/AUDIT_PRIORITES_YAUTJA_RESULTAT_20261209.xlsx",
+      "bytes": 45746,
+      "sha256": "6ac35cb220272aab4a5029dc0c53f2c356556c374277f3643a3ebc1093ff9bee",
+      "git_blob_sha1": "22b5792bdf323866141b652fef8e959465543590",
+      "byte_equal": true
+    },
+    {
+      "path": "B/files/modular-continuation/yautja-modular/public/game/mobility/canopy-v260/deployed.png",
+      "bytes": 2022347,
+      "sha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+      "git_blob_sha1": "4a3875a7b74a728cad05115442142655ba3080ea",
+      "byte_equal": true
+    },
+    {
+      "path": "B/files/modular-continuation/yautja-modular/public/game/mobility/canopy-v260/folded.png",
+      "bytes": 1593050,
+      "sha256": "d610caf8b2630c625bc163910cd0f980f0d4130d9b04ccf225a15aa9db116ceb",
+      "git_blob_sha1": "1fd2f0c69038f0ebcadf34e19c76d145fa23034e",
+      "byte_equal": true
+    },
+    {
+      "path": "B/files/modular-continuation/yautja-modular/public/game/mobility/canopy-v260/opening-half.png",
+      "bytes": 1869421,
+      "sha256": "e226f7cb5a07c39aa6bc2a4dcecc042891c4c5217f07464f2a776cdbd12701db",
+      "git_blob_sha1": "5b2d19d5f9e10919f269deaace25838ad0a43ea2",
+      "byte_equal": true
+    },
+    {
+      "path": "B/files/modular-continuation/yautja-modular/public/game/mobility/canopy-v260/opening-quarter.png",
+      "bytes": 1629149,
+      "sha256": "4cb80a46ecfc7484671aa9e6e47b3238ef14e67452089a99b82d88a3f2a93acc",
+      "git_blob_sha1": "866a313cee9833fd76f5dae792ac5fe2e8ebb6b3",
+      "byte_equal": true
+    },
+    {
+      "path": "B/files/vocalisations-phg/admission-root-v278/native-ui-official/_temp/phg-native-ui-v277/corpse-lure-mobile.png",
+      "bytes": 141289,
+      "sha256": "8979c518d2fbeb68f393fbe2648c5a4ff173b7c457d178aa10e306a422028a17",
+      "git_blob_sha1": "f3fa31dacab70ae6d663bd9cfb93208350c1d7d7",
+      "byte_equal": true
+    },
+    {
+      "path": "B/files/vocalisations-phg/admission-root-v278/native-ui-official/_temp/phg-native-ui-v277/management-desktop.png",
+      "bytes": 401754,
+      "sha256": "a535b35bbfaf3f5ae20afd732cfe3800c15e40d1dbdf9bec282d5c4322b38cc6",
+      "git_blob_sha1": "2c63ffa1d2a6ec70c8221d41558041e1421c9200",
+      "byte_equal": true
+    },
+    {
+      "path": "D/files/modular-continuation/city-v261-sources/Canon plasma d’épaule compact du City Hunter.png",
+      "bytes": 716775,
+      "sha256": "1288016889c3322a060fb5fe74ef78f69cd54880af447d5d2387a638877bda4b",
+      "git_blob_sha1": "ca1288f42030af6116a85e7f8fdac7ffc4dc3dd9",
+      "byte_equal": true
+    },
+    {
+      "path": "D/files/modular-continuation/city-v261-sources/Canon plasma d’épaule du City Hunter.png",
+      "bytes": 1811202,
+      "sha256": "0834e755717613c80ae5831f7d8574c89681de1fe7dbb76ad8e028b32e167db1",
+      "git_blob_sha1": "a9d9d215afa75b534bfcedcfa9512869463ab450",
+      "byte_equal": true
+    },
+    {
+      "path": "D/files/reserve-continuation/generated_images/exec-32bd9b9f-9164-45da-ae5b-c58e14db3bcd.png",
+      "bytes": 2034764,
+      "sha256": "61a387137fc14a333f1edaca28163af25568580d92dff27d57084f8fe920fa92",
+      "git_blob_sha1": "b9614d492a0b2c8771a3a32d1db30b9f4204bd04",
+      "byte_equal": true
+    },
+    {
+      "path": "D/files/reserve-continuation/generated_images/exec-33732d93-14a5-47de-852f-441d40b5d0e8.png",
+      "bytes": 2591880,
+      "sha256": "bcc80a3c4e3e84df5d50b0ff01aec721612917d1b3bbb75c8b52631a1836c089",
+      "git_blob_sha1": "f031bdf0f333c6c7524850455c1e418e3d524b96",
+      "byte_equal": true
+    },
+    {
+      "path": "D/files/reserve-continuation/generated_images/exec-489fbe48-f197-4b9f-b020-a6c6c4b6bb25.png",
+      "bytes": 1839551,
+      "sha256": "3b00f750f117ed1430596b02dff7a728adcfc761e23255ce9cacdedd0336ae6c",
+      "git_blob_sha1": "57ae7bf319a8362d94542270bd49ceabb5a04939",
+      "byte_equal": true
+    },
+    {
+      "path": "D/files/reserve-continuation/generated_images/exec-5899ecbc-76b8-402e-b28c-2b01d775162f.png",
+      "bytes": 2091428,
+      "sha256": "ee34433f9b6a57da9d3a66986201c925e1aa9297677ed3e28f57c4be7f16c2fc",
+      "git_blob_sha1": "f7e3436ba00db62d6c4f8420ee5e1418254b0e90",
+      "byte_equal": true
+    },
+    {
+      "path": "D/files/reserve-continuation/generated_images/exec-964bd78b-8bd2-4927-bc2e-91d7452ec3a8.png",
+      "bytes": 1707052,
+      "sha256": "8cb3010d9be9ff15bbd81b65012732dd780fbc44b9da40ce3806bbae589d5c04",
+      "git_blob_sha1": "0a6186748c4d40a3b92ff646b1e924292c92c5f0",
+      "byte_equal": true
+    },
+    {
+      "path": "D/files/reserve-continuation/generated_images/exec-9f7d809c-80aa-42ef-b7a9-d1c62dd41213.png",
+      "bytes": 2070771,
+      "sha256": "31c420691bcdebdb90799c937c3a6e5d00a97af40a7c7a20e0738794981e0ed9",
+      "git_blob_sha1": "1e89c335f3ca121d40471f4942aaedcfbae652fb",
+      "byte_equal": true
+    },
+    {
+      "path": "D/files/reserve-continuation/generated_images/exec-b052d71d-deeb-4ed6-9da9-a032936674d4.png",
+      "bytes": 2017687,
+      "sha256": "c85edb0a25d6446c9079893d23dbbef5077ed8e0edcced2446a4ba18b1afee87",
+      "git_blob_sha1": "3104699cf2ec66cfa10570212af9de103ab70874",
+      "byte_equal": true
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 8873,
+      "sha256": "da6bf0ce75fd2044b315dd8c48ff9562279cee690c56acc55b940c9d26f7f87e",
+      "git_blob_sha1": "21d2fd307380e1b416b38c4f21a02ce18c484d8f",
+      "byte_equal": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 1558,
+      "sha256": "a41c242fd98f2abb1f8436756a6c887f92fee3adfc5977e0660a21cb3055fc3d",
+      "git_blob_sha1": "a8d6cf4a392cf5747ca5eca8ba6e35ac61ac2fb8",
+      "byte_equal": true
+    },
+    {
+      "path": "images/image-gen-1_3.png",
+      "bytes": 2612412,
+      "sha256": "b2725f9eb574ccb76315c0d83257b31b191e878d83a7a3b7f898b89491d779b6",
+      "git_blob_sha1": "b16ad4174df0d47e3fb44f36eb2e7fda0e64d760",
+      "byte_equal": true
+    },
+    {
+      "path": "verify.py",
+      "bytes": 1298,
+      "sha256": "d6714f6a4d470b88483dd59dff5f33830ce51eeb82b1d6319bfd732da2416d0b",
+      "git_blob_sha1": "4c50397f1bbbafb7bb607a19f240ee2d53519a76",
+      "byte_equal": true
+    }
+  ],
+  "cleanup_candidate_count": 15,
+  "cleanup_candidate_bytes": 26653235
+}

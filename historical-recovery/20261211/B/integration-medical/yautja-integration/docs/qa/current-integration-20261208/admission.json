@@ -1,0 +1,36 @@
+{
+  "status": "PENDING_COMBINED_RUNTIME_REVIEW",
+  "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "sourceAdmissions": "composition-archive-20261210.json",
+  "note": "The branch composes multiple source PRs. Their exact admissions are archived separately. No source-specific admission certifies this combined runtime.",
+  "sourcePullRequests": [
+    {
+      "number": 312,
+      "head": "e7eca60e93c5f9ec7bdad05e4c206d3ceeed96b1"
+    },
+    {
+      "number": 314,
+      "head": "c1895947d6bd14afdb6126fe999bf6544f574d1d"
+    },
+    {
+      "number": 315,
+      "head": "111ff1fa10a9f3375af474022d07180cfe12aaef"
+    },
+    {
+      "number": 316,
+      "head": "5196cffc3432e436d65390d0781ba91be5de38f3"
+    },
+    {
+      "number": 317,
+      "head": "f8e21b0206c604a9e4165e7f98dea7a1080e1186"
+    },
+    {
+      "number": 318,
+      "head": "0b0501ab772a92987fabbbb04f6afc0e0683654c"
+    }
+  ],
+  "alreadyMergedPullRequest": {
+    "number": 313,
+    "head": "f34c9ac2cf167ee07fd9d630f9dda3f4db83682a"
+  }
+}

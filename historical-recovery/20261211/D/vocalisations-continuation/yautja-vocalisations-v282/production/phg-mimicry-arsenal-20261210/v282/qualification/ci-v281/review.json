@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-10T13:20:54.711238+00:00",
+  "sourceHead": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "workflowRunId": 48545888687,
+  "jobId": 149149814545,
+  "jobUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48545888687/job/149149814545",
+  "officialV281Result": {
+    "conclusion": "failure",
+    "step": "Exercise model mechanics/native/rendering",
+    "passed": 221,
+    "failed": 1,
+    "tests": 222,
+    "assertion": "war-club-phg: the model must own this exact modular view",
+    "location": "tests/weapon-model-world-collision.test.mjs:27",
+    "cause": "The test assumed every delivered modular view remains an active model view. V280 legitimately selects war-club-phg-v280 with revisionOf=war-club-phg while preserving the original native asset and model identity."
+  },
+  "fix": {
+    "runtimeModifiedForCiFailure": false,
+    "workflowModified": false,
+    "modelExclusions": [],
+    "historicalInputsModified": [],
+    "behavior": "The exact V280 compiled revision receipt must authorize inactive-view replacement; old ownership, native old asset, gameplay binding, active default, source lineage and full replacement metadata remain asserted. Eight corruptions are rejected. All 63 kits / 62 model identities remain enumerated; 28 melee and 24 projectile models execute native collision tests.",
+    "harnessCorrection": "Five existing AST fixtures now import the production Crossbolt module and extract the real externalCrossboltLoadedV282 WeakMap. Their existing assertions and scenarios are unchanged. This corrects reproduced V282 ReferenceError dependencies, not runtime rendering."
+  },
+  "cleanupCorrection": {
+    "source": "scripts/qa-phg-crossbolt-v282.mjs",
+    "behavior": "A browser.close rejection now marks the final report passed=false, preserves the first failure and rejects the process.",
+    "browserLaunchedByAgent": false,
+    "injectedFailureEvidence": "crossbolt-cleanup-rejection.json"
+  },
+  "verification": [
+    {
+      "name": "Same CI failure reproduced locally before correction",
+      "log": "world-collision-before.log",
+      "exitCode": 1
+    },
+    {
+      "name": "Existing AST dependency failures reproduced",
+      "log": "v282-ast-harness-before.log",
+      "tests": 60,
+      "passed": 42,
+      "failed": 18,
+      "exitCode": 1
+    },
+    {
+      "name": "Collision and affected rendering regressions",
+      "log": "world-collision-and-render-after.log",
+      "tests": 82,
+      "passed": 82,
+      "failed": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "Exact 20-file weapon-runtime CI step",
+      "log": "exact-ci-step-v282.log",
+      "tests": 232,
+      "passed": 232,
+      "failed": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "ESLint all seven modified test/QA files",
+      "exitCode": 0
+    }
+  ],
+  "sourcePins": {
+    "tests/weapon-model-world-collision.test.mjs": {
+      "bytes": 22329,
+      "sha256": "0c96ecddb60e7b514a048a898d3de1f9159613f6602c46dfb278e4807c5c9b10"
+    },
+    "tests/produced-arsenal-hunt-runtime.test.mjs": {
+      "bytes": 68884,
+      "sha256": "7cfa930f5aea95521b7fb0c537fca8b8346de4cca0ed6f97fdc4969e008de312"
+    },
+    "tests/produced-arsenal-aim.test.mjs": {
+      "bytes": 67665,
+      "sha256": "2706c6a7161aba80845fa47cfdc58b74d3bbfb14c1981ec90d396972a5384555"
+    },
+    "tests/modular-weapon-melee-render.test.mjs": {
+      "bytes": 15985,
+      "sha256": "692c6d8a7c9b23caf8abaadb732b391877f7d797d8c127fb4197a0c836b48308"
+    },
+    "tests/golden-angel-scabbard-render-v252.test.mjs": {
+      "bytes": 22402,
+      "sha256": "4a4a20d62131bf3b4f1deb78646a63d406245ed05a74b35e4df3418e6586bc8b"
+    },
+    "tests/produced-bow-nocking-lot16.test.mjs": {
+      "bytes": 15433,
+      "sha256": "6f208d33bda7501d510973c913541fa88f413457444e0e6d574b237376e56020"
+    },
+    "scripts/qa-phg-crossbolt-v282.mjs": {
+      "bytes": 9428,
+      "sha256": "5b9b7801e6ec5b8d2ed3a6548d2ad26b1bbe0c511b3485b31d9e698e36414510"
+    }
+  },
+  "evidencePins": {
+    "crossbolt-cleanup-rejection.json": {
+      "bytes": 395,
+      "sha256": "c82968510869d29e1b251f3756cc441c46db0256066a5d6ded8f262d3d7ace33"
+    },
+    "exact-ci-step-v282.log": {
+      "bytes": 26804,
+      "sha256": "ec4dc9464bf861858ac43f391429360e6c308f38b4b113b5f7b526da3384e2bc"
+    },
+    "native-ui-artifact-receipt.json": {
+      "bytes": 6819,
+      "sha256": "d359967f5cd1834a14101ff7c00a8c3b07d3af07a9a1dba59b6ca485318ac73a"
+    },
+    "v282-ast-harness-before.log": {
+      "bytes": 5632078,
+      "sha256": "30ed2360058fcaaf2a39525794485d894f6d0e7821420bb5fa59c07f8e32f97e"
+    },
+    "weapon-runtime-149149814545.log": {
+      "bytes": 66491,
+      "sha256": "0cc3132fa7f7dfa8891d3bead72281c8ffee85e69f90e69c48242bdc27f78b91"
+    },
+    "world-collision-and-render-after.log": {
+      "bytes": 10967,
+      "sha256": "4ad9d275b1662aad6f42a44cdc539a8cf1957c83055b0511ff57144552703443"
+    },
+    "world-collision-before.log": {
+      "bytes": 1000,
+      "sha256": "7044ca4b85bf1f7c3a267adc9a9bcfe4a4d438da6df2a2f5cd90dcd3d5a2e133"
+    }
+  },
+  "status": "local-fix-verified-awaiting-new-official-ci",
+  "priorCrossboltIntegrationReceipt": "The earlier qualification/crossbolt-integration-v282.json captures the initial integration before this QA cleanup correction. No browser proof is claimed for the changed cleanup source until root reruns it."
+}

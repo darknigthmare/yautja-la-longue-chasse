@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "browserLaunched": false,
+  "source": "scripts/qa-phg-crossbolt-v282.mjs",
+  "method": "Execute the exact final cleanup block with browser.close rejecting; no source replacement inside the block.",
+  "checks": {
+    "processRejects": true,
+    "serializedPassedFalse": true,
+    "originalFailureRetained": true,
+    "cleanupErrorRecorded": true
+  },
+  "passed": true
+}

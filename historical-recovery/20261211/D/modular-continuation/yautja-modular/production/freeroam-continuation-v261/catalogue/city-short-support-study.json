@@ -1,0 +1,19 @@
+{
+  "version": 261,
+  "count": 1,
+  "note": "Étude générée distincte du modèle HCG historique. Source de figurine, vue trois-quarts, joints fixes ; aucune certification 1:1 ni mécanisme caché déduit.",
+  "entries": [
+    {
+      "id": "city-neca-short-mount-study-v261-reference",
+      "slot": "plasmacaster",
+      "label": "City Hunter — étude du canon à support court",
+      "sourceTitle": "NECA · Ultimate City Hunter, vue arrière ; adaptation générée V261",
+      "sourceUrl": "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+      "media": "figurine",
+      "sourceLevel": "editeur-ou-fabricant",
+      "integration": "reference-a-illustrer",
+      "continuityV183": "licensed-figure",
+      "note": "Étude générée distincte du canon HCG : canon, montant court et pied séparés dans leurs pixels natifs. La vue arrière NECA montre une attache courte ; les proportions et surfaces cachées de cette adaptation ne sont pas certifiées. Joints fixes, aucune course télescopique ni mécanique interne revendiquée. Vue trois-quarts à valider ; la sélection change l’apparence sans débloquer l’arme."
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "baselineCommit": "7871035149e067f958bbaf3872e222ba8e450644",
+  "startedAt": "2026-12-10T12:10:42.852710+00:00",
+  "scope": "Only the four pre-existing equipped-weapon identity assertions. This record expects and preserves their failures; it is not a passing parity certification.",
+  "runs": {
+    "baseline": {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=equipped (wrist-gauntlet|wrist-shield|articulated-arm|recon-drone)",
+        "production/biomask-lifecycle-v2/isles/known-baseline/baseline-parity.harness.mjs"
+      ],
+      "exitCode": 1,
+      "log": "baseline-head.tap",
+      "logSha256": "35189b5bb043e86122e9eeaafdc9738cc0b191097dfe09b624dd289894f8afad",
+      "testPath": "production/biomask-lifecycle-v2/isles/known-baseline/baseline-parity.harness.mjs",
+      "testSha256": "9d52bc297811db8e28de1220cff5d9c99767b805a2938d2bc7cced1e88c52473",
+      "failures": [
+        "equipped wrist-gauntlet reaches a real target with its shared weapon identity",
+        "equipped wrist-shield reaches a real target with its shared weapon identity",
+        "equipped articulated-arm reaches a real target with its shared weapon identity",
+        "equipped recon-drone reaches a real target with its shared weapon identity"
+      ],
+      "signatures": [
+        {
+          "name": "equipped wrist-gauntlet reaches a real target with its shared weapon identity",
+          "assertion": "assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))",
+          "errorCode": "ERR_ASSERTION"
+        },
+        {
+          "name": "equipped wrist-shield reaches a real target with its shared weapon identity",
+          "assertion": "assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))",
+          "errorCode": "ERR_ASSERTION"
+        },
+        {
+          "name": "equipped articulated-arm reaches a real target with its shared weapon identity",
+          "assertion": "assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))",
+          "errorCode": "ERR_ASSERTION"
+        },
+        {
+          "name": "equipped recon-drone reaches a real target with its shared weapon identity",
+          "assertion": "assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))",
+          "errorCode": "ERR_ASSERTION"
+        }
+      ],
+      "summary": {
+        "tests": "4",
+        "pass": "0",
+        "fail": "4",
+        "cancelled": "0",
+        "skipped": "0",
+        "todo": "0"
+      }
+    },
+    "current": {
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=equipped (wrist-gauntlet|wrist-shield|articulated-arm|recon-drone)",
+        "tests/isles-parity-v268.test.mjs"
+      ],
+      "exitCode": 1,
+      "log": "current-worktree.tap",
+      "logSha256": "cbd6f08773460cb51097d98e600ffb8d072e635af6b8611727aa0274be2974ce",
+      "testPath": "tests/isles-parity-v268.test.mjs",
+      "testSha256": "27f1027cdc92225cb84b624cb1f9a8d5676151090d2aab6e1b329876ec1078f5",
+      "failures": [
+        "equipped wrist-gauntlet reaches a real target with its shared weapon identity",
+        "equipped wrist-shield reaches a real target with its shared weapon identity",
+        "equipped articulated-arm reaches a real target with its shared weapon identity",
+        "equipped recon-drone reaches a real target with its shared weapon identity"
+      ],
+      "signatures": [
+        {
+          "name": "equipped wrist-gauntlet reaches a real target with its shared weapon identity",
+          "assertion": "assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))",
+          "errorCode": "ERR_ASSERTION"
+        },
+        {
+          "name": "equipped wrist-shield reaches a real target with its shared weapon identity",
+          "assertion": "assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))",
+          "errorCode": "ERR_ASSERTION"
+        },
+        {
+          "name": "equipped articulated-arm reaches a real target with its shared weapon identity",
+          "assertion": "assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))",
+          "errorCode": "ERR_ASSERTION"
+        },
+        {
+          "name": "equipped recon-drone reaches a real target with its shared weapon identity",
+          "assertion": "assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))",
+          "errorCode": "ERR_ASSERTION"
+        }
+      ],
+      "summary": {
+        "tests": "4",
+        "pass": "0",
+        "fail": "4",
+        "cancelled": "0",
+        "skipped": "0",
+        "todo": "0"
+      }
+    }
+  },
+  "expectedFailures": [
+    "equipped wrist-gauntlet reaches a real target with its shared weapon identity",
+    "equipped wrist-shield reaches a real target with its shared weapon identity",
+    "equipped articulated-arm reaches a real target with its shared weapon identity",
+    "equipped recon-drone reaches a real target with its shared weapon identity"
+  ],
+  "sameFourFailures": true,
+  "sameAssertionSignatures": true,
+  "status": "MATCHED_KNOWN_FAILURES",
+  "currentHead": "7871035149e067f958bbaf3872e222ba8e450644",
+  "currentWeaponRuntimeSha256": "dbd478b4c1c4f5cd35edc223ebcaedaa5ef4a304fec6124b93c68b753df8d9c1",
+  "baselineSourcesSha256": "59dca9a1de84d38a0a3b7355f2f4f3fea3bd45fee59e2e68a373f1b9514a8569",
+  "finishedAt": "2026-12-10T12:11:50.208463+00:00"
+}

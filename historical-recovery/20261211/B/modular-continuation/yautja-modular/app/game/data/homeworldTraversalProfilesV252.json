@@ -1,0 +1,1354 @@
+{
+  "version": 252,
+  "status": "source-pixel-calibration-awaiting-art-review",
+  "provenance": "Existing repository PNGs reviewed 2026-12-08. Seat stations are observed; grip extensions and hidden footholds remain fitted presentation data. No new directional art, item grant, collision change or canonical scale claim.",
+  "profiles": [
+    {
+      "id": "blade_fighter_viper",
+      "station": [
+        1100,
+        411
+      ],
+      "hands": [
+        [
+          990,
+          410
+        ],
+        [
+          909,
+          314
+        ]
+      ],
+      "feet": [
+        [
+          1044,
+          546
+        ],
+        [
+          1147,
+          493
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            995,
+            416
+          ],
+          [
+            1110,
+            446
+          ],
+          [
+            1236,
+            410
+          ],
+          [
+            1260,
+            442
+          ],
+          [
+            1202,
+            486
+          ],
+          [
+            1015,
+            504
+          ],
+          [
+            953,
+            464
+          ]
+        ]
+      ],
+      "notes": "Coussin visible du siège avant ; appuis de commande sur les deux rails de cockpit. Le bas des jambes reste derrière le flanc proche.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/02_blade_fighter_viper__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "c4073073694ff57948c76b4e6dcb37da4b5da6b83def1cb560d03bbbcbacbbd6",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "hunter_hoverbike",
+      "station": [
+        1063,
+        395
+      ],
+      "hands": [
+        [
+          900,
+          337
+        ],
+        [
+          866,
+          331
+        ]
+      ],
+      "feet": [
+        [
+          1039,
+          581
+        ],
+        [
+          1190,
+          498
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            941,
+            401
+          ],
+          [
+            985,
+            437
+          ],
+          [
+            1101,
+            449
+          ],
+          [
+            1246,
+            384
+          ],
+          [
+            1258,
+            412
+          ],
+          [
+            1165,
+            472
+          ],
+          [
+            1036,
+            494
+          ],
+          [
+            944,
+            457
+          ]
+        ]
+      ],
+      "notes": "Coussin rouge brun nettement reculé ; pommeau devant la selle et rebord latéral conservés.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/04_hunter_hoverbike__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "75b9fc8a73aa28550127255d13377d5b8bf72789b71e7e7adcce8b429e94300e",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "thunder_fang_warbike",
+      "station": [
+        1161,
+        357
+      ],
+      "hands": [
+        [
+          1024,
+          303
+        ],
+        [
+          965,
+          291
+        ]
+      ],
+      "feet": [
+        [
+          1088,
+          505
+        ],
+        [
+          1276,
+          455
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            1013,
+            320
+          ],
+          [
+            1080,
+            392
+          ],
+          [
+            1184,
+            399
+          ],
+          [
+            1327,
+            344
+          ],
+          [
+            1348,
+            370
+          ],
+          [
+            1221,
+            433
+          ],
+          [
+            1082,
+            435
+          ],
+          [
+            1020,
+            366
+          ]
+        ]
+      ],
+      "notes": "Assise large à dossier haut ; appuis de préhension sur le pommeau frontal et le rail intérieur.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/07_thunder_fang_warbike__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "23efde709293a261cbc3bd9426cbb029271d13e3ee60eb23d0858754d63d5b9c",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "swamp_skimmer",
+      "adjustableHandgrips": true,
+      "handgripFitProvenance": "V260 original adjustment of already drawn command extensions; source sockets retained; not a new canonical control model",
+      "station": [
+        1030,
+        390
+      ],
+      "hands": [
+        [
+          910,
+          298
+        ],
+        [
+          849,
+          284
+        ]
+      ],
+      "feet": [
+        [
+          1025,
+          492
+        ],
+        [
+          1088,
+          472
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            918,
+            420
+          ],
+          [
+            973,
+            441
+          ],
+          [
+            1110,
+            418
+          ],
+          [
+            1166,
+            389
+          ],
+          [
+            1188,
+            427
+          ],
+          [
+            1135,
+            474
+          ],
+          [
+            1023,
+            503
+          ],
+          [
+            929,
+            472
+          ]
+        ]
+      ],
+      "notes": "Coussin et guidon tubulaire visibles. Les appuis de pieds sont ajustés sous le flanc de cockpit, leur face opposée reste inconnue.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/09_swamp_skimmer__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "6bc3f2d9f77ce2a71477575152884a2908f42f4caa42af9b4fa0c8eb344debf3",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "ice_skimmer",
+      "station": [
+        1067,
+        345
+      ],
+      "hands": [
+        [
+          947,
+          330
+        ],
+        [
+          975,
+          308
+        ]
+      ],
+      "feet": [
+        [
+          1034,
+          487
+        ],
+        [
+          1147,
+          434
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            955,
+            345
+          ],
+          [
+            985,
+            391
+          ],
+          [
+            1117,
+            370
+          ],
+          [
+            1203,
+            338
+          ],
+          [
+            1230,
+            365
+          ],
+          [
+            1153,
+            413
+          ],
+          [
+            1020,
+            438
+          ],
+          [
+            964,
+            407
+          ]
+        ]
+      ],
+      "notes": "Assise noire sur la coque gelée ; préhension adaptée au rail frontal visible. Aucun guidon indépendant non dessiné n’est déclaré produit.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/10_ice_skimmer__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "4f7e9eebad2c36899d93b1bcb5915071043666976688e9c15d219b6c15bf38dc",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "jungle_strider",
+      "adjustableHandgrips": true,
+      "handgripFitProvenance": "V260 original adjustment of already drawn command extensions; source sockets retained; not a new canonical control model",
+      "station": [
+        951,
+        269
+      ],
+      "hands": [
+        [
+          829,
+          206
+        ],
+        [
+          773,
+          181
+        ]
+      ],
+      "feet": [
+        [
+          915,
+          406
+        ],
+        [
+          1005,
+          355
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            855,
+            251
+          ],
+          [
+            901,
+            294
+          ],
+          [
+            980,
+            295
+          ],
+          [
+            992,
+            266
+          ],
+          [
+            1071,
+            259
+          ],
+          [
+            1062,
+            293
+          ],
+          [
+            980,
+            331
+          ],
+          [
+            869,
+            318
+          ]
+        ]
+      ],
+      "notes": "Coussin haut et guidon du marcheur visibles ; le pilote ne s’installe plus au milieu du carénage ou sur les jambes mécaniques.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/11_jungle_strider__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "3b1268c957e0d5f665d639b38238947f367c4c40469e89a21cc1efc0d3c8e96d",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "cliff_crawler",
+      "station": [
+        977,
+        218
+      ],
+      "hands": [
+        [
+          860,
+          197
+        ],
+        [
+          901,
+          169
+        ]
+      ],
+      "feet": [
+        [
+          1000,
+          352
+        ],
+        [
+          1055,
+          302
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            846,
+            240
+          ],
+          [
+            1083,
+            231
+          ],
+          [
+            1130,
+            270
+          ],
+          [
+            1092,
+            329
+          ],
+          [
+            980,
+            365
+          ],
+          [
+            876,
+            349
+          ]
+        ]
+      ],
+      "notes": "Coussin bas dans le cockpit ouvert sous l’arceau. Le carénage proche masque les jambes qui entrent dans le cockpit ; les commandes indépendantes ne sont pas visibles.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/12_cliff_crawler__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "054063dd4e4a633e85fa212aced4f1da17c5f0f885db43eeefb01ef49d21256d",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "burrower_tunnel_rig",
+      "station": [
+        1009,
+        336
+      ],
+      "hands": [
+        [
+          946,
+          351
+        ],
+        [
+          906,
+          288
+        ]
+      ],
+      "feet": [
+        [
+          1000,
+          464
+        ],
+        [
+          1110,
+          416
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            784,
+            340
+          ],
+          [
+            894,
+            360
+          ],
+          [
+            1128,
+            310
+          ],
+          [
+            1187,
+            331
+          ],
+          [
+            1125,
+            437
+          ],
+          [
+            944,
+            484
+          ],
+          [
+            792,
+            420
+          ]
+        ],
+        [
+          [
+            1108,
+            183
+          ],
+          [
+            1145,
+            199
+          ],
+          [
+            1166,
+            237
+          ],
+          [
+            1137,
+            278
+          ],
+          [
+            1117,
+            266
+          ],
+          [
+            1142,
+            229
+          ],
+          [
+            1126,
+            202
+          ]
+        ]
+      ],
+      "notes": "Siège ouvert sous l’arceau, visible sur le PNG original. Le flanc proche et la branche proche de l’arceau passent devant le pilote ; le siège n’est pas assimilé à une cabine opaque.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/13_burrower_tunnel_rig__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "7a98bd2abd22b8df52f997ae3976a81d4740b69692efbfa7ed33f8efc3f8d208",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "river_manta",
+      "station": [
+        1203,
+        342
+      ],
+      "hands": [
+        [
+          1168,
+          351
+        ],
+        [
+          1104,
+          296
+        ]
+      ],
+      "feet": [
+        [
+          1141,
+          436
+        ],
+        [
+          1229,
+          409
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            1086,
+            354
+          ],
+          [
+            1194,
+            373
+          ],
+          [
+            1324,
+            332
+          ],
+          [
+            1354,
+            360
+          ],
+          [
+            1216,
+            415
+          ],
+          [
+            1131,
+            400
+          ]
+        ]
+      ],
+      "notes": "Assise très reculée derrière les ailes, avec rails latéraux. Les appuis sous le poste sont ajustés à la coque sans inventer de profil opposé.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/14_river_manta__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "3d59eb2058c28ac5c3d995b884ccbfe5565ce46398afafc382ff6cdb34a27a23",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "blood_runner",
+      "station": [
+        1060,
+        352
+      ],
+      "hands": [
+        [
+          947,
+          345
+        ],
+        [
+          883,
+          309
+        ]
+      ],
+      "feet": [
+        [
+          1073,
+          508
+        ],
+        [
+          1169,
+          450
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            970,
+            369
+          ],
+          [
+            1035,
+            396
+          ],
+          [
+            1160,
+            373
+          ],
+          [
+            1193,
+            348
+          ],
+          [
+            1212,
+            372
+          ],
+          [
+            1176,
+            413
+          ],
+          [
+            1046,
+            444
+          ],
+          [
+            974,
+            413
+          ]
+        ]
+      ],
+      "notes": "Assise brune du modèle à chaîne ; pommeau et tuyau de garde visibles, protections de flanc séparées du pilote.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/25_blood_runner__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "c78c583b0846e1ebc3879a0bb88b80cfa59b57084e0e0f31d9b433bc7c8505e4",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "bone_grinder",
+      "station": [
+        1011,
+        442
+      ],
+      "hands": [
+        [
+          984,
+          419
+        ],
+        [
+          913,
+          401
+        ]
+      ],
+      "feet": [
+        [
+          973,
+          550
+        ],
+        [
+          1064,
+          502
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            904,
+            468
+          ],
+          [
+            1032,
+            474
+          ],
+          [
+            1145,
+            470
+          ],
+          [
+            1147,
+            517
+          ],
+          [
+            1045,
+            551
+          ],
+          [
+            961,
+            535
+          ]
+        ]
+      ],
+      "notes": "Siège du pilote à l’avant du poste de tourelle, derrière la plaque latérale. Aucun artilleur supplémentaire n’est créé.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/26_bone_grinder__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "a8719c18387a788b730a22102b104551b0b1f704d3ae7608cd43e28318710c67",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "scavenger_raider",
+      "station": [
+        1040,
+        499
+      ],
+      "hands": [
+        [
+          972,
+          438
+        ],
+        [
+          900,
+          439
+        ]
+      ],
+      "feet": [
+        [
+          944,
+          577
+        ],
+        [
+          1070,
+          551
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            982,
+            510
+          ],
+          [
+            1035,
+            537
+          ],
+          [
+            1160,
+            513
+          ],
+          [
+            1162,
+            543
+          ],
+          [
+            1046,
+            580
+          ],
+          [
+            942,
+            565
+          ],
+          [
+            926,
+            539
+          ]
+        ],
+        [
+          [
+            984,
+            347
+          ],
+          [
+            1025,
+            355
+          ],
+          [
+            1005,
+            446
+          ],
+          [
+            970,
+            480
+          ],
+          [
+            969,
+            437
+          ]
+        ]
+      ],
+      "notes": "Siège sous le mât avec deux appuis sur le cadre. Le mât et le rail proches recouvrent le pilote avant le dessin des mains.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/27_scavenger_raider__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "20fc93d9f65f562ed93d1d2ee7956f5b2239221d6a029c192b730ce46394ce99",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    },
+    {
+      "id": "enforcer_pursuit_bike",
+      "station": [
+        1045,
+        330
+      ],
+      "hands": [
+        [
+          928,
+          286
+        ],
+        [
+          892,
+          275
+        ]
+      ],
+      "feet": [
+        [
+          1006,
+          493
+        ],
+        [
+          1121,
+          448
+        ]
+      ],
+      "foreground": [
+        [
+          [
+            924,
+            304
+          ],
+          [
+            1001,
+            355
+          ],
+          [
+            1104,
+            371
+          ],
+          [
+            1157,
+            329
+          ],
+          [
+            1178,
+            349
+          ],
+          [
+            1139,
+            391
+          ],
+          [
+            1033,
+            413
+          ],
+          [
+            958,
+            368
+          ]
+        ]
+      ],
+      "notes": "Coussin marron intégré au berceau Enforcer et pommeau devant la selle ; le pilote conserve son apparence sans adopter une tenue de faction.",
+      "kind": "vehicle",
+      "src": "/game/mobility/v2/catalogue/29_enforcer_pursuit_bike__3q_left.png",
+      "width": 170,
+      "posture": "seated",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "030b6c5c60fa438ad9c0e0a06836872f7a68c7ee80fd45140ec3fdf7ca9c5145",
+      "footY": 0.06,
+      "facesRight": false,
+      "contactProvenance": {
+        "station": "visible-seat-cushion",
+        "hands": "visible-pommel-or-cockpit-rail-with-fitted-control-extension",
+        "feet": "fitted-supports-on-visible-chassis-hidden-surfaces-not-certified",
+        "foreground": "existing-source-pixels-of-near-rail-or-hull"
+      }
+    }
+  ],
+  "vehicleSourceReview": [
+    {
+      "id": "blade_fighter_k93",
+      "src": null,
+      "sourceSha256": "76ad064411a510087103a13eebbba895a336d751ec95b7cac8062070183218a1",
+      "status": "source-excluded",
+      "reason": "La mâchoire verticale ne correspond pas à la pince horizontale Kenner documentée.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "blade_fighter_viper",
+      "src": "/game/mobility/v2/catalogue/02_blade_fighter_viper__3q_left.png",
+      "sourceSha256": "c4073073694ff57948c76b4e6dcb37da4b5da6b83def1cb560d03bbbcbacbbd6",
+      "status": "calibrated-v252",
+      "reason": "Coussin visible du siège avant ; appuis de commande sur les deux rails de cockpit. Le bas des jambes reste derrière le flanc proche.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "clan_hoverbike",
+      "src": "/game/mobility/v1/03_clan_hoverbike__3q_left.png",
+      "sourceSha256": "5d2cf7d95a54de403f39a65233426a707ae628a547f1f5d5c23296ace2b97965",
+      "status": "profile-v251",
+      "reason": "Poste mesuré dans le lot V251, conservé sans changement.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "hunter_hoverbike",
+      "src": "/game/mobility/v2/catalogue/04_hunter_hoverbike__3q_left.png",
+      "sourceSha256": "75b9fc8a73aa28550127255d13377d5b8bf72789b71e7e7adcce8b429e94300e",
+      "status": "calibrated-v252",
+      "reason": "Coussin rouge brun nettement reculé ; pommeau devant la selle et rebord latéral conservés.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "scout_grav_sled",
+      "src": "/game/mobility/v1/05_scout_grav_sled__3q_left.png",
+      "sourceSha256": "7772c50e75aa0935f71b7161c7ada3a9d40ad58e9618248d94b45215badc6929",
+      "status": "profile-v251",
+      "reason": "Poste mesuré dans le lot V251, conservé sans changement.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "hunter_speeder",
+      "src": null,
+      "sourceSha256": "acf4c18b9b5c81e0b297223e20f2a5e2464aff6188f7e52d0f75f453d3fbfa1d",
+      "status": "source-excluded",
+      "reason": "Le pilote et la selle ne correspondent pas à la posture presque couchée du brief.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "thunder_fang_warbike",
+      "src": "/game/mobility/v2/catalogue/07_thunder_fang_warbike__3q_left.png",
+      "sourceSha256": "23efde709293a261cbc3bd9426cbb029271d13e3ee60eb23d0858754d63d5b9c",
+      "status": "calibrated-v252",
+      "reason": "Assise large à dossier haut ; appuis de préhension sur le pommeau frontal et le rail intérieur.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "sand_skimmer",
+      "src": "/game/mobility/v1/08_sand_skimmer__3q_left.png",
+      "sourceSha256": "b3eb867d37355b6ea1f79f4f69e391981481431bee21dd9243abc97e04499dea",
+      "status": "native-v246",
+      "reason": "Repères de conduite de la vue native V246 conservés.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "swamp_skimmer",
+      "src": "/game/mobility/v2/catalogue/09_swamp_skimmer__3q_left.png",
+      "sourceSha256": "6bc3f2d9f77ce2a71477575152884a2908f42f4caa42af9b4fa0c8eb344debf3",
+      "status": "calibrated-v252",
+      "reason": "Coussin et guidon tubulaire visibles. Les appuis de pieds sont ajustés sous le flanc de cockpit, leur face opposée reste inconnue.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "ice_skimmer",
+      "src": "/game/mobility/v2/catalogue/10_ice_skimmer__3q_left.png",
+      "sourceSha256": "4f7e9eebad2c36899d93b1bcb5915071043666976688e9c15d219b6c15bf38dc",
+      "status": "calibrated-v252",
+      "reason": "Assise noire sur la coque gelée ; préhension adaptée au rail frontal visible. Aucun guidon indépendant non dessiné n’est déclaré produit.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "jungle_strider",
+      "src": "/game/mobility/v2/catalogue/11_jungle_strider__3q_left.png",
+      "sourceSha256": "3b1268c957e0d5f665d639b38238947f367c4c40469e89a21cc1efc0d3c8e96d",
+      "status": "calibrated-v252",
+      "reason": "Coussin haut et guidon du marcheur visibles ; le pilote ne s’installe plus au milieu du carénage ou sur les jambes mécaniques.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "cliff_crawler",
+      "src": "/game/mobility/v2/catalogue/12_cliff_crawler__3q_left.png",
+      "sourceSha256": "054063dd4e4a633e85fa212aced4f1da17c5f0f885db43eeefb01ef49d21256d",
+      "status": "calibrated-v252",
+      "reason": "Coussin bas dans le cockpit ouvert sous l’arceau. Le carénage proche masque les jambes qui entrent dans le cockpit ; les commandes indépendantes ne sont pas visibles.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "burrower_tunnel_rig",
+      "src": "/game/mobility/v2/catalogue/13_burrower_tunnel_rig__3q_left.png",
+      "sourceSha256": "7a98bd2abd22b8df52f997ae3976a81d4740b69692efbfa7ed33f8efc3f8d208",
+      "status": "calibrated-v252",
+      "reason": "Siège ouvert sous l’arceau, visible sur le PNG original. Le flanc proche et la branche proche de l’arceau passent devant le pilote ; le siège n’est pas assimilé à une cabine opaque.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "river_manta",
+      "src": "/game/mobility/v2/catalogue/14_river_manta__3q_left.png",
+      "sourceSha256": "3d59eb2058c28ac5c3d995b884ccbfe5565ce46398afafc382ff6cdb34a27a23",
+      "status": "calibrated-v252",
+      "reason": "Assise très reculée derrière les ailes, avec rails latéraux. Les appuis sous le poste sont ajustés à la coque sans inventer de profil opposé.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "canopy_glider",
+      "src": "/game/mobility/v2/catalogue/15_canopy_glider__3q_left.png",
+      "sourceSha256": "ee286988c8bb01097857a699c93044ab1b3a604a04fe73e6404c141825b47273",
+      "status": "deferred",
+      "reason": "Harnais de vol sous les ailes : une posture suspendue et des occultations dédiées sont nécessaires.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "hunt_deployment_skiff",
+      "src": "/game/mobility/v2/catalogue/16_hunt_deployment_skiff__3q_left.png",
+      "sourceSha256": "117d55d89029fc89f6ac3910154258903129654e94ca4bbc87b566523d616cc8",
+      "status": "deferred",
+      "reason": "Plusieurs sièges de chasseurs, sans poste de pilotage séparé identifiable avec certitude.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "war_skiff",
+      "src": "/game/mobility/v2/catalogue/17_war_skiff__3q_left.png",
+      "sourceSha256": "3c94aba4ee2ead95e98cd30e131b4081c84b59975406c148e8e7a08b475a45da",
+      "status": "deferred",
+      "reason": "Poste de pilotage interne et rôles d’équipage non séparés dans cette image.",
+      "pilotVisibility": "occluded-interior"
+    },
+    {
+      "id": "siege_crawler",
+      "src": "/game/mobility/v2/catalogue/18_siege_crawler__3q_left.png",
+      "sourceSha256": "780c81a8eac673fb61e298b34fc85ec87597ea0a4e3045a3eaef5243a5f6985a",
+      "status": "deferred",
+      "reason": "Cockpit interne masqué par le carénage et la tourelle.",
+      "pilotVisibility": "occluded-interior"
+    },
+    {
+      "id": "trophy_carrier",
+      "src": "/game/mobility/v1/19_trophy_carrier__3q_left.png",
+      "sourceSha256": "9138a40528770b21e6a216f56bbcf12065e0045cb9e44dc1912dbac6cc48fcb4",
+      "status": "profile-v251",
+      "reason": "Poste mesuré dans le lot V251, conservé sans changement.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "grand_trophy_hauler",
+      "src": "/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+      "sourceSha256": "9209c1bd0b2d5a3849570d449a36756df125716a8e2f4602df8bfc86b42a1798",
+      "status": "deferred",
+      "reason": "Plateforme de charge et treuils ; poste du pilote non visible.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "mobile_forge",
+      "src": "/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+      "sourceSha256": "6c68ec362ccf883bfb8a604ca4c4b25bcb883dc088c8773464a2dc819f16fa4e",
+      "status": "deferred",
+      "reason": "Atelier ouvert destiné aux opérateurs, aucun siège de pilotage identifiable.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "medivac_scarab",
+      "src": "/game/mobility/v2/catalogue/22_medivac_scarab__3q_left.png",
+      "sourceSha256": "2df5697c7225b338d8d76569e89bac950c056e36475c8ab8fe0546fb8f9cdca9",
+      "status": "deferred",
+      "reason": "Cabine fermée et vitrages sans calques séparés d’occupant ; aucun pilote extérieur ne doit être posé sur le toit.",
+      "pilotVisibility": "occluded-interior"
+    },
+    {
+      "id": "drop_spear_capsule",
+      "src": "/game/mobility/v2/catalogue/23_drop_spear_capsule__3q_left.png",
+      "sourceSha256": "2e9b202c96e27581c32b072fce8a66e8fec2054d77e1351a54c3bf1de8529540",
+      "status": "deferred",
+      "reason": "Capsule fermée : le passager est intérieur, pas assis sur la coque.",
+      "pilotVisibility": "occluded-interior"
+    },
+    {
+      "id": "escape_orb",
+      "src": "/game/mobility/v2/catalogue/24_escape_orb__3q_left.png",
+      "sourceSha256": "a37a791ca8f7932ead2420212fcd420b6ee7ef85958a070cba93eb5ecea61363",
+      "status": "deferred",
+      "reason": "Siège visible derrière une bulle transparente ; masque de vitrage et volume intérieur à produire avant montage.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "blood_runner",
+      "src": "/game/mobility/v2/catalogue/25_blood_runner__3q_left.png",
+      "sourceSha256": "c78c583b0846e1ebc3879a0bb88b80cfa59b57084e0e0f31d9b433bc7c8505e4",
+      "status": "calibrated-v252",
+      "reason": "Assise brune du modèle à chaîne ; pommeau et tuyau de garde visibles, protections de flanc séparées du pilote.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "bone_grinder",
+      "src": "/game/mobility/v2/catalogue/26_bone_grinder__3q_left.png",
+      "sourceSha256": "a8719c18387a788b730a22102b104551b0b1f704d3ae7608cd43e28318710c67",
+      "status": "calibrated-v252",
+      "reason": "Siège du pilote à l’avant du poste de tourelle, derrière la plaque latérale. Aucun artilleur supplémentaire n’est créé.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "scavenger_raider",
+      "src": "/game/mobility/v2/catalogue/27_scavenger_raider__3q_left.png",
+      "sourceSha256": "20fc93d9f65f562ed93d1d2ee7956f5b2239221d6a029c192b730ce46394ce99",
+      "status": "calibrated-v252",
+      "reason": "Siège sous le mât avec deux appuis sur le cadre. Le mât et le rail proches recouvrent le pilote avant le dessin des mains.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "trophy_thief_sled",
+      "src": "/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+      "sourceSha256": "d1e9eeafbd891c9484e97891c1c3966803b0127dffbf9cbf469f8cef05e632bb",
+      "status": "deferred",
+      "reason": "Cadre et piège à trophée ; aucun siège ni couple de repose-pieds identifiable.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "enforcer_pursuit_bike",
+      "src": "/game/mobility/v2/catalogue/29_enforcer_pursuit_bike__3q_left.png",
+      "sourceSha256": "030b6c5c60fa438ad9c0e0a06836872f7a68c7ee80fd45140ec3fdf7ca9c5145",
+      "status": "calibrated-v252",
+      "reason": "Coussin marron intégré au berceau Enforcer et pommeau devant la selle ; le pilote conserve son apparence sans adopter une tenue de faction.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "enforcer_interceptor",
+      "src": "/game/mobility/v2/catalogue/30_enforcer_interceptor__3q_left.png",
+      "sourceSha256": "9267ce20171050fa3006bf1880e2fc1e355738ba154a6bff5b525a346df32402",
+      "status": "deferred",
+      "reason": "Plateforme à anneau de poursuite ; poste de pilotage fermé ou ambigu sur ce PNG.",
+      "pilotVisibility": "occluded-interior"
+    },
+    {
+      "id": "enforcer_prison_skiff",
+      "src": "/game/mobility/v2/catalogue/31_enforcer_prison_skiff__3q_left.png",
+      "sourceSha256": "e7bcdab1e00d5ecece898d3d6fb9ec8b9dd1ed8ecdc3c15f79a34ef695e8802f",
+      "status": "deferred",
+      "reason": "Coque à capsules fermées, siège du pilote non visible.",
+      "pilotVisibility": "occluded-interior"
+    },
+    {
+      "id": "arbiter_command_chariot",
+      "src": "/game/mobility/v2/catalogue/32_arbiter_command_chariot__3q_left.png",
+      "sourceSha256": "3e880802fdf9492f11151ad334d85a9f1745ff5884ed2ed6d44ba24ae92a286a",
+      "status": "deferred",
+      "reason": "Trône frontal de personnage d’autorité ; une composition frontale du titulaire et de ses gardes est requise.",
+      "pilotVisibility": "visible"
+    },
+    {
+      "id": "tracker_drone_sled",
+      "src": "/game/mobility/v2/catalogue/33_tracker_drone_sled__3q_left.png",
+      "sourceSha256": "f018c09a129cf9f0874ef15112291a3ef47ada227f06b9a86c5ab70e8d92e64b",
+      "status": "deferred",
+      "reason": "Drone autonome explicitement sans pilote dans la bible.",
+      "pilotVisibility": "uncrewed"
+    },
+    {
+      "id": "barrier_carrier",
+      "src": "/game/mobility/v2/catalogue/34_barrier_carrier__3q_left.png",
+      "sourceSha256": "c3f8dd96d25bb7c21518705f50c826cc3e56ed3f28b4d64f286e61fafc7d5b8e",
+      "status": "deferred",
+      "reason": "Cabine fermée et barrières de toit ; aucun siège ouvert visible.",
+      "pilotVisibility": "occluded-interior"
+    }
+  ]
+}

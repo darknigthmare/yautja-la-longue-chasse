@@ -1,0 +1,213 @@
+/** The Isles V1 · mode profile `islesV1`, stored under its own local key. It never reads or
+ * writes the campaign slots (decision of 21 November 2026: no effect on the campaign). */
+
+import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211.ts";
+import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
+import {ISLES_BIOMASK_UNAVAILABLE_V1, normalizeIslesBiomasksV1} from "./islesBiomaskV1";
+
+export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
+export const ISLES_PROFILE_VERSION_V1 = 1;
+
+export interface IslesTrophyV1 {
+  id: string;
+  /** Species or human type (jaguar, braconnier…). */
+  kind: string;
+  label: string;
+  /** Honor of the kill, before the +20 % of the delivery. */
+  honor: number;
+  takenAtSeconds: number;
+  place: string;
+  named?: string;
+}
+
+export type IslesBossSpoilKindV1 = "kost" | "hale-mask";
+
+/** One recoverable mission prize still in the field. */
+export interface IslesBossSpoilV1 {
+  kind: IslesBossSpoilKindV1;
+  x: number;
+  y: number;
+  z: number;
+  inside: "halcyon-manor" | null;
+}
+
+export function isIslesBossSpoilKindV1(value: unknown): value is IslesBossSpoilKindV1 {
+  return value === "kost" || value === "hale-mask";
+}
+
+export type IslesReadyWeapon = "blade" | "plasma";
+
+/** The board of the free hunt of the whole archipelago (islesArchipelagoHuntV1.ts): the contracts read on a game day of a
+ * world (its seed), on an island, and how far they are. Absent from the profiles written before it. */
+export interface IslesArchipelagoHuntSaveV1 {
+  seed: number; day: number;
+  /** Island whose contracts were read ("" before any reading). */
+  island: string;
+  accepted: string[]; done: string[]; progress: Record<string, number>;
+}
+
+export interface IslesProfileV1 {
+  fieldcraftV268?: IslesFieldcraftPersistentV268;
+  /** Isles-only sub-document. Unsupported/corrupt data stays opaque and intact
+   * while other profile progress is saved; only the lifecycle may interpret it. */
+  biomasksV1?: unknown;
+  readyWeapon: IslesReadyWeapon;
+  version: 1;
+  honor: number;
+  /** Reputation levels lost to grave faults, applied on top of the honor thresholds. */
+  reputationPenalty: number;
+  faults: number;
+  worldSeconds: number;
+  trophies: IslesTrophyV1[];
+  bossSpoils?: IslesBossSpoilV1[];
+  lairs: string[];
+  fragments: string[];
+  codex: string[];
+  bountiesClaimed: string[];
+  legendariesTaken: string[];
+  trialBestSeconds: number | null;
+  trialMedals: string[];
+  missions: Record<string, "done">;
+  contracts: {day: number; accepted: string[]; done: string[]; progress: Record<string, number>};
+  /** Contracts of the whole archipelago; the ones of the map of Verdant stay in `contracts`. */
+  archipelagoHunt?: IslesArchipelagoHuntSaveV1;
+  /** The cordon of ARGOS (islesCordonV1.ts): the stage reached, the sabotages done and the flags of the world (end of the Hale
+   * arc). Absent from the profiles written before it: the stage is then derived from the missions and lairs already held. */
+  cordon?: IslesCordonProfileV1;
+}
+
+/** What the profile keeps of the cordon. */
+export interface IslesCordonProfileV1 { stage: number; sabotages: string[]; flags: string[] }
+
+/** Reads the stored cordon; anything that is not one gives none. Stage 1 to 6, ids of at most 40 characters. */
+function migrateCordon(raw: unknown): IslesCordonProfileV1 | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const value = raw as Record<string, unknown>;
+  const ids = (list: unknown, limit: number) => strings(list, limit).filter(item => item.length <= 40);
+  const stage = Number.isSafeInteger(value.stage) ? Math.min(6, Math.max(1, value.stage as number)) : 1;
+  const sabotages = ids(value.sabotages, 10), flags = ids(value.flags, 20);
+  return stage > 1 || sabotages.length || flags.length ? {stage, sabotages, flags} : null;
+}
+
+export function defaultIslesProfileV1(): IslesProfileV1 {
+  return {version: 1, readyWeapon: "blade", honor: 0, reputationPenalty: 0, faults: 0, worldSeconds: 0, trophies: [], lairs: [], fragments: [], codex: [],
+    bountiesClaimed: [], legendariesTaken: [], trialBestSeconds: null, trialMedals: [], missions: {}, contracts: {day: -1, accepted: [], done: [], progress: {}}};
+}
+
+const strings = (value: unknown, limit = 500, maxLength = 80): string[] =>
+  Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === "string" && item.length <= maxLength))].slice(0, limit) : [];
+const count = (value: unknown, max = 1e9) => typeof value === "number" && Number.isFinite(value) ? Math.min(max, Math.max(0, value)) : 0;
+
+/** Reads the stored board of the archipelago's hunt; anything that is not one gives none. */
+function migrateArchipelagoHunt(raw: unknown): IslesArchipelagoHuntSaveV1 | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const value = raw as Record<string, unknown>;
+  if (!Number.isSafeInteger(value.seed) || !Number.isSafeInteger(value.day) || (value.day as number) < 0 || typeof value.island !== "string" || value.island.length > 40) return null;
+  const progress: Record<string, number> = {};
+  if (value.progress && typeof value.progress === "object") {
+    for (const [key, amount] of Object.entries(value.progress as Record<string, unknown>).slice(0, 60)) if (key.length <= 80) progress[key] = count(amount, 100);
+  }
+  return {seed: value.seed as number, day: value.day as number, island: value.island, accepted: strings(value.accepted, 20), done: strings(value.done, 60), progress};
+}
+
+/** Reads any stored value (missing, older, damaged) into a valid profile; never throws. */
+export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
+  const base = defaultIslesProfileV1();
+  if (!raw || typeof raw !== "object") return base;
+  const value = raw as Record<string, unknown>;
+  const trophies = Array.isArray(value.trophies) ? value.trophies.flatMap(item => {
+    const t = item as Record<string, unknown>;
+    return t && typeof t.id === "string" && typeof t.kind === "string" && typeof t.label === "string"
+      ? [{id: t.id.slice(0, 80), kind: t.kind.slice(0, 40), label: t.label.slice(0, 80), honor: count(t.honor, 10000), takenAtSeconds: count(t.takenAtSeconds),
+        place: typeof t.place === "string" ? t.place.slice(0, 80) : "Verdant", ...(typeof t.named === "string" ? {named: t.named.slice(0, 80)} : {})}]
+      : [];
+  }).slice(0, 2000) : [];
+  const bossSpoils: IslesBossSpoilV1[] = [];
+  if (Array.isArray(value.bossSpoils)) {
+    for (const item of value.bossSpoils) {
+      if (!item || typeof item !== "object") continue;
+      const {kind, x, y, z, inside} = item as Record<string, unknown>;
+      if (!isIslesBossSpoilKindV1(kind) || bossSpoils.some(spoil => spoil.kind === kind)) continue;
+      if (trophies.some(trophy => trophy.kind === kind)) continue;
+      if (typeof x !== "number" || !Number.isFinite(x) || x < 0 || x > 100000 ||
+          typeof z !== "number" || !Number.isFinite(z) || z < 0 || z > 100000 ||
+          typeof y !== "number" || !Number.isFinite(y) || Math.abs(y) > 10000 ||
+          inside !== (kind === "kost" ? "halcyon-manor" : null)) continue;
+      bossSpoils.push({kind, x, y, z, inside: kind === "kost" ? "halcyon-manor" : null});
+    }
+  }
+  const fragments = strings(value.fragments, 100);
+  const codex = strings(value.codex, 200, 1000);
+  // Early profiles kept the fragment IDs but discarded inscriptions longer than 80 characters.
+  for (const fragment of altarFragments) {
+    if (fragments.includes(fragment.id)) {
+      const entry = altarCodexEntry(fragment);
+      if (!codex.includes(entry)) codex.push(entry);
+    }
+  }
+  const contracts = (value.contracts ?? {}) as Record<string, unknown>;
+  const progress: Record<string, number> = {};
+  if (contracts.progress && typeof contracts.progress === "object") {
+    for (const [key, amount] of Object.entries(contracts.progress as Record<string, unknown>)) if (key.length <= 80) progress[key] = count(amount, 100);
+  }
+  const archipelagoHunt = migrateArchipelagoHunt(value.archipelagoHunt);
+  const cordon = migrateCordon(value.cordon);
+  const missions: Record<string, "done"> = {};
+  if (value.missions && typeof value.missions === "object") {
+    for (const [key, state] of Object.entries(value.missions as Record<string, unknown>)) if (state === "done" && key.length <= 40) missions[key] = "done";
+  }
+  const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
+  const biomasks=normalizeIslesBiomasksV1(value.biomasksV1);
+  return {
+    version: 1,
+    ...(fieldcraft ? {fieldcraftV268:fieldcraft} : {}),
+    ...(value.biomasksV1 !== undefined ? {biomasksV1:biomasks ?? value.biomasksV1} : {}),
+    readyWeapon: value.readyWeapon === "plasma" ? "plasma" : "blade",
+    honor: count(value.honor),
+    reputationPenalty: Math.round(count(value.reputationPenalty, 9)),
+    faults: Math.round(count(value.faults, 1e6)),
+    worldSeconds: count(value.worldSeconds),
+    trophies,
+    ...(bossSpoils.length ? {bossSpoils} : {}),
+    lairs: strings(value.lairs, 50), fragments, codex,
+    bountiesClaimed: strings(value.bountiesClaimed, 50), legendariesTaken: strings(value.legendariesTaken, 50),
+    trialBestSeconds: typeof value.trialBestSeconds === "number" && Number.isFinite(value.trialBestSeconds) && value.trialBestSeconds > 0 ? value.trialBestSeconds : null,
+    trialMedals: strings(value.trialMedals, 10), missions,
+    contracts: {day: Number.isSafeInteger(contracts.day) ? contracts.day as number : -1, accepted: strings(contracts.accepted, 10), done: strings(contracts.done, 10), progress},
+    ...(archipelagoHunt ? {archipelagoHunt} : {}),
+    ...(cordon ? {cordon} : {}),
+  };
+}
+
+/** Reputation level 1 to 10 from the honor thresholds, less the levels lost to grave faults. */
+export function islesReputationV1(profile: IslesProfileV1, thresholds: number[]): number {
+  let level = 0;
+  thresholds.forEach((threshold, index) => { if (profile.honor >= threshold) level = index + 1; });
+  return Math.max(1, level - profile.reputationPenalty);
+}
+
+/** Minimal storage interface (window.localStorage in the game, a map in the tests). */
+export interface IslesStorageV1 { getItem(key: string): string | null; setItem(key: string, value: string): void }
+
+export function loadIslesProfileV1(storage: IslesStorageV1 | null): {profile: IslesProfileV1; warning: string | null} {
+  if (!storage) return {profile: defaultIslesProfileV1(), warning: "Stockage local indisponible : la progression des Îles ne sera pas gardée."};
+  try {
+    const text = storage.getItem(ISLES_PROFILE_KEY_V1);
+    if (!text) return {profile: defaultIslesProfileV1(), warning: null};
+    const profile = migrateIslesProfileV1(JSON.parse(text));
+    return {profile, warning: profile.biomasksV1 !== undefined && !normalizeIslesBiomasksV1(profile.biomasksV1)
+      ? ISLES_BIOMASK_UNAVAILABLE_V1 : null};
+  } catch {
+    return {profile: defaultIslesProfileV1(), warning: "Profil des Îles illisible : une nouvelle progression commence."};
+  }
+}
+
+export function saveIslesProfileV1(storage: IslesStorageV1 | null, profile: IslesProfileV1): boolean {
+  if (!storage) return false;
+  try {
+    storage.setItem(ISLES_PROFILE_KEY_V1, JSON.stringify(migrateIslesProfileV1(profile)));
+    return true;
+  } catch {
+    return false;
+  }
+}

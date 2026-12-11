@@ -1,0 +1,17 @@
+{
+  "count": 11,
+  "bytes": 18055125,
+  "files": {
+    "public/game/reserve-v5/endgame/ash-salamander.png": "4259b44c940212ad257f0d1fb5e9a3af04160d76063fb7877fc4aede26e565c5",
+    "public/game/reserve-v5/endgame/canopy-prowler.png": "351915af7f1aac2861cca7b1a9459e3612c4f0ac6ae87aefed59a8e0dd1b1e48",
+    "public/game/reserve-v5/endgame/dune-burrower.png": "9f6aba75830f57bf0ed1358390e83c125a492d04b2aa26e5c916852b9f9719cb",
+    "public/game/reserve-v5/endgame/mire-hydra-young.png": "7c5dbc0f76889220c16b783ec7f91bfbc08f50019ab3a73d635aec36f079ce58",
+    "public/game/reserve-v5/endgame/obsidian-sentry.png": "27a63650ed7580376f1811b640eda412428fffa1f40f4c9ca017d16e7f75540c",
+    "public/game/reserve-v5/endgame/spore-bearer.png": "aa386dbcec3572657706b829cf14bcde1727f3f90521121190aa38e0d4da89de",
+    "public/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png": "5ab57078404b22bf6388c2c8ac4251af9b43fdc21870a8b6561e7b9296df7d59",
+    "public/game/reserve-v5/poses/colonial-marine-live-capture.png": "8edde9801ddf2d0007951234261511ea8fc19038715a8aa939929595859abda2",
+    "public/game/reserve-v5/poses/hell-hound-stalker-live-capture.png": "b688dde0f411d1b278560919bc40adb5f737d67ae9e263bd08e441f1ef2c0f82",
+    "public/game/reserve-v5/poses/river-ghost-brute-live-capture.png": "4f9b66a740d9686c8c7d7c671be6403d21d9e1fbc3b9fde7cc428472afaf78d8",
+    "public/game/reserve-v5/poses/xeno-drone-live-capture.png": "0d3861a0d069269e740ab87b2201b50ef32959ddcc33bbb769f28fc8909fbb49"
+  }
+}

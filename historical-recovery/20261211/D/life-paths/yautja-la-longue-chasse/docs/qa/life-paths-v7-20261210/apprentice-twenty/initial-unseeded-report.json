@@ -1,0 +1,1049 @@
+{
+  "version": 1,
+  "passedProfiles": 18,
+  "requiredProfiles": 20,
+  "status": "incomplete",
+  "scope": "CPU HuntCanvas: admitted native fights, real paired extraction, campaign recognition and save round-trip. No full authored-map traversal or browser rendering.",
+  "admissions": [
+    "V5 formation, recruitment and lesson fixture retained",
+    "Existing clear arena and spawn positions admitted once",
+    "Original native opponent and maximum health retained",
+    "45 percent player-attributed prior wound only when the V5 helper already requires it",
+    "Mission objectives and Apex trophy admitted at the extraction boundary",
+    "No assignment of health, position, AI, statistics or trial counters during the control plans"
+  ],
+  "initialFailures": [
+    {
+      "id": "apprentice-korr",
+      "elapsed": 69.99999999999731,
+      "readout": {
+        "id": "apprentice-korr",
+        "title": "La prise ne distance pas le groupe",
+        "family": "regroup",
+        "instruction": "Après sa prise, éloigne-toi puis donne Regrouper : l’apprenti doit parcourir 160 px vers toi. Rapprochez-vous ensuite à moins de 120 px pour clore son retour.",
+        "value": 0,
+        "target": 160,
+        "unit": "px",
+        "enemyId": "jungle-patrol-0",
+        "strikes": 0,
+        "damageShare": 0,
+        "lethal": false,
+        "witnessed": false,
+        "ready": false
+      },
+      "apprentice": {
+        "x": 482.0000000000001,
+        "health": 9,
+        "status": "active"
+      },
+      "mentor": {
+        "x": 401.40208763681534,
+        "health": 160,
+        "medicomps": 0
+      },
+      "opponent": {
+        "id": "jungle-patrol-0",
+        "archetype": "colonial-marine",
+        "health": 49.5,
+        "maxHealth": 49.5
+      },
+      "conclusion": "The uniform mentor placement keeps the ranged opponent outside the first engagement. No engine defect is inferred."
+    },
+    {
+      "id": "apprentice-rhaak",
+      "elapsed": 34.59999999999932,
+      "readout": {
+        "id": "apprentice-rhaak",
+        "title": "Le passage éprouvé une fois",
+        "family": "approach",
+        "instruction": "Laisse l’apprenti avancer de 280 px vers le même adversaire visible avant d’achever son engagement.",
+        "value": 280,
+        "target": 280,
+        "unit": "px",
+        "enemyId": "ocean-leviathan-foragers-3",
+        "strikes": 9,
+        "damageShare": 40,
+        "lethal": false,
+        "witnessed": false,
+        "ready": false
+      },
+      "apprentice": {
+        "x": 903.0003081051362,
+        "health": 0,
+        "status": "downed"
+      },
+      "mentor": {
+        "x": 810.3278363711972,
+        "health": 0,
+        "medicomps": 0
+      },
+      "opponent": {
+        "id": "ocean-leviathan-foragers-3",
+        "archetype": "common--wandering-xeno-drone",
+        "health": 17.1027,
+        "maxHealth": 112.914
+      },
+      "conclusion": "The uniform plan consumes all three companion treatments before the same strong opponent is defeated. No stat increase is inferred."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "cadet-sable",
+      "family": "observe",
+      "combatElapsed": 26.516666666666442,
+      "totalElapsed": 34.56666666666599,
+      "opponent": {
+        "id": "desert-sandmaw-foragers-2",
+        "archetype": "serekh-9--burrow-snake",
+        "maxHealth": 97.90199999999999,
+        "initialHealth": 53.84609999999999
+      },
+      "proof": {
+        "enemyId": "desert-sandmaw-foragers-2",
+        "archetype": "serekh-9--burrow-snake",
+        "kind": "beast",
+        "maxHealth": 97.90199999999999,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 4.849999999999988,
+        "lastStrikeAt": 26.516666666666442,
+        "strikes": 11,
+        "damage": 53.84609999999999,
+        "lethalAt": 26.516666666666442,
+        "witnessedAt": 26.516666666666442,
+        "approachDistance": 1339.508791845673,
+        "holdSeconds": 0,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 2.4499999999999913,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 63.525,
+        "witnessHealth": 100,
+        "mentorHealth": 114.10000000000002,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "cadet-sable"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "cadet-cendre",
+      "family": "hold",
+      "combatElapsed": 26.79999999999976,
+      "totalElapsed": 34.849999999999305,
+      "opponent": {
+        "id": "volcano-hounds-0",
+        "archetype": "hell-hound-stalker",
+        "maxHealth": 58.5,
+        "initialHealth": 58.5
+      },
+      "proof": {
+        "enemyId": "volcano-hounds-0",
+        "archetype": "hell-hound-stalker",
+        "kind": "beast",
+        "maxHealth": 58.5,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 1.0666666666666678,
+        "lastStrikeAt": 26.79999999999976,
+        "strikes": 10,
+        "damage": 58.5,
+        "lethalAt": 26.79999999999976,
+        "witnessedAt": 26.79999999999976,
+        "approachDistance": 1243.6793876934737,
+        "holdSeconds": 3.1499999999999937,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 1.0333333333333345,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 92,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "cadet-cendre"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-kaira",
+      "family": "approach",
+      "combatElapsed": 23.866666666666593,
+      "totalElapsed": 31.916666666666135,
+      "opponent": {
+        "id": "desert-sandmaw-foragers-2",
+        "archetype": "serekh-9--burrow-snake",
+        "maxHealth": 97.90199999999999,
+        "initialHealth": 53.84609999999999
+      },
+      "proof": {
+        "enemyId": "desert-sandmaw-foragers-2",
+        "archetype": "serekh-9--burrow-snake",
+        "kind": "beast",
+        "maxHealth": 97.90199999999999,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 3.1999999999999935,
+        "lastStrikeAt": 23.866666666666593,
+        "strikes": 11,
+        "damage": 53.84609999999999,
+        "lethalAt": 23.866666666666593,
+        "witnessedAt": 23.866666666666593,
+        "approachDistance": 1435.770287631807,
+        "holdSeconds": 0,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 3.1666666666666603,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 89,
+        "witnessHealth": 100,
+        "mentorHealth": 125.57500000000002,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-kaira"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-drauk",
+      "family": "hold",
+      "combatElapsed": 29.666666666666263,
+      "totalElapsed": 37.71666666666581,
+      "opponent": {
+        "id": "ruins-ancient-guardian-foragers-0",
+        "archetype": "acheron-sigma--nanite-swarm",
+        "maxHealth": 109.88999999999999,
+        "initialHealth": 60.43949999999999
+      },
+      "proof": {
+        "enemyId": "ruins-ancient-guardian-foragers-0",
+        "archetype": "acheron-sigma--nanite-swarm",
+        "kind": "beast",
+        "maxHealth": 109.88999999999999,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 5.499999999999986,
+        "lastStrikeAt": 29.666666666666263,
+        "strikes": 11,
+        "damage": 60.43949999999999,
+        "lethalAt": 29.666666666666263,
+        "witnessedAt": 29.666666666666263,
+        "approachDistance": 1180.9220255014106,
+        "holdSeconds": 3.1499999999999937,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 5.466666666666652,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 52.920000000000016,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-drauk"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-torek",
+      "family": "approach",
+      "combatElapsed": 25.066666666666524,
+      "totalElapsed": 33.11666666666607,
+      "opponent": {
+        "id": "desert-sandmaw-foragers-2",
+        "archetype": "serekh-9--burrow-snake",
+        "maxHealth": 97.90199999999999,
+        "initialHealth": 53.84609999999999
+      },
+      "proof": {
+        "enemyId": "desert-sandmaw-foragers-2",
+        "archetype": "serekh-9--burrow-snake",
+        "kind": "beast",
+        "maxHealth": 97.90199999999999,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 3.2333333333333267,
+        "lastStrikeAt": 25.066666666666524,
+        "strikes": 11,
+        "damage": 53.84609999999999,
+        "lethalAt": 25.066666666666524,
+        "witnessedAt": 25.066666666666524,
+        "approachDistance": 1495.6132489677263,
+        "holdSeconds": 0,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 3.1999999999999935,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 77.525,
+        "witnessHealth": 100,
+        "mentorHealth": 125.57500000000002,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-torek"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-yhara",
+      "family": "hold",
+      "combatElapsed": 26.116666666666465,
+      "totalElapsed": 34.16666666666601,
+      "opponent": {
+        "id": "ocean-leviathan-foragers-3",
+        "archetype": "common--wandering-xeno-drone",
+        "maxHealth": 112.914,
+        "initialHealth": 62.1027
+      },
+      "proof": {
+        "enemyId": "ocean-leviathan-foragers-3",
+        "archetype": "common--wandering-xeno-drone",
+        "kind": "beast",
+        "maxHealth": 112.914,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 2.449999999999996,
+        "lastStrikeAt": 26.116666666666465,
+        "strikes": 11,
+        "damage": 62.1027,
+        "lethalAt": 26.116666666666465,
+        "witnessedAt": 26.116666666666465,
+        "approachDistance": 891.7841157215084,
+        "holdSeconds": 3.1499999999999937,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 2.416666666666663,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 52.19999999999999,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-yhara"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-keshri",
+      "family": "observe",
+      "combatElapsed": 26.499999999999776,
+      "totalElapsed": 34.54999999999932,
+      "opponent": {
+        "id": "fungal-hivemind-foragers-0",
+        "archetype": "mycora-v--rot-grazer",
+        "maxHealth": 94.446,
+        "initialHealth": 51.945299999999996
+      },
+      "proof": {
+        "enemyId": "fungal-hivemind-foragers-0",
+        "archetype": "mycora-v--rot-grazer",
+        "kind": "beast",
+        "maxHealth": 94.446,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 2.3999999999999964,
+        "lastStrikeAt": 26.499999999999776,
+        "strikes": 11,
+        "damage": 51.945299999999996,
+        "lethalAt": 26.499999999999776,
+        "witnessedAt": 26.499999999999776,
+        "approachDistance": 1016.4069203853915,
+        "holdSeconds": 1.4666666666666623,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 2.366666666666663,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 29.670000000000016,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-keshri"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-mahka",
+      "family": "regroup",
+      "combatElapsed": 27.366666666666394,
+      "totalElapsed": 35.41666666666594,
+      "opponent": {
+        "id": "ocean-leviathan-foragers-3",
+        "archetype": "common--wandering-xeno-drone",
+        "maxHealth": 112.914,
+        "initialHealth": 62.1027
+      },
+      "proof": {
+        "enemyId": "ocean-leviathan-foragers-3",
+        "archetype": "common--wandering-xeno-drone",
+        "kind": "beast",
+        "maxHealth": 112.914,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 1.649999999999999,
+        "lastStrikeAt": 23.983333333333253,
+        "strikes": 11,
+        "damage": 62.1027,
+        "lethalAt": 23.983333333333253,
+        "witnessedAt": 23.983333333333253,
+        "approachDistance": 1070.425281568351,
+        "holdSeconds": 0,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 1.6166666666666658,
+        "regroupDistance": 306.3668771278942,
+        "regrouped": true
+      },
+      "survivors": {
+        "apprenticeHealth": 50.199999999999974,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-mahka"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-narek",
+      "family": "hold",
+      "combatElapsed": 26.399999999999782,
+      "totalElapsed": 34.44999999999933,
+      "opponent": {
+        "id": "volcano-hounds-0",
+        "archetype": "hell-hound-stalker",
+        "maxHealth": 58.5,
+        "initialHealth": 58.5
+      },
+      "proof": {
+        "enemyId": "volcano-hounds-0",
+        "archetype": "hell-hound-stalker",
+        "kind": "beast",
+        "maxHealth": 58.5,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 1.0666666666666678,
+        "lastStrikeAt": 26.399999999999782,
+        "strikes": 10,
+        "damage": 58.5,
+        "lethalAt": 26.399999999999782,
+        "witnessedAt": 26.399999999999782,
+        "approachDistance": 1243.6793876934737,
+        "holdSeconds": 3.1499999999999937,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 1.0333333333333345,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 102,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-narek"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-tseya",
+      "family": "observe",
+      "combatElapsed": 31.016666666666186,
+      "totalElapsed": 42.06666666666556,
+      "opponent": {
+        "id": "ice-runners-0",
+        "archetype": "cryostalker-alpha",
+        "maxHealth": 63,
+        "initialHealth": 63
+      },
+      "proof": {
+        "enemyId": "ice-runners-0",
+        "archetype": "cryostalker-alpha",
+        "kind": "beast",
+        "maxHealth": 63,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 2.366666666666663,
+        "lastStrikeAt": 31.016666666666186,
+        "strikes": 13,
+        "damage": 63,
+        "lethalAt": 31.016666666666186,
+        "witnessedAt": 31.016666666666186,
+        "approachDistance": 306.8611038385503,
+        "holdSeconds": 1.4833333333333292,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 2.33333333333333,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 9.200000000000003,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-tseya"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-rekhan",
+      "family": "regroup",
+      "combatElapsed": 39.73333333333236,
+      "totalElapsed": 48.44999999999853,
+      "opponent": {
+        "id": "swamp-hydra-foragers-3",
+        "archetype": "common--spore-tick",
+        "maxHealth": 73.602,
+        "initialHealth": 73.602
+      },
+      "proof": {
+        "enemyId": "swamp-hydra-foragers-3",
+        "archetype": "common--spore-tick",
+        "kind": "beast",
+        "maxHealth": 73.602,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 7.366666666666646,
+        "lastStrikeAt": 36.366666666665886,
+        "strikes": 13,
+        "damage": 73.602,
+        "lethalAt": 36.366666666665886,
+        "witnessedAt": 36.366666666665886,
+        "approachDistance": 1185.6619488400784,
+        "holdSeconds": 0,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 7.333333333333312,
+        "regroupDistance": 302.3762682349285,
+        "regrouped": true
+      },
+      "survivors": {
+        "apprenticeHealth": 29.789999999999992,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-rekhan"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-veyra",
+      "family": "observe",
+      "combatElapsed": 36.683333333332534,
+      "totalElapsed": 44.73333333333208,
+      "opponent": {
+        "id": "ruins-ancient-guardian-foragers-0",
+        "archetype": "acheron-sigma--nanite-swarm",
+        "maxHealth": 109.88999999999999,
+        "initialHealth": 60.43949999999999
+      },
+      "proof": {
+        "enemyId": "ruins-ancient-guardian-foragers-0",
+        "archetype": "acheron-sigma--nanite-swarm",
+        "kind": "beast",
+        "maxHealth": 109.88999999999999,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 4.8333333333333215,
+        "lastStrikeAt": 36.683333333332534,
+        "strikes": 13,
+        "damage": 60.43949999999999,
+        "lethalAt": 36.683333333332534,
+        "witnessedAt": 36.683333333332534,
+        "approachDistance": 1482.149534438854,
+        "holdSeconds": 0,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 2.466666666666658,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 4.380000000000013,
+        "witnessHealth": 100,
+        "mentorHealth": 91.14999999999999,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-veyra"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-orrak",
+      "family": "regroup",
+      "combatElapsed": 35.23333333333262,
+      "totalElapsed": 43.28333333333216,
+      "opponent": {
+        "id": "volcano-hounds-0",
+        "archetype": "hell-hound-stalker",
+        "maxHealth": 58.5,
+        "initialHealth": 58.5
+      },
+      "proof": {
+        "enemyId": "volcano-hounds-0",
+        "archetype": "hell-hound-stalker",
+        "kind": "beast",
+        "maxHealth": 58.5,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 0.8000000000000008,
+        "lastStrikeAt": 31.11666666666618,
+        "strikes": 12,
+        "damage": 58.5,
+        "lethalAt": 31.11666666666618,
+        "witnessedAt": 31.11666666666618,
+        "approachDistance": 1312.6375847180047,
+        "holdSeconds": 0,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 0.7666666666666674,
+        "regroupDistance": 302.8352933613289,
+        "regrouped": true
+      },
+      "survivors": {
+        "apprenticeHealth": 58.25,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-orrak"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-syra",
+      "family": "observe",
+      "combatElapsed": 27.03333333333308,
+      "totalElapsed": 35.083333333332625,
+      "opponent": {
+        "id": "fungal-hivemind-foragers-0",
+        "archetype": "mycora-v--rot-grazer",
+        "maxHealth": 94.446,
+        "initialHealth": 51.945299999999996
+      },
+      "proof": {
+        "enemyId": "fungal-hivemind-foragers-0",
+        "archetype": "mycora-v--rot-grazer",
+        "kind": "beast",
+        "maxHealth": 94.446,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 2.3999999999999964,
+        "lastStrikeAt": 27.03333333333308,
+        "strikes": 11,
+        "damage": 51.945299999999996,
+        "lethalAt": 27.03333333333308,
+        "witnessedAt": 27.03333333333308,
+        "approachDistance": 1029.0311529921562,
+        "holdSeconds": 1.4666666666666623,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 2.366666666666663,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 48.12500000000004,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-syra"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-korr",
+      "family": "regroup",
+      "combatElapsed": 23.56666666666661,
+      "totalElapsed": 31.949999999999466,
+      "opponent": {
+        "id": "jungle-patrol-0",
+        "archetype": "colonial-marine",
+        "maxHealth": 49.5,
+        "initialHealth": 49.5
+      },
+      "proof": {
+        "enemyId": "jungle-patrol-0",
+        "archetype": "colonial-marine",
+        "kind": "human",
+        "maxHealth": 49.5,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 1.8999999999999981,
+        "lastStrikeAt": 20.95000000000009,
+        "strikes": 10,
+        "damage": 49.5,
+        "lethalAt": 20.95000000000009,
+        "witnessedAt": 20.95000000000009,
+        "approachDistance": 250.11762128811773,
+        "holdSeconds": 0,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 1.866666666666665,
+        "regroupDistance": 302.45360157222444,
+        "regrouped": true
+      },
+      "survivors": {
+        "apprenticeHealth": 81,
+        "witnessHealth": 100,
+        "mentorHealth": 118,
+        "medicomps": 3
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-korr"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": [
+        {
+          "at": 0,
+          "memberId": "apprentice-korr",
+          "command": "follow"
+        },
+        {
+          "at": 18.833333333333545,
+          "memberId": "karhek",
+          "command": "regroup"
+        },
+        {
+          "at": 20.95000000000009,
+          "memberId": "apprentice-korr",
+          "command": "hold"
+        },
+        {
+          "at": 20.95000000000009,
+          "memberId": "karhek",
+          "command": "hold"
+        },
+        {
+          "at": 22.066666666666695,
+          "memberId": "apprentice-korr",
+          "command": "regroup"
+        }
+      ]
+    },
+    {
+      "id": "apprentice-azhra",
+      "family": "regroup",
+      "combatElapsed": 27.29999999999973,
+      "totalElapsed": 36.683333333332534,
+      "opponent": {
+        "id": "desert-sandmaw-foragers-2",
+        "archetype": "serekh-9--burrow-snake",
+        "maxHealth": 97.90199999999999,
+        "initialHealth": 53.84609999999999
+      },
+      "proof": {
+        "enemyId": "desert-sandmaw-foragers-2",
+        "archetype": "serekh-9--burrow-snake",
+        "kind": "beast",
+        "maxHealth": 97.90199999999999,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 5.516666666666652,
+        "lastStrikeAt": 23.91666666666659,
+        "strikes": 9,
+        "damage": 53.84609999999999,
+        "lethalAt": 23.91666666666659,
+        "witnessedAt": 23.91666666666659,
+        "approachDistance": 993.3572904108695,
+        "holdSeconds": 0,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 5.483333333333318,
+        "regroupDistance": 306.2627268458515,
+        "regrouped": true
+      },
+      "survivors": {
+        "apprenticeHealth": 88.525,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-azhra"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    },
+    {
+      "id": "apprentice-rhaak",
+      "family": "approach",
+      "combatElapsed": 37.21666666666584,
+      "totalElapsed": 45.26666666666538,
+      "opponent": {
+        "id": "ocean-leviathan-foragers-3",
+        "archetype": "common--wandering-xeno-drone",
+        "maxHealth": 112.914,
+        "initialHealth": 62.1027
+      },
+      "proof": {
+        "enemyId": "ocean-leviathan-foragers-3",
+        "archetype": "common--wandering-xeno-drone",
+        "kind": "beast",
+        "maxHealth": 112.914,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 2.449999999999996,
+        "lastStrikeAt": 37.21666666666584,
+        "strikes": 13,
+        "damage": 62.1027,
+        "lethalAt": 37.21666666666584,
+        "witnessedAt": 37.21666666666584,
+        "approachDistance": 1625.1029619685905,
+        "holdSeconds": 2.8333333333331723,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 2.416666666666663,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 32.19999999999999,
+        "witnessHealth": 100,
+        "mentorHealth": 90.39999999999999,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-rhaak"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": [
+        {
+          "at": 0,
+          "memberId": "apprentice-rhaak",
+          "command": "follow"
+        },
+        {
+          "at": 8.099999999999982,
+          "memberId": "apprentice-rhaak",
+          "command": "hold"
+        },
+        {
+          "at": 8.099999999999982,
+          "command": "mentor-retreat-for-treatment"
+        },
+        {
+          "at": 10.016666666666744,
+          "command": "mentor-medicomp",
+          "health": 67.60000000000001,
+          "charges": 3,
+          "phase": "preparation"
+        },
+        {
+          "at": 11.150000000000134,
+          "command": "mentor-medicomp",
+          "health": 54.400000000000006,
+          "charges": 2,
+          "phase": "application"
+        },
+        {
+          "at": 11.916666666666838,
+          "memberId": "apprentice-rhaak",
+          "command": "follow"
+        },
+        {
+          "at": 16.383333333333685,
+          "memberId": "apprentice-rhaak",
+          "command": "hold"
+        },
+        {
+          "at": 16.383333333333685,
+          "command": "mentor-retreat-for-treatment"
+        },
+        {
+          "at": 18.316666666666908,
+          "command": "mentor-medicomp",
+          "health": 61.999999999999986,
+          "charges": 2,
+          "phase": "preparation"
+        },
+        {
+          "at": 19.450000000000177,
+          "command": "mentor-medicomp",
+          "health": 48.79999999999998,
+          "charges": 1,
+          "phase": "application"
+        },
+        {
+          "at": 20.2166666666668,
+          "memberId": "apprentice-rhaak",
+          "command": "follow"
+        },
+        {
+          "at": 23.633333333333272,
+          "memberId": "apprentice-rhaak",
+          "command": "hold"
+        },
+        {
+          "at": 23.633333333333272,
+          "command": "mentor-retreat-for-treatment"
+        },
+        {
+          "at": 24.58333333333322,
+          "command": "mentor-medicomp",
+          "health": 69.59999999999998,
+          "charges": 1,
+          "phase": "preparation"
+        },
+        {
+          "at": 26.466666666666445,
+          "memberId": "apprentice-rhaak",
+          "command": "follow"
+        },
+        {
+          "at": 32.84999999999942,
+          "memberId": "karhek",
+          "command": "regroup"
+        }
+      ]
+    },
+    {
+      "id": "apprentice-velka",
+      "family": "observe",
+      "combatElapsed": 26.283333333333122,
+      "totalElapsed": 34.33333333333267,
+      "opponent": {
+        "id": "ice-runners-0",
+        "archetype": "cryostalker-alpha",
+        "maxHealth": 63,
+        "initialHealth": 63
+      },
+      "proof": {
+        "enemyId": "ice-runners-0",
+        "archetype": "cryostalker-alpha",
+        "kind": "beast",
+        "maxHealth": 63,
+        "firstSeenAt": 0.016666666666666666,
+        "firstStrikeAt": 2.366666666666663,
+        "lastStrikeAt": 26.283333333333122,
+        "strikes": 11,
+        "damage": 63,
+        "lethalAt": 26.283333333333122,
+        "witnessedAt": 26.283333333333122,
+        "approachDistance": 348.34991405033986,
+        "holdSeconds": 1.4833333333333292,
+        "holdContinuous": 0,
+        "observeSeconds": 20,
+        "observeContinuous": 0,
+        "observedBeforeStrike": 2.33333333333333,
+        "regroupDistance": 0,
+        "regrouped": false
+      },
+      "survivors": {
+        "apprenticeHealth": 29,
+        "witnessHealth": 100,
+        "mentorHealth": 160,
+        "medicomps": 0
+      },
+      "extracted": [
+        "karhek",
+        "apprentice-velka"
+      ],
+      "blooded": true,
+      "saveRoundTrip": true,
+      "controlTrace": []
+    }
+  ],
+  "sources": {
+    "tests/apprentice-twenty-v7.test.mjs": "2368cc862e09474d76ddadcd11b8339fda24eb231bcf39eeecf754cab9bee284",
+    "tests/helpers/apprentice-twenty-v7.mjs": "d4218e43710ef5880b49a8360e6d93737c4274a41ff64d56e3d4f1f8bd53316e",
+    "tests/helpers/apprentice-trial-v5-fixture.mjs": "201761b9544a3bd3aa9dfb9c07ef4256dbc49752c30cd512073e4e56a2ae8b84",
+    "tests/helpers/apprentice-native-v3.mjs": "1ecf2e5f4758d593470d712bb4c84dc079ec8e4faf4e29cb2047c6fda08c0362",
+    "app/game/HuntCanvas.tsx": "c870a5451d001c4e8932f992ac6875051c34cd930a4f35c28851871de242ee18",
+    "app/game/systems/huntInsertion.ts": "19db6803f5b2b4688074d5400607f708af83ca4312d91d1efe60be102ed253b7",
+    "app/game/systems/apprenticeTrialNativeV5.ts": "4b2ead0ff3dee716e6b247555f6279421f9020a926d05dda4c6a91c9c2bf5fce",
+    "app/game/systems/apprenticeTrialV5.ts": "b5f7ff0c8e34b475e5c2884e3c34662b7a7f7ed83e182b64a6d1382800dcd662",
+    "app/game/systems/apprenticeTrialProfilesV5.ts": "9814e96a6bed0075500f7c7d6f36845f95b80bb96122f09e822d78b5821b9898",
+    "app/game/systems/apprenticeRosterV2.ts": "8d3001d8da36a92545a7c2ca2d129dc51b0c35fb8a54144d3d78a89bd9f30c0a",
+    "app/game/systems/companionCloseCombatV27.ts": "008349d4a23b722c66a1741ca1dc7c3d13d0103010d302d123a108b759752182",
+    "app/game/systems/huntTacticalOrdersV25.ts": "cdca65cdc48f715c33b0d210f7c6cfdd5e289dea36399a3527ace869a3e31ca8",
+    "app/game/systems/companionResidence.ts": "1467960a253aaf0167ae7c7440869a7f845588c73a5682992d2ab0d34823f11e",
+    "app/game/save.ts": "0340986b7605f50e3367cecc69d3c81c65ce8c1546638f0c1e57e120626b1f87"
+  }
+}

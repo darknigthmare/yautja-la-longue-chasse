@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "ebc1d32e4098bba1f180e70c61dbadd885bad136",
+  "workingTreeAtStart": "",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/playerProstheticsVisualV1.ts",
+    "app/game/ProstheticsWorkshopPanelV1.tsx",
+    "app/game/homeworldTraversalAvatarV246.ts",
+    "app/game/HunterRigPreview.tsx",
+    "scripts/qa-player-prosthetics-hunt-return-v1.mjs",
+    "tests/player-prosthetics-visual-v1.test.mjs"
+  ],
+  "nodeOptions": "--max-old-space-size=3072",
+  "exitCode": 0
+}

@@ -1,0 +1,775 @@
+{
+  "version": 1,
+  "scope": "Reserve V5 live-capture pose assets",
+  "generator": "image_gen.imagegen built-in",
+  "edits": "No local pixel edits. Selected generated PNG bytes copied unchanged. Two humanoid background-extraction iterations retained as selected outputs.",
+  "sourceCommit": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+  "status": "generated-needs-human-review",
+  "notClaimed": [
+    "canonical franchise 1:1 validation",
+    "human artistic approval",
+    "new movement animation",
+    "in-game integration or performance measurement"
+  ],
+  "alphaInspection": {
+    "browser": "headless Chromium / Playwright, file-based inspection",
+    "backgrounds": [
+      "light checkerboard",
+      "dark checkerboard"
+    ],
+    "result": "Two full silhouettes per PNG are readable on both backgrounds. The apparent large glow in the raw imagegen preview is RGB behind zero alpha; the browser alpha rendering does not display it. Very low-alpha noise remains outside the silhouettes and is reported rather than removed."
+  },
+  "assets": [
+    {
+      "id": "colonial-marine",
+      "path": "public/game/reserve-v5/poses/colonial-marine-live-capture.png",
+      "publicUrl": "/game/reserve-v5/poses/colonial-marine-live-capture.png",
+      "bytes": 1442401,
+      "sha256": "8edde9801ddf2d0007951234261511ea8fc19038715a8aa939929595859abda2",
+      "gitBlob": "5500892999a15b5a714788658a54c1700df96bd6",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sourceReference": {
+        "path": "public/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png",
+        "bytes": 214515,
+        "sha256": "ee0549e4e4c97c4a9ec625069a785f3300313a99b12adbc275d46619ddacdb22",
+        "gitBlob": "9ab173093cfa348324c62e30c50651f7af871ec9",
+        "dimensions": [
+          1536,
+          192
+        ],
+        "role": "strict native identity/style reference, not new franchise canon proof"
+      },
+      "prompt": "Use case: background-extraction. Edit this exact two-pose marine sprite image. Change ONLY the background/alpha: remove EVERY trace of the diffuse olive glow, haze, vignette and incidental pixels around both characters. Preserve all character pixels, both exact poses, proportions, equipment, gun, materials, position, scale and 1536x1024 canvas. Outside the crisp pixel-art outline the image must be fully transparent alpha0, not semitransparent brown/green smoke. Keep all helmet antennae, weapon barrels and boots complete. No new shadow, no color halo, no floor, no checkerboard, no text. The dark visible backdrop is a transparency preview and must not be drawn. Return clean transparent PNG game cutouts in the same two cells.",
+      "initialPrompt": "Use case: identity-preserve.\nAsset type: transparent game sprite sheet, two missing live-capture poses for the exact colonial marine in the reference image.\nThe reference is the existing game's six-pose native sprite strip and is the strict identity, costume, weapon, palette, pixel-edge and lighting reference. Create only TWO new full-body poses of that SAME character. Do not copy the corpse pose.\nOutput composition: landscape 1536 x 1024, exactly two equal invisible 768 x 1024 cells in one row. One complete sprite centered in each cell, same body scale and floor baseline near y=860, at least 70px clear transparent margin around every extremity and the gun. No divider lines.\nLEFT CELL: the marine is immobilized but clearly alive, supported on one bent knee, torso leaning slightly forward, head raised and facing screen-right. One hand steadies him at the knee while the other secures the same heavy multi-barrel gun against his thigh, muzzle safely lowered.\nRIGHT CELL: the same marine alive in stasis, compact relaxed kneeling position, torso upright but at rest, head tilted slightly down facing screen-right, limbs safely folded, same heavy gun resting alongside the thigh.\nPreserve the exact olive helmet and ear protection, human adult face, dark olive segmented chest armor and shoulder pads, olive fatigues, kneepads, boots, backpack with tall antenna, tiny existing unit insignia, the gun silhouette and dark metallic barrel assembly. Preserve all body proportions, equipment attachments and colored material relationships from the supplied image. No new gear, no extra gun, no dismemberment, no blood. Both sprites face RIGHT; no mirroring of different equipment sides. No standing or attacking pose.\nDetailed hand-painted 2D game sprite with deliberate crisp pixel clusters matching the native strip; not a photograph or 3D render. Transparent background with genuine alpha. No floor, shadow, scenery, cage, restraint net, energy aura, text, frame labels, watermark or UI.",
+      "usedBackgroundExtractionRevision": true,
+      "alpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 1350111,
+        "veryLowAlpha1to7": 21067,
+        "alpha8to31": 1360,
+        "alpha32to127": 1936,
+        "alpha128to254": 198389,
+        "opaque255": 1,
+        "nonzeroBounds": [
+          97,
+          21,
+          1484,
+          958
+        ]
+      },
+      "frames": [
+        {
+          "state": "stunned",
+          "cellIndex": 0,
+          "cellRect": [
+            0,
+            0,
+            768,
+            1024
+          ],
+          "bodyBoundsAlphaAtLeast8": [
+            221,
+            365,
+            604,
+            828
+          ],
+          "bodyBoundsAlphaAtLeast32": [
+            221,
+            365,
+            604,
+            826
+          ],
+          "nonzeroAlphaBounds": [
+            97,
+            21,
+            762,
+            944
+          ],
+          "suggestedBodyPivotInSource": [
+            412.5,
+            828
+          ],
+          "sourceFacing": 1,
+          "sharedPaddedSourceRect": [
+            193,
+            349,
+            427,
+            495
+          ],
+          "sharedPivotInFrame": [
+            213.5,
+            479
+          ]
+        },
+        {
+          "state": "captured",
+          "cellIndex": 1,
+          "cellRect": [
+            768,
+            0,
+            768,
+            1024
+          ],
+          "bodyBoundsAlphaAtLeast8": [
+            209,
+            382,
+            533,
+            828
+          ],
+          "bodyBoundsAlphaAtLeast32": [
+            209,
+            382,
+            533,
+            826
+          ],
+          "nonzeroAlphaBounds": [
+            59,
+            109,
+            716,
+            958
+          ],
+          "suggestedBodyPivotInSource": [
+            1139.0,
+            828
+          ],
+          "sourceFacing": 1,
+          "sharedPaddedSourceRect": [
+            961,
+            349,
+            427,
+            495
+          ],
+          "sharedPivotInFrame": [
+            213.5,
+            479
+          ]
+        }
+      ],
+      "status": "generated-needs-human-review",
+      "visualReview": [
+        "New poses were generated from the native game sprite; individual fine pixel clusters are not pixel-identical and require human art review.",
+        "Both poses face right and remain visibly alive; no embedded net/cage/VFX/text.",
+        "Actual floor anchors and display scale still require in-game calibration; proposed bounds are measurements, not validated scene placement."
+      ],
+      "integration": {
+        "bodyReference": [
+          768,
+          576
+        ],
+        "pivotRule": "Per-pose content centre and visible floor; source pixels unchanged. Uniform scale preserves the reference 256x192 cell ratio.",
+        "sourceAliases": [
+          "/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "bad-blood-netmaster",
+      "path": "public/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+      "publicUrl": "/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+      "bytes": 1483156,
+      "sha256": "5ab57078404b22bf6388c2c8ac4251af9b43fdc21870a8b6561e7b9296df7d59",
+      "gitBlob": "9aefc5694b5f5c7a4433d17a05db23deb8bd43f7",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sourceReference": {
+        "path": "public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-netmaster-sheet.png",
+        "bytes": 273551,
+        "sha256": "3adcabb21e249da325e47409072e9b666ee00ca48d0eba48b87f8c1e0044fc6d",
+        "gitBlob": "4d2de808267ef5c5e2168e5d935b866eb0240240",
+        "dimensions": [
+          1536,
+          192
+        ],
+        "role": "strict native identity/style reference, not new franchise canon proof"
+      },
+      "prompt": "Use case: background-extraction. Edit this exact two-pose Yautja sprite image. Change ONLY the background/alpha: remove EVERY trace of diffuse copper glow, haze, vignette and incidental pixels around both alien hunters. Preserve all character pixels, both exact poses, proportions, native alien heads and mandibles, dreadlocks, armor, circular back reels, skin markings, positions, scale and1536x1024 canvas. Outside the crisp pixel-art outline the image must be fully transparent alpha0, not semitransparent copper smoke. Keep every dreadlock tip, claw and equipment part complete. No new shadow, no color halo, no floor, no checkerboard, no text. The dark visible backdrop is a transparency preview and must not be drawn. Return clean transparent PNG game cutouts in the same two cells.",
+      "initialPrompt": "Use case: identity-preserve.\nAsset type: transparent game sprite sheet, two missing live-capture poses for the exact Bad Blood netmaster Yautja in the reference.\nThe reference is the existing game's six-pose native sprite strip and is the strict identity, anatomy, head, armor, palette, equipment, pixel-edge and lighting reference. Create only TWO new full-body poses of that SAME adult alien hunter. Do not copy the corpse pose.\nOutput composition: landscape 1536 x 1024, exactly two equal invisible 768 x 1024 cells in one row. One complete sprite centered in each cell, same body scale and floor baseline near y=860, at least 70px clear transparent margin around every dreadlock, foot, weapon and back mechanism. No divider lines.\nLEFT CELL: immobilized but clearly alive in a supported deep kneel, hunched muscular torso, one strong hand braced against the ground, other forearm tucked close to the chest, alien head raised and looking screen-right. The net gun is inactive.\nRIGHT CELL: alive in stasis, compact relaxed kneeling stance, head slightly lowered facing screen-right, shoulders at rest and arms folded safely close to the body, dreadlocks hanging naturally. Do not make a corpse.\nPreserve the reference's exact Yautja head and face/biomask shapes, nonhuman mandibles, dreadlocks, mottled olive skin, muscular broad shoulder torso, red and copper shoulder plates, reddish copper forearm gauntlets and shin armor, dark loin panels, belt, circular bronze cable/net reel behind the shoulder, all established straps and the existing hand weapon. No added human face or nose, no new mask, no equipment redesign, no extra limbs, no wing, no decorative invented trophy, no blood. Both sprites face RIGHT while retaining the same anatomical and equipment side as the reference.\nDetailed hand-painted 2D game sprite with deliberate crisp pixel clusters matching the native strip; not a photograph or 3D render. Genuine transparent alpha background. No floor, shadow, scenery, cage, restraint net, energy aura, text, frame labels, watermark or UI.",
+      "usedBackgroundExtractionRevision": true,
+      "alpha": {
+        "range": [
+          0,
+          254
+        ],
+        "transparentPixels": 1285959,
+        "veryLowAlpha1to7": 21120,
+        "alpha8to31": 2669,
+        "alpha32to127": 3096,
+        "alpha128to254": 260020,
+        "opaque255": 0,
+        "nonzeroBounds": [
+          0,
+          19,
+          1522,
+          998
+        ]
+      },
+      "frames": [
+        {
+          "state": "stunned",
+          "cellIndex": 0,
+          "cellRect": [
+            0,
+            0,
+            768,
+            1024
+          ],
+          "bodyBoundsAlphaAtLeast8": [
+            166,
+            339,
+            646,
+            817
+          ],
+          "bodyBoundsAlphaAtLeast32": [
+            167,
+            339,
+            646,
+            817
+          ],
+          "nonzeroAlphaBounds": [
+            0,
+            19,
+            748,
+            993
+          ],
+          "suggestedBodyPivotInSource": [
+            406.0,
+            817
+          ],
+          "sourceFacing": 1,
+          "sharedPaddedSourceRect": [
+            150,
+            308,
+            512,
+            525
+          ],
+          "sharedPivotInFrame": [
+            256.0,
+            509
+          ]
+        },
+        {
+          "state": "captured",
+          "cellIndex": 1,
+          "cellRect": [
+            768,
+            0,
+            768,
+            1024
+          ],
+          "bodyBoundsAlphaAtLeast8": [
+            207,
+            324,
+            566,
+            808
+          ],
+          "bodyBoundsAlphaAtLeast32": [
+            208,
+            325,
+            566,
+            807
+          ],
+          "nonzeroAlphaBounds": [
+            15,
+            25,
+            754,
+            998
+          ],
+          "suggestedBodyPivotInSource": [
+            1154.5,
+            808
+          ],
+          "sourceFacing": 1,
+          "sharedPaddedSourceRect": [
+            918,
+            308,
+            512,
+            525
+          ],
+          "sharedPivotInFrame": [
+            256.0,
+            509
+          ]
+        }
+      ],
+      "status": "generated-needs-human-review",
+      "visualReview": [
+        "New poses were generated from the native game sprite; individual fine pixel clusters are not pixel-identical and require human art review.",
+        "Both poses face right and remain visibly alive; no embedded net/cage/VFX/text.",
+        "Actual floor anchors and display scale still require in-game calibration; proposed bounds are measurements, not validated scene placement.",
+        "Circular net reel, red/copper armor and mottled skin retained. Hand weapon and fine biomask/mandible details are reconstructed; review against the native source is still required."
+      ],
+      "integration": {
+        "bodyReference": [
+          768,
+          576
+        ],
+        "pivotRule": "Per-pose content centre and visible floor; source pixels unchanged. Uniform scale preserves the reference 256x192 cell ratio.",
+        "sourceAliases": [
+          "/game/sprites/v7/enemies/humanoid-badblood/bad-blood-netmaster-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "hell-hound-stalker",
+      "path": "public/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+      "publicUrl": "/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+      "bytes": 1147003,
+      "sha256": "b688dde0f411d1b278560919bc40adb5f737d67ae9e263bd08e441f1ef2c0f82",
+      "gitBlob": "de565b6813d3607e26ae5be2d65fc52e8d7d0713",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sourceReference": {
+        "path": "public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png",
+        "bytes": 204337,
+        "sha256": "fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204",
+        "gitBlob": "784e95e8f731f95f5da92b7409bbe093d0e793bf",
+        "dimensions": [
+          1536,
+          192
+        ],
+        "role": "strict native identity/style reference, not new franchise canon proof"
+      },
+      "prompt": "Use case: identity-preserve. Production game sprite sheet with exactly TWO new live-capture poses of the identical native Hell-Hound in the provided six-frame strip. The image is the strict game identity and art reference; keep its black leathery armored quadruped body, pointed dorsal spines, angular head, orange eyes, multi-fanged jaws, claws, tail, scale and native paint/pixel treatment unchanged.\n1536x1024 transparent PNG, exactly two equal invisible cells768x1024 side by side, one complete right-facing animal per cell, same body scale and floor baseline near y850. Fit every tail/spine/claw within each cell with70px transparent margin. The left animal is immobilized but visibly alive: low tense crouch on bent legs, chest lowered, head and eyes raised facing right, jaw slightly open, tail curved safely behind. The right animal is alive in stasis: compact relaxed resting posture, four legs tucked comfortably under its body, head raised slightly and facing right, tail folded near the flank. These are NOT corpses and NOT attacks. Preserve exact anatomy, number of legs, spines and equipment-free creature.\nMatch the detailed hand-painted2D game sprite and crisp pixel clusters of the reference. No new anatomy, no armor additions, no different canine breed, no blood. No net, cage, cables, electricity, VFX or text baked into the image. No floor or cast shadow. IMPORTANT: the reference's apparent black background is transparent, not part of the art. Every pixel outside the tight clean silhouette must be alpha0. NO atmospheric glow, NO colored halo, NO vignette, NO haze, NO scene background, NO checkerboard, NO labels or watermark.",
+      "initialPrompt": null,
+      "usedBackgroundExtractionRevision": false,
+      "alpha": {
+        "range": [
+          0,
+          254
+        ],
+        "transparentPixels": 1379248,
+        "veryLowAlpha1to7": 20018,
+        "alpha8to31": 2862,
+        "alpha32to127": 3936,
+        "alpha128to254": 166800,
+        "opaque255": 0,
+        "nonzeroBounds": [
+          41,
+          23,
+          1502,
+          992
+        ]
+      },
+      "frames": [
+        {
+          "state": "stunned",
+          "cellIndex": 0,
+          "cellRect": [
+            0,
+            0,
+            768,
+            1024
+          ],
+          "bodyBoundsAlphaAtLeast8": [
+            95,
+            502,
+            714,
+            807
+          ],
+          "bodyBoundsAlphaAtLeast32": [
+            95,
+            502,
+            713,
+            806
+          ],
+          "nonzeroAlphaBounds": [
+            41,
+            39,
+            762,
+            992
+          ],
+          "suggestedBodyPivotInSource": [
+            404.5,
+            807
+          ],
+          "sourceFacing": 1,
+          "sharedPaddedSourceRect": [
+            79,
+            486,
+            651,
+            337
+          ],
+          "sharedPivotInFrame": [
+            325.5,
+            321
+          ]
+        },
+        {
+          "state": "captured",
+          "cellIndex": 1,
+          "cellRect": [
+            768,
+            0,
+            768,
+            1024
+          ],
+          "bodyBoundsAlphaAtLeast8": [
+            198,
+            502,
+            669,
+            797
+          ],
+          "bodyBoundsAlphaAtLeast32": [
+            200,
+            503,
+            668,
+            796
+          ],
+          "nonzeroAlphaBounds": [
+            7,
+            23,
+            734,
+            990
+          ],
+          "suggestedBodyPivotInSource": [
+            1201.5,
+            797
+          ],
+          "sourceFacing": 1,
+          "sharedPaddedSourceRect": [
+            847,
+            486,
+            651,
+            337
+          ],
+          "sharedPivotInFrame": [
+            325.5,
+            321
+          ]
+        }
+      ],
+      "status": "generated-needs-human-review",
+      "visualReview": [
+        "New poses were generated from the native game sprite; individual fine pixel clusters are not pixel-identical and require human art review.",
+        "Both poses face right and remain visibly alive; no embedded net/cage/VFX/text.",
+        "Actual floor anchors and display scale still require in-game calibration; proposed bounds are measurements, not validated scene placement."
+      ],
+      "integration": {
+        "bodyReference": [
+          768,
+          576
+        ],
+        "pivotRule": "Per-pose content centre and visible floor; source pixels unchanged. Uniform scale preserves the reference 256x192 cell ratio.",
+        "sourceAliases": [
+          "/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png"
+        ]
+      }
+    },
+    {
+      "id": "river-ghost-brute",
+      "path": "public/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+      "publicUrl": "/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+      "bytes": 1542288,
+      "sha256": "4f9b66a740d9686c8c7d7c671be6403d21d9e1fbc3b9fde7cc428472afaf78d8",
+      "gitBlob": "6911ac9dae7920dd4aeef3fa02acc19cc724e829",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sourceReference": {
+        "path": "public/game/sprites/v7/enemies/fauna/river-ghost-brute-sheet.png",
+        "bytes": 235317,
+        "sha256": "0e73ab40e6d1bc57e22c61c6e4054c8e30211a2632ab889a815ce82bf038320e",
+        "gitBlob": "7b08e47a096fb82a7b04b068fcd5b06e38b96b16",
+        "dimensions": [
+          1536,
+          192
+        ],
+        "role": "strict native identity/style reference, not new franchise canon proof"
+      },
+      "prompt": "Use case: identity-preserve. Production game sprite sheet with exactly TWO new live-capture poses of the identical native River Ghost brute in the provided six-frame strip. This existing game sprite is the strict visual reference: preserve its cream/bone-colored segmented carapace, oval layered alien cranium with no human features, reddish ribbed inner tissues, broad bone shoulder plates, long swept forearm claws, strong biped legs and clawed feet. Retain the exact source's anatomy/palette/materials rather than redesigning the species.\n1536x1024 transparent PNG, exactly two equal invisible768x1024 cells side by side, one complete right-facing creature in each cell, consistent body scale and floor baseline near y850, at least70px transparent margin for every extended claw and plate.\nLEFT: immobilized but clearly alive, supported deep crouch with one knee bent on ground and the other leg bracing; chest slightly leaned forward; head raised facing screen-right; both long blade-like forearms pulled close to torso, tips safely contained.\nRIGHT: alive in stasis, relaxed compact crouch, torso resting upright, head slightly lowered facing right, both forearms folded naturally along chest and thighs. No corpse posture and no attacking lunge.\nDetailed hand-painted2D sprite with crisp pixel clusters matching native reference. No human face, no Yautja dreadlocks, no new eyes or weapons, no gore. No restraint net, cage, electricity, VFX, floor, shadow, writing or border. The reference's apparent black background is merely transparency. Clean hard alpha silhouette: every pixel outside the creature outline must be alpha0. Absolutely NO glow, atmospheric haze, vignette, colored halo, background or checkerboard.",
+      "initialPrompt": null,
+      "usedBackgroundExtractionRevision": false,
+      "alpha": {
+        "range": [
+          0,
+          254
+        ],
+        "transparentPixels": 1329317,
+        "veryLowAlpha1to7": 21489,
+        "alpha8to31": 1452,
+        "alpha32to127": 2402,
+        "alpha128to254": 218204,
+        "opaque255": 0,
+        "nonzeroBounds": [
+          0,
+          29,
+          1516,
+          1024
+        ]
+      },
+      "frames": [
+        {
+          "state": "stunned",
+          "cellIndex": 0,
+          "cellRect": [
+            0,
+            0,
+            768,
+            1024
+          ],
+          "bodyBoundsAlphaAtLeast8": [
+            144,
+            319,
+            622,
+            814
+          ],
+          "bodyBoundsAlphaAtLeast32": [
+            144,
+            319,
+            621,
+            814
+          ],
+          "nonzeroAlphaBounds": [
+            0,
+            38,
+            764,
+            1024
+          ],
+          "suggestedBodyPivotInSource": [
+            383.0,
+            814
+          ],
+          "sourceFacing": 1,
+          "sharedPaddedSourceRect": [
+            128,
+            303,
+            510,
+            529
+          ],
+          "sharedPivotInFrame": [
+            255.0,
+            513
+          ]
+        },
+        {
+          "state": "captured",
+          "cellIndex": 1,
+          "cellRect": [
+            768,
+            0,
+            768,
+            1024
+          ],
+          "bodyBoundsAlphaAtLeast8": [
+            227,
+            327,
+            545,
+            816
+          ],
+          "bodyBoundsAlphaAtLeast32": [
+            227,
+            328,
+            544,
+            815
+          ],
+          "nonzeroAlphaBounds": [
+            9,
+            29,
+            748,
+            1006
+          ],
+          "suggestedBodyPivotInSource": [
+            1154.0,
+            816
+          ],
+          "sourceFacing": 1,
+          "sharedPaddedSourceRect": [
+            896,
+            303,
+            510,
+            529
+          ],
+          "sharedPivotInFrame": [
+            255.0,
+            513
+          ]
+        }
+      ],
+      "status": "generated-needs-human-review",
+      "visualReview": [
+        "New poses were generated from the native game sprite; individual fine pixel clusters are not pixel-identical and require human art review.",
+        "Both poses face right and remain visibly alive; no embedded net/cage/VFX/text.",
+        "Actual floor anchors and display scale still require in-game calibration; proposed bounds are measurements, not validated scene placement.",
+        "Canonical River Ghost review remains OPEN. This adapts the existing game design; bone crest and carapace detailing are newly drawn and are not verified against the screen-used costume."
+      ],
+      "integration": {
+        "bodyReference": [
+          768,
+          576
+        ],
+        "pivotRule": "Per-pose content centre and visible floor; source pixels unchanged. Uniform scale preserves the reference 256x192 cell ratio.",
+        "sourceAliases": [
+          "/game/sprites/v7/enemies/fauna/river-ghost-brute-sheet.png"
+        ]
+      },
+      "canonicalReferenceToReview": {
+        "url": "https://propstore.com/product/predators/river-ghost-carey-jones-costume/",
+        "scope": "Screen-used costume record; not an approved image comparison for these new poses."
+      }
+    },
+    {
+      "id": "xeno-drone",
+      "path": "public/game/reserve-v5/poses/xeno-drone-live-capture.png",
+      "publicUrl": "/game/reserve-v5/poses/xeno-drone-live-capture.png",
+      "bytes": 1221724,
+      "sha256": "0d3861a0d069269e740ab87b2201b50ef32959ddcc33bbb769f28fc8909fbb49",
+      "gitBlob": "9442a01d89af6672788f3e8f72a550030c175edd",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sourceReference": {
+        "path": "public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+        "bytes": 217751,
+        "sha256": "5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9",
+        "gitBlob": "ade4d2b2bf854601b741504a6d476d5b679953ef",
+        "dimensions": [
+          1536,
+          192
+        ],
+        "role": "strict native identity/style reference, not new franchise canon proof"
+      },
+      "prompt": "Use case: identity-preserve. Production game sprite sheet with exactly TWO new live-capture poses of the identical native Xenomorph drone in the supplied six-frame strip. Preserve the exact source identity: glossy near-black elongated smooth domed head, narrow toothed mouth, silver-black biomechanical rib cage and limbs, dorsal tubes, two arms/two legs with elongated fingers/clawed feet, long segmented tail with pointed end. Do not change caste or redesign the anatomy.\n1536x1024 transparent PNG, two equal invisible768x1024 cells side by side. One COMPLETE right-facing creature in each cell, same anatomy scale and floor baseline near y850, at least70px transparent margin. Entire dome, every dorsal tube, all fingers and the full tail must be visible and contained.\nLEFT: immobilized but clearly alive in a low tense supported crouch, both feet/knees braced, one hand planted for balance, dome raised and pointed screen-right, tail curled in a compact complete loop behind the body.\nRIGHT: alive in stasis in a relaxed compact crouch, arms folded close to biomechanical chest, head slightly lowered but pointed right, tail coiled safely beside the feet. Not corpse, not attack, no acid wounds.\nDetailed hand-painted2D game sprite with crisp native pixel clusters and the same highlights. No added limbs, no human face or eyeballs, no spikes added to smooth dome, no gore. No cage, net, electric effect, floor, shadow, labels or border. The black apparent reference background means transparency, do NOT reproduce it. Return clean PNG cutouts with alpha0 everywhere outside the tight crisp silhouette; NO glow, haze, vignette, colored halo, checkerboard or scene background.",
+      "initialPrompt": null,
+      "usedBackgroundExtractionRevision": false,
+      "alpha": {
+        "range": [
+          0,
+          255
+        ],
+        "transparentPixels": 1377860,
+        "veryLowAlpha1to7": 20810,
+        "alpha8to31": 2025,
+        "alpha32to127": 3020,
+        "alpha128to254": 169148,
+        "opaque255": 1,
+        "nonzeroBounds": [
+          0,
+          0,
+          1506,
+          1006
+        ]
+      },
+      "frames": [
+        {
+          "state": "stunned",
+          "cellIndex": 0,
+          "cellRect": [
+            0,
+            0,
+            768,
+            1024
+          ],
+          "bodyBoundsAlphaAtLeast8": [
+            176,
+            392,
+            704,
+            752
+          ],
+          "bodyBoundsAlphaAtLeast32": [
+            176,
+            392,
+            704,
+            752
+          ],
+          "nonzeroAlphaBounds": [
+            0,
+            0,
+            738,
+            958
+          ],
+          "suggestedBodyPivotInSource": [
+            440.0,
+            752
+          ],
+          "sourceFacing": 1,
+          "sharedPaddedSourceRect": [
+            160,
+            370,
+            560,
+            398
+          ],
+          "sharedPivotInFrame": [
+            280.0,
+            382
+          ]
+        },
+        {
+          "state": "captured",
+          "cellIndex": 1,
+          "cellRect": [
+            768,
+            0,
+            768,
+            1024
+          ],
+          "bodyBoundsAlphaAtLeast8": [
+            212,
+            386,
+            566,
+            752
+          ],
+          "bodyBoundsAlphaAtLeast32": [
+            213,
+            387,
+            566,
+            752
+          ],
+          "nonzeroAlphaBounds": [
+            1,
+            37,
+            738,
+            1006
+          ],
+          "suggestedBodyPivotInSource": [
+            1157.0,
+            752
+          ],
+          "sourceFacing": 1,
+          "sharedPaddedSourceRect": [
+            928,
+            370,
+            560,
+            398
+          ],
+          "sharedPivotInFrame": [
+            280.0,
+            382
+          ]
+        }
+      ],
+      "status": "generated-needs-human-review",
+      "visualReview": [
+        "New poses were generated from the native game sprite; individual fine pixel clusters are not pixel-identical and require human art review.",
+        "Both poses face right and remain visibly alive; no embedded net/cage/VFX/text.",
+        "Actual floor anchors and display scale still require in-game calibration; proposed bounds are measurements, not validated scene placement."
+      ],
+      "integration": {
+        "bodyReference": [
+          768,
+          576
+        ],
+        "pivotRule": "Per-pose content centre and visible floor; source pixels unchanged. Uniform scale preserves the reference 256x192 cell ratio.",
+        "sourceAliases": [
+          "/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png"
+        ]
+      }
+    }
+  ]
+}

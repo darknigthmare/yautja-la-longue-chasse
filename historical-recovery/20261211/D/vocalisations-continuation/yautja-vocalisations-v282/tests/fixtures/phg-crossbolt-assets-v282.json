@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "scope": "Additive native Crossbolt component. Use with the unchanged PHG V276 and native art V280 fixtures; no catalogue replacement or generated substitute.",
+  "assets": [
+    "/assets/phg-crossbolt-v282/crossbolt.png"
+  ]
+}

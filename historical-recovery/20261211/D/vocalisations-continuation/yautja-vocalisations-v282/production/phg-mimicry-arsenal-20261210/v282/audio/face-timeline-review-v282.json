@@ -1,0 +1,103 @@
+{
+  "schema": "yautja.face-timeline-review.v282",
+  "status": "PASS_BOUNDED_BEHAVIORAL_AND_SOURCE_CHECKS",
+  "reviewedAtUtc": "2026-12-10T13:03:59.400009+00:00",
+  "sourceBaseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "finding": {
+    "reproduction": "Trigger a silent pain action at scene time 0, sample its jaw at 0.3, let it finish at 1.2, then rewind scene time to 0.3 without a new event. Before the fix the old pain action opens the jaw to 0.68 again. Old observation/blink events and a rejected pending request also resurrected stale scene gestures.",
+    "scope": "Transient per-owner facial state used by the shared native Hunt/Isles compositor; no sound, asset, transport, save or rig-anatomy change."
+  },
+  "change": "On scene-clock reversal, consume gestures already observed in the old scene timeline and the old silent fallback held by a pending request. Preserve live audio receipts on their independent audio clock. Preserve genuinely new, due gestures delivered before the first rewound render using a transient unsampled-gesture marker.",
+  "baseline": {
+    "testFile": "tests/yautja-face-timeline-v282.test.mjs",
+    "tests": 8,
+    "passed": 4,
+    "failed": 4,
+    "exitCode": 1,
+    "log": "audio/face-timeline-before.log",
+    "initialProbe": "audio/face-timeline-before-initial.log",
+    "initialProbeScope": "The first seven-case probe caught two failures; the final baseline also samples past the 100 ms entry blend so the onset-crossing and pending-fallback replays cannot pass on their first neutral frame."
+  },
+  "verification": {
+    "node": {
+      "tests": 48,
+      "passed": 48,
+      "failed": 0,
+      "exitCode": 0,
+      "log": "audio/face-timeline-after.log",
+      "suites": [
+        "tests/yautja-face-timeline-v282.test.mjs",
+        "tests/yautja-face-mixer-v269.test.mjs",
+        "tests/yautja-face-lifecycle-v271.test.mjs",
+        "tests/yautja-face-restoration.test.mjs",
+        "tests/isles-face-continuity-v280.test.mjs"
+      ]
+    },
+    "eslint": {
+      "targets": [
+        "app/game/huntFacePerformance.ts",
+        "tests/yautja-face-timeline-v282.test.mjs"
+      ],
+      "maxWarnings": 0,
+      "exitCode": 0,
+      "log": "audio/face-timeline-lint.log"
+    },
+    "typescript": {
+      "command": "node scripts/check-phg-mimicry-types-v275.mjs --worker [\"app/game/huntFacePerformance.ts\"]",
+      "target": "app/game/huntFacePerformance.ts",
+      "programSourceFiles": 1109,
+      "targetDiagnostics": 0,
+      "exitCode": 0,
+      "log": "audio/face-timeline-types.log"
+    }
+  },
+  "sources": [
+    {
+      "path": "app/game/huntFacePerformance.ts",
+      "bytes": 10685,
+      "sha256": "6b99b156b210acc9a3ef4f3b59169e52cb30c972c3ccbc24c7b5633448e3a4ab"
+    },
+    {
+      "path": "tests/yautja-face-timeline-v282.test.mjs",
+      "bytes": 5243,
+      "sha256": "97b93203de8042811b491b7b4acbb640cb6e88de308d18078ba41ca8ee794e81"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/audio/face-timeline-before.log",
+      "bytes": 5923,
+      "sha256": "1a69845c5a377103827f45d8121079efd0da896bf7811e9fcdfc59a4f55cf44d"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/audio/face-timeline-before-initial.log",
+      "bytes": 2562,
+      "sha256": "57dd4cc7d527802c05a74fe639ea21e7d94c63e4b9f41835250f1edf1cd491f8"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/audio/face-timeline-after.log",
+      "bytes": 5008,
+      "sha256": "ae606a96463ee2de59963e8dccb34cb714cb2a9c06315a0a320e754ad7275eb2"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/audio/face-timeline-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v282/audio/face-timeline-types.log",
+      "bytes": 198,
+      "sha256": "4f439fa58bd6c35f58f5672ce2478251e76dc1a806811a2501078f19d9785c6b"
+    }
+  ],
+  "limits": [
+    "The new tests exercise the production facial runtime with controlled receipt clocks; they do not measure newly rendered browser pixels or PCM playback.",
+    "The TypeScript checker validates its explicit target in the real dependency graph, not the complete repository.",
+    "No claim of film-exact expression, new audio recording or human artistic validation is made."
+  ],
+  "productionFilesChanged": [
+    "app/game/huntFacePerformance.ts"
+  ],
+  "oldReportsModified": false,
+  "commitOrPushPerformed": false
+}
