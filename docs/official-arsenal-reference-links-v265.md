@@ -6,7 +6,7 @@ Les trois références déjà raccordées par les couches précédentes — Anub
 
 ## Identité, édition et placement
 
-Le manifeste explicite chaque identifiant de catalogue, modèle, master, source officielle et empreinte SHA256. Il conserve à l’identique les dimensions, pivots source, ancrages, échelle projetée, rotations et côtés du registre produit. Les spécifications ci-dessous sont préexistantes au lot ; leur SHA Git donne la provenance de la mesure de jeu et ne constitue pas une mesure canonique.
+Le manifeste explicite chaque identifiant de catalogue, modèle, master, source officielle et empreinte SHA256. Il conserve à l’identique les dimensions, les quatre bornes de silhouette (`bounds`), pivots source, ancrages, échelle projetée, rotations et côtés du registre produit. Les spécifications ci-dessous sont préexistantes au lot ; leur SHA Git donne la provenance de la mesure de jeu et ne constitue pas une mesure canonique.
 
 | Master existant | Famille | Montage conservé | SHA256 du PNG | SHA Git de la spécification source |
 | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Les deux gantelets Viper Series 12 possèdent chacun leur master et leur côté 
 
 Le tentacule Clan Leader ne couvre que l’adaptateur de poignet gauche existant. Les autres poignets/épaules autorisés par la documentation NECA nécessitent leurs propres adaptations ; ce lot ne les déclare pas faits. Le drone Witch conserve ses six appendices et son rôle de reconnaissance ; la reprojection de face n’établit pas une vue de profil canonique.
 
-Le résolveur réutilise les contrôles exacts V260 et le refus V264 de l’ensemble Exalted incomplet, puis exige les pins de placement. Un pivot déplacé, un autre côté, un ancrage modifié, une empreinte périmée, une édition différente, un doublon ou un contrat incomplet ne donne pas de raccord. Renommer le modèle Exalted à lame unique dans une référence ne peut pas contourner la garde.
+Le résolveur réutilise les contrôles exacts V260 et le refus V264 de l’ensemble Exalted incomplet, puis exige les pins de placement. Des bornes de silhouette changées, un pivot déplacé, un autre côté, un ancrage modifié, une empreinte périmée, une édition différente, un doublon ou un contrat incomplet ne donnent pas de raccord. Les bornes sont contrôlées car leur plus grand côté détermine l’échelle effective du master dans le renderer. Renommer le modèle Exalted à lame unique dans une référence ne peut pas contourner la garde.
 
 ## Vérification reproductible
 

@@ -131,7 +131,10 @@ test("a shifted pivot, opposite wrist, changed anchor or malformed placement fai
     const placement = spec.placement, registration = placement.registration;
     const changedPlacements = [
       undefined, null, {}, { ...placement, registration: null }, { ...placement, width: placement.width + 1 },
-      { ...placement, height: placement.height + 1 }, { ...placement, pivot: null },
+      { ...placement, height: placement.height + 1 }, { ...placement, bounds: null },
+      ...["x", "y", "width", "height"].map(key => ({ ...placement,
+        bounds: { ...placement.bounds, [key]: placement.bounds[key] + 1 } })),
+      { ...placement, pivot: null },
       { ...placement, pivot: { ...placement.pivot, x: placement.pivot.x + 1 } },
       { ...placement, muzzle: { x: 0, y: 0 } },
       ...[{ anchor: "shoulder-cannon" }, { wristSide: registration.wristSide === "left" ? "right" : "left" },
@@ -144,6 +147,27 @@ test("a shifted pivot, opposite wrist, changed anchor or malformed placement fai
       assert.deepEqual(api.hunterOfficialArsenalReferenceLinksV265(api.PRODUCED_ARSENAL, [{ ...spec, placement: changed }]), []);
     assert.deepEqual(api.hunterOfficialArsenalReferenceLinksV265(api.PRODUCED_ARSENAL,
       [{ ...spec, identityKind: "new-equipment" }]), []);
+  }
+});
+
+test("changed visible bounds cannot silently rescale an otherwise identical pinned master", () => {
+  for (const spec of specs) {
+    const model = api.producedArsenalById(spec.modelId);
+    const original = model.visuals.find(visual => visual.id === spec.assetId);
+    assert.deepEqual(spec.placement.bounds, original.bounds);
+    for (const delta of [{ width: original.bounds.width - 1 }, { height: original.bounds.height - 1 },
+      { x: original.bounds.x + 1 }, { y: original.bounds.y + 1 }]) {
+      const visual = { ...original, bounds: { ...original.bounds, ...delta } };
+      const changed = { ...model, visuals: model.visuals.map(item => item.id === visual.id ? visual : item) };
+      assert.equal(api.hunterOfficialArsenalReferenceLinksV260([changed], [spec]).length, 1,
+        "the negative keeps valid unchanged source identity and SHA pins");
+      assert.deepEqual(api.hunterOfficialArsenalReferenceLinksV265([changed], [spec]), [],
+        "a changed source silhouette bound is part of the placement contract");
+    }
+    const smaller = { ...original, bounds: { ...original.bounds,
+      width: original.bounds.width / 2, height: original.bounds.height / 2 } };
+    assert.equal(api.producedArsenalRigPlacement(smaller).scale, api.producedArsenalRigPlacement(original).scale * 2,
+      "bounds dimensions affect the actual renderer scale, not merely metadata");
   }
 });
 
@@ -226,7 +250,7 @@ test("the V265 placement contract cannot bypass the V264 incomplete Exalted-pair
     assetSha256: visual.sha256, sourceReferenceId: model.referenceIds[0], referenceSourceUrl: reference.sourceUrl,
     assetSourceUrl: visual.sourceUrls[0], primaryEvidenceUrl: reference.sourceUrl, weaponId: "sword", state: "default",
     identityKind: "existing-equipment", placement: { width: visual.width, height: visual.height,
-      pivot: visual.pivot, muzzle: visual.muzzle, registration: visual.registration }, note: "one blade is not a complete pair" };
+      bounds: visual.bounds, pivot: visual.pivot, muzzle: visual.muzzle, registration: visual.registration }, note: "one blade is not a complete pair" };
   assert.equal(api.hunterOfficialArsenalReferenceLinksV260([model], [incomplete]).length, 1);
   assert.deepEqual(api.hunterOfficialArsenalReferenceLinksV265([model], [incomplete]), []);
   assert.deepEqual(api.hunterOfficialArsenalReferenceLinksV265([model], [{ ...incomplete, referenceId: "renamed-incomplete-pair" }]), []);

@@ -19,6 +19,12 @@
       "placement": {
         "width": 1536,
         "height": 1024,
+        "bounds": {
+          "x": 55,
+          "y": 15,
+          "width": 1302,
+          "height": 996
+        },
         "pivot": {
           "x": 1008,
           "y": 507
@@ -52,6 +58,12 @@
       "placement": {
         "width": 1254,
         "height": 1254,
+        "bounds": {
+          "x": 42,
+          "y": 45,
+          "width": 1149,
+          "height": 1155
+        },
         "pivot": {
           "x": 534,
           "y": 607
@@ -85,6 +97,12 @@
       "placement": {
         "width": 1536,
         "height": 1024,
+        "bounds": {
+          "x": 27,
+          "y": 319,
+          "width": 1479,
+          "height": 382
+        },
         "pivot": {
           "x": 635,
           "y": 548
@@ -119,6 +137,12 @@
       "placement": {
         "width": 2172,
         "height": 724,
+        "bounds": {
+          "x": 39,
+          "y": 107,
+          "width": 2095,
+          "height": 522
+        },
         "pivot": {
           "x": 900,
           "y": 391
@@ -153,6 +177,12 @@
       "placement": {
         "width": 1254,
         "height": 1254,
+        "bounds": {
+          "x": 21,
+          "y": 132,
+          "width": 1212,
+          "height": 923
+        },
         "pivot": {
           "x": 627,
           "y": 900
@@ -186,6 +216,12 @@
       "placement": {
         "width": 1536,
         "height": 1024,
+        "bounds": {
+          "x": 269,
+          "y": 9,
+          "width": 999,
+          "height": 989
+        },
         "pivot": {
           "x": 768,
           "y": 502
@@ -219,6 +255,12 @@
       "placement": {
         "width": 1774,
         "height": 887,
+        "bounds": {
+          "x": 52,
+          "y": 254,
+          "width": 1678,
+          "height": 386
+        },
         "pivot": {
           "x": 82,
           "y": 580

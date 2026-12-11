@@ -7,7 +7,7 @@ import { hunterOfficialArsenalReferenceLinksV264 } from "./hunterOfficialArsenal
  * a new inventory item, art master, anatomical adapter or artistic approval. */
 export interface HunterOfficialArsenalReferenceV265 extends HunterOfficialArsenalReferenceV260 {
   readonly identityKind: "existing-equipment" | "existing-appearance";
-  readonly placement: Pick<ProducedArsenalVisual, "width" | "height" | "pivot" | "muzzle" | "registration">;
+  readonly placement: Pick<ProducedArsenalVisual, "width" | "height" | "bounds" | "pivot" | "muzzle" | "registration">;
 }
 
 export const HUNTER_OFFICIAL_ARSENAL_REFERENCES_V265 =
@@ -24,9 +24,11 @@ const samePoint = (actual: { readonly x: number; readonly y: number } | undefine
  * Clan Leader's one supported adapter does not imply the other three mounts. */
 function preservesPlacement(visual: ProducedArsenalVisual, spec: HunterOfficialArsenalReferenceV265): boolean {
   const expected: unknown = spec.placement;
-  if (!object(expected) || !object(expected.registration)) return false;
+  if (!object(expected) || !object(expected.registration) || !object(expected.bounds)) return false;
   const registration = expected.registration, actual = visual.registration;
   return visual.width === expected.width && visual.height === expected.height
+    && samePoint(visual.bounds, expected.bounds)
+    && visual.bounds.width === expected.bounds.width && visual.bounds.height === expected.bounds.height
     && samePoint(visual.pivot, expected.pivot) && samePoint(visual.muzzle, expected.muzzle)
     && actual.anchor === registration.anchor && samePoint(actual.rigPivot, registration.rigPivot)
     && actual.longSideRigPx === registration.longSideRigPx && actual.rotationDegrees === registration.rotationDegrees
