@@ -3,7 +3,7 @@
   "asOf": "2026-12-11",
   "mainCommit": "47e43fe35612d761af98f25980b3b424db43290c",
   "integrationBase": "d9338db893c5ac937aed83f5053fc651f95e2572",
-  "scope": "Huit lots de continuation sur la source exacte 5a4032f9 : 361/361 tests ciblés, huit recettes navigateur, typage, lints et paquet natif réussis. Admission de l’inventaire après revue indépendante ; la tête de publication attend sa CI générale. Cinq P0 radio restent partiels. Aucune campagne complète ni certification artistique 1:1.",
+  "scope": "Huit lots de continuation sur la source exacte 4cd0a926 : 372/372 tests ciblés, huit recettes navigateur, typage, lints et paquet natif réussis. Le harnais exploration/checkpoints conserve ses onze cas et leurs assertions et utilise les vrais bindings radio avec des fixtures propres à chaque mission. La publication documentaire attend sa CI générale exacte. Cinq P0 radio restent partiels ; aucune campagne complète ni certification artistique 1:1.",
   "lots": [
     {
       "id": "SYS06-R1-07",
@@ -11,7 +11,7 @@
       "title": "Ajourner et reprendre une audience",
       "state": "partially-implemented",
       "delivered": "Dossier, pièces et témoins conservés; reprise explicite et révision persistante contre les anciennes sauvegardes.",
-      "verification": "Sur 5a4032f9 : groupe tribunal inclus dans les 129 régressions ciblées, huit scénarios/huit captures du panneau réussis ; run 48691746996. Dossier et reprise vérifiés, audience physique hors lot.",
+      "verification": "Sur 4cd0a926 : groupe tribunal inclus dans les 129 régressions ciblées, huit scénarios/huit captures du panneau réussis ; run 48707573335. Dossier et reprise vérifiés, audience physique hors lot.",
       "remaining": "Audience physique, parcours naturel complet, équivalence manette/tactile et autres points SYS-06.",
       "evidence": "docs/tribunal-ajournement-sys06-20261210.md"
     },
@@ -21,7 +21,7 @@
       "title": "Objets forgés visibles au foyer",
       "state": "integrated-targeted-ci-pass",
       "delivered": "Original à son emplacement enregistré; pièce portée cachée, établi, coffre et déménagement cohérents.",
-      "verification": "Sur 5a4032f9 : groupe résidence inclus dans les 129 régressions ciblées et deux parcours navigateur 1280/390 réussis ; run 48691746996. Meubles, collisions et campagne complète hors lot.",
+      "verification": "Sur 4cd0a926 : groupe résidence inclus dans les 129 régressions ciblées et deux parcours navigateur 1280/390 réussis ; run 48707573335. Meubles, collisions et campagne complète hors lot.",
       "remaining": "Art complet des meubles et trophées, collisions/lumières et parcours naturel complet.",
       "evidence": "docs/gameplay/RESIDENCE_FORGE_VISIBLE_V1_2026-12-10.md"
     },
@@ -31,7 +31,7 @@
       "title": "Références Feral, Dek et Crossbolt",
       "state": "integrated-targeted-ci-pass",
       "delivered": "Deux éditions exactes raccordées aux modèles existants; lien Crossbolt corrigé vers le master V280; archive V260 conservée.",
-      "verification": "Sur 5a4032f9 : groupe arsenal inclus dans les 129 régressions ciblées et six scénarios Forge/six captures/58 ressources réussis, aucune erreur ni source modifiée ; run 48691746996.",
+      "verification": "Sur 4cd0a926 : groupe arsenal inclus dans les 129 régressions ciblées et six scénarios Forge/six captures/58 ressources réussis, aucune erreur ni source modifiée ; run 48707573335.",
       "remaining": "V264 puisV265 ajoutent neuf autres références. Solde courant :224 références sans illustration/raccord ; Exalted reste ouvert.",
       "evidence": "docs/official-arsenal-reference-links-v263.md"
     },
@@ -41,7 +41,7 @@
       "title": "Accès et versions des chantiers",
       "state": "integrated-targeted-ci-pass",
       "delivered": "34 accès et 16 jalons conservés ; carte V264–V265 étendue aux sept nouveaux noms. Route d’apparence temporaire inchangée ; documents au pin commun 534ca152eb6f1a067e9d03fe0c24c110b846577e.",
-      "verification": "Sur 5a4032f9 : 13 contrôles navigateur, 34 documents au pin 534ca152, zéro image manquante ; run 48691746996. Recherche tentacule campagne/session désambiguïsée dans le test exact de cette source ; typage et lints réussis.",
+      "verification": "Sur 4cd0a926 : 13 contrôles navigateur, 34 documents au pin 534ca152, zéro image manquante ; run 48707573335. Recherche tentacule campagne/session désambiguïsée ; typage et lints réussis.",
       "remaining": "La tête de publication garde sa CI générale ; suites des PR non composées hors gel.",
       "evidence": "docs/qa/dev-catalogue-integration-20261210/README.md"
     },
@@ -51,7 +51,7 @@
       "title": "Contacts radio natifs, reçus et reprise",
       "state": "partially-implemented",
       "delivered": "Premier saut entre vrais acteurs radio : observation figée, délai, ACK distinct, âge conservé, voix audible séparée et checkpoint validé par les deux codecs.",
-      "verification": "Sur 5a4032f9 : 42/42 tests du groupe radio/découverte/checkpoints (dont 19 radio) et trois scénarios radio réussis (boucle native, pause et vrai checkpoint/remontage) ; run 48691746996. Le runner corrigé observe les paquets pending légitimes et les transitions natives.",
+      "verification": "Sur 4cd0a926 : 53/53 tests du groupe paquets/découverte/checkpoints (19 radio, 22 découverte et 12 checkpoints) et trois scénarios radio réussis ; run 48707573335. Onze cas exploration/checkpoints gardent leurs assertions, avec vrais bindings radio et fixtures de mission cohérentes.",
       "remaining": "AUD07, graphes/relais, réserve finie, rencontre complète deux postes et recyclage au-delà du plafond64 restent ouverts; pas de progression hors ligne.",
       "evidence": "docs/hunt-contact-radio-sys17-v1-20261210.md"
     },
@@ -61,8 +61,8 @@
       "title": "Dépôt et remise du Flaying Tool",
       "state": "integrated-targeted-ci-pass",
       "delivered": "Deux matières payées une fois; propriété conservée, outil indisponible pendant dépôt, trois gestes confirmés, pause/reprise et renfort seulement à la remise; vrai writer protège la commande.",
-      "verification": "Sur 96769345 : 147/147 tests et deux parcours 1280/390 réussis (run 48667315890). Sur 5a4032f9 : 147 régressions natives/storage et recette navigateur V1 réussies ; run 48691746996, typage et lints réussis.",
-      "remaining": "AUD08 universelle et identité individuelle des exemplaires non couvertes. Service V1 commun aux postes admis. PR 326 postes physiques V2 draft à 3a246356, hors gel de huit lots ; ses preuves ne sont pas attribuées à 5a.",
+      "verification": "Sur 96769345 : 147/147 tests et deux parcours 1280/390 réussis (run 48667315890). Sur 4cd0a926 : 147 régressions natives/storage et recette navigateur V1 réussies ; run 48707573335, typage et lints réussis.",
+      "remaining": "AUD08 universelle et identité individuelle des exemplaires non couvertes. Service V1 commun aux postes admis. PR 326 postes physiques V2 draft à 8782a989, hors gel de huit lots ; ses preuves ne sont pas attribuées à 4cd.",
       "evidence": "docs/gameplay/field-tool-service-v1-20261210.md"
     },
     {
@@ -71,7 +71,7 @@
       "title": "Anubis Eye of Ra et Ahab trois lames",
       "state": "integrated-targeted-ci-pass",
       "delivered": "Deux liens vers masters existants de l’édition exacte. Exalted refusé : le master et sa référence ne confirment qu’une lame. Aucun PNG ou statut artistique changé.",
-      "verification": "Sur cb35bd61 : 28/28 tests et quatre scénarios/huit captures réussis (run 48671559689). Sur 5a4032f9 : six tests de références et quatre scénarios/huit captures/61 ressources réussis, sans erreur HTTP, image manquante ni source modifiée ; run 48691746996.",
+      "verification": "Sur cb35bd61 : 28/28 tests et quatre scénarios/huit captures réussis (run 48671559689). Sur 4cd0a926 : six tests de références et quatre scénarios/huit captures/61 ressources réussis, sans erreur HTTP, image manquante ni source modifiée ; run 48707573335.",
       "remaining": "V265 porte le solde courant à224 références sans illustration/raccord. Six études conservées, quatre non raccordées ; Exalted reste ouvert. Campagne et art non qualifiés.",
       "evidence": "docs/official-arsenal-reference-links-v264.md"
     },
@@ -81,7 +81,7 @@
       "title": "Sept références et placements natifs",
       "state": "integrated-targeted-ci-pass",
       "delivered": "Witch, Lasershot, Viper droite/gauche, Kwei, Cleopatra et Clan Leader reliés aux masters existants ; trois doublons évités. Empreinte, bounds, pivots et attaches requis ; aucun PNG, modèle, statistique ou statut artistique modifié.",
-      "verification": "Sur 81031fed : 38/38 tests, typage et lint, 14 scénarios/28 captures réussis (run 48682230730). PR 325 fusionnée en phase 2 par 7812b982. Sur 5a4032f9 : dix tests de références V265 et 14 scénarios/28 captures/90 ressources réussis ; run 48691746996.",
+      "verification": "Sur 81031fed : 38/38 tests, typage et lint, 14 scénarios/28 captures réussis (run 48682230730). PR 325 fusionnée en phase 2 par 7812b982. Sur 4cd0a926 : dix tests de références V265 et 14 scénarios/28 captures/90 ressources réussis ; run 48707573335.",
       "remaining": "224 références sans illustration/raccord et quatre études non raccordées ; six études conservées. Exalted sans paire confirmée. Famille d’armes préparée, armure désactivée, visibilité DOM sans mesure d’occlusion ; pas de campagne/acquisition ni revue artistique.",
       "evidence": "docs/official-arsenal-reference-links-v265.md"
     }
@@ -90,12 +90,12 @@
     {
       "id": "#326",
       "title": "Forge : dépôt et remise du Flaying Tool au poste physique",
-      "head": "3a246356fb327486d7405e6f87aa2a5726ea2a79",
+      "head": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
       "state": "open",
       "draft": true,
       "base": "codex/bible-continuation-phase2-20261210",
       "baseHead": "1c3aba1c86959b0820d27523ab14ccc88dc830ac",
-      "composition": "Postes physiques V2 en draft, hors gel de huit lots ; aucun code ni résultat V2 ajouté à 5a ou à sa publication documentaire.",
+      "composition": "Postes physiques V2 en draft à 8782a989, hors gel des huit lots ; aucun code ni résultat V2 attribué à 4cd ou à sa publication documentaire.",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/326"
     },
     {
@@ -145,10 +145,10 @@
     },
     {
       "id": "#321",
-      "title": "Bible : audiences ajournables, forge visible, arsenal raccordé et catalogue /dev",
-      "head": "a7fc0084ca74bf8974ec9629da40019b8034bb28",
+      "title": "Bible : huit lots natifs, catalogue /dev et inventaire admis",
+      "head": "971e17995462d5c00d217c2c9fe6d5da7486521a",
       "state": "open",
-      "composition": "PR draft sur H a7fc0084 au snapshot ; huit lots qualifiés séparément sur 5a4032f9. Publication après admission puis CI générale de la tête exacte.",
+      "composition": "PR draft sur I3 971e1799 au snapshot ; huit lots qualifiés séparément sur 4cd0a926, avec correction du harnais exploration/checkpoints. La nouvelle publication attend admission séparée puis CI générale exacte.",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/321",
       "draft": true,
       "base": "main",
@@ -181,7 +181,7 @@
       "title": "Personnages modulaires V258–V265 : Clan Leader, portage Canopy et utilitaires",
       "head": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
       "state": "open",
-      "composition": "Sept raccords ciblés de 8653b2c4 composés via V265/PR 325 ; suite actuelle d64af654, portage Canopy/utilitaires et éventuel montage Clan Leader droit hors gel. Montage gauche de 5a inchangé.",
+      "composition": "Sept raccords ciblés de 8653b2c4 composés via V265/PR 325 ; suite courante d64af654 et V266/Clan Leader droite hors gel. Montage gauche de 4cd identique à 5a.",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/318",
       "draft": true,
       "base": "main",
@@ -244,40 +244,57 @@
     }
   ],
   "limits": [
-    "Qualification ciblée source exacte 5a4032f98a243af54e027cfc46b95e7204f9c915 : run 48691746996/job 149668625380, 361/361 tests, huit recettes navigateur, typage complet, lints stricts, paquet natif et sept calibrations réussis.",
-    "La tête de publication documentaire est une autre tête Git : sa CI générale exacte reste en attente. Aucun résultat 5a n’est présenté comme une exécution de cette future tête.",
+    "Qualification ciblée exacte 4cd0a9263d544f9c2226be2bee4a39a61612572f : run 48707573335/job 149722570045, 372/372 tests, huit recettes navigateur, typage complet, lints stricts, paquet natif et sept calibrations réussis.",
+    "La tête de publication documentaire est une autre tête Git : sa CI générale et son nouveau contrôle Node du classeur restent en attente. Les résultats 4cd et les anciens résultats 5a/I3 gardent leurs sources exactes.",
     "Catalogue /dev : 34 accès, 16 jalons, 13 contrôles navigateur et 34 documents au pin 534ca152eb6f1a067e9d03fe0c24c110b846577e ; zéro image manquante. Route d’apparence temporaire conservée.",
-    "Radio : le groupe radio/découverte/checkpoints passe 42 tests (dont 19 radio) et les trois scénarios radio passent sur 5a ; les cinq P0 SYS17-R2-01/02/03/05/10 restent partiels. AUD07, graphes/relais, réserve finie et rencontre complète restent ouverts.",
-    "V264 : source cb35bd61 qualifiée séparément ; V265 : source 81031fed, 38 tests/14 scènes/28 captures, PR 325 fusionnée dans la phase 2 par 7812b982. Partition courante : 68 raccords/228 références seules, dont quatre études non raccordées et 224 manquants ; six études conservées, Exalted ouvert.",
-    "Paquet natif sur 5a : 62 modèles, 63 kits, 70 vues et 233 pièces ; sept tests de calibration réussis. Le module capture-jaw et ses 19 éléments récursifs restent inchangés : copié dans le paquet, non raccordé au jeu. Le contrôle des 303 PNG natifs ne le qualifie pas.",
-    "Les branches et PR sont une photo GitHub au 2026-12-11T02:34:53Z. PR 326 draft (postes physiques V2) et suite Clan Leader droite hors gel ; autres suites ouvertes non composées, sans promotion implicite vers main.",
-    "Le run I2d reste un échec historique malgré 351 tests et six recettes réussis : pilote radio défaillant ; artefact et logs originaux conservés. Le correctif d’oracle et son PASS ultérieur sont attribués à leurs sources exactes.",
-    "La feuille Bible R7 lit directement 246 exigences : 139 P0, 79 P1, 28 P2 ; 240 not-implemented et six partially-implemented dans ce seul registre d’approfondissement. CSV inchangé.",
-    "Producteur officiel source 5a : run 48691757118/job 149668665072, 7 507 entrées/2 976 931 932 octets ; JSON 1 454 379 octets, SHA256 29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a, reproduction PASS. Reçu original CANDIDATE_GENERATED_NOT_ADMITTED inchangé, admission séparée après revue indépendante.",
-    "Anciens inventaires/admissions/reçus 648a/C/E/G et novembre restent intacts ; les quatre alias G précédents sont archivés sous previous-current-78fea91a avec leurs blobs exacts. Digests d’artefacts issus de l’API GitHub, sans prétendre à une lecture indépendante du ZIP/CRC.",
-    "Aucune campagne complète ni validation artistique humaine n’est certifiée ; captures de tests et raccords de références ne constituent pas une fidélité artistique 1:1."
+    "Le groupe paquets/découverte/checkpoints passe 53 tests : 19 radio, 22 découverte et 12 checkpoints (un biomask plus onze exploration/reprise). Les trois scènes radio passent ; les cinq P0 SYS17-R2-01/02/03/05/10 restent partiels. AUD07, graphes/relais, réserve finie et rencontre complète restent ouverts.",
+    "V264 reste qualifié sur cb35bd61 ; V265 sur 81031fed avec 38 tests/14 scènes/28 captures et PR 325 fusionnée dans la phase 2 par 7812b982. Partition : 68 raccords/228 références seules, quatre études non raccordées et 224 manquants ; six études conservées, Exalted ouvert.",
+    "Paquet natif sur 4cd : 62 modèles, 63 kits, 70 vues et 233 pièces ; sept calibrations réussies. Capture-jaw et ses 19 éléments récursifs restent inchangés : copié dans le paquet, non raccordé au jeu. Les 303 PNG natifs ne le qualifient pas.",
+    "Le harnais VM exploration/checkpoints importe les vrais helpers radio et initialise rites, écosystème, radio et identité de mission cohérents, y compris les deux cas ice. Ses onze cas et toutes leurs assertions restent inchangés. Depuis 5a, seules ce harnais et sa commande Bible diffèrent dans les entrées runtime ; app/public restent identiques.",
+    "Les PR sont une photo GitHub au 2026-12-11T03:49:54Z. Postes physiques V2/PR 326 et V266/Clan Leader droite restent hors gel ; autres suites ouvertes non composées, sans promotion implicite vers main.",
+    "Le CSV R7 inchangé fournit directement 246 exigences : 139 P0, 79 P1, 28 P2 ; 240 not-implemented et six partially-implemented dans ce seul registre d’approfondissement. Les huit IDs de lots et les quatre onglets restent conservés.",
+    "Producteur officiel source 4cd : run 48708418362/job 149725335122, 7 507 entrées/2 976 932 636 octets ; JSON 1 454 379 octets, SHA256 9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a, reproduction PASS. Reçu CANDIDATE_GENERATED_NOT_ADMITTED préservé, admission séparée après revue indépendante.",
+    "Les quatre alias précédents de source admise 5a/publiés par I3 sont archivés sous previous-current-5a4032f9 avec leurs blobs exacts ; tous les anciens inventaires et reçus restent intacts. La preuve fraîche I3 conserve son vrai Next/HTTP/browser PASS et ses échecs du vieux harnais. Digests ZIP issus de l’API GitHub, sans lecture indépendante ZIP/CRC revendiquée.",
+    "Aucune campagne complète ni validation artistique humaine n’est certifiée ; captures et raccords de références ne constituent pas une fidélité artistique 1:1."
   ],
-  "reviewedAtUtc": "2026-12-11T02:34:53Z",
-  "codeCheckpoint": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+  "reviewedAtUtc": "2026-12-11T03:58:13Z",
+  "codeCheckpoint": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
   "devCheckpoint": "8394eecdd63edcaca5245fcf2cb218221564aae2",
-  "sourcePRsAsOfUtc": "2026-12-11T02:34:53Z",
+  "sourcePRsAsOfUtc": "2026-12-11T03:49:54Z",
   "bibleRegistry": {
     "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv",
     "tasks": 246,
     "sourceRowsReadDirectly": true
   },
   "qualification": {
-    "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
-    "targetedRunId": 48691746996,
-    "targetedJobId": 149668625380,
-    "testsPassed": 361,
+    "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "targetedRunId": 48707573335,
+    "targetedJobId": 149722570045,
+    "testsPassed": 372,
     "browserRecipes": 8,
     "typecheck": "success",
     "lint": "success",
     "nativePackage": "success",
-    "evidence": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/targeted-evidence.json",
+    "packetDiscoveryCheckpointGroup": {
+      "tests": 53,
+      "radio": 19,
+      "discovery": 22,
+      "checkpoints": 12
+    },
+    "evidence": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/targeted-evidence.json",
     "publishingHeadGlobalCi": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "freshPublishingWorkbookNodeCheck": "PENDING_EXACT_PUBLISHING_HEAD_CI",
     "allBiblePointsClosed": false,
     "artworkCertified": false
+  },
+  "sourceCorrection": {
+    "paths": [
+      "tests/hunt-exploration-save-runtime.test.mjs",
+      ".github/workflows/bible-continuation-20261210.yml"
+    ],
+    "runtimeInputsChanged": 2,
+    "applicationFilesChanged": false,
+    "existingTestsIncluded": 11,
+    "assertionsRetained": true
   }
 }

@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "kind": "fresh-exact-publishing-head-ci-evidence",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceCommit": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+  "sourceTree": "963209ad3783be6e67c6a8d02a210a4156869d50",
+  "scope": "Fresh executions of the Bible continuation and asset raccords workflows on I3 only. Evidence is transcribed from native GitHub Actions run/job APIs and decoded logs; no 5a result is transferred.",
+  "bible": {
+    "runId": 48704259193,
+    "runAttempt": 1,
+    "event": "pull_request",
+    "jobId": 149711296219,
+    "headSha": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+    "sourceIdentityReceipt": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+    "conclusion": "success",
+    "completedAt": "2026-12-11T03:23:26Z",
+    "tests": {
+      "passed": 361,
+      "failed": 0,
+      "skipped": 0,
+      "groupPassedCounts": [
+        9,
+        129,
+        42,
+        147,
+        6,
+        10,
+        11,
+        7
+      ]
+    },
+    "typecheck": "success",
+    "strictLints": "success",
+    "trackedSourceDiff": "success",
+    "browserRecipes": [
+      {
+        "scope": "tribunal panel",
+        "conclusion": "success",
+        "checks": 8,
+        "captures": 8
+      },
+      {
+        "scope": "residence presentation and transfer",
+        "conclusion": "success",
+        "checks": 2,
+        "viewports": [
+          1280,
+          390
+        ]
+      },
+      {
+        "scope": "developer catalogue and return navigation",
+        "conclusion": "success",
+        "checks": 13,
+        "sourceDocuments": 34,
+        "missingAssets": 0,
+        "catalogueCommit": "534ca152eb6f1a067e9d03fe0c24c110b846577e"
+      },
+      {
+        "scope": "V263 Forge references",
+        "conclusion": "success",
+        "scenarios": 6,
+        "captures": 6,
+        "assets": 58
+      },
+      {
+        "scope": "mounted HuntCanvas radio and native checkpoint",
+        "conclusion": "success",
+        "loggedPasses": 3
+      },
+      {
+        "scope": "field-tool service V1 browser and localStorage",
+        "conclusion": "success",
+        "countNotInferredFromSilentStdout": true
+      },
+      {
+        "scope": "V264 Forge references",
+        "conclusion": "success",
+        "scenarios": 4,
+        "captures": 8,
+        "assets": 61
+      },
+      {
+        "scope": "V265 Forge references",
+        "conclusion": "success",
+        "scenarios": 14,
+        "captures": 28,
+        "assets": 90
+      }
+    ],
+    "freshNodeExcel": {
+      "result": "PASS_REPRODUCIBLE_BYTES",
+      "bytes": 220043,
+      "lots": 8,
+      "sourcePRs": 14,
+      "bibleTasks": 246,
+      "sheets": 4,
+      "sha256": "9a1b5c73a4b3033499ac9ee470e98bc931085038f8357d98980a3523dc095da3"
+    },
+    "nativePortablePackage": {
+      "conclusion": "success",
+      "models": 62,
+      "kits": 63,
+      "views": 70,
+      "parts": 233,
+      "calibrationTests": 7
+    },
+    "artifacts": [
+      {
+        "id": 16481844993,
+        "name": "bible-continuation-971e17995462d5c00d217c2c9fe6d5da7486521a",
+        "bytes": 7673093,
+        "apiDigest": "sha256:591122286691b579a50045d5eaf01f9c9976b326f4add47fca19624dde9f1eb4",
+        "expired": false,
+        "createdAt": "2026-12-11T03:23:23Z",
+        "expiresAt": "2027-01-10T03:23:22Z"
+      }
+    ]
+  },
+  "assets": {
+    "runId": 48704259173,
+    "runAttempt": 1,
+    "event": "pull_request",
+    "headSha": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+    "conclusion": "success",
+    "completedAt": "2026-12-11T03:37:13Z",
+    "officialProducer": {
+      "jobId": 149711295832,
+      "headSha": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+      "conclusion": "success",
+      "completedAt": "2026-12-11T03:24:52Z",
+      "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+      "generatorExitCode": 0,
+      "candidate": {
+        "files": 7507,
+        "entryBytes": 2976931932,
+        "jsonBytes": 1454379,
+        "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a",
+        "gitBlob": "28036550379f787000772121f18248e99c2481fc"
+      },
+      "reproduction": "PASS",
+      "committedInventoryCheck": {
+        "conclusion": "success",
+        "stdoutStatus": "PASS",
+        "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "bytes": 1454379,
+        "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a"
+      },
+      "delta": {
+        "unchanged": 7507,
+        "added": 0,
+        "changed": 0,
+        "removed": 0,
+        "rows": 0
+      },
+      "originalGeneratedReceiptStatus": "CANDIDATE_GENERATED_NOT_ADMITTED",
+      "generationOnlyEchoStep": "skipped"
+    },
+    "nativeVerification": {
+      "jobId": 149711296286,
+      "headSha": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+      "conclusion": "success",
+      "completedAt": "2026-12-11T03:37:10Z",
+      "completeTypecheck": "success",
+      "strictLint": "success",
+      "nativeRegressionTests": {
+        "passed": 138,
+        "failed": 0,
+        "skipped": 0
+      },
+      "declaredInputSafeguards": {
+        "passed": 9,
+        "failed": 0
+      },
+      "dlcInputSafeguards": {
+        "passed": 9,
+        "failed": 0
+      },
+      "actualNextProductionBuild": {
+        "command": "npm run build:production",
+        "conclusion": "success",
+        "nextVersion": "16.3.5",
+        "bundler": "webpack",
+        "compiledSuccessfullySeconds": 75,
+        "buildId": "iRf6yqSeVTwtqb3jf38dm"
+      },
+      "compiledNextHttp": {
+        "command": "npm run qa:next-production",
+        "status": "PASS",
+        "checks": 14,
+        "buildId": "iRf6yqSeVTwtqb3jf38dm",
+        "scope": "Compiled Next server, versioned main menu, client JS and five protected QA routes."
+      },
+      "cityJungleOriginalAssetDelivery": {
+        "conclusion": "success",
+        "checks": 4,
+        "buildId": "iRf6yqSeVTwtqb3jf38dm"
+      },
+      "equipmentBrowser": {
+        "classification": "BOUNDED_NATIVE_GAMECLIENT_ASSET_RACCORDS_PASS",
+        "browserExecuted": true,
+        "checks": 12,
+        "captures": 14,
+        "journeys": [
+          "passage",
+          "region",
+          "fresh document equipment rehydration"
+        ],
+        "missingOriginalAssetOrPageException": false
+      },
+      "physicalSupports": {
+        "conclusion": "success",
+        "checks": 8,
+        "captures": 5,
+        "selectedAssets": 6,
+        "mode": "limited-canvas",
+        "nativeGameClient": false,
+        "paintedRigidCases": [
+          "jungle-tree",
+          "jungle-ladder",
+          "ice-wall",
+          "volcano-column"
+        ],
+        "scope": "Real registry and geometry records plus production draw-helper Canvas. Flexible binding metadata remains separate; no native flexible-support rendering qualification."
+      },
+      "datedHistoricalRecipe": {
+        "classification": "EXPECTED_HISTORICAL_20261120_REGRESSIONS",
+        "baselineCommit": "351208cc9d3a7157e563a0426f9208aecab6c20e",
+        "recipeCommit": "8fed0176e7ddb9f175ad9310cf748fb944170a8b",
+        "assertionsVerified": true,
+        "productionCodeUnchanged": true
+      },
+      "finalTrackedSourceDiff": "success"
+    },
+    "currentSourceFingerprint": {
+      "result": "PASS_CURRENT_SOURCE_INPUTS",
+      "sourceRef": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+      "files": 6602,
+      "bytes": 205841532,
+      "inventorySha256": "188863cc5396bc8e7172af71bf290fbbc5575774599c48702d98918ff6ec2f65",
+      "currentSourceCovered": true,
+      "runtimeExecuted": false,
+      "historicalInventoryRewritten": false,
+      "observedInProducerAndBeforeAfterNativeVerification": true
+    },
+    "artifacts": [
+      {
+        "id": 16484168805,
+        "name": "asset-raccords-native-971e17995462d5c00d217c2c9fe6d5da7486521a",
+        "bytes": 15499254,
+        "apiDigest": "sha256:6888d61429fac317e174a8135789eaebbc501c46c9d3e58b92b0d44fe0ee3c22",
+        "expired": false,
+        "createdAt": "2026-12-11T03:37:09Z",
+        "expiresAt": "2027-01-10T03:37:08Z"
+      },
+      {
+        "id": 16482327652,
+        "name": "asset-raccords-runtime-971e17995462d5c00d217c2c9fe6d5da7486521a",
+        "bytes": 1425656,
+        "apiDigest": "sha256:b9b1961e392e28dfdeaaa7dc896346fd4d3282355b85cf2d4bb3539070fc72de",
+        "expired": false,
+        "createdAt": "2026-12-11T03:24:43Z",
+        "expiresAt": "2027-01-10T03:24:41Z"
+      }
+    ]
+  },
+  "limitations": {
+    "coversOnlyTheseTwoWorkflows": true,
+    "allRepositoryChecksCertified": false,
+    "mainReady": false,
+    "knownSeparateFailure": {
+      "runId": 48704259419,
+      "jobId": 149711297348,
+      "sourceCommit": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+      "error": "ReferenceError: cloneHuntContactRadioV1 is not defined",
+      "scope": "Nine exploration-checkpoint VM tests; a later corrective source requires its own execution and inventory admission."
+    },
+    "laterCorrectiveSourcesCovered": false,
+    "fullCampaignQualified": false,
+    "humanArtReview": false,
+    "artisticFidelityCertified": false,
+    "screenshotsVisuallyReviewed": false,
+    "artifactDigestSource": "GitHub Actions API only",
+    "artifactZipContentsInspected": false,
+    "artifactZipCrcVerified": false,
+    "refsModifiedByThisEvidence": false,
+    "historicalAdmissionOrReceiptRewritten": false
+  }
+}

@@ -1,54 +1,69 @@
 {
   "schemaVersion": 2,
   "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
-  "admittedAtUtc": "2026-12-11T03:06:47Z",
+  "admittedAtUtc": "2026-12-11T03:58:13Z",
   "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
-  "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
-  "sourceTree": "f1b1024f7d4e6dc73785a98c68fe8fe6d3060a75",
+  "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+  "sourceTree": "c4c8f2d6410715f42eb193e3ead2fcf3187bc4f5",
   "inventory": {
     "path": "runtime-inputs.json",
-    "gitBlob": "28036550379f787000772121f18248e99c2481fc",
-    "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a",
+    "gitBlob": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
+    "sha256": "9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a",
     "bytes": 1454379,
     "files": 7507,
-    "entryBytes": 2976931932
+    "entryBytes": 2976932636
   },
   "officialProduction": {
-    "workflowRunId": 48691757118,
-    "jobId": 149668665072,
-    "artifactId": 16479757394,
+    "workflowRunId": 48708418362,
+    "jobId": 149725335122,
+    "artifactId": 16484993063,
     "exitCode": 0,
     "reproduction": "PASS",
     "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
-    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/generator-receipt-from-log.json",
-    "currentCommittedInventoryAdmissionStep": "skipped"
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/generator-receipt-from-log.json",
+    "currentCommittedInventoryAdmissionStep": "skipped in candidate-only source run"
   },
   "independentReview": "root-review.json",
   "independentReviewEvidence": {
-    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/independent-review.json",
-    "gitBlob": "f65334b24f23735dd103870b19f675258d14fc2a",
-    "status": "PASS_INDEPENDENT_RUNTIME_INVENTORY_REVIEW_NOT_ADMISSION"
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/independent-review.json",
+    "gitBlob": "a0dd106e5767913380c3454f16790604cc87924a",
+    "status": "PASS_INDEPENDENT_INCREMENTAL_RUNTIME_INVENTORY_REVIEW_NOT_ADMISSION"
   },
-  "previousCurrentArchive": "bible-continuation-20261210/previous-current-78fea91a/",
+  "incrementalBase": {
+    "admittedSource": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+    "publishingCommit": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+    "inventoryGitBlob": "28036550379f787000772121f18248e99c2481fc",
+    "changedRows": 2,
+    "unchangedRows": 7505,
+    "added": 0,
+    "removed": 0
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-5a4032f9/",
   "targetedGameplayEvidence": {
-    "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
-    "workflowRunId": 48691746996,
-    "jobId": 149668625380,
+    "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "workflowRunId": 48707573335,
+    "jobId": 149722570045,
     "conclusion": "success",
-    "tests": 361,
+    "tests": 372,
     "browserRecipes": 8,
-    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/targeted-evidence.json",
-    "qualificationTransferToPublishingHead": false,
-    "radioGroup": "42 tests include 19 radio, 22 discovery and 1 biomask checkpoint; three radio browser scenes."
+    "packetDiscoveryCheckpointGroup": {
+      "total": 53,
+      "radio": 19,
+      "discovery": 22,
+      "checkpoints": 12
+    },
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/targeted-evidence.json",
+    "qualificationTransferToPublishingHead": false
   },
   "publicationChanges": "Documentation, QA evidence and deterministic workbook only. All 7507 official runtime rows, 3758 declared sources, current-source entries, app/scripts/tests/public/lock and the complete capture-jaw module remain unchanged from sourceCommit. The publishing commit must run its own CI.",
-  "publicationBoundary": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/publication-boundary.json",
+  "publicationBoundary": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/publication-boundary.json",
   "globalQualification": {
     "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "freshPublishingWorkbookNodeCheck": "PENDING_EXACT_PUBLISHING_HEAD_CI",
     "allOpenPullRequestsIntegrated": false,
     "allBiblePointsClosed": false,
     "fullCampaignQualified": false,
     "artworkCertified": false
   },
-  "note": "Separate admission after independent reconstruction and byte-metadata review. The original producer receipt remains NOT_ADMITTED, the four G aliases are archived by exact Git blob identity, and all prior inventories and receipts remain intact. API artifact digests do not claim an independent ZIP/CRC reading."
+  "note": "Separate admission after official reproduction, strict two-row reconstruction and independent native Git blob readback. Original producer receipt remains NOT_ADMITTED. Prior committed inventories, receipts and all four previous-current aliases are preserved by exact Git identity. API artifact digests do not claim independent ZIP/CRC inspection."
 }

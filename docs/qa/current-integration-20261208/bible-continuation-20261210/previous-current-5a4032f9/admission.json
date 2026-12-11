@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "status": "OFFICIAL_INVENTORY_ADMITTED_GLOBAL_CI_PENDING",
+  "admittedAtUtc": "2026-12-11T03:06:47Z",
+  "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+  "sourceTree": "f1b1024f7d4e6dc73785a98c68fe8fe6d3060a75",
+  "inventory": {
+    "path": "runtime-inputs.json",
+    "gitBlob": "28036550379f787000772121f18248e99c2481fc",
+    "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a",
+    "bytes": 1454379,
+    "files": 7507,
+    "entryBytes": 2976931932
+  },
+  "officialProduction": {
+    "workflowRunId": 48691757118,
+    "jobId": 149668665072,
+    "artifactId": 16479757394,
+    "exitCode": 0,
+    "reproduction": "PASS",
+    "receiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "receiptPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/generator-receipt-from-log.json",
+    "currentCommittedInventoryAdmissionStep": "skipped"
+  },
+  "independentReview": "root-review.json",
+  "independentReviewEvidence": {
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/independent-review.json",
+    "gitBlob": "f65334b24f23735dd103870b19f675258d14fc2a",
+    "status": "PASS_INDEPENDENT_RUNTIME_INVENTORY_REVIEW_NOT_ADMISSION"
+  },
+  "previousCurrentArchive": "bible-continuation-20261210/previous-current-78fea91a/",
+  "targetedGameplayEvidence": {
+    "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+    "workflowRunId": 48691746996,
+    "jobId": 149668625380,
+    "conclusion": "success",
+    "tests": 361,
+    "browserRecipes": 8,
+    "path": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/targeted-evidence.json",
+    "qualificationTransferToPublishingHead": false,
+    "radioGroup": "42 tests include 19 radio, 22 discovery and 1 biomask checkpoint; three radio browser scenes."
+  },
+  "publicationChanges": "Documentation, QA evidence and deterministic workbook only. All 7507 official runtime rows, 3758 declared sources, current-source entries, app/scripts/tests/public/lock and the complete capture-jaw module remain unchanged from sourceCommit. The publishing commit must run its own CI.",
+  "publicationBoundary": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-5a4032f9/publication-boundary.json",
+  "globalQualification": {
+    "status": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "allOpenPullRequestsIntegrated": false,
+    "allBiblePointsClosed": false,
+    "fullCampaignQualified": false,
+    "artworkCertified": false
+  },
+  "note": "Separate admission after independent reconstruction and byte-metadata review. The original producer receipt remains NOT_ADMITTED, the four G aliases are archived by exact Git blob identity, and all prior inventories and receipts remain intact. API artifact digests do not claim an independent ZIP/CRC reading."
+}
