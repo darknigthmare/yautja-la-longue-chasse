@@ -3,7 +3,7 @@
   "asOf": "2026-12-11",
   "mainCommit": "47e43fe35612d761af98f25980b3b424db43290c",
   "integrationBase": "d9338db893c5ac937aed83f5053fc651f95e2572",
-  "scope": "Huit lots de continuation sur la source exacte 4cd0a926 : 372/372 tests ciblés, huit recettes navigateur, typage, lints et paquet natif réussis. Le harnais exploration/checkpoints conserve ses onze cas et leurs assertions et utilise les vrais bindings radio avec des fixtures propres à chaque mission. La publication documentaire attend sa CI générale exacte. Cinq P0 radio restent partiels ; aucune campagne complète ni certification artistique 1:1.",
+  "scope": "Dix lots de continuation composés sur la source 75260f801102b16ae8107f506153d3d4a64100f6 : les huit lots historiques sont conservés, puis postes physiques du Flaying Tool V2 et poignet droit Clan Leader V266. Les harnais de rendu hérités et le workflow Bible commun sont corrigés sans modification applicative. La qualification commune des dix lots est PENDING. Les preuves isolées 157 tests postV2 et 138 tests/57 contrôles V266 gardent leurs propres sources. Les deux P0 R7 promus partiels restent limités au seul scope Flaying Tool. Aucune campagne complète ni certification artistique 1:1.",
   "lots": [
     {
       "id": "SYS06-R1-07",
@@ -11,7 +11,7 @@
       "title": "Ajourner et reprendre une audience",
       "state": "partially-implemented",
       "delivered": "Dossier, pièces et témoins conservés; reprise explicite et révision persistante contre les anciennes sauvegardes.",
-      "verification": "Sur 4cd0a926 : groupe tribunal inclus dans les 129 régressions ciblées, huit scénarios/huit captures du panneau réussis ; run 48707573335. Dossier et reprise vérifiés, audience physique hors lot.",
+      "verification": "Historique du scope huit lots : Sur 4cd0a926 : groupe tribunal inclus dans les 129 régressions ciblées, huit scénarios/huit captures du panneau réussis ; run 48707573335. Dossier et reprise vérifiés, audience physique hors lot. Qualification commune des dix lots en attente.",
       "remaining": "Audience physique, parcours naturel complet, équivalence manette/tactile et autres points SYS-06.",
       "evidence": "docs/tribunal-ajournement-sys06-20261210.md"
     },
@@ -19,9 +19,9 @@
       "id": "RESIDENCE-FORGE-V1",
       "priority": "P1",
       "title": "Objets forgés visibles au foyer",
-      "state": "integrated-targeted-ci-pass",
+      "state": "implemented-ci-pending",
       "delivered": "Original à son emplacement enregistré; pièce portée cachée, établi, coffre et déménagement cohérents.",
-      "verification": "Sur 4cd0a926 : groupe résidence inclus dans les 129 régressions ciblées et deux parcours navigateur 1280/390 réussis ; run 48707573335. Meubles, collisions et campagne complète hors lot.",
+      "verification": "Historique du scope huit lots : Sur 4cd0a926 : groupe résidence inclus dans les 129 régressions ciblées et deux parcours navigateur 1280/390 réussis ; run 48707573335. Meubles, collisions et campagne complète hors lot. Qualification commune des dix lots en attente.",
       "remaining": "Art complet des meubles et trophées, collisions/lumières et parcours naturel complet.",
       "evidence": "docs/gameplay/RESIDENCE_FORGE_VISIBLE_V1_2026-12-10.md"
     },
@@ -29,20 +29,20 @@
       "id": "ARSENAL-REFERENCE-V263",
       "priority": "P1",
       "title": "Références Feral, Dek et Crossbolt",
-      "state": "integrated-targeted-ci-pass",
+      "state": "implemented-ci-pending",
       "delivered": "Deux éditions exactes raccordées aux modèles existants; lien Crossbolt corrigé vers le master V280; archive V260 conservée.",
-      "verification": "Sur 4cd0a926 : groupe arsenal inclus dans les 129 régressions ciblées et six scénarios Forge/six captures/58 ressources réussis, aucune erreur ni source modifiée ; run 48707573335.",
-      "remaining": "V264 puisV265 ajoutent neuf autres références. Solde courant :224 références sans illustration/raccord ; Exalted reste ouvert.",
+      "verification": "Historique du scope huit lots : Sur 4cd0a926 : groupe arsenal inclus dans les 129 régressions ciblées et six scénarios Forge/six captures/58 ressources réussis, aucune erreur ni source modifiée ; run 48707573335. Qualification commune des dix lots en attente.",
+      "remaining": "Sur ce source composé 75260f80, le getter catalogue/test V251 conserve 69 raccords logiques / 227 références seules, dont quatre études et 223 manquants. Six études conservées ; Exalted reste ouvert. Les valeurs historiques V265/I5 68/228/224 gardent leur propre source. Campagne/acquisition et art humain 1:1 non qualifiés.",
       "evidence": "docs/official-arsenal-reference-links-v263.md"
     },
     {
       "id": "DEV-CATALOGUE",
       "priority": "P1",
       "title": "Accès et versions des chantiers",
-      "state": "integrated-targeted-ci-pass",
-      "delivered": "34 accès et 16 jalons conservés ; carte V264–V265 étendue aux sept nouveaux noms. Route d’apparence temporaire inchangée ; documents au pin commun 534ca152eb6f1a067e9d03fe0c24c110b846577e.",
-      "verification": "Sur 4cd0a926 : 13 contrôles navigateur, 34 documents au pin 534ca152, zéro image manquante ; run 48707573335. Recherche tentacule campagne/session désambiguïsée ; typage et lints réussis.",
-      "remaining": "La tête de publication garde sa CI générale ; suites des PR non composées hors gel.",
+      "state": "implemented-ci-pending",
+      "delivered": "34 accès, 16 jalons et 34 documents distincts conservés ; deux cartes étendues postV2/V266 sans nouvelle route, ID ou provenance. Pin global des documents 36f57f053426b37d22a29c24d566822d1e07a097, distinct du commit Dev b3feaf7e.",
+      "verification": "34 documents réguliers relus au pin normDocs 36f ; 32 accès et 14 jalons strictement identiques. Dernière recette du scope huit : 13 contrôles sur I5. La recette commune dix lots avec ce nouveau pin reste PENDING.",
+      "remaining": "Validation commune des dix lots, navigation, recherches et retour aux filtres sur le nouveau pin Dev en attente ; aucune CI antérieure transférée.",
       "evidence": "docs/qa/dev-catalogue-integration-20261210/README.md"
     },
     {
@@ -51,7 +51,7 @@
       "title": "Contacts radio natifs, reçus et reprise",
       "state": "partially-implemented",
       "delivered": "Premier saut entre vrais acteurs radio : observation figée, délai, ACK distinct, âge conservé, voix audible séparée et checkpoint validé par les deux codecs.",
-      "verification": "Sur 4cd0a926 : 53/53 tests du groupe paquets/découverte/checkpoints (19 radio, 22 découverte et 12 checkpoints) et trois scénarios radio réussis ; run 48707573335. Onze cas exploration/checkpoints gardent leurs assertions, avec vrais bindings radio et fixtures de mission cohérentes.",
+      "verification": "Historique du scope huit lots : Sur 4cd0a926 : 53/53 tests du groupe paquets/découverte/checkpoints (19 radio, 22 découverte et 12 checkpoints) et trois scénarios radio réussis ; run 48707573335. Onze cas exploration/checkpoints gardent leurs assertions, avec vrais bindings radio et fixtures de mission cohérentes. Qualification commune des dix lots en attente.",
       "remaining": "AUD07, graphes/relais, réserve finie, rencontre complète deux postes et recyclage au-delà du plafond64 restent ouverts; pas de progression hors ligne.",
       "evidence": "docs/hunt-contact-radio-sys17-v1-20261210.md"
     },
@@ -59,34 +59,65 @@
       "id": "FIELD-TOOL-SERVICE-V1",
       "priority": "P1",
       "title": "Dépôt et remise du Flaying Tool",
-      "state": "integrated-targeted-ci-pass",
+      "state": "implemented-ci-pending",
       "delivered": "Deux matières payées une fois; propriété conservée, outil indisponible pendant dépôt, trois gestes confirmés, pause/reprise et renfort seulement à la remise; vrai writer protège la commande.",
-      "verification": "Sur 96769345 : 147/147 tests et deux parcours 1280/390 réussis (run 48667315890). Sur 4cd0a926 : 147 régressions natives/storage et recette navigateur V1 réussies ; run 48707573335, typage et lints réussis.",
-      "remaining": "AUD08 universelle et identité individuelle des exemplaires non couvertes. Service V1 commun aux postes admis. PR 326 postes physiques V2 draft à 8782a989, hors gel de huit lots ; ses preuves ne sont pas attribuées à 4cd.",
+      "verification": "Historique du scope huit lots : Sur 96769345 : 147/147 tests et deux parcours 1280/390 réussis (run 48667315890). Sur 4cd0a926 : 147 régressions natives/storage et recette navigateur V1 réussies ; run 48707573335, typage et lints réussis. Qualification commune des dix lots en attente.",
+      "remaining": "AUD08 universelle et identité individuelle des exemplaires non couvertes. API pure V1 compatible conservée ; les postes physiques V2 sont décrits dans un lot distinct, avec qualification commune des dix lots encore PENDING.",
       "evidence": "docs/gameplay/field-tool-service-v1-20261210.md"
     },
     {
       "id": "ARSENAL-REFERENCE-V264",
       "priority": "P1",
       "title": "Anubis Eye of Ra et Ahab trois lames",
-      "state": "integrated-targeted-ci-pass",
+      "state": "implemented-ci-pending",
       "delivered": "Deux liens vers masters existants de l’édition exacte. Exalted refusé : le master et sa référence ne confirment qu’une lame. Aucun PNG ou statut artistique changé.",
-      "verification": "Sur cb35bd61 : 28/28 tests et quatre scénarios/huit captures réussis (run 48671559689). Sur 4cd0a926 : six tests de références et quatre scénarios/huit captures/61 ressources réussis, sans erreur HTTP, image manquante ni source modifiée ; run 48707573335.",
-      "remaining": "V265 porte le solde courant à224 références sans illustration/raccord. Six études conservées, quatre non raccordées ; Exalted reste ouvert. Campagne et art non qualifiés.",
+      "verification": "Historique du scope huit lots : Sur cb35bd61 : 28/28 tests et quatre scénarios/huit captures réussis (run 48671559689). Sur 4cd0a926 : six tests de références et quatre scénarios/huit captures/61 ressources réussis, sans erreur HTTP, image manquante ni source modifiée ; run 48707573335. Qualification commune des dix lots en attente.",
+      "remaining": "Sur ce source composé 75260f80, le getter catalogue/test V251 conserve 69 raccords logiques / 227 références seules, dont quatre études et 223 manquants. Six études conservées ; Exalted reste ouvert. Les valeurs historiques V265/I5 68/228/224 gardent leur propre source. Campagne/acquisition et art humain 1:1 non qualifiés.",
       "evidence": "docs/official-arsenal-reference-links-v264.md"
     },
     {
       "id": "ARSENAL-REFERENCE-V265",
       "priority": "P1",
       "title": "Sept références et placements natifs",
-      "state": "integrated-targeted-ci-pass",
+      "state": "implemented-ci-pending",
       "delivered": "Witch, Lasershot, Viper droite/gauche, Kwei, Cleopatra et Clan Leader reliés aux masters existants ; trois doublons évités. Empreinte, bounds, pivots et attaches requis ; aucun PNG, modèle, statistique ou statut artistique modifié.",
-      "verification": "Sur 81031fed : 38/38 tests, typage et lint, 14 scénarios/28 captures réussis (run 48682230730). PR 325 fusionnée en phase 2 par 7812b982. Sur 4cd0a926 : dix tests de références V265 et 14 scénarios/28 captures/90 ressources réussis ; run 48707573335.",
-      "remaining": "224 références sans illustration/raccord et quatre études non raccordées ; six études conservées. Exalted sans paire confirmée. Famille d’armes préparée, armure désactivée, visibilité DOM sans mesure d’occlusion ; pas de campagne/acquisition ni revue artistique.",
+      "verification": "Historique du scope huit lots : Sur 81031fed : 38/38 tests, typage et lint, 14 scénarios/28 captures réussis (run 48682230730). PR 325 fusionnée en phase 2 par 7812b982. Sur 4cd0a926 : dix tests de références V265 et 14 scénarios/28 captures/90 ressources réussis ; run 48707573335. Qualification commune des dix lots en attente.",
+      "remaining": "Sur ce source composé 75260f80, le getter catalogue/test V251 conserve 69 raccords logiques / 227 références seules, dont quatre études et 223 manquants. Six études conservées ; Exalted reste ouvert. Les valeurs historiques V265/I5 68/228/224 gardent leur propre source. Campagne/acquisition et art humain 1:1 non qualifiés.",
       "evidence": "docs/official-arsenal-reference-links-v265.md"
+    },
+    {
+      "id": "FIELD-TOOL-PHYSICAL-POST-V2",
+      "priority": "P0",
+      "title": "Dépôt et remise au poste physique",
+      "state": "implemented-ci-pending",
+      "delivered": "Dépôt, travail et remise liés à l’un des trois postes physiques : forge profonde, marché et armurerie personnelle. Reçu V161, instance, coque React et proximité revalidés ; anciennes commandes reprises explicitement sans nouveau coût ni perte du travail. Checkpoint confirmé avant ouverture des services Homeworld, même après un salut déjà reçu ; refus du stockage garde le dialogue.",
+      "verification": "Source isolée 8782a9898e3e9e8f8746c972a44dd0ea3d005c02 : run 48700772192/job 149699497674, 157/157 tests, typage, lint et navigateur PASS. Panneau/callback extraits, vrai writer/localStorage et checkpoint Homeworld préparé. Aucun transfert de ce PASS à la composition commune dix lots.",
+      "remaining": "AUD08 universelle ouverte ; ClanShip indisponible sans observateur. Pas de parcours GameClient/pont/trajet complet. L’opener AST utilise marche/planner/collisions/writer natifs avec adaptateur onProgress du harnais. SYS08-R6-08 et SYS09-R3-03 restent partiels au seul scope Flaying Tool/entretien/devis-paiement revalidé.",
+      "evidence": "docs/gameplay/field-tool-post-v2.md"
+    },
+    {
+      "id": "CLAN-LEADER-RIGHT-WRIST-V266",
+      "priority": "P1",
+      "title": "Tentacule Clan Leader au poignet droit",
+      "state": "implemented-ci-pending",
+      "delivered": "Montage exclusif gauche/droite du même tentacule ; champ clanLeaderTentacleMountV264 persistant, absent = gauche historique. Master entier jusqu’au décodage des sept pièces, passe lointaine 24 peinte avant le torse réel et owner armBackLower dans DOM/HuntCanvas/traversal. Deux épaules sans adaptateur ; règles Exalted V264 et adaptateur V280 conservées. Aucun PNG, arme physique, statistique ou acquisition ajouté.",
+      "verification": "Source isolée 67a26f2a5497ce3f5a810d02876358d5f003a810 : run 48709362258/job 149728467216, 138/138 tests, typage global et lint ; 57 contrôles Chromium, 12 captures, 240 ressources, zéro erreur/image manquante/HTTP/source modifiée. Aucun transfert à la qualification commune dix lots.",
+      "remaining": "Poses/états préparés, vrais Forge/renderers, normalizeSave et localStorage ; pas de writer GameClient complet ni campagne intégrale. Inventaire/emport/acquisition existants conservés. Art generated-unvalidated, sans certification humaine 1:1 ni mesure de performance. Le +1 est un raccord logique au master existant, pas une nouvelle source illustrée.",
+      "evidence": "docs/clan-leader-right-wrist-v266.md"
     }
   ],
   "sourcePRs": [
+    {
+      "id": "#327",
+      "title": "Clan Leader : poignet droit exclusif, chargement complet et occlusion arrière (V266)",
+      "head": "67a26f2a5497ce3f5a810d02876358d5f003a810",
+      "state": "open",
+      "draft": true,
+      "base": "codex/bible-continuation-phase2-20261210",
+      "baseHead": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+      "composition": "Source V266 67a qualifiée isolément et composée dans l’ascendance de ce pin Dev ; PR encore ouverte, CI commune dix lots PENDING, aucune fusion main déclarée.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/327"
+    },
     {
       "id": "#326",
       "title": "Forge : dépôt et remise du Flaying Tool au poste physique",
@@ -95,7 +126,7 @@
       "draft": true,
       "base": "codex/bible-continuation-phase2-20261210",
       "baseHead": "1c3aba1c86959b0820d27523ab14ccc88dc830ac",
-      "composition": "Postes physiques V2 en draft à 8782a989, hors gel des huit lots ; aucun code ni résultat V2 attribué à 4cd ou à sa publication documentaire.",
+      "composition": "Source postV2 8782 qualifiée isolément et composée dans l’ascendance de ce pin Dev ; PR encore ouverte, CI commune dix lots PENDING, aucune fusion main déclarée.",
       "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/326"
     },
     {
@@ -103,191 +134,225 @@
       "title": "Arsenal : sept références raccordées et placements natifs vérifiés V265",
       "head": "81031fed1b67b2c51f25f69ed5bf0413f417c9ba",
       "state": "merged",
-      "composition": "Fusionnée uniquement dans codex/bible-continuation-phase2-20261210 par 7812b9822e18cae3b763a12efd58b94fd13234d3 ; main et publication via PR 321 en attente.",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/325",
       "draft": false,
       "base": "codex/bible-continuation-phase2-20261210",
       "baseHead": "e3d1429aeec95a88b6065b14419d67d808d7ac2e",
-      "mergeCommit": "7812b9822e18cae3b763a12efd58b94fd13234d3"
+      "mergeCommit": "7812b9822e18cae3b763a12efd58b94fd13234d3",
+      "composition": "Fusionnée uniquement dans codex/bible-continuation-phase2-20261210 par 7812b9822e18cae3b763a12efd58b94fd13234d3 ; main et publication via PR 321 en attente.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/325"
     },
     {
       "id": "#324",
       "title": "Réserve : grands secteurs et largage 2D ; anatomie et établi corrigés",
       "head": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
       "state": "open",
-      "composition": "Suite observée, non composée ; audit des chevauchements conservé.",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/324",
       "draft": true,
       "base": "integration/resume-github-3-20261210",
-      "baseHead": "a7fc0084ca74bf8974ec9629da40019b8034bb28"
+      "baseHead": "a7fc0084ca74bf8974ec9629da40019b8034bb28",
+      "composition": "Suite observée, non composée ; audit des chevauchements conservé.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/324"
     },
     {
       "id": "#323",
       "title": "Complète les vues FPS : canon, acquisition réelle et arsenal natif",
       "head": "304340431fb143bdad4a5c0a8c1d98c317162744",
       "state": "open",
-      "composition": "Suite actuelle non déclarée intégrée",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/323",
       "draft": true,
       "base": "main",
-      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c"
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
+      "composition": "Suite actuelle non déclarée intégrée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/323"
     },
     {
       "id": "#322",
       "title": "Planètes : orbites, régions et faune persistante",
       "head": "71c55f15722b0b7cad3264535c14950b07da59b7",
       "state": "open",
-      "composition": "Suite planètes actuelle non composée ; ses destinations ne deviennent pas jouables par ce suivi.",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322",
       "draft": true,
       "base": "main",
-      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c"
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
+      "composition": "Suite planètes actuelle non composée ; ses destinations ne deviennent pas jouables par ce suivi.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322"
     },
     {
       "id": "#321",
       "title": "Bible : huit lots natifs, catalogue /dev et inventaire admis",
-      "head": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+      "head": "821a91f9801583955348a1dfeef1d238adf35dc6",
       "state": "open",
-      "composition": "PR draft sur I3 971e1799 au snapshot ; huit lots qualifiés séparément sur 4cd0a926, avec correction du harnais exploration/checkpoints. La nouvelle publication attend admission séparée puis CI générale exacte.",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/321",
       "draft": true,
       "base": "main",
-      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c"
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
+      "composition": "PR du scope huit lots, tête I5 821a91f9 au snapshot. La composition détachée dix lots est distincte et attend sa qualification commune.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/321"
     },
     {
       "id": "#320",
       "title": "Dev : 27 accès, huit chantiers suivis et retour aux filtres",
       "head": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
       "state": "open",
-      "composition": "Port ciblé du catalogue; PR entière non déclarée fusionnée",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/320",
       "draft": true,
       "base": "main",
-      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c"
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
+      "composition": "Port ciblé du catalogue; PR entière non déclarée fusionnée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/320"
     },
     {
       "id": "#319",
       "title": "Biomask : cycle physique, dégâts, réseau et persistance campagne",
       "head": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
       "state": "open",
-      "composition": "Suite actuelle non déclarée intégrée",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/319",
       "draft": false,
       "base": "main",
-      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c"
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
+      "composition": "Suite actuelle non déclarée intégrée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/319"
     },
     {
       "id": "#318",
       "title": "Personnages modulaires V258–V265 : Clan Leader, portage Canopy et utilitaires",
       "head": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
       "state": "open",
-      "composition": "Sept raccords ciblés de 8653b2c4 composés via V265/PR 325 ; suite courante d64af654 et V266/Clan Leader droite hors gel. Montage gauche de 4cd identique à 5a.",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/318",
       "draft": true,
       "base": "main",
-      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c"
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
+      "composition": "Sept raccords ciblés via V265/PR325, puis montage droit ciblé via V266/PR327 dans cette composition. La tête courante de la PR318 entière reste non déclarée intégrée.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/318"
     },
     {
       "id": "#317",
       "title": "V282 — Anatomies de proies, prélèvements variés et victoires avec trophée",
       "head": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
       "state": "open",
-      "composition": "Tête déjà ancêtre de d933",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/317",
       "draft": true,
       "base": "main",
-      "baseHead": "c8345f74a01ef491f1145fd20d71f72c0cf04766"
+      "baseHead": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+      "composition": "Tête déjà ancêtre de d933",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/317"
     },
     {
       "id": "#316",
       "title": "Biomasks : essais sans équipement, reprises d’images et audit de couverture",
       "head": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd",
       "state": "open",
-      "composition": "Tête déjà ancêtre de d933",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/316",
       "draft": true,
       "base": "main",
-      "baseHead": "c8345f74a01ef491f1145fd20d71f72c0cf04766"
+      "baseHead": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+      "composition": "Tête déjà ancêtre de d933",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/316"
     },
     {
       "id": "#315",
       "title": "Parcours de vie V10 : recherche spatiale de Saal, mémoire et succession",
       "head": "6ca7b965a291f98d40f6da19bf171826146d69cb",
       "state": "open",
-      "composition": "Suite V10 non composée ; le candidat conserve son jalon V5 antérieur.",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/315",
       "draft": true,
       "base": "main",
-      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c"
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
+      "composition": "Suite V10 non composée ; le candidat conserve son jalon V5 antérieur.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/315"
     },
     {
       "id": "#314",
       "title": "Réserve V8 — filet articulé, faunes, cadrage natif et inventaire vérifié",
       "head": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
       "state": "open",
-      "composition": "Suite Réserve V8 non composée ; le candidat conserve sa Réserve V5.",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/314",
       "draft": false,
       "base": "main",
-      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c"
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
+      "composition": "Suite Réserve V8 non composée ; le candidat conserve sa Réserve V5.",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/314"
     },
     {
       "id": "#312",
       "title": "PHG V278–V284 : voix continues, équipements actifs et statuts Isles",
       "head": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
       "state": "open",
-      "composition": "Suite actuelle non déclarée intégrée",
-      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/312",
       "draft": true,
       "base": "main",
-      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c"
+      "baseHead": "47e43fe35612d761af98f25980b3b424db43290c",
+      "composition": "Suite actuelle non déclarée intégrée",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/312"
     }
   ],
   "limits": [
-    "Qualification ciblée exacte 4cd0a9263d544f9c2226be2bee4a39a61612572f : run 48707573335/job 149722570045, 372/372 tests, huit recettes navigateur, typage complet, lints stricts, paquet natif et sept calibrations réussis.",
-    "La tête de publication documentaire est une autre tête Git : sa CI générale et son nouveau contrôle Node du classeur restent en attente. Les résultats 4cd et les anciens résultats 5a/I3 gardent leurs sources exactes.",
-    "Catalogue /dev : 34 accès, 16 jalons, 13 contrôles navigateur et 34 documents au pin 534ca152eb6f1a067e9d03fe0c24c110b846577e ; zéro image manquante. Route d’apparence temporaire conservée.",
-    "Le groupe paquets/découverte/checkpoints passe 53 tests : 19 radio, 22 découverte et 12 checkpoints (un biomask plus onze exploration/reprise). Les trois scènes radio passent ; les cinq P0 SYS17-R2-01/02/03/05/10 restent partiels. AUD07, graphes/relais, réserve finie et rencontre complète restent ouverts.",
-    "V264 reste qualifié sur cb35bd61 ; V265 sur 81031fed avec 38 tests/14 scènes/28 captures et PR 325 fusionnée dans la phase 2 par 7812b982. Partition : 68 raccords/228 références seules, quatre études non raccordées et 224 manquants ; six études conservées, Exalted ouvert.",
-    "Paquet natif sur 4cd : 62 modèles, 63 kits, 70 vues et 233 pièces ; sept calibrations réussies. Capture-jaw et ses 19 éléments récursifs restent inchangés : copié dans le paquet, non raccordé au jeu. Les 303 PNG natifs ne le qualifient pas.",
-    "Le harnais VM exploration/checkpoints importe les vrais helpers radio et initialise rites, écosystème, radio et identité de mission cohérents, y compris les deux cas ice. Ses onze cas et toutes leurs assertions restent inchangés. Depuis 5a, seules ce harnais et sa commande Bible diffèrent dans les entrées runtime ; app/public restent identiques.",
-    "Les PR sont une photo GitHub au 2026-12-11T03:49:54Z. Postes physiques V2/PR 326 et V266/Clan Leader droite restent hors gel ; autres suites ouvertes non composées, sans promotion implicite vers main.",
-    "Le CSV R7 inchangé fournit directement 246 exigences : 139 P0, 79 P1, 28 P2 ; 240 not-implemented et six partially-implemented dans ce seul registre d’approfondissement. Les huit IDs de lots et les quatre onglets restent conservés.",
-    "Producteur officiel source 4cd : run 48708418362/job 149725335122, 7 507 entrées/2 976 932 636 octets ; JSON 1 454 379 octets, SHA256 9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a, reproduction PASS. Reçu CANDIDATE_GENERATED_NOT_ADMITTED préservé, admission séparée après revue indépendante.",
-    "Les quatre alias précédents de source admise 5a/publiés par I3 sont archivés sous previous-current-5a4032f9 avec leurs blobs exacts ; tous les anciens inventaires et reçus restent intacts. La preuve fraîche I3 conserve son vrai Next/HTTP/browser PASS et ses échecs du vieux harnais. Digests ZIP issus de l’API GitHub, sans lecture indépendante ZIP/CRC revendiquée.",
-    "Aucune campagne complète ni validation artistique humaine n’est certifiée ; captures et raccords de références ne constituent pas une fidélité artistique 1:1."
+    "Qualification commune des dix lots : PENDING. Le codeCheckpoint/sourceRef 75260f801102b16ae8107f506153d3d4a64100f6 est le parent source du futur commit metadata, enfant des corrections de harnais hérités et du workflow Bible commun ; aucun SHA de ce book ne se référence lui-même. Ces corrections ne sont pas déclarées exécutées par la création du livre.",
+    "Preuves historiques huit lots conservées : I5 821a91f9 a son Bible372/8, Node220535 et son vrai Next/HTTP/navigateurs bornés. Ces résultats ne qualifient pas la nouvelle composition dix lots ; aucune validation globale de la Bible ou de l’art n’en découle.",
+    "PostV2 source8782 :157/157 tests, typage, lint et navigateur propres. Panneau/callback extraits et vrai writer/localStorage, checkpoint Homeworld préparé ; pas de parcours GameClient/pont/trajet complet. API V1 reste compatible et ClanShip sans observateur reste indisponible.",
+    "V266 source67a :138/138 tests et57 contrôles Chromium,12 captures/240 ressources, propres à cette source. Poses/anatomies préparées ; pas de writer GameClient complet, acquisition/campagne intégrale ni revue artistique humaine.",
+    "Catalogue au source composé 75260f80 : getter hunterCustomizationCoverageTotalsV258()/test V251,69 raccords logiques/227 références seules/4 études/223 manquants ; six études conservées, Exalted ouvert. Le +1 V266 réutilise un master existant sans PNG, arme physique ou nouvelle source illustrée. Les anciens68/228/224 restent historiques au scope V265/I5.",
+    "Le compte natif des sources reste distinct du catalogue :62 modèles/63 kits/70 vues/233 pièces ; aucun nouveau modèle physique ni PNG apporté par V266. L’export et ses calibrations communs dix lots restent à vérifier.",
+    "Le vrai CSV R7 de67812 octets/BOM est lu directement :246 exigences,139P0/79P1/28P2,238 not-implemented et8 partially-implemented. Deux champs de statut changent seulement : SYS08-R6-08 et SYS09-R3-03, partiels au seul scope Flaying Tool/entretien/devis-paiement revalidé ; AUD08 universelle reste ouverte.",
+    "Dev conserve34 accès/16 jalons/34 documents réguliers au pin normDocs36f57f053426b37d22a29c24d566822d1e07a097. Les32 autres accès/14 autres jalons, routes/IDs/provenances restent inchangés. Le commit Dev b3feaf7e est distinct de ce pin documentaire ; recette commune encore PENDING.",
+    "Le manifeste de3778 entrées est hérité du source final Dev. Aucun inventaire officiel de cette composition dix lots n’est généré ou admis par la création de ce book ; les anciennes admissions et reçus gardent leurs propres sources/statuts.",
+    "Les cinq P0 radio et SYS06-R1-07 restent partiels ; le groupe historique de53 comprend19 radio/22 découverte/12 checkpoints. Les deux nouveaux P0 ne sont pas clos globalement. Aucune autre exigence R7 n’est promue.",
+    "Capture-jaw reste un module copié sans raccordement au jeu ; les303 PNG natifs ne le qualifient pas. Les contrôles et captures préparés ne certifient ni fidélité1:1, performance/hardware ni campagne complète.",
+    "Les PR sont une photo datée au 2026-12-11T05:06:06Z ; les têtes et preuves isolées ne sont pas promues vers main par ce suivi. Toute qualification commune dix lots attend les vrais résultats sur sa future tête exacte."
   ],
-  "reviewedAtUtc": "2026-12-11T03:58:13Z",
-  "codeCheckpoint": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
-  "devCheckpoint": "8394eecdd63edcaca5245fcf2cb218221564aae2",
-  "sourcePRsAsOfUtc": "2026-12-11T03:49:54Z",
+  "reviewedAtUtc": "2026-12-11T05:30:31.677Z",
+  "codeCheckpoint": "75260f801102b16ae8107f506153d3d4a64100f6",
+  "devCheckpoint": "b3feaf7e9510810f49d49f41ab4582b7cc8fd9e2",
+  "sourcePRsAsOfUtc": "2026-12-11T05:06:06Z",
   "bibleRegistry": {
     "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv",
     "tasks": 246,
-    "sourceRowsReadDirectly": true
+    "sourceRowsReadDirectly": true,
+    "sourceCsvGitBlob": "af17068cf0459e26101f760f3ecfe476eaf8045e",
+    "sourceCsvBytes": 67812,
+    "statuses": {
+      "not-implemented": 238,
+      "partially-implemented": 8
+    },
+    "changedRequirementIds": [
+      "SYS08-R6-08",
+      "SYS09-R3-03"
+    ],
+    "changedScope": "Flaying Tool only"
   },
   "qualification": {
-    "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
-    "targetedRunId": 48707573335,
-    "targetedJobId": 149722570045,
-    "testsPassed": 372,
-    "browserRecipes": 8,
-    "typecheck": "success",
-    "lint": "success",
-    "nativePackage": "success",
-    "packetDiscoveryCheckpointGroup": {
-      "tests": 53,
-      "radio": 19,
-      "discovery": 22,
-      "checkpoints": 12
+    "status": "PENDING_COMMON_TEN_LOT_CI",
+    "sourceCommit": "75260f801102b16ae8107f506153d3d4a64100f6",
+    "commonLots": 10,
+    "testsPassed": null,
+    "browserRecipes": null,
+    "typecheck": "PENDING",
+    "lint": "PENDING",
+    "nativePackage": "PENDING",
+    "nodeWorkbookCheck": "PENDING_COMMON_SOURCE_CI",
+    "noQualificationTransfer": true,
+    "historicalEight": {
+      "sourceCommit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "bibleRunId": 48710763478,
+      "tests": 372,
+      "browserRecipes": 8,
+      "sourceBounded": true,
+      "globalQualificationTransferred": false
     },
-    "evidence": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/targeted-evidence.json",
-    "publishingHeadGlobalCi": "PENDING_EXACT_PUBLISHING_HEAD_CI",
-    "freshPublishingWorkbookNodeCheck": "PENDING_EXACT_PUBLISHING_HEAD_CI",
+    "isolatedPost": {
+      "sourceCommit": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
+      "runId": 48700772192,
+      "jobId": 149699497674,
+      "tests": 157
+    },
+    "isolatedWrist": {
+      "sourceCommit": "67a26f2a5497ce3f5a810d02876358d5f003a810",
+      "runId": 48709362258,
+      "jobId": 149728467216,
+      "tests": 138,
+      "browserChecks": 57
+    },
+    "fullCampaignQualified": false,
     "allBiblePointsClosed": false,
-    "artworkCertified": false
+    "artworkCertified": false,
+    "harnessCorrection": {
+      "sourceCommit": "75260f801102b16ae8107f506153d3d4a64100f6",
+      "pathsChanged": 5,
+      "applicationFilesChanged": false,
+      "commonExecution": "PENDING"
+    }
   },
-  "sourceCorrection": {
+  "sourceRef": "75260f801102b16ae8107f506153d3d4a64100f6",
+  "devDocumentSourceCommit": "36f57f053426b37d22a29c24d566822d1e07a097",
+  "historicalEightSourceCorrection": {
     "paths": [
       "tests/hunt-exploration-save-runtime.test.mjs",
       ".github/workflows/bible-continuation-20261210.yml"
@@ -296,5 +361,18 @@
     "applicationFilesChanged": false,
     "existingTestsIncluded": 11,
     "assertionsRetained": true
+  },
+  "catalogueTotals": {
+    "sourceCommit": "75260f801102b16ae8107f506153d3d4a64100f6",
+    "getter": "hunterCustomizationCoverageTotalsV258",
+    "module": "app/game/hunterCustomizationCoverageV249.ts",
+    "moduleGitBlob": "beded2ad49cf74243362d394417a72292712b78a",
+    "sourceTestGitBlob": "e08c7fe1c86fd97ca529d6157d890838a52dfa11",
+    "arsenalReferenceCount": 69,
+    "referenceOnlyCount": 227,
+    "producedStudyCount": 4,
+    "missingArtCount": 223,
+    "commonRuntimeQualification": "PENDING",
+    "referenceCount": 407
   }
 }
