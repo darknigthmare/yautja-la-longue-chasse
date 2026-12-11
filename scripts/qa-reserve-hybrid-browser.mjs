@@ -26,13 +26,17 @@ const bundled=new Map(bundle.outputFiles.map(file=>['/'+path.basename(file.path)
 const html='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Réserve · Recette interface</title><link rel="stylesheet" href="/app.css"><style>:root{--font-display:"Arial Narrow","Segoe UI",sans-serif;--font-body:Inter,ui-sans-serif,system-ui,sans-serif}html,body{margin:0;background:#070d0c;color:#edf2e8}button,input,select{font:inherit}</style></head><body><div id="root"></div><script type="module" src="/app.js"></script></body></html>';
 const mime={'.html':'text/html;charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const publicRoot=path.join(root,'public');
+const assetHashes={},changedAssets=[];
 const server=createServer(async(request,response)=>{
  const pathname=decodeURIComponent(new URL(request.url,'http://127.0.0.1').pathname);
  if(pathname==='/'){response.writeHead(200,{'Content-Type':mime['.html']});response.end(html);return;}
  if(bundled.has(pathname)){response.writeHead(200,{'Content-Type':mime[path.extname(pathname)]});response.end(bundled.get(pathname));return;}
  const file=path.resolve(publicRoot,'.'+pathname);
  if(!pathname.startsWith('/game/')||!file.startsWith(publicRoot+path.sep)){response.writeHead(404);response.end();return;}
- try{const data=await fs.readFile(file);response.writeHead(200,{'Content-Type':mime[path.extname(file)]??'application/octet-stream','Cache-Control':'no-store'});response.end(data);}
+ try{const data=await fs.readFile(file),digest=createHash('sha256').update(data).digest('hex');
+  if(assetHashes[pathname]&&assetHashes[pathname]!==digest)changedAssets.push(pathname);
+  assetHashes[pathname]??=digest;
+  response.writeHead(200,{'Content-Type':mime[path.extname(file)]??'application/octet-stream','Cache-Control':'no-store'});response.end(data);}
  catch{response.writeHead(404);response.end('Missing native asset');}
 });
 await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
@@ -46,7 +50,7 @@ const browser=await chromium.launch({...(process.env.RESERVE_QA_CHROMIUM?{execut
 const sourceHashes={};
 const inspectedSources=new Set(['app/game/GameClient.tsx','scripts/qa-reserve-hybrid-browser.mjs',
  'scripts/lib/qa-reserve-deployment-browser-v1.mjs',
- ...Object.keys(bundle.metafile.inputs).filter(name=>/^app\/game\/(?:systems\/)?[Rr]eserveHunt/.test(name)||/^tests\/(?:browser|helpers)\/reserve-hunt/.test(name))]);
+ ...Object.keys(bundle.metafile.inputs).filter(name=>/^(?:app|tests|public)\//.test(name))]);
 for(const name of [...inspectedSources].sort())
  sourceHashes[name]=createHash('sha256').update(await fs.readFile(path.join(root,name))).digest('hex');
 let page=await browser.newPage({viewport:{width:1440,height:900}});
@@ -598,7 +602,8 @@ try {
   &&window.__reserveQa.view.state.captives[0].status==='stasis'&&window.__reserveQa.view.state.captives[0].recaptures===1
   &&window.__reserveQa.view.state.history.length===1,diveCaptiveId));
  check('No browser exceptions',errors.length===0);check('Every requested native asset is available',missing.length===0);
- await fs.writeFile(out+'/report.json',JSON.stringify({scope:'Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.',viewports:[[1440,900],[1440,1400],[390,844],[360,800]],sourceHashes,terrainMetrics,aerialMetrics,deploymentTransitions,resourceSamples,checks,errors,missing},null,2));
+ check('Requested native assets retain the same bytes throughout the journey',changedAssets.length===0);
+ await fs.writeFile(out+'/report.json',JSON.stringify({scope:'Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.',viewports:[[1440,900],[1440,1400],[390,844],[360,800]],sourceHashes,assetHashes,changedAssets,terrainMetrics,aerialMetrics,deploymentTransitions,resourceSamples,checks,errors,missing},null,2));
  console.log(JSON.stringify({passed:checks.length,errors,missing}));
 } catch(error){
  await apply().catch(()=>{});
@@ -606,7 +611,7 @@ try {
   const active=window.__reserveQa?.view.state.active;
   return active?{tick:active.tick,prey:active.prey.map(prey=>({id:prey.id,x:prey.x,y:prey.y,status:prey.status,scene:active.hybrid?.actors[prey.id]?.sceneId,z:active.hybrid?.actors[prey.id]?.z}))}:null;
  }).catch(()=>null);
- await fs.writeFile(out+'/failure.json',JSON.stringify({error:error.message,checks,errors,missing,resourceSamples,aerialMetrics,deploymentTransitions,state:await getState().catch(()=>null),checkpointActors},null,2));
+ await fs.writeFile(out+'/failure.json',JSON.stringify({error:error.message,checks,errors,missing,sourceHashes,assetHashes,changedAssets,resourceSamples,aerialMetrics,deploymentTransitions,state:await getState().catch(()=>null),checkpointActors},null,2));
  await page.screenshot({path:out+'/failure.png'}).catch(()=>{});console.error(error);process.exitCode=1;
 }
 finally{clearInterval(resourceTimer);await browser.close();await new Promise(resolve=>server.close(resolve));}

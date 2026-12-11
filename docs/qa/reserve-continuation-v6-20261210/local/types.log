@@ -1,0 +1,20 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Checked app/game/EarthDuelHunterV6.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/EarthDuelSceneV208.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/EndgamePanelV213.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/ReserveHuntActorArtV5.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/ReserveHuntFieldV2.tsx: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveCaptivityCueV6.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntArtCanvasV5.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveHuntArtPresentationV5.ts: 0 syntactic, 0 semantic diagnostics
+Checked app/game/systems/reserveOriginalFaunaMotionV6.ts: 0 syntactic, 0 semantic diagnostics
+Checked tests/browser/reserve-captive-readability-v6.fixture.tsx: 0 syntactic, 0 semantic diagnostics
+Checked tests/browser/reserve-endgame-hunter-v6-fixture.tsx: 0 syntactic, 0 semantic diagnostics
+Checked tests/browser/reserve-original-fauna-v6.fixture.tsx: 0 syntactic, 0 semantic diagnostics
+{
+  "status": "PASS_SCOPED",
+  "checkedTargets": 12,
+  "sourceFiles": 1627,
+  "diagnostics": []
+}

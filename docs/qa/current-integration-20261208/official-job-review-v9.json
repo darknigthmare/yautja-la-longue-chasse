@@ -1,0 +1,41 @@
+{
+  "runId": 48768225846,
+  "jobId": 149925348970,
+  "attempt": 1,
+  "jobStatus": "completed",
+  "jobConclusion": "failure",
+  "officialGeneration": "PASS",
+  "officialReproduction": "PASS",
+  "exactCurrentSourceCheck": {
+    "result": "PASS_CURRENT_SOURCE_INPUTS",
+    "sourceRef": "b1b95cb70b925251f4edcd374646c47f3459d24c",
+    "files": 6405,
+    "bytes": 203476632,
+    "inventorySha256": "c21873fe339624fe5f7af1826a9a99f1059e566ca2a1a72aa67736afe0501981",
+    "currentSourceCovered": true,
+    "runtimeExecuted": false,
+    "historicalInventoryRewritten": false
+  },
+  "artifactUpload": "PASS",
+  "generationOnlyBoundaryBypassUsed": false,
+  "failedSteps": [
+    {
+      "name": "Require the committed current inventory to match the official generator",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 13
+    }
+  ],
+  "inventoryGateFailure": {
+    "expectedAdmittedSha256": "300fa98fe638680702a7dd7ddd4b625a441a05a0ad267ef27bd102ad633a3a1c",
+    "actualCandidateSha256": "0a245632fc475cf9041159fcc271c99aabc48e9da2e1d1aece98d238ac30cd57",
+    "matchesReviewedInventoryDelta": true
+  },
+  "decodedJobLog": {
+    "path": "outputs/reserve-native-v9-ci-candidate/official-job-149925348970.log",
+    "bytes": 56723,
+    "sha256": "2286f0e2ae43a97c964929848b5778157f4ac1c4040a3f79b37e28abab721bfc",
+    "source": "GitHub connector fetch_workflow_job_logs; UTF-8 decoded text preserved"
+  },
+  "limit": "The generator job failed its unchanged final admission gate. Other workflow jobs are outside this review. This evidence does not state that the complete CI workflow passed."
+}

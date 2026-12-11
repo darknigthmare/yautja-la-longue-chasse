@@ -1,0 +1,31 @@
+{
+  "scope": "Latest final browser outputs, alignment replay receipt, summary and scoped lint/types receipts; historical failed attempts have their own directories.",
+  "files": {
+    "desktop-classic-after-exchange.png": "7943a7bfc1f58a20dcd9446ca71482fb838f9041681cf59e03ea57221c6791e1",
+    "desktop-modular-rhino.png": "60fc92c4f122f0a88bd91b6dec34907ef16862dcc88431dd572ec52b6ecc3a1e",
+    "mobile-reduced-modular-bare-reduced.png": "4fbb0fe3e715eaad06e439c2ffbbe5d5d976f75f650a415cb6bb84dff4ef9efc",
+    "README.md": "a35de0714d07a42f02dd071b7d956100db6eeb3ca01616818c7c70eadbf500c5",
+    "lint.log": "db12ad97221988bf346c55d06788e21a01bb6a683d69266bf732ed4d6d9763c8",
+    "desktop-native-face.png": "597342204d504918e073b20039710dd0f0967c042118915bfb7633e04736a812",
+    "desktop-body-elder.png": "8380104d7a2dc21eceb56a9ae17c9f11313f3c3642d15f8798a08312e3de75a7",
+    "alignment-replay.json": "86426f2b0a7877f9ea67f8e832eb0058cd4a6a511375b0db40c735c63797a483",
+    "lint.json": "6a7d4726c30e828681b9b4a7977ddd9fdd7248e0812dcacf3c5693fde74fcfdb",
+    "report.json": "aa263956f1759ba9ce08a6a854e58160745f9704ae0a80bf5550b267de3107cb",
+    "browser.log": "273788aaf1b56fd6debf910deaaf73178db14104b12ef7fab9515ae5d2388379",
+    "mobile-reduced-largest-reduced.png": "4614ab6087916355516c3ca6e8581660ef150e691d74f0da0e72f2e9d84b5b3a",
+    "desktop-body-classic.png": "70af8da09763a03d2722a88ca3f457afda5355690e29c6c482d65b7c90b46110",
+    "desktop-body-huntress.png": "9b1537e9efcda9f5274ae9a9eef0b4fec397bc57ebe4a9856f61357871a28ba7",
+    "types.json": "212b6a36e20ad1f8e0c68b104169d37bb79dc7763d2f63452afeda8eeec6a7df",
+    "desktop-body-young.png": "69ea591b873509201edc99cfa24897ec0d8ce4af03f2bd9a03337e50bdecce13",
+    "desktop-modular-rhino-bare.png": "d6d0ff3f9495d35445685af8e4cec163410c2055d5776d2d0139bc09664531f9",
+    "types.log": "6ae433d255dac20c2016da31a555dadafa2cf36b47c5d5910fb92952d2638dc6",
+    "desktop-classic-equipped.png": "177a28f188a3d9451643cb64560725b80171bca6e6c5c6a1878d10391deeafd1",
+    "desktop-body-assassin-proxy.png": "16bcb9d57cd18a5746e3b3a12533cfbb3f5b28c03b8c78041769b49051dab357",
+    "desktop-released-alive.png": "3b0c3010bcdfb765e5e635ee63e85ac44b9b8ace808c76ca9471c56b049f5870",
+    "mobile-reduced-live-net-decision.png": "808bba0c8c7d916233f31df637586ffba5279f2e34e2319f9b3408a6bca00409",
+    "desktop-alternate-kit.png": "66b1f2edc5b77d685399229178da862ef6a9d9aebd4d9c071df4e466505744fb",
+    "desktop-body-feral.png": "925fdec374536a3091547ede168ec2d8cacef106515452b11278d6fe49970260",
+    "desktop-body-super.png": "c7ee9671bbcbf6985602daf0dedd78ee969dd810d7814bfa63a695e815354759",
+    "desktop-live-net-decision.png": "3c215f0f01af3b3970401978519b25509c1d8880a30d6cd1e84fb63fa578271c"
+  }
+}

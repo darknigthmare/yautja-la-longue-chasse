@@ -1,0 +1,253 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-10T15:28:02.187Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --renderer-process-limit=1 --js-flags=--max-old-space-size=512 --user-data-dir=/tmp/playwright_chromiumdev_profile-Owc9Eo --remote-debugging-pipe --no-startup-window
+2026-12-10T15:28:02.191Z pw:browser <launched> pid=57
+2026-12-10T15:28:02.206Z pw:browser [pid=57][err] [1210/162802.205596:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T15:28:02.221Z pw:browser [pid=57][err] [1210/162802.220982:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+PASS desktop: classic-equipped: production rig uses the articulated capture pose
+PASS desktop: classic-equipped: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: classic-equipped: scene remains 600x180 and the registered body stays inside it
+PASS desktop: classic-equipped: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: classic-equipped: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: classic-equipped: native encounter text agrees with the current reducer state
+PASS desktop: native prelude opens a source-backed live encounter without an invented phase
+PASS desktop: the current native target source is decoded beside the modular hunter
+PASS desktop: the Dune target uses the shared crop renderer and preserves its pending art review
+PASS desktop: desktop viewport displays the full authored 600x180 frame
+PASS desktop: actual heavy armor, gauntlet, both utility devices and wear are carried through
+PASS desktop: combistick is folded on the body while wrist blades stay retracted
+PASS desktop: elapsed time alone advances neither the native pose nor the encounter
+PASS desktop: typing action letters in an input dispatches no combat command
+PASS desktop: modified shortcuts dispatch no combat command
+PASS desktop: suspended controls block keyboard and production action buttons
+PASS desktop: suspension removes interpolation on all transformed rig layers
+PASS desktop: click: parry advances one native command
+PASS desktop: native-arming: actual browser frames are observed without a sampling error
+PASS desktop: a confirmed counter produces arming then an armed hold
+PASS desktop: native-arming: the held net grip follows decoded hand pixels through the real DOM matrices
+PASS desktop: native-arming: the retaining line stays attached to the decoded rear hand
+PASS desktop: native-arming: the animated opaque hands remain inside the scene frame
+PASS desktop: injected-ui-refusal: actual browser frames are observed without a sampling error
+PASS desktop: the explicitly injected refusal preserves the source state and requests a UI retry
+PASS desktop: a refused confirmation cannot launch a net or advance its event token
+PASS desktop: suspending the flight freezes its progress and articulated image matrices
+PASS desktop: confirmed-retry-throw: actual browser frames are observed without a sampling error
+PASS desktop: the production retry applies the native strike exactly once
+PASS desktop: accepted capture animates throw, recovery and return using actual browser frames
+PASS desktop: the entire animation remains presentation-only after its one accepted action
+PASS desktop: flight progress is bounded and resumes without replaying the blocked interval
+PASS desktop: remount-observation: actual browser frames are observed without a sampling error
+PASS desktop: remounting the panel observes the current ledger without replaying its old throw
+PASS desktop: coalesced-native-actions: actual browser frames are observed without a sampling error
+PASS desktop: two explicitly batched native actions retain their real reducer proof
+PASS desktop: a coalesced accepted counter and strike still produce the latest real throw
+PASS desktop: coalesced-native-actions: the held net grip follows decoded hand pixels through the real DOM matrices
+PASS desktop: coalesced-native-actions: the retaining line stays attached to the decoded rear hand
+PASS desktop: coalesced-native-actions: the animated opaque hands remain inside the scene frame
+PASS desktop: the visual event token identifies the exact accepted ledger prefix
+PASS desktop: rig layers avoid a second CSS interpolation behind the shared RAF pose
+PASS desktop: mask-removed: production rig uses the articulated capture pose
+PASS desktop: mask-removed: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: mask-removed: scene remains 600x180 and the registered body stays inside it
+PASS desktop: mask-removed: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: mask-removed: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: mask-removed: native encounter text agrees with the current reducer state
+PASS desktop: removed biomask reveals the native face and removes its wear overlay
+PASS desktop: no selected mask asset cannot invent a worn mask
+PASS desktop: alternate-kit: production rig uses the articulated capture pose
+PASS desktop: alternate-kit: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: alternate-kit: scene remains 600x180 and the registered body stays inside it
+PASS desktop: alternate-kit: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: alternate-kit: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: alternate-kit: native encounter text agrees with the current reducer state
+PASS desktop: changing equipment replaces armor and both gear slots with their decoded native assets
+PASS desktop: keyboard: pursue advances one native command
+PASS desktop: click: strike advances one native command
+PASS desktop: live-decision: production rig uses the articulated capture pose
+PASS desktop: live-decision: all equipped image layers are decoded and a body source has visible pixels
+PASS desktop: live-decision: scene remains 600x180 and the registered body stays inside it
+PASS desktop: live-decision: body and equipment retain one ground registration and no horizontal page overflow
+PASS desktop: live-decision: capture keeps the equipped weapons stowed and never aims a laser
+PASS desktop: live-decision: native encounter text agrees with the current reducer state
+PASS desktop: real native exchanges reach a living net decision with the expected dialogue
+PASS desktop: no lethal or trophy action appears in the live capture decision
+PASS desktop: unavailable lethal keyboard action has no effect at the capture decision
+PASS desktop: native release closes the capture without a captive, pending admission or dishonor
+2026-12-10T15:29:26.026Z pw:browser [pid=57] <gracefully close start>
+2026-12-10T15:29:26.052Z pw:browser [pid=57] <process did exit: exitCode=0, signal=null>
+2026-12-10T15:29:26.052Z pw:browser [pid=57] starting temporary directories cleanup
+2026-12-10T15:29:26.059Z pw:browser [pid=57] finished temporary directories cleanup
+2026-12-10T15:29:26.060Z pw:browser [pid=57] <gracefully close end>
+2026-12-10T15:29:26.061Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --renderer-process-limit=1 --js-flags=--max-old-space-size=512 --user-data-dir=/tmp/playwright_chromiumdev_profile-ynqNg1 --remote-debugging-pipe --no-startup-window
+2026-12-10T15:29:26.063Z pw:browser <launched> pid=434
+2026-12-10T15:29:26.076Z pw:browser [pid=434][err] [1210/162926.075818:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T15:29:26.089Z pw:browser [pid=434][err] [1210/162926.088979:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+PASS body-gallery: classic: production rig uses the articulated capture pose
+PASS body-gallery: classic: all equipped image layers are decoded and a body source has visible pixels
+PASS body-gallery: classic: scene remains 600x180 and the registered body stays inside it
+PASS body-gallery: classic: body and equipment retain one ground registration and no horizontal page overflow
+PASS body-gallery: classic: capture keeps the equipped weapons stowed and never aims a laser
+PASS body-gallery: classic: native encounter text agrees with the current reducer state
+PASS body-gallery: classic: selected body identity reaches the real rig
+2026-12-10T15:29:28.778Z pw:browser [pid=434] <gracefully close start>
+2026-12-10T15:29:28.830Z pw:browser [pid=434] <process did exit: exitCode=0, signal=null>
+2026-12-10T15:29:28.831Z pw:browser [pid=434] starting temporary directories cleanup
+2026-12-10T15:29:28.833Z pw:browser [pid=434] finished temporary directories cleanup
+2026-12-10T15:29:28.833Z pw:browser [pid=434] <gracefully close end>
+2026-12-10T15:29:28.834Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --renderer-process-limit=1 --js-flags=--max-old-space-size=512 --user-data-dir=/tmp/playwright_chromiumdev_profile-d7oZZy --remote-debugging-pipe --no-startup-window
+2026-12-10T15:29:28.839Z pw:browser <launched> pid=515
+2026-12-10T15:29:28.853Z pw:browser [pid=515][err] [1210/162928.853154:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T15:29:28.873Z pw:browser [pid=515][err] [1210/162928.872503:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+PASS body-gallery: elder: production rig uses the articulated capture pose
+PASS body-gallery: elder: all equipped image layers are decoded and a body source has visible pixels
+PASS body-gallery: elder: scene remains 600x180 and the registered body stays inside it
+PASS body-gallery: elder: body and equipment retain one ground registration and no horizontal page overflow
+PASS body-gallery: elder: capture keeps the equipped weapons stowed and never aims a laser
+PASS body-gallery: elder: native encounter text agrees with the current reducer state
+PASS body-gallery: elder: selected body identity reaches the real rig
+2026-12-10T15:30:32.854Z pw:browser [pid=515] <gracefully close start>
+2026-12-10T15:30:32.873Z pw:browser [pid=515] <process did exit: exitCode=0, signal=null>
+2026-12-10T15:30:32.873Z pw:browser [pid=515] starting temporary directories cleanup
+2026-12-10T15:30:32.876Z pw:browser [pid=515] finished temporary directories cleanup
+2026-12-10T15:30:32.876Z pw:browser [pid=515] <gracefully close end>
+2026-12-10T15:30:32.877Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --renderer-process-limit=1 --js-flags=--max-old-space-size=512 --user-data-dir=/tmp/playwright_chromiumdev_profile-oVPnwS --remote-debugging-pipe --no-startup-window
+2026-12-10T15:30:32.882Z pw:browser <launched> pid=856
+2026-12-10T15:30:32.894Z pw:browser [pid=856][err] [1210/163032.894228:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T15:30:32.913Z pw:browser [pid=856][err] [1210/163032.913412:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+PASS body-gallery: super: production rig uses the articulated capture pose
+PASS body-gallery: super: all equipped image layers are decoded and a body source has visible pixels
+PASS body-gallery: super: scene remains 600x180 and the registered body stays inside it
+PASS body-gallery: super: body and equipment retain one ground registration and no horizontal page overflow
+PASS body-gallery: super: capture keeps the equipped weapons stowed and never aims a laser
+PASS body-gallery: super: native encounter text agrees with the current reducer state
+PASS body-gallery: super: selected body identity reaches the real rig
+2026-12-10T15:31:27.379Z pw:browser [pid=856] <gracefully close start>
+2026-12-10T15:31:27.423Z pw:browser [pid=856] <process did exit: exitCode=0, signal=null>
+2026-12-10T15:31:27.425Z pw:browser [pid=856] starting temporary directories cleanup
+2026-12-10T15:31:27.433Z pw:browser [pid=856] finished temporary directories cleanup
+2026-12-10T15:31:27.434Z pw:browser [pid=856] <gracefully close end>
+2026-12-10T15:31:27.439Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --renderer-process-limit=1 --js-flags=--max-old-space-size=512 --user-data-dir=/tmp/playwright_chromiumdev_profile-f71GYR --remote-debugging-pipe --no-startup-window
+2026-12-10T15:31:27.448Z pw:browser <launched> pid=1182
+2026-12-10T15:31:27.469Z pw:browser [pid=1182][err] [1210/163127.468947:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T15:31:27.497Z pw:browser [pid=1182][err] [1210/163127.492791:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+PASS body-gallery: feral: production rig uses the articulated capture pose
+PASS body-gallery: feral: all equipped image layers are decoded and a body source has visible pixels
+PASS body-gallery: feral: scene remains 600x180 and the registered body stays inside it
+PASS body-gallery: feral: body and equipment retain one ground registration and no horizontal page overflow
+PASS body-gallery: feral: capture keeps the equipped weapons stowed and never aims a laser
+PASS body-gallery: feral: native encounter text agrees with the current reducer state
+PASS body-gallery: feral: selected body identity reaches the real rig
+2026-12-10T15:32:24.242Z pw:browser [pid=1182] <gracefully close start>
+2026-12-10T15:32:24.265Z pw:browser [pid=1182] <process did exit: exitCode=0, signal=null>
+2026-12-10T15:32:24.265Z pw:browser [pid=1182] starting temporary directories cleanup
+2026-12-10T15:32:24.267Z pw:browser [pid=1182] finished temporary directories cleanup
+2026-12-10T15:32:24.267Z pw:browser [pid=1182] <gracefully close end>
+2026-12-10T15:32:24.268Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --renderer-process-limit=1 --js-flags=--max-old-space-size=512 --user-data-dir=/tmp/playwright_chromiumdev_profile-CBBECT --remote-debugging-pipe --no-startup-window
+2026-12-10T15:32:24.274Z pw:browser <launched> pid=1502
+2026-12-10T15:32:24.287Z pw:browser [pid=1502][err] [1210/163224.286771:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T15:32:24.302Z pw:browser [pid=1502][err] [1210/163224.302005:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+PASS body-gallery: huntress: production rig uses the articulated capture pose
+PASS body-gallery: huntress: all equipped image layers are decoded and a body source has visible pixels
+PASS body-gallery: huntress: scene remains 600x180 and the registered body stays inside it
+PASS body-gallery: huntress: body and equipment retain one ground registration and no horizontal page overflow
+PASS body-gallery: huntress: capture keeps the equipped weapons stowed and never aims a laser
+PASS body-gallery: huntress: native encounter text agrees with the current reducer state
+PASS body-gallery: huntress: selected body identity reaches the real rig
+2026-12-10T15:33:08.988Z pw:browser [pid=1502] <gracefully close start>
+2026-12-10T15:33:09.005Z pw:browser [pid=1502] <process did exit: exitCode=0, signal=null>
+2026-12-10T15:33:09.005Z pw:browser [pid=1502] starting temporary directories cleanup
+2026-12-10T15:33:09.008Z pw:browser [pid=1502] finished temporary directories cleanup
+2026-12-10T15:33:09.008Z pw:browser [pid=1502] <gracefully close end>
+2026-12-10T15:33:09.009Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --renderer-process-limit=1 --js-flags=--max-old-space-size=512 --user-data-dir=/tmp/playwright_chromiumdev_profile-ZWhzjA --remote-debugging-pipe --no-startup-window
+2026-12-10T15:33:09.013Z pw:browser <launched> pid=1792
+2026-12-10T15:33:09.024Z pw:browser [pid=1792][err] [1210/163309.024113:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T15:33:09.043Z pw:browser [pid=1792][err] [1210/163309.041550:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+PASS body-gallery: young: production rig uses the articulated capture pose
+PASS body-gallery: young: all equipped image layers are decoded and a body source has visible pixels
+PASS body-gallery: young: scene remains 600x180 and the registered body stays inside it
+PASS body-gallery: young: body and equipment retain one ground registration and no horizontal page overflow
+PASS body-gallery: young: capture keeps the equipped weapons stowed and never aims a laser
+PASS body-gallery: young: native encounter text agrees with the current reducer state
+PASS body-gallery: young: selected body identity reaches the real rig
+2026-12-10T15:33:54.020Z pw:browser [pid=1792] <gracefully close start>
+2026-12-10T15:33:54.038Z pw:browser [pid=1792] <process did exit: exitCode=0, signal=null>
+2026-12-10T15:33:54.038Z pw:browser [pid=1792] starting temporary directories cleanup
+2026-12-10T15:33:54.040Z pw:browser [pid=1792] finished temporary directories cleanup
+2026-12-10T15:33:54.040Z pw:browser [pid=1792] <gracefully close end>
+2026-12-10T15:33:54.041Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --renderer-process-limit=1 --js-flags=--max-old-space-size=512 --user-data-dir=/tmp/playwright_chromiumdev_profile-BboErr --remote-debugging-pipe --no-startup-window
+2026-12-10T15:33:54.046Z pw:browser <launched> pid=2083
+2026-12-10T15:33:54.058Z pw:browser [pid=2083][err] [1210/163354.058434:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T15:33:54.081Z pw:browser [pid=2083][err] [1210/163354.080737:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+PASS body-gallery: assassin-proxy: production rig uses the articulated capture pose
+PASS body-gallery: assassin-proxy: all equipped image layers are decoded and a body source has visible pixels
+PASS body-gallery: assassin-proxy: scene remains 600x180 and the registered body stays inside it
+PASS body-gallery: assassin-proxy: body and equipment retain one ground registration and no horizontal page overflow
+PASS body-gallery: assassin-proxy: capture keeps the equipped weapons stowed and never aims a laser
+PASS body-gallery: assassin-proxy: native encounter text agrees with the current reducer state
+PASS body-gallery: assassin-proxy: selected body identity reaches the real rig
+PASS body-gallery: six native morphologies load distinct body cutouts
+PASS body-gallery: authored tall and young statures remain different at one scene scale
+PASS body-gallery: Assassin anatomy stays explicitly marked as a proxy awaiting dedicated art
+2026-12-10T15:33:56.505Z pw:browser [pid=2083] <gracefully close start>
+2026-12-10T15:33:56.539Z pw:browser [pid=2083] <process did exit: exitCode=0, signal=null>
+2026-12-10T15:33:56.539Z pw:browser [pid=2083] starting temporary directories cleanup
+2026-12-10T15:33:56.542Z pw:browser [pid=2083] finished temporary directories cleanup
+2026-12-10T15:33:56.542Z pw:browser [pid=2083] <gracefully close end>
+2026-12-10T15:33:56.543Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --renderer-process-limit=1 --js-flags=--max-old-space-size=512 --user-data-dir=/tmp/playwright_chromiumdev_profile-KH66qc --remote-debugging-pipe --no-startup-window
+2026-12-10T15:33:56.546Z pw:browser <launched> pid=2200
+2026-12-10T15:33:56.556Z pw:browser [pid=2200][err] [1210/163356.556520:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T15:33:56.573Z pw:browser [pid=2200][err] [1210/163356.573082:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+PASS modular-gallery: modular-rhino: production rig uses the articulated capture pose
+PASS modular-gallery: modular-rhino: all equipped image layers are decoded and a body source has visible pixels
+PASS modular-gallery: modular-rhino: scene remains 600x180 and the registered body stays inside it
+PASS modular-gallery: modular-rhino: body and equipment retain one ground registration and no horizontal page overflow
+PASS modular-gallery: modular-rhino: capture keeps the equipped weapons stowed and never aims a laser
+PASS modular-gallery: modular-rhino: native encounter text agrees with the current reducer state
+PASS modular-gallery: installed Rhino body and selected modular mask load without legacy fallback
+PASS modular-gallery: modular-rhino-bare: production rig uses the articulated capture pose
+PASS modular-gallery: modular-rhino-bare: all equipped image layers are decoded and a body source has visible pixels
+PASS modular-gallery: modular-rhino-bare: scene remains 600x180 and the registered body stays inside it
+PASS modular-gallery: modular-rhino-bare: body and equipment retain one ground registration and no horizontal page overflow
+PASS modular-gallery: modular-rhino-bare: capture keeps the equipped weapons stowed and never aims a laser
+PASS modular-gallery: modular-rhino-bare: native encounter text agrees with the current reducer state
+PASS modular-gallery: removing the modular mask is independent of the legacy mask id
+2026-12-10T15:33:58.912Z pw:browser [pid=2200] <gracefully close start>
+2026-12-10T15:33:58.929Z pw:browser [pid=2200] <process did exit: exitCode=0, signal=null>
+2026-12-10T15:33:58.929Z pw:browser [pid=2200] starting temporary directories cleanup
+2026-12-10T15:33:58.931Z pw:browser [pid=2200] finished temporary directories cleanup
+2026-12-10T15:33:58.931Z pw:browser [pid=2200] <gracefully close end>
+2026-12-10T15:33:58.933Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --renderer-process-limit=1 --js-flags=--max-old-space-size=512 --user-data-dir=/tmp/playwright_chromiumdev_profile-lvgrBN --remote-debugging-pipe --no-startup-window
+2026-12-10T15:33:58.936Z pw:browser <launched> pid=2317
+2026-12-10T15:33:58.947Z pw:browser [pid=2317][err] [1210/163358.947209:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T15:33:58.966Z pw:browser [pid=2317][err] [1210/163358.965054:WARNING:../sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+PASS mobile-reduced: mobile-largest: production rig uses the articulated capture pose
+PASS mobile-reduced: mobile-largest: all equipped image layers are decoded and a body source has visible pixels
+PASS mobile-reduced: mobile-largest: scene remains 600x180 and the registered body stays inside it
+PASS mobile-reduced: mobile-largest: body and equipment retain one ground registration and no horizontal page overflow
+PASS mobile-reduced: mobile-largest: capture keeps the equipped weapons stowed and never aims a laser
+PASS mobile-reduced: mobile-largest: native encounter text agrees with the current reducer state
+PASS mobile-reduced: OS reduced-motion preference is forwarded into the production pose
+PASS mobile-reduced: largest supported body preserves the 600x180 frame on a narrow viewport
+PASS mobile-reduced: click: parry advances one native command
+PASS mobile-reduced: keyboard: strike advances one native command
+PASS mobile-reduced: reduced-accepted-gestures: actual browser frames are observed without a sampling error
+PASS mobile-reduced: reduced motion keeps pose sample fixed while real commands continue
+PASS mobile-reduced: keyboard: feint advances one native command
+PASS mobile-reduced: click: strike advances one native command
+PASS mobile-reduced: keyboard: pursue advances one native command
+PASS mobile-reduced: click: strike advances one native command
+PASS mobile-reduced: mobile-decision: production rig uses the articulated capture pose
+PASS mobile-reduced: mobile-decision: all equipped image layers are decoded and a body source has visible pixels
+PASS mobile-reduced: mobile-decision: scene remains 600x180 and the registered body stays inside it
+PASS mobile-reduced: mobile-decision: body and equipment retain one ground registration and no horizontal page overflow
+PASS mobile-reduced: mobile-decision: capture keeps the equipped weapons stowed and never aims a laser
+PASS mobile-reduced: mobile-decision: native encounter text agrees with the current reducer state
+PASS mobile-reduced: mobile native capture reaches the same living decision
+PASS integrity: no browser exception, HTTP failure or missing native resource
+PASS integrity: all executed source and served asset hashes remain unchanged through the recipe
+2026-12-10T15:34:09.212Z pw:browser [pid=2317] <gracefully close start>
+2026-12-10T15:34:09.262Z pw:browser [pid=2317] <process did exit: exitCode=0, signal=null>
+2026-12-10T15:34:09.262Z pw:browser [pid=2317] starting temporary directories cleanup
+2026-12-10T15:34:09.271Z pw:browser [pid=2317] finished temporary directories cleanup
+2026-12-10T15:34:09.271Z pw:browser [pid=2317] <gracefully close end>
+{"passed":true,"checks":160,"screenshots":22,"sourceHashes":951,"assetHashes":287,"out":"/tmp/reserve-endgame-hunter-v7-verified-20261210"}

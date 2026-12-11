@@ -1,0 +1,802 @@
+[
+  {
+    "path": ".github/workflows/reserve-hunt-tactics.yml",
+    "bytes": 61243,
+    "sha256": "de027f04b911211d7a731704f396d1951e4ec163e8690e657ee1c86df15e2264",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "5205410dd39b07bf37993fa184888fdc91ce4c23",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/dev/recent-additions.ts",
+    "bytes": 14359,
+    "sha256": "d359b5bf5022ab8a1cc9397739790c1f73327e5f37c08bf8fee3dd85ed3ce143",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "ad3bfb9002e6b8b9a25b3f2aba9a84c2dbb1b345",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/HuntCanvas.tsx",
+    "bytes": 1031774,
+    "sha256": "748fe6423b49a7fa50e57a3821d066ea344c2549287ce48560649b7cc61e5127",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "d47e956354ae2fafa3a32ff4332e3f37ba0460ad",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/ReserveHuntActorArtV5.tsx",
+    "bytes": 7646,
+    "sha256": "3601c5ab1a4c1bcc336a935849269bfbc45fb0363bb1d18cf531ac8fe0cb0499",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "eec3bd8bd832d7afe55e6a3a393de9233a0cbc61",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/ReserveHuntCommandV1.tsx",
+    "bytes": 54582,
+    "sha256": "4adda2b3317d195625d9e68a7916ab634932523a48285a1ae5c73d9b5024e665",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "c9493639cb6aa84e782ac12f23795327bad88674",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/ReserveHuntDeploymentSceneV1.tsx",
+    "bytes": 31924,
+    "sha256": "64f73281bec7d4a4a1dbd228c3b82d998ce6e5ca70a43bce06a7f38a9e507ecf",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "db0e8da6142ffa51fd1e8f8e6323764666841e43",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/ReserveHuntFieldV1.tsx",
+    "bytes": 27147,
+    "sha256": "a3041ae0f5e8569fa235c05c4944ae4cfb7ad7b7438f64274c9724dc7b8148d0",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "7beaf6074e7a6d7538b219afe40d69ea6a09625b",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/ReserveHuntFieldV2.tsx",
+    "bytes": 111892,
+    "sha256": "8bbcfdfc3c0455cd557f165104d7cbf508f2ad121b8f6c59436b74b0463e1735",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "b39351d5d29b5daee53b1c428cdcd7a18538ebcd",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/data/reserveIslesNativeArtV9.json",
+    "bytes": 28841,
+    "sha256": "5898a10ef7e27452d9625454e1d7b09b5b2f7ab2209c6681cc87245926b6a2a2",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "4bca0521da8693bb1864399e8fd4aac6eb041a03",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/reserveCaptureCatalogueV2.ts",
+    "bytes": 43271,
+    "sha256": "c6655fc46822c225b70c2b9cb154f04ee132b5ad96e7291606effdb50049bda5",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "7db1634bfb30c5d834de1dad4fcf58ba0231616f",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/reserveHuntArtCanvasV5.ts",
+    "bytes": 5393,
+    "sha256": "97bf65fbdc0faf029b3aaf2ec8613f2bae1007fca4b240c2ca422b8cc92651ea",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "58372f4ab0ea02a6e67ab73c9185f6227f32f23c",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/reserveHuntArtPresentationV5.ts",
+    "bytes": 18867,
+    "sha256": "cc08de2f20ea4fb0ca67bd438f3f11b607cdf8d617dabdcd6d8e71c06f70e7fa",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "4ab398cafe02dbd4d46d3e3f2ce2c6125b41111c",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/reserveHuntCatalogueV1.ts",
+    "bytes": 11329,
+    "sha256": "8e916623a851cde8016695a69f8406096aed301adc884b9c8d964d73348a93c2",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "866e62ff48ff26eb08caeb0fb05704777d4f82a6",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/reserveHuntRequiredAssetsV9.ts",
+    "bytes": 1104,
+    "sha256": "e31a6a3d0625b47a32eb4e24afa0abe880fa16c6417834508ce9a1018bd19de3",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "a76f5e69834f74ebf885ca4c25565d266475803e",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/systems/reserveIslesNativeArtV9.ts",
+    "bytes": 6068,
+    "sha256": "699be8e09042eb297897991d70e72338149779a26c9bdbd884ad1875137345d9",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "0c9f5a8b43c032d4470c98bde569c67de7c7aed3",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "docs/gameplay/RESERVE_CONTINUATION_V9_2026-12-11.md",
+    "bytes": 8593,
+    "sha256": "cdd96cd3e1b622064b0a735a1cb15cac9a337b316279c3c927e6ceaaed68100d",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "587d4f76a7df36d33cb0ba00a5ef607a587d3649",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "production/reserve-isles-v9-20261211/README.md",
+    "bytes": 5550,
+    "sha256": "907a891d3868fc65741768c2e910cd00bfc023217d077a8194db172105d19808",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "0ef93a84e1c1c59d2e49c9279e090bb4f0417eb5",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/buffle-quarter.png",
+    "bytes": 70619,
+    "sha256": "2863b295f9f7c47fcc8c7adb59b8ca28c4f60b890d4c0fbd6e060f09187d3f62",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "753ac97caebf790d177bdf15a7d80c29f519df3b",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/buffle-side.png",
+    "bytes": 74649,
+    "sha256": "15e9aea5b035e1698517aae4b2cf6439977671c42e32e7f14925001fcf931976",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "f9ad0e429249843e05d92fb95f1b9e88cea4331b",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/cerf-quarter.png",
+    "bytes": 80695,
+    "sha256": "af6981bcdb480430f4b201bec1fd30f946cc32970aa0b9b32a76ef785edd452c",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "d35ac3914b8e5f75f3aee145af745ef79b8f71d2",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/cerf-side.png",
+    "bytes": 87502,
+    "sha256": "7549be49c321405ba98529ef9dca4b14a7443a711daa4f68aba52f338ed56e0d",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "2abeb6887fc847210ea0f17af2bc495b008ed0dc",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/crocodile-quarter.png",
+    "bytes": 56449,
+    "sha256": "8220852e27104faf2506916e6a3f18e3b7c23b3cdfe69fff40758dbaf0bda428",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "6113f4176f15375a4acddba9b9a333f667d2c2bc",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/crocodile-side.png",
+    "bytes": 46074,
+    "sha256": "91599d43fdf8668269259d6d4724fd2964713b16346e2fec1297e5f9916e0cb7",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "023bfe00865da5fe08b3398a242f7b04aee656f2",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/jaguar-quarter.png",
+    "bytes": 174639,
+    "sha256": "1d5f0da37e4961cf033ea0e3fe6fba512b40173a2272e4d982684cd4ef86beac",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "e4776099b631502695f09f5707f5f6f2ebed89c1",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/jaguar-side.png",
+    "bytes": 194611,
+    "sha256": "ecc55efb7d15105821f9b99f013a5d255006077246610b857eb4ab236d1530de",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "4c7d0dfc079dc7b9839ad07b21ff14ff8c5a54d5",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/lion-quarter.png",
+    "bytes": 111056,
+    "sha256": "42a4406d2123ccc2b183b14c95db13c9dec88770a8964a7cb555705e7338856f",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "bc25d33bb01406c5628168bfd462f8f2c1975fcc",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/lion-side.png",
+    "bytes": 131887,
+    "sha256": "06b7f1f7ff686f5f61b9ec7c6475f7a27debaeb998a49761caa393841bba1fec",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "0fa00e2c04c04e08a44c072667ef5af1bccdd2f8",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/loup-quarter.png",
+    "bytes": 120175,
+    "sha256": "0521ecff8534437241e524e48f23abe3fca9e69c21d7e406c84ca63a38344ea1",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "8e63613fc04e99d84288e4afea6b2450a05a48e2",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/loup-side.png",
+    "bytes": 139730,
+    "sha256": "2de4e4a7ce0b36c42c835466b4fed9358564c1fd2e03dd363a6978d5c8379035",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "f19e22cdfae8a8f474fe2248d947bea17a33d62a",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/ours-brun-quarter.png",
+    "bytes": 160711,
+    "sha256": "aa59a42f2439cade3b8297b7a0b130777e7303e85dd68e89d1cc2c9461fde32c",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "df28f3d6657168c16c368de75bf3ac020b7e8b9e",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/ours-brun-side.png",
+    "bytes": 154019,
+    "sha256": "b6c58748888e78e77c6c5054dc64fc9945b99ab9ad1921dc17c63e910a79a8f2",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "1f5ec680078ba8895a2f2b682a7b0d3a0908a591",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/sanglier-quarter.png",
+    "bytes": 106907,
+    "sha256": "3c5b22898103c16d301b3a0ddb6aea5044898e9daa37a87b619687be47a4de46",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "b06456b859daa79bc5c314071be1370c0bb79dfd",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/reserve-isles-v9/sanglier-side.png",
+    "bytes": 114861,
+    "sha256": "9047c1a7de154fc2a1ffbe7d0856641d080d441d4499ff053af90e27a3e7fa4e",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "78ebf65c6b0f2514826f18448753eda30923e8cf",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg",
+    "bytes": 3025,
+    "sha256": "b3355956706d4896c45f2cc03c69051e8fd904bd4042ff066304b244342494e5",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "116feeb119d63b8d8411e95316eeb690ecff32ef",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg",
+    "bytes": 1212,
+    "sha256": "ca11ff160f69a58b4faaf8a106489520003f147277f0e50f2c11d515cb91575d",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "788cec8d37955fc497eb4a896e6b3ed1d574d1e3",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-barrel.png",
+    "bytes": 1613,
+    "sha256": "19562eb1ff7d3b5e3e5b6b11481f4739bb54a0253dad210d2f8e5ef0faeeddb0",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "2ccfe772ecf73d5e3db126babf43eb9dd573ff6e",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-cannon.png",
+    "bytes": 4315,
+    "sha256": "6b386b2263aebbe61984c26eb6070d63aaf59a405703bce950c0bd215296a42a",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "0d9a8864c9330060aa4154eaf5a76446b90f2dfc",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-lowerArm.png",
+    "bytes": 2430,
+    "sha256": "212c859f7d045cc5e77d14728a9d4bdb947b2e4d01cc6509bdb35f7d85940ea7",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "8ccf54ece7293b333f9f32ae3d382b5af804e1ad",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-mount.png",
+    "bytes": 4950,
+    "sha256": "01cb41c0e0439028151e54a9d0b2dee65d0fd89c19680141bd9effe8415f6fa3",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "09cd5f43fbdd91227300475edd255d38fb124cfe",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-muzzle.png",
+    "bytes": 751,
+    "sha256": "57468a051bf160e9318360232713fe07421815b253e20c0287a26da04204a11d",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "9d88653954a813bce4fa376e6202e0fc086bbba7",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-upperArm.png",
+    "bytes": 3150,
+    "sha256": "e79e9bc224421ee36dd780773688b32ab34c6b9f25fa70aa54160acb0be31627",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "0be12efe725dc6d02dff876ab49d64564a8b7983",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/caster-yoke.png",
+    "bytes": 2761,
+    "sha256": "b826703215672156dff05207f990060f354f116b0dc43dd1a544b4a1d0a38272",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "ba18f2df0e1e956d8aa49e1bc05d415357f63416",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/gauntlet-factory-base.png",
+    "bytes": 3058,
+    "sha256": "03c1f2cefcccb1e472ddf0c660e1705b5ab95483742ed1bad3ca0c39075821e4",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "ec121095388b761a17a3bfe4f3be8785ed316f0b",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/accessories-fitted/super/gauntlet-factory-lid.png",
+    "bytes": 1050,
+    "sha256": "3692526a696814508907bccc3bbdc25217e5fe8eb9330d0364b9ebf2022086fb",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "6e3f8532f0f5cdaa3bc36b16513d5f683fba6971",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-back.webp",
+    "bytes": 318,
+    "sha256": "c4f3c54720791185879de4f118ae975a878573da416ed0bd7939fb279d47ef86",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "09acfa81f489119df9d331d65c9c523d3cddd47e",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-front.webp",
+    "bytes": 1198,
+    "sha256": "caf7ead6513ca79f82adf79422c31c456de2258fad0d433223eacde673e9f029",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "6539294eaf9f8710859da0038dc3ef0d143c09ba",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-back.webp",
+    "bytes": 3514,
+    "sha256": "f8b761ee11d88e170eda7b93d85b05723e99b77b837b3d105308af1fe9f16d99",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "5aee757f5db1562b118e80a7a7a388eec8bb4aa7",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+    "bytes": 3374,
+    "sha256": "0561f9040e7cef83b92d39d31d4bf253807c232f42eaba934a30065159b06f79",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "c9390321817a3cc4f6ed717f1b16780f46c484f5",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/dreads/registered/feral.webp",
+    "bytes": 8830,
+    "sha256": "30cc5a25592fa5e6687945f3179d5814955e13c9f9cfaf2420f44776d99655d6",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "0b9146cc1ffe9b85d7bb07c90dca3af00d99ec72",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/chest-super.png",
+    "bytes": 24109,
+    "sha256": "f87fab747afebdfb18a215ec21365c373f4c3a2e0a8dbf70883e39e4d5e200d4",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "9fe9f70c280710606565bf711d9c1aa5e89f58b2",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/assets/v3/actors/yautja/hunter/outfits-fitted/super/shoulder-super.png",
+    "bytes": 5518,
+    "sha256": "73f2e4de9918c59a6df200b54db0594d8f7f6b4890cd537f8dd5d765f7103ce2",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "bb422ea841459940c607ff772d6daadc589987c6",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/hud/field/target-acquiring.webp",
+    "bytes": 3098,
+    "sha256": "954f1cdebd2119fbfc75b7a0cd4398419b0b37589b68e3a2db61a2655be115de",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "6f27ee01a2634ced07a512761d4d8a84cc8c09e4",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/hud/v202/objective-extraire.webp",
+    "bytes": 5084,
+    "sha256": "7a280fedbee5edd48efeeaf998566fe0c7c33f062c592235eae53662744bf5ec",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "27acad89308d68e83f6ed5286ae53f0f00ff41de",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/hud/v202/objective-traquer.webp",
+    "bytes": 7310,
+    "sha256": "49cb6baed3ee87289567f80fbbd003a1dadf842e0d885b599e7d912e260ae9a0",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "ffa0575b2dc7fca538cc00558eb7a0c37bdc5587",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/isles/models/buffle.glb",
+    "bytes": 466160,
+    "sha256": "384ac9e5935154bfed1a0d1d90c5c221839cbd439c61ccc90242e29e87385901",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "83c070e4ff401b054f0843711cabf23488ccf61d",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/isles/models/cerf.glb",
+    "bytes": 593828,
+    "sha256": "baeae087318366783ff2e8a133352946f4fc4996c051d52c1c17525c53422d16",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "68ba096b60262d4614de63a9d863bc25962bfdbc",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/isles/models/crocodile.glb",
+    "bytes": 682748,
+    "sha256": "0aa288266a0e670187b55868d976342fb5c3654bd437b5bd3d910df687273f64",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "4ce84cb4054b9e149d473a5c16a0040ba78f2026",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/isles/models/jaguar.glb",
+    "bytes": 655620,
+    "sha256": "42e77e200c932439cd5d80c81ab8377b6c0b778516f035d2739a44698adbab47",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "de6784296157980edcb02ceff2a3a0bc00c3ad95",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/isles/models/lion.glb",
+    "bytes": 733056,
+    "sha256": "5756531cddb065218b9d3de6d5f30f26749fc43bbe9e99d64042b01f36ec1a29",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "0e0348ebc6954d2b70c2355514a4f0146163616f",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/isles/models/loup.glb",
+    "bytes": 850860,
+    "sha256": "19f5f1cfb4ba7cb587fc91623b00c1a15cd53e251f56b838006d0cd94bf25572",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "d98c46be7a7d58365dd92256fa3649658ec98dfa",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/isles/models/ours-brun.glb",
+    "bytes": 680500,
+    "sha256": "ae9e207da63f9b2464afae3c67b9a98bbef39dc1dfc45e04392382b955c02943",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "5f806368988411b418ec56d66abda82dca0b7674",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/isles/models/sanglier.glb",
+    "bytes": 666788,
+    "sha256": "f8a2c74110e1f9d6ec1ecda626eb2d7ea62ce7987c34755083a2f282be831c5d",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "a76ab54420e87efc7d1c8f48e5d3d4bc017891a9",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/rituals/v270/flayed-human.png",
+    "bytes": 1532253,
+    "sha256": "8e451c5333d6ca00313501c1a7dda82a819a9def80fe8768cfe282cefb90a1c9",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "8eb4623635fd16c1cd3eb70748ac5211857813c2",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/rituals/v270/human-skull.png",
+    "bytes": 1502338,
+    "sha256": "4176dfdbe2978ab06cbb306b9a80a0f23759345f65631ef5855e34568351b50a",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "af14a8f8ce1b0209635b5f85a4091b89c74da6c7",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/sprites/v7/enemies/fauna/cryostalker-alpha-sheet.png",
+    "bytes": 242114,
+    "sha256": "ba091bb4536a67ef9449a8fd736c910bc86ac4390e514913940edcae12a76530",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "56bd937e5e072863b73e2ca419b0e59c061c7d48",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-cloaked-stalker-sheet.png",
+    "bytes": 189952,
+    "sha256": "a47350d7341bf8114daee9bb99451dddf8b9e0d79fe848da67c60a8292a12bd4",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "b1612ad985cd4fe18cc3e09c1df6369b6bcbf798",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "public/game/sprites/v8/ecology/earth/jaguar-sheet.png",
+    "bytes": 289732,
+    "sha256": "47b6851763cec505fdcca712c5b5552402604cd032606d096c4b434ecb6735af",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "b00a241bd5d1b6cfedeed5258988f87619d782c5",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/check-reserve-continuation-v9-types.mjs",
+    "bytes": 6823,
+    "sha256": "665acf4e0efcce8a1e31e994e1f2c59aa2c0b112e0dcc9c83a31df296927972b",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "79dac8ce58902400a87b0fa8086b10303593a570",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-reserve-hybrid-browser.mjs",
+    "bytes": 58381,
+    "sha256": "b65b47cb57cc636d00cfa665565ea5c2547943c4dc8043224da9c1ae68774e01",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "b45bcde092b7fe7c12161ff1beab0675f579b8fc",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-reserve-native-models-browser-v9.mjs",
+    "bytes": 37753,
+    "sha256": "9f02216a9948e0fada301bf492de6e916cf10e0aa23d0f12878e6a056ef24c38",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "cef831b5ca9e5995e50ecaf36128db37d1afa958",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/render-reserve-isles-native-v9.mjs",
+    "bytes": 16846,
+    "sha256": "b1aac404e7f7951e5fc786ebee0752d8eed09742d41191c10bbd7aceef61fd58",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "9a4f2a8d87e24c0191342356172d652f39a43cd2",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/runtime-v113-inputs.json",
+    "bytes": 282100,
+    "sha256": "7317368dc4a537158a1fb4cbc80c5ac0b59cde1a3152edcbb070b88dda8c3840",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "f8ee9537f56e17bf1c09ed213035eca504371fc3",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/browser/reserve-native-models-v9.fixture.tsx",
+    "bytes": 2093,
+    "sha256": "2d541c8e650cd32a81e8dae56b4751270e3a410e9b8fd712a0fd6b7c49096a03",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "e3c44c0023d01bb0e2483f560a6e67a24cd4c595",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/reserve-capture-catalogue-v2.test.mjs",
+    "bytes": 34048,
+    "sha256": "38c32c33cdf34ebc0ac496d1bb2dcf0a7f418ce58a2fffc7c9a95fc8c91ac2b7",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "40e18d4ec5d62508ea2f9a96db045e8711349a7d",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/reserve-capture-native-preload-v9.test.mjs",
+    "bytes": 5015,
+    "sha256": "262424f53b393a8e309a06be084088a71392bedc941e617ea1347a9564b1f466",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "ed9cf1b712baf92496c0268cbc64221060fa1b86",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/reserve-capture-panel-renderer-v2.test.mjs",
+    "bytes": 5823,
+    "sha256": "4ad2dcce2a79d545cf8cd3aefec24df37013f3832691fb3cec1dff3ee4209f9c",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "f52a1ff73a4a8d4dc0e98180b6dbad7533996ac5",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/reserve-hunt-deployment-native-bounds-v9.test.mjs",
+    "bytes": 9458,
+    "sha256": "ec26248676c2cf1ff1efca3f41b52657ac83991883b2167ddc468eafe2f2ae13",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "029b71a6246fcf97abaff237bc258bab3c1637c9",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/reserve-hunt-renderer-v1.test.mjs",
+    "bytes": 10333,
+    "sha256": "230351cadacd9bc0c0c93636182341547c838db38d3d4121765f1e38274633da",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "227b5a65d7d86db787ccf15cba44778697c2fa00",
+    "change": "modified",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/reserve-isles-native-art-v9.test.mjs",
+    "bytes": 12143,
+    "sha256": "74a08705c0cfb299f20c7e4ab299ac4cbecb97b9f7a727c00b0de410caae7a93",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "ad3b5b03f215b17f4974202da6a7fdb1a6f15502",
+    "change": "added",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/reserve-required-assets-v9.test.mjs",
+    "bytes": 2033,
+    "sha256": "2ed431c9fea0f48e28ccc4d3aac25065411e73fa017d9fb8ad08a8bbbe06fc33",
+    "mode": "100644",
+    "type": "blob",
+    "gitBlob": "6932b2e4bcf441d7fc2170a4dc41cea2d3730a3f",
+    "change": "added",
+    "status": "MATCH"
+  }
+]

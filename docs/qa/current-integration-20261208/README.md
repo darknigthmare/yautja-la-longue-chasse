@@ -1,76 +1,48 @@
-# Inventaire courant — accès développeur du 10 décembre 2026
+# Admission courante — Réserve V9
 
-L’inventaire courant reprend les **octets complets produits par le générateur
-officiel** sur `74a2032654278ad877e38f68ececc9d2a208ab14`, arbre
-`451cb3402f82044b38a07d0bb56f9fd7b04e70b7`. Cette mise à jour décrit les onze
-sources de la PR #313 qui ont changé ou ont été ajoutées. Elle ne modifie aucun
-générateur, aucune déclaration d’entrées, aucun test ni aucun workflow.
+L'inventaire courant est le JSON officiel exact de **7 166 entrées**, couvrant **2 872 348 898 octets logiques**. Son fichier mesure **1 391 312 octets**, avec SHA-256 `0a245632fc475cf9041159fcc271c99aabc48e9da2e1d1aece98d238ac30cd57` et blob Git `0ab0597ae974f16a50b118127c1ceb5d672a4157`.
+
+La source est le commit publié [`b1b95cb70b925251f4edcd374646c47f3459d24c`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/b1b95cb70b925251f4edcd374646c47f3459d24c), arbre `fc26bb1f4bf7d6ce7a01237b5dec82a4365343d3`, dans la PR 314. Le commit d'admission ajoute seulement des documents et preuves exclus de cet inventaire.
 
 ## Production officielle et revue
 
-- [Exécution Ship interior 48504186288](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48504186288),
-  job `149005737455`, sur la source exacte ci-dessus.
-- Le programme `scripts/snapshot-runtime-v113.mjs --write` a produit le JSON de
-  **1 297 106 octets**, SHA-256
-  `2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de`.
-- L’artefact officiel `16383911463`, conservé dans
-  `official-artifact-74a20326.zip`, contient ce fichier intégral : **351 748
-  octets**, SHA-256
-  `00d191bc374fe114b73b60c5be5f762acef8c6be3bf9f7f19b09073722468399`.
-- L’inventaire contient **6 691 entrées**, soit **2 760 878 091 octets**
-  inventoriés : **5 ajouts, 6 modifications, aucun retrait**. Les **6 680 autres
-  lignes et objets Git** sont identiques, dont les **1 796 entrées publiques**.
-- La revue de préparation et la revue indépendante recalculent les onze
-  empreintes depuis les vrais contenus dont les objets Git correspondent à la
-  source publiée. La revue indépendante vérifie aussi les métadonnées et le
-  journal directement sur GitHub.
+Le [job officiel 149925348970](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48768225846/job/149925348970) a exécuté le générateur V113 sur cette source, reproduit le candidat à l'octet près et vérifié les sources courantes. Les trois contrôles sont réussis. Son dernier contrôle a constaté que l'inventaire commité était encore celui de V8 : cet échec de comparaison est conservé dans le journal ; il n'est pas présenté comme une réussite globale du job.
 
-Le ZIP ne contient aucun reçu de génération. `runtime-generator-receipt.json`
-est donc explicitement **dérivé du journal officiel et du ZIP téléchargé**, avec
-la fonction existante de reçu borné. Il conserve son statut
-`CANDIDATE_GENERATED_NOT_ADMITTED` et `pending-independent-review`. La décision
-documentaire ultérieure figure uniquement dans `admission.json` ; le reçu
-décrivant la génération n’a pas été réétiqueté.
+Le candidat a ensuite été relu indépendamment, puis admis séparément :
 
-## Contrôle du gel et état du job
+| Comparaison à l'admission V8 | Résultat |
+| --- | ---: |
+| Nouvelles entrées | 63 |
+| Entrées modifiées | 17 |
+| Retraits | 0 |
+| Entrées et objets Git inchangés | 7 086 |
+| Blobs ajoutés/modifiés relus et hachés | 80, soit 12 953 633 octets |
+| Déclarations de source couvertes | 3 496 |
+| Chemins de la fermeture des imports | 3 688 |
+| Imports relatifs contrôlés | 823 |
+| Sources et ressources de la recette navigateur couvertes | 973 + 156 |
 
-Le `--write` a réussi. Le `--check` exécuté juste après a recalculé **exactement
-les mêmes octets**, puis a correctement refusé le précédent inventaire engagé,
-encore au SHA-256 `4c88f56e…`. Le job garde donc son résultat **failure**, le
-contrôle son **code 1**, et les étapes de build et navigateur leur état
-**skipped**. Les journaux bruts et les revues conservent cette distinction.
+Les objets historiques, les empreintes des modèles natifs, la baseline, les générateurs et les contrôles conservent leurs identités. La revue relit tous les blobs du delta et compare chaque ligne et objet inchangés à V8 ; elle ne prétend pas une nouvelle lecture locale intégrale des 2,86 Go historiques. Le programme officiel distant a, lui, matérialisé et haché le périmètre complet.
 
-Cette mise à jour place le JSON officiel revu à l’emplacement comparé par les
-gates. La reproduction sur le **commit documentaire correctif** doit encore
-passer ; elle ne se déduit pas d’un faux résultat vert du job antérieur. Les
-sources de jeu et le générateur gardent leurs octets de `74a20326`, et tout ce
-dossier d’admission est exclu des entrées afin d’éviter une autoréférence.
+## Pièces conservées
 
-Commandes officielles observées sur la source de génération :
+- [Décision d'admission](admission.json), distincte de la production du candidat.
+- [Reçu brut du générateur](runtime-generator-receipt.json), conservant `CANDIDATE_GENERATED_NOT_ADMITTED` et `pending-independent-review`.
+- [Revue indépendante](independent-review-v9.json) et [revue racine](root-review-v9.json).
+- [Fermeture des imports](source-closure-review-v9.json), [chemins](source-import-closure-paths-v9.json), [liaisons](source-import-closure-edges-v9.json) et [détails de revue](review-v9/).
+- [Journal du générateur](runtime-generator.log), [reproduction](runtime-reproduction.log), [sources courantes](current-source-check-b1b95cb7.log) et [journal complet du job](official-job-149925348970.log.gz).
+- [Matérialisation du candidat](materialization-b1b95cb7.json) et [matérialisation du catalogue](catalogue-runtime-materialization-b1b95cb7.json).
+- [Artefact GitHub original](official-artifact-b1b95cb7.zip), [métadonnées d'artefact](github-artifact-b1b95cb7.json), [contrôle ZIP](zip-digest-review-b1b95cb7.json) et [étapes du job](github-jobs-b1b95cb7.json) et [revue de provenance CI](official-job-review-v9.json).
+- [Résultats locaux V9 : 119 tests, 23 contrôles et 13 captures](../reserve-continuation-v9-20261211/README.md).
 
-```sh
-node scripts/snapshot-runtime-v113.mjs --write outputs/qa-ship-interior-25d/runtime-inputs.json
-node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json
-```
+L'artefact provient du run **48768225846**, tentative **1**, artefact **16516050282**. Son ZIP mesure **1 365 767 octets**, SHA-256 `af946aff34a6a032c530e6ef2db046cefbc2f98cb7ff3d2e16c7328a54443e6e`. Ses onze membres sont conservés sans transformation. Aucun lien temporaire de téléchargement n'est nécessaire pour lire les preuves enregistrées.
 
-Le même `--check`, inchangé, doit être exécuté par CI après publication du
-correctif documentaire. Il n’a pas été rejoué localement sur le checkout sparse,
-qui ne matérialise pas les 2,76 Go d’entrées natives ; aucune entrée fictive ni
-lecture substituée n’a été utilisée.
+## Préservation de V8
 
-## Conservation
+Les **37 fichiers** auparavant à la racine de ce dossier sont archivés à l'octet près dans [history/d51d165e-before-reserve-v9](history/d51d165e-before-reserve-v9/). Le [manifeste d'archive](previous-admission-v9-archive.json) lie chaque chemin d'origine à sa copie, sa taille, son SHA-256 et son blob Git. Les historiques plus anciens et les rapports V8 ne sont pas réécrits.
 
-Les **40 fichiers directs de l’admission précédente** sont conservés octet pour
-octet dans `history/daca980d/`, avec leurs tailles, SHA-256 et objets Git dans
-`previous-admission-archive.json`. Les archives plus anciennes, les preuves
-`post-admission-v274/` et l’inventaire historique du 3 novembre restent
-inchangés. Les anciens artefacts nommés par leur source qui restent à la racine
-conservent leur portée historique ; les preuves de cette admission sont
-énumérées dans son propre document.
+Les anciens reçus restant à la racine gardent leur portée et leur source historiques. Les références de cette nouvelle admission sont celles de la liste ci-dessus et de `admission.json`.
 
-## Portée
+## État au moment de l'admission
 
-L’admission vérifie l’identité de l’inventaire V113 déclaré et sa correspondance
-avec les sources publiées. Elle ne qualifie ni une chasse complète, ni le build,
-ni un déploiement, ni la fidélité artistique. Les résultats des suites et des
-parcours navigateur restent des preuves séparées, liées à leur SHA d’exécution.
+La comparaison officielle au nouvel inventaire doit encore être confirmée sur la tête qui publiera cette admission. Le contrôle TypeScript global de la source `b1b95cb7` a déjà réussi dans le [job 149925349553](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48768226010/job/149925349553). Les résultats des autres workflows et de Vercel restent des qualifications séparées. Cette admission ne déclare ni fusion, ni déploiement, ni validation artistique humaine.

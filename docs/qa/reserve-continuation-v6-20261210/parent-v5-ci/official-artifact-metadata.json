@@ -1,0 +1,23 @@
+{
+  "artifacts": [
+    {
+      "id": 16407621516,
+      "name": "asset-raccords-runtime-08ac600fe0c50058381ec134e019a19f912e2fc9",
+      "size_in_bytes": 1311786,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16407621516",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16407621516/zip",
+      "expired": false,
+      "created_at": "2026-12-10T12:46:54Z",
+      "expires_at": "2027-01-09T12:46:53Z",
+      "updated_at": "2026-12-10T12:46:54Z",
+      "digest": "sha256:27d8b8ffb0b5c849b90f1ae506a26985ef16ab29de6a9620d67517c9d51e01ef",
+      "workflow_run": {
+        "id": 48544917455,
+        "repository_id": 1305104232,
+        "head_repository_id": 1305104232,
+        "head_branch": "codex/reserve-loadout-deployment-20261210",
+        "head_sha": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+      }
+    }
+  ]
+}

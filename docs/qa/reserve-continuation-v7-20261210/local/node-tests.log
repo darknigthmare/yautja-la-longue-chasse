@@ -1,0 +1,872 @@
+(node:15) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:22) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Un civil sans arme peut repartir dès la rencontre ; sa capture n’est pas jouée comme un duel
+ok 1 - Un civil sans arme peut repartir dès la rencontre ; sa capture n’est pas jouée comme un duel
+  ---
+  duration_ms: 2.537393
+  type: 'test'
+  ...
+# Subtest: Dans l’arène, tuer un captif sans défense n’ajoute aucune victoire reconnue
+ok 2 - Dans l’arène, tuer un captif sans défense n’ajoute aucune victoire reconnue
+  ---
+  duration_ms: 0.752077
+  type: 'test'
+  ...
+# Subtest: Laisser repartir le civil retire ce captif de l’arène sans faute ni mérite fabriqués
+ok 3 - Laisser repartir le civil retire ce captif de l’arène sans faute ni mérite fabriqués
+  ---
+  duration_ms: 0.158168
+  type: 'test'
+  ...
+# Subtest: La scène rend le filet vivant, les choix applicables et le civil sans arme
+ok 4 - La scène rend le filet vivant, les choix applicables et le civil sans arme
+  ---
+  duration_ms: 4848.276297
+  type: 'test'
+  ...
+# Subtest: Une ancienne confrontation active du civil reprend sans combat inventé ni effacement des blessures
+ok 5 - Une ancienne confrontation active du civil reprend sans combat inventé ni effacement des blessures
+  ---
+  duration_ms: 0.432888
+  type: 'test'
+  ...
+# (node:30) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: only restrained and stasis poses receive a fixed presentation cue
+ok 6 - only restrained and stasis poses receive a fixed presentation cue
+  ---
+  duration_ms: 0.904116
+  type: 'test'
+  ...
+# Subtest: the captive cue draws its exact source once with unchanged crop, proportions and feet
+ok 7 - the captive cue draws its exact source once with unchanged crop, proportions and feet
+  ---
+  duration_ms: 3.311444
+  type: 'test'
+  ...
+# Subtest: a sensor outline opt-out keeps the prior Canvas rendering and the cue does not leak to later actors
+ok 8 - a sensor outline opt-out keeps the prior Canvas rendering and the cue does not leak to later actors
+  ---
+  duration_ms: 0.672918
+  type: 'test'
+  ...
+# Subtest: an absent source and server render do not fabricate a captive outline
+ok 9 - an absent source and server render do not fabricate a captive outline
+  ---
+  duration_ms: 46.919397
+  type: 'test'
+  ...
+# Subtest: pause/reduced-motion ticks cannot pulse or change the captive cue
+ok 10 - pause/reduced-motion ticks cannot pulse or change the captive cue
+  ---
+  duration_ms: 0.691026
+  type: 'test'
+  ...
+# (node:38) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: only the six exact source URLs and registered V5 crops receive the Endgame common renderer
+ok 11 - only the six exact source URLs and registered V5 crops receive the Endgame common renderer
+  ---
+  duration_ms: 3.085165
+  type: 'test'
+  ...
+# Subtest: charge/danger hold anticipation; only a confirmed arming gesture shows contact then recovery
+ok 12 - charge/danger hold anticipation; only a confirmed arming gesture shows contact then recovery
+  ---
+  duration_ms: 1.204716
+  type: 'test'
+  ...
+# Subtest: a nonfinal net impact begins at .72; the final throw reaches living restraint only when its mesh arrives
+ok 13 - a nonfinal net impact begins at .72; the final throw reaches living restraint only when its mesh arrives
+  ---
+  duration_ms: 0.586349
+  type: 'test'
+  ...
+# Subtest: pause holds the exact sampled pose and reduced motion never starts a target action from historical feedback
+ok 14 - pause holds the exact sampled pose and reduced motion never starts a target action from historical feedback
+  ---
+  duration_ms: 1.145157
+  type: 'test'
+  ...
+# Subtest: every source and optional frame fits one stable uniform layout, with its real foot at420:150 and a covering net
+ok 15 - every source and optional frame fits one stable uniform layout, with its real foot at420:150 and a covering net
+  ---
+  duration_ms: 1.994029
+  type: 'test'
+  ...
+# Subtest: the real Endgame capture supplies confirmed feedback; no state or command is manufactured by projection
+ok 16 - the real Endgame capture supplies confirmed feedback; no state or command is manufactured by projection
+  ---
+  duration_ms: 782.835748
+  type: 'test'
+  ...
+# Subtest: SSR keeps source fallback identity, common crop/flip and a living decision; unrelated targets retain their existing renderer
+ok 17 - SSR keeps source fallback identity, common crop/flip and a living decision; unrelated targets retain their existing renderer
+  ---
+  duration_ms: 13.94934
+  type: 'test'
+  ...
+# (node:46) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: only accepted net actions arm, throw and recover; throw does not require an exchange increment
+ok 18 - only accepted net actions arm, throw and recover; throw does not require an exchange increment
+  ---
+  duration_ms: 4.436727
+  type: 'test'
+  ...
+# Subtest: confirmed ledger replay recognizes coalesced counter+strike and rejects divergence, rollback and another capture
+ok 19 - confirmed ledger replay recognizes coalesced counter+strike and rejects divergence, rollback and another capture
+  ---
+  duration_ms: 0.485129
+  type: 'test'
+  ...
+# Subtest: legacy accepted view transitions remain conservative and do not infer a coalesced opening
+ok 20 - legacy accepted view transitions remain conservative and do not infer a coalesced opening
+  ---
+  duration_ms: 10.96856
+  type: 'test'
+  ...
+# Subtest: mount, repeated save tokens and appearance refreshes never replay history; observed actions run once
+ok 21 - mount, repeated save tokens and appearance refreshes never replay history; observed actions run once
+  ---
+  duration_ms: 3.422982
+  type: 'test'
+  ...
+# Subtest: pause preserves exact visual time, reduced motion settles immediately, and stalls never catch up
+ok 22 - pause preserves exact visual time, reduced motion settles immediately, and stalls never catch up
+  ---
+  duration_ms: 4.363663
+  type: 'test'
+  ...
+# Subtest: the final confirmed tension reaches a living secured pose; release has no throw and no new capture action
+ok 23 - the final confirmed tension reaches a living secured pose; release has no throw and no new capture action
+  ---
+  duration_ms: 252.792114
+  type: 'test'
+  ...
+# Subtest: independent shoulder, elbow and wrist rotations move both arms while the root and planted feet stay identical
+ok 24 - independent shoulder, elbow and wrist rotations move both arms while the root and planted feet stay identical
+  ---
+  duration_ms: 12.852245
+  type: 'test'
+  ...
+# Subtest: all native morphologies and modular Rhino use the registered hand contact, same retargeting and common scene transform
+ok 25 - all native morphologies and modular Rhino use the registered hand contact, same retargeting and common scene transform
+  ---
+  duration_ms: 8.807931
+  type: 'test'
+  ...
+# Subtest: held mesh releases from the registered hand, expands toward the target and only then exposes the captive net
+ok 26 - held mesh releases from the registered hand, expands toward the target and only then exposes the captive net
+  ---
+  duration_ms: 1.334897
+  type: 'test'
+  ...
+# Subtest: Endgame propagates accepted witnesses and the real selected equipment without replaying on initial render
+ok 27 - Endgame propagates accepted witnesses and the real selected equipment without replaying on initial render
+  ---
+  duration_ms: 35.553941
+  type: 'test'
+  ...
+# Subtest: actual unworthy civilians never receive a net or a gesture even when the legacy hunt says captureMethod net
+ok 28 - actual unworthy civilians never receive a net or a gesture even when the legacy hunt says captureMethod net
+  ---
+  duration_ms: 14.337057
+  type: 'test'
+  ...
+# (node:54) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a living restrained source body selects a living cell and keeps the native pixel aspect ratio
+ok 29 - a living restrained source body selects a living cell and keeps the native pixel aspect ratio
+  ---
+  duration_ms: 3.883873
+  type: 'test'
+  ...
+# Subtest: death remains a separate cell and physical image resolution is accounted for
+ok 30 - death remains a separate cell and physical image resolution is accounted for
+  ---
+  duration_ms: 0.266439
+  type: 'test'
+  ...
+# Subtest: a new pose keeps the original living body until its own exact image has loaded
+ok 31 - a new pose keeps the original living body until its own exact image has loaded
+  ---
+  duration_ms: 0.862182
+  type: 'test'
+  ...
+# Subtest: native left-facing source art follows the logical direction without a double mirror
+ok 32 - native left-facing source art follows the logical direction without a double mirror
+  ---
+  duration_ms: 0.573349
+  type: 'test'
+  ...
+# Subtest: the exact war-unit source resolves its own native left and right walk frames from the simulation tick
+ok 33 - the exact war-unit source resolves its own native left and right walk frames from the simulation tick
+  ---
+  duration_ms: 2.347428
+  type: 'test'
+  ...
+# Subtest: an unavailable or invalid crop is refused without drawing a different creature
+ok 34 - an unavailable or invalid crop is refused without drawing a different creature
+  ---
+  duration_ms: 0.227921
+  type: 'test'
+  ...
+# Subtest: an optional pose request cannot hold the required source preload or replace its living fallback early
+ok 35 - an optional pose request cannot hold the required source preload or replace its living fallback early
+  ---
+  duration_ms: 0.619569
+  type: 'test'
+  ...
+# Subtest: a failed source preload reports only that identity as unavailable
+ok 36 - a failed source preload reports only that identity as unavailable
+  ---
+  duration_ms: 0.338978
+  type: 'test'
+  ...
+# (node:62) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: les cellules V7/V8 conservent leurs 256×192 pixels natifs dans le cadre 4:3
+ok 37 - les cellules V7/V8 conservent leurs 256×192 pixels natifs dans le cadre 4:3
+  ---
+  duration_ms: 4.519555
+  type: 'test'
+  ...
+# Subtest: aucune capture vivante du catalogue ne choisit la cellule de mort
+ok 38 - aucune capture vivante du catalogue ne choisit la cellule de mort
+  ---
+  duration_ms: 8.222095
+  type: 'test'
+  ...
+# Subtest: les 4 faunes Badlands gardent le sens natif de leur image
+ok 39 - les 4 faunes Badlands gardent le sens natif de leur image
+  ---
+  duration_ms: 0.439308
+  type: 'test'
+  ...
+# Subtest: 30 unités RTS retrouvent leurs vraies marches et leurs 2 côtés sans miroir
+ok 40 - 30 unités RTS retrouvent leurs vraies marches et leurs 2 côtés sans miroir
+  ---
+  duration_ms: 2.119758
+  type: 'test'
+  ...
+# Subtest: un geste RTS spécialisé attend la bonne sémantique de combat
+ok 41 - un geste RTS spécialisé attend la bonne sémantique de combat
+  ---
+  duration_ms: 0.515783
+  type: 'test'
+  ...
+# Subtest: la proie de sous-bois utilise ses 4 dessins de marche gauche/droite
+ok 42 - la proie de sous-bois utilise ses 4 dessins de marche gauche/droite
+  ---
+  duration_ms: 1.203154
+  type: 'test'
+  ...
+# Subtest: les 8 orientations Homeworld utilisent leurs fenêtres réelles et gardent les appuis
+ok 43 - les 8 orientations Homeworld utilisent leurs fenêtres réelles et gardent les appuis
+  ---
+  duration_ms: 1.546117
+  type: 'test'
+  ...
+# Subtest: les précharges sont bornées à une identité et tous leurs fichiers existent dans Git
+ok 44 - les précharges sont bornées à une identité et tous leurs fichiers existent dans Git
+  ---
+  duration_ms: 2.410193
+  type: 'test'
+  ...
+# Subtest: une nouvelle pose ne remplace que sa source exacte et reste visible avant chargement
+ok 45 - une nouvelle pose ne remplace que sa source exacte et reste visible avant chargement
+  ---
+  duration_ms: 49.274214
+  type: 'test'
+  ...
+# Subtest: les 10 poses vivantes générées se raccordent uniquement aux 5 sources exactes et gardent leur échelle
+ok 46 - les 10 poses vivantes générées se raccordent uniquement aux 5 sources exactes et gardent leur échelle
+  ---
+  duration_ms: 1.075252
+  type: 'test'
+  ...
+# Subtest: le portrait de stase est vivant, cadré 4:3 et réellement clipsé
+ok 47 - le portrait de stase est vivant, cadré 4:3 et réellement clipsé
+  ---
+  duration_ms: 1.498376
+  type: 'test'
+  ...
+# Subtest: la présentation et la liste de ressources sont déterministes, sans modifier l’entrée
+ok 48 - la présentation et la liste de ressources sont déterministes, sans modifier l’entrée
+  ---
+  duration_ms: 0.378758
+  type: 'test'
+  ...
+# (node:71) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: six distinct original Endgame bodies follow their exact captive identities into the Reserve
+ok 49 - six distinct original Endgame bodies follow their exact captive identities into the Reserve
+  ---
+  duration_ms: 2.061673
+  type: 'test'
+  ...
+# Subtest: the six registered PNGs retain their exact generated bytes and visible alpha bounds inside their display crops
+ok 50 - the six registered PNGs retain their exact generated bytes and visible alpha bounds inside their display crops
+  ---
+  duration_ms: 488.384157
+  type: 'test'
+  ...
+# Subtest: source duels crop each native frame without stretching it or exposing adjacent pixels
+ok 51 - source duels crop each native frame without stretching it or exposing adjacent pixels
+  ---
+  duration_ms: 12688.87709
+  type: 'test'
+  ...
+# Subtest: the existing reef atlas uses its actual 256 by 192 cells, including clamped frame indices
+ok 52 - the existing reef atlas uses its actual 256 by 192 cells, including clamped frame indices
+  ---
+  duration_ms: 2.022387
+  type: 'test'
+  ...
+# Subtest: a surrendering named source keeps its authored surrender instead of borrowing an Endgame fauna body
+ok 53 - a surrendering named source keeps its authored surrender instead of borrowing an Endgame fauna body
+  ---
+  duration_ms: 0.927011
+  type: 'test'
+  ...
+# (node:84) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Endgame uses the supplied hunter, actual kit, gauntlet and wear without editing that presentation
+ok 54 - Endgame uses the supplied hunter, actual kit, gauntlet and wear without editing that presentation
+  ---
+  duration_ms: 154.325799
+  type: 'test'
+  ...
+# Subtest: worn, removed and unavailable biomasks use the real rig face and never an invented mask
+ok 55 - worn, removed and unavailable biomasks use the real rig face and never an invented mask
+  ---
+  duration_ms: 52.259806
+  type: 'test'
+  ...
+# Subtest: net captures keep the exact equipped weapon stowed and blades retracted through all encounter phases
+ok 56 - net captures keep the exact equipped weapon stowed and blades retracted through all encounter phases
+  ---
+  duration_ms: 79.581351
+  type: 'test'
+  ...
+# Subtest: the authored hold follows confirmed exchanges; reduced motion and settled states remain still
+ok 57 - the authored hold follows confirmed exchanges; reduced motion and settled states remain still
+  ---
+  duration_ms: 9.150403
+  type: 'test'
+  ...
+# Subtest: all six bodies and the Assassin share one foot registration and preserve their authored world stature
+ok 58 - all six bodies and the Assassin share one foot registration and preserve their authored world stature
+  ---
+  duration_ms: 54.213732
+  type: 'test'
+  ...
+# Subtest: real capture progress supplies its exchange, carried mask and nonlethal hold through EndgamePanel
+ok 59 - real capture progress supplies its exchange, carried mask and nonlethal hold through EndgamePanel
+  ---
+  duration_ms: 57.233744
+  type: 'test'
+  ...
+# Subtest: defence, arena and Queen Mother fronts also receive the same real player presentation
+ok 60 - defence, arena and Queen Mother fronts also receive the same real player presentation
+  ---
+  duration_ms: 32.577026
+  type: 'test'
+  ...
+# Subtest: an unarmed encounter keeps weapons at rest and missing presentation retains the declared schematic limit
+ok 61 - an unarmed encounter keeps weapons at rest and missing presentation retains the declared schematic limit
+  ---
+  duration_ms: 21.813282
+  type: 'test'
+  ...
+# (node:92) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: preparation portraits use the future departure appearance while the completed departure remains frozen
+ok 62 - preparation portraits use the future departure appearance while the completed departure remains frozen
+  ---
+  duration_ms: 9.607866
+  type: 'test'
+  ...
+# Subtest: hound portraits bind to the exact recruited individual without changing availability or inventing a substitute
+ok 63 - hound portraits bind to the exact recruited individual without changing availability or inventing a substitute
+  ---
+  duration_ms: 5.90627
+  type: 'test'
+  ...
+# Subtest: departure appearance uses the campaign outfit and actual ally wardrobe, with independent normalized values
+ok 64 - departure appearance uses the campaign outfit and actual ally wardrobe, with independent normalized values
+  ---
+  duration_ms: 5.444315
+  type: 'test'
+  ...
+# Subtest: changing current campaign name, appearance, wardrobe and inventory cannot change either committed renderer
+ok 65 - changing current campaign name, appearance, wardrobe and inventory cannot change either committed renderer
+  ---
+  duration_ms: 1370.763308
+  type: 'test'
+  ...
+# Subtest: standard, blades and unarmed show only the effective equipment without consuming or awarding items
+ok 66 - standard, blades and unarmed show only the effective equipment without consuming or awarding items
+  ---
+  duration_ms: 67.322622
+  type: 'test'
+  ...
+# Subtest: malformed, future, foreign or extra presentation payloads are rejected without repairing a frozen identity
+ok 67 - malformed, future, foreign or extra presentation payloads are rejected without repairing a frozen identity
+  ---
+  duration_ms: 5.40918
+  type: 'test'
+  ...
+# Subtest: the real launch persists one appearance snapshot through quota failure, readback retry, skip and reload
+ok 68 - the real launch persists one appearance snapshot through quota failure, readback retry, skip and reload
+  ---
+  duration_ms: 759.521351
+  type: 'test'
+  ...
+# Subtest: legacy launch receipts still have no presentation payload; invalid feature flags cannot charge a departure
+ok 69 - legacy launch receipts still have no presentation payload; invalid feature flags cannot charge a departure
+  ---
+  duration_ms: 589.872428
+  type: 'test'
+  ...
+# (node:100) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: les quatre réserves rendent leur vrai terrain isometric et leur projection au sol
+ok 70 - les quatre réserves rendent leur vrai terrain isometric et leur projection au sol
+  ---
+  duration_ms: 99.791788
+  type: 'test'
+  ...
+# Subtest: les quatre réserves rendent leur vrai terrain side et leur projection au sol
+ok 71 - les quatre réserves rendent leur vrai terrain side et leur projection au sol
+  ---
+  duration_ms: 253.531299
+  type: 'test'
+  ...
+# Subtest: les quatre réserves rendent leur vrai terrain belt et leur projection au sol
+ok 72 - les quatre réserves rendent leur vrai terrain belt et leur projection au sol
+  ---
+  duration_ms: 328.35909
+  type: 'test'
+  ...
+# Subtest: la vue latérale expose les rebords praticables et les vraies brèches
+ok 73 - la vue latérale expose les rebords praticables et les vraies brèches
+  ---
+  duration_ms: 43.46153
+  type: 'test'
+  ...
+# Subtest: les acteurs hors secteur ne sont pas dessinés et une élévation ne décale pas leur ombre au sol
+ok 74 - les acteurs hors secteur ne sont pas dessinés et une élévation ne décale pas leur ombre au sol
+  ---
+  duration_ms: 285.354773
+  type: 'test'
+  ...
+# Subtest: les restrictions de paquetage restent visibles dans les trois caméras
+ok 75 - les restrictions de paquetage restent visibles dans les trois caméras
+  ---
+  duration_ms: 352.018958
+  type: 'test'
+  ...
+# Subtest: interagir reste une commande physique contextuelle; la carte n’offre aucun téléporteur
+ok 76 - interagir reste une commande physique contextuelle; la carte n’offre aucun téléporteur
+  ---
+  duration_ms: 49.116609
+  type: 'test'
+  ...
+# Subtest: le rendu démarre en pause, honore les mouvements réduits et cadre une cellule native de l’atlas
+ok 77 - le rendu démarre en pause, honore les mouvements réduits et cadre une cellule native de l’atlas
+  ---
+  duration_ms: 183.406451
+  type: 'test'
+  ...
+# Subtest: le sol prélève une seule matière native, avec projection unique et lisière progressive
+ok 78 - le sol prélève une seule matière native, avec projection unique et lisière progressive
+  ---
+  duration_ms: 92.936959
+  type: 'test'
+  ...
+# Subtest: un impact à distance relie les acteurs projetés et respecte l’arme du manifeste
+ok 79 - un impact à distance relie les acteurs projetés et respecte l’arme du manifeste
+  ---
+  duration_ms: 102.248478
+  type: 'test'
+  ...
+# Subtest: un contact tactique non perçu ne révèle ni acteur, ni trace brute, ni origine de tir
+ok 80 - un contact tactique non perçu ne révèle ni acteur, ni trace brute, ni origine de tir
+  ---
+  duration_ms: 49.880901
+  type: 'test'
+  ...
+# Subtest: un scanner fournit une silhouette derrière le couvert sans inventer une ligne de tir ou des jauges
+ok 81 - un scanner fournit une silhouette derrière le couvert sans inventer une ligne de tir ou des jauges
+  ---
+  duration_ms: 23.063187
+  type: 'test'
+  ...
+# Subtest: le ciblage explique la profondeur et distingue la neutralisation de la vitalité et du caisson
+ok 82 - le ciblage explique la profondeur et distingue la neutralisation de la vitalité et du caisson
+  ---
+  duration_ms: 36.575475
+  type: 'test'
+  ...
+# Subtest: une attaque annoncée possède sa ligne verrouillée et reste visible en mouvements réduits
+ok 83 - une attaque annoncée possède sa ligne verrouillée et reste visible en mouvements réduits
+  ---
+  duration_ms: 18.482576
+  type: 'test'
+  ...
+# Subtest: la carte nomme les sept secteurs sans déplacer ou révéler les proies, et respecte le gabarit de monture
+ok 84 - la carte nomme les sept secteurs sans déplacer ou révéler les proies, et respecte le gabarit de monture
+  ---
+  duration_ms: 7.084534
+  type: 'test'
+  ...
+# Subtest: le retour automatique et le rappel à bord sont visibles lorsque toutes les rencontres sont résolues
+ok 85 - le retour automatique et le rappel à bord sont visibles lorsque toutes les rencontres sont résolues
+  ---
+  duration_ms: 24.693914
+  type: 'test'
+  ...
+# Subtest: les anciennes sorties ne reçoivent ni arbre interactif ni couche de dissimulation
+ok 86 - les anciennes sorties ne reçoivent ni arbre interactif ni couche de dissimulation
+  ---
+  duration_ms: 10.251595
+  type: 'test'
+  ...
+# Subtest: les huit habitats rendent les couverts aux bons plans sans planter de forêt dans la glace ou le désert
+ok 87 - les huit habitats rendent les couverts aux bons plans sans planter de forêt dans la glace ou le désert
+  ---
+  duration_ms: 57.692726
+  type: 'test'
+  ...
+# Subtest: le tronc proche propose la même interaction sur clavier et commandes tactiles
+ok 88 - le tronc proche propose la même interaction sur clavier et commandes tactiles
+  ---
+  duration_ms: 25.904558
+  type: 'test'
+  ...
+# Subtest: la pose de grimpe et les liaisons de branche suivent la vraie simulation
+ok 89 - la pose de grimpe et les liaisons de branche suivent la vraie simulation
+  ---
+  duration_ms: 50.822289
+  type: 'test'
+  ...
+# Subtest: le couvert du joueur expose son mouvement et son délai sans promettre une invisibilité absolue
+ok 90 - le couvert du joueur expose son mouvement et son délai sans promettre une invisibilité absolue
+  ---
+  duration_ms: 67.12389
+  type: 'test'
+  ...
+# Subtest: une proie immobile dans la végétation reste absente du DOM puis devient seulement une signature au scanner
+ok 91 - une proie immobile dans la végétation reste absente du DOM puis devient seulement une signature au scanner
+  ---
+  duration_ms: 38.563831
+  type: 'test'
+  ...
+# Subtest: des appuis brefs entre deux ticks produisent chacun un front et un relâchement sans bloquer une commande
+ok 92 - des appuis brefs entre deux ticks produisent chacun un front et un relâchement sans bloquer une commande
+  ---
+  duration_ms: 0.692042
+  type: 'test'
+  ...
+# Subtest: la capture maintenue reste continue et les annulations ne rejouent aucun geste après la pause
+ok 93 - la capture maintenue reste continue et les annulations ne rejouent aucun geste après la pause
+  ---
+  duration_ms: 0.230798
+  type: 'test'
+  ...
+# Subtest: un clic bref conservé lance la grimpe puis la descente dans le vrai moteur
+ok 94 - un clic bref conservé lance la grimpe puis la descente dans le vrai moteur
+  ---
+  duration_ms: 6.795213
+  type: 'test'
+  ...
+# Subtest: les anciennes règles habitat gardent leurs commandes et ne proposent aucun plongeon
+ok 95 - les anciennes règles habitat gardent leurs commandes et ne proposent aucun plongeon
+  ---
+  duration_ms: 21.236905
+  type: 'test'
+  ...
+# Subtest: une branche stable propose deux embuscades explicites et la réception physique de la proie visible
+ok 96 - une branche stable propose deux embuscades explicites et la réception physique de la proie visible
+  ---
+  duration_ms: 51.910749
+  type: 'test'
+  ...
+# Subtest: la chute conserve son point engagé lorsque le contact disparaît, sans jauges ni nouvelle position cachée
+ok 97 - la chute conserve son point engagé lorsque le contact disparaît, sans jauges ni nouvelle position cachée
+  ---
+  duration_ms: 29.275567
+  type: 'test'
+  ...
+# Subtest: un couvert non percé par la vue ou une simple signature scanner ne fournissent aucune réception ciblée
+ok 98 - un couvert non percé par la vue ou une simple signature scanner ne fournissent aucune réception ciblée
+  ---
+  duration_ms: 47.821428
+  type: 'test'
+  ...
+# Subtest: le seul impact de chute suit le résultat enregistré, sans filet ou lame fantôme
+ok 99 - le seul impact de chute suit le résultat enregistré, sans filet ou lame fantôme
+  ---
+  duration_ms: 60.355312
+  type: 'test'
+  ...
+# Subtest: un vrai tir presque vertical depuis la branche garde son projectile natif
+ok 100 - un vrai tir presque vertical depuis la branche garde son projectile natif
+  ---
+  duration_ms: 47.429728
+  type: 'test'
+  ...
+# Subtest: filet et attaque imminente passent avant les conseils passifs de canopée
+ok 101 - filet et attaque imminente passent avant les conseils passifs de canopée
+  ---
+  duration_ms: 37.23268
+  type: 'test'
+  ...
+# Subtest: le contexte capture respecte un coin solide et attend la fin de la descente
+ok 102 - le contexte capture respecte un coin solide et attend la fin de la descente
+  ---
+  duration_ms: 19.031423
+  type: 'test'
+  ...
+# Subtest: un clic plongeant après checkpoint conserve son front sans convertir un accord maintenu en tir
+ok 103 - un clic plongeant après checkpoint conserve son front sans convertir un accord maintenu en tir
+  ---
+  duration_ms: 7.761404
+  type: 'test'
+  ...
+# (node:108) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: registre initial vide et accès Élite + propriété explicite, sans prime automatique
+ok 104 - registre initial vide et accès Élite + propriété explicite, sans prime automatique
+  ---
+  duration_ms: 12.818935
+  type: 'test'
+  ...
+# Subtest: la flotte vérifiée respecte la coque choisie après acquisition, sans remplacer le reçu moderne
+ok 105 - la flotte vérifiée respecte la coque choisie après acquisition, sans remplacer le reçu moderne
+  ---
+  duration_ms: 23.459019
+  type: 'test'
+  ...
+# Subtest: achat unique, débit et reçu atomiques ; rejeu idempotent et falsification refusée
+ok 106 - achat unique, débit et reçu atomiques ; rejeu idempotent et falsification refusée
+  ---
+  duration_ms: 3.196373
+  type: 'test'
+  ...
+# Subtest: manifestes périmés et personnes inexistantes refusés au lancement
+ok 107 - manifestes périmés et personnes inexistantes refusés au lancement
+  ---
+  duration_ms: 9.152693
+  type: 'test'
+  ...
+# Subtest: doctrine de clan, armement des proies et contrat Yautja sont distincts
+ok 108 - doctrine de clan, armement des proies et contrat Yautja sont distincts
+  ---
+  duration_ms: 10.974046
+  type: 'test'
+  ...
+# Subtest: capture non létale, retour, admission en stase et nouvelle chasse de la même identité
+ok 109 - capture non létale, retour, admission en stase et nouvelle chasse de la même identité
+  ---
+  duration_ms: 88.718715
+  type: 'test'
+  ...
+# Subtest: expédition de capture locale : aucun achat et création du seul vivant ramené
+ok 110 - expédition de capture locale : aucun achat et création du seul vivant ramené
+  ---
+  duration_ms: 43.462142
+  type: 'test'
+  ...
+# Subtest: abattre reste irréversible, nouveau convoi finit avec une identité nouvelle
+ok 111 - abattre reste irréversible, nouveau convoi finit avec une identité nouvelle
+  ---
+  duration_ms: 29.877754
+  type: 'test'
+  ...
+# Subtest: avance maximale conserve une fenêtre réelle pour intercepter la proie
+ok 112 - avance maximale conserve une fenêtre réelle pour intercepter la proie
+  ---
+  duration_ms: 194.026964
+  type: 'test'
+  ...
+# Subtest: absence de poursuite laisse une fuite réelle et ne restitue pas un mort ou évadé
+ok 113 - absence de poursuite laisse une fuite réelle et ne restitue pas un mort ou évadé
+  ---
+  duration_ms: 860.55493
+  type: 'test'
+  ...
+# Subtest: paquetage sans équipement : pas de tir à distance ni camouflage prêtés
+ok 114 - paquetage sans équipement : pas de tir à distance ni camouflage prêtés
+  ---
+  duration_ms: 24.890684
+  type: 'test'
+  ...
+# Subtest: partenaire recruté et chien vivant uniquement ; déplacement continu et réservation
+ok 115 - partenaire recruté et chien vivant uniquement ; déplacement continu et réservation
+  ---
+  duration_ms: 62.916519
+  type: 'test'
+  ...
+# Subtest: monture recrutée : lien requis, position selle réelle et fatigue au retour
+ok 116 - monture recrutée : lien requis, position selle réelle et fatigue au retour
+  ---
+  duration_ms: 45.824639
+  type: 'test'
+  ...
+# Subtest: le véritable débrief distingue le portrait du chien et de la monture homonymes stoneback
+ok 117 - le véritable débrief distingue le portrait du chien et de la monture homonymes stoneback
+  ---
+  duration_ms: 1195.962297
+  type: 'test'
+  ...
+# Subtest: imports malformés et versions futures refusés sans casser la lecture
+ok 118 - imports malformés et versions futures refusés sans casser la lecture
+  ---
+  duration_ms: 13.689769
+  type: 'test'
+  ...
+# Subtest: le writer rejoue les entrées et rejette un faux résultat ou un lot surdimensionné
+ok 119 - le writer rejoue les entrées et rejette un faux résultat ou un lot surdimensionné
+  ---
+  duration_ms: 6.012052
+  type: 'test'
+  ...
+# Subtest: un captif ancien reste référencé au bilan après trente-deux pertes plus récentes
+ok 120 - un captif ancien reste référencé au bilan après trente-deux pertes plus récentes
+  ---
+  duration_ms: 1136.643276
+  type: 'test'
+  ...
+# (node:116) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: six action atlases bind only to their exact source identity and registered crop
+ok 121 - six action atlases bind only to their exact source identity and registered crop
+  ---
+  duration_ms: 24.495324
+  type: 'test'
+  ...
+# Subtest: attacks use the witnessed phase and age, never the global animation tick or a loop
+ok 122 - attacks use the witnessed phase and age, never the global animation tick or a loop
+  ---
+  duration_ms: 1.302501
+  type: 'test'
+  ...
+# Subtest: impacts show recoil then recovery and do not replay from the global tick
+ok 123 - impacts show recoil then recovery and do not replay from the global tick
+  ---
+  duration_ms: 0.586753
+  type: 'test'
+  ...
+# Subtest: a witnessed lethal transition falls once then holds the corpse; loading a corpse never replays death
+ok 124 - a witnessed lethal transition falls once then holds the corpse; loading a corpse never replays death
+  ---
+  duration_ms: 4.262826
+  type: 'test'
+  ...
+# Subtest: captivity and reduced motion never turn a living body into a corpse
+ok 125 - captivity and reduced motion never turn a living body into a corpse
+  ---
+  duration_ms: 1.352465
+  type: 'test'
+  ...
+# Subtest: all action cells retain a uniform source scale, stable actor footprint and measured foot anchor
+ok 126 - all action cells retain a uniform source scale, stable actor footprint and measured foot anchor
+  ---
+  duration_ms: 3.177683
+  type: 'test'
+  ...
+# Subtest: a delayed optional action atlas keeps only the exact original body and source pivot
+ok 127 - a delayed optional action atlas keeps only the exact original body and source pivot
+  ---
+  duration_ms: 5.877286
+  type: 'test'
+  ...
+# Subtest: the presentation observer sees health/stun events and lethal transitions without mutating game snapshots
+ok 128 - the presentation observer sees health/stun events and lethal transitions without mutating game snapshots
+  ---
+  duration_ms: 0.432662
+  type: 'test'
+  ...
+# Subtest: paused/reloaded/rewound timelines cannot invent a fresh death or replay an old corpse
+ok 129 - paused/reloaded/rewound timelines cannot invent a fresh death or replay an old corpse
+  ---
+  duration_ms: 0.443708
+  type: 'test'
+  ...
+# Subtest: real tactical windup, strike and feedback recovery remain distinct without inventing contact
+ok 130 - real tactical windup, strike and feedback recovery remain distinct without inventing contact
+  ---
+  duration_ms: 0.650049
+  type: 'test'
+  ...
+# Subtest: Field projection prioritizes a living impact, then captivity or witnessed death, with exact event ages
+ok 131 - Field projection prioritizes a living impact, then captivity or witnessed death, with exact event ages
+  ---
+  duration_ms: 0.390388
+  type: 'test'
+  ...
+# Subtest: legacy attacks require an observed full attack cooldown; loading, knockback and tactical cooldowns cannot fabricate them
+ok 132 - legacy attacks require an observed full attack cooldown; loading, knockback and tactical cooldowns cannot fabricate them
+  ---
+  duration_ms: 0.209495
+  type: 'test'
+  ...
+# (node:124) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: six espèces originales conservent leurs références exactes et 36 fenêtres sans chevauchement
+ok 133 - six espèces originales conservent leurs références exactes et 36 fenêtres sans chevauchement
+  ---
+  duration_ms: 67.374968
+  type: 'test'
+  ...
+# Subtest: les marches V6 conservées ou V7 mesurées utilisent les ticks existants et reviennent au premier appui
+ok 134 - les marches V6 conservées ou V7 mesurées utilisent les ticks existants et reviennent au premier appui
+  ---
+  duration_ms: 3.90646
+  type: 'test'
+  ...
+# Subtest: la contention et la stase restent des poses vivantes, distinctes de toute mort
+ok 135 - la contention et la stase restent des poses vivantes, distinctes de toute mort
+  ---
+  duration_ms: 2.742829
+  type: 'test'
+  ...
+# Subtest: échelle uniforme, empreinte native et appui au sol restent stables pour toutes les poses
+ok 136 - échelle uniforme, empreinte native et appui au sol restent stables pour toutes les poses
+  ---
+  duration_ms: 1.897005
+  type: 'test'
+  ...
+# Subtest: aucune identité proche ou nom de définition ne peut emprunter les nouvelles planches
+ok 137 - aucune identité proche ou nom de définition ne peut emprunter les nouvelles planches
+  ---
+  duration_ms: 0.580094
+  type: 'test'
+  ...
+# Subtest: la précharge optionnelle ne bloque jamais la reprise du corps original
+ok 138 - la précharge optionnelle ne bloque jamais la reprise du corps original
+  ---
+  duration_ms: 7.470684
+  type: 'test'
+  ...
+# Subtest: Canvas conserve le corps original si la nouvelle planche est indisponible
+ok 139 - Canvas conserve le corps original si la nouvelle planche est indisponible
+  ---
+  duration_ms: 1.297763
+  type: 'test'
+  ...
+1..139
+# tests 139
+# suites 0
+# pass 139
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 137470.126101

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "status": "ADMITTED_FOR_CURRENT_INTEGRATION",
+  "reviewedAtUtc": "2026-12-10 22:43:16 UTC",
+  "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+  "sourceCommit": "5654cc1222b6d64a5d43d12d8906facbfd021d53",
+  "sourceTree": "f123495dbd7f32e4ce8e9bb2789aa9dbdd0b6e9a",
+  "publishedSourceCommit": "1a7567e47d121e011209b2cc1c13e927fc717739",
+  "sourcePullRequest": 314,
+  "publicationMapping": "publication-recovery.json",
+  "candidate": {
+    "path": "runtime-inputs.json",
+    "bytes": 1379172,
+    "sha256": "300fa98fe638680702a7dd7ddd4b625a441a05a0ad267ef27bd102ad633a3a1c",
+    "gitBlob": "94daa058531c8e9e49ba0531da5d844f5d06b331",
+    "runtimeFiles": 7103,
+    "runtimeBytes": 2861187078
+  },
+  "comparisonToPreviousAdmission": {
+    "added": 412,
+    "modified": 34,
+    "removed": 0,
+    "identical": 6657
+  },
+  "previousAdmission": "history/74a20326-before-reserve-v8/admission.json",
+  "previousAdmissionArchive": "previous-admission-archive.json",
+  "rootReview": "recovery-root-review.json",
+  "independentReviews": [
+    "recovery-independent-review.json"
+  ],
+  "browserCoverage": "../reserve-continuation-v8-20261210/recipe-input-coverage-recovered.json",
+  "officialGeneration": {
+    "environment": "LOCAL_OFFICIAL_PROGRAM",
+    "sourceCommit": "5654cc1222b6d64a5d43d12d8906facbfd021d53",
+    "runId": null,
+    "exitCode": 0,
+    "receipt": "runtime-generator-receipt.json",
+    "receiptGitBlob": "fef8c925dad29d5993d4a6f0449f2311206f9ca7",
+    "rawReceiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "rawReceiptAdmissionPreserved": "pending-independent-review",
+    "originalReproduction": "PASS",
+    "executedAgainDuringRecovery": false
+  },
+  "recovery": {
+    "inventoryBytesReconstructedExactly": true,
+    "rawFinalReceiptAndLogsRecoveredExactly": true,
+    "sourceTreesIdentical": true,
+    "all1441BrowserInputHashesMatchInventory": true,
+    "newReviewScope": "Remote identity and original evidence recovery; no new gameplay, complete filesystem hashing, browser, generator, performance or human art execution.",
+    "originalLocalCommitObjectsAvailableRemotely": false
+  },
+  "officialChecks": "PENDING_ON_PUBLICATION_HEAD",
+  "humanArtReview": "NOT_GRANTED",
+  "runtimeInputsAndGateSourcesUnchangedByAdmission": true,
+  "admissionFolderExcludedFromInventory": true
+}

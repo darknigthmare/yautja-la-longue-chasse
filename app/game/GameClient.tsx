@@ -8199,6 +8199,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 clanLeaderPanel={<ClanLeaderPanelV212 state={save.clanLeaderV212} ctx={clanLeaderContextV212(save)} onCommand={onClanLeaderCommandV212}
                   disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || reserveCaptureWritePendingV1} />}
                 endgamePanel={<EndgamePanelV213 state={save.endgameV213} ctx={endgameContextV213(save)} onCommand={onEndgameCommandV213}
+                  playerPresentation={{ name: save.profile.hunterName, appearance: campaignAppearanceV146(save), loadout: save.loadout,
+                    gauntletVariantId: hunterGauntlet.equippedId, heavyWear: save.customizationV146?.heavyWear }} reducedMotion={reducedMotionV90}
                   intake={getReserveHuntView(save, { shipId: selectedShipId, personalShipAvailable: mainMenuBrowserShipContextV81(save).personalShipAvailable === true }).intake}
                   intakeRevision={save.reserveHuntV1?.revision ?? 0} onIntakeCommand={onReserveCaptureIntakeV1}
                   disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !gameFocusedV89} />}

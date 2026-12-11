@@ -163,9 +163,9 @@ async function visibleDeploymentBody(actorSelector, screenshotName, requireParac
     if (requireParachute) {
       const transport = body.querySelector('svg[data-deployment-transport="parachute"][data-deployment-canopy-open="true"]');
       if (!transport || Number(transport.dataset.deploymentOpening) !== 1 || actor.dataset.deploymentPhase !== 'braking') return null;
-      // Transport renders its filled canopy as the first path of this group.
-      // Measure that actual transformed cloth, not the fixed SVG viewBox.
-      const cloth = transport.querySelector(':scope > g > path:first-child');
+      // The outer group carries V4's focus-protection mask; the inner group
+      // applies the opening transform. Measure its actual filled cloth.
+      const cloth = transport.querySelector(':scope > g > g > path:first-child');
       if (!cloth || Number(getComputedStyle(transport).opacity) <= 0 || getComputedStyle(cloth).visibility !== 'visible') return null;
       const rect = cloth.getBoundingClientRect();
       const left = Math.max(rect.left, frame.left, 0), top = Math.max(rect.top, frame.top, 0);

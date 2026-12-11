@@ -417,6 +417,13 @@
 .debriefMetrics dt { color: var(--muted); font-size: 11px; }
 .debriefMetrics dd { margin-top: 5px; font-size: 26px; font-variant-numeric: tabular-nums; color: var(--green); }
 .debriefMetrics > div:last-child dd { color: var(--amber); }
+.debriefLoadout { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 24px; padding: 8px 0 22px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.debriefPlayer { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 12px; min-width: 0; }
+.debriefPlayerPortrait { display: flex; align-items: center; justify-content: center; width: 150px; min-height: 225px; background: radial-gradient(ellipse at 50% 65%, #31503277, transparent 70%); }
+.debriefPlayerPortrait > div { max-width: 100%; }
+.debriefPlayer h3 { font-size: 18px; margin: 7px 0 10px; overflow-wrap: anywhere; }
+.debriefPlayer strong { color: var(--green); font-size: 11px; font-weight: 500; }
+.debriefPlayer p:not(.eyebrow) { color: var(--muted); font-size: 11px; line-height: 1.6; margin-top: 8px; }
 .debriefRecords { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; }
 .resultList { padding: 0; list-style: none; }
 .resultList li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); }
@@ -426,12 +433,20 @@
 .resultList li > span:last-child { color: var(--green); font-size: 10px; text-align: right; max-width: 115px; }
 .resultList li[data-outcome="dead"] > span:last-child, .resultList li[data-outcome="escaped"] > span:last-child { color: var(--red); }
 .resultList li[data-outcome="injured"] > span:last-child, .resultList li[data-outcome="undeployed"] > span:last-child { color: var(--amber); }
+.resultList li[data-reserve-debrief-support-id] { grid-template-columns: 72px minmax(0, 1fr) auto; }
+.resultList .debriefAcolytePortrait { display: flex; align-items: center; justify-content: center; width: 72px; height: 117px; overflow: visible; background: radial-gradient(ellipse at 50% 70%, #37513c70, transparent 72%); }
+.resultList .debriefAcolytePortrait > div { max-width: 100%; }
+.resultList .debriefSupportDetail { margin: 7px 0 0; font-size: 10px; line-height: 1.5; color: var(--muted); }
+.resultList li[data-return-outcome="interrupted"] > span:last-child { color: var(--amber); }
 .debrief .debriefFooter { margin-top: 20px; border-top: 1px solid var(--line); padding-bottom: 0; }
 .console .message { max-height: 100px; overflow: auto; }
 .portrait > svg { width: 75%; height: 100%; color: #b6efaf50; }
 .portraitSheet { height: auto; }
 .console .locked { overflow-y: auto; flex: 0 1 auto; }
 .console .sectionTitle h2:focus { outline: none; }
+@media (max-width: 820px) {
+  .debriefLoadout { grid-template-columns: 1fr; gap: 12px; }
+}
 @media (max-height: 720px) and (min-width: 821px) {
   .console { padding-top: 16px; padding-bottom: 16px; }
   .masthead { padding-block: 14px; }
@@ -448,9 +463,16 @@
   .debriefHeading h2 { font-size: 23px; }
   .debriefMetrics { grid-template-columns: 1fr 1fr; }
   .debriefRecords { grid-template-columns: 1fr; gap: 5px; }
+  .debriefLoadout { grid-template-columns: 1fr; gap: 10px; }
+  .debriefPlayer { grid-template-columns: 126px minmax(0, 1fr); gap: 10px; }
+  .debriefPlayerPortrait { width: 126px; min-height: 190px; }
+  .debriefPlayer h3 { font-size: 17px; }
+  .debriefPlayer .eyebrow { font-size: 8px; letter-spacing: .1em; }
   .resultList li { grid-template-columns: 40px minmax(0, 1fr); gap: 9px; }
   .resultList .portrait { width: 40px; height: 48px; grid-row: span 2; }
   .resultList li > span:last-child { grid-column: 2; max-width: none; text-align: left; }
+  .resultList li[data-reserve-debrief-support-id] { grid-template-columns: 64px minmax(0, 1fr); }
+  .resultList .debriefAcolytePortrait { width: 64px; height: 106px; }
   .masthead { padding-block: 16px; }
   .subtitle { font-size: 11px; }
   .stepper { margin-bottom: 16px; }

@@ -10,15 +10,47 @@ on:
       - 'app/game/EndgamePanelV213.tsx'
       - 'app/game/EarthDuelSceneV208.tsx'
       - 'app/game/EarthDuelSceneV208.module.css'
+      - 'app/game/EarthDuelHunterV6.tsx'
+      - 'app/game/HunterRigPreview.tsx'
+      - 'app/game/EarthDuelCaptureNetV7.tsx'
+      - 'app/game/EarthDuelFaunaV7.tsx'
+      - 'app/game/earthDuelFaunaPresentationV7.ts'
+      - 'app/game/earthDuelNetGestureV7.ts'
+      - 'app/game/useEarthDuelNetGestureV7.ts'
+      - 'app/game/hunterNetThrowV7.ts'
       - 'app/game/ClanLeaderPanelV212.module.css'
       - 'package.json'
       - 'package-lock.json'
       - 'app/game/ReserveHunt*.tsx'
       - 'app/game/ReserveHunt*.module.css'
       - 'app/game/systems/reserveHunt*.ts'
+      - 'app/game/systems/reserveOriginalFaunaMotionV6.ts'
+      - 'app/game/systems/reserveOriginalFaunaActionsV7.ts'
+      - 'app/game/systems/reserveOriginalFaunaActionTimelineV7.ts'
+      - 'app/game/systems/reserveCaptivityCueV6.ts'
+      - 'app/game/systems/reserveIslesNativeArtV9.ts'
+      - 'app/game/data/reserveIslesNativeArtV9.json'
+      - 'public/game/assets/reserve-isles-v9/**'
+      - 'production/reserve-isles-v9-20261211/**'
+      - 'scripts/render-reserve-isles-native-v9.mjs'
+      - 'scripts/check-reserve-continuation-v9-types.mjs'
+      - 'scripts/qa-reserve-native-models-browser-v9.mjs'
+      - 'tests/browser/reserve-native-models-v9.fixture.tsx'
+      - 'tests/reserve-isles-native-art-v9.test.mjs'
+      - 'tests/reserve-required-assets-v9.test.mjs'
+      - 'tests/reserve-capture-native-preload-v9.test.mjs'
       - 'app/game/ReserveCapture*.tsx'
       - 'app/game/ReserveCapture*.module.css'
       - 'app/game/reserveArtFrameV1.ts'
+      - 'app/game/useReserveHuntDeploymentAudioV1.ts'
+      - 'app/game/data/reserveLiveCapturePosesV5.json'
+      - 'app/game/data/reserveEndgameArtV5.json'
+      - 'app/game/data/reserveOriginalFaunaMotionV6.json'
+      - 'app/game/data/reserveOriginalFaunaActionsV7.json'
+      - 'docs/art/reserve-live-capture-v5-provenance.json'
+      - 'docs/art/reserve-endgame-v5-provenance.json'
+      - 'docs/art/reserve-original-fauna-v6-provenance.json'
+      - 'docs/art/reserve-original-fauna-v7-provenance.json'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/systems/reserveCapture*.ts'
       - 'app/game/systems/huntCapture*.ts'
@@ -82,6 +114,13 @@ on:
       - 'app/game/data/clanWar*ArtV*.json'
       - 'app/game/data/clanWarVisualAssetsV235.json'
       - 'app/game/data/clanWarTacticalEffectsV236.json'
+      - 'public/game/reserve-v5/**'
+      - 'public/game/reserve-v6/**'
+      - 'public/game/reserve-v7/**'
+      - 'public/assets/mounted-grip-hands/**'
+      - 'public/game/sprites/v62/heads/**'
+      - 'public/game/clan-war/v240/units/u01/**'
+      - 'public/game/homeworld/v74/youth/unblooded-*.png'
       - 'public/game/sprites/v8/ecology/**'
       - 'public/game/sprites/v7/enemies/**'
       - 'public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png'
@@ -92,6 +131,36 @@ on:
       - 'tests/browser/reserve-capture-v2.fixture.tsx'
       - 'scripts/qa-reserve-capture-browser-v2.mjs'
       - 'scripts/qa-reserve-capture-worker-v2.mjs'
+      - 'scripts/qa-reserve-presentation-worker-v3.mjs'
+      - 'scripts/qa-reserve-presentation-browser-v3.mjs'
+      - 'tests/browser/reserve-presentation-v3.fixture.tsx'
+      - 'scripts/qa-reserve-return-worker-v4.mjs'
+      - 'scripts/qa-reserve-return-browser-v4.mjs'
+      - 'tests/browser/reserve-return-v4.fixture.tsx'
+      - 'scripts/qa-reserve-art-browser-v5.mjs'
+      - 'scripts/qa-reserve-art-worker-v5.mjs'
+      - 'tests/browser/reserve-art-v5.fixture.tsx'
+      - 'tests/browser/reserve-captive-readability-v6.fixture.tsx'
+      - 'tests/browser/reserve-endgame-hunter-v6-fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v6.fixture.tsx'
+      - 'tests/reserve-captive-readability-v6.test.mjs'
+      - 'tests/reserve-original-fauna-motion-v6.test.mjs'
+      - 'scripts/qa-reserve-captive-readability-v6.mjs'
+      - 'scripts/qa-reserve-endgame-hunter-browser-v6.mjs'
+      - 'scripts/qa-reserve-original-fauna-browser-v6.mjs'
+      - 'scripts/check-reserve-continuation-v6-types.mjs'
+      - 'scripts/check-reserve-continuation-v7-types.mjs'
+      - 'scripts/measure-reserve-original-fauna-v7.py'
+      - 'scripts/qa-reserve-endgame-hunter-browser-v7.mjs'
+      - 'scripts/qa-reserve-original-fauna-browser-v7.mjs'
+      - 'tests/browser/reserve-endgame-hunter-v7-fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v7.fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v7.scenarios.ts'
+      - 'tests/reserve-earth-duel-fauna-v7.test.mjs'
+      - 'tests/reserve-endgame-net-gesture-v7.test.mjs'
+      - 'tests/reserve-original-fauna-actions-v7.test.mjs'
+      - 'tests/fixtures/reserve-v242-capture-before-protection-v5.json'
+      - 'tests/fixtures/reserve-native-mobility-before-v5.json'
       - 'app/game/systems/playerProsthetics*.ts'
       - 'app/game/systems/endgameV213.ts'
       - 'app/game/systems/endgameCampaignV213.ts'
@@ -160,15 +229,47 @@ on:
       - 'app/game/EndgamePanelV213.tsx'
       - 'app/game/EarthDuelSceneV208.tsx'
       - 'app/game/EarthDuelSceneV208.module.css'
+      - 'app/game/EarthDuelHunterV6.tsx'
+      - 'app/game/HunterRigPreview.tsx'
+      - 'app/game/EarthDuelCaptureNetV7.tsx'
+      - 'app/game/EarthDuelFaunaV7.tsx'
+      - 'app/game/earthDuelFaunaPresentationV7.ts'
+      - 'app/game/earthDuelNetGestureV7.ts'
+      - 'app/game/useEarthDuelNetGestureV7.ts'
+      - 'app/game/hunterNetThrowV7.ts'
       - 'app/game/ClanLeaderPanelV212.module.css'
       - 'package.json'
       - 'package-lock.json'
       - 'app/game/ReserveHunt*.tsx'
       - 'app/game/ReserveHunt*.module.css'
       - 'app/game/systems/reserveHunt*.ts'
+      - 'app/game/systems/reserveOriginalFaunaMotionV6.ts'
+      - 'app/game/systems/reserveOriginalFaunaActionsV7.ts'
+      - 'app/game/systems/reserveOriginalFaunaActionTimelineV7.ts'
+      - 'app/game/systems/reserveCaptivityCueV6.ts'
+      - 'app/game/systems/reserveIslesNativeArtV9.ts'
+      - 'app/game/data/reserveIslesNativeArtV9.json'
+      - 'public/game/assets/reserve-isles-v9/**'
+      - 'production/reserve-isles-v9-20261211/**'
+      - 'scripts/render-reserve-isles-native-v9.mjs'
+      - 'scripts/check-reserve-continuation-v9-types.mjs'
+      - 'scripts/qa-reserve-native-models-browser-v9.mjs'
+      - 'tests/browser/reserve-native-models-v9.fixture.tsx'
+      - 'tests/reserve-isles-native-art-v9.test.mjs'
+      - 'tests/reserve-required-assets-v9.test.mjs'
+      - 'tests/reserve-capture-native-preload-v9.test.mjs'
       - 'app/game/ReserveCapture*.tsx'
       - 'app/game/ReserveCapture*.module.css'
       - 'app/game/reserveArtFrameV1.ts'
+      - 'app/game/useReserveHuntDeploymentAudioV1.ts'
+      - 'app/game/data/reserveLiveCapturePosesV5.json'
+      - 'app/game/data/reserveEndgameArtV5.json'
+      - 'app/game/data/reserveOriginalFaunaMotionV6.json'
+      - 'app/game/data/reserveOriginalFaunaActionsV7.json'
+      - 'docs/art/reserve-live-capture-v5-provenance.json'
+      - 'docs/art/reserve-endgame-v5-provenance.json'
+      - 'docs/art/reserve-original-fauna-v6-provenance.json'
+      - 'docs/art/reserve-original-fauna-v7-provenance.json'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/systems/reserveCapture*.ts'
       - 'app/game/systems/huntCapture*.ts'
@@ -232,6 +333,13 @@ on:
       - 'app/game/data/clanWar*ArtV*.json'
       - 'app/game/data/clanWarVisualAssetsV235.json'
       - 'app/game/data/clanWarTacticalEffectsV236.json'
+      - 'public/game/reserve-v5/**'
+      - 'public/game/reserve-v6/**'
+      - 'public/game/reserve-v7/**'
+      - 'public/assets/mounted-grip-hands/**'
+      - 'public/game/sprites/v62/heads/**'
+      - 'public/game/clan-war/v240/units/u01/**'
+      - 'public/game/homeworld/v74/youth/unblooded-*.png'
       - 'public/game/sprites/v8/ecology/**'
       - 'public/game/sprites/v7/enemies/**'
       - 'public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png'
@@ -242,6 +350,36 @@ on:
       - 'tests/browser/reserve-capture-v2.fixture.tsx'
       - 'scripts/qa-reserve-capture-browser-v2.mjs'
       - 'scripts/qa-reserve-capture-worker-v2.mjs'
+      - 'scripts/qa-reserve-presentation-worker-v3.mjs'
+      - 'scripts/qa-reserve-presentation-browser-v3.mjs'
+      - 'tests/browser/reserve-presentation-v3.fixture.tsx'
+      - 'scripts/qa-reserve-return-worker-v4.mjs'
+      - 'scripts/qa-reserve-return-browser-v4.mjs'
+      - 'tests/browser/reserve-return-v4.fixture.tsx'
+      - 'scripts/qa-reserve-art-browser-v5.mjs'
+      - 'scripts/qa-reserve-art-worker-v5.mjs'
+      - 'tests/browser/reserve-art-v5.fixture.tsx'
+      - 'tests/browser/reserve-captive-readability-v6.fixture.tsx'
+      - 'tests/browser/reserve-endgame-hunter-v6-fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v6.fixture.tsx'
+      - 'tests/reserve-captive-readability-v6.test.mjs'
+      - 'tests/reserve-original-fauna-motion-v6.test.mjs'
+      - 'scripts/qa-reserve-captive-readability-v6.mjs'
+      - 'scripts/qa-reserve-endgame-hunter-browser-v6.mjs'
+      - 'scripts/qa-reserve-original-fauna-browser-v6.mjs'
+      - 'scripts/check-reserve-continuation-v6-types.mjs'
+      - 'scripts/check-reserve-continuation-v7-types.mjs'
+      - 'scripts/measure-reserve-original-fauna-v7.py'
+      - 'scripts/qa-reserve-endgame-hunter-browser-v7.mjs'
+      - 'scripts/qa-reserve-original-fauna-browser-v7.mjs'
+      - 'tests/browser/reserve-endgame-hunter-v7-fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v7.fixture.tsx'
+      - 'tests/browser/reserve-original-fauna-v7.scenarios.ts'
+      - 'tests/reserve-earth-duel-fauna-v7.test.mjs'
+      - 'tests/reserve-endgame-net-gesture-v7.test.mjs'
+      - 'tests/reserve-original-fauna-actions-v7.test.mjs'
+      - 'tests/fixtures/reserve-v242-capture-before-protection-v5.json'
+      - 'tests/fixtures/reserve-native-mobility-before-v5.json'
       - 'app/game/systems/playerProsthetics*.ts'
       - 'app/game/systems/endgameV213.ts'
       - 'app/game/systems/endgameCampaignV213.ts'
@@ -326,6 +464,10 @@ jobs:
             /package.json
             /package-lock.json
             /app/
+            /docs/art/reserve-live-capture-v5-provenance.json
+            /docs/art/reserve-endgame-v5-provenance.json
+            /docs/art/reserve-original-fauna-v6-provenance.json
+            /docs/art/reserve-original-fauna-v7-provenance.json
             /content/the-pit/les-masques-brises/
             /scripts/
             /tests/
@@ -374,7 +516,7 @@ jobs:
     # Keep the browser's OS/font baseline stable instead of inheriting a new
     # ubuntu-latest image and its large system-library upgrades mid-recipe.
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - name: Checkout the complete source graph and selected runtime assets
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -386,6 +528,10 @@ jobs:
             /package.json
             /package-lock.json
             /app/
+            /docs/art/reserve-live-capture-v5-provenance.json
+            /docs/art/reserve-endgame-v5-provenance.json
+            /docs/art/reserve-original-fauna-v6-provenance.json
+            /docs/art/reserve-original-fauna-v7-provenance.json
             /content/the-pit/les-masques-brises/
             /scripts/
             /tests/
@@ -413,6 +559,22 @@ jobs:
             /public/game/sprites/v8/ecology/
             /public/game/sprites/v7/enemies/
             /public/game/sprites/v4/
+            /public/game/reserve-v5/
+            /public/game/reserve-v6/
+            /public/game/reserve-v7/
+            /public/game/assets/reserve-isles-v9/
+            /public/game/isles/models/ours-brun.glb
+            /public/game/isles/models/loup.glb
+            /public/game/isles/models/cerf.glb
+            /public/game/isles/models/sanglier.glb
+            /public/game/isles/models/jaguar.glb
+            /public/game/isles/models/crocodile.glb
+            /public/game/isles/models/lion.glb
+            /public/game/isles/models/buffle.glb
+            /production/reserve-isles-v9-20261211/
+            /public/assets/mounted-grip-hands/
+            /public/game/clan-war/v240/units/u01/
+            /public/game/homeworld/v74/youth/unblooded-*.png
             /public/game/clan-war/v240/terrain/mission-cargo-crate-ground.png
             /public/game/amengi-v1/runtime/AME-P01.webp
             /public/game/amengi-v1/runtime/AME-P02.webp
@@ -499,7 +661,7 @@ jobs:
             /public/game/ships/v12/game-preserve-ship.webp
             /public/game/ships/v14/classic-predator-spaceship.webp
             /public/game/ships/v12/classic-predator-spaceship.webp
-            /public/game/sprites/v62/heads/classic-head.png
+            /public/game/sprites/v62/heads/
             /public/game/sprites/v62/masks/jungle.png
             /public/game/customisation/biomasks/rig-heads/classic-legacy-clan.webp
             /public/game/customisation/biomasks/rig-heads/classic-reference.webp
@@ -573,6 +735,9 @@ jobs:
             tests/reserve-hunt-v1.test.mjs \
             tests/reserve-hunt-campaign-v1.test.mjs \
             tests/reserve-hunt-renderer-v1.test.mjs \
+            tests/reserve-isles-native-art-v9.test.mjs \
+            tests/reserve-required-assets-v9.test.mjs \
+            tests/reserve-capture-native-preload-v9.test.mjs \
             tests/reserve-hunt-routing-v1.test.mjs \
             tests/reserve-hunt-worlds-v2.test.mjs \
             tests/reserve-hunt-simulation-v2.test.mjs \
@@ -599,6 +764,23 @@ jobs:
             tests/reserve-hunt-intake-v2.test.mjs \
             tests/reserve-hunt-deployment-v1.test.mjs \
             tests/reserve-hunt-deployment-renderer-v1.test.mjs \
+            tests/reserve-hunt-deployment-native-bounds-v9.test.mjs \
+            tests/reserve-hunt-presentation-v1.test.mjs \
+            tests/reserve-hunt-deployment-composition-v2.test.mjs \
+            tests/reserve-hunt-return-readout-v1.test.mjs \
+            tests/reserve-hunt-art-presentation-v5.test.mjs \
+            tests/reserve-hunt-art-canvas-v5.test.mjs \
+            tests/reserve-hunt-endgame-art-v5.test.mjs \
+            tests/reserve-hunt-endgame-hunter-v6.test.mjs \
+            tests/reserve-captive-readability-v6.test.mjs \
+            tests/reserve-original-fauna-motion-v6.test.mjs \
+            tests/reserve-earth-duel-fauna-v7.test.mjs \
+            tests/reserve-endgame-net-gesture-v7.test.mjs \
+            tests/reserve-original-fauna-actions-v7.test.mjs \
+            tests/reserve-capture-v242-protection-v5.test.mjs \
+            tests/reserve-hunt-native-mobility-v1.test.mjs \
+            tests/reserve-hunt-deployment-audio-v1.test.mjs \
+            tests/reserve-capture-availability-v3.test.mjs \
             tests/reserve-capture-catalogue-v2.test.mjs \
             tests/reserve-capture-intake-v2.test.mjs \
             tests/reserve-capture-expedition-v2.test.mjs \
@@ -655,6 +837,17 @@ jobs:
             app/game/ClanChroniclePanel.tsx \
             app/game/EndgamePanelV213.tsx \
             app/game/EarthDuelSceneV208.tsx \
+            app/game/EarthDuelHunterV6.tsx \
+            app/game/HunterRigPreview.tsx \
+            app/game/EarthDuelCaptureNetV7.tsx \
+            app/game/EarthDuelFaunaV7.tsx \
+            app/game/earthDuelFaunaPresentationV7.ts \
+            app/game/earthDuelNetGestureV7.ts \
+            app/game/useEarthDuelNetGestureV7.ts \
+            app/game/hunterNetThrowV7.ts \
+            app/game/systems/reserveHuntSupportArtV7.ts \
+            app/game/systems/reserveOriginalFaunaActionsV7.ts \
+            app/game/systems/reserveOriginalFaunaActionTimelineV7.ts \
             app/game/ReserveHuntIntakePanelV1.tsx \
             app/game/ReserveHuntCommandV1.tsx \
             app/game/ReserveHuntFieldV2.tsx \
@@ -687,6 +880,48 @@ jobs:
             app/game/ReserveCaptureExpeditionPanelV2.tsx \
             app/game/ReserveCaptureExpeditionRunV2.tsx \
             app/game/ReserveHuntDeploymentSceneV1.tsx \
+            app/game/ReserveHuntEquipmentManifestV1.tsx \
+            app/game/useReserveHuntDeploymentAudioV1.ts \
+            app/game/systems/reserveHuntPresentationV1.ts \
+            app/game/systems/reserveHuntDeploymentAudioV1.ts \
+            app/game/systems/reserveCaptureAvailabilityV3.ts \
+            scripts/qa-reserve-presentation-worker-v3.mjs \
+            scripts/qa-reserve-presentation-browser-v3.mjs \
+            tests/browser/reserve-presentation-v3.fixture.tsx \
+            tests/browser/reserve-return-v4.fixture.tsx \
+            scripts/qa-reserve-return-worker-v4.mjs \
+            scripts/qa-reserve-return-browser-v4.mjs \
+            app/game/systems/reserveHuntReturnReadoutV1.ts \
+            app/game/ReserveHuntActorArtV5.tsx \
+            app/game/systems/reserveHuntArtPresentationV5.ts \
+            app/game/systems/reserveIslesNativeArtV9.ts \
+            app/game/systems/reserveHuntRequiredAssetsV9.ts \
+            scripts/render-reserve-isles-native-v9.mjs \
+            scripts/check-reserve-continuation-v9-types.mjs \
+            scripts/qa-reserve-native-models-browser-v9.mjs \
+            tests/browser/reserve-native-models-v9.fixture.tsx \
+            app/game/systems/reserveOriginalFaunaMotionV6.ts \
+            app/game/systems/reserveCaptivityCueV6.ts \
+            app/game/systems/reserveHuntArtCanvasV5.ts \
+            app/game/systems/reserveHuntLiveCapturePosesV5.ts \
+            app/game/systems/reserveHuntNativeMobilityV1.ts \
+            scripts/qa-reserve-art-browser-v5.mjs \
+            scripts/qa-reserve-art-worker-v5.mjs \
+            tests/browser/reserve-art-v5.fixture.tsx \
+            tests/browser/reserve-captive-readability-v6.fixture.tsx \
+            tests/browser/reserve-endgame-hunter-v6-fixture.tsx \
+            tests/browser/reserve-original-fauna-v6.fixture.tsx \
+            scripts/qa-reserve-captive-readability-v6.mjs \
+            scripts/qa-reserve-endgame-hunter-browser-v6.mjs \
+            scripts/qa-reserve-original-fauna-browser-v6.mjs \
+            scripts/check-reserve-continuation-v6-types.mjs \
+            scripts/check-reserve-continuation-v7-types.mjs \
+            scripts/qa-reserve-endgame-hunter-browser-v7.mjs \
+            scripts/qa-reserve-original-fauna-browser-v7.mjs \
+            tests/browser/reserve-endgame-hunter-v7-fixture.tsx \
+            tests/browser/reserve-original-fauna-v7.fixture.tsx \
+            tests/browser/reserve-original-fauna-v7.scenarios.ts \
+            app/game/systems/reserveHuntDeploymentCompositionV2.ts \
             app/game/reserveArtFrameV1.ts \
             tests/game-client-reserve-capture-v2.test.mjs \
             tests/helpers/reserve-capture-runtime-v2.mjs \
@@ -715,6 +950,23 @@ jobs:
             tests/reserve-hunt-intake-v2.test.mjs \
             tests/reserve-hunt-deployment-v1.test.mjs \
             tests/reserve-hunt-deployment-renderer-v1.test.mjs \
+            tests/reserve-hunt-deployment-native-bounds-v9.test.mjs \
+            tests/reserve-hunt-presentation-v1.test.mjs \
+            tests/reserve-hunt-deployment-composition-v2.test.mjs \
+            tests/reserve-hunt-return-readout-v1.test.mjs \
+            tests/reserve-hunt-art-presentation-v5.test.mjs \
+            tests/reserve-hunt-art-canvas-v5.test.mjs \
+            tests/reserve-hunt-endgame-art-v5.test.mjs \
+            tests/reserve-hunt-endgame-hunter-v6.test.mjs \
+            tests/reserve-captive-readability-v6.test.mjs \
+            tests/reserve-original-fauna-motion-v6.test.mjs \
+            tests/reserve-earth-duel-fauna-v7.test.mjs \
+            tests/reserve-endgame-net-gesture-v7.test.mjs \
+            tests/reserve-original-fauna-actions-v7.test.mjs \
+            tests/reserve-capture-v242-protection-v5.test.mjs \
+            tests/reserve-hunt-native-mobility-v1.test.mjs \
+            tests/reserve-hunt-deployment-audio-v1.test.mjs \
+            tests/reserve-capture-availability-v3.test.mjs \
             tests/reserve-capture-catalogue-v2.test.mjs \
             tests/reserve-capture-intake-v2.test.mjs \
             tests/reserve-capture-expedition-v2.test.mjs \
@@ -758,6 +1010,8 @@ jobs:
             tests/ship-boarding-campaign-owner-v15.test.mjs \
             tests/trophy-workshop-commit-v94.test.mjs \
             2>&1 | tee outputs/reserve-hunt-tactics/eslint.log
+      - name: Verify the eight native models and sixteen held views
+        run: node scripts/render-reserve-isles-native-v9.mjs --check
       - name: Install the Chromium headless shell pinned by playwright-core
         id: browser-install
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
@@ -765,6 +1019,12 @@ jobs:
         # npm ci pins playwright-core; its bundled CLI selects the matching browser
         # revision. No separate Playwright package or host Chrome is substituted.
         run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
+      - name: Exercise exact native capture, stasis, deployment, recapture and slow or missing art
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 10
+        env:
+          RESERVE_NATIVE_V9_QA_OUTPUT: outputs/reserve-native-models-v9
+        run: node scripts/qa-reserve-native-models-browser-v9.mjs 2>&1 | tee outputs/reserve-hunt-tactics/native-v9-browser.log
       - name: Exercise preparation, traversal, diving attacks and tactical encounters
         if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
         timeout-minutes: 10
@@ -797,6 +1057,46 @@ jobs:
         env:
           RESERVE_CAPTURE_QA_OUTPUT: outputs/reserve-capture-v2
         run: node scripts/qa-reserve-capture-browser-v2.mjs 2>&1 | tee outputs/reserve-hunt-tactics/capture-v2-browser.log
+      - name: Exercise capture filters, frozen loadouts and synchronized deployment audio
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_PRESENTATION_QA_OUTPUT: outputs/reserve-presentation-v3
+        run: node scripts/qa-reserve-presentation-browser-v3.mjs 2>&1 | tee outputs/reserve-hunt-tactics/presentation-v3-browser.log
+      - name: Verify measured static capacity and disposable-cache boundaries
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 2
+        run: node --test tests/vercel-static-compaction-v87.test.mjs 2>&1 | tee outputs/reserve-hunt-tactics/static-compaction.log
+      - name: Exercise crowded deployment and individual return consequences
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_RETURN_QA_OUTPUT: outputs/reserve-return-v4
+        run: node scripts/qa-reserve-return-browser-v4.mjs 2>&1 | tee outputs/reserve-hunt-tactics/return-v4-browser.log
+      - name: Exercise native art, living capture poses and prepared Endgame scenes
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_ART_QA_OUTPUT: outputs/reserve-art-v5
+        run: node scripts/qa-reserve-art-browser-v5.mjs 2>&1 | tee outputs/reserve-hunt-tactics/art-v5-browser.log
+      - name: Exercise articulated net casts, equipped hunters and native capture commands
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 8
+        env:
+          RESERVE_ENDGAME_HUNTER_QA_OUTPUT: outputs/reserve-endgame-hunter-v7
+        run: node scripts/qa-reserve-endgame-hunter-browser-v7.mjs 2>&1 | tee outputs/reserve-hunt-tactics/endgame-hunter-v7-browser.log
+      - name: Exercise captive visibility without changing opaque pixels or revealing cover
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 5
+        env:
+          RESERVE_CAPTIVE_QA_OUTPUT: outputs/reserve-captive-readability-v6
+        run: node scripts/qa-reserve-captive-readability-v6.mjs 2>&1 | tee outputs/reserve-hunt-tactics/captive-readability-v6-browser.log
+      - name: Exercise actual fauna attacks, impacts, deaths and living poses in both renderers
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
+        timeout-minutes: 5
+        env:
+          RESERVE_ORIGINAL_FAUNA_QA_OUTPUT: outputs/reserve-original-fauna-v7
+        run: node scripts/qa-reserve-original-fauna-browser-v7.mjs 2>&1 | tee outputs/reserve-hunt-tactics/original-fauna-v7-browser.log
       - name: Preserve screenshots, source hashes and reports even on failure
         if: always()
         uses: actions/upload-artifact@v4
@@ -809,5 +1109,12 @@ jobs:
             outputs/reserve-hunt-habitat-v4/
             outputs/reserve-hunt-intake-v1/
             outputs/reserve-capture-v2/
+            outputs/reserve-presentation-v3/
+            outputs/reserve-return-v4/
+            outputs/reserve-art-v5/
+            outputs/reserve-endgame-hunter-v7/
+            outputs/reserve-captive-readability-v6/
+            outputs/reserve-original-fauna-v7/
+            outputs/reserve-native-models-v9/
           retention-days: 14
           if-no-files-found: warn

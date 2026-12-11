@@ -1,0 +1,14 @@
+.panel,.compact{color:#dce1cb;font:12px/1.5 system-ui,sans-serif}
+.panel{padding:12px;border:1px solid #c1c6a738;border-radius:4px;background:#0d211add}
+.panel h4{margin:0 0 8px;color:#e5dbb3;font-size:13px}
+.panel dl,.compact dl{display:grid;gap:4px;margin:6px 0}
+.panel dl>div,.compact dl>div{display:grid;grid-template-columns:78px 1fr;gap:8px}
+.panel dt,.compact dt{color:#a1b29d}
+.panel dd,.compact dd{margin:0;overflow-wrap:anywhere}
+.panel p,.compact p{margin:7px 0 0;color:#aab8a6;font-size:11px}
+.compact{max-width:370px;min-width:0;border:1px solid #c1c6a755;border-radius:4px;background:#0d211af2;box-shadow:0 3px 15px #0005;text-shadow:none}
+.compact summary{min-height:36px;padding:8px 10px;cursor:pointer;color:#e5dbb3;font-weight:600;font-size:11px}
+.compact summary:focus-visible{outline:2px solid #f3de93;outline-offset:3px}
+.compact dl,.compact p{padding:0 10px}
+.compact p{padding-bottom:10px}
+@media(max-width:720px){.compact{max-width:100%;font-size:11px}.compact summary{min-height:40px;font-size:10px}.compact dl>div{grid-template-columns:64px 1fr;gap:6px}.compact p{font-size:10px}}

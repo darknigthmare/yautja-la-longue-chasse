@@ -1,0 +1,107 @@
+{
+  "version": 5,
+  "entries": [
+    {
+      "id": "dune-burrower",
+      "reserveDefinitionId": "serekh-dune-burrower",
+      "src": "/game/reserve-v5/endgame/dune-burrower.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "rect": [
+        17,
+        190,
+        1411,
+        646
+      ],
+      "nativeFacing": 1,
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "9f6aba75830f57bf0ed1358390e83c125a492d04b2aa26e5c916852b9f9719cb"
+    },
+    {
+      "id": "canopy-prowler",
+      "reserveDefinitionId": "oseris-canopy-prowler",
+      "src": "/game/reserve-v5/endgame/canopy-prowler.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "rect": [
+        10,
+        264,
+        1484,
+        611
+      ],
+      "nativeFacing": 1,
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "351915af7f1aac2861cca7b1a9459e3612c4f0ac6ae87aefed59a8e0dd1b1e48"
+    },
+    {
+      "id": "ash-salamander",
+      "reserveDefinitionId": "cinder-ash-salamander",
+      "src": "/game/reserve-v5/endgame/ash-salamander.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "rect": [
+        35,
+        297,
+        1462,
+        435
+      ],
+      "nativeFacing": 1,
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "4259b44c940212ad257f0d1fb5e9a3af04160d76063fb7877fc4aede26e565c5"
+    },
+    {
+      "id": "mire-hydra-young",
+      "reserveDefinitionId": "naraka-mire-hydra-young",
+      "src": "/game/reserve-v5/endgame/mire-hydra-young.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "rect": [
+        9,
+        105,
+        1510,
+        769
+      ],
+      "nativeFacing": 1,
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "7c5dbc0f76889220c16b783ec7f91bfbc08f50019ab3a73d635aec36f079ce58"
+    },
+    {
+      "id": "spore-bearer",
+      "reserveDefinitionId": "mycora-spore-bearer",
+      "src": "/game/reserve-v5/endgame/spore-bearer.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "rect": [
+        42,
+        0,
+        1436,
+        976
+      ],
+      "nativeFacing": 1,
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "aa386dbcec3572657706b829cf14bcde1727f3f90521121190aa38e0d4da89de"
+    },
+    {
+      "id": "obsidian-sentry",
+      "reserveDefinitionId": "acheron-obsidian-sentry",
+      "src": "/game/reserve-v5/endgame/obsidian-sentry.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "rect": [
+        17,
+        196,
+        1407,
+        636
+      ],
+      "nativeFacing": 1,
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "27a63650ed7580376f1811b640eda412428fffa1f40f4c9ca017d16e7f75540c"
+    }
+  ]
+}

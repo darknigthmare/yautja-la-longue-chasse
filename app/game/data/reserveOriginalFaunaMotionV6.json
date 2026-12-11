@@ -1,0 +1,611 @@
+{
+  "version": 6,
+  "entries": [
+    {
+      "id": "dune-burrower",
+      "reserveDefinitionId": "serekh-dune-burrower",
+      "sourceSprite": "/game/reserve-v5/endgame/dune-burrower.png",
+      "src": "/game/reserve-v6/endgame/dune-burrower-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 488,
+      "referenceBodyHeight": 223.42168675,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              7,
+              139,
+              495,
+              242
+            ],
+            "pivot": [
+              249,
+              236
+            ]
+          },
+          {
+            "rect": [
+              523,
+              137,
+              488,
+              242
+            ],
+            "pivot": [
+              245,
+              236
+            ]
+          },
+          {
+            "rect": [
+              1036,
+              137,
+              487,
+              243
+            ],
+            "pivot": [
+              244,
+              237
+            ]
+          },
+          {
+            "rect": [
+              14,
+              650,
+              486,
+              238
+            ],
+            "pivot": [
+              242,
+              232
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            521,
+            681,
+            493,
+            212
+          ],
+          "pivot": [
+            247,
+            206
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1085,
+            694,
+            439,
+            195
+          ],
+          "pivot": [
+            195,
+            189
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "61a387137fc14a333f1edaca28163af25568580d92dff27d57084f8fe920fa92",
+      "sourceRect": [
+        17,
+        190,
+        1411,
+        646
+      ],
+      "sourcePivot": [
+        705.5,
+        633
+      ]
+    },
+    {
+      "id": "canopy-prowler",
+      "reserveDefinitionId": "oseris-canopy-prowler",
+      "sourceSprite": "/game/reserve-v5/endgame/canopy-prowler.png",
+      "src": "/game/reserve-v6/endgame/canopy-prowler-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 510,
+      "referenceBodyHeight": 209.97978437,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              0,
+              128,
+              511,
+              272
+            ],
+            "pivot": [
+              256,
+              266
+            ]
+          },
+          {
+            "rect": [
+              513,
+              128,
+              509,
+              271
+            ],
+            "pivot": [
+              255,
+              265
+            ]
+          },
+          {
+            "rect": [
+              1025,
+              130,
+              510,
+              267
+            ],
+            "pivot": [
+              255,
+              261
+            ]
+          },
+          {
+            "rect": [
+              1,
+              643,
+              510,
+              266
+            ],
+            "pivot": [
+              255,
+              260
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            513,
+            658,
+            509,
+            255
+          ],
+          "pivot": [
+            255,
+            249
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1025,
+            660,
+            505,
+            239
+          ],
+          "pivot": [
+            255,
+            233
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "ee34433f9b6a57da9d3a66986201c925e1aa9297677ed3e28f57c4be7f16c2fc",
+      "sourceRect": [
+        10,
+        264,
+        1484,
+        611
+      ],
+      "sourcePivot": [
+        742.0,
+        599
+      ]
+    },
+    {
+      "id": "ash-salamander",
+      "reserveDefinitionId": "cinder-ash-salamander",
+      "sourceSprite": "/game/reserve-v5/endgame/ash-salamander.png",
+      "src": "/game/reserve-v6/endgame/ash-salamander-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 498,
+      "referenceBodyHeight": 148.17373461,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              11,
+              178,
+              498,
+              181
+            ],
+            "pivot": [
+              245,
+              175
+            ]
+          },
+          {
+            "rect": [
+              523,
+              178,
+              496,
+              176
+            ],
+            "pivot": [
+              245,
+              170
+            ]
+          },
+          {
+            "rect": [
+              1033,
+              178,
+              497,
+              180
+            ],
+            "pivot": [
+              247,
+              174
+            ]
+          },
+          {
+            "rect": [
+              11,
+              689,
+              498,
+              180
+            ],
+            "pivot": [
+              245,
+              174
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            520,
+            704,
+            500,
+            166
+          ],
+          "pivot": [
+            248,
+            160
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1031,
+            730,
+            498,
+            132
+          ],
+          "pivot": [
+            249,
+            126
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "8cb3010d9be9ff15bbd81b65012732dd780fbc44b9da40ce3806bbae589d5c04",
+      "sourceRect": [
+        35,
+        297,
+        1462,
+        435
+      ],
+      "sourcePivot": [
+        731.0,
+        423
+      ]
+    },
+    {
+      "id": "mire-hydra-young",
+      "reserveDefinitionId": "naraka-mire-hydra-young",
+      "sourceSprite": "/game/reserve-v5/endgame/mire-hydra-young.png",
+      "src": "/game/reserve-v6/endgame/mire-hydra-young-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 510,
+      "referenceBodyHeight": 259.72847682,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              0,
+              78,
+              509,
+              344
+            ],
+            "pivot": [
+              256,
+              338
+            ]
+          },
+          {
+            "rect": [
+              514,
+              77,
+              500,
+              342
+            ],
+            "pivot": [
+              254,
+              336
+            ]
+          },
+          {
+            "rect": [
+              1024,
+              88,
+              509,
+              334
+            ],
+            "pivot": [
+              256,
+              328
+            ]
+          },
+          {
+            "rect": [
+              5,
+              591,
+              507,
+              338
+            ],
+            "pivot": [
+              251,
+              332
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            513,
+            667,
+            501,
+            250
+          ],
+          "pivot": [
+            255,
+            244
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1024,
+            731,
+            496,
+            174
+          ],
+          "pivot": [
+            256,
+            168
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "c85edb0a25d6446c9079893d23dbbef5077ed8e0edcced2446a4ba18b1afee87",
+      "sourceRect": [
+        9,
+        105,
+        1510,
+        769
+      ],
+      "sourcePivot": [
+        755.0,
+        757
+      ]
+    },
+    {
+      "id": "spore-bearer",
+      "reserveDefinitionId": "mycora-spore-bearer",
+      "sourceSprite": "/game/reserve-v5/endgame/spore-bearer.png",
+      "src": "/game/reserve-v6/endgame/spore-bearer-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 422,
+      "referenceBodyHeight": 286.8189415,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              45,
+              96,
+              422,
+              315
+            ],
+            "pivot": [
+              211,
+              309
+            ]
+          },
+          {
+            "rect": [
+              557,
+              94,
+              422,
+              316
+            ],
+            "pivot": [
+              211,
+              310
+            ]
+          },
+          {
+            "rect": [
+              1068,
+              94,
+              422,
+              316
+            ],
+            "pivot": [
+              212,
+              310
+            ]
+          },
+          {
+            "rect": [
+              48,
+              611,
+              422,
+              310
+            ],
+            "pivot": [
+              208,
+              304
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            558,
+            647,
+            428,
+            263
+          ],
+          "pivot": [
+            210,
+            257
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1071,
+            680,
+            419,
+            228
+          ],
+          "pivot": [
+            209,
+            222
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "31c420691bcdebdb90799c937c3a6e5d00a97af40a7c7a20e0738794981e0ed9",
+      "sourceRect": [
+        42,
+        0,
+        1436,
+        976
+      ],
+      "sourcePivot": [
+        718.0,
+        964
+      ]
+    },
+    {
+      "id": "obsidian-sentry",
+      "reserveDefinitionId": "acheron-obsidian-sentry",
+      "sourceSprite": "/game/reserve-v5/endgame/obsidian-sentry.png",
+      "src": "/game/reserve-v6/endgame/obsidian-sentry-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 495,
+      "referenceBodyHeight": 223.75266525,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              4,
+              140,
+              500,
+              253
+            ],
+            "pivot": [
+              252,
+              247
+            ]
+          },
+          {
+            "rect": [
+              516,
+              139,
+              495,
+              253
+            ],
+            "pivot": [
+              252,
+              247
+            ]
+          },
+          {
+            "rect": [
+              1028,
+              139,
+              495,
+              253
+            ],
+            "pivot": [
+              252,
+              247
+            ]
+          },
+          {
+            "rect": [
+              4,
+              651,
+              495,
+              250
+            ],
+            "pivot": [
+              252,
+              244
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            517,
+            688,
+            496,
+            210
+          ],
+          "pivot": [
+            251,
+            204
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1033,
+            716,
+            493,
+            181
+          ],
+          "pivot": [
+            247,
+            175
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "3b00f750f117ed1430596b02dff7a728adcfc761e23255ce9cacdedd0336ae6c",
+      "sourceRect": [
+        17,
+        196,
+        1407,
+        636
+      ],
+      "sourcePivot": [
+        703.5,
+        623
+      ]
+    }
+  ]
+}

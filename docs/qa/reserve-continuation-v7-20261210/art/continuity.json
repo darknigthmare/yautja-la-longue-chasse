@@ -1,0 +1,242 @@
+[
+  {
+    "id": "dune-burrower",
+    "width": 180,
+    "maxHeight": 160,
+    "alphaThreshold": 32,
+    "sourceIdleHeight": 79.220411,
+    "previousWalkHeights": [
+      84.836066,
+      84.836066,
+      85.204918,
+      83.360656
+    ],
+    "currentWalkHeights": [
+      84.836066,
+      84.836066,
+      85.204918,
+      83.360656
+    ],
+    "currentWalkRelativeHeightPercent": [
+      7.0886,
+      7.0886,
+      7.5542,
+      5.2262
+    ],
+    "actionHeights": [
+      93.050847,
+      91.525424,
+      86.949153,
+      92.542373,
+      101.186441,
+      89.491525,
+      87.457627,
+      76.779661,
+      73.220339,
+      66.101695,
+      63.050847,
+      63.559322
+    ],
+    "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+  },
+  {
+    "id": "canopy-prowler",
+    "width": 180,
+    "maxHeight": 160,
+    "alphaThreshold": 32,
+    "sourceIdleHeight": 71.078167,
+    "previousWalkHeights": [
+      91.764706,
+      91.411765,
+      90.0,
+      90.0
+    ],
+    "currentWalkHeights": [
+      73.536585,
+      71.707317,
+      71.707317,
+      71.341463
+    ],
+    "currentWalkRelativeHeightPercent": [
+      3.4588,
+      0.8852,
+      0.8852,
+      0.3704
+    ],
+    "actionHeights": [
+      62.542373,
+      60.508475,
+      55.932203,
+      60.0,
+      64.576271,
+      61.525424,
+      58.474576,
+      54.915254,
+      51.864407,
+      46.779661,
+      44.745763,
+      43.728814
+    ],
+    "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+  },
+  {
+    "id": "ash-salamander",
+    "width": 180,
+    "maxHeight": 160,
+    "alphaThreshold": 32,
+    "sourceIdleHeight": 50.478796,
+    "previousWalkHeights": [
+      61.084337,
+      59.277108,
+      60.722892,
+      60.722892
+    ],
+    "currentWalkHeights": [
+      58.002148,
+      56.068743,
+      56.842105,
+      56.455424
+    ],
+    "currentWalkRelativeHeightPercent": [
+      14.904,
+      11.0739,
+      12.6059,
+      11.8399
+    ],
+    "actionHeights": [
+      63.529412,
+      68.067227,
+      68.571429,
+      64.537815,
+      86.722689,
+      72.10084,
+      73.109244,
+      64.537815,
+      59.495798,
+      51.932773,
+      50.420168,
+      49.915966
+    ],
+    "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+  },
+  {
+    "id": "mire-hydra-young",
+    "width": 180,
+    "maxHeight": 160,
+    "alphaThreshold": 32,
+    "sourceIdleHeight": 88.807947,
+    "previousWalkHeights": [
+      117.176471,
+      116.470588,
+      113.647059,
+      115.058824
+    ],
+    "currentWalkHeights": [
+      91.891892,
+      91.171171,
+      90.09009,
+      85.045045
+    ],
+    "currentWalkRelativeHeightPercent": [
+      3.4726,
+      2.6611,
+      1.4437,
+      -4.2371
+    ],
+    "actionHeights": [
+      102.422535,
+      103.43662,
+      93.802817,
+      102.929577,
+      120.676056,
+      106.985915,
+      93.802817,
+      77.577465,
+      70.478873,
+      53.746479,
+      46.647887,
+      46.140845
+    ],
+    "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+  },
+  {
+    "id": "spore-bearer",
+    "width": 180,
+    "maxHeight": 160,
+    "alphaThreshold": 32,
+    "sourceIdleHeight": 119.331476,
+    "previousWalkHeights": [
+      129.241706,
+      129.668246,
+      129.668246,
+      127.109005
+    ],
+    "currentWalkHeights": [
+      130.324022,
+      129.921788,
+      130.726257,
+      125.899441
+    ],
+    "currentWalkRelativeHeightPercent": [
+      9.2118,
+      8.8747,
+      9.5488,
+      5.504
+    ],
+    "actionHeights": [
+      125.033557,
+      125.637584,
+      118.389262,
+      125.637584,
+      135.302013,
+      126.241611,
+      120.201342,
+      106.912752,
+      102.080537,
+      96.644295,
+      93.624161,
+      93.624161
+    ],
+    "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+  },
+  {
+    "id": "obsidian-sentry",
+    "width": 180,
+    "maxHeight": 160,
+    "alphaThreshold": 32,
+    "sourceIdleHeight": 78.166311,
+    "previousWalkHeights": [
+      87.636364,
+      87.636364,
+      87.636364,
+      86.545455
+    ],
+    "currentWalkHeights": [
+      82.285714,
+      84.190476,
+      83.047619,
+      78.47619
+    ],
+    "currentWalkRelativeHeightPercent": [
+      5.27,
+      7.7069,
+      6.2448,
+      0.3964
+    ],
+    "actionHeights": [
+      91.542857,
+      91.028571,
+      83.828571,
+      90.514286,
+      103.371429,
+      94.114286,
+      85.885714,
+      78.685714,
+      69.942857,
+      62.228571,
+      58.628571,
+      58.628571
+    ],
+    "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+  }
+]

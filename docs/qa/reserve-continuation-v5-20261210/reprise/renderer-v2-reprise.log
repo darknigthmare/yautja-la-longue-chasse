@@ -1,0 +1,218 @@
+(node:5) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:12) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: les quatre réserves rendent leur vrai terrain isometric et leur projection au sol
+ok 1 - les quatre réserves rendent leur vrai terrain isometric et leur projection au sol
+  ---
+  duration_ms: 440.056873
+  type: 'test'
+  ...
+# Subtest: les quatre réserves rendent leur vrai terrain side et leur projection au sol
+ok 2 - les quatre réserves rendent leur vrai terrain side et leur projection au sol
+  ---
+  duration_ms: 281.320512
+  type: 'test'
+  ...
+# Subtest: les quatre réserves rendent leur vrai terrain belt et leur projection au sol
+ok 3 - les quatre réserves rendent leur vrai terrain belt et leur projection au sol
+  ---
+  duration_ms: 151.608043
+  type: 'test'
+  ...
+# Subtest: la vue latérale expose les rebords praticables et les vraies brèches
+ok 4 - la vue latérale expose les rebords praticables et les vraies brèches
+  ---
+  duration_ms: 28.581642
+  type: 'test'
+  ...
+# Subtest: les acteurs hors secteur ne sont pas dessinés et une élévation ne décale pas leur ombre au sol
+ok 5 - les acteurs hors secteur ne sont pas dessinés et une élévation ne décale pas leur ombre au sol
+  ---
+  duration_ms: 60.208592
+  type: 'test'
+  ...
+# Subtest: les restrictions de paquetage restent visibles dans les trois caméras
+ok 6 - les restrictions de paquetage restent visibles dans les trois caméras
+  ---
+  duration_ms: 55.386928
+  type: 'test'
+  ...
+# Subtest: interagir reste une commande physique contextuelle; la carte n’offre aucun téléporteur
+ok 7 - interagir reste une commande physique contextuelle; la carte n’offre aucun téléporteur
+  ---
+  duration_ms: 18.728145
+  type: 'test'
+  ...
+# Subtest: le rendu démarre en pause, honore les mouvements réduits et cadre une cellule native de l’atlas
+ok 8 - le rendu démarre en pause, honore les mouvements réduits et cadre une cellule native de l’atlas
+  ---
+  duration_ms: 19.986653
+  type: 'test'
+  ...
+# Subtest: le sol prélève une seule matière native, avec projection unique et lisière progressive
+ok 9 - le sol prélève une seule matière native, avec projection unique et lisière progressive
+  ---
+  duration_ms: 74.942875
+  type: 'test'
+  ...
+# Subtest: un impact à distance relie les acteurs projetés et respecte l’arme du manifeste
+ok 10 - un impact à distance relie les acteurs projetés et respecte l’arme du manifeste
+  ---
+  duration_ms: 81.966792
+  type: 'test'
+  ...
+# Subtest: un contact tactique non perçu ne révèle ni acteur, ni trace brute, ni origine de tir
+ok 11 - un contact tactique non perçu ne révèle ni acteur, ni trace brute, ni origine de tir
+  ---
+  duration_ms: 100.725943
+  type: 'test'
+  ...
+# Subtest: un scanner fournit une silhouette derrière le couvert sans inventer une ligne de tir ou des jauges
+ok 12 - un scanner fournit une silhouette derrière le couvert sans inventer une ligne de tir ou des jauges
+  ---
+  duration_ms: 23.725601
+  type: 'test'
+  ...
+# Subtest: le ciblage explique la profondeur et distingue la neutralisation de la vitalité et du caisson
+ok 13 - le ciblage explique la profondeur et distingue la neutralisation de la vitalité et du caisson
+  ---
+  duration_ms: 45.222886
+  type: 'test'
+  ...
+# Subtest: une attaque annoncée possède sa ligne verrouillée et reste visible en mouvements réduits
+ok 14 - une attaque annoncée possède sa ligne verrouillée et reste visible en mouvements réduits
+  ---
+  duration_ms: 26.259332
+  type: 'test'
+  ...
+# Subtest: la carte nomme les sept secteurs sans déplacer ou révéler les proies, et respecte le gabarit de monture
+ok 15 - la carte nomme les sept secteurs sans déplacer ou révéler les proies, et respecte le gabarit de monture
+  ---
+  duration_ms: 7.716976
+  type: 'test'
+  ...
+# Subtest: le retour automatique et le rappel à bord sont visibles lorsque toutes les rencontres sont résolues
+ok 16 - le retour automatique et le rappel à bord sont visibles lorsque toutes les rencontres sont résolues
+  ---
+  duration_ms: 34.141637
+  type: 'test'
+  ...
+# Subtest: les anciennes sorties ne reçoivent ni arbre interactif ni couche de dissimulation
+ok 17 - les anciennes sorties ne reçoivent ni arbre interactif ni couche de dissimulation
+  ---
+  duration_ms: 30.813073
+  type: 'test'
+  ...
+# Subtest: les huit habitats rendent les couverts aux bons plans sans planter de forêt dans la glace ou le désert
+ok 18 - les huit habitats rendent les couverts aux bons plans sans planter de forêt dans la glace ou le désert
+  ---
+  duration_ms: 74.716186
+  type: 'test'
+  ...
+# Subtest: le tronc proche propose la même interaction sur clavier et commandes tactiles
+ok 19 - le tronc proche propose la même interaction sur clavier et commandes tactiles
+  ---
+  duration_ms: 13.413087
+  type: 'test'
+  ...
+# Subtest: la pose de grimpe et les liaisons de branche suivent la vraie simulation
+ok 20 - la pose de grimpe et les liaisons de branche suivent la vraie simulation
+  ---
+  duration_ms: 24.318351
+  type: 'test'
+  ...
+# Subtest: le couvert du joueur expose son mouvement et son délai sans promettre une invisibilité absolue
+ok 21 - le couvert du joueur expose son mouvement et son délai sans promettre une invisibilité absolue
+  ---
+  duration_ms: 24.475957
+  type: 'test'
+  ...
+# Subtest: une proie immobile dans la végétation reste absente du DOM puis devient seulement une signature au scanner
+ok 22 - une proie immobile dans la végétation reste absente du DOM puis devient seulement une signature au scanner
+  ---
+  duration_ms: 13.277843
+  type: 'test'
+  ...
+# Subtest: des appuis brefs entre deux ticks produisent chacun un front et un relâchement sans bloquer une commande
+ok 23 - des appuis brefs entre deux ticks produisent chacun un front et un relâchement sans bloquer une commande
+  ---
+  duration_ms: 0.620331
+  type: 'test'
+  ...
+# Subtest: la capture maintenue reste continue et les annulations ne rejouent aucun geste après la pause
+ok 24 - la capture maintenue reste continue et les annulations ne rejouent aucun geste après la pause
+  ---
+  duration_ms: 0.301652
+  type: 'test'
+  ...
+# Subtest: un clic bref conservé lance la grimpe puis la descente dans le vrai moteur
+ok 25 - un clic bref conservé lance la grimpe puis la descente dans le vrai moteur
+  ---
+  duration_ms: 9.453892
+  type: 'test'
+  ...
+# Subtest: les anciennes règles habitat gardent leurs commandes et ne proposent aucun plongeon
+ok 26 - les anciennes règles habitat gardent leurs commandes et ne proposent aucun plongeon
+  ---
+  duration_ms: 10.972451
+  type: 'test'
+  ...
+# Subtest: une branche stable propose deux embuscades explicites et la réception physique de la proie visible
+ok 27 - une branche stable propose deux embuscades explicites et la réception physique de la proie visible
+  ---
+  duration_ms: 31.304582
+  type: 'test'
+  ...
+# Subtest: la chute conserve son point engagé lorsque le contact disparaît, sans jauges ni nouvelle position cachée
+ok 28 - la chute conserve son point engagé lorsque le contact disparaît, sans jauges ni nouvelle position cachée
+  ---
+  duration_ms: 17.440553
+  type: 'test'
+  ...
+# Subtest: un couvert non percé par la vue ou une simple signature scanner ne fournissent aucune réception ciblée
+ok 29 - un couvert non percé par la vue ou une simple signature scanner ne fournissent aucune réception ciblée
+  ---
+  duration_ms: 17.076638
+  type: 'test'
+  ...
+# Subtest: le seul impact de chute suit le résultat enregistré, sans filet ou lame fantôme
+ok 30 - le seul impact de chute suit le résultat enregistré, sans filet ou lame fantôme
+  ---
+  duration_ms: 25.042637
+  type: 'test'
+  ...
+# Subtest: un vrai tir presque vertical depuis la branche garde son projectile natif
+ok 31 - un vrai tir presque vertical depuis la branche garde son projectile natif
+  ---
+  duration_ms: 23.375386
+  type: 'test'
+  ...
+# Subtest: filet et attaque imminente passent avant les conseils passifs de canopée
+ok 32 - filet et attaque imminente passent avant les conseils passifs de canopée
+  ---
+  duration_ms: 28.800275
+  type: 'test'
+  ...
+# Subtest: le contexte capture respecte un coin solide et attend la fin de la descente
+ok 33 - le contexte capture respecte un coin solide et attend la fin de la descente
+  ---
+  duration_ms: 16.787553
+  type: 'test'
+  ...
+# Subtest: un clic plongeant après checkpoint conserve son front sans convertir un accord maintenu en tir
+ok 34 - un clic plongeant après checkpoint conserve son front sans convertir un accord maintenu en tir
+  ---
+  duration_ms: 7.658469
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21002.468847

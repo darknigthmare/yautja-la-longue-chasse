@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-10T12:13:18.817178+00:00",
+  "reports": [
+    {
+      "report": "art/report.json",
+      "status": "passed",
+      "checks": 349,
+      "finishedAt": "2026-12-10T12:12:20.082Z",
+      "verification": {
+        "sourceHashes": {
+          "count": 979,
+          "mismatches": []
+        },
+        "assetHashes": {
+          "count": 49,
+          "mismatches": []
+        }
+      }
+    },
+    {
+      "report": "capture/report.json",
+      "status": "passed",
+      "checks": 39,
+      "finishedAt": "2026-12-10T11:19:31.179Z",
+      "verification": {
+        "sourceHashes": {
+          "count": 960,
+          "mismatches": []
+        },
+        "assetHashes": {
+          "count": 154,
+          "mismatches": []
+        }
+      }
+    }
+  ],
+  "note": "Final byte verification of the new art run and retained capture run against the code submitted for V5."
+}
