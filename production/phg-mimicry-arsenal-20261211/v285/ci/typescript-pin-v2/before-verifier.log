@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/dlc/the-predator-2018/tools/verify_runtime_config.py", line 138, in <module>
+    print(json.dumps(verify_runtime_config(pathlib.Path(__file__).resolve().parents[3])))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/dlc/the-predator-2018/tools/verify_runtime_config.py", line 128, in verify_runtime_config
+    typescript = verify_current_typescript(root, git_root, by_path['tsconfig.json'])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/dlc/the-predator-2018/tools/verify_runtime_config.py", line 72, in verify_current_typescript
+    verify_pin(regular_bytes(root, 'tsconfig.json'), current_pin, 'tsconfig.json')
+  File "/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/dlc/the-predator-2018/tools/verify_runtime_config.py", line 40, in verify_pin
+    assert len(raw) == pin['bytes'], 'Runtime input size mismatch: ' + label
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Runtime input size mismatch: tsconfig.json

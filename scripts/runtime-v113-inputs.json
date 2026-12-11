@@ -1265,6 +1265,7 @@
     "dlc/predator-badlands/runtime/tests/test_codex_player.py",
     "dlc/predator-badlands/runtime/tests/test_player.py",
     "dlc/the-predator-2018/production/integration-20261209/typescript-config-pin.json",
+    "dlc/the-predator-2018/production/integration-20261211/typescript-config-pin.json",
     "dlc/the-predator-2018/tools/test_runtime_config.py",
     "dlc/the-predator-2018/tools/verify_runtime_config.py",
     "docs/BADLANDS_PRODUCTION_20261209.json",
