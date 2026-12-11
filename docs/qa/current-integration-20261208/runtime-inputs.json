@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 6717,
-  "bytes": 2761290292,
+  "bytes": 2761302077,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -470,8 +470,8 @@
     },
     {
       "path": "app/dev/recent-additions.ts",
-      "bytes": 16023,
-      "sha256": "376fe8c4c5b87cf3395d346131f78447583e67402df7d4d026e57dfd107a996b"
+      "bytes": 16256,
+      "sha256": "62da0b413ae23d5390d573ab04b31bf47646fbb249340c3be8c12cd01b05531f"
     },
     {
       "path": "app/dev/reference-parts-exercise.module.css",
@@ -3985,13 +3985,13 @@
     },
     {
       "path": "app/game/PlanetaryCampCargoPanelV1.module.css",
-      "bytes": 4915,
-      "sha256": "30e201fb4caabc0807c5d0e4b55db4e220438939184e1c722ed071eb19dec892"
+      "bytes": 5314,
+      "sha256": "a31d4a4837e38fd50fa0d2ba5e9db2628ae4132797ff69d4dfcb74d81d96101b"
     },
     {
       "path": "app/game/PlanetaryCampCargoPanelV1.tsx",
-      "bytes": 12639,
-      "sha256": "5149631d0170c6a3c407a514e82ce316b9a9ee3c2ff723e240c5f8dccb928862"
+      "bytes": 14777,
+      "sha256": "f407c8b167c0c001a8981350ce21e398fb98ff030e8b1fa6a5c4bff1e327c437"
     },
     {
       "path": "app/game/PlanetaryClockContextV1.tsx",
@@ -4005,8 +4005,8 @@
     },
     {
       "path": "app/game/PlanetaryExpeditionV1.tsx",
-      "bytes": 24507,
-      "sha256": "11db8bfba36cbaa41ea9cc7d5ecc406cc547b858f026a1e5a5f2f15f1102620a"
+      "bytes": 25573,
+      "sha256": "2b4887f20f8a69a137837d70e4fd480b0ba882396cdbb8722d4e2057f277f282"
     },
     {
       "path": "app/game/PlayerAnchorage.module.css",
@@ -13020,8 +13020,8 @@
     },
     {
       "path": "app/game/systems/planetaryCampCargoV1.ts",
-      "bytes": 26154,
-      "sha256": "6fd89c6520928bbcb4de672808521483840a8153afd1bc8214fccea5c6e8962a"
+      "bytes": 34103,
+      "sha256": "75cbf3e418caa35c31a1d69f350908407e1e71f151e8fb4b9ed2aa9e76c3602a"
     },
     {
       "path": "app/game/systems/planetaryCampaignV1.ts",

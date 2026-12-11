@@ -1,0 +1,391 @@
+{
+  "sourceCommit": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "run": {
+    "id": 48769283562,
+    "name": "Planetary V1/V2/V3 focused regressions",
+    "node_id": "WFR_kwLOTcpPaM8AAAALWuA16g",
+    "head_branch": "feature/planetes-vivantes-suite-20261210",
+    "head_sha": "359cec2608c572e363d158f4eb7e42177fb87166",
+    "path": ".github/workflows/planetary-regressions-v2.yml",
+    "display_title": "Plan\u00e8tes : orbites, r\u00e9gions, faune et d\u00e9p\u00f4ts persistants",
+    "run_number": 9,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 449011329,
+    "check_suite_id": 131837960024,
+    "check_suite_node_id": "CS_kwDOTcpPaM8AAAAesiefWA",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48769283562",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48769283562",
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/pulls/322",
+        "id": 5757942655,
+        "number": 322,
+        "head": {
+          "ref": "feature/planetes-vivantes-suite-20261210",
+          "sha": "359cec2608c572e363d158f4eb7e42177fb87166",
+          "repo": {
+            "id": 1305104232,
+            "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+            "name": "yautja-la-longue-chasse"
+          }
+        },
+        "base": {
+          "ref": "main",
+          "sha": "47e43fe35612d761af98f25980b3b424db43290c",
+          "repo": {
+            "id": 1305104232,
+            "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+            "name": "yautja-la-longue-chasse"
+          }
+        }
+      }
+    ],
+    "created_at": "2026-12-11T11:02:25Z",
+    "updated_at": "2026-12-11T11:18:01Z",
+    "actor": {
+      "login": "darknigthmare",
+      "id": 7942594,
+      "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/darknigthmare",
+      "html_url": "https://github.com/darknigthmare",
+      "followers_url": "https://api.github.com/users/darknigthmare/followers",
+      "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+      "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+      "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+      "repos_url": "https://api.github.com/users/darknigthmare/repos",
+      "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-11T11:02:25Z",
+    "triggering_actor": {
+      "login": "darknigthmare",
+      "id": 7942594,
+      "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/darknigthmare",
+      "html_url": "https://github.com/darknigthmare",
+      "followers_url": "https://api.github.com/users/darknigthmare/followers",
+      "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+      "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+      "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+      "repos_url": "https://api.github.com/users/darknigthmare/repos",
+      "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48769283562/jobs",
+    "logs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48769283562/logs",
+    "check_suite_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-suites/131837960024",
+    "artifacts_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48769283562/artifacts",
+    "cancel_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48769283562/cancel",
+    "rerun_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48769283562/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/workflows/449011329",
+    "head_commit": {
+      "id": "359cec2608c572e363d158f4eb7e42177fb87166",
+      "tree_id": "573c232f6075cb2fe12ad6651afbdddae23a7c33",
+      "message": "feat(planets): recharge carried Wolf tools from regional camps",
+      "timestamp": "2026-12-11T11:02:11Z",
+      "author": {
+        "name": "darknigthmare",
+        "email": "chuckykill@hotmail.fr"
+      },
+      "committer": {
+        "name": "darknigthmare",
+        "email": "chuckykill@hotmail.fr"
+      }
+    },
+    "repository": {
+      "id": 1305104232,
+      "node_id": "R_kgDOTcpPaA",
+      "name": "yautja-la-longue-chasse",
+      "full_name": "darknigthmare/yautja-la-longue-chasse",
+      "private": false,
+      "owner": {
+        "login": "darknigthmare",
+        "id": 7942594,
+        "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/darknigthmare",
+        "html_url": "https://github.com/darknigthmare",
+        "followers_url": "https://api.github.com/users/darknigthmare/followers",
+        "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+        "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+        "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+        "repos_url": "https://api.github.com/users/darknigthmare/repos",
+        "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse",
+      "description": "Pr\u00e9parez votre chasseur \u00e0 bord du vaisseau, choisissez vos armes et partez traquer des proies sur diff\u00e9rentes plan\u00e8tes. Une aventure de chasse en vue lat\u00e9rale, avec troph\u00e9es, progression et retour au monde natal.",
+      "fork": false,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+      "forks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/forks",
+      "keys_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/teams",
+      "hooks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/hooks",
+      "issue_events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/events",
+      "assignees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/tags",
+      "blobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/languages",
+      "stargazers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/stargazers",
+      "contributors_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contributors",
+      "subscribers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscribers",
+      "subscription_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscription",
+      "commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/merges",
+      "archive_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/downloads",
+      "issues_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/labels{/name}",
+      "releases_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/deployments"
+    },
+    "head_repository": {
+      "id": 1305104232,
+      "node_id": "R_kgDOTcpPaA",
+      "name": "yautja-la-longue-chasse",
+      "full_name": "darknigthmare/yautja-la-longue-chasse",
+      "private": false,
+      "owner": {
+        "login": "darknigthmare",
+        "id": 7942594,
+        "node_id": "MDQ6VXNlcjc5NDI1OTQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/7942594?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/darknigthmare",
+        "html_url": "https://github.com/darknigthmare",
+        "followers_url": "https://api.github.com/users/darknigthmare/followers",
+        "following_url": "https://api.github.com/users/darknigthmare/following{/other_user}",
+        "gists_url": "https://api.github.com/users/darknigthmare/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/darknigthmare/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/darknigthmare/subscriptions",
+        "organizations_url": "https://api.github.com/users/darknigthmare/orgs",
+        "repos_url": "https://api.github.com/users/darknigthmare/repos",
+        "events_url": "https://api.github.com/users/darknigthmare/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/darknigthmare/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse",
+      "description": "Pr\u00e9parez votre chasseur \u00e0 bord du vaisseau, choisissez vos armes et partez traquer des proies sur diff\u00e9rentes plan\u00e8tes. Une aventure de chasse en vue lat\u00e9rale, avec troph\u00e9es, progression et retour au monde natal.",
+      "fork": false,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse",
+      "forks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/forks",
+      "keys_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/teams",
+      "hooks_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/hooks",
+      "issue_events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/events",
+      "assignees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/tags",
+      "blobs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/languages",
+      "stargazers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/stargazers",
+      "contributors_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contributors",
+      "subscribers_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscribers",
+      "subscription_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/subscription",
+      "commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/merges",
+      "archive_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/downloads",
+      "issues_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/labels{/name}",
+      "releases_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/deployments"
+    }
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 149928948911,
+        "name": "Planetary clock, travel, saves and native regions",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48769283562,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout the active source and planetary art",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Setup Node 24 and npm cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Record the tested revision and install locked dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Require a real browser for the React clock session proof",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run every planetary suite sequentially and retain separate native proofs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run the native fauna browser path and preserve screenshots",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Traverse the camp depot and confirm sealed cargo transfers",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Upload planetary logs, JUnit results and native traversal reports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Recharge carried Wolf tools from the regional camp depot",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Upload camp reload interaction evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Setup Node 24 and npm cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          },
+          {
+            "name": "Post Checkout the active source and planetary art",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 16515852651,
+        "name": "planetary-camp-reload-v1-359cec2608c572e363d158f4eb7e42177fb87166-1",
+        "size_in_bytes": 1800051,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16515852651",
+        "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16515852651/zip",
+        "expired": false,
+        "created_at": "2026-12-11T11:17:58Z",
+        "expires_at": "2026-12-25T11:17:57Z",
+        "updated_at": "2026-12-11T11:17:58Z",
+        "digest": "sha256:debc2edbdd9d0d36990586e0f65a58395f93030c9de4506bc925e8a862703adc",
+        "workflow_run": {
+          "id": 48769283562,
+          "repository_id": 1305104232,
+          "head_repository_id": 1305104232,
+          "head_branch": "feature/planetes-vivantes-suite-20261210",
+          "head_sha": "359cec2608c572e363d158f4eb7e42177fb87166"
+        }
+      },
+      {
+        "id": 16515472942,
+        "name": "planetary-regressions-v2-359cec2608c572e363d158f4eb7e42177fb87166-1",
+        "size_in_bytes": 5704177,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16515472942",
+        "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16515472942/zip",
+        "expired": false,
+        "created_at": "2026-12-11T11:16:50Z",
+        "expires_at": "2026-12-25T11:16:49Z",
+        "updated_at": "2026-12-11T11:16:50Z",
+        "digest": "sha256:de4e54c722ffce51c7e6b17922f492b236b76804eee17dcf219f33071a7b1a10",
+        "workflow_run": {
+          "id": 48769283562,
+          "repository_id": 1305104232,
+          "head_repository_id": 1305104232,
+          "head_branch": "feature/planetes-vivantes-suite-20261210",
+          "head_sha": "359cec2608c572e363d158f4eb7e42177fb87166"
+        }
+      }
+    ]
+  }
+}
