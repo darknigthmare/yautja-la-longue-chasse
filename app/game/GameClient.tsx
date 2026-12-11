@@ -90,6 +90,8 @@ import ConservationPanelV112, {type ConservationPanelActionV112} from "./Conserv
 import { craftResidenceSconceV1 } from "./systems/residenceForgeV1";
 import { forgeReinforcedFieldToolV1 } from "./systems/fieldToolForgeV1";
 import { actFieldToolServiceV1 } from "./systems/fieldToolServiceV1";
+import { fieldToolPostPresenceV2 } from "./systems/fieldToolPostAccessV2";
+import type { FieldToolPostV2 } from "./systems/fieldToolPostV2";
 import {startConservationV112,workConservationV112,pauseConservationV112,resumeConservationV112,repairFieldToolV112,archiveMountedSpecimenV112,deliverHarvestV112,harvestInventoryForV112,capacityForArmorV112} from "./systems/harvestInventoryV112";
 import { normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import { FIELD_TOOLS_V111, quoteFieldToolV111, purchaseFieldToolV111 } from "./systems/fieldToolsV111";
@@ -1527,6 +1529,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const medicalStationObserverRefV1 = useRef<PlayerMedicalStationObserverV1 | null>(null);
   const [biomaskWorkshopOpenV2, setBiomaskWorkshopOpenV2] = useState(false);
   const biomaskWorkshopObserverRefV2 = useRef<BiomaskWorkshopObserverV2 | null>(null);
+  const [fieldToolPostDisplayV2,setFieldToolPostDisplayV2]=useState<{
+    ownerCreatedAt:string;post:FieldToolPostV2|null;
+  }|null>(null);
   const [biomaskWorkshopDisplayV2, setBiomaskWorkshopDisplayV2] = useState<{
     ownerCreatedAt: string; presence: BiomaskWorkshopPresenceV2;
   } | null>(null);
@@ -5734,6 +5739,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       }
       if (pendingTrophyCommitRef.current) { setToast("Confirmez le rite en attente avant de changer d’installation."); return; }
       setBiomaskWorkshopOpenV2(false);
+      setFieldToolPostDisplayV2({ownerCreatedAt:saveRef.current.createdAt,
+        post:fieldToolPostPresenceV2(saveRef.current,{
+          site:returnScreen==="homeworld"?"homeworld":returnScreen==="deck"?"personal":"remote",
+          selectedShipId:loadShipProgression(saveRef.current).selectedShipId,
+          observation:biomaskWorkshopObserverRefV2.current?.()??null,
+        })});
       setBiomaskWorkshopDisplayV2(next === "armory" && returnScreen === "deck" ? {
         ownerCreatedAt: saveRef.current.createdAt,
         presence: shipBiomaskWorkshopPresenceV2(biomaskWorkshopObserverRefV2.current?.() ?? null),
@@ -7013,6 +7024,22 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void playSound("select");
   }, [persistSocialProgress, playSound]);
 
+  const readFieldToolPostV2=useCallback((current:SaveGame):FieldToolPostV2|null=>{
+    if(!sessionAliveRef.current||current.createdAt!==entry.ownerCreatedAt||newGamePhase||
+      !(screen==="armory"||screen==="customization"))return null;
+    const personal=hubLocation==="deck"&&stationReturnScreen==="deck";
+    const fleet=personal?loadShipProgression(current):null;
+    if(personal&&fleet?.selectedShipId!==selectedShipId)return null;
+    return fieldToolPostPresenceV2(current,{
+      site:hubLocation==="homeworld"&&stationReturnScreen==="homeworld"?"homeworld":
+        hubLocation==="deck"&&stationReturnScreen==="deck"?"personal":"remote",
+      selectedShipId:fleet?.selectedShipId??"",
+      observation:biomaskWorkshopObserverRefV2.current?.()??null,
+    });
+  },[entry.ownerCreatedAt,hubLocation,newGamePhase,screen,selectedShipId,stationReturnScreen]);
+  const displayedFieldToolPostV2=fieldToolPostDisplayV2?.ownerCreatedAt===save.createdAt
+    ?fieldToolPostDisplayV2.post:null;
+
   const performConservationActionV112=useCallback((action:ConservationPanelActionV112,id:string)=>{
     if(settingsOpen||archiveTransferBusy||archiveRecoveryIssue||campaignSaveBusy||!(screen==="armory"||screen==="trophies"))
       return {ok:false,message:"Atelier suspendu : reprenez le poste actif avant de travailler."};
@@ -7023,19 +7050,21 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if(activeHuntSessionRef.current || hunt.failure || hunt.save?.ownerSaveCreatedAt===current.createdAt)
         return {ok:false,message:"Termine et enregistre la chasse engagée avant de déposer ou reprendre cet outil."};
     }
-    const result=action.startsWith("tool-service-")?actFieldToolServiceV1(current,action,id,{atForge:screen==="armory"}):
+    const post=action==="forge-tool"||action.startsWith("tool-service-")?readFieldToolPostV2(current):null;
+    const context={atForge:screen==="armory"&&!!post,post};
+    const result=action.startsWith("tool-service-")?actFieldToolServiceV1(current,action,id,context):
       action==="start"?startConservationV112(current,id):
       action==="work"?workConservationV112(current,id):
       action==="pause"?pauseConservationV112(current,id):
       action==="resume"?resumeConservationV112(current,id):
       action==="archive"?archiveMountedSpecimenV112(current,id):
-      action==="forge-tool"?forgeReinforcedFieldToolV1(current,id,{atForge:screen==="armory"}):
+      action==="forge-tool"?forgeReinforcedFieldToolV1(current,id,context):
       repairFieldToolV112(current);
     if(!result.ok)return {ok:false,message:result.message};
     if(!persistSocialProgress({profile:result.save.profile,inventory:result.save.inventory}))
       return {ok:false,message:"Travail non confirmé : aucun succès annoncé. Réessayez le même geste pour récupérer son enregistrement."};
     return {ok:true,message:result.message};
-  },[archiveRecoveryIssue,archiveTransferBusy,campaignSaveBusy,entry.ownerCreatedAt,persistSocialProgress,screen,settingsOpen]);
+  },[archiveRecoveryIssue,archiveTransferBusy,campaignSaveBusy,entry.ownerCreatedAt,persistSocialProgress,readFieldToolPostV2,screen,settingsOpen]);
 
   const purchaseEquipmentUpgrade = useCallback(
     (request: UpgradePurchaseRequest) => {
@@ -9872,7 +9901,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     </article>;
                   })}
                 </ArmorySection>
-                <ConservationPanelV112 inventory={save.inventory} clanMarks={save.profile.clanMarks} atForge
+                <ConservationPanelV112 inventory={save.inventory} clanMarks={save.profile.clanMarks}
+                  atForge={!!displayedFieldToolPostV2} fieldToolPost={displayedFieldToolPostV2}
                   reducedGore={save.settings.reducedGore} reducedMotion={reducedMotionV90}
               gamepadButtons={conservationPadButtonsV112} onClose={menuBack}
                   disabled={settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||campaignSaveBusy} onAction={performConservationActionV112}/>
@@ -10137,7 +10167,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 }}
                 disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
                 allowEquipmentUpgrades={!newGamePhase && chromaticFacilityV115 !== "lab"}
-                atFieldToolForge={!newGamePhase && chromaticFacilityV115 === "forge"}
+                atFieldToolForge={!newGamePhase && chromaticFacilityV115 === "forge" && !!displayedFieldToolPostV2}
+                fieldToolPost={displayedFieldToolPostV2} resolveFieldToolPost={readFieldToolPostV2}
                 onToolUpgrade={!newGamePhase && chromaticFacilityV115 !== "lab" && !resumableHunt ? (apply, confirmation) => {
                   const hunt = loadActiveHuntSave();
                   return !activeHuntSessionRef.current && !hunt.failure && hunt.save?.ownerSaveCreatedAt !== saveRef.current.createdAt &&
@@ -10653,7 +10684,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             <Suspense fallback={<p>Lecture des distinctions THE PIT…</p>}>
               <PitHonorsPanel owner={save.createdAt} onOpenPit={openPit} />
             </Suspense>
-            <ConservationPanelV112 inventory={save.inventory} clanMarks={save.profile.clanMarks}
+            <ConservationPanelV112 inventory={save.inventory} clanMarks={save.profile.clanMarks} fieldToolPost={null}
               reducedGore={save.settings.reducedGore} reducedMotion={reducedMotionV90}
               gamepadButtons={conservationPadButtonsV112} onClose={menuBack}
               disabled={settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||campaignSaveBusy} onAction={performConservationActionV112}/>

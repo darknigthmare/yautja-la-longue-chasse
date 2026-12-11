@@ -1,0 +1,35 @@
+{
+  "version": 265,
+  "status": "PASS",
+  "scope": "QA Storage adapter type completion only; no browser rerun.",
+  "changedFile": "tests/browser/utility-availability-v265.fixture.tsx",
+  "beforeSha256": "55dc9210acbbe681a9110eb992114f17057eff1f35bfb51f3f05ffe82cc2b571",
+  "afterSha256": "7a9eeb97d8f0e866027c43338a4d53721798e925c2a069ec28a438cc23e1b96b",
+  "beforePath": "production/freeroam-continuation-v265/utility-availability/storage-adapter-reconciliation/before.tsx.txt",
+  "afterPath": "production/freeroam-continuation-v265/utility-availability/storage-adapter-reconciliation/after.tsx.txt",
+  "actualStorageAnnotation": "Storage",
+  "suppressiveCastAdded": false,
+  "existingMethodsByteIdentical": [
+    "getItem",
+    "setItem",
+    "removeItem"
+  ],
+  "fixtureOutsideAdapterByteIdentical": true,
+  "addedMembers": [
+    "clear",
+    "key",
+    "length"
+  ],
+  "behaviorChecks": [
+    "Existing getItem/setItem/removeItem produce identical calls and storage results.",
+    "length counts only prefixed keys; key returns their unprefixed names or null.",
+    "key follows the unsigned integer index used by the Storage API.",
+    "clear removes the prefixed keys only and preserves unrelated records and traversal checkpoint."
+  ],
+  "executedPreflightSourceMatchesBefore": true,
+  "limits": [
+    "Focused AST comparison and in-memory Storage contract checks; no new game/browser result is counted.",
+    "The already passed native browser save/writer flow is byte-identical outside this adapter.",
+    "Full TypeScript and the assembled test pass are performed by the root agent."
+  ]
+}

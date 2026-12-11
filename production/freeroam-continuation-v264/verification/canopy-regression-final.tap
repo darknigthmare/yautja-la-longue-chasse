@@ -1,0 +1,77 @@
+V264_CARRY_METRICS {"poses":8320,"gestures":2336,"maxHandError":1.7288250917028502e-13,"nativeScaleError":2.7755575615628914e-17,"bodies":[{"id":"classic","oldMin":6.377821235114652,"newMin":6.377821235114652,"lift":0},{"id":"elder","oldMin":7.823755565993906,"newMin":7.823755565993906,"lift":0},{"id":"super","oldMin":12.884525724071068,"newMin":12.884525724071068,"lift":0},{"id":"feral","oldMin":8.546722731433533,"newMin":8.546722731433533,"lift":0},{"id":"huntress","oldMin":5.654854069675139,"newMin":5.654854069675139,"lift":0},{"id":"young","oldMin":-2.2977847501606448,"newMin":4.5,"lift":45.55023237778113},{"id":"series03-bone-crown-lineart","oldMin":0.816937935442752,"newMin":4.5,"lift":18.756241583376166},{"id":"observations-spiked-tail","oldMin":6.285096931535918,"newMin":6.285096931535918,"lift":0}]}
+✔ V264 keeps the native compact pack clear of the floor throughout the eight anatomical gait cycles (37385.874444ms)
+✔ V264 lift/place retain two measured hand contacts, native limb lengths and the original ground endpoint (27939.071613ms)
+✔ V264 fit is independent of zoom, reduced motion and visual equipment inspection (113.466209ms)
+✔ V263 native arm geometry has no global scale reduction (1.852086ms)
+✔ V263 wing joints retain every native radial rib length through the complete fold (11.695982ms)
+✔ V263 suspension folds retain their two half-lengths and seat endpoints (1.704115ms)
+✔ V263 readiness is atomic and invalid progress remains finite (0.326429ms)
+✔ launch uses actual drop, clear trajectory, ownership and opened wings; no flat-ground takeoff (1.562732ms)
+✔ launch and a complete safe glide consume no energy, move in altitude, and settle exactly once (6.209357ms)
+✔ held launch cannot trigger another flight; descent and remount need a full wing transition (2.416022ms)
+✔ braking can stall; a controlled dive restores airspeed while paying altitude (0.903354ms)
+✔ steering banks the complete glider and costs height; releasing levels it (0.898216ms)
+✔ an environmental current adds lift but boost never creates propulsion (1.943182ms)
+✔ solid collisions do not tunnel or teleport the actor; impact cooldown limits wear (0.379679ms)
+✔ hard ground landing applies bounded wear; an unlandable floor cannot become a safe parking point (0.26029ms)
+✔ old journeys and other models gain no flight state or action (0.277295ms)
+✔ recorded control sequence reproduces every flight field and resource (3.949961ms)
+✔ all 16 launch hints occupy real clear terrace rims with a sufficient physical drop (1451.001024ms)
+✔ the actual fixed step flies without energy, retains unique ownership and lands; each source state stays immutable (892.274999ms)
+✔ a ground raider cannot bite or be rammed by a glider flying above its contact envelope (51.727936ms)
+✔ launch bit belongs only to its opted-in replay and all recording limits remain enforced (1.042238ms)
+✔ full-world input replay reproduces refused flat-ground launches and preserves all flight/resource fields (75.184147ms)
+✔ a real flight trajectory reproduces from its fixed exercise seed using only recorded commands (2327.530042ms)
+✔ wing-only obstacle blocks flight even when the centre and a perpendicular frame clear it (0.585037ms)
+✔ four fixed V262 / V238 simulations retain the complete pre-edit state hash, including resources and ownership (2489.256992ms)
+✔ V263 throttle and boost cannot drive a grounded Canopy, spend energy, create heat or increment distance (106.214323ms)
+✔ a pilot can orient without battery; full-wing pivot sweep refuses an obstruction without moving or causing artificial wear (20.873948ms)
+✔ dismounting restores real pedestrian motion while the parked glider retains its resources (28.459397ms)
+✔ the same real terrace launches and lands V263 at zero energy; post-landing boost cannot turn it into a ground vehicle (1134.802429ms)
+✔ V263 is explicit in compressed recording and replay; unsupported versions and old launch-bit injection remain rejected (73.133939ms)
+✔ real departure, checkpoint and ledger accept an empty reserve only for the opted-in passive Canopy (54.535142ms)
+✔ guidance is immediately available on selection and cached until destination, mode, eligibility or off-road threshold changes (80.461813ms)
+✔ mounted V263 guidance explains carrying or flight instead of drawing a fictitious driving route (28.062062ms)
+✔ four complete V263 states still match the hashes captured before V264 edits (2471.433734ms)
+✔ V264 changes presentation selection only: ground, flight, ownership and interrupted carrying retain V263 physics (1262.314572ms)
+✔ only the explicit supported Canopy revisions enable flight input; future and incompatible contexts remain invalid (32.465605ms)
+✔ the V264 departure and checkpoint preserve an exhausted owned glider, its carry stream and a fresh lease (342.065149ms)
+✔ returning the replayed V264 trip updates the same owned hull without adding an item, charge or reward (161.013013ms)
+✔ an old V263 checkpoint is not upgraded and a forged V264 checkpoint on another model is refused (23.864521ms)
+Canopy V262 focused runtime loaded; esbuild service released.
+Checking ownership
+Checking interruptions
+Checking replay
+Checking dorsal selections
+Checking clearance
+Checking instances
+Checking checkpoint settlement
+Checking anatomy matrix
+{"kind":"canopy-carry-anatomy-v262","bodies":89,"poses":3204,"maximumContactError":1.797546735911271e-13}
+✔ V262 carry: actual approach, ownership, rigid resource owner and placement/remount (1403.156071ms)
+✔ V262 carry: held button cannot repeat; interruption restores exactly one owner (76.865485ms)
+✔ V262 carry: opt-in flags, original replay and paused/reloaded gestures are deterministic (381.743248ms)
+✔ V262 carry: dorsal gear, Feral medicomp and modular backpack remain selected (187.800325ms)
+✔ V262 carry: dangerous ground, walls, threats, transport direction and airborne manipulation are refused (19.640039ms)
+✔ V262 carry: a loaded harness is placed outside before entering any instance (22.311343ms)
+✔ V262 carry: persisted checkpoint and return settle one original vehicle, with no duplicated reward (530.032168ms)
+✔ V262 carry: six bodies and all modular variants conserve source scale, limb lengths and two hand contacts (35971.513852ms)
+✔ real world owner deploys, holds open at zero speed, folds while parked and reverses continuously on remount (3.416269ms)
+✔ world owner freezes at the paused simulation tick and snaps correctly for reduced motion and rewind (2.245675ms)
+✔ two actual world canvases retain independent owner states and model switches clear the prior cache (0.584025ms)
+✔ the lesson runs from one real terrain edge and its exact recorded inputs reproduce current use and safe landing (1513.585028ms)
+✔ catalogue and existing hunt proof never grant ownership by reading, and unrelated regional visits are insufficient (0.597856ms)
+✔ the explicit command grants one hull with replayed wear and leaves campaign progress, wallet and previous ledger fields intact (0.549103ms)
+✔ duplicate, stale, foreign-owner, missing-permit, wrong-rank and nonzero-cost claims are refused without state changes (0.959718ms)
+✔ commands are bounded before replay and reject unsafe controls and client-declared success (37.688404ms)
+✔ failed or inconsistent persistence acknowledgements never report a successful hand-over (0.325087ms)
+✔ receipt and real hull survive a ledger round trip, while malformed and future receipts stay protected (0.776694ms)
+✔ the earned hull enables a normal owned departure with flight and carry, and maintenance keeps its receipt (1.68843ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127817.517874

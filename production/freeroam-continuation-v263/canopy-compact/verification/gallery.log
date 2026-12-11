@@ -1,0 +1,26 @@
+{"body":"classic","compositions":6,"ready":true}
+{"body":"elder","compositions":6,"ready":true}
+{"body":"super","compositions":6,"ready":true}
+{"body":"feral","compositions":6,"ready":true}
+{"body":"huntress","compositions":6,"ready":true}
+{"body":"young","compositions":6,"ready":true}
+{"body":"series03-bone-crown-lineart","compositions":6,"ready":true}
+{"body":"observations-spiked-tail","compositions":6,"ready":true}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(failed.every(row => !row.compact && row.ready === row.selected))
+
+    at file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/scripts/qa-canopy-compact-gallery-v263.mjs:55:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

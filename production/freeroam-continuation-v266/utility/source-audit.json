@@ -1,0 +1,88 @@
+{
+  "version": 266,
+  "baseCommit": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+  "scope": "Complete maintenance at the existing Forge counter, no acquisition or mobile operation",
+  "sourceFiles": [
+    {
+      "path": "app/game/systems/mobility/ledger.ts",
+      "beforeSha256": "95b9b2603ec65d3087089a082d5e9b5b6bd553b13b9776b6cd6a343df83d9115",
+      "afterSha256": "779ad33f82bce509990620f751971984bb179f9dd17b4cbb246fb98f77acda4d",
+      "identical": false
+    },
+    {
+      "path": "app/game/systems/homeworldUtilityWorkV263.ts",
+      "beforeSha256": "87c9cbc85fdab16e13722e770574575cf63c6805ecc7df905c0e56e7ed7d5580",
+      "afterSha256": "b56772fa6f5700574cd523372f9769af3919988b5722eaef0b9169ea3e3b5b44",
+      "identical": false
+    },
+    {
+      "path": "app/game/UtilityCrewWorkshopV263.tsx",
+      "beforeSha256": "37994e4dc05f9d05ea0d8ba0b6fb1aabe21a825917dba65ce5b7ad6603245539",
+      "afterSha256": "8df659bbeec6b446986e81296ab0eed65ed55a0fa671246cfb95fd0775236e65",
+      "identical": false
+    },
+    {
+      "path": "app/game/UtilityAvailabilityV265.tsx",
+      "beforeSha256": "57e252d29ca98dc5569982afd4169dac16a6cef7f8bacb6c2a3c1fa1b9026b88",
+      "afterSha256": "2eecaa951636ca6cb49b1e1a0778fcd029b48d3cb960ab9c05467e42c0eeeb55",
+      "identical": false
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "beforeSha256": "e6954185501a354b28721448cea77c21636591d2187245c9acfe83907001298a",
+      "afterSha256": "e6954185501a354b28721448cea77c21636591d2187245c9acfe83907001298a",
+      "identical": true
+    },
+    {
+      "path": "app/game/save.ts",
+      "beforeSha256": "7dabb5388f162dcce4000cf1a56182586b81463f0b7f842402a4ab79b7548137",
+      "afterSha256": "7dabb5388f162dcce4000cf1a56182586b81463f0b7f842402a4ab79b7548137",
+      "identical": true
+    },
+    {
+      "path": "app/game/systems/mobility/controller.ts",
+      "beforeSha256": "e736dcf7c6b246e47e6fca4bb19fd6437889fda62e60a3293f45ef1f10ea85c3",
+      "afterSha256": "e736dcf7c6b246e47e6fca4bb19fd6437889fda62e60a3293f45ef1f10ea85c3",
+      "identical": true
+    },
+    {
+      "path": "app/game/homeworldUtilityCrewPresentationV263.ts",
+      "beforeSha256": "8c4bd733aa57f170a95bec83e6ee0eb7178a6530eee59f094065af87cb125881",
+      "afterSha256": "8c4bd733aa57f170a95bec83e6ee0eb7178a6530eee59f094065af87cb125881",
+      "identical": true
+    },
+    {
+      "path": "app/game/data/homeworldUtilityCrewsV263.json",
+      "beforeSha256": "f75a711df1bb7c08bc4efd4709a03b080052a06c512f13d76c0622e4a97c1dff",
+      "afterSha256": "f75a711df1bb7c08bc4efd4709a03b080052a06c512f13d76c0622e4a97c1dff",
+      "identical": true
+    }
+  ],
+  "acquisitionAudit": {
+    "runtimeSearch": "mobile_forge|atelier ancestral|restaur.{0,60}atelier",
+    "ancestralWorkshopMatches": [
+      "app/game/UtilityAvailabilityV265.tsx",
+      "app/game/systems/mobility/catalogue-source/21-30.json"
+    ],
+    "existingEarnedRewards": [
+      {
+        "order": "claim-forge-cooling",
+        "result": "One cooling level on the ordinary clan delivery hoverbike, based on forgeDelivery; not the mobile_forge vehicle."
+      },
+      {
+        "order": "commission-derelict-v23",
+        "result": "One restored ordinary hoverbike, not the mobile_forge vehicle."
+      }
+    ],
+    "conclusion": "No native mission/order granting mobile_forge was identified. The complete maintenance service does not award it."
+  },
+  "guidesRead": {
+    "project": "docs/GAMEDEV_AGENT_GUIDE.md",
+    "upstreamCommit": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+    "paths": [
+      "router/references/custom-engines.md",
+      "skills/disciplines/save-systems/SKILL.md"
+    ],
+    "next": "node_modules/next/dist/docs/01-app/03-api-reference/01-directives/use-client.md"
+  }
+}

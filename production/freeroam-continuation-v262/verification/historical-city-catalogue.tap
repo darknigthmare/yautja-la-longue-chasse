@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: the City PHG reference exposes only its exact existing wrist launcher and preserves its source identity
+ok 1 - the City PHG reference exposes only its exact existing wrist launcher and preserves its source identity
+  ---
+  duration_ms: 4.311605
+  type: 'test'
+  ...
+# Subtest: City selection restores appearance on three bodies without granting equipment or altering inventory
+ok 2 - City selection restores appearance on three bodies without granting equipment or altering inventory
+  ---
+  duration_ms: 25.704209
+  type: 'test'
+  ...
+# Subtest: City's sole master retains its bytes, native aperture and placement without becoming a modular kit
+ok 3 - City's sole master retains its bytes, native aperture and placement without becoming a modular kit
+  ---
+  duration_ms: 424.683303
+  type: 'test'
+  ...
+# Subtest: stale source registrations fail closed and one missing reference becomes one existing-model link
+ok 4 - stale source registrations fail closed and one missing reference becomes one existing-model link
+  ---
+  duration_ms: 6.999555
+  type: 'test'
+  ...
+# Subtest: nine historical source records expose eight exact existing models without replacing their provenance
+ok 5 - nine historical source records expose eight exact existing models without replacing their provenance
+  ---
+  duration_ms: 2.09257
+  type: 'test'
+  ...
+# Subtest: the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+ok 6 - the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+  ---
+  duration_ms: 63.412421
+  type: 'test'
+  ...
+# Subtest: reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+ok 7 - reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+  ---
+  duration_ms: 0.889605
+  type: 'test'
+  ...
+# Subtest: duplicate or stale source registrations fail closed without borrowing a similarly named model
+ok 8 - duplicate or stale source registrations fail closed without borrowing a similarly named model
+  ---
+  duration_ms: 0.534803
+  type: 'test'
+  ...
+# Subtest: the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha
+ok 9 - the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha
+  ---
+  duration_ms: 4781.066063
+  type: 'test'
+  ...
+# Subtest: current coverage retains V260 links, the V261 study and the V262 City source link without completing absent views
+ok 10 - current coverage retains V260 links, the V261 study and the V262 City source link without completing absent views
+  ---
+  duration_ms: 10.083426
+  type: 'test'
+  ...
+# Subtest: 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+ok 11 - 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+  ---
+  duration_ms: 1851.87406
+  type: 'test'
+  ...
+# Subtest: every linked model survives save normalization with the existing body, inventory and loadout intact
+ok 12 - every linked model survives save normalization with the existing body, inventory and loadout intact
+  ---
+  duration_ms: 52.800696
+  type: 'test'
+  ...
+# Subtest: Warrior's axe and flail remain explicit alternatives and can restore a changed model
+ok 13 - Warrior's axe and flail remain explicit alternatives and can restore a changed model
+  ---
+  duration_ms: 0.667094
+  type: 'test'
+  ...
+# Subtest: a source-only action and invalid cross-source models never choose a first matching weapon
+ok 14 - a source-only action and invalid cross-source models never choose a first matching weapon
+  ---
+  duration_ms: 0.447383
+  type: 'test'
+  ...
+# Subtest: an unregistered sheath is not promoted by its role alone
+ok 15 - an unregistered sheath is not promoted by its role alone
+  ---
+  duration_ms: 0.304778
+  type: 'test'
+  ...
+# Subtest: the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+ok 16 - the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+  ---
+  duration_ms: 4.264265
+  type: 'test'
+  ...
+# Subtest: the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+ok 17 - the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+  ---
+  duration_ms: 66.416534
+  type: 'test'
+  ...
+# Subtest: folded and deployed references share one model without forcing its pose or adding duplicate inventory
+ok 18 - folded and deployed references share one model without forcing its pose or adding duplicate inventory
+  ---
+  duration_ms: 0.719873
+  type: 'test'
+  ...
+# Subtest: selecting a locked family's art does not bypass the existing campaign equip gate
+ok 19 - selecting a locked family's art does not bypass the existing campaign equip gate
+  ---
+  duration_ms: 0.687274
+  type: 'test'
+  ...
+# Subtest: coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+ok 20 - coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+  ---
+  duration_ms: 4.650627
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39747.92577

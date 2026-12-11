@@ -1,3 +1,5 @@
+import { CLAN_LEADER_TENTACLE_V264, producedArsenalWristOwnerV264,
+  clanLeaderTentacleImagesReadyV266, clanLeaderTentacleSourcesV266 } from "./hunterClanLeaderTentacleV266";
 /** Canvas adapter for the same registered anatomy, outfits, pigments and selected cutouts as the editor. */
 import { solveHunterRig, relativeBoneMatrix, multiplyAffine, type HunterRigFrame, type HunterRigBoneId, type AffineMatrix } from './hunterRig';
 import { hunterBodyPartPath, hunterBodyPartPlacement, hunterBodyPartHasNet, hunterNetPartPath,
@@ -13,6 +15,7 @@ import { hunterAppearanceHasMask, retargetUserHunterRigFrame, userHunterVariantL
 import { mountedGripHandSelections, nativeMountedGripHand } from './mountedGripHands';
 import { hunterMountedBoneVisible, type HunterMountedLayerVisibility } from './hunterMountedPose';
 import { mountedHunterCarryLayers } from './hunterMountedCarry';
+import { clanLeaderShoulderMountV265 } from './hunterClanLeaderTentacleV265';
 import { goldenAngelScabbardV252, drawGoldenAngelScabbardLayerV252,
   type GoldenAngelScabbardLayerV252 } from './hunterGoldenAngelScabbardV252';
 import { feralBackpackV253, drawFeralBackpackLayerV253,
@@ -56,6 +59,8 @@ export interface TraversalPlayerVisualV246 {
   inspectionMode?: HunterInspectionModeV1;
   /** Anatomy review only. Never persisted, and never changes the equipped inventory. */
   inspectionHideEquipmentV260?: boolean;
+  /** Anatomy review only: retain just the studied shoulder tentacle when equipment is hidden. */
+  inspectionKeepClanTentacleV265?: boolean;
 }
 export interface TraversalAvatarLayerV246 {
   id: string; src: string; bone: HunterRigBoneId; matrix: AffineMatrix; z: number;
@@ -68,6 +73,7 @@ export interface TraversalAvatarLayerV246 {
   officialEquipment?: HunterOfficialEquipmentLayerV258;
   nativeEquipmentSlot?: string;
   lasershot?: NonNullable<ReturnType<typeof producedArsenalVisualFor>>;
+  tentacleV266?: NonNullable<ReturnType<typeof producedArsenalVisualFor>>;
   /** Full rig-frame silhouette, used to wrap the front of a plate onto its limb. */
   maskSrc?: string;
   maskPlacement?: HunterLayerPlacement;
@@ -132,6 +138,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
   for (const layer of scabbard?.layers ?? []) layers.push({ id: layer.id, src: layer.visual.src,
     bone: layer.ownerBone, matrix: layer.matrix, z: layer.z, placement: layer.placement, scabbard: layer });
   const bone = (id: HunterRigBoneId) => relativeBoneMatrix(frame, BIND, id);
+  const tentacle = weaponIds.includes('whip') ? producedArsenalVisualFor(a, 'whip', 'coiled') : null;
   for (const layer of [...hunterOfficialEquipmentLayersV258(a, frame, { gauntletVariantId: visual.gauntletVariantId,
     blockGauntlet: hunterWristComputerBlockedV258(a, weaponIds) }), ...hunterKneeGuardLayersV259(a, frame)])
     layers.push({ id: layer.id, src: layer.visual.src, bone: layer.ownerBone, matrix: layer.matrix, z: layer.z,
@@ -142,6 +149,18 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
     src: claw.src, bone: 'handBack', z: 31, matrix: multiplyAffine(bone('handBack'),
       multiplyAffine(clawRegistration, producedArsenalRigPlacement(claw).sourceToRig)),
     placement: { x: 0, y: 0, width: claw.width, height: claw.height }, lasershot: claw });
+  const shoulderTentacle = clanLeaderShoulderMountV265(a, tentacle, frame);
+  if (tentacle && shoulderTentacle) {
+    layers.push({ id: 'clan-leader-' + shoulderTentacle.mount + '-v265', src: tentacle.src,
+      bone: shoulderTentacle.ownerBone, z: shoulderTentacle.z,
+      matrix: multiplyAffine(multiplyAffine(bone(shoulderTentacle.renderBone), shoulderTentacle.registration), producedArsenalRigPlacement(tentacle).sourceToRig),
+      placement: { x: 0, y: 0, width: tentacle.width, height: tentacle.height }, tentacleV266: tentacle });
+  } else if (tentacle?.id === CLAN_LEADER_TENTACLE_V264.visualId && tentacle.registration.wristSide === 'right') {
+    const owner = producedArsenalWristOwnerV264(tentacle);
+    layers.push({ id: 'clan-leader-right-wrist-v266', src: tentacle.src, bone: owner, z: 24,
+      matrix: multiplyAffine(bone(owner), producedArsenalRigPlacement(tentacle).sourceToRig),
+      placement: { x: 0, y: 0, width: tentacle.width, height: tentacle.height }, tentacleV266: tentacle });
+  }
   const user = userHunterVariantLayers(a, frame, maskWorn).filter(layer => !backpack || layer.part.slot !== "backpack");
   const grips = mounted ? mountedGripHandSelections(a) : [];
   if (!user.length && a.trophyAdornmentId === 'skull-spine') {
@@ -262,7 +281,8 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
   }
   const visible = visual.inspectionHideEquipmentV260 ? layers.filter(layer =>
     !!layer.prosthesisSide || (layer.userPartSlot ? INSPECTION_ANATOMY_SLOTS_V260.has(layer.userPartSlot)
-      : layer.id.startsWith('body-') || layer.id.startsWith('dread-'))) : layers;
+      : layer.id.startsWith('body-') || layer.id.startsWith('dread-')
+        || visual.inspectionKeepClanTentacleV265 && !!shoulderTentacle && layer.id === 'clan-leader-' + shoulderTentacle.mount + '-v265')) : layers;
   return visible.filter(layer => !playerMissingArmForBoneV1(visual.prostheticsVisualV1, layer.bone)).sort((a, b) => a.z - b.z);
 }
 
@@ -330,6 +350,8 @@ export function drawTraversalAvatarV246(g: CanvasRenderingContext2D, visual: Tra
   const a = visual.appearance;
   const inspectingBiomask = visual.inspectionMode === 'biomask';
   const allLayers = traversalAvatarLayersV246(visual, frame, mounted);
+  for (const layer of allLayers) if (layer.tentacleV266)
+    for (const source of clanLeaderTentacleSourcesV266(layer.tentacleV266)) avatarImage(source.src);
   const candidates = allLayers.flatMap(layer => layer.officialEquipment ? [layer.officialEquipment] : []);
   const equipment = readyOfficialEquipmentLayersV258(candidates, source => avatarImage(source.src));
   const readyEquipment = new Set(equipment.map(layer => layer.id));
@@ -360,6 +382,23 @@ export function drawTraversalAvatarV246(g: CanvasRenderingContext2D, visual: Tra
     }
     if (layer.officialEquipment) {
       if (!drawHunterOfficialEquipmentLayerV258(g, layer.officialEquipment, image)) ready--;
+      continue;
+    }
+    if (layer.tentacleV266) {
+      const visual = layer.tentacleV266, kit = modularWeaponKit(visual.id);
+      const paint = (source: HTMLImageElement) => nativeHunterColorCanvasSource(source, { channel: 'armor',
+        chromatics: a.chromaticsV113, colors: producedArsenalZoneColors(a, visual) }) ?? source;
+      if (kit && clanLeaderTentacleImagesReadyV266(visual, avatarImage)) {
+        for (const { part, matrix } of solveModularWeapon(kit, { deployment: 0 })) {
+          const m = multiplyAffine(layer.matrix, matrix);
+          g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+          g.drawImage(paint(avatarImage(part.src)!), 0, 0, part.sourceRect.width, part.sourceRect.height); g.restore();
+        }
+      } else {
+        const m = layer.matrix;
+        g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+        g.drawImage(paint(image), 0, 0, visual.width, visual.height); g.restore();
+      }
       continue;
     }
     if (layer.lasershot) {

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "verificationMode": "37 unchanged lint results plus one targeted final-file check",
+  "files": 38,
+  "errors": 0,
+  "warnings": 0,
+  "originalReceipt": "production/freeroam-continuation-v265/verification/attempts/2026-12-11T01-05-34Z/eslint.json",
+  "targetedRetest": "production/freeroam-continuation-v265/verification/utility-refusal-reconciliation/report.json",
+  "sourceChanges": [
+    {
+      "path": "tests/homeworld-utility-availability-v265.test.mjs",
+      "beforeSha256": "af6bd9884207bd6de0605aa3d413dc49c0d6fcdc002dce8268634a66b7da0a8e",
+      "afterSha256": "480faff79c9645740134ae862939f94a9b7d155e3143365fd1c211262985d228",
+      "productionChanged": false
+    },
+    {
+      "path": "tests/clan-leader-shoulder-mount-v265.test.mjs",
+      "beforeSha256": "6fd876a2adf4d752a45a468bbabfee83d0461205a90b7e6626ec777b97cbb3f3",
+      "afterSha256": "afe95727ea47eee25ea9daf2e80343a55304ac14e0dcaf8eb4ce3a37aec60801",
+      "formattingOnly": true,
+      "tokenContentByteIdentical": true
+    }
+  ],
+  "allOtherSourcesUnchanged": true,
+  "formattingOnlyReconciliation": "production/freeroam-continuation-v265/verification/terminal-newline-reconciliation.json"
+}

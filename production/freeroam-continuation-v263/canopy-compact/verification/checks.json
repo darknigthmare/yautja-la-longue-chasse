@@ -1,0 +1,63 @@
+{
+  "status": "PASS_LOCAL_CHECKS",
+  "tests": {
+    "command": "GOMAXPROCS=1 node --max-old-space-size=128 --expose-gc tests/canopy-compact-rig-v263.test.mjs",
+    "exitCode": 0,
+    "distinctTests": 4,
+    "log": "production/freeroam-continuation-v263/canopy-compact/verification/tests.log",
+    "coverage": {
+      "phases": 101,
+      "wingTriangles": 2828,
+      "rigidArmPoses": 202,
+      "twoLinkStrapPoses": 202
+    }
+  },
+  "eslint": {
+    "exitCode": 0,
+    "distinctFiles": 8,
+    "currentFiles": {
+      "app/game/canopyCompactRigV263.ts": "17b8c8c889250e0cc924ddd3c4333dbee6a3b9acb49c1ccd9c291e1370ff6d5c",
+      "app/game/homeworldCanopyCarryPresentationV263.ts": "af9054e9499ed1db1ab2a84b7590bea683bcf58df2b7a150c32be4e819451e6a",
+      "tests/canopy-compact-rig-v263.test.mjs": "1c4b11259bca024f4eedf6f2dea361f4453ff7813a840c132a2b0b64f7011cb5",
+      "tests/browser/canopy-compact-v263.prototype.ts": "41a00938576203d3e985affe5bd1ef0d0982354eadcb8eef7fed0c3a35a1e8d5",
+      "tests/browser/canopy-compact-v263.gallery.ts": "29259ff2948805fa54c0a7d19afe238b3106a8465633fb1d8e98a51544f6b40e",
+      "tests/browser/canopy-compact-v263.raster.ts": "47372703ba61400aa5441404896e2e07fbd8083eda37a6a087942dfbe238ab3b",
+      "scripts/qa-canopy-compact-prototype-v263.mjs": "f1c8789e2e581812f424bcb010e512338b2aa4fd334a475a29c3d4fc84676084",
+      "scripts/qa-canopy-compact-gallery-v263.mjs": "e7dfe0fbc867c9f08446a2eaa0645b87cf734fc96080df01b3aa0901d4e08a0f"
+    },
+    "diagnostics": [],
+    "note": "The eight-file lint passed. The subsequently edited runner/test, gallery and completion runner were linted again individually; every current file is covered. Empty lint logs are normal quiet exit-0 success."
+  },
+  "logs": {
+    "production/freeroam-continuation-v263/canopy-compact/verification/tests.log": {
+      "bytes": 451,
+      "sha256": "049bbba03bda418e13c4db9178fbbe40ce93e8d38d96328db54ec4d6c7683d79"
+    },
+    "production/freeroam-continuation-v263/canopy-compact/verification/eslint.log": {
+      "path": "production/freeroam-continuation-v263/canopy-compact/verification/eslint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "production/freeroam-continuation-v263/canopy-compact/verification/eslint-final.log": {
+      "path": "production/freeroam-continuation-v263/canopy-compact/verification/eslint-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "production/freeroam-continuation-v263/canopy-compact/verification/eslint-runner-final.log": {
+      "path": "production/freeroam-continuation-v263/canopy-compact/verification/eslint-runner-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "production/freeroam-continuation-v263/canopy-compact/verification/eslint-gallery-final.log": {
+      "path": "production/freeroam-continuation-v263/canopy-compact/verification/eslint-gallery-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "production/freeroam-continuation-v263/canopy-compact/verification/eslint-completion-final.log": {
+      "path": "production/freeroam-continuation-v263/canopy-compact/verification/eslint-completion-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope": "Local geometry and static checks only. Browser gallery and root UI receipts are recorded separately."
+}

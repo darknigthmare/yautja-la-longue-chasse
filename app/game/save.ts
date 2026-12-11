@@ -6,6 +6,7 @@ import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgr
 import { normalizeAmengiCampaignProgressV1 } from './systems/amengiCampaignV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 import { normalizeBiomaskFitProfilesV1 } from "./biomaskFitProfilesV1";
+import { normalizeClanLeaderTentacleMountV265 } from "./hunterClanLeaderTentacleV265";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
@@ -191,6 +192,7 @@ import { normalizeHunterMorphologyProfileV185 } from "./hunterMorphologyProfiles
 import { normalizeOfficialSelectionsV181 } from "./hunterOfficialVariantsV181";
 import { normalizeHunterKneeGuardsV259 } from "./hunterKneeGuardsV259";
 import { normalizeProducedArsenalSelections } from "./producedArsenal";
+import { normalizeClanLeaderTentacleMountV264 } from "./hunterClanLeaderTentacleV266";
 import { normalizeUserHunterVariant } from "./userHunterVariants";
 import { reconcileHunterBodyIdentityV253 } from "./hunterBodyIdentityV253";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
@@ -842,6 +844,10 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if (kneeGuardsV259) { appearance.kneeGuardsV259 = kneeGuardsV259; appearance.presetId = "custom"; }
   const producedArsenalSelections = normalizeProducedArsenalSelections(source.producedArsenalSelections);
   if (producedArsenalSelections) appearance.producedArsenalSelections = producedArsenalSelections;
+  const clanLeaderMount = normalizeClanLeaderTentacleMountV264(source.clanLeaderTentacleMountV264, appearance);
+  if (clanLeaderMount) appearance.clanLeaderTentacleMountV264 = clanLeaderMount;
+  const clanLeaderShoulder = normalizeClanLeaderTentacleMountV265(source.clanLeaderTentacleMountV265, appearance);
+  if (clanLeaderShoulder) appearance.clanLeaderTentacleMountV265 = clanLeaderShoulder;
   const userVariant = normalizeUserHunterVariant(source.userVariant);
   if (userVariant) { appearance.userVariant = userVariant; appearance.presetId = "custom"; }
   const biomaskFitsV1 = normalizeBiomaskFitProfilesV1(source.biomaskFitsV1);

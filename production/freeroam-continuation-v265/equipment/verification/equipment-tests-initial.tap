@@ -1,0 +1,21 @@
+✔ a retained Jungle Hunter dorsal reference has no active pack and no longer blocks V265 (2.60316ms)
+✔ isolated dorsal references never become invented equipment; the connected Feral selection is the exception (7.646176ms)
+ℹ 14 retained references plus the connected Feral backpack
+✔ all four explicitly selected V180 packs remain reserved with their real catalogue names (1.377369ms)
+✔ selected modular backpacks block; actual removal releases only that module without deleting its reference (294.775317ms)
+ℹ 19 actual modular backpacks
+✔ the connected Feral source replaces the displayed modular pack without double counting or mutation (0.637428ms)
+✔ a remembered sword does not equip its sheath; the equipped Golden Angel assembly blocks exactly once (0.53958ms)
+✔ real dorsal bows block, compact hip weapons stay available, and duplicate loadout entries add no duplicate reason (0.45307ms)
+✔ a dorsal blocker and unrelated archive references coexist without modifying saved appearance or weapons (0.242354ms)
+✔ only opted-in V265 guidance reports the carried footprint restriction (1202.599905ms)
+✔ V265 pickup and placement invalidate advisory guidance; all historical four-argument cache behavior stays unchanged (161.16264ms)
+✔ the six frozen V262/V263/V264 carry, flight and presentation sources remain byte-identical (1.694996ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3214.486409

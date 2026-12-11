@@ -9992,6 +9992,50 @@
       "revisionOf": "feral-crossbolt-gun-phg",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "city-neca-short-mount-study-v261",
+      "src": "/assets/produced-arsenal/city-neca-short-mount-study-v261.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 176,
+        "y": 217,
+        "width": 1190,
+        "height": 595
+      },
+      "pivot": {
+        "x": 512,
+        "y": 802
+      },
+      "muzzle": {
+        "x": 1094,
+        "y": 529
+      },
+      "pivotStatus": "inspected-generated-master-pixel-registration-v261",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 95,
+        "rotationDegrees": 0,
+        "shoulderBone": "armFrontUpper",
+        "status": "working-placement"
+      },
+      "sha256": "308db4fd3b4523666df7e7bfdeb8ec39dd8d817dcdb744f472a1abbea2d87b99",
+      "bytes": 1686856,
+      "referenceIds": [
+        "city-neca-short-mount-study-v261-reference"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+        "https://store.necaonline.com/cdn/shop/files/Ultimate_City_Hunter18.jpg"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ],
   "entries": [
@@ -16707,6 +16751,36 @@
       ],
       "grouping": "single-component",
       "note": "Crossbolt Feral de PHG, profil visible repris d’après trois captures officielles Steam. Boîtier circulaire sombre, trois voyants rouges et rail allongé ; panneau blanc doré ornemental non étayé retiré. La poignée partiellement masquée, la face cachée, le chargement et la projection restent reconstruits ou non documentés. Lanceur vide, projectile séparé non certifié. Aucun changement de munition, portée ou famille ; muzzle et prise mesurés dans le nouveau PNG natif. Le départ du trait est placé au-dessus du rail, conformément aux vues de tir, et reste un calage 2D du projet.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "city-neca-short-mount-study-v261",
+      "label": "City Hunter — étude du canon à support court",
+      "family": "plasma-caster",
+      "character": "City Hunter",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "city-neca-short-mount-study-v261-reference"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+        "https://store.necaonline.com/cdn/shop/files/Ultimate_City_Hunter18.jpg"
+      ],
+      "defaultAssetId": "city-neca-short-mount-study-v261",
+      "visuals": [
+        {
+          "assetId": "city-neca-short-mount-study-v261",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Étude générée autonome ; pied, montant et canon conservent une échelle native commune.",
+      "note": "Adaptation du canon compact fourni et de l’attache courte visible sur la vue arrière NECA. Trois découpes rectangulaires natives à joints fixes, sans surface cachée ajoutée ni course mécanique inventée. Vue trois-quarts ; bouche mesurée au centre de l’ouverture visible. Le canon HCG historique reste distinct et inchangé. Proportions et fidélité 1:1 non certifiées.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

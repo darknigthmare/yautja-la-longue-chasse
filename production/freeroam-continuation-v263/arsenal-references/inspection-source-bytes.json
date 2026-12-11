@@ -1,0 +1,118 @@
+{
+  "version": 263,
+  "method": "Exact HEAD blobs read from worktree Git objects or the original promisor object store; only temporary inspection copies, no source image changed.",
+  "records": [
+    {
+      "path": "public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/dek-razor-grass-whip-extended-neca.png",
+      "gitSha": "0b5625130800070acf485f80e82394739f303f27",
+      "sha256": "4b16664e6012e4d67b09d3bb45ebe3b3ecc5d87e650750c22119d3a1dd2ea8ba",
+      "bytes": 1052627
+    },
+    {
+      "path": "public/assets/produced-arsenal/anubis-eye-of-ra-phg.png",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/anubis-eye-of-ra-phg.png",
+      "gitSha": "76dd4102d16c65718b748807d34f55341df6f3dc",
+      "sha256": "c62501467cdd01ff1ebbdfd820acbdbd9c89584f517bdf3f0e0edbe5de1b1a94",
+      "bytes": 1503187
+    },
+    {
+      "path": "public/assets/produced-arsenal/witch-scout-drone-phg.png",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/witch-scout-drone-phg.png",
+      "gitSha": "13cbc8a510318a15cb287af09a905aa7219c0ea6",
+      "sha256": "48ef97d55742870cb66dde981d0e572d6dbd28333b59753f09432a8e72c3dd94",
+      "bytes": 2327668
+    },
+    {
+      "path": "public/assets/produced-arsenal/clan-leader-tentacle-neca.png",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/clan-leader-tentacle-neca.png",
+      "gitSha": "28fd196cfe54df94f6c08b7c8a53bcdcd8420cc5",
+      "sha256": "f0439f8f5891f038dddb8f77846816858c795936dd75df7174415fe6526fb2ae",
+      "bytes": 548637
+    },
+    {
+      "path": "public/assets/produced-arsenal/cleopatra-ancient-disc-phg.png",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/cleopatra-ancient-disc-phg.png",
+      "gitSha": "bc6a44b1cbe92aafc4bcf6e2b61a257eb8fc3d34",
+      "sha256": "03755b7a390e345da9c006074ac51cb976f8ec3148f241701e0a050d0cda5bb6",
+      "bytes": 2125482
+    },
+    {
+      "path": "public/assets/produced-arsenal/kwei-shield-badlands.png",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/kwei-shield-badlands.png",
+      "gitSha": "61dd56be3b6cd8a1994b981506b4956f06a6018b",
+      "sha256": "f1a8d8bcbd2a66325b7bcdca5b415f5630ebb4177a9091345f79efe6626f799d",
+      "bytes": 1791131
+    },
+    {
+      "path": "public/assets/produced-arsenal/lasershot-wrist-shield-neca.png",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/lasershot-wrist-shield-neca.png",
+      "gitSha": "ddc48963fc237fd80574a1e21462569fa9a353a7",
+      "sha256": "1c26a31eb6dcb0d25c18ba03412fc3e5f63d879e9aa45d6a27145cedb86f2c42",
+      "bytes": 1740859
+    },
+    {
+      "path": "public/assets/produced-arsenal/viper-wrist-gauntlet-right-neca.png",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/viper-wrist-gauntlet-right-neca.png",
+      "gitSha": "a144374105cdf7c4e0d9257938372f64de46885b",
+      "sha256": "7b8937ed679ad58b471a634a1b7619d6ed15d4f3ce1b0026576e3bb075026792",
+      "bytes": 1558673
+    },
+    {
+      "path": "public/assets/produced-arsenal/viper-wrist-gauntlet-left-neca.png",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/viper-wrist-gauntlet-left-neca.png",
+      "gitSha": "7f430468e9dd00bf1f6f58f2c799dcc398edff9a",
+      "sha256": "310d5bdfb20e3b54f203215b17347ba31800956288506eeb15f55c40283e8807",
+      "bytes": 1796742
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-gauntlet-neca.png",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/feral-gauntlet-neca.png",
+      "gitSha": "d52c5fb5ec21c9a514a8dc0c0d43d50fe112e85b",
+      "sha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "bytes": 2318251
+    },
+    {
+      "path": "production/modular-weapons-20261207/research/reference-images/anubis.jpeg",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/anubis.jpeg",
+      "gitSha": "c450a3a714745e70e7f19b7e429cf50ae0cf07f0",
+      "sha256": "8184230d8aa7b1cf3b65f825eef5f4d956684bfdf9fecc16e30b7bb97c7aab9c",
+      "bytes": 269413
+    },
+    {
+      "path": "production/modular-weapons-20261207/research/reference-images/witch-drone.jpeg",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/witch-drone.jpeg",
+      "gitSha": "b3cbc8c06d9cad85c82ef3385327abbcc71d6802",
+      "sha256": "cadef5c17f0840ecfc9678d77349d36c8ebcb1e340845698d0f0070d87f2dccc",
+      "bytes": 233517
+    },
+    {
+      "path": "production/modular-weapons-20261207/research/reference-images/cleopatra-ancient-disc.jpg",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/cleopatra-ancient-disc.jpg",
+      "gitSha": "8337df38c41cd2306429212480d74c813cfd8b8e",
+      "sha256": "234425020bbd9ecc16395ec66b41fe823d708ffeac262d109cfcde4c7932badd",
+      "bytes": 56342
+    },
+    {
+      "path": "production/modular-weapons-20261207/research/continuation-references/1300-Viper.jpg",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/1300-Viper.jpg",
+      "gitSha": "9c1d8ad2dda899c99be505c172b104a6ced84a46",
+      "sha256": "ca664375aaf1e6fb4a457a9eec88ccbcef757b9015de6462b054264fc1b3b02d",
+      "bytes": 181807
+    },
+    {
+      "path": "production/modular-weapons-20261207/research/continuation-references/1300-Viper4.jpg",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/1300-Viper4.jpg",
+      "gitSha": "17d6bb376084f33848686dd2ae2aef38a07d285b",
+      "sha256": "f80c3e81956447e1cc636f3a82a4e2465a7efc09a5641046190a430f62f57ac6",
+      "bytes": 267239
+    },
+    {
+      "path": "production/modular-weapons-20261207/research/continuation-20261208-references/feral-gauntlet-2024-native.png",
+      "inspectionCopy": "/tmp/arsenal-v263-inspection/feral-gauntlet-2024-native.png",
+      "gitSha": "2f362ddaf62253f2f656ef138bde26be0a1363f1",
+      "sha256": "0cd197c8cee38d83e684c53afd0ac60f919cf2d67fc1b2bd8b937b36d4ff57dd",
+      "bytes": 56722
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "version": "V265",
+  "recordedAt": "2026-12-11T01:08:27.821370+00:00",
+  "scope": "Synthèse documentaire du sous-chantier Clan Leader, deux raccords haut du plastron ; distincte de la passe assemblée finale V265.",
+  "status": "TECHNICAL_EVIDENCE_RECORDED_WITH_PARENT_FINAL_VALIDATION",
+  "humanArtCertification": false,
+  "productionArtStatus": "generated-unvalidated / not-certified-1-to-1",
+  "placementStatus": "working-placement 2D adaptation",
+  "evidence": [
+    {
+      "role": "provenance et identité du master et des sept pièces",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/source-audit.json",
+      "sha256": "58c656ae367c8ed9dbf21e17906aac6f9b03631e89e085ed8f19978374824998"
+    },
+    {
+      "role": "reçu historique des 86 tests ; aucune exécution ajoutée",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/unit-tests/latest-report.json",
+      "sha256": "1b8e7b9f6efb9987be2f102509f0ed46f09d5ecf745d08069019923e6b93b658"
+    },
+    {
+      "role": "reçu historique des sélections, rechargements, vues et captures",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/latest-report.json",
+      "sha256": "4a761c9190fa955269c993bf04bf682eb91630167dd0b19c9a15fa65f37f39b8"
+    },
+    {
+      "role": "description V265 lue avant la revue",
+      "path": "docs/clan-leader-shoulder-mount-v265.md",
+      "sha256": "d416dcb7369740b3f2670c444803524284c1709901c2791a11b0f4937a38308a"
+    },
+    {
+      "role": "revue visuelle directe des 16 captures avec constats par anatomie",
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/visual-review.json",
+      "sha256": "323149cf17550dfdaf8998cf4f84527b9fde7339c7bb6e2edaa686914f6cc63e"
+    }
+  ],
+  "sourceIdentity": {
+    "masterCount": 1,
+    "nativePartCount": 7,
+    "hashEvidence": "inherited from source-audit.json; not rehashed in this review",
+    "newGameplayMasters": 0,
+    "newPhysicalItemIdentities": 0,
+    "newSockets": 2,
+    "includesMount": false,
+    "includesHousing": false,
+    "workspaceAvailabilityContext": "Checkout sparse volontaire ; source-audit.json porte la preuve antérieure des huit images source, non réinspectées ici."
+  },
+  "unitTests": {
+    "status": "PASS",
+    "startedAt": "2026-12-11T00:52:50.887Z",
+    "finishedAt": "2026-12-11T00:53:33.108Z",
+    "counts": {
+      "tests": 86,
+      "suites": 0,
+      "pass": 86,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "reexecutedInThisReview": false
+  },
+  "browser": {
+    "status": "PASS",
+    "startedAt": "2026-12-11T00:57:16.278Z",
+    "finishedAt": "2026-12-11T00:58:16.603Z",
+    "confirmationsAndReloads": 18,
+    "distinctViews": 96,
+    "captures": 16,
+    "sourceHashes": 850,
+    "servedResources": 220,
+    "errors": 0,
+    "missingResources": 0,
+    "changedSources": []
+  },
+  "visualReview": {
+    "status": "PASS_WITH_DOCUMENTED_LIMITS",
+    "captureCount": 16,
+    "anatomyCount": 8,
+    "captureHashesVerified": 16,
+    "blockingMountDefectsObserved": 0,
+    "limits": [
+      "Occultation du trajet proximal droit selon le corps et la pose.",
+      "Petites marques ocre isolées près du bras levé de Young climb, origine non établie par les captures seules.",
+      "Inspection de poses statiques et de corps dégagés, sans certification artistique humaine.",
+      "Identité des huit images source fondée sur source-audit.json, sans nouveau contrôle de leurs empreintes."
+    ]
+  },
+  "catalogueNoteTiming": "Les 86 tests ont précédé la correction documentaire de la note V264 du catalogue courant ; la recette navigateur est postérieure. La réconciliation est décrite dans docs/clan-leader-shoulder-mount-v265.md et n’est pas rejouée ici.",
+  "finalAssembledPass": {
+    "status": "PASS",
+    "owner": "/root",
+    "verifiedByParent": true,
+    "totalDistinctTests": 145,
+    "arsenalTestsIncluded": 86,
+    "receipt": "production/freeroam-continuation-v265/verification/unit-tests-verification.json"
+  },
+  "reviewerActions": "Lecture des consignes, de la documentation et des reçus ; ouverture des 16 JPEG par view_image ; contrôle des SHA des captures et des reçus ; écriture de visual-review.json et summary.json uniquement."
+}

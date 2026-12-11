@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "timestamp": "2026-12-11T00:57:03.436Z",
+  "changedProductionFile": "app/game/hunterOfficialArsenalLinksV251.ts",
+  "sourceBeforeSha256": "d32d386748ae7bf0a33793b9205bcf505bd441c980b49ba279a7a4d847b8440d",
+  "sourceAfterSha256": "4fea63092aa79c63fad37e7ab910a6976b09f8d013fbee65e21640bff2694646",
+  "sourceAfterPath": "after.ts.txt",
+  "unchangedProjectionSha256": "965b20d04658a4bdfd5d0ec036bc5c92d656ffc7f2ecdcfeba6a29a65b5b364a",
+  "excludedFields": [
+    "links[reference=v182-clan-bras-droit-clan-leader-tentacules-au-poignet-droit].links[0].sourceLinkV260.note"
+  ],
+  "notes": {
+    "before": "Le même tentacule NECA peut être monté au poignet droit. Ce choix remplace son montage gauche ; les sept pièces, leur échelle et l’équipement acquis restent identiques. Les deux fixations d’épaule restent à produire. Adaptation de placement 2D, fidélité 1:1 non certifiée.",
+    "after": "Le même tentacule NECA peut être monté au poignet droit. Ce choix remplace ses trois autres montages ; les sept pièces, leur échelle et l’équipement acquis restent identiques. Les fixations au haut du plastron sont disponibles depuis V265, sans reconstitution des logements d’armure absents du master. Adaptation de placement 2D, fidélité 1:1 non certifiée."
+  },
+  "compared": {
+    "referenceRows": 408,
+    "catalogueEntries": 236,
+    "explicitChoices": 4,
+    "ownershipAndCapacityOutcomes": 12
+  },
+  "historicalV264RegisterUnchanged": true,
+  "scope": "Only the current right-wrist catalogue note changed. Complete projections of all 408 reference rows, 236 model entries, four explicit selections/reloads/mounts, ownership outcomes and capacity outcomes compare exactly after deleting that single note field."
+}

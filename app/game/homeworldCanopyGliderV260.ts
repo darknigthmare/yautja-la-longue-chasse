@@ -48,7 +48,7 @@ export function canopyGliderBlendV260(progress: number): readonly { index: numbe
 const registration = source.registration;
 const point = ([x, y]: readonly number[]) => ({ x: x / registration.sourceDimensions[0], y: y / registration.sourceDimensions[1] });
 /** These measured supports belong to the illustrated harness, not the old gondola. */
-export const CANOPY_GLIDER_ART_V260: TraversalTransportArtV246 = {
+export const CANOPY_GLIDER_ART_V260: TraversalTransportArtV246 & { width: number } = {
   src: CANOPY_GLIDER_FRAMES_V260[3].src, mode: 'profile', width: registration.width, height: 110,
   saddle: point(registration.station), hands: [point(registration.hands[0]), point(registration.hands[1])],
   feet: [point(registration.feet[0]), point(registration.feet[1])],

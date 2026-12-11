@@ -23,8 +23,8 @@ const historical = linked.filter(reference => reference.id !== "city-plasma-cast
   && api.hunterOfficialArsenalLinksV251(reference.id).some(link => !link.sourceLinkV258 && !link.sourceLinkV260));
 const warriorId = "arme-necaother-warrior-fleau-et-hache-neca";
 
-test("44 historical references expose exact registered equipment or the explicitly mounted Golden Angel sheath", () => {
-  assert.equal(historical.length, 44);
+test("45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath", () => {
+  assert.equal(historical.length, 45);
   const hashes = new Set();
   for (const reference of historical) {
     assert.equal(reference.integration, "reference-a-illustrer", "historical source records stay unchanged");
@@ -179,18 +179,26 @@ test("coverage counts exact and documented arsenal links once, separates mounted
   const rows = api.hunterCustomizationCoverageV249();
   const total = key => rows.reduce((sum, row) => sum + row[key], 0);
   assert.equal(total("referenceCount"), 407);
-  assert.equal(total("arsenalReferenceCount"), 68);
+  assert.equal(total("arsenalReferenceCount"), 69);
   assert.equal(total("modularReferenceCount"), 6);
   assert.equal(total("accessoryReferenceCount"), 5);
   assert.equal(total("runtimeModuleCount"), 72);
-  assert.equal(total("referenceOnlyCount"), 228);
+  assert.equal(total("referenceOnlyCount"), 227);
   assert.equal(total("producedStudyCount"), 4);
-  assert.equal(total("missingArtCount"), 224);
+  assert.equal(total("missingArtCount"), 223);
   const v264Ids = ["arme-phganubis-anubis-eye-of-ra", "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames"];
   const v264Models = v264Ids.map(id => api.hunterOfficialArsenalLinksV251(id));
   assert.deepEqual(v264Models.map(choices => choices.length), [1, 1]);
   assert.deepEqual(v264Models.map(choices => choices[0].entry.id), ["anubis-eye-of-ra-phg", "ahab-wrist-blades-three-neca"]);
   assert.equal(new Set(v264Models.map(choices => choices[0].referenceId)).size, 2);
+  const clanMounts = [
+    "v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche",
+    "v182-clan-bras-droit-clan-leader-tentacules-au-poignet-droit",
+    "v182-clan-epaule-gauche-clan-leader-tentacules-fixables-a-l-epaule-gauche",
+    "v182-clan-epaule-droite-clan-leader-tentacules-fixables-a-l-epaule-droite",
+  ];
+  for (const referenceId of clanMounts) assert.deepEqual(api.hunterOfficialArsenalLinksV251(referenceId)
+    .map(link => link.entry.id), ["clan-leader-tentacle-neca"], "each measured socket maps once to the same physical item");
   assert.deepEqual(api.hunterOfficialArsenalLinksV251("official-v181-arme-exalted-dual-swords"), [],
     "coverage cannot count the unresolved Exalted pair");
   const warrior = api.references.find(reference => reference.id === warriorId);

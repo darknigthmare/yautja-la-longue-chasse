@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "changedFile": "tests/homeworld-utility-availability-v265.test.mjs",
+  "beforeSha256": "af6bd9884207bd6de0605aa3d413dc49c0d6fcdc002dce8268634a66b7da0a8e",
+  "afterSha256": "480faff79c9645740134ae862939f94a9b7d155e3143365fd1c211262985d228",
+  "productionChanged": false,
+  "reason": "actMobility refuse returns accepted:false,state:null,unchanged clanMarks. The rejected campaign itself is still checked byte-identical; no assertion on rights, payment or source readiness is removed.",
+  "nativeRefusalSource": "app/game/systems/mobility/ledger.ts",
+  "nativeRefusalSourceSha256": "95b9b2603ec65d3087089a082d5e9b5b6bd553b13b9776b6cd6a343df83d9115",
+  "unit-tests": {
+    "command": [
+      "node",
+      "--max-old-space-size=768",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/homeworld-utility-availability-v265.test.mjs"
+    ],
+    "exitCode": 0,
+    "counts": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "eslint": {
+    "command": [
+      "node",
+      "--max-old-space-size=768",
+      "node_modules/eslint/bin/eslint.js",
+      "--format",
+      "json",
+      "--max-warnings",
+      "0",
+      "tests/homeworld-utility-availability-v265.test.mjs"
+    ],
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 0
+  }
+}

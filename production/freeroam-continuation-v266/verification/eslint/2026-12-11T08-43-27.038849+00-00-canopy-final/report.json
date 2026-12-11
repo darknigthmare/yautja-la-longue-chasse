@@ -1,0 +1,40 @@
+{
+  "version": 266,
+  "kind": "eslint-targeted-canopy-final",
+  "startedAtUtc": "2026-12-11T08:43:27.038849+00:00",
+  "finishedAtUtc": "2026-12-11T08:43:28.825889+00:00",
+  "elapsedSeconds": 1.784113805000061,
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "tests/canopy-navigation-v266.test.mjs",
+    "--format",
+    "json"
+  ],
+  "exitCode": 0,
+  "paths": [
+    "tests/canopy-navigation-v266.test.mjs"
+  ],
+  "files": 1,
+  "inputHashesBefore": {
+    "tests/canopy-navigation-v266.test.mjs": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd",
+    "eslint.config.mjs": "5edaa63581b3b29e4fe70d094b5e465f4a97417c9f53dd1ec5fda956bb3e99c9",
+    "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+  },
+  "inputHashesAfter": {
+    "tests/canopy-navigation-v266.test.mjs": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd",
+    "eslint.config.mjs": "5edaa63581b3b29e4fe70d094b5e465f4a97417c9f53dd1ec5fda956bb3e99c9",
+    "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+  },
+  "sourcesChangedDuringRun": [],
+  "eslintVersion": "9.39.4",
+  "output": "production/freeroam-continuation-v266/verification/eslint/2026-12-11T08-43-27.038849+00-00-canopy-final/output.log",
+  "stderr": "production/freeroam-continuation-v266/verification/eslint/2026-12-11T08-43-27.038849+00-00-canopy-final/stderr.log",
+  "errors": 0,
+  "warnings": 0,
+  "reportedFiles": 1,
+  "actualPaths": [
+    "tests/canopy-navigation-v266.test.mjs"
+  ],
+  "status": "PASS"
+}

@@ -1,4 +1,5 @@
 import manifest from "./data/producedArsenal.json";
+import { clanLeaderSelectedVisualV265 } from "./hunterClanLeaderTentacleV265";
 import { ARMOR_BY_ID, GEAR_BY_ID, PRODUCED_WEAPON_FAMILY_IDS, WEAPON_BY_ID } from "./data";
 import type { GearId, HunterAppearance, HunterBodyMorphId, Loadout, SaveGame, WeaponId } from "./types";
 import { HUNTER_RIG_BIND_POINTS, invertAffine, multiplyAffine, transformPoint, type AffineMatrix, type HunterRigFrame, type HunterRigPose } from "./hunterRig";
@@ -199,7 +200,7 @@ export function normalizeProducedArsenalSelections(raw: unknown): ProducedArsena
 
 /** New functional families have a real default model; original families keep their legacy art until selected. */
 export function selectedProducedArsenal(
-  appearance: Pick<HunterAppearance, "producedArsenalSelections">,
+  appearance: Pick<HunterAppearance, "producedArsenalSelections" | "clanLeaderTentacleMountV264" | "officialSelectionsV181">,
   equipmentId: WeaponId | GearId,
   catalogue: readonly ProducedArsenalEntry[] = PRODUCED_ARSENAL,
 ): ProducedArsenalEntry | null {
@@ -223,23 +224,23 @@ export function producedArsenalEntryVisual(entry: ProducedArsenalEntry,
 }
 
 export function producedArsenalVisualFor(
-  appearance: Pick<HunterAppearance, "producedArsenalSelections">,
+  appearance: Pick<HunterAppearance, "producedArsenalSelections" | "clanLeaderTentacleMountV264" | "clanLeaderTentacleMountV265" | "officialSelectionsV181">,
   equipmentId: WeaponId | GearId,
   state: ProducedArsenalVisualState = "default",
 ): ProducedArsenalVisual | null {
   const entry = selectedProducedArsenal(appearance, equipmentId);
-  return entry ? producedArsenalEntryVisual(entry, state) : null;
+  return entry ? clanLeaderSelectedVisualV265(appearance, producedArsenalEntryVisual(entry, state)) : null;
 }
 
 /** Paired blades are components of one item, not two inventory weapons. */
 export function producedArsenalVisualsFor(
-  appearance: Pick<HunterAppearance, "producedArsenalSelections">,
+  appearance: Pick<HunterAppearance, "producedArsenalSelections" | "clanLeaderTentacleMountV264" | "clanLeaderTentacleMountV265" | "officialSelectionsV181">,
   equipmentId: WeaponId | GearId,
   state: ProducedArsenalVisualState = "default",
 ): readonly ProducedArsenalVisual[] {
   const entry = selectedProducedArsenal(appearance, equipmentId);
   if (!entry) return [];
-  return [producedArsenalEntryVisual(entry, state), ...entry.visuals.filter(visual => visual.role === "paired")];
+  return [clanLeaderSelectedVisualV265(appearance, producedArsenalEntryVisual(entry, state)), ...entry.visuals.filter(visual => visual.role === "paired")];
 }
 
 export interface ProducedArsenalCalibration {

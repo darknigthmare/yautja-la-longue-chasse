@@ -123,3 +123,78 @@ historique n’est assoupli par cette modification.
 Le checkout local sparse ne possède pas les 2,76 Go d’entrées natives de
 l’admission précédente. Le gel global ne peut donc pas être déclaré reproduit
 à partir des seuls tests de cette page.
+
+## Reprise du catalogue — relevé du 10 décembre à 14 h 21 (Paris)
+
+Cette passe reprend les cinq fichiers laissés en travail au-dessus du commit
+`78cd94e850deb8d8873b9b5ec7ca0b04c23ed048`, dans une copie isolée. Les copies
+précédentes et leurs preuves historiques sont conservées. Le catalogue compte
+désormais **27 accès répertoriés et 8 chantiers de branche**.
+
+Cinq parcours déjà présents dans la version de référence étaient encore absents
+du panneau :
+
+| Fiche ajoutée | Source de son parcours et limites |
+| --- | --- |
+| Amengi, camps et mémoire ancestrale | `docs/campagne/amengi/INTEGRATION_NATIVE_V2.md` : vingt adaptations natives ; P01 et A01 ont une recette de parcours complet, les dix-huit autres conservent leurs travaux de qualification. |
+| Arsenal, pièces et coups articulés | `production/modular-weapons-20261207/continuation-20261208c.md` : 63 kits et 62 modèles associés ; aperçu partagé des coups Wolf et Clan Leader, sans extension de cette qualification au catalogue entier. |
+| Soutiens, volière, drones et mallette Wolf | `docs/gameplay/hunt-support-continuation-v4.md` : postes distincts, opérations confirmées, preuve observée pour le pistage et limites de laisse. |
+| Compagnons, des soins à l’embarquement | `docs/gameplay/preparation-depart-compagnons-v29.md` : guidage vers les vraies commandes d’amarrage, quartiers et inscription ; les soins seuls ne créent aucune place de terrain. |
+| Predator 1987, bivouac, filet et feuillage | `dlc/predator-1987/v0.4.0/docs/DELIVERY_FILM_CONTINUATION_20261207E.md` : lecteur candidate.11, installation et conditions du Mausolée ; les 198 images ne sont pas assimilées à 198 animations terminées. |
+
+Ces cinq fiches ouvrent le menu de campagne, précisent le trajet et utilisent
+ses conditions existantes. Elles ne créent aucune nouvelle session préparée.
+
+Le suivi de branche expose maintenant une PR, son statut relevé et un commit
+immuable. Les liens de PR permettent de consulter les évolutions après ce
+relevé ; les badges ne prétendent pas être synchronisés en temps réel.
+
+| Chantier | PR | Statut observé | Commit relevé |
+| --- | ---: | --- | --- |
+| Arsenal PHG, voix et leurres V281 | 312 | Brouillon | `e719cf69027e59c325f28a698e73173767bb84b3` |
+| Réserve, captifs vivants et mobilité V5 | 314 | Ouverte | `08ac600fe0c50058381ec134e019a19f912e2fc9` |
+| Parcours de vie V5 | 315 | Brouillon | `c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2` |
+| Comparaison des biomasks sans armure | 316 | Brouillon | `9d8b524bc7e74682ea45710a1e81bbe2c05de7cd` |
+| Anatomies et victoires V282 | 317 | Brouillon | `f8e21b0206c604a9e4165e7f98dea7a1080e1186` |
+| Personnage modulaire, conduite et Canopy V260 | 318 | Brouillon | `16084af4470a79508b0f32b3acc2c19b28865965` |
+| Cycle du biomask, persistance et The Isles | 319 | Ouverte | `338ffbe9115c41ee667c5ebb62f08b7e0ca78757` |
+| Candidat d’intégration, clinique et sauvegardes | 321 | Brouillon | `d361649b4344638cc45a139bffd2611458d63174` |
+
+Les huit PR sont non fusionnées au relevé. La nouvelle fiche d’intégration
+précise qu’elle réunit des versions figées et que son inventaire attend encore
+sa revue ; les continuations publiées après ses pins ne sont pas réputées
+incluses. La fiche du comparateur ne présente plus Jeune et Chasseuse comme
+deux têtes distinctes dans ce jalon : elles réutilisent encore Classique, et
+des équipements peints dans une pièce anatomique peuvent rester visibles.
+
+### Vérification de cette reprise
+
+Les trois fichiers de tests ciblés cités plus haut passent à **25/25**, sans
+cas ignoré ni annulé. Le lint ciblé passe avec `--max-warnings=0`. Le contrôle
+SSR repris attend la casse `dateTime` réellement produite par React ; la date
+exacte reste vérifiée.
+
+La recette navigateur existante passe à **9 contrôles**, avec **zéro erreur
+JavaScript, zéro ressource manquante et zéro écriture persistante**. Elle vérifie
+les cinq nouvelles fiches de campagne, les retours F8/Lieux, la recherche,
+les liens et statuts distincts des PR 319 et 321, puis la largeur de 390 pixels.
+Les trois captures ont été relues : les cartes et contrôles restent lisibles,
+et aucun débordement horizontal n’est observé.
+
+L’atlas Ahab déjà présent dans Git a été matérialisé depuis son objet
+`095d9d544c483a4eaaf851df08a14fb02947d459` et son identité a été vérifiée avant
+la recette. Cette passe résout donc les deux absences locales rapportées dans
+la preuve précédente ; aucun pixel ni fichier de production n’a été modifié.
+Le binaire Chromium réellement disponible est sélectionné par `CHROMIUM_PATH`.
+
+Les preuves de cette passe sont conservées séparément dans
+[`docs/qa/dev-catalogue-reprise-20261210/`](qa/dev-catalogue-reprise-20261210/README.md).
+Le premier essai local avait rencontré le wrapper Chromium sans binaire et le
+contrôle SSR de casse ; ces problèmes d’exécution ont été corrigés avant la
+recette finale. Aucun succès de cette recette n’est attribué au build Next
+de production, au gameplay complet ou à une validation artistique.
+
+Les générateurs V113, les déclarations d’entrée, les admissions, leurs
+empreintes historiques et les gardes CI restent inchangés. Cette nouvelle
+version du catalogue exige son candidat d’inventaire officiel puis sa revue
+et son admission avant une fusion dans `main`.

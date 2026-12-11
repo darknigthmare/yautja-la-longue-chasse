@@ -1,0 +1,47 @@
+{
+  "baseCommit": "f3f7a7cf7d554cc02b07d36b3c4dc004b64c0cf3",
+  "files": [
+    {
+      "path": "app/game/systems/homeworldCanopyCarryV262.ts",
+      "sha256": "2ff2ee3efaa62d5391bed121b5d1754e3089108f8892961d4162cca3075f9d83",
+      "bytes": 9920,
+      "role": "legacy-unchanged"
+    },
+    {
+      "path": "app/game/systems/homeworldCanopyCarryEquipmentV262.ts",
+      "sha256": "fb8822782a49a4903d13e5baa292a819ddb9529c5b2045dccaf38c4f93d55c12",
+      "bytes": 1066,
+      "role": "legacy-unchanged"
+    },
+    {
+      "path": "app/game/systems/homeworldCanopyFlightV262.ts",
+      "sha256": "b2153065e82524989cb5723adcd6c2ddfecf4702885324627a4ee299dd8f78f2",
+      "bytes": 7697,
+      "role": "legacy-unchanged"
+    },
+    {
+      "path": "app/game/homeworldCanopyCarryPresentationV262.ts",
+      "sha256": "9ebb00eb643c5a5614d884b52455caccbdef7455c1b7a2620e5ed8e0849e447c",
+      "bytes": 12919,
+      "role": "legacy-unchanged"
+    },
+    {
+      "path": "app/game/homeworldCanopyCarryPresentationV263.ts",
+      "sha256": "af9054e9499ed1db1ab2a84b7590bea683bcf58df2b7a150c32be4e819451e6a",
+      "bytes": 2914,
+      "role": "legacy-unchanged"
+    },
+    {
+      "path": "app/game/homeworldCanopyCarryPresentationV264.ts",
+      "sha256": "64f60de8810280ab947c589cac2674ee1f47b56b27c18bdd36bb39b8bc29e57c",
+      "bytes": 11272,
+      "role": "legacy-unchanged"
+    },
+    {
+      "path": "app/game/systems/homeworldNavigationCacheV263.ts",
+      "sha256": "f97bd16d69f441388f01d11f3f34c32a8e1013f4611e7ac345e9198728342d9b",
+      "bytes": 4118,
+      "role": "version-gated-change"
+    }
+  ]
+}

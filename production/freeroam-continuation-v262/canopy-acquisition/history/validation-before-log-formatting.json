@@ -1,0 +1,298 @@
+{
+  "version": 262,
+  "createdAt": "2026-12-10T15:14:54.774Z",
+  "baseCommit": "b5cb5c33639149f855026dbd75b780198a94449a",
+  "status": "TARGETED-AUTHORITY-PASS",
+  "scope": "Actual fixed-terrain lesson replay and ledger authority; explicit owner/revision-safe grant in an isolated QA campaign shape. No real user save was written. Browser interaction and complete campaign progression are distinct checks.",
+  "finalLesson": {
+    "siteId": "pillar-jungle-district-4-terrasse-launch-v262",
+    "setup": {
+      "worldVersion": 231,
+      "explorationVersion": 232,
+      "roadNetworkVersion": 237,
+      "traversalMobilityVersion": 238,
+      "canopyFlightVersion": 262,
+      "instancesVersion": 241,
+      "rulesVersion": 2,
+      "companionMotionVersion": 246,
+      "companions": [],
+      "convoy": null,
+      "expeditions": [],
+      "net": false,
+      "mountBond": 0
+    },
+    "segments": [
+      [
+        0,
+        0,
+        16384,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1499
+      ]
+    ],
+    "summary": {
+      "ticks": 1500,
+      "flights": 1,
+      "flightTicks": 1327,
+      "currentTicks": 223,
+      "landings": 1,
+      "hardLandings": 0,
+      "condition": 84.19999999999999,
+      "energy": 100,
+      "distance": 1589.2651666682875
+    },
+    "authorityAccepted": true,
+    "beforeOwned": 0,
+    "afterOwned": 1,
+    "hull": {
+      "id": "canopy_glider",
+      "acquiredBy": "quest",
+      "condition": 84.19999999999999,
+      "energy": 100,
+      "bond": 0,
+      "upgrades": {
+        "drive": 0,
+        "armor": 0,
+        "cargo": 0,
+        "cooling": 0
+      },
+      "distance": 1589.2651666682875
+    },
+    "receipt": {
+      "version": 262,
+      "courseId": "pillar-jungle-currents-v262",
+      "claimRevision": 1,
+      "hunt": {
+        "trophyId": "homeworld-trophy-pillar-jungle-alpha",
+        "attempts": 1,
+        "lastPlayedAt": "2026-12-10T11:00:00.000Z"
+      },
+      "segments": [
+        [
+          0,
+          0,
+          16384,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1499
+        ]
+      ],
+      "summary": {
+        "ticks": 1500,
+        "flights": 1,
+        "flightTicks": 1327,
+        "currentTicks": 223,
+        "landings": 1,
+        "hardLandings": 0,
+        "condition": 84.19999999999999,
+        "energy": 100,
+        "distance": 1589.2651666682875
+      }
+    }
+  },
+  "tests": {
+    "command": "GOMAXPROCS=1 CANOPY_TRAINING_EVIDENCE=production/freeroam-continuation-v262/canopy-acquisition/training-proof-district4-final.json node --max-old-space-size=128 --test --test-reporter=tap tests/mobility-canopy-training-v262.test.mjs",
+    "exitCode": 0,
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 7279.718926,
+    "evidence": [
+      {
+        "path": "production/freeroam-continuation-v262/canopy-acquisition/node-tests-district4-final.tap",
+        "bytes": 2390,
+        "sha256": "ef66c26f4a03fda301cca7733d4f526b3e5182e5c6fad14bbcd7cdfca7ca187f"
+      },
+      {
+        "path": "production/freeroam-continuation-v262/canopy-acquisition/training-proof-district4-final.json",
+        "bytes": 46277,
+        "sha256": "2f4cf9b454df4c832f30ef8d0a0cbe37f05b8a09c808eae3035d1c3c57d4e0c1"
+      }
+    ],
+    "coverage": [
+      "Exact real seed and deterministic physics replay",
+      "Actual regional trophy prerequisite and no grant from reading the catalogue",
+      "Unique explicit grant with returned resources and no input-save mutation",
+      "Duplicate/stale/foreign/rank/permit/cost refusals",
+      "Strict inputs and maximum duration before replay",
+      "Failed or inconsistent write acknowledgement cannot report success",
+      "Ledger serialization and malformed/future receipt protection",
+      "Owned normal departure enables flight and carry; workshop preserves receipt"
+    ]
+  },
+  "replayDependencyVerification": {
+    "checkedAt": "2026-12-10T15:14:54.774Z",
+    "count": 378,
+    "differences": [],
+    "expectedHashesIn": "production/freeroam-continuation-v262/canopy-acquisition/training-proof-district4-final.json"
+  },
+  "syntax": {
+    "status": "PASS",
+    "files": 7,
+    "scope": "Actual TypeScript/TSX parser and transform only; not a TypeScript semantic check, lint, browser or full build.",
+    "evidence": {
+      "path": "production/freeroam-continuation-v262/canopy-acquisition/syntax-district4-final.json",
+      "bytes": 1417,
+      "sha256": "a758ea19e88b2d99c6b96fc5ba584e38690b1a2684d7072d4f7971f0f438dcf5"
+    }
+  },
+  "lint": {
+    "status": "INCOMPLETE-MEMORY",
+    "attempts": [
+      {
+        "heapMb": 128,
+        "exitCode": 134,
+        "diagnostic": "JavaScript heap out of memory",
+        "evidence": {
+          "path": "production/freeroam-continuation-v262/canopy-acquisition/lint-initial.log",
+          "bytes": 941,
+          "sha256": "b82be4f420c4f74a0553690d9d90d71ef8774333784f32209a3fd1b076636d6a"
+        }
+      },
+      {
+        "heapMb": 512,
+        "exitCode": 134,
+        "diagnostic": "JavaScript heap out of memory; no usable source diagnostic",
+        "evidence": {
+          "path": "production/freeroam-continuation-v262/canopy-acquisition/lint-district4-final.log",
+          "bytes": 821,
+          "sha256": "cb7bbeda2bd2f179529b49f7949d007a2f3454d490f58a8c50bacd1e648aee5e"
+        }
+      }
+    ]
+  },
+  "browser": {
+    "status": "NOT-RUN-BY-THIS-LOT",
+    "note": "Read the separate integration browser receipt when available; the Node checks do not establish UI completion."
+  },
+  "history": {
+    "recordsPreserved": [
+      {
+        "path": "production/freeroam-continuation-v262/canopy-acquisition/node-tests-initial.tap",
+        "bytes": 1968,
+        "sha256": "dada1c4d55e936fbf01ac22a81f2f79d8068c7410cf9a26f1bf3ac85c7273c41"
+      },
+      {
+        "path": "production/freeroam-continuation-v262/canopy-acquisition/training-proof-initial.json",
+        "bytes": 43704,
+        "sha256": "aa446325007d579c2b284567b6bc4aab3f47de38607a9fa0129f803d8b7c3b90"
+      },
+      {
+        "path": "production/freeroam-continuation-v262/canopy-acquisition/node-tests.tap",
+        "bytes": 2388,
+        "sha256": "3afc54c72a75a4677c9e0240007ba36c1023bff97132839371448f34b430f67e"
+      },
+      {
+        "path": "production/freeroam-continuation-v262/canopy-acquisition/training-proof.json",
+        "bytes": 43735,
+        "sha256": "c88fa9f8bb23286b4a651b758a9b7bd8c70b22657f5a79bf1c66ca1368b41c1c"
+      },
+      {
+        "path": "production/freeroam-continuation-v262/canopy-acquisition/lint-initial.log",
+        "bytes": 941,
+        "sha256": "b82be4f420c4f74a0553690d9d90d71ef8774333784f32209a3fd1b076636d6a"
+      },
+      {
+        "path": "production/freeroam-continuation-v262/canopy-acquisition/syntax.json",
+        "bytes": 1417,
+        "sha256": "71a52d48b2b2e4ac2a83dff032ec08a45058fde07a024a27a2d0d2c71386285f"
+      }
+    ],
+    "firstRun": "7/8: exploration232 was missing and instances241 were not activated; fixed before the second run.",
+    "secondRun": "8/8 on district1 before full-width collision probes. This is historical and does not attest the final district4 seed.",
+    "finalRun": "8/8 on district4 with actual 7-probe physics and 1500 recorded steps, including the neutral steps after touchdown.",
+    "fixtureDeltasIncluded": [
+      "Complete loadout for real back-equipment conflict detection",
+      "Returned condition may legitimately equal100",
+      "Workshop upgrade instead of an unnecessary repair",
+      "Recorded neutral steps through1500 before the return"
+    ]
+  },
+  "protectedInputs": [
+    {
+      "path": "app/game/systems/mobility/catalogue-source/11-20.json",
+      "bytes": 14392,
+      "sha256": "934b3b6e920a552349cf5fbfb5e7807b0a893ac25caa4fe6751270af30e138f8",
+      "gitBlob": "bd40f9ce6eb528a743c75c1011929bbe36848edb",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/data/homeworldRegionHuntV1.json",
+      "bytes": 203091,
+      "sha256": "1ea265c15932dd36310aff94a1fd927fb91467fb58c6ef11addf6c54fe8edcc3",
+      "gitBlob": "de2c4f7af052ab25f99f7248a9bd280b69209856",
+      "unchangedFromBase": true
+    }
+  ],
+  "codeAndDocFingerprints": [
+    {
+      "path": "app/game/HomeworldOpenWorldV225.tsx",
+      "bytes": 98619,
+      "sha256": "faba9bba72e7da314936b8027087b60b1d17abae7c0c0ee4f6b4345a232a4dd6"
+    },
+    {
+      "path": "app/game/MobilityGarage.tsx",
+      "bytes": 55420,
+      "sha256": "f21ded30d1993c774521f33515ac29fec855661123591c2e3d423b2afa0da9ae"
+    },
+    {
+      "path": "app/game/CanopyFlightSchoolV262.tsx",
+      "bytes": 5844,
+      "sha256": "476f809cce6b723446291d3633dec04e669c2a54a0ef5788cd105dd3a4b8b910"
+    },
+    {
+      "path": "app/game/systems/mobility/canopyTrainingV262.ts",
+      "bytes": 11263,
+      "sha256": "5d3e6ae6460179405584bd85af689c6b3f6312dbcd57dbf01c7897a8aeb6c2a1"
+    },
+    {
+      "path": "app/game/systems/mobility/ledger.ts",
+      "bytes": 59583,
+      "sha256": "6b3d5bf4973e80762ad071a3ec2fcfa8ded5709ffb8a0f3181b8f1c6d0008545"
+    },
+    {
+      "path": "app/game/systems/mobility/catalogue.ts",
+      "bytes": 4931,
+      "sha256": "f0670ae959b71339ef5ceed6a91eed1daab08424cd0733e5c1952a6d0c8b9a16"
+    },
+    {
+      "path": "app/game/systems/acquisitionProgressionV1.ts",
+      "bytes": 60914,
+      "sha256": "9f56971ced4215efbd486d477b0da7b9bdcb0170bc3fe9ceaf573a667ffd2b51"
+    },
+    {
+      "path": "tests/mobility-canopy-training-v262.test.mjs",
+      "bytes": 13448,
+      "sha256": "c5f06d2f7f454354d230e38d47d6ca11600cc76dfc2410dbcbfebd22d66bd668"
+    },
+    {
+      "path": "docs/canopy-acquisition-v262.md",
+      "bytes": 10484,
+      "sha256": "9e616f5b483750fd47b7c3a56a1f97a5b5cdfd5b51b9a85279cef9209bde518c"
+    }
+  ],
+  "whitespace": {
+    "trackedDiffCheck": "PASS",
+    "command": "git diff --check -- <owned and shared touched paths>",
+    "allSourceLinesChecked": true
+  },
+  "limits": [
+    "No full campaign from childhood was completed by this test",
+    "Ledger round trip is not a browser storage reload",
+    "No full semantic typecheck or production build is claimed",
+    "Art and canon remain unvalidated; no new model or recolor is counted"
+  ],
+  "fullTypecheckRun": false,
+  "fullBuildRun": false,
+  "commitOrPushPerformed": false
+}

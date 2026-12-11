@@ -1,0 +1,105 @@
+{
+  "version": 261,
+  "date": "2026-12-10",
+  "baseCommit": "bfda06a7",
+  "subject": "City Hunter short attachment source audit",
+  "decision": "Produce a separate generated NECA-inspired study; retain the HCG historical cannon unchanged and uncertified.",
+  "generatedInputs": [
+    {
+      "libraryFileId": "libfile_d90bbea014dc8191a514d486b271ed8c",
+      "backingFileId": "file_00000000cad4820a863b294a3d27edd8",
+      "version": 0,
+      "name": "Canon plasma d’épaule du City Hunter.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1811202,
+      "sha256": "0834e755717613c80ae5831f7d8574c89681de1fe7dbb76ad8e028b32e167db1",
+      "artStatus": "generated-unvalidated",
+      "inspected": true,
+      "observed": "Visible base, diagonal ribbed link and two round joints. Cannon has two large rectangular openings stacked vertically.",
+      "usedForGeneration": false,
+      "reason": "Visible support exists in pixels, but neither this long linkage nor this muzzle arrangement is confirmed by the inspected NECA/HCG sources."
+    },
+    {
+      "libraryFileId": "libfile_5f08cdd71b408191a4fe745501e52ba4",
+      "backingFileId": "file_00000000ec68820a9aeebc34d6aef1f3",
+      "version": 0,
+      "name": "Canon plasma d’épaule compact du City Hunter.png",
+      "width": 1402,
+      "height": 1122,
+      "bytes": 716775,
+      "sha256": "1288016889c3322a060fb5fe74ef78f69cd54880af447d5d2387a638877bda4b",
+      "artStatus": "generated-unvalidated",
+      "inspected": true,
+      "observed": "One broad oblong opening and one small adjacent circular port; a short underside lug only, no complete shoulder mount.",
+      "usedForGeneration": true,
+      "role": "Housing, materials and muzzle-layout reference; not canonical validation."
+    }
+  ],
+  "primaryReferenceImages": [
+    {
+      "url": "https://store.necaonline.com/cdn/shop/files/Ultimate_City_Hunter18.jpg",
+      "downloadSizingQuery": "width=1200",
+      "sourcePage": "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+      "publisher": "NECA",
+      "continuity": "licensed-figure",
+      "bytes": 305483,
+      "sha256": "7556b7772df076e9665bf9d83b021717da88c40b1c8c25e917d6873cb0e45c5e",
+      "inspected": true,
+      "usedForGeneration": true,
+      "observed": "Rear figure view: short nearly upright attachment visible directly below the cannon above the back plate. Surrounding armour obscures the exact lower attachment.",
+      "limit": "No complete mechanical blueprint, hidden surfaces, real dimensions, telescoping travel or film-prop fidelity established."
+    },
+    {
+      "url": "https://store.necaonline.com/cdn/shop/files/Ultimate_City_Hunter3.jpg",
+      "downloadSizingQuery": "width=1500",
+      "sourcePage": "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+      "publisher": "NECA",
+      "continuity": "licensed-figure",
+      "bytes": 354287,
+      "sha256": "123bfae1fccc95f06d8e34c0bf4f4793e56a0aa0d9376c3a44e982fe3484efcf",
+      "inspected": true,
+      "usedForGeneration": false,
+      "observed": "Front/three-quarter figure view confirms the small shoulder-mounted gun and muzzle arrangement; attachment largely occluded."
+    }
+  ],
+  "additionalReferences": [
+    {
+      "url": "https://www.sideshow.com/collectibles/predator-predator-2-plasmacaster-hollywood-collectibles-group-913348",
+      "imageUrl": "https://www.sideshow.com/storage/product-images/913348/predator-2-plasmacaster_predator_gallery_662823cb84735.jpg",
+      "sourceLevel": "secondary-authorized-distributor",
+      "manufacturer": "Hollywood Collectibles Group",
+      "bytes": 519538,
+      "sha256": "85733dabdc2e23e8eb14a99225278880b39b48e79af17b982da5f2b29fc9566f",
+      "inspected": true,
+      "observed": "Bronze cannon with oblong opening and small circular auxiliary port, supplied on a black display plinth. The plinth is not a shoulder mount."
+    },
+    {
+      "url": "https://entertainment.ha.com/itm/movie-tv-memorabilia/costumes/predator-2-tcf-1990-kevin-peter-hall-city-hunter-predator-action-head-appliance-and-armor-ensembl/a/7332-89813.s",
+      "sourceLevel": "first-party-auction-description",
+      "observed": "Auction description identifies a foam-latex cannon with a threaded screw used for shoulder attachment.",
+      "limit": "This does not establish hero prop articulation or the geometry of a separate lifting arm."
+    },
+    {
+      "url": "https://www.stanwinstonschool.com/blog/predator-2-movie-predator-weapons",
+      "sourceLevel": "creator-primary",
+      "observed": "Film weapon production context; no inspected image here supplied the complete attachment geometry needed for a certified articulated rig."
+    }
+  ],
+  "output": {
+    "modelId": "city-neca-short-mount-study-v261",
+    "referenceId": "city-neca-short-mount-study-v261-reference",
+    "master": "public/assets/produced-arsenal/city-neca-short-mount-study-v261.png",
+    "sha256": "308db4fd3b4523666df7e7bfdeb8ec39dd8d817dcdb744f472a1abbea2d87b99",
+    "bytes": 1686856,
+    "width": 1536,
+    "height": 1024,
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "sourceView": "three-quarter",
+    "inference": "The rendered mounting foot, detailed ribs and proportions are generated adaptation choices; they are not measured from the NECA photograph.",
+    "hiddenSurfaces": "No extra hidden-surface sprite is painted or exposed by the kit. All three native parts remain fixed.",
+    "generation": "Built-in image_gen: assembly and alpha-refinement outputs accepted; requested side-view edit rejected by output moderation and not retried.",
+    "mechanics": "Existing plasma-caster family behavior, shoulder owner, aim and acquisition contracts; no new firing profile."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "failed",
+  "stage": "mobile_forge-bare-bodies",
+  "error": "Error: page.evaluate: Target page, context or browser has been closed",
+  "assetErrors": [],
+  "pageErrors": [],
+  "captures": [
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-21-13.237Z/trophy_thief_sled-native-bare.png",
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-21-13.237Z/trophy_thief_sled-modular-bare.png",
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-21-13.237Z/trophy_thief_sled-classic-detail.png",
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-21-13.237Z/trophy_thief_sled-contact-markers.png",
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-21-13.237Z/trophy_thief_sled-parked.png",
+    "/workspace/scratch/56aaaa6e9a3c/yautja-modular/production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-21-13.237Z/trophy_thief_sled-legacy-fallback.png"
+  ]
+}

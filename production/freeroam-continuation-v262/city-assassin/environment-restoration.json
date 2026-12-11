@@ -1,0 +1,20 @@
+{
+  "base": "b5cb5c33639149f855026dbd75b780198a94449a",
+  "method": "Read-only git cat-file from original promisor; exact existing HEAD bytes; no art edit",
+  "files": [
+    {
+      "path": "public/assets/produced-arsenal/city-wrist-launcher-phg.png",
+      "gitBlobSha": "51e8ffe16ea3627bc5ff6fe09ec1d775323aa1ac",
+      "bytes": 1755081,
+      "sha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+      "restoredFromPromisor": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/previews/city-wrist-launcher-phg.webp",
+      "gitBlobSha": "c2051610f835476894b7e95212ea0d5896ad4537",
+      "bytes": 36874,
+      "sha256": "cc4054e2a14b79d83a70ac525adeb6cc239261e83fed82aa7fa64e489d5cd36f",
+      "restoredFromPromisor": true
+    }
+  ]
+}

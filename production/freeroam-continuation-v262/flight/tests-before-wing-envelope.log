@@ -1,0 +1,24 @@
+✔ launch uses actual drop, clear trajectory, ownership and opened wings; no flat-ground takeoff (1.40549ms)
+✔ launch and a complete safe glide consume no energy, move in altitude, and settle exactly once (7.622563ms)
+✔ held launch cannot trigger another flight; descent and remount need a full wing transition (1.917158ms)
+✔ braking can stall; a controlled dive restores airspeed while paying altitude (0.634873ms)
+✔ steering banks the complete glider and costs height; releasing levels it (0.742836ms)
+✔ an environmental current adds lift but boost never creates propulsion (1.970759ms)
+✔ solid collisions do not tunnel or teleport the actor; impact cooldown limits wear (0.37303ms)
+✔ hard ground landing applies bounded wear; an unlandable floor cannot become a safe parking point (0.19273ms)
+✔ old journeys and other models gain no flight state or action (0.475614ms)
+✔ recorded control sequence reproduces every flight field and resource (3.967275ms)
+✔ all 18 launch hints occupy real clear terrace rims with a sufficient physical drop (1552.1345ms)
+✔ the actual fixed step flies without energy, retains unique ownership and lands; each source state stays immutable (849.188141ms)
+✔ a ground raider cannot bite or be rammed by a glider flying above its contact envelope (50.356305ms)
+✔ launch bit belongs only to its opted-in replay and all recording limits remain enforced (0.893151ms)
+✔ full-world input replay reproduces refused flat-ground launches and preserves all flight/resource fields (86.487996ms)
+✔ a real flight trajectory reproduces from its fixed exercise seed using only recorded commands (1205.581455ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5124.47084

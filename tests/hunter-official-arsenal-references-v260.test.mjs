@@ -131,18 +131,26 @@ test("the existing masters and modular pieces retain their exact bytes, dimensio
   assert.equal(seen.size, 23);
 });
 
-test("current coverage removes nine missing references without inventing models or completing absent views", () => {
+test("current coverage retains V260 links, the V261 study and the V262 City source link without completing absent views", () => {
   const totals = api.hunterCustomizationCoverageTotalsV258();
-  assert.equal(totals.referenceCount, 407);
-  assert.equal(totals.arsenalReferenceCount, 68);
-  assert.equal(totals.referenceOnlyCount, 228);
+  assert.equal(totals.referenceCount, 408);
+  assert.equal(totals.arsenalReferenceCount, 73);
+  assert.equal(totals.referenceOnlyCount, 224);
   assert.equal(totals.producedStudyCount, 4);
-  assert.equal(totals.missingArtCount, 224);
+  assert.equal(totals.missingArtCount, 220);
   const v264Ids = ["arme-phganubis-anubis-eye-of-ra", "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames"];
   const v264Models = v264Ids.map(id => api.hunterOfficialArsenalLinksV251(id));
   assert.deepEqual(v264Models.map(choices => choices.length), [1, 1]);
   assert.deepEqual(v264Models.map(choices => choices[0].entry.id), ["anubis-eye-of-ra-phg", "ahab-wrist-blades-three-neca"]);
   assert.equal(new Set(v264Models.map(choices => choices[0].referenceId)).size, 2);
+  const clanMounts = [
+    "v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche",
+    "v182-clan-bras-droit-clan-leader-tentacules-au-poignet-droit",
+    "v182-clan-epaule-gauche-clan-leader-tentacules-fixables-a-l-epaule-gauche",
+    "v182-clan-epaule-droite-clan-leader-tentacules-fixables-a-l-epaule-droite",
+  ];
+  for (const referenceId of clanMounts) assert.deepEqual(api.hunterOfficialArsenalLinksV251(referenceId)
+    .map(link => link.entry.id), ["clan-leader-tentacle-neca"], "each measured socket maps once to the same physical item");
   assert.deepEqual(api.hunterOfficialArsenalLinksV251("official-v181-arme-exalted-dual-swords"), [],
     "coverage cannot count the unresolved Exalted pair");
   const jotun = links.filter(link => link.entry.id === "jotun-shock-gauntlet-phg");

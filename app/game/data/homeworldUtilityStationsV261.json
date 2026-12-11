@@ -1,0 +1,348 @@
+{
+  "version": 261,
+  "status": "generated-unvalidated",
+  "sourceClass": "original-project-design",
+  "provenance": "New explicitly illustrated driver stations. Source and public PNGs are byte-identical generated outputs. Legacy catalogue art retains its unresolved-station policy whenever a replacement is unavailable.",
+  "profiles": [
+    {
+      "id": "trophy_thief_sled",
+      "src": "/game/mobility/utility-v261/trophy-thief-sled-r1.png",
+      "sourcePath": "art-source/mobility/utility-v261/trophy-thief-sled-r1.png",
+      "legacySrc": "/game/mobility/v2/catalogue/28_trophy_thief_sled__3q_left.png",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "2e87ae6afc123544f86d25760a3ba1c5a13805c3b10828ed858dab7e004a9c11",
+      "width": 300,
+      "station": [
+        650,
+        422
+      ],
+      "hands": [
+        [
+          640,
+          347
+        ],
+        [
+          515,
+          331
+        ]
+      ],
+      "feet": [
+        [
+          608,
+          537
+        ],
+        [
+          512,
+          520
+        ]
+      ],
+      "footY": 0.06,
+      "facesRight": false,
+      "foreground": [
+        [
+          [
+            594,
+            427
+          ],
+          [
+            612,
+            444
+          ],
+          [
+            651,
+            457
+          ],
+          [
+            687,
+            444
+          ],
+          [
+            687,
+            455
+          ],
+          [
+            651,
+            468
+          ],
+          [
+            606,
+            451
+          ]
+        ],
+        [
+          [
+            559,
+            541
+          ],
+          [
+            609,
+            558
+          ],
+          [
+            655,
+            540
+          ],
+          [
+            650,
+            554
+          ],
+          [
+            609,
+            572
+          ],
+          [
+            561,
+            557
+          ]
+        ]
+      ],
+      "contactProvenance": {
+        "station": "visible-empty-driver-seat-ahead-of-cargo-cage",
+        "hands": "two-visible-articulated-control-grips",
+        "feet": "two-visible-ribbed-adjustable-footrests",
+        "foreground": "unchanged-near-seat-and-footrest-rims"
+      }
+    },
+    {
+      "id": "mobile_forge",
+      "src": "/game/mobility/utility-v261/mobile-forge-r1.png",
+      "sourcePath": "art-source/mobility/utility-v261/mobile-forge-r1.png",
+      "legacySrc": "/game/mobility/v2/catalogue/21_mobile_forge__3q_left.png",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3",
+      "width": 300,
+      "station": [
+        441,
+        671
+      ],
+      "hands": [
+        [
+          375,
+          623
+        ],
+        [
+          291,
+          615
+        ]
+      ],
+      "feet": [
+        [
+          349,
+          770
+        ],
+        [
+          230,
+          752
+        ]
+      ],
+      "footY": 0.06,
+      "facesRight": false,
+      "foreground": [
+        [
+          [
+            367,
+            696
+          ],
+          [
+            418,
+            709
+          ],
+          [
+            464,
+            699
+          ],
+          [
+            475,
+            700
+          ],
+          [
+            464,
+            716
+          ],
+          [
+            414,
+            723
+          ],
+          [
+            362,
+            712
+          ]
+        ],
+        [
+          [
+            289,
+            781
+          ],
+          [
+            349,
+            797
+          ],
+          [
+            407,
+            773
+          ],
+          [
+            404,
+            788
+          ],
+          [
+            347,
+            809
+          ],
+          [
+            289,
+            796
+          ]
+        ]
+      ],
+      "contactProvenance": {
+        "station": "visible-driver-seat-on-separate-forward-platform",
+        "hands": "two-visible-telescoping-control-grips",
+        "feet": "two-visible-adjustable-ribbed-footrests",
+        "foreground": "unchanged-near-seat-and-footrest-rims"
+      }
+    },
+    {
+      "id": "grand_trophy_hauler",
+      "src": "/game/mobility/utility-v261/grand-trophy-hauler-r1.png",
+      "sourcePath": "art-source/mobility/utility-v261/grand-trophy-hauler-r1.png",
+      "legacySrc": "/game/mobility/v2/catalogue/20_grand_trophy_hauler__3q_left.png",
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5",
+      "width": 360,
+      "station": [
+        492,
+        566
+      ],
+      "hands": [
+        [
+          432,
+          532
+        ],
+        [
+          370,
+          519
+        ]
+      ],
+      "feet": [
+        [
+          407,
+          628
+        ],
+        [
+          328,
+          614
+        ]
+      ],
+      "footY": 0.06,
+      "facesRight": false,
+      "foreground": [
+        [
+          [
+            447,
+            575
+          ],
+          [
+            483,
+            587
+          ],
+          [
+            531,
+            574
+          ],
+          [
+            536,
+            581
+          ],
+          [
+            486,
+            597
+          ],
+          [
+            448,
+            586
+          ]
+        ],
+        [
+          [
+            359,
+            639
+          ],
+          [
+            406,
+            649
+          ],
+          [
+            446,
+            632
+          ],
+          [
+            444,
+            643
+          ],
+          [
+            405,
+            658
+          ],
+          [
+            358,
+            647
+          ]
+        ],
+        [
+          [
+            292,
+            665
+          ],
+          [
+            413,
+            681
+          ],
+          [
+            536,
+            648
+          ],
+          [
+            569,
+            626
+          ],
+          [
+            603,
+            616
+          ],
+          [
+            595,
+            640
+          ],
+          [
+            540,
+            669
+          ],
+          [
+            414,
+            699
+          ],
+          [
+            290,
+            680
+          ]
+        ]
+      ],
+      "contactProvenance": {
+        "station": "visible-low-forward-driver-seat-outside-loading-arches",
+        "hands": "two-visible-telescoping-control-grips-distinct-from-winches",
+        "feet": "two-visible-adjustable-ribbed-footrests",
+        "foreground": "unchanged-near-seat-footrest-and-forward-platform-rims"
+      }
+    }
+  ]
+}

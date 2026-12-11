@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-10T13:15:55.386235+00:00",
+  "status": "assistant-composition-reviewed-not-human-certified",
+  "artStatus": "generated-unvalidated",
+  "inspectedCaptures": [
+    {
+      "modelId": "trophy_thief_sled",
+      "path": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T12-58-13.530Z/trophy_thief_sled-native-bare.png",
+      "sha256": "73f5ae44a6d7aa923493ed7a934224e5286aded7ca672fd3738d5b8f819b7180",
+      "inspected": true
+    },
+    {
+      "modelId": "trophy_thief_sled",
+      "path": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T12-58-13.530Z/trophy_thief_sled-modular-bare.png",
+      "sha256": "b5c68ce644ea09b6c3615ee58fe01b1237ec205021fe5b118f92e90589fb7068",
+      "inspected": true
+    },
+    {
+      "modelId": "trophy_thief_sled",
+      "path": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T12-58-13.530Z/trophy_thief_sled-classic-detail.png",
+      "sha256": "090b5f9f6ef698a456a7bcaae0a27e1207baa7d3e03157d33d4686b5ad453285",
+      "inspected": true
+    },
+    {
+      "modelId": "mobile_forge",
+      "path": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-02-35.741Z/mobile_forge-native-bare.png",
+      "sha256": "8556560d1bb0c6d47a3fb4947517564498f73057b905bffafb372663a57e5d6c",
+      "inspected": true
+    },
+    {
+      "modelId": "mobile_forge",
+      "path": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-02-35.741Z/mobile_forge-modular-bare.png",
+      "sha256": "272b98a0ee97571e5d733fced111782eec957e3b4dfd3e2d4c989ef001e88052",
+      "inspected": true
+    },
+    {
+      "modelId": "mobile_forge",
+      "path": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-02-35.741Z/mobile_forge-classic-detail.png",
+      "sha256": "b442b78f9d6832dd43de9f0a8970a48ae89a31f013a033962a87f29cf145c633",
+      "inspected": true
+    },
+    {
+      "modelId": "grand_trophy_hauler",
+      "path": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-06-16.263Z/grand_trophy_hauler-native-bare.png",
+      "sha256": "579dd6e851e0e61bc4d6fead7091b52e4f7ec013cf89ccdeb3b02f6e52c60044",
+      "inspected": true
+    },
+    {
+      "modelId": "grand_trophy_hauler",
+      "path": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-06-16.263Z/grand_trophy_hauler-modular-bare.png",
+      "sha256": "b9de7134802b8edf51444d3d57b13fd77313c9ed68700ed21772cb945b302d0b",
+      "inspected": true
+    },
+    {
+      "modelId": "grand_trophy_hauler",
+      "path": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-06-16.263Z/grand_trophy_hauler-classic-detail.png",
+      "sha256": "56176bb40c60138200c60394b731f897f55c5f4b738b38e5dd7d931a82a3a92b",
+      "inspected": true
+    }
+  ],
+  "observations": {
+    "trophy_thief_sled": "The pilot is seated ahead of the empty cargo cage. Hands grip the new controls; feet and source-to-contact links remain readable. Claws stay cargo equipment.",
+    "mobile_forge": "The forward pilot seat and heat shield separate the body from the anvil, furnace and artisan tools. The crane remains behind the pilot in this projection. Bone Crown needs the largest foot-link adjustment and is included in the inspected gallery.",
+    "grand_trophy_hauler": "The forward driver station stays outside the lifting arches and load deck. Banners and winches are not treated as controls; both hands hold their own grips."
+  },
+  "limits": [
+    "All six native bodies and two selected modular bodies were inspected, not all 107 appearance requests.",
+    "The original illustrated footrest surfaces remain part of the static PNG; existing presentation links connect source supports to reachable sole contacts.",
+    "No independent mechanical-part animation or full campaign path is claimed.",
+    "Reverse heading is a reflection of the sole source view.",
+    "Human artistic approval and 1:1 franchise certification remain open."
+  ],
+  "peerReview": {
+    "reviewer": "parent-agent",
+    "scope": "All three classic-detail captures",
+    "finding": "Driver stations readable and the pilot remains in front of cargo or workshop",
+    "humanArtReviewCompleted": false
+  },
+  "independentModularReview": {
+    "reviewer": "review_v259-agent",
+    "scope": "All three modular-bare galleries: Bone Crown and Spiked Tail, both headings",
+    "finding": "No gross hand/control separation or visible reversal found. Stations are distinct. Bone Crown/Forge support adjustment is consistent with the declared mobile-link/static-platform limit.",
+    "blockersFound": [],
+    "humanArtReviewCompleted": false
+  },
+  "finalCaptureComparisons": [
+    {
+      "modelId": "trophy_thief_sled",
+      "prior": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T12-58-13.530Z/trophy_thief_sled-native-bare.png",
+      "final": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-27-43.588Z/trophy_thief_sled-native-bare.png",
+      "finalSha256": "73f5ae44a6d7aa923493ed7a934224e5286aded7ca672fd3738d5b8f819b7180",
+      "identicalToInspectedCapture": true,
+      "finalReviewed": true,
+      "reviewBasis": "byte-identical-to-previously-inspected-capture"
+    },
+    {
+      "modelId": "trophy_thief_sled",
+      "prior": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T12-58-13.530Z/trophy_thief_sled-modular-bare.png",
+      "final": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-27-43.588Z/trophy_thief_sled-modular-bare.png",
+      "finalSha256": "b5c68ce644ea09b6c3615ee58fe01b1237ec205021fe5b118f92e90589fb7068",
+      "identicalToInspectedCapture": true,
+      "finalReviewed": true,
+      "reviewBasis": "byte-identical-to-previously-inspected-capture"
+    },
+    {
+      "modelId": "trophy_thief_sled",
+      "prior": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T12-58-13.530Z/trophy_thief_sled-classic-detail.png",
+      "final": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-27-43.588Z/trophy_thief_sled-classic-detail.png",
+      "finalSha256": "090b5f9f6ef698a456a7bcaae0a27e1207baa7d3e03157d33d4686b5ad453285",
+      "identicalToInspectedCapture": true,
+      "finalReviewed": true,
+      "reviewBasis": "byte-identical-to-previously-inspected-capture"
+    },
+    {
+      "modelId": "mobile_forge",
+      "prior": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-02-35.741Z/mobile_forge-native-bare.png",
+      "final": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-27-43.588Z/mobile_forge-native-bare.png",
+      "finalSha256": "8556560d1bb0c6d47a3fb4947517564498f73057b905bffafb372663a57e5d6c",
+      "identicalToInspectedCapture": true,
+      "finalReviewed": true,
+      "reviewBasis": "byte-identical-to-previously-inspected-capture"
+    },
+    {
+      "modelId": "mobile_forge",
+      "prior": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-02-35.741Z/mobile_forge-modular-bare.png",
+      "final": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-27-43.588Z/mobile_forge-modular-bare.png",
+      "finalSha256": "272b98a0ee97571e5d733fced111782eec957e3b4dfd3e2d4c989ef001e88052",
+      "identicalToInspectedCapture": true,
+      "finalReviewed": true,
+      "reviewBasis": "byte-identical-to-previously-inspected-capture"
+    },
+    {
+      "modelId": "mobile_forge",
+      "prior": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-02-35.741Z/mobile_forge-classic-detail.png",
+      "final": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-27-43.588Z/mobile_forge-classic-detail.png",
+      "finalSha256": "b442b78f9d6832dd43de9f0a8970a48ae89a31f013a033962a87f29cf145c633",
+      "identicalToInspectedCapture": true,
+      "finalReviewed": true,
+      "reviewBasis": "byte-identical-to-previously-inspected-capture"
+    },
+    {
+      "modelId": "grand_trophy_hauler",
+      "prior": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-06-16.263Z/grand_trophy_hauler-native-bare.png",
+      "final": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-27-43.588Z/grand_trophy_hauler-native-bare.png",
+      "finalSha256": "1122c8d87d223760ac5ce8dffd5b636b3e70d0d72b28e7433cf3d4cb47b71f73",
+      "identicalToInspectedCapture": false,
+      "finalReviewed": true,
+      "reviewBasis": "final-capture-reopened-and-inspected"
+    },
+    {
+      "modelId": "grand_trophy_hauler",
+      "prior": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-06-16.263Z/grand_trophy_hauler-modular-bare.png",
+      "final": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-27-43.588Z/grand_trophy_hauler-modular-bare.png",
+      "finalSha256": "eb47624681ef1d85a47a23c9be332bbdd02e670be8c8387f000f24b682e7a3a6",
+      "identicalToInspectedCapture": false,
+      "finalReviewed": true,
+      "reviewBasis": "final-capture-reopened-and-inspected"
+    },
+    {
+      "modelId": "grand_trophy_hauler",
+      "prior": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-06-16.263Z/grand_trophy_hauler-classic-detail.png",
+      "final": "production/freeroam-continuation-v261/utilities/browser/attempts/2026-12-10T13-27-43.588Z/grand_trophy_hauler-classic-detail.png",
+      "finalSha256": "5d6190cb8350600a198628e512a4bd8da4aca6540e598c5a1bea683bd19c18a3",
+      "identicalToInspectedCapture": false,
+      "finalReviewed": true,
+      "reviewBasis": "final-capture-reopened-and-inspected"
+    }
+  ],
+  "finalReviewedAt": "2026-12-10T13:33:33.314708+00:00",
+  "finalRun": "browser/attempts/2026-12-10T13-27-43.588Z/report.json",
+  "finalReview": {
+    "scope": "Final native-bare, modular-bare and classic-detail captures for all three models",
+    "haulerFinding": "Final native and modular galleries plus classic detail reopened individually. Driver remains before the cargo arches, with coherent seat and hand contacts in both headings; no new visible blocker found.",
+    "unchangedCaptureCount": 6,
+    "reinspectedCaptureCount": 3,
+    "humanArtReviewCompleted": false,
+    "blockersFound": []
+  }
+}

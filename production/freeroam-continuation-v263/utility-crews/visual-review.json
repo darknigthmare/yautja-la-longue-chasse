@@ -1,0 +1,38 @@
+{
+  "version": 263,
+  "status": "REVIEWED",
+  "reviewer": "transport_audit",
+  "captures": [
+    {
+      "path": "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-10-05.794Z/01-forge-bare-paid-paused.jpg",
+      "sha256": "c45b0aa77c765747561ef294821329c36f5fe29220264e6d63f608dcde980090"
+    },
+    {
+      "path": "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-10-05.794Z/02-forge-module-working.jpg",
+      "sha256": "62bf91b14560e65fb889d97578aa70047b912aeccfed182d77337004de46e6e6"
+    },
+    {
+      "path": "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-10-05.794Z/03-hauler-bare-empty-rig.jpg",
+      "sha256": "e78df4e408a4ffad2bbb21130daf9aa91100ab4cf5ba1a0c20db87a905d71b10"
+    },
+    {
+      "path": "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-10-05.794Z/04-missing-source-blocks-work.jpg",
+      "sha256": "1403576ffacecd26183d9f7abfa895f5269b907af3ba2deec91413340a532a7a"
+    },
+    {
+      "path": "production/freeroam-continuation-v263/utility-crews/attempts/2026-12-10T22-21-01.707Z/05-forge-paid-quote-kept-during-pause.jpg",
+      "sha256": "1550af459705983c9557fdc55967496a95b590a7ad1cb267e74df9f9c8cf5675"
+    }
+  ],
+  "findings": [
+    "All five JPEGs opened and inspected at their recorded paths.",
+    "Forge: full native bodies in inspection mode, planted feet, anvil/tool contacts and carapace/rail occlusion remain readable.",
+    "Hauler: two distinct operators bend at fixed deck contacts; empty chains/attachments remain visible and no giant trophy is invented.",
+    "Missing source: no substitute machine or false ready operator, paid action disabled while an otherwise valid70-mark upgrade is quoted.",
+    "Final quote view: accepted65-mark quote and65-mark paid receipt visible during pause; next130-mark offer is tested after the gesture without another payment."
+  ],
+  "noGrossAttachmentDefectObserved": true,
+  "humanArtApproval": false,
+  "canonicalOneToOneCertification": false,
+  "sourceArtStatus": "generated-unvalidated"
+}

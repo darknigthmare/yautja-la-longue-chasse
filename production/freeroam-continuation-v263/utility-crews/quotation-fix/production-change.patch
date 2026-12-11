@@ -1,0 +1,68 @@
+--- before/app/game/UtilityCrewWorkshopV263.tsx
++++ after/app/game/UtilityCrewWorkshopV263.tsx
+@@ -23,6 +23,7 @@
+   const [view, setView] = useState<UtilityWorkStateV263 | null>(null);
+   const [inspection, setInspection] = useState(false), [ready, setReady] = useState(false), [failed, setFailed] = useState(0);
+   const [message, setMessage] = useState(''), [pendingView, setPendingView] = useState<UtilityWorkPlanV263 | null>(null);
++  const [paidPlan, setPaidPlan] = useState<UtilityWorkPlanV263 | null>(null);
+   const [uncertain, setUncertain] = useState(false), [selectionKey, setSelectionKey] = useState('');
+   const [service, setService] = useState<UtilityServiceV263>('repair'), [moduleId, setModuleId] = useState<MobilityModule>('armor');
+   const station = utilityCrewStationV263(utilityId);
+@@ -80,7 +81,7 @@
+     visible: document.visibilityState === 'visible', sourceReady: availability.current.ready,
+     localDanger: false, suspended });
+   const busy = !!view && view.stage !== 'complete';
+-  const frozen = pendingView ?? offer.plan;
++  const frozen = busy && paidPlan ? paidPlan : pendingView ?? offer.plan;
+   const stale = !!pendingView && !utilityWorkPlanCurrentV263(save, pendingView);
+   const confirm = () => {
+     const plan = pending.current ?? offer.plan, block = utilityWorkBlockV263(observe());
+@@ -96,6 +97,7 @@
+         setUncertain(true); setMessage('La confirmation du comptoir est incomplète. Reviens au comptoir avant toute autre opération.'); return;
+       }
+       work.current = beginUtilityPaidWorkV263(plan, receipt, observe()); setView(work.current);
++      setPaidPlan(plan);
+       pending.current = null; setPendingView(null); setMessage(receipt.message);
+     } catch { setMessage('Le comptoir n’a pas confirmé cette commande. Le même devis reste disponible pour réessayer.'); }
+     finally { writing.current = false; }
+@@ -114,6 +116,7 @@
+     <label className={styles.inspection}><input type="checkbox" checked={inspection} onChange={event => setInspection(event.target.checked)} />
+       Inspection des gestes sans équipement</label>
+     <p role="status" data-utility-work-stage-v263={view?.stage ?? 'idle'}>{utilityWorkStageLabelV263(view)}</p>
++    {paidPlan && <p data-utility-paid-receipt-v263><strong>Payé au comptoir : {paidPlan.cost} marque{paidPlan.cost > 1 ? 's' : ''}.</strong> {paidPlan.label} confirmée.</p>}
+     {view && <progress aria-label="Avancement du contrôle des opérateurs" value={view.elapsedTicks} max={view.durationTicks} />}
+     {!ready && <p role="status">{failed ? 'Une image nécessaire manque. La manipulation reste indisponible.' : 'Préparation de l’atelier et des opérateurs…'}</p>}
+     <div className={styles.roles}>{station.operators.map(operator => <p key={operator.id}><strong>{operator.name}.</strong> {operator.task}</p>)}</div>
+@@ -129,10 +132,10 @@
+       </select></label>
+       {service === 'upgrade' && <label>Module<select aria-label="Module à installer" value={moduleId} disabled={busy || !!pendingView || uncertain || suspended}
+         onChange={event => setModuleId(event.target.value as MobilityModule)}>{MOBILITY_MODULES.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
+-      {frozen ? <p><strong>{frozen.label} · {frozen.cost} marque{frozen.cost > 1 ? 's' : ''}</strong></p> : <p>{offer.reason}</p>}
++      {frozen ? <p data-utility-current-quote-v263><strong>{busy ? 'Devis accepté : ' : ''}{frozen.label} · {frozen.cost} marque{frozen.cost > 1 ? 's' : ''}</strong></p> : <p>{offer.reason}</p>}
+       {stale && <p role="alert">Le propriétaire, le solde ou le registre a changé ; ce devis ne peut plus être confirmé.</p>}
+       <button type="button" data-utility-confirm-v263 disabled={suspended || !ready || busy || !frozen || stale || uncertain} onClick={confirm}>
+-        {pendingView ? 'Réessayer ce devis exact' : `Confirmer au comptoir${frozen ? ` · ${frozen.cost} marques` : ''}`}
++        {busy ? 'Contrôle en cours' : pendingView ? 'Réessayer ce devis exact' : `Confirmer au comptoir${frozen ? ` · ${frozen.cost} marques` : ''}`}
+       </button>
+       {pendingView && !uncertain && <button type="button" disabled={suspended} onClick={() => {
+         pending.current = null; setPendingView(null); setMessage('Devis abandonné. Aucune nouvelle commande envoyée.');
+--- before/app/game/data/homeworldUtilityCrewsV263.json
++++ after/app/game/data/homeworldUtilityCrewsV263.json
+@@ -11,7 +11,7 @@
+       "title": "Atelier de la Forge mobile",
+       "source": "/game/mobility/utility-v261/mobile-forge-r1.png",
+       "sourceSha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3",
+-      "community": "Artisans de la Roche Chaude — équipe originale du projet",
++      "community": "Artisans de la Roche Chaude",
+       "scope": "Two artisans at the existing physical workshop counter. No mobile-forge chassis, ammunition, Plasma Caster charge or mission buff is granted.",
+       "operators": [
+         {
+@@ -58,7 +58,7 @@
+       "title": "Poste des treuils du Grand Trophy Hauler",
+       "source": "/game/mobility/utility-v261/grand-trophy-hauler-r1.png",
+       "sourceSha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5",
+-      "community": "Équipe de portage du clan — création originale du projet",
++      "community": "Équipe de portage du clan",
+       "scope": "Empty-rig inspection only. No Colossus proof, giant cargo ownership, lifting, service acquisition or extraction transaction exists in the current trophy model.",
+       "operators": [
+         {

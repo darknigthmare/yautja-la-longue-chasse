@@ -1,9 +1,11 @@
+import { normalizeFieldToolPostV2, sameFieldToolPostV2, type FieldToolPostV2 } from "./fieldToolPostV2";
 import type { SaveGame } from "../types";
 import { normalizeHarvestInventoryV112, type HarvestInventoryV112, type FieldToolServiceV1 } from "./harvestInventoryV112";
 
 export const FIELD_TOOL_SERVICE_ID_V1 = "flaying-tool-reinforcement-v1";
 export const FIELD_TOOL_SERVICE_WORK_V1 = 3;
-export type FieldToolServiceActionV1 = "tool-service-work" | "tool-service-pause" | "tool-service-resume" | "tool-service-receive";
+export type FieldToolServiceActionV1 = "tool-service-work" | "tool-service-pause" | "tool-service-resume" | "tool-service-receive" | "tool-service-take-charge";
+export interface FieldToolServiceContextV1 {atForge:boolean;post?:FieldToolPostV2|null}
 export interface FieldToolServiceResultV1 { ok:boolean; save:SaveGame; message:string }
 export const fieldToolServiceRequestV1=(order:FieldToolServiceV1):string=>order.id+"@"+order.revision;
 const key=(row:HarvestInventoryV112["archive"][number])=>JSON.stringify([row.speciesId,row.partId]);
@@ -12,12 +14,14 @@ const key=(row:HarvestInventoryV112["archive"][number])=>JSON.stringify([row.spe
  * No new stock, specimen, sharpness, marks or upgrade can enter with the order.
  */
 export function depositFieldToolServiceV1(
-  save:SaveGame, paid:HarvestInventoryV112, source:FieldToolServiceV1["source"], context:{atForge:boolean},
+  save:SaveGame, paid:HarvestInventoryV112, source:FieldToolServiceV1["source"], context:FieldToolServiceContextV1,
 ):FieldToolServiceResultV1 {
   const refuse=(message:string):FieldToolServiceResultV1=>({ok:false,save,message});
   const ledger=normalizeHarvestInventoryV112(save.inventory.harvestV112);
   const normalizedPaid=normalizeHarvestInventoryV112(paid);
   if(!context.atForge)return refuse("Rejoins un poste de forge : aucun outil n'est déposé ici.");
+  const post=context.post===undefined?undefined:normalizeFieldToolPostV2(context.post);
+  if(context.post!==undefined&&!post)return refuse("Aucun poste physique confirmé : outil et matières restent disponibles.");
   if(!ledger || !normalizedPaid || !save.inventory.fieldToolIds.includes("flaying-tool"))
     return refuse("Outil ou registre indisponible : aucun matériau dépensé.");
   if(ledger.reinforcedTool || ledger.fieldToolServiceV1)return refuse("Un renfort ou une commande existe déjà : aucun second débit.");
@@ -45,7 +49,8 @@ export function depositFieldToolServiceV1(
   if(normalizedPaid.archive.some(row=>!ledger.archive.some(before=>key(before)===key(row))) ||
     materials.reduce((sum,row)=>sum+row.count,0)!==2)return refuse("Deux matières exactes sont requises, sans nouveau lot.");
   const order:FieldToolServiceV1={version:1,id:FIELD_TOOL_SERVICE_ID_V1,source,status:"working",
-    workDone:0,revision:0,lastAction:"deposit",materials};
+    workDone:0,revision:0,lastAction:"deposit",materials,
+    ...(post?{postV2:{version:2 as const,post,origin:"deposit" as const}}:{})};
   const next=normalizeHarvestInventoryV112({...normalizedPaid,fieldToolServiceV1:order});
   if(!next)return refuse("Commande non conservable : outil et matières restent à leur place.");
   return {ok:true,save:{...save,inventory:{...save.inventory,harvestV112:next}},
@@ -56,7 +61,7 @@ export function depositFieldToolServiceV1(
  * An immediate retry acknowledges the same effect rather than performing it twice.
  */
 export function actFieldToolServiceV1(
-  save:SaveGame, action:string, request:string, context:{atForge:boolean},
+  save:SaveGame, action:string, request:string, context:FieldToolServiceContextV1,
 ):FieldToolServiceResultV1 {
   const refuse=(message:string):FieldToolServiceResultV1=>({ok:false,save,message});
   const ledger=normalizeHarvestInventoryV112(save.inventory.harvestV112),order=ledger?.fieldToolServiceV1;
@@ -64,12 +69,26 @@ export function actFieldToolServiceV1(
   if(!ledger || !order || !save.inventory.fieldToolIds.includes("flaying-tool"))
     return refuse("Aucune commande recevable pour cet outil.");
   const command=action==="tool-service-work"?"work":action==="tool-service-pause"?"pause":
-    action==="tool-service-resume"?"resume":action==="tool-service-receive"?"receive":null;
+    action==="tool-service-resume"?"resume":action==="tool-service-receive"?"receive":
+    action==="tool-service-take-charge"?"take-charge":null;
   if(!command)return refuse("Geste de forge inconnu.");
+  const post=context.post===undefined?undefined:normalizeFieldToolPostV2(context.post);
+  if(order.postV2&&!sameFieldToolPostV2(order.postV2.post,post))
+    return refuse("Cet outil reste au poste de dépôt. Rejoins ce même lieu pour travailler ou recevoir l’outil.");
+  if(!order.postV2&&context.post!==undefined&&command!=="take-charge")
+    return refuse("Le lieu de cette ancienne commande n’a pas été consigné. Choisis explicitement de la reprendre ici.");
   if(order.revision>0 && request===order.id+"@"+(order.revision-1) && order.lastAction===command)
     return {ok:true,save,message:"Ce même geste est déjà enregistré. Aucun nouveau coût ni travail ajouté."};
   if(request!==fieldToolServiceRequestV1(order))return refuse("La commande a changé. Relis son état avant un nouveau geste.");
   if(order.revision===Number.MAX_SAFE_INTEGER)return refuse("Le registre est plein ; l'outil reste conservé au poste.");
+  if(command==="take-charge") {
+    if(order.postV2||!post||order.status==="received")return refuse("Cette commande ne peut pas être prise en charge ici.");
+    const next=normalizeHarvestInventoryV112({...ledger,fieldToolServiceV1:{...order,
+      revision:order.revision+1,lastAction:"take-charge",postV2:{version:2,post,origin:"unrecorded"}}});
+    return next?{ok:true,save:{...save,inventory:{...save.inventory,harvestV112:next}},
+      message:"Commande reprise à ce poste. Origine non consignée ; outil, matières payées et travail conservés sans nouveau coût."}:
+      refuse("La prise en charge n’est pas conservable ; la commande reste intacte.");
+  }
   if(command==="work" && order.status!=="working" ||
     command==="pause" && order.status!=="working" ||
     command==="resume" && order.status!=="paused" ||

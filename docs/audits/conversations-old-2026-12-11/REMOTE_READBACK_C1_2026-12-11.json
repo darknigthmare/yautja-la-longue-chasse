@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-11T08:31:00.126148+00:00",
+  "scope": "C1 / lot01 only — one of the seven original YAUTJA_CUSTOMISATION archives",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "archive/gpt-customisation-originals-20261210-lot01",
+  "source_commit": "ef015fcfab5187f4b0600090f4ac08fc634d4c2b",
+  "source_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/ef015fcfab5187f4b0600090f4ac08fc634d4c2b",
+  "method": "Fresh bare repository; shallow network fetch of this branch only; no shared object store or alternates; independent reconstruction from Git blobs without executing repository code.",
+  "status": "REMOTE_BYTES_INDEPENDENTLY_VERIFIED",
+  "archive": {
+    "name": "YAUTJA_CUSTOMISATION_SPRITES_20261204.zip",
+    "bytes": 53992491,
+    "sha256": "bddf3421483349b33038664fac773a58063240691ecb499b5161e75141f63066",
+    "git_blob_sha": "37aec680e98821740e85c51982adf6dd00082448",
+    "chunk_count": 7,
+    "chunks_verified_bytes_sha256_git_blob_sha": 7,
+    "zip_crc_verified": true,
+    "member_count": 32,
+    "member_names_exact_match": true,
+    "members_verified_bytes_sha256_crc32": 32,
+    "uncompressed_bytes": 64676901,
+    "member_types": {
+      ".json": 4,
+      ".csv": 7,
+      ".md": 6,
+      ".html": 1,
+      ".py": 1,
+      ".png": 13
+    }
+  },
+  "evidence_files": [
+    {
+      "path": "MANIFEST.json",
+      "git_blob_sha": "18218be319c0526c3c0a66c25ef710bf469a3d11"
+    },
+    {
+      "path": "lot01-validation-public.json",
+      "git_blob_sha": "3ce9acc7520ab61cd394d07afb1ec5574b3edfac"
+    }
+  ],
+  "chunks": [
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0001.bin",
+      "bytes": 8388608,
+      "sha256": "0e5da17216d83ba8816f7637115846aa49593dbe52dfdf3b682f9313586be1df",
+      "git_blob_sha": "53e4508056e605cd9dea4538b1c2942b86fecfab",
+      "verified": true
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0002.bin",
+      "bytes": 8388608,
+      "sha256": "3830e7525c8e8573c9714526a1b608e5d86ea0f6b919b2cc79c5957388e56df9",
+      "git_blob_sha": "e7f0566398f84ffebd64fb44943854acbbe8e89f",
+      "verified": true
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0003.bin",
+      "bytes": 8388608,
+      "sha256": "c2ba868109e23345e08417ca765ea56c13b1d217808e5c3a936eb8dd9d7e4679",
+      "git_blob_sha": "303cc79d4ffb306108aa8f79e440f0f6da3d523d",
+      "verified": true
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0004.bin",
+      "bytes": 8388608,
+      "sha256": "9987dc61996b11f35d3d3af31cd9b6f050b07f3c093169bbfe73eb97dd164b5d",
+      "git_blob_sha": "ddaf5be41be46374f7d5ea591d0ced844b76d605",
+      "verified": true
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0005.bin",
+      "bytes": 8388608,
+      "sha256": "228174ce22e8672cecf3ac2951c5ccca5b5c2b3ce36e03906dfd7498d3c6654b",
+      "git_blob_sha": "f3ac5c8f42e8e556853d45b3c78fe1c653e95732",
+      "verified": true
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0006.bin",
+      "bytes": 8388608,
+      "sha256": "04f466fb501e78092451a42fc610710f091f601ca4d385ceba476adce04b85f9",
+      "git_blob_sha": "512a661d0585501ebb4b2225bd21377aad3dfd99",
+      "verified": true
+    },
+    {
+      "path": "archives/YAUTJA_CUSTOMISATION_SPRITES_20261204.zip/part-0007.bin",
+      "bytes": 3660843,
+      "sha256": "c4ec5a078497bc171e9f1b4e7cf8bd38414edc7c3e7fcf343f89e4c4cede272e",
+      "git_blob_sha": "f7c3c5d99a6731b34b82f25a985ea19027e1830f",
+      "verified": true
+    }
+  ],
+  "observations": [
+    "The source MANIFEST.json still declares remote_verified=false and complete=false; this read-only verification does not alter that historical file.",
+    "All seven parts reconstruct the exact recorded archive bytes and all 32 members match the published member manifest.",
+    "The other six original YAUTJA_CUSTOMISATION archives are not proved by this receipt.",
+    "This verifies preservation of C1 bytes, not complete conversation coverage, game integration or artistic fidelity."
+  ],
+  "other_original_archives_verified_by_this_receipt": 0,
+  "complete_seven_archive_set_verified": false,
+  "complete_conversation_contents_verified": false,
+  "conversation_archive_eligible": false,
+  "remote_mutation_performed": false,
+  "user_file_cleanup_performed": false
+}

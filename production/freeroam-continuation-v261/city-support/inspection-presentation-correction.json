@@ -1,0 +1,91 @@
+{
+  "version": 261,
+  "previousReport": "browser/attempts/2026-12-10T13-21-08-187Z/report.json",
+  "status": "superseded-for-unobstructed-joint-review",
+  "reason": "The previous fixture disabled armor but retained the gauntlet and native net overlays, making anatomical attachment inspection less clear.",
+  "previewAppearance": "traversalInspectionAppearanceV260 is applied only to the portrait's appearance copy; the selected plasmacaster remains selected in that copy.",
+  "disabledPreviewProps": [
+    "showArmor",
+    "showNativeArmor",
+    "showGauntlet"
+  ],
+  "nativeNetFilter": {
+    "scope": "Only descendants of the portrait with data-city-inspection-v261",
+    "selectors": [
+      "[data-rig-slot^=net-]",
+      "[data-piece-zones-v148=fishnet]"
+    ],
+    "style": "display: none !important",
+    "domNodesRetained": true,
+    "effectiveVisibilityCheck": "Each native net node must have display:none, zero client width/height and visible:false. Visible and hidden rig layers are recorded separately.",
+    "boneTransformsChanged": false,
+    "imageDimensionsChanged": false
+  },
+  "savedAppearanceChanged": false,
+  "logicalForgePreviewChanged": false,
+  "selectionRulesChanged": false,
+  "gameRuntimeChanged": false,
+  "poses": [
+    "run",
+    "climb"
+  ],
+  "receiptPolicy": "The previous report and captures are retained unchanged; the clearer inspection uses a separate complete 6+12 browser attempt.",
+  "finalReport": "browser/attempts/2026-12-10T13-32-31-389Z/report.json",
+  "finalStatus": "PASS",
+  "visibilityEvidence": {
+    "cases": 18,
+    "bodyObservations": [
+      {
+        "body": "native",
+        "cases": 6,
+        "visibleRigLayerCounts": [
+          27,
+          30
+        ],
+        "hiddenRigLayerCounts": [
+          12
+        ],
+        "nativeNetNodeCounts": [
+          12
+        ],
+        "forbiddenVisibleLayerCount": 0
+      },
+      {
+        "body": "super",
+        "cases": 6,
+        "visibleRigLayerCounts": [
+          27,
+          30
+        ],
+        "hiddenRigLayerCounts": [
+          12
+        ],
+        "nativeNetNodeCounts": [
+          12
+        ],
+        "forbiddenVisibleLayerCount": 0
+      },
+      {
+        "body": "modular",
+        "cases": 6,
+        "visibleRigLayerCounts": [
+          19,
+          22
+        ],
+        "hiddenRigLayerCounts": [
+          0
+        ],
+        "nativeNetNodeCounts": [
+          0
+        ],
+        "forbiddenVisibleLayerCount": 0
+      }
+    ],
+    "armorAndGauntletRigNodesAbsent": true,
+    "forbiddenVisibleLayerCount": 0,
+    "nativeNetDomNodesObserved": 144,
+    "nativeNetNodesRetained": true,
+    "allNativeNetNodesDisplayNoneAndZeroBounds": true,
+    "selectedCannonVisibleInEveryCase": true
+  }
+}
