@@ -26,16 +26,19 @@ export function ConservationSpecimenV271({ item, reducedGore = true, reducedMoti
   compact?: boolean;
   gesture?: ConservationGestureV271;
 }) {
-  const [unavailable, setUnavailable] = useState(false);
+  const [failedSource, setFailedSource] = useState<string|null>(null);
+  const sourceKey=`${item.speciesId}/${item.partId}/${item.stage}`;
+  const unavailable=failedSource===sourceKey;
   const clipId = useId();
   const human = ["skull","head","spine","limb"].includes(item.partId) && humans.has(item.speciesId);
   const excludedPartIds=item.anatomyV282?.excludedPartIds??[];
   const anatomy=anatomyTrophyGeometryV282(item.speciesId,item.partId,{stage:item.stage,excludedPartIds,reducedGore});
-  const detailed = human && !reducedGore && !unavailable && excludedPartIds.length===0;
+  const detailed = human && !reducedGore && !unavailable && excludedPartIds.length===0
+    &&(item.partId!=="limb"||item.stage==="raw");
   const hasSpine = item.partId === "skull" || item.partId === "spine";
   const hasSkull = item.partId === "skull" || item.partId === "head" && item.stage !== "raw";
   const rawSource = item.partId === "head" && item.stage === "raw" ? HUMAN_FIELD_TROPHY_ART_V281.head
-    : item.partId === "limb" ? HUMAN_FIELD_TROPHY_ART_V281.limb : null;
+    : item.partId === "limb" && item.stage === "raw" ? HUMAN_FIELD_TROPHY_ART_V281.limb : null;
   const { source, neckSource } = HUMAN_SKULL_ART_V270;
   const size = 178, height = size * .34, width = height * source.width / source.height;
   const head = { x: 80 - width / 2, y: 60 - height * .72 };
@@ -62,11 +65,11 @@ export function ConservationSpecimenV271({ item, reducedGore = true, reducedMoti
           x={spineRoot.x - spineWidth / 2} y={spineRoot.y + index * spineLength / 8 - .3}
           width={spineWidth} height={spineLength / 8 + .6}
           viewBox={`65 ${210 + index * 115 / 8} 42 ${115 / 8}`} preserveAspectRatio="none">
-          <image href={spinePath} width="256" height="384" onError={() => setUnavailable(true)} />
+          <image href={spinePath} width="256" height="384" onError={() => setFailedSource(sourceKey)} />
         </svg>)}
         {hasSkull && <svg x={head.x} y={head.y} width={width} height={height}
           viewBox={`${source.left} ${source.top} ${source.width} ${source.height}`} preserveAspectRatio="xMidYMid meet">
-          <image href={skullPath} width="1254" height="1254" onError={() => setUnavailable(true)} />
+          <image href={skullPath} width="1254" height="1254" onError={() => setFailedSource(sourceKey)} />
         </svg>}
         {rawSource && <svg x={item.partId==='head'?50:58} y="50" width={item.partId==='head'?60:44}
           height={(item.partId==='head'?60:44)*rawSource.height/rawSource.width}
@@ -74,7 +77,7 @@ export function ConservationSpecimenV271({ item, reducedGore = true, reducedMoti
           data-conservation-raw-part={item.partId}>
           {item.partId==='limb'&&<defs><clipPath id={clipId}><polygon points={HUMAN_FIELD_TROPHY_ART_V281.limbOutline.map(point=>point.join(',')).join(' ')}/></clipPath></defs>}
           <image href={HUMAN_FIELD_TROPHY_ART_V281.path} width="1024" height="1536" clipPath={item.partId==='limb'?`url(#${clipId})`:undefined}
-            onError={() => setUnavailable(true)}/>
+            onError={() => setFailedSource(sourceKey)}/>
         </svg>}
       </g> : anatomy ? <AnatomyTrophyGlyphV282 x="24" y="36" width="112" height="150"
         speciesId={item.speciesId} partId={item.partId} options={{stage:item.stage,excludedPartIds,reducedGore}}/>

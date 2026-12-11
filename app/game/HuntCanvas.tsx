@@ -156,6 +156,7 @@ import { sharedAnatomyFieldLockedReasonV282, sharedAnatomyTrophyLockedReasonV282
 import { resolveHuntCorpseSourceMaskV282, huntCorpseSourceHeadSocketV282,
   huntCorpseSourceRegistrationV282 } from "./systems/huntCorpseSourceMasksV282";
 import { drawHuntCorpseSourceFallbackV283 } from "./systems/huntCorpseSourceFallbackV283";
+import { huntCorpseSourceWorkPointV284, huntCorpseSourceWorkSocketV284 } from "./systems/huntCorpseSourceWorkPointsV284";
 import { clipHuntCorpseSourcePartsV283, drawHuntCorpseSourcePartV283, drawHuntCorpseSourceFallbackPartV283,
   huntCorpseSourcePartRegistrationV283, huntCorpseSourcePartSocketV283,
   resolveHuntCorpseSourcePartV283 } from "./systems/huntCorpseSourceFragmentsV283";
@@ -240,6 +241,8 @@ import { describePreparedCorpseV112, drawPreparedCorpseV112, huntFieldWorkReacha
 import { describeHuntFieldWorkV281, solveHuntFieldWorkRigV281, drawHuntFieldWorkV281,
   huntFieldWorkCutEventsV281, huntFieldWorkReleaseProgressV281, huntFieldWorkReachableV281, type HuntFieldWorkPresentationV281 } from "./systems/huntFieldworkPresentationV281";
 import { drawAnatomyTrophyV282 } from "./systems/huntAnatomyTrophyV282";
+import { huntTrophySpriteArtV284, drawHuntTrophySpriteArtV284,
+  queueHuntTrophySpriteArtV284 } from "./systems/huntTrophySpriteArtV284";
 import { humanPartSocketV282 } from "./systems/huntHumanPartMasksV282";
 import { beginHuntTrophyVictoryV282, stepHuntTrophyVictoryV282, normalizeHuntTrophyVictoryV282,
   captureHuntTrophyVictoryEntryV282, solveHuntTrophyVictoryRigV282,
@@ -1251,6 +1254,7 @@ interface AssetBank {
   hunterTrophies: Record<HunterTrophyVisualId, HTMLImageElement | null>;
   flayedHumanV270: HTMLImageElement | null;
   humanSkullV270: HTMLImageElement | null;
+  huntTrophyArtV284: Record<string, HTMLImageElement | null>;
   treeTrunk: HTMLImageElement | null;
   vineLadder: HTMLImageElement | null;
   platformRoot: HTMLImageElement | null;
@@ -1852,12 +1856,15 @@ function huntFieldWorkSourceV281(state:GameState,corpse:GameState['huntRites']['
   if(rawSuspension&&action==='flay')incision=rawSuspension.torsoCutPoint;
   if(rawSuspension&&part){
     const sourcePart=huntCorpseSourcePartRegistrationV283(corpse.sourceEnemyId,part.partId);
+    const sourceContact=huntCorpseSourceWorkPointV284(corpse.sourceEnemyId,part.partId);
     if(sourcePart)incision=projectHuntSuspendedSourcePointV283(rawSuspension,sourcePart.joint);
+    else if(sourceContact)incision=projectHuntSuspendedSourcePointV283(rawSuspension,sourceContact);
     else if(part.partId==='skull')incision=rawSuspension.headCutPoint;
   }
   if (!suspended && !huntUsesFlayedHumanArtV283(state,corpse) && part) {
     const placement={speciesId:corpse.sourceEnemyId,corpse,width:body.width,height:body.height};
     incision = huntCorpseSourcePartSocketV283({...placement,partId:part.partId}) ??
+      huntCorpseSourceWorkSocketV284({...placement,partId:part.partId}) ??
       (part.partId==='skull'?huntCorpseSourceHeadSocketV282(placement):null) ?? incision;
   }
   if(!suspended&&action==='flay'&&!huntUsesFlayedHumanArtV283(state,corpse)){
@@ -11382,6 +11389,12 @@ function drawHarvestedSkullInHandV270(context: CanvasRenderingContext2D, state: 
     drawn = drawRawHuntSourcePartV283(context,state,assets,corpse,enemy,{partId:part.partId,
       anchor:frame.anchors.handGrip,rotation:'heldRotationV281' in work?work.heldRotationV281:0,
       lift:'liftProgressV282' in work?work.liftProgressV282:clamp((work.progress-.44)/.56,0,1),stage:'raw',excludedPartIds});
+    const spriteOptions={stage:'raw',excludedPartIds,reducedGore:state.reducedGore};
+    const sprite=huntTrophySpriteArtV284(corpse.sourceEnemyId,part.partId,spriteOptions);
+    if(!drawn&&sprite)drawn=drawHuntTrophySpriteArtV284(context,assets.huntTrophyArtV284?.[sprite.id]??null,
+      {...spriteOptions,speciesId:corpse.sourceEnemyId,partId:part.partId,anchor:frame.anchors.handGrip,
+        size:62,elapsed:state.elapsed,progress:work.progress,facing:work.facing,
+        rotation:'heldRotationV281' in work?work.heldRotationV281:0,reducedMotion:state.reducedMotionV270});
     if(!drawn)drawn = drawAnatomyTrophyV282(context,{human:assets.flayedHumanV270??null,skull:assets.humanSkullV270??null,
       spine:assets.hunterTrophies["trophy-spine"]??null},{speciesId:corpse.sourceEnemyId,partId:part.partId,
       anchor:frame.anchors.handGrip,size:62,elapsed:state.elapsed,progress:work.progress,facing:work.facing,
@@ -11419,6 +11432,12 @@ function drawFieldVictoryTrophyV282(context: CanvasRenderingContext2D, state: Ga
     if(corpse&&enemy)drawn=drawRawHuntSourcePartV283(context,state,assets,corpse,enemy,
       {partId:item.partId,anchor:frame.anchors.handGrip,rotation:sampleHuntTrophyRotationV282(victory),
         stage:item.stage,excludedPartIds:item.anatomyV282?.excludedPartIds});
+    const spriteOptions={stage:item.stage,excludedPartIds:item.anatomyV282?.excludedPartIds,reducedGore:state.reducedGore};
+    const sprite=huntTrophySpriteArtV284(item.speciesId,item.partId,spriteOptions);
+    if(!drawn&&sprite)drawn=drawHuntTrophySpriteArtV284(context,assets.huntTrophyArtV284?.[sprite.id]??null,
+      {...spriteOptions,speciesId:item.speciesId,partId:item.partId,anchor:frame.anchors.handGrip,
+        size:62,elapsed:state.elapsed,progress:1,facing:victory.facing,
+        rotation:sampleHuntTrophyRotationV282(victory),reducedMotion:state.reducedMotionV270});
     if(!drawn)drawn = drawAnatomyTrophyV282(context,
     {human:assets.flayedHumanV270??null,skull:assets.humanSkullV270??null,spine:assets.hunterTrophies['trophy-spine']??null},
     {speciesId:item.speciesId,partId:item.partId,anchor:frame.anchors.handGrip,size:62,
@@ -18302,6 +18321,7 @@ function createEmptyHunterAssetBank(): AssetBank {
     ) as Record<HunterTrophyVisualId, HTMLImageElement | null>,
     flayedHumanV270: null,
     humanSkullV270: null,
+    huntTrophyArtV284: {},
     treeTrunk: null,
     vineLadder: null,
     platformRoot: null,
@@ -19020,6 +19040,7 @@ export default function HuntCanvas({
     queueHuntEffectsV209(mission.id, assets.huntEffectsV209, queueImage);
     if (!reducedGore) queueImage("/game/rituals/v270/flayed-human.png", image => { assets.flayedHumanV270 = image; });
     if (!reducedGore) queueImage("/game/rituals/v270/human-skull.png", image => { assets.humanSkullV270 = image; });
+    queueHuntTrophySpriteArtV284(assets.huntTrophyArtV284,queueImage,reducedGore);
     const environmentPropLoads = new Map<string, Promise<void>>();
     const worldScreenLayout = worldScreensFor(mission.id);
     let lastEnvironmentPreloadScreenId = "";

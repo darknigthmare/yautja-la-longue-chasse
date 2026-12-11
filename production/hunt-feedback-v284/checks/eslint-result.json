@@ -1,0 +1,31 @@
+{
+  "exitCode": 0,
+  "files": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/AnatomyTrophyGlyphV282.tsx",
+    "app/game/ConservationSpecimenV271.tsx",
+    "app/game/systems/huntTrophySpriteDataV284.ts",
+    "app/game/systems/huntTrophySpriteArtV284.ts",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+    "tests/hunt-trophy-sprite-art-v284.test.mjs",
+    "tests/hunt-corpse-source-work-points-v284.test.mjs",
+    "tests/hunt-anatomy-ui-v282.test.mjs",
+    "tests/trophy-conservation-presentation-v271.test.mjs",
+    "scripts/qa-hunt-trophy-art-v284.mjs",
+    "tests/browser/hunt-trophy-art-v284.fixture.jsx"
+  ],
+  "sha256": {
+    "app/game/HuntCanvas.tsx": "ffd342daf44a32db88edfa8e9fd9155ccee9f971211bcc381723e6053b164206",
+    "app/game/AnatomyTrophyGlyphV282.tsx": "9e1ef2625fdb3be78c938f6061eb6772cd9e6c33f925f4f8e54eac77f9b78924",
+    "app/game/ConservationSpecimenV271.tsx": "d543cb633070452dabc3feacf6f5e81a0d4a18cef96f92c781ed88b9968a3962",
+    "app/game/systems/huntTrophySpriteDataV284.ts": "031381842900d7f04fe63e7aaeb9ef2fe168387ba426530d8db213434e0edcd6",
+    "app/game/systems/huntTrophySpriteArtV284.ts": "5a5ca3be32c79b1551d8678e0010c56173412fb810fbce5a0529ff1ac1ad7b46",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts": "430342c47bd8ac850cc9feb7b17ac8db524e14354711c7fda2264dda5ebc7357",
+    "tests/hunt-trophy-sprite-art-v284.test.mjs": "81dc2267d58c68dcfa1b01ff2167e01000d4ae2c8c9d9425bef4312a7e6bfc23",
+    "tests/hunt-corpse-source-work-points-v284.test.mjs": "f1117b16f2d3832bf395ec10553da57859305a2131f8881f059a1fe8ed616fe7",
+    "tests/hunt-anatomy-ui-v282.test.mjs": "c05359e43136770312d1bd1215c9881b0baf271e4b521d2e7f20a94c748725c6",
+    "tests/trophy-conservation-presentation-v271.test.mjs": "185f100c8bfc93378deda3cb8d1373b9d1333c6b776cf9c0841fbb161a756ffe",
+    "scripts/qa-hunt-trophy-art-v284.mjs": "aad73229be7771c53e1d6e8c726fcb0444a7f01edad3126b007513eb27fc42d0",
+    "tests/browser/hunt-trophy-art-v284.fixture.jsx": "7394433067fa20c511928cc575ed6d7640648cced4361f21cd15e285706a8eb5"
+  }
+}

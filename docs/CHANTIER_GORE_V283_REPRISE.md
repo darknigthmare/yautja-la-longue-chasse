@@ -1,5 +1,7 @@
 # Gore V283 — reprise, cellules source et suspension en jungle
 
+Suite publiée dans le même chantier : [V284 — sprites de prélèvement et préparation](CHANTIER_GORE_V284.md).
+
 Reprise du 11 décembre 2026 de **« Améliorer les animations gore 7-Old »**.
 Base réellement récupérée : `f8e21b0206c604a9e4165e7f98dea7a1080e1186`,
 branche `feat/hunt-anatomy-victory-v282-20261210`, PR #317.

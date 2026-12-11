@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "dateParis": "2026-12-11",
+  "status": "PASS",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 317,
+  "baseCommit": "7f7c6b76bdf4554be04779d9360c9ca4f11fd86d",
+  "branch": "feat/hunt-anatomy-victory-v282-20261210",
+  "scope": "V284 original generated trophy art, four source work contacts, native hand/victory and workshop previews. Local checks executed before publication; source hashes identify the tested inputs. Remote CI is separate.",
+  "versions": {
+    "node": "v24.24.0",
+    "typescript": "5.9.3",
+    "esbuild": "0.28.1",
+    "eslint": "9.39.4",
+    "chromium": "158.0.8127.0"
+  },
+  "commands": {
+    "tests": "GOMAXPROCS=2 node --test --test-reporter=tap --test-concurrency=1 tests/hunt-trophy-sprite-art-v284.test.mjs tests/hunt-corpse-source-work-points-v284.test.mjs tests/hunt-anatomy-ui-v282.test.mjs tests/trophy-conservation-presentation-v271.test.mjs tests/hunt-corpse-source-masks-v282.test.mjs tests/hunt-corpse-source-fragments-v283.test.mjs tests/hunt-corpse-source-fallback-v283.test.mjs tests/hunt-suspended-source-v283.test.mjs tests/hunt-rite-checkpoint-v283.test.mjs tests/hunt-fieldwork-presentation-v281.test.mjs tests/hunt-fieldwork-presentation-v282.test.mjs tests/hunt-anatomy-native-v282.test.mjs tests/hunt-shared-anatomy-stock-v282.test.mjs tests/hunt-trophy-floor-v282.test.mjs tests/hunt-ritual-visibility-v277.test.mjs tests/hunt-suspension-presentation-v271.test.mjs tests/hunt-suspension-motion-v273.test.mjs tests/hunt-suspension-timing-v279.test.mjs tests/hunt-carcass-carry-native-v278.test.mjs tests/hunt-carcass-carry-presentation-v278.test.mjs tests/hunt-trophy-cue-v279.test.mjs tests/hunt-rite-methods-v281.test.mjs",
+    "typecheck": "YAUTJA_FEEDBACK_BASE_REF=HEAD YAUTJA_FEEDBACK_CHECKS_OUTPUT=production/hunt-feedback-v284/typecheck node --max-old-space-size=3072 scripts/check-hunt-feedback-v270.mjs",
+    "lint": "node node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/HuntCanvas.tsx app/game/AnatomyTrophyGlyphV282.tsx app/game/ConservationSpecimenV271.tsx app/game/systems/huntTrophySpriteDataV284.ts app/game/systems/huntTrophySpriteArtV284.ts app/game/systems/huntCorpseSourceWorkPointsV284.ts tests/hunt-trophy-sprite-art-v284.test.mjs tests/hunt-corpse-source-work-points-v284.test.mjs tests/hunt-anatomy-ui-v282.test.mjs tests/trophy-conservation-presentation-v271.test.mjs scripts/qa-hunt-trophy-art-v284.mjs tests/browser/hunt-trophy-art-v284.fixture.jsx",
+    "browser": "GOMAXPROCS=2 HUNT_TROPHY_ART_QA_OUTPUT=production/hunt-feedback-v284/browser/attempt03 node scripts/qa-hunt-trophy-art-v284.mjs",
+    "diffWhitespace": "git diff --check"
+  },
+  "exitCodes": {
+    "tests": 0,
+    "typecheck": 0,
+    "lint": 0,
+    "browser": 0,
+    "diffWhitespace": 0
+  },
+  "tests": {
+    "files": [
+      "tests/hunt-trophy-sprite-art-v284.test.mjs",
+      "tests/hunt-corpse-source-work-points-v284.test.mjs",
+      "tests/hunt-anatomy-ui-v282.test.mjs",
+      "tests/trophy-conservation-presentation-v271.test.mjs",
+      "tests/hunt-corpse-source-masks-v282.test.mjs",
+      "tests/hunt-corpse-source-fragments-v283.test.mjs",
+      "tests/hunt-corpse-source-fallback-v283.test.mjs",
+      "tests/hunt-suspended-source-v283.test.mjs",
+      "tests/hunt-rite-checkpoint-v283.test.mjs",
+      "tests/hunt-fieldwork-presentation-v281.test.mjs",
+      "tests/hunt-fieldwork-presentation-v282.test.mjs",
+      "tests/hunt-anatomy-native-v282.test.mjs",
+      "tests/hunt-shared-anatomy-stock-v282.test.mjs",
+      "tests/hunt-trophy-floor-v282.test.mjs",
+      "tests/hunt-ritual-visibility-v277.test.mjs",
+      "tests/hunt-suspension-presentation-v271.test.mjs",
+      "tests/hunt-suspension-motion-v273.test.mjs",
+      "tests/hunt-suspension-timing-v279.test.mjs",
+      "tests/hunt-carcass-carry-native-v278.test.mjs",
+      "tests/hunt-carcass-carry-presentation-v278.test.mjs",
+      "tests/hunt-trophy-cue-v279.test.mjs",
+      "tests/hunt-rite-methods-v281.test.mjs"
+    ],
+    "counts": {
+      "tests": 154,
+      "pass": 154,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "checks/tests.tap"
+  },
+  "typecheck": {
+    "targets": [
+      "app/game/AnatomyTrophyGlyphV282.tsx",
+      "app/game/ConservationSpecimenV271.tsx",
+      "app/game/HuntCanvas.tsx",
+      "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+      "app/game/systems/huntTrophySpriteArtV284.ts",
+      "app/game/systems/huntTrophySpriteDataV284.ts"
+    ],
+    "loadedSources": 1125,
+    "diagnostics": [],
+    "changedDuringCheck": [],
+    "uncheckedTargets": [],
+    "report": "typecheck/typescript-details.json"
+  },
+  "eslint": {
+    "files": [
+      "app/game/HuntCanvas.tsx",
+      "app/game/AnatomyTrophyGlyphV282.tsx",
+      "app/game/ConservationSpecimenV271.tsx",
+      "app/game/systems/huntTrophySpriteDataV284.ts",
+      "app/game/systems/huntTrophySpriteArtV284.ts",
+      "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+      "tests/hunt-trophy-sprite-art-v284.test.mjs",
+      "tests/hunt-corpse-source-work-points-v284.test.mjs",
+      "tests/hunt-anatomy-ui-v282.test.mjs",
+      "tests/trophy-conservation-presentation-v271.test.mjs",
+      "scripts/qa-hunt-trophy-art-v284.mjs",
+      "tests/browser/hunt-trophy-art-v284.fixture.jsx"
+    ],
+    "fileCount": 12,
+    "exitCode": 0,
+    "report": "checks/eslint-result.json"
+  },
+  "art": {
+    "pngCount": 8,
+    "rawBases": 4,
+    "cleanedBases": 4,
+    "bytes": 8657072,
+    "preparedStagesReuseBase": true,
+    "report": "art/integration.json"
+  },
+  "browser": {
+    "status": "pass",
+    "canvasViews": 30,
+    "workshopStates": 36,
+    "captures": 9,
+    "namedChecks": 10,
+    "namedCheckResults": [
+      {
+        "name": "badblood-mandible: one accepted specimen and receipt; repeated native steps and duplicate action cannot duplicate it",
+        "passed": true
+      },
+      {
+        "name": "drone-inner-jaw: one accepted specimen and receipt; repeated native steps and duplicate action cannot duplicate it",
+        "passed": true
+      },
+      {
+        "name": "synth-optic: one accepted specimen and receipt; repeated native steps and duplicate action cannot duplicate it",
+        "passed": true
+      },
+      {
+        "name": "synth-coupler: one accepted specimen and receipt; repeated native steps and duplicate action cannot duplicate it",
+        "passed": true
+      },
+      {
+        "name": "badblood-mandible: missing image and reduced gore preserve the same gameplay ledger",
+        "passed": true
+      },
+      {
+        "name": "drone-inner-jaw: missing image and reduced gore preserve the same gameplay ledger",
+        "passed": true
+      },
+      {
+        "name": "synth-optic: missing image and reduced gore preserve the same gameplay ledger",
+        "passed": true
+      },
+      {
+        "name": "synth-coupler: missing image and reduced gore preserve the same gameplay ledger",
+        "passed": true
+      },
+      {
+        "name": "badblood-mandible-pause: six real paused steps freeze ledger and Canvas pixels",
+        "passed": true,
+        "beforeDigest": "42bd99d3",
+        "afterDigest": "42bd99d3",
+        "nativeSteps": 6
+      },
+      {
+        "name": "synth-optic-pause: six real paused steps freeze ledger and Canvas pixels",
+        "passed": true,
+        "beforeDigest": "5daca040",
+        "afterDigest": "5daca040",
+        "nativeSteps": 6
+      }
+    ],
+    "sources": 880,
+    "servedTextures": 64,
+    "sourcesUnchangedDuringRun": true,
+    "generatedAssetsUnchangedDuringRun": true,
+    "expectedHttpFailures": 1,
+    "unexpectedErrors": [],
+    "maxMeasuredHandPivotErrorPixels": 3.0517578125e-05,
+    "pivotTolerancePixels": 0.001,
+    "report": "browser/attempt03/report.json"
+  },
+  "changedProductionSourceSha256": {
+    "app/game/AnatomyTrophyGlyphV282.tsx": "9e1ef2625fdb3be78c938f6061eb6772cd9e6c33f925f4f8e54eac77f9b78924",
+    "app/game/ConservationSpecimenV271.tsx": "d543cb633070452dabc3feacf6f5e81a0d4a18cef96f92c781ed88b9968a3962",
+    "app/game/HuntCanvas.tsx": "ffd342daf44a32db88edfa8e9fd9155ccee9f971211bcc381723e6053b164206",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts": "430342c47bd8ac850cc9feb7b17ac8db524e14354711c7fda2264dda5ebc7357",
+    "app/game/systems/huntTrophySpriteArtV284.ts": "5a5ca3be32c79b1551d8678e0010c56173412fb810fbce5a0529ff1ac1ad7b46",
+    "app/game/systems/huntTrophySpriteDataV284.ts": "031381842900d7f04fe63e7aaeb9ef2fe168387ba426530d8db213434e0edcd6"
+  },
+  "testAndDriverSha256": {
+    "tests/hunt-trophy-sprite-art-v284.test.mjs": "81dc2267d58c68dcfa1b01ff2167e01000d4ae2c8c9d9425bef4312a7e6bfc23",
+    "tests/hunt-corpse-source-work-points-v284.test.mjs": "f1117b16f2d3832bf395ec10553da57859305a2131f8881f059a1fe8ed616fe7",
+    "tests/hunt-anatomy-ui-v282.test.mjs": "c05359e43136770312d1bd1215c9881b0baf271e4b521d2e7f20a94c748725c6",
+    "tests/trophy-conservation-presentation-v271.test.mjs": "185f100c8bfc93378deda3cb8d1373b9d1333c6b776cf9c0841fbb161a756ffe",
+    "tests/hunt-corpse-source-masks-v282.test.mjs": "43d5c6b635a7e1cf6909e2c02de5262551db4c30673014f3479ca5235df0da41",
+    "tests/hunt-corpse-source-fragments-v283.test.mjs": "0a6feb3f0af82d695344d98d16808777bba11e813921a2a23010da1df73f9605",
+    "tests/hunt-corpse-source-fallback-v283.test.mjs": "69630088be4a19b98d677db12ef918479e3bd0341185e364611752d1a3e06444",
+    "tests/hunt-suspended-source-v283.test.mjs": "1a82fbf1b8a2146cf44cc72a2e9ef1f1b482f2379196999f40c66f1e7a2f056f",
+    "tests/hunt-rite-checkpoint-v283.test.mjs": "14b847a1081cfd395dfaa70d6ae1d373fc597f1b3b828abec736c9993076c023",
+    "tests/hunt-fieldwork-presentation-v281.test.mjs": "b7c6859f544bf8a3847d26cc2f163cf6b4e4c5bd92d27d253a4c199ce100691d",
+    "tests/hunt-fieldwork-presentation-v282.test.mjs": "c14db072e279c70816c646bf49d0b41b3e0a90a2798b88c1dcaab93a5b264c51",
+    "tests/hunt-anatomy-native-v282.test.mjs": "b27196b1a51e51b9fb49b8ee62bd6f5a7f9d9ae17c4082218ac6d826afcdd0fa",
+    "tests/hunt-shared-anatomy-stock-v282.test.mjs": "4add8c78536ab713674bc6b75373bb634579b24ae77f041787e5f98f9f891f1c",
+    "tests/hunt-trophy-floor-v282.test.mjs": "55b516b02538ee51d82815a35e96102b3451ddac30128bb925a73f84397502cd",
+    "tests/hunt-ritual-visibility-v277.test.mjs": "af4bfb23d48e0c87eb23c34a1111ae35ce7fca7fd9ba180c3a494c8e22335973",
+    "tests/hunt-suspension-presentation-v271.test.mjs": "8cf372af5b78a18d4dbe7baf36cb8e9ed1d31cf72e04b6dc28d237cdacb9bb2e",
+    "tests/hunt-suspension-motion-v273.test.mjs": "25e3169e48119a853c3a485787c701ab590f813ccb4d71cd4e33f014a530ac6e",
+    "tests/hunt-suspension-timing-v279.test.mjs": "ee5a33f0e3c8771e469006836181e476671b9d222bba305ed063e78aa74149ba",
+    "tests/hunt-carcass-carry-native-v278.test.mjs": "3efaa53987290c05ef2cb76d219198c9a1c24b541e6f713014bab5982cbb2c71",
+    "tests/hunt-carcass-carry-presentation-v278.test.mjs": "b870d4fd30d2462291b7c8278f3e2ef8e9c9022dd4b88991e37a5ce1507cc89f",
+    "tests/hunt-trophy-cue-v279.test.mjs": "6f98fd5600c27856483ca1d4aae1d987bdf81293bb3a7c041de17e168b3f008b",
+    "tests/hunt-rite-methods-v281.test.mjs": "e8917273a61a86bafa7337137dc7bc36ed936c9591dc69765a2fa3618ecd3fa6",
+    "scripts/qa-hunt-trophy-art-v284.mjs": "aad73229be7771c53e1d6e8c726fcb0444a7f01edad3126b007513eb27fc42d0",
+    "tests/browser/hunt-trophy-art-v284.fixture.jsx": "7394433067fa20c511928cc575ed6d7640648cced4361f21cd15e285706a8eb5"
+  },
+  "workflow": {
+    "path": ".github/workflows/gameplay-cloud-v94.yml",
+    "sha256": "454c069dedb10ea66387b835f08a8828708420fc31af9ceaa4820c3591523498",
+    "changes": "Two new V284 tests; exact V284 art sparse path and PR filter. Existing affected UI tests remain included once."
+  },
+  "diagnosticAttempts": [
+    {
+      "report": "browser/attempt01/report.json",
+      "reason": "Old fixture start outside actual new work reach. Controlled approach corrected; native admission retained."
+    },
+    {
+      "report": "browser/attempt02/report.json",
+      "reason": "Canvas DOMMatrix quantization exceeded initial 0.00001px threshold. Final tolerance 0.001px; raw measured maximum retained."
+    }
+  ],
+  "limits": [
+    "No full repository TypeScript or global Next build success claimed.",
+    "Remote CI not included in local PASS.",
+    "Controlled native harvest scenes and workshop presentation inputs, not an entire played campaign or completed conservation job sequence.",
+    "No audible review or human artistic approval; generated-review-draft originals adapted to project references.",
+    "Four cleaned bases are shared by four preparation stages; there are eight PNG files total.",
+    "Occluded small parts have work contacts but no invented source removal masks. Other species and artwork remain incomplete."
+  ],
+  "artifactIndex": {
+    "README.md": {
+      "bytes": 12169,
+      "sha256": "2403bcb784ac3cdc9e9868c75e411315f7bf1f1a53cf29d0ff383452b9579856"
+    },
+    "art/RAW_ART_NOTES.md": {
+      "bytes": 5083,
+      "sha256": "6d5984074061f73b77406855b9bbb35727c1928773069eac12203bfdba47174b"
+    },
+    "art/cleaned-prompts.json": {
+      "bytes": 8368,
+      "sha256": "c18ebd78afa6ec3be0c886232d5b50bc256c40ef03eee8494c06b500dfbdc9c1"
+    },
+    "art/cleaned-provenance.json": {
+      "bytes": 7886,
+      "sha256": "74101e6f4ab129d825c74eb310e186db7ece3b50ccdb862cde2bc1c2ade39fae"
+    },
+    "art/integration.json": {
+      "bytes": 8214,
+      "sha256": "839e1e64e347db27a8ef95cef72f0c6a9d09240f6ad6a9b75386bbfa0ab486ec"
+    },
+    "art/raw-asset-measurements.json": {
+      "bytes": 6104,
+      "sha256": "a53865063d5227ed552677ed4057e3fc551cfc52f87f29447fa1fcd0ba86e968"
+    },
+    "art/raw-generation-results.json": {
+      "bytes": 1476,
+      "sha256": "14863c5cfda7c1d8fd3888a45fa2a0ae17bddd5c0ab9cb5594be917dfb73122f"
+    },
+    "art/raw-prompts.json": {
+      "bytes": 10124,
+      "sha256": "e3a719bc8302e03e95364b18a450a552dd4aaa6c786805483859b67696780d36"
+    },
+    "art/references.json": {
+      "bytes": 3696,
+      "sha256": "a03ca728be233b46ceb95214681cf37c23d45924954ddce84a99864d5543e06f"
+    },
+    "browser/attempt01/report.json": {
+      "bytes": 132596,
+      "sha256": "91565b999163152d4b46e3d177b05c3f1edf038d72c3a119cb0655a561bddb5c"
+    },
+    "browser/attempt02/01-raw-badblood-drone-native.png": {
+      "bytes": 255378,
+      "sha256": "416f92ce1fd0a90539afbb0c7cc6c1070faccf2d3664e6b553bcd152b9942a04"
+    },
+    "browser/attempt02/report.json": {
+      "bytes": 156984,
+      "sha256": "2aae3a016e0fe67275316c16c7ccb3591394b5af02c7d95329e263cf749f5490"
+    },
+    "browser/attempt03/01-raw-badblood-drone-native.png": {
+      "bytes": 255378,
+      "sha256": "416f92ce1fd0a90539afbb0c7cc6c1070faccf2d3664e6b553bcd152b9942a04"
+    },
+    "browser/attempt03/02-raw-synthetic-native.png": {
+      "bytes": 274747,
+      "sha256": "d1219cdea8456461dc357f049c28f86294744e757a863e03688b26c7a7083254"
+    },
+    "browser/attempt03/03-missing-art-reduced-gore-native.png": {
+      "bytes": 307704,
+      "sha256": "3ed0264b04ef164a013f8b809be1f49e379e75d2ea999cada9d92855c342e532"
+    },
+    "browser/attempt03/04-paused-native-loop.png": {
+      "bytes": 166111,
+      "sha256": "a6e3f7f23b66e0bfd93c8dd4b1b2a35cd6362a56a1cca907916924f9a6dfbc3c"
+    },
+    "browser/attempt03/05-workshop-missing-image.png": {
+      "bytes": 47504,
+      "sha256": "0d643edead48427823536fbfc0fa8d31c161b203acb1ce1f4d4ee730368fc4de"
+    },
+    "browser/attempt03/06-workshop-identity-after-failure.png": {
+      "bytes": 55624,
+      "sha256": "cbc9894a3dc4877415177ebbf6608b5c1bf433743f41d4b7803615ddd2087cb9"
+    },
+    "browser/attempt03/07-workshop-eight-bases-all-stages.png": {
+      "bytes": 536256,
+      "sha256": "7fe975e53db63e6b8bf5a53fd5a7a145a5f84e943128bb936aad97de87debb18"
+    },
+    "browser/attempt03/08-workshop-missing-children.png": {
+      "bytes": 185941,
+      "sha256": "f289d003ab9da189765c0244ca250bb226b8d7e882d0b2ba0a2e4202913d7679"
+    },
+    "browser/attempt03/09-workshop-reduced-gore.png": {
+      "bytes": 209867,
+      "sha256": "f40ceb7d347f866ee906a95882e67b4b9be7fc3d2ca266bddce2e190be5c0a10"
+    },
+    "browser/attempt03/report.json": {
+      "bytes": 286659,
+      "sha256": "d14e011c37d9496e87c9cba2803fcb67e1e89497c581f26fdaee45c6616a187b"
+    },
+    "checks/diff-check.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/eslint-all.log": {
+      "bytes": 164,
+      "sha256": "feed2b3d06c48152fa51f2aa1973acd099a0406756969b665d046476189386ba"
+    },
+    "checks/eslint-browser.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "checks/eslint-result.json": {
+      "bytes": 2047,
+      "sha256": "eb38d84ad06004ee513acfb3087113b174e902bb33b4f70918be9b28e8fc724c"
+    },
+    "checks/eslint.log": {
+      "bytes": 164,
+      "sha256": "feed2b3d06c48152fa51f2aa1973acd099a0406756969b665d046476189386ba"
+    },
+    "checks/tests.tap": {
+      "bytes": 40121,
+      "sha256": "467a8bb02ae1a9caebd40e415faa23a3cbdc9023bf8f9a073d26db975d94ea8e"
+    },
+    "checks/typecheck.log": {
+      "bytes": 1257,
+      "sha256": "e32636c14d5e7e9390dca82901e8ed35d82e9be76620bd7d586ca288f61da88f"
+    },
+    "typecheck/typescript-details.json": {
+      "bytes": 4321,
+      "sha256": "d64d01f5c1f007809aabee2b593c9cee6dbe46bbf6234d0a6342feb3e2da0582"
+    },
+    "typecheck/typescript-targets.json": {
+      "bytes": 1530,
+      "sha256": "a5385ed084b4fb363035c01167d71239954b8ee5e92be8bbfba7d03edf4769d2"
+    },
+    "typecheck/typescript-worker-remaining.json": {
+      "bytes": 62778,
+      "sha256": "d50bf2d2fe8d08027d8bf52dffa30955d21b2981dc2b5aad0a6b7daa3a4aa76b"
+    },
+    "work-points/bad-blood-duelist-work-points.png": {
+      "bytes": 58465,
+      "sha256": "8d8a9f1f74bf74b186ad8f2cd2daa0c087cb0ab5cf1c553f01a1bd3ef3db24a9"
+    },
+    "work-points/render-inspection.mjs": {
+      "bytes": 4563,
+      "sha256": "f78d59bdf4384a1940f3ba5ab70a9d249fe5eee880a462189e795aa41913e9a7"
+    },
+    "work-points/report.json": {
+      "bytes": 2492,
+      "sha256": "12e4e747ce448f611ed408a27647f622d8299580299bc7bfa558d8798199bfda"
+    },
+    "work-points/weyland-synth-work-points.png": {
+      "bytes": 77370,
+      "sha256": "5863239fd3f206fe5a6ae8f9db3d9bb1157b242cb785de1349ac6a3cd949ca21"
+    },
+    "work-points/xeno-drone-work-points.png": {
+      "bytes": 40937,
+      "sha256": "968c3b0f231abcd832ab26fbf4d0216ee0cad1ba0e9543f9da200944eada5482"
+    }
+  }
+}
