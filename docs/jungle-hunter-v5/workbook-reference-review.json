@@ -1,0 +1,1361 @@
+{
+  "scope": "Cross-check existing QA terminology and preserve unfinished artistic review; no historical workbook edited",
+  "sources": [
+    {
+      "path": "docs/production/Yautja_PHG_QA_Visual_Morphologies_V141.xlsx",
+      "commit": "2eebb3f1a552f362518156d08e7e567914708660",
+      "sha256": "1d3a4059d23a4c3e090fc52d500ad3b8c06b78ca9c88424c74a971730d1fe6a6",
+      "access": "read-only; unchanged",
+      "sheets": [
+        {
+          "sheet": "QA_1134",
+          "nonEmptyRows": 1137,
+          "headers": [
+            {
+              "row": "1",
+              "cells": [
+                {
+                  "cell": "A1",
+                  "value": "V138 — 1 134 CONTRÔLES À EXÉCUTER"
+                }
+              ]
+            },
+            {
+              "row": "2",
+              "cells": [
+                {
+                  "cell": "A2",
+                  "value": "63 actifs × 6 morphologies × 3 angles. À valider par captures réelles et contrôle alpha/placement en jeu."
+                }
+              ]
+            },
+            {
+              "row": "4",
+              "cells": [
+                {
+                  "cell": "A4",
+                  "value": "Cas_ID"
+                },
+                {
+                  "cell": "B4",
+                  "value": "Asset_ID"
+                },
+                {
+                  "cell": "C4",
+                  "value": "Famille"
+                },
+                {
+                  "cell": "D4",
+                  "value": "Zone"
+                },
+                {
+                  "cell": "E4",
+                  "value": "Classe / origine"
+                },
+                {
+                  "cell": "F4",
+                  "value": "Morphologie"
+                },
+                {
+                  "cell": "G4",
+                  "value": "Vue"
+                },
+                {
+                  "cell": "H4",
+                  "value": "Statut_QA"
+                },
+                {
+                  "cell": "I4",
+                  "value": "Fidélité"
+                },
+                {
+                  "cell": "J4",
+                  "value": "Résultat_attendu"
+                },
+                {
+                  "cell": "K4",
+                  "value": "Lien_capture"
+                },
+                {
+                  "cell": "L4",
+                  "value": "Source_URL"
+                },
+                {
+                  "cell": "M4",
+                  "value": "Priorité"
+                },
+                {
+                  "cell": "N4",
+                  "value": "Résultat_observé"
+                }
+              ]
+            }
+          ],
+          "sampleEvidence": [
+            {
+              "row": "2",
+              "cells": [
+                {
+                  "cell": "A2",
+                  "value": "63 actifs × 6 morphologies × 3 angles. À valider par captures réelles et contrôle alpha/placement en jeu."
+                }
+              ]
+            },
+            {
+              "row": "4",
+              "cells": [
+                {
+                  "cell": "A4",
+                  "value": "Cas_ID"
+                },
+                {
+                  "cell": "B4",
+                  "value": "Asset_ID"
+                },
+                {
+                  "cell": "C4",
+                  "value": "Famille"
+                },
+                {
+                  "cell": "D4",
+                  "value": "Zone"
+                },
+                {
+                  "cell": "E4",
+                  "value": "Classe / origine"
+                },
+                {
+                  "cell": "F4",
+                  "value": "Morphologie"
+                },
+                {
+                  "cell": "G4",
+                  "value": "Vue"
+                },
+                {
+                  "cell": "H4",
+                  "value": "Statut_QA"
+                },
+                {
+                  "cell": "I4",
+                  "value": "Fidélité"
+                },
+                {
+                  "cell": "J4",
+                  "value": "Résultat_attendu"
+                },
+                {
+                  "cell": "K4",
+                  "value": "Lien_capture"
+                },
+                {
+                  "cell": "L4",
+                  "value": "Source_URL"
+                },
+                {
+                  "cell": "M4",
+                  "value": "Priorité"
+                },
+                {
+                  "cell": "N4",
+                  "value": "Résultat_observé"
+                }
+              ]
+            },
+            {
+              "row": "5",
+              "cells": [
+                {
+                  "cell": "A5",
+                  "value": "VIS138-0001"
+                },
+                {
+                  "cell": "B5",
+                  "value": "concept-v133-requiem"
+                },
+                {
+                  "cell": "C5",
+                  "value": "Biomask conceptuel"
+                },
+                {
+                  "cell": "D5",
+                  "value": "biomask"
+                },
+                {
+                  "cell": "E5",
+                  "value": "Concept non canonique"
+                },
+                {
+                  "cell": "F5",
+                  "value": "classic"
+                },
+                {
+                  "cell": "G5",
+                  "value": "face"
+                },
+                {
+                  "cell": "H5",
+                  "value": "À tester"
+                },
+                {
+                  "cell": "I5",
+                  "value": "Non certifié 1:1"
+                },
+                {
+                  "cell": "J5",
+                  "value": "Coque centrée sur l'axe de tête; contour d'yeux et dreadlocks non traversés"
+                },
+                {
+                  "cell": "L5",
+                  "value": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/27"
+                },
+                {
+                  "cell": "M5",
+                  "value": "P0"
+                },
+                {
+                  "cell": "N5",
+                  "value": "À saisir après capture"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sheet": "Projection_V139",
+          "nonEmptyRows": 55,
+          "headers": [
+            {
+              "row": "1",
+              "cells": [
+                {
+                  "cell": "A1",
+                  "value": "V139 — PLACEMENT DES DECALS : PARITÉ CSS/Canvas sur le rig 256 × 384"
+                }
+              ]
+            },
+            {
+              "row": "2",
+              "cells": [
+                {
+                  "cell": "A2",
+                  "value": "52 contrats géométriques : 6 têtes compactes V62, 42 masques V137 (7 × 6 morphologies) et 4 zones rig plein. Une formule correcte ne certifie PAS la fidélité visuelle 1:1."
+                }
+              ]
+            },
+            {
+              "row": "4",
+              "cells": [
+                {
+                  "cell": "A4",
+                  "value": "Asset_ID"
+                },
+                {
+                  "cell": "B4",
+                  "value": "Morphologie"
+                },
+                {
+                  "cell": "C4",
+                  "value": "Zone"
+                },
+                {
+                  "cell": "D4",
+                  "value": "Type_Source"
+                },
+                {
+                  "cell": "E4",
+                  "value": "Owner_X"
+                },
+                {
+                  "cell": "F4",
+                  "value": "Owner_Y"
+                },
+                {
+                  "cell": "G4",
+                  "value": "Owner_W"
+                },
+                {
+                  "cell": "H4",
+                  "value": "Owner_H"
+                },
+                {
+                  "cell": "I4",
+                  "value": "Anchor_X"
+                },
+                {
+                  "cell": "J4",
+                  "value": "Anchor_Y"
+                },
+                {
+                  "cell": "K4",
+                  "value": "Local_X_ratio"
+                },
+                {
+                  "cell": "L4",
+                  "value": "Local_Y_ratio"
+                },
+                {
+                  "cell": "M4",
+                  "value": "CSS_Global_X"
+                },
+                {
+                  "cell": "N4",
+                  "value": "CSS_Global_Y"
+                },
+                {
+                  "cell": "O4",
+                  "value": "Delta_X"
+                },
+                {
+                  "cell": "P4",
+                  "value": "Delta_Y"
+                },
+                {
+                  "cell": "Q4",
+                  "value": "Parité_Calculée"
+                },
+                {
+                  "cell": "R4",
+                  "value": "Statut_Visuel"
+                },
+                {
+                  "cell": "S4",
+                  "value": "Source_Fichier"
+                }
+              ]
+            }
+          ],
+          "sampleEvidence": [
+            {
+              "row": "2",
+              "cells": [
+                {
+                  "cell": "A2",
+                  "value": "52 contrats géométriques : 6 têtes compactes V62, 42 masques V137 (7 × 6 morphologies) et 4 zones rig plein. Une formule correcte ne certifie PAS la fidélité visuelle 1:1."
+                }
+              ]
+            },
+            {
+              "row": "4",
+              "cells": [
+                {
+                  "cell": "A4",
+                  "value": "Asset_ID"
+                },
+                {
+                  "cell": "B4",
+                  "value": "Morphologie"
+                },
+                {
+                  "cell": "C4",
+                  "value": "Zone"
+                },
+                {
+                  "cell": "D4",
+                  "value": "Type_Source"
+                },
+                {
+                  "cell": "E4",
+                  "value": "Owner_X"
+                },
+                {
+                  "cell": "F4",
+                  "value": "Owner_Y"
+                },
+                {
+                  "cell": "G4",
+                  "value": "Owner_W"
+                },
+                {
+                  "cell": "H4",
+                  "value": "Owner_H"
+                },
+                {
+                  "cell": "I4",
+                  "value": "Anchor_X"
+                },
+                {
+                  "cell": "J4",
+                  "value": "Anchor_Y"
+                },
+                {
+                  "cell": "K4",
+                  "value": "Local_X_ratio"
+                },
+                {
+                  "cell": "L4",
+                  "value": "Local_Y_ratio"
+                },
+                {
+                  "cell": "M4",
+                  "value": "CSS_Global_X"
+                },
+                {
+                  "cell": "N4",
+                  "value": "CSS_Global_Y"
+                },
+                {
+                  "cell": "O4",
+                  "value": "Delta_X"
+                },
+                {
+                  "cell": "P4",
+                  "value": "Delta_Y"
+                },
+                {
+                  "cell": "Q4",
+                  "value": "Parité_Calculée"
+                },
+                {
+                  "cell": "R4",
+                  "value": "Statut_Visuel"
+                },
+                {
+                  "cell": "S4",
+                  "value": "Source_Fichier"
+                }
+              ]
+            },
+            {
+              "row": "11",
+              "cells": [
+                {
+                  "cell": "A11",
+                  "value": "concept-v133-requiem"
+                },
+                {
+                  "cell": "B11",
+                  "value": "classic"
+                },
+                {
+                  "cell": "C11",
+                  "value": "biomask"
+                },
+                {
+                  "cell": "D11",
+                  "value": "V137 masque plein translaté"
+                },
+                {
+                  "cell": "E11",
+                  "value": "28"
+                },
+                {
+                  "cell": "F11",
+                  "value": "2"
+                },
+                {
+                  "cell": "G11",
+                  "value": "256"
+                },
+                {
+                  "cell": "H11",
+                  "value": "384"
+                },
+                {
+                  "cell": "I11",
+                  "value": "122"
+                },
+                {
+                  "cell": "J11",
+                  "value": "36"
+                },
+                {
+                  "cell": "K11",
+                  "value": "0.3671875"
+                },
+                {
+                  "cell": "L11",
+                  "value": "0.08854166666666667"
+                },
+                {
+                  "cell": "M11",
+                  "value": "122"
+                },
+                {
+                  "cell": "N11",
+                  "value": "36"
+                },
+                {
+                  "cell": "O11",
+                  "value": "0"
+                },
+                {
+                  "cell": "P11",
+                  "value": "0"
+                },
+                {
+                  "cell": "Q11",
+                  "value": "OK"
+                },
+                {
+                  "cell": "R11",
+                  "value": "À tester"
+                },
+                {
+                  "cell": "S11",
+                  "value": "app/game/conceptMaskFitV137.ts"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sheet": "Portées_V141",
+          "nonEmptyRows": 147,
+          "headers": [
+            {
+              "row": "1",
+              "cells": [
+                {
+                  "cell": "A1",
+                  "value": "V141 — 144 COMBINAISONS MASQUE × PROPRIÉTAIRE × TEINTE"
+                }
+              ]
+            },
+            {
+              "row": "2",
+              "cells": [
+                {
+                  "cell": "A2",
+                  "value": "9 formes existantes/études × 2 propriétaires × 8 teintes PHG. Droits cosmétiques ≠ conformité UV/visuelle."
+                }
+              ]
+            },
+            {
+              "row": "4",
+              "cells": [
+                {
+                  "cell": "A4",
+                  "value": "Biomask_ID"
+                },
+                {
+                  "cell": "B4",
+                  "value": "Origine chasseur"
+                },
+                {
+                  "cell": "C4",
+                  "value": "Statut de la coque"
+                },
+                {
+                  "cell": "D4",
+                  "value": "Teinte masque PHG"
+                },
+                {
+                  "cell": "E4",
+                  "value": "Matière runtime"
+                },
+                {
+                  "cell": "F4",
+                  "value": "Autorisé par la règle"
+                },
+                {
+                  "cell": "G4",
+                  "value": "Validation technique"
+                },
+                {
+                  "cell": "H4",
+                  "value": "Preuve visuelle"
+                },
+                {
+                  "cell": "I4",
+                  "value": "Patch source"
+                },
+                {
+                  "cell": "J4",
+                  "value": "Test navigateur"
+                }
+              ]
+            }
+          ],
+          "sampleEvidence": [
+            {
+              "row": "4",
+              "cells": [
+                {
+                  "cell": "A4",
+                  "value": "Biomask_ID"
+                },
+                {
+                  "cell": "B4",
+                  "value": "Origine chasseur"
+                },
+                {
+                  "cell": "C4",
+                  "value": "Statut de la coque"
+                },
+                {
+                  "cell": "D4",
+                  "value": "Teinte masque PHG"
+                },
+                {
+                  "cell": "E4",
+                  "value": "Matière runtime"
+                },
+                {
+                  "cell": "F4",
+                  "value": "Autorisé par la règle"
+                },
+                {
+                  "cell": "G4",
+                  "value": "Validation technique"
+                },
+                {
+                  "cell": "H4",
+                  "value": "Preuve visuelle"
+                },
+                {
+                  "cell": "I4",
+                  "value": "Patch source"
+                },
+                {
+                  "cell": "J4",
+                  "value": "Test navigateur"
+                }
+              ]
+            },
+            {
+              "row": "7",
+              "cells": [
+                {
+                  "cell": "A7",
+                  "value": "feral"
+                },
+                {
+                  "cell": "B7",
+                  "value": "Alpha"
+                },
+                {
+                  "cell": "C7",
+                  "value": "Proxy Alpha"
+                },
+                {
+                  "cell": "D7",
+                  "value": "Ogre"
+                },
+                {
+                  "cell": "E7",
+                  "value": "phg-study-v131-alpha-ogre-biomask"
+                },
+                {
+                  "cell": "F7",
+                  "value": "Oui"
+                },
+                {
+                  "cell": "G7",
+                  "value": "Règle de code testée"
+                },
+                {
+                  "cell": "H7",
+                  "value": "Non vérifiée visuellement"
+                },
+                {
+                  "cell": "I7",
+                  "value": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975"
+                },
+                {
+                  "cell": "J7",
+                  "value": "À tester en jeu"
+                }
+              ]
+            },
+            {
+              "row": "15",
+              "cells": [
+                {
+                  "cell": "A15",
+                  "value": "feral"
+                },
+                {
+                  "cell": "B15",
+                  "value": "Samurai"
+                },
+                {
+                  "cell": "C15",
+                  "value": "Proxy Alpha"
+                },
+                {
+                  "cell": "D15",
+                  "value": "Ogre"
+                },
+                {
+                  "cell": "E15",
+                  "value": "phg-study-v131-alpha-ogre-biomask"
+                },
+                {
+                  "cell": "F15",
+                  "value": "Non"
+                },
+                {
+                  "cell": "G15",
+                  "value": "Règle de code testée"
+                },
+                {
+                  "cell": "H15",
+                  "value": "Non vérifiée visuellement"
+                },
+                {
+                  "cell": "I15",
+                  "value": "https://forum.predator.illfonic.com/t/patch-notes-2-19/20975"
+                },
+                {
+                  "cell": "J15",
+                  "value": "À tester en jeu"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/production/Yautja_PHG_Implementation_Status_V137.xlsx",
+      "commit": "2eebb3f1a552f362518156d08e7e567914708660",
+      "sha256": "701b3556fef308b9a7cc216b7912f0b7d35a60645755831ac238280b7d670472",
+      "access": "read-only; unchanged",
+      "sheets": [
+        {
+          "sheet": "View_Coverage",
+          "nonEmptyRows": 326,
+          "headers": [
+            {
+              "row": "1",
+              "cells": [
+                {
+                  "cell": "A1",
+                  "value": "V136 · 323 ÉLÉMENTS × SIX SURFACES"
+                }
+              ]
+            },
+            {
+              "row": "2",
+              "cells": [
+                {
+                  "cell": "A2",
+                  "value": "Chaque code source peut être raccordé sans que chaque asset soit certifié. Indiquer les états individuels après QA."
+                }
+              ]
+            },
+            {
+              "row": "4",
+              "cells": [
+                {
+                  "cell": "A4",
+                  "value": "Asset_ID"
+                },
+                {
+                  "cell": "B4",
+                  "value": "Type"
+                },
+                {
+                  "cell": "C4",
+                  "value": "Canal"
+                },
+                {
+                  "cell": "D4",
+                  "value": "Atelier"
+                },
+                {
+                  "cell": "E4",
+                  "value": "Preview"
+                },
+                {
+                  "cell": "F4",
+                  "value": "Homeworld"
+                },
+                {
+                  "cell": "G4",
+                  "value": "Hunt"
+                },
+                {
+                  "cell": "H4",
+                  "value": "Save"
+                },
+                {
+                  "cell": "I4",
+                  "value": "Catalogue"
+                },
+                {
+                  "cell": "J4",
+                  "value": "Miniature"
+                },
+                {
+                  "cell": "K4",
+                  "value": "Statut_Jeu"
+                },
+                {
+                  "cell": "L4",
+                  "value": "Priorité"
+                },
+                {
+                  "cell": "M4",
+                  "value": "Source_URL"
+                },
+                {
+                  "cell": "N4",
+                  "value": "Risque"
+                }
+              ]
+            }
+          ],
+          "sampleEvidence": [
+            {
+              "row": "5",
+              "cells": [
+                {
+                  "cell": "A5",
+                  "value": "phg-shatter-demon-study"
+                },
+                {
+                  "cell": "B5",
+                  "value": "Matière"
+                },
+                {
+                  "cell": "C5",
+                  "value": "skin"
+                },
+                {
+                  "cell": "D5",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "E5",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "F5",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "G5",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "H5",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "I5",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "J5",
+                  "value": "Atlas référencé"
+                },
+                {
+                  "cell": "K5",
+                  "value": "Intégré non validé"
+                },
+                {
+                  "cell": "L5",
+                  "value": "P1"
+                },
+                {
+                  "cell": "M5",
+                  "value": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/27"
+                },
+                {
+                  "cell": "N5",
+                  "value": "Les canaux DOM/Canvas existent ; l'objet doit encore être testé individuellement"
+                }
+              ]
+            },
+            {
+              "row": "6",
+              "cells": [
+                {
+                  "cell": "A6",
+                  "value": "phg-fine-net"
+                },
+                {
+                  "cell": "B6",
+                  "value": "Matière"
+                },
+                {
+                  "cell": "C6",
+                  "value": "outfit"
+                },
+                {
+                  "cell": "D6",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "E6",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "F6",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "G6",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "H6",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "I6",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "J6",
+                  "value": "Atlas référencé"
+                },
+                {
+                  "cell": "K6",
+                  "value": "Intégré non validé"
+                },
+                {
+                  "cell": "L6",
+                  "value": "P1"
+                },
+                {
+                  "cell": "M6",
+                  "value": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/27"
+                },
+                {
+                  "cell": "N6",
+                  "value": "Les canaux DOM/Canvas existent ; l'objet doit encore être testé individuellement"
+                }
+              ]
+            },
+            {
+              "row": "7",
+              "cells": [
+                {
+                  "cell": "A7",
+                  "value": "phg-samurai-red-lacquer"
+                },
+                {
+                  "cell": "B7",
+                  "value": "Matière"
+                },
+                {
+                  "cell": "C7",
+                  "value": "armor"
+                },
+                {
+                  "cell": "D7",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "E7",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "F7",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "G7",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "H7",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "I7",
+                  "value": "Raccord générique — QA ouverte"
+                },
+                {
+                  "cell": "J7",
+                  "value": "Atlas référencé"
+                },
+                {
+                  "cell": "K7",
+                  "value": "Intégré non validé"
+                },
+                {
+                  "cell": "L7",
+                  "value": "P1"
+                },
+                {
+                  "cell": "M7",
+                  "value": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/27"
+                },
+                {
+                  "cell": "N7",
+                  "value": "Les canaux DOM/Canvas existent ; l'objet doit encore être testé individuellement"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sheet": "Morphology_Coverage",
+          "nonEmptyRows": 326,
+          "headers": [
+            {
+              "row": "1",
+              "cells": [
+                {
+                  "cell": "A1",
+                  "value": "V136 · 323 ACTIFS × SIX MORPHOLOGIES"
+                }
+              ]
+            },
+            {
+              "row": "2",
+              "cells": [
+                {
+                  "cell": "A2",
+                  "value": "Un asset intégré ne prouve pas sa compatibilité esthétique avec Classic, Elder, Super, Feral, Huntress et Young."
+                }
+              ]
+            },
+            {
+              "row": "4",
+              "cells": [
+                {
+                  "cell": "A4",
+                  "value": "Asset_ID"
+                },
+                {
+                  "cell": "B4",
+                  "value": "Type"
+                },
+                {
+                  "cell": "C4",
+                  "value": "Canal"
+                },
+                {
+                  "cell": "D4",
+                  "value": "Classic"
+                },
+                {
+                  "cell": "E4",
+                  "value": "Elder"
+                },
+                {
+                  "cell": "F4",
+                  "value": "Super"
+                },
+                {
+                  "cell": "G4",
+                  "value": "Feral"
+                },
+                {
+                  "cell": "H4",
+                  "value": "Huntress"
+                },
+                {
+                  "cell": "I4",
+                  "value": "Young"
+                },
+                {
+                  "cell": "J4",
+                  "value": "Clip_alpha"
+                },
+                {
+                  "cell": "K4",
+                  "value": "Pivots"
+                },
+                {
+                  "cell": "L4",
+                  "value": "Face_Profil_Dos"
+                },
+                {
+                  "cell": "M4",
+                  "value": "Statut_Jeu"
+                },
+                {
+                  "cell": "N4",
+                  "value": "Source_URL"
+                },
+                {
+                  "cell": "O4",
+                  "value": "Contrôle_suivant"
+                }
+              ]
+            }
+          ],
+          "sampleEvidence": [
+            {
+              "row": "1",
+              "cells": [
+                {
+                  "cell": "A1",
+                  "value": "V136 · 323 ACTIFS × SIX MORPHOLOGIES"
+                }
+              ]
+            },
+            {
+              "row": "5",
+              "cells": [
+                {
+                  "cell": "A5",
+                  "value": "phg-shatter-demon-study"
+                },
+                {
+                  "cell": "B5",
+                  "value": "Matière"
+                },
+                {
+                  "cell": "C5",
+                  "value": "skin"
+                },
+                {
+                  "cell": "D5",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "E5",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "F5",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "G5",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "H5",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "I5",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "J5",
+                  "value": "Non contrôlé"
+                },
+                {
+                  "cell": "K5",
+                  "value": "Non contrôlé"
+                },
+                {
+                  "cell": "L5",
+                  "value": "Non contrôlé"
+                },
+                {
+                  "cell": "M5",
+                  "value": "Intégré non validé"
+                },
+                {
+                  "cell": "N5",
+                  "value": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/27"
+                },
+                {
+                  "cell": "O5",
+                  "value": "Capturer face/profil/dos sans débordement, en mouvement"
+                }
+              ]
+            },
+            {
+              "row": "6",
+              "cells": [
+                {
+                  "cell": "A6",
+                  "value": "phg-fine-net"
+                },
+                {
+                  "cell": "B6",
+                  "value": "Matière"
+                },
+                {
+                  "cell": "C6",
+                  "value": "outfit"
+                },
+                {
+                  "cell": "D6",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "E6",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "F6",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "G6",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "H6",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "I6",
+                  "value": "Non vérifié visuellement"
+                },
+                {
+                  "cell": "J6",
+                  "value": "Non contrôlé"
+                },
+                {
+                  "cell": "K6",
+                  "value": "Non contrôlé"
+                },
+                {
+                  "cell": "L6",
+                  "value": "Non contrôlé"
+                },
+                {
+                  "cell": "M6",
+                  "value": "Intégré non validé"
+                },
+                {
+                  "cell": "N6",
+                  "value": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/27"
+                },
+                {
+                  "cell": "O6",
+                  "value": "Capturer face/profil/dos sans débordement, en mouvement"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sheet": "Tests_Parcours",
+          "nonEmptyRows": 19,
+          "headers": [
+            {
+              "row": "1",
+              "cells": [
+                {
+                  "cell": "A1",
+                  "value": "V136 · SCÉNARIOS COMPLETS DE RECETTE"
+                }
+              ]
+            },
+            {
+              "row": "2",
+              "cells": [
+                {
+                  "cell": "A2",
+                  "value": "Scénarios à exécuter réellement : un test unitaire isolé ne remplace pas la validation des interfaces."
+                }
+              ]
+            },
+            {
+              "row": "4",
+              "cells": [
+                {
+                  "cell": "A4",
+                  "value": "Test_ID"
+                },
+                {
+                  "cell": "B4",
+                  "value": "Parcours"
+                },
+                {
+                  "cell": "C4",
+                  "value": "Manipulation"
+                },
+                {
+                  "cell": "D4",
+                  "value": "Résultat_attendu"
+                },
+                {
+                  "cell": "E4",
+                  "value": "État_de_preuve"
+                },
+                {
+                  "cell": "F4",
+                  "value": "Priorité"
+                }
+              ]
+            }
+          ],
+          "sampleEvidence": [
+            {
+              "row": "5",
+              "cells": [
+                {
+                  "cell": "A5",
+                  "value": "T01"
+                },
+                {
+                  "cell": "B5",
+                  "value": "Créer chasseur Alpha"
+                },
+                {
+                  "cell": "C5",
+                  "value": "Alpha→skin custom→masque Ogre"
+                },
+                {
+                  "cell": "D5",
+                  "value": "Class origin maintenue"
+                },
+                {
+                  "cell": "E5",
+                  "value": "Unitaires réussis, UI ouvert"
+                },
+                {
+                  "cell": "F5",
+                  "value": "P0"
+                }
+              ]
+            },
+            {
+              "row": "7",
+              "cells": [
+                {
+                  "cell": "A7",
+                  "value": "T03"
+                },
+                {
+                  "cell": "B7",
+                  "value": "Changer de biomask"
+                },
+                {
+                  "cell": "C7",
+                  "value": "Alpha→masque City"
+                },
+                {
+                  "cell": "D7",
+                  "value": "Ogre non appliqué"
+                },
+                {
+                  "cell": "E7",
+                  "value": "UI à vérifier"
+                },
+                {
+                  "cell": "F7",
+                  "value": "P0"
+                }
+              ]
+            },
+            {
+              "row": "8",
+              "cells": [
+                {
+                  "cell": "A8",
+                  "value": "T04"
+                },
+                {
+                  "cell": "B8",
+                  "value": "Retirer biomask"
+                },
+                {
+                  "cell": "C8",
+                  "value": "Activer/retirer mask en chasse"
+                },
+                {
+                  "cell": "D8",
+                  "value": "Ogre/decal uniquement si porté"
+                },
+                {
+                  "cell": "E8",
+                  "value": "UI à vérifier"
+                },
+                {
+                  "cell": "F8",
+                  "value": "P0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

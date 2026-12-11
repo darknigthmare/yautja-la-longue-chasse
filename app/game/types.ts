@@ -351,6 +351,8 @@ export interface HunterAppearance {
   officialSelectionsV181?: HunterOfficialSelectionsV181;
   /** Stable produced model IDs, independent of image revisions and gameplay unlocks. */
   producedArsenalSelections?: Partial<Record<WeaponId | GearId, string>>;
+  /** V5 weapon finish IDs, independent of equipped model, animation and combat. */
+  weaponSkinsV5?: import("./hunterWeaponSkinsV5").HunterWeaponSkinSelectionsV5;
   /** User-reference character and replaceable parts; cosmetic only, normalized by save.ts. */
   userVariant?: import("./userHunterVariants").UserHunterVariantSelection;
   /** V180: options additionnelles, jamais de nouveaux sprites certifiés sans contrôle artistique. */

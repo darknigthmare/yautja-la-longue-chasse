@@ -1,0 +1,7 @@
+{
+  "status": "incomplete",
+  "exitCode": 137,
+  "signal": "SIGKILL",
+  "diagnosticsProduced": false,
+  "scope": "25 targeted TS/TSX/MJS files; excludes full HuntCanvas lint"
+}

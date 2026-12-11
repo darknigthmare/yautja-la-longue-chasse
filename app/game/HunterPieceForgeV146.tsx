@@ -12,7 +12,9 @@ import {
   PIECE_FINISH_IDS_V148, PIECE_FINISHES_V148, normalizeHexV146, type HunterLightIdV146, type HunterPieceIdV146, type PieceFinishIdV148,
   type PieceColorsV146, type PieceZoneV146,
 } from "./hunterPiecesV146";
-import { CHROMATIC_PALETTE_PRESETS_V115 } from "./hunterChromaticsV113";
+import { CHROMATIC_PALETTE_PRESETS_V115, maskOriginForCustomizationV135, normalizeHunterChromaticsV113 } from "./hunterChromaticsV113";
+import HunterWeaponSkinControlsV5 from "./HunterWeaponSkinControlsV5";
+import { inheritHunterWeaponSkinV5, selectHunterWeaponSkinV5 } from "./hunterWeaponSkinsV5";
 import { HUNTER_ARMOR_PLATE_OPTIONS, normalizeHunterArmorPlateStyles, type HunterArmorPlateSlot } from "./hunterArmorAppearance";
 import { HUNTER_ARMOR_MODULES } from "./hunterVisuals";
 import { ecologyV8EnemyForId } from "./ecologyV8";
@@ -64,10 +66,10 @@ import { clearFeralBackpackV253, feralBackpackReferenceV253 } from "./hunterFera
 import { hunterCustomizationCoverageV249 } from "./hunterCustomizationCoverageV249";
 import styles from "./HunterPieceForgeV146.module.css";
 
-type Tab = "anatomy" | "extensions" | "collection" | "assemblies" | "catalogue" | "palettes" | "pieces" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
+type Tab = "anatomy" | "extensions" | "collection" | "assemblies" | "weapon-skins" | "catalogue" | "palettes" | "pieces" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
 const TABS: readonly [Tab, string][] = [
   ["anatomy", "Corps et tête"], ["extensions", "Visage, dos et prothèses"],
-  ["collection", "Variantes modulaires"], ["assemblies", "Équipements composés"], ["catalogue", "Catalogue des pièces"],
+  ["collection", "Variantes modulaires"], ["assemblies", "Équipements composés"], ["weapon-skins", "Habillages d’armes"], ["catalogue", "Catalogue des pièces"],
   ["palettes", "Pigments et palettes"], ["pieces", "Pièces"], ["lights", "Lumières"], ["body", "Motifs et marques"], ["phg", "Corpulences PHG"],
   ["outfits", "Tenues"], ["clan", "Couleurs du clan"], ["forge", "Réparations"],
 ];
@@ -444,6 +446,22 @@ export default function HunterPieceForgeV146({
     {tab === "assemblies" && <div className={styles.panel} data-workshop-assemblies-v249>
       <HunterAssembliesForgeV188 assemblies={draft.assembliesV188} disabled={disabled} progress={progressFromSaveV196(save)}
         onChange={next => setBaseLook("assembliesV188", next)} />
+    </div>}
+
+    {tab === "weapon-skins" && <div className={styles.panel} data-workshop-weapon-skins-v5>
+      <HunterWeaponSkinControlsV5 appearance={draft} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds}
+        disabled={disabled} onSelect={(equipmentId, choice) => {
+          if (disabled) return;
+          setDraft(current => {
+            const appearance = choice === "inherit" ? inheritHunterWeaponSkinV5(current, equipmentId)
+              : selectHunterWeaponSkinV5(current, equipmentId, choice);
+            return { ...appearance, chromaticsV113: {
+              ...normalizeHunterChromaticsV113(appearance.chromaticsV113),
+              maskOriginId: maskOriginForCustomizationV135(current),
+            } };
+          });
+        }} />
+      <p className={styles.note}>Essaie les habillages sur la tenue en cours, puis confirme ou annule avec les commandes de l’atelier.</p>
     </div>}
 
     {tab === "catalogue" && <div className={styles.panel} data-workshop-catalogue-v249>

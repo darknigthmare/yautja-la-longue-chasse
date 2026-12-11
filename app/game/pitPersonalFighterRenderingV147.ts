@@ -32,6 +32,7 @@ import { solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV
 import { pitPersonalDecoratedSource, pitPersonalRigSource } from "./pitPersonalFighterDecorations";
 import type { HunterAppearance } from "./types";
 import { hunterLaserEmitter, hunterLaserHex } from "./hunterLaserOptics";
+import { weaponSkinZoneColorsV5 } from "./hunterWeaponSkinsV5";
 
 export { getPitPersonalFighterArtPlan, pitPersonalFighterArtKey } from "./pitPersonalFighterArt";
 export type { PitPersonalAppearanceV147, PitPersonalVisualLoadout } from "./pitPersonalFighterArt";
@@ -323,7 +324,8 @@ export function drawPitPersonalFighterV147(
       } else {
         const chromatics = pitPersonalLayerChromaticsV147(a, layer);
         const zones = layer.channel === "biomask" ? biomaskZoneColorsV148(a, chromatics.maskHex)
-          : layer.piece === "caster" ? casterZoneColorsV188(a, layer.bone) : pieceZoneColorsV148(a, layer.piece);
+          : layer.piece === "caster" ? casterZoneColorsV188(a, layer.bone)
+            : weaponSkinZoneColorsV5(a, layer.equipmentId, pieceZoneColorsV148(a, layer.piece));
         const base = chromaticCanvasSourceV113(image, chromatics, layer.channel, layer.placement, layer.filter,
           layer.channel === "dreads" ? null : zones);
         source = layer.channel === "dreads" && zones

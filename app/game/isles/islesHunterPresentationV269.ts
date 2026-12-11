@@ -14,6 +14,7 @@ import {normalizeHunterExtrasV180} from "../hunterCustomizationV180";
 import {normalizeHunterMorphologyProfileV185} from "../hunterMorphologyProfilesV185";
 import {normalizeUserHunterVariant} from "../userHunterVariants";
 import {normalizeProducedArsenalSelections} from "../producedArsenal";
+import {normalizeHunterWeaponSkinsV5} from "../hunterWeaponSkinsV5";
 import {normalizeMarksDisplayV146, SKIN_PATTERN_IDS_V146, type CustomizationV146} from "../systems/hunterCustomizationV146";
 import {GAUNTLET_CATALOG_V132, DEFAULT_GAUNTLET_ID_V132} from "../systems/clanWarGauntletCatalogV132";
 import {normalizeYautjaEffectsPreferences, YAUTJA_CLOAK_PROFILES_V267, type YautjaCloakStyleV267} from "../biomaskStealthEffectsV267";
@@ -132,6 +133,7 @@ export function buildIslesHunterAppearanceV269(input: unknown): IslesHunterAppea
     morphologyProfileIdV185: normalizeHunterMorphologyProfileV185(raw.morphologyProfileIdV185, appearance.bodyMorphId) ?? undefined,
     userVariant: normalizeUserHunterVariant(raw.userVariant),
     producedArsenalSelections: normalizeProducedArsenalSelections(raw.producedArsenalSelections),
+    weaponSkinsV5: normalizeHunterWeaponSkinsV5(raw.weaponSkinsV5),
     marksV146: raw.marksV146 === undefined ? undefined : normalizeMarksDisplayV146(raw.marksV146),
     skinPatternIdV146: raw.skinPatternIdV146 === null ? null : SKIN_PATTERN_IDS_V146.find(v => v === raw.skinPatternIdV146),
     assembliesV188: visualAssemblies(raw.assembliesV188),

@@ -35,6 +35,7 @@ import { feralBackpackAssetsV253, feralBackpackSelectedV253, feralBackpackV253,
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
   userHunterVariantParts } from "./userHunterVariants";
 import { producedArsenalColorPiece, producedArsenalZoneColors } from "./hunterEquipmentColors";
+import { weaponSkinZoneColorsV5, type WeaponSkinEquipmentIdV5 } from "./hunterWeaponSkinsV5";
 import { nativeHunterColorCanvasSource } from "./hunterNativeColorCanvas";
 import { goldenAngelScabbardAssetsV252, goldenAngelScabbardV252,
   drawGoldenAngelScabbardLayerV252 } from "./hunterGoldenAngelScabbardV252";
@@ -5645,7 +5646,7 @@ interface RegisteredLayerOptions {
   placement?: HunterLayerPlacement;
   chromatics?: { appearance: HunterAppearance; channel: ChromaticChannelV113; piece?: HunterPieceIdV146 };
   /** V148: zone colours for a layer that has no V113 channel (gauntlet, blades, caster, weapons). */
-  pieceTint?: { appearance: HunterAppearance; piece: HunterPieceIdV146 };
+  pieceTint?: { appearance: HunterAppearance; piece: HunterPieceIdV146; equipmentId?: WeaponSkinEquipmentIdV5 };
   decalZone?: YautjaDecalZoneV133;
   wear?: ArmorWearV172;
   clip?: readonly (readonly [number, number, number, number])[];
@@ -5869,9 +5870,15 @@ function drawRegisteredHunterLayer(
   // (primary, secondary, accent) instead of the single V113 pigment.
   const colorAppearance = options.chromatics?.appearance ?? options.pieceTint?.appearance;
   const colorPiece = options.chromatics?.piece ?? options.pieceTint?.piece;
-  const zoneColors = biomask ? biomaskZoneColorsV148(biomask, layerChromatics?.maskHex ?? null)
+  const inheritedZoneColors = biomask ? biomaskZoneColorsV148(biomask, layerChromatics?.maskHex ?? null)
     : colorPiece === "caster" ? casterZoneColorsV188(colorAppearance, boneId)
     : pieceZoneColorsV148(colorAppearance, colorPiece);
+  // The native caster helper already resolves its assembly and skin. Other
+  // weapon layers must retain their inventory owner even within one color family.
+  const zoneColors = colorPiece !== "caster" && colorAppearance?.weaponSkinsV5
+    ? weaponSkinZoneColorsV5(colorAppearance, options.pieceTint?.equipmentId ??
+        (colorPiece === "wristblades" ? "wristblades" : undefined), inheritedZoneColors)
+    : inheritedZoneColors;
   const equipmentChromatics = !options.chromatics &&
     (colorAppearance?.chromaticsV113?.armorHex || colorAppearance?.chromaticsV113?.armorMaterialId)
     ? colorAppearance.chromaticsV113 : null;
@@ -6311,7 +6318,7 @@ function drawHunterBeltLoadout(
       {
         translateX: slot.x,
         translateY: slot.y,
-        pieceTint: { appearance, piece: "gear" },
+        pieceTint: { appearance, piece: "gear", equipmentId: gearId === "netgun" ? "netgun" : undefined },
       },
     );
   });
@@ -6326,12 +6333,12 @@ function drawHunterHandWeapon(
   appearance?: HunterAppearance,
 ): void {
   if (state.fieldGadgetsV1?.operation) return;
-  const weaponTint = appearance ? { pieceTint: { appearance, piece: "weapons" as const } } : {};
   const weaponId = selectedHandWeapon(
     loadout,
     state.player.activeWeaponSlot,
   );
   if (!weaponId) return;
+  const weaponTint = appearance ? { pieceTint: { appearance, piece: "weapons" as const, equipmentId: weaponId } } : {};
   const handWeaponSlot = loadout.weaponIds.indexOf(weaponId) as 0 | 1;
   const handAmmo = state.player.weaponAmmo[handWeaponSlot];
   const handProfile = resolveWeaponModelGameplay(weaponId, selectedProducedArsenal(appearance ?? {}, weaponId)?.id);
@@ -6375,6 +6382,7 @@ function drawHunterHandWeapon(
         const arrowRegistration = producedArsenalNockedArrowRegistration(produced);
         drawRegisteredLayer(context, assets.hunterWeapons.arrow, frame, "handFront", {
           registration: registration ? multiplyAffine(registration, arrowRegistration) : arrowRegistration,
+          ...weaponTint,
         });
       }
     }
@@ -6415,7 +6423,7 @@ function drawHunterHandWeapon(
       assets.hunterWeapons.arrow,
       frame,
       "handFront",
-      bowTransform,
+      { ...bowTransform, ...weaponTint },
     );
   }
 }

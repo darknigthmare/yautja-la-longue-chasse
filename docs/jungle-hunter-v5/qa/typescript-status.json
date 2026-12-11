@@ -1,0 +1,9 @@
+{
+  "status": "incomplete",
+  "exitCode": 137,
+  "signal": "SIGKILL",
+  "diagnosticsProduced": false,
+  "command": "node --max-old-space-size=1536 node_modules/typescript/bin/tsc --project tsconfig.jh87-appearance-v5.json --pretty false",
+  "ciGate": ".github/workflows/jungle-hunter-appearance-v5.yml",
+  "note": "No global type or full Next build success claimed; CI runner checks the actual integrations with a larger memory allowance."
+}

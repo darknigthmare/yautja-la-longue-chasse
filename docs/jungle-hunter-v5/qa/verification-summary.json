@@ -1,0 +1,112 @@
+{
+  "version": "V5",
+  "date": "2026-12-11",
+  "unitTests": {
+    "tests": 147,
+    "pass": 147,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "scope": "14 focused suites; real data modules and actual renderer/Forge handlers, boundary stubs explicitly documented in tests",
+    "log": "unit-tests.tap",
+    "firstAttempt": {
+      "passed": 125,
+      "failedTestFile": "hunter-customization-v146.test.mjs",
+      "signal": "SIGKILL",
+      "cause": "undetermined",
+      "resolution": "same modules and assertions imported from a temporary .mjs instead of data URL; 12/12 file rerun and 147/147 combined final pass",
+      "evidence": [
+        "unit-tests-first-attempt.log",
+        "jh87-v5-customization-rerun.tap",
+        "jh87-v5-customization-file-import.tap"
+      ]
+    }
+  },
+  "browser": {
+    "status": "passed",
+    "checks": 13,
+    "browser": "153.0.8010.0",
+    "sessions": 2,
+    "scope": "Actual production Lab, UI controls and native DOM rigs; two separate Chromium lifetimes. Three independent reference views only. No campaign, Next production build, gallery stress test or artistic certification.",
+    "pixelChanges": {
+      "skinOnlyVsOriginal": [
+        9550,
+        9829
+      ],
+      "explicitOriginalVsBaseline": [
+        0,
+        0
+      ],
+      "manualPrimaryVsSkinOnly": [
+        3225,
+        3204
+      ],
+      "fullyManualAcrossTwoMatteSkins": [
+        0,
+        0
+      ]
+    },
+    "errors": [],
+    "missingFiles": [],
+    "crashes": [],
+    "maxPlacementDifferenceLogicalPixels": 0.00019199999999841566,
+    "log": "browser-results.json"
+  },
+  "eslint": {
+    "combinedRun": {
+      "status": "incomplete",
+      "exitCode": 137,
+      "signal": "SIGKILL",
+      "diagnosticsProduced": false,
+      "scope": "25 targeted TS/TSX/MJS files; excludes full HuntCanvas lint"
+    },
+    "agentTargetedChecks": "completed separately on feature modules, native render, PIT, Forge/persistence, tests and browser harness; 0 errors; 2 preexisting img warnings in Forge",
+    "rootUiCheck": {
+      "status": "passed",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "files": [
+        "app/dev/jungle-hunter/lab.tsx",
+        "app/game/HunterWeaponSkinControlsV5.tsx",
+        "app/game/HunterAppearanceSyncPreviewV3.tsx"
+      ],
+      "log": "eslint-ui.log"
+    },
+    "log": "eslint.log"
+  },
+  "typescriptLocal": {
+    "status": "incomplete",
+    "exitCode": 137,
+    "signal": "SIGKILL",
+    "diagnosticsProduced": false,
+    "command": "node --max-old-space-size=1536 node_modules/typescript/bin/tsc --project tsconfig.jh87-appearance-v5.json --pretty false",
+    "ciGate": ".github/workflows/jungle-hunter-appearance-v5.yml",
+    "note": "No global type or full Next build success claimed; CI runner checks the actual integrations with a larger memory allowance."
+  },
+  "ciPriorV4": {
+    "commit": "d2906c569058b82703ff31b6926b0c249ea6d02d",
+    "knownFailuresCorrectedLocally": [
+      "TS2367 in tuple length plural comparisons in HunterAppearanceSyncPreviewV3",
+      "obsolete V146 campaign and V147 PIT wiring assertions"
+    ],
+    "evidence": "ci-v4-relevant-review.json",
+    "status": "V5 remote rerun pending publication"
+  },
+  "art": {
+    "independentPngs": 13,
+    "illustratedViews": 12,
+    "expectedViews": 17,
+    "newImagesV5": 0,
+    "newBodyRegistrations": 0,
+    "reviewedProductionReuseProofs": 0,
+    "jungleMaskOnSuper": "requires body and dedicated art or reviewed reuse",
+    "generation": "isolated frontal biomask attempt rejected by image service; no output PNG"
+  },
+  "limitations": [
+    "No full-campaign browser journey or full Next production build validated.",
+    "New independent master sprites remain flat studies, not tintable modular parts.",
+    "Native muzzle painted optical detail is recolored with its current layer; authored material separation pending.",
+    "V4 prolonged gallery stability remains open; V5 uses two short sessions."
+  ]
+}

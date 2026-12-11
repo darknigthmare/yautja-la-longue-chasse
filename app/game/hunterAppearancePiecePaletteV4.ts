@@ -10,6 +10,7 @@ import { maskChromaticsForAppearanceV131, normalizeHunterChromaticsV113, type Ch
 import { producedArsenalColorPiece, producedArsenalZoneColors } from "./hunterEquipmentColors";
 import { selectedProducedArsenal, producedArsenalEntryVisual, type ProducedArsenalVisualState } from "./producedArsenal";
 import { casterZoneColorsV188 } from "./hunterCasterColorsV188";
+import { weaponSkinZoneColorsV5 } from "./hunterWeaponSkinsV5";
 import { gauntletRigColorsV139 } from "./systems/gauntletRigSpritesV139";
 import { gauntletByIdV132 } from "./systems/clanWarGauntletCatalogV132";
 import type { UserHunterPart } from "./userHunterVariants";
@@ -112,8 +113,10 @@ export function resolveHunterAppearancePiecePaletteV4(
     // avoids applying the inherited shell pigment twice and retains its gates.
     const chromatics = piece === "biomask" ? maskChromaticsForAppearanceV131(appearance)
       : chromaticsForPieceV146(appearance, piece);
-    const colors = piece === "biomask" ? biomaskZoneColorsV148(appearance, chromatics.maskHex)
+    const manual = piece === "biomask" ? biomaskZoneColorsV148(appearance, chromatics.maskHex)
       : pieceZoneColorsV148(appearance, piece);
+    const colors = piece === "caster" || piece === "wristblades"
+      ? weaponSkinZoneColorsV5(appearance, piece === "caster" ? "plasma-caster" : "wristblades", manual) : manual;
     return result("resolved", "existing-native-piece-palette", piece,
       { channel, colors, chromatics, mode: "inherited" }, { ...source, slot: piece });
   }

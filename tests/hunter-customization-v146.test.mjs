@@ -1,7 +1,10 @@
-import test from "node:test";
+import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -14,11 +17,14 @@ export * from "./app/game/systems/hunterCustomizationV146.ts";
 export * from "./app/game/hunterMarksArtV146.ts";
 export { normalizeSave, applyMissionResult, defaultSave, normalizeHunterAppearanceV146 } from "./app/game/save.ts";
 `;
+const directory = await mkdtemp(join(tmpdir(), "hunter-customization-v146-"));
+after(() => rm(directory, { recursive: true, force: true }));
+const outfile = join(directory, "customization.mjs");
 const bundle = build({
   stdin: { contents: entry, resolveDir: root, loader: "ts" },
-  bundle: true, format: "esm", platform: "node", target: "es2022", write: false,
+  bundle: true, format: "esm", platform: "node", target: "es2022", outfile,
   loader: { ".json": "json" }, logLevel: "silent",
-}).then(result => import("data:text/javascript;base64," + Buffer.from(result.outputFiles[0].text).toString("base64")));
+}).then(() => import(pathToFileURL(outfile).href));
 
 test("V146 piece colours are normalised per zone the piece really has", async () => {
   const m = await bundle;
@@ -206,6 +212,14 @@ test("V146 renderers and campaign use the per-piece contract", () => {
   assert.match(preview, /HunterMarksOverlayV146/);
   assert.match(home, /clanNpcPiecesV146\(/);
   assert.match(client, /<HunterPieceForgeV146/);
-  assert.match(client, /campaignAppearanceV146\(activeMissionSave\)/);
+  // V3 behavior is exercised in the identity/routing suites. This gate keeps
+  // GameClient wired to that resolver and to the captured mission appearance.
+  const campaignAdapter = client.match(/function campaignAppearanceV146\b[\s\S]*?\n\}/)?.[0] ?? "";
+  assert.match(campaignAdapter, /return resolveHunterPresentationV3\(save, "campaign", normalizeHunterAppearanceV146\)\.appearance/);
+  const departure = client.match(/function huntConfiguration\b[\s\S]*?\n\}/)?.[0] ?? "";
+  assert.match(departure, /const departure = captureHunterAppearanceForDepartureV3\(save, "campaign", normalizeHunterAppearanceV146\)/);
+  assert.match(departure, /appearance: departure\.appearance/);
+  assert.match(departure, /identity: departure\.identity/);
+  assert.match(client, /appearance=\{huntRuntimeSave\?\.appearance \?\? campaignAppearanceV146\(save\)\}/);
   assert.match(client, /ClanPaletteContextV146\.Provider/);
 });

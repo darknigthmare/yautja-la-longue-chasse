@@ -24,6 +24,7 @@ import type { HuntMeleeState } from "./systems/huntMeleeCombat";
 import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 import HunterEquipmentColorLayer from "./HunterEquipmentColorLayer";
 import { producedArsenalColorPiece, producedArsenalZoneColors } from "./hunterEquipmentColors";
+import { weaponSkinZoneColorsV5, type WeaponSkinEquipmentIdV5 } from "./hunterWeaponSkinsV5";
 import HunterArmorWearLayerV172 from "./HunterArmorWearLayerV172";
 import type { CustomizationV146 } from "./systems/hunterCustomizationV146";
 import { pieceZoneColorsV148 } from "./hunterPieceZonesV148";
@@ -462,7 +463,7 @@ export function HunterRigPreview({
   // V148: equipment without a V113 channel can still use piece colours.
   const registeredLayer = (
     path: string, matrix: AffineMatrix, zIndex: number, slot: string, filter?: string,
-    opacity?: number, placement?: HunterLayerPlacement, clipPath?: string,
+    opacity?: number, placement?: HunterLayerPlacement, clipPath?: string, equipmentId?: WeaponSkinEquipmentIdV5,
   ): React.ReactNode => {
     const accessory = hunterNativeAccessoryForSource(appearance.bodyMorphId, path);
     const cut = accessory && !failedAccessoryCuts[accessory.src] ? accessory : null;
@@ -476,12 +477,17 @@ export function HunterRigPreview({
     const base = registeredLayerBase(path, matrix, zIndex, slot, filter, opacity, placement, clipPath,
       cut ? () => setFailedAccessoryCuts(current => current[cut.src] ? current : { ...current, [cut.src]: true }) : undefined);
     const piece: HunterPieceIdV146 | null = slot.startsWith("caster-") && !slot.includes("laser") ? "caster"
-      : slot === "blade-housing" || slot === "wristblades" ? "wristblades"
+      : slot === "blade-housing" || slot === "blade-housing-left" || slot === "wristblades" ? "wristblades"
       : slot.startsWith("weapon-") ? "weapons"
       : slot.startsWith("gear-") ? "gear"
       : slot.startsWith("trophy-") && !trophyCarried ? "trophies" : null;
+    const weaponColorOwner = equipmentId ?? (piece === "wristblades" ? "wristblades"
+      : slot === "weapon-combistick" ? "combistick"
+      : slot === "weapon-smart-disc" ? "smart-disc"
+      : slot === "weapon-yautja-bow" || slot === "weapon-arrow" ? "yautja-bow"
+      : slot === "gear-netgun" ? "netgun" : undefined);
     const colors = piece === "caster" ? casterZoneColorsV188(appearance, slot)
-      : piece ? pieceZoneColorsV148(appearance, piece) : null;
+      : piece ? weaponSkinZoneColorsV5(appearance, weaponColorOwner, pieceZoneColorsV148(appearance, piece)) : null;
     if (!piece) return base;
     return <PieceZoneLayerV148 src={path} key={slot} colors={colors} placement={placement}
       piece={piece ?? undefined} base={base} baseFilter={filter} slot={slot}
@@ -1148,9 +1154,18 @@ export function HunterRigPreview({
         // The near pass sits over the mount. Its own depth puts a back weapon
         // behind the torso, or a belt weapon over the pelvis, without duplication.
         const z = layer.position === "back" ? 17 : 43;
-        const image = layer.produced
+        const carriedVisual = layer.produced ? selectedProducedArsenal(appearance, layer.equipmentId)?.visuals
+          .find(visual => visual.id === layer.assetId && visual.src === layer.src) : null;
+        const carriedPiece = carriedVisual ? producedArsenalColorPiece(carriedVisual) : null;
+        const base = layer.produced
           ? registeredLayerBase(layer.src, layer.matrix, z, slot, undefined, undefined, layer.placement)
-          : registeredLayer(layer.src, layer.matrix, z, slot, undefined, undefined, layer.placement);
+          : registeredLayer(layer.src, layer.matrix, z, slot, undefined, undefined, layer.placement, undefined, layer.equipmentId);
+        // Stowing retains the exact selected visual and carry matrix. Its
+        // source-sized color owner is the same one used when held in a hand.
+        const image = carriedVisual && carriedPiece ? <HunterEquipmentColorLayer src={layer.src}
+          colors={producedArsenalZoneColors(appearance, carriedVisual)} chromatics={appearance.chromaticsV113}
+          piece={carriedPiece} slot={slot} base={base} placement={layer.placement}
+          style={{ zIndex: z, transformOrigin: "0 0", transform: cssMatrix(layer.matrix) }} /> : base;
         includeFrameLayer(layer.matrix, layer.placement);
         return <span key={layer.equipmentId} style={{ display: "contents" }} data-mounted-carry={layer.position}
           data-equipment-id={layer.equipmentId} data-asset-id={layer.assetId} data-carry-state={layer.state}
