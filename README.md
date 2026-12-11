@@ -1,33 +1,37 @@
-# Homeworld 231 V2 — archive originale
+# Archive originale — 100 humains / 200 images
 
-Cette branche isolée préserve les octets du ZIP `Yautja_Homeworld_231_Sprites_V2.zip`. Elle n’exécute aucun fichier du ZIP et ne modifie pas le jeu.
+Cette branche d’archive conserve exactement le fichier `Yautja_100_Humains_200_Images.zip`. Le ZIP n’a été ni régénéré, ni recompressé, ni modifié. Sa version interne documentée est 2.0 ; son nom d’origine est conservé.
 
-## État
+## État de vérification
 
-Sauvegarde complète et relecture distante terminée. `complete=true` et `remote_verified=true`.
-
-Les 443 533 342 octets ont été relus depuis GitHub dans un dépôt bare neuf, sans objets partagés, puis comparés octet par octet au ZIP source. Les 53 blocs et le ZIP entier ont passé les contrôles de taille, SHA-256 et empreinte Git ; les 257 membres ont passé les contrôles de taille, SHA-256 et CRC32.
-
-Commit dont le contenu a été relu : `acd4f5bcc34164e8ae83e721b193edff9100b9dd`. La preuve publique détaillée est dans `REMOTE-VERIFICATION.json`. Elle omet les identifiants privés de la source et les chemins locaux du contrôle. Le commit de preuve ne change aucun bloc binaire de l’archive.
+Archive publiée ; relecture binaire distante encore à effectuer. `complete` et `remote_verified` restent faux jusqu’à la fin du contrôle.
 
 ## Contenu
 
-- ZIP original : 443 533 342 octets.
-- SHA-256 : `ea86271c726ff90b85fe4d9eb4df0c6b209bb5a3d291a88db8b0655f4e37a13d`.
-- Git blob original : `317d704aca7a3822abcf665c4aa1b712ead39012`.
-- 53 blocs binaires ordonnés, chacun de 8 MiB au plus.
-- 257 membres ZIP, soit 449 430 583 octets décompressés : 236 PNG, 14 JSON, 3 Markdown, 2 CSV, 1 HTML et 1 MJS. Le nom du pack désigne les 231 sprites ; les 5 PNG complémentaires sont également préservés.
-- `MANIFEST.json` décrit les blocs et l’archive ; `MEMBERS.json` contient la taille, le SHA-256, l’empreinte Git et le CRC32 de chacun des 257 membres.
-- Le ZIP entier reste inchangé, y compris les documents et chemins de provenance qu’il contenait déjà.
-- Le déploiement Git de cette branche est désactivé dans `vercel.json`.
+Le ZIP comporte **452 membres** : 200 PNG, 247 JSON, un CSV, deux Markdown, une galerie HTML et un TXT. Les images représentent 100 combattants humains adultes explicitement fictifs : une vue en pied et un portrait par personnage. Les autres fichiers comprennent les fiches de jeu, les prompts de génération, les catalogues, les révisions d’illustrations et les notes de conception. Les chemins de provenance éventuellement présents dans ces documents font partie de l’original.
 
-## Vérifier et restaurer
+| Contrôle | Valeur |
+|---|---|
+| Taille originale | 419 604 043 octets |
+| SHA-256 | `a8362381e9862810742621e01a725ee23dba1e0f88c8df6b04318e579636f4ba` |
+| Empreinte Git du ZIP original | `9b2bd6953c6cd519188df835fde278aa13f2809c` |
+| Blocs | 51, au plus 8 Mio chacun |
+| Membres ZIP | 452 |
+| Taille décompressée totale | 421 071 400 octets |
 
-Utiliser Python 3.9 ou ultérieur depuis une copie complète de cette branche. Le script ne télécharge rien, n’extrait aucun membre et n’exécute aucun code du ZIP.
+`MANIFEST.json` décrit chaque bloc et l’original. `MEMBERS.json` contient la taille, le SHA-256, l’empreinte Git et le CRC32 de chacun des 452 membres. Les blocs sont les tranches consécutives du ZIP inchangé.
 
-```sh
+## Restaurer l’original
+
+Après avoir récupéré cette branche avec tous ses blocs :
+
+```bash
 python3 restore_archives.py --check-only
-python3 restore_archives.py --output /chemin/existant/Yautja_Homeworld_231_Sprites_V2.zip
+python3 restore_archives.py --output /chemin/existant/Yautja_100_Humains_200_Images.zip
 ```
 
-Le répertoire de destination doit exister. Une destination déjà présente n’est jamais écrasée. Chaque bloc et le ZIP reconstruit sont contrôlés par taille, SHA-256 et empreinte Git avant publication atomique du fichier de sortie.
+Le script contrôle chaque bloc, puis la taille, le SHA-256 et l’empreinte Git du ZIP entier. Le dossier de sortie doit déjà exister. Aucun fichier existant n’est écrasé ; aucun membre du ZIP n’est extrait ou exécuté. `--check-only` effectue les contrôles sans créer de seconde copie du ZIP.
+
+## Branche dédiée
+
+L’arbre de cette branche ne contient que cette archive et ses preuves. Il ne modifie pas la branche principale du jeu. `vercel.json` désactive les déploiements Git de cette branche. Les métadonnées publiques de vérification n’exposent aucun identifiant privé de source ni chemin local de contrôle.
