@@ -32,6 +32,8 @@ La chasse conserve son repli complet existant ; la traversée applique aussi ce
 contrôle complet. Les gestes, les masques, les prothèses, la radio, le HUD de Forge
 et l'adaptateur Exalted V280 restent sous leurs propriétaires existants.
 
+Les [pins et montages conservés V265](official-arsenal-reference-links-v265.md) restent distincts des [raccords Anubis/Ahab et du refus Exalted V264](official-arsenal-reference-links-v264.md). Ces dossiers gardent leurs sources et leurs comptes historiques ; la suite droite n’en remplace aucun.
+
 ## Contrats raccordés
 
 | Propriétaire | Raccord |
@@ -43,9 +45,11 @@ et l'adaptateur Exalted V280 restent sous leurs propriétaires existants.
 | `HuntCanvas.tsx` | Os réel du même équipement ; second rendu Exalted conservé |
 | `homeworldTraversalAvatarV246.ts` | Même os et matrices, repli entier et absence de doublon dorsal |
 
-## Vérification préparée, résultats à lire dans la CI
+## Qualification du lot isolé et portée
 
-À la création de ce document, aucun test de ce lot n'est déclaré réussi.
+La source isolée `67a26f2a5497ce3f5a810d02876358d5f003a810` a passé la [CI V266](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48709362258) : 138 tests natifs, TypeScript global, lint ciblé et 57 contrôles Chromium avec 12 captures et 240 ressources. Ces résultats ne qualifient pas automatiquement une composition ultérieure.
+
+La recette navigateur utilise la Forge et les renderers de production, avec persistance `normalizeSave` et localStorage. Elle ne qualifie ni le writer complet de GameClient ni une campagne entière. Les 96 matrices et 48 contrôles d’ordre ci-dessous imposent les frames du rig.
 
 Le workflow `official-arsenal-v266-20261211.yml` vérifie TypeScript global,
 les régressions ciblées et un lint borné. Le test V266 appelle le renderer de
@@ -64,7 +68,7 @@ sur les huit anatomies ; une vraie requête retardée de la septième image, ave
 capture du master entier puis de la chaîne complète. Les rapports conservent les
 empreintes des sources et ressources réellement servies.
 
-Le manifeste sourceInputs conserve les 3 758 chemins historiques et explicite
+À cette source isolée, le manifeste sourceInputs conserve les 3 758 chemins historiques et explicite
 les 20 chemins consommés de ce lot : douze chemins supplémentaires, dont sept
 nouveaux fichiers et cinq propriétaires app existants auparavant collectés
 automatiquement. L'ensemble compte 3 770 chemins uniques triés. Les alias
