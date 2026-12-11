@@ -1,4 +1,6 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
 import { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
 import styles from "./HomeworldRegionHuntV1.module.css";
@@ -54,7 +56,7 @@ export interface HomeworldRegionHuntV1Props {
   onExit?(): void;
 }
 
-/** The hunter and settings the regional hunt needs, exactly as the campaign save holds them. */
+/** Campaign equipment and settings, with the outfit actually worn in campaign. */
 export type HomeworldRegionHunterV1 = Pick<HomeworldRegionHuntV1Props, "loadout" | "inventory" | "appearance"
   | "difficulty" | "controlBindings" | "huntAccessibility" | "reducedGore" | "screenShake" | "highContrastVision">;
 
@@ -65,10 +67,11 @@ export type HomeworldRegionHunterV1 = Pick<HomeworldRegionHuntV1Props, "loadout"
  * <HomeworldRegionHuntV1 {...homeworldRegionHunterFromSaveV1(save)} ... />
  */
 export function homeworldRegionHunterFromSaveV1(
-  save: Pick<SaveGame, "loadout" | "inventory" | "appearance" | "settings">,
+  save: Pick<SaveGame, "createdAt" | "loadout" | "inventory" | "appearance" | "settings"> &
+    Partial<Pick<SaveGame, "appearanceIdentityV3" | "customizationV146" | "gauntletV134">>,
 ): HomeworldRegionHunterV1 {
   return {
-    loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
+    loadout: save.loadout, inventory: save.inventory, appearance: resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, difficulty: save.settings.difficultyId,
     controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
     reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
     highContrastVision: save.settings.highContrastVision,

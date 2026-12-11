@@ -1,4 +1,5 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
 
 import stationStyles from "./StationReadouts.module.css";
 import { rankCampaignReceiptsV168 } from "./systems/rankRiteDossierV168";
@@ -13,7 +14,7 @@ import {
   useState,
 } from "react";
 import { controlActionShortcut } from "./controlBindingLabels";
-import { SAVE_STORAGE_KEY } from "./save";
+import { SAVE_STORAGE_KEY, normalizeHunterAppearanceV146 } from "./save";
 import HunterRigPreview from "./HunterRigPreview";
 import TrainingDrill from "./TrainingDrill";
 import { canPracticeClanPlasma } from "./systems/trainingDrill";
@@ -276,6 +277,7 @@ export default function ShipHub({
   onTrainingRequested,
   onNotify,
 }: ShipHubProps) {
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   const [activeRoomId, setActiveRoomId] =
     useState<ShipRoomId>(initialRoomId);
   const [actionIndex, setActionIndex] = useState(0);
@@ -1161,7 +1163,7 @@ export default function ShipHub({
 
         <HunterRigPreview
           className="hub-hunter-rig"
-          appearance={save.appearance}
+          appearance={wornAppearance}
           armorId={save.loadout.armorId}
           weaponIds={save.loadout.weaponIds}
           gearIds={save.loadout.gearIds}

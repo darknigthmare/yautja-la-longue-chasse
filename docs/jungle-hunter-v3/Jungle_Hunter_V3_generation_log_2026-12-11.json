@@ -1,0 +1,287 @@
+{
+  "project": "Yautja — La Longue Chasse",
+  "character": "Jungle Hunter 1987",
+  "iteration": "V3",
+  "date": "2026-12-11",
+  "purpose": "Independent missing master views",
+  "summary": {
+    "requested_views": 6,
+    "attempted_views": 6,
+    "images_produced": 1,
+    "refused_views": 5,
+    "files_replaced": 0
+  },
+  "entries": [
+    {
+      "view": "PF",
+      "attempts": 1,
+      "tool": "image_gen__imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset: ONE independent high-resolution portrait sprite for a modular character game.\nCreate a new straight-FRONT portrait of the masked original Jungle Hunter from Predator (1987), showing one head, neck and upper costumed shoulders. The face is level, looking directly toward the viewer, with a quiet neutral pose.\nReference 1 is the existing illustrated portrait: keep its detailed painted finish, grey metal, black dreadlocks and broad continuous helmet faceplate. Reference 2 shows the actual studio helmet on the LEFT: use it to preserve the original forehead, cheek and lower-mask volumes. The studio scene itself must not appear.\nCorrect the emitter unit: exactly THREE small circular lenses arranged as a triangle, one above and two below, on the character's anatomical RIGHT temple, which is image LEFT in this front view. No fourth lens. Keep the rounded smooth forehead, small dark eye openings and continuous integrated lower faceplate; no separate nose or chin ornament. Long black dreads with restrained metal bands fit inside the canvas. Neck and original costume attachments connect naturally; no additional armor or decorations.\nSoft neutral lighting, crisp readable detail, genuine transparent background. One portrait fills its own native high-resolution canvas, ideally 1024x1280 or larger. This is a new drawing, not a crop or enlargement of the reference. No duplicate heads, panels, labels, text, scene, effects or action.",
+      "referenced_image_paths": [
+        "/workspace/scratch/d42423396afe/generated_images/exec-4474c323-c15d-44fd-a385-684bdb2fec24.png",
+        "/workspace/scratch/d42423396afe/references/film/sws_heads.jpg"
+      ],
+      "transparent_background_requested": true,
+      "status": "tool_refused",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID f62bea22-a5b9-4a4c-a047-f2b352e6220e.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "request_id": "f62bea22-a5b9-4a4c-a047-f2b352e6220e",
+      "code": "moderation_blocked",
+      "stage": "output",
+      "categories": [
+        "other"
+      ],
+      "output_file": null,
+      "candidate_file": null,
+      "dimensions": null,
+      "visualCertified1to1": false,
+      "additional_attempt": false,
+      "alternate_provider_used": false,
+      "reference_integrity": [
+        {
+          "file": "/workspace/scratch/d42423396afe/generated_images/exec-4474c323-c15d-44fd-a385-684bdb2fec24.png",
+          "sha256": "46c3beb5afaf6317592b7a16a75588628a318fd924f4cba6ded0e6bce194e932"
+        },
+        {
+          "file": "/workspace/scratch/d42423396afe/references/film/sws_heads.jpg",
+          "sha256": "7c9475cde7b3f2881e65947fbc790f8d6933eedd9e1f706b5e7bc943f459e64f"
+        }
+      ]
+    },
+    {
+      "view": "F34R",
+      "attempts": 1,
+      "tool": "image_gen__imagegen",
+      "prompt": "Use case: stylized-concept.\nAsset: ONE independent full-resolution whole-character sprite for a modular game.\nCreate the masked 1987 Jungle Hunter in a true FRONT THREE-QUARTER view facing image RIGHT: head, chest, pelvis, knees and both feet all rotate together about 45 degrees from straight front. Show the complete figure, helmet to toes, calmly standing with relaxed empty hands. Camera at torso height, minimal perspective distortion, clear margin all around.\nReference 1 is the current front sprite and defines character identity, tall lean proportions and detailed painted finish. Reference 2 shows the actual final 1987 film costume: use its armor shape/count, harness, short leather wrap and original body proportions rather than adding plates. Reference 3 shows the actual studio helmet on its LEFT, defining its smooth domed forehead and broad continuous lower faceplate.\nThe character's anatomical RIGHT side is nearest the viewer. Keep the compact mechanical bracer on that near RIGHT forearm, with all projecting parts fully retracted. The computer and shoulder device remain on anatomical LEFT, the far side; allow natural occlusion instead of relocating them. Computer lid closed, shoulder device inactive. Exactly three small emitter lenses in a triangle on the anatomical RIGHT temple. Black dreadlocks, muted silver-grey metal, ochre spotted bodysuit under black mesh, brown leather. No added armor, symbols or decorations.\nHead and torso must not merely turn over front-facing hips: rotate the entire relaxed stance consistently. Crisp hand-painted 2D game art, diffuse neutral light. One native portrait high-resolution PNG around1024x1536 or larger, true transparent background. No grid, other view, duplicate character, text, scenery, ground shadow, action or effects.",
+      "referenced_image_paths": [
+        "/workspace/scratch/d42423396afe/generated_images/exec-da9ced16-c7ea-41c2-a6ad-3502eb970fee.png",
+        "/workspace/scratch/d42423396afe/references/film/sws_suit_final.jpg",
+        "/workspace/scratch/d42423396afe/references/film/sws_heads.jpg"
+      ],
+      "transparent_background_requested": true,
+      "status": "tool_refused",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 2f6c7d27-00ab-4fe7-af36-03b0773770fd.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "request_id": "2f6c7d27-00ab-4fe7-af36-03b0773770fd",
+      "code": "moderation_blocked",
+      "stage": "output",
+      "categories": [
+        "other"
+      ],
+      "output_file": null,
+      "candidate_file": null,
+      "dimensions": null,
+      "visualCertified1to1": false,
+      "additional_attempt": false,
+      "alternate_provider_used": false,
+      "reference_integrity": [
+        {
+          "file": "/workspace/scratch/d42423396afe/generated_images/exec-da9ced16-c7ea-41c2-a6ad-3502eb970fee.png",
+          "sha256": "ddd4c75dba679a54567b7d79379a5c265fe8a5105177e1375639d38f1a2a6db8"
+        },
+        {
+          "file": "/workspace/scratch/d42423396afe/references/film/sws_suit_final.jpg",
+          "sha256": "e5a6de7abcfc6184f7b901f2f2ae4275b92ba8af402585c2406d760117858535"
+        },
+        {
+          "file": "/workspace/scratch/d42423396afe/references/film/sws_heads.jpg",
+          "sha256": "7c9475cde7b3f2881e65947fbc790f8d6933eedd9e1f706b5e7bc943f459e64f"
+        }
+      ]
+    },
+    {
+      "view": "B34R",
+      "attempts": 1,
+      "tool": "image_gen__imagegen",
+      "prompt": "Create ONE independent full-resolution whole-character game sprite of this same fully costumed Jungle Hunter, in a REAR THREE-QUARTER view facing image RIGHT and away from the viewer. Head, torso, pelvis and feet rotate together about45 degrees from straight back, with the back dominant. The character's anatomical RIGHT rear side is nearest the viewer. Show one entire figure, helmet to toes, calmly standing with relaxed empty hands.\nReference1 defines the illustrated character identity, tall lean proportions, materials and grey/brown palette. Reference2 defines the visible rear backpack, dreadlocks and LEFT shoulder attachment. Use these as different views of the same costume, not as separate panels.\nKeep the shoulder device and wrist computer on anatomical LEFT, the far side; allow natural occlusion instead of relocating them. The near RIGHT wrist has a compact mechanical bracer, all long projecting parts fully retracted. Computer lid closed. The shoulder device points FORWARD along the character's gaze, away from the rear camera; show its rear casing when visible, not an opening aimed backwards. Long black dreadlocks, original grey armor, leather straps, ochre spotted bodysuit and black costume mesh. Preserve reference armor count and silhouette; add no decorations.\nDetailed painted2D game finish, neutral soft lighting, genuine transparent background. One native portrait PNG around1024x1536 or larger, generous margins. No duplicate views, text, grid, scene, ground, effects or action.",
+      "referenced_image_paths": [
+        "/workspace/scratch/d42423396afe/generated_images/exec-da9ced16-c7ea-41c2-a6ad-3502eb970fee.png",
+        "/workspace/scratch/d42423396afe/generated_images/exec-27bab8aa-5ca0-4d38-9c5e-457aa62247bc.png"
+      ],
+      "transparent_background_requested": true,
+      "status": "tool_refused",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 0292e824-31f4-4419-9604-aec742091e77.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "request_id": "0292e824-31f4-4419-9604-aec742091e77",
+      "code": "moderation_blocked",
+      "stage": "output",
+      "categories": [
+        "other"
+      ],
+      "output_file": null,
+      "candidate_file": null,
+      "dimensions": null,
+      "visualCertified1to1": false,
+      "additional_attempt": false,
+      "alternate_provider_used": false,
+      "reference_integrity": [
+        {
+          "file": "/workspace/scratch/d42423396afe/generated_images/exec-da9ced16-c7ea-41c2-a6ad-3502eb970fee.png",
+          "sha256": "ddd4c75dba679a54567b7d79379a5c265fe8a5105177e1375639d38f1a2a6db8"
+        },
+        {
+          "file": "/workspace/scratch/d42423396afe/generated_images/exec-27bab8aa-5ca0-4d38-9c5e-457aa62247bc.png",
+          "sha256": "9b2449d8b83d2fc397f654bd41a72895727925c0bd8bc935cf92a4669e730f0e"
+        }
+      ]
+    },
+    {
+      "view": "B34L",
+      "attempts": 1,
+      "tool": "image_gen__imagegen",
+      "prompt": "Create ONE independent full-resolution whole-character game sprite of this same fully costumed Jungle Hunter, in a REAR THREE-QUARTER view facing image LEFT and away from the viewer. Head, torso, pelvis and feet rotate together about45 degrees from straight back, with the back dominant. The character's anatomical LEFT rear side is nearest the viewer. Show one entire figure, helmet to toes, calmly standing with relaxed empty hands.\nReference1 defines the illustrated character identity, tall lean proportions, materials and grey/brown palette. Reference2 defines the visible rear backpack, dreadlocks and LEFT shoulder attachment. Use these as different views of the same costume, not as separate panels.\nThe shoulder device and wrist computer stay on anatomical LEFT, now the near side and clearly attached to their proper shoulder/forearm. The RIGHT mechanical bracer is on the far arm with every long projecting part fully retracted. Computer lid closed. The shoulder device points FORWARD along the character's gaze, away from the rear camera; show its rear casing when visible, not an opening aimed backwards. Long black dreadlocks, original grey armor, leather straps, ochre spotted bodysuit and black costume mesh. Preserve reference armor count and silhouette; add no decorations.\nDetailed painted2D game finish, neutral soft lighting, genuine transparent background. One native portrait PNG around1024x1536 or larger, generous margins. This is a new drawing of the opposite angle, not a mirrored duplicate. No duplicate views, text, grid, scene, ground, effects or action.",
+      "referenced_image_paths": [
+        "/workspace/scratch/d42423396afe/generated_images/exec-da9ced16-c7ea-41c2-a6ad-3502eb970fee.png",
+        "/workspace/scratch/d42423396afe/generated_images/exec-27bab8aa-5ca0-4d38-9c5e-457aa62247bc.png"
+      ],
+      "transparent_background_requested": true,
+      "status": "tool_refused",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID a588be3f-17d0-4662-8c7a-75162307c339.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "request_id": "a588be3f-17d0-4662-8c7a-75162307c339",
+      "code": "moderation_blocked",
+      "stage": "output",
+      "categories": [
+        "other"
+      ],
+      "output_file": null,
+      "candidate_file": null,
+      "dimensions": null,
+      "visualCertified1to1": false,
+      "additional_attempt": false,
+      "alternate_provider_used": false,
+      "reference_integrity": [
+        {
+          "file": "/workspace/scratch/d42423396afe/generated_images/exec-da9ced16-c7ea-41c2-a6ad-3502eb970fee.png",
+          "sha256": "ddd4c75dba679a54567b7d79379a5c265fe8a5105177e1375639d38f1a2a6db8"
+        },
+        {
+          "file": "/workspace/scratch/d42423396afe/generated_images/exec-27bab8aa-5ca0-4d38-9c5e-457aa62247bc.png",
+          "sha256": "9b2449d8b83d2fc397f654bd41a72895727925c0bd8bc935cf92a4669e730f0e"
+        }
+      ]
+    },
+    {
+      "view": "FPS-OBSERVED",
+      "attempts": 1,
+      "tool": "image_gen__imagegen",
+      "prompt": "Create ONE independent full-resolution character sprite of this same fully costumed Jungle Hunter, seen from an ordinary adult observer's first-person camera at human eye height. The tall character stands calmly several meters in front of the observer, with a slight three-quarter turn. Show his complete figure from helmet to toes in natural perspective, with a modest upward sightline because he is taller than the observer. This is the character observed in the world, not a view of the observer's own hands.\nReference1 defines the existing illustrated character, costume and proportions. Reference2 supplies the rear shoulder support construction if its side is visible. Preserve the same smooth silver-grey helmet, long black dreadlocks, grey plates, black mesh costume over ochre spotted bodysuit, brown leather harness and wrap. Shoulder device and wrist computer remain on anatomical LEFT, compact mechanical bracer on RIGHT. All devices closed, inactive and retracted; no projecting blades, no action and no effects. Hands are empty and relaxed.\nNatural moderate field of view, no fisheye, no dramatic foreshortening. Clear painted2D game-art detail, diffuse neutral light, genuine transparent background. One entire isolated character fills a native portrait image around1024x1536 or larger with clear margins. No second person or foreground hands, scenery, floor, shadow, HUD, text, panels or duplicate views.",
+      "referenced_image_paths": [
+        "/workspace/scratch/d42423396afe/generated_images/exec-da9ced16-c7ea-41c2-a6ad-3502eb970fee.png",
+        "/workspace/scratch/d42423396afe/generated_images/exec-27bab8aa-5ca0-4d38-9c5e-457aa62247bc.png"
+      ],
+      "transparent_background_requested": true,
+      "status": "tool_refused",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID 90acc79c-70b1-4e2b-b297-ab545df889e9.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "request_id": "90acc79c-70b1-4e2b-b297-ab545df889e9",
+      "code": "moderation_blocked",
+      "stage": "output",
+      "categories": [
+        "other"
+      ],
+      "output_file": null,
+      "candidate_file": null,
+      "dimensions": null,
+      "visualCertified1to1": false,
+      "additional_attempt": false,
+      "alternate_provider_used": false,
+      "reference_integrity": [
+        {
+          "file": "/workspace/scratch/d42423396afe/generated_images/exec-da9ced16-c7ea-41c2-a6ad-3502eb970fee.png",
+          "sha256": "ddd4c75dba679a54567b7d79379a5c265fe8a5105177e1375639d38f1a2a6db8"
+        },
+        {
+          "file": "/workspace/scratch/d42423396afe/generated_images/exec-27bab8aa-5ca0-4d38-9c5e-457aa62247bc.png",
+          "sha256": "9b2449d8b83d2fc397f654bd41a72895727925c0bd8bc935cf92a4669e730f0e"
+        }
+      ]
+    },
+    {
+      "view": "CU-FACE",
+      "attempts": 1,
+      "tool": "image_gen__imagegen",
+      "prompt": "Create ONE independent native high-resolution game portrait of the original1987 Jungle Hunter without his helmet. Show a calm, intact head and neck in a neutral frontal portrait. Use the actual studio creature head on the RIGHT of the supplied photograph as the anatomical reference; the workshop, stand and other helmet must not appear.\nAccurately retain the original broad cranial shape, mottled ivory/ochre/brown skin, deeply set small alien eyes, ridged brow and four external jaw mandibles folded naturally in their resting position around the mouth. The face is quiet and relaxed, with no open roar. Preserve clearly nonhuman anatomy: no human nose, human lips or human external ears. Long black dreadlocks with restrained metal bands remain attached naturally, with a small section of the original neck wrap below. The face and neck connect as an intact living character.\nDetailed clean painted2D game-art rendering, fine readable surface detail and neutral diffuse lighting. The single head fills its own square high-resolution transparent canvas, ideally1536x1536 or larger native square resolution, with margins around crown and dreads. No alternate heads, labels, writing, grid, scene, dramatic effects, injury or action.",
+      "referenced_image_paths": [
+        "/workspace/scratch/d42423396afe/references/film/sws_heads.jpg"
+      ],
+      "transparent_background_requested": true,
+      "status": "generated_review_required",
+      "output_file": "/workspace/scratch/d42423396afe/generated_images/exec-f368c037-125d-4046-9090-da8991ebe81d.png",
+      "candidate_file": "/tmp/jh87-v3-art/candidates/JH87_CU_FACE_unmasked_neutral_v003_candidate.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "visualCertified1to1": false,
+      "additional_attempt": false,
+      "alternate_provider_used": false,
+      "reference_integrity": [
+        {
+          "file": "/workspace/scratch/d42423396afe/references/film/sws_heads.jpg",
+          "sha256": "7c9475cde7b3f2881e65947fbc790f8d6933eedd9e1f706b5e7bc943f459e64f"
+        }
+      ],
+      "native_png_check": {
+        "file": "/workspace/scratch/d42423396afe/generated_images/exec-f368c037-125d-4046-9090-da8991ebe81d.png",
+        "width": 1254,
+        "height": 1254,
+        "channels": 4,
+        "format": "png",
+        "input_has_alpha": true,
+        "bytes": 2810389,
+        "sha256": "af9809868c93ba272f9c4c010487691d642d8c529c5665a1c5cf9aa449d12493",
+        "alpha": {
+          "min": 0,
+          "max": 255,
+          "fully_transparent": 362250,
+          "partially_transparent": 1209224,
+          "fully_opaque": 1042,
+          "dominant_nonzero": [
+            {
+              "a": 252,
+              "n": 878924
+            },
+            {
+              "a": 251,
+              "n": 153957
+            },
+            {
+              "a": 253,
+              "n": 88688
+            },
+            {
+              "a": 1,
+              "n": 20654
+            },
+            {
+              "a": 250,
+              "n": 14865
+            }
+          ]
+        },
+        "modified": false,
+        "resized": false
+      },
+      "state": "unmasked_neutral_folded_mandibles",
+      "independent_generation": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "copy_byte_identical": true,
+      "visual_review": {
+        "status": "candidate_review_required",
+        "observed": [
+          "One frontal intact head and neck, four folded outer mandibles visible.",
+          "Alien morphology without a projecting human nose or human external ears.",
+          "Black dreadlocks, mottled ochre/brown skin, grey neck-wrap details."
+        ],
+        "open_points": [
+          "Exact1987 cranial/mandibular proportions need source comparison before approval.",
+          "Crown and dread tips have tight canvas margins.",
+          "Native alpha mostly252/255, with low-alpha fringe residues; original preserved.",
+          "Portrait head-and-neck has not been aligned to a full-body rig or perspective.",
+          "No semantic recoloring masks or detachable facial layers generated."
+        ],
+        "portrait_only": true,
+        "full_body_head_attachment_validated": false,
+        "material_masks_available": false,
+        "game_tested": false
+      }
+    }
+  ]
+}

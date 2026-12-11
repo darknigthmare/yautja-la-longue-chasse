@@ -1,4 +1,6 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
 import ActionGlyphV200 from "./ActionGlyphV200";
 import {homeworldLandmarkLabel,homeworldRegionNames,YAUTJA_HOME_CITY,yautjaLocalLabel} from './systems/yautjaPlaceNames';
@@ -245,6 +247,7 @@ function pointInCurrentSpace(actor: { x: number; y: number }, room: HomeworldInt
 }
 
 export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, suspended, navigation, welcome, onProgress: persistProgress, onAdjutantAppointment, recoveryStorage, ephemeralSession = false, onService, kennelLockedByHunt = false, onKennelActionV147, onKennelHarnessForgeV18, onReturnShip, onExpedition, onNotify, onYouthTraining, onChildhoodSound, onChildhoodCeremonyAudio, onSoloV66, onSoloV67, onRegionalLoopM014, regionalLoopM014Admission, onSoloV68, onSoloV69, onSoloV70, onSoloV90, onRegionV68, onMinorArcsV160, arrivalV67, onRegionHuntV1, regionHuntIdsV1, onBadlandsCoastV1, onAmengiCampaignV1 }: HomeworldHubProps) {
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   const [initialLocationV77] = useState(() => resolveCargoArrivalV108(save.homeworld.locationV77,save.createdAt,save.homeworld.cargoV108,{cartographyV104:save.homeworld.cartographyV104,cartographyV105:save.homeworld.cartographyV105,archiveV106:save.homeworld.archiveV106,archiveComparisonV107:save.homeworld.archiveComparisonV107}));
   const [upgradeRecoveryPendingV112,setUpgradeRecoveryPendingV112]=useState(()=>!initialLocationV77.migrationBackup&&homeworldGeometryRecoveryRequiredV112(save.homeworld.locationV77,save.createdAt,homeworldGeometryRecoveryLedgersV112(save.homeworld)));
   const upgradeRecoveryPendingRefV112=useRef(upgradeRecoveryPendingV112);
@@ -1867,7 +1870,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
   };
   const youthServiceLocked = youthWelcome && !!selectedPoint?.service && ["armory", "customization", "training", "medbay", "pit"].includes(selectedPoint.service);
   const title = dialog?.recoveryV111 ? 'Restaurer un point extérieur conservé' : dialog?.archivePlaqueV109 ? HOMEWORLD_ARCHIVE_PLAQUE_V109.npcName : dialog?.cargoV108 ? 'Intendante · lots et passage du quai' : dialog?.archiveComparisonV107 ? dialog.archiveComparisonV107.at==='table'?'Comparaison · objet C et contexte':'Archiviste · étude située' : dialog?.archiveV106 ? HOMEWORLD_ARCHIVE_V106.npcName : dialog?.cartographyObservationV105 ? 'Relevé depuis le point haut' : dialog?.cartographyV104 ? HOMEWORLD_CARTOGRAPHY_V104.npcName : dialog?.cntlipSiteId ? 'C’ntlip · réception originale du clan' : dialog?.navigation ? "Navigation de la cité" : selectedStreetContactV100?.role ?? selectedResidentV68?.role ?? (youthWelcome && selectedNpc?.id === "hunt-king" ? "Accueil du chef du clan" : youthWelcome && selectedPoint?.kind === "ship" ? "Quais du clan" : selectedNpc?.name ?? (selectedRegionNames ? yautjaLocalLabel(selectedRegionNames.region) : selectedPoint?.label) ?? "La Couronne de Cendres");
-  const heroPlate = youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69 : homeworldHeroPlate(save.appearance.presetId);
+  const heroPlate = youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69 : homeworldHeroPlate(wornAppearance.presetId);
   const actorSpeed = Math.hypot(actor.vx, actor.vy);
   const youthSpeedV74 = Math.hypot(youthMotionV74.velocity.x, youthMotionV74.velocity.y);
   const heroBob = !youthWelcome && heroPlate.status !== "custom-modular-body" && actorSpeed > 5 ? Math.sin(phase * 11) * 1.5 : 0;
@@ -1922,7 +1925,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
       : twilightAction ? TWILIGHT_LABELS_O6[twilightAction] : workshopLabel) ??
     youthCityPlaceAction?.label ?? saarMark?.label ?? streetAction?.label ?? (nearbyPlaqueActionV109?nearbyPlaqueActionV109.label:nearbyPlaqueHostV109?'Archiviste · plaque K-17':nearbyCargoActionV108?nearbyCargoActionV108.label:nearbyCargoHostV108?'Intendante · répartir les lots':nearbyComparisonActionV107?nearbyComparisonActionV107.label:nearbyComparisonHostV107?'Archiviste · preuve située':nearbyArchiveActionV106?nearbyArchiveActionV106.label:nearbyArchivistV106?'Archiviste · dossiers séparés':nearbyConnectorV77 ? connectorLabelV83 : indoorTarget?.kind === "exit" ? "Sortir vers la cité" : atCoordinationGateM028 ? coordinationPromptM028 : atAdjutantWorkshopM029 ? "Poser le relais du convoi" : highPointAvailableV105&&progress.cartographyV105?.receipt?.phase==='observing'?'Comparer les repères du viaduc':nearbyCntlipHostV77?`Halte · ${nearbyCntlipHostV77.name}` : nearbyCartographerV104?'Cartographe · liaison du port':nearestDoor ? `Entrer · ${homeworldLandmarkLabel(nearestDoor.id, nearestDoor.label)}` : nearestLabel ?? (nearbyResidentV68 ? `Parler · ${nearbyResidentV68.role}` : nearbyStreetContactV100?`Parler · ${nearbyStreetContactV100.role}`:null));
   const heroPlacement = !youthWelcome && heroPlate.status === "custom-modular-body"
-    ? userHunterVariantGroundPlacement(save.appearance) ?? homeworldModularPlacementV64(save.appearance.bodyMorphId, save.appearance.headStyleId)
+    ? userHunterVariantGroundPlacement(wornAppearance) ?? homeworldModularPlacementV64(wornAppearance.bodyMorphId, wornAppearance.headStyleId)
     : homeworldPortraitPlacementV64(heroPlate.plateId, heroPlate.src, youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69.physicalHeight : 100);
 
   const archivistPausedV111=cargoMigrationPendingV108||suspended||paused||inactive||!motionAssetsV74.ready;
@@ -1995,7 +1998,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
         <div className={styles.hero} data-homeworld-actor="true" data-homeworld-depth-layer-v81="1" data-homeworld-level-v77={levelIdV77} data-homeworld-elevation-v77={elevationV77.toFixed(3)} data-x={Math.round(actor.x)} data-y={Math.round(actor.y)} data-moving={(youthWelcome ? youthSpeedV74 : actorSpeed) > 5} data-homeworld-running-v81={!blocked && Math.hypot(actor.vx / HOMEWORLD_ACTOR.walkSpeed, actor.vy / HOMEWORLD_ACTOR.depthSpeed) > 1.01} data-facing={actor.facing} data-youth-distance-v74={youthWelcome ? youthMotionV74.distanceWorld.toFixed(3) : undefined} style={{ transform: `translate(${projectedActor.x}px,${projectedActor.y + heroBob}px)`, zIndex: interior ? Math.round(actor.y) : homeworldSceneDepthV78(actor.y,elevationV77) }}>
           <span className={styles.heroVisual} style={youthWelcome ? { transform: "none" } : undefined}>
           {youthWelcome ? (motionAssetsV74.ready ? <HomeworldYouthMotionV74 reducedMotion={reducedMotionV77} trainingKey={trainingKey} seconds={phase} moving={youthSpeedV74 > 5} velocity={youthMotionV74.velocity} lastDirection={youthMotionV74.direction} distanceWorld={youthMotionV74.distanceWorld} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} /> : <HomeworldYouthMotionV72 trainingKey={trainingKey} seconds={0} moving={false} facing={actor.facing} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} />) : heroPlate.status === "custom-modular-body" ? <HomeworldModularHunter animated worldMorphology className={styles.heroPlate}
-            style={heroPlacement ? { inset: "auto", ...heroPlacement } : undefined} morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={save.appearance} dreadAngles={dreadAngles} motionPhase={phase} speed={actorSpeed} distanceWorld={youthMotionV74.distanceWorld} reducedMotion={reducedMotionV77}
+            style={heroPlacement ? { inset: "auto", ...heroPlacement } : undefined} morphId={wornAppearance.bodyMorphId} dreadStyleId={wornAppearance.dreadStyleId} appearance={wornAppearance} dreadAngles={dreadAngles} motionPhase={phase} speed={actorSpeed} distanceWorld={youthMotionV74.distanceWorld} reducedMotion={reducedMotionV77}
             showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={gauntletVariantId} /> : <img
             className={styles.heroPlate}
             style={heroPlacement ? { inset: "auto", ...heroPlacement } : undefined}
@@ -2473,7 +2476,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
       </div>
     </div>}
     {realtimeM039 && <Suspense fallback={<p role="status">Le quai se prépare…</p>}>
-      <HomeworldReturnRealtimeM039 places={realtimeM039.places} loadout={save.loadout} inventory={save.inventory} appearance={save.appearance}
+      <HomeworldReturnRealtimeM039 places={realtimeM039.places} loadout={save.loadout} inventory={save.inventory} appearance={wornAppearance}
         difficulty={save.settings.difficultyId} controlBindings={save.settings.controlBindings} huntAccessibility={save.settings.huntAccessibility}
         reducedGore={save.settings.reducedGore} screenShake={save.settings.screenShake} highContrastVision={save.settings.highContrastVision}
         onComplete={completeHomeworldReturnRealtimeM039} onExit={() => setRealtimeM039(null)} />

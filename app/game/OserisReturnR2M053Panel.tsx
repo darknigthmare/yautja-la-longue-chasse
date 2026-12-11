@@ -1,6 +1,8 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
-import { useEffect, useRef, useState } from 'react';
+import { useMemo, useEffect, useRef, useState } from 'react';
 import type { SaveGame } from './types';
 import HomeworldModularHunter from './HomeworldModularHunter';
 import { OSERIS_RETURN_TERRAIN_R2_M053 as terrain, oserisReturnView, oserisSurveyTrail, type OserisReturnOrder, type OserisReturnRecord } from './systems/oserisReturnR2M053';
@@ -21,6 +23,7 @@ export default function OserisReturnR2M053Panel({ save, record, disabled, onOrde
   onOrder(order: OserisReturnOrder): void;
 }) {
   const orders = record?.orders ?? [];
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   const view = oserisReturnView(orders);
   const [showOld, setShowOld] = useState(true);
   const trail = oserisSurveyTrail(orders);
@@ -57,8 +60,8 @@ export default function OserisReturnR2M053Panel({ save, record, disabled, onOrde
       {orders.includes('place-markers') && <><span className={styles.marker} style={{ left: left(terrain.trench.x + 20), top: top(terrain.trench.y) }} />
         <span className={styles.marker} style={{ left: left(terrain.trench.x + terrain.trench.width - 50), top: top(terrain.trench.y) }} /></>}
       <span className={styles.hunter} style={{ left: left(view.position.x), top: top(view.position.y) }}>
-        <HomeworldModularHunter morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId}
-          appearance={save.appearance} showArmor armorId={save.loadout.armorId} />
+        <HomeworldModularHunter morphId={wornAppearance.bodyMorphId} dreadStyleId={wornAppearance.dreadStyleId}
+          appearance={wornAppearance} showArmor armorId={save.loadout.armorId} />
       </span>
     </div>}
     {trail.length > 0 && !view.complete && <div className={styles.actions}>

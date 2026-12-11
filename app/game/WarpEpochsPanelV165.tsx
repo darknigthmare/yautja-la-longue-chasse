@@ -1,4 +1,6 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
 /* eslint-disable @next/next/no-img-element -- keep the original transparent source image */
 import { LastLooksPanel } from "./LastLooksPanel";
@@ -84,6 +86,7 @@ function WarpVillage({ record, inBranch, eligible, onOrder }: {
 }
 
 export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSound, shipContext = { personalShipAvailable: false }, onPersist, onClose }: WarpEpochsPanelV165Props) {
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   // V167 : un ancien dossier `tantalusV164` est relu dans l'état Warp commun.
   const merged = useMemo(() => mergeLegacyTantalusV167(save.warpEpochsV165, save.tantalusV164, save.createdAt), [save]);
   const state = useMemo(() => merged.state ?? normalizeWarpEpochsV165(save.warpEpochsV165, save.createdAt) ?? createWarpEpochsV165(save.createdAt), [merged, save]);
@@ -116,7 +119,7 @@ export default function WarpEpochsPanelV165({ save, createYautjaVocalAudio, onSo
       <Suspense fallback={<p className={styles.notice} role="status">Ouverture du seuil…</p>}>
         <HuntCanvas createYautjaVocalAudio={createYautjaVocalAudio} onSound={onSound} mission={huntMission} encounterRun={branchVisitV165(state, "W-02").huntRuns}
           loadout={save.loadout} inventory={save.inventory} explorationProgress={save.exploration}
-          appearance={save.appearance} difficulty={save.settings.difficultyId} controlBindings={save.settings.controlBindings}
+          appearance={wornAppearance} difficulty={save.settings.difficultyId} controlBindings={save.settings.controlBindings}
           huntAccessibility={save.settings.huntAccessibility} reducedGore={save.settings.reducedGore}
           screenShake={save.settings.screenShake} highContrastVision={save.settings.highContrastVision}
           onFinish={result => finishHunt(result, false)} onAbort={result => finishHunt(result, true)} />

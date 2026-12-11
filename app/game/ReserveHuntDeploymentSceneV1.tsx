@@ -1,14 +1,16 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
 /* Registered game art keeps its native atlas framing and transparent edges. */
 /* eslint-disable @next/next/no-img-element */
 
-import type { CSSProperties, ReactNode } from "react";
+import { useMemo, type CSSProperties, type ReactNode } from "react";
 import HunterRigPreview from "./HunterRigPreview";
 import { solveHunterRig, type HunterRigFrame } from "./hunterRig";
 import { sampleYautjaFaceV267 } from "./facialPerformanceV267";
 import { reserveArtNativeFrameStyleV1 } from "./reserveArtFrameV1";
-import type { SaveGame, WeaponId } from "./types";
+import type { HunterAppearance, SaveGame, WeaponId } from "./types";
 import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from "./systems/planetInsertion";
 import { mobilitySourceArt } from "./systems/mobility/sourceArt";
 import companions from "./data/companionCatalogueV56.json";
@@ -80,7 +82,7 @@ function supportArt(actor: ReserveFieldSupportV1, save: SaveGame): ReserveArtV1 
   return original ? { src: original.src, kind: "image" } : entry ? { src: entry.imagePath, kind: "image" } : null;
 }
 
-function ActorBody({ event, field, save, reducedMotion, speed }: { event: Event; field: ReserveHuntFieldV1; save: SaveGame; reducedMotion: boolean; speed: number }) {
+function ActorBody({ event, field, save, appearance, reducedMotion, speed }: { event: Event; field: ReserveHuntFieldV1; save: SaveGame; appearance: HunterAppearance; reducedMotion: boolean; speed: number }) {
   const airborne = event.phase === "waiting" || event.phase === "freefall" || event.phase === "braking";
   const age = field.tick - event.landTick;
   const verticalVelocity = Math.max(0, (reserveHuntDeploymentHeightV1(event, field.tick - 1) - event.height) * 30);
@@ -88,14 +90,14 @@ function ActorBody({ event, field, save, reducedMotion, speed }: { event: Event;
     const standard = field.draft.equipment === "standard";
     const weaponIds: readonly WeaponId[] = standard ? field.loadout.weaponIds : field.draft.equipment === "blades" ? ["wristblades"] : [];
     const landing = !airborne && age < 36 && !reducedMotion;
-    return <HunterRigPreview appearance={save.appearance} armorId={field.loadout.armorId} weaponIds={weaponIds}
+    return <HunterRigPreview appearance={appearance} armorId={field.loadout.armorId} weaponIds={weaponIds}
       gearIds={standard ? field.loadout.gearIds : []} size={132} facing={field.player.facing}
-      showArmor={standard} showGauntlet={standard} maskWorn={standard && save.appearance.biomaskId !== null}
+      showArmor={standard} showGauntlet={standard} maskWorn={standard && appearance.biomaskId !== null}
       label={`${save.profile.hunterName} · ${standard ? "équipement personnel" : field.draft.equipment === "blades" ? "lames seules" : "sans armes, armure ni appareils"}`}
       pose={airborne ? "fall" : "idle"} phase={reducedMotion || landing ? 0 : field.tick / 18} speed={0}
       verticalVelocity={verticalVelocity} bladesExtended={false} aiming={false}
       gauntletOpen={standard && landing && age >= 15 && age < 28}
-      facePerformance={sampleYautjaFaceV267({ morph: save.appearance.bodyMorphId, now: field.tick / 30, reduceMotion: reducedMotion })}
+      facePerformance={sampleYautjaFaceV267({ morph: appearance.bodyMorphId, now: field.tick / 30, reduceMotion: reducedMotion })}
       rigFrame={landing ? reserveDeploymentLandingFrameV1(age, field.player.facing, standard) : undefined}
       rigFrameSource={landing ? "locomotion" : undefined} />;
   }
@@ -162,6 +164,7 @@ function LandingDust({ age, reducedMotion, heavy }: { age: number; reducedMotion
 }
 
 export default function ReserveHuntDeploymentSceneV1({ field, save, readout, viewport, paused, reducedMotion, handoff, ground, actorSpeeds = {}, onSkip }: ReserveHuntDeploymentScenePropsV1) {
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   const scene = reserveHuntSceneV2(field.worldId, readout.focusSceneId);
   if (!readout.enabled || !readout.active || !scene || !field.hybrid) return null;
   const bounds = reserveSceneBoundsV2(scene), tick = field.tick;
@@ -229,7 +232,7 @@ export default function ReserveHuntDeploymentSceneV1({ field, save, readout, vie
           <span className={styles.landingPoint} style={{ opacity: airborne ? .4 : 0 }} />
           <div className={styles.body} data-deployment-body={event.id} style={{ bottom: visualHeight, transform: `translateX(-50%) rotate(${sway}deg)` }}>
             <Transport event={event} tick={tick} reducedMotion={reducedMotion} />
-            <ActorBody event={event} field={field} save={save} reducedMotion={reducedMotion} speed={actorSpeeds[event.id] ?? 0} />
+            <ActorBody event={event} field={field} save={save} appearance={wornAppearance} reducedMotion={reducedMotion} speed={actorSpeeds[event.id] ?? 0} />
           </div>
           <span className={styles.actorName} style={{ top: 13 - visualHeight }}>{name}<small>{PHASE_NAMES[event.phase]}</small></span>
           <div className={styles.impactOrigin} style={{ left: landing.x - point.x, top: landing.y - point.y }}><LandingDust age={age} reducedMotion={reducedMotion} heavy={event.transport === "heavy"} /></div>

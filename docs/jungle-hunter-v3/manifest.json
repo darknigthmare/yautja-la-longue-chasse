@@ -1,0 +1,841 @@
+{
+  "project": "Yautja — La Longue Chasse",
+  "title": "Jungle Hunter — sprites indépendants V3",
+  "version": "V3",
+  "date": "2026-12-11",
+  "note": "13 masters indépendants, 12 cadrages illustrés sur 17. Études aplaties à revoir ; couleurs et équipements sélectionnés ne sont pas appliqués à ces images. Les 4 calques et preuves V2 sont hérités sans modification.",
+  "states": {
+    "equipped_blades_extended_v04": "Équipé, lames déployées — face V04",
+    "equipped_blades_extended_v02": "Équipé, lames déployées — face V02",
+    "equipped_blades_side_error": "Équipé, latéralité à corriger",
+    "neutral_panel_visible": "Neutre, panneau visible",
+    "neutral_retracted": "Neutre, lames rétractées",
+    "neutral_high_view": "Neutre, vue plongeante",
+    "masked_portrait": "Portrait masqué",
+    "backpack_detail": "Détail du support dorsal",
+    "left_computer_closed": "Bras gauche, ordinateur fermé",
+    "zenithal_v03": "Dessus — révision V03",
+    "unmasked_neutral_v003": "Visage démasqué, mandibules au repos — V003"
+  },
+  "views": [
+    {
+      "id": "SR",
+      "label": "Profil droit",
+      "status": "needs_correction",
+      "notes": "Master individuel présent ; corrections/revue requises, pas de validation moteur.",
+      "source_count": 1,
+      "source_asset_ids": [
+        "v2_img_SR_r2"
+      ]
+    },
+    {
+      "id": "SL",
+      "label": "Profil gauche",
+      "status": "needs_correction",
+      "notes": "Master individuel présent ; corrections/revue requises, pas de validation moteur.",
+      "source_count": 1,
+      "source_asset_ids": [
+        "v2_img_SL"
+      ]
+    },
+    {
+      "id": "F",
+      "label": "Face",
+      "status": "needs_correction",
+      "notes": "Master individuel présent ; corrections/revue requises, pas de validation moteur.",
+      "source_count": 2,
+      "source_asset_ids": [
+        "v2_img_F_r4",
+        "v2_img_F_r2"
+      ]
+    },
+    {
+      "id": "B",
+      "label": "Dos",
+      "status": "needs_correction",
+      "notes": "Master individuel présent ; corrections/revue requises, pas de validation moteur.",
+      "source_count": 1,
+      "source_asset_ids": [
+        "v2_img_B"
+      ]
+    },
+    {
+      "id": "F34R",
+      "label": "Trois-quarts avant droit",
+      "status": "blocked",
+      "notes": "Aucun master indépendant livré. Une tentative V3 a été refusée par le service ; aucune image de substitution.",
+      "source_count": 0,
+      "source_asset_ids": []
+    },
+    {
+      "id": "F34L",
+      "label": "Trois-quarts avant gauche",
+      "status": "needs_correction",
+      "notes": "Master individuel présent ; corrections/revue requises, pas de validation moteur.",
+      "source_count": 1,
+      "source_asset_ids": [
+        "agent_F34L"
+      ]
+    },
+    {
+      "id": "B34R",
+      "label": "Trois-quarts arrière droit",
+      "status": "blocked",
+      "notes": "Aucun master indépendant livré. Une tentative V3 a été refusée par le service ; aucune image de substitution.",
+      "source_count": 0,
+      "source_asset_ids": []
+    },
+    {
+      "id": "B34L",
+      "label": "Trois-quarts arrière gauche",
+      "status": "blocked",
+      "notes": "Aucun master indépendant livré. Une tentative V3 a été refusée par le service ; aucune image de substitution.",
+      "source_count": 0,
+      "source_asset_ids": []
+    },
+    {
+      "id": "T",
+      "label": "Dessus zénithal",
+      "status": "needs_correction",
+      "notes": "Master individuel présent ; corrections/revue requises, pas de validation moteur.",
+      "source_count": 1,
+      "source_asset_ids": [
+        "v2_img_T_r3"
+      ]
+    },
+    {
+      "id": "T25",
+      "label": "Plongée 2.5D",
+      "status": "needs_correction",
+      "notes": "Master individuel présent ; corrections/revue requises, pas de validation moteur.",
+      "source_count": 1,
+      "source_asset_ids": [
+        "v2_img_T25_r2"
+      ]
+    },
+    {
+      "id": "PF",
+      "label": "Portrait face",
+      "status": "blocked",
+      "notes": "Aucun master indépendant livré. Une tentative V3 a été refusée par le service ; aucune image de substitution.",
+      "source_count": 0,
+      "source_asset_ids": []
+    },
+    {
+      "id": "P34",
+      "label": "Portrait trois-quarts",
+      "status": "needs_correction",
+      "notes": "Master individuel présent ; corrections/revue requises, pas de validation moteur.",
+      "source_count": 1,
+      "source_asset_ids": [
+        "v2_img_P34"
+      ]
+    },
+    {
+      "id": "CU-FACE",
+      "label": "Gros plan visage",
+      "status": "review_pending",
+      "notes": "Nouveau master individuel V3 présent ; portrait démasqué à revoir, aucune pièce ou recoloration matérielle validée.",
+      "source_count": 1,
+      "source_asset_ids": [
+        "v3_img_CU_FACE_v003"
+      ]
+    },
+    {
+      "id": "CU-ARM",
+      "label": "Gros plan bras",
+      "status": "needs_correction",
+      "notes": "Master individuel présent ; corrections/revue requises, pas de validation moteur.",
+      "source_count": 1,
+      "source_asset_ids": [
+        "agent_CU_ARM"
+      ]
+    },
+    {
+      "id": "CU-BACK",
+      "label": "Gros plan dos",
+      "status": "needs_correction",
+      "notes": "Master individuel présent ; corrections/revue requises, pas de validation moteur.",
+      "source_count": 1,
+      "source_asset_ids": [
+        "v2_img_CU_BACK"
+      ]
+    },
+    {
+      "id": "FPS-PLAYER",
+      "label": "FPS joueur",
+      "status": "needs_correction",
+      "notes": "Master individuel présent ; corrections/revue requises, pas de validation moteur.",
+      "source_count": 1,
+      "source_asset_ids": [
+        "v2_img_FPS"
+      ]
+    },
+    {
+      "id": "FPS-OBSERVED",
+      "label": "Personnage observé en FPS",
+      "status": "blocked",
+      "notes": "Aucun master indépendant livré. Une tentative V3 a été refusée par le service ; aucune image de substitution.",
+      "source_count": 0,
+      "source_asset_ids": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "v2_img_F_r4",
+      "view": "F",
+      "state": "equipped_blades_extended_v04",
+      "label": "Face V04 — casque révisé",
+      "file": "masters/JH87_F_equipped_blades_extended_v04.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "ddd4c75dba679a54567b7d79379a5c265fe8a5105177e1375639d38f1a2a6db8",
+      "generation_id": "exec-da9ced16-c7ea-41c2-a6ad-3502eb970fee",
+      "status": "needs_correction",
+      "notes": "Continuité du biomask améliorée à partir du portrait P34. Plaques encore trop régulières ; nombre/forme des émetteurs et fidélité globale restent à vérifier. Version distincte du F V02 des tests de lames.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.v2_img_F_r4",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "v2_img_F_r2",
+      "view": "F",
+      "state": "equipped_blades_extended_v02",
+      "label": "Face V02 — source du pilote de lames",
+      "file": "masters/JH87_F_equipped_blades_extended_v02.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "e484ae9fa4f1d90fa617481f821108be4ffac549f767eefa908b356b44a22e60",
+      "generation_id": "exec-301b0984-a69e-4f65-b3ee-e14168e48e9a",
+      "status": "needs_correction",
+      "notes": "Masque et empilement des plaques trop interprétés ; triade peu lisible. Latéralité générale de face cohérente.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.v2_img_F_r2",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "v2_img_B",
+      "view": "B",
+      "state": "equipped_blades_side_error",
+      "label": "Dos — candidat à corriger",
+      "file": "masters/JH87_B_equipped_blades_side_error.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "078a298a88845a9af9942f7116d6dc2781aa953f938859b11e2068e22d9a5102",
+      "generation_id": "exec-156cf029-7a23-4109-bea0-e5ac7de667f2",
+      "status": "needs_correction",
+      "notes": "Lames placées sur le bras gauche au lieu du droit ; orientation du canon vers l’arrière à corriger. Aucune correction par miroir global.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.v2_img_B",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "v2_img_FPS",
+      "view": "FPS-PLAYER",
+      "state": "neutral_panel_visible",
+      "label": "FPS joueur — panneau visible",
+      "file": "masters/JH87_FPS_PLAYER_neutral_panel_visible_master.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "9dde67936b413bd8bc93b34a0bf052ebd3f236f6f6e209811804fc8b751cad88",
+      "generation_id": "exec-9c7c36ff-3bbc-48c7-8c06-b20be31a036f",
+      "status": "needs_correction",
+      "notes": "Perspective des mains exploitable pour revue ; commandes visibles, état différent d’un couvercle fermé. Anatomie et boîtiers non certifiés1:1.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.v2_img_FPS",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "v2_img_SL",
+      "view": "SL",
+      "state": "neutral_panel_visible",
+      "label": "Profil gauche",
+      "file": "masters/JH87_SL_neutral_panel_visible.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "998c77910b491e95f96a9a3cb53b89188dcd6df5a294e329315af582e79ad247",
+      "generation_id": "exec-5d9f12ec-b322-4766-abc6-072dab654915",
+      "status": "needs_correction",
+      "notes": "Profil gauche distinct ; canon et ordinateur côté proche cohérents. Masque/plaques hérités de F, panneau visible et triade à corriger.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.v2_img_SL",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "v2_img_SR_r2",
+      "view": "SR",
+      "state": "neutral_retracted",
+      "label": "Profil droit",
+      "file": "masters/JH87_SR_neutral_retracted.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "0be7243c828c8e95b57dbf7898ee95949513c97fb13688521349c2d70ddfbf2f",
+      "generation_id": "exec-85afe7f8-576f-4a76-b428-b91d3164bfd4",
+      "status": "needs_correction",
+      "notes": "Profil droit redessiné séparément ; canon lointain occulté. Géométrie du bracelet droit, masque et plaques à confronter aux références.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.v2_img_SR_r2",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "v2_img_T25_r2",
+      "view": "T25",
+      "state": "neutral_high_view",
+      "label": "Plongée 2.5D",
+      "file": "masters/JH87_T25_neutral_high_view.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "811e292c1df5054ed63d6c683f3dd3c4131dc4b433833cfbf3777b1ab37c8497",
+      "generation_id": "exec-dbb5dfd3-718e-46ba-ad07-6c286d33941b",
+      "status": "needs_correction",
+      "notes": "Plongée présente ; élévation exacte de caméra non mesurée. Masque/plaques et état de l’ordinateur à corriger avant export.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.v2_img_T25_r2",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "v2_img_P34",
+      "view": "P34",
+      "state": "masked_portrait",
+      "label": "Portrait trois-quarts masqué",
+      "file": "masters/JH87_P34_masked_portrait.png",
+      "width": 1122,
+      "height": 1402,
+      "sha256": "46c3beb5afaf6317592b7a16a75588628a318fd924f4cba6ded0e6bce194e932",
+      "generation_id": "exec-4474c323-c15d-44fd-a385-684bdb2fec24",
+      "status": "needs_correction",
+      "notes": "Forme du masque plus proche des photographies d’atelier. L’émetteur montre quatre ouvertures au lieu d’une triade ; harmonisation avec corps à faire.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.v2_img_P34",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "v2_img_CU_BACK",
+      "view": "CU-BACK",
+      "state": "backpack_detail",
+      "label": "Gros plan du dos et du support",
+      "file": "masters/JH87_CU_BACK_backpack_detail.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "9b2449d8b83d2fc397f654bd41a72895727925c0bd8bc935cf92a4669e730f0e",
+      "generation_id": "exec-27bab8aa-5ca0-4d38-9c5e-457aa62247bc",
+      "status": "needs_correction",
+      "notes": "Arrière du canon et support lisibles. Géométrie du pack et plaques encore interprétées ; cadrage/dreads proches des limites, source non certifiée.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.v2_img_CU_BACK",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "agent_CU_ARM",
+      "view": "CU-ARM",
+      "state": "left_computer_closed",
+      "label": "Gros plan bras gauche — ordinateur fermé",
+      "file": "masters/JH87_CU_ARM_left_computer_closed.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "04df5f99a584736e5b16af9d65409be264623f1069d6a0b7416a242750c996b1",
+      "generation_id": "exec-21ddd090-57ba-417b-813f-ca564bf80599",
+      "status": "needs_correction",
+      "notes": "Quatre doigts/griffes apparents ; anatomie à vérifier/corriger. Ensemble bras + boîtier, aucun calque de boîtier isolé.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.agent_CU_ARM",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "agent_F34L",
+      "view": "F34L",
+      "state": "neutral_retracted",
+      "label": "Trois-quarts avant gauche",
+      "file": "masters/JH87_F34L_neutral_retracted.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "9ded555fb529e71c40850c0dea17fcc62cde736424cbd07dd71400c2773ad271",
+      "generation_id": "exec-d9423a6b-b03c-40ab-a8ea-8b1740befc53",
+      "status": "needs_correction",
+      "notes": "Tête et torse tournés, mais bassin/jambes trop frontaux. Angle45° non validé, états des bracelets à corriger.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.agent_F34L",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "v2_img_T_r3",
+      "view": "T",
+      "state": "zenithal_v03",
+      "label": "Dessus zénithal V03",
+      "file": "masters/JH87_T_zenithal_v03.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "a56523959821b3490462466f28e28a8848e597c4614428617ee29fd33cfebf8f",
+      "generation_id": "exec-ca115f73-3fe1-4948-9d6f-ddf5e44cef93",
+      "status": "needs_correction",
+      "notes": "Projection zénithale nettement corrigée, face et torse occultés. Canon semblant pointer vers l’arrière à corriger ; forme du masque/plaques non certifiée.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      },
+      "source_version": "V2",
+      "runtime_source_version": "independent-v2-20261211",
+      "runtime_asset_id": "jh87.master.v2_img_T_r3",
+      "design_id": "character.yautja.jungle_hunter",
+      "kind": "flattened-study",
+      "readiness": "unreviewed",
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": []
+    },
+    {
+      "id": "v3_img_CU_FACE_v003",
+      "runtime_asset_id": "jh87.master.v3_img_CU_FACE_v003",
+      "design_id": "character.yautja.jungle_hunter",
+      "source_version": "V3",
+      "runtime_source_version": "independent-v3-20261211",
+      "view": "CU-FACE",
+      "state": "unmasked_neutral_v003",
+      "generation_state": "unmasked_neutral_folded_mandibles",
+      "label": "Gros plan visage démasqué — candidat V003",
+      "file": "masters/JH87_CU_FACE_unmasked_neutral_v003_candidate.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "af9809868c93ba272f9c4c010487691d642d8c529c5665a1c5cf9aa449d12493",
+      "generation_id": "exec-f368c037-125d-4046-9090-da8991ebe81d",
+      "status": "review_pending",
+      "readiness": "unreviewed",
+      "kind": "flattened-study",
+      "notes": "Candidat individuel V3 démasqué. Anatomie et proportions exactes de 1987 à revoir ; marges de la crête et des dreads serrées. Alpha natif conservé : dominant 252, maximum 255. Aucun raccord tête/corps, calque détachable ou masque matériel validé.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "tintable": false,
+      "equipment_replacement_supported": false,
+      "body_registration": null,
+      "material_masks": [],
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "none",
+        "native_png_check": "qa/CU_FACE_png_check_V3.json",
+        "generation_journal": "qa/Jungle_Hunter_V3_generation_log_2026-12-11.json"
+      }
+    }
+  ],
+  "archived_candidates": [
+    {
+      "id": "v2_img_T_r2",
+      "view": "T",
+      "state": "oblique_rejected",
+      "label": "Essai T rejeté — projection oblique",
+      "file": "archives/JH87_T_oblique_rejected.png",
+      "width": 1254,
+      "height": 1254,
+      "sha256": "f9798f8a8aab0d5810d07854dc97fb10e18acccb1157dc49b19e8fc3ee07eefd",
+      "generation_id": "exec-7049660c-3909-41ec-bcce-b935e01d5534",
+      "status": "rejected",
+      "notes": "La face, le thorax et la boucle restent visibles : ce dessin ne correspond pas à une vue strictement zénithale. Orientation et latéralité incohérentes.",
+      "independent_master": true,
+      "generated_as_individual_image": true,
+      "cropped_from_contact_sheet": false,
+      "resampled": false,
+      "original_bytes_preserved": true,
+      "visualCertified1to1": false,
+      "native_game_export_produced": false,
+      "game_tested": false,
+      "qa": {
+        "human_approval_received": false,
+        "layers_on_this_master": "see_manifest_layers"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "file": "layers/JH87_FPS_PLAYER_left_arm.png",
+      "width": 1672,
+      "height": 941,
+      "offset": [
+        0,
+        0
+      ],
+      "sha256": "1133e1d0f93b816bb33474b2ecde98e031ffe036871548d34c825b020a34dd13",
+      "derived_by_lossless_pixel_partition": true,
+      "new_individual_generation": false,
+      "resampled": false
+    },
+    {
+      "file": "layers/JH87_FPS_PLAYER_right_arm.png",
+      "width": 1672,
+      "height": 941,
+      "offset": [
+        0,
+        0
+      ],
+      "sha256": "b00ce75804ce1f6fca51603d2493c2410a280f928c1cebbedfe6b4b25fdaf40c",
+      "derived_by_lossless_pixel_partition": true,
+      "new_individual_generation": false,
+      "resampled": false
+    },
+    {
+      "file": "layers/JH87_F_wristblades.png",
+      "width": 1024,
+      "height": 1536,
+      "offset": [
+        0,
+        0
+      ],
+      "sha256": "0ff6fb4842246161c58bece395bae419feb3d066505f87e76fbc9470e18de889",
+      "derived_by_lossless_pixel_partition": true,
+      "new_individual_generation": false,
+      "resampled": false
+    },
+    {
+      "file": "layers/JH87_F_without_extended_blades.png",
+      "width": 1024,
+      "height": 1536,
+      "offset": [
+        0,
+        0
+      ],
+      "sha256": "b0c61dc524420615875f81b07f92e6c9189d83bbdd5de75b743184b06ce0cbc7",
+      "derived_by_lossless_pixel_partition": true,
+      "new_individual_generation": false,
+      "resampled": false
+    }
+  ],
+  "policy": {
+    "one_character_one_view_one_pose_one_state_per_master": true,
+    "contact_sheets_are_not_production_sources": true,
+    "rollout_to_other_characters_authorized_after_standard_validation": true,
+    "other_characters_generated_this_turn": false,
+    "visualCertified1to1": false,
+    "integrated_into_game": false,
+    "integration_scope_note": "Masters are references for the V3 review lab, not modular gameplay exports. Offline HTML is asset review only.",
+    "other_characters_generated_this_delivery": false,
+    "image_pixels_modified_in_v3_package": false
+  },
+  "proofs": [
+    "qa/FPS_layer_reassembly.json",
+    "qa/FPS_source_over_check.json",
+    "qa/OpenRaster_container_check.json",
+    "qa/F_wristblades_split.json"
+  ],
+  "sources": {
+    "bible_commit": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+    "bible": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/b897c8e2bb91bd59cf7956787c90b190a81ce984/docs/customisation-yautja-v187-vues-interchangeabilite.md",
+    "catalogue": "Yautja_Catalogue_Detaille_V9_Leger_2026-12-10.xlsx",
+    "catalogue_entry": "FC001 — Jungle Hunter 1987 — fidélité non certifiée",
+    "primary_visual_reference": "https://www.stanwinstonschool.com/blog/predator-30th-anniversary-behind-the-scenes",
+    "secondary_visual_reference": "https://store.necaonline.com/products/predator-ultimate-jungle-hunter-7-scale-action-figure"
+  },
+  "design_id": "character.yautja.jungle_hunter",
+  "delivery_scope": "Offline asset review; no game engine or live customization in this package.",
+  "coverage": {
+    "canonical_view_count": 17,
+    "active_master_count": 13,
+    "views_with_masters": 12,
+    "missing_view_count": 5,
+    "missing_views": [
+      "F34R",
+      "B34R",
+      "B34L",
+      "PF",
+      "FPS-OBSERVED"
+    ],
+    "inherited_v2_master_count": 12,
+    "new_v3_master_count": 1,
+    "archived_candidate_count": 1,
+    "inherited_v2_layer_count": 4,
+    "inherited_v2_openraster_count": 1
+  },
+  "generation_v3": {
+    "journal": "qa/Jungle_Hunter_V3_generation_log_2026-12-11.json",
+    "requested_views": 6,
+    "attempted_views": 6,
+    "images_produced": 1,
+    "refused_views": 5,
+    "files_replaced": 0
+  },
+  "code_v3": {
+    "route_on_running_game_server": "/dev/jungle-hunter",
+    "available_offline_in_this_package": false,
+    "purpose": "Shared actor/profile identity and visual choices across independent views.",
+    "fields": [
+      "actorInstanceId",
+      "appearanceProfileId",
+      "visualKey",
+      "visualSignature",
+      "appearance",
+      "loadout",
+      "gauntletVariantId",
+      "heavyWearV146"
+    ],
+    "master_studies_accept_custom_colors": false,
+    "master_studies_accept_equipment_replacement": false,
+    "files": [
+      "app/game/systems/hunterAppearanceIdentityV3.ts",
+      "app/game/hunterAppearanceViewsV3.ts",
+      "app/game/HunterAppearanceSyncPreviewV3.tsx"
+    ]
+  },
+  "inherited_v2_proofs": [
+    {
+      "file": "qa/FPS_layer_reassembly.json",
+      "source_version": "V2",
+      "bytes_unchanged": true,
+      "scope": "Original static V2 measurement; not rerun or upgraded to V3 gameplay certification."
+    },
+    {
+      "file": "qa/FPS_source_over_check.json",
+      "source_version": "V2",
+      "bytes_unchanged": true,
+      "scope": "Original static V2 measurement; not rerun or upgraded to V3 gameplay certification."
+    },
+    {
+      "file": "qa/OpenRaster_container_check.json",
+      "source_version": "V2",
+      "bytes_unchanged": true,
+      "scope": "Original static V2 measurement; not rerun or upgraded to V3 gameplay certification."
+    },
+    {
+      "file": "qa/F_wristblades_split.json",
+      "source_version": "V2",
+      "bytes_unchanged": true,
+      "scope": "Original static V2 measurement; not rerun or upgraded to V3 gameplay certification."
+    },
+    {
+      "file": "sources/JH87_FPS_PLAYER_2_calques.ora",
+      "source_version": "V2",
+      "bytes_unchanged": true,
+      "scope": "Original OpenRaster two-arm source; container and source pixels preserved."
+    }
+  ],
+  "wristblade_proof_binding": {
+    "source_asset_id": "v2_img_F_r2",
+    "source_file": "masters/JH87_F_equipped_blades_extended_v02.png",
+    "source_sha256": "e484ae9fa4f1d90fa617481f821108be4ffac549f767eefa908b356b44a22e60",
+    "not_compatible_with": [
+      "v2_img_F_r4"
+    ],
+    "removal_validated": false,
+    "hidden_hand_surface_reconstructed": false
+  }
+}

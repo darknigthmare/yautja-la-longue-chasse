@@ -204,3 +204,8 @@ Le code de la piste P-H est livré : `app/game/hunterPartViewsV187.ts` (vues, to
 ## 9. Suivi
 
 Classeur : [`docs/production/Yautja_PHG_Personnalisation_Audit_Production_V138.xlsx`](production/Yautja_PHG_Personnalisation_Audit_Production_V138.xlsx). Il reprend V137 et ajoute les onglets `V187_Vues`, `V187_Familles_x_Vues`, `V187_Report_PR231_232`, `V187_Taches`, `V187_PHG_34x26`, `V187_PHG_Noms` et `V187_Synthese`. Tous les compteurs sont des **inventaires**, pas des validations.
+
+
+## Mise en application · Jungle Hunter V3 (11 décembre 2026)
+
+Le [registre V3 et son état de production](jungle-hunter-appearance-v3.md) réutilisent les quinze vues de ce contrat et distinguent les deux contextes FPS. L’identité de porteur et le profil enregistré restent communs ; chaque calque garde son propre fichier, ses dimensions, sa révision et son attache au corps. Les treize maîtres indépendants disponibles restent des études à revoir. Les cinq cadrages absents et les masques de matériaux non produits restent explicitement ouverts.

@@ -1023,6 +1023,8 @@ export interface SaveGame {
   inventory: PlayerInventory;
   loadout: Loadout;
   appearance: HunterAppearance;
+  /** One persistent actor/profile identity across views; absent on legacy saves. */
+  appearanceIdentityV3?: import("./systems/hunterAppearanceIdentityV3").HunterAppearanceIdentityV3;
   missionProgress: Record<MissionId, MissionProgress>;
   trophies: TrophyRecord[];
   codex: CodexProgress;

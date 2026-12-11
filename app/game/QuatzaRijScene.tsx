@@ -1,8 +1,10 @@
 "use client";
+import { resolveHunterPresentationV3 } from './systems/hunterAppearanceIdentityV3';
+import { normalizeHunterAppearanceV146 } from './save';
 
 /* eslint-disable @next/next/no-img-element -- world-space native sprites */
 import { fieldGlyphsV208 } from "./fieldGlyphsV208";
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import type { SaveGame } from './types';
 import HunterRigPreview from './HunterRigPreview';
 import HomeworldNpcSpriteV84 from './HomeworldNpcSpriteV84';
@@ -100,6 +102,9 @@ function ReturnWitness({ save }: { save: SaveGame }) {
 function Expedition({ save, mode, attempt, attempts, onCommand, suspended = false }: Props & {
   mode: QuatzaMode; attempt: QuatzaAttempt; attempts: number;
 }) {
+  const playerAppearance = useMemo(() => mode === 'solo'
+    ? resolveHunterPresentationV3(save, 'campaign', normalizeHunterAppearanceV146).appearance
+    : save.appearance, [save, mode]);
   const [frame, setFrame] = useState(() => replayQuatzaAttempt(mode, attempt.input, attempt.returnRules, attempt.roster));
   const [running, setRunning] = useState(false);
   const [blocked, setBlocked] = useState(false);
@@ -298,7 +303,7 @@ function Expedition({ save, mode, attempt, attempts, onCommand, suspended = fals
             weaponIds={['wristblades']} gearIds={[]} size={98} label={companionName[ally.id]} /></div>
         </div>)}
         <div className={styles.actor} data-quatza-actor style={{ left: frame.player.x, top: frame.player.y }}><div>
-          <HunterRigPreview appearance={save.appearance} armorId={save.loadout.armorId} weaponIds={['wristblades']} gearIds={[]}
+          <HunterRigPreview appearance={playerAppearance} armorId={save.loadout.armorId} weaponIds={['wristblades']} gearIds={[]}
             facing={frame.player.facing} size={108} label="Ton chasseur" pose={frame.player.vy ? 'jump' : frame.previous & 3 ? 'run' : 'idle'}
             phase={frame.tick / 8} bladesExtended={frame.player.cooldown > 12} />
         </div></div>

@@ -6,6 +6,8 @@ import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgr
 import { normalizeAmengiCampaignProgressV1 } from './systems/amengiCampaignV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 import { normalizeBiomaskFitProfilesV1 } from "./biomaskFitProfilesV1";
+import { createHunterAppearanceIdentityV3, normalizeHunterAppearanceIdentityV3,
+  type HunterAppearanceIdentityV3 } from "./systems/hunterAppearanceIdentityV3";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
@@ -452,10 +454,11 @@ function initialMissionProgress(): Record<MissionId, MissionProgress> {
 }
 
 /**
- * Create a fresh save. The optional timestamp makes deterministic tests easy
- * without forcing production callers to provide a clock.
+ * Create a fresh save. The optional timestamp and identity support reproducible
+ * fixtures; production creates a new actor even for two equal timestamps.
  */
-export function defaultSave(now = new Date().toISOString()): SaveGame {
+export function defaultSave(now = new Date().toISOString(),
+  appearanceIdentityV3: HunterAppearanceIdentityV3 = createHunterAppearanceIdentityV3()): SaveGame {
   return {
     version: SAVE_VERSION,
     prologue: null,
@@ -495,6 +498,7 @@ export function defaultSave(now = new Date().toISOString()): SaveGame {
       gearIds: [...DEFAULT_LOADOUT.gearIds],
     },
     appearance: { ...DEFAULT_HUNTER_APPEARANCE },
+    appearanceIdentityV3,
     missionProgress: initialMissionProgress(),
     trophies: [],
     exploration: defaultExplorationProgress(),
@@ -1240,7 +1244,9 @@ function normalizeLoadout(
  */
 export function normalizeSave(value: unknown): SaveGame {
   const now = new Date().toISOString();
-  const fallback = defaultSave(now);
+  // Loading must not mint a new random identity. Existing actors are retained;
+  // older readable campaigns receive a deterministic owner-based migration.
+  const fallback = defaultSave(now, normalizeHunterAppearanceIdentityV3(undefined, now));
   const source = migrateSavePayload(value);
   if (!source) {
     if (isRecord(value) && (value.supportFacilitiesV2 !== undefined || value.fieldSupplyV3 !== undefined)) {
@@ -1398,6 +1404,8 @@ export function normalizeSave(value: unknown): SaveGame {
   return {
     version: SAVE_VERSION,
     createdAt: validIsoDate(source.createdAt, fallback.createdAt),
+    appearanceIdentityV3: normalizeHunterAppearanceIdentityV3(source.appearanceIdentityV3,
+      validIsoDate(source.createdAt, fallback.createdAt)),
     updatedAt: validIsoDate(source.updatedAt, fallback.updatedAt),
     profile: {
       hunterName: stringValue(

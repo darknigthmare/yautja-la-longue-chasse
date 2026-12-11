@@ -1,0 +1,45 @@
+{
+  "scope": "actual production lab component mounted in isolated browser harness; full campaign and Next production build not exercised",
+  "browser": "153.0.8010.0",
+  "checks": [
+    "Two live renderers share the same actor",
+    "Colors invalidate the visual signature without changing the actor",
+    "Both live orientations visibly recolor",
+    "All 17 cameras preserve exactly the same choices, identity and profile",
+    "12 illustrated views and 5 missing views are reported without substitutions",
+    "Equipment changes use the same common profile and invalidate its visual revision",
+    "FPS reads the same changed loadout",
+    "Native inspection displays the independent source at 100 percent",
+    "Reset retains the actor and restores the original content signature",
+    "Mobile layout has no horizontal page overflow",
+    "No browser runtime errors",
+    "All requested art files are present"
+  ],
+  "views": [
+    "SR",
+    "SL",
+    "F",
+    "B",
+    "F34R",
+    "F34L",
+    "B34R",
+    "B34L",
+    "T",
+    "T25",
+    "PF",
+    "P34",
+    "CU-FACE",
+    "CU-ARM",
+    "CU-BACK",
+    "FPS-PLAYER",
+    "FPS-OBSERVED"
+  ],
+  "illustratedViews": 12,
+  "missingViews": 5,
+  "liveRecolorChangedPixels": [
+    32048,
+    32061
+  ],
+  "errors": [],
+  "missingFiles": []
+}

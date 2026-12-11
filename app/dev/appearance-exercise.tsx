@@ -5,6 +5,8 @@ import HunterChromaticForgeV113 from "../game/HunterChromaticForgeV113";
 import HunterLookBasics from "../game/HunterLookBasics";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "../game/HunterPieceForgeV146";
 import HunterRigPreview from "../game/HunterRigPreview";
+import HunterAppearanceSyncPreviewV3 from "../game/HunterAppearanceSyncPreviewV3";
+import { normalizeHunterAppearanceIdentityV3 } from "../game/systems/hunterAppearanceIdentityV3";
 import HunterRearInspectionV180 from "../game/HunterRearInspectionV180";
 import HunterOfficialAssemblyPickerV183 from "../game/HunterOfficialAssemblyPickerV183";
 import HunterOfficialVariantArchiveV181 from "../game/HunterOfficialVariantArchiveV181";
@@ -95,6 +97,14 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
         onClick={() => setAiming(value => !value)}>Viser dans l’aperçu</button>
     </div>
     <div className={styles.appearanceEditors}>
+      <details className={styles.studySection} data-dev-shared-appearance>
+        <summary>Jungle Hunter · comparer les vues et l’apparence partagée</summary>
+        <HunterAppearanceSyncPreviewV3 appearance={appearance} loadout={save.loadout}
+          identity={normalizeHunterAppearanceIdentityV3(save.appearanceIdentityV3, save.createdAt)}
+          gauntletVariantId={save.gauntletV134?.equippedId ?? null} heavyWearV146={save.customizationV146?.heavyWear}
+          profileLabel="Aperçu de la personnalisation, brouillons inclus" />
+        <a href="/dev/jungle-hunter">Ouvrir l’atelier indépendant du Jungle Hunter</a>
+      </details>
       <HunterLookBasics appearance={save.appearance} skinOptions={HUNTER_SKIN_TONES} disabled={disabled}
         assemblyProgressV188={progressFromSaveV196(save)}
         onInspectFace={() => { setShowMask(false); setView("right"); }} onInspectRear={() => setView("rear")}

@@ -1,9 +1,11 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
 /* Native transparent sprites retain their registered atlas proportions. */
 /* eslint-disable @next/next/no-img-element */
 
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type PointerEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useMemo, useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type PointerEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { WeaponId, SaveGame } from "./types";
 import type { ReserveHuntFieldPropsV1 } from "./ReserveHuntFieldV1";
 import HunterRigPreview from "./HunterRigPreview";
@@ -280,6 +282,7 @@ function RouteMap({ world, scene, visited }: { world: ReserveHuntWorldV2; scene:
 /** One canonical input stream drives every camera. Prediction and campaign replay
  * call the same pure controller; retries retain their exact batch and command ID. */
 export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(props.save, "campaign", normalizeHunterAppearanceV146).appearance, [props.save]);
   const [initial] = useState(() => props.save.reserveHuntV1!.active!);
   const createSceneAudio = props.createSceneAudio;
   const latest = useRef(props), field = useRef(initial), durable = useRef(initial);
@@ -843,8 +846,8 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
           <i className={styles.playerRing} /><i className={styles.shadow} style={{ opacity: 1 - clamp(hybrid.player.z / 700, 0, .8) }} />
           {scanning && <i className={styles.scanRing} style={{ width: props.reducedMotion ? 360 : 160 + ((snapshot.tick % 45) / 45) * 340, height: props.reducedMotion ? 140 : 65 + ((snapshot.tick % 45) / 45) * 130 }} />}
           <div className={styles.actorArt} style={{ bottom: hybrid.player.z + (player.mounted ? 26 : 0), filter: hybrid.dodgeUntil > snapshot.tick ? "drop-shadow(-12px 0 2px #c6d6ad66)" : undefined }}>
-            <HunterRigPreview appearance={props.save.appearance} armorId={snapshot.loadout.armorId} weaponIds={weaponIds} gearIds={standard ? snapshot.loadout.gearIds : []} size={PLAYER_RIG_SIZE} facing={player.facing} pose={pose}
-              showArmor={standard} showGauntlet={standard} maskWorn={standard && props.save.appearance.biomaskId !== null}
+            <HunterRigPreview appearance={wornAppearance} armorId={snapshot.loadout.armorId} weaponIds={weaponIds} gearIds={standard ? snapshot.loadout.gearIds : []} size={PLAYER_RIG_SIZE} facing={player.facing} pose={pose}
+              showArmor={standard} showGauntlet={standard} maskWorn={standard && wornAppearance.biomaskId !== null}
               label={`${props.save.profile.hunterName} · ${standard ? "équipement personnel" : snapshot.draft.equipment === "blades" ? "lames seules" : "sans armes, armure ni appareils"}`}
               phase={props.reducedMotion ? 0 : snapshot.tick / 18} speed={props.reducedMotion ? 0 : speed} verticalVelocity={hybrid.player.vz}
               aiming={player.cooldown > 12 && standard} aimAngle={shotTo ? Math.atan2(shotTo.y - shotFrom.y, shotTo.x - shotFrom.x) : undefined} bladesExtended={player.cooldown > 0 && weaponIds.includes("wristblades")} />
