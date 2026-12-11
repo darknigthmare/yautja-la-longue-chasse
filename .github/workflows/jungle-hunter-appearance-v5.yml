@@ -28,6 +28,7 @@ on:
       - 'tests/hunter-appearance-*'
       - 'tests/hunter-weapon-*v5.test.mjs'
       - 'tests/hunter-native-weapon-skins-v5.test.mjs'
+      - 'tests/hunter-projectile-weapon-skins-v6.test.mjs'
       - 'tests/pit-native-weapon-skins-v5.test.mjs'
       - 'tsconfig.jh87-appearance-v5.json'
       - '.github/workflows/jungle-hunter-appearance-v5.yml'
@@ -96,6 +97,7 @@ jobs:
           tests/hunter-weapon-skins-v5.test.mjs
           tests/hunter-appearance-fit-v5.test.mjs
           tests/hunter-native-weapon-skins-v5.test.mjs
+          tests/hunter-projectile-weapon-skins-v6.test.mjs
           tests/pit-native-weapon-skins-v5.test.mjs
           tests/hunter-weapon-skin-forge-v5.test.mjs
           tests/user-hunter-colors.test.mjs

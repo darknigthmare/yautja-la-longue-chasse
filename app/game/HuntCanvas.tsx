@@ -6082,7 +6082,13 @@ function drawHunterProjectilePayloadV276(
     const worldScale=state.player.height/HUNTER_RIG_CANVAS.height;
     context.save();context.translate(projectile.x,projectile.y);context.rotate(heading);context.scale(worldScale,worldScale);
     for(const {part,matrix} of nativePieces){const m=multiplyAffine(fit.sourceToRig,matrix);
-      context.save();context.transform(m.a,m.b,m.c,m.d,m.e,m.f);context.drawImage(assets.hunterProducedArsenal[part.src]!,0,0);context.restore();}
+      const partImage=assets.hunterProducedArsenal[part.src]!;
+      // Detached projectile surfaces retain the same equipment palette as the
+      // held modular weapon, through the existing source-sized cached painter.
+      const paintedPart=producedArsenalColorPiece(native)
+        ? nativeHunterColorCanvasSource(partImage,{channel:"armor",chromatics:appearance.chromaticsV113,
+          colors:producedArsenalZoneColors(appearance,native)}) : null;
+      context.save();context.transform(m.a,m.b,m.c,m.d,m.e,m.f);context.drawImage(paintedPart??partImage,0,0);context.restore();}
     context.restore();return;
   }
   context.save();
