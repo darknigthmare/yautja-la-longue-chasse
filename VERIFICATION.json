@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "remote_verified": true,
+  "verified_at_utc": "2026-12-11T15:25:43.791801+00:00",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "archive": {
+    "name": "YAUTJA_RANGS_V3_180_VARIANTES.zip",
+    "bytes": 435693691,
+    "sha256": "05560c24f3a8f65d8f6083410bbd5995ebfdd526a409b832918a0aadaa57bd91",
+    "sha1": "eea8b277c0edc4f8699edec0d0618f9f1a1556c0",
+    "git_blob_sha1": "852626b73b287812ce201322715e37e5afd2b2c0",
+    "member_count": 206,
+    "uncompressed_bytes": 437016235
+  },
+  "verified_payload_commit": "ff564b365c2cea5c5e4d3e26205810f5bac4d087",
+  "verified_payload_tree": "1f0172fa0a46b543f2b03b8b246d3d1d7c11ab23",
+  "archive_chunks_tree": "d479578d396ad19dc687079d8b52876575c458d0",
+  "chunk_count": 52,
+  "maximum_chunk_bytes": 8388608,
+  "all_chunk_sha256_sha1_and_git_identities_verified": true,
+  "all_zip_member_crc_sha256_sha1_and_git_identities_verified": true,
+  "zip_members_verified": 206,
+  "png_members_verified": 180,
+  "byte_for_byte_comparison_to_original": true,
+  "independent_network_readback": true,
+  "shared_git_objects_or_alternates_used": false,
+  "original_zip_unchanged": true,
+  "verification_method": "A fresh shallow network clone was read independently. Every ordered chunk matched the original ZIP byte for byte and its SHA-256, SHA-1 and Git blob identity. The reconstructed byte stream was read as a ZIP without writing another ZIP; every member passed CRC plus SHA-256, SHA-1 and Git blob identity checks."
+}

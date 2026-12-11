@@ -4,8 +4,8 @@
   "project": "Yautja — La Longue Chasse",
   "collection": "Rangs V3 — 180 variantes",
   "created_at_utc": "2026-12-11T15:14:59.707452+00:00",
-  "complete": false,
-  "remote_verified": false,
+  "complete": true,
+  "remote_verified": true,
   "archive": {
     "name": "YAUTJA_RANGS_V3_180_VARIANTES.zip",
     "bytes": 435693691,
@@ -441,5 +441,12 @@
   },
   "restoration": "python3 restore.py",
   "verification_without_restoration": "python3 restore.py --verify-only",
-  "original_zip_preserved_without_modification": true
+  "original_zip_preserved_without_modification": true,
+  "verification": {
+    "path": "VERIFICATION.json",
+    "bytes": 1515,
+    "sha256": "bf1f78400219d64d13e0aa612aebb3f8e45c064df5350b52fae00c88f7a72fc8",
+    "verified_payload_commit": "ff564b365c2cea5c5e4d3e26205810f5bac4d087",
+    "verified_at_utc": "2026-12-11T15:25:43.791801+00:00"
+  }
 }
