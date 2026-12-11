@@ -65,6 +65,12 @@ try{
  page.on("pageerror",error=>errors.push(error.message));
  await page.goto(url,{waitUntil:"domcontentloaded",timeout:60000});
  const read=()=>page.evaluate(()=>window.__contactRadioQaV1?.read?.());
+ const resumePausedHunt=async()=>{
+  const dialog=page.getByRole("dialog",{name:"Chasse en pause · Carte et sac",exact:true});
+  await dialog.getByRole("button",{name:"Reprendre",exact:true}).click();
+  await dialog.waitFor({state:"hidden"});
+  await page.waitForFunction(()=>window.__contactRadioQaV1?.read?.()?.paused===false);
+ };
  const capture=async name=>{
   await native.ready(page);
   const buffer=await page.screenshot({animations:"disabled"});
@@ -103,7 +109,7 @@ try{
   await page.getByRole("button",{name:"Mettre en pause, consulter la carte et le sac",exact:true}).click();
   const paused=await read();assert(paused.paused);
   await capture("radio-received-native-host");
-  await page.getByRole("button",{name:"Reprendre la chasse",exact:true}).click();
+  await resumePausedHunt();
   await page.locator("canvas").first().focus();
   await page.keyboard.down("ArrowLeft");await page.waitForTimeout(350);await page.keyboard.up("ArrowLeft");
   const moved=await read();
@@ -122,6 +128,9 @@ try{
  });
  await scenario("native checkpoint remount keeps receipts and does not replay a delivery",async()=>{
   const before=await read();assert(before.paused);
+  // Leave through the real modal control before using a fixture control that
+  // correctly remains outside the production dialog while it is open.
+  await resumePausedHunt();
   await page.getByRole("button",{name:"Recharger le point natif",exact:true}).click();
   await page.waitForFunction(()=>window.__contactRadioQaV1.mounts===2&&window.__contactRadioQaV1.read()?.paused===true);
   const resumed=await read();
@@ -130,7 +139,7 @@ try{
   assert.deepEqual(resumed.network.messages.map(m=>m.acknowledgedAt),ackTimes);
   const old=await page.evaluate(()=>window.__contactRadioQaV1.old());
   assert.equal(old.alive,false,"the old React lifecycle was cleaned up");
-  await page.getByRole("button",{name:"Reprendre la chasse",exact:true}).click();
+  await resumePausedHunt();
   await page.waitForTimeout(500);
   const running=await read();assert(running.elapsed>resumed.elapsed);
   assert.deepEqual(running.network.messages.map(m=>m.receivedAt),receivedTimes);
