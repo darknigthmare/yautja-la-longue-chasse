@@ -1,0 +1,39 @@
+{
+  "kind": "test-file-final-formatting-and-evidence-compression",
+  "changes": [
+    "Removed only surplus empty newline at the end of the new test file. No application or fixture source changed.",
+    "Stored the raw diff evidence as gzip without changing its decompressed bytes; the original summary refers to recipe.diff."
+  ],
+  "testSourceBeforeSha256": "8230c074d878f9119775f64f4c90f7f01b23cec9498bf325a3b3d3f22908f1fd",
+  "testSourceAfterSha256": "7c02d4562dfe41189be00aa20555f794cff9d401a609aafbc2bede9d91d0e38a",
+  "rawRecipeDiffSha256": "1907fcfbc2ca1a80c5606bee288c3f3792e5b20fb4ff9c89a7753cb2e2889f53",
+  "rawRecipeDiffStoredAs": "../fauna-recheck/recipe.diff.gz",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=768",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "tests/planetary-camp-reload-v1.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 5.774,
+      "log": "tests.log"
+    },
+    {
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "node_modules/eslint/bin/eslint.js",
+        "tests/planetary-camp-reload-v1.test.mjs",
+        "--max-warnings",
+        "0"
+      ],
+      "exitCode": 0,
+      "seconds": 1.516,
+      "log": "lint.log"
+    }
+  ]
+}

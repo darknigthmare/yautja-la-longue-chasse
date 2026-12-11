@@ -51,7 +51,7 @@ const report = { date: new Date().toLocaleDateString('en-CA', { timeZone: 'Europ
   executedAt: new Date().toISOString(), scope: 'real-dossier-v3-native-fauna-combat-scan-checkpoint-and-writer',
   reactBuild: 'production-minified',
   fixturePreparation: 'Blooded fixture; ship acquisition and orbital scan use their real reducers. Player placements and one temporary solid obstacle isolate geometry checks. No scan flag, health, objective completion, checkpoint or result is injected.',
-  checks: [], errors: [], requests: [], missingAssets: [], screenshots: [], sourceHashes: {}, steps: [], heapSamples: [], scenarios: [], geometrySetups: [], drawSamples: [] };
+  checks: [], errors: [], requests: [], missingAssets: [], screenshots: [], sourceHashes: {}, steps: [], heapSamples: [], scenarios: [], geometrySetups: [], drawSamples: [], campActivationWaits: [] };
 for (const source of [
   'app/game/PlanetaryExpeditionV1.tsx', 'app/game/HuntCanvas.tsx',
   'app/game/huntPlanetaryFaunaSpriteV3.ts', 'app/game/huntAuthoredSceneV1.ts',
@@ -132,9 +132,16 @@ const native = () => page.evaluate(() => {
   const state = document.querySelector('canvas.hunt-canvas')?.__huntQaState;
   if (!state) return null;
   const p = state.player, e = state.enemies[0], center = body => ({ x: body.x + body.width / 2, y: body.y + body.height / 2 });
+  const camp = state.customLevel?.authoredScene?.objectives.find(objective => objective.id.endsWith('-camp'));
+  const campSite = camp?.sites[0];
   return {
     elapsed: state.elapsed, paused: state.paused, blocked: state.planetaryCheckpointBlockedV1,
     identity: state.planetarySceneV3, floorY: state.world.floorY, completed: [...state.completedObjectives],
+    camp: campSite ? { objectiveId: camp.id, action: camp.action, siteId: campSite.id,
+      x: campSite.x, y: campSite.y, radius: campSite.radius, holdSeconds: campSite.holdSeconds ?? null,
+      heldSeconds: state.authoredRuntimeV1?.heldSeconds[campSite.id] ?? 0,
+      completed: state.completedObjectives.has(camp.id),
+      siteCompleted: state.authoredRuntimeV1?.completedSiteIds.includes(campSite.id) ?? false } : null,
     player: { x: p.x, y: p.y, width: p.width, height: p.height, health: p.health, energy: p.energy,
       scanCooldown: p.scanCooldown, grounded: p.grounded, meleePhase: p.melee.phase, defensePhase: p.melee.defensePhase },
     enemy: e ? { id: e.id, rosterId: e.authoredRosterIdV1, archetype: e.archetype, x: e.x, y: e.y,
@@ -184,12 +191,41 @@ const walkTo = async centerX => {
     }, { centerX, right }, { timeout: 20000 });
   } finally { await page.keyboard.up(key); }
 };
-const activateAtCamp = async () => {
+const activateAtCamp = async scenario => {
   await walkTo(790);
-  await page.waitForFunction(() => {
-    const s = document.querySelector('canvas.hunt-canvas')?.__huntQaState;
-    return s && [...s.completedObjectives].some(id => id.endsWith('-camp')) && s.enemies[0]?.active;
-  }, null, { timeout: 12000 });
+  const before = await native();
+  assert.ok(before?.camp?.action === 'hold' && Number.isFinite(before.camp.holdSeconds) &&
+    before.camp.holdSeconds > 0 && Number.isFinite(before.camp.heldSeconds), 'The actual camp exposes its native hold duration');
+  // Software rendering can advance less than 50 ms of simulation per wall
+  // frame. Allow the remaining authored hold, not an assumed wall-clock rate.
+  // Completion enables the actor in the same native tick; 0.25 native seconds
+  // cover tick/poll alignment. A stalled or regressed scene must still fail.
+  const nativeBudgetSeconds = Math.max(0, before.camp.holdSeconds - before.camp.heldSeconds) + 0.25;
+  const nativeDeadline = before.elapsed + nativeBudgetSeconds, wallGuardMs = 60000;
+  const observation = { scenario, before, nativeBudgetSeconds, nativeDeadline, wallGuardMs, status: 'waiting' };
+  report.campActivationWaits.push(observation);
+  const startedAt = performance.now();
+  try {
+    const result = await page.waitForFunction(({ runId, startElapsed, nativeDeadline }) => {
+      const s = document.querySelector('canvas.hunt-canvas')?.__huntQaState;
+      if (!s) return false;
+      if (s.planetarySceneV3?.runId !== runId || s.elapsed < startElapsed) return 'native-scene-changed';
+      if (s.elapsed > nativeDeadline) return 'native-budget-exhausted';
+      return [...s.completedObjectives].some(id => id.endsWith('-camp')) && s.enemies[0]?.active ? 'complete' : false;
+    }, { runId: before.identity.runId, startElapsed: before.elapsed, nativeDeadline }, { timeout: wallGuardMs });
+    observation.status = await result.jsonValue();
+    await result.dispose();
+  } catch (error) {
+    observation.status = error.name === 'TimeoutError' ? 'wall-guard-exhausted' : 'observation-error';
+    observation.error = String(error);
+    throw error;
+  } finally {
+    observation.after = await native().catch(() => null);
+    observation.wallElapsedMs = Math.round(performance.now() - startedAt);
+    observation.nativeElapsedSeconds = observation.after ? observation.after.elapsed - before.elapsed : null;
+    console.log('CAMP_ACTIVATION_WAIT ' + JSON.stringify(observation));
+  }
+  assert.equal(observation.status, 'complete', 'The camp must complete and activate its animal within its native hold budget: ' + JSON.stringify(observation));
 };
 const placeFor = async (scenario, mode) => {
   const setup = await page.evaluate(mode => {
@@ -283,7 +319,7 @@ try {
     await scanReady(); const dormantEnergy = (await native()).player.energy; await page.keyboard.press('KeyV');
     await page.waitForFunction(energy => document.querySelector('canvas.hunt-canvas').__huntQaState.player.energy < energy, dormantEnergy);
     check(scenario + ': a real scan cannot record the dormant distant animal', !(await native()).enemy.scanned);
-    await activateAtCamp();
+    await activateAtCamp(scenario);
     check(scenario + ': walking and the real camp hold activate that same individual',
       (await native()).enemy.active && (await native()).enemy.id === actorId && (await native()).elapsed >= 4);
 

@@ -12,6 +12,8 @@ on:
       - 'public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png'
       - 'public/game/sprites/v8/ecology/common/spore-tick-sheet.png'
       - 'public/game/planetary-*/**'
+      - 'public/assets/produced-arsenal/wolf-*.png'
+      - 'public/assets/hunt-support-v1/wolf-*.png'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'package.json'
       - 'package-lock.json'
@@ -28,6 +30,8 @@ on:
       - 'public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png'
       - 'public/game/sprites/v8/ecology/common/spore-tick-sheet.png'
       - 'public/game/planetary-*/**'
+      - 'public/assets/produced-arsenal/wolf-*.png'
+      - 'public/assets/hunt-support-v1/wolf-*.png'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'package.json'
       - 'package-lock.json'
@@ -72,6 +76,10 @@ jobs:
             /tests/browser/planetary-*
             /public/**/manifest.json
             /public/game/planetary-*/
+            /public/assets/produced-arsenal/wolf-trace-syringe.png
+            /public/assets/produced-arsenal/wolf-cleaner.png
+            /public/assets/hunt-support-v1/wolf-trace-syringe.png
+            /public/assets/hunt-support-v1/wolf-cleaner.png
             /public/game/assets/v139/rig-gauntlets/jungle-hunter/
             /public/game/assets/v18/enemy-trophy-gameplay/
             /public/game/assets/v2/environments/jungle/
@@ -179,5 +187,22 @@ jobs:
         with:
           name: planetary-regressions-v2-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
           path: outputs/planetary-regressions-v2/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Recharge carried Wolf tools from the regional camp depot
+        if: success()
+        shell: bash
+        env:
+          PLANETARY_CAMP_RELOAD_QA_OUT: outputs/planetary-camp-reload-v1/browser
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/planetary-camp-reload-v1
+          node --max-old-space-size=768 scripts/qa-planetary-camp-reload-browser-v1.mjs 2>&1 | tee outputs/planetary-camp-reload-v1/browser.log
+      - name: Upload camp reload interaction evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planetary-camp-reload-v1-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: outputs/planetary-camp-reload-v1/
           retention-days: 14
           if-no-files-found: warn

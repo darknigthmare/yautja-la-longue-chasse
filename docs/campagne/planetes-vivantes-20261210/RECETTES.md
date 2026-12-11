@@ -1,5 +1,21 @@
 # Recettes et preuves — planètes vivantes
 
+## Recharge des outils Wolf au camp
+
+Le [service de recharge](RECHARGE_AU_CAMP_V1.md) possède son test de domaine et son banc navigateur distincts. Les [preuves locales](camp-reload-v1/validation-20261211/README.md) rattachent **10 tests** et **111 contrôles navigateur** à leurs empreintes ; ces nombres ne sont pas ajoutés aux futures suites qui les incluent déjà.
+
+```bash
+node --max-old-space-size=1024 --experimental-strip-types --test --test-concurrency=1 \
+  tests/planetary-camp-reload-v1.test.mjs
+
+PLANETARY_CAMP_RELOAD_QA_OUT=outputs/planetary-camp-reload-v1/passage-01 \
+node --max-old-space-size=768 scripts/qa-planetary-camp-reload-browser-v1.mjs
+```
+
+Utiliser un dossier neuf. La recette déclare son checkpoint initial : camp historique, outils Wolf équipés et partiellement consommés avant l'entrée. Elle fait ensuite marcher le personnage et utilise uniquement les commandes natives et l'interface réelle. Le parcours vérifie dépôt, recharges, outils pleins, surplus, refus avant écriture puis après écriture avant relecture, clavier, mobile, reprise et rechargement complet. Le test natif distinct joue réellement une utilisation avant et après recharge. La navigation complète de GameClient et l'extraction ne sont pas revendiquées par ce banc.
+
+Les quatre PNG existants sous `public/assets/produced-arsenal/` et `public/assets/hunt-support-v1/`, pour `wolf-trace-syringe` et `wolf-cleaner`, doivent être présents. La CI planétaire les extrait désormais et exécute ce banc après les deux recettes historiques. Elle conserve ses sorties dans un artefact séparé, même en cas d'échec. Ne pas exécuter plusieurs navigateurs en concurrence sur un hôte limité.
+
 ## Dépôts régionaux de doses scellées
 
 Le nouveau domaine et son raccord sont décrits dans [DEPOTS_REGIONAUX_V1.md](DEPOTS_REGIONAUX_V1.md). Utiliser un dossier neuf pour chaque passage navigateur ; le script refuse d’écraser un dossier de preuves déjà rempli.
@@ -43,6 +59,8 @@ node --max-old-space-size=768 scripts/qa-planetary-fauna-browser-v3.mjs
 ```
 
 Le navigateur est choisi par `PLANETARY_UI_QA_CHROMIUM`, puis `PLANETARY_QA_CHROMIUM_PATH`, puis `/tmp/chromium`, puis l’installation Chromium de Playwright. Les dépendances sont celles du projet : esbuild, playwright-core, React/ReactDOM et le graphe d’imports de l’application ; le contrôle des PNG utilise sharp. Les deux feuilles de faune et `public/game/planetary-v1/` doivent être présentes, ainsi que les ressources historiques de chasseur et de HUD demandées par le parcours. La reprise les a restaurées depuis les octets exacts de D ; le [manifeste](v3/reprise-20261211/resources-restored.json) permet de distinguer cette restauration des créations d’assets. Chromium demande ses bibliothèques système. Le banc compile l’interface en mode React production, ouvre deux contextes successifs et utilise le Canvas 2D logiciel ; il ne doit pas être lancé en concurrence avec les suites natives sur un hôte limité en mémoire.
+
+L'attente de la halte lit maintenant son temps natif restant, avec 0,25 seconde d'alignement et un plafond mural de 60 secondes. Les conditions camp terminé et animal actif restent obligatoires ; une horloge reculant ou dépassant ce budget est un échec. Le diagnostic conserve les compteurs avant/après. Le [recontrôle du complément recharge](camp-reload-v1/validation-20261211/fauna-recheck/summary.json) a réussi les 56 contrôles avec ce chronométrage ; l'ancien échec CI sur le parent b281 reste conservé séparément.
 
 Le workflow `.github/workflows/planetary-regressions-v2.yml` porte sur V1/V2/V3. Il exécute les suites `planetary-*.test.mjs` séquentiellement, puis ce banc navigateur, et conserve logs, JUnit, rapports et captures. Les jobs de typage et de production restent indépendants : S2 a passé ses deux jobs de typage/build ; la base D a ensuite passé ses étapes officielles d’inventaire, de typage/build et de recettes. Ces qualifications V2 ne s’étendent pas au candidat V3.
 

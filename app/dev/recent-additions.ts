@@ -24,12 +24,13 @@ export interface DevRecentAddition {
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
     id: 'planetary-reconnaissance', title: 'Planètes · Orbites et reconnaissances', access: 'campaign',
-    summary: '92 astres dans 18 systèmes : orbites lentes, 40 mondes de reconnaissance, dépôts de camp et faune dont les blessures persistent.',
-    keywords: ['planète', 'lune', 'orbite', 'jour', 'nuit', 'surface', 'reconnaissance', 'camp', 'reprise', 'grotte', 'cache', 'région', 'faune', 'observation', 'blessures', 'dépôt', 'cargo', 'Wolf'],
+    summary: '92 astres dans 18 systèmes : orbites lentes, 40 mondes de reconnaissance, recharges Wolf au camp et faune dont les blessures persistent.',
+    keywords: ['planète', 'lune', 'orbite', 'jour', 'nuit', 'surface', 'reconnaissance', 'camp', 'reprise', 'grotte', 'cache', 'région', 'faune', 'observation', 'blessures', 'dépôt', 'cargo', 'Wolf', 'recharge', 'entretien'],
     steps: ['Reprends une campagne disposant d’un vaisseau acquis au chantier. Rejoins réellement le système par une route.',
       'Approche une planète, effectue son balayage, puis choisis une région ouverte et sa voie basse ou haute. Chaque retour réussi ouvre la région suivante.',
       'Rapporte une cache à la navette, réserve son kit lors d’un prochain départ et installe-le dans l’abri. Un camp établi devient un autre point d’arrivée.',
       'Charge des doses possédées de traçage ou de dissolvant au départ. Rejoins l’abri, puis ouvre son dépôt depuis la pause. Les deux voies partagent six places ; la navette ramène les doses encore portées à bord.',
+      'Au camp, une dose déposée peut rendre une charge à l’outil Wolf équipé. Le panneau affiche ses réserves et la raison d’un refus ; la chasse reste en pause jusqu’à la confirmation.',
       'Observe un animal vivant avec le scan à portée et en vue. Tu peux poursuivre le relevé sans le tuer ; les blessures et observations restent dans le carnet lors des revisites.'],
     scope: '120 régions paramétrées dans 12 familles de terrain, dont 40 intérieurs avec seuil de retour, et 240 voies. Deux espèces voyageuses, un individu persistant par région partagé entre ses deux voies. Trois caches au maximum par monde ; huit chasses historiques conservées. Les nouveaux relais orbitaux restent sans intérieur ajouté.',
     source: 'docs/campagne/planetes-vivantes-20261210/README.md',

@@ -1,0 +1,18 @@
+✔ camp reload quotes the real worn native tools and never replenishes merely by reading (513.885881ms)
+✔ one stored dose becomes one native tool charge in one exact confirmed save (225.441103ms)
+✔ dissolvant opens only its own stored dose and leaves the trace tool unchanged (119.329075ms)
+✔ reload refuses full, unequipped, locked, empty, stale, foreign and non-unit commands (76.720073ms)
+✔ reload requires the actual camp support and free hands, preserving every refused candidate (160.410543ms)
+✔ a real Wolf manipulation paused at the camp blocks reload without cancelling or completing it (167.861065ms)
+✔ the ordinary writer rejects a free recharge, wrong tool, excess debit and collateral native mutation (708.482111ms)
+✔ reload preserves its exact pending dose and native charge after before-write (142.420945ms)
+✔ reload preserves its exact pending dose and native charge after after-write (98.219049ms)
+✔ a confirmed reload restores natively and its added charge is actually spent by a Wolf contact (997.190919ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5524.043808

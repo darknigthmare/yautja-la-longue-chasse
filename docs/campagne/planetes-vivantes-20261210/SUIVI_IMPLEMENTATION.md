@@ -4,6 +4,30 @@ Date de reprise : **11 décembre 2026**. Base inspectée du premier lot : `47e43
 
 Les statuts ci-dessous portent sur les fichiers de ce lot. La fusion et le déploiement ne sont pas déduits d’un test local. La branche de récupération conserve séparément les sources sauvées pendant l’interruption de l’environnement.
 
+## Suite du 11 décembre — recharge des outils Wolf au camp
+
+La [recharge au camp](RECHARGE_AU_CAMP_V1.md) donne un usage de terrain aux doses déposées : **une dose régionale pour une charge de l'outil Wolf correspondant réellement équipé**. Le service vérifie la présence physique, la capacité et la fin des manipulations en cours. Les deux outils partagent toujours les six places du dépôt. Le cargo scellé, les réserves du camp, la mallette centrale et les charges natives restent comptabilisés séparément.
+
+La sauvegarde confirme ensemble le débit du dépôt et le nouveau checkpoint. La scène reçoit ce checkpoint en pause uniquement après un nouveau reçu de recharge. Les transferts ordinaires et les autosauvegardes ne la reconstruisent pas. Une panne conserve le candidat exact ; le réessai ne consomme pas une deuxième dose. Le writer refuse toute augmentation ordinaire des charges Wolf sans ce reçu.
+
+| Qualification du complément | Résultat et portée |
+| --- | --- |
+| Domaine final | **10 tests réussis**, avec vraie consommation native avant et après recharge, persistance, import, limites et refus de candidats incohérents |
+| Compatibilité finale | **59 tests réussis dans six fichiers**, incluant les dix tests recharge et les 18 tests cargo ; anciens contrats V1/V2 et dispatch V3 conservés |
+| Navigateur `-02` | **111 contrôles réussis**, 895 empreintes stables, 265 réponses HTTP, sept captures ; aucune erreur JavaScript ou console, aucune requête échouée ni ressource demandée manquante |
+| Faune historique | **56 contrôles navigateur réussis** après mesure de la durée native de halte ; mêmes conditions de succès, aucune modification du moteur ou de la faune |
+| Confirmation | Panne avant écriture et panne après écriture avant relecture ; reprise identique, aucun second débit, aucun gain natif anticipé |
+| Interface | Bureau et mobile 320 px ; plein à 3/3 et 2/2, surplus conservé, clavier, focus, Échap bloqué pendant l'attente |
+| Reprise native | Même instance après checkpoints ordinaires ; charges, dépôt, santé, position et munitions conservés après rechargement complet |
+| Art | Ressources existantes réutilisées ; aucun nouveau PNG, geste de recharge ou rendu filmique 1:1 déclaré |
+| Lint final | **Huit fichiers de code réussis**, zéro avertissement ; typage complet et build réservés à leur CI propre |
+
+Les [preuves locales du complément](camp-reload-v1/validation-20261211/README.md) conservent les rapports bruts et leurs limites. Le navigateur commence par un checkpoint préparé, avec charges partiellement utilisées et camp historique déclarés ; il ne prétend pas avoir joué leur acquisition ou leur consommation antérieure. Le test natif distinct vérifie l'utilisation réelle d'une charge rendue. Le manifeste a reçu un addendum après le passage pour inclure les quatre images Wolf, sans réécriture du rapport ni nouveau passage annoncé.
+
+La source précédente `323774a6` possède désormais son admission officielle `b281d31f`, parentée directement et limitée aux documents de preuve. Le contrôle d'inventaire de cette admission a réussi sur GitHub. Les résultats du nouveau complément, son typage, son build et son prochain inventaire devront rester attachés à leur propre source publiée. Aucun inventaire n'est régénéré depuis le checkout sparse ; les treize gardes sont conservées.
+
+Le job planétaire du parent b281 a réussi 472 tests puis expiré pendant l'ancienne attente de halte de faune, fondée sur 12 secondes murales. La recette lit désormais le temps natif restant de l'objectif avec un plafond mural de 60 secondes, sans injecter de progression et en conservant l'exigence camp terminé plus animal actif. Le [recontrôle local](camp-reload-v1/validation-20261211/fauna-recheck/summary.json) réussit ses 56 contrôles et conserve les compteurs d'arrivée et de fin. Le compteur exact de la halte du CI échoué n'était pas enregistré ; il n'est pas reconstitué comme un fait observé.
+
 ## Suite du 11 décembre — dépôts régionaux de doses scellées
 
 Le [nouveau raccord](DEPOTS_REGIONAUX_V1.md) donne une utilité logistique au camp : le départ réserve des doses Wolf réellement possédées, le chasseur rejoint l’abri pour déposer ou retirer une unité, puis la navette restitue son chargement porté une seule fois. Un abandon ou une défaite conserve les réserves laissées dans les camps. Le dépôt possède six places partagées entre les deux voies ; la mallette centrale, le cargo et le stock régional restent trois propriétaires distincts des doses. Le journal V3 et le codec natif gardent leurs versions.
@@ -143,7 +167,7 @@ Le contrôle final d’assemblage de `GameClient` par esbuild a réussi. Il omet
 | Régions supplémentaires et insertions alternatives | Le premier raccord V2 est réalisé ; approfondir ensuite chaque région avec des rencontres propres et des accès liés aux capacités |
 | Grottes et intérieurs | Les intérieurs V2 à porche commun sont parcourus ; restent les réseaux par étage et les transferts de charge/compagnon |
 | Faune et population propres | Le premier raccord V3 apporte deux espèces voyageuses et 120 individus persistants ; restent les rosters locaux approfondis, horaires, groupes et populations situées |
-| Camp durable et logistique | Installation, stock borné de kits et premier dépôt de doses scellées raccordés ; restent réparation, objets libres, trophées et récupération de biens perdus |
+| Camp durable et logistique | Installation, stock borné de kits, dépôt de doses scellées et recharge confirmée des outils Wolf raccordés ; restent réparation, objets libres, trophées et récupération de biens perdus |
 | Montures, véhicules et compagnons | Trajets compatibles avec les volumes, stationnement réel et retour du même individu |
 | Météo, saisons et marées approfondies | Effet local annoncé, refuge, durée bornée et solution de retrait jouée |
 | Chasses longues et quêtes | Rencontres, branches, échecs et récompenses propres aux nouvelles missions |

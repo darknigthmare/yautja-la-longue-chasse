@@ -1,0 +1,200 @@
+{
+  "scope": "Raw local evidence copied without modification; index is not a new test execution. README and this index excluded. Original recipe diff is losslessly compressed as documented.",
+  "files": [
+    {
+      "path": "browser-02/01-camp-empty-depot.png",
+      "bytes": 293349,
+      "sha256": "cd725121586cbaa0d5e1f149d2d96fccc6fd00d09193e30533b7d1ea97181e0e"
+    },
+    {
+      "path": "browser-02/02-depot-ready-reload.png",
+      "bytes": 289940,
+      "sha256": "402c4e4300c0579698b4054034660e3c1e49d7b55127a95d03d08b5b27208915"
+    },
+    {
+      "path": "browser-02/03-before-write-pending.png",
+      "bytes": 290566,
+      "sha256": "66a1c2142d4cbb9fea663012cfbc9a761d97844fb79a1aa62ca74522f29ee4c1"
+    },
+    {
+      "path": "browser-02/04-mobile-readback-pending.png",
+      "bytes": 87468,
+      "sha256": "6cadf299bbba964263f852f4451ee7934d5ba9c3a11bcff337390892bec8e0c4"
+    },
+    {
+      "path": "browser-02/05-mobile-full-tools.png",
+      "bytes": 89120,
+      "sha256": "4edf9aa3915dd6ff2e36284293e9aaa62b26f44ea96e66b4d105020cc21f0391"
+    },
+    {
+      "path": "browser-02/06-native-recharged-and-paused.png",
+      "bytes": 362956,
+      "sha256": "edbf52b748f95b067a99930f20ebb78129a1806bf800bf63231071c1441dc5b2"
+    },
+    {
+      "path": "browser-02/07-reloaded-tools-and-camp.png",
+      "bytes": 297527,
+      "sha256": "1ae72dc4f524814a906d22c8be66d74671f9a30efb3e6436235598827b66f18f"
+    },
+    {
+      "path": "browser-02/declared-precondition.json",
+      "bytes": 18208,
+      "sha256": "51757eb5c66c13db34b67387a60eee491baf744a50c8b58219e6b11405ba7da9"
+    },
+    {
+      "path": "browser-02/manifest-addendum.json",
+      "bytes": 1067,
+      "sha256": "11d5697ca9044e37de7aa4ef77f5bade95d2261443ac7c5dbc476577d555e57f"
+    },
+    {
+      "path": "browser-02/observed-assets-complete.json",
+      "bytes": 9006,
+      "sha256": "4c264f589e29fafd93e06a492c4060b60cf2f4f65dc1bd6aa45b4915d256f2ed"
+    },
+    {
+      "path": "browser-02/observed-assets.json",
+      "bytes": 8784,
+      "sha256": "d889dcff99cf8cf0f6e14274ce399bed23c32505ddd1bfd2d869fd89429acc19"
+    },
+    {
+      "path": "browser-02/report.json",
+      "bytes": 168238,
+      "sha256": "b17c39ecd34bc66add671424207cefde8b510e2a4373242e0f6b98595e894fd4"
+    },
+    {
+      "path": "domain/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "domain/summary.json",
+      "bytes": 981,
+      "sha256": "8d563bd9c01e90a72f84afe54bb4802b2cb2d13bd5a74def896fad32d7c92662"
+    },
+    {
+      "path": "domain/tests.log",
+      "bytes": 1163,
+      "sha256": "27995197521da6dc895b2f1b7ba0fccffcec6517d20d3831cf959cfe7969398c"
+    },
+    {
+      "path": "fauna-recheck/browser/charognard-01-obstacle.png",
+      "bytes": 457973,
+      "sha256": "eda19a41ae968605165592d387e9412d4998f6345d9225e6bd1cd7d2e253701e"
+    },
+    {
+      "path": "fauna-recheck/browser/charognard-02-observation.png",
+      "bytes": 447032,
+      "sha256": "a340cbc333fda26d6d54b9f88dbf766ee6481edc2a27094608bd3a0bf26cdf40"
+    },
+    {
+      "path": "fauna-recheck/browser/charognard-03-blessure.png",
+      "bytes": 452563,
+      "sha256": "4cffd58fc745b70affd406163dabe8708c4b0d2bd869690fea8bf3f809694009"
+    },
+    {
+      "path": "fauna-recheck/browser/charognard-04-reprise.png",
+      "bytes": 544027,
+      "sha256": "6cd96902422abd615a9c599b2299d95489d1036f97e273d96a3e90f0324f4568"
+    },
+    {
+      "path": "fauna-recheck/browser/charognard-05-carnet.png",
+      "bytes": 153629,
+      "sha256": "9214f0046b85390794ddb596ad0c45571d4463e08534a86ae202c7726d9b1ce6"
+    },
+    {
+      "path": "fauna-recheck/browser/report.json",
+      "bytes": 1365649,
+      "sha256": "876464b82536f47554bff6a22f7c8075615b552d2aed95e249b310b5881a8cee"
+    },
+    {
+      "path": "fauna-recheck/browser/tique-01-obstacle.png",
+      "bytes": 429878,
+      "sha256": "0b7e61b8583013671e60e6195be191b5caf65dda691a520dc947eea66dee4844"
+    },
+    {
+      "path": "fauna-recheck/browser/tique-02-observation.png",
+      "bytes": 424786,
+      "sha256": "459de85992b03e5f09d97edc47ef71f03f12655aa0c943a6d5b56bbef356ee6b"
+    },
+    {
+      "path": "fauna-recheck/browser/tique-03-blessure.png",
+      "bytes": 434028,
+      "sha256": "4e0926129a55cc7b27dc75904999a8d98983ddb622c4c5dd29f248a5b4880033"
+    },
+    {
+      "path": "fauna-recheck/browser/tique-04-reprise.png",
+      "bytes": 545158,
+      "sha256": "f6a982db8aeb6c083ac3611370b249a3ff091edf9687182bb301fc032b580ef5"
+    },
+    {
+      "path": "fauna-recheck/browser/tique-05-carnet.png",
+      "bytes": 154985,
+      "sha256": "0936711b3fe0e2c272fa0ecd03abaa83c8f66edc4eb80d2133dbcdb1e8f944fa"
+    },
+    {
+      "path": "fauna-recheck/browser.log",
+      "bytes": 9461,
+      "sha256": "ae50a2e60f31a0a6643aa1f267c1b0d3c245f9389485a92d74bed89073be8cf5"
+    },
+    {
+      "path": "fauna-recheck/diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fauna-recheck/domain-compat.log",
+      "bytes": 6602,
+      "sha256": "01883b744b184a508366596f7eb6ca51bd85418cf868c5c7536e5661b0378272"
+    },
+    {
+      "path": "fauna-recheck/lint-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fauna-recheck/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fauna-recheck/recipe.diff.gz",
+      "bytes": 2464,
+      "sha256": "647ae2a985167a545bb63dfbe4d790870eb3497d12e9e97df496319422ec0a35"
+    },
+    {
+      "path": "fauna-recheck/summary.json",
+      "bytes": 7143,
+      "sha256": "70bf3d29e9b4c00d70283e23de2ed15693236761373d0a89e5570b8574fc47f4"
+    },
+    {
+      "path": "fauna-recheck/syntax.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "non-qualifying-browser-01/report.json",
+      "bytes": 148947,
+      "sha256": "6217ccc58ded6abc60e955ba7ada8cd9a22669786374e102802fc7e2b927f657"
+    },
+    {
+      "path": "source-scope-review.json",
+      "bytes": 2142,
+      "sha256": "9d9c5adc387be5e069ab47c9e14613c2df9c79b7e868ebad44d53bc0bca7a710"
+    },
+    {
+      "path": "test-finalization/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test-finalization/summary.json",
+      "bytes": 1294,
+      "sha256": "725c3a1cd66a9c217d87b986d795f4b7542403f1fee22fdb6167ca32c3b060c3"
+    },
+    {
+      "path": "test-finalization/tests.log",
+      "bytes": 1164,
+      "sha256": "20e00ceb5a5e76d45bb607f6c7f20f5b93dfdba82eff08cb64be7807f07e7cb9"
+    }
+  ]
+}

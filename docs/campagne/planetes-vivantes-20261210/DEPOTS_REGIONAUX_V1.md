@@ -2,6 +2,8 @@
 
 Date : **11 décembre 2026**. Suite du chantier de planètes, sur le journal d’expédition V3 existant. Ce lot ajoute une extension de sauvegarde indépendante ; il ne renomme pas les sorties V1, V2 ou V3.
 
+**Portée historique :** cette fiche décrit le premier transport scellé du source `323774a6`. La [suite de recharge au camp](RECHARGE_AU_CAMP_V1.md) ajoute ensuite l’ouverture explicite d’une dose déposée pour rendre une charge à l’outil Wolf porté. Les affirmations ci-dessous sur l’arsenal inchangé décrivent le transport initial, et non ce nouveau service.
+
 ## Parcours du joueur
 
 1. Préparer les doses dans la mallette de la baie de reconnaissance selon son système existant. Le dossier planétaire affiche la quantité réellement possédée et celle déjà laissée dans le camp choisi.

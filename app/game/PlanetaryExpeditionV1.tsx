@@ -17,7 +17,7 @@ import { isPlanetaryExpeditionActiveV2, isPlanetaryExpeditionActiveV3, type Plan
 import { buildPlanetaryExpeditionLevelV3, normalizePlanetaryExpeditionsV3, planetaryExpeditionMissionV3,
   planetaryLogisticsV3, planetaryRegionProgressV3, checkpointPlanetaryExpeditionV3 } from './systems/planetaryExpeditionV3';
 import { FIELD_SUPPLY_IDS_V3, restoreFieldSupplyV3, type FieldSupplyAmountsV3 } from './systems/fieldSupplyV3';
-import { planetaryCampCargoAccessV1, PLANETARY_CAMP_CARGO_LABELS_V1,
+import { planetaryCampCargoAccessV1, planetaryCampReloadAccessV1, PLANETARY_CAMP_CARGO_LABELS_V1,
   type PlanetaryCampCargoCommandV1 } from './systems/planetaryCampCargoV1';
 import PlanetaryCampCargoPanelV1 from './PlanetaryCampCargoPanelV1';
 import { planetaryFaunaEncounterV3 } from './systems/planetaryFaunaV3';
@@ -183,6 +183,21 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
   const [departure] = useState(() => ({ active: structuredClone(active), save,
     prior: save.planetaryExpeditionsV1?.version === 1 ? save.planetaryExpeditionsV1.bodies[active.bodyId] : undefined }));
   const sortie = departure.active;
+  // Ordinary checkpoints must never reconstruct the running scene. A camp
+  // recharge is different: its confirmed receipt owns one new native snapshot.
+  // Adjust this component's state before rendering children so the frozen
+  // departure stays intact while the paused host receives the exact new charge.
+  const [nativeResume, setNativeResume] = useState(() => ({
+    revision: save.planetaryCampCargoV1?.revision ?? 0,
+    snapshot: sortie.checkpoint?.snapshot,
+  }));
+  const campOperation = save.planetaryCampCargoV1?.lastOperation;
+  const liveSortie = save.planetaryExpeditionsV1?.active;
+  if (campOperation?.kind === 'transfer' && campOperation.command.direction === 'reload'
+    && campOperation.command.runId === sortie.runId && campOperation.revision > nativeResume.revision
+    && liveSortie?.runId === sortie.runId && liveSortie.checkpoint) {
+    setNativeResume({ revision: campOperation.revision, snapshot: liveSortie.checkpoint.snapshot });
+  }
   const definition = useMemo(() => planetaryExpeditionDefinitionV1(sortie.bodyId), [sortie.bodyId]);
   const level = useMemo(() => isPlanetaryExpeditionActiveV3(sortie) ? buildPlanetaryExpeditionLevelV3(sortie)
     : isPlanetaryExpeditionActiveV2(sortie) ? buildPlanetaryExpeditionLevelV2(sortie)
@@ -231,6 +246,7 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
   const conditions = planetaryExpeditionConditionsV1(sortie.bodyId, sortie.elapsedGameMsAtDeparture,
     departure.prior, sortie.surfaceConditionsAtDeparture);
   const campAccess = planetaryCampCargoAccessV1(save);
+  const campReload = planetaryCampReloadAccessV1(save);
   const cargoActive = save.planetaryCampCargoV1?.active?.runId === sortie.runId;
   const carried = cargoActive ? save.planetaryCampCargoV1!.active!.carried : EMPTY_CARGO_V1;
   const stored = regional ? save.planetaryCampCargoV1?.camps[sortie.regionId]?.supplies ?? EMPTY_CARGO_V1 : EMPTY_CARGO_V1;
@@ -254,7 +270,7 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
           difficulty={frozen.settings.difficultyId} controlBindings={frozen.settings.controlBindings}
           huntAccessibility={frozen.settings.huntAccessibility} reducedGore={frozen.settings.reducedGore}
           screenShake={frozen.settings.screenShake} highContrastVision={frozen.settings.highContrastVision}
-          externallyPaused={suspended || !!failure || campOpen} resumeSnapshot={sortie.checkpoint?.snapshot}
+          externallyPaused={suspended || !!failure || campOpen} resumeSnapshot={nativeResume.snapshot}
           resumeRetryCheckpoint={null} onSound={onSound}
           onPersistHunt={payload => onCheckpoint(sortie.runId, payload)}
           onSuspendHunt={payload => onSuspend(sortie.runId, payload)}
@@ -265,7 +281,7 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
       </Suspense>
       {campOpen && cargoActive && onCampTransfer && <PlanetaryCampCargoPanelV1 regionName={region?.name ?? definition.name}
         runId={sortie.runId} revision={save.planetaryCampCargoV1!.revision} carried={carried} stored={stored}
-        depositLimits={depositLimits} withdrawLimits={withdrawLimits} suspended={suspended || !!failure}
+        depositLimits={depositLimits} withdrawLimits={withdrawLimits} reload={campReload} suspended={suspended || !!failure}
         onTransfer={onCampTransfer} onClose={() => setCampOpen(false)} />}
       {failure && <div className={styles.recovery} role="alert"><p>{failure}</p>
         <button type="button" onClick={() => onSuspend(sortie.runId)}>Conserver et revenir à la carte</button></div>}

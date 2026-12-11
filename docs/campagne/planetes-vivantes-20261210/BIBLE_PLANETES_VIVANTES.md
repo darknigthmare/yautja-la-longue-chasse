@@ -242,11 +242,19 @@ Dans le dossier de départ, le joueur choisit combien de doses réellement poss�
 
 Sur le terrain, le chasseur doit rejoindre l’abri d’un camp établi, accomplir sa vérification et rester vivant sur son appui. L’accès exige la proximité réelle et un passage dégagé. Depuis la pause, **Ouvrir le dépôt du camp** confirme d’abord cette position puis présente le stock local et le chargement porté. Déposer ou retirer une dose conserve les quantités totales et la capacité disponible. Le retrait réserve aussi la place nécessaire dans la mallette pour le futur retour. Les deux voies retrouvent exactement le même dépôt ; les autres régions gardent leur propre stock.
 
-Les doses restent scellées pendant la reconnaissance. Elles ne deviennent pas des charges supplémentaires de l’arsenal natif, dont les réservations et consommations restent régies par leur propre contrat. Le camp ne rétablit ni santé, ni énergie, ni Medicomp. Une extraction réussie par la navette rend les doses encore portées à la mallette, une seule fois. Un abandon hors navette ou une défaite perd ce seul chargement ; les doses déjà déposées restent dans leur région. La récupération ultérieure du chargement perdu n’est pas encore raccordée.
+Les doses restent scellées pendant le transport. Le service de recharge décrit au §10.3 ouvre explicitement une dose déjà déposée pour alimenter l’outil porté. Le camp ne rétablit ni santé, ni énergie, ni Medicomp. Une extraction réussie par la navette rend les doses encore portées à la mallette, une seule fois. Un abandon hors navette ou une défaite perd ce seul chargement ; les doses déjà déposées restent dans leur région. La récupération ultérieure du chargement perdu n’est pas encore raccordée.
 
 Une suspension ou un rechargement conserve le manifeste et les dépôts. Si la confirmation d’un transfert échoue, le panneau garde exactement cette opération, affiche les derniers compteurs confirmés et propose son réessai. Les autres manipulations et la fermeture restent bloquées. Un changement d’onglet ne remplace pas cette opération par un checkpoint concurrent. Après confirmation, fermer le dépôt revient à la pause ; le joueur choisit quand reprendre.
 
 La [fiche des dépôts régionaux](DEPOTS_REGIONAUX_V1.md) décrit les limites, la sauvegarde additive et les preuves. Les objets libres, les trophées, le matériel de compagnons, les réparations et les services de PNJ restent des contrats distincts à développer.
+
+### 10.3 Ouvrir une dose au camp pour recharger son outil
+
+Le chasseur peut rendre une charge à sa seringue de traçage ou à son dissolvant de Wolf en consommant une dose correspondante du dépôt régional. L’outil doit être réellement équipé, débloqué, sous sa capacité et disponible. L’accès physique du dépôt reste requis ; une manipulation, un soin ou une récupération d’arme en cours doit se terminer avant le service.
+
+Le dépôt perd une dose dans la même sauvegarde où le checkpoint natif gagne une charge. La mallette centrale et le cargo scellé restent leurs propres stocks. Un outil plein, un stock vide ou une sauvegarde refusée n’annonce aucune recharge réussie. Le réessai conserve exactement la commande, y compris lorsque l’écriture a réussi mais que sa confirmation a échoué.
+
+Après confirmation, la scène reçoit une seule reprise native en pause. Un checkpoint ordinaire ne reconstruit pas la scène. Les positions, la santé, le temps, les objectifs et la faune restent ceux du point enregistré. Ce service constitue une règle originale de logistique de la campagne ; aucune nouvelle pose de recharge, coutume universelle ou scène canonique 1:1 n’est revendiquée. Le contrat complet est dans [Recharge au camp V1](RECHARGE_AU_CAMP_V1.md).
 
 ## 11. Revenir dans le même monde
 

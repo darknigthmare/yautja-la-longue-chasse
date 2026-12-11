@@ -7,6 +7,7 @@ import {
   PLANETARY_CAMP_CARGO_CAPACITY_V1,
   PLANETARY_CAMP_CARGO_LABELS_V1,
   type PlanetaryCampCargoCommandV1,
+  type PlanetaryCampReloadAccessV1,
 } from "./systems/planetaryCampCargoV1";
 import styles from "./PlanetaryCampCargoPanelV1.module.css";
 
@@ -18,6 +19,7 @@ export interface PlanetaryCampCargoPanelV1Props {
   stored: FieldSupplyAmountsV3;
   depositLimits: FieldSupplyAmountsV3;
   withdrawLimits: FieldSupplyAmountsV3;
+  reload?: PlanetaryCampReloadAccessV1;
   suspended: boolean;
   onTransfer(command: PlanetaryCampCargoCommandV1): boolean;
   onClose(): void;
@@ -29,7 +31,7 @@ const displayAmount = (value: number) => isAmount(value) ? String(value) : "—"
 /** The campaign owner supplies confirmed quantities and commits every transfer.
  * A refused write retains its exact command; this view never predicts stock. */
 export default function PlanetaryCampCargoPanelV1({
-  regionName, runId, revision, carried, stored, depositLimits, withdrawLimits,
+  regionName, runId, revision, carried, stored, depositLimits, withdrawLimits, reload,
   suspended, onTransfer, onClose,
 }: PlanetaryCampCargoPanelV1Props) {
   const [portal, setPortal] = useState<HTMLDivElement | null>(null);
@@ -130,18 +132,23 @@ export default function PlanetaryCampCargoPanelV1({
     if (confirmed) {
       pendingRef.current = null;
       setPending(null);
-      setNotice(PLANETARY_CAMP_CARGO_LABELS_V1[request.gearId] + " : 1 dose "
-        + (request.direction === "deposit" ? "déposée au camp." : "placée dans le cargo scellé."));
+      setNotice(PLANETARY_CAMP_CARGO_LABELS_V1[request.gearId] + (request.direction === "reload"
+        ? " : une dose du camp a rechargé l’outil porté."
+        : " : 1 dose " + (request.direction === "deposit" ? "déposée au camp." : "placée dans le cargo scellé.")));
     } else {
       setPending(request);
-      setNotice("La confirmation du transfert a échoué. Réessaie cette même opération avant de fermer le dépôt.");
+      setNotice(request.direction === "reload"
+        ? "La recharge attend sa confirmation. Réessaie cette même opération avant de reprendre la chasse."
+        : "La confirmation du transfert a échoué. Réessaie cette même opération avant de fermer le dépôt.");
     }
   };
   const transfer = (direction: PlanetaryCampCargoCommandV1["direction"], gearId: FieldSupplyIdV3) => {
     if (blocked || pendingRef.current || dispatching.current) return;
-    const limit = direction === "deposit" ? depositLimits[gearId] : withdrawLimits[gearId];
+    const limit = direction === "reload" ? reload?.reloadLimits[gearId] ?? 0
+      : direction === "deposit" ? depositLimits[gearId] : withdrawLimits[gearId];
     const stock = direction === "deposit" ? carried[gearId] : stored[gearId];
-    if (limit < 1 || stock < 1 || direction === "deposit" && storedTotal >= PLANETARY_CAMP_CARGO_CAPACITY_V1) return;
+    if (limit < 1 || stock < 1 || direction === "reload" && !reload?.allowed
+      || direction === "deposit" && storedTotal >= PLANETARY_CAMP_CARGO_CAPACITY_V1) return;
     const request: PlanetaryCampCargoCommandV1 = Object.freeze({
       runId, expectedRevision: revision, direction, gearId, quantity: 1,
     });
@@ -168,7 +175,8 @@ export default function PlanetaryCampCargoPanelV1({
 
       <p id={descriptionId} className={styles.description}>
         Conserve ici tes doses de traçage et de dissolvant de Wolf.
-        Les deux voies de cette région partagent le même dépôt.
+        Les deux voies de cette région partagent le même dépôt. Une dose déposée
+        peut aussi recharger l’outil correspondant que tu portes.
       </p>
 
       <div className={styles.capacity}>
@@ -186,6 +194,8 @@ export default function PlanetaryCampCargoPanelV1({
           const depositAvailable = carried[gearId] > 0 && depositLimits[gearId] > 0
             && storedTotal < PLANETARY_CAMP_CARGO_CAPACITY_V1;
           const withdrawAvailable = stored[gearId] > 0 && withdrawLimits[gearId] > 0;
+          const reloadAvailable = reload?.allowed === true && reload.reloadLimits[gearId] === 1;
+          const equipped = reload?.slotIndexes[gearId] !== null && reload?.slotIndexes[gearId] !== undefined;
           const stockTitle = id + "-" + gearId;
           return <section key={gearId} className={styles.stock} aria-labelledby={stockTitle}
             data-camp-cargo-gear={gearId} data-transfer-pending={pending?.gearId === gearId}>
@@ -213,13 +223,31 @@ export default function PlanetaryCampCargoPanelV1({
             {!blocked && !withdrawAvailable && <p className={styles.limit}>
               {stored[gearId] < 1 ? "Aucune dose à récupérer dans ce camp." : "Capacité de retour de la mallette atteinte."}
             </p>}
+            {reload && <div className={styles.reload} data-camp-reload-service={gearId}>
+              <div className={styles.reloadHeading}>
+                <span>Outil porté</span>
+                <strong aria-label={equipped ? `${reload.charges[gearId]} charges sur ${reload.maxCharges[gearId]}` : "Outil non équipé"}>
+                  <span data-camp-reload-charges={gearId}>{equipped ? displayAmount(reload.charges[gearId]) : "—"}</span>
+                  {equipped && <> / <span data-camp-reload-max={gearId}>{displayAmount(reload.maxCharges[gearId])}</span></>}
+                </strong>
+              </div>
+              <button type="button" className={styles.reloadButton} disabled={blocked || !reloadAvailable}
+                data-camp-cargo-reload={gearId} onClick={() => transfer("reload", gearId)}
+                aria-label={"Recharger 1 charge · " + PLANETARY_CAMP_CARGO_LABELS_V1[gearId]}>
+                Recharger l’outil · 1 dose
+              </button>
+              <p className={styles.limit} data-camp-reload-reason={gearId}>
+                {reloadAvailable ? "Une dose de ce camp devient une charge utilisable sur le terrain."
+                  : reload.reasons[gearId] || reload.reason}
+              </p>
+            </div>}
           </section>;
         })}
       </div>
 
       <div className={styles.transport}>
         <h3>Ramener les doses au vaisseau</h3>
-        <p>Les doses transportées restent scellées jusqu’au retour par la navette.
+        <p>Les doses qui restent dans le cargo scellé sont rapportées par la navette.
           Elles rejoindront alors la mallette du vaisseau.</p>
         <p className={styles.warning}>Un abandon hors navette ou une défaite fait perdre le cargo porté.
           Les doses déjà déposées dans ce camp restent conservées.</p>
@@ -232,7 +260,7 @@ export default function PlanetaryCampCargoPanelV1({
           : !validSnapshot && !pending ? "Le dépôt ne peut pas être consulté pour le moment. Ferme ce panneau puis réessaie."
           : notice}</p>
         {pending && <p className={styles.pendingDetail}>
-          À confirmer : {pending.direction === "deposit" ? "déposer" : "retirer"} 1 dose · {PLANETARY_CAMP_CARGO_LABELS_V1[pending.gearId]}.
+          À confirmer : {pending.direction === "reload" ? "recharger l’outil avec" : pending.direction === "deposit" ? "déposer" : "retirer"} 1 dose · {PLANETARY_CAMP_CARGO_LABELS_V1[pending.gearId]}.
           {" "}Les compteurs présentent le dernier état confirmé.
         </p>}
       </div>
@@ -241,7 +269,7 @@ export default function PlanetaryCampCargoPanelV1({
         {pending && <button ref={retryRef} type="button" className={styles.retry}
           disabled={suspended} data-camp-cargo-retry aria-describedby={statusId}
           onClick={() => { const held = pendingRef.current; if (held) dispatch(held, true); }}>
-          Réessayer le transfert
+          {pending.direction === "reload" ? "Réessayer la recharge" : "Réessayer le transfert"}
         </button>}
         <button type="button" className={styles.close} disabled={suspended || pending !== null}
           data-camp-cargo-close onClick={close}>Fermer · revenir à la pause</button>
