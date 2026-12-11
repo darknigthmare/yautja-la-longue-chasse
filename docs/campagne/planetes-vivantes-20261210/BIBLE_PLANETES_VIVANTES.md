@@ -234,6 +234,20 @@ Lors d’une revisite, un camp établi propose une arrivée plus proche de l’a
 
 Ces kits appartiennent uniquement au registre de reconnaissance. Ils ne versent pas de monnaie, ne soignent pas et ne rechargent pas les armes. Les dépôts libres d’objets, réparations, transferts de trophées, services de PNJ et logistique de compagnons décrits plus haut constituent les extensions suivantes. Le banc natif vérifie les 240 voies, y compris installations, reprise d’un maintien partiel et vraie revisite depuis un camp ; les limites de cette preuve figurent dans le rapport V2.
 
+### 10.2 Dépôt régional de doses scellées — premier raccord
+
+Le camp établi reçoit désormais un dépôt de **six doses au total**, commun aux voies basse et haute de sa région. Il accepte les deux consommables déjà gérés par la mallette de terrain : doses de traçage et doses de dissolvant de Wolf. Ce nombre et cette organisation sont des règles originales de la campagne. Chaque dose appartient à un seul emplacement : mallette du vaisseau, chargement de la sortie ou dépôt régional.
+
+Dans le dossier de départ, le joueur choisit combien de doses réellement possédées emporter. Le départ débite la mallette et scelle le chargement dans la même sauvegarde confirmée que la reconnaissance. L’ouverture du dossier, un changement de voie, un kit réservé ou une revisite ne créent aucune dose. Une ancienne sortie déjà active conserve son contrat jusqu’à son retour ; elle ne reçoit pas de chargement rétroactif.
+
+Sur le terrain, le chasseur doit rejoindre l’abri d’un camp établi, accomplir sa vérification et rester vivant sur son appui. L’accès exige la proximité réelle et un passage dégagé. Depuis la pause, **Ouvrir le dépôt du camp** confirme d’abord cette position puis présente le stock local et le chargement porté. Déposer ou retirer une dose conserve les quantités totales et la capacité disponible. Le retrait réserve aussi la place nécessaire dans la mallette pour le futur retour. Les deux voies retrouvent exactement le même dépôt ; les autres régions gardent leur propre stock.
+
+Les doses restent scellées pendant la reconnaissance. Elles ne deviennent pas des charges supplémentaires de l’arsenal natif, dont les réservations et consommations restent régies par leur propre contrat. Le camp ne rétablit ni santé, ni énergie, ni Medicomp. Une extraction réussie par la navette rend les doses encore portées à la mallette, une seule fois. Un abandon hors navette ou une défaite perd ce seul chargement ; les doses déjà déposées restent dans leur région. La récupération ultérieure du chargement perdu n’est pas encore raccordée.
+
+Une suspension ou un rechargement conserve le manifeste et les dépôts. Si la confirmation d’un transfert échoue, le panneau garde exactement cette opération, affiche les derniers compteurs confirmés et propose son réessai. Les autres manipulations et la fermeture restent bloquées. Un changement d’onglet ne remplace pas cette opération par un checkpoint concurrent. Après confirmation, fermer le dépôt revient à la pause ; le joueur choisit quand reprendre.
+
+La [fiche des dépôts régionaux](DEPOTS_REGIONAUX_V1.md) décrit les limites, la sauvegarde additive et les preuves. Les objets libres, les trophées, le matériel de compagnons, les réparations et les services de PNJ restent des contrats distincts à développer.
+
 ## 11. Revenir dans le même monde
 
 La revisite relit les événements depuis le dernier passage confirmé. Elle peut modifier une piste, une patrouille, un état de route ou une activité locale, avec des paramètres bornés et une origine connue. Une fermeture d'application n'est pas un événement de monde.

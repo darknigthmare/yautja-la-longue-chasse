@@ -16,6 +16,8 @@ import type { PlanetaryDepartureOptionsV2 } from './PlanetaryExpeditionV1';
 import { planetaryExpeditionAccessV1, planetaryDepartureConditionsV1,
   type PlanetaryExpeditionApproachV1 } from './systems/planetaryCampaignV1';
 import { commitPlanetaryWriteV1, type PlanetaryWriteStateV1 } from './systems/planetaryPersistenceV1';
+import { preparePlanetaryCampCargoDepartureV1, settlePlanetaryCampCargoV1, transferPlanetaryCampCargoV1,
+  type PlanetaryCampCargoCommandV1 } from './systems/planetaryCampCargoV1';
 import { inspectPlayerProstheticsV1, playerProstheticsEffectsV1, playerProstheticsSavePatchV1, settlePlayerProstheticsHuntV1, transactPlayerProstheticsV1, type PlayerProstheticsCommandV1, type PlayerWorkshopPresenceV1 } from "./systems/playerProstheticsV1";
 import { playerHomeworldWorkshopPresenceV1, playerShipWorkshopPresenceV1, type PlayerMedicalStationObserverV1 } from "./systems/playerProstheticsAccessV1";
 import PlayerMedicalReturnNoticeV1 from "./PlayerMedicalReturnNoticeV1";
@@ -7594,15 +7596,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const current = saveRef.current;
     if (screen !== 'map' || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
       activeHuntSessionRef.current || resumableHunt || spaceTravelFightingV1 || temporalDecisionOpen) return false;
+    if (!options || typeof options !== 'object' || Array.isArray(options) ||
+      Object.keys(options).some(key => !['regionId', 'insertionSiteId', 'allocateCampKit', 'campCargo'].includes(key))) {
+      setToast('Les options de cette reconnaissance ne sont pas reconnues.'); return false;
+    }
     const elapsedGameMs = planetaryClockRefV1.current?.elapsedGameMs ?? current.planetaryClockV1?.elapsedGameMs ?? 0;
     const access = planetaryExpeditionAccessV1(current, bodyId, approach, elapsedGameMs);
     if (!access.allowed) { setToast(access.reason); return false; }
     const change = beginPlanetaryExpeditionV3(current.planetaryExpeditionsV1, current.createdAt,
-      { bodyId, routeId, ...options },
+      { bodyId, routeId, regionId: options.regionId,
+        ...(options.insertionSiteId === undefined ? {} : { insertionSiteId: options.insertionSiteId }),
+        ...(options.allocateCampKit === undefined ? {} : { allocateCampKit: options.allocateCampKit }) },
       { elapsedGameMsAtDeparture: elapsedGameMs, surfaceConditionsAtDeparture: planetaryDepartureConditionsV1(bodyId, elapsedGameMs) });
     if (!change.accepted || !change.state) { setToast(change.message); return false; }
-    const key = `begin:${bodyId}:${options.regionId}:${routeId}:${options.insertionSiteId ?? 'landing'}:${options.allocateCampKit === true}`;
-    if (!commitPlanetaryCampaignV1(key, { ...current, planetaryExpeditionsV1: change.state })) return false;
+    const cargo = preparePlanetaryCampCargoDepartureV1(current, change.state, options.campCargo);
+    if (!cargo.accepted) { setToast(cargo.message); return false; }
+    const key = `begin:${bodyId}:${options.regionId}:${routeId}:${options.insertionSiteId ?? 'landing'}:${options.allocateCampKit === true}:${JSON.stringify(options.campCargo ?? {})}`;
+    if (!commitPlanetaryCampaignV1(key, cargo.save)) return false;
     setPlanetarySceneOpenV1(true); return true;
   };
   const checkpointPlanetarySceneV1 = (runId: string, payload: import('./HuntCanvas').HuntPersistencePayload): boolean => {
@@ -7628,8 +7638,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       ? settlePlanetaryExpeditionV2(current.planetaryExpeditionsV1, current.createdAt, runId, result)
       : settlePlanetaryExpeditionV1(current.planetaryExpeditionsV1, current.createdAt, runId, result);
     if (!change.accepted || !change.state) { setToast(change.message); return false; }
-    if (!commitPlanetaryCampaignV1(`report:${runId}`, { ...current, planetaryExpeditionsV1: change.state })) return false;
+    const cargo = change.state.version === 3
+      ? settlePlanetaryCampCargoV1(current, change.state, result)
+      : { accepted: true, save: { ...current, planetaryExpeditionsV1: change.state }, message: change.message };
+    if (!cargo.accepted) { setToast(cargo.message); return false; }
+    if (!commitPlanetaryCampaignV1(`report:${runId}`, cargo.save)) return false;
     setPlanetarySceneOpenV1(false); setScreen('map'); setToast(change.message); return true;
+  };
+  const transferPlanetaryCampV1 = (command: PlanetaryCampCargoCommandV1): boolean => {
+    if (!planetarySceneOpenV1 || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || temporalDecisionOpen)
+      return false;
+    const current = saveRef.current;
+    const key = `camp:${command.runId}:${command.expectedRevision}:${command.direction}:${command.gearId}:${command.quantity}`;
+    const pending = planetaryWriteStateRefV1.current.pending;
+    if (pending) return pending.key === key && commitPlanetaryCampaignV1(key, pending.candidate);
+    const change = transferPlanetaryCampCargoV1(current, command);
+    if (!change.accepted) { setToast(change.message); return false; }
+    return commitPlanetaryCampaignV1(key, change.save);
   };
 
   const rankChronologyAlertV1 = screen==="clan-chronicle"
@@ -10955,7 +10980,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           active={save.planetaryExpeditionsV1.active} onSound={playGameplaySound}
           suspended={settingsOpen || archiveTransferBusy || campaignSaveBusy || !!archiveRecoveryIssue ||
             (!!saveFailure && planetaryPendingWriteKeyV1 === 'clock')}
-          onCheckpoint={checkpointPlanetarySceneV1} onSuspend={suspendPlanetarySceneV1} onReport={reportPlanetaryReturnV1} />
+          onCheckpoint={checkpointPlanetarySceneV1} onSuspend={suspendPlanetarySceneV1} onReport={reportPlanetaryReturnV1}
+          onCampTransfer={transferPlanetaryCampV1} />
       </Suspense>}
       {settingsDialogR1EE}
 

@@ -682,6 +682,8 @@ interface HuntCanvasProps {
   resumeRetryCheckpoint?: JsonObject | null;
   onPersistHunt?(payload: HuntPersistencePayload): void | boolean;
   onSuspendHunt?(payload: HuntPersistencePayload): void | boolean;
+  /** The host owns sealed camp cargo; opening first confirms this native position. */
+  planetaryCampCargoV1?: { allowed: boolean; open: boolean; reason: string; onOpen(payload: HuntPersistencePayload): boolean };
   onInvalidateHunt?(report?: HuntSupportSortieReportV2, fieldSupplies?: FieldSupplyReportV3): void;
   onResumeFailure?(): void;
   /** V155: Hardcore chronicle. A death is final: no retry, no relay, no abandon. */
@@ -18162,6 +18164,7 @@ export default function HuntCanvas({
   resumeRetryCheckpoint,
   onPersistHunt,
   onSuspendHunt,
+  planetaryCampCargoV1,
   onInvalidateHunt,
   onResumeFailure,
   hardcore = false,
@@ -18184,6 +18187,10 @@ export default function HuntCanvas({
   const [frozenPlanetarySceneV3] = useState(() => planetarySceneV3 ? { ...planetarySceneV3 } : undefined);
   const [planetaryCheckpointBlockedV1, setPlanetaryCheckpointBlockedV1] = useState(false);
   const retryPlanetaryCheckpointRefV1 = useRef<() => void>(() => undefined);
+  const openPlanetaryCampRefV1 = useRef<() => void>(() => undefined);
+  const restorePlanetaryCampFocusRefV1 = useRef(false);
+  const planetaryCampCargoRefV1 = useRef(planetaryCampCargoV1);
+  useEffect(() => { planetaryCampCargoRefV1.current = planetaryCampCargoV1; }, [planetaryCampCargoV1]);
   const [frozenNativePredationV3] = useState(() => nativePredationV3 ? { ...nativePredationV3 } : null);
   const nativePredationCallbacksRefV3 = useRef({ onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3 });
   useEffect(() => { nativePredationCallbacksRefV3.current = { onNativePredationStrikeV3, onNativePredationCheckpointV3, onNativePredationFinishV3 }; },
@@ -18490,7 +18497,12 @@ export default function HuntCanvas({
     newlyInert.forEach((target) => target.setAttribute("inert", ""));
 
     const frame = window.requestAnimationFrame(() => {
-      focusables()[0]?.focus({ preventScroll: true });
+      // The pause dialog is recreated after the camp portal closes. Restore
+      // its opener by role in this new dialog, not by a detached DOM reference.
+      const campButton = restorePlanetaryCampFocusRefV1.current
+        ? dialog.querySelector<HTMLButtonElement>('[data-planetary-camp-open-v1]') : null;
+      restorePlanetaryCampFocusRefV1.current = false;
+      (campButton && !campButton.disabled ? campButton : focusables()[0])?.focus({ preventScroll: true });
     });
     const trapFocus = (event: KeyboardEvent) => {
       if (event.key !== "Tab") return;
@@ -19526,6 +19538,9 @@ export default function HuntCanvas({
       // Only the explicit Retry action may reconcile a refused candidate.
       // RAF dirty checks and blur/pagehide must not resubmit it every frame.
       if (game.planetaryCheckpointBlockedV1 && !retryBlockedPlanetaryV1) return;
+      // The camp opens only after this native position is confirmed. Its own
+      // writer owns the paused state until the modal closes, including on blur.
+      if (game.planetarySceneV3 && planetaryCampCargoRefV1.current?.open) return;
       if (game.badBloodNativeV3) {
         if (!game.nativePredationBlockedV3 && !nativePredationRuntimeV3.get(game)?.finished)
           checkpointNativePredationV3(game);
@@ -19580,6 +19595,19 @@ export default function HuntCanvas({
       input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
       input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
       setUi(snapshot(game, mission));
+    };
+    openPlanetaryCampRefV1.current = () => {
+      const service = planetaryCampCargoRefV1.current;
+      if (!service || !game.planetarySceneV3 || !game.paused || game.player.health <= 0 ||
+        game.phase === 'dead' || game.phase === 'finished' || game.planetaryCheckpointBlockedV1 ||
+        externallyPausedRef.current || openingActive) return;
+      emitPersistence(persistHuntRef.current);
+      if (game.planetaryCheckpointBlockedV1) return;
+      const payload = persistencePayloadFor(game);
+      if (!payload || !service.onOpen(payload)) {
+        announce(game, service.reason || 'Rejoins l’abri du camp avant de gérer son dépôt.', 5, 'tactical');
+        setUi(snapshot(game, mission));
+      } else restorePlanetaryCampFocusRefV1.current = true;
     };
     if (resumeSnapshot == null && !restoredHunt) {
       emitPersistence(persistHuntRef.current);
@@ -20143,6 +20171,7 @@ export default function HuntCanvas({
       beginBoardingReturnRefV13.current = null;
       retryBoardingCheckpointRefV13.current = () => undefined;
       retryPlanetaryCheckpointRefV1.current = () => undefined;
+      openPlanetaryCampRefV1.current = () => undefined;
       boardingNativePersistenceV13.delete(game);
       supportExitChoiceRefV2.current = () => undefined;
       hydraTargetRef.current = () => undefined;
@@ -20850,6 +20879,13 @@ export default function HuntCanvas({
               <fieldset disabled={planetaryCheckpointBlockedV1} data-planetary-checkpoint-controls
                 style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
               <FieldPackV112 {...ui.fieldPackV112} onAction={(action,id)=>fieldPackActionRefV112.current(action,id)}/>
+              {planetaryCampCargoV1 && frozenPlanetarySceneV3 && <section aria-label="Dépôt du camp" data-planetary-camp-service-v1>
+                <h3>Dépôt du camp</h3>
+                <p style={styles.modalCopy}>{planetaryCampCargoV1.reason}</p>
+                <button type="button" data-planetary-camp-open-v1 style={styles.secondaryButton}
+                  disabled={!planetaryCampCargoV1.allowed || planetaryCheckpointBlockedV1}
+                  onClick={() => openPlanetaryCampRefV1.current()}>Ouvrir le dépôt du camp</button>
+              </section>}
               {(ui.mimicryDeviceCountV275 > 0 || ui.gearSlots.some(slot=>slot.gearId === "audio-decoy" || slot.gearId === "snare" || slot.gearId === "motion-sensor")) &&
                 <HuntMimicryControlsV275 value={ui.mimicryProgramV275} availableClipIds={frozenMimicryClipIdsV275}
                   activeDeviceCount={ui.mimicryDeviceCountV275} onChange={value=>mimicryProgramActionRefV275.current(value)}

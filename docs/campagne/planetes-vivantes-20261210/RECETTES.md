@@ -1,5 +1,24 @@
 # Recettes et preuves — planètes vivantes
 
+## Dépôts régionaux de doses scellées
+
+Le nouveau domaine et son raccord sont décrits dans [DEPOTS_REGIONAUX_V1.md](DEPOTS_REGIONAUX_V1.md). Utiliser un dossier neuf pour chaque passage navigateur ; le script refuse d’écraser un dossier de preuves déjà rempli.
+
+```bash
+node --max-old-space-size=768 --test --test-concurrency=1 \
+  tests/planetary-camp-cargo-v1.test.mjs \
+  tests/planetary-root-dispatch-v3.test.mjs
+
+PLANETARY_CAMP_CARGO_QA_OUT=outputs/planetary-camp-cargo-v1/passage-01 \
+node --max-old-space-size=768 scripts/qa-planetary-camp-cargo-browser-v1.mjs
+```
+
+Le premier groupe couvre les vrais réducteurs, le writer, la présence physique et une extraction native. Le navigateur utilise la sélection du chargement, la marche au camp, la pause, les transferts, le clavier, un écran de 320 px, les incidents de confirmation, la reprise et la revisite haute. Les préconditions de rang, de déblocage Wolf et de camp historique sont déclarées dans la fixture. Aucune position, santé, validation d’objectif ou quantité n’est injectée après le départ.
+
+Le contrôle de perte de focus distingue le vrai événement `blur` de fenêtre et un `pagehide` synthétique de diagnostic. Leur préparation et leurs observations figurent dans le rapport. Le writer doit conserver exactement sa candidature en attente, sans checkpoint concurrent ni deuxième mouvement de dose. La réussite du navigateur isolé ne constitue pas un parcours complet de GameClient ou un build de production.
+
+Le workflow planétaire exécute désormais ce banc après celui de faune et conserve les sorties sous `camp-cargo-v1`. Le typage, le build et l’admission du nouvel inventaire officiel restent des qualifications séparées, liées au SHA publié. Les preuves du lot sont dans `camp-cargo-v1/validation-20261211/`.
+
 ## Contrôles V3 et revalidations héritées
 
 La [reprise du 11 décembre](v3/reprise-20261211/README.md) a produit **52 tests ciblés réussis dans huit suites, 56 contrôles navigateur réussis et un lint réussi sur 13 fichiers**. Les journaux bruts et le [rapport navigateur actuel](art-verification/v3/fauna-ui-reprise-20261211/report.json) sont distincts des preuves du 10 décembre. Les **47 tests locaux de la correction du checkout médical** sont détaillés dans leur [note CI séparée](v3/CI_REPRISE_20261211.md).
@@ -27,7 +46,7 @@ Le navigateur est choisi par `PLANETARY_UI_QA_CHROMIUM`, puis `PLANETARY_QA_CHRO
 
 Le workflow `.github/workflows/planetary-regressions-v2.yml` porte sur V1/V2/V3. Il exécute les suites `planetary-*.test.mjs` séquentiellement, puis ce banc navigateur, et conserve logs, JUnit, rapports et captures. Les jobs de typage et de production restent indépendants : S2 a passé ses deux jobs de typage/build ; la base D a ensuite passé ses étapes officielles d’inventaire, de typage/build et de recettes. Ces qualifications V2 ne s’étendent pas au candidat V3.
 
-**Le typage complet V3 reste non qualifié et le build V3 n’a pas été exécuté.** Après l’ancien arrêt mémoire du 10 décembre (2 560 Mio, 38 secondes, sortie 134), la nouvelle tentative a reçu `SIGKILL` (3 584 Mio, 56,53 secondes, sortie `-9`), avec un log vide. Aucun diagnostic TypeScript ni cause certaine ne se déduit de ce signal. Le lint ciblé de 13 fichiers est réussi ; le lint des grands fichiers GameClient/HuntCanvas reste non validé. Les preuves, leurs limites et les liens CI sont regroupés dans la [note de reprise](v3/reprise-20261211/README.md).
+Le typage et le build V3 ont ensuite réussi sur GitHub, comme décrit dans la [validation distante](v3/VALIDATION_DISTANTE_20261211.md) et les [preuves après admission](v3/PROUVES_APRES_ADMISSION_20261211.md). Les tentatives locales gardent leurs résultats historiques : arrêt mémoire du 10 décembre (2 560 Mio, 38 secondes, sortie 134), puis `SIGKILL` (3 584 Mio, 56,53 secondes, sortie `-9`) avec log vide. Aucun diagnostic TypeScript ni cause certaine ne se déduit de ce dernier signal. Le lint ciblé local de 13 fichiers avait réussi. Les preuves et leurs limites restent dans la [note de reprise](v3/reprise-20261211/README.md). Ces succès distants V3 ne qualifient pas automatiquement le nouveau dépôt de camp.
 
 ## Recettes historiques V1 et V2 conservées
 

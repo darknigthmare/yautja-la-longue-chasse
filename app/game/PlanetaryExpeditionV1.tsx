@@ -15,7 +15,11 @@ import { buildPlanetaryExpeditionLevelV2, normalizePlanetaryExpeditionsV2, plane
   type PlanetaryDepartureCommandV2 } from './systems/planetaryExpeditionV2';
 import { isPlanetaryExpeditionActiveV2, isPlanetaryExpeditionActiveV3, type PlanetaryActiveSceneV2 } from './systems/planetaryJournalV2';
 import { buildPlanetaryExpeditionLevelV3, normalizePlanetaryExpeditionsV3, planetaryExpeditionMissionV3,
-  planetaryLogisticsV3, planetaryRegionProgressV3 } from './systems/planetaryExpeditionV3';
+  planetaryLogisticsV3, planetaryRegionProgressV3, checkpointPlanetaryExpeditionV3 } from './systems/planetaryExpeditionV3';
+import { FIELD_SUPPLY_IDS_V3, restoreFieldSupplyV3, type FieldSupplyAmountsV3 } from './systems/fieldSupplyV3';
+import { planetaryCampCargoAccessV1, PLANETARY_CAMP_CARGO_LABELS_V1,
+  type PlanetaryCampCargoCommandV1 } from './systems/planetaryCampCargoV1';
+import PlanetaryCampCargoPanelV1 from './PlanetaryCampCargoPanelV1';
 import { planetaryFaunaEncounterV3 } from './systems/planetaryFaunaV3';
 import { planetaryRegionV2, planetaryRegionsV2, type PlanetaryRegionV2 } from './systems/planetaryRegionsV2';
 import { validateHuntCustomLevelV1 } from './systems/huntCustomLevelV1';
@@ -25,7 +29,10 @@ import type { MissionResult, SaveGame } from './types';
 import styles from './PlanetaryExpeditionV1.module.css';
 
 const HuntCanvas = lazy(() => import('./HuntCanvas'));
-export type PlanetaryDepartureOptionsV2 = Pick<PlanetaryDepartureCommandV2, 'regionId' | 'insertionSiteId' | 'allocateCampKit'>;
+export type PlanetaryDepartureOptionsV2 = Pick<PlanetaryDepartureCommandV2, 'regionId' | 'insertionSiteId' | 'allocateCampKit'> & {
+  campCargo?: FieldSupplyAmountsV3;
+};
+const EMPTY_CARGO_V1: Readonly<FieldSupplyAmountsV3> = Object.freeze({ 'wolf-trace-syringe': 0, 'wolf-cleaner': 0 });
 const interiorDanger = (region: Readonly<PlanetaryRegionV2> | null, surfaceWarning: string) => {
   if (region?.kind !== 'interior') return surfaceWarning;
   if (region.terrain === 'storm' || region.terrain === 'ice-shelf' || region.terrain === 'ruins' || region.terrain === 'dunes')
@@ -53,6 +60,8 @@ export function PlanetaryDestinationDossierV1({ body, save, approach, elapsedGam
   const [selectedRegionId, setSelectedRegionId] = useState(`${body.id}-region-1`);
   const [insertionSiteId, setInsertionSiteId] = useState<'landing' | 'camp'>('landing');
   const [allocateCampKit, setAllocateCampKit] = useState(false);
+  const [campCargo, setCampCargo] = useState<FieldSupplyAmountsV3>(() => ({ ...EMPTY_CARGO_V1 }));
+  const supplies = save.fieldSupplyV3 ? restoreFieldSupplyV3(save.fieldSupplyV3, save.createdAt) : null;
   const selected = regions.find(region => region.id === selectedRegionId) ?? regions[0];
   const priorBody = journal?.bodies[body.id];
   const prior = selected ? planetaryRegionProgressV2(priorBody, selected.id) : null;
@@ -124,11 +133,36 @@ export function PlanetaryDestinationDossierV1({ body, save, approach, elapsedGam
       <p>{priorBody?.claimedCacheRegionIds.includes(selected.id)
         ? 'La cache de cette région a déjà été rapportée.' : 'Une cache peut être récupérée ici puis rapportée à la navette.'}</p>
     </div>
+    <div className={styles.logistics} data-planetary-camp-loading-v1>
+      <h4>Transport vers les camps</h4>
+      <p>Emporte des doses scellées de ta mallette pour les déposer dans un camp établi.
+        Un retour par la navette ramène les doses encore portées à la mallette du vaisseau.</p>
+      <fieldset disabled={suspended || !access.allowed || !available || !!supplies?.activeSortie}>
+        <legend>Chargement au départ</legend>
+        {FIELD_SUPPLY_IDS_V3.map(gearId => {
+          const owned = save.inventory.unlockedGearIds.includes(gearId) ? supplies?.supplies[gearId] ?? 0 : 0;
+          const stored = save.planetaryCampCargoV1?.camps[selected.id]?.supplies[gearId] ?? 0;
+          return <label key={gearId} className={styles.cargoLoad}>
+            <span>{PLANETARY_CAMP_CARGO_LABELS_V1[gearId]}<small>{owned} à bord · {stored} dans ce camp</small></span>
+            <input type="number" min={0} max={owned} step={1} value={campCargo[gearId]}
+              aria-label={`${PLANETARY_CAMP_CARGO_LABELS_V1[gearId]} à transporter`} data-planetary-camp-load-v1={gearId}
+              disabled={owned === 0} onChange={event => {
+                const quantity = Math.min(owned, Math.max(0, Math.floor(Number(event.target.value) || 0)));
+                setCampCargo(previous => ({ ...previous, [gearId]: quantity })); setRefused(false);
+              }} />
+          </label>;
+        })}
+      </fieldset>
+      {!supplies && <p>Prépare tes doses à la mallette de la baie de reconnaissance avant de les transporter.</p>}
+      <p className={styles.warning}>Lors d’un abandon hors navette ou d’une défaite, les doses portées sont perdues.
+        Les doses déjà déposées dans un camp y restent.</p>
+    </div>
     {!available && <p className={styles.warning}>Rapporte le relevé de la région {selected.index - 1} à la navette pour ouvrir cet accès.</p>}
     <div className={styles.routes}>{definition.routes.map(route => <button key={route.id} type="button"
       data-planetary-route-v1={route.id} disabled={suspended || !access.allowed || !available || !journal}
       onClick={() => setRefused(!onBegin(body.id, route.id, approach, { regionId: selected.id,
-        insertionSiteId, allocateCampKit: allocateCampKit && installationAllowed }))}>
+        insertionSiteId, allocateCampKit: allocateCampKit && installationAllowed,
+        ...(FIELD_SUPPLY_IDS_V3.some(id => campCargo[id] > 0) ? { campCargo: { ...campCargo } } : {}) }))}>
       <strong>{route.id === 'low' ? selected.lowRoute : selected.highRoute}</strong><span>{route.description}</span>
       {prior.completedRouteIds.includes(route.id) && <em>Relevé déjà rapporté</em>}
     </button>)}</div>
@@ -138,12 +172,13 @@ export function PlanetaryDestinationDossierV1({ body, save, approach, elapsedGam
 }
 
 /** Local scene and report stay mounted until the campaign owner confirms them. */
-export default function PlanetaryExpeditionV1({ save, active, suspended, onSound, onCheckpoint, onSuspend, onReport }: {
+export default function PlanetaryExpeditionV1({ save, active, suspended, onSound, onCheckpoint, onSuspend, onReport, onCampTransfer }: {
   save: SaveGame; active: PlanetaryActiveSceneV2; suspended: boolean;
   onSound?(sound: GameSfxId): void;
   onCheckpoint(runId: string, payload: HuntPersistencePayload): boolean;
   onSuspend(runId: string, payload?: HuntPersistencePayload): boolean;
   onReport(runId: string, result: MissionResult): boolean;
+  onCampTransfer?(command: PlanetaryCampCargoCommandV1): boolean;
 }) {
   const [departure] = useState(() => ({ active: structuredClone(active), save,
     prior: save.planetaryExpeditionsV1?.version === 1 ? save.planetaryExpeditionsV1.bodies[active.bodyId] : undefined }));
@@ -162,9 +197,10 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
   const [phase, setPhase] = useState<'briefing' | 'field' | 'report'>('briefing');
   const [result, setResult] = useState<MissionResult | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
+  const [campOpen, setCampOpen] = useState(false);
   const resultRef = useRef<MissionResult | null>(null);
   const reporting = useRef(false);
-  usePlanetarySceneActivityV1(phase === 'field' && !suspended && !failure);
+  usePlanetarySceneActivityV1(phase === 'field' && !suspended && !failure && !campOpen);
   const settle = (report: MissionResult) => {
     if (resultRef.current) return;
     resultRef.current = report; setResult(report); setPhase('report'); setFailure(null);
@@ -194,6 +230,17 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
   const observedContact = result?.planetaryEncounterReportV3?.actors[0];
   const conditions = planetaryExpeditionConditionsV1(sortie.bodyId, sortie.elapsedGameMsAtDeparture,
     departure.prior, sortie.surfaceConditionsAtDeparture);
+  const campAccess = planetaryCampCargoAccessV1(save);
+  const cargoActive = save.planetaryCampCargoV1?.active?.runId === sortie.runId;
+  const carried = cargoActive ? save.planetaryCampCargoV1!.active!.carried : EMPTY_CARGO_V1;
+  const stored = regional ? save.planetaryCampCargoV1?.camps[sortie.regionId]?.supplies ?? EMPTY_CARGO_V1 : EMPTY_CARGO_V1;
+  const { depositLimits, withdrawLimits } = campAccess;
+  const openCamp = (payload: HuntPersistencePayload): boolean => {
+    if (!onCampTransfer || !cargoActive || suspended || failure || !identityV3) return false;
+    const checked = checkpointPlanetaryExpeditionV3(save.planetaryExpeditionsV1, save.createdAt, sortie.runId, payload);
+    if (!checked.accepted || !planetaryCampCargoAccessV1({ ...save, planetaryExpeditionsV1: checked.state }).allowed) return false;
+    setCampOpen(true); return true;
+  };
   return <section className={styles.shell} data-planetary-expedition-v1={phase} data-body={sortie.bodyId}
     data-run-id={sortie.runId} role="dialog" aria-modal="true" aria-label={`Reconnaissance de ${definition.name}`}>
     {phase === 'field' ? <div className={styles.field}>
@@ -207,13 +254,19 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
           difficulty={frozen.settings.difficultyId} controlBindings={frozen.settings.controlBindings}
           huntAccessibility={frozen.settings.huntAccessibility} reducedGore={frozen.settings.reducedGore}
           screenShake={frozen.settings.screenShake} highContrastVision={frozen.settings.highContrastVision}
-          externallyPaused={suspended || !!failure} resumeSnapshot={sortie.checkpoint?.snapshot}
+          externallyPaused={suspended || !!failure || campOpen} resumeSnapshot={sortie.checkpoint?.snapshot}
           resumeRetryCheckpoint={null} onSound={onSound}
           onPersistHunt={payload => onCheckpoint(sortie.runId, payload)}
           onSuspendHunt={payload => onSuspend(sortie.runId, payload)}
+          planetaryCampCargoV1={cargoActive && onCampTransfer ? { allowed: campAccess.allowed, open: campOpen,
+            reason: campAccess.reason, onOpen: openCamp } : undefined}
           onResumeFailure={() => setFailure('Ce point de reprise ne peut pas être rétabli. Il reste conservé pour récupération ; aucun redémarrage ne le remplace.')}
           onFinish={settle} onAbort={report => settle({ ...report, outcome: 'abandoned' })} />
       </Suspense>
+      {campOpen && cargoActive && onCampTransfer && <PlanetaryCampCargoPanelV1 regionName={region?.name ?? definition.name}
+        runId={sortie.runId} revision={save.planetaryCampCargoV1!.revision} carried={carried} stored={stored}
+        depositLimits={depositLimits} withdrawLimits={withdrawLimits} suspended={suspended || !!failure}
+        onTransfer={onCampTransfer} onClose={() => setCampOpen(false)} />}
       {failure && <div className={styles.recovery} role="alert"><p>{failure}</p>
         <button type="button" onClick={() => onSuspend(sortie.runId)}>Conserver et revenir à la carte</button></div>}
     </div> : <div className={styles.plate}>
@@ -228,6 +281,9 @@ export default function PlanetaryExpeditionV1({ save, active, suspended, onSound
         {regional && <p>{sortie.insertionSiteId === 'camp' ? 'Insertion près du camp établi.' : 'Insertion dans la zone d’atterrissage.'}
           {' '}{sortie.allocatedCampKit ? 'Un kit est réservé : l’installation prend huit secondes dans l’abri.'
             : sortie.campEstablishedAtDeparture ? 'L’abri du camp est déjà préparé.' : 'Aucun kit réservé pour cette sortie.'}</p>}
+        {cargoActive && <p data-planetary-camp-manifest-v1>Chargement scellé : {carried['wolf-trace-syringe']} prélèvement(s) de traçage
+          et {carried['wolf-cleaner']} dose(s) de dissolvant. Rejoins l’abri d’un camp établi puis ouvre son dépôt depuis la pause.
+          Les doses portées seront perdues en cas d’abandon hors navette ou de défaite ; celles déposées resteront au camp.</p>}
         <ol>{level.authoredScene!.objectives.map(objective => <li key={objective.id}>{objective.instruction}</li>)}
           <li>Embarquer à bord de la navette après avoir activé la balise de retour.</li></ol>
         {sortie.checkpoint && <p>Reprise conservée à {Math.floor(sortie.checkpoint.elapsed)} secondes : position, état physique et relevés seront rétablis.</p>}

@@ -6,6 +6,8 @@ Le registre courant contient **92 corps dans 18 systèmes et 7 secteurs**. Il di
 
 La suite V3 raccorde **deux espèces voyageuses existantes à 120 individus régionaux persistants**. Les 240 voies conservent le même animal entre les approches basse et haute de chaque région. Observation, blessure et mort appartiennent au véritable acteur natif et restent lisibles lors d’une revisite.
 
+La reprise suivante raccorde les **dépôts régionaux de doses scellées** : chargement réellement débité à bord, six places par camp, dépôt et retrait depuis l’abri, reprise et stock partagé entre les deux voies. Les doses portées reviennent par extraction ; un abandon ou une défaite conserve uniquement les réserves laissées au camp. Ce raccord et sa qualification sont décrits dans [la fiche des dépôts](DEPOTS_REGIONAUX_V1.md).
+
 ## Lire le chantier
 
 | Document | Usage |
@@ -16,6 +18,7 @@ La suite V3 raccorde **deux espèces voyageuses existantes à 120 individus rég
 | [Régions et camps V2](REGIONS_ET_CAMPS_V2.md) | Les trois régions par monde, leurs accès et la logistique du camp |
 | [Catalogue régional JSON](catalogue-regions-v2.json) | Les 120 régions et les géométries de leurs 240 voies |
 | [Faune régionale V3](FAUNE_REGIONALE_V3.md) | Deux espèces, individus stables, scans vivants, combat, persistance et preuve du rendu |
+| [Dépôts régionaux V1](DEPOTS_REGIONAUX_V1.md) | Doses possédées, chargement, accès physique, transferts confirmés et retour à bord |
 | [Reprise locale du 11 décembre](v3/reprise-20261211/README.md) | Journaux locaux, ressources restaurées et limites historiques |
 | [Validation distante du 11 décembre](v3/VALIDATION_DISTANTE_20261211.md) | Source V3 publiée, typage, build Next, inventaire officiel et contrôles suivants |
 | [Preuves après admission](v3/PROUVES_APRES_ADMISSION_20261211.md) | Build Next, capsules et parcours Wolf/arrivée requalifié sur la fixture corrigée |
@@ -29,10 +32,10 @@ La suite V3 raccorde **deux espèces voyageuses existantes à 120 individus rég
 1. Utiliser un vaisseau réellement obtenu au chantier et disponible en vol. La sélection d’une coque dans la flotte ne constitue pas un reçu d’acquisition.
 2. Rejoindre le système par les routes existantes. Neuf liaisons supplémentaires relient les six systèmes ajoutés ; les quinze routes historiques conservent leurs coûts et distances minimales.
 3. Dans la carte du système, approcher le corps à sa position présente et effectuer son balayage. Le dossier donne les trois régions, leurs conditions d’accès, les relevés, camps et kits disponibles.
-4. Choisir une région ouverte, sa voie basse ou haute, une arrivée et éventuellement un kit pour installer le camp. Le départ est enregistré avant l’ouverture de la scène. Les quarante mondes utilisent douze familles de terrain et quatre accessoires de reconnaissance.
+4. Choisir une région ouverte, sa voie basse ou haute, une arrivée, éventuellement un kit et des doses possédées à transporter. Le départ et le débit du chargement sont enregistrés avant l’ouverture de la scène. Les quarante mondes utilisent douze familles de terrain et quatre accessoires de reconnaissance.
 5. Se rendre à l’insertion, reconnaître ou installer l’abri, scanner l’indice et le repère, récupérer la cache encore présente, revenir à la balise puis embarquer. La voie haute demande une véritable grimpe. Les intérieurs exigent l’entrée et le retour par le même porche, avant la navette extérieure.
 6. Après la halte ou le franchissement du seuil, observer à vue l’animal vivant avec le scan, le contourner ou l’affronter. Cette rencontre reste facultative pour le relevé et l’extraction. Un obstacle bloque l’observation ; un cadavre ne fournit pas une observation vivante.
-7. La pause permet de suspendre et reprendre la même sortie, avec position, état physique, blessures de la faune et observations. Le rapport reste présent jusqu’à confirmation de son enregistrement.
+7. La pause permet de suspendre et reprendre la même sortie, avec position, état physique, blessures de la faune, observations et cargo. Près de l’abri d’un camp établi et vérifié, elle donne accès à son dépôt de traçage et de dissolvant. Le transfert et le rapport restent présents jusqu’à confirmation de leur enregistrement.
 8. Un retour réussi ouvre la région suivante et crédite une seule fois la cache de cette région. Un camp établi permet une arrivée plus proche lors des revisites ; les deux voies partagent ses réserves, ses installations et le même individu local. Un retrait peut conserver une observation et une blessure sans valider l’extraction.
 
 Ces reconnaissances remplissent leur propre carnet. Leurs missions adaptatrices ne versent pas les récompenses des huit chasses historiques. Les relais annexes ajoutés à la carte n’obtiennent pas automatiquement un intérieur ni une boutique ; les six ports opérationnels historiques restent identifiés par leurs protocoles existants.
@@ -59,4 +62,4 @@ Les tentatives locales du 10 et du 11 décembre gardent leurs résultats histori
 
 Le contrôle Wolf/arrivée avait révélé une image planétaire existante omise par sa liste de ressources. Le correctif `71c55f15` ajoute uniquement `planetary-new-worlds-a-v1.png` à la fixture, qui passe de 390 à 391 chemins. Le [nouveau passage distant](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48688656435/job/149658046979) réussit sur ce commit public : **522 tests et 32 contrôles navigateur**, aucune exception, aucune ressource manquante et checkout propre. Il vérifie le vrai GameClient via Vite, notamment la reprise de la descente après rechargement et un seul transfert vers la chasse. Ses [preuves](v3/PROUVES_APRES_ADMISSION_20261211.md) distinguent cette réussite, le build Next séparé et la tentative locale arrêtée par un plantage de Chromium.
 
-Les villes, populations, réserves, quêtes longues, complexes souterrains à plusieurs étages, montures, économies locales et conséquences de guerre décrits dans la bible forment la suite de production. Les camps de ce lot ont une utilité d’insertion et de reconnaissance ; le dépôt d’objets, les soins et le commerce local ne sont pas encore raccordés à ces régions.
+Les villes, populations, réserves, quêtes longues, complexes souterrains à plusieurs étages, montures, économies locales et conséquences de guerre décrits dans la bible forment la suite de production. Les camps proposent l’insertion, la reconnaissance et le premier dépôt de doses scellées. Les objets libres, les trophées, les réparations, les soins et le commerce local restent à raccorder à ces régions.

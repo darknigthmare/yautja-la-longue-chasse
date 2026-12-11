@@ -4,6 +4,28 @@ Date de reprise : **11 décembre 2026**. Base inspectée du premier lot : `47e43
 
 Les statuts ci-dessous portent sur les fichiers de ce lot. La fusion et le déploiement ne sont pas déduits d’un test local. La branche de récupération conserve séparément les sources sauvées pendant l’interruption de l’environnement.
 
+## Suite du 11 décembre — dépôts régionaux de doses scellées
+
+Le [nouveau raccord](DEPOTS_REGIONAUX_V1.md) donne une utilité logistique au camp : le départ réserve des doses Wolf réellement possédées, le chasseur rejoint l’abri pour déposer ou retirer une unité, puis la navette restitue son chargement porté une seule fois. Un abandon ou une défaite conserve les réserves laissées dans les camps. Le dépôt possède six places partagées entre les deux voies ; la mallette centrale, le cargo et le stock régional restent trois propriétaires distincts des doses. Le journal V3 et le codec natif gardent leurs versions.
+
+| Qualification locale du lot | Résultat et portée |
+| --- | --- |
+| Domaine et véritable callback racine | **18 tests réussis**, dont une extraction physique native complète et trois tests du callback GameClient extrait par AST |
+| Compatibilité et sauvegardes | **35 tests réussis dans six fichiers**, dont huit tests du départ/raccord racine et les anciennes sorties V1/V2 ; total local distinct : **53 tests** |
+| Navigateur final | **106 contrôles réussis**, 885 empreintes stables, neuf captures, 125 chemins de ressources observés, zéro erreur ou ressource manquante |
+| Clavier et cycle de vie | Entrée, Tab, Maj+Tab, Échap, focus rendu au nouveau bouton camp ; blur/focus natifs et `pagehide` synthétique déclaré pendant une confirmation refusée |
+| Lint borné | **10 fichiers réussis**, zéro avertissement ; GameClient et HuntCanvas exclus de ce passage borné |
+| Typage complet local | Arrêt V8 à 2 048 Mio, sortie 134 ; aucune qualification de typage déduite |
+| Lint avec les deux grands composants | Arrêt V8 à 1 536 Mio, sortie 134 ; journal conservé séparément |
+
+Les [preuves et limites](camp-cargo-v1/validation-20261211/README.md) conservent les logs bruts, JUnit, rapports d’essais et empreintes. Le passage navigateur final est le `-06` ; les essais précédents restent non qualifiants. Le banc n’injecte aucune position, santé, quantité, progression ou checkpoint après le départ. Son camp historique, ses déblocages Wolf et son rang sont des préconditions déclarées. Il monte les vrais composants dans un hôte isolé ; la navigation complète de GameClient et le build de production demandent leurs contrôles distincts.
+
+La relecture a fait corriger deux risques : options étrangères du départ désormais refusées avant projection, et checkpoints natifs concurrents supprimés pendant le panneau qui possède déjà une position confirmée. Le retour de focus cible explicitement le bouton camp recréé ; la fragilité dépendait des autres contrôles disponibles dans le sac. Les tests racine supplémentaires confirment que le premier candidat retenu survit à la panne et qu’une autre commande ne peut pas le remplacer.
+
+Le code, la bible, la fiche du camp et l’entrée `/dev` sont raccordés. La nouvelle source nécessite son propre inventaire officiel et ses propres jobs de typage/build. Le candidat V3 existant reste inchangé pendant la préparation : les treize gardes et les 1 796 ressources publiques conservent leurs objets. Le delta prévu est de trois fichiers applicatifs ajoutés et sept modifiés, à vérifier sur le candidat produit par GitHub ; aucun inventaire n’est régénéré depuis le checkout sparse.
+
+L’[audit de la tête précédente `71c55f15`](camp-cargo-v1/validation-20261211/previous-head-ci-audit.json) a relu 58 workflows : 55 réussis, un échec d’escorte du Clan Ship et deux annulations (abordage et Réserve). Les contrôles planétaires et d’inventaire de cette ancienne tête ont réussi. Ces résultats ne qualifient pas le nouveau cargo ; les causes des trois autres résultats ne sont pas attribuées à ce lot.
+
 ## Suite V3 — faune physique et mémoire régionale
 
 La V3 conserve les 92 corps, les 40 mondes de reconnaissance, leurs 120 régions et leurs 240 voies. Elle y raccorde **deux espèces déjà présentes au catalogue V8**, le Charognard interplanétaire et la Tique à spores voyageuse. Chaque région possède un individu stable ; les deux voies partagent donc **120 individus**, sans annoncer 120 modèles ni transporter une espèce endémique sur tous les mondes. La [fiche de faune V3](FAUNE_REGIONALE_V3.md) décrit les identités, la provenance des deux PNG, les poses, les actions et les limites.
@@ -121,7 +143,7 @@ Le contrôle final d’assemblage de `GameClient` par esbuild a réussi. Il omet
 | Régions supplémentaires et insertions alternatives | Le premier raccord V2 est réalisé ; approfondir ensuite chaque région avec des rencontres propres et des accès liés aux capacités |
 | Grottes et intérieurs | Les intérieurs V2 à porche commun sont parcourus ; restent les réseaux par étage et les transferts de charge/compagnon |
 | Faune et population propres | Le premier raccord V3 apporte deux espèces voyageuses et 120 individus persistants ; restent les rosters locaux approfondis, horaires, groupes et populations situées |
-| Camp durable et logistique | Installation et stock borné de kits raccordés ; restent réparation, dépôt libre et récupération de biens sous propriétaire unique |
+| Camp durable et logistique | Installation, stock borné de kits et premier dépôt de doses scellées raccordés ; restent réparation, objets libres, trophées et récupération de biens perdus |
 | Montures, véhicules et compagnons | Trajets compatibles avec les volumes, stationnement réel et retour du même individu |
 | Météo, saisons et marées approfondies | Effet local annoncé, refuge, durée bornée et solution de retrait jouée |
 | Chasses longues et quêtes | Rencontres, branches, échecs et récompenses propres aux nouvelles missions |

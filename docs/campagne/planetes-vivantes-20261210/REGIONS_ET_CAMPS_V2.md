@@ -8,7 +8,7 @@ La première région conserve le nom du relevé V1. Une extraction réussie ouvr
 
 Chaque région contient une cache créditée une seule fois après extraction. Les deux voies partagent cette cache. Un kit réservé est consommé à la confirmation de son installation dans l’abri (8 s). Une réservation inutilisée est libérée à la clôture ; un camp installé reste établi même après abandon. Lors des revisites, il permet une arrivée plus proche et une vérification de l’abri en 2 s. Trois camps au maximum par monde.
 
-Les kits ne soignent pas, ne rechargent pas les armes et ne versent pas de monnaie. Le dépôt libre d’objets, les réparations, le commerce local, les PNJ, la faune propre et les compagnons dans ces nouvelles régions restent à produire.
+Les kits ne soignent pas, ne rechargent pas les armes et ne versent pas de monnaie. La suite du 11 décembre ajoute un [dépôt de six doses scellées](DEPOTS_REGIONAUX_V1.md), partagé entre les deux voies d’une région. Le dépôt libre d’objets, les réparations, le commerce local, les PNJ et les compagnons dans ces nouvelles régions restent à produire. Le premier raccord de deux espèces voyageuses est décrit dans [Faune régionale V3](FAUNE_REGIONALE_V3.md).
 
 ## Les trois régions de chaque monde
 

@@ -874,6 +874,8 @@ export interface SaveGame {
   planetaryClockV1?: import("./systems/planetaryClockV1").PlanetaryClockV1;
   /** Reconnaissance owns its own scene receipts, never campaign hunt rewards. */
   planetaryExpeditionsV1?: import("./systems/planetaryJournalV2").PlanetaryExpeditionJournalV2;
+  /** Sealed, owned field supplies transported to regional camps; never native ammunition. */
+  planetaryCampCargoV1?: import("./systems/planetaryCampCargoV1").PlanetaryCampCargoV1;
   /** Life careers use existing justice, cadets and war proofs; absent on legacy saves. */
   lifePathsV1?: import("./systems/lifePathsV1").LifePathsStateV1 | null;
   /** Individual apprentices and replayed training, separate from a ship berth. */

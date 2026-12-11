@@ -2,6 +2,8 @@ import { inspectMimicryProfileV276, normalizeMimicryProfileV276 } from "./system
 import { createPlanetaryClockV1, readPlanetaryClockV1 } from './systems/planetaryClockV1';
 import { normalizePlanetaryExpeditionJournalV2 } from './systems/planetaryJournalV2';
 import { keepsPlanetaryProgressV1 } from './systems/planetaryPersistenceV1';
+import { readPlanetaryCampCargoV1, validatePlanetaryCampCargoSaveV1,
+  keepsPlanetaryCampCargoV1 } from './systems/planetaryCampCargoV1';
 import { mimicryCapturedGoalsV276 } from "./systems/mimicryCapturedGoalsV276";
 import { availableMimicryClipsV275 } from "./systems/mimicryTrapsV275";
 import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
@@ -1404,12 +1406,16 @@ export function normalizeSave(value: unknown): SaveGame {
     : readPlanetaryClockV1(source.planetaryClockV1, planetaryOwnerV1);
   const planetaryExpeditionsV1 = source.planetaryExpeditionsV1 === undefined ? undefined
     : normalizePlanetaryExpeditionJournalV2(source.planetaryExpeditionsV1, planetaryOwnerV1);
-  if (!planetaryClockV1 || planetaryExpeditionsV1 === null) throw new Error("Invalid planetary campaign state");
-  return {
+  const planetaryCampCargoV1 = source.planetaryCampCargoV1 === undefined ? undefined
+    : readPlanetaryCampCargoV1(source.planetaryCampCargoV1, planetaryOwnerV1);
+  if (!planetaryClockV1 || planetaryExpeditionsV1 === null || planetaryCampCargoV1 === null)
+    throw new Error("Invalid planetary campaign state");
+  const normalized: SaveGame = {
     version: SAVE_VERSION,
     createdAt: validIsoDate(source.createdAt, fallback.createdAt),
     planetaryClockV1,
     ...(planetaryExpeditionsV1 ? { planetaryExpeditionsV1 } : {}),
+    ...(planetaryCampCargoV1 ? { planetaryCampCargoV1 } : {}),
     updatedAt: validIsoDate(source.updatedAt, fallback.updatedAt),
     profile: {
       hunterName: stringValue(
@@ -1769,6 +1775,8 @@ export function normalizeSave(value: unknown): SaveGame {
       tantalusV164: normalizeTantalusLedgerV164(source.tantalusV164, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
   };
+  if (!validatePlanetaryCampCargoSaveV1(normalized)) throw new Error("Invalid planetary camp cargo");
+  return normalized;
 }
 
 function browserStorage(): Storage | null {
@@ -1901,15 +1909,17 @@ export function reconcileSaveWrite(
 
 function inspectPlanetarySaveFieldsV1(value: unknown): SaveImportParseResult | null {
   if (!isRecord(value)) return null;
-  for (const key of ['planetaryClockV1', 'planetaryExpeditionsV1'] as const) {
+  for (const key of ['planetaryClockV1', 'planetaryExpeditionsV1', 'planetaryCampCargoV1'] as const) {
     const raw = value[key];
     if (raw === undefined) continue;
-    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > (key === 'planetaryClockV1' ? 1 : 3))
+    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > (key === 'planetaryExpeditionsV1' ? 3 : 1))
       return { save: null, failure: 'future-version', protectedPlanetaryV1: true };
     if (typeof value.createdAt !== 'string' || validIsoDate(value.createdAt, '') !== value.createdAt ||
       !(key === 'planetaryClockV1' ? readPlanetaryClockV1(raw, value.createdAt)
-        : normalizePlanetaryExpeditionJournalV2(raw, value.createdAt))) return { save: null, failure: 'invalid-save', protectedPlanetaryV1: true };
+        : key === 'planetaryCampCargoV1' ? readPlanetaryCampCargoV1(raw, value.createdAt)
+          : normalizePlanetaryExpeditionJournalV2(raw, value.createdAt))) return { save: null, failure: 'invalid-save', protectedPlanetaryV1: true };
   }
+  if (!validatePlanetaryCampCargoSaveV1(value)) return { save: null, failure: 'invalid-save', protectedPlanetaryV1: true };
   return null;
 }
 
@@ -2717,6 +2727,7 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      if (!keepsPlanetaryCampCargoV1(previous, requested)) return failed('save-conflict', previous);
       if (!keepsPlanetaryProgressV1(previous, requested)) return failed('save-conflict', previous);
       if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
         return failed("save-conflict", previous);

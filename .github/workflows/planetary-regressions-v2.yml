@@ -166,6 +166,13 @@ jobs:
         run: |
           set -euo pipefail
           node --max-old-space-size=768 scripts/qa-planetary-fauna-browser-v3.mjs 2>&1 | tee outputs/planetary-regressions-v2/fauna-ui-v3.log
+      - name: Traverse the camp depot and confirm sealed cargo transfers
+        shell: bash
+        env:
+          PLANETARY_CAMP_CARGO_QA_OUT: outputs/planetary-regressions-v2/camp-cargo-v1
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=768 scripts/qa-planetary-camp-cargo-browser-v1.mjs 2>&1 | tee outputs/planetary-regressions-v2/camp-cargo-v1.log
       - name: Upload planetary logs, JUnit results and native traversal reports
         if: always()
         uses: actions/upload-artifact@v4
