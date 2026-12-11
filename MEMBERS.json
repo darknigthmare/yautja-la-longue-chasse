@@ -1,0 +1,3961 @@
+{
+  "schema_version": 1,
+  "archive_name": "YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip",
+  "source_sha256": "dc840baa151bde7035f6d2fb85db58f8e61a93f9ba12e69cb376764295dfe1ca",
+  "member_count": 438,
+  "uncompressed_bytes": 512557597,
+  "member_types": {
+    "": 2,
+    ".md": 14,
+    ".json": 112,
+    ".xlsx": 2,
+    ".html": 3,
+    ".png": 290,
+    ".py": 13,
+    ".mjs": 2
+  },
+  "members": [
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/.gitignore",
+      "bytes": 46,
+      "sha256": "bad573c4a93f52467bf4c27ce8b623d1c5534fea1003e7060c4ae628fb5d7cc3",
+      "crc32": "437df816",
+      "compressed_bytes": 40,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/LIVRAISON.md",
+      "bytes": 5527,
+      "sha256": "376269e9a6af76dc1ee5a3e59c65fb982893dcf595705b5164b5f6adf60b17ec",
+      "crc32": "16f9a926",
+      "compressed_bytes": 2660,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/README.md",
+      "bytes": 23599,
+      "sha256": "566e963d8b9826008476d578300f12950dd8660e6a234f079c8e124a3dbcce1d",
+      "crc32": "d87bf5ea",
+      "compressed_bytes": 7435,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/REPRISE.json",
+      "bytes": 3268,
+      "sha256": "fed556257ef40b2a2ca7e844660c9bae2a77646a57a5c7caff373942fdd4da95",
+      "crc32": "af8d900b",
+      "compressed_bytes": 1310,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/REPRISE.md",
+      "bytes": 1657,
+      "sha256": "687bc7d58fc7cef4a88bcf652d3b5de7a83fa128dec3e9b878d96a6ed84fdcb9",
+      "crc32": "512fbe37",
+      "compressed_bytes": 874,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/YAUTJA_LOTS50_MARCHE_MONTURES_CHENILS_20261103.xlsx",
+      "bytes": 60278,
+      "sha256": "3e93822889573aa6d67e3b795f4dda2013626e6884b795e45dc0be64332a99a6",
+      "crc32": "056aef75",
+      "compressed_bytes": 60278,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/baseline.json",
+      "bytes": 21405,
+      "sha256": "59cc5355469fb2be1cbc31abebf91470445d442ad7811d2dfc3ca6b03605a14c",
+      "crc32": "6746a7ad",
+      "compressed_bytes": 5269,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/catalogue.json",
+      "bytes": 1771072,
+      "sha256": "86292b167af9532c224bcee88a12b9a8eef7179762b65bd89a454c5f2b2e4ba4",
+      "crc32": "af08dd5c",
+      "compressed_bytes": 181214,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/index.html",
+      "bytes": 176623,
+      "sha256": "40e9f91caf7b2fcc2a14813aa62b7ae8136343298978c397e29a2d0c9a864a18",
+      "crc32": "13c43a1d",
+      "compressed_bytes": 36414,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/attempts/HWM162-K42-alpha-edit-unselected.png",
+      "bytes": 1056388,
+      "sha256": "dcc759368461619cadccebf78cac4054dea6c9a94d034c45c34d7bb687fb967a",
+      "crc32": "feae3528",
+      "compressed_bytes": 1056388,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/attempts/HWM162-K42-cropped-handle.png",
+      "bytes": 1244897,
+      "sha256": "5baab4c1636e9f5965900558fc7a1216eed02ddb1e241c09ec2f00641d07d374",
+      "crc32": "2936dff8",
+      "compressed_bytes": 1244897,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/attempts/HWM162-K48-alpha-edit-unselected.png",
+      "bytes": 2233112,
+      "sha256": "09b371ad4c680326ccbad4d5b3219fa61520688937cd71f641b667b8e1fbcdaa",
+      "crc32": "e256f1af",
+      "compressed_bytes": 2233112,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/attempts/HWM162-K53-alpha-edit-unselected.png",
+      "bytes": 2234812,
+      "sha256": "ca0caa584f6b255e8ada7b58b750ec0737d112386b0db77009c15290cef6b4c8",
+      "crc32": "a82756dc",
+      "compressed_bytes": 2234812,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/attempts/HWM162-K73-two-adjacent-bays-receipt.json",
+      "bytes": 2048,
+      "sha256": "cf25c512db9b6f82adb3fbdd71262b48a75bc66deaff62735330c7f390d36ca9",
+      "crc32": "4811e345",
+      "compressed_bytes": 1140,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/attempts/HWM162-K73-two-adjacent-bays.png",
+      "bytes": 2004834,
+      "sha256": "7a68c506fa7e32948143c9022454fbeb001c59f0843a5c50c0ea4f21be2f1dbe",
+      "crc32": "a1e93697",
+      "compressed_bytes": 2004834,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/attempts/parent-K73-correction.json",
+      "bytes": 3863,
+      "sha256": "b5c8df8529043cfe1499531ceb97d7f150401399d02316b8b44c6efcb750cfe1",
+      "crc32": "938c0e25",
+      "compressed_bytes": 1654,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/checkpoint.json",
+      "bytes": 1069,
+      "sha256": "33c9c360201a08a73cae918d2148068c016f1e3c52a05284e2232f5794122985",
+      "crc32": "ae5ff622",
+      "compressed_bytes": 242,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/final-audit.json",
+      "bytes": 26231,
+      "sha256": "231691eb2229a2b00907658fc04b2171d347572ae03cad24d5397e714d7c3eac",
+      "crc32": "3ecf1942",
+      "compressed_bytes": 4968,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/plan.json",
+      "bytes": 183444,
+      "sha256": "3f0b85f601172caf1bbbd07116f654d2617b8940abbf88d90e42a1e9c0602d2a",
+      "crc32": "c62ef8e7",
+      "compressed_bytes": 20333,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/receipts.json",
+      "bytes": 105229,
+      "sha256": "9544522924e956de350c31a392e3b294f9549a07515ab38d8f0107fdd6600bc2",
+      "crc32": "040fe2c6",
+      "compressed_bytes": 12548,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/record.py",
+      "bytes": 4028,
+      "sha256": "fdf6b9f6b6bf5869bb4c7ac6875a90d607e54f3b6ce76363a437f5479ad60509",
+      "crc32": "7cacbac5",
+      "compressed_bytes": 1616,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/resume-baseline.json",
+      "bytes": 1146,
+      "sha256": "782a440edc2382e3d4e127b71118525526ee1255c118dd1055d2c0fd7083dd9d",
+      "crc32": "b294c109",
+      "compressed_bytes": 502,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K33-quarantine-rear-room.png",
+      "bytes": 3050711,
+      "sha256": "c64f3539b2f446a9decc3775d181181a999cb81c597dad836f659e52626d146c",
+      "crc32": "21051abc",
+      "compressed_bytes": 3050711,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K34-quarantine-roof-facade.png",
+      "bytes": 1649017,
+      "sha256": "25f2a4ce616b87c94091814e4f38f1611f4ca0cb101b815d154ebd87a709a3a8",
+      "crc32": "30f0fc2d",
+      "compressed_bytes": 1649017,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K35-inspection-shutter.png",
+      "bytes": 2636959,
+      "sha256": "2a1bab9512ca3b39290d172510dea8e9ea82f412ac2a93f6a2d6d6ca58109f01",
+      "crc32": "52d7d6f1",
+      "compressed_bytes": 2636959,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K36-wash-pan.png",
+      "bytes": 2373899,
+      "sha256": "66622fd2af488aefcc929ba31764936cdbe3cd781428f0c1fa6bf3e8cb6b3743",
+      "crc32": "91d5304a",
+      "compressed_bytes": 2373899,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K37-wash-arch.png",
+      "bytes": 1332158,
+      "sha256": "3209374379eebb4326339a9085fc3beb545a4b7045b6c244c02b7349616b9037",
+      "crc32": "3ddfaea5",
+      "compressed_bytes": 1332158,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K38-hose-reel.png",
+      "bytes": 2514295,
+      "sha256": "1a79c0e3839ab2bd8b4a40df2b483276a6dfa12eee49f3460747f80213a21bea",
+      "crc32": "cf9f1579",
+      "compressed_bytes": 2514295,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K39-wash-wand.png",
+      "bytes": 1069551,
+      "sha256": "266e6739bcee6be6772d92a95393113318291fa2d048d79f9292dffe6d66ac28",
+      "crc32": "d507d703",
+      "compressed_bytes": 1069551,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K40-runoff-separator.png",
+      "bytes": 2223438,
+      "sha256": "ed865f05a45a61b1b2c4f5041438a1d523030e599a8c9b28e288101241857185",
+      "crc32": "2cc493ad",
+      "compressed_bytes": 2223438,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K41-sealed-waste-vessel.png",
+      "bytes": 1823817,
+      "sha256": "f0975e4055cfc8973a4ed7584d66b3d47ce3f0b3c3c677792901bad3b3a5910b",
+      "crc32": "708761b6",
+      "compressed_bytes": 1823817,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K42-floor-squeegee.png",
+      "bytes": 1009323,
+      "sha256": "adce18b75ee0d81fa559eeb361a5b9548e98abf13090234a9bc97935ad34ff39",
+      "crc32": "1710949c",
+      "compressed_bytes": 1009323,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K43-drain-straight.png",
+      "bytes": 1769055,
+      "sha256": "1baa1b3553c1923e8f754d5160a73315b13256b15760ec8bd13d39569bd172b5",
+      "crc32": "0f3f86a8",
+      "compressed_bytes": 1769055,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K44-drain-elbow.png",
+      "bytes": 1649138,
+      "sha256": "82153ebfd8253c68731c7f17fd6615c63f74f3a4f97ca0023a9199e67fdb7ae7",
+      "crc32": "4be4ab63",
+      "compressed_bytes": 1649138,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K45-inspection-grate.png",
+      "bytes": 2452505,
+      "sha256": "cd0c035e444a264699d16117355a5f876e17d709057f3b674c9f99c6ac48a765",
+      "crc32": "8ea084a3",
+      "compressed_bytes": 2452505,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K46-ration-prep-slab.png",
+      "bytes": 2314684,
+      "sha256": "074cab4c3e0d887b9e2738e64dd1afa16529dc0454c4b813f38384c60fedeb56",
+      "crc32": "4e70b9bf",
+      "compressed_bytes": 2314684,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K47-ration-canister.png",
+      "bytes": 2059005,
+      "sha256": "a916ac0ff1a5241f5cf54c123e331ca404eb12e80ad33c35201603dc910b473c",
+      "crc32": "4b4c2998",
+      "compressed_bytes": 2059005,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K48-drying-rack.png",
+      "bytes": 2135948,
+      "sha256": "d1964c986355dd6db936b655ccf4276fe784f80804d9631f31b1462f5dea98c2",
+      "crc32": "cda9cd47",
+      "compressed_bytes": 2135948,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K49-portion-scoop.png",
+      "bytes": 1836690,
+      "sha256": "e4e68460daba64831210e6f98509d3e5cb4a670db59dbc284b04f057174c1204",
+      "crc32": "7f46a142",
+      "compressed_bytes": 1836690,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K50-water-filter-column.png",
+      "bytes": 1356048,
+      "sha256": "20ca7557dd7d14382a758bc60153043a76f95782c666d34842e383993e99fa12",
+      "crc32": "fb464aeb",
+      "compressed_bytes": 1356048,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K51-header-tank.png",
+      "bytes": 1783474,
+      "sha256": "65fb5edf742a36e7974f52daf48692e84c5e2279390d02795bf890be130fd300",
+      "crc32": "045db7cd",
+      "compressed_bytes": 1783474,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K52-wall-water-manifold.png",
+      "bytes": 1779681,
+      "sha256": "cfa1aeae752bc368f11ebca7b9c6728b71551b3c803d215cde0cdf72f3298dfb",
+      "crc32": "026ccad1",
+      "compressed_bytes": 1779681,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K53-isolation-valve.png",
+      "bytes": 2210377,
+      "sha256": "cabd1dfc7c6563ddb62019e7e8edd5a0385bc1ac8cf5e1e81e130059b76e845a",
+      "crc32": "82677bc0",
+      "compressed_bytes": 2210377,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K54-drinking-nozzle.png",
+      "bytes": 1914466,
+      "sha256": "92691c2acf8b3f5448a82bee3531265e0c4cd4b027314a294984a12139ef1d28",
+      "crc32": "894775be",
+      "compressed_bytes": 1914466,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K55-canine-exam-cradle.png",
+      "bytes": 1744259,
+      "sha256": "350d5a653db7663266bec99c6d3251ad71296681fc7e86929ac17b17ea48baa7",
+      "crc32": "35582c14",
+      "compressed_bytes": 1744259,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K56-diagnostic-yoke.png",
+      "bytes": 1148710,
+      "sha256": "590a5fb82a96af36ca6082549568eb182f7c2caa76b612b60c052198ec6578e3",
+      "crc32": "28c45e93",
+      "compressed_bytes": 1148710,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K57-care-supply-locker.png",
+      "bytes": 2594396,
+      "sha256": "795f897049e10240d1bf0651bb519cf22f51bbc0c46e6e257d9c4ecbd65c1e40",
+      "crc32": "e087c5c2",
+      "compressed_bytes": 2594396,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K58-paw-support.png",
+      "bytes": 2458176,
+      "sha256": "5548d086b549c04a9260313ad64dfe1c10f5f97b8fbdcd8fc113b28ef400cf57",
+      "crc32": "2d172b73",
+      "compressed_bytes": 2458176,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K59-jaw-support.png",
+      "bytes": 2372721,
+      "sha256": "3d336ee2bd353260c39e38809ae6bb1c9590aa9d0b7cc70af39dbd72178acb09",
+      "crc32": "d9c3f162",
+      "compressed_bytes": 2372721,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K60-canine-stretcher.png",
+      "bytes": 1934377,
+      "sha256": "3c12ee7b3addbbc71e6b684e5425b4d11457dcee6734db168463767640b76ccc",
+      "crc32": "f4074f1c",
+      "compressed_bytes": 1934377,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K61-harness-service-gantry.png",
+      "bytes": 1995600,
+      "sha256": "1bf077bb3eeb07aad68e31693d227471e192103bac43c0ee35d5fb815d148df8",
+      "crc32": "131c8da4",
+      "compressed_bytes": 1995600,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K62-keeper-forearm-shield.png",
+      "bytes": 2382521,
+      "sha256": "4e3d7aec3f37f31b15f766dd92adcd1db5d4b4866dd32b0f5c13766954e67a4f",
+      "crc32": "6c3feb3f",
+      "compressed_bytes": 2382521,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K63-guidance-pole.png",
+      "bytes": 573182,
+      "sha256": "284e9055a93858f28358c4bfc155756f617d98b33571f655a32556713b75e473",
+      "crc32": "5214ad85",
+      "compressed_bytes": 573182,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K64-hound-basket-muzzle.png",
+      "bytes": 2307844,
+      "sha256": "831beca565faea010db62010318597f2dbbd85e1df5fd3aa8bc1647d6ddcb7f2",
+      "crc32": "1e1029d1",
+      "compressed_bytes": 2307844,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K65-quick-release-anchor.png",
+      "bytes": 2024013,
+      "sha256": "11a2d8c28dbbf6838719927433d4c223f37b1ccbc41536ede888171a984343d5",
+      "crc32": "db0a590f",
+      "compressed_bytes": 2024013,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K66-release-control-pedestal.png",
+      "bytes": 2262656,
+      "sha256": "bb891a92c65c12160d4bb41d25e127b59697886beb176ac6c704ba69b6911b3e",
+      "crc32": "d4d7d5d2",
+      "compressed_bytes": 2262656,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K67-sorting-junction.png",
+      "bytes": 1664640,
+      "sha256": "df8ad733cc3e615788e3245cd167ec2f70fa410ddd5d3bb58c2246e39fd324d7",
+      "crc32": "8f043380",
+      "compressed_bytes": 1664640,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K68-privacy-divider.png",
+      "bytes": 2525897,
+      "sha256": "99c39b850380c724b1ab7b71bd499ccdff0347edf2308fd105419e584d68191c",
+      "crc32": "2ba9d01c",
+      "compressed_bytes": 2525897,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K69-acoustic-baffle.png",
+      "bytes": 2881116,
+      "sha256": "98fc3fdf6d53263824afadf1a919bd5cbee38a79675f36a43f2d60e1897b230b",
+      "crc32": "169e7992",
+      "compressed_bytes": 2881116,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K70-scent-dispenser.png",
+      "bytes": 2051610,
+      "sha256": "c1017295bd53321f794e4afb5b29563602258767f1cd436512258ed0826e1e80",
+      "crc32": "4041de11",
+      "compressed_bytes": 2051610,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K71-scent-trail-post.png",
+      "bytes": 775909,
+      "sha256": "c10b4eaa77e3ee4945e706be3a2339292bc418a44ae508e9cb76c933f7bfe3d7",
+      "crc32": "9758ce15",
+      "compressed_bytes": 775909,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K72-retrieval-cache.png",
+      "bytes": 2671455,
+      "sha256": "a75c61520999b1d65b08b5c1decb0b196ca5fe553d113be49f1810e34a7a9bf3",
+      "crc32": "ee647c60",
+      "compressed_bytes": 2671455,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K73-crawl-tunnel.png",
+      "bytes": 1662337,
+      "sha256": "d90ce20f0fb10617177e7ab65410f74d24e058f19ffea5e4486ac2d31ebce64b",
+      "crc32": "7528003c",
+      "compressed_bytes": 1662337,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K74-balance-beam.png",
+      "bytes": 1556833,
+      "sha256": "7d4d2481b6f2515abfdd4e86ed78897368a3dc8337331d3673ede3975b2f484b",
+      "crc32": "e101bc4d",
+      "compressed_bytes": 1556833,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K75-elastic-tug-anchor.png",
+      "bytes": 1956322,
+      "sha256": "4e37679d64fa6a0a1bed4de78509cc42a6a7428fd727fb37e2b1ef1bbd71ee05",
+      "crc32": "60a889d9",
+      "compressed_bytes": 1956322,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K76-slalom-post.png",
+      "bytes": 1515315,
+      "sha256": "45ca58eb2815bcdbe5dd6f045ddade3331c106ea9f0fc0d9da81e406d24dc272",
+      "crc32": "b4ccbb85",
+      "compressed_bytes": 1515315,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K77-keeper-refuge.png",
+      "bytes": 2337439,
+      "sha256": "188ebef62f4a8bd8b578de53fcfa85d79c0a45a21d2d09b1debf067f261c0131",
+      "crc32": "5127b530",
+      "compressed_bytes": 2337439,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K78-feed-transfer-hatch.png",
+      "bytes": 2593136,
+      "sha256": "0a515c42c22fd0d7808518acfed30d80e8c45a08239f04757a23c016db37b25f",
+      "crc32": "33889f06",
+      "compressed_bytes": 2593136,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K79-cage-transport-sled.png",
+      "bytes": 2056879,
+      "sha256": "d728e49ed8581a907321a041c446ce9522d9f868320ba871008891acee720037",
+      "crc32": "20fcbda2",
+      "compressed_bytes": 2056879,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K80-cage-lifting-spreader.png",
+      "bytes": 1406023,
+      "sha256": "07a1b9ae9f808508c10b898bc9f8f88e51f6baa910539f7fce419337ededdd4e",
+      "crc32": "19464d59",
+      "compressed_bytes": 1406023,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K81-fire-suppression-reservoir.png",
+      "bytes": 1743917,
+      "sha256": "56dd7bb10180441f93fffe387244e5c57196984c44fc433a53f0c56a527d43d4",
+      "crc32": "eb4e4e51",
+      "compressed_bytes": 1743917,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/sprites/HWM162-K82-maintenance-locker.png",
+      "bytes": 2374360,
+      "sha256": "71c8eec65bf978ee8b53363853e907d82ff1e42c0839cc2fa9bc47b6e6b12887",
+      "crc32": "b85af9b0",
+      "compressed_bytes": 2374360,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/kennels/visual-review.json",
+      "bytes": 15127,
+      "sha256": "a9b225a78a49f8a76f658bdac3eb93e6a43bb0ad473c813a46f0aedd15e76e1a",
+      "crc32": "f8090770",
+      "compressed_bytes": 4896,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/manifest.json",
+      "bytes": 814171,
+      "sha256": "431aa2587cd6a187443f49a4db66dba2e58713a1ae86157d45c934778bda98b0",
+      "crc32": "fdc72a89",
+      "compressed_bytes": 80500,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/alpha-preview-investigation.json",
+      "bytes": 1025,
+      "sha256": "750320ddcb1a403f09be3007185fe9a80b0629faaae45c1a7fa8cf1a9d5a7dce",
+      "crc32": "b1c1c27c",
+      "compressed_bytes": 501,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/attempts/HWM162-S26-unselected-alpha-edit.json",
+      "bytes": 1027,
+      "sha256": "4cf71fb0b3d5b1a4eb4c3b63e35fcb7dcd330f0a6a2cb0b71fcbf094c52934bc",
+      "crc32": "cbdfa189",
+      "compressed_bytes": 615,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/attempts/HWM162-S26-unselected-alpha-edit.png",
+      "bytes": 1911898,
+      "sha256": "c0d2229bc458e94efa14c20bb7c664c8052184b147463237a580660efe892eff",
+      "crc32": "a53c2953",
+      "compressed_bytes": 1911898,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/attempts/HWM162-S27-unselected-alpha-edit.json",
+      "bytes": 1027,
+      "sha256": "ecb7b94b838d22b811317047cf36d6c5782c1a15e7fd328f0a00e56f139faed7",
+      "crc32": "472ec578",
+      "compressed_bytes": 613,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/attempts/HWM162-S27-unselected-alpha-edit.png",
+      "bytes": 1988636,
+      "sha256": "2c621d231d0061a7e9dacfa5db4f02a0c0dadee7447723c4002500f8962b60bb",
+      "crc32": "da905b9d",
+      "compressed_bytes": 1988636,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/attempts/HWM162-S30-unselected-alpha-edit.json",
+      "bytes": 1027,
+      "sha256": "a142b73681550d39693ea0b3d487199f65e69dd3164bae76ad7a6484cc65c5cc",
+      "crc32": "66c47624",
+      "compressed_bytes": 613,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/attempts/HWM162-S30-unselected-alpha-edit.png",
+      "bytes": 2427869,
+      "sha256": "ac830897ea9af9e2531fbc50deae020bd0824bdd4728fd1899ebe540af5bbb8d",
+      "crc32": "69366d7b",
+      "compressed_bytes": 2427869,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/attempts/HWM162-S33-pre-halo-correction.json",
+      "bytes": 3804,
+      "sha256": "6a6e790f191f7a00062323d63726304ef8b88ea51c82928e549ce560fbb88fb8",
+      "crc32": "1e50f140",
+      "compressed_bytes": 1859,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/attempts/HWM162-S33-pre-halo-correction.png",
+      "bytes": 1610844,
+      "sha256": "12495aede815bd7780ef2c5b17c588886f7734f55ffb61c7b269e4210c9a1a74",
+      "crc32": "f203f264",
+      "compressed_bytes": 1610844,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/checkpoint.json",
+      "bytes": 1409,
+      "sha256": "4cb851d3cbfd3fc47fcc61254d8a748f09848d6f8b39e6417a135f1391d5a1c9",
+      "crc32": "f02b3c3e",
+      "compressed_bytes": 456,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/correct-result.py",
+      "bytes": 2435,
+      "sha256": "a5b668bdfec5b7d750f4ba5e838a219dd9bdfce63f593126b6cf265819e983bf",
+      "crc32": "1a4be0d1",
+      "compressed_bytes": 1184,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/plan.json",
+      "bytes": 135398,
+      "sha256": "fb48d46b003017126d706e07a77134a826a984d1c791a841f3102e8234cbb221",
+      "crc32": "a6eb1a53",
+      "compressed_bytes": 10880,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S26.json",
+      "bytes": 4151,
+      "sha256": "77b05ef0c80014afe55d875e9b4e134a5162ecdcae878ef815973b91562ebb38",
+      "crc32": "04991bd0",
+      "compressed_bytes": 2019,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S27.json",
+      "bytes": 4135,
+      "sha256": "ba7231975e207e3de2a14b2192b6e75188ddb91d39f1a7360d4d445861119269",
+      "crc32": "4f9bc9d2",
+      "compressed_bytes": 2007,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S28.json",
+      "bytes": 4186,
+      "sha256": "3810e4432e3251fe97794d8a18805f9e82c7c5e833bf9cbad2e354c2d0213082",
+      "crc32": "f41d2391",
+      "compressed_bytes": 2003,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S29.json",
+      "bytes": 4089,
+      "sha256": "2b93a5eaded84da666b981311f8d40c7c8cd2b7e673ffbc4cc9da5761863c410",
+      "crc32": "fa37bf11",
+      "compressed_bytes": 1980,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S30.json",
+      "bytes": 4125,
+      "sha256": "6010835ade21b66ed37d6eaf75f3f76c931725b18447083832ec01318be16eea",
+      "crc32": "d604cf10",
+      "compressed_bytes": 2003,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S31.json",
+      "bytes": 4098,
+      "sha256": "7dfc3f5aff4d3cce8bcd69a63c0e38d6a462a65d5c859d62cb172c05621053bf",
+      "crc32": "c0a06269",
+      "compressed_bytes": 1982,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S32.json",
+      "bytes": 4106,
+      "sha256": "05b64f8a55fcb5c41d7fac6824d946f110bff096ee2e95a4eb617fd0a8857859",
+      "crc32": "dfd19366",
+      "compressed_bytes": 1993,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S33.json",
+      "bytes": 5660,
+      "sha256": "c9251aa59dfe60b6eca39ea2eb666e1b513a46dd4c52e521f55841e670fe1055",
+      "crc32": "aa5b8773",
+      "compressed_bytes": 2618,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S34.json",
+      "bytes": 4103,
+      "sha256": "79d75d09d7ba62672f740f31ee7979e7de40c17374a0f53c4972ab3d8dd004f9",
+      "crc32": "b4214de6",
+      "compressed_bytes": 1979,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S35.json",
+      "bytes": 4102,
+      "sha256": "53f8ed4fa2f8a13318be9f57787a56a73be88da18680db009376c3982f4a8871",
+      "crc32": "27754bc7",
+      "compressed_bytes": 1991,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S36.json",
+      "bytes": 4077,
+      "sha256": "d171aff0ca0a038c3868636008ce6bd07e8a965cda39bb4ea36e452bf162f00e",
+      "crc32": "0de261bf",
+      "compressed_bytes": 1992,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S37.json",
+      "bytes": 4065,
+      "sha256": "ec6d4bdbc05c42fbabe6ff08624fc22bb33cb04546712d55e372c884e041ce05",
+      "crc32": "73f09dc4",
+      "compressed_bytes": 1992,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S38.json",
+      "bytes": 4081,
+      "sha256": "abaf05fcc2228c41d15e3b377a0a7b1a18f32ac5f5f0dd6cf8d7cc32dc4ce459",
+      "crc32": "3bf1298a",
+      "compressed_bytes": 1983,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S39.json",
+      "bytes": 4087,
+      "sha256": "aac65e7bcadc8a27654f8eb20731ee42d75ccfbd540ad0b14dc251eb89599a26",
+      "crc32": "3cad72db",
+      "compressed_bytes": 1987,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S40.json",
+      "bytes": 4097,
+      "sha256": "16bba30f928289faaa5d48a16767a6882368c6dea275f914119ee1f90e58cdaa",
+      "crc32": "18bfe196",
+      "compressed_bytes": 1988,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S41.json",
+      "bytes": 4073,
+      "sha256": "4bb66f4be3bf69591ddd99d4c128a10d6a92bc2b05c23bcf70b94f3137e12c4f",
+      "crc32": "eed0cb86",
+      "compressed_bytes": 1974,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S42.json",
+      "bytes": 4086,
+      "sha256": "1e6b758acc3c7d030f85457c264824cf796442ed7523d73c07b176df6ad48c1e",
+      "crc32": "01ea22fd",
+      "compressed_bytes": 1985,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S43.json",
+      "bytes": 4090,
+      "sha256": "16ec93562f2ba54c56588404c198d1d0e982edfc17e6ac256568f5e0365038c4",
+      "crc32": "9f02d395",
+      "compressed_bytes": 1977,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S44.json",
+      "bytes": 4099,
+      "sha256": "ab65a57a4245b8943af72545b038c494ab04462e554679fd922b5132932ca832",
+      "crc32": "906321ec",
+      "compressed_bytes": 1991,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S45.json",
+      "bytes": 4111,
+      "sha256": "12f0c74cd42d330622be27710256eebec5dd71caa4384315fd826a348bae0b8c",
+      "crc32": "f4ff999d",
+      "compressed_bytes": 2001,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S46.json",
+      "bytes": 4120,
+      "sha256": "b59e4e94e1fc0b4a00108cb23050ced60d6d809d5a3e8d5d2337e7d24aed88ed",
+      "crc32": "14eafa5b",
+      "compressed_bytes": 2018,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S47.json",
+      "bytes": 4095,
+      "sha256": "ce00d791ce147cf0f7535f54fe9b30a1e649adc5373ac00f777314f33c64b5f0",
+      "crc32": "6d33d8be",
+      "compressed_bytes": 1989,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S48.json",
+      "bytes": 4093,
+      "sha256": "e96b2c5cf093332e622fd70052800491723a63beaa00a54736f30ed4b0910a36",
+      "crc32": "5cefef15",
+      "compressed_bytes": 2002,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S49.json",
+      "bytes": 4399,
+      "sha256": "8944186d424236abde72c53ff7a6dbbab4021d841607264ad71ce52abe1b402f",
+      "crc32": "574d3b0d",
+      "compressed_bytes": 2149,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S50.json",
+      "bytes": 4508,
+      "sha256": "112803c04df50394c2a24d56066d8ffc040d813a04e6367f32808c05756cdaa6",
+      "crc32": "ae046990",
+      "compressed_bytes": 2194,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S51.json",
+      "bytes": 4374,
+      "sha256": "1a6816410502390508098c26145ec44d0b721be48abdf52a47be5e9c79819c70",
+      "crc32": "9a178aa9",
+      "compressed_bytes": 2122,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S52.json",
+      "bytes": 4452,
+      "sha256": "d6cbdcc4001503304c015308c0929ce6aab7c985e53b74f930e60ee09d7c999d",
+      "crc32": "8f125cbc",
+      "compressed_bytes": 2193,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S53.json",
+      "bytes": 4455,
+      "sha256": "93d9b502ec447bfd174c4fd5ede508a8b934517e7e7790c1f8dff1bcd3350b0c",
+      "crc32": "fad3387b",
+      "compressed_bytes": 2193,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S54.json",
+      "bytes": 4466,
+      "sha256": "4b4e2f911a3f9c6679ceebe6d37ae8d66332e35a069c270d7de918210f183206",
+      "crc32": "8ce2989b",
+      "compressed_bytes": 2179,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S55.json",
+      "bytes": 4482,
+      "sha256": "e18e4b1aa7a5fd5bf17432efe0828392653c0f9abc604f6e32d0ab358a0e8854",
+      "crc32": "95ac2372",
+      "compressed_bytes": 2185,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S56.json",
+      "bytes": 4467,
+      "sha256": "931d84cd30a50fd8701aa2f382e0fc778e13034eb3077ce7d7352e996feaed7f",
+      "crc32": "de15f217",
+      "compressed_bytes": 2176,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S57.json",
+      "bytes": 4449,
+      "sha256": "43f4cc1f7d2757b29fc68c3445e8cba14f26ea0126179d439b6a6633efacb442",
+      "crc32": "e6da9388",
+      "compressed_bytes": 2171,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S58.json",
+      "bytes": 4560,
+      "sha256": "56e6d6075e40e91edd05a29d8a3d7465f41dfeaea85462e5e865ec5243a460c6",
+      "crc32": "63136196",
+      "compressed_bytes": 2262,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S59.json",
+      "bytes": 4430,
+      "sha256": "ec28f7be575303aa23e7dfa733aa291826f7c8d7288fb1c1394ae8834188a63c",
+      "crc32": "a832f523",
+      "compressed_bytes": 2194,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S60.json",
+      "bytes": 4455,
+      "sha256": "8093033637a3f7a4e11d173744b29735168f1b3d42e1115078f5aa3831102ae1",
+      "crc32": "1121571e",
+      "compressed_bytes": 2202,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S61.json",
+      "bytes": 4383,
+      "sha256": "7ff13bae2a0e95462fe254990c9dbac285907a5e687a27f864ac99da4eb52fc6",
+      "crc32": "4a3275c6",
+      "compressed_bytes": 2166,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S62.json",
+      "bytes": 4359,
+      "sha256": "47e231a27a2640c2500442c31a0803ea668620f7125823e3bb022cf173563f61",
+      "crc32": "669acbf1",
+      "compressed_bytes": 2139,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S63.json",
+      "bytes": 4326,
+      "sha256": "718db3a38d4b445b9de740717dd95a66a80fb6d0eb5a86ea8ee0c2b9145fadc0",
+      "crc32": "7f5d0420",
+      "compressed_bytes": 2139,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S64.json",
+      "bytes": 4440,
+      "sha256": "1a09df9c63e82aee7619c7ccefaa3a917718491c1bf455d5655fe569f1e32aef",
+      "crc32": "16dc3e1a",
+      "compressed_bytes": 2170,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S65.json",
+      "bytes": 4460,
+      "sha256": "4b81896b4f33819e99832613acc30665f75c823ca9bf22436c401438f7111e13",
+      "crc32": "78a96344",
+      "compressed_bytes": 2162,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S66.json",
+      "bytes": 4493,
+      "sha256": "7d2aa051c7f828a771cdd8b692fedc3d2348022a883fdd0c4030fea8181f9534",
+      "crc32": "98727dde",
+      "compressed_bytes": 2187,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S67.json",
+      "bytes": 4407,
+      "sha256": "ce6f0144e501c54836dcf0f5e21a3571b204e89773393554b3db4fb3fae46d71",
+      "crc32": "1516a30b",
+      "compressed_bytes": 2169,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S68.json",
+      "bytes": 4371,
+      "sha256": "24279b66574fff2db5ac5868f37f457ed37942ab12bf8fcc364dee04b4f7362b",
+      "crc32": "e4381814",
+      "compressed_bytes": 2152,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S69.json",
+      "bytes": 4422,
+      "sha256": "bc69d94bc05a0d240f33dbc8cddd6bd21b55fe352f418a34dd6cab0d858e00d2",
+      "crc32": "58edddf5",
+      "compressed_bytes": 2163,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S70.json",
+      "bytes": 4385,
+      "sha256": "975566e85a7aff6b799309cfec8c144d89f9b551cea0649f23ad49d37f1193f0",
+      "crc32": "98da0b1d",
+      "compressed_bytes": 2164,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S71.json",
+      "bytes": 4375,
+      "sha256": "5975532d5b074cad5f48e60cef33bf7e4a83a3d419c48daf4d5afd6a65e3f230",
+      "crc32": "b93f4783",
+      "compressed_bytes": 2165,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S72.json",
+      "bytes": 4339,
+      "sha256": "d08a187b7816c9e0222a25a3c8df222b3ba0a48b84cd553998d7039af3dcea41",
+      "crc32": "c75e25cf",
+      "compressed_bytes": 2122,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S73.json",
+      "bytes": 4426,
+      "sha256": "a5a5894994524058160491e255546b5a77c252dedf7106c0df67d8b252fa5f85",
+      "crc32": "77243a83",
+      "compressed_bytes": 2190,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S74.json",
+      "bytes": 4385,
+      "sha256": "87d7ec6289227fbd11ce3af7241f2c87de8b7c6a2e0bb14a94c2f678cd22b48f",
+      "crc32": "3bc1ed8c",
+      "compressed_bytes": 2165,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts/HWM162-S75.json",
+      "bytes": 4368,
+      "sha256": "edb069ae00f5a3cdd5983655c4ff91e92b5af4ed412feac87ad32d71bb9c95f9",
+      "crc32": "80acd673",
+      "compressed_bytes": 2151,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/receipts.json",
+      "bytes": 226744,
+      "sha256": "13bbc2f652a60747ad571826d5053ace52fea8b58d13d7c766166f2d58bee31f",
+      "crc32": "4d1f039b",
+      "compressed_bytes": 22574,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/resume-baseline.json",
+      "bytes": 1411,
+      "sha256": "2d47fb25159162b77bee92a2a102259fcd9c315f696e112c7a37373cb130838a",
+      "crc32": "f93ba136",
+      "compressed_bytes": 603,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/review.md",
+      "bytes": 3283,
+      "sha256": "d66bd66922a85b26bd818d2081bb49e392221b9a714b21a1af9149afa95eb976",
+      "crc32": "cd2bd371",
+      "compressed_bytes": 1600,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/save-result.py",
+      "bytes": 1760,
+      "sha256": "2ac8a6988c7d461ab8292b139495cc54740ac14772c4ed2cee500906afc054a0",
+      "crc32": "2b7ee2d7",
+      "compressed_bytes": 958,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sector-final-report.json",
+      "bytes": 29342,
+      "sha256": "abac653686291f2e6e45c00447b8c69334915ccf038d1df3fa8fca01a49c6b7c",
+      "crc32": "4f50b438",
+      "compressed_bytes": 5159,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S26-extension-portal.png",
+      "bytes": 1889582,
+      "sha256": "0c16508012cf593c0d4135c3002b4adecd434242a7ccc1f20ac434a4670c1bec",
+      "crc32": "6e74995a",
+      "compressed_bytes": 1889582,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S27-ribbed-roof-bay.png",
+      "bytes": 1925498,
+      "sha256": "599d5db04ec4ae2b2117ef4eb3a3d3a4fb15cabed6bd01d460b3b4898df272bc",
+      "crc32": "4552d907",
+      "compressed_bytes": 1925498,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S28-ventilated-wall-segment.png",
+      "bytes": 1759544,
+      "sha256": "466805a6a5b2e80eef016ff1dae0bbc7f3fc98fdb730295cc548ac437a8bd23c",
+      "crc32": "e826df60",
+      "compressed_bytes": 1759544,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S29-corner-buttress.png",
+      "bytes": 1518851,
+      "sha256": "d3eb8e78474eb9994f84529a465ff4325606b7d3d33a81088ce9de1a0104b8e3",
+      "crc32": "551bd5b8",
+      "compressed_bytes": 1518851,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S30-extraction-hood.png",
+      "bytes": 2388216,
+      "sha256": "2f5a011bff840f54ac7874bdc3305ee80c87ff19e07d476e7015d1f89f600d0f",
+      "crc32": "188ca598",
+      "compressed_bytes": 2388216,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S31-thermal-chimney.png",
+      "bytes": 1688747,
+      "sha256": "737d5d8e0232feff9844a023df4a77e7f0f23affda8cca8eddab406e2ee66691",
+      "crc32": "5c06148a",
+      "compressed_bytes": 1688747,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S32-runoff-gutter.png",
+      "bytes": 1202002,
+      "sha256": "cd30cf5ae3117137eb9b7f783e9eb4c70eb94ff451e0a7888be909a321cbee92",
+      "crc32": "d9d18ba9",
+      "compressed_bytes": 1202002,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S33-rainwater-collector-v2.png",
+      "bytes": 1504052,
+      "sha256": "97fbad59c3b484f83de0c8a15e4fc2d8d580018c7972e219d7c7b49790dd1b64",
+      "crc32": "8fd7ccf9",
+      "compressed_bytes": 1504052,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S34-floor-drain-grate.png",
+      "bytes": 1698093,
+      "sha256": "e5095fbc33b2ec255fded0504ea00d4b62fd4952927a082630b6bded867d0ad6",
+      "crc32": "44db81e2",
+      "compressed_bytes": 1698093,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S35-loading-stairs.png",
+      "bytes": 2168274,
+      "sha256": "2bdbdd552b7e3a94374d601982a2abc0059b9cc42ba67bb2331cee6b58a171dd",
+      "crc32": "68546275",
+      "compressed_bytes": 2168274,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S36-dock-parapet.png",
+      "bytes": 2199679,
+      "sha256": "fa887af0f5049232264dfa424155b88d56f4604ae19ec31c31ae4c2f80033c09",
+      "crc32": "b214b915",
+      "compressed_bytes": 2199679,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S37-cargo-wheel-chock.png",
+      "bytes": 2464400,
+      "sha256": "3308b40263a3f68d3f8b33eddb2b244e49d1124abe5c3c830558b557c79ae4fa",
+      "crc32": "25dac61c",
+      "compressed_bytes": 2464400,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S38-canopy-anchor.png",
+      "bytes": 2115817,
+      "sha256": "c2f63f92a6889ac2d1792c3590ad0ac34203759572a7111e3a74a5c548e59ceb",
+      "crc32": "79eabb44",
+      "compressed_bytes": 2115817,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S39-shade-tensioner.png",
+      "bytes": 1312487,
+      "sha256": "4b7d89b3b19ddf94ef366b4d24397345054de2aaf604529b2baccb46b94c5702",
+      "crc32": "731ee2cc",
+      "compressed_bytes": 1312487,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S40-wall-pulley-jib.png",
+      "bytes": 1879288,
+      "sha256": "e61b6ce007d8e13e0d5e0c1561e23bd009bfd067fb129c5636f470e75ab89fa7",
+      "crc32": "61996530",
+      "compressed_bytes": 1879288,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S41-biomask-display-mount.png",
+      "bytes": 1936066,
+      "sha256": "04814a2d09424d2f1becf54d473b32f60940db662d71603fd6324bbe10263f53",
+      "crc32": "b7a8a573",
+      "compressed_bytes": 1936066,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S42-gauntlet-inspection-cradle.png",
+      "bytes": 2116638,
+      "sha256": "31778699a3051b2a0215d3c6aa0f3a540a46f5c1d21e35b300df31c6b1248c65",
+      "crc32": "5c01a427",
+      "compressed_bytes": 2116638,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S43-combistick-display-sleeve.png",
+      "bytes": 1491159,
+      "sha256": "35c417b82f4bc29380ce324403393dfc04b614f0f85c7bd1312fa3f5697ddc52",
+      "crc32": "07c65157",
+      "compressed_bytes": 1491159,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S44-disc-display-cradle.png",
+      "bytes": 2358722,
+      "sha256": "a4fb0494a74e0043621227e3025f59dc98dabb48ae5158404c3a0d814bf597e7",
+      "crc32": "d5870c96",
+      "compressed_bytes": 2358722,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S45-cable-supply-reel.png",
+      "bytes": 2122549,
+      "sha256": "b45d892fce5984d28d153909bc8196f0400acc3c5e2e23695e546269232f345c",
+      "crc32": "5bf1123b",
+      "compressed_bytes": 2122549,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S46-netting-supply-spool.png",
+      "bytes": 2515538,
+      "sha256": "7d49ff3190aedaaad8f71827813d0cde1c5bb41c7bc1443ca16f1a510bce5778",
+      "crc32": "3b9a9504",
+      "compressed_bytes": 2515538,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S47-inspection-vise.png",
+      "bytes": 2128698,
+      "sha256": "0f5e447d8c6afff7d03441229b76d0851f74c57d1a780cfb13dcb9d55a3a5f1d",
+      "crc32": "76346707",
+      "compressed_bytes": 2128698,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S48-sharpening-trough.png",
+      "bytes": 1844221,
+      "sha256": "39d9b9374a1cc9666496dcc365e5cbbc5142e6138e92e21a6062bbd0f69d665f",
+      "crc32": "e37a8503",
+      "compressed_bytes": 1844221,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S49-heat-crucible.png",
+      "bytes": 1617384,
+      "sha256": "94fc22f43c3803c3b258ec484be49b9a7ec806d5c16e0ed684ef2eac810c075f",
+      "crc32": "ac9d1ab9",
+      "compressed_bytes": 1617384,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S50-workshop-tongs.png",
+      "bytes": 1375511,
+      "sha256": "0e581e403232ff0e27a2fed4a44591dbce608d4fb0b881bec96bb39a90c06361",
+      "crc32": "f15cdaa8",
+      "compressed_bytes": 1375511,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S51-blade-profile-gauge.png",
+      "bytes": 1776513,
+      "sha256": "6624304e7d960e85a730e1f3dfeece6f47fc12ad859ccb3952038452cf5a2516",
+      "crc32": "2f07c077",
+      "compressed_bytes": 1776513,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S52-empty-tool-wrap.png",
+      "bytes": 2181127,
+      "sha256": "c5e47fdd29c4c4482f853e6c3d24051d5714a6a4c526ea8cefe5a558e5549049",
+      "crc32": "925dfc28",
+      "compressed_bytes": 2181127,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S53-armor-sizing-form.png",
+      "bytes": 2033343,
+      "sha256": "c92cea750ec0498e5304d0b669af36989a142fddd5e307a95480901feb673889",
+      "crc32": "83c0cefd",
+      "compressed_bytes": 2033343,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S54-clamped-cutting-block.png",
+      "bytes": 1831552,
+      "sha256": "a9f3db297d41af85e5104545b2575d6a04f0a8d8c475d253e26e53190ea4f518",
+      "crc32": "d6dce465",
+      "compressed_bytes": 1831552,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S55-suspended-weighing-beam.png",
+      "bytes": 958054,
+      "sha256": "7203127129600098bca8720fa6abc7c08cf490c12b42f93e5242fb46fa0b692a",
+      "crc32": "3ee4f741",
+      "compressed_bytes": 958054,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S56-sealed-reference-weight.png",
+      "bytes": 1612098,
+      "sha256": "50ca7e4281d477db96c1feefeec00416b00810a138ae7dc5af52e9ada660a588",
+      "crc32": "a05ef78e",
+      "compressed_bytes": 1612098,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S57-packing-seal-press.png",
+      "bytes": 1671844,
+      "sha256": "31c8d908fea5f2f4256cfc1878dd937088d2e8beaddf5c1eb8183c3e54332186",
+      "crc32": "4920f3cf",
+      "compressed_bytes": 1671844,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S58-packing-strap-ratchet.png",
+      "bytes": 1921969,
+      "sha256": "92d8bb3b6383ee5f476a28e279a91953cffed1b78c615b30c04bddf494784f53",
+      "crc32": "3a541472",
+      "compressed_bytes": 1921969,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S59-shock-transport-insert.png",
+      "bytes": 1921663,
+      "sha256": "d7d1ba4c774c922b110f9c9b96d0ad2d562704b14606f17eff12408ef21d0d36",
+      "crc32": "00947fb5",
+      "compressed_bytes": 1921663,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S60-folded-cargo-sling.png",
+      "bytes": 2265602,
+      "sha256": "11758804d03ffcba5573cd81c8b694da9b8b1eb1336d5400901d1dbc72690c31",
+      "crc32": "6f8b633f",
+      "compressed_bytes": 2265602,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S61-empty-ampoule-rack.png",
+      "bytes": 2434369,
+      "sha256": "9206c1d1779ec59ca1db62fc214eabf06c62909bdde75a012eb4cdd3c8550f09",
+      "crc32": "ceabe464",
+      "compressed_bytes": 2434369,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S62-wide-neck-funnel.png",
+      "bytes": 1329613,
+      "sha256": "52a6cf2c2af895d4d223d4bc9f665f2f0c1574e89035190b5cc1c56ada757088",
+      "crc32": "f3674047",
+      "compressed_bytes": 1329613,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S63-bulk-scoop.png",
+      "bytes": 1217573,
+      "sha256": "81df8fe944eef282697c604aa266e669e0bca070c98e1f7d5a2b938ede27df81",
+      "crc32": "a8e6fac8",
+      "compressed_bytes": 1217573,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S64-measuring-vessel.png",
+      "bytes": 1541083,
+      "sha256": "f724522c5743b6d1cc38cc6587ee1fb0b06d7f4c6aca88f5d6d9544e8aa6b550",
+      "crc32": "49922afa",
+      "compressed_bytes": 1541083,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S65-lubricant-dispenser.png",
+      "bytes": 1166216,
+      "sha256": "dc75dbb425eefbc5f0cfec72c91ecdad4b81074a8cb08102114b6b3cb6411839",
+      "crc32": "05c43189",
+      "compressed_bytes": 1166216,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S66-preservation-cassette.png",
+      "bytes": 2549569,
+      "sha256": "8c76cae0876673142d0a40ea312ef1ac388e680b3da034f974072d7d215c1416",
+      "crc32": "c1416202",
+      "compressed_bytes": 2549569,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S67-perforated-drying-tray.png",
+      "bytes": 1807786,
+      "sha256": "a409c371d080568bfeff260b2cd31e40a02576801bfad7540d9c31525839b5ba",
+      "crc32": "ab59c2d4",
+      "compressed_bytes": 1807786,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S68-grinding-mortar.png",
+      "bytes": 2364106,
+      "sha256": "895e7bc17d9425208b97994a4c11fc3449476ea27b0381a2f5356e7144ee143f",
+      "crc32": "89894d97",
+      "compressed_bytes": 2364106,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S69-resin-dispensing-cartridge.png",
+      "bytes": 1597270,
+      "sha256": "5d5598093fe5aeec7f84850f656712d4dba142545251610b942808cdb3bba644",
+      "crc32": "135c3938",
+      "compressed_bytes": 1597270,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S70-wrapped-resin-brick.png",
+      "bytes": 2356069,
+      "sha256": "0495c9b384156826f305099013737223678f88190f5c01782d3923a9973466da",
+      "crc32": "1a662538",
+      "compressed_bytes": 2356069,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S71-alloy-stock-ingot.png",
+      "bytes": 2033414,
+      "sha256": "0dd9dfa0709a8e70c12ed973c95fd2b2b9cf26c556bd93211a7ae9a59ae1e5a4",
+      "crc32": "34ee1836",
+      "compressed_bytes": 2033414,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S72-flexible-tube-coil.png",
+      "bytes": 1630572,
+      "sha256": "d8c74566437bdf9c5b9fa362b55946f747d166a15d854f9d2a241fa0eca6ceb6",
+      "crc32": "098a4c97",
+      "compressed_bytes": 1630572,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S73-thermal-fin-cartridge.png",
+      "bytes": 2133705,
+      "sha256": "fb158e6b40faed57d50e115f565ec2f1f633e9814ca4114119a423b76d990b7b",
+      "crc32": "3be12f7e",
+      "compressed_bytes": 2133705,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S74-sealed-field-ration.png",
+      "bytes": 2327179,
+      "sha256": "27e80aef9bfd5505d875a28ca635510ce628a624876cdd1fa22c2c55347f23f0",
+      "crc32": "09457863",
+      "compressed_bytes": 2327179,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/sprites/HWM162-S75-folded-woven-panel.png",
+      "bytes": 2530596,
+      "sha256": "075631d6e0713b33edede1ece232bb4226a224b6a8f6e44834e11e68e56f1aae",
+      "crc32": "0f7d7ee2",
+      "compressed_bytes": 2530596,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/market/update-checkpoint.py",
+      "bytes": 1571,
+      "sha256": "cb3932b50a50f1c2c229a574970aed4dcc591f16312498b2a879314c7be2b031",
+      "crc32": "2d33fa52",
+      "compressed_bytes": 766,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/attempts/HWM162-M69-rejected.json",
+      "bytes": 4174,
+      "sha256": "1a63f1e7319ce96c703d8d8866f345b087ddf351926b1a5bae9f5753626331e0",
+      "crc32": "11e31cb1",
+      "compressed_bytes": 1987,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/attempts/HWM162-M69-two-views-rejected.png",
+      "bytes": 1622706,
+      "sha256": "2600a93437a68aaf81629b771f92ffc869fb24a7e734b8290ef598bb3c0032db",
+      "crc32": "7eb7749f",
+      "compressed_bytes": 1622706,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/attempts/parent-HWM162-M28-correction.png",
+      "bytes": 2243568,
+      "sha256": "14ef2c00b78f222865a501f4927c3203643b766c173cb5211d80cbdd69237425",
+      "crc32": "2e575d29",
+      "compressed_bytes": 2243568,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/attempts/parent-HWM162-M28-correction2.png",
+      "bytes": 2336247,
+      "sha256": "8fb31cff0fbcc660a2d5e34e4f3d43da03d85983ed8b61811c0791cce7941bd8",
+      "crc32": "6f476bdf",
+      "compressed_bytes": 2336247,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/attempts/parent-HWM162-M29-correction.png",
+      "bytes": 2416765,
+      "sha256": "57ccf6b48121551d354886fb2aca48c948d75109d6969cb2ecc4b917312c9ac9",
+      "crc32": "ab5b62b6",
+      "compressed_bytes": 2416765,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/attempts/parent-HWM162-M29-correction2.png",
+      "bytes": 2307614,
+      "sha256": "2c1d8383eec61b43a0ae23bda268d1d237a95834716c6ed1de9e7dc9285a71b0",
+      "crc32": "e57de170",
+      "compressed_bytes": 2307614,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/attempts/parent-HWM162-M32-correction.png",
+      "bytes": 2402800,
+      "sha256": "8dd0e1f58605cae099f4b3cd3b1c98cacd560311d37bd59c1470ca4bf8d8a578",
+      "crc32": "87a2fa07",
+      "compressed_bytes": 2402800,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/attempts/parent-HWM162-M32-correction2.png",
+      "bytes": 2394223,
+      "sha256": "60e7f3ad735d29a4247eb59c0a0b9a3f508ef89c478fac1a29e78bfc5862ca27",
+      "crc32": "5ea6108c",
+      "compressed_bytes": 2394223,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/attempts/parent-HWM162-M33-correction2.png",
+      "bytes": 1910467,
+      "sha256": "0c36f19bff1609e2dbd635e19ac093299a3e69fd3c6ffae4e9ab6fa709d9da46",
+      "crc32": "5bd4e39b",
+      "compressed_bytes": 1910467,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/attempts/parent-HWM162-M34-correction2.png",
+      "bytes": 2186688,
+      "sha256": "c4b64879707dd8a4c3e044521ecb381ee8ba4b14fee689804f9d84fb17d4cdd5",
+      "crc32": "3a5fb152",
+      "compressed_bytes": 2186688,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/attempts/parent-corrections.json",
+      "bytes": 11111,
+      "sha256": "43f18435f882a4f8a625811157a4026e5e1c687ca3968a6cb0701791af708fc4",
+      "crc32": "b6015b3d",
+      "compressed_bytes": 2180,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/checkpoint.json",
+      "bytes": 324,
+      "sha256": "2f4aabad960b255b58f70b6109c0449ac5937dd8a20fb3aaac8bd6b4df2a1ee8",
+      "crc32": "633c2882",
+      "compressed_bytes": 233,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/plan.json",
+      "bytes": 147016,
+      "sha256": "c6a92dd84edbaf2a99c879c42d06c6c9741e72331ece5ef0e0ddcf4eda2a9c4e",
+      "crc32": "fb576429",
+      "compressed_bytes": 11266,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/receipts.json",
+      "bytes": 240458,
+      "sha256": "dcf65a8ec0740b05bde62c0c6b545b3932946bc2f385e27b9cc4e79a2535f29a",
+      "crc32": "190734c6",
+      "compressed_bytes": 23462,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/record-result.py",
+      "bytes": 2147,
+      "sha256": "c2e933c77d6c7fb0d7fa78cde8fbde36e47f782a8f54b138574bfc1ac905fd60",
+      "crc32": "e9dca231",
+      "compressed_bytes": 1062,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/review.md",
+      "bytes": 2306,
+      "sha256": "bb0422a9b2548d847c9e0d02cdf9c5c9b429b8f798e8e46cf18fcf93caabbc66",
+      "crc32": "3acac6d3",
+      "compressed_bytes": 1239,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sector-report.json",
+      "bytes": 85282,
+      "sha256": "61447257574cc1a6388ed3e60ceb313bfa3918cba7a3a0936b4a3b7f20bb3011",
+      "crc32": "f43705d5",
+      "compressed_bytes": 10330,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M27-saddlery-workshop.png",
+      "bytes": 2796154,
+      "sha256": "8054eaeb6b9549db4075f7cb1c3597806ae453fa9774ad0ae847954a289ef6ae",
+      "crc32": "4d1ab653",
+      "compressed_bytes": 2796154,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M28-ration-store.png",
+      "bytes": 2264824,
+      "sha256": "26486307ac6bb4624c5c51351da030e1e1fc633649c29026bbcf848cae987fc9",
+      "crc32": "a6193ae1",
+      "compressed_bytes": 2264824,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M29-wash-bay-shelter.png",
+      "bytes": 2217017,
+      "sha256": "ac1149e8ed68e01cb16bbf8299a0019aececf209bbbb983374c0556f36fe2c31",
+      "crc32": "6b89c77d",
+      "compressed_bytes": 2217017,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M30-isolation-stall.png",
+      "bytes": 1653502,
+      "sha256": "03d15b13db08068e27bb5a4e5a1d975d2cc8294ab2c3907a349232199493e90d",
+      "crc32": "f011d821",
+      "compressed_bytes": 1653502,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M31-keeper-cabin.png",
+      "bytes": 1630272,
+      "sha256": "c693bb9abbbee41b3c4afbd432542e1a9d10f3cbac61361f6a97588e56661fc6",
+      "crc32": "4ae91d39",
+      "compressed_bytes": 1630272,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M32-stall-partition.png",
+      "bytes": 2356040,
+      "sha256": "4567f45ee8c4b65276b0f2f644633bd20feef0bf902acfffd540e27a474aa9ea",
+      "crc32": "af0551ac",
+      "compressed_bytes": 2356040,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M33-shade-span.png",
+      "bytes": 1860968,
+      "sha256": "6f4ceef93771f8291b6e274ad0eeaa23808ccb26050f21320c49c56141c891ef",
+      "crc32": "6153d96c",
+      "compressed_bytes": 1860968,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M34-stall-vent.png",
+      "bytes": 2241018,
+      "sha256": "1ac206c5865aaad42609611e2bc7bf666febd410de44b862a48365ce6b126721",
+      "crc32": "3648a3e8",
+      "compressed_bytes": 2241018,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M35-drain-grate.png",
+      "bytes": 1735463,
+      "sha256": "fa5979cfb7b5a1a4e5b7537bd0ebd8896e064ba0ec37c2d250140dcbe14864d5",
+      "crc32": "16e907ed",
+      "compressed_bytes": 1735463,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M36-grip-threshold.png",
+      "bytes": 1781013,
+      "sha256": "bbe62073b0244487c7a136b0342930af8ed5950c091c3cfb94cf75e1e1daba36",
+      "crc32": "0f6e847f",
+      "compressed_bytes": 1781013,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M37-water-cistern.png",
+      "bytes": 2385754,
+      "sha256": "c73b73faa7772000197485c0e3beffd0e360905ca3e85431611504e9f1bdd04f",
+      "crc32": "ac0f2e8a",
+      "compressed_bytes": 2385754,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M38-water-column.png",
+      "bytes": 1189996,
+      "sha256": "429375b5533aa20b7fa77c3c650ee040535a7b5a19525b5bf7857d42c6baf59a",
+      "crc32": "8f833d22",
+      "compressed_bytes": 1189996,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M39-large-drinking-trough.png",
+      "bytes": 1380392,
+      "sha256": "48e331b5d0909afed5f0431742c7b90860c7b3523752f88196cbdb0deeb0e1be",
+      "crc32": "ddf9ca43",
+      "compressed_bytes": 1380392,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M40-water-filter.png",
+      "bytes": 1452586,
+      "sha256": "1cf9d34d3d900603842d3d2734f1e5062326daf6aa7462806b8198bdc1114063",
+      "crc32": "2f88b6b5",
+      "compressed_bytes": 1452586,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M41-supply-hose.png",
+      "bytes": 2057521,
+      "sha256": "36b7f8402b9896349c3d81dc9973390dc991df02c1dc2b16aac8ff5fa4a8d49d",
+      "crc32": "5b96b621",
+      "compressed_bytes": 2057521,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M42-sealed-feed-vessel.png",
+      "bytes": 1796151,
+      "sha256": "dbd6a1f3948a8eea215449b5b9e4859c2ab5686e4862933e4087d4fd6fb2d7ad",
+      "crc32": "e6c1bab7",
+      "compressed_bytes": 1796151,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M43-feed-carrier.png",
+      "bytes": 2095442,
+      "sha256": "b2548ef2db28ae4303ef4cb57bf2bf3114ed12c6c4f2f28c8700c102f25379a6",
+      "crc32": "cbda6ad0",
+      "compressed_bytes": 2095442,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M44-ration-scoop.png",
+      "bytes": 1112625,
+      "sha256": "8c34827340e6d6cb65b151b679b1143f335243143be4d9122588b8b6ec523c89",
+      "crc32": "a8eac2d2",
+      "compressed_bytes": 1112625,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M45-mineral-block.png",
+      "bytes": 1604182,
+      "sha256": "56990d9258e13106e0f469d8af3958f7198129691d7c2f0fbe651e4061baa2ea",
+      "crc32": "2a7ef942",
+      "compressed_bytes": 1604182,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M46-waste-bin.png",
+      "bytes": 1431584,
+      "sha256": "d4da9d87e227888e21c02d235408d35195be75924b8cc58f4b8baef5461f6909",
+      "crc32": "bb08733a",
+      "compressed_bytes": 1431584,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M47-lift-gantry.png",
+      "bytes": 1044819,
+      "sha256": "284ffead362fb2057c4200bec9817d51ce0ce48547fad6127a61102c081e1e82",
+      "crc32": "d20755b8",
+      "compressed_bytes": 1044819,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M48-gantry-winch.png",
+      "bytes": 1121523,
+      "sha256": "d5b20ab0f8fa65b9d6e25f06b669d124d285d4e799f14957f7567495bcce72ba",
+      "crc32": "f7764788",
+      "compressed_bytes": 1121523,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M49-care-tool-cart.png",
+      "bytes": 1539107,
+      "sha256": "199a122987cc60cb33e7628ded063be885d474839ea10e0fac3c81c0d9e23af0",
+      "crc32": "3731a156",
+      "compressed_bytes": 1539107,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M50-limb-support.png",
+      "bytes": 999372,
+      "sha256": "82bebbdd5e3f00be680a1a6821003064f33f316c9cd7e93bc91711f3cb1b2a36",
+      "crc32": "80519224",
+      "compressed_bytes": 999372,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M51-care-scanner.png",
+      "bytes": 740963,
+      "sha256": "88540641d02a2320324c3359e828e967e99fce59dcaee8ab749ad75fdc065102",
+      "crc32": "c23d39f4",
+      "compressed_bytes": 740963,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M52-wash-nozzle.png",
+      "bytes": 799324,
+      "sha256": "73ac1d331519e9af68d2d306b93ee5d694da076557a6c6f638c8f26a8e42e961",
+      "crc32": "eff50954",
+      "compressed_bytes": 799324,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M53-grooming-brush.png",
+      "bytes": 2349749,
+      "sha256": "52846161cf82f0ca6677030523b849cddb82a93e0009979168500aa8c3877415",
+      "crc32": "9d7d992a",
+      "compressed_bytes": 2349749,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M54-care-pincer.png",
+      "bytes": 1840036,
+      "sha256": "c27f9ea0354df6e51cb809e189e2fdd5f16d05744e0de6a906cdc8d410dbecc1",
+      "crc32": "bd6ce6f8",
+      "compressed_bytes": 1840036,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M55-care-case.png",
+      "bytes": 2504446,
+      "sha256": "97275cc477173e0781c6f003bcb4570ffab94082f1752eb6aca68225f189508c",
+      "crc32": "5c98f00c",
+      "compressed_bytes": 2504446,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M56-mobile-privacy-screen.png",
+      "bytes": 2031028,
+      "sha256": "3d1b802673349491601420d78103538ae19ab5c06b35b4da26c9711e9e7aa5df",
+      "crc32": "0a22c913",
+      "compressed_bytes": 2031028,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M57-pack-saddle-frame.png",
+      "bytes": 2092563,
+      "sha256": "9ee4dd31a4baf529359263e006fe2f515db8cc55ea6062ba9617e0016982b9d4",
+      "crc32": "9a7968a9",
+      "compressed_bytes": 2092563,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M58-left-pannier.png",
+      "bytes": 1892608,
+      "sha256": "9e6dc167d5e845a602434b07fca7f5c2d52760df5bd88000e31320a33f245375",
+      "crc32": "47048bb5",
+      "compressed_bytes": 1892608,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M59-right-tool-pannier.png",
+      "bytes": 1277971,
+      "sha256": "2265fc2d23b1583cec577b14ce354d6fd7721aa172df80d6cce4ede76f3faf83",
+      "crc32": "9aa50e97",
+      "compressed_bytes": 1277971,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M60-mount-breastplate.png",
+      "bytes": 1970907,
+      "sha256": "b4d335ba7fc86e11ef158c92487ca1e9455de7a2dcc07f778a323824d0434cd3",
+      "crc32": "8ec0430f",
+      "compressed_bytes": 1970907,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M61-crupper-strap.png",
+      "bytes": 1499470,
+      "sha256": "e082e41daaac732b6bb21716b98cb3559d3d0c05b556a40ba978ff495a52b73b",
+      "crc32": "a8964ab4",
+      "compressed_bytes": 1499470,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M62-saddle-blanket.png",
+      "bytes": 2493444,
+      "sha256": "57fa773b3da6c8f8a8cc8bfdead18c2c437a5461daeddec91c093818a7b7e25c",
+      "crc32": "925a24d6",
+      "compressed_bytes": 2493444,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M63-heavy-stirrup.png",
+      "bytes": 1033056,
+      "sha256": "d4dc6d3fb641795ece56ce5b2666e39203871cd9feb3135c1c14d1fab01321c8",
+      "crc32": "62a7ce5d",
+      "compressed_bytes": 1033056,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M64-open-bridle.png",
+      "bytes": 821391,
+      "sha256": "7512f936a350d50f1e149c5e683c61f8081ad445a00a6d26ffe051469c0afc47",
+      "crc32": "4eb5dfef",
+      "compressed_bytes": 821391,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M65-double-reins.png",
+      "bytes": 1198941,
+      "sha256": "c95b0d713e8450514ae982951af17cace719d58d755c0f92da76826f72346853",
+      "crc32": "2634362c",
+      "compressed_bytes": 1198941,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M66-rolled-travel-blanket.png",
+      "bytes": 2268487,
+      "sha256": "426ad95e265a74df491ee4b54a5b0eb1f69b472085dafc436c98c28bfa42caa6",
+      "crc32": "ea73edbf",
+      "compressed_bytes": 2268487,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M67-clearance-gauge.png",
+      "bytes": 1043704,
+      "sha256": "13496ffb2150d49e8e4ed044a015fd1e282c5614ab6a5178a770a2e55c17ed70",
+      "crc32": "874f3742",
+      "compressed_bytes": 1043704,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M68-balance-bridge.png",
+      "bytes": 1100988,
+      "sha256": "883f71b8f348d4528ce8662cd98e571e75fb2240417f0d744a3595f05071c58a",
+      "crc32": "75dbed33",
+      "compressed_bytes": 1100988,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M69-rocker-platform.png",
+      "bytes": 1409053,
+      "sha256": "c4ff567882a8d63101f8c6aaf283b97651b87865df00eda4ddb675ba0663f17c",
+      "crc32": "843407a4",
+      "compressed_bytes": 1409053,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M70-raised-step.png",
+      "bytes": 2216327,
+      "sha256": "7d967d85a65899d5043f2eb41542e4aeda16a895d9b7b0654eda35b8e7bd467b",
+      "crc32": "5ef2290d",
+      "compressed_bytes": 2216327,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M71-narrow-passage.png",
+      "bytes": 1733802,
+      "sha256": "bebd2677ca651961404c8f9a438d7882c234334a9b5532d21ecf527b73378ee3",
+      "crc32": "773d208d",
+      "compressed_bytes": 1733802,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M72-scent-target.png",
+      "bytes": 802483,
+      "sha256": "3f1350eb8ed0368e6635dd461a26433e43f181217e533baac6e6b14af6babf47",
+      "crc32": "32aa005d",
+      "compressed_bytes": 802483,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M73-course-marker.png",
+      "bytes": 702794,
+      "sha256": "639f72fcc2d3e559b725fb3bd9748aaa048a0d7fb4d9be2e0d1da22f438c6ec8",
+      "crc32": "a8230679",
+      "compressed_bytes": 702794,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M74-recall-signal.png",
+      "bytes": 1407996,
+      "sha256": "b96796db2db619fac8d5f75974281905a549f845882b039e0bb9e98f016cf5fe",
+      "crc32": "b5fb16f1",
+      "compressed_bytes": 1407996,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M75-weighted-training-drum.png",
+      "bytes": 2211129,
+      "sha256": "a218c1fb162cef0f505d614b2123a8af0f11a456e6227f8aafcb4d5f3aa18bd3",
+      "crc32": "daa0eb0c",
+      "compressed_bytes": 2211129,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/mounts/sprites/HWM162-M76-tactile-target.png",
+      "bytes": 1707919,
+      "sha256": "b847b17ed31c08a02b52e5a9afd85439a238308bdf94b7c1f753db1e0e69332f",
+      "crc32": "a66d2f91",
+      "compressed_bytes": 1707919,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/native-provenance-verification.json",
+      "bytes": 62771,
+      "sha256": "c13a2401ddb962793d93cb5949c9ffcea7db984c2a6ce259988d8c10212f317a",
+      "crc32": "f974155e",
+      "compressed_bytes": 13108,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/publication-status.json",
+      "bytes": 943,
+      "sha256": "32fc4fe9890065eb73c16cd3b4260dec0359cdcfb3256714950469fe90162e14",
+      "crc32": "bd1dfc92",
+      "compressed_bytes": 569,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/recovery-baseline.json",
+      "bytes": 4754,
+      "sha256": "3aa8778904f60747c85f6c6c90936cd30eea1e1671e74cec4c55e3fd86d3dcd5",
+      "crc32": "a5d90eb0",
+      "compressed_bytes": 1731,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/recovery-verification.json",
+      "bytes": 322,
+      "sha256": "4a097fda258394dccee0f20217a43bd0d305619d067e87bf8769d5ac3ba7aa5e",
+      "crc32": "a4a69cb3",
+      "compressed_bytes": 201,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/review/workbook/preview-catalogue.png",
+      "bytes": 159350,
+      "sha256": "c69cf6a9f20220598ba9a816ea7e83fb3c44a96dd430f78d5390c0e85a24cced",
+      "crc32": "b21dc9cb",
+      "compressed_bytes": 159350,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/review/workbook/preview-dimensions-validation.png",
+      "bytes": 96870,
+      "sha256": "7819fcfee021f2ea0cd44d125f5e56913f2edaf1d43df2c76a350182c4b38bbf",
+      "crc32": "7a7c3027",
+      "compressed_bytes": 96870,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/review/workbook/preview-lots.png",
+      "bytes": 173052,
+      "sha256": "7cc8182fdd3fb94896a956889b7909197b1c9aa8607f301c5f79ac8a8311c7f7",
+      "crc32": "3b963f88",
+      "compressed_bytes": 173052,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/review/workbook/preview-sources.png",
+      "bytes": 283639,
+      "sha256": "82b294cea1ebb170708ef6d73e198a90414b826cc68ec558de606d05e4e19111",
+      "crc32": "b4646b04",
+      "compressed_bytes": 283639,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/technical-report.json",
+      "bytes": 917,
+      "sha256": "f0e40c945cfc63bec923e607e2095c0a35d82bd446212419563eb3eb56ae1c40",
+      "crc32": "ed098711",
+      "compressed_bytes": 347,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/tools/assemble.py",
+      "bytes": 12243,
+      "sha256": "c311c53352e7458c7de7cf4c54a29bae824d5bc93cde1f233870e19d999dfba7",
+      "crc32": "ebbcc899",
+      "compressed_bytes": 4238,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/tools/build-gallery.py",
+      "bytes": 14617,
+      "sha256": "c473704aa3b1e0af822f21f2759abc64f721e68e214345bace8a2acb46aa825c",
+      "crc32": "30e67e47",
+      "compressed_bytes": 6102,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/tools/build-workbook.mjs",
+      "bytes": 13114,
+      "sha256": "a698e8be2f76d23a05492b6843df598d4891b4b3c6230fb44cba54cdff2f53b4",
+      "crc32": "8cd56c3b",
+      "compressed_bytes": 4651,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/tools/checkpoint.py",
+      "bytes": 5660,
+      "sha256": "00e89bf80a53a486596cb5229c5da5ccf7aa97ecf9f9c59be1251fb22548ce98",
+      "crc32": "2d0926a2",
+      "compressed_bytes": 2402,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/tools/package-delivery.py",
+      "bytes": 10977,
+      "sha256": "557b77b6a5b4306af02aea8a09c4573945f25a00492e7acf1e1999ac4fd12f4e",
+      "crc32": "bddc9d38",
+      "compressed_bytes": 4532,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/tools/preview-alpha.py",
+      "bytes": 3710,
+      "sha256": "c55fe4e93e829f6fa1e41b9cfd6e59488bf25e5491aa9ad2f9ae7954a33bf53e",
+      "crc32": "5968197e",
+      "compressed_bytes": 1549,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/tools/record-visual-review.py",
+      "bytes": 2349,
+      "sha256": "219176e9535a61153868cc68a7b2b39b0a4e9bcdf65674a18456ecb335d8d776",
+      "crc32": "39648a04",
+      "compressed_bytes": 1147,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/tools/verify-native-provenance.py",
+      "bytes": 2514,
+      "sha256": "cb3b8f4a2a51e1970f5442f726c7da35bb04cf71127e7867da33f621ab5e67c8",
+      "crc32": "af11a45b",
+      "compressed_bytes": 1052,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/visual-review.json",
+      "bytes": 76774,
+      "sha256": "a7766ad676c7a746457d0100f209bedf3cf49f18ad1c539a38118d9a655e6754",
+      "crc32": "7319f6bc",
+      "compressed_bytes": 10076,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-batch50-20261103/workbook-verification.json",
+      "bytes": 999,
+      "sha256": "4149b908cc0ab719aa20660e5087f6a850dc36bfd9ed6ddc0a6c52a53aaa1ea2",
+      "crc32": "38436d3f",
+      "compressed_bytes": 512,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/README.md",
+      "bytes": 59743,
+      "sha256": "05eaf59fd1eaea99f42abe16f16cf9e25ac03c66d4501b916ac6f65111ffff60",
+      "crc32": "0bc1bdf0",
+      "compressed_bytes": 14296,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/YAUTJA_MARCHE_MONTURES_CHENILS_20261103.xlsx",
+      "bytes": 44020,
+      "sha256": "7ab7d73aec3b7beb94ac930843a3aa125c617a18f785788007830d5e5ab768fb",
+      "crc32": "30e1ac4c",
+      "compressed_bytes": 44020,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/kennels/HWM162-K20-enclosure-gate-leaf-v1.png",
+      "bytes": 1695433,
+      "sha256": "b03b138646808b34cffa635b806ad56c7efef17d1bf516f1960851fa105599ad",
+      "crc32": "c619b406",
+      "compressed_bytes": 1695433,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/kennels/HWM162-K24-kennel-bay-grille-v1.png",
+      "bytes": 2078272,
+      "sha256": "046b1582fe1757bc57954da7028ef72bd43d6634ffd0cfc32fa70f67ef03e026",
+      "crc32": "17a13a48",
+      "compressed_bytes": 2078272,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/kennels/HWM162-K28-small-cage-door-leaf-v1.png",
+      "bytes": 975350,
+      "sha256": "ba6734e541b1b601e1fd171fa29ca172a2d7fbe005f7092773d8df7c650ff012",
+      "crc32": "41ea5b51",
+      "compressed_bytes": 975350,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/kennels/HWM162-K30-heavy-cage-door-leaf-v1.png",
+      "bytes": 1310333,
+      "sha256": "b35bf1755b0b9ebcd3bda038d8e1f195fb6bcf3217e0d9946e2c770ddaade67f",
+      "crc32": "5b81399c",
+      "compressed_bytes": 1310333,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/kennels/HWM162-K31-small-cage-door-leaf-open-v1.png",
+      "bytes": 703839,
+      "sha256": "125ba18a72711dce51c93b4e380d095bec4fd6a148609296e0afc5dfb8fc667d",
+      "crc32": "ffdd5b90",
+      "compressed_bytes": 703839,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/kennels/HWM162-K32-heavy-cage-door-leaf-open-v1.png",
+      "bytes": 1754638,
+      "sha256": "0dbe829cdc9cebde39393022e2822e470c1f8cefcb7cb34755622c53f6003936",
+      "crc32": "e8f3af85",
+      "compressed_bytes": 1754638,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/kennels/HWM162-K32-heavy-cage-door-leaf-open-v2.png",
+      "bytes": 1821659,
+      "sha256": "be956fd160ba52e74fe59b674a8831577146d350d80fd849cdf3246f1a05e958",
+      "crc32": "30ccf153",
+      "compressed_bytes": 1821659,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/market/HWM162-S01-market-hall.png",
+      "bytes": 2258000,
+      "sha256": "65648e0e3fa662cecdd3ad8a9e05bcb2db93777c3dc91c5eabc855952359c72c",
+      "crc32": "729de723",
+      "compressed_bytes": 2258000,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/market/HWM162-S12-empty-cargo-rack-v1.png",
+      "bytes": 2106778,
+      "sha256": "e22805c9acaa013e1e105ccc91cc6f99fb0772249ff6fb263e55ffd1f74d4488",
+      "crc32": "e54cc21d",
+      "compressed_bytes": 2106778,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/mounts/HWM162-M11-corral-diagonal-left-v1.png",
+      "bytes": 1871690,
+      "sha256": "e4d5ed338c745dd36b73597cafed281a2f70b1887c57dadd64b63945d5189a3a",
+      "crc32": "67676cb4",
+      "compressed_bytes": 1871690,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/mounts/HWM162-M14-hanging-mount-harness-v1.png",
+      "bytes": 2073199,
+      "sha256": "55ef920fbf2dfa4ad96684823ef36cbee4b0ebf5dd54a1e9aae8cc8c62ce1b5f",
+      "crc32": "3ee02cb4",
+      "compressed_bytes": 2073199,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/mounts/HWM162-M15-soft-care-cradle-v1.png",
+      "bytes": 2000661,
+      "sha256": "3d7ddd8a125816441e057898f25371315a5d749f61461da62bb7459cde3348ee",
+      "crc32": "78a90d16",
+      "compressed_bytes": 2000661,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/mounts/HWM162-M16-hurdle-left-upright-v1.png",
+      "bytes": 1226732,
+      "sha256": "daa4d1e54bcfce7ef90d85e5908729d4850f06025ccd4aa07baec4189a7f91e8",
+      "crc32": "c757d63f",
+      "compressed_bytes": 1226732,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/attempts/mounts/HWM162-M21-care-light-control-module-v1.png",
+      "bytes": 738534,
+      "sha256": "241cce85dc76107b4a5adf07670cbdb029e69fb3b72c9ab43a99444e188ca546",
+      "crc32": "8b613ce9",
+      "compressed_bytes": 738534,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/catalogue.json",
+      "bytes": 692807,
+      "sha256": "738903eff910b9930bf306d1dd76084d23c77533ff643cf526ecf50257509e3d",
+      "crc32": "67f0c069",
+      "compressed_bytes": 91805,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/index.html",
+      "bytes": 115415,
+      "sha256": "2d8405fb098a4b48a73ec72a5ecef8c320d05cc352c6325736db76fecaa22e41",
+      "crc32": "c4ea6dd2",
+      "compressed_bytes": 17136,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/manifest.json",
+      "bytes": 392383,
+      "sha256": "d5454c6e506dedf7dd369e3831394e25aa45ae0cde6418f69e4e614e7bb19d9c",
+      "crc32": "ef37bad8",
+      "compressed_bytes": 51211,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/modularity-audit-round2.json",
+      "bytes": 34032,
+      "sha256": "97f951645fafdb5a9a97930916976e99b4519ea13aa6783533fcb17e27746bcb",
+      "crc32": "305b6cc6",
+      "compressed_bytes": 4452,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/modularity-audit-round3.json",
+      "bytes": 119037,
+      "sha256": "ad986455615100d3c9bb4139f5b83866aebb94b6855b8b71698358e23dae1ea2",
+      "crc32": "4232c8a7",
+      "compressed_bytes": 20058,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/modularity-audit-round4.json",
+      "bytes": 73968,
+      "sha256": "56f22c3db75d51d6696e1357ad1d0a3ead0cd5c7d6c88a03d858032ec4942598",
+      "crc32": "6fe41a50",
+      "compressed_bytes": 17092,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/modularity-audit-round5.json",
+      "bytes": 139680,
+      "sha256": "76d4e6cb5e090989b862a1bb4a6dc1838fb35444a0637029ea68d85bdca534f7",
+      "crc32": "14a8f825",
+      "compressed_bytes": 26662,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/modularity-audit-round6.json",
+      "bytes": 309221,
+      "sha256": "d00005d106384f12fca66e9af47f33d224d30d61c9308604808830a2b72887cb",
+      "crc32": "a2aeb852",
+      "compressed_bytes": 64752,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/modularity-audit-round7.json",
+      "bytes": 379888,
+      "sha256": "7276fa4198da2ea7a365488cf3cc256769694c1c68c5e5c1dde67e68c2f95f41",
+      "crc32": "1432af7d",
+      "compressed_bytes": 74451,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/next-targets-round2.json",
+      "bytes": 12649,
+      "sha256": "6aa1d69cb9c3588e95caf7dced7991e8ef6a166ab4e35d25a070bd69c7305ff6",
+      "crc32": "6c8ee431",
+      "compressed_bytes": 2865,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/next-targets-round3.json",
+      "bytes": 13222,
+      "sha256": "49d6442d45e2c6198288a85e66f500c0eda8a3e0e4b86c377cd9f600cedab92a",
+      "crc32": "1e1d75ef",
+      "compressed_bytes": 2377,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/next-targets-round4.json",
+      "bytes": 15755,
+      "sha256": "f195d04d0a094a70b8ded6e80453cbd37dbd43078bd692c6dba2809d3cd47c68",
+      "crc32": "c3c7a32f",
+      "compressed_bytes": 3265,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/next-targets-round5.json",
+      "bytes": 14592,
+      "sha256": "f55b591c04bb0d030e10467e93f34e5a6a1eb6973ca03bd163e3d05581c23e6d",
+      "crc32": "c22230f4",
+      "compressed_bytes": 2739,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/next-targets-round6.json",
+      "bytes": 43267,
+      "sha256": "88af7c312fd224e4692568fd2009ffb0265ba31f3652fc4b775017085f1f99b9",
+      "crc32": "0f05ee37",
+      "compressed_bytes": 9049,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/next-targets-round7.json",
+      "bytes": 41366,
+      "sha256": "05860904d539a6e4eb2abe606c2db6fd4e6ac025e5526d6c184beff3782c34b2",
+      "crc32": "b0138f68",
+      "compressed_bytes": 7612,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/receipts/kennels.json",
+      "bytes": 411207,
+      "sha256": "05059d2f696cc1f7bfbd43a62bd5d5a57900008df28b3169815df00a17430ad6",
+      "crc32": "2de7f423",
+      "compressed_bytes": 70572,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/receipts/market.json",
+      "bytes": 166874,
+      "sha256": "031fcb0ccf9abf7e23adcd4552b5cc42de69d68e0f7e8847fd0ff2a49ba2a350",
+      "crc32": "5d71fce0",
+      "compressed_bytes": 33701,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/receipts/mounts.json",
+      "bytes": 231451,
+      "sha256": "3bc972f21d8d05f584193ad71e8695e56b13b66eeff3f20bfc79132a02970411",
+      "crc32": "fba0cccc",
+      "compressed_bytes": 48445,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-independent.json",
+      "bytes": 30963,
+      "sha256": "44e3c6602260d611556694f5b3e0c74c45cdc9226bbf22a64f77a6363ba66ded",
+      "crc32": "c5ec5afe",
+      "compressed_bytes": 6795,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-independent.md",
+      "bytes": 11942,
+      "sha256": "1e9412b45da1c464211a912ce242fb34087b91e4dde3fd038e9d827212396e56",
+      "crc32": "888d0d42",
+      "compressed_bytes": 4656,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round2.json",
+      "bytes": 6883,
+      "sha256": "866d3bf334facedcbf96f9b674dac08282cac9f1d83c2f211c529a8bed946494",
+      "crc32": "559a6951",
+      "compressed_bytes": 2295,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round2.md",
+      "bytes": 3941,
+      "sha256": "39eadc55203651a9741e7fc6a5aca14de3e98dee2a27cf1a739a6d9caea380cf",
+      "crc32": "dab0ca06",
+      "compressed_bytes": 1841,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round3.json",
+      "bytes": 15994,
+      "sha256": "0f6d616ac1280b626f367f5fba743b2a4ab43df94d7018ee985c217ba3c62876",
+      "crc32": "d26ca7c0",
+      "compressed_bytes": 4503,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round3.md",
+      "bytes": 6203,
+      "sha256": "0a4986d4c5532305b20a7b48dd57afb65db8f19d580dbe9a6098000833b39c72",
+      "crc32": "f2734d6f",
+      "compressed_bytes": 2795,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round4.json",
+      "bytes": 21636,
+      "sha256": "ec9d26d57874d93c22de1a950e56953eb681d128ae0d6140927f9fe0da7cbc3d",
+      "crc32": "bc1b1c64",
+      "compressed_bytes": 5730,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round4.md",
+      "bytes": 15321,
+      "sha256": "a07c8d371109690be1d137193452f66d159569bfa98d53a9fe609541a292163a",
+      "crc32": "d6e4ecf0",
+      "compressed_bytes": 5078,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round5.json",
+      "bytes": 24199,
+      "sha256": "bce395368f1d7925ab3433f1157350aec3f2cdb4af86a0583ef39989e2649ff3",
+      "crc32": "e75472bd",
+      "compressed_bytes": 5591,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round5.md",
+      "bytes": 14905,
+      "sha256": "dedf4bf695c831b2bc4768eaec9f8b4534f4d10a2995dafb28a0c45617ff95e7",
+      "crc32": "0a4b3b90",
+      "compressed_bytes": 4672,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round6.json",
+      "bytes": 33650,
+      "sha256": "f85640ebb916b60912ca6bb2cc36627855374dffd22bf2004a4d4dfe9eeef501",
+      "crc32": "0fa8f553",
+      "compressed_bytes": 7315,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round6.md",
+      "bytes": 19901,
+      "sha256": "463462b4bdcf10f89ee435cc5e28509430f8d9eff9f4e1d547629a1ddf0782de",
+      "crc32": "fbc424fe",
+      "compressed_bytes": 6838,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round7.json",
+      "bytes": 61834,
+      "sha256": "8d72100500069edd87be70baa5791fb51954f1a337e28f694528380148ba77fa",
+      "crc32": "59944e7c",
+      "compressed_bytes": 10381,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/review-round7.md",
+      "bytes": 13042,
+      "sha256": "782db6ea6a6062bf9632459cb12766fe79ea75af41dc3b89db2a3913e541dc16",
+      "crc32": "5064b36b",
+      "compressed_bytes": 4940,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K01-kennel-building.png",
+      "bytes": 2118034,
+      "sha256": "fedb9677d90ae72cfe2ee53e9a1f5751361ea1d88da2d9169137a22d2cd9d9a5",
+      "crc32": "1a084f80",
+      "compressed_bytes": 2118034,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K02-handling-gate.png",
+      "bytes": 2028210,
+      "sha256": "7d7a726ff442a711bf4212a7161d042659542d1a384056f1a1853743fa77068c",
+      "crc32": "a4411ad2",
+      "compressed_bytes": 2028210,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K03-training-rack.png",
+      "bytes": 2124242,
+      "sha256": "95cef71793ec00c9a9d8ae8842e4e8beb3e83ac9eddf4be57820a2a965637797",
+      "crc32": "b1381209",
+      "compressed_bytes": 2124242,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K04-keeper-platform.png",
+      "bytes": 1949477,
+      "sha256": "fa7bcf72db0315a379f90e5872153e75e29d9d2e893adaaac02c110d611e4a73",
+      "crc32": "f189261a",
+      "compressed_bytes": 1949477,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K05-resting-basin.png",
+      "bytes": 2271437,
+      "sha256": "df1d8e518af28797dac239a4db5988bba8bd10e6eb702893833850df1ffbdecf",
+      "crc32": "d000c197",
+      "compressed_bytes": 2271437,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K06-sliding-mesh-panel.png",
+      "bytes": 1479154,
+      "sha256": "1591ab6c1a112e5373c8260c2c62d5111659212b9cb219ed79f44262f6d0dee4",
+      "crc32": "f31f6ecd",
+      "compressed_bytes": 1479154,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K07-handler-lead.png",
+      "bytes": 1898963,
+      "sha256": "7b47106c7b7d92b180eb62ce496ef50883e34d83b521b4b1b912d76e0bf062d9",
+      "crc32": "1350a507",
+      "compressed_bytes": 1898963,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K08-woven-training-lure.png",
+      "bytes": 1389256,
+      "sha256": "2140079cfbe57a3077add91e44152c7e32890159cf54b2dbd24c1ddacb56d698",
+      "crc32": "0c6def6f",
+      "compressed_bytes": 1389256,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K09-adjustable-collar.png",
+      "bytes": 2100105,
+      "sha256": "97eb1a2a1ce1122604e6709f4aa61df37d4e8b9186ccca56c2bfd1251b969cb2",
+      "crc32": "2faccb5b",
+      "compressed_bytes": 2100105,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K10-small-cage-open.png",
+      "bytes": 1773286,
+      "sha256": "75eb31d88524b14d8d3a037ef22632423e2717b0649a22595366d56321037e44",
+      "crc32": "b336dd6a",
+      "compressed_bytes": 1773286,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K11-medium-cage-open.png",
+      "bytes": 1630477,
+      "sha256": "bfbacfe01f9b9ef08ea4397e9038dde7f6980e0951165905d725baf711b04898",
+      "crc32": "7d6641b8",
+      "compressed_bytes": 1630477,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K12-heavy-cage-open.png",
+      "bytes": 2303040,
+      "sha256": "6aa80bb9abdf9934d3eb4ed2859a066720fb9e7f2c9e2056b83adf1608f37650",
+      "crc32": "d06e4eb0",
+      "compressed_bytes": 2303040,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K13-energy-barrier-off.png",
+      "bytes": 323930,
+      "sha256": "8e668b68e046bc3ff5d888138ead1a1c0c4df556ad28d64ceae0c929cbd5a33c",
+      "crc32": "38e01058",
+      "compressed_bytes": 323930,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K14-empty-alien-drinker.png",
+      "bytes": 1996130,
+      "sha256": "41ae672380f0ea8c9c3fa155739b0cda082f95cf63c70db4f1e45538d9c1de6a",
+      "crc32": "c3eca1b1",
+      "compressed_bytes": 1996130,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K15-empty-hopper-feeder.png",
+      "bytes": 1378925,
+      "sha256": "322c098200679914802402ec9df40374792ce9899bf55e4fedbd9836add9761e",
+      "crc32": "104ce8f2",
+      "compressed_bytes": 1378925,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K16-empty-training-rack.png",
+      "bytes": 1720354,
+      "sha256": "a7c9909f84ec0c53cc5caee8ebdc53ca4f0c1cdbe6e71297fe940d6de7346d90",
+      "crc32": "7d70be92",
+      "compressed_bytes": 1720354,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K17-danger-beacon-off.png",
+      "bytes": 1117033,
+      "sha256": "7439ac5ebb4da79ab0fadea5d0117a30f5b9110273d59ae4e9a3ae4b68d705de",
+      "crc32": "946bbb46",
+      "compressed_bytes": 1117033,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K18-enclosure-rear-arc.png",
+      "bytes": 608447,
+      "sha256": "6550a4e80f2fa0aaa332ff3942865ab49ce89abdf2a566592e3b01bc187349ea",
+      "crc32": "358d9f06",
+      "compressed_bytes": 608447,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K19-enclosure-front-arc.png",
+      "bytes": 729832,
+      "sha256": "e1157b98f951c2c62c71a4392ecb13b480c1bf5a7c7930510418ac879ccd225d",
+      "crc32": "78e64efd",
+      "compressed_bytes": 729832,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K20-enclosure-gate-leaf.png",
+      "bytes": 1663506,
+      "sha256": "b121828ca30e8dc84249666783ccbc8a23a769d74e4586bbad160279c141a290",
+      "crc32": "c33f3afe",
+      "compressed_bytes": 1663506,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K21-enclosure-gate-leaf-open.png",
+      "bytes": 1697716,
+      "sha256": "e3db8d71f15a449bbdacf717368015d3f1033dc40ca1f7eaaa632b478c4d3c3f",
+      "crc32": "84ad9306",
+      "compressed_bytes": 1697716,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K22-kennel-interior.png",
+      "bytes": 1598997,
+      "sha256": "f8eba50ccd25e3898deba896f2e2a282938489a2c4ebb3e56825b3d00175f85b",
+      "crc32": "f9210262",
+      "compressed_bytes": 1598997,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K23-kennel-facade-roof.png",
+      "bytes": 1943134,
+      "sha256": "193e14f23bb198efe33ecb814d80e6adbe0d1932a010342d0fb853c106450c60",
+      "crc32": "300b3a33",
+      "compressed_bytes": 1943134,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K24-kennel-bay-grille.png",
+      "bytes": 853383,
+      "sha256": "3e5eac4f7a3f16f9666de8bfdc4a0b258ab7d0eb20252f95ceba9f1805b3fd3a",
+      "crc32": "c9dd7b83",
+      "compressed_bytes": 853383,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K25-medium-cage-body.png",
+      "bytes": 2483688,
+      "sha256": "6c67ef40e5cca6a84515a5c33cb0a4007fd53bd697cff4d791baed02c8e1cc68",
+      "crc32": "fa305414",
+      "compressed_bytes": 2483688,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K26-medium-cage-sliding-panel.png",
+      "bytes": 1807830,
+      "sha256": "cbab78e4e8df0ed7e89f3692399f6f93d54254277238649da96f7d3d86afeeea",
+      "crc32": "195afb6c",
+      "compressed_bytes": 1807830,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K27-small-cage-body.png",
+      "bytes": 2001588,
+      "sha256": "7a2911053209d28b6ddae419412d7375db3b1dfb9ca5face89d7c90e86c800e9",
+      "crc32": "02c21e13",
+      "compressed_bytes": 2001588,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K28-small-cage-door-leaf.png",
+      "bytes": 918758,
+      "sha256": "1ad0ae33a20d77151262eddc1be2ba7b88a71d24203384ac9f5cae22f1bd809a",
+      "crc32": "9362a274",
+      "compressed_bytes": 918758,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K29-heavy-cage-body.png",
+      "bytes": 2168078,
+      "sha256": "f6e3b2256c02402ebc8f48522d399f3e2f209826b500fe6f475fdb6c8f9437d9",
+      "crc32": "471e0736",
+      "compressed_bytes": 2168078,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K30-heavy-cage-door-leaf.png",
+      "bytes": 1251588,
+      "sha256": "3d80af3caeab9628536bb967e0161e5b50dea38204266176202bf0c119264b69",
+      "crc32": "726e8539",
+      "compressed_bytes": 1251588,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K31-small-cage-door-leaf-open.png",
+      "bytes": 657841,
+      "sha256": "180662b2843e3ae9a93eb236edd7263c9c8fa10eae596d4516be05993eab8d95",
+      "crc32": "1b0cc8f2",
+      "compressed_bytes": 657841,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/kennels/HWM162-K32-heavy-cage-door-leaf-open.png",
+      "bytes": 1662701,
+      "sha256": "bd760af652b6349e584fdd7f96bc8c8aaea22cf1c9c6f7a2248eae694503ae58",
+      "crc32": "93841929",
+      "compressed_bytes": 1662701,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S01-market-hall-v2.png",
+      "bytes": 1585597,
+      "sha256": "494e77092642dc46ff0ebc79e2a54040e450b1fbc1c41e434caa8498ee01ca69",
+      "crc32": "9a0ccdf9",
+      "compressed_bytes": 1585597,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S02-long-market-stall.png",
+      "bytes": 1404783,
+      "sha256": "c1e353660c697180604ca6cf805ad13eb14c2009e6213f3e83233acae518b00e",
+      "crc32": "098e94d0",
+      "compressed_bytes": 1404783,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S03-merchant-display.png",
+      "bytes": 2373548,
+      "sha256": "9d9e720b4dc541e82fb0e3fffe73338c591fc9c39baa1fff6929617a9b3957ab",
+      "crc32": "0ed91037",
+      "compressed_bytes": 2373548,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S04-trophy-platform.png",
+      "bytes": 2722757,
+      "sha256": "897a4024cd04edb42b557a08f8b40ee29d80c219e2de3061106265b69208a5d4",
+      "crc32": "f16a8d82",
+      "compressed_bytes": 2722757,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S05-stock-shelter.png",
+      "bytes": 2903672,
+      "sha256": "a8f69759564a653a6b7488e8fc1a90706a1cdd573592feb2dcfe7a855c40a866",
+      "crc32": "1559cff2",
+      "compressed_bytes": 2903672,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S06-removable-display-tray.png",
+      "bytes": 1387042,
+      "sha256": "8e18a6f05375ac0179c606eb6631dc5cdab60b7d47723cf5e84088da1a7f2070",
+      "crc32": "b2307250",
+      "compressed_bytes": 1387042,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S07-market-cargo-pallet.png",
+      "bytes": 1734429,
+      "sha256": "f196df3b9f6729887e467ed5035487fd5f4c8aac303dfe14c9901f482045a5ff",
+      "crc32": "c4d7ba77",
+      "compressed_bytes": 1734429,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S08-open-merchant-crate.png",
+      "bytes": 2161796,
+      "sha256": "594f6e1e3918bfaf93990ab0a7b04948558c17c5c5a4d870181a02bc9b3800a4",
+      "crc32": "3f6deb9f",
+      "compressed_bytes": 2161796,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S09-detached-storage-cylinder.png",
+      "bytes": 1805155,
+      "sha256": "256a92587ab41c0aa7a2d3f62151005df766defe5185640a556c6fa89675433b",
+      "crc32": "34de4cb5",
+      "compressed_bytes": 1805155,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S10-free-market-canopy.png",
+      "bytes": 1863854,
+      "sha256": "78347f7a7a79df9a265a38d7f2df24905626f783df371ad53ec554a05a104e93",
+      "crc32": "3959c828",
+      "compressed_bytes": 1863854,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S11-empty-merchant-counter.png",
+      "bytes": 2205367,
+      "sha256": "5f3f3d7f3995bbe7e1b321ea7d8c5c11b1c351553f8bed700983e02388e5ec77",
+      "crc32": "e6506e60",
+      "compressed_bytes": 2205367,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S12-empty-cargo-rack.png",
+      "bytes": 1128125,
+      "sha256": "3be2caab5f363e4ca5a580457aa0ea11b1677a7386d4c2ca0c0f54f0b4c7bffb",
+      "crc32": "4053d2ad",
+      "compressed_bytes": 1128125,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S13-bound-cloth-roll.png",
+      "bytes": 2150111,
+      "sha256": "477c5a8f4e1d7d7a19bff6b8b3bbe70523d9dd4774fb2e0cac3b25bb757ec0d9",
+      "crc32": "05ccbc8d",
+      "compressed_bytes": 2150111,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S14-stock-shutter.png",
+      "bytes": 2391851,
+      "sha256": "6cc6a0882277632aa08f4328d6e250770f954aa92b1667a842b5eb682dade7b0",
+      "crc32": "1600548d",
+      "compressed_bytes": 2391851,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S15-empty-market-stall-right.png",
+      "bytes": 2541204,
+      "sha256": "1789194a68cc85780818da0a20fc66937fdbcdc1c8697805c97e2f2850f45800",
+      "crc32": "427ed7b5",
+      "compressed_bytes": 2541204,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S16-empty-compact-merchant-kiosk.png",
+      "bytes": 1544839,
+      "sha256": "37499344d5fe0990548ef5f8ebab64878b4b0642a133ed219a4dbd3e405715a4",
+      "crc32": "60fdb54d",
+      "compressed_bytes": 1544839,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S17-small-sealed-storage-jar.png",
+      "bytes": 913432,
+      "sha256": "015f42e293889ff50f5d69de30a5208b3ea60ca9727c3ea79c26d9e5d8248b27",
+      "crc32": "5e4cde79",
+      "compressed_bytes": 913432,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S18-empty-cargo-sorting-cart.png",
+      "bytes": 2283294,
+      "sha256": "71e3db9d93191e3107c760fa93de76a916ddabcec59fed67af7b8b5aee46cbab",
+      "crc32": "dbf69c42",
+      "compressed_bytes": 2283294,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S19-hanging-net-bag.png",
+      "bytes": 1936625,
+      "sha256": "d5d1c1fffb8872641c285c23a8902db63c98122dc1a91bb67783a5a1d642aa3c",
+      "crc32": "b96f9528",
+      "compressed_bytes": 1936625,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S20-market-hall-rear-interior.png",
+      "bytes": 807296,
+      "sha256": "68c25fb9fd8bfb13a3e0391bd8478dabef0423684319867dcc2699901fb27daf",
+      "crc32": "88fbcffc",
+      "compressed_bytes": 807296,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S21-market-hall-front-roof.png",
+      "bytes": 1188912,
+      "sha256": "f9cdcbc832a09c0cc3dc356adc4bb712fdbcc9db5247437cafeb41b2de0a2de8",
+      "crc32": "ee9b444f",
+      "compressed_bytes": 1188912,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S22-upright-cart-container.png",
+      "bytes": 1319613,
+      "sha256": "8efa779dfd4ebcd4c4b07ed774c1cf9977b2f8be0cb3a2f355d1d128b2e5024e",
+      "crc32": "1c0ab1a1",
+      "compressed_bytes": 1319613,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S23-stackable-cart-chest.png",
+      "bytes": 2208724,
+      "sha256": "35e85552143ca0c6cdd3a446dfed1086a5e2f9e1c5a27fa26b222ac91c2f0d60",
+      "crc32": "15f1fb43",
+      "compressed_bytes": 2208724,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S24-stock-shelter-rear-interior.png",
+      "bytes": 2107934,
+      "sha256": "9b4f227e8c65c6ae40d6ff08d654ba27161aeee94aa433c6e8d18be60a46c7ac",
+      "crc32": "95b9ca6d",
+      "compressed_bytes": 2107934,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/market/HWM162-S25-stock-shelter-front-roof.png",
+      "bytes": 2176957,
+      "sha256": "a47e5de3babc3f729d568d4699c462117e3d9be50508c0771458282c13a0c1de",
+      "crc32": "ede50dcc",
+      "compressed_bytes": 2176957,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M01-open-stable.png",
+      "bytes": 2196037,
+      "sha256": "b2f958ccd6a992c269b94cf32900ccfc2a5b8c2063a231891c445c8396ec6518",
+      "crc32": "f71a7381",
+      "compressed_bytes": 2196037,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M02-tether-station.png",
+      "bytes": 1248514,
+      "sha256": "e61634fd7c5ea92792c06586e6b7edb4ed23b570084931177cb32774c80865fa",
+      "crc32": "16ee3a73",
+      "compressed_bytes": 1248514,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M03-mounting-platform.png",
+      "bytes": 1479050,
+      "sha256": "c2997f12d43ba912223b9e339dca9ec5799a37d62397ee21aeef88f80f2277c7",
+      "crc32": "1ca92c5d",
+      "compressed_bytes": 1479050,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M04-corral-fence.png",
+      "bytes": 1675317,
+      "sha256": "4045b9d71693b66341d14b45dde68930d3664a56784d4bf1ce69c097e247a525",
+      "crc32": "f49236e9",
+      "compressed_bytes": 1675317,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M05-training-hurdle.png",
+      "bytes": 1318052,
+      "sha256": "3c5525569fdffe27192b92297476d23692f32e959c9404a91e8f64a75e9e81a2",
+      "crc32": "1efd7da7",
+      "compressed_bytes": 1318052,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M06-fauna-care-workstation.png",
+      "bytes": 1421732,
+      "sha256": "a1dd1b7cb81a1b80ffd929381ec26f99d3e581ff5e1db98ac3514c72bfdd67da",
+      "crc32": "61811798",
+      "compressed_bytes": 1421732,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M07-corral-corner.png",
+      "bytes": 1690323,
+      "sha256": "dded60e7e63162ccc49821c124e11d501d317aa04f643663df7b553a3887dd0f",
+      "crc32": "b2983283",
+      "compressed_bytes": 1690323,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M08-open-gateway.png",
+      "bytes": 1816504,
+      "sha256": "cd982603d1d7c51a2a88ad476fa59bfd58336f23cc30cc7ebb517917b81b212d",
+      "crc32": "5348a026",
+      "compressed_bytes": 1816504,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M09-sliding-gate-leaf.png",
+      "bytes": 1490374,
+      "sha256": "455a9907fe96b5a73497923ae4b213fc9206aefae333638e6b420493985171f9",
+      "crc32": "97bd32de",
+      "compressed_bytes": 1490374,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M10-empty-mount-feeder.png",
+      "bytes": 1096714,
+      "sha256": "72d4f988cf024145df29ffe3f9b415437711387f9eb18ef5557e2c61fd80034e",
+      "crc32": "61fc13a7",
+      "compressed_bytes": 1096714,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M11-corral-diagonal-left-v2.png",
+      "bytes": 1997987,
+      "sha256": "928ffc75d39105cc31b6562487d91212300d3d0649cb0b4849f36012f8b92ea7",
+      "crc32": "dac78f30",
+      "compressed_bytes": 1997987,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M12-corral-diagonal-right.png",
+      "bytes": 1427860,
+      "sha256": "8b24047d241df0b1849a9ef7bf98b834e29db2891ceb097d2decfceb76bd6bcd",
+      "crc32": "f9f771c7",
+      "compressed_bytes": 1427860,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M13-double-ended-tether.png",
+      "bytes": 1600052,
+      "sha256": "f9636f0a0d7defd5885977758fafe54542bfb7d638bd4207d8004ea4a9c385cb",
+      "crc32": "45613b09",
+      "compressed_bytes": 1600052,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M14-hanging-mount-harness-v2.png",
+      "bytes": 2042441,
+      "sha256": "d07668ce8a54d48cd8d5e340a5f6fb3361fa20724c4a7b84dd770d7474c9fba9",
+      "crc32": "33bdfcc2",
+      "compressed_bytes": 2042441,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M15-soft-care-cradle-v2.png",
+      "bytes": 1691979,
+      "sha256": "50593708ea5f1a7f2cd19c3bf537cc0b5d4a86e62e89e53cf87620e6388615dc",
+      "crc32": "0bc9910e",
+      "compressed_bytes": 1691979,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M16-hurdle-left-upright-v2.png",
+      "bytes": 1089482,
+      "sha256": "344a740252dd99119e9f48a6f9fcb1c6211786667619206a218bf889007dfebd",
+      "crc32": "4cf04847",
+      "compressed_bytes": 1089482,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M17-hurdle-right-upright.png",
+      "bytes": 812690,
+      "sha256": "0a230a9593d54ab7f1e636c02e2dd77bb4af685eaa88618f410bd76d8a5e113f",
+      "crc32": "421f9142",
+      "compressed_bytes": 812690,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M18-padded-training-rail.png",
+      "bytes": 717037,
+      "sha256": "b06df21e7ff05796094c29fa790429335dc4026aeb7a9fd279af7aacdc4d81ce",
+      "crc32": "c711f052",
+      "compressed_bytes": 717037,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M19-cleared-care-workstation.png",
+      "bytes": 1335206,
+      "sha256": "ee14f72f993218dc05b8ff63dd3910633331f9a477d2bedb2b2af4bac5d3c380",
+      "crc32": "a939994a",
+      "compressed_bytes": 1335206,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M20-care-support-cushion.png",
+      "bytes": 660687,
+      "sha256": "187cbd9058b9d2365570e8900a2c06d3a1436bcc4e0b24dba107086c664d5a4a",
+      "crc32": "13236244",
+      "compressed_bytes": 660687,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M21-care-light-control-module.png",
+      "bytes": 738561,
+      "sha256": "92b22307ea34aeadc1ba92c0cf1c9f8b8fbb3fcd6e81ee6a28a88d956bf19079",
+      "crc32": "e61584dc",
+      "compressed_bytes": 738561,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M22-stable-floor-rear-structure.png",
+      "bytes": 1620045,
+      "sha256": "58a5d3581825510ed15508cf338df96565c6d8bfdce89e3a8ddf0214ce60e6b3",
+      "crc32": "275af2d7",
+      "compressed_bytes": 1620045,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M23-stable-front-roof-structure.png",
+      "bytes": 1953313,
+      "sha256": "a04d905551ca9dfe4e318ff6928bf9fb24386a49c93b1b8a54d91e68f27f917e",
+      "crc32": "b46ebe6e",
+      "compressed_bytes": 1953313,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M24-tether-bollard-body.png",
+      "bytes": 1446089,
+      "sha256": "a34ca19d0cdd67baf3cd47a799533c41c748384143d2388cbebb4666e602abd3",
+      "crc32": "3570b57d",
+      "compressed_bytes": 1446089,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M25-tether-ring-chain.png",
+      "bytes": 411781,
+      "sha256": "e1c3726a267f0ee02f09b378d592e034b4f0f57378ec3170b7eaff32a0ddb7eb",
+      "crc32": "fd3525cc",
+      "compressed_bytes": 411781,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/sprites/mounts/HWM162-M26-suspended-double-ended-tether.png",
+      "bytes": 1582859,
+      "sha256": "a27e4559127a6f6abe1c7f4dba016b872a39783065ea476bea59c00a020f8cc8",
+      "crc32": "c67cf0d2",
+      "compressed_bytes": 1582859,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/technical-report.json",
+      "bytes": 146663,
+      "sha256": "9a0a08340e52cf0780a491b6c1c20f61b3d6d2eb94bbcef2625077a2acf35a6f",
+      "crc32": "6d1f07fd",
+      "compressed_bytes": 15781,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/tools/build-workbook.mjs",
+      "bytes": 62307,
+      "sha256": "4eb9f913378bfeeb62ccc228c82fbcb71715ed41bbc70f4c92fb2ec9c11d5d22",
+      "crc32": "da62bd9c",
+      "compressed_bytes": 20715,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/tools/verify-assets.py",
+      "bytes": 14297,
+      "sha256": "d5c9bf10f948b91c9084064a3ac63d6cfc28b66e21ef1e02aa6bfa206cbc4fc8",
+      "crc32": "f24a971a",
+      "compressed_bytes": 5150,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-sectors-20261103/workbook-verification.json",
+      "bytes": 8398,
+      "sha256": "a6f6d913966f8a0de51a2aeec481407bf5fec29c33368f9126b82476e96ce1ce",
+      "crc32": "56287066",
+      "compressed_bytes": 2785,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/docs/suivi-production/v113-open-production-20261102/native-candidates/target-v81-71-271-abreuvoir-alien-native-attempt02.png",
+      "bytes": 1215787,
+      "sha256": "644a9652da91d51ddd2e8576f786af3ba262ffc1413cabd2aa3abbd22b4e595a",
+      "crc32": "d90333ed",
+      "compressed_bytes": 1215787,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/docs/suivi-production/v113-open-production-20261102/native-candidates/target-v81-71-272-nourrisseur-native.png",
+      "bytes": 1400802,
+      "sha256": "214e44126281c66f8d526e57f2cb90527c7c255c7380c516a991a0d3cc3be91b",
+      "crc32": "5ffef573",
+      "compressed_bytes": 1400802,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/docs/suivi-production/v113-open-production-20261102/native-candidates/target-v81-71-280-signal-danger-native.png",
+      "bytes": 1146909,
+      "sha256": "ffb1626d43f1b4abff1ebaf568b6e01eff18827283a40afe2bdffe11d4fc14d3",
+      "crc32": "0dd3a2f9",
+      "compressed_bytes": 1146909,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/homeworld-v160/originals/HWA160-023_kiosque-marchand-yautja-en-basalte-et-bronze.png",
+      "bytes": 1737441,
+      "sha256": "cff21dfa18b8d2bcaa74f8690b7a7ff1d4fc83f902f38af21c7ebc00b1dec3b3",
+      "crc32": "36ff77fa",
+      "compressed_bytes": 1737441,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/native-open-20261102/archives/fauna-energy/cages/target-v81-71-276-cage-petite-native.png",
+      "bytes": 2077790,
+      "sha256": "b5e4da0ccb43732e03abde69a0eacee6a8a73c8282918aaf3bdead116c8c1073",
+      "crc32": "25307e1c",
+      "compressed_bytes": 2077790,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/native-open-20261102/archives/fauna-energy/cages/target-v81-71-277-cage-moyenne-native.png",
+      "bytes": 1691658,
+      "sha256": "fc5e1a1a2123476f8cbb59b653e1757c5699b93d2a73b00a46ccdc74521bc8ca",
+      "crc32": "64ed94ce",
+      "compressed_bytes": 1691658,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/native-open-20261102/archives/fauna-energy/cages/target-v81-71-278-cage-lourde-native.png",
+      "bytes": 2244917,
+      "sha256": "36ea82cb4cc0c9ed08d04e4264d4ae55ca34fd85729ed0bfeea9987f5a2f4fc0",
+      "crc32": "5354df11",
+      "compressed_bytes": 2244917,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/native-open-20261102/archives/fauna-energy/gear/target-v81-71-273-fauna-harness-support-native.png",
+      "bytes": 1222952,
+      "sha256": "92b2d4dfd704ab774f840d56c41132072fdbeb06e204e56ba1d9cf617456ee7a",
+      "crc32": "fb5bc47e",
+      "compressed_bytes": 1222952,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/native-open-20261102/archives/fauna-energy/gear/target-v81-72-282-mount-harness-support-native.png",
+      "bytes": 592752,
+      "sha256": "e32266329f168b89f0318b0ddb666a9044bc90ee9d2677cbd02f580857bc5acc",
+      "crc32": "9346a8a5",
+      "compressed_bytes": 592752,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/native-open-20261102/archives/fauna-energy/gear/target-v81-72-283-mount-harness-native.png",
+      "bytes": 1405605,
+      "sha256": "1dd4cf02adcfc98d04529cf00d9c290016c7bac9678d7d1432bda6db583a6d45",
+      "crc32": "ea51325a",
+      "compressed_bytes": 1405605,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/native-open-20261102/archives/fauna-energy/gear/target-v81-72-288-adapted-mount-feeder-native.png",
+      "bytes": 1198158,
+      "sha256": "22f2344dc1fb0c67a2ef1c28fa01a4a8998bdac18a7d5c8509c16785f89dd953",
+      "crc32": "1c8f5915",
+      "compressed_bytes": 1198158,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/native-open-20261102/archives/fauna-energy/target-v81-71-266-enclosure-native.png",
+      "bytes": 1029855,
+      "sha256": "b1ccdfd1407964e21498d54c3f8b9984b78e4b448cc415fdd02577762c65cdcb",
+      "crc32": "2731b069",
+      "compressed_bytes": 1029855,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/production/native-open-20261102/archives/fauna-energy/target-v81-71-270-fauna-energy-barrier-native.png",
+      "bytes": 423732,
+      "sha256": "1dcc79dda8a24c76617b0d76fdbdfee4a5771f381a839fd52548e39c49a44cec",
+      "crc32": "c896fba3",
+      "compressed_bytes": 423732,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/public/game/homeworld/v76/interior/rack-lateral.png",
+      "bytes": 1196854,
+      "sha256": "441642d5ddacad9a03a45f068d0e95d588518ae18a5c02af897b2dd165436308",
+      "crc32": "53c3c5f7",
+      "compressed_bytes": 1196854,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/public/game/homeworld/v76/logistics-container-rack-native.png",
+      "bytes": 2074756,
+      "sha256": "e7e3097c0e665ad8a3a4c1d5dacd3f4dcffa8b01275b124895be4525d6345d90",
+      "crc32": "b64c4ef0",
+      "compressed_bytes": 2074756,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/public/game/homeworld/v76/merchant-canopy-diagonal-native.png",
+      "bytes": 2226386,
+      "sha256": "05a92ec51800422f1fbbe396555cee2de7025d1b18f2af0a8c57cde2a9e7e60b",
+      "crc32": "041d9869",
+      "compressed_bytes": 2226386,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/public/game/homeworld/v78/market-stall-right.png",
+      "bytes": 2705219,
+      "sha256": "c98a90d777cf85e921681feb36c738216d8a99a945669e670234c65b65897796",
+      "crc32": "4ed0256e",
+      "compressed_bytes": 2705219,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/public/game/homeworld/v78/port-cargo-sorting-cart.png",
+      "bytes": 2572525,
+      "sha256": "0354f5848f6a921fe8f8f16f9bcf68f73f81b3c85d665d1122cf2597a0c84e7f",
+      "crc32": "4509156c",
+      "compressed_bytes": 2572525,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/public/game/homeworld/v80/sealed-cargo-case-left.png",
+      "bytes": 1801987,
+      "sha256": "0d27b2eec19ddbd8d1ea65a8071971b34e24d93abb0052c98e7bd32058d98012",
+      "crc32": "e4d4b3a4",
+      "compressed_bytes": 1801987,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/public/game/homeworld/v83/cargo-rack-right.png",
+      "bytes": 1922894,
+      "sha256": "c6146c0577b832012a099e87b6008f5315771c72725932ce8eb850e4f9f43eb4",
+      "crc32": "10b17ffa",
+      "compressed_bytes": 1922894,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/public/game/homeworld/v83/merchant-counter-left.png",
+      "bytes": 1381304,
+      "sha256": "a0bf8a90c46ebd7ed1271a3a84d591856d3bed0d88b1abdde07c6fc76124f8da",
+      "crc32": "d4e3697b",
+      "compressed_bytes": 1381304,
+      "compression_method": 0,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/LISEZMOI.md",
+      "bytes": 2910,
+      "sha256": "4dc1f18323a41906509b367478d630fb28fc51cdeb8b5a467d06673faeb74d6b",
+      "crc32": "b48e8e81",
+      "compressed_bytes": 1500,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/OUVRIR_GALERIE.html",
+      "bytes": 1511,
+      "sha256": "7bbc55a43c89896f27bdde428a9392aca6681c6aee7f50ad6fee8abb18f576cd",
+      "crc32": "f879872d",
+      "compressed_bytes": 892,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/DELIVERY.json",
+      "bytes": 98309,
+      "sha256": "d65480aca3a9d6429a44f2ab1077939bd254eb64e702d96ff6a0f15ecff4abbc",
+      "crc32": "a790ec32",
+      "compressed_bytes": 26561,
+      "compression_method": 8,
+      "is_directory": false
+    },
+    {
+      "path": "YAUTJA_HOMEWORLD_233_SPRITES_20261103/SHA256SUMS",
+      "bytes": 63160,
+      "sha256": "be2929e8d8b5b24012c27145eb6a6a91f8bb90b0670882f54a276452edbb03cd",
+      "crc32": "23245d3e",
+      "compressed_bytes": 22819,
+      "compression_method": 8,
+      "is_directory": false
+    }
+  ]
+}

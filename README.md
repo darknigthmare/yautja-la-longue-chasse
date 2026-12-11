@@ -1,27 +1,29 @@
-# Sauvegarde exacte Yautja — lot07
+# Homeworld 233 — archive originale
 
-Cette branche conserve intégralement `YAUTJA_CUSTOMISATION_LOT07_20261204.zip` sous forme de 36 blocs binaires ordonnés d’au plus 8 Mio. Il s’agit d’une sauvegarde des sources.
+Cette branche isolée préserve les octets du ZIP `YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip`. Elle n’exécute aucun fichier du ZIP et ne modifie pas le jeu.
 
-## Identité du ZIP original
+## État
 
-- Taille : **294257702 octets**.
-- SHA-256 : `fa12248bf8d36baf07c056ee1d64f3f77908a98bfbc67b88a833d65977d032eb`.
-- Blob Git du ZIP reconstitué : `6747fb0f84aac52bdc03e513c35b1e66789d37b7`.
-- Membres : **382**, total décompressé : **358312560 octets**.
+Archive publiée ; relecture binaire distante encore à effectuer. `complete` et `remote_verified` restent faux jusqu’à la fin du contrôle.
 
-## Vérification distante terminée
+## Contenu
 
-Le commit [`edb77bbcc16a45304a306af794463f7533463e71`](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/edb77bbcc16a45304a306af794463f7533463e71) a été téléchargé dans un dépôt Git neuf, indépendant, sans magasin partagé. Les 36 blocs ont été comparés octet par octet au ZIP source actuel ; les 382 membres ont ensuite été contrôlés par taille, SHA-256 et CRC32. La taille et les empreintes globales correspondent exactement. La branche pointait sur le commit attendu avant et après cette relecture.
-
-La preuve détaillée figure dans [REMOTE_READBACK.json](REMOTE_READBACK.json). Le manifeste actuel porte `complete: true` et `remote_verified: true`. Le plan conservé sous `provenance/` et `LOCAL-VERIFICATION.json` gardent leurs statuts historiques de préparation.
+- ZIP original : 505 609 499 octets.
+- SHA-256 : `dc840baa151bde7035f6d2fb85db58f8e61a93f9ba12e69cb376764295dfe1ca`.
+- Git blob original : `622a47ca59634015ff2207fe81a2bae27bc4b1fd`.
+- 61 blocs binaires ordonnés, chacun de 8 MiB au plus.
+- 438 membres ZIP, soit 512 557 597 octets décompressés : 290 PNG, 112 JSON, 14 Markdown, 13 scripts Python, 3 HTML, 2 classeurs XLSX, 2 MJS et 2 fichiers sans extension.
+- `MANIFEST.json` décrit les blocs et l’archive ; `MEMBERS.json` contient la taille, le SHA-256 et le CRC32 de chacun des 438 membres.
+- Le ZIP entier reste inchangé, y compris les documents et chemins de provenance qu’il contenait déjà.
+- Le déploiement Git de cette branche est désactivé dans `vercel.json`.
 
 ## Vérifier et restaurer
 
-Après téléchargement complet de cette branche :
+Utiliser Python 3.9 ou ultérieur depuis une copie complète de cette branche. Le script ne télécharge rien, n’extrait aucun membre et n’exécute aucun code du ZIP.
 
-```bash
+```sh
 python3 restore_archives.py --check-only
-python3 restore_archives.py --output /chemin/existant/YAUTJA_CUSTOMISATION_LOT07_20261204.zip
+python3 restore_archives.py --output /chemin/existant/YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip
 ```
 
-Le script refuse d’écraser un fichier existant et ne décompresse ni n’exécute les membres. La vérification publique porte sur le contenu sauvegardé ; le suivi du retrait des copies sources est conservé séparément.
+Le répertoire de destination doit exister. Une destination déjà présente n’est jamais écrasée. Chaque bloc et le ZIP reconstruit sont contrôlés par taille, SHA-256 et empreinte Git avant publication atomique du fichier de sortie.
