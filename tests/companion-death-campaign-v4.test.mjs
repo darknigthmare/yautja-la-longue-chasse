@@ -6,6 +6,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { nativeApprenticeQaV3 } from './helpers/apprentice-native-v3.mjs';
 import { apprenticeNativeFixtureV3 } from './fixtures/apprentice-native-v3/campaign.mjs';
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 
 const extra = ['systems/companionDeathV4', 'systems/companionDeathCampaignV4', 'systems/planetArrival',
   'systems/activeHuntSave', 'systems/huntDepartureIdentityV5', 'systems/companionLoyaltyMasteryBridgeV26', 'systems/explorationProgress',
@@ -193,6 +194,7 @@ function client(t = outing()) {
       loadActiveHuntSave: () => active.loadActiveHuntSave({ storage: disk }),
       writeActiveHuntSave: save => active.writeActiveHuntSave(save, { storage: disk }),
     });
+  attachGameClientPlanetaryWriteV1(env);
   for (const name of ['reserveIntakeStateChangedV1', 'explorationWriteFailure', 'trackReserveCaptureWriteV1',
     'reconcileHuntWrite', 'reconcileMimicryAttemptV276', 'writeCampaignAfterMimicryV276', 'persistSocialProgress',
     'persistActiveHunt', 'persistActiveHuntCheckpoint', 'persistCompanionDeathsV4']) env[name] = native(name, env);

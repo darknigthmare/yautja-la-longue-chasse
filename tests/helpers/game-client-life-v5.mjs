@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
+import { attachGameClientPlanetaryWriteV1 } from './game-client-planetary-write-v1.mjs';
 
 const source = ts.createSourceFile('GameClient.tsx', readFileSync('app/game/GameClient.tsx', 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 
@@ -53,6 +54,7 @@ export function lifeClientSessionV5(api, initial, { screen = 'briefing', storage
     writeSaveWithStatus: next => api.writeSaveWithStatus(next, storage, key),
     reconcileSaveWrite: (attempt, owner) => api.reconcileSaveWrite(attempt, owner, storage, key),
   };
+  attachGameClientPlanetaryWriteV1(scope);
   for (const name of ['reserveIntakeStateChangedV1', 'reconcileMimicryAttemptV276', 'writeCampaignAfterMimicryV276',
     'trackReserveCaptureWriteV1', 'persistSocialProgress', 'elderRiteAvailable', 'onApprenticeActionV2',
     'onApprenticeTrialActionV5', 'checkEnforcerDepartureV5', 'onEnforcerPursuitCommandV5']) scope[name] = nativeLifeCallbackV5(name, scope);

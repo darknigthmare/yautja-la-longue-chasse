@@ -1,4 +1,4 @@
-name: Planetary V1/V2/V3 focused regressions
+name: Planetary V1/V2/V3/V4 focused regressions
 
 on:
   pull_request:
@@ -11,6 +11,10 @@ on:
       - 'scripts/qa-planetary-*.mjs'
       - 'public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png'
       - 'public/game/sprites/v8/ecology/common/spore-tick-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/weyland-security-synth-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/bad-blood-scout-sheet.png'
       - 'public/game/planetary-*/**'
       - 'public/assets/produced-arsenal/wolf-*.png'
       - 'public/assets/hunt-support-v1/wolf-*.png'
@@ -29,6 +33,10 @@ on:
       - 'scripts/qa-planetary-*.mjs'
       - 'public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png'
       - 'public/game/sprites/v8/ecology/common/spore-tick-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/weyland-security-synth-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png'
+      - 'public/game/sprites/v8/ecology/common/bad-blood-scout-sheet.png'
       - 'public/game/planetary-*/**'
       - 'public/assets/produced-arsenal/wolf-*.png'
       - 'public/assets/hunt-support-v1/wolf-*.png'
@@ -103,6 +111,81 @@ jobs:
             /public/game/vfx/v209/oseris-iv/
             /public/game/sprites/v8/ecology/common/interplanetary-scavenger-sheet.png
             /public/game/sprites/v8/ecology/common/spore-tick-sheet.png
+            /public/game/sprites/v8/ecology/common/colonial-patrol-sheet.png
+            /public/game/sprites/v8/ecology/common/weyland-security-synth-sheet.png
+            /public/game/sprites/v8/ecology/common/wandering-xeno-drone-sheet.png
+            /public/game/sprites/v8/ecology/common/bad-blood-scout-sheet.png
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-biomask-fendu.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-bulbe-contractile.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-c-ur-de-glyphes.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-canon-dorsal-profane.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-carapace-thoracique-ailee.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-collier-de-prises-volees.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-couronne-chitineuse.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crane-canin-a-crete.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crete-d-impact.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crocs-vitrifies.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-dome-cranien.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-double-machoire-fossilisee.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-generateur-de-cape-instable.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-iris-thermosensible.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-mandibule-membraneuse.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-omoplate-dentelee.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-de-gorge-cryogene.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-frontale-regenerative.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-poche-catalytique.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-projecteur-de-filet-dentele.webp
+            /public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-rhizome-tranchant.webp
+            /public/game/assets/v19/biome-decor/ice/orn/orn-emergency-beacon-01-single.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-glacier-shelf-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/ice/plt/plt-mine-gantry-01-low-wide.webp
+            /public/game/assets/v19/biome-decor/volcano/orn/orn-fallen-hunter-marker-01-single.webp
+            /public/game/assets/v3/actors/yautja/hunter/trophies/trophy-bindings.webp
+            /public/game/backgrounds/ice-depth-v4.webp
+            /public/game/backgrounds/ruins-depth-v8.png
+            /public/game/backgrounds/volcanic-depth-v4.webp
+            /public/game/hud/field/sentinel-clear.webp
+            /public/game/hud/field/sentinel-energy.webp
+            /public/game/interface/v208/campaign-signals/chiffres-purge.webp
+            /public/game/interface/v209/climat/arme-combistick.webp
+            /public/game/interface/v209/climat/arme-plasma-caster.webp
+            /public/game/sprites/v7/enemies/fauna/amber-mire-lurker-sheet.png
+            /public/game/sprites/v7/enemies/fauna/bonecrest-ravager-sheet.png
+            /public/game/sprites/v7/enemies/fauna/cryostalker-alpha-sheet.png
+            /public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png
+            /public/game/sprites/v7/enemies/fauna/kalisk-juvenile-sheet.png
+            /public/game/sprites/v7/enemies/fauna/lv1201-winged-vermin-sheet.png
+            /public/game/sprites/v7/enemies/fauna/razorback-grazer-sheet.png
+            /public/game/sprites/v7/enemies/fauna/river-ghost-brute-sheet.png
+            /public/game/sprites/v7/enemies/fauna/volcanic-ashmaw-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/acid-pitcher-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/ancient-guardian-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/grapple-root-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/razor-reed-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/sentinel-orchid-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
+            /public/game/sprites/v7/enemies/flora-other/xeno-praetorian-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-cloaked-stalker-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-duelist-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-netmaster-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-plasma-gunner-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-trophy-butcher-sheet.png
+            /public/game/sprites/v8/ecology/acheron-sigma/ancient-guardian-sheet.png
+            /public/game/vfx/v209/acheron-sigma/ambiance.webp
+            /public/game/vfx/v209/acheron-sigma/annonce-attaque.webp
+            /public/game/vfx/v209/acheron-sigma/extraction.webp
+            /public/game/vfx/v209/acheron-sigma/impact.webp
+            /public/game/vfx/v209/acheron-sigma/mort-boss.webp
+            /public/game/vfx/v209/cinder-12/ambiance.webp
+            /public/game/vfx/v209/cinder-12/annonce-attaque.webp
+            /public/game/vfx/v209/cinder-12/extraction.webp
+            /public/game/vfx/v209/cinder-12/impact.webp
+            /public/game/vfx/v209/cinder-12/mort-boss.webp
+            /public/game/vfx/v209/nivalis-k/ambiance.webp
+            /public/game/vfx/v209/nivalis-k/annonce-attaque.webp
+            /public/game/vfx/v209/nivalis-k/extraction.webp
+            /public/game/vfx/v209/nivalis-k/impact.webp
+            /public/game/vfx/v209/nivalis-k/mort-boss.webp
             /content/the-pit/les-masques-brises/*.json
       - name: Setup Node 24 and npm cache
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -159,7 +242,7 @@ jobs:
             fi
           done
           {
-            printf '## Planetary V1/V2/V3 regressions\n\n'
+            printf '## Planetary V1/V2/V3/V4 regressions\n\n'
             printf 'Revision: `%s`\n\n' "$(cat "$qa_report_dir/source-commit.txt")"
             printf '%s suites executed sequentially; %s failed.\n\n' "${#qa_test_files[@]}" "$qa_failures"
             printf '```text\n'
@@ -204,5 +287,23 @@ jobs:
         with:
           name: planetary-camp-reload-v1-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
           path: outputs/planetary-camp-reload-v1/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Observe and revisit the persistent regional encounters
+        if: success()
+        shell: bash
+        env:
+          PLANETARY_FAUNA_V4_QA_OUT: outputs/planetary-fauna-v4/browser
+          PLANETARY_UI_QA_CHROMIUM: ${{ env.PLANETARY_QA_CHROMIUM_PATH }}
+        run: |
+          set -euo pipefail
+          mkdir -p outputs/planetary-fauna-v4
+          node --max-old-space-size=768 scripts/qa-planetary-fauna-browser-v4.mjs 2>&1 | tee outputs/planetary-fauna-v4/browser.log
+      - name: Upload regional encounter V4 interaction evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planetary-fauna-v4-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: outputs/planetary-fauna-v4/
           retention-days: 14
           if-no-files-found: warn

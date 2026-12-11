@@ -12,7 +12,7 @@ import {
   maskChromaticsForAppearanceV131, getChromaticMaterialV113,
   migrateLegacyPhgAppearanceV115, resetChromaticFacilityV115,
 } from "../app/game/hunterChromaticsV113.ts";
-import {chromaticCanvasSourceV113} from "../app/game/hunterChromaticCanvasV113.ts";
+import {chromaticCanvasSourceV113} from "./helpers/chromatic-canvas-runtime-v113.mjs";
 
 test("V131: eight PHG mask-tint names, Ogre on Alpha biomask and never armor",()=>{
   assert.equal(PHG_BIOMASK_REFERENCES_V131.length,8);

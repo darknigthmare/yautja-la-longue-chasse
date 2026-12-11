@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { chromaticCanvasSourceV113, prepareBiomaskTextureV113 } from "../app/game/hunterChromaticCanvasV113.ts";
-import { biomaskZoneColorsV148 } from "../app/game/hunterPieceZonesV148.ts";
+import { chromaticCanvasSourceV113, prepareBiomaskTextureV113 } from "./helpers/chromatic-canvas-runtime-v113.mjs";
+import { biomaskZoneColorsV148 } from "./helpers/chromatic-canvas-runtime-v113.mjs";
 import { PHG_OGRE_BIOMASK_ID_V131 } from "../app/game/phgBiomaskTintsV131.ts";
 
 test("an inherited plate primary is applied only once", () => {

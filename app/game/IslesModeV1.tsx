@@ -117,7 +117,6 @@ import {drawFpsHandsV1,fpsHandsAssetPathsV1,resolveFpsHandsLayoutV1,projectFpsHa
 import {fpsArsenalAssetPathsV1,resolveFpsArsenalItemV1,type FpsActiveItemV1} from "./fps/fpsArsenalV1";
 import {stepIslesFpsPlasmaLockV1,type IslesFpsPlasmaLockV1} from "./isles/islesFpsPlasmaTargetingV1";
 import {resolveFpsTargetingPresentationV1,type FpsTargetingPoseV1} from "./fps/fpsTargetingPresentationV1";
-import {selectedProducedArsenal} from "./producedArsenal";
 import {currentHuntMeleeAttack} from "./systems/huntMeleeCombat";
 import {weaponModelChargeRatio,resolveWeaponModelAttack} from "./systems/weaponModelGameplay";
 import {drawFpsBiomaskHudV1,type FpsBiomaskHudFrameV1} from "./fps/fpsBiomaskHudV1";

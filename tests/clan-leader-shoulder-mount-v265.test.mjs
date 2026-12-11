@@ -1,3 +1,4 @@
+import { assertProducedArsenalSourceCompositionV329 } from "./helpers/produced-arsenal-sources-v329.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { build, stop } from "esbuild";
@@ -46,7 +47,7 @@ test("V265 connects two exact shoulder references to the original item and seven
     assert.match(link.sourceLinkV260.note, /logement d’armure absent/);
     assert.equal(link.entry.artStatus, "generated-unvalidated"); assert.equal(link.entry.canonicalFidelity, "not-certified-1-to-1");
   }
-  assert.equal(api.PRODUCED_ARSENAL.length, 236);
+  assertProducedArsenalSourceCompositionV329(api);
   const totals = api.hunterCustomizationCoverageTotalsV258();
   assert.equal(totals.referenceCount, 408); assert.equal(totals.arsenalReferenceCount, 73);
   assert.equal(totals.referenceOnlyCount, 224); assert.equal(totals.producedStudyCount, 4); assert.equal(totals.missingArtCount, 220);
@@ -161,7 +162,15 @@ test("V265 both shoulders draw seven parts or one complete master, in exactly on
       const isolated = await import(moduleUrl + `#${side}-${blocked ? "missing-tip" : "complete"}`);
       globalThis.Image = class {
         naturalWidth = 1; naturalHeight = 1;
-        set src(value) { this._src = value; if (value === blocked) { this.naturalWidth = 0; this.onerror?.(); } else this.onload?.(); }
+        set src(value) {
+          this._src = value;
+          // The production atomic assembly validates every decoded native size.
+          // A 1x1 stand-in represents a corrupt piece, not a loaded tentacle.
+          const part = kit.parts.find(part => part.src === value);
+          this.naturalWidth = part?.sourceRect.width ?? (value === master.src ? master.width : 1);
+          this.naturalHeight = part?.sourceRect.height ?? (value === master.src ? master.height : 1);
+          if (value === blocked) { this.naturalWidth = 0; this.onerror?.(); } else this.onload?.();
+        }
         get src() { return this._src; }
       };
       const draws = [], context = new Proxy({ globalAlpha: 1, drawImage(image) { draws.push(image.src); } },

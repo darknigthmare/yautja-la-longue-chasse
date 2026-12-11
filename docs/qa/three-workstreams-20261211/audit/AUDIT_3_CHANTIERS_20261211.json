@@ -1,0 +1,754 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-11",
+  "timezone": "Europe/Paris",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "scope": {
+    "kind": "Audit de sources, bible et classeurs en lecture seule",
+    "baseline_commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+    "main_observed_before_integration": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+    "source_boundaries": "Les références de branches sont des observations séparées. Aucune fusion, livraison complète ni qualification finale n’est déduite de leur existence.",
+    "new_game_tests_run": false,
+    "new_game_browser_tests_run": false,
+    "human_art_validation_performed": false,
+    "original_workbooks_modified": false
+  },
+  "branch_snapshots": [
+    {
+      "pr": 321,
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "role": "base documentaire"
+    },
+    {
+      "pr": 315,
+      "commit": "6ca7b965a291f98d40f6da19bf171826146d69cb"
+    },
+    {
+      "pr": 314,
+      "commit": "3727c5731766a7e4d6f0da9663222e33427b782d"
+    },
+    {
+      "pr": 322,
+      "commit": "2678629878aa8983c9c9f3e447a47a278a08c7bf"
+    },
+    {
+      "pr": 324,
+      "commit": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2"
+    }
+  ],
+  "checks": {
+    "source_files_hashed": 35,
+    "workbook_count": 3,
+    "original_workbook_formulas_recomputed_in_excel": false,
+    "formula_cached_values_reviewed": true,
+    "r7_csv_xlsx_all_rows_compared": true,
+    "source_hashes_are_current_fixed_commit_bytes": true
+  },
+  "metrics": {
+    "campaign": {
+      "total": 68,
+      "states": {
+        "Raccordé": 67,
+        "Mission partielle": 1
+      },
+      "partial_ids": [
+        "R2-M017"
+      ],
+      "source": "S05",
+      "meaning": "Classement historique du 03/12/2026, pas un taux de complétude du jeu"
+    },
+    "transverse": {
+      "total": 145,
+      "states": {
+        "Mission partielle": 100,
+        "Raccordé": 45
+      },
+      "source": "S05"
+    },
+    "r7": {
+      "total": 246,
+      "priorities": {
+        "P0": 139,
+        "P1": 79,
+        "P2": 28
+      },
+      "states": {
+        "not-implemented": 240,
+        "partially-implemented": 6
+      },
+      "partial_ids": [
+        "SYS06-R1-07",
+        "SYS17-R2-01",
+        "SYS17-R2-02",
+        "SYS17-R2-03",
+        "SYS17-R2-05",
+        "SYS17-R2-10"
+      ],
+      "csv_xlsx_identical": true,
+      "source": [
+        "S06",
+        "S08"
+      ],
+      "meaning": "Registre additionnel d’approfondissement systémique"
+    },
+    "amengi": {
+      "full_bible_playable": false,
+      "native_implemented": true,
+      "native_missions": 20,
+      "required_objectives": 128,
+      "browser_case_count": 7,
+      "qualified_full_routes": 2,
+      "qualified_mission_ids": [
+        "AME-P-M01",
+        "AME-A-M01"
+      ],
+      "unpiloted_missions": 18,
+      "full_gameclient_browser_coverage": false,
+      "evidence_commit": "e571faef19b5c16f725c1b0cf82558fcad90b9ac",
+      "source": "S17",
+      "kind": "Déclarations de catalogue et de qualification épinglées, pas une nouvelle recette exécutée"
+    },
+    "pit": {
+      "titles": 6,
+      "events": 18,
+      "source": "S29",
+      "kind": "Recomptage du tableau source et expression de code"
+    }
+  },
+  "workbooks": {
+    "S05": {
+      "sheets": [
+        {
+          "name": "Synthèse",
+          "rows": 13,
+          "columns": 4
+        },
+        {
+          "name": "Campagne",
+          "rows": 72,
+          "columns": 9
+        },
+        {
+          "name": "Transverses",
+          "rows": 149,
+          "columns": 5
+        },
+        {
+          "name": "Avenants",
+          "rows": 53,
+          "columns": 5
+        },
+        {
+          "name": "Preuves",
+          "rows": 1520,
+          "columns": 3
+        }
+      ],
+      "formula_count": 0,
+      "formulas": [],
+      "error_cells": []
+    },
+    "S06": {
+      "sheets": [
+        {
+          "name": "Lots",
+          "rows": 12,
+          "columns": 8
+        },
+        {
+          "name": "Branches et PR",
+          "rows": 18,
+          "columns": 5
+        },
+        {
+          "name": "Portée",
+          "rows": 19,
+          "columns": 2
+        },
+        {
+          "name": "Bible R7",
+          "rows": 250,
+          "columns": 8
+        }
+      ],
+      "formula_count": 0,
+      "formulas": [],
+      "error_cells": []
+    },
+    "S07": {
+      "sheets": [
+        {
+          "name": "Priorités",
+          "rows": null,
+          "columns": null
+        },
+        {
+          "name": "Constats",
+          "rows": null,
+          "columns": null
+        },
+        {
+          "name": "Sources",
+          "rows": null,
+          "columns": null
+        },
+        {
+          "name": "Campagne source",
+          "rows": null,
+          "columns": null
+        },
+        {
+          "name": "Actualisation",
+          "rows": null,
+          "columns": null
+        }
+      ],
+      "formula_count": 5,
+      "formulas": [
+        {
+          "sheet": "Priorités",
+          "cell": "C5",
+          "formula": "=COUNTA('Campagne source'!C6:C73)",
+          "cached_value": 68
+        },
+        {
+          "sheet": "Priorités",
+          "cell": "E5",
+          "formula": "=COUNTIFS('Campagne source'!E6:E73,\"Raccordé\")",
+          "cached_value": 67
+        },
+        {
+          "sheet": "Priorités",
+          "cell": "C6",
+          "formula": "=COUNTIFS('Campagne source'!E6:E73,\"Mission partielle\")",
+          "cached_value": 1
+        },
+        {
+          "sheet": "Priorités",
+          "cell": "E6",
+          "formula": "=COUNT(B10:B19)",
+          "cached_value": 10
+        },
+        {
+          "sheet": "Actualisation",
+          "cell": "C5",
+          "formula": "=COUNTA(B35:B60)",
+          "cached_value": 26
+        }
+      ],
+      "error_cells": []
+    }
+  },
+  "priorities": [
+    {
+      "order": 1,
+      "id": "A11-01",
+      "title": "Clinique, jambes et yeux persistants",
+      "observed_state": "Soins gratuits essentiels et pose volontaire consentie existent. Bras absents puis mécaniques visibles. Jambes/yeux sont enregistrés mais sans leur rendu clinique dédié à 821a91f.",
+      "next_delivery": "Achever les projections des jambes dans tous les rendus joueur, puis produire un œil clinique dédié et un état lisible de prothèse endommagée. Conserver un atelier accessible au clan et une infirmerie de bord.",
+      "exit_criteria": "Blessure réelle, retour physique, soin à zéro marque, côté exact, rechargement puis nouveau départ. Même propriétaire, aucun double débit ni malus répété. Vérifier DOM, traversée, Canvas et visages.",
+      "lore_guardrail": "Réparation sans perte d’honneur. Pose élective : conséquence sociale locale annoncée, une fois par membre, exemptée pour Bad Blood dans la règle actuelle. Ne pas transformer cette coutume de clan en loi universelle.",
+      "sources": [
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "status": "Proposé à partir de la base observée",
+      "implementation_update": null
+    },
+    {
+      "order": 2,
+      "id": "A11-02",
+      "title": "Anatomies et masques fidèles en mouvement",
+      "observed_state": "PR324 expose neuf entrées avec six identifiants historiques, un Upgraded de 15 parties, neuf études de dos et des raccords peau/masque corrigés. Les dos restent fixes et le bas du visage Spiked est reconstruit.",
+      "next_delivery": "Achever un gabarit complet à la fois : face, profils, dos animé, corpulence, mandibules et masque. Commencer par les variantes dont les parties sont réellement disponibles.",
+      "exit_criteria": "Mêmes proportions sans armure, arrêt/marche/course/saut/coup et changement de direction. Comparaison avec la référence exacte et revue humaine consignée pour chaque partie revendiquée 1:1.",
+      "lore_guardrail": "Conserver variante, édition et origine. Hornhead/Spiked ne deviennent pas des espèces officielles. Une surface cachée reconstruite reste identifiée comme création du jeu.",
+      "sources": [
+        "S34",
+        "S03",
+        "S04"
+      ],
+      "status": "Proposé à partir de la base observée",
+      "implementation_update": null
+    },
+    {
+      "order": 3,
+      "id": "A11-03",
+      "title": "Faune vivante de la Réserve",
+      "observed_state": "PR314 apporte huit modèles GLB et seize vues PNG pour onze profils. Ils sont statiques. PR324 agrandit 28 secteurs existants et raccorde le largage au manifeste sauvegardé.",
+      "next_delivery": "Animer une proie complète du repos à la capture : déplacement, fuite, attaque, blessure, entrave, stase et mort. Rejouer cette chaîne sur les grands terrains avec le vrai largage.",
+      "exit_criteria": "Le même individu sort du vaisseau, se déplace sur des appuis réels, conserve blessure et stase après rechargement, puis rentre dans la même caisse. Contrôler tailles, contacts, pause et mobile.",
+      "lore_guardrail": "Respecter espèce, anatomie et comportement. Les quatre réserves et leurs secteurs sont des créations du jeu ; une nouvelle palette ou une extension de carte n’ajoute pas un lieu canonique.",
+      "sources": [
+        "S21",
+        "S34"
+      ],
+      "status": "Proposé à partir de la base observée",
+      "implementation_update": null
+    },
+    {
+      "order": 4,
+      "id": "A11-04",
+      "title": "Expéditions souterraines et camp durable",
+      "observed_state": "PR322 documente 92 corps, 18 systèmes, 24 routes, 240 départs de camp et 120 individus de deux espèces voyageuses. Installation, stock de kits et recharge des doses scellées existent. Les réseaux souterrains multiétages restent ouverts.",
+      "next_delivery": "Livrer une grotte à trois niveaux avec une proie traçable, un compagnon, une charge et une route de secours. Raccorder le retour au stock et aux réserves réels du camp.",
+      "exit_criteria": "Changement d’étage et reprise conservent orientation, blessure, charge et identités. Sortie toujours praticable ; aucun objet recréé ; passage des montures vérifié ou stationnement physique expliqué.",
+      "lore_guardrail": "Le terrain, les ressources et les traces déterminent la chasse. Les biomes et villes originaux gardent leur provenance distincte des lieux vus dans les œuvres.",
+      "sources": [
+        "S22",
+        "S31"
+      ],
+      "status": "Proposé à partir de la base observée",
+      "implementation_update": null
+    },
+    {
+      "order": 5,
+      "id": "A11-05",
+      "title": "Parcours de vie et conséquences de clan",
+      "observed_state": "PR315 V10 relie Saal à une vraie recherche spatiale, avec mesures et faux écho ; V9 fournit déjà mémoire et succession. La chasse finale BB-E2 reste explicitement ouverte. Le tribunal sait ajourner/réouvrir ; son audience physique reste à faire.",
+      "next_delivery": "Achever BB-E2 jusqu’au retour et à sa conséquence persistante, puis matérialiser une audience avec témoins. Reprendre séparément la fiche R2-M017 historiquement partielle après comparaison avec le parcours réel.",
+      "exit_criteria": "Départ, objectifs, témoins, issue, abandon/reprise et conséquence s’enchaînent sur la même sauvegarde. Aucun rang acquis sur la seule statistique ; l’héritier ne recrée pas les objets du défunt.",
+      "lore_guardrail": "Séparer rang rituel, réputation locale, crime établi, exil et statut Bad Blood. Un témoin rapporte ce qu’il a perçu. La chirurgie réparatrice ne crée pas une faute.",
+      "sources": [
+        "S20",
+        "S35",
+        "S05"
+      ],
+      "status": "Proposé à partir de la base observée",
+      "implementation_update": null
+    },
+    {
+      "order": 6,
+      "id": "A11-06",
+      "title": "Amengi : finir les parcours natifs restants",
+      "observed_state": "Vingt adaptations natives et 128 objectifs sont déclarés dans le catalogue. Sept cas navigateur sont consignés, dont deux parcours complets P01/A01 ; dix-huit parcours restent sans pilotage intégral. La bible complète reste marquée non jouable.",
+      "next_delivery": "Qualifier P02/A02 depuis une vraie fin de P01/A01, puis produire les éléments propres à P04 (skiff) et A10 (fabrication Alpha), avec dialogues et animations spécifiques.",
+      "exit_criteria": "Parcours complet, défaite/abandon/reprise, équipement et sortie persistants, puis ouverture légitime de la mission suivante. Qualifier la mémoire sans préremplir ses sept prérequis dans le parcours annoncé.",
+      "lore_guardrail": "Séparer présent et mémoire ancestrale. Les corps Amengi vivants sont une reconstruction du projet ; statues et carapace de figurine ne prouvent pas des castes biologiques officielles.",
+      "sources": [
+        "S17",
+        "S18",
+        "S19"
+      ],
+      "status": "Proposé à partir de la base observée",
+      "implementation_update": null
+    },
+    {
+      "order": 7,
+      "id": "A11-07",
+      "title": "Abordage, coque détruite et secours extérieur",
+      "observed_state": "V17 possède déjà avaries persistantes, isolation des vannes, captif mobile qui cherche un couvert et sauvegarde des blessures/fractions. Le lot cite 354 tests et quatre groupes navigateur bornés. Coques détruites et séquence extérieure complète restent ouvertes.",
+      "next_delivery": "Compléter un cas de coque inutilisable : sortie, survivant blessé, caisse unique, remorquage ou secours et retour dans un navire possédé. Ensuite étendre plateformes/écoutilles mobiles.",
+      "exit_criteria": "Coupe du réacteur et fermeture de fuite restent distinctes. Corps, cargaison, propriété, oxygène et coûts ont un seul état avant/après reprise. Le captif ne traverse ni cloison ni vide pour rejoindre le joueur.",
+      "lore_guardrail": "Captif et effets atmosphériques sont des créations identifiées. Sauver un allié ne donne pas automatiquement droit à sa coque ni à toutes ses possessions.",
+      "sources": [
+        "S27",
+        "S28",
+        "S32"
+      ],
+      "status": "Proposé à partir de la base observée",
+      "implementation_update": null
+    },
+    {
+      "order": 8,
+      "id": "A11-08",
+      "title": "Furtivité, relais et renforts limités",
+      "observed_state": "La radio V1 transmet une observation vieillissante avec délai et accusé de réception distincts. Cinq tâches SYS17 restent partielles. Les deux postes authored, relais destructible et réserve de renforts finie sont encore à produire.",
+      "next_delivery": "Construire deux postes reliés à un relais destructible avec un petit groupe de renforts réellement présent. Donner un retour clair de l’émission, de l’ACK et de la rupture.",
+      "exit_criteria": "Un garde ne sait que ce qu’il a vu/reçu. Détruire le relais bloque les messages futurs mais n’efface pas ceux reçus. Renforts, corps et mémoire locale survivent à la reprise sans duplication.",
+      "lore_guardrail": "Aucune connaissance automatique du rang, de la faction ou de l’identité derrière un masque. Le camouflage et le mimétisme interagissent avec la perception réelle.",
+      "sources": [
+        "S25",
+        "S26",
+        "S08"
+      ],
+      "status": "Proposé à partir de la base observée",
+      "implementation_update": null
+    },
+    {
+      "order": 9,
+      "id": "A11-09",
+      "title": "Arsenal exact et vie des objets",
+      "observed_state": "V265 annonce 407 références, dont 68 couvertes par l’arsenal et 228 sans lien d’équipement (224 illustrations et quatre études). Les identités de variantes sont protégées ; ce classement n’est pas un taux de complétude.",
+      "next_delivery": "Fermer un petit lot d’armes entièrement observables avec leur côté, pivot et version exacte, puis relier perte, récupération, dépôt, réparation et restitution à une instance possédée.",
+      "exit_criteria": "Silhouette et montage comparés à la référence, animation sans armure puis avec l’équipement, même identifiant avant/après service, aucun doublon de récompense ni de paiement à la reprise.",
+      "lore_guardrail": "Une décoration Cleopatra ne crée pas un nouveau disque. Les côtés Viper n’imposent pas un double armement. Exalted reste en étude tant que sa paire exacte n’est pas établie.",
+      "sources": [
+        "S23",
+        "S24"
+      ],
+      "status": "Proposé à partir de la base observée",
+      "implementation_update": null
+    },
+    {
+      "order": 10,
+      "id": "A11-10",
+      "title": "The PIT : une carrière incarnée",
+      "observed_state": "Le code définit six titres et trois épreuves par titre, donc dix-huit événements persistants. Le règlement des gains contrôle propriétaire et ordre. INT03 (PIT, rivalité, mandat, relève) demeure conçu sans implémentation intégrale.",
+      "next_delivery": "Finir les trois rencontres d’un premier titre avec entrées/sorties, gestes, réactions, défaite supportable et retour physique au clan. Raccorder ensuite une rivalité et sa mémoire.",
+      "exit_criteria": "Avatar et équipement identiques entre hub et arène ; frappes/hitboxes cohérentes ; victoire attribuée une fois ; abandon/défaite/reprise ne cassent pas la carrière ; récompense visible au retour.",
+      "lore_guardrail": "Un titre sportif ne vaut pas automatiquement rite de sang ou promotion de clan. Préserver l’identité de chaque combattant et l’origine des styles empruntés.",
+      "sources": [
+        "S29",
+        "S30",
+        "S33"
+      ],
+      "status": "Proposé à partir de la base observée",
+      "implementation_update": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "path": "AGENTS.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "5bd5902696d6b4403e9c154933edf6d53a23c8e0",
+      "sha256": "438f35200c84acf7de98bb738b036b9b00ee571be8949bca0f4c1754127ae7ed",
+      "bytes": 4263,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/AGENTS.md"
+    },
+    {
+      "id": "S02",
+      "path": "docs/GAMEDEV_AGENT_GUIDE.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "798581fda6323dcde5263063fc34ca37692dce8e",
+      "sha256": "a25fc2a1c65366428bc02d629a82e5bf56e24bf7c33958a8a70c1c5e83bb3c0f",
+      "bytes": 18467,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/GAMEDEV_AGENT_GUIDE.md"
+    },
+    {
+      "id": "S03",
+      "path": "docs/campagne/culture-yautja/README.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "b7fd18f90b6df587fff23762ff6fbc4f3d87c555",
+      "sha256": "d2cbed2eb257391f61c3759dfa9582a3c9bf34770b2d2b53d096dbc802c9b70b",
+      "bytes": 24279,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/culture-yautja/README.md"
+    },
+    {
+      "id": "S04",
+      "path": "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "0acc5b4b87411a50d3c6be30f941262b8ce70598",
+      "sha256": "8612ddbbc27ee332b49705d0233328951f8172be150f447cb44210ba63794ff5",
+      "bytes": 50085,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md"
+    },
+    {
+      "id": "S05",
+      "path": "production/INVENTAIRE_BIBLE_20261203.xlsx",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "93220182b6c6f8bd96853a4020688d267a7f449c",
+      "sha256": "480cf2bb67a2bcded428424fadf02c75e1c384e06d4ae6655d120f381aeb09c0",
+      "bytes": 121499,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/production/INVENTAIRE_BIBLE_20261203.xlsx"
+    },
+    {
+      "id": "S06",
+      "path": "production/BIBLE_CONTINUATION_20261210.xlsx",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "31b5285d2e02f876ef8f072bce2e5f43cd8fd5c3",
+      "sha256": "2372d442698e8c0a2b8cc312ecb1e81ab3f6134e313bd0614693a181f844ca1d",
+      "bytes": 220535,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/production/BIBLE_CONTINUATION_20261210.xlsx"
+    },
+    {
+      "id": "S07",
+      "path": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_REPRISE2_20261209.xlsx",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "3b4f4c1891de9ea174b667e2406530208bc78092",
+      "sha256": "2d6181d9a28c80040068dc357b0bb79b2ee7eec317fdde29bc03ab493b5241ae",
+      "bytes": 37664,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_REPRISE2_20261209.xlsx"
+    },
+    {
+      "id": "S08",
+      "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "505ea087c292918afb0e9800a527a3a2e3b5ee97",
+      "sha256": "e9926d7f7a3ae8b8c49e5c51461401b657b5bce9ec5a8e12d81be5f9cdabb9aa",
+      "bytes": 67800,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv"
+    },
+    {
+      "id": "S09",
+      "path": "production/BIBLE_CONTINUATION_20261210.json",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "db6b1e9b49ae36c95592d7826c3515485edf8d2a",
+      "sha256": "51d6e46a448c7f8a42bcd6a4f9692ed59d349d625fca41a56e1bb5b33c70b1bd",
+      "bytes": 19398,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/production/BIBLE_CONTINUATION_20261210.json"
+    },
+    {
+      "id": "S10",
+      "path": "docs/qa/bible-continuation-20261210/README.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "fea4e41aead53776a47b09c94fd7a6dbed6a49d3",
+      "sha256": "834973b83549ed93959757166ea46822f546f7d4907ece0cd25394be8ad6f63c",
+      "bytes": 4449,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/qa/bible-continuation-20261210/README.md"
+    },
+    {
+      "id": "S11",
+      "path": "app/game/systems/playerProstheticsV1.ts",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "e822464366ccc469170b32c2836a68d41fb8ede3",
+      "sha256": "7e7d641aa410c495b6b0e4ab561192d3e04d95c08a887fd39e62ffbf7671f6ec",
+      "bytes": 30723,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/playerProstheticsV1.ts"
+    },
+    {
+      "id": "S12",
+      "path": "app/game/systems/playerProstheticsAccessV1.ts",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "9db48101ab9b021baacdaf7a995df7a591670e9d",
+      "sha256": "2c7f36680a8d813c49122eb701c80ddd21d6b0813e998e4a20bc7517c41d431d",
+      "bytes": 2181,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/playerProstheticsAccessV1.ts"
+    },
+    {
+      "id": "S13",
+      "path": "app/game/playerProstheticsVisualV1.ts",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "94ee49e6ffbeff0abb3265300e512134feb79668",
+      "sha256": "13fa4468a96966347cfafab5fdaaf76f0864c8dcf724f1f47bc94c5acccc49fe",
+      "bytes": 9470,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/playerProstheticsVisualV1.ts"
+    },
+    {
+      "id": "S14",
+      "path": "docs/campagne/atelier-reconstruction-visible-v1-20261210.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "31206c893239558fa1961d98906b49771fcd7cf4",
+      "sha256": "ef20a49951888ce12863a4b0da35b34bb7777ea110a471da3c51fa017ff1c952",
+      "bytes": 8770,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/atelier-reconstruction-visible-v1-20261210.md"
+    },
+    {
+      "id": "S15",
+      "path": "docs/campagne/atelier-absence-bras-v1-20261210.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "b55cd3a4aed9324c2bf5dd8f36d8e21e04173f2d",
+      "sha256": "2a962bbd81f082eeeeeb896e9c9a7b7ae908eb6e12e04b1fababc4fe05746829",
+      "bytes": 11359,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/atelier-absence-bras-v1-20261210.md"
+    },
+    {
+      "id": "S16",
+      "path": "production/player-prosthetics-visual-v1/README.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "4c741931a67a86a82ad68db717570fceb0157da0",
+      "sha256": "ea80f586cb2c7e1d8a131647ad95ba3bba02bd6631644ff9753385f5e108b6f8",
+      "bytes": 9953,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/production/player-prosthetics-visual-v1/README.md"
+    },
+    {
+      "id": "S17",
+      "path": "docs/campagne/amengi/campaigns.json",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "f593fa039b4f52fafd7e8b8d4b2b4900bdc8ab67",
+      "sha256": "15a932c5d4d3fae68a4c873cef575e1b507cad5074919e49e697294e393a1171",
+      "bytes": 474225,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/amengi/campaigns.json"
+    },
+    {
+      "id": "S18",
+      "path": "docs/campagne/amengi/INTEGRATION_NATIVE_V2.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "be00a4cb3470d659b413c2c7784987bbdc1d113c",
+      "sha256": "45983ecebde9f5cf4fd1f1b312bfa950609ab0bd1f714da0b1d87781fb2557fd",
+      "bytes": 43801,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/amengi/INTEGRATION_NATIVE_V2.md"
+    },
+    {
+      "id": "S19",
+      "path": "app/game/systems/amengiNativeHuntV1.ts",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "b1fbd40002c6b60e188bd64f98d247a7a0b23088",
+      "sha256": "eaf70f842fcd7656067eed5c379a2743118528841edc625807430585de6d40c1",
+      "bytes": 36842,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/amengiNativeHuntV1.ts"
+    },
+    {
+      "id": "S20",
+      "path": "docs/gameplay/life-paths-v10-20261210.md",
+      "commit": "6ca7b965a291f98d40f6da19bf171826146d69cb",
+      "git_blob_sha1": "3f6f0d9e625be694bae469a5cd8c7cde8166b2c4",
+      "sha256": "88d13fe0c8299da7edb2b0422136490cccf97f27a9f14647fcfc2d01d5d6b4f9",
+      "bytes": 7716,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6ca7b965a291f98d40f6da19bf171826146d69cb/docs/gameplay/life-paths-v10-20261210.md"
+    },
+    {
+      "id": "S21",
+      "path": "docs/gameplay/RESERVE_CONTINUATION_V9_2026-12-11.md",
+      "commit": "3727c5731766a7e4d6f0da9663222e33427b782d",
+      "git_blob_sha1": "587d4f76a7df36d33cb0ba00a5ef607a587d3649",
+      "sha256": "cdd96cd3e1b622064b0a735a1cb15cac9a337b316279c3c927e6ceaaed68100d",
+      "bytes": 8593,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/3727c5731766a7e4d6f0da9663222e33427b782d/docs/gameplay/RESERVE_CONTINUATION_V9_2026-12-11.md"
+    },
+    {
+      "id": "S22",
+      "path": "docs/campagne/planetes-vivantes-20261210/SUIVI_IMPLEMENTATION.md",
+      "commit": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+      "git_blob_sha1": "c877a80672a6c5580ee5932ed627f8835b6f1d38",
+      "sha256": "d2c3245799fe7cba4ba6807f0c7b874e08867fff8108c2ebb0ae2851c84bd832",
+      "bytes": 32292,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2678629878aa8983c9c9f3e447a47a278a08c7bf/docs/campagne/planetes-vivantes-20261210/SUIVI_IMPLEMENTATION.md"
+    },
+    {
+      "id": "S23",
+      "path": "docs/official-arsenal-reference-links-v265.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "6f42226020f8975bd572330bd675fd157f67e68e",
+      "sha256": "3a1877b8417bf0d99cbcf857dfa119cd376f4dac883c121928e59e08e4738160",
+      "bytes": 8501,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/official-arsenal-reference-links-v265.md"
+    },
+    {
+      "id": "S24",
+      "path": "app/game/hunterOfficialArsenalReferencesV265.ts",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "92a28f301ff1cb5e9b8c2024214041e59c075132",
+      "sha256": "d853f369ef3aa4b52f2f133d56e4238f27d8e8377c6e881730758df1be491300",
+      "bytes": 3327,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/hunterOfficialArsenalReferencesV265.ts"
+    },
+    {
+      "id": "S25",
+      "path": "docs/hunt-contact-radio-sys17-v1-20261210.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "9d8e885186638acbcbe3b7d893816a6129763a34",
+      "sha256": "27663c480865c0d4c311402fd14ec471db2d3220103ff839fa4854fea3f6bd40",
+      "bytes": 4890,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/hunt-contact-radio-sys17-v1-20261210.md"
+    },
+    {
+      "id": "S26",
+      "path": "app/game/systems/huntContactRadioV1.ts",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "9c2cc3744fb2471e2bde37643b8ce099202b6184",
+      "sha256": "266bd796b73954ba029aea18a38c64658e9ce18922d6c0e13f6eeb2e4927523a",
+      "bytes": 8259,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/huntContactRadioV1.ts"
+    },
+    {
+      "id": "S27",
+      "path": "docs/ship-boarding-v17-validation-20261209.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "183b7fca1307a801e06b1e06cfcce7db479710b0",
+      "sha256": "64f2b575c31f85aaeccae0c93c6358c0f0b74977f59299f1dba6c394df566571",
+      "bytes": 12395,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/ship-boarding-v17-validation-20261209.md"
+    },
+    {
+      "id": "S28",
+      "path": "app/game/systems/shipBoardingNativeSystemsV13.ts",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "baa374d1753af37c9a796e9fe49680749a79fc8f",
+      "sha256": "c21b8ac81f6835c8fa6737d15dc28b7fe1c08d2788c646a2d3c9115258056115",
+      "bytes": 9572,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/shipBoardingNativeSystemsV13.ts"
+    },
+    {
+      "id": "S29",
+      "path": "app/game/systems/pitCampaignCareerSave.ts",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "81f3c04ee37b26d8f94b7662a33a2d36009637c3",
+      "sha256": "3f6491fa8025f144d454e1310615449087c32952fb2a689963c113c95bb017d4",
+      "bytes": 1617,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/pitCampaignCareerSave.ts"
+    },
+    {
+      "id": "S30",
+      "path": "app/game/systems/pitCampaignCareer.ts",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "69c98ee51424fa2434d2b250d374f87a0c6dd460",
+      "sha256": "253cbe3b089126cea57d099b3b91dc1f3a3655a1a27b34a14d4044fd33ff8551",
+      "bytes": 4187,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/pitCampaignCareer.ts"
+    },
+    {
+      "id": "S31",
+      "path": "docs/campagne/approfondissement-systemique-20261207/INT01-PARCOURS-R7-20261208.json",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "a997eb29e663688392023c17ed658b06790f2425",
+      "sha256": "ce2d666d448228be66a4f056b8886f0c1fb73ba091f03e6cdb14ce3f96d86781",
+      "bytes": 57623,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/approfondissement-systemique-20261207/INT01-PARCOURS-R7-20261208.json"
+    },
+    {
+      "id": "S32",
+      "path": "docs/campagne/approfondissement-systemique-20261207/INT02-PARCOURS-R7-20261208.json",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "352de00781f07044efd66819c246b4ff5ad7b477",
+      "sha256": "a10ab166691ded9622e2e8e850e591870c73a68fc11f47039e8fd7f313407d7c",
+      "bytes": 66762,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/approfondissement-systemique-20261207/INT02-PARCOURS-R7-20261208.json"
+    },
+    {
+      "id": "S33",
+      "path": "docs/campagne/approfondissement-systemique-20261207/INT03-PARCOURS-R7-20261208.json",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "a3a74587a3d294a0d27298070fc95ba424281fb6",
+      "sha256": "9e62160f3101d96a1935df5d0380d24cc2a49642eb5a76a29490e10ba47c101e",
+      "bytes": 52465,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/approfondissement-systemique-20261207/INT03-PARCOURS-R7-20261208.json"
+    },
+    {
+      "id": "S34",
+      "path": "docs/reserve-anatomie-etabli-v264-20261211.md",
+      "commit": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
+      "git_blob_sha1": "cb4c27a6e7edfb4556670b29f851a7e58214ae16",
+      "sha256": "3e35fdfe1d14a36c93ec8949fb12d6b6668aa55f8d2e4e38ad8428fefaf6e46d",
+      "bytes": 13805,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d514a787a59d9e2fe675c3c96bde33af6d29d9b2/docs/reserve-anatomie-etabli-v264-20261211.md"
+    },
+    {
+      "id": "S35",
+      "path": "docs/tribunal-ajournement-sys06-20261210.md",
+      "commit": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "git_blob_sha1": "b35b6332162ca492a47d0d5e5fed1340e5a7199f",
+      "sha256": "ab9be3e14df82dd29cd5643fedce4a63f726a8699f07561597e9af94d07ab65a",
+      "bytes": 7065,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/tribunal-ajournement-sys06-20261210.md"
+    }
+  ],
+  "integration_addendum": {
+    "status": "À renseigner après intégration par le responsable de fusion",
+    "final_commit": null,
+    "clinical_leg_commit": null,
+    "clinical_eye_status": "Aucun asset clinique dédié établi sur la base auditée",
+    "merged_prs": null,
+    "tests": null
+  },
+  "addendum_workbook": {
+    "file": "ADDENDUM_AUDIT_YAUTJA_20261211.xlsx",
+    "bytes": 12205,
+    "sha256": "70770bf4c87e151205b10b3a9b8e032922c718742f65a59f97c3815f8d3e6ff9",
+    "sheets": [
+      "Priorités",
+      "Constats"
+    ],
+    "priority_rows": 10,
+    "native_source_hyperlinks": 31,
+    "formula_count": 1,
+    "formula_cache": 10,
+    "formula_mutation_test": {
+      "before": 10,
+      "removed_id": 9,
+      "restored": 10
+    },
+    "style_check": "passed",
+    "formula_check": "passed",
+    "worksheet_schema_check": "passed",
+    "rendered_sheets_reviewed": 2,
+    "native_excel_application_opened": false,
+    "original_workbooks_modified": false,
+    "authoring_engine": "@oai/artifact-tool bundled primary runtime"
+  }
+}

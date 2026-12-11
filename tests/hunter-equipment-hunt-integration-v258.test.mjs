@@ -32,7 +32,15 @@ const bundle = await build({
 const loaded = { exports: {} };
 runInNewContext(bundle.outputFiles[0].text, { module: loaded, exports: loaded.exports,
   require: createRequire(import.meta.url), performance, URL,
-  document: { baseURI: 'http://localhost/' }, HTMLImageElement: class {} });
+  document: {
+    baseURI: 'http://localhost/',
+    // These image markers preserve identity and geometry, without pixels. The
+    // native no-context fallback keeps the actual layer and readiness rules.
+    createElement(tag) {
+      assert.equal(tag, 'canvas');
+      return { width: 0, height: 0, getContext(kind) { assert.equal(kind, '2d'); return null; } };
+    },
+  }, HTMLImageElement: class {} });
 const r = loaded.exports;
 const plain = value => JSON.parse(JSON.stringify(value));
 const boar = r.HUNTER_OFFICIAL_EQUIPMENT_V258.find(spec => spec.id === 'boar-chest-v258');

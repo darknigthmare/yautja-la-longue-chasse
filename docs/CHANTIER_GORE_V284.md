@@ -4,6 +4,11 @@ Continuation du 11 décembre 2026 de **« Améliorer les animations gore 7-Old �
 après la [reprise V283](CHANTIER_GORE_V283_REPRISE.md). Base publiée effectivement
 utilisée : `7f7c6b76bdf4554be04779d9360c9ca4f11fd86d`, PR #317.
 
+**Suite livrée : [V285 — pièces complémentaires et conservation de l’anatomie](CHANTIER_GORE_V285.md).**
+Elle complète les trois paires manquantes ci-dessous et conserve les absences
+anatomiques jusque dans la réserve et les débits de forge. Le présent chapitre
+reste le relevé de V284 au moment de sa livraison.
+
 ## Objectif et résultat concret
 
 Les prises V282 existaient dans le catalogue et disposaient de silhouettes

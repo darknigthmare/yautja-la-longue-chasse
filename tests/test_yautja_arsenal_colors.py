@@ -36,7 +36,7 @@ class ArsenalSourceIntegrity(unittest.TestCase):
                                "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
                                "revisionOf": revision_of, "sourceUrls": [], "referenceIds": []})
             catalogue = root / "catalogue.json"
-            catalogue.write_text(json.dumps({"assets": assets, "entries": [{
+            catalogue.write_text(json.dumps({"schemaVersion": 1, "assets": assets, "entries": [{
                 "id": "model", "label": "Model", "family": "sword", "defaultAssetId": "active",
                 "visuals": [{"assetId": "active", "role": "main", "state": "default"}],
                 "sourceUrls": [], "referenceIds": [],
@@ -45,7 +45,7 @@ class ArsenalSourceIntegrity(unittest.TestCase):
             labels.write_text(json.dumps({"assets": []}))
             output, receipt = root / "palettes.json", root / "receipt.json"
             with patch.multiple(module, ROOT=root, CATALOGUE=catalogue, LABEL_CATALOGUE=labels,
-                                OUTPUT=output, RECEIPT=receipt):
+                                OUTPUT=output, RECEIPT=receipt, ADDITIONAL_CATALOGUES=()):
                 with self.assertRaisesRegex(ValueError, message):
                     module.build(False)
             self.assertFalse(output.exists(), "invalid provenance must not publish a palette")

@@ -6865,6 +6865,228 @@
       ]
     },
     {
+      "id": "arsenal-city-neca-short-mount-study-v261",
+      "label": "City Hunter — étude du canon à support court",
+      "origin": "produced-arsenal",
+      "family": "plasma-caster",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "city-neca-short-mount-study-v261",
+      "sourceAssetId": "city-neca-short-mount-study-v261",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+        "https://store.necaonline.com/cdn/shop/files/Ultimate_City_Hunter18.jpg"
+      ],
+      "sourceReferenceIds": [
+        "city-neca-short-mount-study-v261-reference"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "city-neca-short-mount-study-v261",
+          "channel": "reference",
+          "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#514641",
+            "secondary": "#1d1917",
+            "accent": "#f0dfc9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenal-spiderman-hunter-01-wristblades",
+      "label": "Doubles lames — Chasseur 01",
+      "origin": "produced-arsenal",
+      "family": "wristblades",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "spiderman-hunter-01-wristblades",
+      "sourceAssetId": "spiderman-hunter-01-wristblades",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [],
+      "sourceReferenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "spiderman-hunter-01-wristblades",
+          "channel": "reference",
+          "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#484146",
+            "secondary": "#1f1b1d",
+            "accent": "#e9e3e6"
+          }
+        },
+        {
+          "id": "spiderman-hunter-01-wristblades-blade-a",
+          "channel": "reference",
+          "label": "Composant",
+          "colors": {
+            "primary": "#827c89",
+            "secondary": "#3d373c",
+            "accent": "#f0ecee"
+          }
+        },
+        {
+          "id": "spiderman-hunter-01-wristblades-blade-b",
+          "channel": "reference",
+          "label": "Composant",
+          "colors": {
+            "primary": "#8d8693",
+            "secondary": "#2a2529",
+            "accent": "#ede9eb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenal-spiderman-hunter-02-multiblade",
+      "label": "Lame multiple — Chasseur 02",
+      "origin": "produced-arsenal",
+      "family": "heavy-melee",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "spiderman-hunter-02-multiblade",
+      "sourceAssetId": "spiderman-hunter-02-multiblade",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [],
+      "sourceReferenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "spiderman-hunter-02-multiblade",
+          "channel": "reference",
+          "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#626061",
+            "secondary": "#211f1f",
+            "accent": "#e9e8e7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenal-spiderman-hunter-03-polearm",
+      "label": "Lance à roue de lames — Chasseur 03",
+      "origin": "produced-arsenal",
+      "family": "polearm",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "spiderman-hunter-03-polearm",
+      "sourceAssetId": "spiderman-hunter-03-polearm",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [],
+      "sourceReferenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "spiderman-hunter-03-polearm",
+          "channel": "reference",
+          "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#767575",
+            "secondary": "#242325",
+            "accent": "#d5d4d3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenal-spiderman-skinner-sword",
+      "label": "Épée droite — Skinner",
+      "origin": "produced-arsenal",
+      "family": "sword",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "spiderman-skinner-sword",
+      "sourceAssetId": "spiderman-skinner-sword",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [],
+      "sourceReferenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "spiderman-skinner-sword",
+          "channel": "reference",
+          "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#615766",
+            "secondary": "#2a2124",
+            "accent": "#cfc6ce"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenal-spiderman-skinner-wristblade",
+      "label": "Lame de gantelet — Skinner",
+      "origin": "produced-arsenal",
+      "family": "wristblades",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "spiderman-skinner-wristblade",
+      "sourceAssetId": "spiderman-skinner-wristblade",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [],
+      "sourceReferenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "spiderman-skinner-wristblade",
+          "channel": "reference",
+          "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#4d494b",
+            "secondary": "#221e1e",
+            "accent": "#ebe7e4"
+          }
+        },
+        {
+          "id": "spiderman-skinner-wristblade-blade",
+          "channel": "reference",
+          "label": "Composant",
+          "colors": {
+            "primary": "#757377",
+            "secondary": "#1e1e20",
+            "accent": "#ebe8e7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenal-spiderman-skinner-curved-hand-blade",
+      "label": "Lame courbe de main — Skinner",
+      "origin": "produced-arsenal",
+      "family": "sword",
+      "evidence": "sampled-game-art",
+      "producedArsenalEntryId": "spiderman-skinner-curved-hand-blade",
+      "sourceAssetId": "spiderman-skinner-curved-hand-blade",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceUrls": [],
+      "sourceReferenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "channels": {},
+      "samples": [
+        {
+          "id": "spiderman-skinner-curved-hand-blade",
+          "channel": "reference",
+          "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#736f65",
+            "secondary": "#2b2826",
+            "accent": "#f7ecd6"
+          }
+        }
+      ]
+    },
+    {
       "id": "arsenal-accessory-city-plasmacaster-effect",
       "label": "City Hunter — effet de tir du canon",
       "origin": "produced-arsenal",

@@ -1,3 +1,4 @@
+import { assertProducedArsenalSourceCompositionV329 } from "./helpers/produced-arsenal-sources-v329.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -35,7 +36,7 @@ test("V264 connects one exact NECA wrist socket and adds no physical model or ar
   assert.equal(api.references.find(row => row.id === c.rightReference).sourceUrl, c.sourceUrl);
   assert.equal(links[0].sourceLinkV260.referenceSourceUrl, c.sourceUrl);
   assert.equal(links[0].entry.artStatus, "generated-unvalidated"); assert.equal(links[0].entry.canonicalFidelity, "not-certified-1-to-1");
-  assert.equal(api.PRODUCED_ARSENAL.length, 236);
+  assertProducedArsenalSourceCompositionV329(api);
   assert.deepEqual(api.hunterCustomizationCoverageTotalsV258(), { referenceCount: 408, runtimeModuleCount: 72,
     modularReferenceCount: 6, arsenalReferenceCount: 73, accessoryReferenceCount: 5, tintStudyCount: 13,
     materialStudyCount: 15, referenceOnlyCount: 224, producedStudyCount: 4, missingArtCount: 220 });
@@ -151,7 +152,15 @@ test("V264 real traversal painter draws a complete kit or the complete master wh
       const isolated = await import(moduleUrl + (blocked ? "#missing-tip" : "#complete-chain"));
       globalThis.Image = class {
         naturalWidth = 1; naturalHeight = 1; decoding = "";
-        set src(value) { this._src = value; if (value === blocked) { this.naturalWidth = 0; this.onerror?.(); } else this.onload?.(); }
+        set src(value) {
+          this._src = value;
+          // The production atomic assembly validates every decoded native size.
+          // A 1x1 stand-in represents a corrupt piece, not a loaded tentacle.
+          const part = kit.parts.find(part => part.src === value);
+          this.naturalWidth = part?.sourceRect.width ?? (value === master.src ? master.width : 1);
+          this.naturalHeight = part?.sourceRect.height ?? (value === master.src ? master.height : 1);
+          if (value === blocked) { this.naturalWidth = 0; this.onerror?.(); } else this.onload?.();
+        }
         get src() { return this._src; }
       };
       const draws = [], context = new Proxy({ globalAlpha: 1, drawImage(image) { draws.push(image.src); } },

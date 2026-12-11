@@ -67,6 +67,7 @@ export default function HunterFaceLayer({ src, placement, appearance, style, bas
           mandibles: { upperLeft: 0, upperRight: 0, lowerLeft: 0, lowerRight: 0 } } : playing;
         if (sourcePart) {
           const surface = paintedUserHunterFaceV264(image, sourcePart, look, motion);
+          if (!surface) { setReadyKey(""); raf = requestAnimationFrame(render); return; }
           context.clearRect(0, 0, 256, 384); context.filter = "none";
           context.drawImage(surface, 0, 0, 256, 384);
           setReadyKey(key); raf = requestAnimationFrame(render); return;

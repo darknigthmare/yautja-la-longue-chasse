@@ -71,8 +71,8 @@ function Fixture() {
       const owner = mount?.ownerBone, socket = mount?.socket;
       const draws = (window as unknown as { traversalDrawsV265: DrawRecord[] }).traversalDrawsV265;
       setEvidence({ body, view, readiness, owner, socket, mount, selected: selected?.registration,
-        unarmored: layers.every(layer => layer.tentacleV264 || layer.userPartSlot || layer.id.startsWith("body-") || layer.id.startsWith("dread-")),
-        layers: layers.filter(layer => layer.tentacleV264).map(layer => ({ id: layer.id, bone: layer.bone, matrix: layer.matrix })),
+        unarmored: layers.every(layer => layer.tentacleV266 || layer.userPartSlot || layer.id.startsWith("body-") || layer.id.startsWith("dread-")),
+        layers: layers.filter(layer => layer.tentacleV266).map(layer => ({ id: layer.id, bone: layer.bone, matrix: layer.matrix })),
         carried: mountedHunterCarryLayers(appearance, weaponIds, actual).map(layer => layer.assetId),
         draws });
       const awaitingTentacle = weaponIds.length && mount

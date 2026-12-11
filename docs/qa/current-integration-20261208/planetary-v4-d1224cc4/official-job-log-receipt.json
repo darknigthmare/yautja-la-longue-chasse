@@ -1,0 +1,9 @@
+{
+  "jobId": 150030798613,
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "rawUtf8Bytes": 56699,
+  "rawUtf8Sha256": "6e736d3f0487bb94097166f0b9a5248ef5419a60b64f595fe8c9ba61f160e1f3",
+  "gzipBytes": 15901,
+  "gzipSha256": "8849dfe13cab3ae629f2349e7ddaedf5da3ccbe96f2c51546f2e43fb4ab62dee",
+  "losslessGzip": true
+}

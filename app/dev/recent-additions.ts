@@ -29,6 +29,61 @@ export interface DevRecentAddition {
  * Presence here describes an entry point, never a new production qualification. */
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
+    id: "spiderman-skinner-sprites", title: "Predator vs Spider-Man · Chasseurs et Skinner", access: "session",
+    summary: "La coiffe et la cape de Skinner assemblent plusieurs petites peaux de rats. Les revêtements de visage sont corrigés et la lame courbe rejoint l’arsenal du lot.",
+    keywords: ["Skinner", "Bad Blood", "Spider-Man", "rats", "cape", "tresse", "marque", "biomask", "peaux", "lame courbe"],
+    steps: ["Dans la personnalisation, choisis Chasseur 01, 02, 03 ou Skinner. Compare les pièces puis la tenue de rats.",
+      "Essaie la longue tresse, les marques et les revêtements de visage. Choisis ensuite l’une des six armes du lot, dont la lame courbe de main, dans l’arsenal.",
+      "Compare les gestes et le réglage Gore réduit. La sélection des pièces reste enregistrée lorsque ce réglage les masque."],
+    scope: "Quatre identités, cinq configurations et 170 entrées modulaires. Les anciennes sélections sont conservées. Les revêtements de visage sont des adaptations sèches ; les parties cachées et la fidélité artistique restent à qualifier.",
+    source: "docs/campagne/SPIDERMAN_SKINNER_FIDELITE_V2.md",
+    sourceCommit: "5660c429a5a6b46d7b8f767a2421b8f85d2b2757",
+    action: { destinationId: "dev-hunter-appearance", label: "Ouvrir les personnages modulaires" },
+  },
+  {
+    id: "skinner-new-york", title: "New York · Tanière et coupures de courant", access: "campaign",
+    summary: "Un contrat terrestre mène à la tanière de Skinner. Les commandes du quartier agissent sur les lampes, la surveillance et les portes reliées.",
+    keywords: ["New York", "Terre", "Skinner", "générateur", "électricité", "trône", "vaisseau", "camouflage"],
+    steps: ["Dans le journal terrestre de ta campagne, choisis T-NY-SKINNER · Tanière de Skinner. Le contrat demande le rang Blooded.",
+      "Approche une commande électrique et utilise la touche d’interaction affichée pour couper puis rétablir les appareils reliés.",
+      "Essaie le passage manuel d’une porte hors tension. La reprise conserve les circuits coupés et les portes ouvertes manuellement."],
+    scope: "Adaptation jouable originale du comic. La ville, le vaisseau camouflé et les éléments de tanière ont leurs sprites ; deux demandes humaines graphiques restent non fournies et l’accessoire Yautja reste statique. La lame courbe initialement refusée est disponible.",
+    source: "docs/campagne/SPIDERMAN_SKINNER_TERRE_V1.md",
+    sourceCommit: "112bc979b3a87de5b7ec384e0e5aa41f9b524c8a",
+    action: { href: "/", label: "Ouvrir la campagne" },
+  },
+  {
+    "id": "planetary-encounters-v4",
+    "title": "Planètes · Rencontres régionales",
+    "access": "campaign",
+    "summary": "Retrouve les patrouilles, synthétiques, drones errants et rivaux Bad Blood de huit sites, avec leurs blessures et observations persistantes.",
+    "keywords": [
+      "planète",
+      "rencontres",
+      "patrouille",
+      "synthétique",
+      "xénomorphe",
+      "Bad Blood",
+      "Ferrum",
+      "Nivalis",
+      "Acheron",
+      "observation",
+      "reprise"
+    ],
+    "steps": [
+      "Reprends une campagne, rejoins Ferrum-6, Nivalis-C, Acheron-Tau ou Acheron-Êta et choisis une région ouverte.",
+      "Après la halte ou le passage du seuil, observe les contacts à portée et en vue, puis poursuis ta reconnaissance ou affronte les adversaires présents.",
+      "Suspends ta sortie ou rentre, puis reviens par l’autre voie : chaque contact retrouve ses blessures et son observation enregistrées."
+    ],
+    "scope": "Quatre profils communs existants apportent dix acteurs à huit sites hostiles de quatre mondes. Avec les animaux historiques, 130 individus conservent leur identité ; une scène réunit au plus trois contacts. Les planches existantes sont réutilisées. Les habitants neutres et le système Vardos restent hors de ces incursions.",
+    "source": "docs/campagne/planetes-vivantes-20261210/RENCONTRES_REGIONALES_V4.md",
+    "action": {
+      "href": "/",
+      "label": "Reprendre les reconnaissances en campagne"
+    },
+    "sourceCommit": "d0029e98450a982659b99e319528736cbfd984e3"
+  },
+  {
     "id": "planetary-reconnaissance",
     "title": "Planètes · Orbites et reconnaissances",
     "access": "campaign",

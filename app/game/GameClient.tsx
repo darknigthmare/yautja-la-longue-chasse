@@ -11,7 +11,8 @@ import { readPlanetaryClockV1, type PlanetaryClockV1 } from './systems/planetary
 import { checkpointPlanetaryExpeditionV1, settlePlanetaryExpeditionV1,
   type PlanetaryExpeditionRouteIdV1 } from './systems/planetaryExpeditionV1';
 import { checkpointPlanetaryExpeditionV2, settlePlanetaryExpeditionV2 } from './systems/planetaryExpeditionV2';
-import { beginPlanetaryExpeditionV3, checkpointPlanetaryExpeditionV3, settlePlanetaryExpeditionV3 } from './systems/planetaryExpeditionV3';
+import { checkpointPlanetaryExpeditionV3, settlePlanetaryExpeditionV3 } from './systems/planetaryExpeditionV3';
+import { beginPlanetaryExpeditionV4, checkpointPlanetaryExpeditionV4, settlePlanetaryExpeditionV4 } from './systems/planetaryExpeditionV4';
 import type { PlanetaryDepartureOptionsV2 } from './PlanetaryExpeditionV1';
 import { planetaryExpeditionAccessV1, planetaryDepartureConditionsV1,
   type PlanetaryExpeditionApproachV1 } from './systems/planetaryCampaignV1';
@@ -249,7 +250,7 @@ import { FIRST_INTERSTELLAR_V173, commitFirstInterstellarV173, firstInterstellar
   firstInterstellarInFlightV173, firstInterstellarReceiptV173, type FirstInterstellarActionV173 } from './systems/firstInterstellarV173';
 import { commitEarthOkavangoV171, earthOkavangoAccessV171, inspectEarthOkavangoV171,
   type EarthOkavangoOrderV171 } from "./systems/earthOkavangoV171";
-import { settleEarthRealtimeV1, type EarthRealtimeResultV1 } from "./systems/earthRealtimeV1";
+import { earthRealtimeSettlementContextV1, settleEarthRealtimeV1, type EarthRealtimeResultV1 } from "./systems/earthRealtimeV1";
 import { actShipAcquisitionV89, normalizeShipAcquisitionV89, shipAcquisitionEligibleV89, shipAcquisitionSceneFactsV89, type ShipAcquisitionContextV89, type ShipAcquisitionActionV89, type ShipAcquisitionResultV89 } from './systems/shipAcquisitionV89';
 import { withNurseryCheckpoint, withNurseryCompletion } from "./systems/nurseryCampaign";
 import type { NurseryState, NurseryCompletionReceipt } from "./systems/nurseryPrologue";
@@ -5842,7 +5843,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!result.accepted) { setEarthNoticeV171(result.message); return false; }
     if (!result.changed) { setEarthNoticeV171(result.message); return true; }
     if (!result.state || !persistSocialProgress({ earthV171: result.state })) {
-      setEarthNoticeV171("Relevé non enregistré. Reprends la mission depuis le registre.");
+      setEarthNoticeV171("Relevé non enregistré. Le résultat reste disponible : réessaie son inscription au registre.");
       return false;
     }
     setEarthNoticeV171(result.message);
@@ -8099,7 +8100,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const elapsedGameMs = planetaryClockRefV1.current?.elapsedGameMs ?? current.planetaryClockV1?.elapsedGameMs ?? 0;
     const access = planetaryExpeditionAccessV1(current, bodyId, approach, elapsedGameMs);
     if (!access.allowed) { setToast(access.reason); return false; }
-    const change = beginPlanetaryExpeditionV3(current.planetaryExpeditionsV1, current.createdAt,
+    const change = beginPlanetaryExpeditionV4(current.planetaryExpeditionsV1, current.createdAt,
       { bodyId, routeId, regionId: options.regionId,
         ...(options.insertionSiteId === undefined ? {} : { insertionSiteId: options.insertionSiteId }),
         ...(options.allocateCampKit === undefined ? {} : { allocateCampKit: options.allocateCampKit }) },
@@ -8113,7 +8114,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   };
   const checkpointPlanetarySceneV1 = (runId: string, payload: import('./HuntCanvas').HuntPersistencePayload): boolean => {
     const current = saveRef.current;
-    const change = current.planetaryExpeditionsV1?.version === 3
+    const change = current.planetaryExpeditionsV1?.version === 4
+      ? checkpointPlanetaryExpeditionV4(current.planetaryExpeditionsV1, current.createdAt, runId, payload)
+      : current.planetaryExpeditionsV1?.version === 3
       ? checkpointPlanetaryExpeditionV3(current.planetaryExpeditionsV1, current.createdAt, runId, payload)
       : current.planetaryExpeditionsV1?.version === 2
       ? checkpointPlanetaryExpeditionV2(current.planetaryExpeditionsV1, current.createdAt, runId, payload)
@@ -8128,13 +8131,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   };
   const reportPlanetaryReturnV1 = (runId: string, result: MissionResult): boolean => {
     const current = saveRef.current;
-    const change = current.planetaryExpeditionsV1?.version === 3
+    const change = current.planetaryExpeditionsV1?.version === 4
+      ? settlePlanetaryExpeditionV4(current.planetaryExpeditionsV1, current.createdAt, runId, result)
+      : current.planetaryExpeditionsV1?.version === 3
       ? settlePlanetaryExpeditionV3(current.planetaryExpeditionsV1, current.createdAt, runId, result)
       : current.planetaryExpeditionsV1?.version === 2
       ? settlePlanetaryExpeditionV2(current.planetaryExpeditionsV1, current.createdAt, runId, result)
       : settlePlanetaryExpeditionV1(current.planetaryExpeditionsV1, current.createdAt, runId, result);
     if (!change.accepted || !change.state) { setToast(change.message); return false; }
-    const cargo = change.state.version === 3
+    const cargo = change.state.version === 3 || change.state.version === 4
       ? settlePlanetaryCampCargoV1(current, change.state, result)
       : { accepted: true, save: { ...current, planetaryExpeditionsV1: change.state }, message: change.message };
     if (!cargo.accepted) { setToast(cargo.message); return false; }
@@ -9106,6 +9111,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             blocked={settingsOpen || !earthAccessV171.allowed || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
             notice={earthNoticeV171} onOrder={commandEarthV171}
             inPerson={{ onSettle: settleEarthRealtime, hunter: { loadout: save.loadout, inventory: save.inventory, appearance: save.appearance,
+              ownerSaveCreatedAt: save.createdAt,
+              settlementContextV1: earthRealtimeSettlementContextV1(save.earthV171, earthOkavangoAccessV171(save, selectedShipId)),
+              prostheticsVisualV1: hunterProstheticsVisualV1,
+              playerRecoverySpeedV1: playerProstheticsEffectsV1(save.prostheticsV1, save.createdAt).moveSpeedMultiplier,
+              playerInjuryModeV1: inspectPlayerProstheticsV1(save.prostheticsV1, save.createdAt).state?.mode ?? "standard",
               difficulty: save.settings.difficultyId, controlBindings: save.settings.controlBindings,
               huntAccessibility: save.settings.huntAccessibility, reducedGore: save.settings.reducedGore,
               screenShake: save.settings.screenShake, highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound } }}

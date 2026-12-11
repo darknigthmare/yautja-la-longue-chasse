@@ -17,6 +17,7 @@ export const USER_HUNTER_COLOR_BINDINGS: Readonly<Record<UserHunterSlot, Binding
   "thigh-back": skin, "thigh-front": skin, "shin-back": skin, "shin-front": skin, "foot-back": skin, "foot-front": skin,
   mask: { piece: "biomask", channel: "biomask" }, dreads: { piece: "dreads", channel: "dreads" },
   "head-crown": { piece: "jewelry", channel: "armor" }, "facial-tendrils": { piece: "mandibles", channel: "skin" },
+  "head-mark": { piece: "skin-pattern", channel: "skin" }, "face-cover": { piece: "cape", channel: "outfit" },
   "torso-net": { piece: "fishnet", channel: "outfit" },
   "upper-arm-net-back": { piece: "fishnet", channel: "outfit" }, "upper-arm-net-front": { piece: "fishnet", channel: "outfit" },
   "thigh-net-back": { piece: "fishnet", channel: "outfit" }, "thigh-net-front": { piece: "fishnet", channel: "outfit" },

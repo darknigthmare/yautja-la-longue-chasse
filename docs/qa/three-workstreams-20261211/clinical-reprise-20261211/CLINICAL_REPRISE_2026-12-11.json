@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-11T15:58:28.113714+00:00",
+  "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+  "status": "browser-qualification-incomplete",
+  "nodeTests": {
+    "passed": 22,
+    "failed": 0,
+    "files": [
+      "tests/player-prosthetics-legs-v1.test.mjs",
+      "tests/player-prosthetics-visual-v1.test.mjs"
+    ],
+    "log": "limb-tests-current.log",
+    "logSha256": "c794377aa3ced115574f2401e31db02845404d0f3bd140fedd30b07ea5fa19dc"
+  },
+  "changedSources": [
+    {
+      "path": "scripts/qa-player-prosthetics-legs-v1.mjs",
+      "sha256": "de0571e4213b767c4b69c88f651ecefd3d925bfe4fc25c5185157ca292e40972"
+    },
+    {
+      "path": "scripts/qa-spiderman-skinner-clinical-v1.mjs",
+      "sha256": "38ecec493bf8081756ebd861edff914840d830f33ceb68ea5b887061079c9138"
+    },
+    {
+      "path": "tests/browser/spiderman-skinner-clinical-v1.fixture.tsx",
+      "sha256": "cbce1d9ec35bbb6aa7b0ed8a4f72dc0b5a8d5698109e9b153c2535a7eaa365c2"
+    }
+  ],
+  "fixtureCorrections": [
+    "Valid native gameplay weapon slots in both clinical fixtures",
+    "Explicit scenario replacement through replaceSaveWithStatus; clinical interventions still use writeSaveWithStatus",
+    "Stop the completed esbuild service before opening Chromium",
+    "Independent morphology inspections use a fresh browser with the exact real-writer storageState; original 19 assertions and 4 required captures retained"
+  ],
+  "legAttempts": [
+    {
+      "directory": "legs",
+      "sourceCommit": "899b9b567045cdeca61a456848df459c11d6d0c7",
+      "browser": "158.0.8127.0",
+      "passed": false,
+      "observations": 0,
+      "captures": 0,
+      "runtimeErrors": [
+        "Cannot read properties of undefined (reading 'chargeSeconds')"
+      ],
+      "unavailableAssets": [],
+      "error": "page.waitForFunction: Timeout 30000ms exceeded.\n    at ready (/dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:162:16)\n    at /dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:183:9",
+      "receiptSha256": "19ef7898ac95403a0b16a8cf23a3d1f1de302bf6a4a796477a48f0f91ff25942"
+    },
+    {
+      "directory": "legs-bounded",
+      "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+      "browser": "158.0.8127.0",
+      "passed": false,
+      "observations": 11,
+      "captures": 3,
+      "runtimeErrors": [],
+      "unavailableAssets": [],
+      "error": "locator.count: Target crashed \n    at ready (/dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:178:84)\n    at async file:///dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:226:66",
+      "receiptSha256": "75cc31b3c2678d0810db763aae93477e3830f7988f9bc48157906e790f1c7e81"
+    },
+    {
+      "directory": "legs-chromium153",
+      "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+      "browser": "153.0.8010.0",
+      "passed": false,
+      "observations": 11,
+      "captures": 3,
+      "runtimeErrors": [],
+      "unavailableAssets": [],
+      "error": "locator.count: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /tmp/yautja-clinical-chromium153-c96408ee1221/launch.sh --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-gpu --disable-dev-shm-usage --user-data-dir=/tmp/playwright_chromiumdev_profile-8khxGr --remote-debugging-pipe --no-startup-window\n<launched> pid=33\n[pid=33][err] [1211/165259.274460:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)\n[pid=33] <process did exit: exitCode=null, signal=SIGKILL>\n[pid=33] starting temporary directories cleanup\n    at ready (/dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:178:84)\n    at async file:///dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:226:66",
+      "receiptSha256": "1abdfc3157b95f3108361cef9b5e4d93e1eedea4a61b177836a266cd3402cdd0"
+    },
+    {
+      "directory": "legs-final",
+      "sourceCommit": "899b9b567045cdeca61a456848df459c11d6d0c7",
+      "browser": "158.0.8127.0",
+      "passed": false,
+      "observations": 3,
+      "captures": 2,
+      "runtimeErrors": [],
+      "unavailableAssets": [],
+      "error": "page.waitForFunction: Target crashed \n    at /dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:209:14",
+      "receiptSha256": "c883d1358314791a6def156964952df18ab7eb0f4247235e707241deb3f979fc"
+    },
+    {
+      "directory": "legs-fixed",
+      "sourceCommit": "899b9b567045cdeca61a456848df459c11d6d0c7",
+      "browser": "158.0.8127.0",
+      "passed": false,
+      "observations": 4,
+      "captures": 3,
+      "runtimeErrors": [
+        "save-conflict"
+      ],
+      "unavailableAssets": [],
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 3\n\n    at file:///dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:212:10",
+      "receiptSha256": "1065a794d6f1dab74c13db32722d5f233295f218a2cf9b827b3a1b56a5da40a6"
+    },
+    {
+      "directory": "legs-memory",
+      "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+      "browser": "158.0.8127.0",
+      "passed": false,
+      "observations": 1,
+      "captures": 1,
+      "runtimeErrors": [],
+      "unavailableAssets": [],
+      "error": "locator.isDisabled: Target crashed \nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Poser une reconstruction · gratuit', exact: true })\u001b[22m\n\n    at /dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:192:76",
+      "receiptSha256": "d4d6039b45a00ed7a74f0cd408b2a5404079914f49a8944add364edfc85fb0e2"
+    },
+    {
+      "directory": "legs-process-bounded",
+      "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+      "browser": "153.0.8010.0",
+      "passed": false,
+      "observations": 2,
+      "captures": 2,
+      "runtimeErrors": [],
+      "unavailableAssets": [],
+      "error": "page.reload: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for navigation until \"domcontentloaded\"\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:38001/\"\u001b[22m\n\n    at /dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:223:14",
+      "receiptSha256": "8cd354f4846359517725b758fbe94661eb0f070675677235006d4b9c35c9dbb5"
+    },
+    {
+      "directory": "legs-qualified",
+      "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+      "browser": "158.0.8127.0",
+      "passed": false,
+      "observations": 1,
+      "captures": 1,
+      "runtimeErrors": [],
+      "unavailableAssets": [],
+      "error": "locator.click: Target crashed \nCall log:\n\u001b[2m  - waiting for locator('[data-qa-lock]')\u001b[22m\n\u001b[2m    - locator resolved to <button data-qa-lock=\"true\" aria-pressed=\"false\">Suspendre les commandes</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\n    at /dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:195:40",
+      "receiptSha256": "0ac8c578bb37a0daf6b0ca50796bff9113a0e1f5158e9cac49fde860cf54ce9a"
+    },
+    {
+      "directory": "legs-trace",
+      "sourceCommit": "899b9b567045cdeca61a456848df459c11d6d0c7",
+      "browser": "158.0.8127.0",
+      "passed": false,
+      "observations": 10,
+      "captures": 3,
+      "runtimeErrors": [],
+      "unavailableAssets": [],
+      "error": "page.waitForFunction: Target crashed \n    at ready (/dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:166:16)\n    at /dev/shm/yautja-integration-51b6b89c6452/scripts/qa-player-prosthetics-legs-v1.mjs:223:72",
+      "receiptSha256": "b0ba03eb4630be60e96577f9b15453eeceb476577e6448fb44813412d0024f0b"
+    }
+  ],
+  "nativeReturn": {
+    "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+    "processExitCode": 137,
+    "browserOpened": false,
+    "fixturePreconditionsPassed": 2,
+    "playedJourneyQualified": false,
+    "captures": 0,
+    "originalReport": "native-hunt-return-report.json",
+    "originalReportSha256": "4a769cf091563a5610902367f3575f2609c203dfcb21f9f1cda1fee86b244904",
+    "log": "native-hunt-return.log",
+    "logSha256": "af2008ac75119ab907f0b050e3e78fe2c81e06a3363635999d2a696401f11889"
+  },
+  "limitations": [
+    "No full native leg-amputation event is implemented or qualified. The existing native detector targets the Guardian right-arm attack.",
+    "Ocular injuries and implants are persisted and consent-gated, but still have no dedicated facial artwork.",
+    "Clan limbs use the existing ref-12 original adaptation and remain generated-unvalidated. No human 1:1 or franchise art approval is claimed.",
+    "No complete browser recipe or CI success is claimed. Local browser/SIGKILL failures are preserved."
+  ],
+  "temporaryRuntime": {
+    "version": "Chromium 153.0.8010.0",
+    "sourcePackage": "/workspace/scratch/991fff2178cc/browser-runtime-v266/node_modules/@sparticuz/chromium",
+    "archiveSha256": "38e1e1649db20fa4ea644bf5987688ce81a4c9eb10e7eae8380b74fc0d699fea",
+    "launchFlags": [
+      "--single-process",
+      "--no-zygote"
+    ],
+    "retention": "Private extracted copy removed after attempts; original source package retained"
+  }
+}

@@ -13,6 +13,14 @@ on:
       - 'scripts/build-modular-weapons.mjs'
       - 'tests/modular-weapons.test.mjs'
       - 'app/game/data/userHunterVariants.json'
+      - 'production/workshop-v264/installed-body-composition-v1.json'
+      - 'production/workshop-v264/spiked-head-generation.json'
+      - 'production/workshop-v264/upgraded-registration.json'
+      - 'production/workshop-v264/art-export.json'
+      - 'public/assets/user-variants/observations-spiked-tail/head-front-v264.png'
+      - 'public/assets/user-variants/observations-upgraded/**'
+      - 'public/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png'
+      - 'tests/test_registered_bodies_v264.py'
       - 'production/user-variants-*/compiled/**'
       - 'production/user-body-observations-*/*/compiled/**'
       - 'production/arsenal-v251/explicit-view-models.json'
@@ -78,6 +86,14 @@ on:
       - 'scripts/build-modular-weapons.mjs'
       - 'tests/modular-weapons.test.mjs'
       - 'app/game/data/userHunterVariants.json'
+      - 'production/workshop-v264/installed-body-composition-v1.json'
+      - 'production/workshop-v264/spiked-head-generation.json'
+      - 'production/workshop-v264/upgraded-registration.json'
+      - 'production/workshop-v264/art-export.json'
+      - 'public/assets/user-variants/observations-spiked-tail/head-front-v264.png'
+      - 'public/assets/user-variants/observations-upgraded/**'
+      - 'public/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png'
+      - 'tests/test_registered_bodies_v264.py'
       - 'production/user-variants-*/compiled/**'
       - 'production/user-body-observations-*/*/compiled/**'
       - 'production/arsenal-v251/explicit-view-models.json'
@@ -159,6 +175,14 @@ jobs:
             /public/assets/modular-weapons/
             /scripts/build-modular-weapons.mjs
             /app/game/data/userHunterVariants.json
+            /production/workshop-v264/installed-body-composition-v1.json
+            /production/workshop-v264/spiked-head-generation.json
+            /production/workshop-v264/upgraded-registration.json
+            /production/workshop-v264/art-export.json
+            /public/assets/user-variants/observations-spiked-tail/head-front-v264.png
+            /public/assets/user-variants/observations-upgraded/
+            /public/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png
+            /tests/test_registered_bodies_v264.py
             /production/user-variants-*/compiled/
             /production/user-body-observations-*/*/compiled/
             /production/arsenal-v251/explicit-view-models.json
@@ -212,6 +236,8 @@ jobs:
             /scripts/build-produced-arsenal-manifest.py
       - name: Verify that CI includes every standalone equipment input
         run: node --test tests/produced-arsenal-ci-inputs.test.mjs
+      - name: Verify the pinned V264 body registrations and rejected invalid sources
+        run: python3 tests/test_registered_bodies_v264.py
       - name: Verify coverage, PNG integrity and catalogue freshness
         run: python3 scripts/build-produced-arsenal-manifest.py --check
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020

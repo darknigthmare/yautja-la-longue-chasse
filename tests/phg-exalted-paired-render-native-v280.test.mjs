@@ -25,7 +25,15 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
 stop();
 const loaded = { exports: {} };
 runInNewContext(bundle.outputFiles[0].text, { module: loaded, exports: loaded.exports, require: createRequire(import.meta.url),
-  TextEncoder, TextDecoder, URL, document: { baseURI: "https://native-render-fixture.invalid/" } });
+  TextEncoder, TextDecoder, URL, document: {
+    baseURI: "https://native-render-fixture.invalid/",
+    // These dimensioned image stand-ins carry geometry, not pixel data. Use
+    // the production no-context fallback while retaining the real draw calls.
+    createElement(tag) {
+      assert.equal(tag, "canvas");
+      return { width: 0, height: 0, getContext(kind) { assert.equal(kind, "2d"); return null; } };
+    },
+  } });
 const m = loaded.exports;
 const MODEL = "exalted-dual-swords-phg";
 const identity = () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });

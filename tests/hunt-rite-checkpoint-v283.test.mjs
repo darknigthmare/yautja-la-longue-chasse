@@ -13,7 +13,8 @@ const source = await readFile(canvasUrl, 'utf8');
 const built = await build({ stdin: { contents: `${source}
 export { makeGameState, makeEnemy, stepGame, damageEnemy, updateHuntRitesV77,
   riteContextV77, riteRuntimeOptionsV112, captureCheckpoint, currentHuntFieldWorkV112,
-  restoreCheckpoint, serializeActiveHuntCheckpoint, cancelFieldTrophyVictoryV282 };
+  restoreCheckpoint, serializeActiveHuntCheckpoint, cancelFieldTrophyVictoryV282,
+  commandHunterBiomaskV1, updateHunterBiomaskV1 };
 export { carcassSupportsForWorldV112, carcassFitsSocketV112, carcassSupportAccessibleV112,
   CARCASS_HANG_DROP_V112 } from './systems/carcassSupportsV112';
 export { worldBlueprintFor } from './systems/worldBlueprints';
@@ -38,7 +39,7 @@ function fixture(archetype = 'colonial-marine') {
   const mission = r.MISSION_BY_ID['jungle-vey'];
   const state = r.makeGameState(mission, save.loadout, save.inventory, 'hunter', save.appearance, false, false, 7, save.exploration);
   Object.assign(state.player, { x: 3720, y: 624 - state.player.height, previousY: 624 - state.player.height,
-    grounded: true, climbing: false, velocityX: 0, velocityY: 0, maskOn: false });
+    grounded: true, climbing: false, velocityX: 0, velocityY: 0 });
   const enemy = r.makeEnemy('body', archetype, mission.id, 3760, state.world.width, 80, 10, 0, 1, 1);
   Object.assign(enemy, { x: 3760, y: 564, width: 40, height: 60, health: 80, maxHealth: 80, scanned: true });
   state.enemies = [enemy]; state.elapsed = 1; state.phase = 'tracking';
@@ -51,6 +52,16 @@ function fixture(archetype = 'colonial-marine') {
       save.appearance, 'hunter', input, 1 / 60, () => {}); },
     riteTick() { f.state.elapsed += .05; r.updateHuntRitesV77(f.state, .05); },
   };
+  // An unmasked starting actor now owns a persistent physical mask. Use its
+  // native removal rather than contradicting that object with a bare boolean.
+  assert.equal(r.commandHunterBiomaskV1(state, { type: 'remove' }), true);
+  for (let frame = 0; frame < 120; frame++) {
+    state.elapsed += 1 / 60;
+    r.updateHunterBiomaskV1(state, input, 1 / 60);
+  }
+  assert.equal(state.player.biomaskV1.location, 'stowed');
+  assert.equal(state.player.biomaskV1.operation, null);
+  assert.equal(state.player.maskOn, false);
   r.damageEnemy(state, mission, enemy, 80, 'melee');
   return f;
 }
@@ -99,6 +110,18 @@ function walk(f,target) {
   }
   assert.fail('the real player controller did not reach the local ground point: '+JSON.stringify({target,x:f.state.player.x,width:f.state.player.width,velocityX:f.state.player.velocityX,paused:f.state.paused,phase:f.state.phase,body:f.state.huntRites.carryingCorpseId}));
 }
+
+test('native rite checkpoints retain the stowed mask and still reject a contradictory online flag',()=>{
+  const f=fixture();startRite(f,'harvest-head','careful');f.riteTick();
+  const captured=r.captureCheckpoint(f.state,'resume');
+  const valid=r.serializeActiveHuntCheckpoint(captured,f.state.nextCheckpointIndex);
+  assert.ok(valid);assert.ok(r.decodeStoredCheckpoint(JSON.stringify(valid)));
+  const altered={...captured,player:{...captured.player,maskOn:true}};
+  const contradictory=r.serializeActiveHuntCheckpoint(altered,f.state.nextCheckpointIndex);
+  assert.ok(contradictory,'the bounded serializer does not replace the semantic decoder');
+  assert.equal(r.decodeStoredCheckpoint(JSON.stringify(contradictory)),null);
+  assert.equal(f.state.player.biomaskV1.location,'stowed');assert.equal(f.state.player.maskOn,false);
+});
 
 test('native pause checkpoints preserve harvests on both sides of separation for human, synthetic and xenomorph bodies',()=>{
   const cases=[['colonial-marine','harvest-head'],['colonial-marine','harvest-finger'],['weyland-synth','harvest-component'],['xeno-drone','harvest-jaw']];

@@ -4,6 +4,29 @@
 
 Les nouveaux noms, écosystèmes, structures orbitales, équipements de terrain et situations ci-dessous sont **des créations de La Longue Chasse**. Les corps de la franchise conservent leur œuvre, leur version, leur époque et leurs références propres. Une ressemblance avec un décor filmique ne transforme pas un monde procédural en adaptation fidèle de ce décor.
 
+## État courant qualifié — 11 décembre 2026
+
+Le source correctif **[`d1224cc4a2b20de44df9972c663fe23a199b0552`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d1224cc4a2b20de44df9972c663fe23a199b0552)** est publié et qualifié sur son propre checkout. Son parent `d0029e98` conserve ses échecs historiques ; la base recharge `26786298` n'est pas le source de cette validation V4.
+
+| Contrôle sur d122 | Résultat acquis le 11 décembre 2026 |
+| --- | --- |
+| Régressions planétaires | **513 tests dans 28 suites**, tous réussis ; 513 cas JUnit concordants |
+| Navigateur faune V3 | **56 contrôles**, 10 captures |
+| Navigateur cargo régional | **106 contrôles**, 9 captures |
+| Navigateur recharge Wolf | **111 contrôles**, 7 captures |
+| Navigateur rencontres V4 | **110 contrôles**, **4 cas et 19 PNG** |
+| TypeScript global et vraie production Next | **PASS**, avec smoke HTTP, dans le job raccords indiqué ci-dessous |
+
+Le [run planétaire 48798758118, job 150030802477](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48798758118/job/150030802477) a entièrement réussi. Le [job raccords 150030799432 du run 48798757627](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48798757627/job/150030799432) a réussi le typage de toute l'application, la construction Next de production, le smoke HTTP et ses parcours GameClient propres. Ces parcours ne transforment pas le banc V4 isolé en exploration exhaustive des menus ou de la campagne.
+
+La V4 ne signale aucune erreur JavaScript, console, ressource manquante ou crash ; ses quatre cas partagent 889 empreintes sources stables. Les **cinq vues d'observation montrent les acteurs**. Les **cinq vues de blessure sont masquées par la pause** : la santé réelle et la frame de blessure sont établies par les contrôles natifs et `drawImage`, pas par ces cinq PNG. Les quatre carnets mobiles et la vue du dépôt sont lisibles. Le cargo historique conserve **un 404 console générique sans URL**, non attribué ; aucun « zéro console » global n'est revendiqué.
+
+Les **240 compositions de voie** contrôlées par le domaine ne constituent pas 240 parcours V4 joués. Les préparations de campagne et les placements géométriques du banc restent déclarés ; ses retours sont des abandons, tandis que les extractions physiques sont testées séparément par le moteur natif. Aucune approbation artistique humaine ni fidélité **1:1** n'est attribuée.
+
+L'[admission documentaire séparée](../../qa/current-integration-20261208/README.md), parent de ces notes, conserve le candidat exact `f739700652af448b152dece71ab013bcd3fee52a65495f3e4c8e3c5d18563514` et les preuves CI. Son contrôle officiel `--check` sur la tête documentaire finale reste **à observer au gel de ces notes**. La [PR #322](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322) reste **en brouillon, sans fusion ni déploiement**.
+
+Les sections de conception ci-dessous conservent les décisions du 10 décembre et leurs ambitions. Leur présence dans la bible ne vaut pas livraison : le §9.3 et le [suivi](SUIVI_IMPLEMENTATION.md) relient la V4 effectivement qualifiée à ses limites. Les essais locaux du 11 décembre et d002 restent des étapes historiques ; leurs attentes de CI ne décrivent plus l'état courant de d122.
+
 ## 1. Expérience attendue
 
 La carte donne l'impression d'un espace habité et en mouvement. Le chasseur se souvient d'une destination par ses reliefs, ses proies, ses habitants et ses accès. Après plusieurs sorties, il retrouve le même monde, mais son orientation orbitale, certaines conditions d'approche et les conséquences de ses actes peuvent avoir évolué.
@@ -154,7 +177,7 @@ Les montures, véhicules, compagnons et charges suivent les mêmes contraintes d
 
 ### 7.3 Première déclinaison régionale raccordée — V2
 
-Les quarante mondes de reconnaissance disposent maintenant de **trois régions chacun**, avec une voie basse et une voie haute par région. La première conserve le nom et la connaissance du relevé historique ; la deuxième change les dimensions et les hauteurs des appuis ; la troisième utilise un intérieur couvert adapté au terrain. Ce sont **120 régions paramétrées dans douze familles**, avec **240 parcours**, dont 80 dans des intérieurs. Le [catalogue régional](REGIONS_ET_CAMPS_V2.md) donne les noms et les limites ; le JSON conserve les géométries effectives.
+Les quarante mondes de reconnaissance disposent maintenant de **trois régions chacun**, avec une voie basse et une voie haute par région. La première conserve le nom et la connaissance du relevé historique ; la deuxième change les dimensions et les hauteurs des appuis ; la troisième utilise un intérieur couvert adapté au terrain. Ce sont **120 régions paramétrées dans douze familles**, avec **240 compositions de voie**, dont 80 intérieures. Le [catalogue régional](REGIONS_ET_CAMPS_V2.md) donne les noms et les limites ; le JSON conserve les géométries effectives.
 
 Une extraction réussie de la première région ouvre la deuxième ; une extraction réussie de la deuxième ouvre la troisième. Observer puis abandonner conserve la connaissance acquise, sans ouvrir la région suivante. Les trois régions sont des sorties distinctes. Les intérieurs de ce lot possèdent un plafond solide, des appuis, des relevés, une cache et un seuil d’entrée/retour apparié ; l’insertion et la navette restent dehors. Ils ne sont pas des réseaux à trois étages reliés en continu, et ne reprennent pas les grottes particulières du monde natal.
 
@@ -202,6 +225,35 @@ L’observation vivante exige un animal actif et vivant, un chasseur vivant, une
 La suspension reprend le corps natif ; un retour confirmé transmet au journal l’observation et le rapport de santé. Une nouvelle visite retrouve le même animal blessé ou mort, y compris par l’autre voie. Une sortie abandonnée peut donc enrichir le carnet sans compter comme extraction réussie. La faune de reconnaissance ne verse pas automatiquement de trophée, rite, monnaie ou honneur provenant des anciennes chasses. Les anciennes sorties V1 et V2 gardent leur contrat jusqu’à leur clôture.
 
 Le premier raccord ne simule pas encore les migrations de groupes, la reproduction, les horaires d’une population, une chaîne alimentaire ou les comportements narratifs complets de chaque espèce. Les villages, services, guides et cultures décrits au §9.1 restent des développements distincts. La [fiche Faune régionale V3](FAUNE_REGIONALE_V3.md) conserve la provenance, le détail des poses, les limites de qualification et les preuves du domaine, du moteur et du navigateur ; le [suivi](SUIVI_IMPLEMENTATION.md) distingue ces résultats locaux de la CI et du build des sources antérieures.
+
+### 9.3 Suite additive de rencontres régionales — V4
+
+La préparation locale V4 du 11 décembre partait de l'admission recharge
+`2678629878aa8983c9c9f3e447a47a278a08c7bf`. Le source correctif publié et qualifié
+est désormais `d1224cc4a2b20de44df9972c663fe23a199b0552`. Il conserve l'animal V3 de chaque région et ajoute jusqu'à deux contacts sur des
+sites explicitement hostiles, soit **un à trois acteurs de rencontre par scène**.
+Dix contacts répartis sur huit sites de quatre mondes portent le total à 130
+identités. Les quatre profils communs existants sont le Patrouilleur colonial
+itinérant, le Synthétique de sécurité corporatif, le Drone xénomorphe errant et
+l'Éclaireur Bad Blood nomade. Les habitants neutres et les régions de Vardos III/VII
+ne reçoivent aucune de ces incursions supplémentaires.
+
+Le premier contact reste l'individu `<regionId>-fauna`, avec son espèce, sa blessure,
+son observation et sa première date conservées. Les autres contacts possèdent des
+identités stables et ordonnées, communes aux deux voies. Une sortie V1/V2/V3 déjà active
+termine sous son contrat ; sa migration intervient après clôture. Le dernier reçu
+V3 historique reste conservé, sans réécriture rétroactive. Le dépôt, le cargo et la recharge gardent leurs règles.
+
+Les ressources sont les planches communes déjà présentes dans le jeu. Cette suite
+ne déplace pas une espèce endémique et ne produit pas de nouveaux PNG. La
+[fiche Rencontres régionales V4](RENCONTRES_REGIONALES_V4.md) distingue les contrats,
+les 513 tests des 28 suites CI et les 110 contrôles des quatre cas navigateur V4.
+Les 92 tests unitaires locaux du gel initial restent un historique du 11 décembre,
+sans addition au total CI. Les 240 compositions vérifiées par le domaine ne
+constituent pas 240 explorations physiques V4 jouées ; le navigateur et la
+persistance native gardent leurs preuves et préparations propres. Les cinq
+observations visibles ne valent pas une approbation artistique 1:1 ; les cinq
+captures de blessure masquées par Pause sont documentées comme telles.
 
 ## 10. Expédition, camp et extraction
 
@@ -337,4 +389,4 @@ Les nouvelles destinations doivent être navigables sans casser les anciennes. L
 - [SYS-03 expéditions](../approfondissement-systemique-20261207/03-exploration-planetaire-expedition.md), [approfondissement des profondeurs et retours](../approfondissement-systemique-20261207/SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md), [règles transversales](../approfondissement-systemique-20261207/REGLES_TRANSVERSALES.md).
 - [Planètes et communautés](../planetes-tribus/PLANETES.md), [culture yautja](../culture-yautja/README.md), [relecture des créations](../culture-yautja/RELECTURE_DES_CREATIONS.md).
 
-Les références externes épinglées du [guide du projet](../../GAMEDEV_AGENT_GUIDE.md) restent des références méthodologiques pour la génération reproductible et le raccord à un moteur personnalisé. Elles étaient indisponibles pendant cette reprise et n’ont pas été relues. Le travail réalisé s’appuie sur les consignes locales accessibles et sur les preuves du chantier ; ces références externes n’attestent aucun fait de lore ni résultat de ce chantier.
+Les références externes épinglées du [guide du projet](../../GAMEDEV_AGENT_GUIDE.md) restent des références méthodologiques pour la génération reproductible et le raccord à un moteur personnalisé. Elles étaient indisponibles pendant la reprise initiale documentée des 10–11 décembre et n’avaient pas été relues. Le travail réalisé s’appuie sur les consignes locales accessibles et sur les preuves du chantier ; ces références externes n’attestent aucun fait de lore ni résultat de ce chantier.

@@ -11,7 +11,10 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const read = path => readFileSync(root + path);
 const json = path => JSON.parse(read(path));
 const sha = data => createHash("sha256").update(data).digest("hex");
-const catalogue = json("app/game/data/producedArsenal.json");
+const cataloguePaths = ["app/game/data/producedArsenal.json", "app/game/data/spidermanSkinnerArsenalV1.json"];
+const sourceCatalogues = cataloguePaths.map(json);
+const catalogue = Object.fromEntries(["assets", "entries"].map(field =>
+  [field, sourceCatalogues.flatMap(source => source[field])]));
 const sampled = json("app/game/data/yautjaArsenalColorPalettesV285.json");
 const receipt = json("production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json");
 const archiveLabels = json("app/game/data/archiveRecoveredSprites20261204.json").assets;
@@ -151,6 +154,7 @@ test("the production sampler rejects an unrelated orphan and a cyclic revision b
 
 test("all source PNG bytes, dimensions and provenance match the immutable arsenal catalogue", () => {
   assert.equal(receipt.sourceCatalogueSha256, sha(read("app/game/data/producedArsenal.json")));
+  for (const path of cataloguePaths) assert.equal(receipt.inputSha256[path], sha(read(path)), path);
   assert.equal(receipt.sourceLabelCatalogueSha256, sha(read("app/game/data/archiveRecoveredSprites20261204.json")));
   assert.equal(receipt.sampler.path, "scripts/build-yautja-color-library.py");
   assert.equal(receipt.sampler.sha256, sha(read(receipt.sampler.path)));
@@ -178,6 +182,13 @@ test("all source PNG bytes, dimensions and provenance match the immutable arsena
     assert.equal(bytes.readUInt32BE(20), proof.height);
     assert.equal(proof.width, asset.width);
     assert.equal(proof.height, asset.height);
+    assert.deepEqual(proof.sourceRect, asset.sourceRect, "the receipt names the same sampled source window");
+    if (asset.sourceRect) {
+      const { x, y, width, height, imageWidth, imageHeight } = asset.sourceRect;
+      assert.ok([x, y, width, height, imageWidth, imageHeight].every(Number.isSafeInteger), asset.id);
+      assert.deepEqual([imageWidth, imageHeight], [asset.width, asset.height], asset.id);
+      assert.ok(x >= 0 && y >= 0 && width > 0 && height > 0 && x + width <= imageWidth && y + height <= imageHeight, asset.id);
+    }
     assert.deepEqual(proof.referenceIds, asset.referenceIds);
     assert.deepEqual(proof.sourceUrls, asset.sourceUrls);
     assert.equal(proof.artStatus, asset.artStatus);

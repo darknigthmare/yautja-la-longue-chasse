@@ -207,7 +207,7 @@ function App() {
         return { owner: current.createdAt, cargo: current.planetaryCampCargoV1 ?? null,
           central: current.fieldSupplyV3?.supplies ?? null, centralRevision: current.fieldSupplyV3?.revision,
           access: planetaryCampCargoAccessV1(current), journal: current.planetaryExpeditionsV1,
-          levelErrors: active && 'encounterVersion' in active
+          levelErrors: active && 'encounterVersion' in active && active.encounterVersion === 3
             ? validateHuntCustomLevelV1(buildPlanetaryExpeditionLevelV3(active)) : [],
           primaryWrites, unreadable, pendingKey: pending.pending?.key ?? null };
       },

@@ -1,6 +1,6 @@
 import { normalizeFieldToolPostV2, sameFieldToolPostV2, type FieldToolPostV2 } from "./fieldToolPostV2";
 import type { SaveGame } from "../types";
-import { normalizeHarvestInventoryV112, type HarvestInventoryV112, type FieldToolServiceV1 } from "./harvestInventoryV112";
+import { harvestArchiveKeyV285, normalizeHarvestInventoryV112, type HarvestInventoryV112, type FieldToolServiceV1 } from "./harvestInventoryV112";
 
 export const FIELD_TOOL_SERVICE_ID_V1 = "flaying-tool-reinforcement-v1";
 export const FIELD_TOOL_SERVICE_WORK_V1 = 3;
@@ -8,7 +8,7 @@ export type FieldToolServiceActionV1 = "tool-service-work" | "tool-service-pause
 export interface FieldToolServiceContextV1 {atForge:boolean;post?:FieldToolPostV2|null}
 export interface FieldToolServiceResultV1 { ok:boolean; save:SaveGame; message:string }
 export const fieldToolServiceRequestV1=(order:FieldToolServiceV1):string=>order.id+"@"+order.revision;
-const key=(row:HarvestInventoryV112["archive"][number])=>JSON.stringify([row.speciesId,row.partId]);
+const key=harvestArchiveKeyV285;
 
 /** Accept exactly the native two-unit debit, preserving both recipes' quality rounding.
  * No new stock, specimen, sharpness, marks or upgrade can enter with the order.

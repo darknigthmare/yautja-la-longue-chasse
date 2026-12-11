@@ -1,3 +1,5 @@
+import { earthRealtimeOrdersV1, earthRealtimeReceiptLevelIdV1, type EarthRealtimeResultV1 } from "./earthRealtimeV1";
+import { appendEarthRealtimeReceiptV1, readEarthRealtimeLedgerV1, type EarthRealtimeReceiptLedgerV1 } from "./earthRealtimeReceiptV1";
 import { EARTH_CLOCK_STEP, earthExtractionClock } from "./earthExtractionWindows";
 import { isEarthGiftSource } from "./earthWarriorGifts";
 import { homeworldPackAdmissionM029 } from "./homeworldPackTrialM029";
@@ -79,6 +81,7 @@ export type EarthOkavangoOrderV171 =
   | EarthFieldOrder;
 export type EarthOkavangoStateV171 = {
   owner: string; hullInstanceId: string; orders: EarthOkavangoOrderV171[];
+  realtimeReceiptsV1?: EarthRealtimeReceiptLedgerV1;
 } & ({ version: EarthSurveyVersion } | { version: 3 | 4 | 5 | 6 | 7 | 8 | 9; surveyVersion: EarthSurveyVersion });
 export type EarthOkavangoViewV171 = {
   phase: "registry" | "orbit" | "ground" | "returned";
@@ -356,12 +359,15 @@ export function inspectEarthOkavangoV171(value: unknown, owner: string): EarthIn
   const invalid = { state: null, view: initialView() };
   if (value === undefined || value === null) return { status: "absent", ...invalid };
   if (!record(value)) return { status: "invalid", ...invalid };
-  if (typeof value.version === "number" && value.version > 9) return { status: "future-version", ...invalid };
+  if ((typeof value.version === "number" && value.version > 9) ||
+      (record(value.realtimeReceiptsV1) && typeof value.realtimeReceiptsV1.version === "number" && value.realtimeReceiptsV1.version > 1)) return { status: "future-version", ...invalid };
   if ((value.version !== 1 && value.version !== 2 && value.version !== 3 && value.version !== 4 && value.version !== 5 && value.version !== 6 && value.version !== 7 && value.version !== 8 && value.version !== 9) || value.owner !== owner || !Number.isFinite(Date.parse(owner)) ||
       typeof value.hullInstanceId !== "string" || value.hullInstanceId.length < 1 || value.hullInstanceId.length > 160 ||
-      !Array.isArray(value.orders) || value.orders.length < 1 || value.orders.length > (value.version >= 7 ? maxFieldOrders : maxOrders)) {
+      !Array.isArray(value.orders) || (value.orders.length < 1 && value.realtimeReceiptsV1 === undefined) || value.orders.length > (value.version >= 7 ? maxFieldOrders : maxOrders)) {
     return { status: "invalid", ...invalid };
   }
+  const receipts = value.realtimeReceiptsV1 === undefined ? undefined : readEarthRealtimeLedgerV1(value.realtimeReceiptsV1, value.orders.length);
+  if (receipts === null) return { status: "invalid", ...invalid };
   const orders: EarthOkavangoOrderV171[] = [];
   // The orbital addendum replays the earlier ground survey in its recorded regime.
   const journalVersion = value.version;
@@ -394,7 +400,7 @@ export function inspectEarthOkavangoV171(value: unknown, owner: string): EarthIn
       (journalVersion === 6 && !view.pantanal) ||
       (journalVersion >= 7 && !view.field.active && !view.field.last) ||
       (journalVersion === 8 && !argosStarted) || (journalVersion === 9 && !argosDuelStarted)) return { status: "invalid", ...invalid };
-  const binding = { owner, hullInstanceId: value.hullInstanceId, orders };
+  const binding = { owner, hullInstanceId: value.hullInstanceId, orders, ...(receipts ? { realtimeReceiptsV1: receipts } : {}) };
   const state: EarthOkavangoStateV171 = journalVersion >= 3
     ? { version: journalVersion as 3 | 4 | 5 | 6 | 7 | 8 | 9, surveyVersion, ...binding } : { version: surveyVersion, ...binding };
   return { status: "valid", state, view };
@@ -429,7 +435,8 @@ export function commitEarthOkavangoV171(value: unknown, order: EarthOkavangoOrde
   if (!view || !clean || (current?.orders.length ?? 0) >= ((current?.version ?? 0) >= 7 || clean.kind === "field-prepare" ? maxFieldOrders : maxOrders)) {
     return { accepted: false as const, reason: "Geste indisponible à ce repère." };
   }
-  const binding = { owner: access.owner, hullInstanceId: access.hullInstanceId, orders: [...(current?.orders ?? []), clean] };
+  const binding = { owner: access.owner, hullInstanceId: access.hullInstanceId, orders: [...(current?.orders ?? []), clean],
+    ...(current?.realtimeReceiptsV1 ? { realtimeReceiptsV1: current.realtimeReceiptsV1 } : {}) };
   let state: EarthOkavangoStateV171;
   if (clean.kind === "field-prepare" || (current && current.version >= 7)) {
     const surveyVersion = current && "surveyVersion" in current ? current.surveyVersion : current?.version ?? 2;
@@ -479,6 +486,36 @@ export function earthReturnedPackProof(save: EarthSave & Pick<SaveGame, "earthV1
 }
 export function earthOkavangoSuccessorV171(before: EarthOkavangoStateV171 | null | undefined, after: EarthOkavangoStateV171,
   admission: EarthFieldAdmission = BLOODED_FIELD_ADMISSION) {
+  const previousReceipts = before?.realtimeReceiptsV1;
+  const nextReceipts = after.realtimeReceiptsV1;
+  if (JSON.stringify(previousReceipts ?? null) !== JSON.stringify(nextReceipts ?? null)) {
+    const parsed = inspectEarthOkavangoV171(after, after.owner);
+    const previous = inspectEarthOkavangoV171(before, after.owner);
+    const receipt = nextReceipts?.recent.at(-1);
+    if (parsed.status !== "valid" || (previous.status !== "valid" && previous.status !== "absent")
+        || !nextReceipts || !receipt || receipt.sequence !== (previousReceipts?.nextSequence ?? 1)
+        || nextReceipts.nextSequence !== receipt.sequence + 1
+        || previousReceipts?.recent.some(row => row.runId === receipt.runId)
+        || JSON.stringify(nextReceipts) !== JSON.stringify(appendEarthRealtimeReceiptV1(previousReceipts, receipt))
+        || receipt.beforeOrders !== (before?.orders.length ?? 0) || receipt.afterOrders !== after.orders.length
+        || (before && (before.owner !== after.owner || before.hullInstanceId !== after.hullInstanceId))
+        || !(before?.orders ?? []).every((order, index) => JSON.stringify(order) === JSON.stringify(after.orders[index]))) return false;
+    // Resolve the original terminal through the same planner as settlement,
+    // then validate each ordinary step. A ledger cannot authorize extra orders.
+    const terminal = JSON.parse(receipt.fingerprint) as EarthRealtimeResultV1;
+    if (earthRealtimeReceiptLevelIdV1(terminal) !== receipt.levelId) return false;
+    const plannedOrders = earthRealtimeOrdersV1(previous.view, terminal);
+    if (!plannedOrders) return false;
+    let replay: EarthOkavangoStateV171 | null | undefined = before;
+    for (const order of plannedOrders) {
+      const step = commitEarthOkavangoV171(replay, order, { allowed: true, owner: after.owner,
+        hullInstanceId: after.hullInstanceId, fieldAdmission: admission });
+      if (!step.accepted || !earthOkavangoSuccessorV171(replay, step.state, admission)) return false;
+      replay = step.state;
+    }
+    const expected = replay ?? { version: 2, owner: after.owner, hullInstanceId: after.hullInstanceId, orders: [] };
+    return JSON.stringify({ ...expected, realtimeReceiptsV1: nextReceipts }) === JSON.stringify(parsed.state);
+  }
   const prior = before?.orders ?? [];
   if (after.orders.length !== prior.length + 1 || !prior.every((order, index) =>
     JSON.stringify(order) === JSON.stringify(after.orders[index]))) return false;

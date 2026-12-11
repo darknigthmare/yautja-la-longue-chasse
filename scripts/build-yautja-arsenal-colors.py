@@ -20,6 +20,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = ROOT / "app/game/data/producedArsenal.json"
+ADDITIONAL_CATALOGUES = ("app/game/data/spidermanSkinnerArsenalV1.json",)
 LABEL_CATALOGUE = ROOT / "app/game/data/archiveRecoveredSprites20261204.json"
 SAMPLER_PATH = ROOT / "scripts/build-yautja-color-library.py"
 # The unversioned catalogue remains the exact input of the archived extended-
@@ -56,7 +57,7 @@ def read_sampler():
         raise RuntimeError("The common Yautja pigment sampler cannot be imported")
     module = importlib.util.module_from_spec(specification)
     specification.loader.exec_module(module)
-    return module.sample
+    return module
 
 
 def ordered_unique(values):
@@ -104,13 +105,15 @@ def retained_revision_sources(visuals: list[dict], assets: dict[str, dict]) -> l
 
 def build(check: bool) -> None:
     catalogue_bytes, labels_bytes = CATALOGUE.read_bytes(), LABEL_CATALOGUE.read_bytes()
-    catalogue, label_catalogue = json.loads(catalogue_bytes), json.loads(labels_bytes)
+    sampler = read_sampler()
+    catalogue, catalogue_inputs = sampler.compose_catalogues(ROOT, (CATALOGUE, *ADDITIONAL_CATALOGUES), ("assets", "entries"))
+    label_catalogue = json.loads(labels_bytes)
     entries, asset_list = catalogue["entries"], catalogue["assets"]
     assets = {asset["id"]: asset for asset in asset_list}
     if len(assets) != len(asset_list) or len({entry["id"] for entry in entries}) != len(entries):
         raise ValueError("Duplicate model or source-asset identity in the arsenal catalogue")
     labels = {asset["id"].removeprefix("archive-20261204:"): asset for asset in label_catalogue["assets"]}
-    sample = read_sampler()
+    sample = sampler.sample
     palettes, proofs, sampled = [], [], {}
 
     def measured(asset_id: str, palette_id: str, label: str, model_id: str | None,
@@ -126,7 +129,7 @@ def build(check: bool) -> None:
             with Image.open(io.BytesIO(data)) as image:
                 if image.size != (asset["width"], asset["height"]):
                     raise ValueError("Source dimensions mismatch: " + asset_id)
-            sampled[asset_id] = sample(data)
+            sampled[asset_id] = sample(data, source_rect=asset.get("sourceRect"))
         history = {"sourceStatus": "historical", "supersededByAssetIds": superseded_by} if superseded_by else {}
         proofs.append({"paletteId": palette_id, "sampleId": asset_id, "modelId": model_id,
                        "assetId": asset_id, "path": asset["src"], "sha256": asset["sha256"],
@@ -134,6 +137,8 @@ def build(check: bool) -> None:
                        "role": role, "state": state, "referenceIds": asset.get("referenceIds", []),
                        "sourceUrls": asset.get("sourceUrls", []), "artStatus": asset.get("artStatus"),
                        "canonicalFidelity": asset.get("canonicalFidelity"), **history})
+        if asset.get("sourceRect") is not None:
+            proofs[-1]["sourceRect"] = asset["sourceRect"]
         return {"id": asset_id, "channel": "reference", "label": label, "colors": sampled[asset_id], **history}
 
     for entry in entries:
@@ -184,11 +189,14 @@ def build(check: bool) -> None:
         raise ValueError("Assign source assets to an explicit model, revision history or accessory group before sampling: " + ", ".join(uncovered))
     payload = {"schemaVersion": 1, "method": METHOD, "officialColorCertification": False, "palettes": palettes}
     receipt = {"schemaVersion": 1, "method": METHOD, "sourceCatalogueSha256": sha(catalogue_bytes),
+               "inputSha256": {path: sha(data) for path, data in catalogue_inputs.items()},
                "sourceLabelCatalogueSha256": sha(labels_bytes), "sampler": {"path": str(SAMPLER_PATH.relative_to(ROOT)), "sha256": sha(SAMPLER_PATH.read_bytes())},
                "generator": {"path": str(Path(__file__).resolve().relative_to(ROOT)), "sha256": sha(Path(__file__).read_bytes())},
                "palettes": len(palettes), "modelPaletteCount": len(entries), "accessoryPaletteCount": len(palettes) - len(entries),
                "sampleCount": len(proofs), "historicalSampleCount": sum(proof.get("sourceStatus") == "historical" for proof in proofs),
                "sourceAssetCount": len(sampled), "samples": proofs}
+    if any((ROOT / path).read_bytes() != data for path, data in catalogue_inputs.items()) or LABEL_CATALOGUE.read_bytes() != labels_bytes:
+        raise RuntimeError("Source catalogues changed during generation; retry against a stable source")
     for target, content in ((OUTPUT, payload), (RECEIPT, receipt)):
         encoded = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
         if check:
@@ -197,8 +205,6 @@ def build(check: bool) -> None:
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(encoded)
-    if CATALOGUE.read_bytes() != catalogue_bytes or LABEL_CATALOGUE.read_bytes() != labels_bytes:
-        raise RuntimeError("Source catalogues changed during generation; retry against a stable source")
     print(json.dumps({"status": "PASS", "palettes": len(palettes), "modelPalettes": len(entries),
                       "accessoryPalettes": len(palettes) - len(entries), "samples": len(proofs),
                       "historicalSamples": receipt["historicalSampleCount"], "sourceAssets": len(sampled)}))

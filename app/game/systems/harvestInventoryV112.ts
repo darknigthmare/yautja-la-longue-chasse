@@ -40,7 +40,19 @@ export interface FieldToolServiceV1 {
   lastAction: "deposit" | "work" | "pause" | "resume" | "receive" | "take-charge";
   /** Missing means the historical post was not recorded; never infer its origin. */
   postV2?: FieldToolPostReceiptV2;
-  materials: Array<{speciesId:string;partId:string;label:string;count:number;qualityTotal:number}>;
+  materials: HarvestArchiveEntryV285[];
+}
+export interface HarvestArchiveEntryV285 {
+  speciesId:string;partId:string;label:string;count:number;qualityTotal:number;
+  /** Absent on historical counted lots: their anatomy was not recorded. */
+  anatomyV282?:AnatomyClaimV282;
+}
+/** Counted lots share a key only when their recorded physical footprint agrees.
+ * Keep the exact two-field historical key for lots without anatomy metadata. */
+export function harvestArchiveKeyV285(entry:Pick<HarvestArchiveEntryV285,'speciesId'|'partId'|'anatomyV282'>):string {
+  const claim=entry.anatomyV282;
+  return JSON.stringify(claim?[entry.speciesId,entry.partId,claim.anatomyId,claim.regionId,claim.slotId,
+    [...claim.resourceIds].sort(),[...claim.excludedPartIds].sort()]:[entry.speciesId,entry.partId]);
 }
 export interface HarvestInventoryV112 {
   version: 1; specimens: FieldSpecimenV112[]; toolCondition: number;
@@ -49,7 +61,7 @@ export interface HarvestInventoryV112 {
   fieldToolServiceV1?: FieldToolServiceV1;
   toolUseIds: string[]; jobs: ConservationJobV112[];
   settledEncounterRuns: Partial<Record<MissionId,number>>;
-  archive: Array<{speciesId:string;partId:string;label:string;count:number;qualityTotal:number}>;
+  archive: HarvestArchiveEntryV285[];
 }
 export const SPECIMEN_STAGE_LABELS_V112: Readonly<Record<SpecimenStageV112,string>> = Object.freeze({
   raw: "Brut", cleaned: "Nettoyé", treated: "Traité", dried: "Séché", mounted: "Monté",
@@ -120,15 +132,19 @@ export function normalizeFieldToolServiceV1(raw:unknown):FieldToolServiceV1|null
     (status==="working" && !["deposit","work","resume","take-charge"].includes(lastAction))) return null;
   const materials:FieldToolServiceV1["materials"]=[];
   for(const entry of raw.materials) {
-    if(!object(entry) || Object.keys(entry).length!==5 ||
+    if(!object(entry) || Object.keys(entry).length!==(entry.anatomyV282===undefined?5:6) ||
       !id(entry.speciesId)||!id(entry.partId)||!id(entry.label) ||
       !Number.isSafeInteger(entry.count)||!bounded(entry.count,1,2) ||
       !Number.isSafeInteger(entry.qualityTotal)||!bounded(entry.qualityTotal,0,entry.count*100) ||
       (source==="bone" ? entry.partId!=="bone" :
-        entry.speciesId!=="echange-clan-v147" || entry.partId!==source) ||
-      materials.some(row=>row.speciesId===entry.speciesId&&row.partId===entry.partId))return null;
-    materials.push({speciesId:entry.speciesId,partId:entry.partId,label:entry.label,
-      count:entry.count,qualityTotal:entry.qualityTotal});
+        entry.speciesId!=="echange-clan-v147" || entry.partId!==source))return null;
+    const anatomyV282=entry.anatomyV282===undefined?undefined:normalizeAnatomyClaimV282(entry.speciesId,entry.partId,entry.anatomyV282);
+    if(entry.anatomyV282!==undefined&&!anatomyV282)return null;
+    if(anatomyV282&&anatomyPartsV112(entry.speciesId).find(part=>part.partId===entry.partId)?.label!==entry.label)return null;
+    const material:HarvestArchiveEntryV285={speciesId:entry.speciesId,partId:entry.partId,label:entry.label,
+      count:entry.count,qualityTotal:entry.qualityTotal,...(anatomyV282?{anatomyV282}:{})};
+    if(materials.some(row=>harvestArchiveKeyV285(row)===harvestArchiveKeyV285(material)))return null;
+    materials.push(material);
   }
   if(materials.reduce((sum,row)=>sum+row.count,0)!==2)return null;
   return {version:1,id:"flaying-tool-reinforcement-v1",source,status,workDone:raw.workDone,revision:raw.revision,lastAction,materials,
@@ -160,13 +176,17 @@ export function normalizeHarvestInventoryV112(raw:unknown): HarvestInventoryV112
   for(const entry of raw.archive) {
     if(!object(entry)||!id(entry.speciesId)||!id(entry.partId)||!id(entry.label)||
       !Number.isSafeInteger(entry.count)||!bounded(entry.count,1,Number.MAX_SAFE_INTEGER/100)||
-      !Number.isSafeInteger(entry.qualityTotal)||!bounded(entry.qualityTotal,0,entry.count*100)||
-      archive.some(a=>a.speciesId===entry.speciesId&&a.partId===entry.partId))return null;
-    if(isStrictAnatomyPartV281(entry.partId)) {
+      !Number.isSafeInteger(entry.qualityTotal)||!bounded(entry.qualityTotal,0,entry.count*100))return null;
+    const anatomyV282=entry.anatomyV282===undefined?undefined:normalizeAnatomyClaimV282(entry.speciesId,entry.partId,entry.anatomyV282);
+    if(entry.anatomyV282!==undefined&&!anatomyV282)return null;
+    if(isStrictAnatomyPartV281(entry.partId)||anatomyV282) {
       const part=anatomyPartsV112(entry.speciesId).find(p=>p.partId===entry.partId);
       if(!part||entry.label!==part.label)return null;
     }
-    archive.push({speciesId:entry.speciesId,partId:entry.partId,label:entry.label,count:entry.count,qualityTotal:entry.qualityTotal});
+    const normalized:HarvestArchiveEntryV285={speciesId:entry.speciesId,partId:entry.partId,label:entry.label,
+      count:entry.count,qualityTotal:entry.qualityTotal,...(anatomyV282?{anatomyV282}:{})};
+    if(archive.some(previous=>harvestArchiveKeyV285(previous)===harvestArchiveKeyV285(normalized)))return null;
+    archive.push(normalized);
   }
   const specimens = raw.specimens.map(normalizeFieldSpecimenV112);
   if(specimens.some(x=>!x) || new Set(specimens.map(x=>x!.id)).size!==specimens.length ||
@@ -371,11 +391,12 @@ export function repairFieldToolV112(save:SaveGame):ConservationActionResultV112 
 export function archiveMountedSpecimenV112(save:SaveGame,specimenId:string):ConservationActionResultV112 {
   const ledger=normalizeHarvestInventoryV112(save.inventory.harvestV112),item=ledger?.specimens.find(s=>s.id===specimenId);
   if(!ledger||!item||item.stage!=="mounted")return {ok:false,save,message:"Seule une prise entièrement montée peut rejoindre la réserve."};
-  const existing=ledger.archive.find(a=>a.speciesId===item.speciesId&&a.partId===item.partId);
+  const existing=ledger.archive.find(a=>harvestArchiveKeyV285(a)===harvestArchiveKeyV285(item));
   if(!existing&&ledger.archive.length>=512)return {ok:false,save,message:"Le catalogue de réserve est plein ; la prise reste exposée."};
   if(existing&&existing.count>=Math.floor(Number.MAX_SAFE_INTEGER/100))return {ok:false,save,message:"Comptage de réserve maximal ; la prise reste exposée."};
   const archive=existing?ledger.archive.map(a=>a===existing?{...a,count:a.count+1,qualityTotal:a.qualityTotal+item.quality}:a):
-    [...ledger.archive,{speciesId:item.speciesId,partId:item.partId,label:item.label,count:1,qualityTotal:item.quality}];
+    [...ledger.archive,{speciesId:item.speciesId,partId:item.partId,label:item.label,count:1,qualityTotal:item.quality,
+      ...(item.anatomyV282?{anatomyV282:item.anatomyV282}:{})}];
   return {ok:true,message:"Prise rangée dans la réserve permanente ; sa possession et sa qualité restent comptées.",
     save:{...save,inventory:{...save.inventory,harvestV112:{...ledger,archive,
       specimens:ledger.specimens.filter(s=>s.id!==item.id),jobs:ledger.jobs.filter(j=>j.specimenId!==item.id)}}}};

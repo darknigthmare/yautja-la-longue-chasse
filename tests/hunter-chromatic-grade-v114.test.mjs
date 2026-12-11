@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chromaticCanvasSourceV113 } from "../app/game/hunterChromaticCanvasV113.ts";
+import { chromaticCanvasSourceV113 } from "./helpers/chromatic-canvas-runtime-v113.mjs";
 
 test("V114 keeps source color grading before adding a cosmetic tint", () => {
   const before = globalThis.document;

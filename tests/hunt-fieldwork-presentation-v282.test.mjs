@@ -226,18 +226,30 @@ test('heavy trophies are supported under the same resolved attachment by the rea
   }
 });
 
+test('a quiet planted pose returns every loaded anatomy to its own standing knees and soles on both facings', () => {
+  for (const variant of variants) for (const facing of [-1, 1]) {
+    const f = fixture(variant, facing);
+    const frame = r.solveHuntPlantedPoseV282(f.input, { rootOffset: { x: 0, y: 0 }, joints: {} }, f.retarget);
+    for (const bone of ['legFrontUpper', 'legFrontLower', 'footFront', 'legBackUpper', 'legBackLower', 'footBack'])
+      for (const component of ['a', 'b', 'c', 'd', 'e', 'f'])
+        near(frame.bones[bone][component], f.standing.bones[bone][component], `${variant.id}/${facing}/${bone}.${component}`);
+    anatomy(frame, f, `${variant.id}/${facing}: native quiet pose`);
+  }
+});
+
 test('victory interpolation never wraps a joint through a full turn or snaps back at its natural end', () => {
-  for (const variant of [variants[0], variants[1], variants.at(-1)]) for (const kind of ['secure', 'raise', 'present', 'inspect']) {
-    const f = fixture(variant), { state } = victory(f, kind);
+  for (const variant of [variants[0], variants[1], variants.at(-1)]) for (const facing of [-1, 1])
+    for (const kind of ['secure', 'raise', 'present', 'inspect']) {
+    const f = fixture(variant, facing), { state } = victory(f, kind);
     let previous = r.solveHuntTrophyVictoryRigV282(f.input, state, f.retarget);
     for (let step = 1; step <= 240; step++) {
       const frame = r.solveHuntTrophyVictoryRigV282(f.input, { ...state, elapsed: state.duration * step / 240 }, f.retarget);
       for (const bone of ['root', 'head', 'armFrontLower', 'handFront', 'armBackLower', 'handBack', 'legFrontLower', 'legBackLower'])
         assert.ok(distance(point(frame, bone), point(previous, bone)) < 3,
-          `${variant.id}/${kind}/${step}: ${bone} moved ${distance(point(frame, bone), point(previous, bone))} in one sample`);
+          `${variant.id}/${facing}/${kind}/${step}: ${bone} moved ${distance(point(frame, bone), point(previous, bone))} in one sample`);
       previous = frame;
     }
     for (const bone of ['root', 'head', 'armFrontLower', 'handFront', 'armBackLower', 'handBack', 'legFrontLower', 'legBackLower'])
-      near(distance(point(previous, bone), point(f.standing, bone)), 0, `${variant.id}/${kind} settles ${bone}`);
+      near(distance(point(previous, bone), point(f.standing, bone)), 0, `${variant.id}/${facing}/${kind} settles ${bone}`);
   }
 });

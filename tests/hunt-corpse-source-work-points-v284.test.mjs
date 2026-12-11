@@ -11,12 +11,13 @@ import {huntCorpseSourceTorsoSocketV283,resolveHuntSuspendedSourceV283,
   projectHuntSuspendedSourcePointV283} from '../app/game/systems/huntSuspendedSourceV283.ts';
 
 const cases=[['bad-blood-duelist','mandible',{x:184,y:173}],['xeno-drone','jaw',{x:183,y:170}],
-  ['weyland-synth','eye',{x:134,y:81}],['weyland-synth','component',{x:111,y:105}]];
+  ['weyland-synth','eye',{x:134,y:81}],['weyland-synth','component',{x:111,y:105}],
+  ['hell-hound-stalker','jaw',{x:187,y:121}]];
 const root=fileURLToPath(new URL('../',import.meta.url));
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 const pointNear=(a,b)=>{near(a.x,b.x);near(a.y,b.y);};
 
-test('four work contacts lie on opaque pixels of the exact pinned death sources',async()=>{
+test('five work contacts lie on opaque pixels of the exact pinned death sources',async()=>{
   for(const [speciesId,partId,expected] of cases){
     const point=huntCorpseSourceWorkPointV284(speciesId,partId),source=huntCorpseSourceRegistrationV282(speciesId);
     assert.deepEqual(point,expected);
@@ -32,7 +33,8 @@ test('four work contacts lie on opaque pixels of the exact pinned death sources'
 });
 
 test('unregistered species, aliases and slots receive no inferred work contacts',()=>{
-  for(const [speciesId,partId] of [['colonial-marine','hand'],['hell-hound-stalker','jaw'],
+  for(const [speciesId,partId] of [['colonial-marine','hand'],['hell-hound-stalker','head'],
+    ['cinder-12--hell-hound-stalker','jaw'],
     ['bad-blood-plasma-gunner','mandible'],['common--bad-blood-scout','mandible'],['common--weyland-security-synth','eye'],
     ['xeno-praetorian','jaw'],['xeno-drone','head'],['xeno-drone','harvest-jaw'],['unknown','eye'],['__proto__','eye']]){
     assert.equal(huntCorpseSourceWorkPointV284(speciesId,partId),null);

@@ -17,10 +17,19 @@ test("recent entries resolve existing destinations and source documents, with di
   // their content; the browser recipe separately verifies the pinned common-source tree.
   const sourcePaths = new Set(execFileSync("git", ["ls-tree", "--full-tree", "-r", "--name-only", "-z", "HEAD", "--",
     ...new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.source))], { encoding: "utf8" }).split("\0"));
-  assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 35);
+  assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 38);
+  const regional = recent.DEV_RECENT_ADDITIONS.find(item => item.id === "planetary-encounters-v4");
+  assert.equal(regional.sourceCommit, "d0029e98450a982659b99e319528736cbfd984e3");
+  assert.equal(regional.source, "docs/campagne/planetes-vivantes-20261210/RENCONTRES_REGIONALES_V4.md");
   const planetary = recent.DEV_RECENT_ADDITIONS.find(item => item.id === "planetary-reconnaissance");
   assert.equal(planetary.sourceCommit, "2678629878aa8983c9c9f3e447a47a278a08c7bf");
   assert.equal(planetary.source, "docs/campagne/planetes-vivantes-20261210/README.md");
+  for (const [id, source] of [["spiderman-skinner-sprites", "SPIDERMAN_SKINNER_INTEGRATION_V1.md"],
+    ["skinner-new-york", "SPIDERMAN_SKINNER_TERRE_V1.md"]]) {
+    const item = recent.DEV_RECENT_ADDITIONS.find(entry => entry.id === id);
+    assert.equal(item.sourceCommit, "112bc979b3a87de5b7ec384e0e5aa41f9b524c8a");
+    assert.equal(item.source, `docs/campagne/${source}`);
+  }
   for (const item of recent.DEV_RECENT_ADDITIONS) {
     assert.ok(sourcePaths.has(item.source), item.source);
     assert.ok(item.steps.length >= 2 && item.scope.length > 30, item.id);
@@ -42,6 +51,7 @@ test("recent search combines terms, ignores French accents and preserves the acc
   assert.deepEqual(recent.filterDevRecentAdditions("aucun-chasseur-inconnu"), []);
   assert.deepEqual(recent.filterDevRecentAdditions("", "development"), []);
   assert.deepEqual(recent.filterDevRecentAdditions("RTS assaut").map(item => item.id), ["clan-war"]);
+  assert.deepEqual(recent.filterDevRecentAdditions("rencontres patrouille", "campaign").map(item => item.id), ["planetary-encounters-v4"]);
   assert.deepEqual(recent.filterDevRecentAdditions("iles ferry").map(item => item.id), ["isles"]);
   assert.deepEqual(recent.filterDevRecentAdditions("foyer applique", "campaign").map(item => item.id), ["residence-forge-visible"]);
   assert.deepEqual(recent.filterDevRecentAdditions("tribunal ajournement", "campaign").map(item => item.id), ["tribunal-adjournment"]);
@@ -72,7 +82,7 @@ test("recent catalogue server render exposes real links and disables pre-hydrati
   const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true,
     filters: { query: "", access: "all" }, onFiltersChange: () => assert.fail("render must not change filters"),
     onSelect: () => assert.fail("render must not travel") });
-  assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 35);
+  assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 38);
   assert.ok(html.includes('href="https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2678629878aa8983c9c9f3e447a47a278a08c7bf/docs/campagne/planetes-vivantes-20261210/README.md"'));
   const actions = html.match(/<button\b[^>]*data-dev-recent-launch=[^>]*>/g) ?? [];
   assert.ok(actions.length >= 5);

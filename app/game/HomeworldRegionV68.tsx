@@ -26,6 +26,7 @@ import HomeworldFaunaDisplayV77 from './HomeworldFaunaDisplayV77';
 import {homeworldFaunaSourceUrlsV77,homeworldFaunaDimensionsV77} from './systems/homeworldFaunaV77';
 import { userHunterVariantGroundPlacement } from "./userHunterVariants";
 import HomeworldModularHunter from './HomeworldModularHunter';
+import { playerProstheticsVisualV1 } from './playerProstheticsVisualV1';
 import { useHomeworldReducedMotionV77 } from './useHomeworldReducedMotionV77';
 import HomeworldRegionalWatchV86 from './HomeworldRegionalWatchV86';
 import HomeworldBibleCultureHostV86 from './HomeworldBibleCultureHostV86';
@@ -91,6 +92,7 @@ function currentYard(save: SaveGame, state: HomeworldRegionStateV68) {
 export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const reducedMotion = useHomeworldReducedMotionV77();
   const { regionId, save, suspended = false } = props, definition = HOMEWORLD_REGIONS_V68[regionId];
+  const prostheticsVisualV1 = useMemo(() => playerProstheticsVisualV1(save.prostheticsV1, save.createdAt), [save.prostheticsV1, save.createdAt]);
   const lastLooksAvailable = useLastLooksAvailable();
   const names = homeworldRegionNames(regionId);
   const regionLabel = names ? yautjaLocalLabel(names.region) : definition.name;
@@ -387,7 +389,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const cordage = continuation?.orders.includes('stow') ? 'folded' : continuation?.orders.includes('lift') ? 'raised'
     : continuation?.orders.includes('anchor') ? 'taut' : continuation?.orders.includes('welcome') ? 'loose' : null;
   const localAllowed = !suspended && !error && ready && gate.allowed && state.status === 'walking' && !state.pendingFieldEvent;
-  const playerPlacement = youthWelcome || hero.exactPreset ? homeworldPortraitPlacementV64(hero.plateId, hero.src, youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69.physicalHeight : 100) : userHunterVariantGroundPlacement(appearance, 100) ?? homeworldModularPlacementV64(save.appearance.bodyMorphId, appearance.headStyleId, 100);
+  const playerPlacement = youthWelcome || hero.exactPreset && !prostheticsVisualV1 ? homeworldPortraitPlacementV64(hero.plateId, hero.src, youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69.physicalHeight : 100) : userHunterVariantGroundPlacement(appearance, 100) ?? homeworldModularPlacementV64(save.appearance.bodyMorphId, appearance.headStyleId, 100);
   const hazard = regionHazardPhaseV68(state.tick), fauna = REGION_FAUNA_ART_V68[regionId], f = state.fauna;
   const interiorShell = state.zone === 'interior' ? homeworldInteriorShellV64({ buildingId: `v68-${regionId}-${state.buildingId}`, width: 710, depth: 650 }) : null;
   const bridge = HOMEWORLD_PASSAGE_BRIDGE_V67, bridgeScale = bridge.width / (bridge.deck.right - bridge.deck.left);
@@ -518,7 +520,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
             width={38} height={38} alt="" draggable={false} style={{ display: 'block', margin: '0 auto', objectFit: 'contain' }} />
           <b>Signal de biomasque</b><small>Approcher pour examiner</small>
         </span>}
-        <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{youthWelcome ? <HomeworldYouthMotionV74 reducedMotion={reducedMotion} trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthMotion.direction} distanceWorld={youthMotion.distance} /> : hero.exactPreset && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter reducedMotion={reducedMotion} animated worldMorphology morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} distanceWorld={youthMotion.distance} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
+        <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{youthWelcome ? <HomeworldYouthMotionV74 reducedMotion={reducedMotion} trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthMotion.direction} distanceWorld={youthMotion.distance} /> : hero.exactPreset && !prostheticsVisualV1 && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter prostheticsVisualV1={prostheticsVisualV1} reducedMotion={reducedMotion} animated worldMorphology reducedGore={save.settings.reducedGore} morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} distanceWorld={youthMotion.distance} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
       </div>
     </div>
     <aside className={styles.objective} inert={modal}>

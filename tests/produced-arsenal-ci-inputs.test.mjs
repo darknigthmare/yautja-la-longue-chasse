@@ -196,6 +196,43 @@ test("arsenal CI covers each V280 revision source, receipt, current sprite and r
 });
 
 
+test("arsenal CI retains every pinned V264 body authority, native PNG and negative test", () => {
+  const compositionPath = "production/workshop-v264/installed-body-composition-v1.json";
+  const composition = JSON.parse(readFileSync(join(root, compositionPath), "utf8"));
+  const { spikedTail, upgraded } = composition;
+  assert.equal(spikedTail.variantId, "observations-spiked-tail");
+  assert.equal(upgraded.variantId, "observations-upgraded");
+  const generation = JSON.parse(readFileSync(join(root, spikedTail.headGeneration.path), "utf8"));
+  const registration = JSON.parse(readFileSync(join(root, upgraded.registration.path), "utf8"));
+  const art = JSON.parse(readFileSync(join(root, upgraded.artExport.path), "utf8"));
+  const masters = art.receipts.filter(record => record.id === upgraded.sourceAssetId);
+  assert.equal(masters.length, 1, "The body authority requires one identified native master");
+  assert.equal(upgraded.runtimeParts.length, 16, "Retain fifteen body windows and detachable predlocks");
+  const inputs = [...new Set([
+    compositionPath, spikedTail.baseCompiled.path, spikedTail.headGeneration.path,
+    upgraded.registration.path, upgraded.artExport.path,
+    `public${generation.runtimeSrc}`, `public${registration.variant.fullBodySrc}`, `public${masters[0].src}`,
+    ...upgraded.runtimeParts.map(part => `public${part.src}`),
+    "app/game/data/userHunterVariants.json", "scripts/build-produced-arsenal-manifest.py",
+    "tests/test_registered_bodies_v264.py",
+  ])].sort();
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse);
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), [],
+    "Registered body evidence or its native images are absent from the CI checkout");
+  const triggers = [...workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)];
+  assert.equal(triggers.length, 2);
+  for (const [index, trigger] of triggers.entries()) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), [], `V264 body input omitted from CI trigger ${index + 1}`);
+  }
+  const testCommand = workflow.indexOf("run: python3 tests/test_registered_bodies_v264.py");
+  const checkCommand = workflow.indexOf("run: python3 scripts/build-produced-arsenal-manifest.py --check");
+  assert.ok(testCommand >= 0 && checkCommand > testCommand,
+    "Run the V264 source and rejection cases before admitting the completed arsenal manifest");
+});
+
+
 test("PHG source composition preserves historical records before exhaustive PNG validation", () => {
   const script = String.raw`
 import copy, importlib.util, json, shutil, sys, tempfile

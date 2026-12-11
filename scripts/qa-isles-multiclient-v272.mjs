@@ -168,7 +168,7 @@ try{
   const [a,b]=pages;
   const settle=async()=>{const deadline=Date.now()+240000;while((pending.size||Date.now()-lastNative<800)&&Date.now()<deadline)await new Promise(ok=>setTimeout(ok,100));assert.deepEqual([...pending.values()],[]);};
   const state=page=>page.evaluate(()=>{const q=window.__islesV1;return{actor:q.actor(),vision:q.vision(),paused:q.paused(),seconds:q.seconds(),face:q.face(),mask:q.mask(),leap:q.leap(),stats:q.stats(),visuals:q.hunterVisuals(),peers:q.remotePresentation(),room:q.room(),localRoom:q.localRoom(),clock:q.roomClock(),field:q.fieldView(),equipment:q.equipment(),audio:q.remoteAudio(),timing:q.timing()};});
-  const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas').focus();};
+  const focus=async page=>{if(await page.evaluate(()=>window.__islesV1?.paused()))await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').focus();};
   const shot=async(page,name,nativeId)=>{const captured=await captureIslesPNGWithCostV272(page,nativeId);assert.ok(captured.image);const bytes=Buffer.from(captured.image.split(',')[1],'base64');assert.ok(bytes.length>1000);await writeFile(resolve(out,name+'.png'),bytes);const {image,...cost}=captured;report.captures.push({file:name+'.png',sha256:sha(bytes),...cost});captureNeedsUpdate=true;return bytes;};
   const join=async(page,name,code='K7M2QX')=>{
     await page.locator('[data-isles-room-name]').fill(name);await page.locator('[data-isles-room-code]').fill(code);await page.locator('[data-isles-room-join]').click();
@@ -290,7 +290,7 @@ try{
     await page.waitForFunction(()=>window.__islesV1?.stats().hunterReady&&window.__islesV1.localRoom()?.status==='open',null,{timeout:240000});await focus(page);
     // The entry click precedes mounting GameAudio. Activate the new scene using
     // its public pointer gesture before asking it to receive a remote voice.
-    await page.locator('[data-isles-play-v1] > canvas').click();
+    await page.locator('[data-isles-play-v1] > canvas[tabindex="0"]').click();
   }
   await waitPeer(a);await waitPeer(b);await settle();
   check('real local WS service renders both native owned profiles through the same mode');

@@ -10,7 +10,7 @@ import {
  PHG_CHROMATIC_MATERIALS_V113,getChromaticMaterialV113,
  chromaticOverlayStyleV113,
 } from "../app/game/hunterChromaticsV113.ts";
-import {chromaticCanvasSourceV113} from "../app/game/hunterChromaticCanvasV113.ts";
+import {chromaticCanvasSourceV113} from "./helpers/chromatic-canvas-runtime-v113.mjs";
 
 test("V127 committed atlas matches known original-study SHA, without claiming official UVs",()=>{
  const path=new URL("../public/game/assets/v127/phg-historical/atlas.webp",import.meta.url);

@@ -1,3 +1,4 @@
+import { assertProducedArsenalSourceCompositionV329 } from "./helpers/produced-arsenal-sources-v329.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
@@ -25,8 +26,10 @@ test("every native weapon and tool resolves an identifiable original/default ite
   assert.equal(resolve("laser-mine"),null,"the native prepared mine has no authored artwork and must not borrow a different weapon");
 });
 
-test("all 235 closed produced models retain their binding and every authored main state, including all 63 exact kits",()=>{
-  assert.equal(m.PRODUCED_ARSENAL.length,235);assert.equal(m.MODULAR_WEAPON_KITS.length,63);
+test("all 242 composed produced models retain their binding and every authored main state, including all 63 currently selected exact kits",()=>{
+  assertProducedArsenalSourceCompositionV329(m);assert.equal(m.MODULAR_WEAPON_KITS.length,64);
+  assert.equal(m.MODULAR_WEAPON_KITS.filter(kit=>kit.id!=="city-neca-short-mount-study-v261").length,63);
+  assert.equal(m.MODULAR_WEAPON_KITS.filter(kit=>kit.id==="city-neca-short-mount-study-v261").length,1);
   const kits=new Set(),assets=new Set(),before=JSON.stringify(m.PRODUCED_ARSENAL);
   for(const entry of m.PRODUCED_ARSENAL){
     const item={...entry.binding,modelId:entry.id},resolved=m.resolveFpsArsenalItemV1(item,{});
@@ -47,7 +50,12 @@ test("all 235 closed produced models retain their binding and every authored mai
       }
     }
   }
-  assert.equal(kits.size,63);assert.equal(assets.size,241);
+  assert.equal(kits.size,63);assert.equal(assets.size,248);
+  assert.ok(kits.has("city-neca-short-mount-study-v261"));
+  assert.deepEqual(m.MODULAR_WEAPON_KITS.filter(kit=>!kits.has(kit.id)).map(kit=>kit.id),["war-club-phg"],
+    "the archived War Club kit cannot replace the revised V280 source");
+  const warClub=resolve("heavy-melee","war-club-phg");
+  assert.equal(warClub.visuals[0].id,"war-club-phg-v280");assert.equal(warClub.visuals[0].kit,null);
   assert.equal(JSON.stringify(m.PRODUCED_ARSENAL),before,"lookup must not rewrite source registrations or state tables");
 });
 

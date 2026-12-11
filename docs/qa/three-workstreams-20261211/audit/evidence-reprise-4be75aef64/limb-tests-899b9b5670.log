@@ -1,0 +1,30 @@
+✔ only this owner's inspected legs change presentation; disabled tissue stays and old arm descriptors stay compatible (45.125175ms)
+✔ both installed legs use six actual mechanical sources without promoting reference-only franchise art (1.169901ms)
+✔ six morphs and three retargeted outfits including Upgraded retain both leg joints through moving, airborne, mounted, mirrored and paused frames (28.828267ms)
+✔ DOM and traversal omit each missing leg and its attachments on every morph without hiding another actor's anatomy (302.035185ms)
+✔ functional and damaged legs replace flesh in DOM and traversal while preserving equipment and using explicit metal feedback (285.675522ms)
+✔ real campaign storage keeps a missing leg during a refused repair, then reloads the committed free reconstruction (53.26273ms)
+✔ actual hunt loader requires the three installed leg images and never falls back to absent natural anatomy (17.954338ms)
+✔ actual hunt body draw suppresses flesh and nets on each missing leg, and draws damaged metal with its real transform (16.91314ms)
+✔ actual hunt leg armour omits missing attachments and wraps installed legs in the reconstruction's silhouette (38.158803ms)
+✔ only this owner's inspected absent or fitted arm produces a clinical visual projection (3.47469ms)
+✔ damage and free repair preserve the same installed arm and never restore natural anatomy (1.868002ms)
+✔ the visual is derived again after save reload, never persisted in an outfit or appearance (17.849811ms)
+✔ anatomical sides are explicit and a descriptor is never inferred from facing or a cosmetic slot (1.002009ms)
+✔ the original clan adaptation keeps its exact six source pieces, without promoting Bionic or Jotun (1.890886ms)
+✔ both reconstruction joints remain attached in locomotion, airborne, mirrored and retargeted poses (4.287184ms)
+✔ DOM and traversal replace one arm only, retain its equipment and never pigment the metal as skin (75.656863ms)
+✔ front armour wraps use the reconstruction silhouette and mounted passes never restore a biological grip (7.961225ms)
+✔ an observed field loss is bound to the inspected owner and exact enabled native encounter (0.967396ms)
+✔ lost anatomy persists across campaign reload while disabled tissue and fitted arms stay visible (6.379033ms)
+✔ DOM and traversal omit each lost arm, its biological grip and attached artwork on both facings without infecting another actor (254.476314ms)
+✔ actual Canvas body and produced-weapon entry points draw no surface on a missing arm and still draw the opposite arm (59.017329ms)
+✔ late modular grips select the same clinical hand and held trophies cannot float on a missing hand (36.966052ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5880.668385

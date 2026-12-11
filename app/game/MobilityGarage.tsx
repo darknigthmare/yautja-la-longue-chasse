@@ -235,7 +235,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
     onCommand={onCommand} onClose={line=>{setCanopySchool(false);setSelected(CANOPY_TRAINING_V262.modelId);setTravelPick(CANOPY_TRAINING_V262.modelId);setMessage(line);}}/>
   : travel&&openWorld ? <HomeworldOpenWorldV225 canopyEquipmentVersionV265={265} key={travel.resume?.runId??travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
      companionArtV251={save.houndsV147?.hounds}
-     playerVisualV246={{appearance:save.appearance,prostheticsVisualV1,armorId:save.loadout.armorId,weaponIds:save.loadout.weaponIds,gearIds:save.loadout.gearIds,gauntletVariantId:save.gauntletV134?.equippedId}}
+     playerVisualV246={{appearance:save.appearance,prostheticsVisualV1,armorId:save.loadout.armorId,weaponIds:save.loadout.weaponIds,gearIds:save.loadout.gearIds,gauntletVariantId:save.gauntletV134?.equippedId,reducedGore:save.settings.reducedGore}}
      immersive knownDiscoveries={openWorld.wilds?.discovered} runId={travel.runId} resume={travel.resume}
      huntsSetupV242={huntsSetupFromSaveV242(save)}
      huntContentSetupV243={huntContentSetupFromSaveV243(save)}

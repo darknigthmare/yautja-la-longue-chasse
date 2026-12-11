@@ -12,7 +12,7 @@ import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTE
 import { solveHunterDreadsV63, solveHunterSideDreadsV145 } from './hunterDreadsV63';
 import { hunterDreadAdornmentLayersV264 } from './hunterDreadAdornmentsV264';
 import { hunterAppearanceHasMask, retargetUserHunterRigFrame, userHunterVariantLayers, USER_HUNTER_BODY_SLOTS,
-  USER_HUNTER_EQUIPMENT_SLOTS, type UserHunterSlot } from './userHunterVariants';
+  USER_HUNTER_EQUIPMENT_SLOTS, type UserHunterSlot, type UserHunterPart } from './userHunterVariants';
 import { mountedGripHandSelections, nativeMountedGripHand } from './mountedGripHands';
 import { hunterMountedBoneVisible, type HunterMountedLayerVisibility } from './hunterMountedPose';
 import { mountedHunterCarryLayers } from './hunterMountedCarry';
@@ -43,13 +43,14 @@ import { markColorV146, markLayerV146, markStrokesV146 } from './hunterMarksArtV
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV139 } from './systems/gauntletRigSpritesV139';
 import { hunterWorldMorphologyV1 } from './hunterWorldMorphologyV1';
 import { userHunterPartChromaticsV250 } from './userHunterPartChromaticsV250';
-import { paintedUserHunterPartV251 } from './userHunterPartCanvasV251';
+import { paintedUserHunterPartV251, drawPaintedUserHunterLayerV251 } from './userHunterPartCanvasV251';
 import { paintedUserHunterFaceV264 } from './userHunterFaceCanvasV264';
 import { decorateHunterFaceRaster } from './hunterFaceDecorations';
 import { composeYautjaFacialRasterV267 } from './facialCanvasV267';
 import { sampleYautjaFaceV267, type YautjaFaceSampleV267 } from './facialPerformanceV267';
 import { hunterFaceSampleV264 } from './hunterFaceAnatomyV264';
 import { biomaskInspectionAllowsUserSlotV1, type HunterInspectionModeV1 } from './hunterBiomaskInspectionV1';
+import { userHunterSourceBitmapV1, type UserHunterSourceRectV1 } from './userHunterSourceRectV1';
 import type { HunterMarkIdV146 } from './systems/hunterCustomizationV146';
 import type { ArmorId, GearId, HunterAppearance, WeaponId } from './types';
 import { playerProstheticDamageFilterV1, playerProstheticLimbLayersV1, playerProstheticLimbLocalMatrixV1, playerProstheticReplacesSurfaceV1, playerMissingLimbForBoneV1,
@@ -69,6 +70,7 @@ export interface TraversalPlayerVisualV246 {
   inspectionKeepClanTentacleV265?: boolean;
   /** Optional expression from the scene clock; static captures use a neutral face. */
   facePerformance?: YautjaFaceSampleV267;
+  reducedGore?: boolean;
 }
 export interface TraversalAvatarLayerV246 {
   id: string; src: string; bone: HunterRigBoneId; matrix: AffineMatrix; z: number;
@@ -77,6 +79,8 @@ export interface TraversalAvatarLayerV246 {
   clip?: readonly (readonly [number, number, number, number])[]; skinPattern?: boolean;
   userPartSlot?: UserHunterSlot;
   userPartVariantId?: string;
+  userPart?: UserHunterPart;
+  sourceRect?: UserHunterSourceRectV1;
   scabbard?: GoldenAngelScabbardLayerV252;
   backpack?: FeralBackpackLayerV253;
   officialEquipment?: HunterOfficialEquipmentLayerV258;
@@ -115,12 +119,12 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
   // Positive selection keeps future equipment slots out of the inspection. It
   // also avoids requesting accessory images or changing the selected anatomy.
   if (visual.inspectionMode === 'biomask') {
-    const user = userHunterVariantLayers(a, frame, maskWorn).filter(layer => biomaskInspectionAllowsUserSlotV1(layer.part.slot));
+    const user = userHunterVariantLayers(a, frame, maskWorn, [], visual.reducedGore ?? false).filter(layer => biomaskInspectionAllowsUserSlotV1(layer.part.slot));
     if (user.length) {
       for (const { part, matrix } of user) {
         if (playerProstheticReplacesSurfaceV1(visual.prostheticsVisualV1, part.slot, part.bone)) continue;
         layers.push({ id: part.id, src: part.src, placement: part.placement,
-          bone: part.bone, matrix, z: part.z, userPartSlot: part.slot, userPartVariantId: part.variantId });
+          bone: part.bone, matrix, z: part.z, userPartSlot: part.slot, userPartVariantId: part.variantId, userPart: part });
       }
     } else {
       const bone = (id: HunterRigBoneId) => relativeBoneMatrix(frame, BIND, id);
@@ -172,7 +176,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
       matrix: multiplyAffine(bone(owner), producedArsenalRigPlacement(tentacle).sourceToRig),
       placement: { x: 0, y: 0, width: tentacle.width, height: tentacle.height }, tentacleV266: tentacle });
   }
-  const user = userHunterVariantLayers(a, frame, maskWorn).filter(layer => !backpack || layer.part.slot !== "backpack");
+  const user = userHunterVariantLayers(a, frame, maskWorn, [], visual.reducedGore ?? false).filter(layer => !backpack || layer.part.slot !== "backpack");
   const grips = mounted ? mountedGripHandSelections(a) : [];
   if (!user.length && a.trophyAdornmentId === 'skull-spine') {
     for (const [index, [part, px, py, x, y, scale]] of ([
@@ -187,6 +191,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
       const grip = grips.find(grip => grip.asset.sourcePartId === layer.part.id)?.asset;
       layers.push({ id: layer.part.id, src: grip?.src ?? layer.part.src, placement: grip?.placement ?? layer.part.placement,
         bone: layer.part.bone, matrix: layer.matrix, z: layer.part.z, userPartSlot: layer.part.slot, userPartVariantId: layer.part.variantId,
+        userPart: grip ? { ...layer.part, src: grip.src, placement: grip.placement, sourceRect: undefined } : layer.part,
         ...userHunterPartChromaticsV250(layer.part.slot, a) });
     }
   } else {
@@ -281,7 +286,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
   }
   // Traversal keeps hands free (reins, controls, climbing); the selected weapons remain visibly stowed.
   for (const carried of mountedHunterCarryLayers(a, scabbard ? weaponIds.filter(id => id !== 'sword') : weaponIds, frame)) layers.push({ id: carried.assetId,
-    src: carried.src, placement: carried.placement, bone: carried.ownerBone, matrix: carried.matrix,
+    src: carried.src, placement: carried.placement, sourceRect: carried.sourceRect, bone: carried.ownerBone, matrix: carried.matrix,
     z: carried.position === 'back' ? 12 : 54, piece: carried.produced ? undefined : 'weapons' });
   for (const [index, id] of gearIds.slice(0, 2).entries()) {
     const offset = { a: 1, b: 0, c: 0, d: 1, e: index ? 24 : -24, f: index ? 7 : 5 };
@@ -394,8 +399,9 @@ export function drawTraversalAvatarV246(g: CanvasRenderingContext2D, visual: Tra
     if (layer.userPartSlot === 'head' && layer.placement) {
       const sample = modularMask ? { ...facePerformance, jawOpen: 0, throatCompression: 0,
         mandibles: { upperLeft: 0, upperRight: 0, lowerLeft: 0, lowerRight: 0 } } : facePerformance;
-      const painted = paintedUserHunterFaceV264(image, { slot: 'head', placement: layer.placement,
-        variantId: layer.userPartVariantId }, a, sample);
+      const painted = paintedUserHunterFaceV264(image, layer.userPart ?? { slot: 'head', placement: layer.placement,
+        variantId: layer.userPartVariantId, sourceRect: layer.sourceRect }, a, sample);
+      if (!painted) { ready--; continue; }
       const { a: aa, b, c, d, e, f } = layer.matrix, p = layer.placement;
       g.save(); g.transform(aa, b, c, d, e, f); g.globalAlpha *= layer.alpha ?? 1;
       g.drawImage(painted, p.x, p.y, p.width, p.height); g.restore();
@@ -446,6 +452,18 @@ export function drawTraversalAvatarV246(g: CanvasRenderingContext2D, visual: Tra
       continue;
     }
     if (layer.scabbard) { drawGoldenAngelScabbardLayerV252(g, layer.scabbard, image); continue; }
+    if (layer.userPart) {
+      if (!drawPaintedUserHunterLayerV251(g, image, { part: layer.userPart, matrix: layer.matrix }, a)) ready--;
+      continue;
+    }
+    if (layer.sourceRect && layer.placement) {
+      const source = userHunterSourceBitmapV1(image, layer.sourceRect);
+      if (!source) { ready--; continue; }
+      const m = layer.matrix, p = layer.placement;
+      g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f); g.globalAlpha *= layer.alpha ?? 1;
+      g.drawImage(source, p.x, p.y, p.width, p.height); g.restore();
+      continue;
+    }
     const chromatics = layer.channel === 'biomask' ? maskChromaticsForAppearanceV131(a)
       : layer.piece ? chromaticsForPieceV146(a, layer.piece) : a.chromaticsV113;
     const colors = layer.channel === 'biomask' ? biomaskZoneColorsV148(a, chromatics?.maskHex ?? null) : pieceZoneColorsV148(a, layer.piece);

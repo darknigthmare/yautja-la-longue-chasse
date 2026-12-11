@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "file": "ADDENDUM_AUDIT_YAUTJA_20261211.xlsx",
+  "sha256": "e955d38b5a1e4fe8b1799b7f156e97652621afdef133658b69b3a34134190dfd",
+  "previousWorkbookSha256": "2229ec5e22f283008edcdb7a5c287f64742d1249a846f72cd13e7c70b9937e70",
+  "editScope": "Constats!B63:E76",
+  "originalContentVerified": [
+    {
+      "sheet": "Priorités",
+      "original_cells": 114,
+      "native_hyperlinks": 10,
+      "values_formulas_links_columns_rows_and_panes_preserved": true
+    },
+    {
+      "sheet": "Constats",
+      "original_cells": 262,
+      "native_hyperlinks": 25,
+      "values_formulas_links_columns_rows_and_panes_preserved": true
+    }
+  ],
+  "effectiveStylesOfAllOriginalCellsPreserved": true,
+  "nativeHyperlinksBefore": 35,
+  "nativeHyperlinksAfter": 39,
+  "newNativeHyperlinks": {
+    "E64": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/329",
+    "E67": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/112bc979b3a87de5b7ec384e0e5aa41f9b524c8a/app/game/data/spidermanSkinnerVariantsV1.json",
+    "E70": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/112bc979b3a87de5b7ec384e0e5aa41f9b524c8a/app/game/data/spidermanSkinnerArsenalV1.json",
+    "E73": "../earth-transaction/EARTH_TRANSACTION_V1.json"
+  },
+  "prioritiesFormulaCachedValue": 10,
+  "prioritiesFormulaText": "COUNT(B9:B18)",
+  "newFormulas": 0,
+  "formulaMutationTest": "Not repeated: no original formula or dependency edited; prior 10→9→10 evidence remains historical.",
+  "recalculatedWithArtifactTool": true,
+  "authoringEngine": "@oai/artifact-tool bundled primary runtime",
+  "nativeExportFix": "Four native hyperlink relationships only; calculation defaults from official helper.",
+  "styleCheck": "passed",
+  "formulaCheck": "passed on edited scope",
+  "worksheetOrderCheck": "passed",
+  "renderedViewsReviewed": [
+    "Before Constats!A48:E60",
+    "After Constats!A63:E76"
+  ],
+  "nativeExcelOpened": false,
+  "historicalValidationPreserved": "VALIDATION_ADDENDUM_20261211.json",
+  "publishedCandidate": null
+}

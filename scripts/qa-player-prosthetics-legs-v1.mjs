@@ -44,9 +44,11 @@ import {solveHunterRig} from './app/game/hunterRig';
 import {solveMountedHunterPose} from './app/game/hunterMountedPose';
 import {playerProstheticsVisualV1,playerProstheticLimbLayersV1} from './app/game/playerProstheticsVisualV1';
 import {transactPlayerProstheticsV1,recordPlayerSevereInjuryV1,playerProstheticsSavePatchV1} from './app/game/systems/playerProstheticsV1';
-import {defaultSave,writeSaveWithStatus,loadSaveWithStatus} from './app/game/save';
+import {defaultSave,writeSaveWithStatus,replaceSaveWithStatus,loadSaveWithStatus} from './app/game/save';
 const owner='2026-12-11T08:00:00.000Z',at='2026-12-11T09:00:00.000Z',key='qa-prosthetic-legs-v1';
-const loadout={armorId:'hunter',weaponIds:[],gearIds:[]};
+// The native compositor expects valid gameplay weapon slots, even in a
+// clinical fixture. An empty array would fabricate an invalid campaign kit.
+const loadout={...defaultSave(owner).loadout,armorId:'hunter',gearIds:[]};
 const presence={kind:'homeworld-interior',buildingId:'clan-lodge',pointId:'medbay-service',inInteractionRange:true};
 const clinicalContext={ownerCreatedAt:owner,now:at,clanMarks:80,isBadBlood:false,presence};
 const sideOf=visual=>visual.legs?.[0]?.slot??visual.missingLegs?.[0];
@@ -60,7 +62,9 @@ function prepare(side,kind='missing',appearance){
     slot:side,source:'boss-finisher',severity:'serious',at},{confirmedSevere:true,protectedEncounter:false}).state;
   const base=defaultSave(owner);return {...base,appearance:appearance??base.appearance,prostheticsV1:state,profile:{...base.profile,clanMarks:80}};
 }
-function seed(side,kind,appearance){localStorage.removeItem(key);const result=writeSaveWithStatus(prepare(side,kind,appearance),localStorage,key);if(!result.persisted)throw Error(result.failure);return result.save;}
+// Choosing a declared initial state is an explicit fixture reset. Ordinary
+// interventions below still use the protected writer without replacement.
+function seed(side,kind,appearance){const result=replaceSaveWithStatus(prepare(side,kind,appearance),localStorage,key);if(!result.persisted)throw Error(result.failure);return result.save;}
 function Traversal({appearance,visual,frame,mounted}){
   const ref=useRef(null);
   useEffect(()=>{let active=true;const paint=()=>{if(!active)return;const g=ref.current.getContext('2d');g.clearRect(0,0,384,512);
@@ -93,8 +97,8 @@ function App(){
   const frame=useMemo(()=>pose==='mounted'?solveMountedHunterPose({appearance,riderScale:1,canvasWidth:384,facing,phase,bodyProfile:false,
     anchors:{saddle:{x:192,y:255},ground:{x:192,y:436},handFront:{x:251,y:210},handBack:{x:230,y:215},footFront:{x:233,y:365},footBack:{x:203,y:370}}}).frame:
     solveHunterRig({pose,facing,phase,speed:pose==='run'?170:0,worldX:64,worldY:70}),[appearance,pose,facing,phase]);
-  useEffect(()=>{window.__legQA={owner:save.createdAt,visual,pose,phase,facing,marks:save.profile.clanMarks,side,kind,
-    dossier:save.prostheticsV1,stored:localStorage.getItem(key),layers:playerProstheticLimbLayersV1(visual,frame).map(x=>({side:x.side,src:x.src,bone:x.bone,matrix:x.matrix}))};},[save,visual,pose,phase,facing,frame]);
+  useEffect(()=>{window.__legQA={owner:save.createdAt,visual,pose,phase,facing,live,marks:save.profile.clanMarks,side,kind,
+    dossier:save.prostheticsV1,stored:localStorage.getItem(key),layers:playerProstheticLimbLayersV1(visual,frame).map(x=>({side:x.side,src:x.src,bone:x.bone,matrix:x.matrix}))};},[save,visual,pose,phase,facing,live,frame]);
   const onCommand=command=>{
     const result=transactPlayerProstheticsV1(save.prostheticsV1,{...clinicalContext,clanMarks:save.profile.clanMarks},command);
     if(!result.ok)return result;
@@ -108,7 +112,8 @@ function App(){
     <label>Côté <select data-qa-side value={side} onChange={e=>setSave(seed(e.target.value,kind,appearance))}><option value='right-leg'>Jambe droite</option><option value='left-leg'>Jambe gauche</option></select></label>
     <label>État initial <select data-qa-kind value={kind} onChange={e=>setSave(seed(side,e.target.value,appearance))}>{['missing','fitted','damaged'].map(k=><option key={k}>{k}</option>)}</select></label>
     <label>Pose <select data-qa-pose value={pose} onChange={e=>setPose(e.target.value)}>{['idle','run','jump','climb','mounted'].map(p=><option key={p}>{p}</option>)}</select></label>
-    <button data-qa-facing onClick={()=>setFacing(f=>-f)}>Retourner</button><button data-qa-live onClick={()=>setLive(v=>!v)}>{live?'Figer':'Animer'}</button>
+    <label>Phase <input data-qa-phase type='number' min='0' max='1' step='any' value={phase} disabled={live} onChange={e=>setPhase(Number(e.target.value))}/></label>
+    <button data-qa-facing onClick={()=>setFacing(f=>-f)}>Retourner</button><button data-qa-live aria-pressed={live} onClick={()=>setLive(v=>!v)}>{live?'Figer':'Animer'}</button>
     <button data-qa-refuse onClick={()=>setRefuse(v=>!v)} aria-pressed={refuse}>Refuser l’écriture</button><button data-qa-lock onClick={()=>setLocked(v=>!v)} aria-pressed={locked}>Suspendre les commandes</button></nav>
     <section className='views'><article data-qa-rig><h2>Rig DOM</h2><div className='frame'><HunterRigPreview appearance={appearance} prostheticsVisualV1={visual}
       armorId={loadout.armorId} weaponIds={[]} gearIds={[]} size={256} rigFrame={frame} pose={pose} phase={phase} facing={facing}
@@ -124,6 +129,9 @@ createRoot(document.getElementById('root')).render(<App/>);`;
 await build({ stdin: { contents: entry, resolveDir: root, loader: "tsx" }, bundle: true, platform: "browser", format: "iife",
   target: "es2022", jsx: "automatic", outfile: resolve(work, "fixture.js"), logLevel: "silent", loader: { ".css": "empty", ".module.css": "empty" },
   define: { "process.env.NODE_ENV": '"production"' } });
+// The delivered fixture no longer needs the compiler service. Releasing it
+// before Chromium keeps the real renderers within the QA host's memory budget.
+stop();
 const html = `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Prothèse · inspection</title><style>
 *{box-sizing:border-box}body{margin:0;background:#111b18;color:#eee9d9;font:15px system-ui}main{padding:24px}h1{font-size:25px}p{color:#bac6be}nav{display:flex;gap:18px;padding:12px;background:#1f3029;align-items:center}select,button{padding:8px;background:#101b16;color:#eee9d9;border:1px solid #6b796b}h2{font-size:16px}.views{display:flex;gap:12px}.frame{position:relative;width:384px;height:512px;background:linear-gradient(135deg,#24382c,#17221c);overflow:hidden}.frame canvas{width:384px;height:512px;display:block}article{width:384px}aside{display:flex;align-items:center;gap:20px;margin-top:12px}</style><div id="root"></div><script src="/fixture.js"></script></html>`;
 const cache = new Map();
@@ -152,12 +160,16 @@ await mkdir(output, { recursive: true });
 let browser;
 try {
   await new Promise(done => server.listen(0, "127.0.0.1", done));
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? process.env.CHROMIUM_EXECUTABLE ?? "/usr/bin/chromium", headless: true,
+  const launch = () => chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? process.env.CHROMIUM_EXECUTABLE ?? "/usr/bin/chromium", headless: true,
     args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
+  browser = await launch();
   report.browser = browser.version();
-  const page = await browser.newPage({ viewport: { width: 1240, height: 900 }, deviceScaleFactor: 1 });
-  page.on("pageerror", error => report.runtimeErrors.push(error.message));
-  page.on("response", response => { if (response.status() >= 400) report.failedRequests.push(new URL(response.url()).pathname); });
+  let page = await browser.newPage({ viewport: { width: 1240, height: 900 }, deviceScaleFactor: 1 });
+  const observePage = target => {
+    target.on("pageerror", error => report.runtimeErrors.push(error.message));
+    target.on("response", response => { if (response.status() >= 400) report.failedRequests.push(new URL(response.url()).pathname); });
+  };
+  observePage(page);
   const ready = async () => {
     await page.waitForFunction(() => {
       const value = JSON.parse(document.querySelector('[data-traversal]')?.getAttribute('data-ready') ?? 'null');
@@ -173,6 +185,41 @@ try {
     assert.equal(await page.locator('[data-qa-rig] [data-prosthesis-leg]').count(), expected);
     assert.equal(Number(await page.locator('[data-traversal]').getAttribute('data-prostheses')), expected);
     assert.deepEqual(JSON.parse(await page.locator('[data-hunt-renderer]').getAttribute('data-missing')), []);
+  };
+  const restartInspection = async (side, morph) => {
+    // Preserve the exact bytes produced by the real writer. A fresh browser
+    // releases native image/Canvas caches that a document reload may retain.
+    await page.waitForFunction(expected => window.__legQA?.side === expected.side
+      && document.querySelector('[data-qa-morph]')?.value === expected.morph
+      && JSON.parse(window.__legQA.stored ?? 'null')?.appearance?.bodyMorphId === expected.morph, { side, morph });
+    const inspection = await page.evaluate(() => {
+      const { pose, phase, facing, live } = window.__legQA;
+      return { pose, phase, facing, live };
+    });
+    const stored = await page.evaluate(() => localStorage.getItem('qa-prosthetic-legs-v1'));
+    const storageState = await page.context().storageState();
+    await browser.close(); browser = await launch();
+    const context = await browser.newContext({ viewport: { width: 1240, height: 900 }, deviceScaleFactor: 1, storageState });
+    page = await context.newPage(); observePage(page);
+    await page.goto('http://127.0.0.1:' + server.address().port, { waitUntil: 'domcontentloaded' });
+    await ready();
+    // View controls are transient, not campaign data. Restore them through the
+    // fixture UI so later morphologies retain the same mirrored running pose.
+    await page.locator('[data-qa-pose]').selectOption(inspection.pose);
+    await page.locator('[data-qa-phase]').fill(String(inspection.phase));
+    if (await page.evaluate(() => window.__legQA.facing) !== inspection.facing) await page.locator('[data-qa-facing]').click();
+    await page.waitForFunction(expected => {
+      const qa = window.__legQA;
+      return qa?.pose === expected.pose && qa.phase === expected.phase && qa.facing === expected.facing && qa.live === false;
+    }, inspection);
+    if (inspection.live) await page.locator('[data-qa-live]').click();
+    await page.waitForFunction(expected => window.__legQA?.live === expected, inspection.live);
+    await ready();
+    assert.deepEqual(await page.evaluate(() => ({ morph: document.querySelector('[data-qa-morph]').value,
+      side: window.__legQA.side, pose: window.__legQA.pose, facing: window.__legQA.facing, live: window.__legQA.live })),
+    { morph, side, pose: inspection.pose, facing: inspection.facing, live: inspection.live });
+    if (!inspection.live) assert.equal(await page.evaluate(() => window.__legQA.phase), inspection.phase);
+    assert.equal(await page.evaluate(() => localStorage.getItem('qa-prosthetic-legs-v1')), stored);
   };
   const capture = async name => {
     const path = resolve(output, name + '.png');
@@ -216,7 +263,9 @@ try {
   for (const side of ['left-leg', 'right-leg']) {
     await page.locator('[data-qa-side]').selectOption(side);
     for (const morph of ['classic', 'elder', 'super', 'feral', 'huntress', 'young']) {
-      await page.locator('[data-qa-morph]').selectOption(morph); await ready();
+      await page.locator('[data-qa-morph]').selectOption(morph); await restartInspection(side, morph);
+      assert.deepEqual(await page.evaluate(() => ({ pose: window.__legQA.pose, facing: window.__legQA.facing, live: window.__legQA.live })),
+        { pose: 'run', facing: -1, live: false });
       assert.equal(await page.locator('[data-qa-rig] [data-prosthesis-leg="' + side + '"]').count(), 3);
       report.tests.push(morph + ': ' + side + ' uses three decoded mechanical segments in DOM, traversal and hunt Canvas.');
     }

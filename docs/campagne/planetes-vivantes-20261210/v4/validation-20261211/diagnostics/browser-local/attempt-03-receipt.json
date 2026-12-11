@@ -1,0 +1,126 @@
+{
+  "status": "failed",
+  "qualifyingFullV4BrowserRun": false,
+  "createdAt": "2026-12-11T13:24:50.260430+00:00",
+  "sourceCommit": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+  "recipeSha256": "5e18755238e41502d73a44483af50b121f166006d67fb0ed2a479f53ba1c63da",
+  "primarySummary": "summary.json",
+  "primarySummarySha256": "ae4b9b5b88c6073bc9eb495ec1ce2fcc413bd5f298d33a8c37edc006709b74ee",
+  "supervisorSha256": "9f721811146fc18adf61aa069e41cced290fec197df243a08ee8cb01a1621838",
+  "partialChecks": 31,
+  "passedCases": [
+    "nivalis-patrol"
+  ],
+  "failedCases": [
+    "ferrum-synth"
+  ],
+  "notExecuted": [
+    "acheron-scout",
+    "ferrum-drone"
+  ],
+  "failure": "Error: locator.isVisible: Target crashed \nCall log:\n\u001b[2m    - checking visibility of getByRole('button', { name: 'Commencer la chasse', exact: true })\u001b[22m\n",
+  "javascriptErrors": 0,
+  "consoleErrors": 0,
+  "missingObservedHttpResources": 0,
+  "crashes": [
+    {
+      "scenario": "ferrum-synth",
+      "at": "2026-12-11T13:22:23.402Z"
+    }
+  ],
+  "screenshots": 6,
+  "sourceSetsAgreeForExecutedCases": true,
+  "limits": [
+    "31 is a partial counter in a failed global run; it is not a qualifying result for all V4 scenes.",
+    "Nivalis alone passed 29 checks, including both native observations and wounds, writer refusal/retry, reload, return, 320px dossier and revisit.",
+    "Ferrum/synth crashed during native entry, before the camp; the two later scenes were not attempted.",
+    "Local proc observations expose Node but not Chromium RSS; cgroup files are unavailable. No OOM cause or gameplay cause is established.",
+    "The temporary directories of both attempted cases were empty and removed.",
+    "The three historical browser recipes were not rerun here after V4; parent assigned them to the independent CI runner."
+  ],
+  "staticCaptureInspection": [
+    "nivalis-patrol/nivalis-patrol-02-observation-1.png: actual observed patrol and existing animal visible with native terrain.",
+    "nivalis-patrol/nivalis-patrol-05-carnet-mobile.png: two independently saved patrol records, no horizontal overflow in the asserted 320px page; labels share the same species name."
+  ],
+  "log": {
+    "path": "/workspace/scratch/4d274cd880e5/planetary-fauna-v4-browser-20261211-03.log",
+    "sha256": "9a44cfff57bcd46ba82e6a15facdbe30c545056b1ea45ae0603ba34bc7b07faa"
+  },
+  "files": [
+    {
+      "path": "ferrum-synth/observed-assets.json",
+      "bytes": 10238,
+      "sha256": "c823ce75de69ad56bb8cdcdc71870e251cc72298c0caa25cb0556256339b417a"
+    },
+    {
+      "path": "ferrum-synth/progress.json",
+      "bytes": 126946,
+      "sha256": "7f8fedc89b77dfa7b04e0238addbd5207bd2d98ac38816a0adf2a2f580bddf25"
+    },
+    {
+      "path": "ferrum-synth/summary.json",
+      "bytes": 126946,
+      "sha256": "7f8fedc89b77dfa7b04e0238addbd5207bd2d98ac38816a0adf2a2f580bddf25"
+    },
+    {
+      "path": "nivalis-patrol/nivalis-patrol-02-observation-0.png",
+      "bytes": 536869,
+      "sha256": "7da468f9ecf84fff1541d9a8eeff1f6c08fb0b3f29be6290601c044202b79d6d"
+    },
+    {
+      "path": "nivalis-patrol/nivalis-patrol-02-observation-1.png",
+      "bytes": 520878,
+      "sha256": "2826a074084f8fe09dbd5303bca154588f69131553af4a6bc7e65f8c3a42282c"
+    },
+    {
+      "path": "nivalis-patrol/nivalis-patrol-03-blessure-0.png",
+      "bytes": 256721,
+      "sha256": "08b0a5e5b9071a5fe60846c042a627ffcb861b21c0d8392b8a2efab07c7faa19"
+    },
+    {
+      "path": "nivalis-patrol/nivalis-patrol-03-blessure-1.png",
+      "bytes": 256103,
+      "sha256": "dc3e01b2c8b7abf10d7cd01560838c71176c509053d943160eabd8f8cf0b3468"
+    },
+    {
+      "path": "nivalis-patrol/nivalis-patrol-04-reprise.png",
+      "bytes": 474769,
+      "sha256": "d34f8fc8f8c8a281ddc0cd6be6592c946c9d715d02836977794c61acd4a10f10"
+    },
+    {
+      "path": "nivalis-patrol/nivalis-patrol-05-carnet-mobile.png",
+      "bytes": 163787,
+      "sha256": "fa4310dfefb59755567af99b87f39c639804b8d0a7f8f4c618385624d64c9314"
+    },
+    {
+      "path": "nivalis-patrol/observed-assets.json",
+      "bytes": 9583,
+      "sha256": "c84cbc9464ed3bf9abf7707f0ab5384bf184cbe0ef4a76426bda9840d5eef191"
+    },
+    {
+      "path": "nivalis-patrol/progress.json",
+      "bytes": 343706,
+      "sha256": "2f2b70fc06ed2fd123b286a3ab348668d15f11228c950a0b390a21a2e8cf1af3"
+    },
+    {
+      "path": "nivalis-patrol/summary.json",
+      "bytes": 343706,
+      "sha256": "2f2b70fc06ed2fd123b286a3ab348668d15f11228c950a0b390a21a2e8cf1af3"
+    },
+    {
+      "path": "observed-assets.json",
+      "bytes": 12376,
+      "sha256": "ce147cec6a10668c2915b3050dd4f192cec77f5aa23ee2d4bcb46d71272f002f"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 366113,
+      "sha256": "ae4b9b5b88c6073bc9eb495ec1ce2fcc413bd5f298d33a8c37edc006709b74ee"
+    },
+    {
+      "path": "supervisor.json",
+      "bytes": 8459,
+      "sha256": "9f721811146fc18adf61aa069e41cced290fec197df243a08ee8cb01a1621838"
+    }
+  ]
+}

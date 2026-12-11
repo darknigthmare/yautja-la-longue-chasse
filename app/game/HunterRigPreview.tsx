@@ -26,7 +26,7 @@ import { containHunterPreview, HUNTER_PREVIEW_CANVAS_BOUNDS, transformHunterPrev
   unionHunterPreviewBounds, type HunterPreviewBounds, type HunterPreviewViewport } from "./hunterRigPreviewFraming";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalOffhandRegistrationV280, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone, producedArsenalCarryDeployment,
-  producedArsenalWristCannonRegistration, producedArsenalWristbladeBone, producedArsenalWristbladeRegistration,
+  producedArsenalWristCannonRegistration, producedArsenalWristbladeBone, producedArsenalWristbladeRegistration, producedArsenalWristbladeReplacesGauntlet,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { PHG_CROSSBOLT_V282, phgCrossboltLoadedMatrixV282 } from "./systems/phgCrossboltV282";
 import { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./systems/huntSystems";
@@ -46,6 +46,8 @@ import { hunterFarGreaveColorPieceV178, pieceForArmorSlotV146 } from "./hunterPi
 import { hunterLaserEmitter, hunterLaserHex, hunterLaserRays } from "./hunterLaserOptics";
 import { HunterMarksOverlayV146, SkinPatternSurfaceV146 } from "./HunterCosmeticOverlaysV146";
 import UserHunterPaintedSurfaceV251 from "./UserHunterPaintedSurfaceV251";
+import UserHunterSourceImageV1 from "./UserHunterSourceImageV1";
+import type { UserHunterSourceRectV1 } from "./userHunterSourceRectV1";
 import { userHunterColorDescriptor } from "./userHunterColors";
 import DecalSurfaceV133 from "./DecalSurfaceV133";
 import { maskChromaticsForAppearanceV131 } from "./hunterChromaticsV113";
@@ -129,6 +131,8 @@ export interface HunterRigPreviewProps {
   style?: CSSProperties;
   label?: string;
   maskWorn?: boolean;
+  /** Saved accessibility preference; explicit optional skins are omitted from every view. */
+  reducedGore?: boolean;
   /** Visual deployment restrictions; the owned loadout is preserved. */
   showArmor?: boolean;
   showGauntlet?: boolean;
@@ -390,12 +394,13 @@ function registeredLayerBase(
   clipPath?: string,
   onError?: () => void,
   onLoad?: () => void,
+  sourceRect?: UserHunterSourceRectV1,
 ): React.ReactNode {
   // Transform a full rig canvas: CSS percentage translations on a small cutout
   // would otherwise change the bone pivot and diverge from the mission canvas.
   if (placement) return <span key={slot} aria-hidden="true" data-rig-placement={slot}
     style={{ ...fullCanvasImage, zIndex, transform: cssMatrix(matrix) }}>
-    <img alt="" data-rig-slot={slot} draggable={false} src={path} onError={onError} onLoad={onLoad} style={{
+    <UserHunterSourceImageV1 slot={slot} src={path} sourceRect={sourceRect} onError={onError} onLoad={onLoad} style={{
       position: "absolute", left: `${placement.x / 256 * 100}%`, top: `${placement.y / 384 * 100}%`,
       width: `${placement.width / 256 * 100}%`, height: `${placement.height / 384 * 100}%`,
       // Registered full-canvas sprites may exceed the rig rectangle. Tailwind's
@@ -442,6 +447,7 @@ export function HunterRigPreview({
   style,
   label,
   maskWorn = hunterAppearanceHasMask(appearance),
+  reducedGore = false,
   showArmor = true,
   showGauntlet = true,
   gauntletOpen = false,
@@ -585,8 +591,8 @@ export function HunterRigPreview({
   const producedBlades = requestedBlades.filter(visual => !hunterLasershotVisualV258(visual) || replacesBackHand);
   const frontBlades = producedBlades.filter(visual => producedArsenalWristbladeBone(visual) === "armFrontLower");
   const backBlades = producedBlades.filter(visual => producedArsenalWristbladeBone(visual) === "armBackLower");
-  const frontBladeHousing = frontBlades.some(visual => modularWeaponKit(visual.id)?.includesHousing);
-  const backBladeHousing = backBlades.some(visual => modularWeaponKit(visual.id)?.includesHousing);
+  const frontBladeHousing = frontBlades.some(visual => producedArsenalWristbladeReplacesGauntlet(visual, bladesExtended ? 1 : 0));
+  const backBladeHousing = backBlades.some(visual => producedArsenalWristbladeReplacesGauntlet(visual, bladesExtended ? 1 : 0));
   const producedLayer = (visual: ProducedArsenalVisual, matrix: AffineMatrix,
     z: number, slot: string, opacity = 1): React.ReactNode => {
     if (!showGauntlet && visual.registration.anchor === "wrist-gauntlet"
@@ -635,9 +641,9 @@ export function HunterRigPreview({
     const registered = multiplyAffine(matrix, fit.registration);
     includeFrameLayer(registered, fit.placement, opacity);
     const base = registeredLayerBase(visual.src, registered, z,
-      slot, undefined, opacity, fit.placement);
+      slot, undefined, opacity, fit.placement, undefined, undefined, undefined, visual.sourceRect);
     return piece ? <HunterEquipmentColorLayer key={slot} src={visual.src} colors={producedArsenalZoneColors(appearance, visual)}
-      chromatics={appearance.chromaticsV113} piece={piece} slot={slot} base={base} placement={fit.placement}
+      chromatics={appearance.chromaticsV113} piece={piece} slot={slot} base={base} placement={fit.placement} sourceRect={visual.sourceRect}
       style={{ zIndex: z, opacity, transformOrigin: "0 0", transform: cssMatrix(registered) }} /> : base;
   };
   let frame = rigFrame ?? solveHunterRig({
@@ -675,7 +681,7 @@ export function HunterRigPreview({
     source => equipmentRecovery.imageFor(source.src));
   const replacedUserSlots = new Set(provisionalEquipment.flatMap(layer => layer.replacesUserSlots));
   const userSourceLayers = mountedBodyProfileLayers(userHunterVariantLayers(appearance, frame, maskWorn,
-    renderedCasterEntry ? [renderedCasterEntry.id] : []), frame, bodyProfile, mountedBodyProfileAmount);
+    renderedCasterEntry ? [renderedCasterEntry.id] : [], reducedGore), frame, bodyProfile, mountedBodyProfileAmount);
   const userLayers = userSourceLayers
     .filter(layer => !playerProstheticReplacesSurfaceV1(prostheticsVisualV1, layer.part.slot, layer.part.bone))
     .filter(layer => {
@@ -965,7 +971,7 @@ export function HunterRigPreview({
               const next = { ...current };
               delete next[layer.part.src];
               return next;
-            }));
+            }), layer.part.sourceRect);
           return <span key={`${layer.renderKey}:retry-${userAssetRetryAttempt}`} data-mounted-body-layer={layer.renderKey}
             style={blending ? { ...fullCanvasImage, mixBlendMode: "plus-lighter", opacity: layer.opacity } : undefined}>
             {layer.part.slot === "head" ? <HunterFaceLayer src={layer.part.src} part={layer.part} placement={layer.part.placement}
@@ -1050,7 +1056,13 @@ export function HunterRigPreview({
           includeFrameLayer(layer.matrix, layer.part.placement, layer.opacity);
           const base = registeredLayerBase(layer.part.src, layer.matrix, layer.part.z,
             `user-variant-${layer.part.slot}`, undefined, blending ? 1 : layer.opacity, layer.part.placement, undefined,
-            () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }));
+            () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }),
+            () => setFailedUserAssets(current => {
+              if (!current[layer.part.src]) return current;
+              const next = { ...current };
+              delete next[layer.part.src];
+              return next;
+            }), layer.part.sourceRect);
           return <span key={layer.renderKey} data-mounted-body-layer={layer.renderKey}
             style={blending ? { ...fullCanvasImage, mixBlendMode: "plus-lighter", opacity: layer.opacity } : undefined}>
             {layer.part.slot === "head" ? <HunterFaceLayer src={layer.part.src} part={layer.part} placement={layer.part.placement}
@@ -1391,7 +1403,8 @@ export function HunterRigPreview({
         // behind the torso, or a belt weapon over the pelvis, without duplication.
         const z = layer.position === "back" ? 17 : 43;
         const image = layer.produced
-          ? registeredLayerBase(layer.src, layer.matrix, z, slot, undefined, undefined, layer.placement)
+          ? registeredLayerBase(layer.src, layer.matrix, z, slot, undefined, undefined, layer.placement,
+            undefined, undefined, undefined, layer.sourceRect)
           : registeredLayer(layer.src, layer.matrix, z, slot, undefined, undefined, layer.placement);
         includeFrameLayer(layer.matrix, layer.placement);
         return <span key={layer.equipmentId} style={{ display: "contents" }} data-mounted-carry={layer.position}

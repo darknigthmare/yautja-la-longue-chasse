@@ -51,6 +51,7 @@ test('actual briefing frame returns before AI, elapsed, objective and checkpoint
   const runtime={alive:true,assetsLoaded:true,openingActive:true,lastTime:0,accumulator:.1,lastUiPush:0,frameId:0,lastObservedPaused:false,
     game,input,context:{},mission:{},loadout:{},appearance:{},runtimeAppearance:{},assets:{},encounterRun:3,deviceScale:1,
     nativeBoardingInputRefV13:{current:null},nativeDecisionNotifiedV13:false,window:{},
+    firstPersonPresentationRefV1:{current:{mode:'classic',pointer:null}},
     fieldMotionPreference:{matches:false},externallyPausedRef:{current:false},frozenHeavyWear:undefined,frozenBoardingDecksV16:null,
     lastRenderedAnatomicalTraumaV1:undefined,frozenProstheticsVisualV1:null,playerProstheticsForAnatomicalTraumaV1,
     pollGamepad:()=>null,huntDialogRef:{current:null},navigateHuntDialogWithGamepad:()=>{},

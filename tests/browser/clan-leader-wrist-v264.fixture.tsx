@@ -70,7 +70,7 @@ function Fixture() {
       const socket = selected ? transformPoint(relativeBoneMatrix(actual, bind, owner), selected.registration.rigPivot) : null;
       const draws = (window as unknown as { traversalDrawsV264: DrawRecord[] }).traversalDrawsV264;
       setEvidence({ body, view, readiness, owner, socket, selected: selected?.registration,
-        layers: layers.filter(layer => layer.tentacleV264).map(layer => ({ id: layer.id, bone: layer.bone, matrix: layer.matrix })),
+        layers: layers.filter(layer => layer.tentacleV266).map(layer => ({ id: layer.id, bone: layer.bone, matrix: layer.matrix })),
         carried: mountedHunterCarryLayers(appearance, weaponIds, actual).map(layer => layer.assetId),
         draws });
       const awaitingTentacle = weaponIds.length && selected?.registration.wristSide === "right"

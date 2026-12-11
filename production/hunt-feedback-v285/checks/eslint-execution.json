@@ -1,0 +1,62 @@
+[
+  {
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "--format",
+      "json",
+      "app/game/ConservationPanelV112.tsx",
+      "app/game/ConservationSpecimenV271.tsx",
+      "app/game/HunterPieceForgeV146.tsx",
+      "app/game/systems/harvestInventoryV112.ts"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "outputBytes": 77763
+  },
+  {
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "--format",
+      "json",
+      "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+      "app/game/systems/huntTrophySpriteDataV284.ts",
+      "app/game/systems/huntTrophySpriteDataV285.ts",
+      "app/game/systems/hunterCustomizationPersistenceV146.ts"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "outputBytes": 1078
+  },
+  {
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "--format",
+      "json",
+      "scripts/qa-hunt-trophy-conservation-v285.mjs",
+      "tests/browser/hunt-trophy-conservation-v285.fixture.jsx",
+      "tests/browser/hunt-trophy-hellhound-v285.mjs",
+      "tests/helpers/huntTrophyConservationV285.mjs"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "outputBytes": 1073
+  },
+  {
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "--format",
+      "json",
+      "tests/hunt-corpse-source-work-points-v284.test.mjs",
+      "tests/hunt-trophy-conservation-v285.test.mjs",
+      "tests/hunt-trophy-sprite-art-v284.test.mjs",
+      "tests/trophy-conservation-presentation-v271.test.mjs"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "outputBytes": 1074
+  }
+]

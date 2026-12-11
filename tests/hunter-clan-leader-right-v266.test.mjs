@@ -35,7 +35,15 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
 stop();
 const loaded = { exports: {} };
 runInNewContext(bundle.outputFiles[0].text, { module: loaded, exports: loaded.exports, require: createRequire(import.meta.url),
-  TextEncoder, TextDecoder, URL, document: { baseURI: "https://native-render-fixture.invalid/" } });
+  TextEncoder, TextDecoder, URL, document: {
+    baseURI: "https://native-render-fixture.invalid/",
+    // Dimensioned markers verify native geometry; absent pixel access uses the
+    // renderer's existing fallback without claiming to sample any pigments.
+    createElement(tag) {
+      assert.equal(tag, "canvas");
+      return { width: 0, height: 0, getContext(kind) { assert.equal(kind, "2d"); return null; } };
+    },
+  } });
 const m = loaded.exports;
 const identity = () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
 const image = (id, width = 256, height = 384) => ({ id, src: id, width, height, naturalWidth: width, naturalHeight: height });
@@ -126,7 +134,7 @@ test("V266 copies the raw V265 source pins before the exact PR318 rigid right ad
   assert.equal(m.hunterOfficialArsenalLinksV251("official-v181-arme-exalted-dual-swords").length, 0);
   const editionReferences = ["arme-phganubis-anubis-eye-of-ra", "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames"];
   const retained = m.hunterOfficialArsenalReferenceLinksV264().filter(link => editionReferences.includes(link.referenceId));
-  assert.deepEqual(retained.map(link => link.referenceId).sort(), [...editionReferences].sort());
+  assert.deepEqual(clean(retained.map(link => link.referenceId).sort()), [...editionReferences].sort());
   assert.equal(retained.length, 2);
   assert.ok(retained.every(link => link.entry.id !== C.modelId && link.entry.id !== "exalted-dual-swords-phg"));
 });
@@ -173,7 +181,7 @@ test("invalid fields and duplicate specs fail closed; shoulder references cannot
     const slot = "epaule-" + side;
     assert.equal(m.hunterOfficialArsenalReferenceLinksV266([model], [{ ...spec, referenceId: id, slot }]).length, 0,
       "the wrist adapter cannot impersonate the independently measured shoulder socket");
-    assert.deepEqual(m.hunterOfficialArsenalLinksV251(id).map(link => link.entry.id), [C.modelId]);
+    assert.deepEqual(clean(m.hunterOfficialArsenalLinksV251(id).map(link => link.entry.id)), [C.modelId]);
     const shoulder = m.applyHunterOfficialVariantV181(base, id, C.modelId);
     assert.equal(shoulder.clanLeaderTentacleMountV264, undefined);
     assert.equal(shoulder.clanLeaderTentacleMountV265, side === "gauche" ? "shoulder-left" : "shoulder-right");

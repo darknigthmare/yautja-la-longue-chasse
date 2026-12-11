@@ -24,6 +24,11 @@ test("boss receipts keep original impact indices and exclude damage to a separat
   const state=fresh(),hits=[body(0),{damage:20,weapon:"blade",target:"shoulderGun"},body(40,"plasma"),body(20)],receipts=[];
   const result=b.stepIslesBossV1(rules,state,{...input(hits),onHitApplied:(...args)=>receipts.push(args)},.05);
   assert.deepEqual(receipts,[[2,600,590],[3,590,585]]);
+  assert.deepEqual(result.appliedHitsV284,[
+    {index:1,target:"shoulderGun",healthBefore:150,healthAfter:130},
+    {index:2,target:"body",healthBefore:600,healthAfter:590},
+    {index:3,target:"body",healthBefore:590,healthAfter:585},
+  ],"the shared contact ledger retains both part and body impacts exactly once");
   assert.equal(result.state.parts.shoulderGun,130);
   assert.equal(result.state.health,585);
   assert.equal(state.health,600,"receipts observe resolved cloned state, not a second health owner");
@@ -60,8 +65,9 @@ test("without a callback native boss state and events remain byte-identical to t
       const hits=frame%17===0?[body(23)]:frame%29===0?[{damage:35,weapon:"plasma",target:"shoulderGun"}]:[];
       const data={...input(hits),moving:frame%3===0,cloaked:frame%5===0,hunter:{x:100+frame%40,y:-4+(frame%11===0?2:0),z:200}};
       const previous=old.stepIslesBossV1(rules,a,data,.05),actual=b.stepIslesBossV1(rules,current,data,.05);
-      assert.deepEqual(actual,previous,`${id} frame ${frame}`);
-      assert.equal(JSON.stringify(actual),JSON.stringify(previous),`${id} serialized frame ${frame}`);
+      const {appliedHitsV284,...native}=actual;
+      assert.deepEqual(native,previous,`${id} frame ${frame}`);
+      assert.equal(JSON.stringify(native),JSON.stringify(previous),`${id} serialized frame ${frame}`);
       a=previous.state;current=actual.state;
     }
   }

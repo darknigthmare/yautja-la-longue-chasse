@@ -3,22 +3,22 @@
   "reviewedOn": "2026-12-11",
   "note": "Coverage of the current project resources and documented references; no claim of official RGB or franchise-wide completeness.",
   "totals": {
-    "palettes": 923,
-    "sourceSamples": 3869,
-    "distinctHexPigments": 25520,
-    "distinctTripletHexPigments": 9126,
-    "supplementaryPigmentSwatches": 20519,
-    "modularCharacters": 83,
-    "modularParts": 2460,
-    "colorSlotBindings": 57,
-    "producedArsenalModels": 235,
-    "documentedReferences": 357,
-    "documentedSources": 214,
-    "referencesWithPalette": 289,
+    "palettes": 936,
+    "sourceSamples": 4065,
+    "distinctHexPigments": 26510,
+    "distinctTripletHexPigments": 9431,
+    "supplementaryPigmentSwatches": 22007,
+    "modularCharacters": 89,
+    "modularParts": 2646,
+    "colorSlotBindings": 59,
+    "producedArsenalModels": 242,
+    "documentedReferences": 363,
+    "documentedSources": 216,
+    "referencesWithPalette": 295,
     "referencesWithoutReviewedPigment": 68
   },
   "byOrigin": {
-    "user-reference": 90,
+    "user-reference": 96,
     "phg": 270,
     "film": 52,
     "animated-film": 9,
@@ -26,26 +26,36 @@
     "comic": 103,
     "novel": 1,
     "clan": 20,
-    "produced-arsenal": 242,
+    "produced-arsenal": 249,
     "project-archive": 102,
     "licensed-fan-film": 3,
     "licensed-figure": 14,
     "licensed-game": 9
   },
   "inputSha256": {
-    "app/game/data/yautjaColorLibrary.json": "7aa9d9d93e1bcd7a98abbe7f4b1a7989c5deed207bcd9ce0a6693c397861808e",
+    "app/game/data/yautjaColorLibrary.json": "293030e96f97028805ed2f8b80cf492273eaae956f3759dc1c52aa6416954cc1",
     "app/game/data/yautjaArchiveColorPalettes.json": "90a9ac8b2db9f16b1c385013ffc92d853009d6b91d00d8d4c178dcd959c11365",
-    "app/game/data/yautjaArsenalColorPalettesV285.json": "cc00307bcf5a8f60dbf5cab9759500740693657a60978a170bfbfd52e1ad3f20",
+    "app/game/data/yautjaArsenalColorPalettesV285.json": "833fd864b58bb76ce07595ef686c6dcb6439e47538e5f4b9aca3f8b59f9b07f0",
     "app/game/data/yautjaColorSources.json": "484ddfaa44463173e9093642e0182a9696f20cbc0324031a73ee23bb6f43f1bd",
-    "app/game/data/yautjaExtendedPigments.json": "95f138c5e3b11349e011f13d09a3e7d2089ee691c7fa17b9a42c2d08ab4e41d6",
+    "app/game/data/yautjaExtendedPigments.json": "3a11b5a2144a628ab9002f12768a9674af0a866cb4017183ec0ea34849583f76",
     "app/game/data/yautjaPhgColorContinuation.json": "8ef829ebeafe3c9b7f3f6f34825f320407d7429f765619c4c664afbaefbe4dc1",
     "app/game/data/yautjaExpandedUniverseColorContinuation.json": "f268017bee1788f3d922b02c15eeb2d171f666d111edcd044b9adfa45c934234",
     "app/game/data/yautjaColorReferenceLinks.json": "09291fd5c81a6091c6e27e6b32d598a22e393057e8e1c04fa1eda4370c8a515a",
-    "app/game/data/userHunterVariants.json": "bbd505ab56997ee7db7d476b8592672af86026f93f206ade3b39c26651ea6442",
-    "app/game/data/producedArsenal.json": "ed7ed7c02f69b101e44ca6fdfdf02c0981251452d02382ea4eaf6caedd2b12f5",
+    "app/game/data/userHunterVariants.json": "aaf7c4756dfc21827b4f2c43cc0bb25f6949a005e5d4d87b13152d8cb6e5620e",
+    "app/game/data/producedArsenal.json": "6f6d85e3dee26cd738b89e554aa381d13a8108119550072dec1d85c5cecc3d73",
     "app/game/hunterColorCatalog.ts": "83d9f561a71904d6c55924af707355cc790632cb93845234d766aa973117d24c",
     "app/game/hunterLore.ts": "ebdc28324dcee3885fd95776ae304245048d64058c0093ef6eb56070b5e87c0a",
-    "app/game/hunterSkinTones.ts": "cc4142a6aa570a13564e3f5eec793128756ec4a61129caaaf01f4d02e85f5f26"
+    "app/game/hunterSkinTones.ts": "ce6af68185b0ac609340c9bfb685fcbb65aa5ea31a8bc357205f4d6c4e8e312d",
+    "app/game/data/spidermanSkinnerVariantsV1.json": "37a1245a21aaf5c71876a4d4006932cc1fa30dff89fc92c0f6f5b152c8160c21",
+    "app/game/data/spidermanSkinnerArsenalV1.json": "6bc13034ba3596278080c0f17cc0038d28ec72ad35d635610407d3e61ca18032",
+    "public/assets/comics/spiderman-skinner/manifest.json": "f95f1f6590f9f050be24592363cdc850d29a9c398cb54ea20408b6435a0ea429",
+    "app/game/userHunterSourceRectV1.ts": "653f80a78520164676fcd59f94b1822c72692e7b92378e46aeac92f0d0684bc1",
+    "app/game/userHunterVariants.ts": "ad2200de7e378b42170085a71561ace28e26f7761fb7279cc3c1361ab67e76d4",
+    "app/game/producedArsenal.ts": "a748de0a33d099da646fc730021707c88ed133cdd7ee32d19e4a4349e8607428",
+    "app/game/userHunterColors.ts": "3903388f41be839bd3da1471e8e55d125c98bf44712f798aca2de23faa59ac62",
+    "production/yautja-colors-20261207/sampling-receipt.json": "f0880383bf371c3d1a1db5e2b3036ce121e21ca72a88175fde9df38f1761080a",
+    "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json": "3aa325006a65b4b28671b6ce8e264f798075bad1fd0792a22ba0ed3c08600a5a",
+    "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json": "dbfd83a8fa8bf3a15f275511ab297fd481831e75e3e7650e728556bd68a3f8f0"
   },
   "palettes": [
     {
@@ -1564,6 +1574,116 @@
       "supplementaryPigmentCount": 108,
       "referenceIds": [
         "user-palette-observations-bone-crown"
+      ]
+    },
+    {
+      "id": "user-observations-upgraded",
+      "label": "Assassin / Upgraded · The Predator (2018)",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads"
+      ],
+      "sampleCount": 16,
+      "supplementaryPigmentCount": 111,
+      "referenceIds": [
+        "user-palette-observations-upgraded"
+      ]
+    },
+    {
+      "id": "user-spiderman-hunter-01",
+      "label": "Chasseur 01 — Predator vs Spider-Man",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads",
+        "biomask",
+        "armor",
+        "outfit"
+      ],
+      "sampleCount": 31,
+      "supplementaryPigmentCount": 229,
+      "referenceIds": [
+        "user-palette-spiderman-hunter-01"
+      ]
+    },
+    {
+      "id": "user-spiderman-hunter-02",
+      "label": "Chasseur 02 — Predator vs Spider-Man",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads",
+        "biomask",
+        "armor",
+        "outfit"
+      ],
+      "sampleCount": 31,
+      "supplementaryPigmentCount": 219,
+      "referenceIds": [
+        "user-palette-spiderman-hunter-02"
+      ]
+    },
+    {
+      "id": "user-spiderman-hunter-03",
+      "label": "Chasseur 03 — Predator vs Spider-Man",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads",
+        "biomask",
+        "armor",
+        "outfit"
+      ],
+      "sampleCount": 31,
+      "supplementaryPigmentCount": 249,
+      "referenceIds": [
+        "user-palette-spiderman-hunter-03"
+      ]
+    },
+    {
+      "id": "user-spiderman-skinner",
+      "label": "Skinner — Bad Blood",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads",
+        "biomask",
+        "armor",
+        "outfit"
+      ],
+      "sampleCount": 41,
+      "supplementaryPigmentCount": 316,
+      "referenceIds": [
+        "user-palette-spiderman-skinner"
+      ]
+    },
+    {
+      "id": "user-spiderman-skinner-rat-outfit",
+      "label": "Skinner — tenue en peaux de rats",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads",
+        "armor",
+        "outfit"
+      ],
+      "sampleCount": 36,
+      "supplementaryPigmentCount": 286,
+      "referenceIds": [
+        "user-palette-spiderman-skinner-rat-outfit"
       ]
     },
     {
@@ -8205,7 +8325,7 @@
       "evidence": "sampled-game-art",
       "channels": [],
       "sampleCount": 2,
-      "supplementaryPigmentCount": 5,
+      "supplementaryPigmentCount": 10,
       "referenceIds": []
     },
     {
@@ -8733,7 +8853,7 @@
       "evidence": "sampled-game-art",
       "channels": [],
       "sampleCount": 2,
-      "supplementaryPigmentCount": 5,
+      "supplementaryPigmentCount": 10,
       "referenceIds": []
     },
     {
@@ -8766,6 +8886,83 @@
       "evidence": "sampled-game-art",
       "channels": [],
       "sampleCount": 2,
+      "supplementaryPigmentCount": 16,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-city-neca-short-mount-study-v261",
+      "label": "City Hunter — étude du canon à support court",
+      "origin": "produced-arsenal",
+      "family": "plasma-caster",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-spiderman-hunter-01-wristblades",
+      "label": "Doubles lames — Chasseur 01",
+      "origin": "produced-arsenal",
+      "family": "wristblades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 3,
+      "supplementaryPigmentCount": 17,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-spiderman-hunter-02-multiblade",
+      "label": "Lame multiple — Chasseur 02",
+      "origin": "produced-arsenal",
+      "family": "heavy-melee",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 8,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-spiderman-hunter-03-polearm",
+      "label": "Lance à roue de lames — Chasseur 03",
+      "origin": "produced-arsenal",
+      "family": "polearm",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 2,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-spiderman-skinner-sword",
+      "label": "Épée droite — Skinner",
+      "origin": "produced-arsenal",
+      "family": "sword",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 6,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-spiderman-skinner-wristblade",
+      "label": "Lame de gantelet — Skinner",
+      "origin": "produced-arsenal",
+      "family": "wristblades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 2,
+      "supplementaryPigmentCount": 10,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-spiderman-skinner-curved-hand-blade",
+      "label": "Lame courbe de main — Skinner",
+      "origin": "produced-arsenal",
+      "family": "sword",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
       "supplementaryPigmentCount": 9,
       "referenceIds": []
     },
@@ -19841,6 +20038,90 @@
         "user-observations-bone-crown"
       ],
       "sourceUrl": "/assets/user-variants/observations-bone-crown-ref.webp",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-observations-upgraded",
+      "name": "Assassin / Upgraded · The Predator (2018)",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-observations-upgraded"
+      ],
+      "sourceUrl": "/assets/user-variants/observations-upgraded/full.png",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-spiderman-hunter-01",
+      "name": "Chasseur 01 — Predator vs Spider-Man",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-spiderman-hunter-01"
+      ],
+      "sourceUrl": "/assets/comics/spiderman-skinner/hunter-01-full-v3.png",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-spiderman-hunter-02",
+      "name": "Chasseur 02 — Predator vs Spider-Man",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-spiderman-hunter-02"
+      ],
+      "sourceUrl": "/assets/comics/spiderman-skinner/hunter-02-full-v2.png",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-spiderman-hunter-03",
+      "name": "Chasseur 03 — Predator vs Spider-Man",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-spiderman-hunter-03"
+      ],
+      "sourceUrl": "/assets/comics/spiderman-skinner/hunter-03-full-v2.png",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-spiderman-skinner",
+      "name": "Skinner — Bad Blood",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-spiderman-skinner"
+      ],
+      "sourceUrl": "/assets/comics/spiderman-skinner/skinner-full-v3.png",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-spiderman-skinner-rat-outfit",
+      "name": "Skinner — tenue en peaux de rats",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-spiderman-skinner-rat-outfit"
+      ],
+      "sourceUrl": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full-v2.png",
       "evidence": "authored-asset-not-certified",
       "officialColorCertification": false
     }

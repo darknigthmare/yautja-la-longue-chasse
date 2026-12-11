@@ -5,6 +5,7 @@ import type { HunterAppearance, WeaponId } from "./types";
 import { CLAN_LEADER_TENTACLE_V264 } from "./hunterClanLeaderTentacleV266";
 import { hunterWeaponIsCarried } from "./systems/huntSystems";
 import { clanLeaderShoulderSelectedV265 } from "./hunterClanLeaderTentacleV265";
+import type { UserHunterSourceRectV1 } from "./userHunterSourceRectV1";
 
 export interface MountedWeaponCarryLayer {
   readonly equipmentId: WeaponId;
@@ -17,6 +18,7 @@ export interface MountedWeaponCarryLayer {
   /** Source pixels and their ordinary arsenal scale are preserved. */
   readonly placement: ProducedArsenalBounds;
   readonly sourceBounds: ProducedArsenalBounds;
+  readonly sourceRect?: UserHunterSourceRectV1;
   readonly matrix: AffineMatrix;
   readonly sourceScale: number;
   readonly attachment: RigPoint;
@@ -80,7 +82,9 @@ export function mountedHunterCarryLayers(appearance: HunterAppearance, weaponIds
       e: attachment.x - (cosine * center.x - sine * center.y) * scale,
       f: attachment.y - (sine * center.x + cosine * center.y) * scale };
     return [{ equipmentId, assetId, src, position, ownerBone, state, produced: !!visual,
-      placement: { x: 0, y: 0, width, height }, sourceBounds: bounds,
+      placement: visual?.sourceRect ? { x: visual.sourceRect.x, y: visual.sourceRect.y,
+        width: visual.sourceRect.width, height: visual.sourceRect.height } : { x: 0, y: 0, width, height },
+      sourceRect: visual?.sourceRect, sourceBounds: bounds,
       matrix: multiplyAffine(frame.bones[ownerBone], local), sourceScale: scale,
       attachment: transformPoint(frame.bones[ownerBone], attachment) }];
   });

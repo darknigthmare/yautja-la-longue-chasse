@@ -5,6 +5,7 @@ import { validateShipInteriorPlanV5, type ShipInteriorPlanV5 } from "./shipInter
 import type { BiomeId, ExplorationProgress, MissionId } from "../types";
 import { validateHuntAuthoredSceneV1, validateHuntCustomRestrictionsV1,
   type HuntAuthoredSceneV1, type HuntCustomRestrictionsV1 } from './huntAuthoredObjectivesV1';
+import { validateEarthPowerGridV1, type EarthPowerGridV1 } from './earthPowerGridV1';
 import { applyExplorationWorld } from "./explorationRegions";
 import {
   WORLD_BLUEPRINTS_BY_BIOME,
@@ -109,7 +110,7 @@ export interface HuntCustomBackdropV1 {
   /** World-space limits of the interior; its arrival/extraction stay outside. */
   cavernSpan?: { x: number; width: number; exterior: HuntCustomOpenAirBackdropVariantV1 };
   /**
-   * Optional panorama under `public/game/` (`/game/…​.png|webp|jpg`). When it
+   * Optional panorama under `public/game/` or `public/assets/` (`.png|webp|jpg`). When it
    * loads it is drawn (tiled, horizontal parallax) instead of the variant's
    * code drawing; when it is absent or fails to load the code drawing is used.
    */
@@ -345,6 +346,8 @@ export interface HuntCustomLevelV1 {
   authoredScene?: HuntAuthoredSceneV1;
   /** Optional historical/mission capability limits, enforced at native inputs. */
   restrictions?: HuntCustomRestrictionsV1;
+  /** Optional Earth city network; explicitly bound devices only, persisted with the hunt. */
+  powerGridV1?: EarthPowerGridV1;
 }
 
 /** The recruited mount that carries the hunter in a level's mount zones (see homeworldHuntMountV1.ts). */
@@ -418,7 +421,7 @@ function campaignGeometryIds(): ReadonlySet<string> {
   return ids;
 }
 
-const BACKDROP_IMAGE_PATTERN = /^\/game\/[a-z0-9][a-z0-9/_-]*\.(?:png|webp|jpg)$/;
+const BACKDROP_IMAGE_PATTERN = /^\/(?:game|assets)\/[a-z0-9][a-z0-9/_-]*\.(?:png|webp|jpg)$/;
 const nonEmptyText = (value: unknown, max: number): boolean =>
   typeof value === "string" && value.trim().length > 0 && value.length <= max;
 
@@ -737,7 +740,7 @@ export function validateHuntCustomLevelV1(
       }
       if (backdrop.image !== undefined && (typeof backdrop.image !== "string" ||
         !BACKDROP_IMAGE_PATTERN.test(backdrop.image) || backdrop.image.includes(".."))) {
-        errors.push("backdrop image must be a /game/… .png, .webp or .jpg path");
+        errors.push("backdrop image must be a /game/… or /assets/… .png, .webp or .jpg path");
       }
       if (backdrop.imageParallax !== undefined && !(typeof backdrop.imageParallax === "number" &&
         backdrop.imageParallax >= 0 && backdrop.imageParallax <= 1)) {
@@ -792,6 +795,9 @@ export function validateHuntCustomLevelV1(
     return errors;
   }
   const world = raw as unknown as WorldBlueprint;
+  errors.push(...validateEarthPowerGridV1(level.powerGridV1, world,
+    isRecord(level.terrain) && Array.isArray(level.terrain.primitives)
+      ? level.terrain.primitives.filter(isRecord).map(item => item.id as string) : []));
   if (isRecord(interior) && typeof interior.width === "number" && interior.width !== world.width)
     errors.push("shipInterior width must match physical WorldBlueprint width");
   // HuntCanvas reads the track surface under the hunter every frame; an empty list crashes its first step.
@@ -1023,7 +1029,8 @@ export function huntCustomLevelFingerprintV1(level: HuntCustomLevelV1): string {
   // Absent extensions add no bytes: legacy saved level fingerprints stay exact.
   const authoredExtension = level.authoredScene || level.restrictions
     ? `\n${stableJson({ authoredScene: level.authoredScene, restrictions: level.restrictions })}` : '';
-  const text = `${level.id}\n${stableJson(geometry)}${extensions}${interiorExtension}${skullExtension}${authoredExtension}`;
+  const powerExtension = level.powerGridV1 ? `\n${stableJson({ powerGridV1: level.powerGridV1 })}` : '';
+  const text = `${level.id}\n${stableJson(geometry)}${extensions}${interiorExtension}${skullExtension}${authoredExtension}${powerExtension}`;
   let a = 0x811c9dc5, b = 0x01000193;
   for (let index = 0; index < text.length; index += 1) {
     const code = text.charCodeAt(index);

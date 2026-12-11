@@ -7,14 +7,16 @@ import { conceptBiomaskV133 } from "./conceptBiomasksV133";
 import { drawBiomaskDamageV1 } from "./biomaskPresentationV1";
 import { hunterMaskThumbnailPath } from "./hunterVisuals";
 import { USER_HUNTER_PARTS, userHunterPartOwnerName } from "./userHunterVariants";
+import { userHunterSourceBitmapV1, type UserHunterSourceRectV1 } from "./userHunterSourceRectV1";
 
-export interface BiomaskWorkshopIdentityV2 { label: string; source: string | null; detail: string }
+export interface BiomaskWorkshopIdentityV2 { label: string; source: string | null; detail: string; sourceRect?: UserHunterSourceRectV1 }
 
 /** Resolve the saved identity against existing art; unknown IDs never borrow a
  * different mask. The preview is a model view, not an item present on the bench. */
 export function biomaskWorkshopIdentityV2(maskId: string): BiomaskWorkshopIdentityV2 {
   const part = USER_HUNTER_PARTS.find(value => value.id === maskId && value.slot === "mask");
-  if (part) return { label: part.name, source: part.src, detail: userHunterPartOwnerName(part) };
+  if (part) return { label: part.name, source: part.src, detail: userHunterPartOwnerName(part),
+    ...(part.sourceRect ? { sourceRect: part.sourceRect } : {}) };
   const edition = findBiomaskEdition(maskId);
   if (edition) return { label: edition.label, source: edition.face, detail: edition.editionLabel };
   const reference = REFERENCE_BIOMASKS_V62.find(value => value.id === maskId);
@@ -33,6 +35,7 @@ export default function BiomaskWorkshopPreviewV2({ identity, condition, lost }: 
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "unavailable">(identity.source ? "loading" : "unavailable");
+  const sourceRectKey = JSON.stringify(identity.sourceRect ?? null);
   useEffect(() => {
     const target = canvas.current, context = target?.getContext("2d");
     if (!target || !context || !identity.source) return;
@@ -41,13 +44,18 @@ export default function BiomaskWorkshopPreviewV2({ identity, condition, lost }: 
     source.onload = () => {
       if (!active) return;
       try {
+        const rect = JSON.parse(sourceRectKey) as UserHunterSourceRectV1 | null;
+        const viewport = rect ? userHunterSourceBitmapV1(source, rect) : source;
+        if (!viewport) throw new Error("Incompatible source viewport");
+        const viewportWidth = rect?.width ?? source.naturalWidth;
+        const viewportHeight = rect?.height ?? source.naturalHeight;
         const raster = document.createElement("canvas");
-        const scale = Math.min(1, 512 / Math.max(source.naturalWidth, source.naturalHeight));
-        raster.width = Math.max(1, Math.round(source.naturalWidth * scale));
-        raster.height = Math.max(1, Math.round(source.naturalHeight * scale));
+        const scale = Math.min(1, 512 / Math.max(viewportWidth, viewportHeight));
+        raster.width = Math.max(1, Math.round(viewportWidth * scale));
+        raster.height = Math.max(1, Math.round(viewportHeight * scale));
         const read = raster.getContext("2d", { willReadFrequently: true });
         if (!read) throw new Error("Canvas unavailable");
-        read.drawImage(source, 0, 0, raster.width, raster.height);
+        read.drawImage(viewport, 0, 0, raster.width, raster.height);
         const rgba = read.getImageData(0, 0, raster.width, raster.height).data;
         let left = raster.width, right = 0, top = raster.height, bottom = 0;
         for (let y = 0; y < raster.height; y++) for (let x = 0; x < raster.width; x++) {
@@ -69,7 +77,7 @@ export default function BiomaskWorkshopPreviewV2({ identity, condition, lost }: 
     source.onerror = () => { if (active) setStatus("unavailable"); };
     source.src = identity.source;
     return () => { active = false; source.onload = null; source.onerror = null; };
-  }, [condition, identity.source]);
+  }, [condition, identity.source, sourceRectKey]);
 
   return <div data-biomask-workshop-preview={status} data-unavailable={lost || undefined}>
     <canvas ref={canvas} width={280} height={264} role="img" aria-label={`${identity.label} · vue du modèle enregistré${lost ? ", équipement indisponible" : ""}`} />

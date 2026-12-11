@@ -56,6 +56,11 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
   export function nativePointerDownV4(game, loadout, appearance, input, event) {
     const useCallback = callback => callback;
     const assetsReady = true;
+    // This support scenario uses the native lateral view and the actual
+    // equipped weapon; the copied pointer callback still selects its action.
+    const firstPersonModeV1 = "classic", firstPersonGearV1 = null;
+    const weapon = equippedWeapon(loadout, game.player.activeWeaponSlot);
+    const weaponGameplay = resolveWeaponModelGameplay(weapon.id, selectedProducedArsenal(appearance, weapon.id)?.id);
     const missionOpeningActiveRef = {current: false}, inputRef = {current: input};
     const scoutTargetActionRefV4 = {current: request => requestHuntScoutTargetV4(game, loadout, appearance, request)};
     ${pointerDeclarations}

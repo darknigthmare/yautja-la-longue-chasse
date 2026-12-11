@@ -606,6 +606,161 @@ def validate_accessory_compiled(compiled, path, root=ROOT):
     return compiled
 
 
+BODY_COMPOSITION_V264 = "production/workshop-v264/installed-body-composition-v1.json"
+
+
+def compose_registered_bodies_v264(variants, installed_parts, root=ROOT):
+    """Apply two explicitly sourced body records without weakening compiled equality.
+
+    The historical Spiked Tail compiled file is immutable. Its new face has its
+    own pinned generation receipt. Upgraded derives from the pinned 15-window
+    registration plus an explicitly recorded detachable predlock part. Neither
+    record adds weapons or admits generated art as franchise-certified.
+    """
+    spiked_id, upgraded_id = "observations-spiked-tail", "observations-upgraded"
+    head_src = "/assets/user-variants/observations-spiked-tail/head-front-v264.png"
+    active = upgraded_id in variants or any(p.get("variantId") == spiked_id and p.get("src") == head_src
+                                           for p in installed_parts)
+    if not active and not (root / BODY_COMPOSITION_V264).exists():
+        return {}, {}
+    manifest_path = accessory_source_file(root, BODY_COMPOSITION_V264, "production", "V264 composition")
+    manifest = json.loads(manifest_path.read_text())
+    if (set(manifest) != {"schemaVersion", "scope", "artStatus", "canonicalFidelity", "spikedTail", "upgraded"}
+            or manifest.get("schemaVersion") != 1 or manifest.get("artStatus") != "generated-unvalidated"
+            or manifest.get("canonicalFidelity") != "not-certified-1-to-1"):
+        raise ValueError("Unsupported V264 body composition schema or fidelity")
+    spiked, upgraded = manifest["spikedTail"], manifest["upgraded"]
+    if (set(spiked) != {"variantId", "baseCompiled", "headGeneration", "partId", "fidelityNoteSuffix", "previousHead"}
+            or spiked.get("variantId") != spiked_id or spiked.get("partId") != spiked_id + "-head"
+            or set(upgraded) != {"variantId", "registration", "artExport", "sourceAssetId", "runtimeParts", "detachableDreadsAsset"}
+            or upgraded.get("variantId") != upgraded_id
+            or upgraded.get("sourceAssetId") != "upgraded-balanced-workshop-front-v264"):
+        raise ValueError("Unsupported V264 body composition identity")
+
+    def pinned_json(record, expected_path):
+        if (not isinstance(record, dict) or set(record) != {"path", "sha256"}
+                or record.get("path") != expected_path
+                or not re.fullmatch(r"[a-f0-9]{64}", str(record.get("sha256", "")))):
+            raise ValueError("Invalid V264 source path or pin: " + expected_path)
+        data = accessory_source_file(root, expected_path, "production", "V264 pinned source").read_bytes()
+        if hashlib.sha256(data).hexdigest() != record["sha256"]:
+            raise ValueError("V264 source pin mismatch: " + expected_path)
+        return json.loads(data)
+
+    base_path = "production/user-body-observations-20261208/spiked-tail/compiled/observations-spiked-tail.json"
+    base = pinned_json(spiked["baseCompiled"], base_path)
+    generation = pinned_json(spiked["headGeneration"], "production/workshop-v264/spiked-head-generation.json")
+    registration = pinned_json(upgraded["registration"], "production/workshop-v264/upgraded-registration.json")
+    art = pinned_json(upgraded["artExport"], "production/workshop-v264/art-export.json")
+    if (base.get("variant", {}).get("id") != spiked_id or generation.get("runtimeSrc") != head_src
+            or generation.get("previousSourcePreserved") != "/assets/user-variants/observations-spiked-tail/head.png"
+            or generation.get("artStatus") != "generated-unvalidated"
+            or generation.get("canonicalFidelity") != "not-certified-1-to-1"):
+        raise ValueError("Invalid V264 Spiked Tail source identity or fidelity")
+    previous = spiked["previousHead"]
+    if not isinstance(previous, dict) or set(previous) != {"path", "sha256", "bytes", "width", "height"}:
+        raise ValueError("Invalid V264 historical head evidence")
+    original_heads = [a for a in base.get("verification", {}).get("assets", [])
+                      if a.get("path") == "public" + generation["previousSourcePreserved"]]
+    if len(original_heads) != 1 or any(previous[k] != original_heads[0].get(k) for k in previous):
+        raise ValueError("V264 historical head evidence differs from the pinned compiled source")
+    suffix = spiked["fidelityNoteSuffix"]
+    if not isinstance(suffix, str) or not suffix.startswith(" V264 :") or not suffix.endswith("aucune homologation 1:1."):
+        raise ValueError("Invalid V264 head fidelity note")
+    revised = json.loads(json.dumps(base))
+    revised["variant"]["fidelityNote"] += suffix
+    heads = [p for p in revised["parts"] if p.get("id") == spiked["partId"]]
+    if len(heads) != 1 or heads[0].get("src") != generation["previousSourcePreserved"]:
+        raise ValueError("Invalid V264 historical head part identity")
+    heads[0]["src"] = generation["runtimeSrc"]
+
+    variant = registration.get("variant", {})
+    if (registration.get("schemaVersion") != 1 or variant.get("id") != upgraded_id
+            or registration.get("artStatus") != "generated-unvalidated"
+            or variant.get("artStatus") != "generated-unvalidated" or variant.get("weaponEntryIds") != []
+            or variant.get("fullBodySrc") != "/assets/user-variants/observations-upgraded/full.png"
+            or art.get("artStatus") != "generated-unvalidated"
+            or art.get("canonicalFidelity") != "not-certified-1-to-1"):
+        raise ValueError("Invalid V264 Upgraded registration identity or fidelity")
+    source_assets = [a for a in art.get("receipts", []) if a.get("id") == upgraded["sourceAssetId"]]
+    if len(source_assets) != 1:
+        raise ValueError("Missing or duplicate V264 Upgraded source asset")
+    master = source_assets[0]
+    if (master.get("src") != "/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png"
+            or master.get("sha256") != registration.get("sourceHash")
+            or {k: master.get(k) for k in ("width", "height")} != registration.get("sourceDimensions")):
+        raise ValueError("V264 Upgraded master differs from its registration")
+    bones = {"head": "head", "torso": "torso", "pelvis": "pelvis",
+             **{part + "-" + side: bone.format(side=title)
+                for side, title in (("back", "Back"), ("front", "Front"))
+                for part, bone in (("upper-arm", "arm{side}Upper"), ("forearm", "arm{side}Lower"),
+                                   ("hand", "hand{side}"), ("thigh", "leg{side}Upper"),
+                                   ("shin", "leg{side}Lower"), ("foot", "foot{side}"))}}
+    windows = unique_by(registration.get("parts", []), "slot", "V264 registered body slot")
+    if set(windows) != set(bones):
+        raise ValueError("V264 Upgraded must preserve all fifteen registered body windows")
+    parts = upgraded["runtimeParts"]
+    if not isinstance(parts, list) or len(parts) != 16:
+        raise ValueError("V264 Upgraded needs fifteen body parts and one detachable predlock part")
+    by_slot = unique_by(parts, "slot", "V264 installed body slot")
+    if set(by_slot) != set(bones) | {"dreads"} or [p.get("id") for p in parts] != variant.get("defaultPartIds"):
+        raise ValueError("V264 Upgraded part identities differ from the registration")
+    scale = registration.get("coordinateScale")
+    if not finite_number(scale) or scale <= 0:
+        raise ValueError("Invalid V264 source coordinate scale")
+    translation = None
+    image_records = [("public" + head_src, generation), ("public" + master["src"], master),
+                     ("public" + variant["fullBodySrc"], master)]
+    for slot, part in by_slot.items():
+        if (set(part) != {"id", "variantId", "slot", "name", "src", "bone", "z", "placement", "removable"}
+                or part.get("id") != upgraded_id + "-" + slot or part.get("variantId") != upgraded_id
+                or part.get("src") != f"/assets/user-variants/{upgraded_id}/{slot}.png"
+                or part.get("bone") != ("head" if slot == "dreads" else bones[slot])
+                or part.get("removable") is not (slot == "dreads") or not finite_number(part.get("z"))):
+            raise ValueError("Invalid V264 registered body part: " + slot)
+        placement = part.get("placement")
+        if (not isinstance(placement, dict) or set(placement) != {"x", "y", "width", "height"}
+                or any(not finite_number(placement[k]) for k in placement)
+                or placement["width"] <= 0 or placement["height"] <= 0):
+            raise ValueError("Invalid V264 registered body placement: " + slot)
+        if slot == "dreads":
+            evidence = upgraded["detachableDreadsAsset"]
+            if not isinstance(evidence, dict) or set(evidence) != {"path", "sha256", "bytes", "width", "height"} or evidence["path"] != "public" + part["src"]:
+                raise ValueError("Invalid V264 detachable predlock evidence")
+        else:
+            window = windows[slot]["sourceWindow"]
+            expected_size = (round(window["width"] * scale, 5), round(window["height"] * scale, 5))
+            if (placement["width"], placement["height"]) != expected_size:
+                raise ValueError("V264 body placement changes native source proportions: " + slot)
+            offset = (placement["x"] - window["left"] * scale, placement["y"] - window["top"] * scale)
+            if translation is None:
+                translation = offset
+            if any(abs(a - b) > .00002 for a, b in zip(offset, translation)):
+                raise ValueError("V264 body windows no longer share their registered origin: " + slot)
+            evidence = {"sha256": windows[slot]["sha256"], "width": window["width"], "height": window["height"]}
+        image_records.append(("public" + part["src"], evidence))
+    added = {"variant": variant, "parts": parts, "weapons": [], "weaponAssets": []}
+    for ident, compiled in ((spiked_id, revised), (upgraded_id, added)):
+        if variants.get(ident) != compiled["variant"]:
+            raise ValueError("Registered V264 variant differs from installed catalogue: " + ident)
+        actual_parts = unique_by([p for p in installed_parts if p.get("variantId") == ident], "id", "installed V264 part")
+        if actual_parts != unique_by(compiled["parts"], "id", "composed V264 part"):
+            raise ValueError("Registered V264 parts differ from installed catalogue: " + ident)
+    summaries = {}
+    for relative, expected in image_records:
+        data = accessory_source_file(root, relative, "public/assets", "V264 native PNG").read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != expected.get("sha256") or ("bytes" in expected and len(data) != expected["bytes"]):
+            raise ValueError("V264 native PNG pin mismatch: " + relative)
+        if digest not in summaries:
+            summaries[digest] = png_alpha_summary(data, include_legacy_stats=True)
+        summary = summaries[digest]
+        if (summary["width"] != expected.get("width") or summary["height"] != expected.get("height")
+                or summary["visiblePixels"] <= 0 or summary["transparentPixels"] <= 0):
+            raise ValueError("V264 native PNG geometry or transparency mismatch: " + relative)
+    return {base_path: revised}, {upgraded_id: added}
+
+
 def include_user_variant_arsenal(result, root=ROOT):
     """Compose installed variant weapons from their compiled production sources.
 
@@ -633,6 +788,7 @@ def include_user_variant_arsenal(result, root=ROOT):
     if not isinstance(runtime, dict) or runtime.get("schemaVersion") != 1 or not isinstance(runtime.get("variants"), list):
         raise ValueError("Invalid installed user-variant catalogue")
     variants = unique_by(runtime["variants"], "id", "installed user variant")
+    registered_replacements, registered_additions = compose_registered_bodies_v264(variants, runtime.get("parts", []), root)
     collections = unique_by(runtime.get("accessoryCollections", []), "id", "installed accessory collection")
     if set(variants) & set(collections):
         raise ValueError("An accessory collection cannot duplicate a playable variant identity")
@@ -640,7 +796,7 @@ def include_user_variant_arsenal(result, root=ROOT):
     for path in paths:
         if path.is_symlink():
             raise ValueError(f"Compiled user variant must not be a symlink: {path.name}")
-        compiled = json.loads(path.read_text())
+        compiled = registered_replacements.get(path.relative_to(root).as_posix()) or json.loads(path.read_text())
         if not isinstance(compiled, dict) or not isinstance(compiled.get("variant"), dict):
             raise ValueError(f"Invalid compiled user variant: {path.name}")
         variant = compiled["variant"]
@@ -652,6 +808,14 @@ def include_user_variant_arsenal(result, root=ROOT):
         if variants.get(variant_id) != variant:
             raise ValueError(f"Compiled user variant differs from installed catalogue: {variant_id}")
         weapons, images = validate_compiled_weapon_records(variant, compiled,
+            existing_weapon_ids={entry["id"] for entry in result["entries"]})
+        additions.extend(weapons)
+        assets.extend(images)
+    for variant_id, compiled in registered_additions.items():
+        if variant_id in compiled_ids or variants.get(variant_id) != compiled["variant"]:
+            raise ValueError(f"Registered body duplicates or differs from a compiled identity: {variant_id}")
+        compiled_ids.add(variant_id)
+        weapons, images = validate_compiled_weapon_records(compiled["variant"], compiled,
             existing_weapon_ids={entry["id"] for entry in result["entries"]})
         additions.extend(weapons)
         assets.extend(images)

@@ -684,7 +684,10 @@ export default function EarthOkavangoV171({ view, appearance, loadout, fieldAdmi
     {notice && <p role="status">{notice}</p>}
     {inPerson && realtime && <Suspense fallback={<p role="status">Insertion en cours…</p>}>
       <EarthRealtimeHandoffV1 key={JSON.stringify(realtime)} request={realtime} hunter={inPerson.hunter}
-        onConclude={(receipt) => { setRealtime(null); inPerson.onSettle(receipt); }} onExit={() => setRealtime(null)} />
+        onConclude={(receipt) => {
+          if (!inPerson.onSettle(receipt)) return false;
+          setRealtime(null); return true;
+        }} onExit={() => setRealtime(null)} />
     </Suspense>}
   </section>;
 }

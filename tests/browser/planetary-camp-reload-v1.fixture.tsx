@@ -115,7 +115,7 @@ function App() {
           central: current.fieldSupplyV3?.supplies ?? null, centralRevision: current.fieldSupplyV3?.revision,
           journal: current.planetaryExpeditionsV1, access: planetaryCampCargoAccessV1(current),
           reload: planetaryCampReloadAccessV1(current),
-          levelErrors: active && 'encounterVersion' in active ? validateHuntCustomLevelV1(buildPlanetaryExpeditionLevelV3(active)) : [],
+          levelErrors: active && 'encounterVersion' in active && active.encounterVersion === 3 ? validateHuntCustomLevelV1(buildPlanetaryExpeditionLevelV3(active)) : [],
           primaryWrites, pendingKey: pending.pending?.key ?? null, unreadable };
       },
       durable: () => localStorage.getItem(KEY),

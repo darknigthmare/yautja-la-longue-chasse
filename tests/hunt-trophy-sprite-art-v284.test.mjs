@@ -154,17 +154,19 @@ test('unit: interrupted painting restores state for later game renderers',()=>{
   assert.deepEqual(calls.at(-1),['restore']);
 });
 
-test('eight generated PNG bases match exact identities, SHA, dimensions and measured transparent bounds',async()=>{
+test('eleven cumulative PNG bases match exact identities, SHA, dimensions and measured transparent bounds',async()=>{
   const registrations=api.HUNT_TROPHY_SPRITE_ART_V284;
-  assert.equal(registrations.length,8,'four raw bases and four cleaned bases; prepared stages do not multiply image count');
+  assert.equal(registrations.length,11,'five raw bases and six cleaned bases; prepared stages do not multiply image count');
   const expected=new Map([
     ['bad-blood-duelist/mandible/raw','raw'],['xeno-drone/jaw/raw','raw'],
     ['weyland-synth/eye/raw','raw'],['weyland-synth/component/raw','raw'],
     ['weyland-synth/head/cleaned','prepared'],['bad-blood-duelist/mandible/cleaned','prepared'],
     ['xeno-drone/jaw/cleaned','prepared'],['hell-hound-stalker/jaw/cleaned','prepared'],
+    ['hell-hound-stalker/jaw/raw','raw'],['weyland-synth/eye/cleaned','prepared'],
+    ['weyland-synth/component/cleaned','prepared'],
   ]);
-  assert.equal(new Set(registrations.map(entry=>entry.id)).size,8);
-  assert.equal(new Set(registrations.map(entry=>entry.imageSrc)).size,8);
+  assert.equal(new Set(registrations.map(entry=>entry.id)).size,11);
+  assert.equal(new Set(registrations.map(entry=>entry.imageSrc)).size,11);
   for(const entry of registrations){
     const key=`${entry.speciesId}/${entry.partId}/${entry.stages[0]}`,kind=expected.get(key);
     assert.ok(kind,`unexpected generated identity ${key}`);expected.delete(key);

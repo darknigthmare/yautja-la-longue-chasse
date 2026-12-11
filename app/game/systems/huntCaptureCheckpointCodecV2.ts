@@ -42,6 +42,8 @@ import { validBoardingNativeSessionV13 } from "./shipBoardingNativeResumeV13";
 import type { DifficultyId, GearId, MissionDefinition } from "../types";
 import { planetarySceneCheckpointEnvelopeValidV3 } from './planetarySceneCheckpointV3';
 import type { PlanetarySceneIdentityV3 } from './planetaryFaunaV3';
+import { planetarySceneCheckpointEnvelopeValidV4 } from './planetarySceneCheckpointV4';
+import type { PlanetarySceneIdentityV4 } from './planetaryFaunaV4';
 
 import { isHuntDeviceRecoveryLedgerV276 } from "./huntDeviceRecoveryV276";
 import { isWeaponBurnSnapshotV275 } from "./phgWeaponBurnV275";
@@ -347,7 +349,7 @@ export function decodeHuntCaptureNativeCheckpointV2(
   snapshot: JsonObject | null | undefined,
   customLevel: HuntCustomLevelV1 | null = null,
 ): RestoredActiveHuntSnapshot | null {
-  return decodeNativeHuntCheckpoint(snapshot, customLevel, false);
+  return decodeNativeHuntCheckpoint(snapshot, customLevel, null);
 }
 
 /** The V3 envelope owns the one authored animal and its immutable departure.
@@ -355,14 +357,22 @@ export function decodeHuntCaptureNativeCheckpointV2(
 export function decodePlanetaryNativeCheckpointV3(snapshot: JsonObject | null | undefined,
   customLevel: HuntCustomLevelV1 | null, identity: PlanetarySceneIdentityV3): RestoredActiveHuntSnapshot | null {
   if (!planetarySceneCheckpointEnvelopeValidV3(snapshot, identity, customLevel)) return null;
-  return decodeNativeHuntCheckpoint(snapshot, customLevel, true);
+  return decodeNativeHuntCheckpoint(snapshot, customLevel, 3);
+}
+
+/** V4 validates every ordered contact and the immutable departure before using
+ * the same native player, equipment, AI and physics decoder as V3. */
+export function decodePlanetaryNativeCheckpointV4(snapshot: JsonObject | null | undefined,
+  customLevel: HuntCustomLevelV1 | null, identity: PlanetarySceneIdentityV4): RestoredActiveHuntSnapshot | null {
+  if (!planetarySceneCheckpointEnvelopeValidV4(snapshot, identity, customLevel)) return null;
+  return decodeNativeHuntCheckpoint(snapshot, customLevel, 4);
 }
 
 function decodeNativeHuntCheckpoint(snapshot: JsonObject | null | undefined,
-  customLevel: HuntCustomLevelV1 | null, validatedPlanetaryV3: boolean): RestoredActiveHuntSnapshot | null {
+  customLevel: HuntCustomLevelV1 | null, validatedPlanetaryVersion: 3 | 4 | null): RestoredActiveHuntSnapshot | null {
   // Authored V1 intentionally restarts at insertion. Never interpret a legacy
   // checkpoint as a physical restore of its independent mechanism state.
-  if (customLevel?.authoredScene && !validatedPlanetaryV3) return null;
+  if (customLevel?.authoredScene && validatedPlanetaryVersion === null) return null;
   if (
     !snapshot ||
     snapshot.version !== ACTIVE_HUNT_SNAPSHOT_VERSION ||
@@ -379,7 +389,8 @@ function decodeNativeHuntCheckpoint(snapshot: JsonObject | null | undefined,
   }
 
   const checkpoint = snapshot.checkpoint;
-  if (checkpoint.planetarySceneV3 !== undefined && !validatedPlanetaryV3) return null;
+  if (checkpoint.planetarySceneV3 !== undefined && validatedPlanetaryVersion !== 3 ||
+    checkpoint.planetarySceneV4 !== undefined && validatedPlanetaryVersion !== 4) return null;
   if (checkpoint.playerAnatomicalTraumaV1 !== undefined &&
     (!isJsonObject(checkpoint.bossMechanics) || typeof checkpoint.bossMechanics.missionId !== "string" ||
       !isPlayerAnatomicalTraumaV1(checkpoint.playerAnatomicalTraumaV1, checkpoint.bossMechanics.missionId) ||

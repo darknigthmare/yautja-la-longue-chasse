@@ -1,0 +1,50 @@
+{
+  "source": "52666602d9a6139014d5520b20b65cabb2af5944",
+  "files": [
+    {
+      "sourcePath": "docs/qa/current-integration-20261208/README.md",
+      "archivedPath": "docs/qa/three-workstreams-20261211/incoming-pr322-52666602/README.md",
+      "gitBlob": "4cd4878e52f138bc5adee4ae25b29c819de9d57f"
+    },
+    {
+      "sourcePath": "docs/qa/current-integration-20261208/admission.json",
+      "archivedPath": "docs/qa/three-workstreams-20261211/incoming-pr322-52666602/admission.json",
+      "gitBlob": "a451c71232a06c7738dc6dcd6fa685e9b7f7b632"
+    },
+    {
+      "sourcePath": "docs/qa/current-integration-20261208/candidate-git-byte-review.json",
+      "archivedPath": "docs/qa/three-workstreams-20261211/incoming-pr322-52666602/candidate-git-byte-review.json",
+      "gitBlob": "ff2f659432b5d5473f811711250b7571c1393b60"
+    },
+    {
+      "sourcePath": "docs/qa/current-integration-20261208/candidate-review.json",
+      "archivedPath": "docs/qa/three-workstreams-20261211/incoming-pr322-52666602/candidate-review.json",
+      "gitBlob": "e8a99d0b30e0ce517879eb0fb84d757a0a6aed79"
+    },
+    {
+      "sourcePath": "docs/qa/current-integration-20261208/previous-admission-archive.json",
+      "archivedPath": "docs/qa/three-workstreams-20261211/incoming-pr322-52666602/previous-admission-archive.json",
+      "gitBlob": "ebf768f4a1bc1fe14600f9deba1ae378bda58c89"
+    },
+    {
+      "sourcePath": "docs/qa/current-integration-20261208/root-review.json",
+      "archivedPath": "docs/qa/three-workstreams-20261211/incoming-pr322-52666602/root-review.json",
+      "gitBlob": "e0d04eb2b5a5376f07c541a0fd7c5a3f819270d4"
+    },
+    {
+      "sourcePath": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+      "archivedPath": "docs/qa/three-workstreams-20261211/incoming-pr322-52666602/runtime-generator-receipt.json",
+      "gitBlob": "64f7a3cfb2f599dfb71af4ea67c9df0204b6743c"
+    },
+    {
+      "sourcePath": "docs/qa/current-integration-20261208/runtime-generator.log",
+      "archivedPath": "docs/qa/three-workstreams-20261211/incoming-pr322-52666602/runtime-generator.log",
+      "gitBlob": "5dbd070263f57a6adbe2565c6092402ff53419ee"
+    },
+    {
+      "sourcePath": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "archivedPath": "docs/qa/three-workstreams-20261211/incoming-pr322-52666602/runtime-inputs.json",
+      "gitBlob": "3567c83a5d3f8b19b3d7a98255f8f387e4fb3a68"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { assertProducedArsenalSourceCompositionV329 } from "./helpers/produced-arsenal-sources-v329.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -20,8 +21,7 @@ const expected = {
 };
 
 test("five PHG identities compile with their exact generated native bytes and additive source rows", async () => {
-  assert.equal(M.PRODUCED_ARSENAL.length, manifest.entries.length);
-  assert.equal(M.PRODUCED_ARSENAL_ASSETS.length, manifest.assets.length);
+  assertProducedArsenalSourceCompositionV329(M);
   assert.equal(source.assets.length, 5);
   assert.equal(review.pixelEditsApplied, false);
   assert.deepEqual(Object.keys(expected).filter(id => revisionById[id]), ["elder-sword-phg", "feral-crossbolt-gun-phg"],

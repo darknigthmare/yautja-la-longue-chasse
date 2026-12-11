@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-11",
+  "baseLocalCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+  "source329": "5660c429a5a6b46d7b8f767a2421b8f85d2b2757",
+  "status": "PASS_TARGETED_NOT_GLOBAL_CI",
+  "coverage": {
+    "palettes": 936,
+    "sourceSamples": 4065,
+    "distinctHexPigments": 26510,
+    "distinctTripletHexPigments": 9431,
+    "supplementaryPigmentSwatches": 22007,
+    "modularCharacters": 89,
+    "modularParts": 2646,
+    "colorSlotBindings": 59,
+    "producedArsenalModels": 242,
+    "documentedReferences": 363,
+    "documentedSources": 216,
+    "referencesWithPalette": 295,
+    "referencesWithoutReviewedPigment": 68
+  },
+  "commands": [
+    "node scripts/build-produced-arsenal-previews.mjs",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/build-yautja-color-library.py",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/build-yautja-arsenal-colors.py",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 scripts/build-yautja-extended-pigments.py --verify-local",
+    "node scripts/audit-yautja-color-coverage.mjs"
+  ],
+  "tests": {
+    "command": "GOGC=25 GOMEMLIMIT=256MiB node --max-old-space-size=768 --experimental-strip-types --test --test-isolation=none --test-reporter=tap tests/fps-arsenal-v1.test.mjs tests/hunter-color-library.test.mjs tests/yautja-arsenal-colors.test.mjs tests/yautja-extended-pigments.test.mjs tests/yautja-color-composed-coverage.test.mjs",
+    "exitCode": 0,
+    "tests": 48,
+    "passed": 48,
+    "failed": 0,
+    "skipped": 0,
+    "log": {
+      "path": "docs/qa/three-workstreams-20261211/source-reprise-20261211/colors-fps-final-48.tap",
+      "bytes": 12894,
+      "sha256": "2a97c4fc086ab663fff07105dddecb69bb1635a8ff529d4073646d7f08d58fa7"
+    }
+  },
+  "initialAttempt": {
+    "tests": 48,
+    "passed": 47,
+    "failed": 1,
+    "reason": "Sparse local checkout lacked the already tracked native netgun image; restored all four tracked native gear WebP files byte-for-byte from immutable remote 34b285db, matching HEAD Git blob IDs. No assertion or image changed.",
+    "log": {
+      "path": "docs/qa/three-workstreams-20261211/source-reprise-20261211/colors-fps-first-local-attempt.tap",
+      "bytes": 13538,
+      "sha256": "8f18dd59454ae2cf644e8f180d36e9e99d9ee630bc0c228f158942d339660b9d"
+    }
+  },
+  "inputs": [
+    {
+      "path": "app/game/data/yautjaColorLibrary.json",
+      "bytes": 428620,
+      "sha256": "293030e96f97028805ed2f8b80cf492273eaae956f3759dc1c52aa6416954cc1"
+    },
+    {
+      "path": "app/game/data/yautjaArsenalColorPalettesV285.json",
+      "bytes": 278384,
+      "sha256": "833fd864b58bb76ce07595ef686c6dcb6439e47538e5f4b9aca3f8b59f9b07f0"
+    },
+    {
+      "path": "app/game/data/yautjaExtendedPigments.json",
+      "bytes": 3151639,
+      "sha256": "3a11b5a2144a628ab9002f12768a9674af0a866cb4017183ec0ea34849583f76"
+    },
+    {
+      "path": "production/yautja-colors-20261207/sampling-receipt.json",
+      "bytes": 221929,
+      "sha256": "f0880383bf371c3d1a1db5e2b3036ce121e21ca72a88175fde9df38f1761080a"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json",
+      "bytes": 220356,
+      "sha256": "dbfd83a8fa8bf3a15f275511ab297fd481831e75e3e7650e728556bd68a3f8f0"
+    },
+    {
+      "path": "production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json",
+      "bytes": 663436,
+      "sha256": "238bd586456405efcc814c95da2b548bac863a5afc032cf335b42b5ab3a4f6da"
+    },
+    {
+      "path": "production/yautja-colors-continuation-20261207/extended-pigments-receipt.json",
+      "bytes": 2171546,
+      "sha256": "3aa325006a65b4b28671b6ce8e264f798075bad1fd0792a22ba0ed3c08600a5a"
+    },
+    {
+      "path": "tests/helpers/produced-arsenal-sources-v329.mjs",
+      "bytes": 1876,
+      "sha256": "711d224b1a6d1b91bad9fa11410835ee09f49c441b5280c80d34a161d1d18323"
+    },
+    {
+      "path": "tests/fps-arsenal-v1.test.mjs",
+      "bytes": 10060,
+      "sha256": "bb1b0d960e928197f64ea6a32a299b880380b9607e6b19eb082c2a36fc91935a"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 361350,
+      "sha256": "85b747896ce8df7ddb68eb756d4da30fbdd176571d49133b3c6cd343dd841282"
+    },
+    {
+      "path": "public/assets/produced-arsenal/previews/manifest.json",
+      "bytes": 115041,
+      "sha256": "3ada1c6ae1bd06fb33ad10d5b775543983d2f81e963785f19f77611f9d6ac937"
+    },
+    {
+      "path": "public/assets/produced-arsenal/previews/city-neca-short-mount-study-v261.webp",
+      "bytes": 32532,
+      "sha256": "72ebb21e1f24253a7c38404526c9e73ce36d1a669dab36b927494214dfc409a1"
+    }
+  ],
+  "previewRegeneration": {
+    "previews": 259,
+    "existingImagesUnchanged": 258,
+    "nativePngModified": 0,
+    "newPreview": "city-neca-short-mount-study-v261.webp"
+  },
+  "limits": [
+    "Source sampling and deterministic crop/ownership tests do not certify artistic 1:1 fidelity.",
+    "No claim of a complete browser clinic, global build, deployment or CI admission.",
+    "Private source archive bytes are not included; their historical proof records are retained."
+  ]
+}

@@ -143,9 +143,14 @@ test("native red renders heat on real terrain and material palettes without reco
 });
 
 test("the grounded native biomask occupies its own fixed scene entity and disappears only on ownership transfer", async () => {
-  const painters=[];
-  const makePainter=()=>{const painter={canvas:{width:384,height:512},footAnchor:{x:.5,y:436/512},missingAssets:[],frames:[],
-    render(frame){this.frames.push(frame);},dispose(){this.disposed=true;}};painters.push(painter);return painter;};
+  const painters=[],copies=[],originalDocument=globalThis.document;
+  // The actual scene owns a private mask canvas, copied from the owner's one
+  // decoder. Observe that browser allocation without emulating the decoder.
+  globalThis.document={createElement(tag){assert.equal(tag,"canvas");const copy={width:0,height:0};copies.push(copy);return copy;}};
+  const makePainter=()=>{const painter={canvas:{width:384,height:512},footAnchor:{x:.5,y:436/512},missingAssets:[],frames:[],maskFrames:[],
+    render(frame){this.frames.push(frame);},
+    renderBiomaskObjectV3(frame,target){this.maskFrames.push({frame,target});return true;},
+    dispose(){this.disposed=true;}};painters.push(painter);return painter;};
   const {scene,renderer}=fixture({loadHunterRenderer:async()=>makePainter()});
   try{
     await new Promise(resolve=>setImmediate(resolve));
@@ -155,13 +160,27 @@ test("the grounded native biomask occupies its own fixed scene entity and disapp
       signature:{material:"metal",heat:.08,electrical:0,predtech:0},hunterFrame:{seconds:1,pose:"idle",biomaskV1:mask,biomaskObjectOnlyV1:true}});
     scene.render(state([body,item],"native-red"));await new Promise(resolve=>setImmediate(resolve));
     scene.render(state([body,item],"native-red",2));
-    const object=actor(renderer,item),groundPainter=painters.find(p=>p.frames.some(f=>f.biomaskObjectOnlyV1));
-    assert.ok(groundPainter);assert.equal(painters[0].frames.at(-1).drawGroundBiomaskV1,false);
-    assert.equal(groundPainter.frames.at(-1).visionMode,"native-red");
+    const object=actor(renderer,item),ownerPainter=painters[0],copy=copies[0];
+    assert.equal(painters.length,1,"a grounded object shares its owner's existing decoder");
+    assert.equal(copies.length,1);assert.notEqual(copy,ownerPainter.canvas);
+    assert.deepEqual([copy.width,copy.height],[384,512]);
+    assert.equal(ownerPainter.frames.at(-1).drawGroundBiomaskV1,false);
+    assert.equal(ownerPainter.maskFrames.length,1,"an unchanged object does not repaint on the second scene frame");
+    assert.equal(ownerPainter.maskFrames[0].frame.biomaskObjectOnlyV1,true);
+    assert.equal(ownerPainter.maskFrames[0].frame.visionMode,"native-red");
+    assert.equal(ownerPainter.maskFrames[0].target,copy);
+    const plane=meshes(object).find(mesh=>mesh.name==="native-modular-hunter");
+    assert.equal(plane.material.map.image,copy);
+    let disposedTexture=0;plane.material.map.addEventListener("dispose",()=>disposedTexture++);
     assert.deepEqual(object.position.toArray(),[9,0,8.3]);
     scene.render(state([{...body,x:11,facing:Math.PI},item],"normal",3));
     assert.equal(actor(renderer,item),object);assert.deepEqual(object.position.toArray(),[9,0,8.3]);
+    assert.equal(ownerPainter.maskFrames.length,2,"observer palette change repaints only the object's private copy");
+    assert.equal(ownerPainter.maskFrames.at(-1).frame.visionMode,"normal");
     scene.render(state([{...body,hunterFrame:{...body.hunterFrame,biomaskV1:{...mask,location:"stowed",ground:null}}}],"normal",4));
-    assert.equal(renderer.scene.children.includes(object),false);assert.equal(groundPainter.disposed,true);
-  }finally{scene.dispose();}
+    assert.equal(renderer.scene.children.includes(object),false);assert.equal(disposedTexture,1);
+    assert.deepEqual([copy.width,copy.height],[1,1],"ownership transfer releases the private backing canvas");
+    assert.equal(ownerPainter.disposed,undefined,"removing the object must retain the living owner's decoder");
+  }finally{scene.dispose();if(originalDocument===undefined)delete globalThis.document;else globalThis.document=originalDocument;}
+  assert.equal(painters[0].disposed,true);
 });

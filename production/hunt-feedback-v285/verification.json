@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-11T13:24:34.742154+00:00",
+  "baseCommit": "5b7d112d05c21a0375431c5bbcd84f374ad9324c",
+  "branch": "feat/hunt-anatomy-victory-v282-20261210",
+  "pullRequest": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/317",
+  "scope": "V285 generated pair completion, preserved archive anatomy and exact forge lots. Local focused validation; no claim of full campaign play, global build or production merge.",
+  "status": "PASS",
+  "art": {
+    "addedCount": 3,
+    "addedBytes": 2711954,
+    "cumulativeCount": 11,
+    "rawCount": 5,
+    "preparedBases": 6,
+    "status": "generated-review-draft",
+    "manifest": "art/integration.json"
+  },
+  "tests": {
+    "files": [
+      "tests/hunt-trophy-sprite-art-v284.test.mjs",
+      "tests/hunt-corpse-source-work-points-v284.test.mjs",
+      "tests/hunt-anatomy-ui-v282.test.mjs",
+      "tests/trophy-conservation-presentation-v271.test.mjs",
+      "tests/hunt-corpse-source-fragments-v283.test.mjs",
+      "tests/anatomy-trophy-geometry-v282.test.mjs",
+      "tests/hunt-anatomy-native-v282.test.mjs",
+      "tests/harvest-inventory-v112.test.mjs",
+      "tests/conservation-persistence-ui-v112.test.mjs",
+      "tests/hunter-customization-v146.test.mjs",
+      "tests/hunt-trophy-conservation-v285.test.mjs"
+    ],
+    "counts": {
+      "tests": 122,
+      "pass": 122,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "commandFile": "checks/test-command.json",
+    "log": "checks/tests.tap"
+  },
+  "typecheck": {
+    "targets": [
+      "app/game/ConservationPanelV112.tsx",
+      "app/game/ConservationSpecimenV271.tsx",
+      "app/game/HunterPieceForgeV146.tsx",
+      "app/game/systems/harvestInventoryV112.ts",
+      "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+      "app/game/systems/huntTrophySpriteDataV284.ts",
+      "app/game/systems/huntTrophySpriteDataV285.ts",
+      "app/game/systems/hunterCustomizationPersistenceV146.ts"
+    ],
+    "loadedSources": 1186,
+    "diagnostics": 0,
+    "report": "typecheck/typescript-details.json"
+  },
+  "eslint": {
+    "files": 16,
+    "errors": 0,
+    "newWarnings": 0,
+    "unchangedBaselineWarnings": 2,
+    "report": "checks/eslint-result.json"
+  },
+  "browser": {
+    "report": "conservation/attempt03/report.json",
+    "checks": 22,
+    "passed": 22,
+    "hellHoundChecks": 4,
+    "acceptedGestures": 105,
+    "paidJobs": 28,
+    "paidMarks": 98,
+    "campaignReloads": 2,
+    "workshopPngsBeforeNative": 11,
+    "sourceCount": 885,
+    "generatedCount": 11,
+    "servedAssetCount": 62,
+    "errors": [],
+    "nativeScenePngPaints": [
+      0,
+      1,
+      1
+    ],
+    "captures": [
+      {
+        "file": "01-real-return-raw.png",
+        "bytes": 974318,
+        "sha256": "1081c55f52e01562f8cc21a590005ccfcf3585a3a27c6857a7f9a1b0ba36960c"
+      },
+      {
+        "file": "02-cleaning-paid-paused.png",
+        "bytes": 64594,
+        "sha256": "967b8e99367b7e34475002bc8c5844980e87a537a54807c75657488462b2b0d6"
+      },
+      {
+        "file": "03-paused-after-browser-reload.png",
+        "bytes": 64636,
+        "sha256": "53f3cd01111f20c1c9f55190dc38ca80b712dabe4284747794a4813a57248355"
+      },
+      {
+        "file": "04-real-stage-cleaned.png",
+        "bytes": 991439,
+        "sha256": "997ef3019af090379dfedbe6f598339995a7dcca774e720c166ef2136154b3f2"
+      },
+      {
+        "file": "05-real-stage-treated.png",
+        "bytes": 988573,
+        "sha256": "1e6de5f98d7e270f01c9724eb2f5742c2cf88a6ebd2a4b14134fb4fdb67efcb0"
+      },
+      {
+        "file": "06-real-stage-dried.png",
+        "bytes": 987513,
+        "sha256": "6692f6862fbcb6f9bf18b093673b5a35a65107bcffa45e3189d82024b9a8bff0"
+      },
+      {
+        "file": "07-real-stage-mounted.png",
+        "bytes": 1035050,
+        "sha256": "63c4d718043ec878e8e150073f305b20494e447f4742c9cf1c72a9b4151e3b63"
+      },
+      {
+        "file": "08-full-and-partial-permanent-reserve.png",
+        "bytes": 990282,
+        "sha256": "42a972172606d0f7cc4418cac7173c74e8133774c918fac34e1c90b2c3f97cf4"
+      },
+      {
+        "file": "09-permanent-reserve-after-reload.png",
+        "bytes": 981953,
+        "sha256": "add4e2b4b3e13df86bdf28f51c31f4ece7010f0fc7d074cce2b37b4e8236a79e"
+      },
+      {
+        "file": "10-hellhound-jaw-native-cut-held-victory.png",
+        "bytes": 128704,
+        "sha256": "8b56ef8904d6c3096d175525d25e7e0f72b2e5e4ba2316b657e2971c8881b0df"
+      }
+    ],
+    "limits": [
+      "Controlled defeated actors and starting marks; no complete played campaign.",
+      "Honor return quote checked; helper does not settle the complete mission reward in profile.honor.",
+      "Campaign export/import is restored; no active hunt restoration claimed.",
+      "Native Hell Hound encounter is separate and at ground level.",
+      "Instrumentation exposes original native function bodies and image bank."
+    ],
+    "storedCompletedJobsAfterArchiving": 20
+  },
+  "workflows": {
+    "report": "checks/workflows.json",
+    "previousDevTravelFailure": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48786540252/job/149988266189"
+  },
+  "finalSourceDriftCheck": {
+    "changed": [],
+    "browserSources": 885,
+    "typeScriptTargets": 8,
+    "eslintFiles": 16,
+    "generatedImages": 11
+  },
+  "remaining": [
+    "Artist approval and canon fidelity review.",
+    "Body redraws for occluded small-part removal.",
+    "Other species, views and distinct preservation-stage art."
+  ],
+  "publication": "This file describes the tested tree. Remote commit SHA and live CI status are recorded in the PR after publication."
+}

@@ -17,6 +17,10 @@ const points = [
   // Same visible torso contact as huntCorpseSourceTorsoSocketV283.
   {speciesId:'weyland-synth',partId:'component',x:111,y:105,
     sha256:'33f43fc22a82f48dfa9d90f89878a8d59c6f1759e3316e79437b8c58f62ba752'},
+  // V285: near lower-jaw hinge. The far branch is hidden by the head in this
+  // flattened death pose; this contact cannot define a whole-jaw cutout.
+  {speciesId:'hell-hound-stalker',partId:'jaw',x:187,y:121,
+    sha256:'fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204'},
 ] as const;
 
 /** Source-cell coordinates, independent of bitmap loading. Exact species,

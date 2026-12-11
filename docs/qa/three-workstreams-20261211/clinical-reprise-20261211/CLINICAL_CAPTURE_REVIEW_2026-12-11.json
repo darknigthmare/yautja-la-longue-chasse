@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-11T16:01:30.448154+00:00",
+  "scope": "Technical visual inspection of three existing screenshots from a partial declared clinical fixture run. No played native leg-amputation event or complete browser qualification is claimed.",
+  "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+  "sourceBinding": "Production sources and working QA script hashes are recorded in the accompanying original receipt; the recipe contained uncommitted fixture corrections.",
+  "receipt": "legs-chromium153/PLAYER_PROSTHETIC_LEGS_RECEIPT.json",
+  "receiptSha256": "1abdfc3157b95f3108361cef9b5e4d93e1eedea4a61b177836a266cd3402cdd0",
+  "capturesInspected": [
+    {
+      "file": "legs-chromium153/right-leg-missing.png",
+      "sha256": "68531f550df3c35ad1dc2d2334e89dfd0e53755eb484a30e0e005e05ad2482ac",
+      "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+      "observed": "The anatomical right natural leg and its attached armor are absent in the DOM, traversal Canvas and hunt Canvas panels. The other leg remains present."
+    },
+    {
+      "file": "legs-chromium153/right-leg-restored.png",
+      "sha256": "f9ed8cfd901d2978c2cdab70d81b70814e43843d06cb41f95669ad380ff8960a",
+      "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+      "observed": "Three mechanical segments occupy the previously missing anatomical right leg in all three panels. The other leg remains natural."
+    },
+    {
+      "file": "legs-chromium153/right-leg-damaged.png",
+      "sha256": "a8c8d2350abebc9a079365e76ec859da5bb4549786de09138cd050594d32fe7a",
+      "sourceCommit": "4be75aef6496e27fe95170bd123b5e83f85c2065",
+      "observed": "The same anatomical right prosthesis remains present with darker metal feedback in all three mirrored panels; the missing natural leg does not regrow."
+    }
+  ],
+  "limitations": [
+    "Equipment presentation differs between compositor fixture options; this review only covers the declared anatomy/prosthesis state.",
+    "The complete 19-observation / 4-capture browser recipe did not complete; this attempt recorded 11 observations and 3 captures before Chromium SIGKILL.",
+    "The original clan adaptation remains generated-unvalidated. These technical observations do not constitute human or canonical art approval."
+  ],
+  "humanArtValidation": false,
+  "canonicalFidelityCertified": false,
+  "completeBrowserQualification": false
+}

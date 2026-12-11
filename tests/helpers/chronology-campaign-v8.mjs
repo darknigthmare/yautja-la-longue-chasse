@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { lifeStorageV5, nativeLifeCallbackV5 } from './game-client-life-v5.mjs';
 import { playShipAcquisitionV161 } from './ship-receipt-v161.mjs';
+import { attachGameClientPlanetaryWriteV1 } from './game-client-planetary-write-v1.mjs';
 
 export const CHRONOLOGY_OWNER_V8 = '2026-12-10T12:00:00.000Z';
 export const CHRONOLOGY_HERO_V8 = 'pred-jungle-pre1987';
@@ -73,6 +74,7 @@ export function chronologyCampaignSessionV8(api, initial, { storage = lifeStorag
     writeSaveWithStatus: next => api.writeSaveWithStatus(next, storage, key),
     reconcileSaveWrite: (attempt, owner) => api.reconcileSaveWrite(attempt, owner, storage, key),
   };
+  attachGameClientPlanetaryWriteV1(scope);
   for (const name of ['reserveIntakeStateChangedV1', 'trackReserveCaptureWriteV1', 'reconcileMimicryAttemptV276',
     'writeCampaignAfterMimicryV276', 'persistSocialProgress', 'checkEnforcerDepartureV5',
     'rescueRecoveryOwnsSceneR1EH', 'rescueRecoveryArrivalContextR1EH', 'spaceRouteRefusalV159',

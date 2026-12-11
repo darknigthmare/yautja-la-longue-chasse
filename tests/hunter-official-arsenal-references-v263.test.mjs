@@ -1,3 +1,4 @@
+import { assertProducedArsenalSourceCompositionV329 } from "./helpers/produced-arsenal-sources-v329.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -157,7 +158,7 @@ test("all reused masters and native pieces preserve their real pixels and dimens
 test("coverage adds ten links and zero physical models; Cleopatra is explicitly an appearance", () => {
   const manifest = JSON.parse(readFileSync(root + "app/game/data/officialArsenalReferenceLinksV263.json", "utf8"));
   assert.equal(manifest.newPhysicalModels, 0); assert.equal(manifest.newAssets, 0);
-  assert.equal(api.PRODUCED_ARSENAL.length, 236);
+  assertProducedArsenalSourceCompositionV329(api);
   assert.deepEqual(api.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V263.filter(s => s.identityKind === "existing-appearance")
     .map(s => s.modelId), ["cleopatra-ancient-disc-phg"]);
   const totals = api.hunterCustomizationCoverageTotalsV258();

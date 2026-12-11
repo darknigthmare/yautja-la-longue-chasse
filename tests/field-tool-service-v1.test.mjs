@@ -8,6 +8,8 @@ const compiled=await build({stdin:{contents:[
   'export * as persistence from "./app/game/systems/hunterCustomizationPersistenceV146";',
   'export * as tools from "./app/game/systems/fieldToolsV111";',
   'export * as harvest from "./app/game/systems/harvestInventoryV112";',
+  'export * as anatomy from "./app/game/systems/anatomyProfilesV282";',
+  'export {anatomyPartV112} from "./app/game/systems/anatomyHarvestV112";',
 ].join("\n"),resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
 const api=await import("data:text/javascript;base64,"+Buffer.from(compiled.outputFiles[0].text).toString("base64"));
 const fresh=(source="CL7")=>{
@@ -121,6 +123,61 @@ test("unknown recipe, fabricated debit, remote station and inventory changes can
   assert.equal(api.service.depositFieldToolServiceV1(s,{...paid,toolCondition:100},"CL7",{atForge:true}).ok,false);
   assert.equal(api.service.depositFieldToolServiceV1(s,{...paid,archive:[]},"CL7",{atForge:true}).ok,false);
   assert.equal(api.service.depositFieldToolServiceV1(s,{...paid,archive:[...paid.archive,{speciesId:"new",partId:"bone",label:"New",count:1,qualityTotal:1}]},"CL7",{atForge:true}).ok,false);
+});
+const anatomicalLot=(speciesId,partId,count,qualityTotal,previous=[])=>({
+  speciesId,partId,label:api.anatomyPartV112(speciesId,"harvest-"+partId).label,count,qualityTotal,
+  anatomyV282:api.anatomy.anatomyFootprintV282(speciesId,partId,previous),
+});
+test("tool deposit and collection preserve complete, partial and legacy trophies sharing the same species and part",()=>{
+  const original=fresh(),speciesId="bad-blood-duelist",partId="mandible";
+  const full=anatomicalLot(speciesId,partId,3,240);
+  const partial=anatomicalLot(speciesId,partId,1,60,[{speciesId,partId:"tooth"}]);
+  const {anatomyV282,...legacy}=anatomicalLot(speciesId,partId,2,100);
+  assert.deepEqual(full.anatomyV282.excludedPartIds,[]);
+  assert.deepEqual(partial.anatomyV282.excludedPartIds,["tooth"]);
+  assert.equal(api.harvest.harvestArchiveKeyV285(legacy),JSON.stringify([speciesId,partId]));
+  const trophies=[full,partial,legacy];original.inventory.harvestV112.archive.push(...trophies);
+  const before=JSON.stringify(original);let s=deposit(original);
+  assert.equal(JSON.stringify(original),before);
+  assert.deepEqual(s.inventory.harvestV112.archive.slice(1),trophies);
+  s=act(s,"work").save;s=act(s,"pause").save;
+  const parsed=api.saves.parseSaveImport(JSON.stringify(s));assert.ok(parsed.save,parsed.failure);
+  s=receive(act(parsed.save,"resume").save);
+  assert.deepEqual(s.inventory.harvestV112.archive.slice(1),trophies);
+  assert.equal(order(s).materials.length,1);assert.equal(order(s).materials[0].partId,"CL7");
+});
+test("a tool quote cannot regrow or erase anatomy of an unrelated conserved trophy",()=>{
+  const original=fresh(),speciesId="bad-blood-duelist",partId="mandible";
+  original.inventory.harvestV112.archive.push(anatomicalLot(speciesId,partId,1,60,[{speciesId,partId:"tooth"}]));
+  const before=JSON.stringify(original),paid=structuredClone(original.inventory.harvestV112);
+  paid.archive[0].count=3;paid.archive[0].qualityTotal=227;
+  for(const alter of [
+    row=>{row.anatomyV282=api.anatomy.anatomyFootprintV282(speciesId,partId);},
+    row=>{delete row.anatomyV282;},
+  ]){
+    const changed=structuredClone(paid);alter(changed.archive[1]);
+    assert.ok(api.harvest.normalizeHarvestInventoryV112(changed),"the unrelated change is otherwise a valid archive");
+    const refused=api.service.depositFieldToolServiceV1(original,changed,"CL7",{atForge:true});
+    assert.equal(refused.ok,false);assert.strictEqual(refused.save,original);
+    assert.equal(JSON.stringify(original),before);
+  }
+});
+test("bone reinforcement keeps recorded and legacy lots distinct in its paid receipt through pause, import and collection",()=>{
+  const original=fresh("bone"),recorded=anatomicalLot("razorback-grazer","bone",1,83);
+  assert.ok(recorded.anatomyV282);
+  const {anatomyV282,...legacy}=structuredClone(recorded);legacy.qualityTotal=61;
+  original.inventory.harvestV112.archive=[recorded,legacy];
+  const plan=api.persistence.planForgeToolReinforcementV146(original,"combined-lots");assert.ok(plan);
+  let s=api.persistence.applyHunterForgeToolReinforcementV146(original,plan.quote,{atForge:true});assert.ok(s);
+  assert.deepEqual(order(s).materials,[recorded,legacy]);assert.deepEqual(s.inventory.harvestV112.archive,[]);
+  s=act(s,"work").save;s=act(s,"pause").save;
+  const paused=api.saves.parseSaveImport(JSON.stringify(s));assert.ok(paused.save,paused.failure);
+  assert.deepEqual(order(paused.save).materials,[recorded,legacy]);
+  const corrupt=structuredClone(s);order(corrupt).materials[0].anatomyV282.version=2;
+  assert.equal(api.saves.parseSaveImport(JSON.stringify(corrupt)).save,null);
+  s=receive(act(paused.save,"resume").save);
+  assert.deepEqual(order(s).materials,[recorded,legacy]);assert.equal(s.inventory.harvestV112.reinforcedTool,true);
+  assert.deepEqual(s.inventory.harvestV112.archive,[]);assert.equal(s.inventory.harvestV112.toolCondition,60);
 });
 test("native durable commit refuses wrong owner/write failure and reconciles a lost acknowledgement",()=>{
   const s=deposit(),before=JSON.stringify(s),request=api.service.fieldToolServiceRequestV1(order(s));

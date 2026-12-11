@@ -79,12 +79,18 @@ export function solveHuntPlantedPoseV282(input: HunterRigInput, pose: HuntAnatom
   const joints: NonNullable<HunterRigInput['jointRotations']> = { ...pose.joints };
   const posed = { ...base, rootOffset: { ...pose.rootOffset }, jointRotations: joints };
   const body = retarget(solveHunterRig(posed)), inverse = invertAffine(body.bones.pelvis);
-  for (const [upper, lower, foot, bend] of [
+  for (const [upper, lower, foot, defaultBend] of [
     ['legFrontUpper', 'legFrontLower', 'footFront', 1],
     ['legBackUpper', 'legBackLower', 'footBack', -1],
   ] as const) {
     const hip = local(standing, upper), target = transformPoint(inverse, at(standing, foot));
-    const solved = twoBone({ x: target.x - hip.x, y: target.y - hip.y }, local(standing, lower), local(standing, foot), bend);
+    const first = local(standing, lower), second = local(standing, foot);
+    // Loaded anatomies can place the shin on the other side of the hip/sole
+    // line. Keep that native knee branch throughout the planted motion so a
+    // zero offset returns to its exact standing joints, not a mirrored knee.
+    const nativeBend = first.x * second.y - first.y * second.x;
+    const bend = Math.abs(nativeBend) > 1e-9 ? nativeBend < 0 ? -1 : 1 : defaultBend;
+    const solved = twoBone({ x: target.x - hip.x, y: target.y - hip.y }, first, second, bend);
     joints[upper] = solved.upper; joints[lower] = solved.lower;
     joints[foot] = -(joints.pelvis ?? 0) - solved.upper - solved.lower;
   }
