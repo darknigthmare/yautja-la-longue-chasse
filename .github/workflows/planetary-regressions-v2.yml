@@ -76,6 +76,7 @@ jobs:
           sparse-checkout: |
             /*
             !/*/
+            /.github/workflows/planetary-regressions-v2.yml
             /app/
             /types/
             /scripts/
