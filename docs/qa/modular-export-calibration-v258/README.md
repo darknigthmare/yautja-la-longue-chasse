@@ -36,6 +36,6 @@ La suite corrige également deux recettes qui attendaient une forme historique d
 
 La CI dédiée vérifie le contrat de chargement et le paquet. La recette navigateur enfance doit être rejouée sur la future composition ; cette note ne lui attribue aucun succès.
 
-Le chemin de paquet de la CI est relatif au workspace (`outputs/modular-export-calibration-v258-package`) afin de ne pas utiliser le contexte runner dans un env de job. Les artefacts du workflow conservent les reçus et trois JSON du paquet ; les images du paquet ne sont pas chargées comme rapports.
+Le chemin de paquet de la CI est absolu et propre à chaque exécution et tentative (`/tmp/yautja-modular-export-calibration-v258-${{ github.run_id }}-${{ github.run_attempt }}`). Il utilise le contexte GitHub autorisé dans un env de job. La garde de l’exporteur continue d’exiger un chemin absolu vers un nouveau dossier. Les artefacts du workflow conservent les reçus et trois JSON du paquet ; les images du paquet ne sont pas chargées comme rapports.
 
 Le test des épées Exalted vérifie désormais le propriétaire modulaire exact : profondeur corporelle 24/49 sur le parent, ordre entier des pièces à l’intérieur. Les matrices de pixels, les deux mains et leurs occlusions Canvas restent contrôlées. Le test porte sur le rendu existant V280 ; il ne confirme pas une paire canonique ni le raccord de référence V264, qui reste ouvert.
