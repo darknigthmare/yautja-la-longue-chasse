@@ -35,7 +35,11 @@ Le [job V3 149615223008](https://github.com/darknigthmare/yautja-la-longue-chass
 
 Le fichier `tests/fixtures/wolf-arrival-browser-assets.json` omettait `public/game/planetary-v1/planetary-new-worlds-a-v1.png`, dont le blob original `6a9a7a4585352972c7f540f200715084ae389f11` existe déjà dans le dépôt. Le workflow utilise directement les chemins de cette fixture pour son checkout. Le correctif ajoute seulement cette ligne : 390 → 391 chemins uniques et sûrs, ordre existant conservé, aucune assertion modifiée et aucune image remplacée.
 
-La nouvelle recette complète avec la fixture corrigée reste à effectuer. Le fichier de test et les documents de suivi sont hors du périmètre figé de l’inventaire ; l’application et le candidat admis restent identiques. Le succès historique de 31 contrôles n’est pas présenté comme celui de la version corrigée.
+La nouvelle recette complète a **réussi sur le correctif public `71c55f15722b0b7cad3264535c14950b07da59b7`** : [run 48688656435, job 149658046979](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48688656435/job/149658046979). Le typage, le lint, l’audit PNG/alpha/WebP, les **522 tests** et les **32 contrôles navigateur** passent. Le checkout reste propre ; le contrôle obligatoire des ressources est actif, sans exception navigateur ni ressource manquante. Le parcours demande 238 ressources visuelles, dont l’atlas ajouté, parmi les 391 chemins préparés.
+
+Le fichier de test et les documents de suivi sont hors du périmètre figé de l’inventaire ; l’application et le candidat admis restent identiques. Le succès historique de 31 contrôles reste attaché à ses sources antérieures. Le nouveau passage utilise le GameClient réel via Vite, avec Chromium fenêtré, et ne remplace pas la preuve de production Next séparée sur e50. Les [rapports et leur provenance](../../../qa/current-integration-20261208/planetary-v3-8b231da0/ci-wolf-71c55f15/README.md) sont conservés sans réécriture des membres extraits.
+
+La tentative locale sur ce même commit public reste un échec : `page.goto: Page crashed` dès l’ouverture, avant tout contrôle réussi. Sa cause n’est pas établie. Les [preuves après admission](PROUVES_APRES_ADMISSION_20261211.md) conservent ce résultat séparément du succès distant.
 
 ## Limites conservées
 

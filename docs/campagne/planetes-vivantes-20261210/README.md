@@ -18,6 +18,7 @@ La suite V3 raccorde **deux espèces voyageuses existantes à 120 individus rég
 | [Faune régionale V3](FAUNE_REGIONALE_V3.md) | Deux espèces, individus stables, scans vivants, combat, persistance et preuve du rendu |
 | [Reprise locale du 11 décembre](v3/reprise-20261211/README.md) | Journaux locaux, ressources restaurées et limites historiques |
 | [Validation distante du 11 décembre](v3/VALIDATION_DISTANTE_20261211.md) | Source V3 publiée, typage, build Next, inventaire officiel et contrôles suivants |
+| [Preuves après admission](v3/PROUVES_APRES_ADMISSION_20261211.md) | Build Next, capsules et parcours Wolf/arrivée requalifié sur la fixture corrigée |
 | [Suivi d’implémentation](SUIVI_IMPLEMENTATION.md) | Ce qui est raccordé, ce qui a été exécuté et les limites restantes |
 | [Recettes et preuves](RECETTES.md) | Commandes de tests et parcours de vérification |
 | [Images et sprites](ART_ET_SPRITES.md) | Atlas, cadres, pivots, sources, fallback et revue à l’échelle réelle |
@@ -56,6 +57,6 @@ Les qualifications restent attachées à leurs sources. V1 `b07e940` a passé ty
 
 Les tentatives locales du 10 et du 11 décembre gardent leurs résultats historiques : arrêt mémoire, puis `SIGKILL` sans diagnostic après 56,53 secondes avec un heap de 3 584 Mio. Le succès distant ultérieur ne réécrit pas ces rapports. Le banc faune utilise les vrais composants dans une campagne de contrôle isolée ; il ne certifie pas tout le parcours GameClient, tous les équipements ou une validation artistique humaine. La source V3 et son admission sont publiées ; aucune fusion ni aucun déploiement n’est attesté.
 
-Le contrôle Wolf/arrivée a révélé une image planétaire existante omise par sa liste de ressources. Le correctif ajoute uniquement `planetary-new-worlds-a-v1.png` à la fixture, qui passe de 390 à 391 chemins. Les 522 tests et 31 contrôles navigateur avaient déjà réussi ; la recette complète avec cette ressource doit encore être rejouée sur la version corrigée.
+Le contrôle Wolf/arrivée avait révélé une image planétaire existante omise par sa liste de ressources. Le correctif `71c55f15` ajoute uniquement `planetary-new-worlds-a-v1.png` à la fixture, qui passe de 390 à 391 chemins. Le [nouveau passage distant](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48688656435/job/149658046979) réussit sur ce commit public : **522 tests et 32 contrôles navigateur**, aucune exception, aucune ressource manquante et checkout propre. Il vérifie le vrai GameClient via Vite, notamment la reprise de la descente après rechargement et un seul transfert vers la chasse. Ses [preuves](v3/PROUVES_APRES_ADMISSION_20261211.md) distinguent cette réussite, le build Next séparé et la tentative locale arrêtée par un plantage de Chromium.
 
 Les villes, populations, réserves, quêtes longues, complexes souterrains à plusieurs étages, montures, économies locales et conséquences de guerre décrits dans la bible forment la suite de production. Les camps de ce lot ont une utilité d’insertion et de reconnaissance ; le dépôt d’objets, les soins et le commerce local ne sont pas encore raccordés à ces régions.

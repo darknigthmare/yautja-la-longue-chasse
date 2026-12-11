@@ -1,0 +1,3618 @@
+{
+  "startedAt": "2026-12-11T01:26:40.199Z",
+  "finishedAt": "2026-12-11T01:32:41.955Z",
+  "sourceCommit": "71c55f15722b0b7cad3264535c14950b07da59b7",
+  "checkoutCommit": "71c55f15722b0b7cad3264535c14950b07da59b7",
+  "workingTreeDirty": false,
+  "headed": true,
+  "assetGateRequired": true,
+  "passed": true,
+  "checks": [
+    {
+      "name": "Main menu resumes the existing campaign on the personal deck",
+      "passed": true
+    },
+    {
+      "name": "The orbital castle remains separate from the personal hull and Clan Ship",
+      "passed": true
+    },
+    {
+      "name": "Walking reaches the airlock, vestibule, gallery and real archive terminal",
+      "passed": true
+    },
+    {
+      "name": "Castle room and personal hull survive menu, reload and Continue",
+      "passed": true
+    },
+    {
+      "name": "The audience and council preserve one campaign decision",
+      "passed": true
+    },
+    {
+      "name": "The three-seal court trial is traversed and completed without campaign rewards",
+      "passed": true
+    },
+    {
+      "name": "The royal court starts a real three-guard fight with damage and a saved exact position",
+      "passed": true
+    },
+    {
+      "name": "A paused fight survives menu and reload without recovering health or resetting the guard",
+      "passed": true
+    },
+    {
+      "name": "A real browser tab change pauses the fight and returning never resumes it implicitly",
+      "passed": true
+    },
+    {
+      "name": "Taking the announced hits ends in defeat, then restart creates one fresh attempt",
+      "passed": true
+    },
+    {
+      "name": "Combat controls fit 320 pixels and abandoning unlocks the same court safely",
+      "passed": true
+    },
+    {
+      "name": "Ordinary keyboard movement, timed parries, dodges and attacks defeat the three guards",
+      "passed": true
+    },
+    {
+      "name": "Castle navigation and return remain usable at 390 and 320 pixels",
+      "passed": true
+    },
+    {
+      "name": "The accepted audience grants a new mandate whose objectives require fresh station interactions",
+      "passed": true
+    },
+    {
+      "name": "A partially explored mandate survives Save, menu, reload and Continue with the same training dossier",
+      "passed": true
+    },
+    {
+      "name": "The gallery and council complete the three objectives and unlock the separate sentinel encounter",
+      "passed": true
+    },
+    {
+      "name": "The paused mandate reloads the same sentinel, damaged health, position and elapsed time before explicit resume",
+      "passed": true
+    },
+    {
+      "name": "Real movement, parries, dodges and attacks beat all sentinel phases without healing or an early reward",
+      "passed": true
+    },
+    {
+      "name": "The return guide reaches the audience and a refused reward write keeps the victory and balance unclaimed",
+      "passed": true
+    },
+    {
+      "name": "Retrying the same audience action commits exactly two marks together with the campaign receipt",
+      "passed": true
+    },
+    {
+      "name": "The completed mandate keeps one receipt and one reward after reload, another audience consultation and departure",
+      "passed": true
+    },
+    {
+      "name": "Real recruitment and a cloaked ship-triad briefing freeze one paid campaign run before any hunt mounts",
+      "passed": true
+    },
+    {
+      "name": "A real browser tab change suspends arrival and preserves the same mission on return",
+      "passed": true
+    },
+    {
+      "name": "Arrival pause freezes active time and reduced-motion keeps the same mission",
+      "passed": true
+    },
+    {
+      "name": "Arrival menu, reload and Continue retain the same run without a gameplay sidecar",
+      "passed": true
+    },
+    {
+      "name": "A refused handoff leaves the hunt unmounted and can retry the same run once",
+      "passed": true
+    },
+    {
+      "name": "Reload after handoff resumes the real hunt and never replays arrival",
+      "passed": true
+    },
+    {
+      "name": "A second isolated campaign launches the full moving arrival",
+      "passed": true
+    },
+    {
+      "name": "The title, actual carrier and separate capsule are presented before the descent",
+      "passed": true
+    },
+    {
+      "name": "Descent reload retains mission and run, then explicitly resumes the same shot",
+      "passed": true
+    },
+    {
+      "name": "Atmosphere, ground impact and the selected hunter lead to exactly one natural handoff",
+      "passed": true
+    },
+    {
+      "name": "The complete route has no browser exception and every requested visual is available",
+      "passed": true
+    }
+  ],
+  "rosterPreparation": {
+    "recruited": {
+      "version": 2,
+      "ownerCreatedAt": "2026-11-04T10:00:00.000Z",
+      "members": [
+        {
+          "id": "karhek",
+          "assignedShipId": null,
+          "availability": "ready"
+        },
+        {
+          "id": "saketh",
+          "assignedShipId": null,
+          "availability": "ready"
+        }
+      ],
+      "settledRunIds": []
+    },
+    "returnedToReserve": {
+      "version": 2,
+      "ownerCreatedAt": "2026-11-04T10:00:00.000Z",
+      "members": [
+        {
+          "id": "karhek",
+          "assignedShipId": null,
+          "availability": "ready"
+        },
+        {
+          "id": "saketh",
+          "assignedShipId": null,
+          "availability": "ready"
+        }
+      ],
+      "settledRunIds": []
+    },
+    "assigned": {
+      "version": 2,
+      "ownerCreatedAt": "2026-11-04T10:00:00.000Z",
+      "members": [
+        {
+          "id": "karhek",
+          "assignedShipId": "classic-predator-spaceship",
+          "availability": "ready"
+        },
+        {
+          "id": "saketh",
+          "assignedShipId": "classic-predator-spaceship",
+          "availability": "ready"
+        }
+      ],
+      "settledRunIds": []
+    }
+  },
+  "screenshots": [
+    "01-castle-orbit-desktop.png",
+    "02-castle-archives-desktop.png",
+    "03-castle-audience-desktop.png",
+    "04-castle-court-desktop.png",
+    "16-castle-combat-paused-desktop.png",
+    "17-castle-combat-defeat.png",
+    "18-castle-combat-mobile-320.png",
+    "19-castle-combat-victory.png",
+    "05-castle-court-mobile-320.png",
+    "22-mandate-accepted-journal.png",
+    "23-mandate-partial-resume.png",
+    "24-mandate-boss-paused-resume.png",
+    "25-mandate-boss-victory.png",
+    "26-mandate-reward-refused.png",
+    "27-mandate-completed-resume.png",
+    "28-triad-recruited-reserve.png",
+    "29-triad-assigned-to-hull.png",
+    "06-arrival-pause-mobile-320.png",
+    "07-arrival-handoff-recovery.png",
+    "08-hunt-after-skip.png",
+    "20-arrival-orbit.png",
+    "09-arrival-destination-title.png",
+    "10-arrival-carrier.png",
+    "11-arrival-pod-release.png",
+    "21-arrival-descent.png",
+    "12-arrival-atmosphere.png",
+    "13-arrival-ground-impact.png",
+    "14-arrival-hunter-egress.png",
+    "15-hunt-after-natural-arrival.png"
+  ],
+  "cloakBriefing": {
+    "enabled": true,
+    "chargeBefore": 100,
+    "previewAfter": 70
+  },
+  "shipTriadHandoff": {
+    "runId": "25405e3a-bbce-4cc8-830a-75dc99b062af",
+    "plan": {
+      "version": 1,
+      "method": "ship",
+      "team": "triad",
+      "shipCloak": true
+    },
+    "companions": [
+      {
+        "id": "karhek",
+        "x": 389,
+        "y": 512,
+        "width": 64,
+        "height": 112,
+        "health": 100,
+        "maxHealth": 100,
+        "velocityX": 0,
+        "velocityY": 0,
+        "facing": -1,
+        "grounded": true,
+        "climbing": false,
+        "order": "follow",
+        "status": "active",
+        "attackCooldown": 0.7,
+        "attackFlash": 0,
+        "invulnerability": 0,
+        "blockedSeconds": 0,
+        "jumpTargetX": null
+      },
+      {
+        "id": "saketh",
+        "x": 549,
+        "y": 512,
+        "width": 64,
+        "height": 112,
+        "health": 120,
+        "maxHealth": 120,
+        "velocityX": 0,
+        "velocityY": 0,
+        "facing": 1,
+        "grounded": true,
+        "climbing": false,
+        "order": "follow",
+        "status": "active",
+        "attackCooldown": 0.7,
+        "attackFlash": 0,
+        "invulnerability": 0,
+        "blockedSeconds": 0,
+        "jumpTargetX": null
+      }
+    ],
+    "energy": {
+      "charge": 70,
+      "runId": "25405e3a-bbce-4cc8-830a-75dc99b062af",
+      "departures": 1
+    },
+    "patrolIds": [
+      "jungle-vey:0:insertion-patrol-0"
+    ],
+    "searchUntil": 18,
+    "realPatrolCount": 1
+  },
+  "focusTransitions": [
+    {
+      "phase": "before",
+      "hidden": false,
+      "focused": true
+    },
+    {
+      "phase": "background",
+      "hidden": false,
+      "focused": false
+    },
+    {
+      "phase": "restored",
+      "hidden": false,
+      "focused": true
+    },
+    {
+      "phase": "before",
+      "hidden": false,
+      "focused": true
+    },
+    {
+      "phase": "background",
+      "hidden": false,
+      "focused": false
+    },
+    {
+      "phase": "restored",
+      "hidden": false,
+      "focused": true
+    },
+    {
+      "phase": "before-arrival-escape",
+      "focused": true,
+      "hidden": false,
+      "arrivalStatus": "playing",
+      "activeElement": "<button type=\"button\" class=\"_quietButton_1m6gg_128\">Pause</button>"
+    }
+  ],
+  "viewportTransitions": [
+    {
+      "width": 320,
+      "height": 844,
+      "cssWidth": 320,
+      "cssHeight": 844,
+      "cardWidth": 290,
+      "cardScroll": 290,
+      "padding": "14px"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "cssWidth": 1440,
+      "cssHeight": 1000,
+      "cardWidth": 1308,
+      "cardScroll": 1308,
+      "padding": "57.6px"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cssWidth": 390,
+      "cssHeight": 844,
+      "cardWidth": 345,
+      "cardScroll": 345,
+      "padding": "14px"
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "cssWidth": 320,
+      "cssHeight": 844,
+      "cardWidth": 290,
+      "cardScroll": 290,
+      "padding": "14px"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "cssWidth": 1440,
+      "cssHeight": 1000,
+      "padding": null
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "cssWidth": 320,
+      "cssHeight": 844,
+      "cardWidth": 290,
+      "cardScroll": 290,
+      "arrivalSceneWidth": 290,
+      "padding": "14px"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "cssWidth": 1440,
+      "cssHeight": 1000,
+      "cardWidth": 1308,
+      "cardScroll": 1308,
+      "arrivalSceneWidth": 1308,
+      "padding": "57.6px"
+    }
+  ],
+  "stationClickAttempts": [
+    {
+      "id": "door:royal-airlock",
+      "room": "royal-berth",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 4,
+        "lastClick": {
+          "sequence": 4,
+          "at": 7163.800000000047,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": "board",
+          "disabled": false,
+          "room": "royal-berth",
+          "position": {}
+        },
+        "documentTimeOrigin": 1796952407378.2,
+        "room": "royal-berth",
+        "status": "aboard",
+        "x": "380.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 5,
+        "lastClick": {
+          "sequence": 5,
+          "at": 7347.300000000047,
+          "element": "BUTTON",
+          "target": "door:royal-airlock",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-berth",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "380.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952407378.2,
+        "room": "royal-berth",
+        "status": "aboard",
+        "x": "380.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-vestibule",
+      "room": "royal-airlock",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 6,
+        "lastClick": {
+          "sequence": 6,
+          "at": 11438.900000000023,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-airlock",
+          "action": null,
+          "disabled": false,
+          "room": "royal-berth",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.3",
+            "wolfCastleY": "596.1",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952407378.2,
+        "room": "royal-airlock",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 7,
+        "lastClick": {
+          "sequence": 7,
+          "at": 11555.900000000023,
+          "element": "BUTTON",
+          "target": "door:royal-vestibule",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-airlock",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952407378.2,
+        "room": "royal-airlock",
+        "status": "aboard",
+        "x": "254.5",
+        "y": "611.9",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-gallery",
+      "room": "royal-vestibule",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 8,
+        "lastClick": {
+          "sequence": 8,
+          "at": 16114.099999999977,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-vestibule",
+          "action": null,
+          "disabled": false,
+          "room": "royal-airlock",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.9",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952407378.2,
+        "room": "royal-vestibule",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 9,
+        "lastClick": {
+          "sequence": 9,
+          "at": 16222.699999999953,
+          "element": "BUTTON",
+          "target": "door:royal-gallery",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-vestibule",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952407378.2,
+        "room": "royal-vestibule",
+        "status": "aboard",
+        "x": "259.0",
+        "y": "611.9",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-archives",
+      "room": "royal-gallery",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 10,
+        "lastClick": {
+          "sequence": 10,
+          "at": 20781.199999999953,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-gallery",
+          "action": null,
+          "disabled": false,
+          "room": "royal-vestibule",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.8",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952407378.2,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 11,
+        "lastClick": {
+          "sequence": 11,
+          "at": 20852.199999999953,
+          "element": "BUTTON",
+          "target": "door:royal-archives",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952407378.2,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "archive",
+      "room": "royal-archives",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 12,
+        "lastClick": {
+          "sequence": 12,
+          "at": 22963.400000000023,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-archives",
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "798.0",
+            "wolfCastleY": "534.3",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952407378.2,
+        "room": "royal-archives",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 13,
+        "lastClick": {
+          "sequence": 13,
+          "at": 23032.099999999977,
+          "element": "BUTTON",
+          "target": "archive",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-archives",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952407378.2,
+        "room": "royal-archives",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-gallery",
+      "room": "royal-archives",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 2,
+        "lastClick": {
+          "sequence": 2,
+          "at": 3628.0999999999767,
+          "element": "SPAN",
+          "target": null,
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "position": {}
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-archives",
+        "status": "aboard",
+        "x": "798.9",
+        "y": "608.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 3,
+        "lastClick": {
+          "sequence": 3,
+          "at": 4169.70000000007,
+          "element": "BUTTON",
+          "target": "door:royal-gallery",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-archives",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "798.9",
+            "wolfCastleY": "608.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-archives",
+        "status": "aboard",
+        "x": "785.5",
+        "y": "607.8",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-audience",
+      "room": "royal-gallery",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 4,
+        "lastClick": {
+          "sequence": 4,
+          "at": 6694.599999999977,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-gallery",
+          "action": null,
+          "disabled": false,
+          "room": "royal-archives",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "133.1",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "800.0",
+        "y": "638.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 5,
+        "lastClick": {
+          "sequence": 5,
+          "at": 6795.5,
+          "element": "BUTTON",
+          "target": "door:royal-audience",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "800.0",
+            "wolfCastleY": "638.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "800.0",
+        "y": "638.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "audience",
+      "room": "royal-audience",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 6,
+        "lastClick": {
+          "sequence": 6,
+          "at": 9329,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-audience",
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.6",
+            "wolfCastleY": "596.2",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 7,
+        "lastClick": {
+          "sequence": 7,
+          "at": 9485.5,
+          "element": "BUTTON",
+          "target": "audience",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "263.5",
+        "y": "612.1",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-council",
+      "room": "royal-audience",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 9,
+        "lastClick": {
+          "sequence": 9,
+          "at": 11594.599999999977,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": "hear-audience",
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "799.0",
+            "wolfCastleY": "616.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "799.0",
+        "y": "616.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 10,
+        "lastClick": {
+          "sequence": 10,
+          "at": 11926.900000000023,
+          "element": "BUTTON",
+          "target": "door:royal-council",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "799.0",
+            "wolfCastleY": "616.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "799.0",
+        "y": "616.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "council",
+      "room": "royal-council",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 11,
+        "lastClick": {
+          "sequence": 11,
+          "at": 14464.099999999977,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-council",
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.7",
+            "wolfCastleY": "596.1",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-council",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 12,
+        "lastClick": {
+          "sequence": 12,
+          "at": 14545.300000000047,
+          "element": "BUTTON",
+          "target": "council",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-council",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-council",
+        "status": "aboard",
+        "x": "254.5",
+        "y": "612.1",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-service-pass",
+      "room": "royal-council",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 14,
+        "lastClick": {
+          "sequence": 14,
+          "at": 16678.300000000047,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": "accept-audience",
+          "disabled": false,
+          "room": "royal-council",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "798.9",
+            "wolfCastleY": "622.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-council",
+        "status": "aboard",
+        "x": "798.9",
+        "y": "622.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 15,
+        "lastClick": {
+          "sequence": 15,
+          "at": 16744.099999999977,
+          "element": "BUTTON",
+          "target": "door:royal-service-pass",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-council",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "798.9",
+            "wolfCastleY": "622.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-council",
+        "status": "aboard",
+        "x": "798.9",
+        "y": "622.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-court",
+      "room": "royal-service-pass",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 16,
+        "lastClick": {
+          "sequence": 16,
+          "at": 19286.70000000007,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-service-pass",
+          "action": null,
+          "disabled": false,
+          "room": "royal-council",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.4",
+            "wolfCastleY": "596.1",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-service-pass",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 17,
+        "lastClick": {
+          "sequence": 17,
+          "at": 19371.400000000023,
+          "element": "BUTTON",
+          "target": "door:royal-court",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-service-pass",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1350.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-service-pass",
+        "status": "aboard",
+        "x": "1345.6",
+        "y": "611.4",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "trial",
+      "room": "royal-court",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 18,
+        "lastClick": {
+          "sequence": 18,
+          "at": 21481.099999999977,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-court",
+          "action": null,
+          "disabled": false,
+          "room": "royal-service-pass",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "802.0",
+            "wolfCastleY": "534.3",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 19,
+        "lastClick": {
+          "sequence": 19,
+          "at": 21560.5,
+          "element": "BUTTON",
+          "target": "trial",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "seal:threshold",
+      "room": "royal-court",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 21,
+        "lastClick": {
+          "sequence": 21,
+          "at": 23711,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": "start-trial",
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "798.0",
+            "wolfCastleY": "643.9",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "798.0",
+        "y": "643.9",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 22,
+        "lastClick": {
+          "sequence": 22,
+          "at": 23793.400000000023,
+          "element": "BUTTON",
+          "target": "seal:threshold",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "798.0",
+            "wolfCastleY": "643.9",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "798.0",
+        "y": "643.9",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "seal:zenith",
+      "room": "royal-court",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 23,
+        "lastClick": {
+          "sequence": 23,
+          "at": 25297.20000000007,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "seal:threshold",
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "419.6",
+            "wolfCastleY": "562.8",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "419.6",
+        "y": "562.8",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 24,
+        "lastClick": {
+          "sequence": 24,
+          "at": 25344.800000000047,
+          "element": "BUTTON",
+          "target": "seal:zenith",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "419.6",
+            "wolfCastleY": "562.8",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "419.6",
+        "y": "562.8",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "seal:return",
+      "room": "royal-court",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 25,
+        "lastClick": {
+          "sequence": 25,
+          "at": 28330.5,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "seal:zenith",
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1207.1",
+            "wolfCastleY": "562.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "1207.1",
+        "y": "562.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 26,
+        "lastClick": {
+          "sequence": 26,
+          "at": 28378.599999999977,
+          "element": "BUTTON",
+          "target": "seal:return",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1207.1",
+            "wolfCastleY": "562.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "1207.1",
+        "y": "562.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "trial",
+      "room": "royal-court",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 27,
+        "lastClick": {
+          "sequence": 27,
+          "at": 29951.20000000007,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "seal:return",
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "803.7",
+            "wolfCastleY": "526.3",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "803.7",
+        "y": "526.3",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 28,
+        "lastClick": {
+          "sequence": 28,
+          "at": 30010.400000000023,
+          "element": "BUTTON",
+          "target": "trial",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "803.7",
+            "wolfCastleY": "526.3",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "803.7",
+        "y": "526.3",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "combat",
+      "room": "royal-court",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 30,
+        "lastClick": {
+          "sequence": 30,
+          "at": 30560.20000000007,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": "finish-trial",
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "800.0",
+            "wolfCastleY": "643.2",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "800.0",
+        "y": "643.2",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 31,
+        "lastClick": {
+          "sequence": 31,
+          "at": 30910.20000000007,
+          "element": "BUTTON",
+          "target": "combat",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "800.0",
+            "wolfCastleY": "643.2",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952433129.6,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "800.0",
+        "y": "643.2",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "combat",
+      "room": "royal-court",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 9,
+        "lastClick": {
+          "sequence": 9,
+          "at": 14918.599999999977,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": "abandon-combat",
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "529.3",
+            "wolfCastleY": "610.0",
+            "wolfCastleMoving": "false",
+            "wolfCombatStatus": "active",
+            "wolfCombatEncounter": "0",
+            "wolfCombatScenario": "training",
+            "wolfCombatPaused": "true",
+            "wolfCombatElapsed": "716.7",
+            "wolfCombatPlayerHealth": "100",
+            "wolfCombatEnemyHealth": "66",
+            "wolfCombatPlayerX": "529.3",
+            "wolfCombatPlayerY": "610.0",
+            "wolfCombatPlayerFacing": "1",
+            "wolfCombatEnemyX": "960.4",
+            "wolfCombatEnemyY": "610.0",
+            "wolfCombatEnemyPhase": "approach",
+            "wolfCombatEnemyMs": "0.0",
+            "wolfCombatEnemyStrike": "thrust",
+            "wolfCombatPlayerAttackMs": "0.0",
+            "wolfCombatAttackCooldownMs": "46.6",
+            "wolfCombatDefenseCooldownMs": "683.2"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "529.3",
+        "y": "610.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 10,
+        "lastClick": {
+          "sequence": 10,
+          "at": 15076.400000000023,
+          "element": "BUTTON",
+          "target": "combat",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "529.3",
+            "wolfCastleY": "610.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "533.8",
+        "y": "610.3",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-service-pass",
+      "room": "royal-court",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 19,
+        "lastClick": {
+          "sequence": 19,
+          "at": 35250.90000000002,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "775.5",
+            "wolfCastleY": "610.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "775.5",
+        "y": "610.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 20,
+        "lastClick": {
+          "sequence": 20,
+          "at": 35383.5,
+          "element": "BUTTON",
+          "target": "door:royal-service-pass",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "775.5",
+            "wolfCastleY": "610.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "775.5",
+        "y": "610.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-vestibule",
+      "room": "royal-service-pass",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 21,
+        "lastClick": {
+          "sequence": 21,
+          "at": 37833.69999999995,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-service-pass",
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "132.1",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-service-pass",
+        "status": "aboard",
+        "x": "800.0",
+        "y": "638.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 22,
+        "lastClick": {
+          "sequence": 22,
+          "at": 37901.09999999998,
+          "element": "BUTTON",
+          "target": "door:royal-vestibule",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-service-pass",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "800.0",
+            "wolfCastleY": "638.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-service-pass",
+        "status": "aboard",
+        "x": "800.0",
+        "y": "638.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-airlock",
+      "room": "royal-vestibule",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 23,
+        "lastClick": {
+          "sequence": 23,
+          "at": 40433.79999999993,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-vestibule",
+          "action": null,
+          "disabled": false,
+          "room": "royal-service-pass",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "135.3",
+            "wolfCastleY": "596.2",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-vestibule",
+        "status": "aboard",
+        "x": "800.0",
+        "y": "638.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 24,
+        "lastClick": {
+          "sequence": 24,
+          "at": 40517.59999999998,
+          "element": "BUTTON",
+          "target": "door:royal-airlock",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-vestibule",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "800.0",
+            "wolfCastleY": "638.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-vestibule",
+        "status": "aboard",
+        "x": "800.0",
+        "y": "638.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-berth",
+      "room": "royal-airlock",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 25,
+        "lastClick": {
+          "sequence": 25,
+          "at": 43050.90000000002,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-airlock",
+          "action": null,
+          "disabled": false,
+          "room": "royal-vestibule",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "135.4",
+            "wolfCastleY": "596.2",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-airlock",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 26,
+        "lastClick": {
+          "sequence": 26,
+          "at": 43117.19999999995,
+          "element": "BUTTON",
+          "target": "door:royal-berth",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-airlock",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1350.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-airlock",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "personal-ship",
+      "room": "royal-berth",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 27,
+        "lastClick": {
+          "sequence": 27,
+          "at": 47684,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-berth",
+          "action": null,
+          "disabled": false,
+          "room": "royal-airlock",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "135.2",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-berth",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 28,
+        "lastClick": {
+          "sequence": 28,
+          "at": 47766.59999999998,
+          "element": "BUTTON",
+          "target": "personal-ship",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-berth",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1350.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-berth",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-airlock",
+      "room": "royal-berth",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 32,
+        "lastClick": {
+          "sequence": 32,
+          "at": 52144.79999999993,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": "board",
+          "disabled": false,
+          "room": "royal-berth",
+          "position": {}
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-berth",
+        "status": "aboard",
+        "x": "380.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 33,
+        "lastClick": {
+          "sequence": 33,
+          "at": 52235.69999999995,
+          "element": "BUTTON",
+          "target": "door:royal-airlock",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-berth",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "380.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-berth",
+        "status": "aboard",
+        "x": "384.5",
+        "y": "611.9",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-vestibule",
+      "room": "royal-airlock",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 34,
+        "lastClick": {
+          "sequence": 34,
+          "at": 56317.59999999998,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-airlock",
+          "action": null,
+          "disabled": false,
+          "room": "royal-berth",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.3",
+            "wolfCastleY": "596.1",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-airlock",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 35,
+        "lastClick": {
+          "sequence": 35,
+          "at": 56400.19999999995,
+          "element": "BUTTON",
+          "target": "door:royal-vestibule",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-airlock",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-airlock",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-gallery",
+      "room": "royal-vestibule",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 36,
+        "lastClick": {
+          "sequence": 36,
+          "at": 60970.59999999998,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-vestibule",
+          "action": null,
+          "disabled": false,
+          "room": "royal-airlock",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.8",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-vestibule",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 37,
+        "lastClick": {
+          "sequence": 37,
+          "at": 61034.5,
+          "element": "BUTTON",
+          "target": "door:royal-gallery",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-vestibule",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-vestibule",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-audience",
+      "room": "royal-gallery",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 38,
+        "lastClick": {
+          "sequence": 38,
+          "at": 65609.19999999995,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-gallery",
+          "action": null,
+          "disabled": false,
+          "room": "royal-vestibule",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.8",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 39,
+        "lastClick": {
+          "sequence": 39,
+          "at": 65723.90000000002,
+          "element": "BUTTON",
+          "target": "door:royal-audience",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "254.5",
+        "y": "611.9",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "audience",
+      "room": "royal-audience",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 40,
+        "lastClick": {
+          "sequence": 40,
+          "at": 70287.40000000002,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-audience",
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.9",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 41,
+        "lastClick": {
+          "sequence": 41,
+          "at": 70492.69999999995,
+          "element": "BUTTON",
+          "target": "audience",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "263.5",
+        "y": "612.1",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-gallery",
+      "room": "royal-audience",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 45,
+        "lastClick": {
+          "sequence": 45,
+          "at": 72966.29999999993,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "798.9",
+            "wolfCastleY": "616.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "798.9",
+        "y": "616.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 46,
+        "lastClick": {
+          "sequence": 46,
+          "at": 73033.69999999995,
+          "element": "BUTTON",
+          "target": "door:royal-gallery",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "798.9",
+            "wolfCastleY": "616.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "798.9",
+        "y": "616.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-archives",
+      "room": "royal-gallery",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 47,
+        "lastClick": {
+          "sequence": 47,
+          "at": 75602,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-gallery",
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "133.3",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 48,
+        "lastClick": {
+          "sequence": 48,
+          "at": 75699.79999999993,
+          "element": "BUTTON",
+          "target": "door:royal-archives",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1350.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "archive",
+      "room": "royal-archives",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 49,
+        "lastClick": {
+          "sequence": 49,
+          "at": 77816.40000000002,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-archives",
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "802.0",
+            "wolfCastleY": "534.3",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-archives",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 50,
+        "lastClick": {
+          "sequence": 50,
+          "at": 77891.09999999998,
+          "element": "BUTTON",
+          "target": "archive",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-archives",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952470320.4,
+        "room": "royal-archives",
+        "status": "aboard",
+        "x": "259.0",
+        "y": "611.9",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-gallery",
+      "room": "royal-archives",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 4,
+        "lastClick": {
+          "sequence": 4,
+          "at": 4495.400000000023,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-archives",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "799.0",
+            "wolfCastleY": "608.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-archives",
+        "status": "aboard",
+        "x": "799.0",
+        "y": "608.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 5,
+        "lastClick": {
+          "sequence": 5,
+          "at": 4561.599999999977,
+          "element": "BUTTON",
+          "target": "door:royal-gallery",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-archives",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "799.0",
+            "wolfCastleY": "608.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-archives",
+        "status": "aboard",
+        "x": "799.0",
+        "y": "608.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "gallery",
+      "room": "royal-gallery",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 6,
+        "lastClick": {
+          "sequence": 6,
+          "at": 7101.5,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-gallery",
+          "action": null,
+          "disabled": false,
+          "room": "royal-archives",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "133.1",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "800.0",
+        "y": "638.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 7,
+        "lastClick": {
+          "sequence": 7,
+          "at": 7179.900000000023,
+          "element": "BUTTON",
+          "target": "gallery",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "800.0",
+            "wolfCastleY": "638.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "800.0",
+        "y": "638.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-audience",
+      "room": "royal-gallery",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 9,
+        "lastClick": {
+          "sequence": 9,
+          "at": 8578.300000000047,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": "inspect-dungeon-gallery",
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1149.7",
+            "wolfCastleY": "608.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "1149.7",
+        "y": "608.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 10,
+        "lastClick": {
+          "sequence": 10,
+          "at": 8660.800000000047,
+          "element": "BUTTON",
+          "target": "door:royal-audience",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1149.7",
+            "wolfCastleY": "608.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "1149.7",
+        "y": "608.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-council",
+      "room": "royal-audience",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 11,
+        "lastClick": {
+          "sequence": 11,
+          "at": 9901,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-audience",
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.4",
+            "wolfCastleY": "596.1",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 12,
+        "lastClick": {
+          "sequence": 12,
+          "at": 10040.199999999953,
+          "element": "BUTTON",
+          "target": "door:royal-council",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "council",
+      "room": "royal-council",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 13,
+        "lastClick": {
+          "sequence": 13,
+          "at": 14561.800000000047,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-council",
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.8",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-council",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 14,
+        "lastClick": {
+          "sequence": 14,
+          "at": 14632.300000000047,
+          "element": "BUTTON",
+          "target": "council",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-council",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-council",
+        "status": "aboard",
+        "x": "254.5",
+        "y": "612.1",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-service-pass",
+      "room": "royal-council",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 16,
+        "lastClick": {
+          "sequence": 16,
+          "at": 16779,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": "inspect-dungeon-council",
+          "disabled": false,
+          "room": "royal-council",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "798.8",
+            "wolfCastleY": "622.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-council",
+        "status": "aboard",
+        "x": "798.8",
+        "y": "622.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 17,
+        "lastClick": {
+          "sequence": 17,
+          "at": 16861.400000000023,
+          "element": "BUTTON",
+          "target": "door:royal-service-pass",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-council",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "798.8",
+            "wolfCastleY": "622.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-council",
+        "status": "aboard",
+        "x": "798.8",
+        "y": "622.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-court",
+      "room": "royal-service-pass",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 18,
+        "lastClick": {
+          "sequence": 18,
+          "at": 19403.699999999953,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-service-pass",
+          "action": null,
+          "disabled": false,
+          "room": "royal-council",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.3",
+            "wolfCastleY": "596.1",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-service-pass",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 19,
+        "lastClick": {
+          "sequence": 19,
+          "at": 19485.099999999977,
+          "element": "BUTTON",
+          "target": "door:royal-court",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-service-pass",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1350.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-service-pass",
+        "status": "aboard",
+        "x": "1341.1",
+        "y": "610.7",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "combat",
+      "room": "royal-court",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 20,
+        "lastClick": {
+          "sequence": 20,
+          "at": 21595.5,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-court",
+          "action": null,
+          "disabled": false,
+          "room": "royal-service-pass",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "802.0",
+            "wolfCastleY": "534.3",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "250.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 21,
+        "lastClick": {
+          "sequence": 21,
+          "at": 21668,
+          "element": "BUTTON",
+          "target": "combat",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "250.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952550624.1,
+        "room": "royal-court",
+        "status": "aboard",
+        "x": "254.5",
+        "y": "612.2",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-council",
+      "room": "royal-service-pass",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 7,
+        "lastClick": {
+          "sequence": 7,
+          "at": 25741.5,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-service-pass",
+          "action": null,
+          "disabled": false,
+          "room": "royal-court",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "135.1",
+            "wolfCastleY": "596.1",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952579466.9,
+        "room": "royal-service-pass",
+        "status": "aboard",
+        "x": "800.0",
+        "y": "638.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 8,
+        "lastClick": {
+          "sequence": 8,
+          "at": 25839,
+          "element": "BUTTON",
+          "target": "door:royal-council",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-service-pass",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "800.0",
+            "wolfCastleY": "638.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952579466.9,
+        "room": "royal-service-pass",
+        "status": "aboard",
+        "x": "804.5",
+        "y": "637.7",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-audience",
+      "room": "royal-council",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 9,
+        "lastClick": {
+          "sequence": 9,
+          "at": 28367.899999999907,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-council",
+          "action": null,
+          "disabled": false,
+          "room": "royal-service-pass",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1464.6",
+            "wolfCastleY": "596.2",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952579466.9,
+        "room": "royal-council",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 10,
+        "lastClick": {
+          "sequence": 10,
+          "at": 28455.29999999993,
+          "element": "BUTTON",
+          "target": "door:royal-audience",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-council",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1350.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952579466.9,
+        "room": "royal-council",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "audience",
+      "room": "royal-audience",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 11,
+        "lastClick": {
+          "sequence": 11,
+          "at": 33018,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-audience",
+          "action": null,
+          "disabled": false,
+          "room": "royal-council",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "135.2",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952579466.9,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 12,
+        "lastClick": {
+          "sequence": 12,
+          "at": 33170.69999999995,
+          "element": "BUTTON",
+          "target": "audience",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1350.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952579466.9,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-gallery",
+      "room": "royal-audience",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 4,
+        "lastClick": {
+          "sequence": 4,
+          "at": 4270.20000000007,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "801.1",
+            "wolfCastleY": "616.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952615597.1,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "801.1",
+        "y": "616.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 5,
+        "lastClick": {
+          "sequence": 5,
+          "at": 4336,
+          "element": "BUTTON",
+          "target": "door:royal-gallery",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "801.1",
+            "wolfCastleY": "616.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952615597.1,
+        "room": "royal-audience",
+        "status": "aboard",
+        "x": "801.1",
+        "y": "616.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-vestibule",
+      "room": "royal-gallery",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 6,
+        "lastClick": {
+          "sequence": 6,
+          "at": 6873.70000000007,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-gallery",
+          "action": null,
+          "disabled": false,
+          "room": "royal-audience",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "135.4",
+            "wolfCastleY": "596.1",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952615597.1,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 7,
+        "lastClick": {
+          "sequence": 7,
+          "at": 6959.5,
+          "element": "BUTTON",
+          "target": "door:royal-vestibule",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1350.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952615597.1,
+        "room": "royal-gallery",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-airlock",
+      "room": "royal-vestibule",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 8,
+        "lastClick": {
+          "sequence": 8,
+          "at": 11519.400000000023,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-vestibule",
+          "action": null,
+          "disabled": false,
+          "room": "royal-gallery",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "135.2",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952615597.1,
+        "room": "royal-vestibule",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 9,
+        "lastClick": {
+          "sequence": 9,
+          "at": 11589.800000000047,
+          "element": "BUTTON",
+          "target": "door:royal-airlock",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-vestibule",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1350.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952615597.1,
+        "room": "royal-vestibule",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "door:royal-berth",
+      "room": "royal-airlock",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 10,
+        "lastClick": {
+          "sequence": 10,
+          "at": 16162.70000000007,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-airlock",
+          "action": null,
+          "disabled": false,
+          "room": "royal-vestibule",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "135.2",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952615597.1,
+        "room": "royal-airlock",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 11,
+        "lastClick": {
+          "sequence": 11,
+          "at": 16279.100000000093,
+          "element": "BUTTON",
+          "target": "door:royal-berth",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-airlock",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1350.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952615597.1,
+        "room": "royal-airlock",
+        "status": "aboard",
+        "x": "1341.0",
+        "y": "611.9",
+        "stopped": false,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    },
+    {
+      "id": "personal-ship",
+      "room": "royal-berth",
+      "attempt": 1,
+      "reason": "initial-native-press",
+      "before": {
+        "sequence": 12,
+        "lastClick": {
+          "sequence": 12,
+          "at": 20836.5,
+          "element": "BUTTON",
+          "target": null,
+          "interaction": "door:royal-berth",
+          "action": null,
+          "disabled": false,
+          "room": "royal-airlock",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "135.2",
+            "wolfCastleY": "596.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952615597.1,
+        "room": "royal-berth",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "after": {
+        "sequence": 13,
+        "lastClick": {
+          "sequence": 13,
+          "at": 20918.900000000023,
+          "element": "BUTTON",
+          "target": "personal-ship",
+          "interaction": null,
+          "action": null,
+          "disabled": false,
+          "room": "royal-berth",
+          "position": {
+            "wolfCastleInterior": "true",
+            "wolfCastleX": "1350.0",
+            "wolfCastleY": "612.0",
+            "wolfCastleMoving": "false"
+          }
+        },
+        "documentTimeOrigin": 1796952615597.1,
+        "room": "royal-berth",
+        "status": "aboard",
+        "x": "1350.0",
+        "y": "612.0",
+        "stopped": true,
+        "dialog": false,
+        "error": false,
+        "focused": true,
+        "hidden": false,
+        "targetReady": true
+      },
+      "outcome": "click-observed"
+    }
+  ],
+  "errors": [],
+  "missingAssets": []
+}
