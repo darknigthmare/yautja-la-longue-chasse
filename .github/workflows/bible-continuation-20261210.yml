@@ -128,7 +128,7 @@
         {
           "name": "Packets, real decisions and both native checkpoint decoders",
           "shell": "bash",
-          "run": "set -o pipefail\nmkdir -p outputs/phase2-alerts\nnode --experimental-strip-types --test --test-concurrency=1 tests/hunt-contact-radio-v1.test.mjs tests/hunt-contact-radio-runtime-v1.test.mjs tests/biomask-capture-checkpoint-v1.test.mjs tests/corpse-discovery-v112.test.mjs 2>&1 | tee outputs/phase2-alerts/node-tests.log",
+          "run": "set -o pipefail\nmkdir -p outputs/phase2-alerts\nnode --experimental-strip-types --test --test-concurrency=1 tests/hunt-contact-radio-v1.test.mjs tests/hunt-contact-radio-runtime-v1.test.mjs tests/hunt-exploration-save-runtime.test.mjs tests/biomask-capture-checkpoint-v1.test.mjs tests/corpse-discovery-v112.test.mjs 2>&1 | tee outputs/phase2-alerts/node-tests.log",
           "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
         },
         {

@@ -33,6 +33,7 @@ export {cloneHuntInsertion,restoreHuntInsertion,samePlanetInsertion,insertionChe
 export {fieldSupplyCheckpointMatchesV3,huntSupportCheckpointMatchesV2,nativePredationCheckpointMatchesV3};
 export {enforcerCheckpointMatchesV5,biomaskCheckpointMatchesV1,biomaskForRetryV1};
 export {restoreFieldTrophyVictoryV282,reconcileHuntMimicryNoiseV281};
+export {createHuntContactRadioV1,cloneHuntContactRadioV1,restoreHuntContactRadioV1,contactRadioActorsV1};
 export {validEnforcerMarkerV5,ENFORCER_PURSUIT_LEVEL_ID_V5,ENFORCER_CONTACT_LOSS_SECONDS_V5};
 export * from "./systems/biomaskLifecycleV1";
 export {isValidSerializedWeaponBleed,updateWeaponBleeding};
@@ -81,11 +82,15 @@ const missionId = "jungle-vey";
 const rooms = world.worldScreensFor(missionId).screens;
 function fixture() {
   const campaign = nativeHelpers.defaultSave("2026-10-28T00:00:00.000Z");
+  const runId = missionId + ":0";
   const player = Object.fromEntries(["previousY", "velocityX", "velocityY", "medicomps", "activeWeaponSlot", "aimAngle", "gauntletOpen", "bladeExtension", "attackFlash", "invulnerability", "meleeCooldown", "weaponCooldown", "weaponChargeSeconds", "scanCooldown", "healCooldown"].map(key => [key, 0]));
   Object.assign(player, { x: rooms[2].startX + 100, y: 400, width: 72, height: 116, health: 80, maxHealth: 100, stamina: 80, maxStamina: 100, energy: 50, maxEnergy: 100, facing: 1, grounded: true, cloaked: false, maskOn: true, aiming: false, climbing: false, aimPoint: { x: 100, y: 100 }, weaponAmmo: [6, -1], dreadAngles: [], dreadVelocities: [] });
   const state = Object.fromEntries(["ecologySpawnIndex", "honor", "kills", "scans", "supportKills", "damageTaken", "trophyExtraction", "nextProjectileId", "nextSignalId"].map(key => [key, 0]));
   Object.assign(state, { phase: "tracking", elapsed: 120, cameraX: 0, cameraY: 0, player, visitedScreenIds: [rooms[0].id, rooms[2].id], world: { width: 8400, missionId }, nextCheckpointIndex: 1, bossVulnerabilityMultiplier: 1, bossThermalVisibility: 1, boss: { x: 7400, y: 400, width: 120, height: 150, health: 300, maxHealth: 300, alive: true, active: false }, bossMechanics: { missionId }, aiBrains: {}, mud: {},
     arsenal: nativeHelpers.createArsenalRuntime({ loadout: campaign.loadout, inventory: campaign.inventory, difficultyId: "hunter" }),
+    huntRites: nativeHelpers.createRitesOfHuntV77(runId, missionId),
+    ecosystem: nativeHelpers.createCorpseDiscoveryV112(runId),
+    contactRadioV1: { ...nativeHelpers.createHuntContactRadioV1(runId, missionId), elapsed: 120 },
     mimicryProgramV275: nativeHelpers.cloneMimicryProgramV275(nativeHelpers.DEFAULT_MIMICRY_PROGRAM_V275),
     mimicryAvailableClipIdsV275: nativeHelpers.availableMimicryClipsV275([]).map(clip => clip.id),
     motionSensorsV275: [], motionRevealsV275: {}, mimicryAudioEventsV275: [], mimicryCaptionV275: null,
