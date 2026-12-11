@@ -1,0 +1,18 @@
+BUILD_COMPLETE 887 fingerprinted inputs
+REPORT /workspace/scratch/d052a02814c0/yautja-gore/production/hunt-feedback-v286/conservation/attempt01/report.json
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: One return records nine items, nine receipts, forty-five wear and one capped honor quote
+    at check (file:///workspace/scratch/d052a02814c0/yautja-gore/scripts/qa-hunt-trophy-conservation-v286.mjs:31:107)
+    at file:///workspace/scratch/d052a02814c0/yautja-gore/scripts/qa-hunt-trophy-conservation-v286.mjs:136:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

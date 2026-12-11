@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "version": "V286",
+  "createdAt": "2026-12-11 15:23:26 UTC",
+  "originCommit": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+  "alphaThreshold": 24,
+  "coordinateSystem": "Original 1254x1254 PNG pixels, top-left origin.",
+  "metricLimits": "Alpha overlap and sampled pixels assist inspection; they do not prove artistic identity or anatomy. Empty tooth crown samples demonstrate local removal; the occupied synthetic socket is assessed visually as an empty mechanical housing.",
+  "assets": [
+    {
+      "id": "cleaned-weyland-synth-head-without-eye",
+      "path": "public/game/assets/v286/hunt-trophy-art/cleaned-weyland-synth-head-without-eye.png",
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-7cc39d5d-af7f-4774-8d61-9b54b67a3afa.png",
+      "copiedByteForByte": true,
+      "measurements": {
+        "bytes": 603123,
+        "sha256": "4a87bf13994a31905be05f23f5bf865af51badc777d5336bc57af12c9f9c85b5",
+        "gitBlobSha": "fe894d8e6332c7fabca21102e9c8d41cfae293d0",
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 346,
+          "top": 136,
+          "width": 512,
+          "height": 892
+        },
+        "transparentFraction": 0.7974488017927958,
+        "alphaAtLeast24Pixels": 306102,
+        "edgePixelsAtLeast24": 0
+      },
+      "parent": {
+        "path": "public/game/assets/v284/hunt-trophy-art/cleaned-weyland-synth-head.png",
+        "measurements": {
+          "bytes": 578149,
+          "sha256": "dc6afc4e1e5a92ea28ab893327cac7bbdf92f49fbd3dba724596d45d6c66f8ef",
+          "gitBlobSha": "3b4e77511f429fc5d545106b9e8209750af47a53",
+          "width": 1254,
+          "height": 1254,
+          "mode": "RGBA",
+          "alphaBounds": {
+            "left": 348,
+            "top": 138,
+            "width": 507,
+            "height": 887
+          },
+          "transparentFraction": 0.8014996349798666,
+          "alphaAtLeast24Pixels": 302843,
+          "edgePixelsAtLeast24": 0
+        }
+      },
+      "candidatePoints": {
+        "pivot": {
+          "x": 601,
+          "y": 744,
+          "outputAlpha": 253,
+          "parentAlpha": 253
+        },
+        "tip": {
+          "x": 602,
+          "y": 295,
+          "outputAlpha": 253,
+          "parentAlpha": 253
+        }
+      },
+      "preservedParentScale": {
+        "sameCanvas": true,
+        "uprightRotationRadians": 3.1393654857800515,
+        "parentProjectedHeightPixels": 888.1269732643393,
+        "newProjectedHeightPixels": 893.1380966934959,
+        "parentReferenceHeightAtSize62": 23.208925,
+        "candidateReferenceHeightAtSize62": 23.339877883240966
+      },
+      "fidelityMeasurements": {
+        "alphaIoUOutsideApproximateEdit": 0.9886855664070989,
+        "rgbMeanAbsoluteDifferenceOutsideApproximateEditOnSharedForeground": 7.441320063261673,
+        "boundsDelta": {
+          "left": -2,
+          "top": -2,
+          "width": 5,
+          "height": 5
+        }
+      },
+      "approximateEditedRegion": {
+        "left": 780,
+        "top": 365,
+        "right": 870,
+        "bottom": 465
+      },
+      "pixelSamples": [
+        {
+          "label": "retained-near-eye",
+          "x": 692,
+          "y": 400,
+          "parentRGBA": [
+            199,
+            162,
+            148,
+            253
+          ],
+          "outputRGBA": [
+            210,
+            176,
+            160,
+            253
+          ]
+        },
+        {
+          "label": "removed-far-optic-socket",
+          "x": 822,
+          "y": 407,
+          "parentRGBA": [
+            164,
+            129,
+            112,
+            253
+          ],
+          "outputRGBA": [
+            28,
+            22,
+            18,
+            253
+          ]
+        },
+        {
+          "label": "neck-connector",
+          "x": 601,
+          "y": 744,
+          "parentRGBA": [
+            215,
+            201,
+            190,
+            253
+          ],
+          "outputRGBA": [
+            223,
+            210,
+            199,
+            253
+          ]
+        }
+      ]
+    }
+  ]
+}

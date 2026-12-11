@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "version": "V286",
+  "createdAt": "2026-12-11 15:23:26 UTC",
+  "originCommit": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+  "generator": "built-in image_gen.imagegen",
+  "executionMode": "referenced precise-object-edit",
+  "skill": "e0/.system/imagegen",
+  "prefix": "hellhound",
+  "speciesId": "hell-hound-stalker",
+  "partId": "jaw",
+  "excludedPartIds": [
+    "tooth"
+  ],
+  "assets": [
+    {
+      "id": "raw-hell-hound-lower-jaw-without-tooth",
+      "output": "public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png",
+      "stage": "raw",
+      "prompt": "Use case: precise-object-edit.\nAsset type: one transparent 2D game trophy sprite, exact identity hell-hound-stalker / jaw / raw, excludedPartIds [\"tooth\"].\nInput image 1 is the edit target. Make ONE very localized edit to this existing image: remove the single large upright canine at the front near the centre-bottom, the tall ivory tooth whose tip is approximately (455,705) and whose base is approximately (425,950) on the original 1254x1254 canvas. This is the large foreground canine slightly right of the jaw's forward centre, NOT the other large canine at far image-left.\nLeave an unmistakably empty tooth socket in its former base and transparent background where the upper tooth had projected above the gum line. The selected tooth is absent, not broken short or replaced by another tooth. Preserve the opposite large canine at image-left and EVERY smaller tooth along both arms. Preserve the full continuous jaw underneath the empty socket.\nInvariants: the identical entire lower jaw, same exact pose, two rear hinge ends, bone shapes, existing raw tissue only, materials, colours, cracks, highlights, all other teeth, framing, scale and orientation. Preserve its original 1254x1254 square composition and generous clear margins; no recentering, no zoom, no rotation, no mirroring. The attachment point and chin must remain in their original positions.\nDo not add blood, splashes, dripping fluid or any additional gore. Do not remove the whole front of the jaw. No skull, upper jaw, head, loose tooth, new object, text, label, icon, watermark or background shadow. Detailed painted 2D game sprite matching the reference exactly. Keep the true transparent RGBA background and intact soft antialiasing. Output a single complete standalone transparent PNG.",
+      "referencedImagePaths": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png"
+      ],
+      "transparentBackground": true,
+      "oneAssetPerCall": true
+    },
+    {
+      "id": "cleaned-hell-hound-lower-jaw-without-tooth",
+      "output": "public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png",
+      "stage": "cleaned",
+      "prompt": "Use case: precise-object-edit.\nAsset type: one transparent 2D game trophy sprite, exact identity hell-hound-stalker / jaw / cleaned, excludedPartIds [\"tooth\"].\nInput image 1 is the edit target. Make ONE very localized edit to this existing image: remove the single large upright canine at the front near the centre-bottom, the tall ivory tooth whose tip is approximately (455,705) and whose base is approximately (425,950) on the original 1254x1254 canvas. This is the large foreground canine slightly right of the jaw's forward centre, NOT the other large canine at far image-left.\nLeave an unmistakably empty dry bony tooth socket in its former base and transparent background where the upper tooth had projected above the jaw line. The selected tooth is absent, not broken short or replaced by another tooth. Preserve the opposite large canine at image-left and EVERY smaller tooth along both arms. Preserve the full continuous jaw underneath the empty socket.\nInvariants: the identical entire cleaned lower jaw, same exact pose, two rear hinge ends, bone shapes, aged dry grey bone, worn ivory enamel, cracks, highlights, all other teeth, framing, scale and orientation. Preserve its original 1254x1254 square composition and generous clear margins; no recentering, no zoom, no rotation, no mirroring. The attachment point and chin must remain in their original positions.\nThis is dry cleaned bone: no raw tissue, blood, fluid or gore. Do not remove the whole front of the jaw. No skull, upper jaw, head, loose tooth, new object, text, label, icon, watermark or background shadow. Detailed painted 2D game sprite matching the reference exactly. Keep the true transparent RGBA background and intact soft antialiasing. Output a single complete standalone transparent PNG.",
+      "referencedImagePaths": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png"
+      ],
+      "transparentBackground": true,
+      "oneAssetPerCall": true
+    }
+  ]
+}

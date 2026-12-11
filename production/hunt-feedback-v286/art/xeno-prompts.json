@@ -1,0 +1,59 @@
+{
+  "version": 286,
+  "task": "xeno-drone/jaw/excludedPartIds:['tooth']",
+  "date": "2026-12-11",
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "selection": {
+    "catalogueSlot": "selected-tooth",
+    "proceduralBinding": "anatomyTrophyGeometryV282.teeth: i === 1",
+    "convention": "second visible tooth from rear left in the near upper row; small tooth immediately before the first large upper fang",
+    "parentCoordinates": {
+      "center": {
+        "x": 621,
+        "y": 1218
+      },
+      "roi": {
+        "left": 616,
+        "top": 1205,
+        "width": 13,
+        "height": 27
+      }
+    },
+    "ambiguity": "The V284 illustration has no existing tooth-to-pixel registration. This explicit V286 art convention maps the procedural selected slot, not a proven canonical tooth number."
+  },
+  "inspectionGuide": {
+    "path": "/workspace/scratch/d052a02814c0/yautja-gore/production/hunt-feedback-v286/art/xeno-source-tooth-inspection.png",
+    "role": "Canvas read-only source crop enlarged x6; the guide is not an output sprite."
+  },
+  "generations": [
+    {
+      "stage": "raw",
+      "source": {
+        "path": "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/raw-xeno-drone-inner-jaw.png",
+        "sha256": "ac70a1cd88586663e4d69d4f782eb993fd605af333f7017dd573d056024c3c2c",
+        "inspectedWith": "view_image"
+      },
+      "referenced_image_paths": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/raw-xeno-drone-inner-jaw.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/production/hunt-feedback-v286/art/xeno-source-tooth-inspection.png"
+      ],
+      "output": "public/game/assets/v286/hunt-trophy-art/raw-xeno-drone-inner-jaw-without-tooth.png",
+      "prompt": "This is a very precise local edit of the FIRST reference image, an existing standalone game sprite. Preserve its 1024 by 1536 portrait canvas, object position, transparent margins, camera, scale, lighting, silhouette, colours, the full long curved ribbed biomechanical shaft, its top attachment and the complete little inner mouth at the lower end. This is the xenomorph's detached INNER jaw on its shaft, not an outer skull. No redesign, no new object and no extra gore.\n\nThe SECOND reference is only a magnified technical inspection guide showing the same RAW image on its left and CLEANED image on its right. Its orange rectangle identifies exactly the one selected tooth. Do not copy its labels, box, grey background, layout or magnification into the result.\n\nRemove ONE tooth only: the small downward-pointing tooth in the near UPPER row, the SECOND visible tooth when counting from the posterior LEFT end of that row. It is the small tooth immediately LEFT of the first much larger bright upper fang. In the FIRST reference's native 1024x1536 pixel coordinates its crown is centred approximately at (621,1218); the selected tooth lies within approximately x616..629 and y1205..1232. Keep the tiny upper tooth immediately to its left, the large upper fang immediately to its right, EVERY remaining upper tooth and EVERY lower tooth unchanged. Remove the selected tooth's whole projecting crown only, leaving a small clearly empty dark tooth socket and a visible gap at that precise former tooth position. Preserve the surrounding upper jaw rim and gum/chitin: no broken jaw, no widened gap, no removal of a tooth row, no rearrangement or growth of teeth. The missing tooth must actually be visibly absent; do not simply darken or shorten its tip.\n\nOutside that very small tooth/socket area, retain the original sprite as faithfully as possible. Keep the original overall registration: proximal attachment around (496,300), distal virtual axis reference around (621,1260). Do not recenter the smaller remaining area or enlarge the object. Return one complete isolated sprite on real transparent alpha, with no background, no cast shadow, no glow, no text, no marks, no border and no contact sheet.\n\nRAW stage specifically: keep the original dark wet graphite biomaterial and the small existing yellow-green residue at the upper severed attachment exactly as the primary reference. Add no blood, fluid, wound, drip or damage elsewhere. Use the LEFT panel of the diagnostic guide solely to locate the selected tooth."
+    },
+    {
+      "stage": "cleaned",
+      "source": {
+        "path": "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-xeno-drone-inner-jaw.png",
+        "sha256": "34e78f5b198e60d865c7821ea2ae95ffdd406aaae32b1dd21702a2731e3c6470",
+        "inspectedWith": "view_image"
+      },
+      "referenced_image_paths": [
+        "/workspace/scratch/d052a02814c0/yautja-gore/public/game/assets/v284/hunt-trophy-art/cleaned-xeno-drone-inner-jaw.png",
+        "/workspace/scratch/d052a02814c0/yautja-gore/production/hunt-feedback-v286/art/xeno-source-tooth-inspection.png"
+      ],
+      "output": "public/game/assets/v286/hunt-trophy-art/cleaned-xeno-drone-inner-jaw-without-tooth.png",
+      "prompt": "This is a very precise local edit of the FIRST reference image, an existing standalone game sprite. Preserve its 1024 by 1536 portrait canvas, object position, transparent margins, camera, scale, lighting, silhouette, colours, the full long curved ribbed biomechanical shaft, its top attachment and the complete little inner mouth at the lower end. This is the xenomorph's detached INNER jaw on its shaft, not an outer skull. No redesign, no new object and no extra gore.\n\nThe SECOND reference is only a magnified technical inspection guide showing the same RAW image on its left and CLEANED image on its right. Its orange rectangle identifies exactly the one selected tooth. Do not copy its labels, box, grey background, layout or magnification into the result.\n\nRemove ONE tooth only: the small downward-pointing tooth in the near UPPER row, the SECOND visible tooth when counting from the posterior LEFT end of that row. It is the small tooth immediately LEFT of the first much larger bright upper fang. In the FIRST reference's native 1024x1536 pixel coordinates its crown is centred approximately at (621,1218); the selected tooth lies within approximately x616..629 and y1205..1232. Keep the tiny upper tooth immediately to its left, the large upper fang immediately to its right, EVERY remaining upper tooth and EVERY lower tooth unchanged. Remove the selected tooth's whole projecting crown only, leaving a small clearly empty dark tooth socket and a visible gap at that precise former tooth position. Preserve the surrounding upper jaw rim and gum/chitin: no broken jaw, no widened gap, no removal of a tooth row, no rearrangement or growth of teeth. The missing tooth must actually be visibly absent; do not simply darken or shorten its tip.\n\nOutside that very small tooth/socket area, retain the original sprite as faithfully as possible. Keep the original overall registration: proximal attachment around (496,300), distal virtual axis reference around (621,1260). Do not recenter the smaller remaining area or enlarge the object. Return one complete isolated sprite on real transparent alpha, with no background, no cast shadow, no glow, no text, no marks, no border and no contact sheet.\n\nCLEANED stage specifically: preserve the first reference's washed dry graphite-and-metallic finish, dry top attachment, and clean cream-silver teeth. Do not reintroduce yellow-green residue, blood, flesh or fluids. Use the RIGHT panel of the diagnostic guide solely to locate the selected tooth."
+    }
+  ]
+}

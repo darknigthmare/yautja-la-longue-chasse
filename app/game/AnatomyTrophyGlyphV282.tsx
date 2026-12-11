@@ -14,7 +14,8 @@ export function AnatomyTrophyGlyphV282({speciesId,partId,options,title,...props}
   const registered=huntTrophySpritePreviewV284(speciesId,partId,options);
   const sprite=registered?.href===unavailableSource?null:registered;
   if(!geometry)return null;
-  const box=geometry.viewBox;
+  const box=(registered?.preserveParentFrame
+    ?anatomyTrophyGeometryV282(speciesId,partId,{...options,excludedPartIds:[]})?.viewBox:null)??geometry.viewBox;
   return <svg {...props} viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`}
     preserveAspectRatio="xMidYMid meet" focusable="false" aria-hidden={title?undefined:true}
     role={title?'img':undefined} aria-label={title} data-anatomy-family-v282={geometry.family}

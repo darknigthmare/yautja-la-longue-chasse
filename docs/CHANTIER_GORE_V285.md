@@ -4,6 +4,9 @@ Continuation du 11 décembre 2026 de **« Améliorer les animations gore 7-Old �
 après [V284](CHANTIER_GORE_V284.md). Base publiée utilisée :
 `5b7d112d05c21a0375431c5bbcd84f374ad9324c`, même PR #317.
 
+Suite : [V286 — trophées partiels illustrés et cadrage conservé](CHANTIER_GORE_V286.md).
+Le bilan ci-dessous conserve le périmètre et les résultats de la V285.
+
 ## Trois images supplémentaires intégrées
 
 | Espèce du jeu | Pièce ajoutée | Usage de la nouvelle image |

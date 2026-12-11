@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "version": "V286",
+  "createdAt": "2026-12-11 15:23:26 UTC",
+  "originCommit": "73bec51f16140f36da23068f2cdbf814f1f8ecc5",
+  "alphaThreshold": 24,
+  "coordinateSystem": "Original 1254x1254 PNG pixels, top-left origin.",
+  "metricLimits": "Alpha overlap and sampled pixels assist inspection; they do not prove artistic identity or anatomy. Empty tooth crown samples demonstrate local removal; the occupied synthetic socket is assessed visually as an empty mechanical housing.",
+  "assets": [
+    {
+      "id": "raw-hell-hound-lower-jaw-without-tooth",
+      "path": "public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png",
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-7ec86170-41c4-43c6-832b-04647b3f929a.png",
+      "copiedByteForByte": true,
+      "measurements": {
+        "bytes": 862178,
+        "sha256": "a255e143bc560ba4e7f2ce8420733ff18888accb766154f7f5405eade28d7c39",
+        "gitBlobSha": "92a5ca328e6f5585c107db73fbe2650d767d8b98",
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 198,
+          "top": 102,
+          "width": 949,
+          "height": 957
+        },
+        "transparentFraction": 0.7905852786235561,
+        "alphaAtLeast24Pixels": 310992,
+        "edgePixelsAtLeast24": 0
+      },
+      "parent": {
+        "path": "public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+        "measurements": {
+          "bytes": 898959,
+          "sha256": "8fb5971eacd713d23b0df630fd0da4841cda2a9f5be40c2b6e8979e2042a5918",
+          "gitBlobSha": "5e40be7989bb71d33fea139bf8aeead3b9148de1",
+          "width": 1254,
+          "height": 1254,
+          "mode": "RGBA",
+          "alphaBounds": {
+            "left": 200,
+            "top": 103,
+            "width": 946,
+            "height": 955
+          },
+          "transparentFraction": 0.7916758875585368,
+          "alphaAtLeast24Pixels": 310891,
+          "edgePixelsAtLeast24": 0
+        }
+      },
+      "candidatePoints": {
+        "pivot": {
+          "x": 565,
+          "y": 155,
+          "outputAlpha": 253,
+          "parentAlpha": 253
+        },
+        "tip": {
+          "x": 408,
+          "y": 990,
+          "outputAlpha": 253,
+          "parentAlpha": 253
+        }
+      },
+      "preservedParentScale": {
+        "sameCanvas": true,
+        "uprightRotationRadians": -0.18585405941672906,
+        "parentProjectedHeightPixels": 1113.3612561802845,
+        "newProjectedHeightPixels": 1115.881171618974,
+        "parentReferenceHeightAtSize62": 10.38655,
+        "candidateReferenceHeightAtSize62": 10.410058297557896
+      },
+      "fidelityMeasurements": {
+        "alphaIoUOutsideApproximateEdit": 0.9772761017516842,
+        "rgbMeanAbsoluteDifferenceOutsideApproximateEditOnSharedForeground": 12.968880361992655,
+        "boundsDelta": {
+          "left": -2,
+          "top": -1,
+          "width": 3,
+          "height": 2
+        }
+      },
+      "approximateEditedRegion": {
+        "left": 365,
+        "top": 675,
+        "right": 495,
+        "bottom": 985
+      },
+      "pixelSamples": [
+        {
+          "label": "removed-canine-upper-crown",
+          "x": 438,
+          "y": 735,
+          "parentRGBA": [
+            205,
+            182,
+            150,
+            252
+          ],
+          "outputRGBA": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "removed-canine-mid-crown",
+          "x": 427,
+          "y": 783,
+          "parentRGBA": [
+            203,
+            177,
+            139,
+            253
+          ],
+          "outputRGBA": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "former-canine-socket",
+          "x": 425,
+          "y": 891,
+          "parentRGBA": [
+            84,
+            59,
+            42,
+            253
+          ],
+          "outputRGBA": [
+            68,
+            36,
+            31,
+            253
+          ]
+        },
+        {
+          "label": "retained-large-opposite-canine",
+          "x": 239,
+          "y": 745,
+          "parentRGBA": [
+            206,
+            182,
+            141,
+            253
+          ],
+          "outputRGBA": [
+            207,
+            173,
+            125,
+            253
+          ]
+        },
+        {
+          "label": "retained-small-front-tooth",
+          "x": 328,
+          "y": 813,
+          "parentRGBA": [
+            181,
+            135,
+            80,
+            253
+          ],
+          "outputRGBA": [
+            212,
+            176,
+            122,
+            253
+          ]
+        },
+        {
+          "label": "retained-right-row-tooth",
+          "x": 609,
+          "y": 767,
+          "parentRGBA": [
+            187,
+            148,
+            107,
+            252
+          ],
+          "outputRGBA": [
+            205,
+            161,
+            103,
+            253
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cleaned-hell-hound-lower-jaw-without-tooth",
+      "path": "public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png",
+      "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-c2bffb60-8e2e-4b8d-8e5a-68f63f4abf2f.png",
+      "copiedByteForByte": true,
+      "measurements": {
+        "bytes": 867930,
+        "sha256": "702644b3d42d7115675d484cc4fe21d28a1f0d26ccd108cfed026fa29da6aba1",
+        "gitBlobSha": "0780ccb5c6ec15a1e16a396ccb52857c0da4792b",
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA",
+        "alphaBounds": {
+          "left": 200,
+          "top": 108,
+          "width": 942,
+          "height": 947
+        },
+        "transparentFraction": 0.8080337497360918,
+        "alphaAtLeast24Pixels": 288824,
+        "edgePixelsAtLeast24": 0
+      },
+      "parent": {
+        "path": "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+        "measurements": {
+          "bytes": 909540,
+          "sha256": "6ff636e06cb2d91f86fa58fab4a89c339a374b14f427ee9a38ea97c358e9cfab",
+          "gitBlobSha": "6be581eb9e4155dd74df9ed183304b8324bb908f",
+          "width": 1254,
+          "height": 1254,
+          "mode": "RGBA",
+          "alphaBounds": {
+            "left": 201,
+            "top": 110,
+            "width": 940,
+            "height": 943
+          },
+          "transparentFraction": 0.8045005583409008,
+          "alphaAtLeast24Pixels": 290989,
+          "edgePixelsAtLeast24": 0
+        }
+      },
+      "candidatePoints": {
+        "pivot": {
+          "x": 565,
+          "y": 155,
+          "outputAlpha": 253,
+          "parentAlpha": 253
+        },
+        "tip": {
+          "x": 408,
+          "y": 990,
+          "outputAlpha": 253,
+          "parentAlpha": 252
+        }
+      },
+      "preservedParentScale": {
+        "sameCanvas": true,
+        "uprightRotationRadians": -0.18585405941672906,
+        "parentProjectedHeightPixels": 1100.4591949757473,
+        "newProjectedHeightPixels": 1104.7598820439264,
+        "parentReferenceHeightAtSize62": 10.38655,
+        "candidateReferenceHeightAtSize62": 10.4271415107729
+      },
+      "fidelityMeasurements": {
+        "alphaIoUOutsideApproximateEdit": 0.9819370761550764,
+        "rgbMeanAbsoluteDifferenceOutsideApproximateEditOnSharedForeground": 18.2775681134769,
+        "boundsDelta": {
+          "left": -1,
+          "top": -2,
+          "width": 2,
+          "height": 4
+        }
+      },
+      "approximateEditedRegion": {
+        "left": 365,
+        "top": 675,
+        "right": 495,
+        "bottom": 985
+      },
+      "pixelSamples": [
+        {
+          "label": "removed-canine-upper-crown",
+          "x": 438,
+          "y": 735,
+          "parentRGBA": [
+            200,
+            180,
+            146,
+            249
+          ],
+          "outputRGBA": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "removed-canine-mid-crown",
+          "x": 427,
+          "y": 783,
+          "parentRGBA": [
+            193,
+            171,
+            135,
+            252
+          ],
+          "outputRGBA": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "former-canine-socket",
+          "x": 425,
+          "y": 891,
+          "parentRGBA": [
+            118,
+            88,
+            63,
+            253
+          ],
+          "outputRGBA": [
+            77,
+            63,
+            52,
+            253
+          ]
+        },
+        {
+          "label": "retained-large-opposite-canine",
+          "x": 239,
+          "y": 745,
+          "parentRGBA": [
+            214,
+            185,
+            139,
+            252
+          ],
+          "outputRGBA": [
+            243,
+            213,
+            160,
+            253
+          ]
+        },
+        {
+          "label": "retained-small-front-tooth",
+          "x": 328,
+          "y": 813,
+          "parentRGBA": [
+            187,
+            147,
+            104,
+            252
+          ],
+          "outputRGBA": [
+            211,
+            167,
+            109,
+            253
+          ]
+        },
+        {
+          "label": "retained-right-row-tooth",
+          "x": 609,
+          "y": 767,
+          "parentRGBA": [
+            196,
+            168,
+            128,
+            252
+          ],
+          "outputRGBA": [
+            210,
+            172,
+            126,
+            253
+          ]
+        }
+      ]
+    }
+  ]
+}
