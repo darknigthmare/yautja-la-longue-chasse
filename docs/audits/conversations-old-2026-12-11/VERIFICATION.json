@@ -1,0 +1,1880 @@
+{
+  "schema_version": 1,
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "audit_recorded_at": "2026-12-11T09:39:16+01:00",
+  "timezone": "Europe/Paris",
+  "baseline_main_commit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "verdict": "ARCHIVAGE_NON_VALIDE",
+  "global_completeness_percentage": null,
+  "complete_project_conversation_inventory_available": false,
+  "counts": {
+    "directly_observed_old_titles": 20,
+    "referenced_only_old_titles": 2,
+    "ambiguous_title": 1,
+    "full_transcripts_reviewed": 0,
+    "conversations_certified_complete": 0,
+    "conversations_archived": 0,
+    "branch_refs_enumerated": 984,
+    "github_source_reads": 31,
+    "inspected_development_trees": 8,
+    "sampled_asset_paths_present": 21,
+    "sampled_assets_sha256_rechecked": 1
+  },
+  "preservation_criterion": "Each complete conversation, its delivered content and its concepts must be matched to durable GitHub files. Merge status, gameplay completion and artistic validation are tracked separately and do not alone determine archive eligibility.",
+  "conversations": [
+    {
+      "audit_id": "OLD-01",
+      "title_observed": "Corrections personnages modulaires 6-Old",
+      "title_aliases_observed": [
+        "Corrections personnages modulaires 6Old"
+      ],
+      "family": "modular",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Reprendre « Corrections personnages modulaires 5-Old ».",
+        "Continuer tous les éléments restés ouverts en fidélité 1:1."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-02",
+      "title_observed": "nterface de chasse Réserve 5-Old",
+      "title_aliases_observed": [
+        "Interface de chasse Réserve 5-Old"
+      ],
+      "family": "reserve",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Reprendre « Interface de chasse Réserve 4-Old »."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-03",
+      "title_observed": "Interface de chasse Réserve 4-Old",
+      "title_aliases_observed": [],
+      "family": "reserve",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Reprendre « Interface de chasse Réserve 3-Old ».",
+        "Faire les manquants identifiés."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-04",
+      "title_observed": "Vérifier et développer le code 3-Old",
+      "title_aliases_observed": [],
+      "family": "life",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Reprendre « Vérifier et développer le code 2-Old »."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-05",
+      "title_observed": "État des planètes 1-Old",
+      "title_aliases_observed": [],
+      "family": "planets",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Inventorier l’existant et les améliorations avant intervention.",
+        "Écrire les améliorations dans la bible, puis les implémenter et générer les sprites.",
+        "Augmenter de façon cohérente les planètes et autres astres de la carte.",
+        "Faire évoluer lentement la position des planètes en temps réel au long du jeu et traiter les conséquences."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-06",
+      "title_observed": "Synchroniser GitHub et améliorer la page dev1-Old",
+      "title_aliases_observed": [],
+      "family": "synchronisation",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Mettre tous les fichiers locaux manquants sur GitHub.",
+        "Libérer l’espace GPT après sauvegarde.",
+        "Actualiser la page dev pour les ajouts récents oubliés."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-07",
+      "title_observed": "Synchroniser GitHub et améliorer la page dev 3-Old",
+      "title_aliases_observed": [],
+      "family": "synchronisation",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Mettre tous les fichiers locaux manquants sur GitHub.",
+        "Libérer l’espace GPT après sauvegarde.",
+        "Actualiser la page dev pour les ajouts récents oubliés."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-08",
+      "title_observed": "Synchroniser GitHub et améliorer la page dev 2-Old",
+      "title_aliases_observed": [],
+      "family": "synchronisation",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Conserver les lots de fichiers locaux et les archives de customisation prévus par les manifestes de sauvegarde.",
+        "Ne nettoyer les sources qu’après vérification de leur copie distante."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-09",
+      "title_observed": "envois github terminée 4-Old",
+      "title_aliases_observed": [],
+      "family": "integration",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Continuer « envois github terminée 3-Old »."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-10",
+      "title_observed": "Vérifier et développer le code 2-Old",
+      "title_aliases_observed": [],
+      "family": "life",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Reprendre « Vérifier et développer le code ».",
+        "Continuer le périmètre antérieur."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-11",
+      "title_observed": "Améliorer les animations gore 6-Old",
+      "title_aliases_observed": [],
+      "family": "gore",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Continuer « Améliorer les animations gore 5 »."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-12",
+      "title_observed": "envois github terminée 3-Old",
+      "title_aliases_observed": [],
+      "family": "integration",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Fusionner correctement toutes les PR du jeu et avancer celles encore peu avancées.",
+        "Auditer jeu, bible et Excel ; identifier dix priorités avec fidélité 1:1 et cohérence lore.",
+        "Prévoir un lieu dédié à la pose de prothèses.",
+        "Permettre pose volontaire et réparation d’un membre défectueux avec dégâts/pertes persistants, sans punition excessive.",
+        "Vérifier l’effet sur l’honneur de la pose volontaire et l’exception Bad Blood."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-13",
+      "title_observed": "Corrections personnages modulaires 5-Old",
+      "title_aliases_observed": [],
+      "family": "modular",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Reprendre « Corrections personnages modulaires 4-Old »."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-14",
+      "title_observed": "Implémentation animations vocalisations 3-Old",
+      "title_aliases_observed": [],
+      "family": "vocal",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Reprendre « Implémentation animations vocalisations 2 ».",
+        "Compléter tous les manquants du domaine : gameplay, sprites et contenu en fidélité 1:1."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-15",
+      "title_observed": "Interface de chasse Réserve 3-Old",
+      "title_aliases_observed": [],
+      "family": "reserve",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Reprendre « Interface de chasse Réserve 2 ».",
+        "Compléter tous les manquants du domaine et les sprites en fidélité 1:1."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-16",
+      "title_observed": "Nettoyer les fichiers GitHub-Old",
+      "title_aliases_observed": [],
+      "family": "synchronisation",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Mettre tous les fichiers locaux manquants sur GitHub.",
+        "Libérer l’espace GPT."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-17",
+      "title_observed": "Implémentation animations vocalisations 2-Old",
+      "title_aliases_observed": [],
+      "family": "vocal",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Reprendre « Implémentation animations vocalisations ».",
+        "Ajouter le piège lançable de PHG avec mimicry configuré avant lancement et joué au déclenchement.",
+        "Ajouter un piège sonore posé, référence au cadavre du personnage de Danny Trejo dans Predators.",
+        "Implémenter toutes les armes et objets lançables de PHG encore absents ou non fonctionnels.",
+        "Compléter les autres manquants de ce périmètre."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-18",
+      "title_observed": "Interface de chasse Réserve 2-Old",
+      "title_aliases_observed": [],
+      "family": "reserve",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Reprendre « Interface de chasse Réserve 1 - Old ».",
+        "Continuer tout le périmètre Réserve.",
+        "Étendre capture/stase à chaque créature ou ennemi admissible, en excluant les personnages uniques et les morts imposées par une quête.",
+        "Améliorer la cinématique de déploiement : unités et caisses tombant du ciel, ouverture de parachutes comme dans Predators, atterrissage et préparation du personnage."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-19",
+      "title_observed": "Vérifier et développer le code 1-Old",
+      "title_aliases_observed": [],
+      "family": "life",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Vérifier et développer en fidélité 1:1 et cohérence lore le concept de vie Yautja de la naissance à la fin de vie.",
+        "Bad Blood : tueur sans respect du code, pouvant tuer d’autres Yautja.",
+        "Offrir vingt apprentis distincts (sexe, race, origine, spécialités, histoires, mentalités, réactions, statistiques et apparence).",
+        "Différencier l’enfance selon la race : clans, lieux et actions.",
+        "Générer et coder les manquants de ces périmètres et de leurs systèmes transversaux."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    },
+    {
+      "audit_id": "OLD-20",
+      "title_observed": "Corrections personnages modulaires 4-Old",
+      "title_aliases_observed": [],
+      "family": "modular",
+      "evidence_scope": "partial_historical_excerpt_only",
+      "known_requests": [
+        "Reprendre « Corrections personnages modulaires 3 ».",
+        "Générer tous les éléments manquants en fidélité 1:1."
+      ],
+      "full_transcript_reviewed": false,
+      "all_deliverables_matched": null,
+      "all_concepts_matched": null,
+      "archive_eligible": false,
+      "archive_performed": false
+    }
+  ],
+  "referenced_only": [
+    {
+      "title": "Interface de chasse Réserve 1 - Old",
+      "family": "reserve",
+      "identity_confirmed": false,
+      "archive_eligible": false
+    },
+    {
+      "title": "Améliorer les animations gore 8-Old",
+      "family": "gore",
+      "identity_confirmed": false,
+      "archive_eligible": false
+    }
+  ],
+  "ambiguous_titles": [
+    {
+      "title_observed": "État des planètes 2-Olc",
+      "title_referenced_elsewhere": "etat des planete 2-Old",
+      "same_conversation_confirmed": false,
+      "archive_eligible": false
+    }
+  ],
+  "domains": [
+    {
+      "id": "reserve",
+      "label": "Interface de chasse Réserve — séries anciennes",
+      "pr": 314,
+      "ref": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+      "documented_concepts": [
+        "Console diégétique en six étapes Monde/Stase/Escouade/Équipement/Insertion/Briefing",
+        "Captifs individuels possédés ou capturés vivants ; exclusions des morts, alliés et personnages protégés",
+        "Déploiement, parachutage, manifeste et charge ; équipement du chasseur et armement des proies séparés",
+        "Territoires hybrides, supports, stase, soins et bilan persistant"
+      ],
+      "concept_documentation_found": true,
+      "complete_conversation_coverage": null,
+      "archive_eligible": false,
+      "source_keys": [
+        "d51d165e76fbd6731d8d6d38e4ee7270bc70e909:docs/gameplay/RESERVE_CONTINUATION_V8_2026-12-10.md",
+        "47e43fe35612d761af98f25980b3b424db43290c:docs/gameplay/reserve-hunt-command-v1.md",
+        "d51d165e76fbd6731d8d6d38e4ee7270bc70e909:docs/art/reserve-native-art-audit-v5-20261210.md",
+        "d51d165e76fbd6731d8d6d38e4ee7270bc70e909:docs/art/reserve-original-fauna-v7-provenance.json",
+        "d51d165e76fbd6731d8d6d38e4ee7270bc70e909:app/game/systems/reserveHuntV1.ts"
+      ],
+      "additional_tree_evidence": [
+        {
+          "path": "app/game/systems/reserveHuntV1.ts",
+          "blob_sha": "549ff1925d5a85b010c0085d16517b3918891933",
+          "present": true,
+          "main_blob_sha": "3e30c1ec0e9d389f36a7b70e58ae4d642fcbcf85",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d51d165e76fbd6731d8d6d38e4ee7270bc70e909/app/game/systems/reserveHuntV1.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/reserveHuntSimulationV2.ts",
+          "blob_sha": "71aee698905d521766acd71b708f6e3f2d932617",
+          "present": true,
+          "main_blob_sha": "e813fd8c67638962339ab0db17e0f0e9a022d4bf",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d51d165e76fbd6731d8d6d38e4ee7270bc70e909/app/game/systems/reserveHuntSimulationV2.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/reserveHuntDeploymentV1.ts",
+          "blob_sha": "cfd0feeee40359981bd6e2b62b025a2a0eedea0a",
+          "present": true,
+          "main_blob_sha": "cfd0feeee40359981bd6e2b62b025a2a0eedea0a",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d51d165e76fbd6731d8d6d38e4ee7270bc70e909/app/game/systems/reserveHuntDeploymentV1.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/ReserveHuntCommandV1.tsx",
+          "blob_sha": "24664ce393e439365b97bf997add6f4b2794e519",
+          "present": true,
+          "main_blob_sha": "f83ad344be91d64c786d507d2415e58e85a0fdca",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d51d165e76fbd6731d8d6d38e4ee7270bc70e909/app/game/ReserveHuntCommandV1.tsx",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "docs/art/reserve-native-art-audit-v5-20261210.json",
+          "blob_sha": "a3e45e30110154d437915289bf95c8403ef790f1",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d51d165e76fbd6731d8d6d38e4ee7270bc70e909/docs/art/reserve-native-art-audit-v5-20261210.json",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/data/reserveOriginalFaunaActionsV7.json",
+          "blob_sha": "31153ce86cd8c33cc9fc0853e0e0ac60baa1f535",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d51d165e76fbd6731d8d6d38e4ee7270bc70e909/app/game/data/reserveOriginalFaunaActionsV7.json",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "public/game/reserve-v7/endgame/dune-burrower-actions.png",
+          "blob_sha": "dfc766cb27f6eab167bb95cb3a7dd98d8bc779e8",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d51d165e76fbd6731d8d6d38e4ee7270bc70e909/public/game/reserve-v7/endgame/dune-burrower-actions.png",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        }
+      ],
+      "implementation_and_art_notes_not_archive_conditions": [
+        "V8 conserve explicitement 156 dettes graphiques (75 Homeworld, 81 Isles), le profil Assassin et des cycles courts.",
+        "Les onze images sélectionnées de la provenance V7 sont présentes dans cet arbre. Leur contenu binaire n’a pas été relu dans cet audit."
+      ]
+    },
+    {
+      "id": "modular",
+      "label": "Corrections personnages modulaires — séries anciennes",
+      "pr": 318,
+      "ref": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+      "documented_concepts": [
+        "Adaptation du personnage, des pièces et des attaches selon le gabarit et le mode de déplacement",
+        "Montages exclusifs du même tentacule Clan Leader aux poignets et au haut du plastron",
+        "Canopy : déploiement, portage, occupation du dos, navigation et reprise",
+        "Forge et Grand Trophy Hauler : présence, services, acquisition et utilitaires"
+      ],
+      "concept_documentation_found": true,
+      "complete_conversation_coverage": null,
+      "archive_eligible": false,
+      "source_keys": [
+        "d64af65411c8f13e2387e2b73c522072e3abfc6f:docs/freeroam-modular-suite-v265.md",
+        "47e43fe35612d761af98f25980b3b424db43290c:docs/freeroam-modular-suite-v253.md",
+        "d64af65411c8f13e2387e2b73c522072e3abfc6f:app/game/data/canopyGliderV260.json",
+        "d64af65411c8f13e2387e2b73c522072e3abfc6f:app/game/hunterClanLeaderTentacleV265.ts"
+      ],
+      "additional_tree_evidence": [
+        {
+          "path": "app/game/hunterClanLeaderTentacleV265.ts",
+          "blob_sha": "5161808a7a1b6a0fece92819169735ee9d93d7fe",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d64af65411c8f13e2387e2b73c522072e3abfc6f/app/game/hunterClanLeaderTentacleV265.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/hunterClanLeaderTentacleV264.ts",
+          "blob_sha": "bad34f2a15e17dc50200618560dee95f01f2e098",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d64af65411c8f13e2387e2b73c522072e3abfc6f/app/game/hunterClanLeaderTentacleV264.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/canopyWingRigV261.ts",
+          "blob_sha": "a35912b5e67a0d38700d0864e4b8066a2c1bb663",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d64af65411c8f13e2387e2b73c522072e3abfc6f/app/game/canopyWingRigV261.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/data/canopyGliderV260.json",
+          "blob_sha": "8bb7994ccbd634865e97bc25f6c9020586eb5346",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d64af65411c8f13e2387e2b73c522072e3abfc6f/app/game/data/canopyGliderV260.json",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "public/game/mobility/canopy-v260/folded.png",
+          "blob_sha": "1fd2f0c69038f0ebcadf34e19c76d145fa23034e",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d64af65411c8f13e2387e2b73c522072e3abfc6f/public/game/mobility/canopy-v260/folded.png",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "public/game/mobility/canopy-v260/opening-quarter.png",
+          "blob_sha": "866a313cee9833fd76f5dae792ac5fe2e8ebb6b3",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d64af65411c8f13e2387e2b73c522072e3abfc6f/public/game/mobility/canopy-v260/opening-quarter.png",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "public/game/mobility/canopy-v260/opening-half.png",
+          "blob_sha": "5b2d19d5f9e10919f269deaace25838ad0a43ea2",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d64af65411c8f13e2387e2b73c522072e3abfc6f/public/game/mobility/canopy-v260/opening-half.png",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "public/game/mobility/canopy-v260/deployed.png",
+          "blob_sha": "4a3875a7b74a728cad05115442142655ba3080ea",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d64af65411c8f13e2387e2b73c522072e3abfc6f/public/game/mobility/canopy-v260/deployed.png",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        }
+      ],
+      "implementation_and_art_notes_not_archive_conditions": [
+        "V265 conserve 220 références sans art raccordé ; le nombre inclut des effets, teintes et absences, pas seulement des modèles physiques.",
+        "Restent explicitement ouverts : logements/vues Clan Leader, City latéral articulé, anatomie Assassin, vue arrière/profondeur Canopy, acquisition et mobilité utilitaires, revue artistique.",
+        "Les quatre chemins d’images Canopy déclarés au manifeste sont présents ; un fichier disponible a été relu et son SHA-256 concorde."
+      ]
+    },
+    {
+      "id": "vocal",
+      "label": "Implémentation animations vocalisations et PHG — séries anciennes",
+      "pr": 312,
+      "ref": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+      "documented_concepts": [
+        "Programmation préalable de voix et du déclenchement des leurres/pièges, lancement ou pose et fixation à un corps réel",
+        "Propagation sonore aux IA, lecture audio positionnelle, capture Congo acquise, pause et reprise des impulsions",
+        "Comportements d’armes PHG, récupération, Crossbolt, Oni, brûlures et équipements de soutien",
+        "V284 relie gantelets, bouclier, bras et drones aux dégâts réels et observations de The Isles"
+      ],
+      "concept_documentation_found": true,
+      "complete_conversation_coverage": null,
+      "archive_eligible": false,
+      "source_keys": [
+        "e181d65f8fd5efa44cdf32b3717c72c3d12a31da:docs/gameplay/reprise-vocalisations-phg-v284-20261210.md",
+        "47e43fe35612d761af98f25980b3b424db43290c:docs/gameplay/reprise-vocalisations-phg-v275-20261209.md",
+        "e181d65f8fd5efa44cdf32b3717c72c3d12a31da:docs/gameplay/phg-art-v280-20261210.md",
+        "e181d65f8fd5efa44cdf32b3717c72c3d12a31da:app/game/isles/islesWeaponStatusesV284.ts"
+      ],
+      "additional_tree_evidence": [
+        {
+          "path": "app/game/isles/islesWeaponStatusesV284.ts",
+          "blob_sha": "661a8fae618f0c93ea60fd4a3ec4f217133f4a17",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e181d65f8fd5efa44cdf32b3717c72c3d12a31da/app/game/isles/islesWeaponStatusesV284.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/phgCrossboltV282.ts",
+          "blob_sha": "b1c1b438e70271eb43925aab9c8922ac733f6023",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e181d65f8fd5efa44cdf32b3717c72c3d12a31da/app/game/systems/phgCrossboltV282.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/phgWeaponBurnV275.ts",
+          "blob_sha": "c96237762d280e6a1b285dd5e9f5eb8b73ea0e25",
+          "present": true,
+          "main_blob_sha": "c96237762d280e6a1b285dd5e9f5eb8b73ea0e25",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e181d65f8fd5efa44cdf32b3717c72c3d12a31da/app/game/systems/phgWeaponBurnV275.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "production/phg-mimicry-arsenal-20261210/v284/",
+          "kind": "directory_prefix",
+          "tracked_entries": 135,
+          "present": true
+        }
+      ],
+      "implementation_and_art_notes_not_archive_conditions": [
+        "Les documents distinguent les mécaniques originales du jeu des faits de franchise.",
+        "Les illustrations de catalogue restent generated-unvalidated et not-certified-1-to-1 ; une révision d’image n’est pas comptée comme un nouvel équipement.",
+        "Les anciennes tentatives de test et les reprises ont leurs reçus séparés. Aucune exécution n’a été relancée pour cet audit de conservation."
+      ]
+    },
+    {
+      "id": "gore",
+      "label": "Améliorer les animations gore — séries anciennes",
+      "pr": 317,
+      "ref": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
+      "documented_concepts": [
+        "Méthodes rapide/soignée, nettoyage différé, corps porté ou suspendu, conservation des trophées",
+        "Anatomies explicites humain/synthétique/xénomorphe/Yautja/faune et petites pièces compatibles",
+        "Stock anatomique partagé et non-duplication des sous-pièces",
+        "Gestes et poses de victoire occasionnelles avec rugissement, interruption et persistance"
+      ],
+      "concept_documentation_found": true,
+      "complete_conversation_coverage": null,
+      "archive_eligible": false,
+      "source_keys": [
+        "f8e21b0206c604a9e4165e7f98dea7a1080e1186:docs/CHANTIER_GORE_V282.md",
+        "47e43fe35612d761af98f25980b3b424db43290c:docs/hunt-feedback-v281.md",
+        "f8e21b0206c604a9e4165e7f98dea7a1080e1186:production/hunt-feedback-v282/README.md",
+        "f8e21b0206c604a9e4165e7f98dea7a1080e1186:app/game/systems/anatomyProfilesV282.ts"
+      ],
+      "additional_tree_evidence": [
+        {
+          "path": "app/game/systems/anatomyProfilesV282.ts",
+          "blob_sha": "817f1599c5e869d84cd3f4c3753a6c83e0754cdc",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f8e21b0206c604a9e4165e7f98dea7a1080e1186/app/game/systems/anatomyProfilesV282.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/anatomyHarvestV112.ts",
+          "blob_sha": "b68bf6bd452a8c10f3785a368226d9ce675674af",
+          "present": true,
+          "main_blob_sha": "4426d8861ad6e6e95983f8d91def943b24a80c12",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f8e21b0206c604a9e4165e7f98dea7a1080e1186/app/game/systems/anatomyHarvestV112.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/huntTrophyVictoryV282.ts",
+          "blob_sha": "394b5190e2056cfcac69e711f49033eb73d13f8d",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f8e21b0206c604a9e4165e7f98dea7a1080e1186/app/game/systems/huntTrophyVictoryV282.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "production/hunt-feedback-v282/native-node-visual/01-anatomy-and-victory-native.png",
+          "blob_sha": "8723e5ee77addd8190dfb6a27e30dedd68fba23c",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f8e21b0206c604a9e4165e7f98dea7a1080e1186/production/hunt-feedback-v282/native-node-visual/01-anatomy-and-victory-native.png",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "production/hunt-feedback-v282/native-node-visual/03-head-methods-victory-native.mp4",
+          "blob_sha": "0f4de0bdec094b08eb5523b538283b2b652ce4fc",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f8e21b0206c604a9e4165e7f98dea7a1080e1186/production/hunt-feedback-v282/native-node-visual/03-head-methods-victory-native.mp4",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        }
+      ],
+      "implementation_and_art_notes_not_archive_conditions": [
+        "V282 déclare 27 profils, 147 identifiants de proies et 666 couples identifiant/pièce ; ce ne sont pas des nombres de nouveaux sprites.",
+        "Les petites pièces sont procédurales originales et trois cellules de mort sont précisément masquées ; les autres restent à mesurer.",
+        "Point de conservation à vérifier : V281 lignes 12–16 rapporte que le dossier V280 était perdu et a été reconstruit, sans prétendre restituer l’ancien commit ou ses preuves visuelles. Un éventuel sauvetage ultérieur doit être prouvé séparément."
+      ]
+    },
+    {
+      "id": "planets",
+      "label": "État des planètes — séries anciennes",
+      "pr": 322,
+      "ref": "71c55f15722b0b7cad3264535c14950b07da59b7",
+      "documented_concepts": [
+        "Carte plus dense avec identités distinctes : corps, contrats, scènes, fronts et directions artistiques",
+        "Horloge orbitale de campagne et déplacements lents persistants, distincts de l’âge et des ellipses narratives",
+        "Trajectoires hiérarchiques, point d’approche, ciel, exposition et conséquences bornées",
+        "Régions, camps, caches, faune, connaissance, revisites et extraction physique"
+      ],
+      "concept_documentation_found": true,
+      "complete_conversation_coverage": null,
+      "archive_eligible": false,
+      "source_keys": [
+        "71c55f15722b0b7cad3264535c14950b07da59b7:docs/campagne/planetes-vivantes-20261210/BIBLE_PLANETES_VIVANTES.md",
+        "71c55f15722b0b7cad3264535c14950b07da59b7:docs/campagne/planetes-vivantes-20261210/SUIVI_IMPLEMENTATION.md",
+        "71c55f15722b0b7cad3264535c14950b07da59b7:public/game/planetary-v1/manifest-v1.json",
+        "71c55f15722b0b7cad3264535c14950b07da59b7:app/game/systems/planetaryOrbitV1.ts"
+      ],
+      "additional_tree_evidence": [
+        {
+          "path": "app/game/systems/planetaryOrbitV1.ts",
+          "blob_sha": "e85b7fc4fd96470e286f1d7c72e2c083e2aabaeb",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/71c55f15722b0b7cad3264535c14950b07da59b7/app/game/systems/planetaryOrbitV1.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/planetaryClockV1.ts",
+          "blob_sha": "18f605a328cd1ee3a270b81661f2bbdaf25cad9d",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/71c55f15722b0b7cad3264535c14950b07da59b7/app/game/systems/planetaryClockV1.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/planetaryExpeditionV3.ts",
+          "blob_sha": "158bb1b1f2405035c5a26f1392379e1965751e94",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/71c55f15722b0b7cad3264535c14950b07da59b7/app/game/systems/planetaryExpeditionV3.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/planetaryFaunaV3.ts",
+          "blob_sha": "d6715cf884a1762a095da69fe68d30caa504f9da",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/71c55f15722b0b7cad3264535c14950b07da59b7/app/game/systems/planetaryFaunaV3.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "public/game/planetary-v1/manifest-v1.json",
+          "blob_sha": "496933edea4ae6663ecc7fd2ab897871df49b80a",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/71c55f15722b0b7cad3264535c14950b07da59b7/public/game/planetary-v1/manifest-v1.json",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "public/game/planetary-v1/planetary-bodies-atlas.png",
+          "blob_sha": "075237b9c78d1bdfeadc2bc4a4ea2d39811559a3",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/71c55f15722b0b7cad3264535c14950b07da59b7/public/game/planetary-v1/planetary-bodies-atlas.png",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "public/game/planetary-v1/expedition-props-atlas.png",
+          "blob_sha": "aed040cf3c0b527c41813c38e8c6fa82d79850d1",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/71c55f15722b0b7cad3264535c14950b07da59b7/public/game/planetary-v1/expedition-props-atlas.png",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        }
+      ],
+      "implementation_and_art_notes_not_archive_conditions": [
+        "Le suivi V3 compte 92 corps, 40 mondes de reconnaissance, 120 régions, 240 voies et 120 individus fondés sur deux espèces existantes.",
+        "Les migrations de groupes, reproduction, population, chaîne alimentaire et comportements narratifs complets restent des extensions écrites.",
+        "Le manifeste déclare six sources originales, 26 portraits nouveaux dédiés et 44 portraits historiques ; les six chemins source sont présents dans l’arbre. Leur contenu binaire n’a pas été relu dans cet audit."
+      ]
+    },
+    {
+      "id": "life",
+      "label": "Vérifier et développer le code — naissance, vie, apprentis et voies",
+      "pr": 315,
+      "ref": "6ca7b965a291f98d40f6da19bf171826146d69cb",
+      "documented_concepts": [
+        "Séparer morphologie, origine, âge, rang, réputation et fonction ; voies Bad Blood, exilé et Enforcer situées",
+        "Six foyers originaux d’enfance avec lieux, actions et contraintes propres",
+        "Vingt apprentis individuels avec origines, histoire, mentalité, apparence, statistiques, réactions et accords",
+        "Parcours de vie, loyauté, mort, mémoire, succession et recherche du prototype à Saal"
+      ],
+      "concept_documentation_found": true,
+      "complete_conversation_coverage": null,
+      "archive_eligible": false,
+      "source_keys": [
+        "6ca7b965a291f98d40f6da19bf171826146d69cb:docs/gameplay/life-paths-v10-20261210.md",
+        "47e43fe35612d761af98f25980b3b424db43290c:docs/gameplay/life-paths-lore-v1.md",
+        "47e43fe35612d761af98f25980b3b424db43290c:docs/gameplay/birth-clans-v2-20261209.md",
+        "47e43fe35612d761af98f25980b3b424db43290c:docs/gameplay/apprentice-mentorship-v2-20261209.md",
+        "6ca7b965a291f98d40f6da19bf171826146d69cb:app/game/systems/apprenticeRosterV2.ts"
+      ],
+      "additional_tree_evidence": [
+        {
+          "path": "app/game/systems/apprenticeRosterV2.ts",
+          "blob_sha": "6d301a622337ffa087109c381a96de8b04284400",
+          "present": true,
+          "main_blob_sha": "6d301a622337ffa087109c381a96de8b04284400",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6ca7b965a291f98d40f6da19bf171826146d69cb/app/game/systems/apprenticeRosterV2.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/lifePathsV1.ts",
+          "blob_sha": "1ac0dcf362cba083c2778ef040b67ace684dde08",
+          "present": true,
+          "main_blob_sha": "a399f3c3da5b03ae8b73db792f94182681116307",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6ca7b965a291f98d40f6da19bf171826146d69cb/app/game/systems/lifePathsV1.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/birthClansV2.ts",
+          "blob_sha": "b12f7b6c6833ab67abf111472d4f6cc54ca463e1",
+          "present": true,
+          "main_blob_sha": "b12f7b6c6833ab67abf111472d4f6cc54ca463e1",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6ca7b965a291f98d40f6da19bf171826146d69cb/app/game/systems/birthClansV2.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "public/game/assets/life-paths-v2/apprentices/apprentice-kaira.webp",
+          "blob_sha": "a3df0a545d0fca7528f9c616c8b50a6e70891e02",
+          "present": true,
+          "main_blob_sha": "a3df0a545d0fca7528f9c616c8b50a6e70891e02",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6ca7b965a291f98d40f6da19bf171826146d69cb/public/game/assets/life-paths-v2/apprentices/apprentice-kaira.webp",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "public/game/childhood/v2/clan-canopy.webp",
+          "blob_sha": "f41450590724eea964b075a379bd263e9452c0c2",
+          "present": true,
+          "main_blob_sha": "f41450590724eea964b075a379bd263e9452c0c2",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6ca7b965a291f98d40f6da19bf171826146d69cb/public/game/childhood/v2/clan-canopy.webp",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        }
+      ],
+      "implementation_and_art_notes_not_archive_conditions": [
+        "V10 conserve explicitement BB-E2 à implémenter et la suite de l’arc Rogue Space Tribe.",
+        "Les portraits distincts des apprentis ne constituent pas une certification d’un ensemble de sprites animés 1:1.",
+        "Les règles originales de Black God et des clans ne sont pas présentées comme du canon universel."
+      ]
+    },
+    {
+      "id": "integration",
+      "label": "Envois GitHub, audit jeu/bible/Excel et prothèses",
+      "pr": 321,
+      "ref": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "documented_concepts": [
+        "Audit croisé jeu, bible et classeurs avec dix priorités et états Conçu/Code/Jouable/Vérifié/Fidélité",
+        "Lieu physique de soins/reconstruction, blessures persistantes, restauration et prothèses",
+        "Pose médicale gratuite et transformation volontaire avec devis ; conséquence culturelle locale distincte du rang et du statut Bad Blood",
+        "Retour de chasse, trajet au soin, reconstruction, rechargement et présence visuelle"
+      ],
+      "concept_documentation_found": true,
+      "complete_conversation_coverage": null,
+      "archive_eligible": false,
+      "source_keys": [
+        "821a91f9801583955348a1dfeef1d238adf35dc6:docs/campagne/atelier-reconstruction-v1-20261208.md",
+        "47e43fe35612d761af98f25980b3b424db43290c:docs/audit-global-20261209/REPRISE_ENVOIS_GITHUB_2_20261209.md",
+        "47e43fe35612d761af98f25980b3b424db43290c:docs/audit-global-20261209/README.md",
+        "821a91f9801583955348a1dfeef1d238adf35dc6:docs/campagne/atelier-reconstruction-visible-v1-20261210.md",
+        "821a91f9801583955348a1dfeef1d238adf35dc6:app/game/systems/playerProstheticsV1.ts"
+      ],
+      "additional_tree_evidence": [
+        {
+          "path": "app/game/systems/playerProstheticsV1.ts",
+          "blob_sha": "e822464366ccc469170b32c2836a68d41fb8ede3",
+          "present": true,
+          "main_blob_sha": "e822464366ccc469170b32c2836a68d41fb8ede3",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/playerProstheticsV1.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/playerProstheticsAccessV1.ts",
+          "blob_sha": "9db48101ab9b021baacdaf7a995df7a591670e9d",
+          "present": true,
+          "main_blob_sha": "9db48101ab9b021baacdaf7a995df7a591670e9d",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/playerProstheticsAccessV1.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/systems/playerProstheticsCombatV1.ts",
+          "blob_sha": "842f5111cb2365954ad4df3e0d01ce9a1a4713db",
+          "present": true,
+          "main_blob_sha": "842f5111cb2365954ad4df3e0d01ce9a1a4713db",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/playerProstheticsCombatV1.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "app/game/playerProstheticsVisualV1.ts",
+          "blob_sha": "94ee49e6ffbeff0abb3265300e512134feb79668",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/playerProstheticsVisualV1.ts",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
+          "blob_sha": "b016242f945b6abc04f7b25749778a753cf24ad7",
+          "present": true,
+          "main_blob_sha": "b016242f945b6abc04f7b25749778a753cf24ad7",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/audit-global-20261209/AUDIT_PRIORITES_YAUTJA_20261209.xlsx",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "docs/audit-global-20261209/PRIORITES_YAUTJA_20261209.csv",
+          "blob_sha": "59d96ce3410fa33f96cd59fed289e9f70a9fe995",
+          "present": true,
+          "main_blob_sha": "59d96ce3410fa33f96cd59fed289e9f70a9fe995",
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/audit-global-20261209/PRIORITES_YAUTJA_20261209.csv",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        },
+        {
+          "path": "production/player-prosthetics-visual-v1/missing-arms-20261210/verification.json",
+          "blob_sha": "bfa2328d010ed862de88c08dda6b63316dbef884",
+          "present": true,
+          "main_blob_sha": null,
+          "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/production/player-prosthetics-visual-v1/missing-arms-20261210/verification.json",
+          "verification": "tree_membership_only_unless_in_code_excerpts_or_asset_manifest_checks"
+        }
+      ],
+      "implementation_and_art_notes_not_archive_conditions": [
+        "Les documents de synthèse existent dans main ; les dernières reprises visuelles cliniques sont dans la branche intégrée.",
+        "La note de reprise visible cite 119 fichiers de conversation préservés et 2 598 entrées comparées, sans attester toute conversation -Old.",
+        "Les lots de sauvegarde ZIP et états historiques font l’objet de l’audit parallèle du parent ; cette matrice ne prétend pas les valider."
+      ]
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "docs/gameplay/RESERVE_CONTINUATION_V8_2026-12-10.md",
+      "ref": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+      "blob_sha": "4d94112514d16966ef56c3161404e42d7729827a",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d51d165e76fbd6731d8d6d38e4ee7270bc70e909/docs/gameplay/RESERVE_CONTINUATION_V8_2026-12-10.md",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/gameplay/reserve-hunt-command-v1.md",
+      "ref": "47e43fe35612d761af98f25980b3b424db43290c",
+      "blob_sha": "4f9878f49c711f2f4eb8fc2d12d78200cb6886fc",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/47e43fe35612d761af98f25980b3b424db43290c/docs/gameplay/reserve-hunt-command-v1.md",
+      "read_range": "full",
+      "main_blob_sha": "4f9878f49c711f2f4eb8fc2d12d78200cb6886fc",
+      "main_status": "same_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/freeroam-modular-suite-v265.md",
+      "ref": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+      "blob_sha": "768e018fb6be3132920aba49e5c90d22d49022bf",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d64af65411c8f13e2387e2b73c522072e3abfc6f/docs/freeroam-modular-suite-v265.md",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/freeroam-modular-suite-v253.md",
+      "ref": "47e43fe35612d761af98f25980b3b424db43290c",
+      "blob_sha": "59807f485825576b3d02c7edc2083bacc8fe10e8",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/47e43fe35612d761af98f25980b3b424db43290c/docs/freeroam-modular-suite-v253.md",
+      "read_range": "full",
+      "main_blob_sha": "59807f485825576b3d02c7edc2083bacc8fe10e8",
+      "main_status": "same_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/gameplay/reprise-vocalisations-phg-v284-20261210.md",
+      "ref": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+      "blob_sha": "88caf71012960643559566a47748118855352d53",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e181d65f8fd5efa44cdf32b3717c72c3d12a31da/docs/gameplay/reprise-vocalisations-phg-v284-20261210.md",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/gameplay/reprise-vocalisations-phg-v275-20261209.md",
+      "ref": "47e43fe35612d761af98f25980b3b424db43290c",
+      "blob_sha": "699c73db97e565af927f6103c05923200df35368",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/47e43fe35612d761af98f25980b3b424db43290c/docs/gameplay/reprise-vocalisations-phg-v275-20261209.md",
+      "read_range": "full",
+      "main_blob_sha": "699c73db97e565af927f6103c05923200df35368",
+      "main_status": "same_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/CHANTIER_GORE_V282.md",
+      "ref": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
+      "blob_sha": "3e68fbcf497e96908a84463ff5203612ebf5b104",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f8e21b0206c604a9e4165e7f98dea7a1080e1186/docs/CHANTIER_GORE_V282.md",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/hunt-feedback-v281.md",
+      "ref": "47e43fe35612d761af98f25980b3b424db43290c",
+      "blob_sha": "bfceb0bbc91c51ecf24f056f827cad00efe51b02",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/47e43fe35612d761af98f25980b3b424db43290c/docs/hunt-feedback-v281.md",
+      "read_range": "full",
+      "main_blob_sha": "bfceb0bbc91c51ecf24f056f827cad00efe51b02",
+      "main_status": "same_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/gameplay/life-paths-v10-20261210.md",
+      "ref": "6ca7b965a291f98d40f6da19bf171826146d69cb",
+      "blob_sha": "3f6f0d9e625be694bae469a5cd8c7cde8166b2c4",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6ca7b965a291f98d40f6da19bf171826146d69cb/docs/gameplay/life-paths-v10-20261210.md",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/gameplay/life-paths-lore-v1.md",
+      "ref": "47e43fe35612d761af98f25980b3b424db43290c",
+      "blob_sha": "5bd1fe4c65f672c0e88401f5eb2866ea3ae86a9b",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/47e43fe35612d761af98f25980b3b424db43290c/docs/gameplay/life-paths-lore-v1.md",
+      "read_range": "full",
+      "main_blob_sha": "5bd1fe4c65f672c0e88401f5eb2866ea3ae86a9b",
+      "main_status": "same_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/BIBLE_PLANETES_VIVANTES.md",
+      "ref": "71c55f15722b0b7cad3264535c14950b07da59b7",
+      "blob_sha": "ec74948ca1a5869327d60d09b52f811f4dbc78e7",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/71c55f15722b0b7cad3264535c14950b07da59b7/docs/campagne/planetes-vivantes-20261210/BIBLE_PLANETES_VIVANTES.md",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/campagne/atelier-reconstruction-v1-20261208.md",
+      "ref": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "blob_sha": "8cb679a41f5f264051d953cd3b7d6b55a5be2351",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/atelier-reconstruction-v1-20261208.md",
+      "read_range": "full",
+      "main_blob_sha": "2dab2c6c6f6cd27d1aece70ab938287cb79e1577",
+      "main_status": "different_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/audit-global-20261209/REPRISE_ENVOIS_GITHUB_2_20261209.md",
+      "ref": "47e43fe35612d761af98f25980b3b424db43290c",
+      "blob_sha": "887888d7c1835b8169e839f5d375278dd6d2cc50",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/47e43fe35612d761af98f25980b3b424db43290c/docs/audit-global-20261209/REPRISE_ENVOIS_GITHUB_2_20261209.md",
+      "read_range": "full",
+      "main_blob_sha": "887888d7c1835b8169e839f5d375278dd6d2cc50",
+      "main_status": "same_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/audit-global-20261209/README.md",
+      "ref": "47e43fe35612d761af98f25980b3b424db43290c",
+      "blob_sha": "c8a0d40bdfa247042f93e9d68a716994d7d3b6af",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/47e43fe35612d761af98f25980b3b424db43290c/docs/audit-global-20261209/README.md",
+      "read_range": "full",
+      "main_blob_sha": "c8a0d40bdfa247042f93e9d68a716994d7d3b6af",
+      "main_status": "same_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/campagne/atelier-reconstruction-visible-v1-20261210.md",
+      "ref": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "blob_sha": "31206c893239558fa1961d98906b49771fcd7cf4",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/docs/campagne/atelier-reconstruction-visible-v1-20261210.md",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/SUIVI_IMPLEMENTATION.md",
+      "ref": "71c55f15722b0b7cad3264535c14950b07da59b7",
+      "blob_sha": "79e97032d0e9d4bc58866f890a43a17fe548ce94",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/71c55f15722b0b7cad3264535c14950b07da59b7/docs/campagne/planetes-vivantes-20261210/SUIVI_IMPLEMENTATION.md",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/art/reserve-native-art-audit-v5-20261210.md",
+      "ref": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+      "blob_sha": "7694a10aab788a0953a3a5e914d16b66a3db0c67",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d51d165e76fbd6731d8d6d38e4ee7270bc70e909/docs/art/reserve-native-art-audit-v5-20261210.md",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/gameplay/birth-clans-v2-20261209.md",
+      "ref": "47e43fe35612d761af98f25980b3b424db43290c",
+      "blob_sha": "05694db2af3789c8bdac306c983728fa95bfac2d",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/47e43fe35612d761af98f25980b3b424db43290c/docs/gameplay/birth-clans-v2-20261209.md",
+      "read_range": "full",
+      "main_blob_sha": "05694db2af3789c8bdac306c983728fa95bfac2d",
+      "main_status": "same_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/gameplay/apprentice-mentorship-v2-20261209.md",
+      "ref": "47e43fe35612d761af98f25980b3b424db43290c",
+      "blob_sha": "c7e68bc66ec0029f534196b7a4acc9da3bdd2e09",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/47e43fe35612d761af98f25980b3b424db43290c/docs/gameplay/apprentice-mentorship-v2-20261209.md",
+      "read_range": "full",
+      "main_blob_sha": "c7e68bc66ec0029f534196b7a4acc9da3bdd2e09",
+      "main_status": "same_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/art/reserve-original-fauna-v7-provenance.json",
+      "ref": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+      "blob_sha": "38babadb659358a098deb23573e965d383354def",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d51d165e76fbd6731d8d6d38e4ee7270bc70e909/docs/art/reserve-original-fauna-v7-provenance.json",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "app/game/data/canopyGliderV260.json",
+      "ref": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+      "blob_sha": "8bb7994ccbd634865e97bc25f6c9020586eb5346",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d64af65411c8f13e2387e2b73c522072e3abfc6f/app/game/data/canopyGliderV260.json",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "public/game/planetary-v1/manifest-v1.json",
+      "ref": "71c55f15722b0b7cad3264535c14950b07da59b7",
+      "blob_sha": "496933edea4ae6663ecc7fd2ab897871df49b80a",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/71c55f15722b0b7cad3264535c14950b07da59b7/public/game/planetary-v1/manifest-v1.json",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "docs/gameplay/phg-art-v280-20261210.md",
+      "ref": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+      "blob_sha": "5177ea5ef644cd6b3e7179a11a6341e5519efbd7",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e181d65f8fd5efa44cdf32b3717c72c3d12a31da/docs/gameplay/phg-art-v280-20261210.md",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "production/hunt-feedback-v282/README.md",
+      "ref": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
+      "blob_sha": "74f6ab538cf4f4ea90d900fa6a9da2a96b532a96",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f8e21b0206c604a9e4165e7f98dea7a1080e1186/production/hunt-feedback-v282/README.md",
+      "read_range": "full",
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "app/game/systems/reserveHuntV1.ts",
+      "ref": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+      "blob_sha": "549ff1925d5a85b010c0085d16517b3918891933",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d51d165e76fbd6731d8d6d38e4ee7270bc70e909/app/game/systems/reserveHuntV1.ts",
+      "read_range": [
+        1,
+        110
+      ],
+      "main_blob_sha": "3e30c1ec0e9d389f36a7b70e58ae4d642fcbcf85",
+      "main_status": "different_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "app/game/hunterClanLeaderTentacleV265.ts",
+      "ref": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+      "blob_sha": "5161808a7a1b6a0fece92819169735ee9d93d7fe",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d64af65411c8f13e2387e2b73c522072e3abfc6f/app/game/hunterClanLeaderTentacleV265.ts",
+      "read_range": [
+        1,
+        110
+      ],
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "app/game/isles/islesWeaponStatusesV284.ts",
+      "ref": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+      "blob_sha": "661a8fae618f0c93ea60fd4a3ec4f217133f4a17",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/e181d65f8fd5efa44cdf32b3717c72c3d12a31da/app/game/isles/islesWeaponStatusesV284.ts",
+      "read_range": [
+        1,
+        110
+      ],
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "app/game/systems/anatomyProfilesV282.ts",
+      "ref": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
+      "blob_sha": "817f1599c5e869d84cd3f4c3753a6c83e0754cdc",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/f8e21b0206c604a9e4165e7f98dea7a1080e1186/app/game/systems/anatomyProfilesV282.ts",
+      "read_range": [
+        1,
+        110
+      ],
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "app/game/systems/planetaryOrbitV1.ts",
+      "ref": "71c55f15722b0b7cad3264535c14950b07da59b7",
+      "blob_sha": "e85b7fc4fd96470e286f1d7c72e2c083e2aabaeb",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/71c55f15722b0b7cad3264535c14950b07da59b7/app/game/systems/planetaryOrbitV1.ts",
+      "read_range": [
+        1,
+        110
+      ],
+      "main_blob_sha": null,
+      "main_status": "absent_at_audited_main",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "app/game/systems/apprenticeRosterV2.ts",
+      "ref": "6ca7b965a291f98d40f6da19bf171826146d69cb",
+      "blob_sha": "6d301a622337ffa087109c381a96de8b04284400",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/6ca7b965a291f98d40f6da19bf171826146d69cb/app/game/systems/apprenticeRosterV2.ts",
+      "read_range": [
+        1,
+        110
+      ],
+      "main_blob_sha": "6d301a622337ffa087109c381a96de8b04284400",
+      "main_status": "same_blob",
+      "local_tree_matches_remote_blob": true
+    },
+    {
+      "path": "app/game/systems/playerProstheticsV1.ts",
+      "ref": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "blob_sha": "e822464366ccc469170b32c2836a68d41fb8ede3",
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/821a91f9801583955348a1dfeef1d238adf35dc6/app/game/systems/playerProstheticsV1.ts",
+      "read_range": [
+        1,
+        110
+      ],
+      "main_blob_sha": "e822464366ccc469170b32c2836a68d41fb8ede3",
+      "main_status": "same_blob",
+      "local_tree_matches_remote_blob": true
+    }
+  ],
+  "asset_sample": [
+    {
+      "manifest": "docs/art/reserve-original-fauna-v7-provenance.json",
+      "ref": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+      "domain": "reserve",
+      "rows": [
+        {
+          "path": "public/game/reserve-v7/endgame/dune-burrower-actions.png",
+          "declared_sha256": "a4f3685dd1da28dbf743a61ec19b21ad9ce9ef319fb8106c745e5142664ecf52",
+          "git_blob_sha": "dfc766cb27f6eab167bb95cb3a7dd98d8bc779e8",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/reserve-v7/endgame/canopy-prowler-actions.png",
+          "declared_sha256": "57d4b5f731164dda1eaf54abf3d410c56c22d35c3a0a394235a10859b93419a3",
+          "git_blob_sha": "bf4edfd9a5abb63bcc300877d1ebfd987a247d05",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/reserve-v7/endgame/canopy-prowler-motion-capture.png",
+          "declared_sha256": "9c9c3cf255dd13c0453177a13d09bd880bad7b08b595c7bbd6bb46118367d649",
+          "git_blob_sha": "d5863037cab426d36182254fce41184ceb59cb4f",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/reserve-v7/endgame/ash-salamander-actions.png",
+          "declared_sha256": "77794964af0fb792c2c80c8b6f58723a834bb860510b992db67689897119a56a",
+          "git_blob_sha": "8a68e51b678d688d8fd2b714f57d95186eddd579",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/reserve-v7/endgame/ash-salamander-motion-capture.png",
+          "declared_sha256": "3967a7b3a207a85a6e6bd9a017996da7b692826a24e697828975ee201f2ae481",
+          "git_blob_sha": "8c54de7ac0ba4f99ed412c3ac715b92de7c0a645",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/reserve-v7/endgame/mire-hydra-young-actions.png",
+          "declared_sha256": "0790970066cff5474a72ff161604ae3ed3a361e01f7827f5d292b1751cf70d96",
+          "git_blob_sha": "fa79402b86b7809255135c57571ab6329e501686",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/reserve-v7/endgame/mire-hydra-young-motion-capture.png",
+          "declared_sha256": "c59cf803eaad84ef72685bc6af7ee1cc6cefabd1395cd539063b295cdcce2acb",
+          "git_blob_sha": "67cc5cdb911c7973a2da02dec608467e0ed5eb8b",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/reserve-v7/endgame/spore-bearer-actions.png",
+          "declared_sha256": "beeff14d58e39357d56fd7666fac8081212f25738225440e3bff940e757070f5",
+          "git_blob_sha": "d10b092b081b41b1474668e45fec91ad0d051d0c",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/reserve-v7/endgame/spore-bearer-motion-capture.png",
+          "declared_sha256": "c9949889c96708993c09dde64eecf30c3ce96f9a7c7a1014dd2c74c8e64e1195",
+          "git_blob_sha": "9050ba81116e2190212642912bc9e61cccbc5525",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/reserve-v7/endgame/obsidian-sentry-actions.png",
+          "declared_sha256": "d61e1d4bbfba75c1d3cc01013c72c5044c38d599e0b827ea5b58ef4fa8ed0bf2",
+          "git_blob_sha": "35b79370c602bd37f30bbf017cfa1f0f6801bb38",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/reserve-v7/endgame/obsidian-sentry-motion-capture.png",
+          "declared_sha256": "611ece2b0b582fe9543dcea03a4a7a4c505cd4e7723c193c492e99abc63af699",
+          "git_blob_sha": "c1dd549520164074bb7bb6cf329a69ec216ebf76",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        }
+      ]
+    },
+    {
+      "manifest": "app/game/data/canopyGliderV260.json",
+      "ref": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+      "domain": "modular",
+      "rows": [
+        {
+          "path": "public/game/mobility/canopy-v260/folded.png",
+          "declared_sha256": "d610caf8b2630c625bc163910cd0f980f0d4130d9b04ccf225a15aa9db116ceb",
+          "git_blob_sha": "1fd2f0c69038f0ebcadf34e19c76d145fa23034e",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/mobility/canopy-v260/opening-quarter.png",
+          "declared_sha256": "4cb80a46ecfc7484671aa9e6e47b3238ef14e67452089a99b82d88a3f2a93acc",
+          "git_blob_sha": "866a313cee9833fd76f5dae792ac5fe2e8ebb6b3",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/mobility/canopy-v260/opening-half.png",
+          "declared_sha256": "e226f7cb5a07c39aa6bc2a4dcecc042891c4c5217f07464f2a776cdbd12701db",
+          "git_blob_sha": "5b2d19d5f9e10919f269deaace25838ad0a43ea2",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/mobility/canopy-v260/deployed.png",
+          "declared_sha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+          "git_blob_sha": "4a3875a7b74a728cad05115442142655ba3080ea",
+          "exists_in_branch_tree": true,
+          "bytes_checked": true,
+          "read_bytes": 2022347,
+          "actual_sha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+          "declared_hash_matches": true
+        }
+      ]
+    },
+    {
+      "manifest": "public/game/planetary-v1/manifest-v1.json",
+      "ref": "71c55f15722b0b7cad3264535c14950b07da59b7",
+      "domain": "planets",
+      "rows": [
+        {
+          "path": "public/game/planetary-v1/planetary-bodies-atlas.png",
+          "declared_sha256": "1c905915f154fc161b48ac873bf51bd63e3c66fbd2916055909b5bcdfd9c7838",
+          "git_blob_sha": "075237b9c78d1bdfeadc2bc4a4ea2d39811559a3",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/planetary-v1/expedition-props-atlas.png",
+          "declared_sha256": "c877d0b9ad6ac244dea0956675164aa28d1a28a767fdce2a8846b9eccacef67c",
+          "git_blob_sha": "aed040cf3c0b527c41813c38e8c6fa82d79850d1",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/planetary-v1/planetary-new-worlds-a-v1.png",
+          "declared_sha256": "13f5c08f9c017d1fa7f6d38378de5db5bf80fea61434bae35b78c55e092969d6",
+          "git_blob_sha": "6a9a7a4585352972c7f540f200715084ae389f11",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/planetary-v1/planetary-new-worlds-b-v1.png",
+          "declared_sha256": "243b6953994e73e8059e2f0414a950ae7694230db0ca311d703c8109c46fb480",
+          "git_blob_sha": "cfb353443da79817309d75b74e03a9b63998cde0",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/planetary-v1/planetary-new-worlds-c-v1.png",
+          "declared_sha256": "0731d2ee6980f17371e516a94ae11af298723cac344a71a8311548ab0972c265",
+          "git_blob_sha": "d5500cee8003a87768b5f06ea0b17aa7f86c2d1d",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        },
+        {
+          "path": "public/game/planetary-v1/planetary-bodies-atlas-cleanup-v2.png",
+          "declared_sha256": "d091aa7b0733953ce4945903d6e8750ce4acad99b981ff68b8b9122e5b817f17",
+          "git_blob_sha": "a299d9f1827ec99b6c17ccb68fafd7b4588ea09f",
+          "exists_in_branch_tree": true,
+          "bytes_checked": false,
+          "limitation": "Objet absent du cache local ; aucun téléchargement ni équivalence binaire déclarés."
+        }
+      ]
+    },
+    {
+      "domain": "reserve",
+      "note": "Correspondance par nom seulement pour les fichiers originaux de génération ; peut être renommé ou conservé hors dépôt. Aucune conclusion de perte à partir de la seule absence de nom.",
+      "generation_candidates": [
+        {
+          "id": "dune-burrower-actions-first",
+          "selected": false,
+          "originalFile": "exec-2e68e3de-c7d2-4281-82f6-ac1b584908d7.png",
+          "matches_by_basename": [],
+          "original_sha256": "1557098a6763f2f8ffa522eb720db1b1d225055aa05f2925970b4e73b78172e2"
+        },
+        {
+          "id": "dune-burrower-actions-selected",
+          "selected": true,
+          "originalFile": "exec-2d0aad5d-3afa-4e32-9b4c-7eb6d27c0c16.png",
+          "matches_by_basename": [],
+          "original_sha256": "a4f3685dd1da28dbf743a61ec19b21ad9ce9ef319fb8106c745e5142664ecf52"
+        },
+        {
+          "id": "dune-burrower-motion-rejected",
+          "selected": false,
+          "originalFile": "exec-28196ecf-2e18-4153-bd17-1af6b246e2b6.png",
+          "matches_by_basename": [],
+          "original_sha256": "c873123f75f3c6665826aca9599dd70c692cf5c189161501504bac901932be88"
+        },
+        {
+          "id": "canopy-prowler-actions-first",
+          "selected": false,
+          "originalFile": "exec-2a1d9e7b-f71e-4c3a-9d77-0327c6463c03.png",
+          "matches_by_basename": [],
+          "original_sha256": "26888b0d4b7b066ea48ed2401ef75c189443fcad22083fe8f1eb267ba2c748ad"
+        },
+        {
+          "id": "canopy-prowler-actions-low-background",
+          "selected": false,
+          "originalFile": "exec-3fc32dba-3e26-4193-a29d-bbfeeea7b65c.png",
+          "matches_by_basename": [],
+          "original_sha256": "85ca54d0e7c176520fc15ce3215343fdee8d2af7e1dd0eb80b1a918d4050433f"
+        },
+        {
+          "id": "canopy-prowler-actions-selected",
+          "selected": true,
+          "originalFile": "exec-69162ff6-d762-45f7-b807-5156aeb18559.png",
+          "matches_by_basename": [],
+          "original_sha256": "57d4b5f731164dda1eaf54abf3d410c56c22d35c3a0a394235a10859b93419a3"
+        },
+        {
+          "id": "canopy-prowler-motion-selected",
+          "selected": true,
+          "originalFile": "exec-71979231-4f3e-4097-8ca2-ae0bd3dea9dc.png",
+          "matches_by_basename": [],
+          "original_sha256": "9c9c3cf255dd13c0453177a13d09bd880bad7b08b595c7bbd6bb46118367d649"
+        },
+        {
+          "id": "ash-salamander-actions-selected",
+          "selected": true,
+          "originalFile": "exec-50c3948a-e14c-419a-b225-9dd8c51d2cb7.png",
+          "matches_by_basename": [],
+          "original_sha256": "77794964af0fb792c2c80c8b6f58723a834bb860510b992db67689897119a56a"
+        },
+        {
+          "id": "ash-salamander-motion-selected",
+          "selected": true,
+          "originalFile": "exec-a92690a6-db53-480d-8abf-b9070efef75a.png",
+          "matches_by_basename": [],
+          "original_sha256": "3967a7b3a207a85a6e6bd9a017996da7b692826a24e697828975ee201f2ae481"
+        },
+        {
+          "id": "mire-hydra-young-actions-selected",
+          "selected": true,
+          "originalFile": "exec-c827ec79-88af-41e6-a7c5-c865faddd182.png",
+          "matches_by_basename": [],
+          "original_sha256": "0790970066cff5474a72ff161604ae3ed3a361e01f7827f5d292b1751cf70d96"
+        },
+        {
+          "id": "mire-hydra-young-motion-selected",
+          "selected": true,
+          "originalFile": "exec-042329fe-f07c-4bc7-8631-71a48fb69821.png",
+          "matches_by_basename": [],
+          "original_sha256": "c59cf803eaad84ef72685bc6af7ee1cc6cefabd1395cd539063b295cdcce2acb"
+        },
+        {
+          "id": "spore-bearer-actions-first",
+          "selected": false,
+          "originalFile": "exec-d6670c01-e9a6-4d3d-a5e8-690c2f4fe73d.png",
+          "matches_by_basename": [],
+          "original_sha256": "b2730a5eb5ed56f597836c4d4e1b81b8df11f5b5f2e5c9eef7c750b71fc64ad0"
+        },
+        {
+          "id": "spore-bearer-actions-selected",
+          "selected": true,
+          "originalFile": "exec-95061f09-6af3-4324-b1c9-eda3f4958061.png",
+          "matches_by_basename": [],
+          "original_sha256": "beeff14d58e39357d56fd7666fac8081212f25738225440e3bff940e757070f5"
+        },
+        {
+          "id": "spore-bearer-motion-selected",
+          "selected": true,
+          "originalFile": "exec-34103ae5-72bb-4e2a-960d-b9d0dfb888f5.png",
+          "matches_by_basename": [],
+          "original_sha256": "c9949889c96708993c09dde64eecf30c3ce96f9a7c7a1014dd2c74c8e64e1195"
+        },
+        {
+          "id": "obsidian-sentry-actions-selected",
+          "selected": true,
+          "originalFile": "exec-5eed3356-68a6-44f2-b2b1-954134ad8b2e.png",
+          "matches_by_basename": [],
+          "original_sha256": "d61e1d4bbfba75c1d3cc01013c72c5044c38d599e0b827ea5b58ef4fa8ed0bf2"
+        },
+        {
+          "id": "obsidian-sentry-motion-selected",
+          "selected": true,
+          "originalFile": "exec-cda3e642-cf1b-4357-a8dd-55515917832f.png",
+          "matches_by_basename": [],
+          "original_sha256": "611ece2b0b582fe9543dcea03a4a7a4c505cd4e7723c193c492e99abc63af699"
+        }
+      ]
+    }
+  ],
+  "archive_evidence": {
+    "A": {
+      "commit": "bfdd6a760ce9baf447890c15c4cdf336aca91bcf",
+      "branch": "archive/gpt-local-files-20261210",
+      "versions": 423,
+      "zip_count": 7,
+      "receipt_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/bfdd6a760ce9baf447890c15c4cdf336aca91bcf/complements/20261210-095555/REMOTE-READBACK.json",
+      "receipt_verified_at": "2026-12-10T13:21:51.968822+00:00",
+      "current_tree_entries_matching_receipt": 10,
+      "all_receipt_tree_entries_match": true,
+      "independent_binary_readback_repeated_in_this_audit": false
+    },
+    "B_D_D2": [
+      {
+        "lot": "B",
+        "versions": 2596,
+        "zip_count": 11,
+        "source_bytes": 579719097,
+        "zip_bytes": 466815824,
+        "historical_preparation_status": "PREPARED_LOCALLY_VERIFIED_NOT_PUBLISHED",
+        "all_expected_zips_present_at_planned_archive_destination": false,
+        "individual_payloads_absent_everywhere": null
+      },
+      {
+        "lot": "D",
+        "versions": 833,
+        "zip_count": 6,
+        "source_bytes": 275721013,
+        "zip_bytes": 244009713,
+        "historical_preparation_status": "PREPARED_LOCALLY_VERIFIED_NOT_PUBLISHED",
+        "all_expected_zips_present_at_planned_archive_destination": false,
+        "individual_payloads_absent_everywhere": null
+      },
+      {
+        "lot": "D2",
+        "versions": 10,
+        "zip_count": 1,
+        "source_bytes": 441275,
+        "zip_bytes": 68061,
+        "historical_preparation_status": "PREPARED_LOCALLY_VERIFIED_NOT_PUBLISHED",
+        "all_expected_zips_present_at_planned_archive_destination": false,
+        "individual_payloads_absent_everywhere": null
+      }
+    ],
+    "C1": {
+      "source_commit": "ef015fcfab5187f4b0600090f4ac08fc634d4c2b",
+      "branch": "archive/gpt-customisation-originals-20261210-lot01",
+      "archive": {
+        "name": "YAUTJA_CUSTOMISATION_SPRITES_20261204.zip",
+        "bytes": 53992491,
+        "sha256": "bddf3421483349b33038664fac773a58063240691ecb499b5161e75141f63066",
+        "git_blob_sha": "37aec680e98821740e85c51982adf6dd00082448",
+        "chunk_count": 7,
+        "chunks_verified_bytes_sha256_git_blob_sha": 7,
+        "zip_crc_verified": true,
+        "member_count": 32,
+        "member_names_exact_match": true,
+        "members_verified_bytes_sha256_crc32": 32,
+        "uncompressed_bytes": 64676901,
+        "member_types": {
+          ".json": 4,
+          ".csv": 7,
+          ".md": 6,
+          ".html": 1,
+          ".py": 1,
+          ".png": 13
+        }
+      },
+      "status": "REMOTE_BYTES_INDEPENDENTLY_VERIFIED",
+      "receipt": "REMOTE_READBACK_C1_2026-12-11.json",
+      "seven_archive_set_complete": false
+    },
+    "C2_C7": {
+      "expected_branch_refs_present": 0,
+      "expected_archive_count": 6,
+      "archive_bytes_preserved_elsewhere_verified": null,
+      "original_files_found_by_metadata": true
+    },
+    "other_archive_branches_reviewed": [
+      {
+        "branch": "archive/chatgpt-verified-sources-20261201",
+        "commit": "86f3a24526714aaae56208d6a44c45ba9b322eb1",
+        "scope": "Two ZIP reconstruction recipes; no conversation transcript identified in the inspected subtree. Binary archives not reconstructed in this audit."
+      },
+      {
+        "branch": "archive/local-files-20261209",
+        "commit": "d2f234c50900e2d17a032832e235c2102e048649",
+        "manifest_entries": 861,
+        "source_bytes": 451000202,
+        "scope": "Manifest inspected. No transcript identified by filename; this is not exhaustive full-text inspection of all members."
+      }
+    ]
+  },
+  "historical_exact_states_not_returned_by_github": [
+    {
+      "bytes": 8457,
+      "sha256": "0041b12718798b4b211f25044c81f772188e50637bce7d1ecbfe77a69a91fb68",
+      "git_blob_sha1": "beba36e6ee0e4667c8de7d7eaf5c83186c8c89c8",
+      "category": "code_gameplay_tests",
+      "source_relative_path": "gore-v283/tests/browser/hunt-carcass-v283.fixture.jsx",
+      "state": "EXACT_APPROVED_BYTES_UNAVAILABLE",
+      "github_direct_blob_probe_date": "2026-12-11",
+      "github_direct_blob_probe_http_status": 404,
+      "github_direct_blob_probe_code": "NOT_FOUND",
+      "interpretation": "Exact standalone Git object not returned by the repository API. Does not exclude identical bytes embedded inside an archive that was not fully inspected."
+    },
+    {
+      "bytes": 15825,
+      "sha256": "48713daf0b57a519dde3c645bf47246d79b0401d73e390e84fb81c246ba487ee",
+      "git_blob_sha1": "18cfd33d2a01bff0b912ad877ae6adf5b4cae80e",
+      "category": "recherche_scripts_documentation",
+      "source_relative_path": "catalogue-audits/research_v6/package_delivery.py",
+      "state": "EXACT_APPROVED_BYTES_UNAVAILABLE",
+      "github_direct_blob_probe_date": "2026-12-11",
+      "github_direct_blob_probe_http_status": 404,
+      "github_direct_blob_probe_code": "NOT_FOUND",
+      "interpretation": "Exact standalone Git object not returned by the repository API. Does not exclude identical bytes embedded inside an archive that was not fully inspected."
+    },
+    {
+      "bytes": 8447,
+      "sha256": "1442e6db6d870874d8c6ac2c5f483faec8dda2859137df0e51df1be6a7a6584c",
+      "git_blob_sha1": "24dbb6d76e019b7c21dc80146c3552be491301be",
+      "category": "documentation_validation",
+      "source_relative_path": "modular-continuation/yautja-modular/docs/official-arsenal-references-v260.md",
+      "state": "EXACT_APPROVED_BYTES_UNAVAILABLE",
+      "github_direct_blob_probe_date": "2026-12-11",
+      "github_direct_blob_probe_http_status": 404,
+      "github_direct_blob_probe_code": "NOT_FOUND",
+      "interpretation": "Exact standalone Git object not returned by the repository API. Does not exclude identical bytes embedded inside an archive that was not fully inspected."
+    },
+    {
+      "bytes": 13546,
+      "sha256": "ed340a2ed1e6a2ad664ffb758babf36384a54926f163227e755276ecefe6ffef",
+      "git_blob_sha1": "8cdbb7344d03f6b5c4b79db5a37316851cbe28d6",
+      "category": "code_gameplay_tests",
+      "source_relative_path": "modular-continuation/yautja-modular/scripts/qa-official-arsenal-v260.mjs",
+      "state": "EXACT_APPROVED_BYTES_UNAVAILABLE",
+      "github_direct_blob_probe_date": "2026-12-11",
+      "github_direct_blob_probe_http_status": 404,
+      "github_direct_blob_probe_code": "NOT_FOUND",
+      "interpretation": "Exact standalone Git object not returned by the repository API. Does not exclude identical bytes embedded inside an archive that was not fully inspected."
+    },
+    {
+      "bytes": 7906,
+      "sha256": "219103a20217aae8770710f6bdf1410f0a0dc2870734fe4bfc8b92085f35802c",
+      "git_blob_sha1": "aa830d4738530f69dfeec23dd6f60816b3ce5846",
+      "category": "documentation_validation",
+      "source_relative_path": "vocalisations-continuation/yautja-vocalisations-v281/docs/gameplay/reprise-vocalisations-phg-v281-20261210.md",
+      "state": "EXACT_APPROVED_BYTES_UNAVAILABLE",
+      "github_direct_blob_probe_date": "2026-12-11",
+      "github_direct_blob_probe_http_status": 404,
+      "github_direct_blob_probe_code": "NOT_FOUND",
+      "interpretation": "Exact standalone Git object not returned by the repository API. Does not exclude identical bytes embedded inside an archive that was not fully inspected."
+    }
+  ],
+  "v280_historical_warning": {
+    "source": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/47e43fe35612d761af98f25980b3b424db43290c/docs/hunt-feedback-v281.md",
+    "blob_sha": "bfceb0bbc91c51ecf24f056f827cad00efe51b02",
+    "finding": "The V281 document reports reconstruction of inaccessible V280 work and does not claim identical republication of its old commit or visual evidence. Later recovery remains to be demonstrated."
+  },
+  "open_prs_at_snapshot": [
+    {
+      "number": 327,
+      "title": "Clan Leader : poignet droit exclusif, chargement complet et occlusion arrière (V266)",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/327",
+      "head": "codex/official-arsenal-v266-20261211",
+      "head_sha": "67a26f2a5497ce3f5a810d02876358d5f003a810",
+      "base": "codex/bible-continuation-phase2-20261210",
+      "state": "open"
+    },
+    {
+      "number": 326,
+      "title": "Forge : dépôt et remise du Flaying Tool au poste physique",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/326",
+      "head": "feature/field-tool-post-v2-20261211",
+      "head_sha": "8782a9898e3e9e8f8746c972a44dd0ea3d005c02",
+      "base": "codex/bible-continuation-phase2-20261210",
+      "state": "open"
+    },
+    {
+      "number": 324,
+      "title": "Réserve : grands secteurs et largage 2D ; anatomie et établi corrigés",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/324",
+      "head": "fix/reserve-anatomie-etabli-20261211",
+      "head_sha": "d514a787a59d9e2fe675c3c96bde33af6d29d9b2",
+      "base": "integration/resume-github-3-20261210",
+      "state": "open"
+    },
+    {
+      "number": 323,
+      "title": "Complète les vues FPS : canon, acquisition réelle et arsenal natif",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/323",
+      "head": "feature/fps-continuation-20261210",
+      "head_sha": "304340431fb143bdad4a5c0a8c1d98c317162744",
+      "base": "main",
+      "state": "open"
+    },
+    {
+      "number": 322,
+      "title": "Planètes : orbites, régions et faune persistante",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/322",
+      "head": "feature/planetes-vivantes-suite-20261210",
+      "head_sha": "71c55f15722b0b7cad3264535c14950b07da59b7",
+      "base": "main",
+      "state": "open"
+    },
+    {
+      "number": 321,
+      "title": "Bible : huit lots natifs, catalogue /dev et inventaire admis",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/321",
+      "head": "integration/resume-github-3-20261210",
+      "head_sha": "821a91f9801583955348a1dfeef1d238adf35dc6",
+      "base": "main",
+      "state": "open"
+    },
+    {
+      "number": 320,
+      "title": "Dev : 27 accès, huit chantiers suivis et retour aux filtres",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/320",
+      "head": "feat/dev-catalogue-completion-20261210",
+      "head_sha": "aea581fc79bb133bfd3d8211d6e12f403f2fb40e",
+      "base": "main",
+      "state": "open"
+    },
+    {
+      "number": 319,
+      "title": "Biomask : cycle physique, dégâts, réseau et persistance campagne",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/319",
+      "head": "feature/biomask-lifecycle-v1-20261210",
+      "head_sha": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+      "base": "main",
+      "state": "open"
+    },
+    {
+      "number": 318,
+      "title": "Personnages modulaires V258–V265 : Clan Leader, portage Canopy et utilitaires",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/318",
+      "head": "fix/modular-characters-recovery-v258-20261210",
+      "head_sha": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+      "base": "main",
+      "state": "open"
+    },
+    {
+      "number": 317,
+      "title": "V282 — Anatomies de proies, prélèvements variés et victoires avec trophée",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/317",
+      "head": "feat/hunt-anatomy-victory-v282-20261210",
+      "head_sha": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
+      "base": "main",
+      "state": "open"
+    },
+    {
+      "number": 316,
+      "title": "Biomasks : essais sans équipement, reprises d’images et audit de couverture",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/316",
+      "head": "fix/biomask-bare-anatomy-fit-20261210",
+      "head_sha": "9d8b524bc7e74682ea45710a1e81bbe2c05de7cd",
+      "base": "main",
+      "state": "open"
+    },
+    {
+      "number": 315,
+      "title": "Parcours de vie V10 : recherche spatiale de Saal, mémoire et succession",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/315",
+      "head": "feature/life-paths-v4-20261210",
+      "head_sha": "6ca7b965a291f98d40f6da19bf171826146d69cb",
+      "base": "main",
+      "state": "open"
+    },
+    {
+      "number": 314,
+      "title": "Réserve V8 — filet articulé, faunes, cadrage natif et inventaire vérifié",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/314",
+      "head": "codex/reserve-loadout-deployment-20261210",
+      "head_sha": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+      "base": "main",
+      "state": "open"
+    },
+    {
+      "number": 312,
+      "title": "PHG V278–V284 : voix continues, équipements actifs et statuts Isles",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/312",
+      "head": "feat/phg-vocalisations-continuation-v278-20261210",
+      "head_sha": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+      "base": "main",
+      "state": "open"
+    }
+  ],
+  "limits": [
+    "The twenty observed titles are a minimum, not a complete project inventory.",
+    "Partial excerpts and thematic matching do not certify every decision or delivered attachment.",
+    "No complete conversation transcript was accessible; the history service was unavailable and the browser was signed out.",
+    "Absence of the B/D/D2 ZIP containers at their planned destination does not prove that their individual files are absent from all other branches.",
+    "Five direct blob lookups returned 404; this does not prove the bytes are absent inside every compressed archive.",
+    "The 21 image paths form a targeted sample; they are not all images produced by these conversations.",
+    "A replacement or reconstructed implementation does not prove preservation of an original historical file.",
+    "No artwork fidelity or complete gameplay validation was performed for this preservation audit."
+  ],
+  "operations": {
+    "conversation_archive_performed": false,
+    "user_file_cleanup_performed": false,
+    "game_code_modified": false,
+    "pull_requests_merged": false,
+    "purpose": "Publish this audit, the known concept register and the independent C1 readback receipt."
+  },
+  "next_required_evidence": [
+    "Full exact inventory of conversations whose titles contain -Old, with their stable identity.",
+    "Complete content and attachments for each candidate conversation.",
+    "Per-deliverable byte/hash and per-concept file/section mapping.",
+    "Resolution or explicit documented historical exception for every missing item before any claim of 100 percent.",
+    "Only conversations that satisfy every condition may be archived; no bulk title-based archive."
+  ]
+}
