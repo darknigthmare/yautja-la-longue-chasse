@@ -1,4 +1,6 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import styles from './HomeworldRegionHuntV1.module.css';
 import { BADLANDS_FAUNA_V1 } from './badlandsFaunaV1';
@@ -19,7 +21,7 @@ export interface BadlandsNativeHuntV1Props {
 /** Host for the normal hunt engine. Progress is written by the campaign owner
  * only after its real terminal report; this host has no campaign reward API. */
 export default function BadlandsNativeHuntV1(props: BadlandsNativeHuntV1Props) {
-  const [hunter, setHunter] = useState(() => ({ loadout: props.save.loadout, inventory: props.save.inventory, appearance: props.save.appearance,
+  const [hunter, setHunter] = useState(() => ({ loadout: props.save.loadout, inventory: props.save.inventory, appearance: resolveHunterPresentationV3(props.save, "campaign", normalizeHunterAppearanceV146).appearance,
     settings: props.save.settings }));
   const hunt = useMemo(createBadlandsNativeHuntV1, []);
   const [phase, setPhase] = useState<'briefing' | 'hunt' | 'debrief'>('briefing');
@@ -101,7 +103,7 @@ export default function BadlandsNativeHuntV1(props: BadlandsNativeHuntV1Props) {
           onClick={props.onAmengiCampaign}>Suivre la piste des Amengi</button>
       </aside>}
       <div className={styles.actions}><button className={styles.secondary} onClick={props.onExit}>Revenir {returnLabel}</button><button className={styles.primary} data-badlands-native-start onClick={() => {
-        setHunter({ loadout: props.save.loadout, inventory: props.save.inventory, appearance: props.save.appearance, settings: props.save.settings });
+        setHunter({ loadout: props.save.loadout, inventory: props.save.inventory, appearance: resolveHunterPresentationV3(props.save, "campaign", normalizeHunterAppearanceV146).appearance, settings: props.save.settings });
         setPhase('hunt');
       }} disabled={props.suspended}>Commencer la chasse</button></div>
     </div>

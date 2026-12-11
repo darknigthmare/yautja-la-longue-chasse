@@ -1,0 +1,1340 @@
+{
+  "version": "V5",
+  "runId": "2026-12-11T21-39-58-117Z",
+  "status": "passed",
+  "browser": "153.0.8010.0",
+  "scope": "Actual production Lab, UI controls and native DOM rigs; two separate Chromium lifetimes. Three independent reference views only. No campaign, Next production build, gallery stress test or artistic certification.",
+  "instrumentation": "Read-only drawImage provenance trace forwards every real native draw unchanged; no renderer or compositor is stubbed. Screenshots are actual page crops with original layout.",
+  "bundleSha256": "5ddb4d3b27ee0244623cb061ccb3571df0386bc16d353d5efa4fab56dea3aa8b",
+  "checks": [
+    "The real UI offers inherit, original and the three game-created skins",
+    "Baseline has no manual or weapon-skin tint",
+    "Both live orientations share the same actor",
+    "A skin alone reaches the shared snapshot without changing actor, loadout or model",
+    "The seven real caster layer sources, placements, transforms and depths stay identical in both facings",
+    "A skin with no manual pigment visibly changes both real rig orientations",
+    "Without added skin stores explicit null and restores the original native pixels",
+    "The inherited snapshot no longer contains a plasma-caster skin override",
+    "A manual caster primary survives in the snapshot and visibly repaints both facings",
+    "Three manual colors override both different matte skins, with exactly identical rendered pixels",
+    "Face, top and player-FPS reference views preserve exactly the same skin, actor, profile and choices",
+    "No browser runtime errors or renderer crashes",
+    "No required assets or network requests failed"
+  ],
+  "sessions": [
+    {
+      "name": "caster-ui-and-pixels",
+      "durationMs": 3425,
+      "completed": true
+    },
+    {
+      "name": "three-reference-views",
+      "durationMs": 1305,
+      "completed": true
+    }
+  ],
+  "pixelChanges": {
+    "skinOnlyVsOriginal": [
+      9550,
+      9829
+    ],
+    "explicitOriginalVsBaseline": [
+      0,
+      0
+    ],
+    "manualPrimaryVsSkinOnly": [
+      3225,
+      3204
+    ],
+    "fullyManualAcrossTwoMatteSkins": [
+      0,
+      0
+    ]
+  },
+  "identities": {
+    "initial": {
+      "version": 1,
+      "actorInstanceId": "hunter-actor-v3:seed-ece5a0cc20cd967a8283cc0463291528",
+      "appearanceProfileId": "hunter-profile-v3:seed-ece5a0cc20cd967a8283cc0463291528:main"
+    }
+  },
+  "layers": {
+    "original": [
+      {
+        "facing": "1",
+        "layers": [
+          {
+            "slot": "caster-barrel",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+                "destination": [
+                  200.999936,
+                  25.999987,
+                  38.000128,
+                  12
+                ],
+                "sourceWidth": 38,
+                "sourceHeight": 12
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "61",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-cannon",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+                "destination": [
+                  147.000064,
+                  18,
+                  52.999936,
+                  28.000013
+                ],
+                "sourceWidth": 53,
+                "sourceHeight": 28
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "60",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-lower-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+                "destination": [
+                  112.999936,
+                  60.999936,
+                  23.000013,
+                  52.000128
+                ],
+                "sourceWidth": 23,
+                "sourceHeight": 52
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "58",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-mount",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+                "destination": [
+                  81.999872,
+                  85.999872,
+                  36,
+                  48
+                ],
+                "sourceWidth": 36,
+                "sourceHeight": 48
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "56",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-muzzle",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+                "destination": [
+                  238.000128,
+                  22.000013,
+                  8.999987,
+                  21
+                ],
+                "sourceWidth": 9,
+                "sourceHeight": 21
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "62",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-upper-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+                "destination": [
+                  111.000064,
+                  50.999808,
+                  24,
+                  54.999936
+                ],
+                "sourceWidth": 24,
+                "sourceHeight": 55
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "57",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-yoke",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+                "destination": [
+                  124.999936,
+                  34.999987,
+                  28.999936,
+                  31.000013
+                ],
+                "sourceWidth": 29,
+                "sourceHeight": 31
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "59",
+            "opacity": "1",
+            "clipPath": "none"
+          }
+        ]
+      },
+      {
+        "facing": "-1",
+        "layers": [
+          {
+            "slot": "caster-barrel",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+                "destination": [
+                  200.999936,
+                  25.999987,
+                  38.000128,
+                  12
+                ],
+                "sourceWidth": 38,
+                "sourceHeight": 12
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "61",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-cannon",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+                "destination": [
+                  147.000064,
+                  18,
+                  52.999936,
+                  28.000013
+                ],
+                "sourceWidth": 53,
+                "sourceHeight": 28
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "60",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-lower-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+                "destination": [
+                  112.999936,
+                  60.999936,
+                  23.000013,
+                  52.000128
+                ],
+                "sourceWidth": 23,
+                "sourceHeight": 52
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "58",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-mount",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+                "destination": [
+                  81.999872,
+                  85.999872,
+                  36,
+                  48
+                ],
+                "sourceWidth": 36,
+                "sourceHeight": 48
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "56",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-muzzle",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+                "destination": [
+                  238.000128,
+                  22.000013,
+                  8.999987,
+                  21
+                ],
+                "sourceWidth": 9,
+                "sourceHeight": 21
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "62",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-upper-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+                "destination": [
+                  111.000064,
+                  50.999808,
+                  24,
+                  54.999936
+                ],
+                "sourceWidth": 24,
+                "sourceHeight": 55
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "57",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-yoke",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+                "destination": [
+                  124.999936,
+                  34.999987,
+                  28.999936,
+                  31.000013
+                ],
+                "sourceWidth": 29,
+                "sourceHeight": 31
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "59",
+            "opacity": "1",
+            "clipPath": "none"
+          }
+        ]
+      }
+    ],
+    "skinOnly": [
+      {
+        "facing": "1",
+        "layers": [
+          {
+            "slot": "caster-barrel",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+                "destination": [
+                  201,
+                  26,
+                  38,
+                  12
+                ],
+                "sourceWidth": 38,
+                "sourceHeight": 12
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "61",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-cannon",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+                "destination": [
+                  147,
+                  18,
+                  53,
+                  28
+                ],
+                "sourceWidth": 53,
+                "sourceHeight": 28
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "60",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-lower-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+                "destination": [
+                  113,
+                  61,
+                  23,
+                  52
+                ],
+                "sourceWidth": 23,
+                "sourceHeight": 52
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "58",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-mount",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+                "destination": [
+                  82,
+                  86,
+                  36,
+                  48
+                ],
+                "sourceWidth": 36,
+                "sourceHeight": 48
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "56",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-muzzle",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+                "destination": [
+                  238,
+                  22,
+                  9,
+                  21
+                ],
+                "sourceWidth": 9,
+                "sourceHeight": 21
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "62",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-upper-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+                "destination": [
+                  111,
+                  51,
+                  24,
+                  55
+                ],
+                "sourceWidth": 24,
+                "sourceHeight": 55
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "57",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-yoke",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+                "destination": [
+                  125,
+                  35,
+                  29,
+                  31
+                ],
+                "sourceWidth": 29,
+                "sourceHeight": 31
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "59",
+            "opacity": "1",
+            "clipPath": "none"
+          }
+        ]
+      },
+      {
+        "facing": "-1",
+        "layers": [
+          {
+            "slot": "caster-barrel",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+                "destination": [
+                  201,
+                  26,
+                  38,
+                  12
+                ],
+                "sourceWidth": 38,
+                "sourceHeight": 12
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "61",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-cannon",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+                "destination": [
+                  147,
+                  18,
+                  53,
+                  28
+                ],
+                "sourceWidth": 53,
+                "sourceHeight": 28
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "60",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-lower-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+                "destination": [
+                  113,
+                  61,
+                  23,
+                  52
+                ],
+                "sourceWidth": 23,
+                "sourceHeight": 52
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "58",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-mount",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+                "destination": [
+                  82,
+                  86,
+                  36,
+                  48
+                ],
+                "sourceWidth": 36,
+                "sourceHeight": 48
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "56",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-muzzle",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+                "destination": [
+                  238,
+                  22,
+                  9,
+                  21
+                ],
+                "sourceWidth": 9,
+                "sourceHeight": 21
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "62",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-upper-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+                "destination": [
+                  111,
+                  51,
+                  24,
+                  55
+                ],
+                "sourceWidth": 24,
+                "sourceHeight": 55
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "57",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-yoke",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+                "destination": [
+                  125,
+                  35,
+                  29,
+                  31
+                ],
+                "sourceWidth": 29,
+                "sourceHeight": 31
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "59",
+            "opacity": "1",
+            "clipPath": "none"
+          }
+        ]
+      }
+    ],
+    "manualPriority": [
+      {
+        "facing": "1",
+        "layers": [
+          {
+            "slot": "caster-barrel",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+                "destination": [
+                  201,
+                  26,
+                  38,
+                  12
+                ],
+                "sourceWidth": 38,
+                "sourceHeight": 12
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "61",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-cannon",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+                "destination": [
+                  147,
+                  18,
+                  53,
+                  28
+                ],
+                "sourceWidth": 53,
+                "sourceHeight": 28
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "60",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-lower-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+                "destination": [
+                  113,
+                  61,
+                  23,
+                  52
+                ],
+                "sourceWidth": 23,
+                "sourceHeight": 52
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "58",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-mount",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+                "destination": [
+                  82,
+                  86,
+                  36,
+                  48
+                ],
+                "sourceWidth": 36,
+                "sourceHeight": 48
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "56",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-muzzle",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+                "destination": [
+                  238,
+                  22,
+                  9,
+                  21
+                ],
+                "sourceWidth": 9,
+                "sourceHeight": 21
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "62",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-upper-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+                "destination": [
+                  111,
+                  51,
+                  24,
+                  55
+                ],
+                "sourceWidth": 24,
+                "sourceHeight": 55
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "57",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-yoke",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+                "destination": [
+                  125,
+                  35,
+                  29,
+                  31
+                ],
+                "sourceWidth": 29,
+                "sourceHeight": 31
+              }
+            ],
+            "transform": "matrix(1, 0, 0, 1, 0, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "59",
+            "opacity": "1",
+            "clipPath": "none"
+          }
+        ]
+      },
+      {
+        "facing": "-1",
+        "layers": [
+          {
+            "slot": "caster-barrel",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+                "destination": [
+                  201,
+                  26,
+                  38,
+                  12
+                ],
+                "sourceWidth": 38,
+                "sourceHeight": 12
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "61",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-cannon",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+                "destination": [
+                  147,
+                  18,
+                  53,
+                  28
+                ],
+                "sourceWidth": 53,
+                "sourceHeight": 28
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "60",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-lower-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+                "destination": [
+                  113,
+                  61,
+                  23,
+                  52
+                ],
+                "sourceWidth": 23,
+                "sourceHeight": 52
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "58",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-mount",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+                "destination": [
+                  82,
+                  86,
+                  36,
+                  48
+                ],
+                "sourceWidth": 36,
+                "sourceHeight": 48
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "56",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-muzzle",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+                "destination": [
+                  238,
+                  22,
+                  9,
+                  21
+                ],
+                "sourceWidth": 9,
+                "sourceHeight": 21
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "62",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-upper-arm",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+                "destination": [
+                  111,
+                  51,
+                  24,
+                  55
+                ],
+                "sourceWidth": 24,
+                "sourceHeight": 55
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "57",
+            "opacity": "1",
+            "clipPath": "none"
+          },
+          {
+            "slot": "caster-yoke",
+            "sources": [
+              {
+                "src": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+                "destination": [
+                  125,
+                  35,
+                  29,
+                  31
+                ],
+                "sourceWidth": 29,
+                "sourceHeight": 31
+              }
+            ],
+            "transform": "matrix(-1, 0, 0, 1, 256, 0)",
+            "transformOrigin": "0px 0px",
+            "zIndex": "59",
+            "opacity": "1",
+            "clipPath": "none"
+          }
+        ]
+      }
+    ]
+  },
+  "snapshots": {
+    "initial": {
+      "appearance": {
+        "presetId": "jungle-hunter",
+        "bodyMorphId": "classic",
+        "headStyleId": "reference",
+        "skinId": "ochre-mottle",
+        "biomaskId": "jungle",
+        "dreadStyleId": "classic",
+        "dreadTintId": "obsidian",
+        "armorStyleId": "classic",
+        "armorTintId": "bronze",
+        "trophyAdornmentId": "skull-spine",
+        "laserColorId": "crimson"
+      },
+      "loadout": {
+        "armorId": "hunter",
+        "weaponIds": [
+          "wristblades",
+          "plasma-caster"
+        ],
+        "gearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ]
+      },
+      "identity": {
+        "version": 1,
+        "actorInstanceId": "hunter-actor-v3:seed-ece5a0cc20cd967a8283cc0463291528",
+        "appearanceProfileId": "hunter-profile-v3:seed-ece5a0cc20cd967a8283cc0463291528:main"
+      },
+      "visualSignature": "visual-v3:417f38dc1ec149a890820b0a3023cb0c",
+      "visualKey": "{\"appearance\":{\"armorStyleId\":\"classic\",\"armorTintId\":\"bronze\",\"biomaskId\":\"jungle\",\"bodyMorphId\":\"classic\",\"dreadStyleId\":\"classic\",\"dreadTintId\":\"obsidian\",\"headStyleId\":\"reference\",\"laserColorId\":\"crimson\",\"presetId\":\"jungle-hunter\",\"skinId\":\"ochre-mottle\",\"trophyAdornmentId\":\"skull-spine\"},\"loadout\":{\"armorId\":\"hunter\",\"gearIds\":[\"motion-sensor\",\"audio-decoy\"],\"weaponIds\":[\"wristblades\",\"plasma-caster\"]},\"v\":3}"
+    },
+    "skinOnly": {
+      "appearance": {
+        "presetId": "custom",
+        "bodyMorphId": "classic",
+        "headStyleId": "reference",
+        "skinId": "ochre-mottle",
+        "biomaskId": "jungle",
+        "dreadStyleId": "classic",
+        "dreadTintId": "obsidian",
+        "armorStyleId": "classic",
+        "armorTintId": "bronze",
+        "trophyAdornmentId": "skull-spine",
+        "laserColorId": "crimson",
+        "weaponSkinsV5": {
+          "plasma-caster": "clan-ochre"
+        }
+      },
+      "loadout": {
+        "armorId": "hunter",
+        "weaponIds": [
+          "wristblades",
+          "plasma-caster"
+        ],
+        "gearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ]
+      },
+      "identity": {
+        "version": 1,
+        "actorInstanceId": "hunter-actor-v3:seed-ece5a0cc20cd967a8283cc0463291528",
+        "appearanceProfileId": "hunter-profile-v3:seed-ece5a0cc20cd967a8283cc0463291528:main"
+      },
+      "visualSignature": "visual-v3:24545673c14d97f17957c94f3d30f0bf",
+      "visualKey": "{\"appearance\":{\"armorStyleId\":\"classic\",\"armorTintId\":\"bronze\",\"biomaskId\":\"jungle\",\"bodyMorphId\":\"classic\",\"dreadStyleId\":\"classic\",\"dreadTintId\":\"obsidian\",\"headStyleId\":\"reference\",\"laserColorId\":\"crimson\",\"presetId\":\"custom\",\"skinId\":\"ochre-mottle\",\"trophyAdornmentId\":\"skull-spine\",\"weaponSkinsV5\":{\"plasma-caster\":\"clan-ochre\"}},\"loadout\":{\"armorId\":\"hunter\",\"gearIds\":[\"motion-sensor\",\"audio-decoy\"],\"weaponIds\":[\"wristblades\",\"plasma-caster\"]},\"v\":3}"
+    },
+    "explicitOriginal": {
+      "appearance": {
+        "presetId": "custom",
+        "bodyMorphId": "classic",
+        "headStyleId": "reference",
+        "skinId": "ochre-mottle",
+        "biomaskId": "jungle",
+        "dreadStyleId": "classic",
+        "dreadTintId": "obsidian",
+        "armorStyleId": "classic",
+        "armorTintId": "bronze",
+        "trophyAdornmentId": "skull-spine",
+        "laserColorId": "crimson",
+        "weaponSkinsV5": {
+          "plasma-caster": null
+        }
+      },
+      "loadout": {
+        "armorId": "hunter",
+        "weaponIds": [
+          "wristblades",
+          "plasma-caster"
+        ],
+        "gearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ]
+      },
+      "identity": {
+        "version": 1,
+        "actorInstanceId": "hunter-actor-v3:seed-ece5a0cc20cd967a8283cc0463291528",
+        "appearanceProfileId": "hunter-profile-v3:seed-ece5a0cc20cd967a8283cc0463291528:main"
+      },
+      "visualSignature": "visual-v3:2d75396cbcd2cbe828fecdda97e93aac",
+      "visualKey": "{\"appearance\":{\"armorStyleId\":\"classic\",\"armorTintId\":\"bronze\",\"biomaskId\":\"jungle\",\"bodyMorphId\":\"classic\",\"dreadStyleId\":\"classic\",\"dreadTintId\":\"obsidian\",\"headStyleId\":\"reference\",\"laserColorId\":\"crimson\",\"presetId\":\"custom\",\"skinId\":\"ochre-mottle\",\"trophyAdornmentId\":\"skull-spine\",\"weaponSkinsV5\":{\"plasma-caster\":null}},\"loadout\":{\"armorId\":\"hunter\",\"gearIds\":[\"motion-sensor\",\"audio-decoy\"],\"weaponIds\":[\"wristblades\",\"plasma-caster\"]},\"v\":3}"
+    },
+    "manualPrimary": {
+      "appearance": {
+        "presetId": "custom",
+        "bodyMorphId": "classic",
+        "headStyleId": "reference",
+        "skinId": "ochre-mottle",
+        "biomaskId": "jungle",
+        "dreadStyleId": "classic",
+        "dreadTintId": "obsidian",
+        "armorStyleId": "classic",
+        "armorTintId": "bronze",
+        "trophyAdornmentId": "skull-spine",
+        "laserColorId": "crimson",
+        "weaponSkinsV5": {
+          "plasma-caster": "clan-ochre"
+        },
+        "piecesV146": {
+          "caster": {
+            "primary": "#486fa8",
+            "secondary": null,
+            "accent": null,
+            "light": null
+          }
+        }
+      },
+      "loadout": {
+        "armorId": "hunter",
+        "weaponIds": [
+          "wristblades",
+          "plasma-caster"
+        ],
+        "gearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ]
+      },
+      "identity": {
+        "version": 1,
+        "actorInstanceId": "hunter-actor-v3:seed-ece5a0cc20cd967a8283cc0463291528",
+        "appearanceProfileId": "hunter-profile-v3:seed-ece5a0cc20cd967a8283cc0463291528:main"
+      },
+      "visualSignature": "visual-v3:9446b8cc88452430abcb7dcae27548c4",
+      "visualKey": "{\"appearance\":{\"armorStyleId\":\"classic\",\"armorTintId\":\"bronze\",\"biomaskId\":\"jungle\",\"bodyMorphId\":\"classic\",\"dreadStyleId\":\"classic\",\"dreadTintId\":\"obsidian\",\"headStyleId\":\"reference\",\"laserColorId\":\"crimson\",\"piecesV146\":{\"caster\":{\"accent\":null,\"light\":null,\"primary\":\"#486fa8\",\"secondary\":null}},\"presetId\":\"custom\",\"skinId\":\"ochre-mottle\",\"trophyAdornmentId\":\"skull-spine\",\"weaponSkinsV5\":{\"plasma-caster\":\"clan-ochre\"}},\"loadout\":{\"armorId\":\"hunter\",\"gearIds\":[\"motion-sensor\",\"audio-decoy\"],\"weaponIds\":[\"wristblades\",\"plasma-caster\"]},\"v\":3}"
+    },
+    "manualPriority": {
+      "appearance": {
+        "presetId": "custom",
+        "bodyMorphId": "classic",
+        "headStyleId": "reference",
+        "skinId": "ochre-mottle",
+        "biomaskId": "jungle",
+        "dreadStyleId": "classic",
+        "dreadTintId": "obsidian",
+        "armorStyleId": "classic",
+        "armorTintId": "bronze",
+        "trophyAdornmentId": "skull-spine",
+        "laserColorId": "crimson",
+        "weaponSkinsV5": {
+          "plasma-caster": "field-patina"
+        },
+        "piecesV146": {
+          "caster": {
+            "primary": "#486fa8",
+            "secondary": "#192940",
+            "accent": "#c5cfee",
+            "light": null
+          }
+        }
+      },
+      "loadout": {
+        "armorId": "hunter",
+        "weaponIds": [
+          "wristblades",
+          "plasma-caster"
+        ],
+        "gearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ]
+      },
+      "identity": {
+        "version": 1,
+        "actorInstanceId": "hunter-actor-v3:seed-ece5a0cc20cd967a8283cc0463291528",
+        "appearanceProfileId": "hunter-profile-v3:seed-ece5a0cc20cd967a8283cc0463291528:main"
+      },
+      "visualSignature": "visual-v3:13cf7a02868756266ce9ccec2f33451a",
+      "visualKey": "{\"appearance\":{\"armorStyleId\":\"classic\",\"armorTintId\":\"bronze\",\"biomaskId\":\"jungle\",\"bodyMorphId\":\"classic\",\"dreadStyleId\":\"classic\",\"dreadTintId\":\"obsidian\",\"headStyleId\":\"reference\",\"laserColorId\":\"crimson\",\"piecesV146\":{\"caster\":{\"accent\":\"#c5cfee\",\"light\":null,\"primary\":\"#486fa8\",\"secondary\":\"#192940\"}},\"presetId\":\"custom\",\"skinId\":\"ochre-mottle\",\"trophyAdornmentId\":\"skull-spine\",\"weaponSkinsV5\":{\"plasma-caster\":\"field-patina\"}},\"loadout\":{\"armorId\":\"hunter\",\"gearIds\":[\"motion-sensor\",\"audio-decoy\"],\"weaponIds\":[\"wristblades\",\"plasma-caster\"]},\"v\":3}"
+    },
+    "viewSession": {
+      "appearance": {
+        "presetId": "custom",
+        "bodyMorphId": "classic",
+        "headStyleId": "reference",
+        "skinId": "ochre-mottle",
+        "biomaskId": "jungle",
+        "dreadStyleId": "classic",
+        "dreadTintId": "obsidian",
+        "armorStyleId": "classic",
+        "armorTintId": "bronze",
+        "trophyAdornmentId": "skull-spine",
+        "laserColorId": "crimson",
+        "weaponSkinsV5": {
+          "plasma-caster": "tempered-steel"
+        }
+      },
+      "loadout": {
+        "armorId": "hunter",
+        "weaponIds": [
+          "wristblades",
+          "plasma-caster"
+        ],
+        "gearIds": [
+          "motion-sensor",
+          "audio-decoy"
+        ]
+      },
+      "identity": {
+        "version": 1,
+        "actorInstanceId": "hunter-actor-v3:seed-ece5a0cc20cd967a8283cc0463291528",
+        "appearanceProfileId": "hunter-profile-v3:seed-ece5a0cc20cd967a8283cc0463291528:main"
+      },
+      "visualSignature": "visual-v3:e55381afe5f245bf84bce27d61da771f",
+      "visualKey": "{\"appearance\":{\"armorStyleId\":\"classic\",\"armorTintId\":\"bronze\",\"biomaskId\":\"jungle\",\"bodyMorphId\":\"classic\",\"dreadStyleId\":\"classic\",\"dreadTintId\":\"obsidian\",\"headStyleId\":\"reference\",\"laserColorId\":\"crimson\",\"presetId\":\"custom\",\"skinId\":\"ochre-mottle\",\"trophyAdornmentId\":\"skull-spine\",\"weaponSkinsV5\":{\"plasma-caster\":\"tempered-steel\"}},\"loadout\":{\"armorId\":\"hunter\",\"gearIds\":[\"motion-sensor\",\"audio-decoy\"],\"weaponIds\":[\"wristblades\",\"plasma-caster\"]},\"v\":3}"
+    }
+  },
+  "views": [
+    {
+      "view": "F",
+      "src": "/game/assets/jh87-standard-v3/masters/JH87_F_equipped_blades_extended_v04.png",
+      "width": 1024,
+      "height": 1536,
+      "expectedWidth": 1024,
+      "expectedHeight": 1536,
+      "actor": "hunter-actor-v3:seed-ece5a0cc20cd967a8283cc0463291528",
+      "profile": "hunter-profile-v3:seed-ece5a0cc20cd967a8283cc0463291528:main"
+    },
+    {
+      "view": "T",
+      "src": "/game/assets/jh87-standard-v3/masters/JH87_T_zenithal_v03.png",
+      "width": 1254,
+      "height": 1254,
+      "expectedWidth": 1254,
+      "expectedHeight": 1254,
+      "actor": "hunter-actor-v3:seed-ece5a0cc20cd967a8283cc0463291528",
+      "profile": "hunter-profile-v3:seed-ece5a0cc20cd967a8283cc0463291528:main"
+    },
+    {
+      "view": "FPS-PLAYER",
+      "src": "/game/assets/jh87-standard-v3/masters/JH87_FPS_PLAYER_neutral_panel_visible_master.png",
+      "width": 1672,
+      "height": 941,
+      "expectedWidth": 1672,
+      "expectedHeight": 941,
+      "actor": "hunter-actor-v3:seed-ece5a0cc20cd967a8283cc0463291528",
+      "profile": "hunter-profile-v3:seed-ece5a0cc20cd967a8283cc0463291528:main"
+    }
+  ],
+  "placementToleranceLogicalPixels": 0.001,
+  "maxPlacementDifferenceLogicalPixels": 0.00019199999999841566,
+  "errors": [],
+  "consoleErrors": [],
+  "requestFailures": [],
+  "crashes": [],
+  "screenshots": [
+    {
+      "filename": "JH87_V5_caster_sans_habillage.png",
+      "x": 79,
+      "y": 257,
+      "width": 1282,
+      "height": 1115
+    },
+    {
+      "filename": "JH87_V5_caster_skin_seul.png",
+      "x": 79,
+      "y": 257,
+      "width": 1282,
+      "height": 1115
+    },
+    {
+      "filename": "JH87_V5_couleurs_manuelles_prioritaires.png",
+      "x": 79,
+      "y": 257,
+      "width": 1282,
+      "height": 1115
+    }
+  ],
+  "limitations": [
+    "The two live facings are the existing modular rig, whose Jungle Hunter fidelity is not artistically approved.",
+    "Independent reference PNGs remain flattened and untintable; matching snapshots establish shared selection only, not recolored art in those views.",
+    "This browser sequence exercises the equipped native plasmacaster. Other weapons, Canvas gameplay, mounted carry and PIT have separate focused renderer tests.",
+    "No campaign persistence, reload of a saved campaign, gameplay stats, full-gallery memory stability or performance target is established here."
+  ],
+  "missingFiles": [],
+  "servedAssets": [
+    "/game/assets/jh87-standard-v3/masters/JH87_FPS_PLAYER_neutral_panel_visible_master.png",
+    "/game/assets/jh87-standard-v3/masters/JH87_F_equipped_blades_extended_v04.png",
+    "/game/assets/jh87-standard-v3/masters/JH87_T_zenithal_v03.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+    "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+    "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+    "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+    "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+    "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+    "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+    "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+    "/game/sprites/v62/masks/jungle.png"
+  ]
+}

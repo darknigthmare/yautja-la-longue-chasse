@@ -1,4 +1,6 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
 import { lazy, Suspense, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { controlActionShortcut } from "./controlBindingLabels";
@@ -55,7 +57,7 @@ function NativeRun({ run, ...props }: BadBloodNativeHuntV3Props & { run: NativeP
     const checkpoint = run.persistence?.snapshot.checkpoint as JsonObject | undefined;
     const marker = checkpoint?.badBloodNativeV3 as JsonObject | undefined;
     return { run: detached(run), loadout: detached(props.save.loadout), inventory: detached(props.save.inventory),
-      appearance: detached(props.save.appearance), settings: detached(props.save.settings),
+      appearance: detached(resolveHunterPresentationV3(props.save, "campaign", normalizeHunterAppearanceV146).appearance), settings: detached(props.save.settings),
       hardcore: hardcoreStatusV155(props.save) === "alive",
       playerRecoverySpeedV1: playerProstheticsEffectsV1(props.save.prostheticsV1, props.save.createdAt).moveSpeedMultiplier,
       playerInjuryModeV1: inspectPlayerProstheticsV1(props.save.prostheticsV1, props.save.createdAt).state?.mode ?? "standard",

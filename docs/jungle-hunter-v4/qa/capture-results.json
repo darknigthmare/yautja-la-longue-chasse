@@ -1,0 +1,22 @@
+{
+  "version": "V4",
+  "scope": "short independent capture session of actual lab component; full gallery sequence not rerun here",
+  "browser": "153.0.8010.0",
+  "checks": [
+    "Two live renderers share the same actor",
+    "Colors invalidate the visual signature without changing the actor",
+    "Both live orientations visibly recolor",
+    "An individual chest color visibly reaches both existing rig orientations",
+    "The resolved chest descriptor retains the exact per-piece primary"
+  ],
+  "liveRecolorChangedPixels": [
+    51580,
+    51575
+  ],
+  "perPieceRecolorChangedPixels": [
+    7988,
+    6474
+  ],
+  "errors": [],
+  "missingFiles": []
+}

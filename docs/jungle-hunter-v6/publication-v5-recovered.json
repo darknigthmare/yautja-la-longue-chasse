@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-11",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "feature/jh87-shared-appearance-v4-20261211",
+  "pr": 331,
+  "recoveredLocalCommit": "8642c97cf825a7ef1266b0326b710af34afdaa9c",
+  "remoteCommit": "ec73f7c4416ebc7d3a724da5871c5f63115ae7e9",
+  "remoteParent": "d2906c569058b82703ff31b6926b0c249ea6d02d",
+  "verifiedIdenticalTree": "80830f5d0c2a57773eea0a4b614dc8e20dee10f6",
+  "verifiedBlobs": [
+    {
+      "path": ".github/workflows/jungle-hunter-appearance-v5.yml",
+      "sha": "217ed0991fed45a8b5befaa356f30b968d6fb471"
+    },
+    {
+      "path": "app/dev/jungle-hunter/lab.module.css",
+      "sha": "1d1c05588900ad371c7e455a9f5b423048f67142"
+    },
+    {
+      "path": "app/dev/jungle-hunter/lab.tsx",
+      "sha": "a0f9657b96af22b2a963f690ad308a1274a23123"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha": "c884dabe6260e693f64dec05c08ba2c40cd3382e"
+    },
+    {
+      "path": "app/game/HunterAppearanceSyncPreviewV3.tsx",
+      "sha": "b7b10610f0c88080b571251923a0c68990d623d2"
+    },
+    {
+      "path": "app/game/HunterPieceForgeV146.tsx",
+      "sha": "44489badf565cfa1bf979b07992126ee2109c97d"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha": "d98f0e1760858d45f0ea035481bfcdedf436e699"
+    },
+    {
+      "path": "app/game/HunterWeaponSkinControlsV5.tsx",
+      "sha": "6f126d0a6f47b4f0c6839c9e9efea1192232addb"
+    },
+    {
+      "path": "app/game/hunter-appearance-sync-v3.module.css",
+      "sha": "edbf65aa9c4e0d2cf89a73b35c73ad91cbd996d2"
+    },
+    {
+      "path": "app/game/hunter-weapon-skins-v5.module.css",
+      "sha": "6350a01c80e229c20bc84d79dec1000a9bba4059"
+    },
+    {
+      "path": "app/game/hunterAppearanceFitV5.ts",
+      "sha": "74252cbe52bc41893c46d63bb45368d689656a88"
+    },
+    {
+      "path": "app/game/hunterAppearancePiecePaletteV4.ts",
+      "sha": "42787212d171104a7a27fa75e2eb17a634c90bc4"
+    },
+    {
+      "path": "app/game/hunterCasterColorsV188.ts",
+      "sha": "108d07dcb971ad01e550fab86d99dc8f2c8cc3af"
+    },
+    {
+      "path": "app/game/hunterEquipmentColors.ts",
+      "sha": "c44db2665a5c3dfe392f248b164969ae79d0d78d"
+    },
+    {
+      "path": "app/game/hunterWeaponSkinsV5.ts",
+      "sha": "d9ded7022d842115b4770c06a0e1638c55a1f7e2"
+    },
+    {
+      "path": "app/game/isles/islesHunterPresentationV269.ts",
+      "sha": "8d93906c46be1c0153b41d7c7d849ef6ada279aa"
+    },
+    {
+      "path": "app/game/pitPersonalFighterArt.ts",
+      "sha": "dc4dfb5609b87e14dd3219608d3f565f12507b60"
+    },
+    {
+      "path": "app/game/pitPersonalFighterRenderingV147.ts",
+      "sha": "e4638bc9d475b94f9d283f3652f09a451e55cb73"
+    },
+    {
+      "path": "app/game/save.ts",
+      "sha": "461d1a1bbb2c0ea46bda7b01bab13810b3e43bbe"
+    },
+    {
+      "path": "app/game/systems/hunterAppearanceIdentityV3.ts",
+      "sha": "8ea3e031a47c70703f20c7ff29b2ffcd4e7b5d5e"
+    },
+    {
+      "path": "app/game/systems/hunterChromaticPersistenceV116.ts",
+      "sha": "a52061f1e1a36d6fa81ef6528c93f2426b0b5fad"
+    },
+    {
+      "path": "app/game/types.ts",
+      "sha": "b36e7707ff14402cde7ff6e17da7a6861e9e9362"
+    },
+    {
+      "path": "app/game/userHunterColors.ts",
+      "sha": "945eb5259913a84f3af394fa4b8fe44ed1bf65ee"
+    },
+    {
+      "path": "app/game/userHunterPartCanvasV251.ts",
+      "sha": "2867bc50b5348a1e6d716c85a8027b3717cd0da4"
+    },
+    {
+      "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sha": "226cb2da856c45817ab6982cf4622efb065dc1f6"
+    },
+    {
+      "path": "docs/jungle-hunter-appearance-v5.md",
+      "sha": "87fe4b940d243453d3b588b9c33f6d1d7c8f3dcc"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/Jungle_Hunter_Matrice_17_Vues_V5_2026-12-11.json",
+      "sha": "5c08ebc8357471a17a5b1a856e05c1a9e9cc9336"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/Jungle_Hunter_V5_audit_morphologie_2026-12-11.md",
+      "sha": "d78fa5080b2213a5610dfd74188c3ab4f7b93641"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/Jungle_Hunter_V5_biomask_generation_log_2026-12-11.json",
+      "sha": "592bfb3a8504326785c9d6017dc16e2bd3b0de6f"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/Jungle_Hunter_V5_biomask_prompt.txt",
+      "sha": "054c118c5298e0ff032773e9ae83ee6cde866d0c"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/Jungle_Hunter_V5_biomask_references.json",
+      "sha": "82bdee9463ca5174e49dbd5809d33cb78dbe8ee3"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/Jungle_Hunter_V5_biomask_status_2026-12-11.md",
+      "sha": "63c2d8332e6e12b3ac029025017570279354d292"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/JH87_V5_caster_sans_habillage.png",
+      "sha": "d3e253221ca78b1c56d9479e7cfceae55f8ab554"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/JH87_V5_caster_skin_seul.png",
+      "sha": "89f0f6725a080dc295f126bfc5ca280305854288"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/JH87_V5_couleurs_manuelles_prioritaires.png",
+      "sha": "a2d208509c9b883fbcd2f144a77d3f19a652c6d6"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/QA_V5_status_2026-12-11.md",
+      "sha": "0259e8530f35e2af52e7d055b7cdc46d322ecb80"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/browser-report-2026-12-11T21-39-35-172Z.json",
+      "sha": "f6ab9884cc564596f27f713604ac20cbcbaabe8f"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/browser-report-2026-12-11T21-39-58-117Z.json",
+      "sha": "88c3dcf757093245079ec81ffa7a86afcab03cdc"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/browser-results.json",
+      "sha": "88c3dcf757093245079ec81ffa7a86afcab03cdc"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/ci-v4-relevant-review.json",
+      "sha": "04da91787102b23909a7c9bdc6f1826b17061bb5"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/eslint-combined-status.json",
+      "sha": "64f84d890c022b110cb1f6c3cbdde4300a4527f4"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/eslint-ui.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/eslint.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/jh87-v5-customization-file-import.tap",
+      "sha": "42775a1ca4d7036fe3dc2173179282561a5a026d"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/jh87-v5-customization-rerun.tap",
+      "sha": "84e093d266d59e720596f8a77c804bad39a6b56d"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/typescript-status.json",
+      "sha": "26ed3ab9dc9c5e357e66420df97da423374719f1"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/typescript.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/unit-tests-first-attempt.log",
+      "sha": "43b11a59aa3cea501f7877cf85166984c9101a7b"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/unit-tests.tap",
+      "sha": "0f8a63facc4dfcc5dd40403b1782772df684d058"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/qa/verification-summary.json",
+      "sha": "c7c28694280587d36d6e1eb146269e7cef8a279a"
+    },
+    {
+      "path": "docs/jungle-hunter-v5/workbook-reference-review.json",
+      "sha": "fccebeae67ba4027fa4e8416af4d4be24f83fcf5"
+    },
+    {
+      "path": "scripts/qa-jungle-hunter-appearance-v5.mjs",
+      "sha": "ffd3c4cb7e2602cf7d1b2d8a3469ddfd50a7c96a"
+    },
+    {
+      "path": "tests/hunter-appearance-fit-v5.test.mjs",
+      "sha": "0a5622d9d3fc16aa9ae60a12321e3afa0e889107"
+    },
+    {
+      "path": "tests/hunter-customization-v146.test.mjs",
+      "sha": "73204c548e6e9f7d139d4542e9c4b9cf7dcb1adb"
+    },
+    {
+      "path": "tests/hunter-native-weapon-skins-v5.test.mjs",
+      "sha": "dcd45ca0bb180de272b2df2e55b99fb544175cf9"
+    },
+    {
+      "path": "tests/hunter-weapon-skin-forge-v5.test.mjs",
+      "sha": "88d109d10ab6939ff993e5f231e88874b38690ca"
+    },
+    {
+      "path": "tests/hunter-weapon-skins-v5.test.mjs",
+      "sha": "bbf64c88db504f87cb5a27d1a474f7dd8019e957"
+    },
+    {
+      "path": "tests/pit-native-weapon-skins-v5.test.mjs",
+      "sha": "ace6b5747fdfbbc94457e1d7089df2fb7ba11e2c"
+    },
+    {
+      "path": "tests/pit-personal-fighter-v147.test.mjs",
+      "sha": "837be04543e16f417ef69c77edae23047446ba0a"
+    },
+    {
+      "path": "tsconfig.jh87-appearance-v5.json",
+      "sha": "aeb90aa4ba4f17f0cd7059b04fb30824ad3c85c5"
+    }
+  ],
+  "count": 60,
+  "totalBytes": 3551125,
+  "status": "published-draft-pr-not-merged",
+  "verification": "All blob Git SHA values matched before tree creation; remote branch and commit tree reread after update."
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "path": "/tmp/jh87-independent-v2-20261211/masters/JH87_F_equipped_blades_extended_v04.png",
+    "role": "edit target; isolate its mask as a separate higher-resolution candidate; secondary style only, not a validated film reference",
+    "bytes": 2026375,
+    "sha256": "ddd4c75dba679a54567b7d79379a5c265fe8a5105177e1375639d38f1a2a6db8"
+  },
+  {
+    "path": "/workspace/scratch/d42423396afe/references/film/sws_heads.jpg",
+    "role": "primary film-production reference for the 1987 mask silhouette, brow, eye openings, cheek/chin shape and temple emitter cluster",
+    "bytes": 270960,
+    "sha256": "7c9475cde7b3f2881e65947fbc790f8d6933eedd9e1f706b5e7bc943f459e64f"
+  },
+  {
+    "path": "/workspace/scratch/d42423396afe/references/film/sws_suit_final.jpg",
+    "role": "primary costume reference, cross-check overall 1987 design and metal finish",
+    "bytes": 414367,
+    "sha256": "e5a6de7abcfc6184f7b901f2f2ae4275b92ba8af402585c2406d760117858535"
+  }
+]

@@ -1,7 +1,9 @@
 'use client';
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
 /* eslint-disable @next/next/no-img-element -- preserved game artwork with explicit ground anchors */
-import { useCallback, useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useMemo, useCallback, useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import HunterRigPreview from './HunterRigPreview';
 import { HUNTER_RIG_CANVAS } from './hunterRig';
 import { useHomeworldReducedMotionV77 } from './useHomeworldReducedMotionV77';
@@ -17,7 +19,7 @@ import styles from './TrophyTutorialBay.module.css';
 
 export interface TrophyTutorialBayProps {
   owner: string;
-  save: Pick<SaveGame, 'appearance' | 'loadout'>;
+  save: Pick<SaveGame, 'appearance' | 'loadout'> & Partial<Pick<SaveGame, 'createdAt' | 'appearanceIdentityV3' | 'customizationV146' | 'gauntletV134'>>;
   initialState?: unknown;
   /** The campaign owner validates CAS and writes the actual SaveGame. Returning
    * false leaves the previous stable gesture visible and retryable. */
@@ -31,6 +33,7 @@ export default function TrophyTutorialBay(props: TrophyTutorialBayProps) {
 }
 
 function TrophyTutorialSession({ owner, save, initialState, onCheckpoint, onExit, suspended = false }: TrophyTutorialBayProps) {
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3({ ...save, createdAt: save.createdAt ?? owner }, "campaign", normalizeHunterAppearanceV146).appearance, [save, owner]);
   const [inspection] = useState(() => inspectTrophyTutorialV6(initialState, owner));
   const [state, setState] = useState(() => inspection.state ?? (inspection.status === 'absent' ? createTrophyTutorialV6(owner) : null));
   const [notice, setNotice] = useState(() => {
@@ -157,7 +160,7 @@ function TrophyTutorialSession({ owner, save, initialState, onCheckpoint, onExit
         {TROPHY_TUTORIAL_STATIONS_V6.map(station => <div key={station.id} className={styles.marker} data-active={current?.station === station.id}
           style={{ left: station.point.x, top: station.point.y + 10 }}><span>{station.label}</span></div>)}
         <div className={styles.actor} style={{ left: state.actor.x, top: state.actor.y, zIndex: Math.round(state.actor.y) }}>
-          <span className={styles.shadow} /><HunterRigPreview appearance={save.appearance} armorId={save.loadout.armorId} weaponIds={save.loadout.weaponIds}
+          <span className={styles.shadow} /><HunterRigPreview appearance={wornAppearance} armorId={save.loadout.armorId} weaponIds={save.loadout.weaponIds}
             gearIds={save.loadout.gearIds} size={actorWidth} facing={state.actor.facing} phase={reducedMotion ? 0 : state.walked / 130 % 1}
             pose={!suspended && moving && !reducedMotion ? 'run' : 'idle'} speed={!suspended && moving ? METRICS.speed : 0}
             style={{ position: 'absolute', left: -actorWidth / 2, top: -actorFoot }} />

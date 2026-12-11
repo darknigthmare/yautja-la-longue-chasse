@@ -1,10 +1,12 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
 /* Native game assets are preloaded at their registered sizes; optimization must
  * not replace their URLs or resample transparent actor layers. */
 /* eslint-disable @next/next/no-img-element */
 
-import { useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type PointerEvent, type Ref } from "react";
+import { useMemo, useCallback, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type PointerEvent, type Ref } from "react";
 import type { SaveGame, WeaponId } from "./types";
 import HunterRigPreview from "./HunterRigPreview";
 import { hunterAppearanceHasMask } from "./userHunterVariants";
@@ -82,6 +84,7 @@ function supportArt(actor: ReserveFieldSupportV1, save: SaveGame): ReserveArtV1 
  * Each acknowledged batch advances the revision once. Failure freezes the exact
  * batch and command ID, so Retry cannot debit or settle the session twice. */
 export default function ReserveHuntFieldV1(props: ReserveHuntFieldPropsV1) {
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(props.save, "campaign", normalizeHunterAppearanceV146).appearance, [props.save]);
   const initial = props.save.reserveHuntV1!.active!;
   const latest = useRef(props), field = useRef(initial), durable = useRef(initial);
   const revision = useRef(props.save.reserveHuntV1!.revision), frames = useRef<ReserveHuntInputV1[]>([]);
@@ -299,9 +302,9 @@ export default function ReserveHuntFieldV1(props: ReserveHuntFieldPropsV1) {
         <div className={`${styles.actor} ${styles.player}`} style={{ left: player.x, top: player.y, opacity: player.cloak ? .32 : 1 }} data-reserve-hunter data-mounted={player.mounted}>
           <i className={styles.shadow} />
           <div className={styles.actorArt}>
-            <HunterRigPreview appearance={props.save.appearance} armorId={snapshot.loadout.armorId} weaponIds={weaponIds}
+            <HunterRigPreview appearance={wornAppearance} armorId={snapshot.loadout.armorId} weaponIds={weaponIds}
               gearIds={standard ? snapshot.loadout.gearIds : []} size={112} facing={player.facing} pose={pose}
-              showArmor={standard} showGauntlet={standard} maskWorn={standard && hunterAppearanceHasMask(props.save.appearance)}
+              showArmor={standard} showGauntlet={standard} maskWorn={standard && hunterAppearanceHasMask(wornAppearance)}
               label={`${props.save.profile.hunterName} · ${standard ? "équipement personnel" : snapshot.draft.equipment === "blades" ? "lames seules" : "sans armes, armure ni appareils"}`}
               phase={props.reducedMotion ? 0 : snapshot.tick / 18} speed={moving ? player.mounted ? 235 : 180 : 0}
               aiming={player.cooldown > 12 && standard} bladesExtended={player.cooldown > 0 && weaponIds.includes("wristblades")}

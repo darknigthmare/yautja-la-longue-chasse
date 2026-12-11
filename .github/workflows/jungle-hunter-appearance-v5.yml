@@ -1,0 +1,106 @@
+name: Jungle Hunter shared appearance, weapon skins and morphology
+
+on:
+  pull_request:
+    paths:
+      - 'app/dev/jungle-hunter/**'
+      - 'app/game/*Appearance*'
+      - 'app/game/*WeaponSkin*'
+      - 'app/game/hunter-weapon-skins*'
+      - 'app/game/hunter-appearance-sync*'
+      - 'app/game/hunterAppearance*'
+      - 'app/game/hunterWeaponSkin*'
+      - 'app/game/hunterEquipmentColors.ts'
+      - 'app/game/hunterCasterColorsV188.ts'
+      - 'app/game/hunterChromaticsV113.ts'
+      - 'app/game/userHunterColors.ts'
+      - 'app/game/userHunterPartCanvasV251.ts'
+      - 'app/game/HunterPieceForgeV146.tsx'
+      - 'app/game/HunterRigPreview.tsx'
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/GameClient.tsx'
+      - 'app/game/pitPersonalFighter*'
+      - 'app/game/save.ts'
+      - 'app/game/types.ts'
+      - 'app/game/systems/hunterAppearanceIdentityV3.ts'
+      - 'app/game/systems/hunterChromaticPersistenceV116.ts'
+      - 'app/game/isles/islesHunterPresentationV269.ts'
+      - 'tests/hunter-appearance-*'
+      - 'tests/hunter-weapon-*v5.test.mjs'
+      - 'tests/hunter-native-weapon-skins-v5.test.mjs'
+      - 'tests/hunter-projectile-weapon-skins-v6.test.mjs'
+      - 'tests/pit-native-weapon-skins-v5.test.mjs'
+      - 'tsconfig.jh87-appearance-v5.json'
+      - '.github/workflows/jungle-hunter-appearance-v5.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jungle-hunter-appearance-v5-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout code and required data
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /types/
+            /tests/
+            /docs/customisation-yautja-v187-vues-interchangeabilite.md
+            /public/game/assets/jh87-standard-v3/masters/
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /content/the-pit/les-masques-brises/art-index.v1.json
+            /content/the-pit/les-masques-brises/extension.v1.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+      - name: Use project Node version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check types in the actual integrations and lab
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: node node_modules/typescript/bin/tsc --project tsconfig.jh87-appearance-v5.json --pretty false
+      - name: Verify shared choices, renderer routing, skins, drafts and fit contracts
+        env:
+          NODE_OPTIONS: --max-old-space-size=1536
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/hunter-appearance-identity-v3.test.mjs
+          tests/hunter-appearance-piece-palette-v4.test.mjs
+          tests/hunter-appearance-views-v3.test.mjs
+          tests/hunter-part-views-v187.test.mjs
+          tests/hunter-appearance-routing-v3.test.mjs
+          tests/hunter-weapon-skins-v5.test.mjs
+          tests/hunter-appearance-fit-v5.test.mjs
+          tests/hunter-native-weapon-skins-v5.test.mjs
+          tests/hunter-projectile-weapon-skins-v6.test.mjs
+          tests/pit-native-weapon-skins-v5.test.mjs
+          tests/hunter-weapon-skin-forge-v5.test.mjs
+          tests/user-hunter-colors.test.mjs
+          tests/hunter-customization-v146.test.mjs
+          tests/pit-personal-fighter-v147.test.mjs
+          tests/hunter-chromatic-persistence-v116.test.mjs

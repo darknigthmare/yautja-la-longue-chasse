@@ -18,6 +18,7 @@ import { hunterWeaponIsCarried } from "./systems/huntSystems";
 import { solveHunterRig, type AffineMatrix, type HunterRigBoneId } from "./hunterRig";
 import type { ChromaticChannelV113 } from "./hunterChromaticsV113";
 import { DECAL_ATLAS_PATH_V133, decalOfPaletteV133, type YautjaDecalZoneV133 } from "./yautjaDecalsV133";
+import type { WeaponSkinEquipmentIdV5 } from "./hunterWeaponSkinsV5";
 
 export type PitPersonalAppearanceV147 = Partial<Omit<HunterAppearance, "piecesV146" | "chromaticsV113">> & {
   readonly piecesV146?: unknown; readonly chromaticsV113?: unknown;
@@ -53,6 +54,8 @@ export interface PitPersonalArtLayer {
   readonly accessory?: HunterNativeAccessoryAsset;
   readonly part?: UserHunterPart;
   readonly produced?: ProducedArsenalVisual;
+  /** Logical inventory owner for native weapon pigments; never inferred from a filename. */
+  readonly equipmentId?: WeaponSkinEquipmentIdV5;
   readonly dread?: { readonly side: boolean; readonly index: number };
   readonly blade?: boolean;
   readonly caster?: boolean;
@@ -173,7 +176,8 @@ export function getPitPersonalFighterArtPlan(raw: PitPersonalAppearanceV147,
   for (const [index, id] of loadout.gearIds.slice(0, 2).entries()) {
     const visual = producedArsenalVisualFor(a, id), extra = { fit: translate(index ? 24 : -24, index ? 7 : 5) };
     if (visual) produced("gear-" + id, visual, "pelvis", 53 + index, extra);
-    else equipment("gear-" + id, HUNTER_GEAR_V3[id], "pelvis", 53 + index, "gear", extra);
+    else equipment("gear-" + id, HUNTER_GEAR_V3[id], "pelvis", 53 + index, "gear",
+      { ...extra, ...(id === "netgun" ? { equipmentId: id } : {}) });
   }
   const hand = loadout.weaponIds.find(hunterWeaponIsCarried);
   if (hand) {
@@ -182,16 +186,16 @@ export function getPitPersonalFighterArtPlan(raw: PitPersonalAppearanceV147,
     else {
       const source = hand === "combistick" ? HUNTER_WEAPONS_V3.combistick : hand === "smart-disc" ? HUNTER_WEAPONS_V3.smartDisc
         : hand === "yautja-bow" ? HUNTER_WEAPONS_V3.yautjaBow : null;
-      if (source) equipment("weapon-" + hand, source, "handFront", 49, "weapons");
+      if (source) equipment("weapon-" + hand, source, "handFront", 49, "weapons", { equipmentId: hand });
     }
   }
   if (loadout.weaponIds.includes("wristblades")) {
     const fit = hunterWristbladeRegistrationMatrix(selected ? "classic" : a.bodyMorphId);
     if (!selected || !layers.some(layer => layer.part?.slot === "gauntlet-back"))
-      equipment("blade-housing", HUNTER_EQUIPMENT_V3.wristblades.housing, "armBackLower", 31, "wristblades", { fit });
+      equipment("blade-housing", HUNTER_EQUIPMENT_V3.wristblades.housing, "armBackLower", 31, "wristblades", { fit, equipmentId: "wristblades" });
     const blades = producedArsenalVisualsFor(a, "wristblades");
     if (blades.length) for (const visual of blades) produced("blades-" + visual.id, visual, "armBackLower", 31, { fit, blade: true });
-    else equipment("blades", HUNTER_EQUIPMENT_V3.wristblades.blades, "armBackLower", 31, "wristblades", { fit, blade: true });
+    else equipment("blades", HUNTER_EQUIPMENT_V3.wristblades.blades, "armBackLower", 31, "wristblades", { fit, blade: true, equipmentId: "wristblades" });
   }
   if (loadout.weaponIds.includes("plasma-caster")) {
     const cannonParts = [["mount", "casterShoulderMount", 56], ["upperArm", "casterUpperArm", 57], ["lowerArm", "casterLowerArm", 58],

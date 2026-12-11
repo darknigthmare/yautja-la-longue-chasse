@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-11",
+  "base_commit": "b897c8e2bb91bd59cf7956787c90b190a81ce984",
+  "verification": {
+    "browser": {
+      "passed": 12,
+      "errors": 0,
+      "missing_assets": 0,
+      "scope": "Production lab component mounted in browser harness; not full campaign nor Next production server"
+    },
+    "combined_node_tests": {
+      "passed": 41,
+      "failed_files_before_assertions": [
+        "tests/produced-arsenal-save.test.mjs"
+      ],
+      "failure": "SIGKILL during historical Vite bootstrap",
+      "scope": [
+        "identity (12)",
+        "view registry (15)",
+        "existing V187 (11)",
+        "real routing components (3)"
+      ]
+    },
+    "earlier_isolated_regression": {
+      "suite": "produced-arsenal-save.test.mjs",
+      "passed": 10,
+      "note": "Earlier isolated run by identity agent; final combined run interrupted before this suite assertions."
+    },
+    "global_typecheck": {
+      "status": "not_validated",
+      "exit_code": 137,
+      "note": "Global and narrowed dependency graph processes terminated without TypeScript diagnostics"
+    },
+    "global_save_regressions": {
+      "status": "not_validated",
+      "suites": [
+        "save-v2.test.mjs",
+        "save-storage-status.test.mjs"
+      ],
+      "reason": "Vite bootstrap SIGKILL"
+    },
+    "new_module_ui_lint": "passed; legacy large component lint incomplete under local memory limit",
+    "art_fidelity_1to1": "not_validated",
+    "all_views_modular_rendering": "not_available; material masks and detached equipment required"
+  },
+  "assets": {
+    "active_masters": 13,
+    "illustrated_views": 12,
+    "declared_views": 17,
+    "missing_views": [
+      "F34R",
+      "B34R",
+      "B34L",
+      "PF",
+      "FPS-OBSERVED"
+    ],
+    "sources_resampled": false
+  }
+}

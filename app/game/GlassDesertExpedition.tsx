@@ -1,6 +1,8 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 /* eslint-disable @next/next/no-img-element -- local original game bitmaps, no remote art */
-import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useMemo, memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import HunterRigPreview from "./HunterRigPreview";
 import { controlActionShortcut } from "./controlBindingLabels";
 import { matchesControlAction } from "./systems/controlBindings";
@@ -30,6 +32,7 @@ const Scenery=memo(function Scenery({bridge}:{bridge:boolean}){
   </>;
 });
 export default function GlassDesertExpedition({save,suspended=false,onComplete,onExit}:GlassDesertExpeditionProps){
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   const [state,setState]=useState(()=>createGlassDesertExpedition(save.homeworld.expeditions["glass-desert"]));
   const stateRef=useRef(state);
   const [paused,setPaused]=useState(false);
@@ -201,7 +204,7 @@ export default function GlassDesertExpedition({save,suspended=false,onComplete,o
         {state.burrower.phase!=="listening"&&<div className={styles.ripple} data-phase={state.burrower.phase} style={{left:state.burrower.targetX-90,top:880}}><span>{state.burrower.phase==="warning"?"CIBLE · ÉCARTEZ-VOUS":state.burrower.phase==="breach"?"ÉMERGENCE":"REPLI"}</span></div>}
         {state.burrower.phase==="breach"&&<div className={styles.creatureClip} style={{left:state.burrower.x-120,top:732}}><div className={styles.creature} style={{transform:actor.x<state.burrower.x?"scaleX(-1)":"none"}}/></div>}
         <div className={styles.actor} style={{left:actor.x-60,top:actor.y-171.5625,opacity:actor.invulnerableTicks>0&&state.tick%8<4?.5:1}}>
-          <HunterRigPreview appearance={save.appearance} armorId={save.loadout.armorId} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} size={120}
+          <HunterRigPreview appearance={wornAppearance} armorId={save.loadout.armorId} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} size={120}
             pose={actor.grounded?Math.abs(actor.vx)>0?"run":"idle":actor.vy<0?"jump":"fall"} phase={state.tick/60} facing={actor.facing} speed={Math.abs(actor.vx)/300}/>
         </div>
         {state.scanTicks>0?<div className={styles.scan} style={{left:actor.x-230,top:actor.y-250,width:460,height:310}}/>:null}

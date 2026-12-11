@@ -1,0 +1,53 @@
+{
+  "file": "Jungle_Hunter_Suivi_V6.xlsx",
+  "sha256": "ff6a5e2aba356e4cebc53cbfb08b71f8faf85cde08a39a119ebabd4da8c082c8",
+  "bytes": 15213,
+  "sheets": [
+    "Suivi",
+    "17 Vues",
+    "Compatibilite"
+  ],
+  "cachedSummary": {
+    "B9": 13.0,
+    "C9": 12.0,
+    "D9": 5.0,
+    "E9": 0.0,
+    "F9": 0.0,
+    "H9": 0.0
+  },
+  "nativeHyperlinks": 42,
+  "authoring": "@oai/artifact-tool with primary runtime",
+  "formulaChecks": "passed",
+  "worksheetOrderAndErrorCacheChecks": "passed",
+  "savedStyleCheck": "passed",
+  "allThreeSheetsRenderedAndVisuallyReviewed": true,
+  "interactiveChecks": {
+    "summary": [
+      [
+        "PNG indépendants",
+        "Vues illustrées",
+        "Vues absentes",
+        "Corps enregistrés",
+        "Prêts modulaires",
+        null,
+        "Revues 1:1"
+      ],
+      [
+        13,
+        12,
+        5,
+        0,
+        0,
+        null,
+        0
+      ]
+    ],
+    "restored": true,
+    "viewCountEdit": "12/5 -> 13/4 -> 12/5",
+    "fitPrerequisiteEdit": "Corps à enregistrer -> Dessin / revue à produire -> Raccord à vérifier en jeu -> Corps à enregistrer",
+    "links": 42
+  },
+  "limitations": [
+    "Native Microsoft Excel was not opened. CI state is the dated snapshot in the workbook."
+  ]
+}

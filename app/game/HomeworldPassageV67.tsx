@@ -1,6 +1,8 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 /* eslint-disable @next/next/no-img-element -- unmodified native landscape, bridge and character artwork */
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useMemo, useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { SaveGame } from './types';
 import type { HomeworldPlayableRegionId } from './systems/homeworld';
 import { homeworldHeroPlate } from './systems/homeworldCity';
@@ -33,6 +35,7 @@ const movementActions = ['hunt.moveLeft', 'hunt.moveRight', 'hunt.moveUp', 'hunt
 /** Continuous local space, genuine walking and safe screen handoff. It never writes storage itself. */
 export default function HomeworldPassageV67(props: HomeworldPassageV67Props) {
   const { save, regionId, suspended = false } = props, definition = HOMEWORLD_PASSAGES_V67[regionId];
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   const [state, setState] = useState(() => props.checkpoint == null ? createHomeworldPassageV67(regionId, props.direction) : normalizeHomeworldPassageV67(props.checkpoint));
   const stateRef = useRef(state), latest = useRef(props), held = useRef(new Set<string>());
   const touch = useRef(new Set<Movement>()), interact = useRef(false), pad = useRef(createHomeworldGamepadState());
@@ -164,8 +167,8 @@ export default function HomeworldPassageV67(props: HomeworldPassageV67Props) {
   const actor = state.actor, position = homeworldProjectGroundV64(actor), zoom = Math.min(.96, Math.max(.58, size.height / 650));
   const cameraX = Math.max(0, Math.min(definition.world.width - size.width / zoom, actor.x - size.width / zoom * .42));
   const cameraY = position.y - size.height / zoom * .62;
-  const hero = homeworldHeroPlate(save.appearance.presetId), modular = hero.status === 'custom-modular-body';
-  const placement = modular ? userHunterVariantGroundPlacement(save.appearance) ?? homeworldModularPlacementV64(save.appearance.bodyMorphId, save.appearance.headStyleId) : homeworldPortraitPlacementV64(hero.plateId, hero.src);
+  const hero = homeworldHeroPlate(wornAppearance.presetId), modular = hero.status === 'custom-modular-body';
+  const placement = modular ? userHunterVariantGroundPlacement(wornAppearance) ?? homeworldModularPlacementV64(wornAppearance.bodyMorphId, wornAppearance.headStyleId) : homeworldPortraitPlacementV64(hero.plateId, hero.src);
   const b = HOMEWORLD_PASSAGE_BRIDGE_V67, bridgeScale = b.width / (b.deck.right - b.deck.left), depthScale = HOMEWORLD_GEOMETRY_V64.depthScale;
   const interaction = homeworldPassageInteractionV67(state), targetIndex = state.visited.at(-1)! + (state.direction === 'outbound' ? 1 : -1);
   const target = definition.nodes[targetIndex] ?? definition.nodes[state.visited.at(-1)!];
@@ -204,7 +207,7 @@ export default function HomeworldPassageV67(props: HomeworldPassageV67Props) {
         {definition.nodes.map((point, index) => <span key={index} className={styles.landmark} style={{ left: point.x, top: (point.y - 240) * depthScale }}>{point.title}</span>)}
         <div className={styles.actor} data-passage-actor style={{ left: position.x, top: position.y, zIndex: Math.round(actor.y) }}>
           <span className={styles.shadow} /><span style={{ position: 'absolute', transform: `scaleX(${actor.facing})` }}>
-            {modular ? <HomeworldModularHunter animated worldMorphology morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={save.appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(actor.vx, actor.vy)} style={{ position: 'absolute', ...(placement ?? { left: -36, top: -100, width: 72, height: 100 }) }} />
+            {modular ? <HomeworldModularHunter animated worldMorphology morphId={wornAppearance.bodyMorphId} dreadStyleId={wornAppearance.dreadStyleId} appearance={wornAppearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(actor.vx, actor.vy)} style={{ position: 'absolute', ...(placement ?? { left: -36, top: -100, width: 72, height: 100 }) }} />
               : <img src={hero.src} alt="" draggable={false} style={{ position: 'absolute', ...(placement ?? { left: -36, top: -100, width: 72, height: 100 }) }} />}
           </span>
         </div>

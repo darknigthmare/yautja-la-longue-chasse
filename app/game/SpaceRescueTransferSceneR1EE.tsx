@@ -1,6 +1,8 @@
 "use client";
+import { resolveHunterPresentationV3 } from "./systems/hunterAppearanceIdentityV3";
+import { normalizeHunterAppearanceV146 } from "./save";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
+import { useMemo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
 import HunterRigPreview from './HunterRigPreview';
 import SpaceRescueSafeReturnPanelR1E from './SpaceRescueSafeReturnPanelR1E';
 import { HUNTER_RIG_CANVAS } from './hunterRig';
@@ -46,6 +48,7 @@ export default function SpaceRescueTransferSceneR1EE(props: SpaceRescueTransferS
 
 function WalkScene({ save, readout, suspended = false, onAction, onReturnToDeck, space }:
   SpaceRescueTransferSceneR1EEProps & { space: RescueWalkSpaceR1EE }) {
+  const wornAppearance = useMemo(() => resolveHunterPresentationV3(save, "campaign", normalizeHunterAppearanceV146).appearance, [save]);
   const player = readout.player!;
   const initial = rescueWalkCheckpointR1EE(space, player.checkpoint)!;
   const titleId = useId(), helpId = useId(), hatchId = useId().replace(/:/g, '');
@@ -295,7 +298,7 @@ function WalkScene({ save, readout, suspended = false, onAction, onReturnToDeck,
         <div className={styles.actor} data-rescue-walk-actor data-moving={frame.moving}
           style={{ left: feet.x, top: WALL_HEIGHT + feet.y, zIndex: Math.round(frame.actor.y) }}>
           <span className={styles.shadow} aria-hidden="true" />
-          <HunterRigPreview appearance={save.appearance} armorId={save.loadout.armorId} weaponIds={save.loadout.weaponIds}
+          <HunterRigPreview appearance={wornAppearance} armorId={save.loadout.armorId} weaponIds={save.loadout.weaponIds}
             gearIds={save.loadout.gearIds} size={ACTOR_WIDTH} pose={frame.moving && !reducedMotion ? 'run' : 'idle'}
             phase={reducedMotion ? 0 : frame.phase} speed={frame.moving ? RESCUE_WALK_METRICS_R1EE.speed : 0} facing={frame.actor.facing}
             style={{ position: 'absolute', left: -ACTOR_WIDTH / 2, top: -ACTOR_FOOT }} />

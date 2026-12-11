@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-11",
+  "task": "Jungle Hunter 1987 independent frontal biomask pilot V5",
+  "scope": "single new isolated equipment candidate; no retry of refused body or view tasks",
+  "tool": "image_gen.imagegen",
+  "attempts": 1,
+  "transparent_background_requested": true,
+  "intent": "derive an isolated frontal mask candidate from the F04 mask, guided by 1987 film-production photographs",
+  "references": [
+    {
+      "path": "/tmp/jh87-independent-v2-20261211/masters/JH87_F_equipped_blades_extended_v04.png",
+      "role": "edit target; isolate its mask as a separate higher-resolution candidate; secondary style only, not a validated film reference",
+      "bytes": 2026375,
+      "sha256": "ddd4c75dba679a54567b7d79379a5c265fe8a5105177e1375639d38f1a2a6db8"
+    },
+    {
+      "path": "/workspace/scratch/d42423396afe/references/film/sws_heads.jpg",
+      "role": "primary film-production reference for the 1987 mask silhouette, brow, eye openings, cheek/chin shape and temple emitter cluster",
+      "bytes": 270960,
+      "sha256": "7c9475cde7b3f2881e65947fbc790f8d6933eedd9e1f706b5e7bc943f459e64f"
+    },
+    {
+      "path": "/workspace/scratch/d42423396afe/references/film/sws_suit_final.jpg",
+      "role": "primary costume reference, cross-check overall 1987 design and metal finish",
+      "bytes": 414367,
+      "sha256": "e5a6de7abcfc6184f7b901f2f2ae4275b92ba8af402585c2406d760117858535"
+    }
+  ],
+  "prompt_file": "Jungle_Hunter_V5_biomask_prompt.txt",
+  "prompt_file_sha256": "5a1a3af1fcaf2ff4f6ec6bf85933dd18d3d9079d75e479c41b5faba5bb856ff5",
+  "status": "blocked_at_output_no_image_returned",
+  "error": {
+    "http_status": 400,
+    "type": "image_generation_user_error",
+    "code": "moderation_blocked",
+    "moderation_stage": "output",
+    "categories": [
+      "other"
+    ],
+    "request_id": "ee3f9257-76e7-419e-8a24-93d7241e8ce2"
+  },
+  "outputs": [],
+  "image_count": 0,
+  "visual_review": "not_possible_without_output",
+  "alpha_dimensions_bbox": "not_applicable_no_image",
+  "body_registration": null,
+  "super_predator_compatibility": "not_asserted",
+  "art_ready": false,
+  "fidelity_certified_1to1": false,
+  "retry_performed": false,
+  "alternate_provider_used": false,
+  "repository_code_modified": false
+}
