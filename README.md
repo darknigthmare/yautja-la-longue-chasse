@@ -1,33 +1,32 @@
-# Homeworld 233 — archive originale
+# Yautja — Rangs V3, 180 variantes : archive originale
 
-Cette branche isolée préserve les octets du ZIP `YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip`. Elle n’exécute aucun fichier du ZIP et ne modifie pas le jeu.
+Cette branche conserve intégralement `YAUTJA_RANGS_V3_180_VARIANTES.zip`, sans modifier les octets du ZIP. Elle comprend les 180 PNG des 18 familles de rangs, le catalogue HTML/CSV et tous les documents associés.
 
-## État
+- Taille exacte du ZIP : **435693691 octets**.
+- SHA-256 : `05560c24f3a8f65d8f6083410bbd5995ebfdd526a409b832918a0aadaa57bd91`.
+- Membres ZIP : **206**, total décompressé : **437016235 octets**.
+- Découpage de transport : **52 blocs**, chacun de 8 Mio au maximum.
 
-Sauvegarde complète et relecture distante terminée. `complete=true` et `remote_verified=true`.
+## Restaurer et contrôler
 
-Les 505 609 499 octets ont été relus depuis GitHub dans un dépôt bare neuf, sans objets partagés, puis comparés octet par octet au ZIP source. Les 61 blocs et le ZIP entier ont passé les contrôles de taille, SHA-256 et empreinte Git ; les 438 membres ont passé les contrôles de taille, SHA-256 et CRC32.
-
-Commit dont le contenu a été relu : `b30706dd40aca1f6109bdd31f95e9ee540e36fea`. La preuve publique détaillée est dans `REMOTE-VERIFICATION.json`. Elle omet les identifiants privés de la source et les chemins locaux du contrôle. Le commit de preuve ne change aucun bloc binaire de l’archive.
-
-## Contenu
-
-- ZIP original : 505 609 499 octets.
-- SHA-256 : `dc840baa151bde7035f6d2fb85db58f8e61a93f9ba12e69cb376764295dfe1ca`.
-- Git blob original : `622a47ca59634015ff2207fe81a2bae27bc4b1fd`.
-- 61 blocs binaires ordonnés, chacun de 8 MiB au plus.
-- 438 membres ZIP, soit 512 557 597 octets décompressés : 290 PNG, 112 JSON, 14 Markdown, 13 scripts Python, 3 HTML, 2 classeurs XLSX, 2 MJS et 2 fichiers sans extension.
-- `MANIFEST.json` décrit les blocs et l’archive ; `MEMBERS.json` contient la taille, le SHA-256 et le CRC32 de chacun des 438 membres.
-- Le ZIP entier reste inchangé, y compris les documents et chemins de provenance qu’il contenait déjà.
-- Le déploiement Git de cette branche est désactivé dans `vercel.json`.
-
-## Vérifier et restaurer
-
-Utiliser Python 3.9 ou ultérieur depuis une copie complète de cette branche. Le script ne télécharge rien, n’extrait aucun membre et n’exécute aucun code du ZIP.
-
-```sh
-python3 restore_archives.py --check-only
-python3 restore_archives.py --output /chemin/existant/YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip
+```bash
+git clone --depth 1 --single-branch --branch archive/gpt-rangs-v3-180-original-20261211 https://github.com/darknigthmare/yautja-la-longue-chasse.git yautja-rangs-v3-archive
+cd yautja-rangs-v3-archive
+python3 restore.py
 ```
 
-Le répertoire de destination doit exister. Une destination déjà présente n’est jamais écrasée. Chaque bloc et le ZIP reconstruit sont contrôlés par taille, SHA-256 et empreinte Git avant publication atomique du fichier de sortie.
+Le script recrée le ZIP original, contrôle tous les blocs, les empreintes globales puis les CRC et empreintes de chacun des membres. Il refuse d'écraser un fichier existant. Python 3 et sa bibliothèque standard suffisent.
+
+Pour effectuer les mêmes contrôles sans écrire une seconde copie du ZIP :
+
+```bash
+python3 restore.py --verify-only
+```
+
+Après restauration, extraire le ZIP puis ouvrir `YAUTJA_RANGS_V3_180_VARIANTES/CATALOGUE.html` pour parcourir les variantes. Le catalogue et les notices d'origine sont conservés sans modification.
+
+## Fichiers de contrôle
+
+`MANIFEST.json` décrit le ZIP et chaque bloc avec sa position, sa taille, ses empreintes SHA-256/SHA-1 et son identité de blob Git. `MEMBERS.json` contient le nom, les tailles, les CRC et les empreintes de chacun des membres, ainsi que les dimensions des PNG. Il permet de rapprocher précisément les images séparées de leur exemplaire archivé. `SHA256SUMS` fournit une liste de contrôle pour les fichiers publics de cette branche.
+
+Cette branche est une sauvegarde indépendante du code courant. Elle ne contient aucun workflow de déploiement ; sa configuration Vercel désactive les déploiements Git.
