@@ -1,0 +1,143 @@
+name: I5 pigment named-case diagnosis
+on:
+  push:
+    branches:
+      - codex/diagnose-pigment-case-i5-20261211
+    paths:
+      - .github/workflows/diagnose-pigment-case-i5.yml
+permissions:
+  contents: read
+concurrency:
+  group: pigment-case-diagnostic-i5-20261211
+  cancel-in-progress: false
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+jobs:
+  diagnose:
+    name: DIAGNOSTIC_ONLY one named pigment case
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout exact I5 source and original sparse asset set
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 821a91f9801583955348a1dfeef1d238adf35dc6
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /components/
+            /lib/
+            /types/
+            /tests/
+            /scripts/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /public/**/*.json
+            /public/assets/user-variants/
+            /public/assets/produced-arsenal/
+            /public/game/imports/v85/drive-latest/
+            /public/game/assets/v113/phg/
+            /public/game/assets/v125/phg-studies/
+            /public/game/assets/v126/phg-recent/
+            /public/game/assets/v127/phg-historical/
+            /public/game/assets/v128/phg-platform/
+            /public/game/assets/v129/phg-patches/
+            /public/game/assets/v132/phg-biomask/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/assets/v139/rig-gauntlets/jungle-hunter/
+            /public/game/sprites/v62/heads/
+            /public/game/sprites/v62/masks/
+            /public/game/sprites/v31/film-plates/city-hunter.png
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/customisation/biomasks/comics/captain-hunter/
+            /public/game/customisation/biomasks/comics/cracked-tusk/
+            /public/game/customisation/biomasks/comics/djinn-hunters-ii/
+            /public/game/customisation/biomasks/comics/djinn-kandahar/
+            /public/game/customisation/biomasks/comics/forest-devil/
+            /public/game/customisation/biomasks/comics/hishinde/
+            /public/game/customisation/biomasks/comics/hive-wars/
+            /public/game/customisation/biomasks/comics/killer-clan/
+            /public/game/customisation/biomasks/comics/mystery-competitor/
+            /public/game/customisation/biomasks/comics/north-am/
+            /public/game/customisation/biomasks/comics/ozarks/
+            /public/game/customisation/biomasks/comics/predator-x/
+            /public/game/customisation/biomasks/comics/sea-hunter/
+            /public/game/customisation/biomasks/comics/see-through-slasher/
+            /public/game/customisation/biomasks/comics/sky-devil/
+            /public/game/customisation/biomasks/comics/splitter/
+            /public/game/customisation/biomasks/comics/springheeled-jack/
+            /public/game/customisation/biomasks/comics/three-mandibled/
+            /public/game/customisation/biomasks/comics/three-spot/
+            /public/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/
+            /public/game/customisation/biomasks/legacy/biomask-avp2010-serpent-alien-avp-2010-precommande/
+            /public/game/customisation/biomasks/legacy/biomask-avp2010-stalker-demi-masque-avp-2010/
+            /production/yautja-colors-20261207/*.json
+            /production/yautja-colors-continuation-20261207/**/*.json
+            /production/yautja-colors-continuation-20261207/expanded-universe/
+            /production/yautja-colors-continuation-20261207/phg/
+            /production/yautja-colors-continuation-20261207/qa/pit/public-asset-paths.txt
+            /.github/workflows/yautja-universal-colors.yml
+      - name: Materialize the exact original Pit asset paths
+        run: sed 's#^#/#' production/yautja-colors-continuation-20261207/qa/pit/public-asset-paths.txt | git sparse-checkout add --stdin
+      - name: Assert exact source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "821a91f9801583955348a1dfeef1d238adf35dc6"
+          echo "DIAGNOSTIC_ONLY sourceRef=821a91f9801583955348a1dfeef1d238adf35dc6"
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install unchanged dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install original sampler dependencies required by the arsenal Node test
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/yautja-color-sampler"
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m pip install --disable-pip-version-check Pillow==13.0.0 numpy==2.3.5
+      - name: DIAGNOSTIC_ONLY run one exact named case once
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+          const source="821a91f9801583955348a1dfeef1d238adf35dc6";
+          const file='tests/user-hunter-variants.test.mjs';
+          const testName="the actual GameClient previews, mask controls and restored inspection state use the selected native mask";
+          const out='outputs/qa-pigment-case-diagnostic'; fs.mkdirSync(out,{recursive:true});
+          const checkoutHead=cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          if(checkoutHead!==source) throw Error('Wrong checkout source');
+          const logfile=path.join(process.env.RUNNER_TEMP,'pigment-single-case.txt'); const fd=fs.openSync(logfile,'w');
+          const started=Date.now();
+          const result=cp.spawnSync('timeout',['--signal=TERM','--kill-after=5s','90s','node','--experimental-strip-types','--test','--test-concurrency=1','--test-reporter=tap','--test-name-pattern=^'+testName+'$',file],{stdio:['ignore',fd,fd],env:process.env});
+          fs.closeSync(fd);
+          const byteCount=fs.statSync(logfile).size,cap=65536,readfd=fs.openSync(logfile,'r');
+          let captured;
+          if(byteCount<=cap){ captured=Buffer.alloc(byteCount); fs.readSync(readfd,captured,0,byteCount,0); }
+          else{ const marker=Buffer.from('\n[DIAGNOSTIC_STDOUT_TRUNCATED_TO_64KIB]\n');const head=Buffer.alloc(49152),tail=Buffer.alloc(cap-head.length-marker.length);fs.readSync(readfd,head,0,head.length,0);fs.readSync(readfd,tail,0,tail.length,byteCount-tail.length);captured=Buffer.concat([head,marker,tail]); }
+          fs.closeSync(readfd); fs.writeFileSync(out+'/stdout.txt',captured);
+          const text=captured.toString('utf8'),pass=Number(text.match(/^# pass (\d+)/m)?.[1]??0),fail=Number(text.match(/^# fail (\d+)/m)?.[1]??0);
+          const selectedCount=pass+fail;
+          const status=selectedCount!==1?'DIAGNOSTIC_INCONCLUSIVE_SELECTED_COUNT':(result.status===124||result.status===137)?'DIAGNOSTIC_TIMEOUT':result.status===0?'DIAGNOSTIC_SINGLE_CASE_COMPLETED_NOT_QUALIFICATION':'DIAGNOSTIC_SINGLE_CASE_FAILURE';
+          const report={schemaVersion:1,classification:'DIAGNOSTIC_ONLY',status,sourceRef:source,checkoutHead,helperHead:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,runAttempt:process.env.GITHUB_RUN_ATTEMPT,nodeVersion:process.version,file,testName,selectedCount,pass,fail,exitCode:result.status,signal:result.signal,error:result.error?String(result.error):null,durationMs:Date.now()-started,timeoutSeconds:90,killAfterSeconds:5,stdoutBytes:byteCount,capturedStdoutBytes:captured.length,stdoutTruncated:byteCount>cap,limitations:['One anchored named case only; no full file or combined qualification','No Chromium or Python prechecks; original pinned sampler dependencies installed','No global PASS, admission or visual validation']};
+          fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');
+          console.log(JSON.stringify(report)); console.log('DIAGNOSTIC_ONLY bounded test stdout follows');process.stdout.write(captured);
+          process.exit(selectedCount===1&&result.status===0?0:1);
+          NODE
+      - name: Upload bounded diagnostic stdout and metadata only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pigment-case-i5-diagnostic-only
+          path: |
+            outputs/qa-pigment-case-diagnostic/stdout.txt
+            outputs/qa-pigment-case-diagnostic/report.json
+          if-no-files-found: warn
+          retention-days: 30
