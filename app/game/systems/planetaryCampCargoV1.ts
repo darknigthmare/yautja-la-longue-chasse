@@ -10,6 +10,9 @@ import { FIELD_SUPPLY_IDS_V3, isFieldSupplyIdV3, restoreFieldSupplyV3,
 import { buildPlanetaryExpeditionLevelV3, checkpointPlanetaryExpeditionV3, isPlanetaryExpeditionsSuccessorV3,
   normalizePlanetaryExpeditionsV3, settlePlanetaryExpeditionV3,
   type PlanetaryExpeditionsV3 } from './planetaryExpeditionV3';
+import { buildPlanetaryExpeditionLevelV4, checkpointPlanetaryExpeditionV4, isPlanetaryExpeditionsSuccessorV4,
+  normalizePlanetaryExpeditionsV4, settlePlanetaryExpeditionV4,
+  type PlanetaryExpeditionsV4 } from './planetaryExpeditionV4';
 import { planetaryRegionV2 } from './planetaryRegionsV2';
 import { huntInsertionLineOfSight } from './huntInsertion';
 
@@ -144,7 +147,16 @@ function supplyContext(save: unknown): SupplyContext | null {
     save.inventory.gearUpgrades[k] as UpgradeLevel, save.settings.difficultyId as DifficultyId).maxCharges;
   return { stock, capacities, unlocked: save.inventory.unlockedGearIds as string[] };
 }
-function sameIdentity(cargo: PlanetaryCampCargoFlightV1, journal: PlanetaryExpeditionsV3): boolean {
+type CampJournalV1 = PlanetaryExpeditionsV3 | PlanetaryExpeditionsV4;
+/** Read the declared contract. An active V3 scene never acquires V4 contacts. */
+const campJournalV1 = (raw: unknown, owner: string): CampJournalV1 | null => record(raw) && raw.version === 4
+  ? normalizePlanetaryExpeditionsV4(raw, owner) : normalizePlanetaryExpeditionsV3(raw, owner);
+const campReturnEncounterV1 = (journal: CampJournalV1) => {
+  const receipt = journal.lastReturn;
+  return receipt ? 'planetaryEncounterReportV4' in receipt ? receipt.planetaryEncounterReportV4
+    : receipt.planetaryEncounterReportV3 : null;
+};
+function sameIdentity(cargo: PlanetaryCampCargoFlightV1, journal: CampJournalV1): boolean {
   return !!journal.active && cargo.runId === journal.active.runId && cargo.bodyId === journal.active.bodyId && cargo.regionId === journal.active.regionId;
 }
 
@@ -154,7 +166,7 @@ export function validatePlanetaryCampCargoSaveV1(raw: unknown): boolean {
   if (raw.planetaryCampCargoV1 === undefined) return true;
   if (!id(raw.createdAt)) return false;
   const cargo = readPlanetaryCampCargoV1(raw.planetaryCampCargoV1, raw.createdAt), context = supplyContext(raw);
-  const journal = normalizePlanetaryExpeditionsV3(raw.planetaryExpeditionsV1, raw.createdAt);
+  const journal = campJournalV1(raw.planetaryExpeditionsV1, raw.createdAt);
   if (!cargo || !context || !journal) return false;
   for (const store of Object.values(cargo.camps)) {
     if (!journal.bodies[store.bodyId]?.regions[store.regionId]?.campEstablished ||
@@ -167,10 +179,11 @@ export function validatePlanetaryCampCargoSaveV1(raw: unknown): boolean {
         cargo.active!.carried[k] > 0 && !context.unlocked.includes(k))) return false;
   } else if (journal.active) return false;
   if (!context.stock && (Object.values(cargo.camps).some(s => total(s.supplies) > 0) || total(cargo.active?.carried ?? emptyPlanetaryCampCargoAmountsV1()) > 0)) return false;
+  const returnEncounter = campReturnEncounterV1(journal);
   if (cargo.lastOperation?.kind === 'return' && (journal.lastReturn?.runId !== cargo.lastOperation.runId ||
     journal.lastReturn.outcome !== cargo.lastOperation.outcome ||
-    journal.lastReturn.planetaryEncounterReportV3.bodyId !== cargo.lastOperation.bodyId ||
-    journal.lastReturn.planetaryEncounterReportV3.regionId !== cargo.lastOperation.regionId)) return false;
+    returnEncounter?.bodyId !== cargo.lastOperation.bodyId ||
+    returnEncounter.regionId !== cargo.lastOperation.regionId)) return false;
   return true;
 }
 
@@ -181,13 +194,14 @@ function withCargo(save: PlanetaryCampCargoSaveV1, cargo: PlanetaryCampCargoV1,
   return { ...save, planetaryExpeditionsV1: journal, planetaryCampCargoV1: cargo, ...(stock ? { fieldSupplyV3: stock } : {}) };
 }
 
-export function preparePlanetaryCampCargoDepartureV1(save: PlanetaryCampCargoSaveV1, startedJournal: PlanetaryExpeditionsV3,
+export function preparePlanetaryCampCargoDepartureV1(save: PlanetaryCampCargoSaveV1, startedJournal: CampJournalV1,
   selection: FieldSupplyAmountsV3 = emptyPlanetaryCampCargoAmountsV1()): PlanetaryCampCargoChangeV1 {
   const refuse = (message: string) => change(save, false, message);
   const cargo = readPlanetaryCampCargoV1(save.planetaryCampCargoV1, save.createdAt), chosen = amounts(selection, true), context = supplyContext(save);
-  const next = normalizePlanetaryExpeditionsV3(startedJournal, save.createdAt);
+  const next = campJournalV1(startedJournal, save.createdAt);
   if (!validatePlanetaryCampCargoSaveV1(save) || !cargo || !chosen || !context || !next?.active ||
-    !isPlanetaryExpeditionsSuccessorV3(save.planetaryExpeditionsV1, next, save.createdAt)) return refuse('Le manifeste de transport ou le départ est invalide.');
+    !(next.version === 4 ? isPlanetaryExpeditionsSuccessorV4 : isPlanetaryExpeditionsSuccessorV3)(
+      save.planetaryExpeditionsV1, next, save.createdAt)) return refuse('Le manifeste de transport ou le départ est invalide.');
   if (cargo.active) return sameIdentity(cargo.active, next) && equal(cargo.active.loaded, chosen) && equal(save.planetaryExpeditionsV1, next)
     ? change(save, true, 'Ce même chargement est déjà enregistré.', true) : refuse('Une autre sortie possède déjà ce chargement.');
   if (save.planetaryExpeditionsV1?.active) return refuse('Cette ancienne sortie garde son équipement jusqu’à son retour.');
@@ -218,8 +232,9 @@ export function planetaryCampCargoAccessV1(save: PlanetaryCampCargoSaveV1): Plan
   const refuse = (reason: string) => ({ ...base, reason });
   if (!save.planetaryCampCargoV1 || !active) return base;
   if (!validatePlanetaryCampCargoSaveV1(save)) return refuse('Le manifeste du camp est invalide ; son contenu reste conservé.');
-  const journal = normalizePlanetaryExpeditionsV3(save.planetaryExpeditionsV1, save.createdAt)!, a = journal.active!;
-  const level = buildPlanetaryExpeditionLevelV3(a), camp = level?.authoredScene?.objectives.find(o => o.id.endsWith('-camp'));
+  const journal = campJournalV1(save.planetaryExpeditionsV1, save.createdAt)!, a = journal.active!;
+  const level = a.encounterVersion === 4 ? buildPlanetaryExpeditionLevelV4(a) : buildPlanetaryExpeditionLevelV3(a);
+  const camp = level?.authoredScene?.objectives.find(o => o.id.endsWith('-camp'));
   const site = camp?.sites[0]; if (!site || !camp) return refuse('Le camp de cette région est indisponible.');
   base.position = { x: site.x, y: site.y };
   if (!journal.bodies[a.bodyId]?.regions[a.regionId]?.campEstablished) return refuse('Installe un kit dans cet abri avant d’y déposer du matériel.');
@@ -253,7 +268,7 @@ export function planetaryCampReloadAccessV1(save: PlanetaryCampCargoSaveV1): Pla
     reasons: { 'wolf-trace-syringe': access.reason, 'wolf-cleaner': access.reason },
     slotIndexes: { 'wolf-trace-syringe': null, 'wolf-cleaner': null } };
   if (!access.allowed) return base;
-  const journal = normalizePlanetaryExpeditionsV3(save.planetaryExpeditionsV1, save.createdAt);
+  const journal = campJournalV1(save.planetaryExpeditionsV1, save.createdAt);
   const point = journal?.active?.checkpoint?.snapshot.checkpoint;
   if (!record(point) || !record(point.player) || !record(point.arsenal) || !Array.isArray(point.arsenal.slots)) return base;
   const player = point.player, arsenal = point.arsenal, slots = point.arsenal.slots;
@@ -313,13 +328,14 @@ export function transferPlanetaryCampCargoV1(save: PlanetaryCampCargoSaveV1, req
     const reload = planetaryCampReloadAccessV1(save), slotIndex = reload.slotIndexes[command.gearId];
     if (!reload.allowed || reload.reloadLimits[command.gearId] !== 1 || slotIndex === null)
       return refuse(reload.reasons[command.gearId]);
-    const journal = normalizePlanetaryExpeditionsV3(save.planetaryExpeditionsV1, save.createdAt)!;
+    const journal = campJournalV1(save.planetaryExpeditionsV1, save.createdAt)!;
     const previous = journal.active!.checkpoint!, snapshot = structuredClone(previous.snapshot);
     const point = snapshot.checkpoint as JsonObject, arsenal = point.arsenal as JsonObject;
     const slot = (arsenal.slots as JsonObject[])[slotIndex];
     slot.charges = reload.charges[command.gearId] + 1;
     snapshot.checksum = activeHuntSnapshotChecksum(JSON.stringify(point));
-    const checkpointed = checkpointPlanetaryExpeditionV3(journal, save.createdAt, command.runId, { ...previous, snapshot });
+    const checkpointed = (journal.version === 4 ? checkpointPlanetaryExpeditionV4 : checkpointPlanetaryExpeditionV3)(
+      journal, save.createdAt, command.runId, { ...previous, snapshot });
     if (!checkpointed.accepted || !checkpointed.state) return refuse('La recharge ne correspond pas au point de reprise de cette sortie.');
     const flight = cargo.active, stored = { ...access.stored, [command.gearId]: access.stored[command.gearId] - 1 };
     const revision = cargo.revision + 1;
@@ -344,14 +360,15 @@ export function transferPlanetaryCampCargoV1(save: PlanetaryCampCargoSaveV1, req
     : refuse('Le transfert ne respecte pas les capacités du manifeste.');
 }
 
-export function settlePlanetaryCampCargoV1(save: PlanetaryCampCargoSaveV1, settledJournal: PlanetaryExpeditionsV3,
+export function settlePlanetaryCampCargoV1(save: PlanetaryCampCargoSaveV1, settledJournal: CampJournalV1,
   result: unknown): PlanetaryCampCargoChangeV1 {
   const refuse = (message: string) => change(save, false, message);
   // Old active sorties never acquire a new cargo contract at their return.
   if (save.planetaryCampCargoV1 === undefined) {
     const active = save.planetaryExpeditionsV1?.active;
     if (!active) return refuse('Aucune ancienne reconnaissance ne correspond à ce retour.');
-    const legacy = settlePlanetaryExpeditionV3(save.planetaryExpeditionsV1, save.createdAt, active.runId, result);
+    const legacy = (save.planetaryExpeditionsV1?.version === 4 ? settlePlanetaryExpeditionV4 : settlePlanetaryExpeditionV3)(
+      save.planetaryExpeditionsV1, save.createdAt, active.runId, result);
     return legacy.accepted && equal(legacy.state, settledJournal)
       ? change({ ...save, planetaryExpeditionsV1: settledJournal }, true, 'Retour de l’ancienne reconnaissance conservé.')
       : refuse('Le retour de l’ancienne reconnaissance est invalide.');
@@ -360,15 +377,18 @@ export function settlePlanetaryCampCargoV1(save: PlanetaryCampCargoSaveV1, settl
   if (!cargo || !context || !validatePlanetaryCampCargoSaveV1(save)) return refuse('Le manifeste de retour est invalide.');
   if (!cargo.active) {
     const descriptors = record(result) ? Object.getOwnPropertyDescriptors(result) : {};
+    const encounterKey = settledJournal.lastReturn && 'planetaryEncounterReportV4' in settledJournal.lastReturn
+      ? 'planetaryEncounterReportV4' : 'planetaryEncounterReportV3';
     const sameResult = settledJournal.lastReturn &&
-      ['missionId', 'outcome', 'elapsedSeconds', 'completedObjectiveIds', 'planetaryEncounterReportV3'].every(k =>
+      ['missionId', 'outcome', 'elapsedSeconds', 'completedObjectiveIds', encounterKey].every(k =>
         descriptors[k] && 'value' in descriptors[k] && isBoundedJsonValue(descriptors[k].value) &&
         equal(descriptors[k].value, (settledJournal.lastReturn as unknown as Record<string, unknown>)[k]));
     return cargo.lastOperation?.kind === 'return' && equal(save.planetaryExpeditionsV1, settledJournal) && sameResult
       ? change(save, true, 'Ce retour de chargement est déjà enregistré.', true) : refuse('Aucun chargement ne correspond à ce retour.');
   }
   const flight = cargo.active;
-  const settled = settlePlanetaryExpeditionV3(save.planetaryExpeditionsV1, save.createdAt, flight.runId, result);
+  const settled = (save.planetaryExpeditionsV1?.version === 4 ? settlePlanetaryExpeditionV4 : settlePlanetaryExpeditionV3)(
+    save.planetaryExpeditionsV1, save.createdAt, flight.runId, result);
   if (!settled.accepted || !equal(settled.state, settledJournal) || !settled.state.lastReturn || settled.state.active)
     return refuse('Le chargement attend le résultat confirmé de sa propre reconnaissance.');
   const outcome = settled.state.lastReturn.outcome, returned = outcome === 'success' ? total(flight.carried) : 0;
@@ -417,11 +437,11 @@ export function keepsPlanetaryCampCargoV1(previous: PlanetaryCampCargoSaveV1, ne
   const same = (r: PlanetaryCampCargoChangeV1) => r.accepted && equal(r.save.planetaryCampCargoV1, next.planetaryCampCargoV1) &&
     equal(r.save.fieldSupplyV3, next.fieldSupplyV3) && equal(r.save.planetaryExpeditionsV1, next.planetaryExpeditionsV1);
   const op = after.lastOperation;
-  if (op.kind === 'departure') return next.planetaryExpeditionsV1?.version === 3 &&
+  if (op.kind === 'departure') return (next.planetaryExpeditionsV1?.version === 3 || next.planetaryExpeditionsV1?.version === 4) &&
     same(preparePlanetaryCampCargoDepartureV1(previous, next.planetaryExpeditionsV1, op.selection));
   if (op.kind === 'transfer') return (op.command.direction !== 'reload' ||
     equal(previous.inventory, next.inventory) && equal(previous.loadout, next.loadout) &&
     previous.settings.difficultyId === next.settings.difficultyId) && same(transferPlanetaryCampCargoV1(previous, op.command));
-  return next.planetaryExpeditionsV1?.version === 3 && next.planetaryExpeditionsV1.lastReturn !== null &&
+  return (next.planetaryExpeditionsV1?.version === 3 || next.planetaryExpeditionsV1?.version === 4) && next.planetaryExpeditionsV1.lastReturn !== null &&
     same(settlePlanetaryCampCargoV1(previous, next.planetaryExpeditionsV1, next.planetaryExpeditionsV1.lastReturn));
 }

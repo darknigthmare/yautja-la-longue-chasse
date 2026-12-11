@@ -684,6 +684,8 @@ export interface TrophyClaim {
 }
 
 export interface MissionResult {
+  /** Ordered, persistent regional contacts from an explicitly versioned V4 sortie. */
+  planetaryEncounterReportV4?: import("./systems/planetaryFaunaV4").PlanetaryEncounterReportV4;
   /** Physical fauna observed in one regional expedition, including surviving wounds. */
   planetaryEncounterReportV3?: import("./systems/planetaryFaunaV3").PlanetaryEncounterReportV3;
   /** Unique hostiles which really raised an alert on a custom ship boarding. Zero

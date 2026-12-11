@@ -12,6 +12,13 @@ La suite permet la **recharge des outils Wolf au camp** : une dose déposée ren
 
 ## Lire le chantier
 
+Le complément en cours porte sur les [rencontres régionales V4](RENCONTRES_REGIONALES_V4.md) :
+conservation des animaux historiques, contacts supplémentaires situés sur des sites
+hostiles et reprise de leurs conséquences. Sa base est l'admission `26786298` ;
+au gel source local, 92 tests unitaires sont réussis et le navigateur reste en
+attente. La fiche conserve la portée de ce gel ; les [preuves distantes
+ultérieures](../../qa/current-integration-20261208/README.md) ont leur propre SHA source.
+
 | Document | Usage |
 | --- | --- |
 | [Bible planétaire](BIBLE_PLANETES_VIVANTES.md) | Conception complète, temps, terrain, écologie, civilisation, retours et ambitions de développement |
@@ -20,6 +27,7 @@ La suite permet la **recharge des outils Wolf au camp** : une dose déposée ren
 | [Régions et camps V2](REGIONS_ET_CAMPS_V2.md) | Les trois régions par monde, leurs accès et la logistique du camp |
 | [Catalogue régional JSON](catalogue-regions-v2.json) | Les 120 régions et les géométries de leurs 240 voies |
 | [Faune régionale V3](FAUNE_REGIONALE_V3.md) | Deux espèces, individus stables, scans vivants, combat, persistance et preuve du rendu |
+| [Rencontres régionales V4](RENCONTRES_REGIONALES_V4.md) | Contacts ordonnés, sites hostiles, migrations, preuves locales et qualification distante attendue |
 | [Dépôts régionaux V1](DEPOTS_REGIONAUX_V1.md) | Doses possédées, chargement, accès physique, transferts confirmés et retour à bord |
 | [Recharge au camp V1](RECHARGE_AU_CAMP_V1.md) | Consommation d’une dose régionale, charge native, capacité, confirmation et reprise de la scène |
 | [Reprise locale du 11 décembre](v3/reprise-20261211/README.md) | Journaux locaux, ressources restaurées et limites historiques |

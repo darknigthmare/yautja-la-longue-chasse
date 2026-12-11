@@ -23,6 +23,17 @@ export interface DevRecentAddition {
  * Presence here describes an entry point, never a new production qualification. */
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
+    id: 'planetary-encounters-v4', title: 'Planètes · Rencontres régionales', access: 'campaign',
+    summary: 'Retrouve les patrouilles, synthétiques, drones errants et rivaux Bad Blood de huit sites, avec leurs blessures et observations persistantes.',
+    keywords: ['planète', 'rencontres', 'patrouille', 'synthétique', 'xénomorphe', 'Bad Blood', 'Ferrum', 'Nivalis', 'Acheron', 'observation', 'reprise'],
+    steps: ['Reprends une campagne, rejoins Ferrum-6, Nivalis-C, Acheron-Tau ou Acheron-Êta et choisis une région ouverte.',
+      'Après la halte ou le passage du seuil, observe les contacts à portée et en vue, puis poursuis ta reconnaissance ou affronte les adversaires présents.',
+      'Suspends ta sortie ou rentre, puis reviens par l’autre voie : chaque contact retrouve ses blessures et son observation enregistrées.'],
+    scope: 'Quatre profils communs existants apportent dix acteurs à huit sites hostiles de quatre mondes. Avec les animaux historiques, 130 individus conservent leur identité ; une scène réunit au plus trois contacts. Les planches existantes sont réutilisées. Les habitants neutres et le système Vardos restent hors de ces incursions.',
+    source: 'docs/campagne/planetes-vivantes-20261210/RENCONTRES_REGIONALES_V4.md',
+    action: { href: '/', label: 'Reprendre les reconnaissances en campagne' },
+  },
+  {
     id: 'planetary-reconnaissance', title: 'Planètes · Orbites et reconnaissances', access: 'campaign',
     summary: '92 astres dans 18 systèmes : orbites lentes, 40 mondes de reconnaissance, recharges Wolf au camp et faune dont les blessures persistent.',
     keywords: ['planète', 'lune', 'orbite', 'jour', 'nuit', 'surface', 'reconnaissance', 'camp', 'reprise', 'grotte', 'cache', 'région', 'faune', 'observation', 'blessures', 'dépôt', 'cargo', 'Wolf', 'recharge', 'entretien'],

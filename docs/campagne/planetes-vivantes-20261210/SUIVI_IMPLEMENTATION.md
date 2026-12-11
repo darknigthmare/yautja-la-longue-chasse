@@ -4,6 +4,46 @@ Date de reprise : **11 décembre 2026**. Base inspectée du premier lot : `47e43
 
 Les statuts ci-dessous portent sur les fichiers de ce lot. La fusion et le déploiement ne sont pas déduits d’un test local. La branche de récupération conserve séparément les sources sauvées pendant l’interruption de l’environnement.
 
+## Rencontres régionales V4 — gel source local du 11 décembre
+
+Base de ce complément : [`2678629878aa8983c9c9f3e447a47a278a08c7bf`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/2678629878aa8983c9c9f3e447a47a278a08c7bf),
+admission de la source recharge `359cec26`. Le nouveau lot conserve les 120 individus
+animaux V3 et ajoute dix contacts de quatre profils communs existants sur huit sites
+de quatre mondes, avec un maximum de trois contacts par scène et 130 identités au
+total. Les habitants neutres et les régions de Vardos III/VII ne reçoivent aucune
+incursion additionnelle.
+
+La [fiche V4](RENCONTRES_REGIONALES_V4.md) relie le domaine, les corps natifs, le codec,
+le writer et l'interface à leurs preuves. **92 tests unitaires locaux distincts sont
+réussis** : domaine V4 11, natif V4 7, sprites 5, raccords et compatibilité 69. Ce
+passage de 69 remplace les passages de 23 et de 46 ; ils ne sont pas cumulés. Le
+lint ciblé est également réussi. Les trois tentatives navigateur V4 locales sont
+non qualifiantes : première incomplète après trois scénarios, seconde interrompue
+après 31 contrôles au second patrouilleur, troisième en échec global après Nivalis
+réussi (29 contrôles) puis un crash Chromium de Ferrum/synth (deux contrôles). Le diagnostic natif distinct de ce
+double contact réussit 12 étapes sans identifier la cause du gel navigateur.
+La recette supervisée et bornée est figée, sa syntaxe et son lint sont réussis.
+La qualification sur le runner CI reste en attente au gel ; ses résultats
+ultérieurs seront liés au vrai SHA publié. Aucun succès global navigateur V4
+n'est déduit des contrôles partiels locaux.
+Les trois parcours historiques restent à rejouer sur les empreintes V4.
+
+Les tests `planetary-*.test.mjs` seront découverts par le workflow existant ; la
+recette V4 possède son étape et son artefact propres. Le sparse sélectionne les
+quatre planches communes réutilisées et les 71 ressources historiques manquantes
+localement, toutes vérifiées dans la base Git. Aucun asset n'est créé ou modifié.
+Les générateurs, gardes et producteurs officiels d'inventaire restent hors du changement. La qualification CI du
+futur SHA source et son candidat officiel restent à produire.
+
+Les résultats historiques ci-dessous conservent leurs sources et leur portée.
+La base recharge possède 482 tests planétaires et ses parcours 56/106/111 réussis ;
+son typage complet et son build Next directs sont acquis sur `359cec26`.
+L'admission `26786298` a ensuite réussi l'inventaire officiel ainsi que les jobs
+intérieur, raccords et capsules. Ces preuves sont reliées dans la fiche V4 et ne
+qualifient pas automatiquement ses nouvelles rencontres. Les champs HEAD locaux
+restent ceux de la base ; seules les empreintes des fichiers identifient la V4
+non encore publiée.
+
 ## Suite du 11 décembre — recharge des outils Wolf au camp
 
 La [recharge au camp](RECHARGE_AU_CAMP_V1.md) donne un usage de terrain aux doses déposées : **une dose régionale pour une charge de l'outil Wolf correspondant réellement équipé**. Le service vérifie la présence physique, la capacité et la fin des manipulations en cours. Les deux outils partagent toujours les six places du dépôt. Le cargo scellé, les réserves du camp, la mallette centrale et les charges natives restent comptabilisés séparément.

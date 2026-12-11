@@ -203,6 +203,30 @@ La suspension reprend le corps natif ; un retour confirmé transmet au journal l
 
 Le premier raccord ne simule pas encore les migrations de groupes, la reproduction, les horaires d’une population, une chaîne alimentaire ou les comportements narratifs complets de chaque espèce. Les villages, services, guides et cultures décrits au §9.1 restent des développements distincts. La [fiche Faune régionale V3](FAUNE_REGIONALE_V3.md) conserve la provenance, le détail des poses, les limites de qualification et les preuves du domaine, du moteur et du navigateur ; le [suivi](SUIVI_IMPLEMENTATION.md) distingue ces résultats locaux de la CI et du build des sources antérieures.
 
+### 9.3 Suite additive de rencontres régionales — V4
+
+La suite V4 part de l'admission `2678629878aa8983c9c9f3e447a47a278a08c7bf`.
+Elle conserve l'animal V3 de chaque région et ajoute jusqu'à deux contacts sur des
+sites explicitement hostiles, soit **un à trois acteurs de rencontre par scène**.
+Dix contacts répartis sur huit sites de quatre mondes portent le total à 130
+identités. Les quatre profils communs existants sont le Patrouilleur colonial
+itinérant, le Synthétique de sécurité corporatif, le Drone xénomorphe errant et
+l'Éclaireur Bad Blood nomade. Les habitants neutres et les régions de Vardos III/VII
+ne reçoivent aucune de ces incursions supplémentaires.
+
+Le premier contact reste l'individu `<regionId>-fauna`, avec son espèce, sa blessure,
+son observation et sa première date conservées. Les autres contacts possèdent des
+identités stables et ordonnées, communes aux deux voies. Une sortie V3 déjà active
+termine sous son contrat ; sa migration intervient après clôture, sans réécrire
+son ancien reçu de retour. Le dépôt, le cargo et la recharge gardent leurs règles.
+
+Les ressources sont les planches communes déjà présentes dans le jeu. Cette suite
+ne déplace pas une espèce endémique et ne produit pas de nouveaux PNG. La
+[fiche Rencontres régionales V4](RENCONTRES_REGIONALES_V4.md) distingue les contrats,
+les 92 tests unitaires locaux réussis et les preuves navigateur/CI encore attendues.
+Les 240 compositions vérifiées par le domaine ne constituent pas 240 explorations
+physiques jouées ; le navigateur et la persistance native ont leurs preuves propres.
+
 ## 10. Expédition, camp et extraction
 
 Le cycle commun suit les phases suivantes : **relevé → préparation → insertion → progression → découverte ou chasse → retrait → transfert → retour**. Un camp et une crise modifient une phase active ; ils ne l'effacent pas. Chaque étape conserve le propriétaire de l'expédition et les participants présents.

@@ -2,6 +2,7 @@ import type { SaveGame } from '../types';
 import type { SaveWriteFailure, SaveWriteReconciliation, SaveWriteResult } from '../save';
 import { isPlanetaryExpeditionsSuccessorV2 } from './planetaryExpeditionV2';
 import { isPlanetaryExpeditionsSuccessorV3 } from './planetaryExpeditionV3';
+import { isPlanetaryExpeditionsSuccessorV4 } from './planetaryExpeditionV4';
 
 export interface PlanetaryPendingWriteV1 { key: string; candidate: SaveGame; attempt: SaveWriteResult }
 export interface PlanetaryWriteStateV1 { pending: PlanetaryPendingWriteV1 | null }
@@ -18,6 +19,8 @@ export type PlanetaryWriteOutcomeV1 = { confirmed: true; save: SaveGame; failure
 export function keepsPlanetaryProgressV1(previous: SaveGame, next: SaveGame): boolean {
   if ((next.planetaryClockV1?.elapsedGameMs ?? 0) < (previous.planetaryClockV1?.elapsedGameMs ?? 0)) return false;
   const before = previous.planetaryExpeditionsV1, after = next.planetaryExpeditionsV1;
+  if (after?.version === 4) return isPlanetaryExpeditionsSuccessorV4(before, after, previous.createdAt);
+  if (before?.version === 4) return false;
   if (after?.version === 3) return isPlanetaryExpeditionsSuccessorV3(before, after, previous.createdAt);
   if (before?.version === 3) return false;
   if (after?.version === 2) return isPlanetaryExpeditionsSuccessorV2(before, after, previous.createdAt);
