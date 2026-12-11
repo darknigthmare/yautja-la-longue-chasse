@@ -229,10 +229,10 @@ test("seven references are deduplicated from PR318 while V263, V264 and unresolv
   assert.equal(subsetTotals.referenceOnlyCount, 0);
   const totals = api.hunterCustomizationCoverageTotalsV258();
   assert.equal(totals.referenceCount, 407);
-  assert.equal(totals.arsenalReferenceCount, 68);
-  assert.equal(totals.referenceOnlyCount, 228);
+  assert.equal(totals.arsenalReferenceCount, 69);
+  assert.equal(totals.referenceOnlyCount, 227);
   assert.equal(totals.producedStudyCount, 4);
-  assert.equal(totals.missingArtCount, 224);
+  assert.equal(totals.missingArtCount, 223);
   assert.equal(totals.referenceOnlyCount, totals.producedStudyCount + totals.missingArtCount);
   assert.equal(api.HUNTER_OFFICIAL_PART_ART_STUDIES_V215.length, 6);
   for (const study of api.HUNTER_OFFICIAL_PART_ART_STUDIES_V215) {

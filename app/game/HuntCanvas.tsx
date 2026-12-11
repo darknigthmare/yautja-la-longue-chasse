@@ -1,4 +1,5 @@
 "use client";
+import { CLAN_LEADER_TENTACLE_V264, producedArsenalWristOwnerV264 } from "./hunterClanLeaderTentacleV266";
 import { createHuntContactRadioV1, cloneHuntContactRadioV1, queueHuntContactRadioV1,
   stepHuntContactRadioV1, restoreHuntContactRadioV1,
   type HuntContactRadioV1, type HuntRadioActorV1 } from "./systems/huntContactRadioV1";
@@ -6978,6 +6979,11 @@ function drawHunterBeltLoadout(
   });
 }
 
+/** The explicit rear wrist follows the existing far-weapon pass. */
+function hunterBackWristTentacleV266(visual: ProducedArsenalVisual | null): boolean {
+  return visual?.id === CLAN_LEADER_TENTACLE_V264.visualId && visual.registration.wristSide === "right";
+}
+
 function drawHunterHandWeapon(
   context: CanvasRenderingContext2D,
   state: GameState,
@@ -6994,7 +7000,12 @@ function drawHunterHandWeapon(
     state.player.activeWeaponSlot,
   );
   if (!weaponId) return;
-  if (hand === "back" && selectedProducedArsenal(appearance ?? {}, weaponId)?.id !== "exalted-dual-swords-phg") return;
+  const compact = state.player.climbing || state.trophyExtracting;
+  const produced = appearance ? producedArsenalVisualFor(appearance, weaponId,
+    compact ? weaponId === "whip" ? "coiled" : "folded" : "default") : null;
+  const rearTentacle = hunterBackWristTentacleV266(produced);
+  if (hand === "back" && !rearTentacle && selectedProducedArsenal(appearance ?? {}, weaponId)?.id !== "exalted-dual-swords-phg") return;
+  if (hand === "front" && rearTentacle) return;
   const handWeaponSlot = loadout.weaponIds.indexOf(weaponId) as 0 | 1;
   const handAmmo = state.player.weaponAmmo[handWeaponSlot];
   const handProfile = resolveWeaponModelGameplay(weaponId, selectedProducedArsenal(appearance ?? {}, weaponId)?.id);
@@ -7004,13 +7015,10 @@ function drawHunterHandWeapon(
       projectile.life > 0 &&
       projectile.weaponId === weaponId,
   );
-  const compact = state.player.climbing || state.trophyExtracting;
-  const produced = appearance ? producedArsenalVisualFor(appearance, weaponId,
-    compact ? weaponId === "whip" ? "coiled" : "folded" : "default") : null;
   if (produced) {
     const shoulder=produced.registration.anchor==='shoulder-cannon';
     const wrist=produced.registration.anchor==='wrist-gauntlet';
-    const bone=shoulder?'casterCannon':wrist?'armFrontLower':hand === "back" ? "handBack" : "handFront";
+    const bone=shoulder?'casterCannon':wrist?producedArsenalWristOwnerV264(produced):hand === "back" ? "handBack" : "handFront";
     const thrownOut = weaponProjectileInFlight && weaponId === "smart-disc" || handAmmo === 0 &&
       (weaponId === "combistick" || weaponId === "shuriken" || weaponId === "grappling-hook" ||
         handProfile.thrownAmmoCapacity !== null);
