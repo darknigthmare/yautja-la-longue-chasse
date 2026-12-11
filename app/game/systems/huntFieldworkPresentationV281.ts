@@ -203,7 +203,10 @@ export function describeHuntFieldWorkV281(input: HuntFieldWorkInputV112,
   const settle = smooth(progress / .12) * (shape ? 1 : 1 - smooth((progress - .94) / .06));
   const cut = cutPose(profile, progress);
   const incisionPoint = finitePoint(options.incisionPointV281) ? { ...options.incisionPointV281 } : { ...base.incisionPoint };
-  const upright = options.suspendedV281
+  // An inspected death cell can remain kneeling or curled. Its measured
+  // incision may sit as high as a hanging body's: choose the working stance
+  // from that real height, instead of crouching below every grounded source.
+  const upright = options.suspendedV281 || finitePoint(options.incisionPointV281)
     ? smooth((input.player.y + input.player.height * .76 - incisionPoint.y) / (input.player.height * .34)) : 0;
   const bodyWidth = clamp(Number.isFinite(input.corpse.width) ? input.corpse.width! : 48, 20, 180);
   const supportReference = finitePoint(options.bracePointV281) ? { ...options.bracePointV281 } : {

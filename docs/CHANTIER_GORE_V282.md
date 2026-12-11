@@ -3,6 +3,9 @@
 Suivi du 10 décembre 2026. Suite de V281, intégrée par la PR #310.
 Base examinée : `c8345f74a01ef491f1145fd20d71f72c0cf04766`.
 
+Suite : [Gore V283 — reprise du 11 décembre, sprites source et suspension en jungle](CHANTIER_GORE_V283_REPRISE.md).
+Les résultats historiques ci-dessous restent ceux de V282.
+
 ## Résultat fonctionnel
 
 Cette livraison raccorde les nouvelles pièces au jeu : choix sur la vraie

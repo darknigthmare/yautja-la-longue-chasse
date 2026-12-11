@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "strict": true,
+  "baseRef": "HEAD",
+  "base": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
+  "targets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/huntCorpseSourceFallbackV283.ts",
+    "app/game/systems/huntCorpseSourceFragmentsV283.ts",
+    "app/game/systems/huntCorpseSourceMasksV282.ts",
+    "app/game/systems/huntFieldworkPresentationV281.ts",
+    "app/game/systems/huntRitualPresentationV270.ts",
+    "app/game/systems/huntSuspendedSourceV283.ts",
+    "app/game/systems/metroidvaniaPilot.ts"
+  ],
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "53880eff7801fe3e201b059203667f2145b1ff010252a934f22320a57321d62d",
+    "app/game/systems/huntCorpseSourceFallbackV283.ts": "681d2612f01c3b241ff2b6e71e237a5fb9f01532d97dc105d12f41f57673e3df",
+    "app/game/systems/huntCorpseSourceFragmentsV283.ts": "a2095d0ae873d6e4120ad200a6f5af56bb36af64a39d1429e4a3d824714f9fd1",
+    "app/game/systems/huntCorpseSourceMasksV282.ts": "08acf1bc4fbefc468c6725a599bc8d937e4802d828688644589c6004c11640df",
+    "app/game/systems/huntFieldworkPresentationV281.ts": "02596be590cc36d9eedad2f994a3fbe54d34638c2c91e02706993e84c3751c44",
+    "app/game/systems/huntRitualPresentationV270.ts": "2546939ce56934f4cf0fd1f5f058f17ff8b2dbda58859fe96417b4e430f1eea1",
+    "app/game/systems/huntSuspendedSourceV283.ts": "635afdcd97d71948fe1a86a99b36bd55e49757958817a946e4acbb8075866895",
+    "app/game/systems/metroidvaniaPilot.ts": "a6c8d1157217d254e1b8bfeaf4de791d03eb33117605f6ddb9413ba6ab92ee8a"
+  },
+  "changedDuringCheck": [],
+  "checkedTargets": [
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/huntCorpseSourceFallbackV283.ts",
+    "app/game/systems/huntCorpseSourceFragmentsV283.ts",
+    "app/game/systems/huntCorpseSourceMasksV282.ts",
+    "app/game/systems/huntFieldworkPresentationV281.ts",
+    "app/game/systems/huntRitualPresentationV270.ts",
+    "app/game/systems/huntSuspendedSourceV283.ts",
+    "app/game/systems/metroidvaniaPilot.ts"
+  ],
+  "uncheckedTargets": [],
+  "sourceFiles": 1121,
+  "diagnostics": [],
+  "workers": [
+    {
+      "status": "PASS",
+      "id": "remaining",
+      "base": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
+      "targets": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/huntCorpseSourceFallbackV283.ts",
+        "app/game/systems/huntCorpseSourceFragmentsV283.ts",
+        "app/game/systems/huntCorpseSourceMasksV282.ts",
+        "app/game/systems/huntFieldworkPresentationV281.ts",
+        "app/game/systems/huntRitualPresentationV270.ts",
+        "app/game/systems/huntSuspendedSourceV283.ts",
+        "app/game/systems/metroidvaniaPilot.ts"
+      ],
+      "sourceSha256": {
+        "app/game/HuntCanvas.tsx": "53880eff7801fe3e201b059203667f2145b1ff010252a934f22320a57321d62d",
+        "app/game/systems/huntCorpseSourceFallbackV283.ts": "681d2612f01c3b241ff2b6e71e237a5fb9f01532d97dc105d12f41f57673e3df",
+        "app/game/systems/huntCorpseSourceFragmentsV283.ts": "a2095d0ae873d6e4120ad200a6f5af56bb36af64a39d1429e4a3d824714f9fd1",
+        "app/game/systems/huntCorpseSourceMasksV282.ts": "08acf1bc4fbefc468c6725a599bc8d937e4802d828688644589c6004c11640df",
+        "app/game/systems/huntFieldworkPresentationV281.ts": "02596be590cc36d9eedad2f994a3fbe54d34638c2c91e02706993e84c3751c44",
+        "app/game/systems/huntRitualPresentationV270.ts": "2546939ce56934f4cf0fd1f5f058f17ff8b2dbda58859fe96417b4e430f1eea1",
+        "app/game/systems/huntSuspendedSourceV283.ts": "635afdcd97d71948fe1a86a99b36bd55e49757958817a946e4acbb8075866895",
+        "app/game/systems/metroidvaniaPilot.ts": "a6c8d1157217d254e1b8bfeaf4de791d03eb33117605f6ddb9413ba6ab92ee8a"
+      },
+      "checkedTargets": [
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/huntCorpseSourceFallbackV283.ts",
+        "app/game/systems/huntCorpseSourceFragmentsV283.ts",
+        "app/game/systems/huntCorpseSourceMasksV282.ts",
+        "app/game/systems/huntFieldworkPresentationV281.ts",
+        "app/game/systems/huntRitualPresentationV270.ts",
+        "app/game/systems/huntSuspendedSourceV283.ts",
+        "app/game/systems/metroidvaniaPilot.ts"
+      ],
+      "changedDuringCheck": [],
+      "diagnostics": [],
+      "sourceFiles": 1121,
+      "memory": [
+        {
+          "stage": "beforeCreateProgram",
+          "seconds": 0.490919795,
+          "rss": 105517056,
+          "heapTotal": 24420352,
+          "heapUsed": 17178688,
+          "external": 31625162,
+          "arrayBuffers": 9325011
+        },
+        {
+          "stage": "afterCreateProgram",
+          "seconds": 4.113619211,
+          "rss": 906903552,
+          "heapTotal": 795881472,
+          "heapUsed": 700969096,
+          "external": 38755005,
+          "arrayBuffers": 1461614
+        },
+        {
+          "stage": "afterDiagnostics",
+          "seconds": 10.74899195,
+          "rss": 1293565952,
+          "heapTotal": 1160441856,
+          "heapUsed": 1026478064,
+          "external": 39768749,
+          "arrayBuffers": 2475358
+        }
+      ],
+      "typescript": "5.9.3",
+      "strict": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build.",
+  "typescript": "5.9.3",
+  "sourceFilesComplete": true
+}
