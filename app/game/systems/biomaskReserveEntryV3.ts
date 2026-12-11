@@ -17,7 +17,8 @@ export function reserveCaptureBiomaskEntryIssueV3(save: Pick<SaveGame, 'createdA
   const raw = object(point) && object(point.player) ? point.player.biomaskV1 : undefined;
   const runtime = raw === undefined || raw === null ? null : normalizeBiomaskLifecycleV1(raw);
   if (raw !== undefined && raw !== null && !runtime) return 'Le relevé historique du biomask est illisible. Aucune nouvelle scène n’a été ouverte.';
-  const maskId = runtime?.maskId ?? hunterBiomaskIdentityV2(appearance);
+  const maskId = hunterBiomaskIdentityV2(appearance);
+  if (runtime && runtime.maskId !== maskId) return 'Le masque de cette archive et celui de la tenue ne sont pas la même pièce. La reprise reste conservée.';
   const piece = initialized.state.pieces.find(item => item.maskId === maskId);
   if (!piece) return null;
   // Without an old physical observation, the V1 constructor would make a

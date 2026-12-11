@@ -51,7 +51,8 @@ export function biomaskLifecycleProfileV1(maskId: string | null | undefined): Bi
 }
 
 export type BiomaskEventTypeV1 = 'seal-release' | 'air-release' | 'detach' | 'stow' |
-  'attach' | 'connect' | 'boot' | 'ground-impact' | 'pickup' | 'failure' | 'impact' | 'interrupted';
+  'attach' | 'connect' | 'boot' | 'ground-impact' | 'ground-damage' | 'ground-failure' |
+  'pickup' | 'failure' | 'impact' | 'interrupted';
 export interface BiomaskEventV1 {
   type: BiomaskEventTypeV1;
   /** Position on the operation clock; impact/failure may occur between ticks. */
@@ -338,5 +339,32 @@ export function damageBiomaskV1(state: BiomaskLifecycleV1,
     next.operation = { kind: 'remove', elapsed, destination: 'ground', forced: true, ground: groundPoint(context) };
     events.push({ type: 'failure', at });
   }
+  return result(next, events);
+}
+
+/** A confirmed physical contact against the deposited item. Amount is in
+ * condition points, not health/armour damage. The caller supplies the identity
+ * and ground position captured by its collision query, so a stale contact
+ * cannot damage an item which has since been picked up or moved.
+ *
+ * Breaking an already detached item neither tears off another mask nor vents
+ * disconnected hoses. A broken shell stays solid and recoverable; subsequent
+ * positive impacts produce only their physical impact cue, never failure again.
+ * A recovery gesture keeps its cursor: before pickup the item is on the ground,
+ * after the transfer this API refuses the contact. */
+export function damageGroundBiomaskV4(state: BiomaskLifecycleV1,
+  damage: { amount: number; maskId: string; ground: BiomaskPointV1 }): BiomaskResultV1 {
+  if (!finite(damage.amount) || damage.amount < 0) return result(state, [], 'invalid-damage');
+  if (state.location !== 'ground' || !state.ground) return result(state, [], 'not-on-ground');
+  if (damage.maskId !== state.maskId) return result(state, [], 'unavailable');
+  if (!validPoint(damage.ground) || !validPoint(state.ground) ||
+    damage.ground.x !== state.ground.x || damage.ground.y !== state.ground.y) return result(state, [], 'invalid-position');
+  if (damage.amount === 0) return result(state);
+  const at = state.operation?.elapsed ?? 0;
+  const events: BiomaskEventV1[] = [{ type: 'ground-damage', at, ...state.ground }];
+  if (state.condition === 0) return result(state, events);
+  const next = clone(state);
+  next.condition = Math.max(0, state.condition - damage.amount);
+  if (next.condition === 0) events.push({ type: 'ground-failure', at, ...state.ground });
   return result(next, events);
 }

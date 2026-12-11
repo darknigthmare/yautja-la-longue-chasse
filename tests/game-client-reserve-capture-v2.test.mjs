@@ -313,6 +313,7 @@ function captureWrapperRenderer(c) {
     shipReceiptV161: c.environment.shipReceiptV161,
     reserveCaptureExpeditionSceneV2: c.fixture.campaign.api.reserveCaptureExpeditionSceneV2,
     reserveCaptureBiomaskEntryIssueV3: c.fixture.source.load('app/game/systems/biomaskReserveEntryV3.ts').reserveCaptureBiomaskEntryIssueV3,
+    previewReserveCaptureBiomaskReconciliationV4: c.fixture.source.load('app/game/systems/biomaskReserveReconciliationV4.ts').previewReserveCaptureBiomaskReconciliationV4,
     mimicryCapturedGoalsV276: c.environment.mimicryCapturedGoalsV276,
   };
   const wrapper = new Function(...Object.keys(bindings), compiled)(...Object.values(bindings));

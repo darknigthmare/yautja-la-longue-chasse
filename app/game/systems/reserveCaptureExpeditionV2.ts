@@ -20,9 +20,12 @@ import { acceptReserveCaptureBatchV2, reserveCapturePendingCapacityV2 } from './
 import { createHuntCaptureConfigV2, normalizeHuntCaptureRuntimeV2, readHuntCaptureConfigV2, readHuntCaptureDeliveryV2, huntCaptureTickV2, HUNT_CAPTURE_TICKS_V2,
   type HuntCaptureDeliveryV2, type HuntCaptureProfileSourceV2, type HuntCaptureResultV2, type ReserveCaptureExpeditionConfigV2 } from './huntCaptureV2';
 import { checkpointReserveCaptureBiomaskV3, finishReserveCaptureBiomaskV3, normalizeReserveCaptureBiomaskV3,
-  prepareReserveCaptureBiomaskV3, type ReserveCaptureBiomaskV3 } from './biomaskReserveCaptureV3';
+  prepareReserveCaptureBiomaskV3, reserveCaptureBiomaskAppearanceV3, type ReserveCaptureBiomaskV3 } from './biomaskReserveCaptureV3';
 import type { BiomaskLifecycleV1 } from './biomaskLifecycleV1';
 import type { BiomaskSortieReportV2 } from './biomaskCampaignV2';
+import { normalizeReserveCaptureBiomaskReconciliationV4, prepareReserveCaptureBiomaskReconciliationV4,
+  repeatedReserveCaptureBiomaskReconciliationV4, type ReserveCaptureBiomaskReconciliationV4,
+  type ReserveCaptureBiomaskReconcileCommandV4 } from './biomaskReserveReconciliationV4';
 
 export interface ReserveCaptureRecoveryV2 {
   version: 2; departedAt: string; dossierRevision: number; mode: PlayerInjuryModeV1; moveSpeedMultiplier: 1 | 0.97 | 0.94;
@@ -31,10 +34,11 @@ export interface ReserveCaptureExpeditionSessionV2 {
   version: 2; ownerCreatedAt: string; revision: number; config: ReserveCaptureExpeditionConfigV2; loadout: Loadout;
   recoveryV2: ReserveCaptureRecoveryV2; returnReportV2: HuntCaptureReturnV2 | null;
   biomaskV3?: ReserveCaptureBiomaskV3;
+  biomaskReconciliationV4?: ReserveCaptureBiomaskReconciliationV4;
   status: 'active' | 'terminal' | 'settled'; outcome: 'captured' | 'failed' | 'abandoned' | null;
   snapshot: JsonObject | null; retryCheckpoint: null; elapsed: number;
   pendingDelivery: HuntCaptureDeliveryV2 | null;
-  lastCommand: { type: 'start' | 'checkpoint' | 'finish' | 'settle'; expectedRevision: number; commandId: string; checksum?: string };
+  lastCommand: { type: 'start' | 'checkpoint' | 'finish' | 'settle' | 'reconcile-biomask-v4'; expectedRevision: number; commandId: string; checksum?: string };
 }
 type CommandBase = { expectedRevision: number; commandId: string };
 export type ReserveCaptureExpeditionCommandV2 = CommandBase & (
@@ -43,9 +47,10 @@ export type ReserveCaptureExpeditionCommandV2 = CommandBase & (
   | { type: 'finish'; outcome: 'captured' | 'failed' | 'abandoned'; delivery: HuntCaptureDeliveryV2 | null; returnReportV2: HuntCaptureReturnV2 | null;
       biomaskCampaignV2?: BiomaskSortieReportV2; biomaskRuntimeV1?: BiomaskLifecycleV1 | null }
   | { type: 'settle' }
+  | ReserveCaptureBiomaskReconcileCommandV4
 );
 export type ReserveCaptureExpeditionResultV2 = { ok: false; message: string } | {
-  ok: true; message: string; update: Partial<SaveGame>; session: ReserveCaptureExpeditionSessionV2;
+  ok: true; message: string; update: Partial<SaveGame>; session: ReserveCaptureExpeditionSessionV2; repeated?: boolean;
 };
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
@@ -338,10 +343,10 @@ export function reserveCapturePhysicalReturnValidV2(snapshot: unknown, elapsed: 
 }
 export function normalizeReserveCaptureExpeditionV2(raw: unknown, owner: string): ReserveCaptureExpeditionSessionV2 | null {
   if (!record(raw) || !onlyKeys(raw, ['version', 'ownerCreatedAt', 'revision', 'config', 'loadout', 'recoveryV2', 'returnReportV2', 'status', 'outcome', 'snapshot', 'retryCheckpoint',
-    'elapsed', 'pendingDelivery', 'lastCommand', 'biomaskV3']) || raw.version !== 2 || raw.ownerCreatedAt !== owner || !integer(raw.revision, 1) ||
+    'elapsed', 'pendingDelivery', 'lastCommand', 'biomaskV3', 'biomaskReconciliationV4']) || raw.version !== 2 || raw.ownerCreatedAt !== owner || !integer(raw.revision, 1) ||
       !['active', 'terminal', 'settled'].includes(String(raw.status)) || !record(raw.lastCommand) ||
       !onlyKeys(raw.lastCommand, raw.lastCommand.type === 'checkpoint' ? ['type', 'expectedRevision', 'commandId', 'checksum'] : ['type', 'expectedRevision', 'commandId']) || raw.lastCommand.expectedRevision !== raw.revision - 1 ||
-      !commandIdValid(raw.lastCommand.commandId) || !['start', 'checkpoint', 'finish', 'settle'].includes(String(raw.lastCommand.type)) ||
+      !commandIdValid(raw.lastCommand.commandId) || !['start', 'checkpoint', 'finish', 'settle', 'reconcile-biomask-v4'].includes(String(raw.lastCommand.type)) ||
       raw.retryCheckpoint !== null || typeof raw.elapsed !== 'number' || !Number.isFinite(raw.elapsed) || raw.elapsed < 0) return null;
   const config = readHuntCaptureConfigV2(raw.config), loadout = readLoadout(raw.loadout), recovery = readRecovery(raw.recoveryV2);
   const returnReport = raw.returnReportV2 === null ? null : readHuntCaptureReturnV2(raw.returnReportV2);
@@ -351,7 +356,7 @@ export function normalizeReserveCaptureExpeditionV2(raw: unknown, owner: string)
       (raw.snapshot.checkpoint.arsenal.slots as JsonObject[]).some((slot, index) => slot.gearId !== loadout.gearIds[index])) return null;
   const delivery = raw.pendingDelivery === null ? null : readHuntCaptureDeliveryV2(raw.pendingDelivery);
   if (raw.pendingDelivery !== null && (!delivery || !same(delivery.witness.config, config))) return null;
-  if (raw.status === 'active' && (raw.outcome !== null || delivery || returnReport || !['start', 'checkpoint'].includes(String(raw.lastCommand.type)))) return null;
+  if (raw.status === 'active' && (raw.outcome !== null || delivery || returnReport || !['start', 'checkpoint', 'reconcile-biomask-v4'].includes(String(raw.lastCommand.type)))) return null;
   if (raw.status === 'terminal' && (raw.lastCommand.type !== 'finish' || !['captured', 'failed', 'abandoned'].includes(String(raw.outcome)) ||
       (raw.outcome === 'captured') !== !!delivery)) return null;
   if (raw.status === 'terminal' && delivery && !reserveCapturePhysicalReturnValidV2(raw.snapshot, raw.elapsed, config, delivery)) return null;
@@ -368,8 +373,15 @@ export function normalizeReserveCaptureExpeditionV2(raw: unknown, owner: string)
     config.sourceRunId, modelMissionId(config)!, raw.status as ReserveCaptureExpeditionSessionV2['status'], raw.snapshot as JsonObject | null);
   if (biomaskV3 === null) return null;
   if (biomaskV3?.terminal && biomaskV3.terminal.outcome !== (raw.outcome === 'failed' ? 'failed' : returnReport?.physicallyExtracted ? 'extracted' : 'abandoned')) return null;
+  const reconciliation = raw.biomaskReconciliationV4 === undefined ? undefined : biomaskV3?.flight
+    ? normalizeReserveCaptureBiomaskReconciliationV4(raw.biomaskReconciliationV4, { ownerCreatedAt: owner,
+      revision: raw.revision, config, flight: biomaskV3.flight }) : null;
+  if (reconciliation === null || raw.lastCommand.type === 'reconcile-biomask-v4' && (!reconciliation ||
+      reconciliation.appliedRevision !== raw.revision || raw.lastCommand.commandId !== reconciliation.command.commandId) ||
+      reconciliation && raw.lastCommand.type !== 'reconcile-biomask-v4' && raw.revision <= reconciliation.appliedRevision) return null;
   return { version: 2, ownerCreatedAt: owner, revision: raw.revision, config, loadout, recoveryV2: recovery, returnReportV2: returnReport,
     ...(biomaskV3 === undefined ? {} : { biomaskV3 }),
+    ...(reconciliation === undefined ? {} : { biomaskReconciliationV4: reconciliation }),
     status: raw.status as ReserveCaptureExpeditionSessionV2['status'], outcome: raw.outcome as ReserveCaptureExpeditionSessionV2['outcome'],
     snapshot: raw.snapshot as JsonObject | null, retryCheckpoint: null, elapsed: raw.elapsed, pendingDelivery: delivery,
     lastCommand: { type: raw.lastCommand.type as ReserveCaptureExpeditionSessionV2['lastCommand']['type'],
@@ -410,10 +422,13 @@ export function reserveCaptureFinishCommandV2(session: ReserveCaptureExpeditionS
 export function runReserveCaptureExpeditionCommandV2(save: SaveGame, command: ReserveCaptureExpeditionCommandV2): ReserveCaptureExpeditionResultV2 {
   const no = (message: string): ReserveCaptureExpeditionResultV2 => ({ ok: false, message });
   const keys = { start: ['profileSource', 'profileDefinitionId'], checkpoint: ['snapshot', 'elapsed'],
-    finish: ['outcome', 'delivery', 'returnReportV2', 'biomaskCampaignV2', 'biomaskRuntimeV1'], settle: [] };
+    finish: ['outcome', 'delivery', 'returnReportV2', 'biomaskCampaignV2', 'biomaskRuntimeV1'], settle: [],
+    'reconcile-biomask-v4': ['ownerCreatedAt', 'runId', 'expectedLedgerRevision', 'expectedSnapshotChecksum', 'maskId', 'expectedCondition'] };
   if (!record(command) || !Object.hasOwn(keys, command.type) ||
       !onlyKeys(command, ['type', 'expectedRevision', 'commandId', ...keys[command.type]])) return no('Cette commande de capture est inconnue.');
   const old = save.reserveCaptureExpeditionV2 == null ? null : normalizeReserveCaptureExpeditionV2(save.reserveCaptureExpeditionV2, save.createdAt);
+  if (old && command.type === 'reconcile-biomask-v4' && repeatedReserveCaptureBiomaskReconciliationV4(old, command))
+    return { ok: true, repeated: true, message: 'Cette reprise a déjà été confirmée.', update: {}, session: old };
   if (save.reserveCaptureExpeditionV2 != null && !old || !commandIdValid(command.commandId) || !integer(command.expectedRevision) ||
       command.expectedRevision !== (old?.revision ?? 0) || command.expectedRevision >= 1_000_000_000) return no('Cette commande ne correspond plus à l’expédition en cours.');
   const lastCommand = { type: command.type, expectedRevision: command.expectedRevision, commandId: command.commandId };
@@ -434,6 +449,8 @@ export function runReserveCaptureExpeditionCommandV2(save: SaveGame, command: Re
       biomaskV3: biomask.contract, status: 'active', outcome: null, snapshot: null, retryCheckpoint: null, elapsed: 0, pendingDelivery: null, lastCommand };
   } else {
     if (!old || old.config.sourceBatch !== (save.reserveCaptureIntakeV2?.batches.hunt ?? 0) + 1) return no('Le lot de cette expédition est déjà clôturé.');
+    if (command.type === 'reconcile-biomask-v4')
+      return prepareReserveCaptureBiomaskReconciliationV4(save, reserveCaptureBiomaskAppearanceV3(save), command);
     if (command.type === 'checkpoint') {
       if (old.status !== 'active' || !reserveCaptureCheckpointValidV2(command.snapshot, old.config) ||
           command.elapsed !== (command.snapshot.checkpoint as JsonObject).elapsed || command.elapsed < old.elapsed) return no('Le point de reprise ne correspond pas à cette occurrence.');
@@ -546,6 +563,10 @@ export function reserveCaptureExpeditionSuccessorV2(previous: SaveGame, next: Sa
   const last = after.lastCommand;
   let command: ReserveCaptureExpeditionCommandV2;
   if (last.type === 'start') command = { ...last, type: 'start', profileSource: after.config.profileSource, profileDefinitionId: after.config.profileDefinitionId };
+  else if (last.type === 'reconcile-biomask-v4') {
+    if (!after.biomaskReconciliationV4) return false;
+    command = after.biomaskReconciliationV4.command;
+  }
   else if (last.type === 'checkpoint') {
     if (!after.snapshot) return false;
     command = { type: 'checkpoint', expectedRevision: last.expectedRevision, commandId: last.commandId, snapshot: after.snapshot, elapsed: after.elapsed };

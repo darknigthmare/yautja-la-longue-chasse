@@ -6,10 +6,35 @@ import {islesHunterLoadoutV268} from "../../app/game/isles/islesHunterLoadoutV26
 import {createModularHunterCanvasRenderer, type ModularHunterCanvasFrame} from "../../app/game/HuntCanvas";
 import {createBiomaskLifecycleV1,type BiomaskLifecycleV1} from "../../app/game/systems/biomaskLifecycleV1";
 import type {YautjaVocalReceipt} from "../../app/game/systems/yautjaVocalAudio";
+import {GameAudio} from "../../app/game/sound";
 
 /** Two explicitly selected native loadouts. Each page's JavaScript realm owns a separate
  * Isles store. The actual component, simulation and WebSocket client run here. */
 const query=new URLSearchParams(location.search),second=query.get("hunter")==="b";
+// Optional V4 evidence: observe real SceneAudio calls and native source starts.
+// Every wrapper delegates unchanged to production/native methods. No replacement
+// sound, context, transport or unlock path is installed by this fixture.
+const audioPlaysV4:{accepted:boolean;nativeStarts:number;states:string[];tones:number;noises:number;offset:number;mix:ReturnType<GameAudio["getMix"]>}[]=[];
+if(query.get("audioV4")==="1"){
+  let current:typeof audioPlaysV4[number]|null=null;
+  const bufferStart=AudioBufferSourceNode.prototype.start,oscillatorStart=OscillatorNode.prototype.start;
+  AudioBufferSourceNode.prototype.start=function(this:AudioBufferSourceNode,...args:Parameters<AudioBufferSourceNode["start"]>){
+    bufferStart.apply(this,args);if(current){current.nativeStarts++;current.states.push(this.context.state);}
+  };
+  OscillatorNode.prototype.start=function(this:OscillatorNode,...args:Parameters<OscillatorNode["start"]>){
+    oscillatorStart.apply(this,args);if(current){current.nativeStarts++;current.states.push(this.context.state);}
+  };
+  const createSceneAudio=GameAudio.prototype.createSceneAudio;
+  GameAudio.prototype.createSceneAudio=function(this:GameAudio){
+    const channel=createSceneAudio.call(this),play=channel.play.bind(channel);
+    channel.play=(sound,playback)=>{
+      const record={accepted:false,nativeStarts:0,states:[] as string[],tones:sound.tones?.length??0,noises:sound.noises?.length??0,offset:playback?.offsetSeconds??0,mix:this.getMix()};
+      current=record;try{record.accepted=play(sound,playback);return record.accepted;}
+      finally{current=null;if(audioPlaysV4.length<256)audioPlaysV4.push(record);}
+    };
+    return channel;
+  };
+}
 const campaign=defaultSave("2026-12-10T12:00:00Z");
 campaign.appearance={...campaign.appearance,presetId:"custom",userVariant:undefined,bodyMorphId:second?"feral":"classic",
   headStyleId:"reference",biomaskId:second?"feral":"jungle"};
@@ -63,5 +88,5 @@ async function pureCopyProbe(expectedGround?:BiomaskLifecycleV1,profile= hunter)
       missing:[...painter.missingAssets,...control.missingAssets]};
   }finally{painter.dispose();control.dispose();}
 }
-declare global {interface Window{islesBiomaskPeerQaV3:{campaignUnchanged():boolean;stored():Record<string,string>;ownerProfile:typeof ownerProfile;pureCopyProbe(mask?:BiomaskLifecycleV1,profile?:ReturnType<typeof ownerProfile>):ReturnType<typeof pureCopyProbe>}}}
-window.islesBiomaskPeerQaV3={campaignUnchanged:()=>JSON.stringify(campaign)===before,stored:()=>Object.fromEntries(memory),ownerProfile,pureCopyProbe};
+declare global {interface Window{islesBiomaskPeerQaV3:{campaignUnchanged():boolean;stored():Record<string,string>;ownerProfile:typeof ownerProfile;pureCopyProbe(mask?:BiomaskLifecycleV1,profile?:ReturnType<typeof ownerProfile>):ReturnType<typeof pureCopyProbe>;audioProofV4():typeof audioPlaysV4}}}
+window.islesBiomaskPeerQaV3={campaignUnchanged:()=>JSON.stringify(campaign)===before,stored:()=>Object.fromEntries(memory),ownerProfile,pureCopyProbe,audioProofV4:()=>structuredClone(audioPlaysV4)};

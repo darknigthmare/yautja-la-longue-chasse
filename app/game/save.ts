@@ -119,6 +119,7 @@ import { isBiomaskCampaignV2, restoreBiomaskCampaignV2, isBiomaskCampaignSuccess
   biomaskNewWorkshopCostV2 } from "./systems/biomaskCampaignV2";
 import { reserveCaptureBiomaskSaveIssueV3 } from './systems/biomaskReserveCaptureV3';
 import { boardingBiomaskSaveIssueV3, boardingBiomaskSuccessorV3 } from './systems/biomaskBoardingV3';
+import { SAVE_MAX_SERIALIZED_BYTES } from './systems/campaignSaveLimitsV1';
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthPackInfraction, PACK_SITES } from "./systems/earthPackOuting";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
@@ -242,7 +243,7 @@ import type {
 
 export const SAVE_VERSION = 13;
 export const SAVE_STORAGE_KEY = "yautja-long-hunt.save";
-export const SAVE_MAX_SERIALIZED_BYTES = 1024 * 1024;
+export { SAVE_MAX_SERIALIZED_BYTES } from './systems/campaignSaveLimitsV1';
 const SAVE_EXPORT_FORMAT = "yautja-long-hunt.save-export";
 const FINAL_STORY_MISSION_ID: MissionId = "ruins-ancient-guardian";
 
@@ -1902,7 +1903,8 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   return { ...result,
     ...(reserveHuntIntakeHasProofV1(value) || reserveCaptureIntakeHasProofV2(value) ? { protectedReserveCaptureIntakeV1: true as const } : {}),
     ...(isRecord(value) && (value.biomaskCampaignV2 !== undefined ||
-      isRecord(value.reserveCaptureExpeditionV2) && value.reserveCaptureExpeditionV2.biomaskV3 !== undefined ||
+      isRecord(value.reserveCaptureExpeditionV2) && (value.reserveCaptureExpeditionV2.biomaskV3 !== undefined ||
+        value.reserveCaptureExpeditionV2.biomaskReconciliationV4 !== undefined) ||
       isRecord(value.spaceBoardingResumeV4) && isRecord(value.spaceBoardingResumeV4.configuration) &&
         value.spaceBoardingResumeV4.configuration.biomaskFlightV2 !== undefined) ? { protectedBiomaskCampaignV2: true as const } : {}) };
 }

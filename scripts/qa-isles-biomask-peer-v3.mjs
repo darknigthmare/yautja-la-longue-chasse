@@ -19,6 +19,8 @@ import {createIslesRoomServerV1} from './serve-isles-room-v1.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),out=resolve(root,process.env.ISLES_BIOMASK_PEER_OUTPUT??'production/biomask-lifecycle-v3/network-browser');
 const twoUi=process.env.ISLES_BIOMASK_TWO_UI==='1';
 const probeOnly=process.env.ISLES_BIOMASK_PROBE_ONLY==='1';
+const audioV4=process.env.ISLES_BIOMASK_AUDIO_V4==='1';
+if(audioV4&&(twoUi||probeOnly))throw Error('The V4 physical-audio recipe uses the production Node owner and one real browser.');
 await mkdir(out,{recursive:true});
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex'),sources={};
 const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/isles-biomask-peer-v3.fixture.tsx'],bundle:true,write:false,
@@ -48,7 +50,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(done=>server.listen(0,'127.0.0.1',done));
 const origin=`http://127.0.0.1:${server.address().port}`,service=await createIslesRoomServerV1({allowedOrigins:[origin],preyWanders:false});
 await stop();
-const ownerEntry='export * from "./app/game/isles/islesNetClientV1";export * from "./app/game/isles/islesBiomaskV1";export * from "./app/game/systems/biomaskLifecycleV1";';
+const ownerEntry='export * from "./app/game/isles/islesNetClientV1";export * from "./app/game/isles/islesBiomaskV1";export * from "./app/game/systems/biomaskLifecycleV1";export * from "./app/game/isles/islesBiomaskSfxV4";';
 const ownerBundle=await build({stdin:{contents:ownerEntry,resolveDir:root,loader:'ts'},bundle:true,write:false,platform:'node',format:'esm',logLevel:'silent'});
 const G=await import('data:text/javascript;base64,'+Buffer.from(ownerBundle.outputFiles[0].text).toString('base64'));
 for(const file of ['scripts/qa-isles-biomask-peer-v3.mjs','scripts/serve-isles-room-v1.mjs'])sources[file]=sha(readFileSync(resolve(root,file)));
@@ -64,7 +66,8 @@ const report={schema:1,startedAt:new Date().toISOString(),head,
     'Head contacts use the explicit QA adapter. Recovery positioning and the foreign-player attempt through the actual local command gate are declared arrangements after the walking check.',
     'The pure-copy probe uses a synthetic receipt object to compare clocks and pixels; it does not claim recorded audio playback.',
     'Software Chromium evidence does not establish target-device performance or artistic 1:1 fidelity.'],
-  sourceHashes:sources,bundleSha256:sha(js.contents),bundleBytes:js.contents.byteLength,ownerBundleSha256:sha(ownerBundle.outputFiles[0].contents),checks:[],captures:[],errors:[],warnings:[],audioCancellations:[]};
+  sourceHashes:sources,bundleSha256:sha(js.contents),bundleBytes:js.contents.byteLength,ownerBundleSha256:sha(ownerBundle.outputFiles[0].contents),checks:[],captures:[],errors:[],warnings:[],audioCancellations:[],
+  physicalAudioV4:audioV4?{scope:'Real owner lifecycle events through the production WebSocket clients/service and browser dispatcher, real GameAudio scene bus and native AudioContext source starts. Instrumentation delegates unchanged; no acoustic or film-fidelity claim.',events:[],playback:[]}:null};
 let browser,failure,reportedAssetCount=0,nodeClient,nodeTimer;const pages=[];
 report.memory=[];
 const memory=stage=>{const rows=execFileSync('ps',['-eo','rss,comm'],{encoding:'utf8'}).trim().split('\n').slice(1)
@@ -99,11 +102,28 @@ async function nodeOwnerScenario(page){
     nodeClient.sendPresentation({...frame,maskWorn:G.biomaskWornV1(session.item?.mask)});nodeClient.sendBiomask({world,paused,item:session.item});};
   const connect=async()=>{nodeClient=G.createIslesNetClientV1(room,'Jungle propriétaire Node',()=>{});await until(()=>nodeClient.status==='open','Node owner socket');
     actor={...actor,...nodeClient.spawn};publish();};
-  const advance=async seconds=>{for(let i=0;i<Math.round(seconds*60);i++){G.stepIslesBiomaskV1(session,1/60,input());await wait(1000/60);}publish();};
-  const command=type=>{const result=G.commandIslesBiomaskV1(session,{type},input());assert(result.accepted,`${type}: ${result.reason}`);publish();return result;};
+  const physicalEvents=result=>{
+    if(!audioV4)return;
+    const packet=G.islesBiomaskSfxEventV4(session,result.events,actor,{paused,groundAt:()=>0,appearance:profile.appearance});
+    if(packet){report.physicalAudioV4.events.push(packet);nodeClient.sendBiomaskSfx(packet);}
+  };
+  const advance=async seconds=>{for(let i=0;i<Math.round(seconds*60);i++){physicalEvents(G.stepIslesBiomaskV1(session,1/60,input()));await wait(1000/60);}publish();};
+  const command=type=>{const result=G.commandIslesBiomaskV1(session,{type},input());assert(result.accepted,`${type}: ${result.reason}`);publish();physicalEvents(result);return result;};
   await connect();nodeTimer=setInterval(publish,85);await peers(page);let owner=nodeClient.id;
   const remote=async()=>{const value=await snapshot(page);return value.peers.peers.find(peer=>peer.id===owner)?.view;};
   assert.equal((await remote()).profile.appearance.biomaskId,'jungle');
+  if(audioV4){
+    const visiblePoint=await page.evaluate(()=>{
+      const canvas=document.querySelector('[data-isles-play-v1] > canvas'),rect=canvas.getBoundingClientRect();
+      for(let y=Math.max(0,rect.top)+60;y<Math.min(innerHeight,rect.bottom)-10;y+=24)
+        for(let x=Math.max(0,rect.left)+12;x<Math.min(innerWidth,rect.right)-10;x+=24)
+          if(document.elementFromPoint(x,y)===canvas)return{x,y};
+      return null;
+    });
+    assert(visiblePoint,'an uncovered piece of the real game canvas accepts the audio-unlock gesture');
+    await page.mouse.click(visiblePoint.x,visiblePoint.y);
+    await page.waitForFunction(()=>window.__islesV1.remoteBiomaskAudio().peers.some(peer=>peer.ready));
+  }
   check('Two actual production clients exchange exact physical identity',{owner,observer:(await snapshot(page)).room.id,ownerRuntime:'Node NetClientV1',observerRuntime:'IslesModeV1 Chromium'});
   await shot(page,'01-observer-two-native-hunters');
   command('remove');await advance(.55);paused=true;publish();
@@ -112,6 +132,14 @@ async function nodeOwnerScenario(page){
   assert.equal((await snapshot(page)).visuals.find(v=>v.id===`remote:${owner}`).optics,0);
   await shot(page,'02-native-disconnected',`remote:${owner}`);const held=cloneItem(session.item);await advance(.25);assert.deepEqual(session.item,held);
   check('Confirmed source pause preserves the disconnected gesture and extinguishes remote electronics',{elapsed:held.mask.operation.elapsed});
+  if(audioV4){
+    const audio=await page.evaluate(()=>({stats:window.__islesV1.remoteBiomaskAudio(),playback:window.islesBiomaskPeerQaV3.audioProofV4()}));
+    assert(audio.stats.scheduled>0);assert.equal(audio.stats.active,0);
+    assert(audio.playback.some(play=>play.accepted&&play.nativeStarts>0&&play.states.every(state=>state==='running')&&
+      !play.mix.muted&&play.mix.master>0&&play.mix.effects>0));
+    assert(report.physicalAudioV4.events.some(packet=>packet.action==='events'&&packet.events.some(event=>event.type==='air-release')));
+    check('Remote disconnection starts real native WebAudio through GameAudio; source pause releases the voices',audio);
+  }
   await focus(page);await page.keyboard.press('KeyO');await page.waitForFunction(()=>window.__islesV1.biomask()?.mask.location==='stowed'&&!window.__islesV1.biomask()?.mask.operation);
   const observer=(await snapshot(page)).room.id;await until(()=>nodeClient.presentation(observer)?.biomask?.snapshot.item.mask.location==='stowed','observer public removal reaches owner');
   assert.deepEqual(session.item,held);check('Browser O completes the other player’s native gesture while the owner remains paused');
@@ -142,7 +170,7 @@ async function nodeOwnerScenario(page){
   command('equip');await advance(1.7);await page.waitForFunction(()=>{const m=window.__islesV1.remotePresentation().peers[0]?.view?.biomask?.snapshot.item?.mask;return m?.location==='worn'&&!m.operation;});
   await shot(page,'07-reconnected-owner-mask-equipped',`remote:${owner}`);
   check('A new owner session retains, recovers and equips its own saved piece with real Isles transitions',{retiredOwner:retired,owner});
-  G.damageIslesBiomaskV1(session,{hit:'head',amount:24},input());G.damageIslesBiomaskV1(session,{hit:'head',amount:24},input());await advance(1.8);
+  physicalEvents(G.damageIslesBiomaskV1(session,{hit:'head',amount:24},input()));physicalEvents(G.damageIslesBiomaskV1(session,{hit:'head',amount:24},input()));await advance(1.8);
   assert.equal(session.item.mask.condition,0);assert.equal(session.item.mask.location,'ground');
   await page.waitForFunction(()=>window.__islesV1.remotePresentation().peers[0]?.view?.biomask?.snapshot.item?.mask.condition===0);
   await page.waitForFunction(id=>window.__islesV1.nativeCapture(`remote-biomask:${id}`)!==null,owner);
@@ -153,6 +181,23 @@ async function nodeOwnerScenario(page){
   check('Declared head contacts replicate breakage; the observer’s real recovery command cannot take the owner’s piece',{entry:'QA call to the production command gate at a declared contact'});
   actor={...actor,...point};command('recover');await advance(.9);assert.equal(G.commandIslesBiomaskV1(session,{type:'equip'},input()).reason,'broken');
   paused=true;publish();await focus(page);await page.keyboard.press('Escape');
+  if(audioV4){
+    const atPause=await page.evaluate(()=>window.__islesV1.remoteBiomaskAudio());
+    assert.equal(atPause.active,0);await focus(page);await wait(450);
+    const resumed=await page.evaluate(()=>window.__islesV1.remoteBiomaskAudio());
+    assert.equal(resumed.scheduled,atPause.scheduled);assert.equal(resumed.active,0);
+    report.physicalAudioV4.playback=await page.evaluate(()=>window.islesBiomaskPeerQaV3.audioProofV4());
+    const publicTypes=report.physicalAudioV4.events.flatMap(packet=>packet.events?.map(event=>event.type)??[]);
+    assert(!publicTypes.includes('boot')&&!publicTypes.includes('failure'));
+    assert(publicTypes.includes('ground-impact')&&publicTypes.includes('pickup')&&publicTypes.includes('impact'));
+    check('Pause/resume replays no old physical audio and the emitted stream excludes private HUD boot/failure',{atPause,resumed,publicTypes});
+    // V3's isolated copy probe passed, while its busy-scene probe encountered
+    // Canvas backend/readback differences. Keep every pixel assertion below,
+    // but release the live WebGL scene before creating the symmetric pair.
+    await page.getByRole('button',{name:'Quitter',exact:true}).click();
+    await page.locator('[data-isles-hub-v1]').waitFor();
+    report.physicalAudioV4.copyProbeAfterSceneUnmount=true;
+  }
   const {normalGround,nativeGround:unusedNative,...pure}=await page.evaluate(([mask,profile])=>window.islesBiomaskPeerQaV3.pureCopyProbe(mask,profile),[dropped.mask,profile]);
   report.pureCopyProbe=pure;
   assert(unusedNative.startsWith('data:image/png;'));const originalHash=sha(Buffer.from(normalGround.split(',')[1],'base64'));assert.equal(originalHash,ground.hash);
@@ -182,7 +227,7 @@ try{
     }});
     page.on('console',message=>{if(message.type()==='error')report.errors.push({page:id,error:message.text()});else if(message.type()==='warning')report.warnings.push({page:id,error:message.text()});});
     page.on('requestfailed',request=>{if(new URL(request.url()).pathname.startsWith('/audio/'))report.audioCancellations.push({page:id,error:request.failure()?.errorText});});
-    await page.goto(`${origin}/?hunter=${id}&room=${encodeURIComponent(room)}`);console.log(`Loaded hub ${id}`);memory(`hub-${id}`);
+    await page.goto(`${origin}/?hunter=${id}&room=${encodeURIComponent(room)}${audioV4?'&audioV4=1':''}`);console.log(`Loaded hub ${id}`);memory(`hub-${id}`);
     if(!probeOnly){await start(page);memory(`native-${id}`);console.log(`Native local client ${id} ready`);}
   }
   if(probeOnly){

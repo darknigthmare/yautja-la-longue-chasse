@@ -133,6 +133,7 @@ function captureWrapper(h) {
     shipReceiptV161: source.load('app/game/systems/shipReceiptV161.ts').shipReceiptV161,
     reserveCaptureExpeditionSceneV2: harness.api.reserveCaptureExpeditionSceneV2,
     reserveCaptureBiomaskEntryIssueV3: source.load('app/game/systems/biomaskReserveEntryV3.ts').reserveCaptureBiomaskEntryIssueV3,
+    previewReserveCaptureBiomaskReconciliationV4: source.load('app/game/systems/biomaskReserveReconciliationV4.ts').previewReserveCaptureBiomaskReconciliationV4,
     mimicryCapturedGoalsV276: source.load('app/game/systems/mimicryCapturedGoalsV276.ts').mimicryCapturedGoalsV276,
   };
   const component = new Function(...Object.keys(env), code)(...Object.values(env));

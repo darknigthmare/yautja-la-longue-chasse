@@ -385,6 +385,7 @@ export function biomaskLifecycleSfxV1(event: { type: string }): BiomaskSfxIdV1 |
   const sounds: Readonly<Record<string, BiomaskSfxIdV1>> = {
     'seal-release': 'mask-unlatch', 'air-release': 'mask-air-release', attach: 'mask-seat',
     connect: 'mask-connect', boot: 'mask-boot', 'ground-impact': 'mask-ground',
+    'ground-damage': 'mask-damage', 'ground-failure': 'mask-ground',
     impact: 'mask-damage', failure: 'mask-failure', detach: 'mask-handle', stow: 'mask-handle', pickup: 'mask-handle',
   };
   return Object.hasOwn(sounds, event.type) ? sounds[event.type] : null;

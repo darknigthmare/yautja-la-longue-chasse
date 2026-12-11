@@ -1,0 +1,2140 @@
+✖ explicit unplayed capture adoption keeps37 and mounts only after the actual durable owner confirms (307.227908ms)
+✖ explicit snapshot100 capture adoption keeps37 and mounts only after the actual durable owner confirms (227.642572ms)
+✖ a stable ground mask keeps its exact coordinates and opaque native fields while the source archive remains immutable (228.409148ms)
+✖ a worn positive snapshot reconciled to zero uses the real V1 failure gesture and its recorded body position (221.742688ms)
+✖ an unplayed old departure reconciled to zero seeds the already broken shell as stowed (372.167626ms)
+✖ real quota failure keeps the original host blocked and retries the same adoption once (253.083674ms)
+✖ real readback failure keeps the original host blocked and retries the same adoption once (239.245057ms)
+✔ stale or foreign choices and writer-tampered source receipts are refused without changing the saved bytes (228.834039ms)
+✔ excluded lost keeps the historical source unchanged (92.787768ms)
+✔ excluded other identity keeps the historical source unchanged (95.993383ms)
+✔ excluded interrupted gesture keeps the historical source unchanged (94.853295ms)
+✔ excluded opaque mask keeps the historical source unchanged (93.360457ms)
+✔ excluded future registry keeps the historical source unchanged (91.081099ms)
+✔ excluded absent object keeps the historical source unchanged (95.931451ms)
+✔ oversized immutable-source preservation is refused before retaining a candidate or performing any write (243.587568ms)
+✖ corrupt and future adoption receipts remain protected at the real importer (292.112867ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 8
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12716.231144
+
+✖ failing tests:
+
+test at tests/biomask-reserve-reconciliation-v4.test.mjs:57:42
+✖ explicit unplayed capture adoption keeps37 and mounts only after the actual durable owner confirms (307.227908ms)
+  AssertionError [ERR_ASSERTION]: L’enregistrement de cette expédition attend sa confirmation. Réessaie la même opération avant de reprendre ou de quitter.
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-reserve-reconciliation-v4.test.mjs:66:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/biomask-reserve-reconciliation-v4.test.mjs:57:42
+✖ explicit snapshot100 capture adoption keeps37 and mounts only after the actual durable owner confirms (227.642572ms)
+  AssertionError [ERR_ASSERTION]: L’enregistrement de cette expédition attend sa confirmation. Réessaie la même opération avant de reprendre ou de quitter.
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-reserve-reconciliation-v4.test.mjs:66:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/biomask-reserve-reconciliation-v4.test.mjs:86:1
+✖ a stable ground mask keeps its exact coordinates and opaque native fields while the source archive remains immutable (228.409148ms)
+  AssertionError [ERR_ASSERTION]: L’enregistrement de cette expédition attend sa confirmation. Réessaie la même opération avant de reprendre ou de quitter.
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-reserve-reconciliation-v4.test.mjs:91:39)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/biomask-reserve-reconciliation-v4.test.mjs:109:1
+✖ a worn positive snapshot reconciled to zero uses the real V1 failure gesture and its recorded body position (221.742688ms)
+  AssertionError [ERR_ASSERTION]: L’enregistrement de cette expédition attend sa confirmation. Réessaie la même opération avant de reprendre ou de quitter.
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-reserve-reconciliation-v4.test.mjs:116:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/biomask-reserve-reconciliation-v4.test.mjs:123:1
+✖ an unplayed old departure reconciled to zero seeds the already broken shell as stowed (372.167626ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(h.actions.reconcileCaptureBiomaskV4(p.command))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-reserve-reconciliation-v4.test.mjs:125:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/biomask-reserve-reconciliation-v4.test.mjs:130:44
+✖ real quota failure keeps the original host blocked and retries the same adoption once (253.083674ms)
+  AssertionError [ERR_ASSERTION]: L’enregistrement de cette expédition attend sa confirmation. Réessaie la même opération avant de reprendre ou de quitter.
+  + actual - expected
+  
+  + {
+  +   command: {
+  +     commandId: 'capture-mask-reconcile:1:2:2:e5uk34',
+  +     expectedCondition: 37,
+  +     expectedLedgerRevision: 2,
+  +     expectedRevision: 2,
+  +     expectedSnapshotChecksum: 'e5uk34',
+  +     maskId: 'jungle',
+  +     ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +     runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +     type: 'reconcile-biomask-v4'
+  +   },
+  +   commandKey: '{"type":"reconcile-biomask-v4","commandId":"capture-mask-reconcile:1:2:2:e5uk34","ownerCreatedAt":"2026-12-09T15:00:00.000Z","runId":"reserve-capture:2026-12-09T15:00:00.000Z:1","expectedRevision":2,"expectedLedgerRevision":2,"expectedSnapshotChecksum":"e5uk34","maskId":"jungle","expectedCondition":37}',
+  +   message: 'Reprise confirmée à 37 % d’intégrité. L’archive d’origine est conservée.',
+  +   update: {
+  +     biomaskCampaignV2: {
+  +       activeSortie: {
+  +         flight: {
+  +           lease: {
+  +             missionId: 'jungle-vey',
+  +             ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +             runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +             serial: 2
+  +           },
+  +           maskId: 'jungle',
+  +           seed: {
+  +             condition: 37,
+  +             ground: null,
+  +             location: 'worn',
+  +             maskId: 'jungle',
+  +             operation: null,
+  +             version: 1
+  +           },
+  +           version: 2
+  +         },
+  +         latest: {
+  +           lease: {
+  +             missionId: 'jungle-vey',
+  +             ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +             runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +             serial: 2
+  +           },
+  +           runtime: {
+  +             condition: 37,
+  +             ground: null,
+  +             location: 'worn',
+  +             maskId: 'jungle',
+  +             operation: null,
+  +             version: 1
+  +           },
+  +           sequence: 0,
+  +           version: 2
+  +         }
+  +       },
+  +       lastReturn: {
+  +         forfeited: false,
+  +         report: {
+  +           lease: {
+  +             missionId: 'jungle-vey',
+  +             ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +             runId: 'earlier-proven-sortie',
+  +             serial: 1
+  +           },
+  +           outcome: 'extracted',
+  +           runtime: {
+  +             condition: 37,
+  +             ground: null,
+  +             location: 'worn',
+  +             maskId: 'jungle',
+  +             operation: null,
+  +             version: 1
+  +           },
+  +           sequence: 1,
+  +           version: 2
+  +         }
+  +       },
+  +       lastWorkshop: null,
+  +       nextSortieSerial: 3,
+  +       ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +       pieces: [
+  +         {
+  +           condition: 37,
+  +           disposition: 'carried',
+  +           maskId: 'jungle'
+  +         }
+  +       ],
+  +       revision: 3,
+  +       version: 2
+  +     },
+  +     reserveCaptureExpeditionV2: {
+  +       biomaskReconciliationV4: {
+  +         appliedRevision: 3,
+  +         command: {
+  +           commandId: 'capture-mask-reconcile:1:2:2:e5uk34',
+  +           expectedCondition: 37,
+  +           expectedLedgerRevision: 2,
+  +           expectedRevision: 2,
+  +           expectedSnapshotChecksum: 'e5uk34',
+  +           maskId: 'jungle',
+  +           ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +           runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +           type: 'reconcile-biomask-v4'
+  +         },
+  +         registryCondition: 37,
+  +         sourceSnapshot: {
+  +           checkpoint: {
+  +             aiBrains: {
+  +               'capture-quarry:1:1': {
+  +                 agentId: 'capture-quarry:1:1',
+  +                 alertedAllyIds: [],
+  +                 coordinationEpoch: 0,
+  +                 coverId: null,
+  +                 lastKnownTarget: null,
+  +                 lostContactSeconds: 0,
+  +                 mode: 'patrol',
+  +                 morale: 0.82,
+  +                 role: 'beast',
+  +                 searchDirection: -1,
+  +                 suspicion: 0,
+  +                 timeInMode: 0
+  +               }
+  +             },
+  +             arsenal: {
+  +               activeEffects: [],
+  +               difficultyId: 'hunter',
+  +               elapsedSeconds: 0,
+  +               schemaVersion: 1,
+  +               sequence: 0,
+  +               slots: [
+  +                 {
+  +                   charges: 3,
+  +                   cooldownRemainingSeconds: 0,
+  +                   gearId: 'motion-sensor',
+  +                   maxCharges: 3,
+  +                   slotIndex: 0,
+  +                   upgradeLevel: 0
+  +                 },
+  +                 {
+  +                   charges: 4,
+  +                   cooldownRemainingSeconds: 0,
+  +                   gearId: 'netgun',
+  +                   maxCharges: 4,
+  +                   slotIndex: 1,
+  +                   upgradeLevel: 0
+  +                 }
+  +               ]
+  +             },
+  +             boardingCaptivesV10: [],
+  +             boss: {
+  +               active: false,
+  +               alive: true,
+  +               archetype: 'boss-jungle-vey',
+  +               attackCooldown: 1.5,
+  +               boss: true,
+  +               damage: 0,
+  +               deathAnimation: 0,
+  +               facing: -1,
+  +               factionId: 'coordination:human',
+  +               health: 600,
+  +               height: 154,
+  +               hitFlash: 0,
+  +               hitStunSeconds: 0,
+  +               id: 'mission-boss',
+  +               kind: 'human',
+  +               knockbackRestY: 470,
+  +               knockbackVelocityX: 0,
+  +               knockbackVelocityY: 0,
+  +               lastTrackAt: 0,
+  +               lastTrackX: 6914.4,
+  +               maxHealth: 600,
+  +               moveSpeed: 145,
+  +               patrolLeft: 6210,
+  +               patrolRight: 7574,
+  +               pendingAttackId: null,
+  +               restrainedUntil: 0,
+  +               scanned: false,
+  +               telegraph: 0,
+  +               velocityX: 0,
+  +               waveActivationAt: null,
+  +               width: 106,
+  +               x: 6914.4,
+  +               y: 470
+  +             },
+  +             bossDefeatedAt: null,
+  +             bossHitPillar: false,
+  +             bossMechanics: {
+  +               attackCooldownSeconds: 1.2,
+  +               duelExposureSeconds: 0,
+  +               elapsedSeconds: 0,
+  +               flareCharges: 4,
+  +               lostLineOfSightSeconds: 0,
+  +               missionId: 'jungle-vey',
+  +               mudCamouflage: 0,
+  +               phaseElapsedSeconds: 0,
+  +               phaseId: 'vey-hunt',
+  +               reinforcementsCalled: false,
+  +               sequence: 0
+  +             },
+  +             bossThermalVisibility: 1,
+  +             bossVulnerabilityMultiplier: 1,
+  +             brokenPillarIds: [],
+  +             completedObjectives: [],
+  +             customLevelV1: {
+  +               fingerprint: '3871461cabace6be',
+  +               id: 'reserve-capture-expedition-v2-1'
+  +             },
+  +             damageTaken: 0,
+  +             disabledConsoleId: null,
+  +             dropShip: null,
+  +             ecologySpawnIndex: 0,
+  +             ecosystem: {
+  +               cursor: 0,
+  +               elapsed: 0,
+  +               events: [],
+  +               nextScanAt: 0,
+  +               pendingRadios: [],
+  +               reactions: [],
+  +               receipts: [],
+  +               runId: 'jungle-vey:1',
+  +               version: 1,
+  +               zones: []
+  +             },
+  +             elapsed: 0,
+  +             enemies: [
+  +               {
+  +                 active: true,
+  +                 alive: true,
+  +                 archetype: 'oseris-iv--amber-jaw-stalker',
+  +                 attackCooldown: 1.1849999999999996,
+  +                 boss: false,
+  +                 damage: 8.16,
+  +                 deathAnimation: 0,
+  +                 facing: -1,
+  +                 factionId: 'coordination:fauna:oseris-iv--amber-jaw-stalker',
+  +                 health: 61.04999999999999,
+  +                 height: 89,
+  +                 hitFlash: 0,
+  +                 hitStunSeconds: 0,
+  +                 id: 'capture-quarry:1:1',
+  +                 kind: 'beast',
+  +                 knockbackRestY: 535,
+  +                 knockbackVelocityX: 0,
+  +                 knockbackVelocityY: 0,
+  +                 lastTrackAt: 0,
+  +                 lastTrackX: 925,
+  +                 maxHealth: 61.04999999999999,
+  +                 moveSpeed: 127.5,
+  +                 patrolLeft: 645,
+  +                 patrolRight: 1325,
+  +                 pendingAttackId: null,
+  +                 restrainedUntil: 0,
+  +                 scanned: false,
+  +                 telegraph: 0,
+  +                 velocityX: 0,
+  +                 waveActivationAt: null,
+  +                 width: 106,
+  +                 x: 925,
+  +                 y: 535
+  +               }
+  +             ],
+  +             energyWeaponsLocked: false,
+  +             exploration: {
+  +               abilityIds: [],
+  +               discoveredRoomIds: [],
+  +               openedGateIds: [],
+  +               secretIds: []
+  +             },
+  +             honor: 0,
+  +             honorEvents: [],
+  +             huntRites: {
+  +               awareness: 0,
+  +               carryingCorpseId: null,
+  +               completedEventIds: [],
+  +               corpses: [],
+  +               elapsed: 0,
+  +               fear: 0,
+  +               honorDelta: 0,
+  +               missionId: 'jungle-vey',
+  +               operation: null,
+  +               runId: 'jungle-vey:1',
+  +               specimensV112: [],
+  +               stashedSpecimensV112: [],
+  +               version: 1
+  +             },
+  +             insertion: {
+  +               alertedIds: [],
+  +               companions: [],
+  +               origin: {
+  +                 x: 261,
+  +                 y: 624
+  +               },
+  +               patrolIds: [],
+  +               plan: {
+  +                 method: 'ship',
+  +                 team: 'solo',
+  +                 version: 1
+  +               },
+  +               runId: 'jungle-vey:1',
+  +               searchUntil: 35,
+  +               version: 1
+  +             },
+  +             kills: 0,
+  +             mimicryProgramV275: {
+  +               'audio-decoy': {
+  +                 clipId: 'yautja-click',
+  +                 placement: 'throw',
+  +                 trigger: 'proximity'
+  +               },
+  +               snare: {
+  +                 clipId: 'yautja-click',
+  +                 placement: 'throw',
+  +                 trigger: 'proximity'
+  +               },
+  +               version: 1
+  +             },
+  +             motionSensorsV275: [],
+  +             mud: {
+  +               cloakShimmer: 0.08,
+  +               coating: 0,
+  +               footprintMultiplier: 0.15,
+  +               scentMultiplier: 1,
+  +               thermalVisibility: 1,
+  +               wetness: 0
+  +             },
+  +             nextProjectileId: 1,
+  +             nextSignalId: 1,
+  +             noiseEvents: [],
+  +             phase: 'target',
+  +             player: {
+  +               activeWeaponSlot: 1,
+  +               aerialBoostUsed: false,
+  +               aimAngle: 0,
+  +               aimPoint: {
+  +                 x: 650,
+  +                 y: 534
+  +               },
+  +               aiming: false,
+  +               attackFlash: 0,
+  +               biomaskV1: {
+  +                 condition: 100,
+  +                 ground: null,
+  +                 location: 'worn',
+  +                 maskId: 'jungle',
+  +                 operation: null,
+  +                 version: 1
+  +               },
+  +               bladeExtension: 0,
+  +               canopySwing: null,
+  +               climbGripExhausted: false,
+  +               climbReattachSeconds: 0,
+  +               climbZoneId: null,
+  +               climbing: false,
+  +               cloaked: false,
+  +               dreadAngles: [
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0
+  +               ],
+  +               dreadVelocities: [
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0
+  +               ],
+  +               energy: 100,
+  +               facing: -1,
+  +               gauntletOpen: 0,
+  +               grounded: true,
+  +               healCooldown: 0,
+  +               health: 160,
+  +               height: 116,
+  +               invulnerability: 0,
+  +               maskOn: true,
+  +               maxEnergy: 100,
+  +               maxHealth: 160,
+  +               maxStamina: 100,
+  +               medicomps: 3,
+  +               melee: {
+  +                 actionKind: 'light',
+  +                 actionSequence: 0,
+  +                 buffered: false,
+  +                 comboIndex: 0,
+  +                 defenseCooldownSeconds: 0,
+  +                 defensePhase: 'neutral',
+  +                 defenseRemainingSeconds: 0,
+  +                 dodgeDirection: 1,
+  +                 facing: 1,
+  +                 hitTargetIds: [],
+  +                 lockedTargetId: null,
+  +                 parryConsumed: false,
+  +                 phase: 'idle',
+  +                 phaseRemainingSeconds: 0,
+  +                 profile: null,
+  +                 queuedFacing: 1,
+  +                 queuedProfile: null,
+  +                 riposte: null
+  +               },
+  +               meleeCooldown: 0,
+  +               previousY: 508,
+  +               scanCooldown: 0,
+  +               stamina: 100,
+  +               velocityX: 0,
+  +               velocityY: 0,
+  +               weaponAmmo: [
+  +                 1,
+  +                 -1
+  +               ],
+  +               weaponAmmoLimitsV275: [
+  +                 1,
+  +                 -1
+  +               ],
+  +               weaponChargeSeconds: 0,
+  +               weaponCooldown: 0,
+  +               width: 72,
+  +               x: 225,
+  +               y: 508
+  +             },
+  +             playerUsedEnergyWeapon: false,
+  +             playerUsedRangedWeapon: false,
+  +             preyEscapeCountV1: 0,
+  +             preyFlightV1: null,
+  +             preyReengagedV1: false,
+  +             projectiles: [],
+  +             purgeConsoleNodes: [],
+  +             rangedBossViolation: false,
+  +             recoveryNodes: [],
+  +             regularTrophyDropId: null,
+  +             regularTrophyDrops: [],
+  +             reserveCaptureV2: {
+  +               config: {
+  +                 actorId: 'capture-quarry:1:1',
+  +                 capacity: 1,
+  +                 generation: 1,
+  +                 origin: 'Oseris-IV',
+  +                 ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +                 profileDefinitionId: 'oseris-iv--amber-jaw-stalker',
+  +                 profileSource: 'hunt-ecology-v8',
+  +                 sourceBatch: 1,
+  +                 sourceLocationId: 'oseris-iv',
+  +                 sourceRunId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +                 version: 2
+  +               },
+  +               hostility: null,
+  +               net: null,
+  +               secure: null,
+  +               version: 2
+  +             },
+  +             retreatRequestedV1: false,
+  +             riteOperationDamageStart: null,
+  +             scanNodes: [],
+  +             scans: 0,
+  +             scentNodes: [],
+  +             secondWindUsed: false,
+  +             spawnedWaves: [],
+  +             supportKills: 0,
+  +             tracks: [],
+  +             traps: [],
+  +             trophyCarried: false,
+  +             trophyClaim: null,
+  +             trophyClaimedAt: null,
+  +             trophyExtracting: false,
+  +             trophyExtraction: 0,
+  +             trophyQuality: null,
+  +             trophyRitual: null,
+  +             trophyVictory: null,
+  +             visitedScreenIds: [
+  +               'jungle-lisiere'
+  +             ]
+  +           },
+  +           checksum: 'e5uk34',
+  +           nextCheckpointIndex: 0,
+  +           version: 1
+  +         },
+  +         version: 4
+  +       },
+  +       biomaskV3: {
+  +         appearance: {
+  +           armorStyleId: 'classic',
+  +           armorTintId: 'bronze',
+  +           biomaskId: 'jungle',
+  +           bodyMorphId: 'classic',
+  +           chromaticsV113: {
+  +             armorDecalId: null,
+  +             armorHex: null,
+  +             armorMaterialId: null,
+  +             bodyDecalId: null,
+  +             dreadHex: null,
+  +             dreadMaterialId: null,
+  +             faceDecalId: null,
+  +             maskDecalId: null,
+  +             maskHex: null,
+  +             maskMaterialId: null,
+  +             maskOriginId: null,
+  +             outfitHex: null,
+  +             outfitMaterialId: null,
+  +             skinHex: null,
+  +             skinMaterialId: null
+  +           },
+  +           dreadStyleId: 'classic',
+  +           dreadTintId: 'obsidian',
+  +           headStyleId: 'reference',
+  +           laserColorId: 'crimson',
+  +           presetId: 'jungle-hunter',
+  +           skinId: 'ochre-mottle',
+  +           trophyAdornmentId: 'skull-spine'
+  +         },
+  +         flight: {
+  +           lease: {
+  +             missionId: 'jungle-vey',
+  +             ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +             runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +             serial: 2
+  +           },
+  +           maskId: 'jungle',
+  +           seed: {
+  +             condition: 37,
+  +             ground: null,
+  +             location: 'worn',
+  +             maskId: 'jungle',
+  +             operation: null,
+  +             version: 1
+  +           },
+  +           version: 2
+  +         },
+  +         terminal: null,
+  +         version: 3
+  +       },
+  +       config: {
+  +         actorId: 'capture-quarry:1:1',
+  +         capacity: 1,
+  +         generation: 1,
+  +         origin: 'Oseris-IV',
+  +         ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +         profileDefinitionId: 'oseris-iv--amber-jaw-stalker',
+  +         profileSource: 'hunt-ecology-v8',
+  +         sourceBatch: 1,
+  +         sourceLocationId: 'oseris-iv',
+  +         sourceRunId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +         version: 2
+  +       },
+  +       elapsed: 0,
+  +       lastCommand: {
+  +         commandId: 'capture-mask-reconcile:1:2:2:e5uk34',
+  +         expectedRevision: 2,
+  +         type: 'reconcile-biomask-v4'
+  +       },
+  +       loadout: {
+  +         armorId: 'hunter',
+  +         gearIds: [
+  +           'motion-sensor',
+  +           'netgun'
+  +         ],
+  +         weaponIds: [
+  +           'combistick',
+  +           'plasma-caster'
+  +         ]
+  +       },
+  +       outcome: null,
+  +       ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +       pendingDelivery: null,
+  +       recoveryV2: {
+  +         departedAt: '2026-12-11T01:02:11.944Z',
+  +         dossierRevision: 0,
+  +         mode: 'standard',
+  +         moveSpeedMultiplier: 1,
+  +         version: 2
+  +       },
+  +       retryCheckpoint: null,
+  +       returnReportV2: null,
+  +       revision: 3,
+  +       snapshot: {
+  +         checkpoint: {
+  +           aiBrains: {
+  +             'capture-quarry:1:1': {
+  +               agentId: 'capture-quarry:1:1',
+  +               alertedAllyIds: [],
+  +               coordinationEpoch: 0,
+  +               coverId: null,
+  +               lastKnownTarget: null,
+  +               lostContactSeconds: 0,
+  +               mode: 'patrol',
+  +               morale: 0.82,
+  +               role: 'beast',
+  +               searchDirection: -1,
+  +               suspicion: 0,
+  +               timeInMode: 0
+  +             }
+  +           },
+  +           arsenal: {
+  +             activeEffects: [],
+  +             difficultyId: 'hunter',
+  +             elapsedSeconds: 0,
+  +             schemaVersion: 1,
+  +             sequence: 0,
+  +             slots: [
+  +               {
+  +                 charges: 3,
+  +                 cooldownRemainingSeconds: 0,
+  +                 gearId: 'motion-sensor',
+  +                 maxCharges: 3,
+  +                 slotIndex: 0,
+  +                 upgradeLevel: 0
+  +               },
+  +               {
+  +                 charges: 4,
+  +                 cooldownRemainingSeconds: 0,
+  +                 gearId: 'netgun',
+  +                 maxCharges: 4,
+  +                 slotIndex: 1,
+  +                 upgradeLevel: 0
+  +               }
+  +             ]
+  +           },
+  +           biomaskFlightV2: {
+  +             lease: {
+  +               missionId: 'jungle-vey',
+  +               ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +               runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +               serial: 2
+  +             },
+  +             maskId: 'jungle',
+  +             seed: {
+  +               condition: 37,
+  +               ground: null,
+  +               location: 'worn',
+  +               maskId: 'jungle',
+  +               operation: null,
+  +               version: 1
+  +             },
+  +             version: 2
+  +           },
+  +           boardingCaptivesV10: [],
+  +           boss: {
+  +             active: false,
+  +             alive: true,
+  +             archetype: 'boss-jungle-vey',
+  +             attackCooldown: 1.5,
+  +             boss: true,
+  +             damage: 0,
+  +             deathAnimation: 0,
+  +             facing: -1,
+  +             factionId: 'coordination:human',
+  +             health: 600,
+  +             height: 154,
+  +             hitFlash: 0,
+  +             hitStunSeconds: 0,
+  +             id: 'mission-boss',
+  +             kind: 'human',
+  +             knockbackRestY: 470,
+  +             knockbackVelocityX: 0,
+  +             knockbackVelocityY: 0,
+  +             lastTrackAt: 0,
+  +             lastTrackX: 6914.4,
+  +             maxHealth: 600,
+  +             moveSpeed: 145,
+  +             patrolLeft: 6210,
+  +             patrolRight: 7574,
+  +             pendingAttackId: null,
+  +             restrainedUntil: 0,
+  +             scanned: false,
+  +             telegraph: 0,
+  +             velocityX: 0,
+  +             waveActivationAt: null,
+  +             width: 106,
+  +             x: 6914.4,
+  +             y: 470
+  +           },
+  +           bossDefeatedAt: null,
+  +           bossHitPillar: false,
+  +           bossMechanics: {
+  +             attackCooldownSeconds: 1.2,
+  +             duelExposureSeconds: 0,
+  +             elapsedSeconds: 0,
+  +             flareCharges: 4,
+  +             lostLineOfSightSeconds: 0,
+  +             missionId: 'jungle-vey',
+  +             mudCamouflage: 0,
+  +             phaseElapsedSeconds: 0,
+  +             phaseId: 'vey-hunt',
+  +             reinforcementsCalled: false,
+  +             sequence: 0
+  +           },
+  +           bossThermalVisibility: 1,
+  +           bossVulnerabilityMultiplier: 1,
+  +           brokenPillarIds: [],
+  +           completedObjectives: [],
+  +           customLevelV1: {
+  +             fingerprint: '3871461cabace6be',
+  +             id: 'reserve-capture-expedition-v2-1'
+  +           },
+  +           damageTaken: 0,
+  +           disabledConsoleId: null,
+  +           dropShip: null,
+  +           ecologySpawnIndex: 0,
+  +           ecosystem: {
+  +             cursor: 0,
+  +             elapsed: 0,
+  +             events: [],
+  +             nextScanAt: 0,
+  +             pendingRadios: [],
+  +             reactions: [],
+  +             receipts: [],
+  +             runId: 'jungle-vey:1',
+  +             version: 1,
+  +             zones: []
+  +           },
+  +           elapsed: 0,
+  +           enemies: [
+  +             {
+  +               active: true,
+  +               alive: true,
+  +               archetype: 'oseris-iv--amber-jaw-stalker',
+  +               attackCooldown: 1.1849999999999996,
+  +               boss: false,
+  +               damage: 8.16,
+  +               deathAnimation: 0,
+  +               facing: -1,
+  +               factionId: 'coordination:fauna:oseris-iv--amber-jaw-stalker',
+  +               health: 61.04999999999999,
+  +               height: 89,
+  +               hitFlash: 0,
+  +               hitStunSeconds: 0,
+  +               id: 'capture-quarry:1:1',
+  +               kind: 'beast',
+  +               knockbackRestY: 535,
+  +               knockbackVelocityX: 0,
+  +               knockbackVelocityY: 0,
+  +               lastTrackAt: 0,
+  +               lastTrackX: 925,
+  +               maxHealth: 61.04999999999999,
+  +               moveSpeed: 127.5,
+  +               patrolLeft: 645,
+  +               patrolRight: 1325,
+  +               pendingAttackId: null,
+  +               restrainedUntil: 0,
+  +               scanned: false,
+  +               telegraph: 0,
+  +               velocityX: 0,
+  +               waveActivationAt: null,
+  +               width: 106,
+  +               x: 925,
+  +               y: 535
+  +             }
+  +           ],
+  +           energyWeaponsLocked: false,
+  +           exploration: {
+  +             abilityIds: [],
+  +             discoveredRoomIds: [],
+  +             openedGateIds: [],
+  +             secretIds: []
+  +           },
+  +           honor: 0,
+  +           honorEvents: [],
+  +           huntRites: {
+  +             awareness: 0,
+  +             carryingCorpseId: null,
+  +             completedEventIds: [],
+  +             corpses: [],
+  +             elapsed: 0,
+  +             fear: 0,
+  +             honorDelta: 0,
+  +             missionId: 'jungle-vey',
+  +             operation: null,
+  +             runId: 'jungle-vey:1',
+  +             specimensV112: [],
+  +             stashedSpecimensV112: [],
+  +             version: 1
+  +           },
+  +           insertion: {
+  +             alertedIds: [],
+  +             companions: [],
+  +             origin: {
+  +               x: 261,
+  +               y: 624
+  +             },
+  +             patrolIds: [],
+  +             plan: {
+  +               method: 'ship',
+  +               team: 'solo',
+  +               version: 1
+  +             },
+  +             runId: 'jungle-vey:1',
+  +             searchUntil: 35,
+  +             version: 1
+  +           },
+  +           kills: 0,
+  +           mimicryProgramV275: {
+  +             'audio-decoy': {
+  +               clipId: 'yautja-click',
+  +               placement: 'throw',
+  +               trigger: 'proximity'
+  +             },
+  +             snare: {
+  +               clipId: 'yautja-click',
+  +               placement: 'throw',
+  +               trigger: 'proximity'
+  +             },
+  +             version: 1
+  +           },
+  +           motionSensorsV275: [],
+  +           mud: {
+  +             cloakShimmer: 0.08,
+  +             coating: 0,
+  +             footprintMultiplier: 0.15,
+  +             scentMultiplier: 1,
+  +             thermalVisibility: 1,
+  +             wetness: 0
+  +           },
+  +           nextProjectileId: 1,
+  +           nextSignalId: 1,
+  +           noiseEvents: [],
+  +           phase: 'target',
+  +           player: {
+  +             activeWeaponSlot: 1,
+  +             aerialBoostUsed: false,
+  +             aimAngle: 0,
+  +             aimPoint: {
+  +               x: 650,
+  +               y: 534
+  +             },
+  +             aiming: false,
+  +             attackFlash: 0,
+  +             biomaskV1: {
+  +               condition: 37,
+  +               ground: null,
+  +               location: 'worn',
+  +               maskId: 'jungle',
+  +               operation: null,
+  +               version: 1
+  +             },
+  +             bladeExtension: 0,
+  +             canopySwing: null,
+  +             climbGripExhausted: false,
+  +             climbReattachSeconds: 0,
+  +             climbZoneId: null,
+  +             climbing: false,
+  +             cloaked: false,
+  +             dreadAngles: [
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0
+  +             ],
+  +             dreadVelocities: [
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0
+  +             ],
+  +             energy: 100,
+  +             facing: -1,
+  +             gauntletOpen: 0,
+  +             grounded: true,
+  +             healCooldown: 0,
+  +             health: 160,
+  +             height: 116,
+  +             invulnerability: 0,
+  +             maskOn: true,
+  +             maxEnergy: 100,
+  +             maxHealth: 160,
+  +             maxStamina: 100,
+  +             medicomps: 3,
+  +             melee: {
+  +               actionKind: 'light',
+  +               actionSequence: 0,
+  +               buffered: false,
+  +               comboIndex: 0,
+  +               defenseCooldownSeconds: 0,
+  +               defensePhase: 'neutral',
+  +               defenseRemainingSeconds: 0,
+  +               dodgeDirection: 1,
+  +               facing: 1,
+  +               hitTargetIds: [],
+  +               lockedTargetId: null,
+  +               parryConsumed: false,
+  +               phase: 'idle',
+  +               phaseRemainingSeconds: 0,
+  +               profile: null,
+  +               queuedFacing: 1,
+  +               queuedProfile: null,
+  +               riposte: null
+  +             },
+  +             meleeCooldown: 0,
+  +             previousY: 508,
+  +             scanCooldown: 0,
+  +             stamina: 100,
+  +             velocityX: 0,
+  +             velocityY: 0,
+  +             weaponAmmo: [
+  +               1,
+  +               -1
+  +             ],
+  +             weaponAmmoLimitsV275: [
+  +               1,
+  +               -1
+  +             ],
+  +             weaponChargeSeconds: 0,
+  +             weaponCooldown: 0,
+  +             width: 72,
+  +             x: 225,
+  +             y: 508
+  +           },
+  +           playerUsedEnergyWeapon: false,
+  +           playerUsedRangedWeapon: false,
+  +           preyEscapeCountV1: 0,
+  +           preyFlightV1: null,
+  +           preyReengagedV1: false,
+  +           projectiles: [],
+  +           purgeConsoleNodes: [],
+  +           rangedBossViolation: false,
+  +           recoveryNodes: [],
+  +           regularTrophyDropId: null,
+  +           regularTrophyDrops: [],
+  +           reserveCaptureV2: {
+  +             config: {
+  +               actorId: 'capture-quarry:1:1',
+  +               capacity: 1,
+  +               generation: 1,
+  +               origin: 'Oseris-IV',
+  +               ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +               profileDefinitionId: 'oseris-iv--amber-jaw-stalker',
+  +               profileSource: 'hunt-ecology-v8',
+  +               sourceBatch: 1,
+  +               sourceLocationId: 'oseris-iv',
+  +               sourceRunId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +               version: 2
+  +             },
+  +             hostility: null,
+  +             net: null,
+  +             secure: null,
+  +             version: 2
+  +           },
+  +           retreatRequestedV1: false,
+  +           riteOperationDamageStart: null,
+  +           scanNodes: [],
+  +           scans: 0,
+  +           scentNodes: [],
+  +           secondWindUsed: false,
+  +           spawnedWaves: [],
+  +           supportKills: 0,
+  +           tracks: [],
+  +           traps: [],
+  +           trophyCarried: false,
+  +           trophyClaim: null,
+  +           trophyClaimedAt: null,
+  +           trophyExtracting: false,
+  +           trophyExtraction: 0,
+  +           trophyQuality: null,
+  +           trophyRitual: null,
+  +           trophyVictory: null,
+  +           visitedScreenIds: [
+  +             'jungle-lisiere'
+  +           ]
+  +         },
+  +         checksum: '1qlsdfo',
+  +         nextCheckpointIndex: 0,
+  +         version: 1
+  +       },
+  +       status: 'active',
+  +       version: 2
+  +     }
+  +   }
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-reserve-reconciliation-v4.test.mjs:140:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/biomask-reserve-reconciliation-v4.test.mjs:130:44
+✖ real readback failure keeps the original host blocked and retries the same adoption once (239.245057ms)
+  AssertionError [ERR_ASSERTION]: L’enregistrement de cette expédition attend sa confirmation. Réessaie la même opération avant de reprendre ou de quitter.
+  + actual - expected
+  
+  + {
+  +   command: {
+  +     commandId: 'capture-mask-reconcile:1:2:2:e5uk34',
+  +     expectedCondition: 37,
+  +     expectedLedgerRevision: 2,
+  +     expectedRevision: 2,
+  +     expectedSnapshotChecksum: 'e5uk34',
+  +     maskId: 'jungle',
+  +     ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +     runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +     type: 'reconcile-biomask-v4'
+  +   },
+  +   commandKey: '{"type":"reconcile-biomask-v4","commandId":"capture-mask-reconcile:1:2:2:e5uk34","ownerCreatedAt":"2026-12-09T15:00:00.000Z","runId":"reserve-capture:2026-12-09T15:00:00.000Z:1","expectedRevision":2,"expectedLedgerRevision":2,"expectedSnapshotChecksum":"e5uk34","maskId":"jungle","expectedCondition":37}',
+  +   message: 'Reprise confirmée à 37 % d’intégrité. L’archive d’origine est conservée.',
+  +   update: {
+  +     biomaskCampaignV2: {
+  +       activeSortie: {
+  +         flight: {
+  +           lease: {
+  +             missionId: 'jungle-vey',
+  +             ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +             runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +             serial: 2
+  +           },
+  +           maskId: 'jungle',
+  +           seed: {
+  +             condition: 37,
+  +             ground: null,
+  +             location: 'worn',
+  +             maskId: 'jungle',
+  +             operation: null,
+  +             version: 1
+  +           },
+  +           version: 2
+  +         },
+  +         latest: {
+  +           lease: {
+  +             missionId: 'jungle-vey',
+  +             ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +             runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +             serial: 2
+  +           },
+  +           runtime: {
+  +             condition: 37,
+  +             ground: null,
+  +             location: 'worn',
+  +             maskId: 'jungle',
+  +             operation: null,
+  +             version: 1
+  +           },
+  +           sequence: 0,
+  +           version: 2
+  +         }
+  +       },
+  +       lastReturn: {
+  +         forfeited: false,
+  +         report: {
+  +           lease: {
+  +             missionId: 'jungle-vey',
+  +             ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +             runId: 'earlier-proven-sortie',
+  +             serial: 1
+  +           },
+  +           outcome: 'extracted',
+  +           runtime: {
+  +             condition: 37,
+  +             ground: null,
+  +             location: 'worn',
+  +             maskId: 'jungle',
+  +             operation: null,
+  +             version: 1
+  +           },
+  +           sequence: 1,
+  +           version: 2
+  +         }
+  +       },
+  +       lastWorkshop: null,
+  +       nextSortieSerial: 3,
+  +       ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +       pieces: [
+  +         {
+  +           condition: 37,
+  +           disposition: 'carried',
+  +           maskId: 'jungle'
+  +         }
+  +       ],
+  +       revision: 3,
+  +       version: 2
+  +     },
+  +     reserveCaptureExpeditionV2: {
+  +       biomaskReconciliationV4: {
+  +         appliedRevision: 3,
+  +         command: {
+  +           commandId: 'capture-mask-reconcile:1:2:2:e5uk34',
+  +           expectedCondition: 37,
+  +           expectedLedgerRevision: 2,
+  +           expectedRevision: 2,
+  +           expectedSnapshotChecksum: 'e5uk34',
+  +           maskId: 'jungle',
+  +           ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +           runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +           type: 'reconcile-biomask-v4'
+  +         },
+  +         registryCondition: 37,
+  +         sourceSnapshot: {
+  +           checkpoint: {
+  +             aiBrains: {
+  +               'capture-quarry:1:1': {
+  +                 agentId: 'capture-quarry:1:1',
+  +                 alertedAllyIds: [],
+  +                 coordinationEpoch: 0,
+  +                 coverId: null,
+  +                 lastKnownTarget: null,
+  +                 lostContactSeconds: 0,
+  +                 mode: 'patrol',
+  +                 morale: 0.82,
+  +                 role: 'beast',
+  +                 searchDirection: -1,
+  +                 suspicion: 0,
+  +                 timeInMode: 0
+  +               }
+  +             },
+  +             arsenal: {
+  +               activeEffects: [],
+  +               difficultyId: 'hunter',
+  +               elapsedSeconds: 0,
+  +               schemaVersion: 1,
+  +               sequence: 0,
+  +               slots: [
+  +                 {
+  +                   charges: 3,
+  +                   cooldownRemainingSeconds: 0,
+  +                   gearId: 'motion-sensor',
+  +                   maxCharges: 3,
+  +                   slotIndex: 0,
+  +                   upgradeLevel: 0
+  +                 },
+  +                 {
+  +                   charges: 4,
+  +                   cooldownRemainingSeconds: 0,
+  +                   gearId: 'netgun',
+  +                   maxCharges: 4,
+  +                   slotIndex: 1,
+  +                   upgradeLevel: 0
+  +                 }
+  +               ]
+  +             },
+  +             boardingCaptivesV10: [],
+  +             boss: {
+  +               active: false,
+  +               alive: true,
+  +               archetype: 'boss-jungle-vey',
+  +               attackCooldown: 1.5,
+  +               boss: true,
+  +               damage: 0,
+  +               deathAnimation: 0,
+  +               facing: -1,
+  +               factionId: 'coordination:human',
+  +               health: 600,
+  +               height: 154,
+  +               hitFlash: 0,
+  +               hitStunSeconds: 0,
+  +               id: 'mission-boss',
+  +               kind: 'human',
+  +               knockbackRestY: 470,
+  +               knockbackVelocityX: 0,
+  +               knockbackVelocityY: 0,
+  +               lastTrackAt: 0,
+  +               lastTrackX: 6914.4,
+  +               maxHealth: 600,
+  +               moveSpeed: 145,
+  +               patrolLeft: 6210,
+  +               patrolRight: 7574,
+  +               pendingAttackId: null,
+  +               restrainedUntil: 0,
+  +               scanned: false,
+  +               telegraph: 0,
+  +               velocityX: 0,
+  +               waveActivationAt: null,
+  +               width: 106,
+  +               x: 6914.4,
+  +               y: 470
+  +             },
+  +             bossDefeatedAt: null,
+  +             bossHitPillar: false,
+  +             bossMechanics: {
+  +               attackCooldownSeconds: 1.2,
+  +               duelExposureSeconds: 0,
+  +               elapsedSeconds: 0,
+  +               flareCharges: 4,
+  +               lostLineOfSightSeconds: 0,
+  +               missionId: 'jungle-vey',
+  +               mudCamouflage: 0,
+  +               phaseElapsedSeconds: 0,
+  +               phaseId: 'vey-hunt',
+  +               reinforcementsCalled: false,
+  +               sequence: 0
+  +             },
+  +             bossThermalVisibility: 1,
+  +             bossVulnerabilityMultiplier: 1,
+  +             brokenPillarIds: [],
+  +             completedObjectives: [],
+  +             customLevelV1: {
+  +               fingerprint: '3871461cabace6be',
+  +               id: 'reserve-capture-expedition-v2-1'
+  +             },
+  +             damageTaken: 0,
+  +             disabledConsoleId: null,
+  +             dropShip: null,
+  +             ecologySpawnIndex: 0,
+  +             ecosystem: {
+  +               cursor: 0,
+  +               elapsed: 0,
+  +               events: [],
+  +               nextScanAt: 0,
+  +               pendingRadios: [],
+  +               reactions: [],
+  +               receipts: [],
+  +               runId: 'jungle-vey:1',
+  +               version: 1,
+  +               zones: []
+  +             },
+  +             elapsed: 0,
+  +             enemies: [
+  +               {
+  +                 active: true,
+  +                 alive: true,
+  +                 archetype: 'oseris-iv--amber-jaw-stalker',
+  +                 attackCooldown: 1.1849999999999996,
+  +                 boss: false,
+  +                 damage: 8.16,
+  +                 deathAnimation: 0,
+  +                 facing: -1,
+  +                 factionId: 'coordination:fauna:oseris-iv--amber-jaw-stalker',
+  +                 health: 61.04999999999999,
+  +                 height: 89,
+  +                 hitFlash: 0,
+  +                 hitStunSeconds: 0,
+  +                 id: 'capture-quarry:1:1',
+  +                 kind: 'beast',
+  +                 knockbackRestY: 535,
+  +                 knockbackVelocityX: 0,
+  +                 knockbackVelocityY: 0,
+  +                 lastTrackAt: 0,
+  +                 lastTrackX: 925,
+  +                 maxHealth: 61.04999999999999,
+  +                 moveSpeed: 127.5,
+  +                 patrolLeft: 645,
+  +                 patrolRight: 1325,
+  +                 pendingAttackId: null,
+  +                 restrainedUntil: 0,
+  +                 scanned: false,
+  +                 telegraph: 0,
+  +                 velocityX: 0,
+  +                 waveActivationAt: null,
+  +                 width: 106,
+  +                 x: 925,
+  +                 y: 535
+  +               }
+  +             ],
+  +             energyWeaponsLocked: false,
+  +             exploration: {
+  +               abilityIds: [],
+  +               discoveredRoomIds: [],
+  +               openedGateIds: [],
+  +               secretIds: []
+  +             },
+  +             honor: 0,
+  +             honorEvents: [],
+  +             huntRites: {
+  +               awareness: 0,
+  +               carryingCorpseId: null,
+  +               completedEventIds: [],
+  +               corpses: [],
+  +               elapsed: 0,
+  +               fear: 0,
+  +               honorDelta: 0,
+  +               missionId: 'jungle-vey',
+  +               operation: null,
+  +               runId: 'jungle-vey:1',
+  +               specimensV112: [],
+  +               stashedSpecimensV112: [],
+  +               version: 1
+  +             },
+  +             insertion: {
+  +               alertedIds: [],
+  +               companions: [],
+  +               origin: {
+  +                 x: 261,
+  +                 y: 624
+  +               },
+  +               patrolIds: [],
+  +               plan: {
+  +                 method: 'ship',
+  +                 team: 'solo',
+  +                 version: 1
+  +               },
+  +               runId: 'jungle-vey:1',
+  +               searchUntil: 35,
+  +               version: 1
+  +             },
+  +             kills: 0,
+  +             mimicryProgramV275: {
+  +               'audio-decoy': {
+  +                 clipId: 'yautja-click',
+  +                 placement: 'throw',
+  +                 trigger: 'proximity'
+  +               },
+  +               snare: {
+  +                 clipId: 'yautja-click',
+  +                 placement: 'throw',
+  +                 trigger: 'proximity'
+  +               },
+  +               version: 1
+  +             },
+  +             motionSensorsV275: [],
+  +             mud: {
+  +               cloakShimmer: 0.08,
+  +               coating: 0,
+  +               footprintMultiplier: 0.15,
+  +               scentMultiplier: 1,
+  +               thermalVisibility: 1,
+  +               wetness: 0
+  +             },
+  +             nextProjectileId: 1,
+  +             nextSignalId: 1,
+  +             noiseEvents: [],
+  +             phase: 'target',
+  +             player: {
+  +               activeWeaponSlot: 1,
+  +               aerialBoostUsed: false,
+  +               aimAngle: 0,
+  +               aimPoint: {
+  +                 x: 650,
+  +                 y: 534
+  +               },
+  +               aiming: false,
+  +               attackFlash: 0,
+  +               biomaskV1: {
+  +                 condition: 100,
+  +                 ground: null,
+  +                 location: 'worn',
+  +                 maskId: 'jungle',
+  +                 operation: null,
+  +                 version: 1
+  +               },
+  +               bladeExtension: 0,
+  +               canopySwing: null,
+  +               climbGripExhausted: false,
+  +               climbReattachSeconds: 0,
+  +               climbZoneId: null,
+  +               climbing: false,
+  +               cloaked: false,
+  +               dreadAngles: [
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0
+  +               ],
+  +               dreadVelocities: [
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0,
+  +                 0
+  +               ],
+  +               energy: 100,
+  +               facing: -1,
+  +               gauntletOpen: 0,
+  +               grounded: true,
+  +               healCooldown: 0,
+  +               health: 160,
+  +               height: 116,
+  +               invulnerability: 0,
+  +               maskOn: true,
+  +               maxEnergy: 100,
+  +               maxHealth: 160,
+  +               maxStamina: 100,
+  +               medicomps: 3,
+  +               melee: {
+  +                 actionKind: 'light',
+  +                 actionSequence: 0,
+  +                 buffered: false,
+  +                 comboIndex: 0,
+  +                 defenseCooldownSeconds: 0,
+  +                 defensePhase: 'neutral',
+  +                 defenseRemainingSeconds: 0,
+  +                 dodgeDirection: 1,
+  +                 facing: 1,
+  +                 hitTargetIds: [],
+  +                 lockedTargetId: null,
+  +                 parryConsumed: false,
+  +                 phase: 'idle',
+  +                 phaseRemainingSeconds: 0,
+  +                 profile: null,
+  +                 queuedFacing: 1,
+  +                 queuedProfile: null,
+  +                 riposte: null
+  +               },
+  +               meleeCooldown: 0,
+  +               previousY: 508,
+  +               scanCooldown: 0,
+  +               stamina: 100,
+  +               velocityX: 0,
+  +               velocityY: 0,
+  +               weaponAmmo: [
+  +                 1,
+  +                 -1
+  +               ],
+  +               weaponAmmoLimitsV275: [
+  +                 1,
+  +                 -1
+  +               ],
+  +               weaponChargeSeconds: 0,
+  +               weaponCooldown: 0,
+  +               width: 72,
+  +               x: 225,
+  +               y: 508
+  +             },
+  +             playerUsedEnergyWeapon: false,
+  +             playerUsedRangedWeapon: false,
+  +             preyEscapeCountV1: 0,
+  +             preyFlightV1: null,
+  +             preyReengagedV1: false,
+  +             projectiles: [],
+  +             purgeConsoleNodes: [],
+  +             rangedBossViolation: false,
+  +             recoveryNodes: [],
+  +             regularTrophyDropId: null,
+  +             regularTrophyDrops: [],
+  +             reserveCaptureV2: {
+  +               config: {
+  +                 actorId: 'capture-quarry:1:1',
+  +                 capacity: 1,
+  +                 generation: 1,
+  +                 origin: 'Oseris-IV',
+  +                 ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +                 profileDefinitionId: 'oseris-iv--amber-jaw-stalker',
+  +                 profileSource: 'hunt-ecology-v8',
+  +                 sourceBatch: 1,
+  +                 sourceLocationId: 'oseris-iv',
+  +                 sourceRunId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +                 version: 2
+  +               },
+  +               hostility: null,
+  +               net: null,
+  +               secure: null,
+  +               version: 2
+  +             },
+  +             retreatRequestedV1: false,
+  +             riteOperationDamageStart: null,
+  +             scanNodes: [],
+  +             scans: 0,
+  +             scentNodes: [],
+  +             secondWindUsed: false,
+  +             spawnedWaves: [],
+  +             supportKills: 0,
+  +             tracks: [],
+  +             traps: [],
+  +             trophyCarried: false,
+  +             trophyClaim: null,
+  +             trophyClaimedAt: null,
+  +             trophyExtracting: false,
+  +             trophyExtraction: 0,
+  +             trophyQuality: null,
+  +             trophyRitual: null,
+  +             trophyVictory: null,
+  +             visitedScreenIds: [
+  +               'jungle-lisiere'
+  +             ]
+  +           },
+  +           checksum: 'e5uk34',
+  +           nextCheckpointIndex: 0,
+  +           version: 1
+  +         },
+  +         version: 4
+  +       },
+  +       biomaskV3: {
+  +         appearance: {
+  +           armorStyleId: 'classic',
+  +           armorTintId: 'bronze',
+  +           biomaskId: 'jungle',
+  +           bodyMorphId: 'classic',
+  +           chromaticsV113: {
+  +             armorDecalId: null,
+  +             armorHex: null,
+  +             armorMaterialId: null,
+  +             bodyDecalId: null,
+  +             dreadHex: null,
+  +             dreadMaterialId: null,
+  +             faceDecalId: null,
+  +             maskDecalId: null,
+  +             maskHex: null,
+  +             maskMaterialId: null,
+  +             maskOriginId: null,
+  +             outfitHex: null,
+  +             outfitMaterialId: null,
+  +             skinHex: null,
+  +             skinMaterialId: null
+  +           },
+  +           dreadStyleId: 'classic',
+  +           dreadTintId: 'obsidian',
+  +           headStyleId: 'reference',
+  +           laserColorId: 'crimson',
+  +           presetId: 'jungle-hunter',
+  +           skinId: 'ochre-mottle',
+  +           trophyAdornmentId: 'skull-spine'
+  +         },
+  +         flight: {
+  +           lease: {
+  +             missionId: 'jungle-vey',
+  +             ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +             runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +             serial: 2
+  +           },
+  +           maskId: 'jungle',
+  +           seed: {
+  +             condition: 37,
+  +             ground: null,
+  +             location: 'worn',
+  +             maskId: 'jungle',
+  +             operation: null,
+  +             version: 1
+  +           },
+  +           version: 2
+  +         },
+  +         terminal: null,
+  +         version: 3
+  +       },
+  +       config: {
+  +         actorId: 'capture-quarry:1:1',
+  +         capacity: 1,
+  +         generation: 1,
+  +         origin: 'Oseris-IV',
+  +         ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +         profileDefinitionId: 'oseris-iv--amber-jaw-stalker',
+  +         profileSource: 'hunt-ecology-v8',
+  +         sourceBatch: 1,
+  +         sourceLocationId: 'oseris-iv',
+  +         sourceRunId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +         version: 2
+  +       },
+  +       elapsed: 0,
+  +       lastCommand: {
+  +         commandId: 'capture-mask-reconcile:1:2:2:e5uk34',
+  +         expectedRevision: 2,
+  +         type: 'reconcile-biomask-v4'
+  +       },
+  +       loadout: {
+  +         armorId: 'hunter',
+  +         gearIds: [
+  +           'motion-sensor',
+  +           'netgun'
+  +         ],
+  +         weaponIds: [
+  +           'combistick',
+  +           'plasma-caster'
+  +         ]
+  +       },
+  +       outcome: null,
+  +       ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +       pendingDelivery: null,
+  +       recoveryV2: {
+  +         departedAt: '2026-12-11T01:02:12.197Z',
+  +         dossierRevision: 0,
+  +         mode: 'standard',
+  +         moveSpeedMultiplier: 1,
+  +         version: 2
+  +       },
+  +       retryCheckpoint: null,
+  +       returnReportV2: null,
+  +       revision: 3,
+  +       snapshot: {
+  +         checkpoint: {
+  +           aiBrains: {
+  +             'capture-quarry:1:1': {
+  +               agentId: 'capture-quarry:1:1',
+  +               alertedAllyIds: [],
+  +               coordinationEpoch: 0,
+  +               coverId: null,
+  +               lastKnownTarget: null,
+  +               lostContactSeconds: 0,
+  +               mode: 'patrol',
+  +               morale: 0.82,
+  +               role: 'beast',
+  +               searchDirection: -1,
+  +               suspicion: 0,
+  +               timeInMode: 0
+  +             }
+  +           },
+  +           arsenal: {
+  +             activeEffects: [],
+  +             difficultyId: 'hunter',
+  +             elapsedSeconds: 0,
+  +             schemaVersion: 1,
+  +             sequence: 0,
+  +             slots: [
+  +               {
+  +                 charges: 3,
+  +                 cooldownRemainingSeconds: 0,
+  +                 gearId: 'motion-sensor',
+  +                 maxCharges: 3,
+  +                 slotIndex: 0,
+  +                 upgradeLevel: 0
+  +               },
+  +               {
+  +                 charges: 4,
+  +                 cooldownRemainingSeconds: 0,
+  +                 gearId: 'netgun',
+  +                 maxCharges: 4,
+  +                 slotIndex: 1,
+  +                 upgradeLevel: 0
+  +               }
+  +             ]
+  +           },
+  +           biomaskFlightV2: {
+  +             lease: {
+  +               missionId: 'jungle-vey',
+  +               ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +               runId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +               serial: 2
+  +             },
+  +             maskId: 'jungle',
+  +             seed: {
+  +               condition: 37,
+  +               ground: null,
+  +               location: 'worn',
+  +               maskId: 'jungle',
+  +               operation: null,
+  +               version: 1
+  +             },
+  +             version: 2
+  +           },
+  +           boardingCaptivesV10: [],
+  +           boss: {
+  +             active: false,
+  +             alive: true,
+  +             archetype: 'boss-jungle-vey',
+  +             attackCooldown: 1.5,
+  +             boss: true,
+  +             damage: 0,
+  +             deathAnimation: 0,
+  +             facing: -1,
+  +             factionId: 'coordination:human',
+  +             health: 600,
+  +             height: 154,
+  +             hitFlash: 0,
+  +             hitStunSeconds: 0,
+  +             id: 'mission-boss',
+  +             kind: 'human',
+  +             knockbackRestY: 470,
+  +             knockbackVelocityX: 0,
+  +             knockbackVelocityY: 0,
+  +             lastTrackAt: 0,
+  +             lastTrackX: 6914.4,
+  +             maxHealth: 600,
+  +             moveSpeed: 145,
+  +             patrolLeft: 6210,
+  +             patrolRight: 7574,
+  +             pendingAttackId: null,
+  +             restrainedUntil: 0,
+  +             scanned: false,
+  +             telegraph: 0,
+  +             velocityX: 0,
+  +             waveActivationAt: null,
+  +             width: 106,
+  +             x: 6914.4,
+  +             y: 470
+  +           },
+  +           bossDefeatedAt: null,
+  +           bossHitPillar: false,
+  +           bossMechanics: {
+  +             attackCooldownSeconds: 1.2,
+  +             duelExposureSeconds: 0,
+  +             elapsedSeconds: 0,
+  +             flareCharges: 4,
+  +             lostLineOfSightSeconds: 0,
+  +             missionId: 'jungle-vey',
+  +             mudCamouflage: 0,
+  +             phaseElapsedSeconds: 0,
+  +             phaseId: 'vey-hunt',
+  +             reinforcementsCalled: false,
+  +             sequence: 0
+  +           },
+  +           bossThermalVisibility: 1,
+  +           bossVulnerabilityMultiplier: 1,
+  +           brokenPillarIds: [],
+  +           completedObjectives: [],
+  +           customLevelV1: {
+  +             fingerprint: '3871461cabace6be',
+  +             id: 'reserve-capture-expedition-v2-1'
+  +           },
+  +           damageTaken: 0,
+  +           disabledConsoleId: null,
+  +           dropShip: null,
+  +           ecologySpawnIndex: 0,
+  +           ecosystem: {
+  +             cursor: 0,
+  +             elapsed: 0,
+  +             events: [],
+  +             nextScanAt: 0,
+  +             pendingRadios: [],
+  +             reactions: [],
+  +             receipts: [],
+  +             runId: 'jungle-vey:1',
+  +             version: 1,
+  +             zones: []
+  +           },
+  +           elapsed: 0,
+  +           enemies: [
+  +             {
+  +               active: true,
+  +               alive: true,
+  +               archetype: 'oseris-iv--amber-jaw-stalker',
+  +               attackCooldown: 1.1849999999999996,
+  +               boss: false,
+  +               damage: 8.16,
+  +               deathAnimation: 0,
+  +               facing: -1,
+  +               factionId: 'coordination:fauna:oseris-iv--amber-jaw-stalker',
+  +               health: 61.04999999999999,
+  +               height: 89,
+  +               hitFlash: 0,
+  +               hitStunSeconds: 0,
+  +               id: 'capture-quarry:1:1',
+  +               kind: 'beast',
+  +               knockbackRestY: 535,
+  +               knockbackVelocityX: 0,
+  +               knockbackVelocityY: 0,
+  +               lastTrackAt: 0,
+  +               lastTrackX: 925,
+  +               maxHealth: 61.04999999999999,
+  +               moveSpeed: 127.5,
+  +               patrolLeft: 645,
+  +               patrolRight: 1325,
+  +               pendingAttackId: null,
+  +               restrainedUntil: 0,
+  +               scanned: false,
+  +               telegraph: 0,
+  +               velocityX: 0,
+  +               waveActivationAt: null,
+  +               width: 106,
+  +               x: 925,
+  +               y: 535
+  +             }
+  +           ],
+  +           energyWeaponsLocked: false,
+  +           exploration: {
+  +             abilityIds: [],
+  +             discoveredRoomIds: [],
+  +             openedGateIds: [],
+  +             secretIds: []
+  +           },
+  +           honor: 0,
+  +           honorEvents: [],
+  +           huntRites: {
+  +             awareness: 0,
+  +             carryingCorpseId: null,
+  +             completedEventIds: [],
+  +             corpses: [],
+  +             elapsed: 0,
+  +             fear: 0,
+  +             honorDelta: 0,
+  +             missionId: 'jungle-vey',
+  +             operation: null,
+  +             runId: 'jungle-vey:1',
+  +             specimensV112: [],
+  +             stashedSpecimensV112: [],
+  +             version: 1
+  +           },
+  +           insertion: {
+  +             alertedIds: [],
+  +             companions: [],
+  +             origin: {
+  +               x: 261,
+  +               y: 624
+  +             },
+  +             patrolIds: [],
+  +             plan: {
+  +               method: 'ship',
+  +               team: 'solo',
+  +               version: 1
+  +             },
+  +             runId: 'jungle-vey:1',
+  +             searchUntil: 35,
+  +             version: 1
+  +           },
+  +           kills: 0,
+  +           mimicryProgramV275: {
+  +             'audio-decoy': {
+  +               clipId: 'yautja-click',
+  +               placement: 'throw',
+  +               trigger: 'proximity'
+  +             },
+  +             snare: {
+  +               clipId: 'yautja-click',
+  +               placement: 'throw',
+  +               trigger: 'proximity'
+  +             },
+  +             version: 1
+  +           },
+  +           motionSensorsV275: [],
+  +           mud: {
+  +             cloakShimmer: 0.08,
+  +             coating: 0,
+  +             footprintMultiplier: 0.15,
+  +             scentMultiplier: 1,
+  +             thermalVisibility: 1,
+  +             wetness: 0
+  +           },
+  +           nextProjectileId: 1,
+  +           nextSignalId: 1,
+  +           noiseEvents: [],
+  +           phase: 'target',
+  +           player: {
+  +             activeWeaponSlot: 1,
+  +             aerialBoostUsed: false,
+  +             aimAngle: 0,
+  +             aimPoint: {
+  +               x: 650,
+  +               y: 534
+  +             },
+  +             aiming: false,
+  +             attackFlash: 0,
+  +             biomaskV1: {
+  +               condition: 37,
+  +               ground: null,
+  +               location: 'worn',
+  +               maskId: 'jungle',
+  +               operation: null,
+  +               version: 1
+  +             },
+  +             bladeExtension: 0,
+  +             canopySwing: null,
+  +             climbGripExhausted: false,
+  +             climbReattachSeconds: 0,
+  +             climbZoneId: null,
+  +             climbing: false,
+  +             cloaked: false,
+  +             dreadAngles: [
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0
+  +             ],
+  +             dreadVelocities: [
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0,
+  +               0
+  +             ],
+  +             energy: 100,
+  +             facing: -1,
+  +             gauntletOpen: 0,
+  +             grounded: true,
+  +             healCooldown: 0,
+  +             health: 160,
+  +             height: 116,
+  +             invulnerability: 0,
+  +             maskOn: true,
+  +             maxEnergy: 100,
+  +             maxHealth: 160,
+  +             maxStamina: 100,
+  +             medicomps: 3,
+  +             melee: {
+  +               actionKind: 'light',
+  +               actionSequence: 0,
+  +               buffered: false,
+  +               comboIndex: 0,
+  +               defenseCooldownSeconds: 0,
+  +               defensePhase: 'neutral',
+  +               defenseRemainingSeconds: 0,
+  +               dodgeDirection: 1,
+  +               facing: 1,
+  +               hitTargetIds: [],
+  +               lockedTargetId: null,
+  +               parryConsumed: false,
+  +               phase: 'idle',
+  +               phaseRemainingSeconds: 0,
+  +               profile: null,
+  +               queuedFacing: 1,
+  +               queuedProfile: null,
+  +               riposte: null
+  +             },
+  +             meleeCooldown: 0,
+  +             previousY: 508,
+  +             scanCooldown: 0,
+  +             stamina: 100,
+  +             velocityX: 0,
+  +             velocityY: 0,
+  +             weaponAmmo: [
+  +               1,
+  +               -1
+  +             ],
+  +             weaponAmmoLimitsV275: [
+  +               1,
+  +               -1
+  +             ],
+  +             weaponChargeSeconds: 0,
+  +             weaponCooldown: 0,
+  +             width: 72,
+  +             x: 225,
+  +             y: 508
+  +           },
+  +           playerUsedEnergyWeapon: false,
+  +           playerUsedRangedWeapon: false,
+  +           preyEscapeCountV1: 0,
+  +           preyFlightV1: null,
+  +           preyReengagedV1: false,
+  +           projectiles: [],
+  +           purgeConsoleNodes: [],
+  +           rangedBossViolation: false,
+  +           recoveryNodes: [],
+  +           regularTrophyDropId: null,
+  +           regularTrophyDrops: [],
+  +           reserveCaptureV2: {
+  +             config: {
+  +               actorId: 'capture-quarry:1:1',
+  +               capacity: 1,
+  +               generation: 1,
+  +               origin: 'Oseris-IV',
+  +               ownerCreatedAt: '2026-12-09T15:00:00.000Z',
+  +               profileDefinitionId: 'oseris-iv--amber-jaw-stalker',
+  +               profileSource: 'hunt-ecology-v8',
+  +               sourceBatch: 1,
+  +               sourceLocationId: 'oseris-iv',
+  +               sourceRunId: 'reserve-capture:2026-12-09T15:00:00.000Z:1',
+  +               version: 2
+  +             },
+  +             hostility: null,
+  +             net: null,
+  +             secure: null,
+  +             version: 2
+  +           },
+  +           retreatRequestedV1: false,
+  +           riteOperationDamageStart: null,
+  +           scanNodes: [],
+  +           scans: 0,
+  +           scentNodes: [],
+  +           secondWindUsed: false,
+  +           spawnedWaves: [],
+  +           supportKills: 0,
+  +           tracks: [],
+  +           traps: [],
+  +           trophyCarried: false,
+  +           trophyClaim: null,
+  +           trophyClaimedAt: null,
+  +           trophyExtracting: false,
+  +           trophyExtraction: 0,
+  +           trophyQuality: null,
+  +           trophyRitual: null,
+  +           trophyVictory: null,
+  +           visitedScreenIds: [
+  +             'jungle-lisiere'
+  +           ]
+  +         },
+  +         checksum: '1qlsdfo',
+  +         nextCheckpointIndex: 0,
+  +         version: 1
+  +       },
+  +       status: 'active',
+  +       version: 2
+  +     }
+  +   }
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-reserve-reconciliation-v4.test.mjs:140:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/biomask-reserve-reconciliation-v4.test.mjs:211:1
+✖ corrupt and future adoption receipts remain protected at the real importer (292.112867ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(h.actions.reconcileCaptureBiomaskV4(p.command))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-reserve-reconciliation-v4.test.mjs:212:70)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

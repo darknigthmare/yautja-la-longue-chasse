@@ -9,6 +9,7 @@ import { inspectPlayerProstheticsV1, playerProstheticsEffectsV1, playerProstheti
 import { playerHomeworldWorkshopPresenceV1, playerShipWorkshopPresenceV1, type PlayerMedicalStationObserverV1 } from "./systems/playerProstheticsAccessV1";
 import PlayerMedicalReturnNoticeV1 from "./PlayerMedicalReturnNoticeV1";
 import { hunterBiomaskIdentityV2 } from "./systems/biomaskIdentityV2";
+import type { ReserveCaptureBiomaskReconcileCommandV4 } from './systems/biomaskReserveReconciliationV4';
 import { homeworldBiomaskWorkshopPresenceV2, shipBiomaskWorkshopPresenceV2,
   type BiomaskWorkshopObserverV2, type BiomaskWorkshopPresenceV2 } from "./systems/biomaskWorkshopAccessV2";
 import { applyBiomaskWorkshopV2, initializeBiomaskCampaignV2, registerBiomaskPieceV2,
@@ -7518,6 +7519,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!candidate) {
       const result = runReserveCaptureExpeditionCommandV2(current, command);
       if (!result.ok) { setCaptureExpeditionFailureV2(result.message); return false; }
+      if (result.repeated) {
+        setCaptureExpeditionFailureV2(""); setCaptureExpeditionMessageV2(result.message); return true;
+      }
       candidate = { commandKey, command, update: result.update, message: result.message };
       captureExpeditionCandidateRefV2.current = candidate;
     }
@@ -7560,6 +7564,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     sessionAliveRef.current = false; activeHuntSessionRef.current = null; ++archiveSelectionRef.current;
     onMainMenu();
   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, onMainMenu]);
+  const reconcileCaptureBiomaskV4 = useCallback((command: ReserveCaptureBiomaskReconcileCommandV4): boolean => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || settingsOpen || !gameFocusedV89 ||
+        archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || campaignOperationRef.current ||
+        captureExpeditionCandidateRefV2.current || reserveCapturePendingUpdateRefV1.current !== null || pendingSocialWriteRef.current ||
+        pendingTrophyCommitRef.current || pendingTerminalRunRef.current || captureExpeditionFinishRefV2.current ||
+        captureExpeditionSuspendRefV2.current) return false;
+    return commitCaptureExpeditionV2(command);
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, commitCaptureExpeditionV2, entry.ownerCreatedAt, gameFocusedV89, settingsOpen]);
   const finishCaptureExpeditionV2 = useCallback((result: HuntCaptureResultV2) => {
     const session = saveRef.current.reserveCaptureExpeditionV2;
     if (!session || session.status !== "active") { captureExpeditionFinishRefV2.current = null; return; }
@@ -8094,11 +8107,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             if (reserveCapturePendingUpdateRefV1.current !== null || captureExpeditionCandidateRefV2.current || session && session.status !== "settled") return;
             setCaptureExpeditionOpenV2(false); setCaptureExpeditionFailureV2(""); setCaptureExpeditionMessageV2("");
           }}
-          scene={captureExpeditionSessionV2?.status === "active" ? <ReserveCaptureExpeditionRunV2 key={captureExpeditionSessionV2.config.sourceRunId}
+          scene={captureExpeditionSessionV2?.status === "active" ? <ReserveCaptureExpeditionRunV2 key={`${captureExpeditionSessionV2.config.sourceRunId}:${captureExpeditionSessionV2.biomaskReconciliationV4?.appliedRevision ?? 0}`}
             save={save} appearance={campaignAppearanceV146(save)} session={captureExpeditionSessionV2}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy || !gameFocusedV89 || captureExpeditionWritePendingV2 || !!captureExpeditionFailureV2}
             onCheckpoint={checkpointCaptureExpeditionV2} onSuspend={suspendCaptureExpeditionV2} onFinish={finishCaptureExpeditionV2}
             onUnavailableReturn={returnFromUnavailableCaptureV3}
+            onReconcileBiomaskV4={reconcileCaptureBiomaskV4}
             onPersistMimicryProgramV276={commitCaptureMimicryProgramV2}
             onResumeFailure={() => setCaptureExpeditionFailureV2("Le point de reprise de cette capture n’a pas pu être rétabli. Il reste conservé ; aucune nouvelle rencontre n’a remplacé cette expédition.")}
             createYautjaVocalAudio={createYautjaVocalAudio} onSound={playGameplaySound} onMusicContext={setHuntMusicContext} /> : undefined} /> :

@@ -12,13 +12,15 @@ import type { PlayerInjuryModeV1 } from "./systems/playerProstheticsV1";
 import { VISION_MODES, cycleVisionMode, getSessionVisionMode, setSessionVisionMode, inferVisionSignature, normalizeVisionMode, type VisionRenderMode, type VisionSignature } from "./visionMaterials";
 import { biomaskVisionModeV1, biomaskVisionLabelV1 } from "./biomaskVisionV1";
 import { BIOMASK_RECOVERY_RANGE_V1, createBiomaskLifecycleV1, normalizeBiomaskLifecycleV1,
-  commandBiomaskV1, stepBiomaskV1, damageBiomaskV1, interruptBiomaskV1, biomaskWornV1,
+  commandBiomaskV1, stepBiomaskV1, damageBiomaskV1, damageGroundBiomaskV4, interruptBiomaskV1, biomaskWornV1,
   biomaskOnlineV1, biomaskConditionLabelV1, type BiomaskLifecycleV1, type BiomaskContextV1,
   isBiomaskRuntimeConsistentV1, type BiomaskResultV1, type BiomaskCommandV1, type BiomaskReasonV1 } from "./systems/biomaskLifecycleV1";
 import { sampleBiomaskPresentationV1, solveBiomaskRigV1, biomaskObjectMatrixV1, biomaskObjectFrameV1,
   biomaskGroundMatrixV1, drawBiomaskVaporV1, drawBiomaskDamageV1, biomaskLifecycleSfxV1,
   drawBiomaskOpticDamageV1, type BiomaskAttachmentV1 } from "./biomaskPresentationV1";
 import { biomaskLimbClipV1 } from "./biomaskLimbClipV1";
+import { createBiomaskGroundColliderV4, measureBiomaskAlphaBoundsV4, placeBiomaskAlphaBoundsV4,
+  sweepBiomaskGroundV4, type BiomaskBoundsV4, type BiomaskGroundColliderV4 } from "./biomaskGroundContactV4";
 import { createVisionCanvasContext, withVisionSignature, unwrapVisionCanvasContext, markVisionImageImmutable, markVisionProcessed, currentCanvasVision } from "./visionCanvas";
 import { registeredHunterVisionPartV269, userHunterSlotVisionV269, withHunterVisionSignalsV269, withHunterVisionPartV269, type HunterVisionPartV269, type HunterVisionSignalsV269 } from "./hunterVisionV269";
 import type { YautjaFaceIntentV269 } from "./facialMixerV269";
@@ -1268,11 +1270,12 @@ function applyHunterBiomaskResultV1(state: GameState, result: BiomaskResultV1): 
   for (const event of result.events) {
     const sound = biomaskLifecycleSfxV1(event);
     if (sound) queueSound(state, sound);
-    if (event.type === "air-release" || event.type === "ground-impact")
+    if (event.type === "air-release" || event.type === "ground-impact" || event.type === "ground-damage")
       emitNoise(state, "landing", event.type === "air-release" ? .16 : .23, 100,
         { x: event.x ?? state.player.x + state.player.width / 2, y: event.y ?? state.player.y + 30 });
     if (event.type === "boot" && state.fieldWorkAppearanceV270) requestHunterMaskFlash(state, state.fieldWorkAppearanceV270, "activation");
     if (event.type === "failure") announce(state, "Biomask hors service — retrait d’urgence. Le masque reste récupérable.", 4, "tactical");
+    else if (event.type === "ground-failure") announce(state, "Biomask au sol brisé. Les débris restent récupérables.", 3, "tactical");
     else if (event.type === "pickup") announce(state, result.state.condition > 0
       ? "Biomask récupéré et rangé. Remets-le pour rétablir les capteurs."
       : "Biomask cassé récupéré : état et pièces conservés.", 2.5, "routine");
@@ -6977,13 +6980,54 @@ function drawHuntBiomaskObjectV1(context: CanvasRenderingContext2D, state: GameS
   drawBiomaskDamageV1(context, matrix, attachment.placement, state.player.biomaskV1?.condition ?? 100);
 }
 
+function huntGroundBiomaskFrameV4(state: GameState, appearance: HunterAppearance): HunterRigFrame {
+  // A dropped item never mirrors or bobs when its owner turns or starts walking.
+  let frame = solveHunterRig({ pose: "idle", facing: 1, phase: 0, scale: state.player.height / HUNTER_RIG_CANVAS.height });
+  if (appearance.userVariant) frame = retargetUserHunterRigFrame(appearance, frame);
+  return frame;
+}
+const huntBiomaskAlphaBoundsV4 = new WeakMap<HTMLImageElement, {
+  source: string; width: number; height: number; bounds: BiomaskBoundsV4 | null;
+}>();
+/** A decoded source is measured once, outside projectile loops. Missing or
+ * unreadable art never becomes a giant invisible full-canvas collision box. */
+function huntBiomaskSourceBoundsV4(image: HTMLImageElement): BiomaskBoundsV4 | null {
+  const width = image.naturalWidth, height = image.naturalHeight, source = image.currentSrc || image.src;
+  if (!width || !height || !image.complete || width * height > 16_777_216) return null;
+  const cached = huntBiomaskAlphaBoundsV4.get(image);
+  if (cached && cached.source === source && cached.width === width && cached.height === height) return cached.bounds;
+  let bounds: BiomaskBoundsV4 | null = null;
+  const canvas = document.createElement("canvas");
+  try {
+    canvas.width = width; canvas.height = height;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (context) {
+      context.drawImage(image, 0, 0, width, height);
+      bounds = measureBiomaskAlphaBoundsV4(context.getImageData(0, 0, width, height).data, width, height);
+    }
+  } catch { /* An unreadable source has no collider. Its visual source is untouched. */ }
+  finally { canvas.width = 1; canvas.height = 1; }
+  huntBiomaskAlphaBoundsV4.set(image, { source, width, height, bounds });
+  return bounds;
+}
+function huntGroundBiomaskColliderV4(state: GameState, assets?: AssetBank): BiomaskGroundColliderV4 | null {
+  const mask = state.player.biomaskV1, appearance = state.fieldWorkAppearanceV270;
+  if (!assets || !appearance || mask?.location !== "ground" || !mask.ground || hunterBiomaskIdV1(appearance) !== mask.maskId) return null;
+  const frame = huntGroundBiomaskFrameV4(state, appearance), attachment = hunterBiomaskAttachmentV1(appearance, frame);
+  const layer = normalizeUserHunterVariant(appearance.userVariant)
+    ? userHunterVariantLayers(appearance, frame, true).find(entry => entry.part.slot === "mask") : undefined;
+  const image = layer ? assets.hunterUserVariants[layer.part.id] : assets.hunterMask;
+  if (!image) return null;
+  const alpha = huntBiomaskSourceBoundsV4(image);
+  return createBiomaskGroundColliderV4(frame, mask, attachment, alpha
+    ? placeBiomaskAlphaBoundsV4(alpha, image.naturalWidth, image.naturalHeight, attachment.placement) : null);
+}
+
 function drawHuntGroundBiomaskV1(context: CanvasRenderingContext2D, state: GameState,
   appearance: HunterAppearance, assets: AssetBank, label = true): void {
   const mask = state.player.biomaskV1;
   if (mask?.location !== "ground" || !mask.ground) return;
-  // A dropped item never mirrors or bobs when its owner turns or starts walking.
-  let frame = solveHunterRig({ pose: "idle", facing: 1, phase: 0, scale: state.player.height / HUNTER_RIG_CANVAS.height });
-  if (appearance.userVariant) frame = retargetUserHunterRigFrame(appearance, frame);
+  const frame = huntGroundBiomaskFrameV4(state, appearance);
   const attachment = hunterBiomaskAttachmentV1(appearance, frame);
   const matrix = biomaskGroundMatrixV1(frame, mask.ground, attachment);
   drawHuntBiomaskObjectV1(context, state, appearance, assets, frame, matrix);
@@ -16206,8 +16250,10 @@ function updateProjectiles(
   state: GameState,
   mission: MissionDefinition,
   delta: number,
+  assets?: AssetBank,
 ): void {
   if (!Number.isFinite(delta) || delta <= 0) return;
+  const groundBiomask = state.projectiles.length ? huntGroundBiomaskColliderV4(state, assets) : null;
   const next: ProjectileState[] = [];
   for (const projectile of state.projectiles) {
     let flightDelta = delta;
@@ -16372,18 +16418,33 @@ function updateProjectiles(
     const blockingCover = coverImpact?.cover;
     const firstCoverTime = coverImpact?.time ?? Infinity;
     let deviceSweepStartTimeV275 = 0;
-    const strikeDeviceBeforeV275 = (time: number): boolean => {
+    const strikeGroundObjectBeforeV4 = (time: number): boolean => {
       if ((!projectile.hostile && projectile.coverGraceSeconds > 0) || projectile.damage <= 0) return false;
       const stopTime = Math.min(1, firstCoverTime, time);
       if (stopTime < deviceSweepStartTimeV275) return false;
+      const maskContact = sweepBiomaskGroundV4(movementStart, movementEnd, projectile.radius, groundBiomask,
+        Math.min(firstCoverTime, time));
+      const maskHit = maskContact && maskContact.time >= deviceSweepStartTimeV275 ? maskContact : null;
+      // Device damage is committed by its existing resolver. Limit that real
+      // query to the mask contact first; a later device must never be damaged
+      // and then rolled back. Devices, bodies and covers win exact ties.
+      const objectStopTime = maskHit ? Math.min(stopTime, maskHit.time) : stopTime;
       const start = { x: movementStart.x + (movementEnd.x - movementStart.x) * deviceSweepStartTimeV275,
         y: movementStart.y + (movementEnd.y - movementStart.y) * deviceSweepStartTimeV275 };
-      const end = { x: movementStart.x + (movementEnd.x - movementStart.x) * stopTime,
-        y: movementStart.y + (movementEnd.y - movementStart.y) * stopTime };
-      deviceSweepStartTimeV275 = stopTime;
+      const end = { x: movementStart.x + (movementEnd.x - movementStart.x) * objectStopTime,
+        y: movementStart.y + (movementEnd.y - movementStart.y) * objectStopTime };
+      deviceSweepStartTimeV275 = objectStopTime;
       const hit = hitHuntDeviceV275(state, start, end);
-      if (!hit) return false;
-      projectile.x = hit.x; projectile.y = hit.y;
+      if (!hit && !maskHit) return false;
+      if (!hit && maskHit && state.player.biomaskV1) {
+        const damage = damageGroundBiomaskV4(state.player.biomaskV1, {
+          amount: projectile.damage, maskId: maskHit.maskId, ground: maskHit.ground,
+        });
+        if (!damage.accepted) return false;
+        applyHunterBiomaskResultV1(state, damage);
+      }
+      const point = hit ?? maskHit!.point;
+      projectile.x = point.x; projectile.y = point.y;
       if (projectile.recovery === "pickup") {
         settleRecoverableProjectile(state, projectile);
         next.push(projectile);
@@ -16391,7 +16452,7 @@ function updateProjectiles(
         if (projectile.returning && projectile.weaponId === "smart-disc") {
           settleSmartDiscReturnV277(state, projectile);
           next.push(projectile);
-        } else if (projectile.returning) restoreProjectileAmmo(state, projectile, "Arme rappelée après contact avec le dispositif.");
+        } else if (projectile.returning) restoreProjectileAmmo(state, projectile, "Arme rappelée après contact avec un objet.");
         else {
           projectile.returning = true; projectile.outboundSeconds = 0; projectile.coverGraceSeconds = 0.18;
           next.push(projectile);
@@ -16421,7 +16482,7 @@ function updateProjectiles(
         .filter((hit): hit is typeof hit & { time: number } => hit.time !== null && hit.time < firstCoverTime)
         .sort((a, b) => a.time - b.time);
       const impact = impacts[0];
-      if (strikeDeviceBeforeV275(impact?.time ?? firstCoverTime)) consumed = true;
+      if (strikeGroundObjectBeforeV4(impact?.time ?? firstCoverTime)) consumed = true;
       else if (impact) {
         placeAtImpact(impact.time);
         if (impact.kind === "scout") {
@@ -16447,7 +16508,7 @@ function updateProjectiles(
         .filter((hit): hit is { enemy: EnemyState; time: number } => hit.time !== null && hit.time < firstCoverTime)
         .sort((a, b) => a.time - b.time);
       for (const { enemy, time } of targetImpacts) {
-        if (strikeDeviceBeforeV275(time)) { consumed = true; break; }
+        if (strikeGroundObjectBeforeV4(time)) { consumed = true; break; }
         if (enemy.alive) {
           placeAtImpact(time);
           if (projectile.netCaptureV275) {
@@ -16539,7 +16600,7 @@ function updateProjectiles(
       }
     }
     if (consumed) continue;
-    if (!turnedAfterHit && strikeDeviceBeforeV275(firstCoverTime)) continue;
+    if (!turnedAfterHit && strikeGroundObjectBeforeV4(firstCoverTime)) continue;
     if (!turnedAfterHit) {
       projectile.x = movementEnd.x;
       projectile.y = movementEnd.y;
@@ -17731,6 +17792,7 @@ function stepGame(
   masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>,
   trainingDoctrineV23?: Readonly<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>,
   cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>,
+  assets?: AssetBank,
 ): void {
   if (state.badBloodNativeV3 && (state.nativePredationBlockedV3 || nativePredationRuntimeV3.get(state)?.finished)) {
     state.paused = true; input.pressed.clear(); return;
@@ -17743,7 +17805,7 @@ function stepGame(
     return;
   }
   stepHuntSimulation(state, mission, loadout, inventory, appearance, difficulty, input, delta, finish,
-    loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23, cooperationDamageBonusV23);
+    loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23, cooperationDamageBonusV23, assets);
   if (state.badBloodNativeV3 && state.player.health <= 0 && !state.nativePredationBlockedV3) {
     finishNativePredationV3(state, "failed"); return;
   }
@@ -17773,6 +17835,7 @@ function stepHuntSimulation(
   masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>,
   trainingDoctrineV23?: Readonly<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>,
   cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>,
+  assets?: AssetBank,
 ): void {
   // An exit decision owns the pause until one of its explicit choices closes
   // the dialog. Escape/Start must not resume a live hunt behind that modal.
@@ -17979,7 +18042,7 @@ function stepHuntSimulation(
   if (mission.id === "ruins-ancient-guardian") updateGuardianArena(state, delta);
   state.playerUsedRangedWeapon = false;
   state.playerUsedEnergyWeapon = false;
-  updateProjectiles(state, mission, delta);
+  updateProjectiles(state, mission, delta, assets);
   if (state.nativePredationBlockedV3) return;
   updateLaserMines(state, mission, delta, previousMineTargets);
   if (state.nativePredationBlockedV3) return;
@@ -20203,6 +20266,7 @@ export default function HuntCanvas({
           frozenMasteryCombatV22,
           frozenCadetDoctrineV23,
           frozenLoyaltyMasteryV26,
+          assets,
         );
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         const deviceAudioFrame = mimicryAudioFrameV275();

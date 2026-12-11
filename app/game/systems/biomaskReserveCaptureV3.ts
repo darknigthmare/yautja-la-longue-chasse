@@ -10,6 +10,7 @@ import { biomaskCheckpointFromRuntimeV2, cloneBiomaskFlightV2, importLegacyBioma
 import { prepareCampaignBiomaskV2, recordCampaignBiomaskCheckpointV2, settleCampaignBiomaskV2 } from '../biomaskCampaignBridgeV2';
 import { emptyCustomizationV146, outfitForModeV146 } from './hunterCustomizationV146';
 import type { ReserveCaptureExpeditionSessionV2 } from './reserveCaptureExpeditionV2';
+import { reserveCaptureBiomaskSequenceV4 } from './biomaskReserveReconciliationV4';
 
 export interface ReserveCaptureBiomaskV3 {
   version: 3;
@@ -18,7 +19,7 @@ export interface ReserveCaptureBiomaskV3 {
   flight: BiomaskFlightV2 | null;
   terminal: BiomaskSortieReportV2 | null;
 }
-type Capture = Pick<ReserveCaptureExpeditionSessionV2, 'ownerCreatedAt' | 'config' | 'status' | 'snapshot' | 'revision' | 'biomaskV3'>;
+type Capture = Pick<ReserveCaptureExpeditionSessionV2, 'ownerCreatedAt' | 'config' | 'status' | 'snapshot' | 'revision' | 'biomaskV3' | 'biomaskReconciliationV4'>;
 type Mutation = { ok: false; message: string } | { ok: true; message: string; state?: BiomaskCampaignV2; contract?: ReserveCaptureBiomaskV3 };
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
@@ -43,11 +44,16 @@ export function normalizeReserveCaptureBiomaskV3(raw: unknown, owner: string, ru
       Object.keys(raw).sort().join('|') !== 'appearance|flight|terminal|version' || !appearanceValid(raw.appearance)) return null;
   const maskId = hunterBiomaskIdentityV2(raw.appearance);
   if (raw.flight !== null && (!isBiomaskFlightV2(raw.flight, owner, missionId) || raw.flight.lease.runId !== runId || raw.flight.maskId !== maskId)) return null;
-  if (status === 'active' ? raw.flight === null || raw.terminal !== null :
-    !isBiomaskSortieReportV2(raw.terminal, owner) || raw.terminal.lease.runId !== runId || raw.terminal.lease.missionId !== missionId ||
-      raw.flight !== null && (!sameBiomaskLeaseV2(raw.flight.lease, raw.terminal.lease) ||
-        !biomaskCheckpointFromRuntimeV2(raw.flight, raw.terminal.runtime, raw.terminal.sequence))) return null;
-  if (raw.terminal !== null && isBiomaskSortieReportV2(raw.terminal) && raw.terminal.runtime?.maskId !== undefined && raw.terminal.runtime.maskId !== maskId) return null;
+  let terminal: BiomaskSortieReportV2 | null = null;
+  if (raw.terminal !== null) {
+    if (!isBiomaskSortieReportV2(raw.terminal, owner)) return null;
+    terminal = raw.terminal;
+  }
+  if (status === 'active' ? raw.flight === null || terminal !== null :
+    terminal === null || terminal.lease.runId !== runId || terminal.lease.missionId !== missionId ||
+      raw.flight !== null && (!sameBiomaskLeaseV2(raw.flight.lease, terminal.lease) ||
+        !biomaskCheckpointFromRuntimeV2(raw.flight, terminal.runtime, terminal.sequence))) return null;
+  if (terminal?.runtime && terminal.runtime.maskId !== maskId) return null;
   const point = snapshot?.checkpoint;
   if (point && object(point) && raw.flight !== null) {
     if (!isBiomaskFlightV2(point.biomaskFlightV2, owner, missionId) || !sameBiomaskFlightV2(point.biomaskFlightV2, raw.flight) ||
@@ -56,7 +62,7 @@ export function normalizeReserveCaptureBiomaskV3(raw: unknown, owner: string, ru
   }
   return { version: 3, appearance: structuredClone(raw.appearance),
     flight: raw.flight === null ? null : cloneBiomaskFlightV2(raw.flight),
-    terminal: raw.terminal === null ? null : structuredClone(raw.terminal as BiomaskSortieReportV2) };
+    terminal: terminal === null ? null : structuredClone(terminal) };
 }
 export function prepareReserveCaptureBiomaskV3(save: SaveGame, runId: string, missionId: string): Mutation {
   const appearance = reserveCaptureBiomaskAppearanceV3(save);
@@ -68,13 +74,13 @@ export function prepareReserveCaptureBiomaskV3(save: SaveGame, runId: string, mi
 }
 export function checkpointReserveCaptureBiomaskV3(save: SaveGame, session: Capture, snapshot: JsonObject): Mutation {
   if (!session.biomaskV3) return { ok: true, message: 'Reprise historique conservée.' };
-  const result = recordCampaignBiomaskCheckpointV2(save, { biomaskFlightV2: session.biomaskV3.flight }, snapshot, session.revision);
+  const result = recordCampaignBiomaskCheckpointV2(save, { biomaskFlightV2: session.biomaskV3.flight }, snapshot, reserveCaptureBiomaskSequenceV4(session));
   return result.ok ? { ok: true, message: result.message, state: result.state } : refuse(result.message);
 }
 export function finishReserveCaptureBiomaskV3(save: SaveGame, session: Capture, missionId: string,
   outcome: 'captured' | 'failed' | 'abandoned', physicallyExtracted: boolean,
   report: BiomaskSortieReportV2 | undefined, runtime: BiomaskLifecycleV1 | null | undefined): Mutation {
-  const sequence = session.revision;
+  const sequence = reserveCaptureBiomaskSequenceV4(session);
   if (session.biomaskV3?.flight) {
     const result = settleCampaignBiomaskV2(save, { biomaskFlightV2: session.biomaskV3.flight }, {
       missionId: missionId as MissionId,
@@ -115,6 +121,13 @@ export function reserveCaptureBiomaskSaveIssueV3(raw: unknown): 'invalid-save' |
     return initialized?.state?.activeSortie?.flight.lease.runId.startsWith('reserve-capture:') ? 'invalid-save' : null;
   }
   const contract = session.biomaskV3;
+  const reconciliation = session.biomaskReconciliationV4;
+  if (reconciliation !== undefined) {
+    if (object(reconciliation) && typeof reconciliation.version === 'number' && reconciliation.version > 4) return 'future-version';
+    if (!object(reconciliation) || reconciliation.version !== 4 || !Number.isSafeInteger(reconciliation.appliedRevision) ||
+        Number(reconciliation.appliedRevision) < 2 || Number(reconciliation.appliedRevision) > Number(session.revision) ||
+        contract === undefined) return 'invalid-save';
+  }
   if (contract === undefined) {
     const ledger = raw.biomaskCampaignV2;
     return object(ledger) && object(ledger.activeSortie) && object(ledger.activeSortie.flight) &&
@@ -133,7 +146,8 @@ export function reserveCaptureBiomaskSaveIssueV3(raw: unknown): 'invalid-save' |
         !sameBiomaskFlightV2(state.activeSortie.flight, contract.flight)) return 'invalid-save';
     const point = object(session.snapshot) && object(session.snapshot.checkpoint) ? session.snapshot.checkpoint : null;
     const expected = point && object(point.player) ? point.player.biomaskV1 : contract.flight.seed;
-    return same(expected, state.activeSortie.latest.runtime) && state.activeSortie.latest.sequence === (point ? Number(session.revision) - 1 : 0)
+    const offset = object(reconciliation) ? Number(reconciliation.appliedRevision) - 1 : 0;
+    return same(expected, state.activeSortie.latest.runtime) && state.activeSortie.latest.sequence === (point ? Number(session.revision) - 1 - offset : 0)
       ? null : 'invalid-save';
   }
   if (session.status === 'terminal' && (!state.lastReturn || state.activeSortie || !same(state.lastReturn.report, contract.terminal))) return 'invalid-save';

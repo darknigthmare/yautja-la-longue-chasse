@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "--test",
+    "--test-concurrency=1",
+    "tests/biomask-ground-hunt-v4.test.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 7.063,
+  "maxRssKiB": 226352
+}

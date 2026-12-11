@@ -15,7 +15,7 @@ export { makeGameState, commandHunterBiomaskV1, updateHunterBiomaskV1, updatePla
   companionPlayerState, hunterBiomaskWornV1, huntBiomaskVisionV1,
   hunterInitialMaskState, toggleHunterMask, updateAimState, drawHuntBiomaskObjectV1,
   solvePlayerRigFrame, hunterBiomaskAttachmentV1, createEmptyHunterAssetBank, hunterMaskFitV1,
-  biomaskGroundMatrixV1 };
+  biomaskGroundMatrixV1, huntGroundBiomaskColliderV4, hunterMaskRigPath, stepGame, createMotionDetectorV275 };
 export { defaultSave } from "./save";
 export { MISSION_BY_ID } from "./data";
 export { setSessionVisionMode, getSessionVisionMode } from "./visionMaterials";
@@ -30,7 +30,19 @@ runInNewContext(bundle.outputFiles[0].text, {
   module: compiled, exports: compiled.exports, require: createRequire(import.meta.url),
   structuredClone, TextEncoder, TextDecoder,
   Path2D: class { constructor(path) { this.path = path; } },
-  document: { hidden: false, hasFocus: () => true }, navigator: { getGamepads: () => [] },
+  document: { hidden: false, hasFocus: () => true,
+    // V4 collision tests supply decoded RGBA from the exact authored asset.
+    // Only the browser pixel-read boundary is adapted; the production bounds,
+    // fitted geometry, sweep, damage and checkpoint code execute unchanged.
+    createElement(tag) {
+      if (tag !== 'canvas') throw Error('Unexpected element in native runtime fixture: ' + tag);
+      let drawn;
+      return { width: 0, height: 0, getContext: () => ({
+        drawImage(image) { drawn = image; },
+        getImageData() { if (!drawn?.rgba) throw Error('Missing real decoded alpha'); drawn.reads++; return { data: drawn.rgba }; },
+      }) };
+    },
+  }, navigator: { getGamepads: () => [] },
 });
 export const biomaskHuntRuntimeV1 = compiled.exports;
 const r = biomaskHuntRuntimeV1;

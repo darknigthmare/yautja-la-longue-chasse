@@ -5,6 +5,8 @@ import {createIslesVocalSenderV270, createIslesVocalStoreV270,
   type IslesVocalEventV270, type IslesVocalViewV270} from "./islesVocalProtocolV270";
 import {ISLES_BIOMASK_NETWORK_LIMITS_V3, parseIslesBiomaskSnapshotV3, type IslesBiomaskSnapshotV3} from "./islesBiomaskNetworkV3";
 import {hunterBiomaskIdentityV2} from "../systems/biomaskIdentityV2";
+import {createIslesBiomaskSfxSenderV4,createIslesBiomaskSfxStoreV4,type IslesBiomaskSfxViewV4} from "./islesBiomaskSfxProtocolV4";
+import type {IslesBiomaskSfxEventV4} from "./islesBiomaskSfxV4";
 /** The Isles V1 · browser side of the test-island room (scripts/serve-isles-room-v1.mjs). */
 import {ISLES_PROTOCOL_V1, interpolatePlayerV1, parseIslesServerMessageV1, type IslesNetPlayerV1, type IslesNetPreyV1} from "./islesRoomV1";
 
@@ -34,6 +36,8 @@ export interface IslesNetClientV1 {
   sendAppearance(profile: IslesHunterAppearanceV269): boolean;
   sendPresentation(frame: IslesHunterPresentationFrameV269): boolean;
   sendBiomask(snapshot: IslesBiomaskSnapshotV3): boolean;
+  sendBiomaskSfx(event: IslesBiomaskSfxEventV4): boolean;
+  biomaskSfx(id: string, now?: number): IslesBiomaskSfxViewV4 | null;
   presentation(id: string, now?: number): IslesHunterPresentationViewV269 | null;
   sendVocal(event: IslesVocalEventV270): boolean;
   vocal(id: string, now?: number): IslesVocalViewV270 | null;
@@ -48,9 +52,15 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
   const feed: string[] = [];
   const session = islesPresentationSessionV269(), cosmetics = createIslesPresentationStoreV269();
   const vocals = createIslesVocalStoreV270(cosmetics.clock);
+  const maskSounds=createIslesBiomaskSfxStoreV4((peer,now)=>{
+    const clock=cosmetics.clock(peer),profile=cosmetics.view(peer,now)?.profile;
+    return clock&&profile?{clock,maskId:hunterBiomaskIdentityV2(profile.appearance)}:null;
+  });
   let localAppearance: IslesAppearancePacketV269 | null = null, appearanceKey = "", appearanceSent = 0;
   let appearanceAt = -Infinity, presentationAt = -Infinity, presentationSeq = 0, presentationRevision = 0, snapshotTick = -1;
   let biomaskAt = -Infinity, biomaskSeq = 0;
+  let localBiomask: {revision:number;snapshot:IslesBiomaskSnapshotV3}|null=null;
+  let localBiomaskBlocked=true;
   const buffer: {time: number; receivedAt: number; players: IslesNetPlayerV1[]; prey: IslesNetPreyV1}[] = [];
   const path = islesRoomUrlV1(url);
   if (!path) throw new TypeError("Adresse locale de la salle The Isles requise.");
@@ -59,8 +69,12 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
     if (status !== "open" || socket.readyState !== WebSocket.OPEN) return false;
     socket.send(JSON.stringify({t: "vocal", packet})); return true;
   });
+  const maskSoundSender=createIslesBiomaskSfxSenderV4(session,()=>performance.now(),packet=>{
+    if(status!=="open"||socket.readyState!==WebSocket.OPEN)return false;
+    socket.send(JSON.stringify({t:"biomask-sfx",packet}));return true;
+  });
   const note = (text: string) => { feed.push(text); if (feed.length > 6) feed.shift(); onChange(); };
-  const clearRoom = () => { cosmetics.clear(); vocals.clear(); vocalSender.clear(); buffer.splice(0); correction = null; };
+  const clearRoom = () => { cosmetics.clear(); vocals.clear(); vocalSender.clear(); maskSounds.clear(); maskSoundSender.clear();localBiomask=null;buffer.splice(0); correction = null; };
   const flushAppearance = () => {
     if (!localAppearance || status !== "open" || socket.readyState !== WebSocket.OPEN) return false;
     if (appearanceSent === localAppearance.revision) return true;
@@ -76,13 +90,17 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
     else if (message.t === "full") { status = "full"; note("Salle complète : " + message.maxPlayers + " chasseurs au plus."); }
     else if (message.t === "snapshot") {
       if (message.tick <= snapshotTick || message.time < (buffer[buffer.length - 1]?.time ?? -Infinity)) return;
-      snapshotTick = message.tick; cosmetics.sync(message.players); vocals.sync(message.players);
+      snapshotTick = message.tick; cosmetics.sync(message.players); vocals.sync(message.players);maskSounds.sync(message.players,performance.now());
       buffer.push({time: message.time, receivedAt: performance.now(), players: message.players, prey: message.prey});
       while (buffer.length > 30) buffer.shift();
       onChange();
     } else if (message.t === "appearance") { if (message.id !== id && cosmetics.appearance(message.id, message.packet, performance.now())) onChange(); }
     else if (message.t === "presentation") { if (message.id !== id && cosmetics.receivePresentation(message.id, message.packet, performance.now()).accepted) onChange(); }
-    else if (message.t === "biomask") { if (message.id !== id && cosmetics.biomask(message.id, message.packet, performance.now())) onChange(); }
+    else if (message.t === "biomask") {
+      const now=performance.now();
+      if(message.id!==id&&cosmetics.biomask(message.id,message.packet,now)){maskSounds.observeBiomask(message.id,message.packet,now);onChange();}
+    }
+    else if(message.t==="biomask-sfx") {if(message.id!==id){maskSounds.receive(message.id,message.packet,performance.now());onChange();}}
     else if (message.t === "vocal") {
       if (message.id !== id) {
         vocals.receive(message.id, message.packet, performance.now());
@@ -95,7 +113,8 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
     else if (message.t === "strike-result" && !message.ok && message.reason) note("Coup refusé : " + message.reason + ".");
     else if (message.t === "left") {
       for (const snapshot of buffer) snapshot.players = snapshot.players.filter(p => p.id !== message.id);
-      cosmetics.sync(buffer[buffer.length - 1]?.players ?? []); vocals.sync(buffer[buffer.length - 1]?.players ?? []); note("Un chasseur quitte l’île.");
+      cosmetics.sync(buffer[buffer.length - 1]?.players ?? []); vocals.sync(buffer[buffer.length - 1]?.players ?? []);
+      maskSounds.sync(buffer[buffer.length - 1]?.players ?? [],performance.now());note("Un chasseur quitte l’île.");
     }
   });
   socket.addEventListener("close", () => { if (status !== "full") status = "closed"; clearRoom(); onChange(); });
@@ -116,7 +135,7 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
     sendAppearance(profile) {
       const clean = buildIslesHunterAppearanceV269(profile); if (!clean) return false;
       const key = JSON.stringify(clean);
-      if (key !== appearanceKey) { appearanceKey = key; localAppearance = {v: 1, session, revision: (localAppearance?.revision ?? 0) + 1, profile: clean}; }
+      if (key !== appearanceKey) {maskSoundSender.send({action:"stop"},0);localBiomask=null;localBiomaskBlocked=true; appearanceKey = key; localAppearance = {v: 1, session, revision: (localAppearance?.revision ?? 0) + 1, profile: clean}; }
       return flushAppearance();
     },
     sendPresentation(frame) {
@@ -129,11 +148,24 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
     sendBiomask(snapshot) {
       if (!localAppearance || !flushAppearance() || status !== "open" || socket.readyState !== WebSocket.OPEN) return false;
       const now = performance.now(), clean = parseIslesBiomaskSnapshotV3(snapshot, hunterBiomaskIdentityV2(localAppearance.profile.appearance));
-      if (!clean || now - biomaskAt < ISLES_BIOMASK_NETWORK_LIMITS_V3.intervalMs) return false;
+      if(!clean)return false;
+      localBiomaskBlocked=clean.paused||!clean.item;
+      if(localBiomaskBlocked)maskSoundSender.send({action:"stop"},0);
+      if(now-biomaskAt < ISLES_BIOMASK_NETWORK_LIMITS_V3.intervalMs)return false;
       biomaskAt = now;
+      localBiomask={revision:localAppearance.revision,snapshot:clean};
       socket.send(JSON.stringify({t: "biomask", packet: {v: 1, session, revision: localAppearance.revision,
         seq: ++biomaskSeq, t: now / 1000, snapshot: clean}})); return true;
     },
+    sendBiomaskSfx(event) {
+      if(status!=="open"||socket.readyState!==WebSocket.OPEN)return false;
+      if(event.action==="stop")return maskSoundSender.send(event,0);
+      if(!localAppearance||appearanceSent!==localAppearance.revision||presentationRevision!==localAppearance.revision||
+        localBiomask?.revision!==localAppearance.revision||localBiomaskBlocked||
+        event.maskId!==hunterBiomaskIdentityV2(localAppearance.profile.appearance)||event.world!==localBiomask.snapshot.world)return false;
+      return maskSoundSender.send(event,localAppearance.revision);
+    },
+    biomaskSfx:(id,now=performance.now())=>maskSounds.view(id,now),
     presentation: (id, now = performance.now()) => cosmetics.view(id, now),
     sendVocal(event) {
       if (status !== "open" || socket.readyState !== WebSocket.OPEN) return false;
