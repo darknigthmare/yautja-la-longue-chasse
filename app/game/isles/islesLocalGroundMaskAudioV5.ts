@@ -24,7 +24,7 @@ export function createIslesLocalGroundMaskAudioV5(options: { createChannel: () =
       const now = options.nowMs(); if (!Number.isFinite(now) || now < last) { stop(); return 0; }
       let played = 0;
       for (const event of events) {
-        if (event.type !== "ground-damage" && event.type !== "ground-failure") continue;
+        if (event.type !== "ground-impact" && event.type !== "ground-damage" && event.type !== "ground-failure") continue;
         const cue = islesBiomaskWorldSfxV4(event.type, maskId), spatial = islesSpatialBiomaskV4(listener, event.position, event.type);
         if (!cue || spatial.gain <= 0 || active.length >= 4) continue;
         const channel = options.createChannel(); if (!channel) continue;

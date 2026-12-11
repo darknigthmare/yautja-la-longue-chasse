@@ -1,0 +1,9 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=620",
+    "scripts/qa-isles-biomask-motion-v6.mjs"
+  ],
+  "exitCode": 1,
+  "seconds": 21.822
+}

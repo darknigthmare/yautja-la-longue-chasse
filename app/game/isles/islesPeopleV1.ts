@@ -6,10 +6,11 @@
  * Pure and deterministic: no engine, no clock of the machine, no Math.random. Same state, same input, same result. */
 import {visibleIslesCompanionTargetV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 import {heightAtV1, isShrubKindV1, isWalkableV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
-import { fireIslesEnemyShotV3, islesShotTargetAtV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3,
+import { fireIslesEnemyShotV3, islesShotLineClearV3, islesShotTargetAtV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3,
   type IslesShotContactV3, type IslesShotTargetV3 } from "./islesShotContactV3";
 import type { IslesGroundMaskSurfaceV5 } from "./islesGroundMaskGeometryV5";
 import type { IslesGroundMaskShotContactV5 } from "./islesShotContactV3";
+import { interceptIslesMaterialStrikeV6, type IslesGroundMaterialHitV6 } from "./islesMaterialStrikeV6";
 
 /** One type of person, as written in the data. `armed` decides the role: an unarmed person is a civilian the code protects. */
 export interface IslesPeopleTypeV1 {
@@ -191,6 +192,8 @@ export interface IslesPeoplePlayerV1 {supportTargetsV268?:readonly IslesCompanio
    * admits a generic health contact, never a guessed head/biomask contact. */
   shotTargetV3?: IslesShotTargetV3;
   groundBiomaskV5?: IslesGroundMaskSurfaceV5 | null;
+  /** Re-evaluate the moving local shell at the actual attack, not at frame start. */
+  groundBiomaskV6?: () => IslesGroundMaskSurfaceV5 | null;
   /** Id of the vehicle the hunter stands on: from inside a closed vehicle nobody sees its roof. */
   riding?: string | null; decoys?: {x:number;y:number;z:number;range:number}[] }
 
@@ -293,7 +296,7 @@ export type IslesPeopleEventV1 =
   /** A person gave the alarm; `level` is the alert after it. */
   | {type: "report"; by: string; level: number}
   /** A shot at the hunter; `damage` is 0 when it missed. */
-  | {type: "shot"; by: string; hit: boolean; damage: number; targetId?:string; contactV3?: IslesShotContactV3; groundHitV5?: { amount: number; contact: IslesGroundMaskShotContactV5 }}
+  | {type: "shot"; by: string; hit: boolean; damage: number; targetId?:string; contactV3?: IslesShotContactV3; groundHitV5?: { amount: number; contact: IslesGroundMaskShotContactV5 }; groundHitV6?: IslesGroundMaterialHitV6}
   /** Civilians who started to run during this step. */
   | {type: "panic"; count: number}
   | {type: "reinforcements"; service: string; level: number; count: number}
@@ -654,15 +657,21 @@ function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: n
           p.fireTimer = kind.fireSeconds ?? t.defaultFireSeconds;
           const chance = (kind.accuracy ?? t.defaultAccuracy) * (player.cloaked ? t.cloakedAimFactor : 1) * (1 - t.farAimFactor * d / range);
           const roll = c.random();
-          // Bites, melee blows and support-target combat keep their existing
-          // damage contract. Only an emitted local-player shot has this ray.
+          const ground = player.groundBiomaskV6 ? player.groundBiomaskV6() : player.groundBiomaskV5;
+          // Accuracy is drawn once by the original action. A successful bite
+          // or blow may meet the local shell before its intended body.
+          const materialContact = (kind.melee || kind.dog) && roll < chance ? interceptIslesMaterialStrikeV6({
+            kind: kind.dog ? "bite" : "melee", sourceId: p.id, from: p, target: player, range, surface: ground,
+            clear: (from, to) => islesShotLineClearV3(c.map, from, to, { shrubHeight: t.shrubCover }),
+          }) : null;
           const shot = kind.melee || kind.dog || c.targetId ? null : fireIslesEnemyShotV3({
             map: c.map, sourceId: p.id, origin: { x: p.x, y: p.y + ISLES_HUMAN_MUZZLE_HEIGHT_V3, z: p.z },
-            target: islesShotTargetAtV3(player, player.shotTargetV3), groundBiomaskV5: player.groundBiomaskV5, range, accuracy: chance, roll, cover: { shrubHeight: t.shrubCover },
+            target: islesShotTargetAtV3(player, player.shotTargetV3), groundBiomaskV5: ground, range, accuracy: chance, roll, cover: { shrubHeight: t.shrubCover },
           });
-          const hit = shot ? shot.hit : roll < chance;
+          const hit = !materialContact && (shot ? shot.hit : roll < chance);
           c.events.push({type: "shot", by: p.id, hit, damage: hit ? kind.damage ?? 0 : 0,...(c.targetId?{targetId:c.targetId}:{}),
             ...(shot?.contact ? { contactV3: shot.contact } : {}),
+            ...(materialContact ? { groundHitV6: { amount: kind.damage ?? 0, kind: materialContact.kind, sourceId: p.id, contact: materialContact } } : {}),
             ...(shot?.groundContactV5 ? { groundHitV5: { amount: kind.damage ?? 0, contact: shot.groundContactV5 } } : {})});
         } else if (d > range * t.keepFactor) walk(c, p, dx, dz, kind.speed * t.chaseFactor);
         return;

@@ -1,0 +1,33 @@
+✔ the real Hunt projectile starts bounded translation, bounce and rotation on the same native object (761.899246ms)
+✔ Hunt checkpoint and resume preserve exact mid-flight position, angle and substep remainder (26.194758ms)
+✔ Hunt refuses moving pickup, then recovers the moved shell with condition intact (13.062246ms)
+✔ Hunt terrain support stops the shell at a ledge instead of placing it on an invented lower floor (3.831598ms)
+✖ Hunt physical cover uses the native shell edge and keeps body health separate (5.767202ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4669.68049
+
+✖ failing tests:
+
+test at tests/biomask-ground-hunt-v6.test.mjs:83:1
+✖ Hunt physical cover uses the native shell edge and keeps body health separate (5.767202ms)
+  AssertionError [ERR_ASSERTION]: false == true
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-hunt-v6.test.mjs:89:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

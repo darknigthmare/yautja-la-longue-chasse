@@ -9,9 +9,10 @@ import {recordAltarFragment} from "./islesAltarFragmentsV211";
 import {islesReputationV1, type IslesProfileV1, type IslesReadyWeapon, type IslesTrophyV1} from "./islesSaveV1";
 import type {IslesWorldSiteV1} from "./islesWorldGenV1";
 import {visibleIslesCompanionTargetV268, type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
-import { fireIslesEnemyShotV3, islesShotTargetV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3, type IslesShotContactV3 } from "./islesShotContactV3";
+import { fireIslesEnemyShotV3, islesShotLineClearV3, islesShotTargetV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3, type IslesShotContactV3 } from "./islesShotContactV3";
 import type { IslesGroundMaskSurfaceV5 } from "./islesGroundMaskGeometryV5";
 import type { IslesGroundMaskShotContactV5 } from "./islesShotContactV3";
+import { interceptIslesMaterialStrikeV6, type IslesGroundMaterialContactV6 } from "./islesMaterialStrikeV6";
 
 interface HumanRules { label: string; model: string; armed: boolean; specialist?: boolean; health: number; damage?: number; range?: number; fireSeconds?: number; accuracy?: number; speed: number; thermal?: boolean; color: string }
 interface AnimalRules { label: string; model: string; health: number; damage: number; speed: number; temper: "charge-when-hurt" | "hunter" | "ambush" | "tracker"; aggroRange: number }
@@ -89,6 +90,7 @@ export interface FreeHuntStateV1 {
   mitigateDamageV268?: (amount:number,attackerId?:string,contactV3?:IslesShotContactV3)=>number;
   groundBiomaskV5?: () => IslesGroundMaskSurfaceV5 | null;
   damageGroundBiomaskV5?: (amount: number, contact: IslesGroundMaskShotContactV5) => void;
+  damageGroundBiomaskV6?: (amount: number, contact: IslesGroundMaterialContactV6) => void;
   supportTargetsV268?: readonly IslesCompanionTargetV268[];
   damageSupportV268?: (id:string,amount:number)=>void;
   thermalVisibilityV268?:number;
@@ -596,7 +598,11 @@ function stepNpcs(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHun
         npc.moving = false;
         if (npc.fireTimer <= 0) { npc.fireTimer = 1.2;
           const damage=legendary?rules.legendary.damage:animal.damage;
-          if(companion)state.damageSupportV268!(companion.id,damage);
+          const groundContact = interceptIslesMaterialStrikeV6({ kind: "bite", sourceId: npc.id,
+            from: { x: npc.x, y: heightAtV1(map, ...tileAtV1(map, npc.x, npc.z)), z: npc.z }, target, range: 1.6,
+            surface: state.groundBiomaskV5?.(), clear: (from, to) => islesShotLineClearV3(map, from, to, { shrubHeight: rules.perception.bushCover }) });
+          if (groundContact) state.damageGroundBiomaskV6?.(damage, groundContact);
+          else if(companion)state.damageSupportV268!(companion.id,damage);
           else hurtPlayer(state,damage,npc.name??animal.label,npc.id);
         }
       } else {

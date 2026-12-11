@@ -1,0 +1,10 @@
+Compiled verified fixture: 990 project sources
+PASS real voluntary drop creates the native recoverable collider
+PASS camera quarter turns cannot move or resize the authoritative ground volume
+PASS a real NPC hit launches the shell, refuses a moving pickup and leaves body health intact
+PASS pause retains exact position, rotation and substep without another sound
+PASS the native shell settles at its moved point with retained roll and no additional wear
+PASS camera turns preserve the rolled measured collision and its support anchor
+PASS the real profile writer and durable readback retain the moved ground shell
+PASS the relocated object needs nearby hands and G transfers that same worn shell once
+PASS exit writes the recovered shell once without restoring its old ground position

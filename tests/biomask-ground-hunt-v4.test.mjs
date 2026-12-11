@@ -33,6 +33,16 @@ function shoot(f, overrides = {}) {
   f.state.projectiles = [projectile(f, overrides)];
   r.updateProjectiles(f.state, f.mission, .05, f.assets);
 }
+function settle(f) {
+  for (let frame = 0; frame < 240; frame++) {
+    f.state.elapsed += 1 / 60;
+    r.updateHunterBiomaskV1(f.state, f.input, 1 / 60, f.assets);
+  }
+  assert.equal(f.state.player.biomaskV1.groundMotionV6.vx, 0);
+  assert.equal(f.state.player.biomaskV1.groundMotionV6.lift, 0);
+  f.collider = r.huntGroundBiomaskColliderV4(f.state, f.assets); assert(f.collider);
+  f.centre = { x: f.collider.bounds.x + f.collider.bounds.width / 2, y: f.collider.bounds.y + f.collider.bounds.height / 2 };
+}
 
 test('the real authored alpha is measured once and follows the native fit without owner-facing drift', () => {
   const f = ground(), before = plain(f.collider);
@@ -92,12 +102,17 @@ test('condition zero remains a solid recoverable piece and survives the real che
   const broken = plain(f.state.player.biomaskV1);
   assert.equal(broken.condition, 0); assert.equal(broken.operation, null); assert.equal(broken.location, 'ground');
   f.state.soundEvents = []; shoot(f);
-  assert.equal(f.state.projectiles.length, 0); assert.deepEqual(plain(f.state.player.biomaskV1), broken);
+  assert.equal(f.state.projectiles.length, 0);
+  const struckAgain = plain(f.state.player.biomaskV1);
+  const { groundMotionV6: firstMotion, ...firstState } = broken;
+  const { groundMotionV6: secondMotion, ...secondState } = struckAgain;
+  assert.deepEqual(secondState, firstState, 'another physical hit never heals, replaces or transfers the broken shell');
+  assert(secondMotion.vx > firstMotion.vx, 'the new impact adds its bounded physical impulse');
   assert.deepEqual(plain(f.state.soundEvents), ['mask-damage']);
   const envelope = r.serializeActiveHuntCheckpoint(r.captureCheckpoint(f.state, 'resume'), 0); assert(envelope);
   const decoded = r.deserializeActiveHuntCheckpoint(envelope); assert(decoded);
   const next = fixture(), restored = r.restoreCheckpoint(next.state, decoded.checkpoint, 'resume');
-  assert.deepEqual(plain(restored.player.biomaskV1), broken);
+  assert.deepEqual(plain(restored.player.biomaskV1), struckAgain);
   assert(r.huntGroundBiomaskColliderV4(restored, f.assets));
 });
 
@@ -106,7 +121,10 @@ test('pickup transfers the exact object once: ground hits apply before transfer,
   p.x = p.biomaskV1.ground.x + 32 - p.width / 2;
   assert(f.command('recover')); f.advance(.47);
   assert.equal(p.biomaskV1.location, 'ground'); shoot(f); assert.equal(p.biomaskV1.condition, 83);
-  f.advance(.05); assert.equal(p.biomaskV1.location, 'stowed');
+  assert.equal(p.biomaskV1.operation, null, 'an impact cancels the gesture before hand transfer');
+  assert.equal(f.command('recover'), false, 'the interrupted moving shell cannot be collected yet');
+  settle(f); p.x = p.biomaskV1.ground.x + 32 - p.width / 2;
+  assert(f.command('recover')); f.advance(.49); assert.equal(p.biomaskV1.location, 'stowed');
   assert.equal(r.huntGroundBiomaskColliderV4(f.state, f.assets), null);
   shoot(f); assert.equal(p.biomaskV1.condition, 83); assert.equal(p.biomaskV1.ground, null);
   f.advance(1); assert.equal(f.command('recover'), false);

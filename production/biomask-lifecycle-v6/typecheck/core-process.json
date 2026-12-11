@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=700",
+    "scripts/typecheck-biomask-targets-v4.mjs",
+    "--report",
+    "production/biomask-lifecycle-v6/typecheck/core.json",
+    "app/game/systems/biomaskLifecycleV1.ts",
+    "app/game/biomaskGroundMotionV6.ts",
+    "app/game/biomaskGroundRuntimeV6.ts"
+  ],
+  "exitCode": 0,
+  "seconds": 1.868
+}

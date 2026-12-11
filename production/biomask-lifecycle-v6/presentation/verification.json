@@ -1,0 +1,88 @@
+{
+  "scope": "Biomask V6 native presentation, physical matrices, cached alpha and scene geometry",
+  "head": "93edb5323b8f932e53e6c31792b89bc9c75d4b49",
+  "branch": "feature/biomask-lifecycle-v1-20261210",
+  "node": "v24.24.0",
+  "recordedAt": "2026-12-11T16:58:54.963174+00:00",
+  "sourceSha256": {
+    "app/game/biomaskPresentationV1.ts": "0a1473f717a97500c066ad69ae22fc11d3134a367bb34e50335b180ee31ccd53",
+    "app/game/biomaskGroundContactV4.ts": "a7000d21dfff4b0d54ceb0c4c4b11aaac9f86498eac5b81b3ef9932687ddadbc",
+    "app/game/isles/islesGroundMaskGeometryV5.ts": "afcbb47de1db7ffded080bf1dbfbb990ec630c9029c8952f84262e26bd65c3e4",
+    "app/game/isles/islesSceneV1.ts": "eefa2bffa6b60433743687b5c2a570f0127ee106755eb2553029c57c7af01967",
+    "tests/biomask-ground-presentation-v6.test.mjs": "a555d86c5883bafbdbd639ea9d5d349c5ea2d44d0b9f0e37b8cb233b8ef46a64",
+    "tests/isles-ground-mask-presentation-v6.test.mjs": "df4cd023ee9e6daf98538ec591b98ba8aef916e807fdac9cc2e01fc2fcfdfea7",
+    "app/game/systems/biomaskLifecycleV1.ts": "c9f7e0d8d348a2bc5ebacab7ef8b01f97b1dba40604e60607713031b8945dabd",
+    "app/game/biomaskGroundMotionV6.ts": "b01d703a74784452d70ae8db71b31b096b37886ff4dd8496bcdd11beae84674a",
+    "app/game/hunterRig.ts": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64",
+    "app/game/isles/islesVisionV268.ts": "7df4c4601402623279cca218131db238b24141a69b9b762169a9139431625d61",
+    "docs/gameplay/biomask-ground-presentation-v6.md": "a13b5e480dc6c187959ece25beedef826e2837e768511a37e22a468321ee5d48"
+  },
+  "sourcesUnchangedDuringVerification": true,
+  "results": [
+    {
+      "name": "regression",
+      "command": [
+        "node",
+        "--max-old-space-size=550",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-reporter=spec",
+        "--test-concurrency=1",
+        "tests/biomask-ground-presentation-v6.test.mjs",
+        "tests/isles-ground-mask-presentation-v6.test.mjs",
+        "tests/biomask-presentation-v1.test.mjs",
+        "tests/biomask-ground-contact-v4.test.mjs"
+      ],
+      "startedAt": "2026-12-11T16:58:50.444411+00:00",
+      "finishedAt": "2026-12-11T16:58:52.586453+00:00",
+      "durationSeconds": 2.142,
+      "exitCode": 0,
+      "log": "regression.log"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "node",
+        "--max-old-space-size=550",
+        "node_modules/eslint/bin/eslint.js",
+        "app/game/biomaskPresentationV1.ts",
+        "app/game/biomaskGroundContactV4.ts",
+        "app/game/isles/islesGroundMaskGeometryV5.ts",
+        "app/game/isles/islesSceneV1.ts",
+        "tests/biomask-ground-presentation-v6.test.mjs",
+        "tests/isles-ground-mask-presentation-v6.test.mjs"
+      ],
+      "startedAt": "2026-12-11T16:58:52.586514+00:00",
+      "finishedAt": "2026-12-11T16:58:54.930730+00:00",
+      "durationSeconds": 2.344,
+      "exitCode": 0,
+      "log": "lint.log"
+    },
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "app/game/biomaskPresentationV1.ts",
+        "app/game/biomaskGroundContactV4.ts",
+        "app/game/isles/islesGroundMaskGeometryV5.ts",
+        "app/game/isles/islesSceneV1.ts",
+        "tests/biomask-ground-presentation-v6.test.mjs",
+        "tests/isles-ground-mask-presentation-v6.test.mjs"
+      ],
+      "startedAt": "2026-12-11T16:58:54.930787+00:00",
+      "finishedAt": "2026-12-11T16:58:54.953228+00:00",
+      "durationSeconds": 0.022,
+      "exitCode": 0,
+      "log": "diff-check.log"
+    }
+  ],
+  "limits": [
+    "No global build or full repository type check in this lot",
+    "Actual scene closure executed with a real Three plane and explicitly synthetic alpha; no WebGL capture or native-art decoding claim",
+    "Local Node v24 differs from the CI Node v22 runtime"
+  ]
+}

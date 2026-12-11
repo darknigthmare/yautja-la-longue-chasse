@@ -1,0 +1,29 @@
+✔ Every legitimate V142 unlocked identity survives saved/reloaded sidecar configuration (2.638332ms)
+✔ Saved Wolf stays Wolf after a different cosmetic preference is equipped elsewhere (0.158939ms)
+✔ Legacy V141 sidecar without optional model preserves previous behavior (0.12669ms)
+✔ An old/future/hostile cosmetic receipt cannot unlock an unearned gauntlet (0.262725ms)
+✔ V1 active hunt sidecar roundtrip persists optional selected identity, no schema break (29.3547ms)
+✔ GameClient writes launch-time visual identity, preserves it across writes, and passes it to HuntCanvas on resume (327.981757ms)
+✖ Arrival handoff and first-mount recovery retain the captured gauntlet after another tab changes a legacy preference (164.147085ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8686.771234
+
+✖ failing tests:
+
+test at tests/gauntlet-mission-resume-v142.test.mjs:153:1
+✖ Arrival handoff and first-mount recovery retain the captured gauntlet after another tab changes a legacy preference (164.147085ms)
+  ReferenceError [Error]: campaignAppearanceV146 is not defined
+      at Object.huntConfiguration (evalmachine.<anonymous>:7:30)
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/gauntlet-mission-resume-v142.test.mjs:201:57)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)

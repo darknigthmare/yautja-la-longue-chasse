@@ -2,6 +2,8 @@
  * module never grants a replacement, a repair, a score or a new appearance.
  * Timings and condition thresholds are adaptations for La Longue Chasse,
  * not frame measurements of the films. All clocks are simulation seconds. */
+import { isBiomaskGroundMotionDataV6, isBiomaskGroundMotionMovingV6,
+  normalizeBiomaskGroundMotionV6, type BiomaskGroundMotionV6 } from '../biomaskGroundMotionV6';
 export interface BiomaskPointV1 { x: number; y: number }
 export type BiomaskLocationV1 = 'worn' | 'stowed' | 'ground';
 export interface BiomaskOperationV1 {
@@ -13,6 +15,8 @@ export interface BiomaskOperationV1 {
   fromStowed?: true;
   /** Fixed ground contact retained even after a pickup transfers ownership. */
   ground?: BiomaskPointV1;
+  /** Resting shell angle carried through the hand's pickup gesture. */
+  groundAngleV6?: number;
 }
 export interface BiomaskLifecycleV1 {
   version: 1;
@@ -21,6 +25,8 @@ export interface BiomaskLifecycleV1 {
   condition: number;
   ground: BiomaskPointV1 | null;
   operation: BiomaskOperationV1 | null;
+  /** Optional for legacy saves. This is the same deposited item, not a projectile. */
+  groundMotionV6?: BiomaskGroundMotionV6;
 }
 export interface BiomaskLifecycleProfileV1 {
   readonly id: 'sealed' | 'open-bone' | 'standard';
@@ -60,7 +66,7 @@ export interface BiomaskEventV1 {
   x?: number;
   y?: number;
 }
-export type BiomaskReasonV1 = 'busy' | 'unavailable' | 'airborne' | 'climbing' | 'obstructed' |
+export type BiomaskReasonV1 = 'busy' | 'moving' | 'unavailable' | 'airborne' | 'climbing' | 'obstructed' |
   'too-far' | 'not-on-ground' | 'not-carried' | 'already-worn' | 'already-stowed' | 'broken' |
   'not-worn' | 'not-head-hit' | 'invalid-damage' | 'invalid-clock' | 'invalid-position';
 export interface BiomaskResultV1 {
@@ -101,6 +107,7 @@ function record(value: unknown): value is Record<string, unknown> {
 }
 function clone(state: BiomaskLifecycleV1): BiomaskLifecycleV1 {
   return { ...state, ground: state.ground ? { ...state.ground } : null,
+    ...(state.groundMotionV6 ? { groundMotionV6: { ...state.groundMotionV6 } } : {}),
     operation: state.operation ? { ...state.operation,
       ...(state.operation.ground ? { ground: { ...state.operation.ground } } : {}) } : null };
 }
@@ -123,6 +130,7 @@ function contextReason(context: BiomaskContextV1): BiomaskReasonV1 | undefined {
 }
 function recoveryReason(state: BiomaskLifecycleV1, context: BiomaskContextV1): BiomaskReasonV1 | undefined {
   if (state.location !== 'ground' || !state.ground) return 'not-on-ground';
+  if (isBiomaskGroundMotionMovingV6(state.groundMotionV6)) return 'moving';
   if (context.obstructed) return 'obstructed';
   if (Math.hypot(context.x - state.ground.x, context.y - state.ground.y) > BIOMASK_RECOVERY_RANGE_V1) return 'too-far';
   return undefined;
@@ -141,6 +149,9 @@ export function normalizeBiomaskLifecycleV1(value: unknown, expectedMaskId?: str
     !finite(value.condition) || value.condition < 0 || value.condition > 100 ||
     value.location !== 'worn' && value.location !== 'stowed' && value.location !== 'ground') return null;
   if (value.location === 'ground' ? !validPoint(value.ground) : value.ground !== null) return null;
+  if (!isBiomaskGroundMotionDataV6(value.groundMotionV6)) return null;
+  const motion = normalizeBiomaskGroundMotionV6(value.groundMotionV6);
+  if (motion && value.location !== 'ground') return null;
   let operation: BiomaskOperationV1 | null = null;
   if (value.operation !== null) {
     const op = value.operation;
@@ -149,6 +160,7 @@ export function normalizeBiomaskLifecycleV1(value: unknown, expectedMaskId?: str
       op.destination !== 'stowed' && op.destination !== 'ground') return null;
     const profile = biomaskLifecycleProfileV1(value.maskId);
     if (op.elapsed >= profile[op.kind].duration || op.ground !== undefined && !validPoint(op.ground) ||
+      op.groundAngleV6 !== undefined && (op.kind !== 'recover' || !finite(op.groundAngleV6) || Math.abs(op.groundAngleV6) > Math.PI) ||
       op.fromStowed !== undefined && op.fromStowed !== true ||
       op.fromStowed === true && (op.kind !== 'remove' || op.destination !== 'ground' || op.elapsed < profile.remove.detach)) return null;
     if (op.kind === 'remove') {
@@ -170,13 +182,17 @@ export function normalizeBiomaskLifecycleV1(value: unknown, expectedMaskId?: str
       }
     }
     operation = { kind: op.kind, elapsed: op.elapsed, destination: op.destination, forced: op.forced,
+      ...(finite(op.groundAngleV6) ? { groundAngleV6: op.groundAngleV6 } : {}),
       ...(op.fromStowed === true ? { fromStowed: true } : {}),
       ...(validPoint(op.ground) ? { ground: { x: op.ground.x, y: op.ground.y } } : {}) };
   }
+  if (operation && isBiomaskGroundMotionMovingV6(motion)) return null;
+  if (operation?.kind === 'recover' && motion && (operation.groundAngleV6 ?? 0) !== motion.angle) return null;
   // A critically failed mask cannot be silently reloaded as a stable worn mask.
   if (value.condition === 0 && value.location === 'worn' && (!operation || operation.kind !== 'remove' || !operation.forced)) return null;
   return { version: 1, maskId: value.maskId, condition: value.condition, location: value.location,
-    ground: validPoint(value.ground) ? { x: value.ground.x, y: value.ground.y } : null, operation };
+    ground: validPoint(value.ground) ? { x: value.ground.x, y: value.ground.y } : null, operation,
+    ...(motion ? { groundMotionV6: motion } : {}) };
 }
 
 export function biomaskWornV1(state: BiomaskLifecycleV1 | null | undefined): boolean {
@@ -218,7 +234,8 @@ export function commandBiomaskV1(state: BiomaskLifecycleV1, command: BiomaskComm
   if (type === 'recover') {
     const reason = recoveryReason(state, context);
     if (reason) return result(state, [], reason);
-    next.operation = { kind: 'recover', elapsed: 0, destination: 'stowed', forced: false, ground: { ...state.ground! } };
+    next.operation = { kind: 'recover', elapsed: 0, destination: 'stowed', forced: false, ground: { ...state.ground! },
+      ...(state.groundMotionV6 ? { groundAngleV6: state.groundMotionV6.angle } : {}) };
   } else if (type === 'equip') {
     if (state.location === 'ground') return result(state, [], 'not-carried');
     if (state.condition === 0) return result(state, [], 'broken');
@@ -262,6 +279,7 @@ export function interruptBiomaskV1(state: BiomaskLifecycleV1, context: BiomaskCo
     events.push({ type: 'stow', at: op.elapsed });
   }
   next.operation = null;
+  if (next.location !== 'ground') delete next.groundMotionV6;
   return result(next, events);
 }
 
@@ -314,6 +332,7 @@ export function stepBiomaskV1(state: BiomaskLifecycleV1, delta: number,
     events.push({ type: 'pickup', at: profile.recover.pickup, ...op.ground! });
   }
   if (op.elapsed >= profile[op.kind].duration) next.operation = null;
+  if (next.location !== 'ground') delete next.groundMotionV6;
   return result(next, events);
 }
 

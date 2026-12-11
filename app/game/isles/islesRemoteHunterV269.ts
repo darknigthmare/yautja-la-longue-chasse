@@ -95,6 +95,7 @@ export function createIslesRemoteHuntersV269() {
       const point={x:item.mask.ground.x/ISLES_BIOMASK_PIXELS_PER_METRE_V1,y:item.elevation,z:item.mask.ground.y/ISLES_BIOMASK_PIXELS_PER_METRE_V1};
       const ground:IslesViewEntityV1={id:`remote-biomask:${input.id}`,kind:"biomask",...point,facing:0,
         biomaskOwnerId:hunter.id,hunterKit:view.profile,hunterKitKey:hunter.hunterKitKey,
+        ...(item.mask.groundMotionV6?{biomaskMotionV6:{...item.mask.groundMotionV6}}:{}),
         signature:{material:"metal",heat:.08,electrical:0,predtech:0},
         hunterFrame:{seconds:input.seconds,paused:mask.paused,pose:"idle",facing:1,maskWorn:false,biomaskObjectOnlyV1:true,
           biomaskV1:islesBiomaskEntryCanvasStateV1(item,point,input.yaw,true)}};

@@ -13,7 +13,7 @@ export interface IslesGroundMaskSurfaceV5 {
   maskId: string;
   world: string;
   ground: IslesGroundMaskPointV5;
-  /** Stable offsets relative to the terrain anchor, never camera yaw. */
+  /** Motion-adjusted offsets relative to the terrain anchor, never camera yaw. */
   left: number; right: number; bottom: number; top: number; back: number; front: number;
   bounds: { min: IslesGroundMaskPointV5; max: IslesGroundMaskPointV5 };
   source: { width: number; height: number; footY: number; alpha: BiomaskBoundsV4 };
@@ -43,20 +43,34 @@ const world = (p: IslesGroundMaskPointV5, s: IslesGroundMaskSurfaceV5) => ({ x: 
 export function createIslesGroundMaskSurfaceV5(input: {
   ownerId: string; session: number; maskId: string; world: string; ground: IslesGroundMaskPointV5;
   width: number; height: number; footY: number; alpha: BiomaskBoundsV4 | null;
+  /** Native canvas roll in radians; lift in the shared world pixels (160/m). */
+  motion?: { angle: number; lift: number };
 }): IslesGroundMaskSurfaceV5 | null {
-  const { alpha, width, height, footY } = input;
+  const { alpha, width, height, footY, motion } = input;
   if (!input.ownerId || !Number.isSafeInteger(input.session) || input.session < 1 || !input.maskId || !input.world || !point(input.ground) ||
     !Number.isInteger(width) || !Number.isInteger(height) || width !== 384 || height !== 512 ||
     !finite(footY) || footY < 0 || footY > height || !alpha ||
     ![alpha.x, alpha.y, alpha.width, alpha.height].every(finite) || alpha.x < 0 || alpha.y < 0 ||
-    alpha.width <= 0 || alpha.height <= 0 || alpha.x + alpha.width > width || alpha.y + alpha.height > height) return null;
+    alpha.width <= 0 || alpha.height <= 0 || alpha.x + alpha.width > width || alpha.y + alpha.height > height ||
+    motion && (!finite(motion.angle) || !finite(motion.lift) || motion.lift < 0)) return null;
   // attachNative uses exactly 384×512 over 2.4×3.2m. Refuse other dimensions
   // instead of silently inventing geometry for a renderer we have not measured.
   const metresPerPixel = 3.2 / height;
   // The grip is canvas x192, not necessarily the alpha rectangle's centre.
   // This is the smallest fixed AABB enclosing that rectangle as it billboards.
-  const horizontal = Math.max(Math.abs(alpha.x - width / 2), Math.abs(alpha.x + alpha.width - width / 2)) * metresPerPixel;
-  const bottom = (footY - alpha.y - alpha.height) * metresPerPixel, top = (footY - alpha.y) * metresPerPixel;
+  // Keep the measured source intact. Rotate its corners about the registered
+  // grip, then invert canvas Y into world up. The same transform is applied to
+  // the static bitmap mesh; movement does not need another alpha readback.
+  const angle = motion?.angle ?? 0, lift = motion?.lift ?? 0, c = Math.cos(angle), s = Math.sin(angle);
+  const corners = [
+    { x: alpha.x, y: alpha.y }, { x: alpha.x + alpha.width, y: alpha.y },
+    { x: alpha.x + alpha.width, y: alpha.y + alpha.height }, { x: alpha.x, y: alpha.y + alpha.height },
+  ].map(p => {
+    const x = p.x - width / 2, y = p.y - footY;
+    return { x: (c * x - s * y) * metresPerPixel, y: (lift - s * x - c * y) * metresPerPixel };
+  });
+  const horizontal = Math.max(...corners.map(p => Math.abs(p.x)));
+  const bottom = Math.min(...corners.map(p => p.y)), top = Math.max(...corners.map(p => p.y));
   return { version: 5, ownerId: input.ownerId, session: input.session, maskId: input.maskId, world: input.world,
     ground: { ...input.ground },
     left: -horizontal, right: horizontal, back: -horizontal, front: horizontal,

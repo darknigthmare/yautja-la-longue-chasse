@@ -12,9 +12,11 @@ import type { PlayerInjuryModeV1 } from "./systems/playerProstheticsV1";
 import { VISION_MODES, cycleVisionMode, getSessionVisionMode, setSessionVisionMode, inferVisionSignature, normalizeVisionMode, type VisionRenderMode, type VisionSignature } from "./visionMaterials";
 import { biomaskVisionModeV1, biomaskVisionLabelV1 } from "./biomaskVisionV1";
 import { BIOMASK_RECOVERY_RANGE_V1, createBiomaskLifecycleV1, normalizeBiomaskLifecycleV1,
-  commandBiomaskV1, stepBiomaskV1, damageBiomaskV1, damageGroundBiomaskV4, interruptBiomaskV1, biomaskWornV1,
+  commandBiomaskV1, stepBiomaskV1, damageBiomaskV1, interruptBiomaskV1, biomaskWornV1,
   biomaskOnlineV1, biomaskConditionLabelV1, type BiomaskLifecycleV1, type BiomaskContextV1,
   isBiomaskRuntimeConsistentV1, type BiomaskResultV1, type BiomaskCommandV1, type BiomaskReasonV1 } from "./systems/biomaskLifecycleV1";
+import { damageGroundBiomaskV6, stepGroundBiomaskV6 } from "./biomaskGroundRuntimeV6";
+import { isBiomaskGroundMotionMovingV6 } from "./biomaskGroundMotionV6";
 import { sampleBiomaskPresentationV1, solveBiomaskRigV1, biomaskObjectMatrixV1, biomaskObjectFrameV1,
   biomaskGroundMatrixV1, drawBiomaskVaporV1, drawBiomaskDamageV1, biomaskLifecycleSfxV1,
   drawBiomaskOpticDamageV1, type BiomaskAttachmentV1 } from "./biomaskPresentationV1";
@@ -1251,6 +1253,7 @@ function hunterBiomaskContextV1(state: GameState): BiomaskContextV1 {
 
 const BIOMASK_REFUSALS_V1: Record<BiomaskReasonV1, string> = {
   busy: "Libère tes mains avant de manipuler le biomask.", unavailable: "Biomask indisponible.",
+  moving: "Attends que le masque s’immobilise avant de le ramasser.",
   airborne: "Rejoins un appui pour manipuler le biomask.", climbing: "Quitte la prise d’escalade pour libérer tes mains.",
   obstructed: "Un obstacle empêche de récupérer le masque.", "too-far": "Approche le masque au sol pour le récupérer.",
   "not-on-ground": "Le masque n’est pas au sol.", "not-carried": "Récupère d’abord le masque au sol.",
@@ -1309,7 +1312,7 @@ function commandHunterBiomaskV1(state: GameState, command: BiomaskCommandV1): bo
 const BIOMASK_INTERRUPTING_ACTIONS_V1: readonly Action[] = [
   "left", "right", "up", "down", "jump", "leap", "melee", "weapon", "aim", "heal", "gearOne", "gearTwo", "cloak",
 ];
-function updateHunterBiomaskV1(state: GameState, input: InputHub, delta: number): void {
+function updateHunterBiomaskV1(state: GameState, input: InputHub, delta: number, assets?: AssetBank): void {
   const mask = state.player.biomaskV1;
   if (!mask || state.paused) return;
   const context = hunterBiomaskContextV1(state);
@@ -1317,6 +1320,29 @@ function updateHunterBiomaskV1(state: GameState, input: InputHub, delta: number)
     input.pressed.has(action) || isHeld(input, action));
   applyHunterBiomaskResultV1(state, interrupted
     ? interruptBiomaskV1(mask, context) : stepBiomaskV1(mask, delta, context));
+  if (!context.alive || !isBiomaskGroundMotionMovingV6(state.player.biomaskV1?.groundMotionV6)) return;
+  const liveGround = state.player.biomaskV1!.ground!;
+  const collider = huntGroundBiomaskColliderV4(state, assets);
+  // The decoded shell supplies its real envelope. Headless/legacy hosts keep
+  // point support; they never manufacture a full-canvas invisible wall box.
+  const left = collider ? collider.bounds.x - liveGround.x : 0;
+  const right = collider ? collider.bounds.x + collider.bounds.width - liveGround.x : 0;
+  const height = collider ? collider.bounds.height : 1;
+  applyHunterBiomaskResultV1(state, stepGroundBiomaskV6(state.player.biomaskV1!, delta, {
+    resolve(from, to, lift) {
+      if (to.x + left < 0 || to.x + right > state.world.width)
+        return { point: from, blocked: true, normal: { x: to.x + left < 0 ? 1 : -1, y: 0 } };
+      const floors = state.world.platforms.filter(platform => to.x >= platform.x && to.x <= platform.x + platform.width && platform.y >= from.y - 8);
+      const y = Math.min(state.world.floorY, ...floors.map(platform => platform.y));
+      if (!Number.isFinite(y) || Math.abs(y - from.y) > 8) return null;
+      const side = Math.sign(to.x - from.x), edge = side >= 0 ? right : left;
+      const clear = [1, Math.max(1, height * .5), Math.max(1, height)].every(offset =>
+        huntDeviceLineClearV275(state, { x: from.x + edge, y: from.y - lift - offset },
+          { x: to.x + edge, y: y - lift - offset }));
+      if (!clear) return { point: from, blocked: true, normal: { x: -side, y: 0 } };
+      return { point: { x: to.x, y } };
+    },
+  }));
 }
 
 /** A checkpoint cannot supply another selected mask or place it outside this terrain. */
@@ -7029,10 +7055,12 @@ function huntGroundBiomaskColliderV4(state: GameState, assets?: AssetBank): Biom
 
 /** All attack families use the lifecycle's exact identity/ground transfer guard.
  * It keeps a broken shell physical and never damages the owner's body. */
-function hitHuntGroundBiomaskV5(state: GameState, contact: BiomaskGroundAttackContactV5 | null, amount: number): boolean {
+function hitHuntGroundBiomaskV5(state: GameState, contact: BiomaskGroundAttackContactV5 | null, amount: number,
+  origin?: RigPoint): boolean {
   const mask = state.player.biomaskV1;
   if (!mask || !contact || !Number.isFinite(amount) || amount <= 0) return false;
-  const damaged = damageGroundBiomaskV4(mask, { amount, maskId: contact.maskId, ground: contact.ground });
+  const damaged = damageGroundBiomaskV6(mask, { amount, maskId: contact.maskId, ground: contact.ground },
+    { x: contact.ground.x - (origin?.x ?? contact.point.x), y: 0 });
   if (!damaged.accepted) return false;
   applyHunterBiomaskResultV1(state, damaged);
   return true;
@@ -7054,7 +7082,7 @@ function strikeHuntGroundBiomaskBeforeBodyV5(state: GameState, origin: RigPoint,
     if (distance(origin, bodyPoint) <= contact.distance ||
         sweptProjectileImpactTime(origin, contact.point, 0, body) !== null) return false;
   }
-  return hitHuntGroundBiomaskV5(state, contact, amount);
+  return hitHuntGroundBiomaskV5(state, contact, amount, origin);
 }
 
 function drawHuntGroundBiomaskV1(context: CanvasRenderingContext2D, state: GameState,
@@ -7063,7 +7091,7 @@ function drawHuntGroundBiomaskV1(context: CanvasRenderingContext2D, state: GameS
   if (mask?.location !== "ground" || !mask.ground) return;
   const frame = huntGroundBiomaskFrameV4(state, appearance);
   const attachment = hunterBiomaskAttachmentV1(appearance, frame);
-  const matrix = biomaskGroundMatrixV1(frame, mask.ground, attachment);
+  const matrix = biomaskGroundMatrixV1(frame, mask.ground, attachment, mask.groundMotionV6);
   drawHuntBiomaskObjectV1(context, state, appearance, assets, frame, matrix);
   const near = Math.hypot(state.player.x + state.player.width / 2 - mask.ground.x,
     state.player.y + state.player.height - mask.ground.y) <= 150;
@@ -13795,7 +13823,7 @@ function updatePlayer(
   assets?: AssetBank,
 ): void {
   const player = state.player;
-  updateHunterBiomaskV1(state, input, delta);
+  updateHunterBiomaskV1(state, input, delta, assets);
   updatePlayerWeaponMechanics(state, loadout, appearance, delta);
   const armor = effectiveArmorStats(
     loadout.armorId,
@@ -16528,9 +16556,9 @@ function updateProjectiles(
       const hit = hitHuntDeviceV275(state, start, end);
       if (!hit && !maskHit) return false;
       if (!hit && maskHit && state.player.biomaskV1) {
-        const damage = damageGroundBiomaskV4(state.player.biomaskV1, {
+        const damage = damageGroundBiomaskV6(state.player.biomaskV1, {
           amount: projectile.damage, maskId: maskHit.maskId, ground: maskHit.ground,
-        });
+        }, { x: movementEnd.x - movementStart.x, y: 0 });
         if (!damage.accepted) return false;
         applyHunterBiomaskResultV1(state, damage);
       }

@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "createdAtUtc": "2026-12-11T16:47:11.255117+00:00",
+  "headAtStart": "93edb5323b8f932e53e6c31792b89bc9c75d4b49",
+  "status": "V142_TEST_GATE_PASS",
+  "modifiedSourceFiles": [
+    "tests/gauntlet-mission-resume-v142.test.mjs"
+  ],
+  "productCodeModified": false,
+  "cause": "The extracted production huntConfiguration and normalizeHuntConfiguration acquired campaign wardrobe/biomask dependencies which the VM fixture did not inject. The local campaignAppearanceV146 function was missing first; resolving only that name would then leave real wardrobe and biomask-flight helpers missing.",
+  "fix": "Load the actual production wardrobe, appearance-normalization, biomask-flight and identity helpers, and extract the actual GameClient.campaignAppearanceV146 declaration alongside the other host functions. Keep all seven existing scenarios and every original assertion.",
+  "before": {
+    "command": [
+      "node",
+      "--max-old-space-size=550",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/gauntlet-mission-resume-v142.test.mjs"
+    ],
+    "exitCode": 1,
+    "seconds": 8.814,
+    "sourceSha256": "53a86619e415ece8c6eb08fee737fdc2d0263c767638f6c770c62fcf3ecf633b",
+    "counts": {
+      "tests": 7,
+      "pass": 6,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "before.log",
+    "finishedAt": "2026-12-11T16:45:35.560622+00:00"
+  },
+  "after": {
+    "command": [
+      "node",
+      "--max-old-space-size=550",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/gauntlet-mission-resume-v142.test.mjs"
+    ],
+    "exitCode": 0,
+    "seconds": 9.985,
+    "sourceSha256": "7e62828f5ba6996c80be405505aa04d31af3c2236c3285fffa17cbd209ff3492",
+    "counts": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "v142-after.log",
+    "finishedAt": "2026-12-11T16:45:57.117892+00:00"
+  },
+  "eslint": {
+    "command": [
+      "node",
+      "--max-old-space-size=550",
+      "node_modules/eslint/bin/eslint.js",
+      "tests/gauntlet-mission-resume-v142.test.mjs"
+    ],
+    "exitCode": 0,
+    "seconds": 2.238,
+    "sourceSha256": "7e62828f5ba6996c80be405505aa04d31af3c2236c3285fffa17cbd209ff3492",
+    "log": "lint.log",
+    "finishedAt": "2026-12-11T16:46:35.101028+00:00"
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "heapMiB": 550,
+    "workflowNodeMajor": 22,
+    "localNodeMajor": 24,
+    "workflowLoader": "tsx",
+    "localLoader": "tsx",
+    "testConcurrency": 1
+  },
+  "productionDependencies": [
+    "app/game/GameClient.tsx#campaignAppearanceV146",
+    "app/game/systems/hunterCustomizationV146.ts#emptyCustomizationV146,outfitForModeV146",
+    "app/game/save.ts#normalizeHunterAppearanceV146",
+    "app/game/biomaskCampaignBridgeV2.ts#readCampaignBiomaskFlightV2",
+    "app/game/systems/biomaskIdentityV2.ts#hunterBiomaskIdentityV2"
+  ],
+  "evidence": {
+    "priorV5Run": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48823205200/job/150117353181",
+    "priorV4Run": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48691148760/job/149666565850"
+  },
+  "limits": [
+    "This is the V142 workflow step and a scoped lint check, not a whole V131 workflow pass.",
+    "The host uses Node 24, while the GitHub workflow specifies Node 22; the same tsx loader and seven test scenarios are used.",
+    "No browser, artistic, full TypeScript, or production build is asserted.",
+    "Other agents may edit product sources after this scoped run; the parent owns final integration verification."
+  ]
+}

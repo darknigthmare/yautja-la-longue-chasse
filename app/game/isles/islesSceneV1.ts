@@ -67,6 +67,8 @@ export interface IslesViewEntityV1 {
   /** Local terrain identity for a measured contact; remote display is not authority. */
   biomaskWorldV5?:string;
   biomaskSessionV5?:number;
+  /** Physical pose applied to the static native copy, never baked into alpha. */
+  biomaskMotionV6?:{angle:number;lift:number};
   houndKit?:{catalogueId:string|null;appearance?:AnimalAppearance};
   cloakProfile?: YautjaCloakStyleV267;
   cloakChangedAt?: number;
@@ -924,7 +926,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     const piece=frame.biomaskV1;
     // The recover gesture moves the hand, not the object before pickup. Its
     // cursor must not cause another full alpha readback of an unchanged copy.
-    const key=JSON.stringify([piece?.maskId,piece?.condition,piece?.location,piece?.ground,vision]);
+    const key=JSON.stringify([piece?.maskId,piece?.condition,piece?.location,vision]);
     if(slot.maskRenderKey!==key){
       slot.maskAlphaV5=null;slot.maskSurfaceV5=null;
       if(painter.renderBiomaskObjectV3(frame,slot.maskCanvas!)){
@@ -939,9 +941,18 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     slot.maskSurfaceV5=ownerId==="me"&&entity.id==="local-biomask"&&entity.biomaskWorldV5&&frame.biomaskV1?.location==="ground"&&(entity.scale??1)===1
       ?createIslesGroundMaskSurfaceV5({ownerId,session:entity.biomaskSessionV5??0,maskId:frame.biomaskV1.maskId,world:entity.biomaskWorldV5,
         ground:{x:entity.x,y:entity.y,z:entity.z},width:slot.maskCanvas!.width,height:slot.maskCanvas!.height,
-        footY:painter.footAnchor.y*slot.maskCanvas!.height,alpha:slot.maskAlphaV5??null}):null;
+        footY:painter.footAnchor.y*slot.maskCanvas!.height,alpha:slot.maskAlphaV5??null,motion:entity.biomaskMotionV6}):null;
     slot.frame=entity.hunterFrame;slot.object.rotation.set(0,yaw,0);
-    if(slot.modular)setIslesMaterialSignature(slot.modular.material as Material,islesEntityVisionSignatureV268(entity));
+    if(slot.modular){
+      const motion=entity.biomaskMotionV6,angle=Number.isFinite(motion?.angle)?motion!.angle:0;
+      const lift=Number.isFinite(motion?.lift)?Math.max(0,motion!.lift):0;
+      const center=(painter.footAnchor.y-.5)*3.2;
+      // Canvas Y points down, so native roll becomes negative local Z. Rotate
+      // the plane's centre too: the pivot is its ground grip, not its middle.
+      slot.modular.rotation.set(0,0,-angle);
+      slot.modular.position.set(Math.sin(angle)*center,Math.cos(angle)*center+lift/160,0);
+      setIslesMaterialSignature(slot.modular.material as Material,islesEntityVisionSignatureV268(entity));
+    }
   };
   const attachHound=(slot:Slot,entity:IslesViewEntityV1)=>{
     if(!entity.houndKit)return;

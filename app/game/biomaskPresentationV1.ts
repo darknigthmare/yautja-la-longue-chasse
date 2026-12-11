@@ -32,6 +32,8 @@ export interface BiomaskPresentationV1 {
   fromStowed: boolean;
   lift: number;
   turn: number;
+  /** World roll retained at pickup, then unwound while the hand stows it. */
+  groundAngleV6?: number;
   crouch: number;
   vapor: number;
   drawCarried: boolean;
@@ -60,7 +62,7 @@ export function sampleBiomaskPresentationV1(
   const timing = profile[kind], duration = timing.duration, t = clamp(operation.elapsed, 0, duration);
   const progress = t / duration, settle = smooth(t / .16) * (1 - smooth((t - (duration - .17)) / .17));
   let stage: BiomaskPresentationV1['stage'] = 'reach', faceAmount = 1, lift = 0, turn = 0;
-  let drawCarried = false, supportingHand = 0, handContact = settle, crouch = 0, vapor = 0;
+  let drawCarried = false, supportingHand = 0, handContact = settle, crouch = 0, vapor = 0, groundAngleV6 = 0;
   const ground = operation.ground ?? state.ground;
   const fromStowed = kind === 'remove' && operation.fromStowed === true;
   if (kind === 'remove') {
@@ -97,6 +99,9 @@ export function sampleBiomaskPresentationV1(
     drawCarried = t >= marks.pickup && t < duration - .07;
     crouch = smooth(t / Math.max(.001, marks.pickup * .78)) * (1 - smooth((t - marks.pickup) / Math.max(.001, duration - marks.pickup)));
     turn = .32;
+    const savedAngle = operation.groundAngleV6 ?? state.groundMotionV6?.angle ?? 0;
+    const carried = smooth((t - marks.pickup) / Math.max(.001, duration - marks.pickup - .07));
+    groundAngleV6 = Number.isFinite(savedAngle) ? savedAngle * (1 - carried) : 0;
   }
   const labels: Record<BiomaskPresentationV1['stage'], string> = {
     reach: kind === 'recover' ? 'Récupération du biomask' : 'Prise du biomask',
@@ -105,7 +110,7 @@ export function sampleBiomaskPresentationV1(
     seat: 'Verrouillage du biomask', connect: 'Reconnexion des capteurs', calibrate: 'Calibration des capteurs', pickup: 'Biomask récupéré',
   };
   return { kind, stage, label: labels[stage], elapsed: t, duration, progress, settle, handContact,
-    supportingHand, faceAmount, fromStowed, lift, turn, crouch, vapor, drawCarried,
+    supportingHand, faceAmount, fromStowed, lift, turn, groundAngleV6, crouch, vapor, drawCarried,
     destination: operation.destination, ground: ground ? { ...ground } : null,
     pickupAt: profile.recover.pickup, reducedMotion: !!options.reducedMotion };
 }
@@ -213,9 +218,14 @@ export function biomaskObjectMatrixV1(
   const faceAmount = sample.fromStowed ? 0 : sample.faceAmount;
   if (faceAmount >= 1 && sample.kind !== 'recover') return face;
   const sourceGrip = biomaskSourceGripV1(attachment);
-  const angle = sample.turn * frame.facing;
+  const recovering = sample.kind === 'recover';
+  const angle = sample.turn * (recovering ? 1 : frame.facing) + (sample.groundAngleV6 ?? 0);
   const rotate: AffineMatrix = { a: Math.cos(angle), b: Math.sin(angle), c: -Math.sin(angle), d: Math.cos(angle), e: 0, f: 0 };
   const upright = multiplyAffine(relativeBoneMatrix(frame, BIND, 'root'), attachment.matrix);
+  // The actual ground renderer is canonical facing +1. A left-facing hunter
+  // still picks up that same side of the shell; mirroring it at palm contact
+  // would teleport every pixel except the grip. The hand IK keeps its facing.
+  if (recovering) { upright.a *= frame.facing; upright.c *= frame.facing; }
   const rotated = multiplyAffine(rotate, {
     a: mix(upright.a, face.a, faceAmount), b: mix(upright.b, face.b, faceAmount),
     c: mix(upright.c, face.c, faceAmount), d: mix(upright.d, face.d, faceAmount), e: 0, f: 0,
@@ -235,12 +245,17 @@ export function biomaskObjectFrameV1(frame: HunterRigFrame, matrix: AffineMatrix
  * denotes its grip point; no reward, duplicate item or recovery is created. */
 export function biomaskGroundMatrixV1(
   frame: HunterRigFrame, ground: RigPoint, attachment: BiomaskAttachmentV1,
+  motion?: { angle: number; lift: number },
 ): AffineMatrix {
   const fitted = multiplyAffine(relativeBoneMatrix(frame, BIND, 'root'), attachment.matrix), grip = biomaskSourceGripV1(attachment);
-  const angle = .32 * frame.facing, c = Math.cos(angle), s = Math.sin(angle);
+  // Positive lift rises in the world (canvas Y decreases). Physics roll is a
+  // world angle, independent of the source's anatomical facing or draw scale.
+  const angle = .32 * frame.facing + (Number.isFinite(motion?.angle) ? motion!.angle : 0);
+  const lift = Number.isFinite(motion?.lift) ? Math.max(0, motion!.lift) : 0;
+  const c = Math.cos(angle), s = Math.sin(angle);
   const rotated = multiplyAffine({ a: c, b: s, c: -s, d: c, e: 0, f: 0 }, { ...fitted, e: 0, f: 0 });
   const rim = transformPoint(rotated, grip);
-  return { ...rotated, e: ground.x - rim.x, f: ground.y - rim.y };
+  return { ...rotated, e: ground.x - rim.x, f: ground.y - lift - rim.y };
 }
 
 /** Use this at the interaction boundary when a nearby prop could still be

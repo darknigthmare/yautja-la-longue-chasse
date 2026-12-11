@@ -1,0 +1,42 @@
+Native V5 attack asset {"source":"/game/sprites/v62/masks/jungle.png","sha256":"8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709","width":1254,"height":1254}
+✔ real plasma impact applies splash to the exposed shell without touching the hunter body (875.794654ms)
+✔ real splash is stopped by an intervening cover while the primary impact remains real (33.722478ms)
+✔ real splash is stopped by an intervening solid while the primary impact remains real (8.284798ms)
+✔ partial cover attenuates real splash and an out-of-radius impact leaves the object intact (12.381538ms)
+✔ a direct plasma-caster shell contact applies its direct dose once, without an extra splash dose (3.700563ms)
+✔ a direct energy-rifle shell contact applies its direct dose once, without an extra splash dose (6.801323ms)
+✔ an authored boss area attack affects the object in its real envelope and respects both obstruction paths (22.272969ms)
+✔ the authored neurospore cloud still harms a living body without wearing its detached shell (5.608426ms)
+✔ real aerial melee input damages the same object once per action and survives a mid-action checkpoint (117.260868ms)
+✔ two earlier bodies consume the actual two-target aerial budget before the shell (42.498455ms)
+✔ the real aerial hitbox cannot damage the shell through a cover (31.490417ms)
+✔ the real aerial hitbox cannot damage the shell through a solid (27.456401ms)
+✔ an executed boss melee can contact the shell, while an earlier hunter body keeps primary collision priority (4.808502ms)
+✔ a real regular-enemy telegraph resolves once against the nearer ground shell (2.379053ms)
+✔ a real regular-enemy telegraph resolves once against the earlier body (1.997598ms)
+✔ the actual terminal sanctuary purge breaks the detached shell before retaining the existing lethal body outcome (3.730839ms)
+✔ a broken shell stays recoverable and a later area attack cannot follow it across pickup transfer (13.503557ms)
+✔ missing native art and a paused fixed step create neither a phantom target nor a new attack (31.395764ms)
+✔ blast and hitbox contacts use the fitted polygon, reject empty corners and retain the exact pickup guard (2.342489ms)
+Native mask evidence {"source":"/game/sprites/v62/masks/jungle.png","sha256":"8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709","width":1254,"height":1254}
+✔ the real authored alpha is measured once and follows the native fit without owner-facing drift (683.586957ms)
+✔ a fast actual projectile damages only the grounded shell and keeps its identity/contact point (6.144814ms)
+✔ the nearest physical contact wins with a thin cover before the mask (3.408954ms)
+✔ the nearest physical contact wins with a thin cover after the mask (3.103364ms)
+✔ an actual hunter body in front receives the hit before the ground object (4.381819ms)
+✔ the mutating device resolver wins before the mask (3.013699ms)
+✔ the mutating device resolver does not mutate behind the mask (2.64978ms)
+✔ alpha padding and absent/unreadable images do not create a phantom plate (3.782391ms)
+✔ condition zero remains a solid recoverable piece and survives the real checkpoint codec (24.543832ms)
+✔ pickup transfers the exact object once: ground hits apply before transfer, never after (11.484356ms)
+✔ a friendly recoverable projectile keeps its pickup path on mask contact (2.447055ms)
+✔ a friendly recoverable projectile keeps its return path on mask contact (2.24467ms)
+✔ the real fixed-step host forwards its loaded assets to the projectile collision (14.358504ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15170.599246

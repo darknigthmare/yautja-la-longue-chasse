@@ -11,6 +11,11 @@ const ray = (s = surface(), more = {}) => R.resolveIslesShotV3({ map: flatMap(),
   origin: { x: 11, y: .1, z: 19 }, aimPoint: { x: 11, y: .1, z: 10 }, range: 24,
   target: R.islesShotTargetV3({ x: 11, y: 0, z: 11, grounded: true }), groundBiomaskV5: s, ...more });
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, `${a} should equal ${b}`);
+function settle(f) {
+  for (let frame = 0; frame < 240; frame++) R.stepIslesBiomaskV1(f.session, 1 / 60, f.input);
+  const ground = R.islesGroundBiomaskV1(f.session);
+  Object.assign(f.input.actor, { x: ground.x, y: ground.y, z: ground.z });
+}
 
 function fixture(actor = { x: 11, y: 0, z: 11 }) {
   const appearance = { biomaskId: "jungle" }, session = R.createIslesBiomaskV1(appearance, "free:test");
@@ -88,6 +93,8 @@ test("ground damage reuses lifecycle condition, cues and broken recoverability w
   assert.deepEqual(broken.events.map(e => e.type), ["ground-damage", "ground-failure"]);
   assert.deepEqual(broken.sounds, ["mask-damage", "mask-ground"]);
   assert.deepEqual(f.hit(12).events.map(e => e.type), ["ground-damage"], "failure is not repeated on a broken shell");
+  assert.equal(R.commandIslesBiomaskV1(f.session, { type: "recover" }, f.input).reason, "moving");
+  settle(f);
   assert.equal(R.commandIslesBiomaskV1(f.session, { type: "recover" }, f.input).accepted, true);
   R.stepIslesBiomaskV1(f.session, 1, f.input);
   assert.equal(f.session.item.mask.condition, 0); assert.equal(f.session.item.mask.location, "stowed");
@@ -108,12 +115,15 @@ test("owner, session, identity, terrain and elevation prevent stale or foreign c
   assert.equal(f.hit(14).accepted, true, "moving the owner does not move or protect the dropped object");
 });
 
-test("pause and the real pickup boundary invalidate damage without healing or duplication", () => {
+test("pause and the real pickup boundary invalidate damage; a material hit interrupts the earlier reach", () => {
   const f = fixture(); f.input.paused = true; assert.equal(f.hit().reason, "paused"); assert.equal(f.session.item.mask.condition, 100);
   f.input.paused = false;
   assert.equal(R.commandIslesBiomaskV1(f.session, { type: "recover" }, f.input).accepted, true);
   R.stepIslesBiomaskV1(f.session, .3, f.input); assert.equal(f.hit().accepted, true);
-  R.stepIslesBiomaskV1(f.session, .2, f.input); assert.equal(f.session.item.mask.location, "stowed");
+  R.stepIslesBiomaskV1(f.session, .2, f.input); assert.equal(f.session.item.mask.location, "ground");
+  assert.equal(f.session.item.mask.operation, null);
+  settle(f); assert.equal(R.commandIslesBiomaskV1(f.session, { type: "recover" }, f.input).accepted, true);
+  R.stepIslesBiomaskV1(f.session, .5, f.input); assert.equal(f.session.item.mask.location, "stowed");
   assert.equal(f.hit().accepted, false); assert.equal(f.session.item.mask.condition, 86);
   assert.equal(f.session.ledger.items.length, 1);
   for (const amount of [-1, NaN, Infinity]) assert.equal(f.hit(amount).accepted, false);

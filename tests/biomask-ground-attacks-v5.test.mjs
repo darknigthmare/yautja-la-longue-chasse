@@ -25,6 +25,16 @@ function ground(missionId = 'jungle-vey') {
   f.state.player.invulnerability = 0; f.state.soundEvents = [];
   return f;
 }
+function settle(f) {
+  for (let frame = 0; frame < 240; frame++) {
+    f.state.elapsed += 1 / 60;
+    r.updateHunterBiomaskV1(f.state, f.input, 1 / 60, f.assets);
+  }
+  assert.equal(f.state.player.biomaskV1.groundMotionV6.vx, 0);
+  assert.equal(f.state.player.biomaskV1.groundMotionV6.lift, 0);
+  f.collider = r.huntGroundBiomaskColliderV4(f.state, f.assets); assert(f.collider);
+  f.centre = { x: f.collider.bounds.x + f.collider.bounds.width / 2, y: f.collider.bounds.y + f.collider.bounds.height / 2 };
+}
 function step(f, seconds = 1 / 60) {
   r.stepGame(f.state, f.mission, f.save.loadout, f.save.inventory, f.save.appearance,
     'hunter', f.input, seconds, () => assert.fail('This contact must not complete the mission'),
@@ -210,9 +220,15 @@ test('a broken shell stays recoverable and a later area attack cannot follow it 
   assert(!f.state.soundEvents.includes('mask-air-release') && !f.state.soundEvents.includes('mask-failure'));
   f.state.boss.active = false;
   const p = f.state.player; p.x = p.biomaskV1.ground.x + 32 - p.width / 2;
+  assert.equal(f.command('recover'), false, 'the freshly struck shell must stop before pickup');
+  settle(f); p.x = p.biomaskV1.ground.x + 32 - p.width / 2;
   assert(f.command('recover')); f.advance(.47);
   bossAttack(f); assert.equal(p.biomaskV1.location, 'ground');
-  f.state.boss.active = false; f.advance(.05); assert.equal(p.biomaskV1.location, 'stowed');
+  assert.equal(p.biomaskV1.operation, null, 'the new impact interrupts the unfinished pickup');
+  assert.equal(f.command('recover'), false);
+  f.state.boss.active = false; settle(f); p.x = p.biomaskV1.ground.x + 32 - p.width / 2;
+  assert(f.command('recover')); f.advance(.52); assert.equal(p.biomaskV1.location, 'stowed');
+  assert.equal(p.biomaskV1.condition, 0);
   const transferred = plain(p.biomaskV1); p.x = f.centre.x + 700;
   bossAttack(f); assert.deepEqual(plain(p.biomaskV1), transferred);
   f.state.boss.active = false; f.advance(1); assert.equal(f.command('recover'), false);

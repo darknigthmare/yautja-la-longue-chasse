@@ -7,7 +7,7 @@ import {
   activeHoundV147, createHoundFieldV147, damageHoundFieldV147, houndOrderModeV147,
   houndOrdersV147, isResidentHoundIdV147, issueHoundOrderV147, nextHoundOrderV147,
   normalizeHuntingHoundsV147, stepHoundFieldV147, HOUND_MARK_SECONDS_V147,
-  HOUND_TARGET_RANGE_V147, type HoundFieldV147, type HoundOrderIdV147, type HoundV147,
+  HOUND_TARGET_RANGE_V147, HOUND_FIELD_V147, type HoundFieldV147, type HoundOrderIdV147, type HoundV147,
 } from "../systems/huntingHoundsV147";
 import {
   EXPEDITION_MEMBER_ATTACK, EXPEDITION_MEMBER_HEALTH, EXPEDITION_MEMBER_SIZE,
@@ -23,6 +23,8 @@ import {
   ISLES_HUNT_PIXELS_PER_METRE_V268, type IslesEquipmentV268, type IslesPointV268,
   type IslesArsenalTargetV268,
 } from "./islesEquipmentV268";
+import type { IslesGroundMaskSurfaceV5 } from "./islesGroundMaskGeometryV5";
+import { interceptIslesMaterialStrikeV6, type IslesGroundMaterialHitV6 } from "./islesMaterialStrikeV6";
 
 const PX = ISLES_HUNT_PIXELS_PER_METRE_V268;
 const distance = (a: IslesPointV268, b: IslesPointV268) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -98,6 +100,7 @@ export interface IslesHunterSupportInputV268 extends IslesSupportWorldV268 {
   dt: number;
   actor: IslesPointV268 & { facing: number; grounded: boolean; health?: number };
   targets: readonly IslesSupportTargetV268[];
+  groundBiomaskV6?: () => IslesGroundMaskSurfaceV5 | null;
   paused?: boolean;
   locked?: boolean;
 }
@@ -106,6 +109,7 @@ export interface IslesSupportHitV268 {
 }
 export interface IslesHunterSupportStepV268 {
   hits: IslesSupportHitV268[];
+  groundBiomaskHitsV6: IslesGroundMaterialHitV6[];
   marks: { targetId: string; seconds: number }[];
   pushes: { targetId: string; dx: number; dz: number }[];
   noise: number;
@@ -242,7 +246,7 @@ export function resolveIslesSupportHitV268(
 }
 
 export function stepIslesHunterSupportV268(state: IslesHunterSupportV268, input: IslesHunterSupportInputV268): IslesHunterSupportStepV268 {
-  const out: IslesHunterSupportStepV268 = { hits: [], marks: [], pushes: [], noise: 0 };
+  const out: IslesHunterSupportStepV268 = { hits: [], groundBiomaskHitsV6: [], marks: [], pushes: [], noise: 0 };
   if (!usable(input)) return out;
   const dt = Number.isFinite(input.dt) ? Math.max(0, Math.min(.05, input.dt)) : 0;
   if (dt === 0) return out;
@@ -263,7 +267,19 @@ export function stepIslesHunterSupportV268(state: IslesHunterSupportV268, input:
       if (groundDistance(hound, next) > .001) hound.facing = Math.atan2(next.x - hound.x, next.z - hound.z);
       Object.assign(hound, next); hound.field = result.field; hound.blockedSeconds = 0;
       for (const event of result.events) {
-        if (event.type === "bite") out.hits.push({ targetId: event.preyId, amount: event.damage, source: "hound", sourceId: hound.id });
+        if (event.type === "bite") {
+          const target = input.targets.find(target => target.id === event.preyId && !target.dead);
+          const contact = target ? interceptIslesMaterialStrikeV6({ kind: "bite", sourceId: hound.id,
+            from: hound, target, targetRadius: target.radius, range: HOUND_FIELD_V147.biteDistance / PX,
+            surface: input.groundBiomaskV6?.(), clear: input.clear }) : null;
+          if (contact) {
+            // A signature still consumes its one action/cooldown. Intercepting
+            // the shell cannot credit successful work on the intended prey.
+            hound.field.ordersCompleted = previous.ordersCompleted;
+            out.groundBiomaskHitsV6.push({ amount: event.damage, kind: "bite", sourceId: hound.id, contact });
+          }
+          else out.hits.push({ targetId: event.preyId, amount: event.damage, source: "hound", sourceId: hound.id });
+        }
         else if (event.type === "marked") {
           const seconds = event.visibleSeconds ?? HOUND_MARK_SECONDS_V147;
           state.marks[event.preyId] = state.elapsed + seconds; out.marks.push({ targetId: event.preyId, seconds });
@@ -308,7 +324,10 @@ export function stepIslesHunterSupportV268(state: IslesHunterSupportV268, input:
         input.clear(sightPoint(member, 1.4), sightPoint(target, 1.1))) {
       const attack = EXPEDITION_MEMBER_ATTACK[member.id]; member.attackCooldown = attack.cooldown;
       member.facing = Math.atan2(target.x - member.x, target.z - member.z);
-      out.hits.push({ targetId: target.id, amount: attack.damage, source: "companion", sourceId: member.id });
+      const contact = interceptIslesMaterialStrikeV6({ kind: "melee", sourceId: member.id, from: member, target,
+        targetRadius: target.radius, range: 108 / PX, surface: input.groundBiomaskV6?.(), clear: input.clear });
+      if (contact) out.groundBiomaskHitsV6.push({ amount: attack.damage, kind: "melee", sourceId: member.id, contact });
+      else out.hits.push({ targetId: target.id, amount: attack.damage, source: "companion", sourceId: member.id });
       out.noise = Math.max(out.noise, 250 / PX);
     }
   }
