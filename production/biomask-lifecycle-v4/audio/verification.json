@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "scope": "V4 remote physical biomask audio; implementation, behavior and regression evidence. No browser result is asserted here.",
+  "status": "PASS_TARGETED_CHECKS",
+  "createdAt": "2026-12-11T01:11:23.477390+00:00",
+  "head": "8a535b4829800832c3a04e0e927c7f541200b87d",
+  "counts": {
+    "newTests": 18,
+    "existingRegressionTests": 56,
+    "total": 74,
+    "passed": 74,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "checks": [
+    {
+      "name": "Physical event adapter, strict protocol, owned scene-audio dispatch and production transports",
+      "exitCode": 0,
+      "log": "protocol-tests.log",
+      "counts": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "note": "Real loopback WebSocket clients/service, production Realtime clients over a deterministic Phoenix transport, real SceneAudio against a recording WebAudio graph."
+    },
+    {
+      "name": "Existing transport, physical state and vocal regressions",
+      "exitCode": 0,
+      "log": "network-regressions.log",
+      "process": "network-regressions-process.json",
+      "counts": {
+        "tests": 56,
+        "pass": 56,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    },
+    {
+      "name": "ESLint: three V4 modules, three transport modules, room service and new test",
+      "exitCode": 0,
+      "log": "lint.log",
+      "diagnostics": 0,
+      "fileCount": 8
+    }
+  ],
+  "productionSourcesFrozen": true,
+  "frozenSourcesSha256": {
+    "app/game/isles/islesBiomaskSfxV4.ts": "700bb0f5d86d0669fc7062d875bf4fe3f33ff74897ff71caa1177e1df307f72c",
+    "app/game/isles/islesBiomaskSfxProtocolV4.ts": "1724d0cbe69bc93ca250859ab1844590e145830f1010cbc38f39fff6fcf6f45a",
+    "app/game/isles/islesRemoteBiomaskAudioV4.ts": "d2c4847581d48e7c4f022d2ffa6fe06c00eec9298f43a3e3e5683c98ca2c1ace",
+    "app/game/isles/islesNetClientV1.ts": "a0b9e3bf75022e70fc35f9d7cbc40d6bed4aa125551c00562cf25ca0e9f82829",
+    "app/game/isles/islesRealtimeV1.ts": "eab70c2c2524e7e0f0c329cb345ece90b6827f0372c90f8566f6cd173d7165d1",
+    "app/game/isles/islesRoomV1.ts": "2f07944990b43d406fa5d28e1095ba3c7620f20d45dc3e0f9fdcff267873663d",
+    "scripts/serve-isles-room-v1.mjs": "91bcac23c52c8cbc9e260d334903eb7f6563997e20d6cecb50d16c41f299d552",
+    "tests/isles-biomask-sfx-v4.test.mjs": "2417e2aa4985bce0719091f56ce1367ae0c2075842515df955600661f72de46e",
+    "docs/gameplay/isles-biomask-audio-v4.md": "fb9db6795c8312d3f4ff111e0d354162310ff92990fa70091665cc6973102cbb"
+  },
+  "artifactsSha256": {
+    "protocol-tests.log": "2725f4efc2762fd6a556bb28cf857737b300f387a69afd8c7015e15c44efaa2e",
+    "network-regressions.log": "1938aed8a88380dc112a779d34c64881190c5bc8ad9e0dd8a2e52deae74f3b5a",
+    "network-regressions-process.json": "41ddd20744fcd8ccf79ac66a88caac76d1d219830c27f3c6ded253e54f80b317",
+    "lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "remainingVerification": [
+    "Root-owned TypeScript graph check after all model changes are frozen.",
+    "Root-owned real-browser audio and gameplay runs; see their separate reports."
+  ],
+  "limits": [
+    "Original V1 synthesis is reused; no film recording or cinematic 1:1 fidelity is claimed.",
+    "Native audio bus behavior is covered by tests; acoustic listening and speaker output are not measured in this report.",
+    "Realtime production clients are exercised with a deterministic Phoenix transport, not a deployed Supabase service.",
+    "The head listed is the repository baseline; V4 working-tree sources are identified by the listed hashes and are not represented as a new commit."
+  ]
+}

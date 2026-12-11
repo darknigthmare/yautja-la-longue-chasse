@@ -1,0 +1,513 @@
+TAP version 13
+# Subtest: V264 connects one exact NECA wrist socket and adds no physical model or art asset
+ok 1 - V264 connects one exact NECA wrist socket and adds no physical model or art asset
+  ---
+  duration_ms: 5.064507
+  type: 'test'
+  ...
+# Subtest: V264 left/right choices persist exclusively and preserve old saves, unrelated references and inventory
+ok 2 - V264 left/right choices persist exclusively and preserve old saves, unrelated references and inventory
+  ---
+  duration_ms: 9.959801
+  type: 'test'
+  ...
+# Subtest: V264 invalid mounts, incorrect sources, foreign models and conflicting references fail closed
+ok 3 - V264 invalid mounts, incorrect sources, foreign models and conflicting references fail closed
+  ---
+  duration_ms: 3.820123
+  type: 'test'
+  ...
+# Subtest: V264 a socket choice does not grant the whip, change its cost, or bypass capacity
+ok 4 - V264 a socket choice does not grant the whip, change its cost, or bypass capacity
+  ---
+  duration_ms: 0.398347
+  type: 'test'
+  ...
+# Subtest: V264 rigid socket adaptation preserves scale, source handedness and old left attachments on eight anatomies
+ok 5 - V264 rigid socket adaptation preserves scale, source handedness and old left attachments on eight anatomies
+  ---
+  duration_ms: 443.811099
+  type: 'test'
+  ...
+# 96 actual traversal layer registrations, same source scale, no reflected master, no unequipped or dorsal duplicate
+# Subtest: V264 uses all seven existing native parts with unchanged bytes and dimensions
+ok 6 - V264 uses all seven existing native parts with unchanged bytes and dimensions
+  ---
+  duration_ms: 122.305018
+  type: 'test'
+  ...
+# Subtest: V264 real traversal painter draws a complete kit or the complete master when a part is unavailable
+ok 7 - V264 real traversal painter draws a complete kit or the complete master when a part is unavailable
+  ---
+  duration_ms: 2345.956962
+  type: 'test'
+  ...
+# Subtest: nine historical source records expose eight exact existing models without replacing their provenance
+ok 8 - nine historical source records expose eight exact existing models without replacing their provenance
+  ---
+  duration_ms: 2.238994
+  type: 'test'
+  ...
+# Subtest: the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+ok 9 - the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes
+  ---
+  duration_ms: 24.530771
+  type: 'test'
+  ...
+# Subtest: reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+ok 10 - reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition
+  ---
+  duration_ms: 0.772347
+  type: 'test'
+  ...
+# Subtest: duplicate or stale source registrations fail closed without borrowing a similarly named model
+ok 11 - duplicate or stale source registrations fail closed without borrowing a similarly named model
+  ---
+  duration_ms: 0.358668
+  type: 'test'
+  ...
+# Subtest: the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha
+ok 12 - the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha
+  ---
+  duration_ms: 2234.48398
+  type: 'test'
+  ...
+# Subtest: current coverage retains V260 links, the V261 study and the V262 City source link without completing absent views
+ok 13 - current coverage retains V260 links, the V261 study and the V262 City source link without completing absent views
+  ---
+  duration_ms: 6.54844
+  type: 'test'
+  ...
+# Subtest: ten exact catalogue references reuse their historical source, edition, bytes and placement
+ok 14 - ten exact catalogue references reuse their historical source, edition, bytes and placement
+  ---
+  duration_ms: 1.759556
+  type: 'test'
+  ...
+# Subtest: all ten actual catalogue selections survive normalization on three anatomies without granting equipment
+ok 15 - all ten actual catalogue selections survive normalization on three anatomies without granting equipment
+  ---
+  duration_ms: 25.760803
+  type: 'test'
+  ...
+# Subtest: appearance links keep the real family acquisition and Badlands era gates
+ok 16 - appearance links keep the real family acquisition and Badlands era gates
+  ---
+  duration_ms: 1.424484
+  type: 'test'
+  ...
+# Subtest: incorrect source, placement, side or duplicate registrations fail closed
+ok 17 - incorrect source, placement, side or duplicate registrations fail closed
+  ---
+  duration_ms: 1.839416
+  type: 'test'
+  ...
+# Subtest: unsupported editions, missing sides and incomplete pairs remain open
+ok 18 - unsupported editions, missing sides and incomplete pairs remain open
+  ---
+  duration_ms: 0.31379
+  type: 'test'
+  ...
+# Subtest: all reused masters and native pieces preserve their real pixels and dimensions
+ok 19 - all reused masters and native pieces preserve their real pixels and dimensions
+  ---
+  duration_ms: 3541.846838
+  type: 'test'
+  ...
+# 44 unchanged master/part assets, including both Dek poses
+# Subtest: coverage adds ten links and zero physical models; Cleopatra is explicitly an appearance
+ok 20 - coverage adds ten links and zero physical models; Cleopatra is explicitly an appearance
+  ---
+  duration_ms: 4.324148
+  type: 'test'
+  ...
+# Subtest: 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+ok 21 - 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath
+  ---
+  duration_ms: 816.809511
+  type: 'test'
+  ...
+# Subtest: every linked model survives save normalization with the existing body, inventory and loadout intact
+ok 22 - every linked model survives save normalization with the existing body, inventory and loadout intact
+  ---
+  duration_ms: 43.001963
+  type: 'test'
+  ...
+# Subtest: Warrior's axe and flail remain explicit alternatives and can restore a changed model
+ok 23 - Warrior's axe and flail remain explicit alternatives and can restore a changed model
+  ---
+  duration_ms: 0.297035
+  type: 'test'
+  ...
+# Subtest: a source-only action and invalid cross-source models never choose a first matching weapon
+ok 24 - a source-only action and invalid cross-source models never choose a first matching weapon
+  ---
+  duration_ms: 0.332878
+  type: 'test'
+  ...
+# Subtest: an unregistered sheath is not promoted by its role alone
+ok 25 - an unregistered sheath is not promoted by its role alone
+  ---
+  duration_ms: 0.26705
+  type: 'test'
+  ...
+# Subtest: the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+ok 26 - the explicit Emissary \#2 appearance preserves the historical \#1 default and uses the existing rifle equip gate
+  ---
+  duration_ms: 0.931566
+  type: 'test'
+  ...
+# Subtest: the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+ok 27 - the Emissary \#2 grip and launch point lie on the inspected retained source pixels
+  ---
+  duration_ms: 40.17633
+  type: 'test'
+  ...
+# Subtest: folded and deployed references share one model without forcing its pose or adding duplicate inventory
+ok 28 - folded and deployed references share one model without forcing its pose or adding duplicate inventory
+  ---
+  duration_ms: 0.798286
+  type: 'test'
+  ...
+# Subtest: selecting a locked family's art does not bypass the existing campaign equip gate
+ok 29 - selecting a locked family's art does not bypass the existing campaign equip gate
+  ---
+  duration_ms: 0.416153
+  type: 'test'
+  ...
+# Subtest: coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+ok 30 - coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies
+  ---
+  duration_ms: 5.049835
+  type: 'test'
+  ...
+# Subtest: native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+ok 31 - native aim compensates real articulated hand rotation while preserving grip, scale and reflection
+  ---
+  duration_ms: 2.854757
+  type: 'test'
+  ...
+# Subtest: the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+ok 32 - the actual DOM and Canvas agree on native firing axes and exact grips on both sides
+  ---
+  duration_ms: 560.560415
+  type: 'test'
+  ...
+# 23 installed native models, including every historical firearm and grapple
+# Subtest: each produced rifle fires from its visible native launch point across aim, facing and body scale
+ok 33 - each produced rifle fires from its visible native launch point across aim, facing and body scale
+  ---
+  duration_ms: 69.318429
+  type: 'test'
+  ...
+# 18 installed firearms tested across aim, facing and body scale
+# Subtest: City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces
+ok 34 - City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces
+  ---
+  duration_ms: 410.374827
+  type: 'test'
+  ...
+# 108 actual DOM/Canvas poses across three morphologies, both facings, three aims and two scales
+# Subtest: City V261's short mounting shoe and visible aperture agree in actual DOM, Canvas and targeting
+ok 35 - City V261's short mounting shoe and visible aperture agree in actual DOM, Canvas and targeting
+  ---
+  duration_ms: 423.059522
+  type: 'test'
+  ...
+# 108 actual City V261 DOM/Canvas poses with one complete short mount and no generic duplicate
+# Subtest: each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+ok 36 - each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon
+  ---
+  duration_ms: 33.530398
+  type: 'test'
+  ...
+# 42 native shoulder cannons with authored muzzles
+# Subtest: complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+ok 37 - complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming
+  ---
+  duration_ms: 6929.07047
+  type: 'test'
+  ...
+# 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+# Subtest: the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+ok 38 - the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports
+  ---
+  duration_ms: 274.073385
+  type: 'test'
+  ...
+# 32 complete cannon painter cases, including 2 equipment collections and 26 collection equipment layers; all native body segments retained
+# Subtest: only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+ok 39 - only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks
+  ---
+  duration_ms: 373.884608
+  type: 'test'
+  ...
+# Subtest: Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+ok 40 - Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin
+  ---
+  duration_ms: 122.987956
+  type: 'test'
+  ...
+# Subtest: native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+ok 41 - native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig
+  ---
+  duration_ms: 192.764995
+  type: 'test'
+  ...
+# Subtest: compact modular cannon aiming and real climb shots use the moving barrel
+ok 42 - compact modular cannon aiming and real climb shots use the moving barrel
+  ---
+  duration_ms: 63.367117
+  type: 'test'
+  ...
+# 64 compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction
+# Subtest: a worn custom biomask acquires the real caster lock even if the historical mask was absent
+ok 43 - a worn custom biomask acquires the real caster lock even if the historical mask was absent
+  ---
+  duration_ms: 1.513171
+  type: 'test'
+  ...
+# Subtest: the grappling hook still launches from the rendered hand
+ok 44 - the grappling hook still launches from the rendered hand
+  ---
+  duration_ms: 2.183206
+  type: 'test'
+  ...
+# Subtest: rifle targeting agrees with the native muzzle rendered after the aim update
+ok 45 - rifle targeting agrees with the native muzzle rendered after the aim update
+  ---
+  duration_ms: 23.021558
+  type: 'test'
+  ...
+# Subtest: a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+ok 46 - a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change
+  ---
+  duration_ms: 199.664249
+  type: 'test'
+  ...
+# 320 final trajectories; maximum pointer-ray error 0.00022784913893729582 px (scout-long-range-blaster-neca:from1:to-1:range90:y30)
+# Subtest: the authored legacy bow aim convention remains unchanged in both renderers
+ok 47 - the authored legacy bow aim convention remains unchanged in both renderers
+  ---
+  duration_ms: 19.89857
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+ok 48 - the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot
+  ---
+  duration_ms: 66.753782
+  type: 'test'
+  ...
+# Subtest: City PHG's single wrist-launcher master shares its real DOM, Canvas and projectile aperture after catalogue selection
+ok 49 - City PHG's single wrist-launcher master shares its real DOM, Canvas and projectile aperture after catalogue selection
+  ---
+  duration_ms: 134.024852
+  type: 'test'
+  ...
+# 36 actual City PHG wrist-launcher DOM/Canvas/projectile configurations; native and modular bodies
+# Subtest: wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+ok 50 - wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged
+  ---
+  duration_ms: 1.082995
+  type: 'test'
+  ...
+# Subtest: the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+ok 51 - the mounted cannon follows the resting/climbing/extracting arm instead of residual aim
+  ---
+  duration_ms: 16.95366
+  type: 'test'
+  ...
+# Subtest: the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly
+ok 52 - the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly
+  ---
+  duration_ms: 56.985361
+  type: 'test'
+  ...
+# Subtest: the installed recon drone assembly preserves every native part and its whole-master fallback
+ok 53 - the installed recon drone assembly preserves every native part and its whole-master fallback
+  ---
+  duration_ms: 1.005198
+  type: 'test'
+  ...
+# Subtest: the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown
+ok 54 - the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown
+  ---
+  duration_ms: 3.549669
+  type: 'test'
+  ...
+# Subtest: the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+ok 55 - the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting
+  ---
+  duration_ms: 17.5831
+  type: 'test'
+  ...
+# Subtest: a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+ok 56 - a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact
+  ---
+  duration_ms: 1.171558
+  type: 'test'
+  ...
+# Subtest: Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle
+ok 57 - Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle
+  ---
+  duration_ms: 1.439772
+  type: 'test'
+  ...
+# Subtest: V263 Anubis catalogue choice fires from its visible native aperture after save reload
+ok 58 - V263 Anubis catalogue choice fires from its visible native aperture after save reload
+  ---
+  duration_ms: 193.210697
+  type: 'test'
+  ...
+# 36 actual catalogue/reload/DOM/Canvas/projectile cases across three anatomies, two poses and both facings
+# Subtest: V263 selected Viper sides and Clan Leader wrist retain their actual modular Hunt attachment
+ok 59 - V263 selected Viper sides and Clan Leader wrist retain their actual modular Hunt attachment
+  ---
+  duration_ms: 142.015528
+  type: 'test'
+  ...
+# 12 real modular Hunt/DOM assemblies with a source-specific forearm owner
+# Subtest: V264 Clan Leader right wrist stays anatomical on eight bodies in idle, walk and climb in both facings
+ok 60 - V264 Clan Leader right wrist stays anatomical on eight bodies in idle, walk and climb in both facings
+  ---
+  duration_ms: 555.312787
+  type: 'test'
+  ...
+# 96 actual DOM/Canvas assemblies; every source pivot follows the right anatomical forearm
+# Subtest: V264 Clan Leader socket choice preserves melee controls and cannot create a front-arm projectile
+ok 61 - V264 Clan Leader socket choice preserves melee controls and cannot create a front-arm projectile
+  ---
+  duration_ms: 0.60032
+  type: 'test'
+  ...
+# Subtest: legacy appearances stay additive and malformed produced references disappear
+ok 62 - legacy appearances stay additive and malformed produced references disappear
+  ---
+  duration_ms: 9.426412
+  type: 'test'
+  ...
+# Subtest: an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+ok 63 - an earlier-sorting new model does not change the default art of an existing saved heavy weapon
+  ---
+  duration_ms: 1.318456
+  type: 'test'
+  ...
+# Subtest: a reduced catalogue retains explicit choices and falls back within the correct family
+ok 64 - a reduced catalogue retains explicit choices and falls back within the correct family
+  ---
+  duration_ms: 0.349694
+  type: 'test'
+  ...
+# Subtest: LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+ok 65 - LOT14 Bad Blood models preserve legacy defaults and both chosen identities across weapon switching and reload
+  ---
+  duration_ms: 10.145451
+  type: 'test'
+  ...
+# Subtest: every model selection survives the real campaign serializer and reload
+ok 66 - every model selection survives the real campaign serializer and reload
+  ---
+  duration_ms: 172.86933
+  type: 'test'
+  ...
+# Subtest: LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload
+ok 67 - LOT15 net models share one gear slot and preserve legacy appearance across switching and real reload
+  ---
+  duration_ms: 6.844785
+  type: 'test'
+  ...
+# Subtest: LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload
+ok 68 - LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload
+  ---
+  duration_ms: 5.463856
+  type: 'test'
+  ...
+# Subtest: existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+ok 69 - existing campaign evidence unlocks new families; a cosmetic choice grants nothing
+  ---
+  duration_ms: 0.707691
+  type: 'test'
+  ...
+# Subtest: failed durable writes report failure even when a selection reducer succeeded
+ok 70 - failed durable writes report failure even when a selection reducer succeeded
+  ---
+  duration_ms: 0.609052
+  type: 'test'
+  ...
+# Subtest: the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+ok 71 - the wrist cannon is additive to old selections and an undelivered flintlock cannot be equipped
+  ---
+  duration_ms: 0.671245
+  type: 'test'
+  ...
+# Subtest: anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+ok 72 - anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+  ---
+  duration_ms: 21.996997
+  type: 'test'
+  ...
+# Subtest: both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+not ok 73 - both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+  ---
+  duration_ms: 19.646175
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:184:1'
+  failureType: 'testCodeFailure'
+  error: 'huntLasershotHandReadyV258 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    drawHunterLayeredParts (evalmachine.<anonymous>:476:30)
+    evalmachine.<anonymous>:458:9
+    withHunterVisionSignalsV269 (eval at <anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:53:1), <anonymous>:298343:57)
+    Object.drawHunterLayered (evalmachine.<anonymous>:451:5)
+    TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:193:15)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+  ...
+# Subtest: complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+not ok 74 - complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+  ---
+  duration_ms: 5.635783
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:242:1'
+  failureType: 'testCodeFailure'
+  error: 'huntLasershotHandReadyV258 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    drawHunterLayeredParts (evalmachine.<anonymous>:476:30)
+    evalmachine.<anonymous>:458:9
+    withHunterVisionSignalsV269 (eval at <anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:53:1), <anonymous>:298343:57)
+    Object.drawHunterLayered (evalmachine.<anonymous>:451:5)
+    TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:252:15)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+  ...
+# Subtest: inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+ok 75 - inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+  ---
+  duration_ms: 18.6751
+  type: 'test'
+  ...
+# Subtest: support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+ok 76 - support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+  ---
+  duration_ms: 14.684411
+  type: 'test'
+  ...
+1..76
+# tests 76
+# suites 0
+# pass 74
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 33052.549337

@@ -9,6 +9,7 @@ import type { HunterMarksDisplayV146, SkinPatternIdV146, CustomizationV146 } fro
 import type { HoundHuntReportV147, HuntingHoundsV147 } from "./systems/huntingHoundsV147";
 import type { HuntSupportFacilitiesV2, HuntSupportSortieReportV2 } from "./systems/huntSupportFacilitiesV2";
 import type { FieldSupplyV3, FieldSupplyReportV3 } from "./systems/fieldSupplyV3";
+import type { BiomaskCampaignV2, BiomaskSortieReportV2 } from "./systems/biomaskCampaignV2";
 /**
  * Shared game contracts.
  *
@@ -184,6 +185,8 @@ export type HunterMorphologyProfileIdV185 =
 export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
 export type HunterDreadAdornmentIdV180 = "none" | "bronze-rings" | "bone-bands" | "trophy-ties" | "clan-wraps";
 export type HunterFaceMandiblesIdV180 = "natural" | "scarred" | "broken-tusk" | "asymmetric";
+/** Cosmetic tooth shapes deform the selected head's own pixels; they grant no combat stats. */
+export type HunterFaceTusksIdV264 = "natural" | "long" | "hooked" | "broken-left" | "broken-right";
 export type HunterFaceEyesIdV180 = "natural" | "clouded" | "scarred";
 export type HunterBackpackIdV180 = "none" | "field-pack" | "trophy-frame" | "caster-rack" | "survival-pack";
 export type HunterBackArmorIdV180 = "none" | "spine-plates" | "ceremonial" | "reinforced" | "bone";
@@ -305,14 +308,18 @@ export type DreadStyleId =
   | "elder"
   | "temple"
   | "feral"
-  | "huntress";
+  | "huntress"
+  | "thick"
+  | "thin"
+  | "swept"
+  | "crest";
 
-export type DreadTintId = "obsidian" | "umber" | "ashen";
+export type DreadTintId = "obsidian" | "umber" | "ashen" | "copper" | "bone" | "moss" | "blue-black";
 
 /** The preserved V3 head is an original clan design, not a named film likeness. */
 export type HunterHeadStyleId = "reference" | "legacy-clan";
 
-export type ArmorTintId = "gunmetal" | "bronze" | "obsidian";
+export type ArmorTintId = "gunmetal" | "bronze" | "obsidian" | "crimson" | "rust" | "bone" | "jade";
 
 export type LaserColorId = "crimson" | "electric" | "amber" | "violet" | "cyan";
 
@@ -349,8 +356,14 @@ export interface HunterAppearance {
   armorStyleId: HunterArmorStyleId;
   /** V181: franchise reference ids per slot, saved separately from real rendered parts. */
   officialSelectionsV181?: HunterOfficialSelectionsV181;
+  /** Independent archived knee-guard sources; cosmetic, optional and normalised. */
+  kneeGuardsV259?: import("./hunterKneeGuardsV259").HunterKneeGuardSelectionsV259;
   /** Stable produced model IDs, independent of image revisions and gameplay unlocks. */
   producedArsenalSelections?: Partial<Record<WeaponId | GearId, string>>;
+  /** Explicit socket choice for the same Clan Leader item; absent preserves its historical left wrist. */
+  clanLeaderTentacleMountV264?: "right";
+  /** Explicit upper-chest socket; no old reference alone activates this adaptation. */
+  clanLeaderTentacleMountV265?: import("./hunterClanLeaderTentacleV265").ClanLeaderShoulderMountV265;
   /** User-reference character and replaceable parts; cosmetic only, normalized by save.ts. */
   userVariant?: import("./userHunterVariants").UserHunterVariantSelection;
   /** V180: options additionnelles, jamais de nouveaux sprites certifiés sans contrôle artistique. */
@@ -359,6 +372,7 @@ export interface HunterAppearance {
   bodyBuildIdV180?: HunterBodyBuildIdV180;
   dreadAdornmentIdV180?: HunterDreadAdornmentIdV180;
   faceMandiblesIdV180?: HunterFaceMandiblesIdV180;
+  faceTusksIdV264?: HunterFaceTusksIdV264;
   faceEyesIdV180?: HunterFaceEyesIdV180;
   backpackIdV180?: HunterBackpackIdV180;
   backArmorIdV180?: HunterBackArmorIdV180;
@@ -684,6 +698,10 @@ export interface TrophyClaim {
 }
 
 export interface MissionResult {
+  /** Ordered, persistent regional contacts from an explicitly versioned V4 sortie. */
+  planetaryEncounterReportV4?: import("./systems/planetaryFaunaV4").PlanetaryEncounterReportV4;
+  /** Physical fauna observed in one regional expedition, including surviving wounds. */
+  planetaryEncounterReportV3?: import("./systems/planetaryFaunaV3").PlanetaryEncounterReportV3;
   /** Unique hostiles which really raised an alert on a custom ship boarding. Zero
    * means no raised alerts recorded, NOT a proof of an unseen or pacifist run. */
   boardingHostileAlertsV2?: number;
@@ -735,6 +753,8 @@ export interface MissionResult {
   }[];
   /** Actual companion extraction, bound to the live mission lease. */
   insertionOutcome?: import("./systems/huntInsertion").HuntInsertionOutcome;
+  /** One prepared apprentice's own observed field proof, distinct from group score. */
+  apprenticeTrialV5?: import("./systems/apprenticeTrialNativeV5").ApprenticeTrialEvidenceV5;
   missionId: MissionId;
   difficultyId: DifficultyId;
   outcome: MissionOutcome;
@@ -773,6 +793,10 @@ export interface MissionResult {
   supportSortieV2?: HuntSupportSortieReportV2;
   /** V3: unused Wolf doses read from the native arsenal, bound to the departure. */
   fieldSupplyV3?: FieldSupplyReportV3;
+  /** V2: exact carried/lost mask and damage, bound to its campaign departure. */
+  biomaskCampaignV2?: BiomaskSortieReportV2;
+  /** Actual physical mask at exit, including a V1 hunt launched before campaign wear tracking. */
+  biomaskRuntimeV1?: import("./systems/biomaskLifecycleV1").BiomaskLifecycleV1 | null;
   completedAt: string;
 }
 
@@ -868,6 +892,12 @@ export interface GameSettings {
 }
 
 export interface SaveGame {
+  /** Active-play astronomy. Legacy campaigns begin at zero without offline catch-up. */
+  planetaryClockV1?: import("./systems/planetaryClockV1").PlanetaryClockV1;
+  /** Reconnaissance owns its own scene receipts, never campaign hunt rewards. */
+  planetaryExpeditionsV1?: import("./systems/planetaryJournalV2").PlanetaryExpeditionJournalV2;
+  /** Sealed, owned field supplies transported to regional camps; never native ammunition. */
+  planetaryCampCargoV1?: import("./systems/planetaryCampCargoV1").PlanetaryCampCargoV1;
   /** Life careers use existing justice, cadets and war proofs; absent on legacy saves. */
   lifePathsV1?: import("./systems/lifePathsV1").LifePathsStateV1 | null;
   /** Individual apprentices and replayed training, separate from a ship berth. */
@@ -876,6 +906,8 @@ export interface SaveGame {
   badBloodPredationV2?: import("./systems/badBloodPredationV2").BadBloodPredationStateV2 | null;
   /** Native hosted predation: its own sortie identity, causal justice and exact field resume. */
   badBloodNativeV3?: import("./systems/badBloodNativeV3").BadBloodNativeStateV3 | null;
+  /** Received warrants and a physical interception bound to one exact departure. */
+  enforcerPursuitV5?: import("./systems/enforcerPursuitV5").EnforcerPursuitStateV5 | null;
   pitCareer?: import("./systems/pitCampaignCareerSave").PitCareerProgress;
   /** Medical reconstruction and voluntary implants, bound to this campaign owner. */
   prostheticsV1?: import("./systems/playerProstheticsV1").PlayerProstheticsStateV1 | null;
@@ -976,6 +1008,8 @@ export interface SaveGame {
   supportFacilitiesV2?: HuntSupportFacilitiesV2;
   /** V3: Wolf case stocks at the depot; carried doses belong to native arsenal slots. */
   fieldSupplyV3?: FieldSupplyV3;
+  /** V2: per-piece mask integrity and paid workshop receipts; absence alone permits legacy migration. */
+  biomaskCampaignV2?: BiomaskCampaignV2;
   /** V147: infractions, played trials, verdicts, rank freeze and exile; older saves may omit. */
   tribunalV147?: import("./systems/honorTribunalV147").HonorTribunalV147 | null;
   /** V149: first residence, local respect, moves (BUILD5-07). Absent until first used. */

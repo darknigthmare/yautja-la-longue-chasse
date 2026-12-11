@@ -1,0 +1,254 @@
+{
+  "name": "Bible continuation — tribunal, residence, radio, forge, references and dev",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/bible-continuation-lots-20261210",
+        "codex/bible-continuation-phase2-20261210"
+      ]
+    },
+    "pull_request": {
+      "branches": [
+        "main"
+      ],
+      "paths": [
+        "app/**",
+        "tests/**",
+        "scripts/**",
+        "production/BIBLE_CONTINUATION_20261210.*",
+        ".github/workflows/bible-continuation-20261210.yml",
+        "docs/hunt-contact-radio-sys17-v1-20261210.md",
+        "docs/gameplay/field-tool-service-v1-20261210.md",
+        "docs/official-arsenal-reference-links-v264.md",
+        "production/modular-weapons-20261207/**",
+        "public/assets/produced-arsenal/**",
+        "public/assets/modular-weapons/**",
+        "public/assets/produced-customisation/**",
+        "public/game/customisation/**",
+        "public/**/manifest.json",
+        "content/the-pit/les-masques-brises/*.json",
+        "package*.json",
+        "tsconfig.json",
+        "eslint.config.*",
+        ".github/workflows/sys17-contact-radio-v1.yml",
+        ".github/workflows/field-tool-service-v1.yml",
+        ".github/workflows/official-arsenal-v264-20261210.yml",
+        ".github/workflows/dev-catalogue-phase2-20261210.yml",
+        ".github/workflows/modular-export-calibration-v258.yml",
+        "docs/official-arsenal-reference-links-v265.md",
+        ".github/workflows/official-arsenal-v265-20261211.yml"
+      ]
+    },
+    "workflow_dispatch": null
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "bible-continuation-20261210-${{ github.event.pull_request.number || github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "targeted": {
+      "name": "Exact-source gameplay, native packaging and isolated browser recipes",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 45,
+      "env": {
+        "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "CHROMIUM_EXECUTABLE": "/usr/bin/google-chrome",
+        "CHROMIUM_PATH": "/usr/bin/google-chrome",
+        "TRIBUNAL_QA_OUTPUT": "outputs/qa-bible-continuation-20261210/tribunal-browser",
+        "QA_OUTPUT_DIR": "outputs/qa-bible-continuation-20261210/residence-browser",
+        "NODE_OPTIONS": "--max-old-space-size=4096",
+        "CHROMIUM_EXECUTABLE_PATH": "/usr/bin/google-chrome",
+        "DEV_CATALOGUE_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}",
+        "YAUTJA_FIELD_TOOL_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}",
+        "YAUTJA_CONTACT_RADIO_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}",
+        "YAUTJA_CONTACT_RADIO_OUTPUT": "outputs/phase2-alerts/browser",
+        "MODULAR_EXPORT_PACKAGE_DIR": "/tmp/yautja-modular-export-calibration-v258-${{ github.run_id }}-${{ github.run_attempt }}",
+        "MODULAR_EXPORT_REQUIRE_PACKAGE": "1",
+        "MODULAR_EXPORT_SOURCE_COMMIT": "${{ github.event.pull_request.head.sha || github.sha }}",
+        "MODULAR_EXPORT_RECEIPT_PATH": "outputs/qa-modular-export-calibration-v258/receipt.json"
+      },
+      "steps": [
+        {
+          "name": "Checkout exact source and bounded resources",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.event.pull_request.head.sha || github.sha }}",
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/*\n!/*/\n/app/\n/tests/\n/scripts/\n/docs/\n/build/\n/worker/\n/.openai/\n/production/BIBLE_CONTINUATION_20261210.json\n/production/BIBLE_CONTINUATION_20261210.xlsx\n/content/the-pit/les-masques-brises/art-index.v1.json\n/content/the-pit/les-masques-brises/extension.v1.json\n/content/the-pit/les-masques-brises/poses.v209.json\n/public/**/manifest.json\n/public/assets/produced-arsenal/feral-gauntlet-neca.png\n/public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png\n/public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png\n/public/assets/produced-customisation/city-hand-open-lot08-r2.png\n/public/game/customisation/parts/v215/ahab-equipment-study-native.png\n/public/assets/produced-arsenal/anubis-eye-of-ra-phg.png\n/public/assets/produced-arsenal/ahab-wrist-blades-three-neca.png\n/production/modular-weapons-20261207/specs/exalted-dual-swords-phg.json\n/production/fps-lock-arsenal-20261210/source-requests.json\n"
+          },
+          "id": "source_checkout"
+        },
+        {
+          "name": "Node 24",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          },
+          "id": "node_setup"
+        },
+        {
+          "name": "Check declared-input hydration safeguards",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-bible-continuation-20261210\nnode --test tests/materialize-declared-runtime-inputs-v113.test.mjs 2>&1 | tee outputs/qa-bible-continuation-20261210/declared-inputs-tests.log",
+          "id": "hydration_contract"
+        },
+        {
+          "name": "Materialize exact declared runtime sources before qualification",
+          "shell": "bash",
+          "run": "set -o pipefail\nnode scripts/materialize-declared-runtime-inputs-v113.mjs 2>&1 | tee outputs/qa-bible-continuation-20261210/declared-inputs-materialization.log",
+          "id": "declared_inputs"
+        },
+        {
+          "name": "Record the exact checked out source for every new recipe",
+          "run": "node --input-type=module <<'NODE'\nimport assert from \"node:assert/strict\";\nimport {execFileSync} from \"node:child_process\";\nimport {writeFile} from \"node:fs/promises\";\nconst sourceCommit=execFileSync(\"git\",[\"rev-parse\",\"HEAD\"],{encoding:\"utf8\"}).trim();\nassert.match(sourceCommit,/^[a-f0-9]{40}$/);\nconst roles=[\"DEV_CATALOGUE_SOURCE_COMMIT\",\"YAUTJA_FIELD_TOOL_SOURCE_COMMIT\",\"YAUTJA_CONTACT_RADIO_SOURCE_COMMIT\",\"MODULAR_EXPORT_SOURCE_COMMIT\"];\nfor(const key of roles)assert.equal(process.env[key],sourceCommit,key+\" must name the checked out head\");\nconst receipt={sourceCommit,roles:Object.fromEntries(roles.map(key=>[key,process.env[key]])),scope:\"Git source identity only; no gameplay qualification.\"};\nawait writeFile(\"outputs/qa-bible-continuation-20261210/source-head.json\",JSON.stringify(receipt,null,2)+\"\\n\");\nconsole.log(JSON.stringify(receipt));\nNODE",
+          "id": "source_identity"
+        },
+        {
+          "name": "Install unchanged lock without lifecycle scripts",
+          "run": "npm ci --ignore-scripts --no-audit --no-fund",
+          "id": "locked_install"
+        },
+        {
+          "name": "Typecheck complete source",
+          "run": "node node_modules/next/dist/bin/next typegen\nnpm run typecheck",
+          "id": "source_typecheck"
+        },
+        {
+          "name": "Gameplay and catalogue regressions",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-bible-continuation-20261210\nnode --experimental-strip-types --test --test-concurrency=1 \\\n  tests/dev-travel-recent-additions-20261210.test.mjs \\\n  tests/tribunal-adjournment-v147.test.mjs \\\n  tests/honor-tribunal-v147.test.mjs \\\n  tests/tribunal-reparation-save.test.mjs \\\n  tests/tribunal-reparation-hunt-v147.test.mjs \\\n  tests/hunt-code-tribunal-v1.test.mjs \\\n  tests/earth-hunt-tribunal.test.mjs \\\n  tests/reserve-tribunal-culture-v19.test.mjs \\\n  tests/residence-forge-v1.test.mjs \\\n  tests/residence-forge-presentation-v1.test.mjs \\\n  tests/hunter-official-references-v263.test.mjs \\\n  tests/hunter-official-arsenal-v251.test.mjs \\\n  tests/hunter-official-arsenal-references-v260.test.mjs \\\n  2>&1 | tee outputs/qa-bible-continuation-20261210/node-tests.log",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Packets, real decisions and both native checkpoint decoders",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/phase2-alerts\nnode --experimental-strip-types --test --test-concurrency=1 tests/hunt-contact-radio-v1.test.mjs tests/hunt-contact-radio-runtime-v1.test.mjs tests/hunt-exploration-save-runtime.test.mjs tests/biomask-capture-checkpoint-v1.test.mjs tests/corpse-discovery-v112.test.mjs 2>&1 | tee outputs/phase2-alerts/node-tests.log",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Native gameplay and storage regressions",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/phase2-forge\nnode --experimental-strip-types --test --test-concurrency=1 \\\n  tests/field-tool-service-v1.test.mjs \\\n  tests/field-tool-forge-v1.test.mjs \\\n  tests/field-tool-purchase-ui-v111.test.mjs \\\n  tests/field-tools-rites-v111.test.mjs \\\n  tests/harvest-inventory-v112.test.mjs \\\n  tests/conservation-persistence-ui-v112.test.mjs \\\n  tests/hunter-customization-v146.test.mjs \\\n  tests/hunt-harvest-runtime-v111.test.mjs \\\n  tests/trophy-harvest-v111.test.mjs 2>&1 | tee outputs/phase2-forge/node-tests.log",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Continue exact-edition V264 references with the incomplete pair refused",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-bible-continuation-20261210/sprites-v264-node\nnode --experimental-strip-types --test --test-concurrency=1 tests/hunter-official-references-v264.test.mjs 2>&1 | tee outputs/qa-bible-continuation-20261210/sprites-v264-node/tests.log",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Seven additional exact-edition V265 references without previous-lot duplicates",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-bible-continuation-20261211/sprites-v265-node\nnode --experimental-strip-types --test --test-concurrency=1 tests/hunter-official-references-v265.test.mjs 2>&1 | tee outputs/qa-bible-continuation-20261211/sprites-v265-node/tests.log"
+        },
+        {
+          "name": "Check deferred loading and exact modular ownership in the native renderers",
+          "run": "node --test tests/game-client-code-splitting.test.mjs tests/phg-exalted-paired-render-native-v280.test.mjs",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Scoped lint",
+          "run": "npx eslint --max-warnings=0 app/dev/development-workstreams.ts app/dev/recent-additions.ts app/dev/recent-additions-panel.tsx app/game/HomeworldResidenceForgeV1.tsx app/game/systems/residenceForgePresentationV1.ts app/game/HonorTribunalPanelV147.tsx app/game/systems/honorTribunalV147.ts app/game/systems/tribunalReparationSaveV147.ts app/game/hunterOfficialArsenalReferencesV263.ts scripts/build-bible-continuation-20261210.mjs",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Lint phase-two sources, fixtures, exporters and qualification recipes",
+          "run": "npx eslint --max-warnings=0 app/game/systems/harvestInventoryV112.ts app/game/systems/fieldToolsV111.ts app/game/systems/fieldToolServiceV1.ts app/game/systems/fieldToolServiceSaveGuardV1.ts app/game/systems/fieldToolForgeV1.ts app/game/systems/hunterCustomizationPersistenceV146.ts app/game/FieldToolServicePanelV1.tsx app/game/ConservationPanelV112.tsx app/game/HunterPieceForgeV146.tsx tests/browser/field-tool-service-v1.fixture.tsx scripts/qa-field-tool-service-v1.mjs app/game/HuntFieldGuideV112.tsx app/game/systems/huntContactRadioV1.ts tests/hunt-contact-radio-v1.test.mjs tests/hunt-contact-radio-runtime-v1.test.mjs app/game/hunterOfficialArsenalReferencesV264.ts app/game/hunterOfficialArsenalLinksV251.ts tests/hunter-official-references-v264.test.mjs tests/browser/official-arsenal-v264.fixture.tsx scripts/qa-official-arsenal-v264.mjs scripts/export-modular-weapons.mjs scripts/lib/modular-export-calibration-v258.mjs tests/modular-export-calibration-v258.test.mjs tests/game-client-code-splitting.test.mjs tests/phg-exalted-paired-render-native-v280.test.mjs scripts/materialize-declared-runtime-inputs-v113.mjs tests/materialize-declared-runtime-inputs-v113.test.mjs tests/dev-travel-recent-additions-20261210.test.mjs scripts/qa-dev-catalogue-browser-20261210.mjs scripts/qa-hunt-contact-radio-v1.mjs tests/browser/hunt-contact-radio-v1.fixture.jsx app/game/hunterOfficialArsenalReferencesV265.ts tests/hunter-official-references-v265.test.mjs tests/browser/official-arsenal-v265.fixture.tsx scripts/qa-official-arsenal-v265.mjs",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Check the standalone radio state types",
+          "run": "npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck app/game/systems/huntContactRadioV1.ts",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Reproduce Excel bytes",
+          "run": "node scripts/build-bible-continuation-20261210.mjs --check",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Isolated tribunal panel",
+          "run": "node scripts/qa-tribunal-adjournment-v147.mjs",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Residence presentation and transfer",
+          "run": "node scripts/qa-residence-forge-browser-20261210.mjs",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Developer catalogue and return navigation",
+          "run": "node scripts/qa-dev-catalogue-browser-20261210.mjs",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Forge reference choices and persistent appearance",
+          "run": "node scripts/qa-official-arsenal-v263.mjs",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}",
+          "env": {
+            "OFFICIAL_ARSENAL_QA_OUTPUT": "outputs/qa-bible-continuation-20261210/sprites-v263-browser"
+          }
+        },
+        {
+          "name": "Mounted production HuntCanvas radio and native checkpoint",
+          "run": "node scripts/qa-hunt-contact-radio-v1.mjs",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Real browser and localStorage service journey",
+          "run": "node scripts/qa-field-tool-service-v1.mjs",
+          "env": {
+            "QA_OUTPUT_DIR": "outputs/phase2-forge/browser"
+          },
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Actual Forge choices, confirmation, reload and decoded source-bound rendering",
+          "run": "node scripts/qa-official-arsenal-v264.mjs",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "V265 Forge choices, confirmation, reload and exact-source rendering",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}",
+          "run": "node scripts/qa-official-arsenal-v265.mjs"
+        },
+        {
+          "name": "Build the actual native portable package",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-modular-export-calibration-v258\ntest ! -e \"$MODULAR_EXPORT_PACKAGE_DIR\"\nnode scripts/export-modular-weapons.mjs \"$MODULAR_EXPORT_PACKAGE_DIR\" 2>&1 | tee outputs/qa-modular-export-calibration-v258/package-build.log",
+          "id": "native_package",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Verify current calibration, refusal cases, archived metadata and every native PNG",
+          "shell": "bash",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-modular-export-calibration-v258\nnode --test --test-reporter=spec tests/modular-export-calibration-v258.test.mjs 2>&1 | tee outputs/qa-modular-export-calibration-v258/tests.log",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' && steps.native_package.outcome == 'success' }}"
+        },
+        {
+          "name": "Reject tracked source changes after qualification",
+          "run": "git diff --exit-code",
+          "if": "${{ !cancelled() && steps.source_checkout.outcome == 'success' && steps.node_setup.outcome == 'success' && steps.hydration_contract.outcome == 'success' && steps.declared_inputs.outcome == 'success' && steps.source_identity.outcome == 'success' && steps.locked_install.outcome == 'success' && steps.source_typecheck.outcome == 'success' }}"
+        },
+        {
+          "name": "Preserve targeted receipts and screenshots",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "bible-continuation-${{ github.event.pull_request.head.sha || github.sha }}",
+            "path": "outputs/qa-bible-continuation-20261210/**/*.json\noutputs/qa-bible-continuation-20261210/**/*.log\noutputs/qa-bible-continuation-20261210/**/*.png\noutputs/qa-dev-catalogue-completion-20261210/report.json\noutputs/qa-dev-catalogue-completion-20261210/*.png\noutputs/qa-bible-continuation-20261210/**/*.jpg\noutputs/phase2-alerts/**/*.log\noutputs/phase2-alerts/**/*.txt\noutputs/phase2-alerts/**/*.json\noutputs/phase2-alerts/**/*.png\noutputs/phase2-forge/**/*.json\noutputs/phase2-forge/**/*.log\noutputs/phase2-forge/**/*.png\noutputs/qa-modular-export-calibration-v258/\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/native-geometry.json\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/export-calibration-v258.json\n${{ env.MODULAR_EXPORT_PACKAGE_DIR }}/historical-compiled-arsenal.json\noutputs/qa-bible-continuation-20261211/sprites-v265-node/*.log\noutputs/qa-bible-continuation-20261211/sprites-v265-browser/**/*.json\noutputs/qa-bible-continuation-20261211/sprites-v265-browser/**/*.jpg",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ]
+    }
+  }
+}

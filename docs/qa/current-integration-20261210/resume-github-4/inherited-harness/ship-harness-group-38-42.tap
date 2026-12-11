@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a rejected retry cannot discard proof of a previous uncertain autosave
+ok 1 - a rejected retry cannot discard proof of a previous uncertain autosave
+  ---
+  duration_ms: 2053.521373
+  type: 'test'
+  ...
+# Subtest: deferred reward retry cannot invalidate a hunt claimed elsewhere after quota failure
+ok 2 - deferred reward retry cannot invalidate a hunt claimed elsewhere after quota failure
+  ---
+  duration_ms: 3125.480256
+  type: 'test'
+  ...
+# Subtest: unmounted campaign callbacks cannot launch, autosave, settle or clear a replacement owner
+ok 3 - unmounted campaign callbacks cannot launch, autosave, settle or clear a replacement owner
+  ---
+  duration_ms: 1486.190226
+  type: 'test'
+  ...
+# Subtest: a pending rite blocks hunt launch and terminal rewards until its receipt is resolved
+ok 4 - a pending rite blocks hunt launch and terminal rewards until its receipt is resolved
+  ---
+  duration_ms: 1363.751559
+  type: 'test'
+  ...
+# Subtest: terminal death and explicit corrupt-snapshot renunciation retire campaign recovery before clearing the living snapshot
+ok 5 - terminal death and explicit corrupt-snapshot renunciation retire campaign recovery before clearing the living snapshot
+  ---
+  duration_ms: 3051.832049
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12197.910937

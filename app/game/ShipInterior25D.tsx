@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- game sprites use their measured native alpha bounds */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import HunterRigPreview from "./HunterRigPreview";
+import type { PlayerProstheticsVisualV1 } from "./playerProstheticsVisualV1";
 import { ShipBanner } from "./ShipAppearancePanel";
 import type { ShipPaint } from "./systems/shipAppearance";
 import { HUNTER_RIG_CANVAS } from "./hunterRig";
@@ -38,6 +39,7 @@ import {
 } from "./systems/shipInterior25d";
 import styles from "./ShipInterior25D.module.css";
 import type { PlayerMedicalStationObserverV1 } from "./systems/playerProstheticsAccessV1";
+import type { BiomaskWorkshopObserverV2 } from "./systems/biomaskWorkshopAccessV2";
 
 const WALL_HEIGHT = 240;
 const ACTOR_WIDTH = 124;
@@ -103,9 +105,12 @@ function rescueRestoredFrame(transfer?: ShipRescueTransferR1EE): Frame | null {
   return { roomId: 'launch-airlock', actor: { ...ROOMS['launch-airlock'].station.approach, facing: 1 }, phase: 0, moving: false, path: [] };
 }
 export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trophyDisplays"> & {
+  /** Player-only clinical presentation; residents keep their own anatomy. */
+  prostheticsVisualV1?: PlayerProstheticsVisualV1 | null;
   onOpenPersonalTrophyHall?: () => void;
   /** Read-only live proximity; unlike an interface shortcut, this never invents presence. */
   onMedicalStationObserverV1?: (observer: PlayerMedicalStationObserverV1 | null) => void;
+  onBiomaskWorkshopObserverV2?: (observer: BiomaskWorkshopObserverV2 | null) => void;
   trophyHallSlots?: 4 | 6;
   trophyDisplays?: readonly ShipTrophyExhibitV147[];
   onOpenLegacyArchive?: () => void;
@@ -213,6 +218,18 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
     registerMedicalObserverV1?.(observe);
     return () => registerMedicalObserverV1?.(null);
   }, [registerMedicalObserverV1]);
+
+  const registerBiomaskObserverV2 = props.onBiomaskWorkshopObserverV2;
+  useEffect(() => {
+    const observe: BiomaskWorkshopObserverV2 = () => {
+      const current = frameRef.current;
+      const actual = nearbyShipInterior25dInteraction(current.roomId, current.actor);
+      return actual?.type === "service" && actual.station.id === "wall-armory"
+        ? { roomId: current.roomId, x: current.actor.x, y: current.actor.y } : null;
+    };
+    registerBiomaskObserverV2?.(observe);
+    return () => registerBiomaskObserverV2?.(null);
+  }, [registerBiomaskObserverV2]);
 
   const openService = useCallback((id: PhysicalShipStationId, atFixture = false) => {
     if (suspendedRef.current) return;
@@ -580,6 +597,7 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
         <div className={styles.actor} style={actorStyle} data-ship-actor data-actor-depth={Math.round(frame.actor.y)} data-actor-moving={frame.moving}>
           <span className={styles.actorShadow} />
           <HunterRigPreview appearance={appearance} armorId={loadout.armorId} weaponIds={loadout.weaponIds} gearIds={loadout.gearIds}
+            prostheticsVisualV1={props.prostheticsVisualV1}
             size={ACTOR_WIDTH} pose={frame.moving && !suspended && !reducedMotion ? "run" : "idle"} phase={reducedMotion ? 0 : frame.phase}
             speed={frame.moving && !suspended ? METRICS.speed : 0} facing={frame.actor.facing} label="Ton chasseur équipé dans le vaisseau"
             style={{ position: "absolute", left: -ACTOR_WIDTH / 2, top: -ACTOR_FOOT }} />

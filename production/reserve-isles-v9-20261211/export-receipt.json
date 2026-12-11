@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "kind": "native-art-export",
+  "generator": "scripts/render-reserve-isles-native-v9.mjs",
+  "command": "node scripts/render-reserve-isles-native-v9.mjs",
+  "generatedAt": "2026-12-11T10:35:55.964Z",
+  "sourceHashes": {
+    "scripts/render-reserve-isles-native-v9.mjs": "b1aac404e7f7951e5fc786ebee0752d8eed09742d41191c10bbd7aceef61fd58",
+    "app/game/data/islesModelsV1.json": "49b2a37608a2ec0d4e54c3a80695756905640b7d6cfe88c681833ef3cffce2d2",
+    "app/game/isles/islesSceneV1.ts": "67c24d7a643697db0249295c563cc6c7b7f70f1098242302b65baef2a8115941"
+  },
+  "manifestSha256": "5898a10ef7e27452d9625454e1d7b09b5b2f7ab2209c6681cc87245926b6a2a2",
+  "errors": [],
+  "missing": [],
+  "models": [
+    {
+      "id": "ours-brun",
+      "sourceSha256": "ae9e207da63f9b2464afae3c67b9a98bbef39dc1dfc45e04392382b955c02943",
+      "views": {
+        "side": {
+          "sha256": "b6c58748888e78e77c6c5054dc64fc9945b99ab9ad1921dc17c63e910a79a8f2",
+          "alpha": {
+            "width": 526,
+            "height": 412,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 513,
+            "maxY": 399,
+            "visible": 123731,
+            "opaque": 122282,
+            "transparent": 92981
+          },
+          "pivot": [
+            263,
+            399.623346
+          ]
+        },
+        "quarter": {
+          "sha256": "aa59a42f2439cade3b8297b7a0b130777e7303e85dd68e89d1cc2c9461fde32c",
+          "alpha": {
+            "width": 445,
+            "height": 439,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 432,
+            "maxY": 426,
+            "visible": 115721,
+            "opaque": 114247,
+            "transparent": 79634
+          },
+          "pivot": [
+            231,
+            375.244738
+          ]
+        }
+      }
+    },
+    {
+      "id": "loup",
+      "sourceSha256": "19f5f1cfb4ba7cb587fc91623b00c1a15cd53e251f56b838006d0cd94bf25572",
+      "views": {
+        "side": {
+          "sha256": "2de4e4a7ce0b36c42c835466b4fed9358564c1fd2e03dd363a6978d5c8379035",
+          "alpha": {
+            "width": 580,
+            "height": 374,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 567,
+            "maxY": 361,
+            "visible": 88663,
+            "opaque": 86595,
+            "transparent": 128257
+          },
+          "pivot": [
+            290,
+            361.370441
+          ]
+        },
+        "quarter": {
+          "sha256": "0521ecff8534437241e524e48f23abe3fca9e69c21d7e406c84ca63a38344ea1",
+          "alpha": {
+            "width": 466,
+            "height": 384,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 453,
+            "maxY": 371,
+            "visible": 70619,
+            "opaque": 68777,
+            "transparent": 108325
+          },
+          "pivot": [
+            215,
+            322.521002
+          ]
+        }
+      }
+    },
+    {
+      "id": "cerf",
+      "sourceSha256": "baeae087318366783ff2e8a133352946f4fc4996c051d52c1c17525c53422d16",
+      "views": {
+        "side": {
+          "sha256": "7549be49c321405ba98529ef9dca4b14a7443a711daa4f68aba52f338ed56e0d",
+          "alpha": {
+            "width": 432,
+            "height": 534,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 419,
+            "maxY": 521,
+            "visible": 58765,
+            "opaque": 56476,
+            "transparent": 171923
+          },
+          "pivot": [
+            216,
+            521.656051
+          ]
+        },
+        "quarter": {
+          "sha256": "af6981bcdb480430f4b201bec1fd30f946cc32970aa0b9b32a76ef785edd452c",
+          "alpha": {
+            "width": 335,
+            "height": 501,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 322,
+            "maxY": 488,
+            "visible": 50381,
+            "opaque": 48103,
+            "transparent": 117454
+          },
+          "pivot": [
+            162,
+            458.429897
+          ]
+        }
+      }
+    },
+    {
+      "id": "sanglier",
+      "sourceSha256": "f8a2c74110e1f9d6ec1ecda626eb2d7ea62ce7987c34755083a2f282be831c5d",
+      "views": {
+        "side": {
+          "sha256": "9047c1a7de154fc2a1ffbe7d0856641d080d441d4499ff053af90e27a3e7fa4e",
+          "alpha": {
+            "width": 592,
+            "height": 336,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 579,
+            "maxY": 323,
+            "visible": 94471,
+            "opaque": 92318,
+            "transparent": 104441
+          },
+          "pivot": [
+            296,
+            323.544202
+          ]
+        },
+        "quarter": {
+          "sha256": "3c5b22898103c16d301b3a0ddb6aea5044898e9daa37a87b619687be47a4de46",
+          "alpha": {
+            "width": 446,
+            "height": 387,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 433,
+            "maxY": 374,
+            "visible": 76606,
+            "opaque": 74776,
+            "transparent": 95996
+          },
+          "pivot": [
+            208,
+            317.190044
+          ]
+        }
+      }
+    },
+    {
+      "id": "jaguar",
+      "sourceSha256": "42e77e200c932439cd5d80c81ab8377b6c0b778516f035d2739a44698adbab47",
+      "views": {
+        "side": {
+          "sha256": "ecc55efb7d15105821f9b99f013a5d255006077246610b857eb4ab236d1530de",
+          "alpha": {
+            "width": 590,
+            "height": 350,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 577,
+            "maxY": 337,
+            "visible": 89581,
+            "opaque": 87769,
+            "transparent": 116919
+          },
+          "pivot": [
+            295,
+            337.704941
+          ]
+        },
+        "quarter": {
+          "sha256": "1d5f0da37e4961cf033ea0e3fe6fba512b40173a2272e4d982684cd4ef86beac",
+          "alpha": {
+            "width": 428,
+            "height": 389,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 415,
+            "maxY": 376,
+            "visible": 74171,
+            "opaque": 72461,
+            "transparent": 92321
+          },
+          "pivot": [
+            222,
+            315.782039
+          ]
+        }
+      }
+    },
+    {
+      "id": "crocodile",
+      "sourceSha256": "0aa288266a0e670187b55868d976342fb5c3654bd437b5bd3d910df687273f64",
+      "views": {
+        "side": {
+          "sha256": "91599d43fdf8668269259d6d4724fd2964713b16346e2fec1297e5f9916e0cb7",
+          "alpha": {
+            "width": 652,
+            "height": 102,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 639,
+            "maxY": 89,
+            "visible": 28532,
+            "opaque": 27531,
+            "transparent": 37972
+          },
+          "pivot": [
+            326,
+            89.867581
+          ]
+        },
+        "quarter": {
+          "sha256": "8220852e27104faf2506916e6a3f18e3b7c23b3cdfe69fff40758dbaf0bda428",
+          "alpha": {
+            "width": 540,
+            "height": 185,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 527,
+            "maxY": 172,
+            "visible": 29205,
+            "opaque": 28118,
+            "transparent": 70695
+          },
+          "pivot": [
+            301,
+            98.780508
+          ]
+        }
+      }
+    },
+    {
+      "id": "lion",
+      "sourceSha256": "5756531cddb065218b9d3de6d5f30f26749fc43bbe9e99d64042b01f36ec1a29",
+      "views": {
+        "side": {
+          "sha256": "06b7f1f7ff686f5f61b9ec7c6475f7a27debaeb998a49761caa393841bba1fec",
+          "alpha": {
+            "width": 573,
+            "height": 388,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 560,
+            "maxY": 375,
+            "visible": 89906,
+            "opaque": 87891,
+            "transparent": 132418
+          },
+          "pivot": [
+            286,
+            375.51447
+          ]
+        },
+        "quarter": {
+          "sha256": "42a4406d2123ccc2b183b14c95db13c9dec88770a8964a7cb555705e7338856f",
+          "alpha": {
+            "width": 422,
+            "height": 375,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 409,
+            "maxY": 362,
+            "visible": 68997,
+            "opaque": 67562,
+            "transparent": 89253
+          },
+          "pivot": [
+            210,
+            296.097614
+          ]
+        }
+      }
+    },
+    {
+      "id": "buffle",
+      "sourceSha256": "384ac9e5935154bfed1a0d1d90c5c221839cbd439c61ccc90242e29e87385901",
+      "views": {
+        "side": {
+          "sha256": "15e9aea5b035e1698517aae4b2cf6439977671c42e32e7f14925001fcf931976",
+          "alpha": {
+            "width": 578,
+            "height": 318,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 565,
+            "maxY": 305,
+            "visible": 87482,
+            "opaque": 85823,
+            "transparent": 96322
+          },
+          "pivot": [
+            289,
+            305.50005
+          ]
+        },
+        "quarter": {
+          "sha256": "2863b295f9f7c47fcc8c7adb59b8ca28c4f60b890d4c0fbd6e060f09187d3f62",
+          "alpha": {
+            "width": 462,
+            "height": 341,
+            "minX": 12,
+            "minY": 12,
+            "maxX": 449,
+            "maxY": 328,
+            "visible": 68680,
+            "opaque": 67149,
+            "transparent": 88862
+          },
+          "pivot": [
+            234,
+            292.864228
+          ]
+        }
+      }
+    }
+  ],
+  "review": {
+    "technical": "PASS",
+    "humanArtValidation": false,
+    "canonicalFranchiseOneToOneCertified": false
+  }
+}

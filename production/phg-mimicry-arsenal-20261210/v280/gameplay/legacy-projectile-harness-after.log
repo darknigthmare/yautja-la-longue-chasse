@@ -1,0 +1,21 @@
+✔ sweep catches a thin obstacle crossed between two frames (1.121811ms)
+✔ sweep avoids diagonal broad-phase false positives and rejects invalid input (0.217737ms)
+✔ nearest cover stops a shot before a farther enemy regardless of array ordering (119.515104ms)
+✔ a prey before cover is hit at contact rather than losing the shot to the wall behind it (39.545928ms)
+✔ piercing hit limits follow spatial order and never reach through intact cover (37.721193ms)
+✔ hostile shots use the same sweep and cover protects the hunter (42.958153ms)
+✔ recoverable weapons settle at the obstacle rather than teleporting through it (21.462662ms)
+✔ a returning weapon stops its outbound step at its final allowed hit (37.29938ms)
+✔ destroyed cover and inactive enemies never absorb the trajectory (31.233769ms)
+✔ Oseris projectiles remain active throughout the authored vertical range (35.651911ms)
+✔ solid gallery floor blocks an ascending hostile shot but one-way ledges remain permeable (32.057203ms)
+✔ only the selected hunter disc follows its aimed direction, with capped curvature (95.324409ms)
+✔ recalling a live selected disc during recharge keeps its single projectile and resource charge (39.857835ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1890.540164

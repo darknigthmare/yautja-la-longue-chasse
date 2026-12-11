@@ -1,0 +1,92 @@
+TAP version 13
+# Subtest: a real recorded pickup obtains a checked wide route without mutating actor or pedestrian source
+ok 1 - a real recorded pickup obtains a checked wide route without mutating actor or pedestrian source
+  ---
+  duration_ms: 5.469124
+  type: 'test'
+  ...
+# Subtest: a real pedestrian trail accepted in V265 is rejected with the same carried footprint used by movement
+ok 2 - a real pedestrian trail accepted in V265 is rejected with the same carried footprint used by movement
+  ---
+  duration_ms: 459.462319
+  type: 'test'
+  ...
+# {"roadId":"v237-foot-trail-storm-chain","origin":{"x":72803.38922318893,"y":4138.488378511357},"target":{"x":73071.74305135835,"y":6365.99690215539,"label":"Sentier des crêtes · Chaîne des Orages"},"diagnostic":{"version":266,"status":"blocked","reason":"passage","checkedSweeps":19,"point":{"x":73056.83450534895,"y":6242.246428619611},"segmentIndex":1,"requiresPlacementAtTarget":false,"message":"Ce tracé piéton ne laisse pas passer le Canopy porté. Rejoins un passage plus large ou pose-le dans un endroit dégagé."}}
+# Subtest: unchanged native movement actually refuses the warned trail while an unladen pedestrian continues
+ok 3 - unchanged native movement actually refuses the warned trail while an unladen pedestrian continues
+  ---
+  duration_ms: 1733.616837
+  type: 'test'
+  ...
+# {"roadId":"v237-foot-trail-storm-chain","nativeRefusal":{"tick":986,"x":73056.3736566371,"y":6238.421089348542},"pedestrianBeyondRefusal":{"x":73056.6328068522,"y":6240.572201993305},"source":"dedicated authored-terrain fixture"}
+# Subtest: standing side changes are swept, including the offset body crossing a real building corner
+ok 4 - standing side changes are swept, including the offset body crossing a real building corner
+  ---
+  duration_ms: 0.690239
+  type: 'test'
+  ...
+# Subtest: a long verification budget is reported as unverified, not as a physical obstacle
+ok 5 - a long verification budget is reported as unverified, not as a physical obstacle
+  ---
+  duration_ms: 23.729485
+  type: 'test'
+  ...
+# Subtest: invalid lines and distant empty arrivals are never certified; nearby zero/one-point arrivals remain valid
+ok 6 - invalid lines and distant empty arrivals are never certified; nearby zero/one-point arrivals remain valid
+  ---
+  duration_ms: 0.986536
+  type: 'test'
+  ...
+# Subtest: the current arrow first rejoins the checked line and looks ahead no farther than 128 units
+ok 7 - the current arrow first rejoins the checked line and looks ahead no farther than 128 units
+  ---
+  duration_ms: 1.781522
+  type: 'test'
+  ...
+# Subtest: a blocked live connector returns no arrow even when old pedestrian progress remains ready
+ok 8 - a blocked live connector returns no arrow even when old pedestrian progress remains ready
+  ---
+  duration_ms: 2.506233
+  type: 'test'
+  ...
+# Subtest: legacy four/five-argument cache and progress results match the immutable published V265 source
+ok 9 - legacy four/five-argument cache and progress results match the immutable published V265 source
+  ---
+  duration_ms: 175.065388
+  type: 'test'
+  ...
+# Subtest: the volatile cache is reused until a meaningful facing, movement or ownership change
+ok 10 - the volatile cache is reused until a meaningful facing, movement or ownership change
+  ---
+  duration_ms: 304.390185
+  type: 'test'
+  ...
+# Subtest: actual walking and placement invalidate the diagnosis while recorded physical replay remains exact
+ok 11 - actual walking and placement invalidate the diagnosis while recorded physical replay remains exact
+  ---
+  duration_ms: 1121.177377
+  type: 'test'
+  ...
+# {"observedTicks":238,"finalTick":672,"recordedSegments":142,"replayExact":true,"legacyPhysicalStateExact":true,"oneOwnerThroughout":true}
+# Subtest: an exterior threshold is marked for placement using the actual entrance, without entering or placing
+ok 12 - an exterior threshold is marked for placement using the actual entrance, without entering or placing
+  ---
+  duration_ms: 1.10869
+  type: 'test'
+  ...
+# Subtest: current-route checks have bounded lookahead and measured local cost, with no full-route replan
+ok 13 - current-route checks have bounded lookahead and measured local cost, with no full-route replan
+  ---
+  duration_ms: 88.029497
+  type: 'test'
+  ...
+# {"iterations":200,"elapsedMs":57.9718670000002,"maxNativeSweepsPerLocalCheck":8,"lookAheadWorld":128,"scope":"local advisory helper in this Node process; not a game FPS benchmark"}
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6551.329245

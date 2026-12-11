@@ -1,0 +1,64 @@
+{
+  "status": "PASS_NATIVE_E_G_BYTE_REVIEW_OFFICIAL_G_MATCHED",
+  "byteOnly": true,
+  "method": "Independent JavaScript SHA256/SHA1 and strict JSON; native GitHub reads",
+  "E": {
+    "commit": "89a63828f915246b960a3e23b9ac0fee985c8920",
+    "inventoryBlob": "d150ac7175bb3a2efb8be8dc65723f6684df042d",
+    "inventoryBytes": 1358623,
+    "sha256": "dd232fcc281f534b8f89a97bb078e4b768fb831a74ba37de5bfcaad598f54649"
+  },
+  "G": {
+    "commit": "78fea91abe0e5f0b185b69b223ac282a9e727243",
+    "tree": "7f690c1ea539184a52c4896f3f7a8a2aa62f2b07",
+    "inventoryBlob": "f41e13ef721528ff442726d791f5eaa770825b6e",
+    "inventoryBytes": 1358623,
+    "sha256": "900f9458cada9f217649c92507bfb94d0b33acb5d75384b63408153e2e19cee9",
+    "runtimeEntryBytes": 2800418827
+  },
+  "records": 7033,
+  "unchangedRecords": 7032,
+  "changedRecords": 1,
+  "entryByteDelta": 924,
+  "scopeAndBaselineUnchanged": true,
+  "strictMetadataSchema": true,
+  "sortedUniqueRelativePaths": true,
+  "sourceDiffOnlyExpectedFile": true,
+  "changedPath": "tests/hunt-support-native-v4.test.mjs",
+  "measurements": {
+    "E": {
+      "bytes": 31019,
+      "sha256": "8555e62f3499f8b3aeb44b6c2763bf75f1f8fa11903b03bede59bb397ebea6c9",
+      "gitBlob": "7d3d34533bfaadd8adaac3b558c7dc86b18186c7"
+    },
+    "G": {
+      "bytes": 31943,
+      "sha256": "787d16c179a42b90abcd621d01d645efe9cbd7bcb85809ed890e110123a472c5",
+      "gitBlob": "e835198fb86e184eacdfc0350fa587f2528c1338"
+    }
+  },
+  "independentReconstructionEqualsNativeGBytes": true,
+  "officialG": {
+    "runId": 48651648298,
+    "jobId": 149528375960,
+    "jobConclusion": "success",
+    "receiptMatchesIndependentReconstruction": true,
+    "generatorExitCode": 0,
+    "reproductionStatus": "PASS",
+    "artifactId": 16459147602,
+    "artifactZipBytes": 1361848,
+    "artifactZipSha256": "d388fde69e65b0f1905cc3943c618ef579d1a11f110c197e455ca416cf28767f",
+    "artifactApiDigestMatchesUploadLog": true,
+    "artifactZipBytesRead": false
+  },
+  "sourceFingerprint": {
+    "status": "PASS_CURRENT_SOURCE_INPUTS",
+    "files": 6575,
+    "bytes": 205521698,
+    "sha256": "2a8bf93831e11509f6e88cda20593961acb17330e5e1539980cb0137759fb856",
+    "runtimeExecuted": false
+  },
+  "runtimeOrArtisticQualificationClaimed": false,
+  "refsChanged": false,
+  "admissionPublished": false
+}

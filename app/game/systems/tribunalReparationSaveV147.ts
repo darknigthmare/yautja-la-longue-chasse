@@ -101,6 +101,23 @@ export function isTribunalSaveSuccessorV147(previous: SaveGame, requested: SaveG
       requested.profile.honor === played.honor && requested.justice.declaration === played.declaration;
   }
 
+  const beforeAdjournedAt = before?.trial?.adjournedAt;
+  const afterAdjournedAt = after?.trial?.adjournedAt;
+  const beforeRevision = before?.trial?.adjournmentRevision ?? 0;
+  const afterRevision = after?.trial?.adjournmentRevision ?? 0;
+  if (beforeAdjournedAt !== afterAdjournedAt || beforeRevision !== afterRevision) {
+    // The monotone receipt distinguishes explicit resumption from a stale pre-pause snapshot.
+    const type = afterAdjournedAt !== undefined ? "adjourn-trial" : "resume-trial";
+    const played = applyTribunalActionV147(before, { type }, {
+      ...context, now: afterAdjournedAt ?? requested.updatedAt,
+    });
+    if (!played.ok || !same(played.tribunal, after) ||
+        requested.profile.honor !== played.honor || requested.justice.declaration !== played.declaration) return false;
+  } else if (beforeAdjournedAt !== undefined && !same(before?.trial, after?.trial)) {
+    // An ordinary stale write cannot continue or replace a suspended hearing.
+    return false;
+  }
+
   if (!same(sanctions(before), sanctions(after))) {
     if (!before) return false;
     for (const type of ["surrender", "complete-reparation"] as const) {

@@ -1,0 +1,12 @@
+✔ City's underside stays on the generic yoke in actual DOM and Canvas without stretching its fixed pieces (970.559771ms)
+ℹ 108 actual DOM/Canvas poses across three morphologies, both facings, three aims and two scales
+✔ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (38.186631ms)
+ℹ 41 native shoulder cannons with authored muzzles
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3786.386196

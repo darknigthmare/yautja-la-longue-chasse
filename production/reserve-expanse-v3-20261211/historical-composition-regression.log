@@ -1,0 +1,17 @@
+✔ la voile étrangère cède exactement dans le cadre du chasseur sans changer leurs positions (1.940178ms)
+✔ les suspentes seules ne déclenchent pas une découpe et une voile repliée est traitée à sa taille réelle (0.217195ms)
+✔ la zone protégée suit les rotations réelles du corps et de la voile, y compris au posé (0.378858ms)
+✔ groupe chargé : noms bornés et sans recouvrement à 1440×738 (13.322907ms)
+✔ groupe chargé : noms bornés et sans recouvrement à 390×600 (5.378511ms)
+✔ groupe chargé : noms bornés et sans recouvrement à 390×330 (2.892034ms)
+✔ une zone entièrement prise par le HUD conserve les silhouettes et signale les noms non placés (0.401592ms)
+✔ la projection écran n’ajoute aucune oscillation et suit exactement la caméra existante (0.25359ms)
+✔ le vrai renderer raccorde masques et appels au manifeste sans toucher au prochain tick (6656.044471ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7304.305594

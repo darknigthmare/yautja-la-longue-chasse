@@ -1,0 +1,85 @@
+{
+  "name": "Developer catalogue phase 2 — real routes and pinned source documents",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/dev-catalogue-phase2-20261210"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "dev-catalogue-phase2-${{ github.ref }}",
+    "cancel-in-progress": true
+  },
+  "env": {
+    "ELECTRON_SKIP_BINARY_DOWNLOAD": "1",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "DEV_CATALOGUE_SOURCE_COMMIT": "${{ github.sha }}",
+    "CHROMIUM_PATH": "/usr/bin/google-chrome"
+  },
+  "jobs": {
+    "catalogue": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 25,
+      "steps": [
+        {
+          "name": "Checkout the exact source head and bounded current resources",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false,
+            "fetch-depth": 2,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/*\n!/*/\n/app/\n/tests/\n/scripts/\n/docs/\n/build/\n/worker/\n/.openai/\n/production/BIBLE_CONTINUATION_20261210.json\n/production/BIBLE_CONTINUATION_20261210.xlsx\n/content/the-pit/les-masques-brises/art-index.v1.json\n/content/the-pit/les-masques-brises/extension.v1.json\n/content/the-pit/les-masques-brises/poses.v209.json\n/public/**/manifest.json\n/public/assets/produced-arsenal/feral-gauntlet-neca.png\n/public/assets/produced-arsenal/dek-razor-grass-whip-extended-neca.png\n/public/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png\n/public/assets/produced-customisation/city-hand-open-lot08-r2.png\n/public/game/customisation/parts/v215/ahab-equipment-study-native.png\n/production/fps-lock-arsenal-20261210/source-requests.json\n"
+          }
+        },
+        {
+          "name": "Node 24",
+          "uses": "actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "with": {
+            "node-version": "24"
+          }
+        },
+        {
+          "name": "Install unchanged lock without lifecycle scripts",
+          "run": "npm ci --ignore-scripts --no-audit --no-fund"
+        },
+        {
+          "name": "Catalogue routes, source identities and controlled filters",
+          "run": "set -o pipefail\nmkdir -p outputs/qa-dev-catalogue-completion-20261210\nnode --experimental-strip-types --test --test-concurrency=1 tests/dev-travel-recent-additions-20261210.test.mjs 2>&1 | tee outputs/qa-dev-catalogue-completion-20261210/node-tests.log"
+        },
+        {
+          "name": "Typecheck complete current source",
+          "run": "node node_modules/next/dist/bin/next typegen\nnpm run typecheck"
+        },
+        {
+          "name": "Scoped catalogue and recipe lint",
+          "run": "npx eslint --max-warnings=0 app/dev/development-workstreams.ts app/dev/recent-additions.ts tests/dev-travel-recent-additions-20261210.test.mjs scripts/qa-dev-catalogue-browser-20261210.mjs"
+        },
+        {
+          "name": "Play real catalogue, verify pinned documents and return navigation",
+          "run": "node scripts/qa-dev-catalogue-browser-20261210.mjs"
+        },
+        {
+          "name": "Reject tracked changes from qualification",
+          "run": "git diff --exit-code"
+        },
+        {
+          "name": "Preserve raw reports and original captures",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "dev-catalogue-phase2-${{ github.sha }}",
+            "path": "outputs/qa-dev-catalogue-completion-20261210/",
+            "if-no-files-found": "error",
+            "retention-days": 30
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "sourceTree": "573c232f6075cb2fe12ad6651afbdddae23a7c33",
+  "sourceAppTree": "17a5e08f0600498f49af30dc5dcc16878ad19d5b",
+  "command": [
+    "node",
+    "scripts/snapshot-runtime-v113.mjs",
+    "--write",
+    "outputs/qa-ship-interior-25d/runtime-inputs.json"
+  ],
+  "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+  "exitCode": 0,
+  "path": "outputs/qa-ship-interior-25d/runtime-inputs.json",
+  "workflowRunId": "48769284754",
+  "workflowRunAttempt": "1",
+  "workflowJobId": "149928950765",
+  "artifactId": "16519706915",
+  "artifactSha256": "355659ac242d5ca3222c7c796dc845e2668e2c076a055cbde065ce5df3d032a0",
+  "receiptKind": "DERIVED_FROM_OFFICIAL_CI_LOG_AND_DOWNLOADED_ARTIFACT",
+  "rawReceiptInArtifact": false,
+  "producerSuccessEvidence": "SNAPSHOT_WRITTEN line at 2026-12-11T11:51:38.9980406Z",
+  "workflowJobConclusion": "failure",
+  "workflowFailure": "The following unchanged committed-inventory check recomputed these exact recharge-source bytes and rejected the preceding admitted inventory.",
+  "officialCheck": {
+    "command": [
+      "node",
+      "scripts/snapshot-runtime-v113.mjs",
+      "--check",
+      "docs/qa/current-integration-20261208/runtime-inputs.json"
+    ],
+    "exitCode": 1,
+    "expectedBytes": 1301654,
+    "expectedSha256": "7c2f121ebdc19fc09a9d30dfc44be26194aad4e276c2e99772454b3fb1d33f32",
+    "currentBytes": 1301654,
+    "currentSha256": "779c42cba2c86d9c86953841108795ae075d47d725ede61b4ba756c879b4166c",
+    "observedAt": "2026-12-11T11:51:47.5478183Z"
+  },
+  "standaloneCandidateCheckExecuted": false
+}

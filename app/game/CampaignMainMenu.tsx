@@ -2,7 +2,7 @@
 /* Existing project bitmap is served unchanged in web and packaged desktop builds. */
 /* eslint-disable @next/next/no-img-element */
 import TrainingBodyChoiceV214 from './TrainingBodyChoiceV214';
-import type { TrainingArchetypeKeyV214 } from './trainingArchetypesV214';
+import { TRAINING_ARCHETYPES_V214, type TrainingArchetypeKeyV214 } from './trainingArchetypesV214';
 import { LEGACY_DEFAULT_ORIGIN_V151, ORIGINS_V151 } from './systems/originsV151';
 import { birthOriginProfileV1 } from './systems/birthOriginsV1';
 import {useCallback,useLayoutEffect,useRef,useState,useSyncExternalStore,type KeyboardEvent} from 'react';
@@ -16,7 +16,9 @@ import CampaignCoopLobbyPanel from './CampaignCoopLobbyPanel';
 import {openCloudAccountV71} from './CloudAccountV71';
 import { MAIN_MENU_MODE_LABELS_V81, type MainMenuGameModeV81 } from './systems/mainMenuModesV81';
 import { GAME_CONTENT_VERSION } from './buildInfo';
-import { CAMPAIGN_SLOT_IMPORT_MAX_BYTES, type CampaignSlotImportPreview, type CampaignSlotImportPreparation } from './systems/campaignSlots';
+import { CAMPAIGN_SLOT_IMPORT_MAX_BYTES, type CampaignSlotImportPreview, type CampaignSlotImportPreparation,
+ type CampaignSuccessionPreviewV6, type CampaignSuccessionPreparationV6, type CampaignCreationOptionsV155 } from './systems/campaignSlots';
+import SuccessionReviewPanelV6 from './SuccessionReviewPanelV6';
 
 type MenuSection = 'campaign'|'modes'|'archives'|'system';
 type MenuView = 'main'|MenuSection|'new'|'load'|'import'|'coop';
@@ -32,7 +34,7 @@ function subscribeFullscreen(changed:()=>void){
 
 export interface CampaignCheckpointView {id:string;kind:'manual'|'auto';index:number;label:string;savedAt:string;hasActiveHunt:boolean;playTimeSeconds:number;resumeLocation?:string;menuSceneKey?:string}
 export interface CampaignSlotView {id:number;status:'empty'|'ready'|'blocked';revision:number;ownerCreatedAt:string|null;hunterName:string|null;checkpoints:readonly CampaignCheckpointView[];lastCheckpointId:string|null;recoveryAvailable?:boolean;hardcoreV155?:'alive'|'death-pending'|'closed'|'future'|'invalid';blackGodV162?:'victory'|'sacrificed'|'future'|'invalid';lifePathRetiredV1?:boolean}
-export interface CampaignHeritageOfferView {slotId:number;testamentId:string;hunterName:string;maskLabel:string;weaponLabel:string;claimed:boolean;claimedBySlotId:number|null}
+export interface CampaignHeritageOfferView {slotId:number;testamentId:string;hunterName:string;maskLabel:string;weaponLabel:string;claimed:boolean;claimedBySlotId:number|null;eligible?:boolean;reason?:string;sourceRevision?:number;sourceOwnerCreatedAt?:string;sourceUpdatedAt?:string}
 export interface CampaignCatalogView {slots:readonly CampaignSlotView[];activeSlotId:number|null;status?:'ready'|'blocked'|'unavailable';failure?:string|null;workspaceRecoveryAvailable?:boolean;heritageOffers?:readonly CampaignHeritageOfferView[]}
 const time=(seconds:number)=>`${Math.floor(seconds/3600)} h ${Math.floor(seconds%3600/60).toString().padStart(2,'0')}`;
 const date=(value:string)=>new Date(value).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
@@ -47,7 +49,7 @@ function navigateKeys(event:KeyboardEvent<HTMLElement>,root:HTMLElement|null,onB
  const next=menuFocusIndex(nodes.map(node=>{const r=node.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};}),nodes.indexOf(active),direction as MenuDirection);
  nodes[next]?.focus();
 }
-export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreate,onContinue,onLoad,onRecover,onMausoleum,onReplace,onWorkspaceRecover,onRecoverNew,modeAccess,onOpenGameMode,onOpenClanWar,onOpenIsles,onOpenSprites,onPrepareImport,onImport,initialEntry}:{
+export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreate,onContinue,onLoad,onRecover,onMausoleum,onReplace,onWorkspaceRecover,onRecoverNew,modeAccess,onOpenGameMode,onOpenClanWar,onOpenIsles,onOpenSprites,onPrepareImport,onImport,onPrepareSuccession,onConfirmSuccession,initialEntry}:{
  initialEntry?:CampaignMenuEntry;
  onMausoleum?:()=>void;
  onOpenClanWar?:()=>void;
@@ -55,6 +57,8 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
  onOpenSprites?:()=>void;
  onPrepareImport?:(slotId:number,serialized:string)=>CampaignSlotImportPreparation;
  onImport?:(preview:CampaignSlotImportPreview)=>void;
+ onPrepareSuccession?:(slotId:number,name:string,sourceSlotId:number,originId:string,options:CampaignCreationOptionsV155)=>CampaignSuccessionPreparationV6;
+ onConfirmSuccession?:(preview:CampaignSuccessionPreviewV6)=>void;
  catalog:CampaignCatalogView|null;busy:boolean;message:string|null;onRefresh:()=>void;
  onRecover:(slotId:number)=>void;onCreate:(slotId:number,name:string,originId?:string,heritageFromSlotId?:number,options?:{hardcore?:true; trainingBody?:TrainingArchetypeKeyV214})=>void;onContinue:(slotId:number)=>void;onLoad:(slotId:number,checkpointId:string,expectedRevision:number)=>void;
  onReplace?:(slotId:number,name:string,expectedRevision:number,expectedOwnerCreatedAt:string,originId?:string,trainingBody?:TrainingArchetypeKeyV214)=>void;
@@ -66,6 +70,7 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
  const killerReturn=typeof window!=='undefined'&&window.location.hash===KILLER_OF_KILLERS_RETURN_HASH;
  const [view,setView]=useState<MenuView>(initialEntry?.section??(killerReturn?'archives':'main')),[selected,setSelected]=useState(1),[name,setName]=useState(''),[heritageFrom,setHeritageFrom]=useState<number|null>(null),[hardcore,setHardcore]=useState(false),[hardcoreAccepted,setHardcoreAccepted]=useState(false),[confirmation,setConfirmation]=useState<{slot:CampaignSlotView;checkpoint:CampaignCheckpointView}|null>(null);
  const [importPreview,setImportPreview]=useState<CampaignSlotImportPreview|null>(null),[importConfirmation,setImportConfirmation]=useState<CampaignSlotImportPreview|null>(null);
+ const [successionPreview,setSuccessionPreview]=useState<CampaignSuccessionPreviewV6|null>(null),[successionMessage,setSuccessionMessage]=useState<string|null>(null);
  const [importFileName,setImportFileName]=useState(''),[importMessage,setImportMessage]=useState<string|null>(null),[importReading,setImportReading]=useState(false);
  const [importText,setImportText]=useState('');
  const importReadGeneration=useRef(0),importAlive=useRef(true);
@@ -80,7 +85,8 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
  const campaignReturnRef=useRef('new');
  const back=useCallback(()=>{
   if(busy)return;
-  if(importConfirmation)setImportConfirmation(null);
+  if(successionPreview)setSuccessionPreview(null);
+  else if(importConfirmation)setImportConfirmation(null);
   else if(spoilerMode)setSpoilerMode(null);
   else if(replacement)setReplacement(null);
   else if(confirmation)setConfirmation(null);
@@ -89,8 +95,8 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
    navigationFocusRef.current=isMenuSection(view)?`[data-menu-section="${view}"]`:`[data-menu-action="${campaignReturnRef.current}"]`;
    setView(isMenuSection(view)?'main':'campaign');
   }
- },[busy,confirmation,replacement,spoilerMode,importConfirmation,view]);
- useMenuGamepad(rootRef,true,`${view}:${selected}:${Boolean(confirmation||replacement||spoilerMode||importConfirmation)}:${busy}`,back);
+ },[busy,confirmation,replacement,spoilerMode,importConfirmation,successionPreview,view]);
+ useMenuGamepad(rootRef,true,`${view}:${selected}:${Boolean(confirmation||replacement||spoilerMode||importConfirmation||successionPreview)}:${busy}`,back);
  useLayoutEffect(()=>{
   if(busy)return;
   // The initial view already opened Archives for a Killer of Killers return; only clear its hash here.
@@ -100,7 +106,7 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
   }
   // Closing a checkpoint dialog returns to its exact originating save, not the menu header.
   const trigger=confirmationTriggerRef.current;
-  if(!confirmation&&!replacement&&!spoilerMode&&!importConfirmation&&trigger?.isConnected){confirmationTriggerRef.current=null;trigger.focus();return;}
+  if(!confirmation&&!replacement&&!spoilerMode&&!importConfirmation&&!successionPreview&&trigger?.isConnected){confirmationTriggerRef.current=null;trigger.focus();return;}
   const scope=dialogRef.current??rootRef.current;
   if(!scope)return;
   const selector=navigationFocusRef.current;
@@ -110,7 +116,7 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
   // Enter a section on its first available action; Back remains in the tab order.
   const firstAction=!dialogRef.current?scope.querySelector<HTMLElement>('[data-menu-action]:not(:disabled),[data-menu-section]:not(:disabled)'):null;
   (firstAction??controls(scope)[0])?.focus();
- },[view,confirmation,replacement,spoilerMode,importConfirmation,busy]);
+ },[view,confirmation,replacement,spoilerMode,importConfirmation,successionPreview,busy]);
  const archivesBlocked=Boolean((catalog?.status&&catalog.status!=='ready')||catalog?.workspaceRecoveryAvailable);
  const canRecoverWorkspace=Boolean(catalog?.workspaceRecoveryAvailable&&onWorkspaceRecover);
  const ready=catalog?.slots.filter(slot=>slot.status==='ready')??[];
@@ -118,9 +124,15 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
  const currentClosed=!!current&&(current.lifePathRetiredV1===true||current.hardcoreV155==='closed'||current.blackGodV162==='sacrificed');
  const sceneCheckpoint=current?.checkpoints.find(checkpoint=>checkpoint.id===current.lastCheckpointId)??null;
  const slot=catalog?.slots.find(slot=>slot.id===selected);
+ const chosenHeritage=catalog?.heritageOffers?.find(offer=>offer.slotId===heritageFrom);
+ const unavailableHeritage=heritageFrom!==null&&(!chosenHeritage||chosenHeritage.claimed||chosenHeritage.eligible===false);
+ const reviewedOffer=successionPreview?catalog?.heritageOffers?.find(offer=>offer.slotId===successionPreview.sourceSlotId):null;
+ const successionStale=!!successionPreview&&(archivesBlocked||!onConfirmSuccession||slot?.status!=='empty'||selected!==successionPreview.targetSlotId||
+  !reviewedOffer||reviewedOffer.claimed||reviewedOffer.eligible===false||reviewedOffer.sourceOwnerCreatedAt!==successionPreview.sourceOwnerCreatedAt||
+  reviewedOffer.sourceRevision!==successionPreview.sourceRevision||reviewedOffer.sourceUpdatedAt!==successionPreview.sourceUpdatedAt);
  const canRecoverNew=Boolean(catalog?.workspaceRecoveryAvailable&&ready.length===0&&slot?.status==='empty'&&onRecoverNew);
  const currentCheckpoint=current?.checkpoints.find(checkpoint=>checkpoint.id===current.lastCheckpointId)??current?.checkpoints.toSorted((a,b)=>Date.parse(b.savedAt)-Date.parse(a.savedAt))[0];
- const open=(target:'new'|'load'|'import'|'coop',trigger:string=target)=>{if(busy)return;campaignReturnRef.current=trigger;navigationFocusRef.current=null;importReadGeneration.current++;setImportPreview(null);setImportConfirmation(null);setImportFileName('');setImportText('');setImportMessage(null);setImportReading(false);setConfirmation(null);setView(target);setSelected((target==='new'||target==='import'?catalog?.slots.find(s=>s.status==='empty'):current)?.id??1);};
+ const open=(target:'new'|'load'|'import'|'coop',trigger:string=target)=>{if(busy)return;campaignReturnRef.current=trigger;navigationFocusRef.current=null;importReadGeneration.current++;setImportPreview(null);setImportConfirmation(null);setSuccessionPreview(null);setSuccessionMessage(null);setImportFileName('');setImportText('');setImportMessage(null);setImportReading(false);setConfirmation(null);setView(target);setSelected((target==='new'||target==='import'?catalog?.slots.find(s=>s.status==='empty'):current)?.id??1);};
  const openSection=(section:MenuSection)=>{if(busy)return;navigationFocusRef.current=null;setView(section);};
  const fullscreenState=useSyncExternalStore(subscribeFullscreen,fullscreenSnapshot,serverFullscreenSnapshot);
  const fullscreenAvailable=fullscreenState!=='unavailable',fullscreen=fullscreenState==='fullscreen';
@@ -167,9 +179,27 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
   if(modeAccess?.[mode])onOpenGameMode?.(mode,false);
   else{confirmationTriggerRef.current=trigger;setSpoilerMode(mode);}
  },[busy,modeAccess,onOpenGameMode]);
+ const requestCreation=(form:HTMLFormElement)=>{
+  if(busy||archivesBlocked)return;
+  if(slot?.status==='empty'){
+   if(hardcore&&!hardcoreAccepted)return;
+   const options={...(hardcore?{hardcore:true as const}:{}),...(selectedBody?{trainingBody:selectedBody}:{})};
+   if(heritageFrom!==null){
+    if(unavailableHeritage||!onPrepareSuccession||!onConfirmSuccession){setSuccessionMessage(chosenHeritage?.reason||'Ce legs n’est plus disponible. Actualisez les archives ou choisissez une autre lignée.');return;}
+    try{
+     const prepared=onPrepareSuccession(slot.id,name.trim(),heritageFrom,originId,options);
+     setSuccessionMessage(prepared.message);
+     if(prepared.ok&&prepared.preview){confirmationTriggerRef.current=form.querySelector('button[type=submit]');setSuccessionPreview(prepared.preview);}
+    }catch{setSuccessionMessage('La préparation de la transmission a échoué. Les parties restent conservées.');}
+    return;
+   }
+   if(hardcore||selectedBody)onCreate(slot.id,name.trim(),originId,undefined,options);
+   else onCreate(slot.id,name.trim(),originId);
+  }else if(slot?.status==='ready'&&onReplace){confirmationTriggerRef.current=form.querySelector('button[type=submit]');setReplacement({slot,name:name.trim(),originId,trainingBody:selectedBody??undefined});}
+ };
  return <main ref={rootRef} className={styles.root} data-campaign-menu={view} data-game-content-version={GAME_CONTENT_VERSION} aria-busy={busy} onKeyDown={event=>navigateKeys(event,dialogRef.current??rootRef.current,back)}>
   <MainMenuSceneryV1 menuSceneKey={sceneCheckpoint?.menuSceneKey??null} resumeLocation={sceneCheckpoint?(sceneCheckpoint.hasActiveHunt?'mission':sceneCheckpoint.resumeLocation??null):'new-game'} seed={current&&sceneCheckpoint?`${current.id}:${sceneCheckpoint.savedAt}`:'new-game'} />
-  <div className={styles.shell} inert={confirmation!==null||replacement!==null||spoilerMode!==null||importConfirmation!==null}>
+  <div className={styles.shell} inert={confirmation!==null||replacement!==null||spoilerMode!==null||importConfirmation!==null||successionPreview!==null}>
    <header className={styles.header}>
     <div className={styles.archiveBar}><p>CHRONIQUES DU CLAN</p><GameVersionBadge className={styles.versionBadge} compact /></div>
     <h1>Yautja<span>La Longue Chasse</span></h1>
@@ -228,7 +258,7 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
     <div className={styles.parties} aria-label="Les cinq parties">{catalog?.slots.map(item=><button type="button" key={item.id} data-campaign-slot={item.id} data-slot-state={item.status} aria-pressed={selected===item.id} disabled={busy||(view==='import'&&(importReading||item.status!=='empty'||archivesBlocked))} onClick={()=>{importReadGeneration.current++;setImportReading(false);setSelected(item.id);setImportPreview(null);setImportConfirmation(null);setImportMessage(null);}}><span>PARTIE {String(item.id).padStart(2,'0')}</span><strong>{item.status==='empty'?'Emplacement libre':item.hunterName??'Archive protégée'}</strong><small>{item.status==='blocked'?'Archive protégée':item.status==='empty'?'Nouvelle histoire':`${item.checkpoints.length} / 12 sauvegardes`}{item.hardcoreV155==='alive'?' · Hardcore':item.hardcoreV155==='death-pending'?' · Hardcore · mort à confirmer':item.hardcoreV155==='closed'?' · Hardcore · chronique close':''}{item.blackGodV162==='victory'?' · Black God (hors canon)':item.blackGodV162==='sacrificed'?' · Black God · chronique close (sacrifice)':''}{item.lifePathRetiredV1?' · Retraite · chronique close':''}</small></button>)}</div>
     {view==='new'?<div className={styles.newGame}>
      <figure className={styles.prologuePreview}><img src="/game/prologue/v47/arena.png" alt="" decoding="async" /><figcaption><span>PROLOGUE</span><h3>La nurserie du clan</h3><p>Grandissez sur Yautja Prime : accueil Unblooded, dojo, camp, reconnaissance et patrouille du désert. La petite Fosse propose ensuite un duel de novices facultatif.</p></figcaption></figure>
-     <form className={styles.creationPanel} onSubmit={event=>{event.preventDefault();if(busy||archivesBlocked)return;if(slot?.status==='empty'){if(hardcore&&!hardcoreAccepted)return;const offer=catalog?.heritageOffers?.find(item=>item.slotId===heritageFrom&&!item.claimed);if(hardcore||selectedBody)onCreate(slot.id,name.trim(),originId,offer?.slotId,{...(hardcore?{hardcore:true as const}:{}),...(selectedBody?{trainingBody:selectedBody}:{})});else if(offer)onCreate(slot.id,name.trim(),originId,offer.slotId);else onCreate(slot.id,name.trim(),originId);}else if(slot?.status==='ready'&&onReplace){confirmationTriggerRef.current=event.currentTarget.querySelector('button[type=submit]');setReplacement({slot,name:name.trim(),originId,trainingBody:selectedBody??undefined});}}}>
+     <form className={styles.creationPanel} onSubmit={event=>{event.preventDefault();requestCreation(event.currentTarget);}}>
       <p className={styles.eyebrow}>Partie {slot?.id} · {slot?.status==='empty'?'Emplacement libre':'Emplacement protégé'}</p>
       <h3>Une nouvelle chronique</h3>
       <label htmlFor="campaign-hunter-name">Nom du chasseur</label><input id="campaign-hunter-name" aria-describedby="campaign-name-help" maxLength={48} value={name} onChange={event=>setName(event.target.value)} disabled={busy} autoComplete="off" placeholder="Chasseur sans nom" />
@@ -242,15 +272,17 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
       </fieldset>
       {slot?.status==='empty'&&!!catalog?.heritageOffers?.length&&<fieldset data-heritage-offers><legend>Héritage d’une autre partie</legend>
        <label><input type="radio" name="campaign-heritage" checked={heritageFrom===null} disabled={busy} onChange={()=>setHeritageFrom(null)} /> Aucun héritage</label>
-       {catalog.heritageOffers.map(offer=><label key={offer.testamentId} data-heritage-offer={offer.slotId}><input type="radio" name="campaign-heritage" checked={heritageFrom===offer.slotId} disabled={busy||offer.claimed} onChange={()=>setHeritageFrom(offer.slotId)} /> Descendant de {offer.hunterName||'Chasseur sans nom'} (partie {offer.slotId}) · {offer.maskLabel} au mausolée, {offer.weaponLabel} aux Archives des Lignées, +100 d’honneur{offer.claimed?' · déjà reçu par une autre partie':''}</label>)}
-       <p className={styles.inputHelp}>Le legs reste dans sa partie d’origine ; il ne peut être reçu qu’une fois. Aucun rang n’est donné.</p>
+       {catalog.heritageOffers.map(offer=><label key={offer.testamentId} data-heritage-offer={offer.slotId}><input type="radio" name="campaign-heritage" checked={heritageFrom===offer.slotId} disabled={busy||offer.claimed||offer.eligible===false} onChange={()=>setHeritageFrom(offer.slotId)} /> Descendant de {offer.hunterName||'Chasseur sans nom'} (partie {offer.slotId}) · {offer.maskLabel} au mausolée, {offer.weaponLabel} aux Archives des Lignées, +100 d’honneur{offer.claimed?' · déjà reçu par une autre partie':offer.eligible===false?` · ${offer.reason}`:''}</label>)}
+       <p className={styles.inputHelp}>Le legs s’ouvre après la clôture de la vie de chasseur. La partie d’origine reste conservée ; chaque legs ne peut être reçu qu’une fois.</p>
       </fieldset>}
+      {unavailableHeritage&&<p className={styles.notice} role="status">Le legs sélectionné est indisponible. {chosenHeritage?.reason} Choisissez un autre legs ou « Aucun héritage ».</p>}
+      {successionMessage&&!successionPreview&&<p className={styles.notice} role="status">{successionMessage}</p>}
       {slot?.status==='empty'&&<fieldset data-hardcore-option><legend>Mode de mort</legend>
        <label><input type="checkbox" checked={hardcore} disabled={busy} data-hardcore-toggle onChange={(event:{target:{checked:boolean}})=>{setHardcore(event.target.checked);setHardcoreAccepted(false);}} /> Hardcore · mort définitive</label>
        <p className={styles.inputHelp}>Bible, « Mort et difficulté » : mort définitive ; la partie suivante hérite du masque et de la légende au mausolée. Proposé : choisi ici seulement, puis fixé pour toute la chronique ; une mort en chasse ne se reprend pas et les sauvegardes antérieures ne se chargent plus (elles restent conservées).</p>
        {hardcore&&<label><input type="checkbox" checked={hardcoreAccepted} disabled={busy} data-hardcore-accept onChange={(event:{target:{checked:boolean}})=>setHardcoreAccepted(event.target.checked)} /> Je confirme : ce choix est irréversible.</label>}
       </fieldset>}
-      <button className={styles.featured} type="submit" disabled={busy||archivesBlocked||!slot||slot.status==='blocked'||(slot.status==='ready'&&!onReplace)||(slot.status==='empty'&&hardcore&&!hardcoreAccepted)}>{slot?.status==='ready'?`Remplacer la partie ${slot.id}…`:`Créer la partie ${slot?.id}${slot?.status==='empty'&&hardcore?' en Hardcore':''} et commencer le prologue`}</button>
+      <button className={styles.featured} type="submit" disabled={busy||archivesBlocked||!slot||slot.status==='blocked'||(slot.status==='ready'&&!onReplace)||(slot.status==='empty'&&(unavailableHeritage||hardcore&&!hardcoreAccepted))}>{slot?.status==='ready'?`Remplacer la partie ${slot.id}…`:heritageFrom!==null?'Examiner la transmission vers ce descendant':`Créer la partie ${slot?.id}${slot?.status==='empty'&&hardcore?' en Hardcore':''} et commencer le prologue`}</button>
       {canRecoverNew&&<button type="button" disabled={busy} onClick={event=>{confirmationTriggerRef.current=event.currentTarget;setReplacement({slot:slot!,name:name.trim(),originId,trainingBody:selectedBody??undefined,recovery:true});}}>Conserver les données endommagées et repartir…</button>}
       {slot?.status==='ready'&&<p className={styles.notice}>Cette campagne contient déjà {slot.checkpoints.length} sauvegarde(s). Le remplacement demande une confirmation explicite et conserve une archive de secours complète.</p>}
       {(archivesBlocked||slot?.status==='blocked')&&<p className={styles.notice} role="status">Archives protégées : aucune création ni suppression. Consultez les sauvegardes lisibles dans « Charger une partie ». Une version future reste intacte ; une archive corrompue nécessite une récupération explicite.</p>}
@@ -282,6 +314,14 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
     <p className={styles.localNotice}>Sauvegardes locales · synchronisation avec un compte connecté.</p>
    </footer>
   </div>
+  {successionPreview&&<div className={styles.backdrop}><section ref={dialogRef} className={`${styles.dialog} ${styles.successionDialog}`} role="dialog" aria-modal="true" aria-label="Transmission vers un héritier" data-campaign-succession-dialog onKeyDown={event=>{if(event.key==='Tab'){const nodes=controls(dialogRef.current!);if(event.shiftKey&&document.activeElement===nodes[0]){event.preventDefault();nodes.at(-1)?.focus();}else if(!event.shiftKey&&document.activeElement===nodes.at(-1)){event.preventDefault();nodes[0]?.focus();}}}}>
+   <SuccessionReviewPanelV6 readout={successionStale?{...successionPreview.readout,allowed:false,reason:'Les archives ont changé depuis cette revue. Revenez aux choix pour préparer la transmission actuelle.'}:successionPreview.readout}
+    sourceSlotId={successionPreview.sourceSlotId} targetSlotId={successionPreview.targetSlotId} heirName={successionPreview.heirName}
+    originLabel={ORIGINS_V151.find(origin=>origin.id===successionPreview.originId)?.title??'Origine de la nouvelle chronique'}
+    bodyLabel={TRAINING_ARCHETYPES_V214.find(body=>body.key===successionPreview.options.trainingBody)?.label}
+    hardcore={successionPreview.options.hardcore} busy={busy} message={message??successionMessage}
+    onCancel={()=>setSuccessionPreview(null)} onConfirm={()=>{if(!busy&&!successionStale)onConfirmSuccession?.(successionPreview);}} />
+  </section></div>}
   {importConfirmation&&<div className={styles.backdrop}><section ref={dialogRef} className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="campaign-import-confirm-title" data-campaign-import-confirmation onKeyDown={event=>{if(event.key==='Tab'){const nodes=controls(dialogRef.current!);if(event.shiftKey&&document.activeElement===nodes[0]){event.preventDefault();nodes.at(-1)?.focus();}else if(!event.shiftKey&&document.activeElement===nodes.at(-1)){event.preventDefault();nodes[0]?.focus();}}}}>
    <p className={styles.eyebrow}>Import protégé · emplacement vide</p><h2 id="campaign-import-confirm-title">Archiver dans la partie {importConfirmation.slotId} ?</h2>
    <p><strong>{importConfirmation.hunterName||'Chasseur sans nom'}</strong><br/>Identité conservée : {importConfirmation.ownerCreatedAt}.</p>

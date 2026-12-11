@@ -1,0 +1,15 @@
+
+/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/scripts/audit-yautja-color-coverage.mjs
+  17:1  error  Do not assign to the variable `module`. See: https://nextjs.org/docs/messages/no-assign-module-variable  @next/next/no-assign-module-variable
+
+/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/yautja-arsenal-colors.test.mjs
+  190:27  warning  '_chromatics' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  190:52  warning  '_pigments' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  190:73  warning  '_preset' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  191:23  warning  '_local' is assigned a value but never used       @typescript-eslint/no-unused-vars
+
+/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/yautja-extended-pigments.test.mjs
+  61:24  warning  '_historicalLabel' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 6 problems (1 error, 5 warnings)
+

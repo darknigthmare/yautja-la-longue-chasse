@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "status": "ADMITTED_FOR_CURRENT_INTEGRATION",
+  "reviewedAtUtc": "2026-12-11T09:12:47.031143+00:00",
+  "sourceCommit": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "sourceTree": "1fde7667baeae9c6497cc0fc8c66bfabea8d1c34",
+  "sourceAppTree": "bc84b1e12da515a5981f790e0173191c9d05e47a",
+  "sourcePullRequest": 322,
+  "admissionDirectParent": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "onlyAdmissionFolderChangedAfterGeneration": true,
+  "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+  "previousGenerationSource": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+  "previousAdmissionCommit": "e50e74396db848d02850e6fceccf8decec92fc01",
+  "previousAdmission": "history/8b231da0/admission.json",
+  "rootReview": "root-review.json",
+  "secondaryReview": "camp-cargo-323774a6/secondary-candidate-review.json",
+  "candidate": {
+    "path": "runtime-inputs.json",
+    "bytes": 1301654,
+    "sha256": "7c2f121ebdc19fc09a9d30dfc44be26194aad4e276c2e99772454b3fb1d33f32",
+    "gitBlob": "49df6166103619e8ffc7daf79c4d994bf6bb455d",
+    "runtimeFiles": 6717,
+    "runtimeBytes": 2761290292,
+    "exactZipMember": true,
+    "reserialized": false
+  },
+  "comparisonToPreviousAdmission": {
+    "added": 3,
+    "modified": 7,
+    "removed": 0,
+    "identicalInventoryRowsAndGitObjects": 6707,
+    "unchangedPublicEntries": 1796,
+    "scopeAndBaselineIdentical": true,
+    "allTenSourceBlobsVerified": true,
+    "allApplicationFilesIncluded": true
+  },
+  "officialGeneration": {
+    "runId": 48749883394,
+    "jobId": 149862730579,
+    "artifactId": 16502254319,
+    "producerExitCode": 0,
+    "overallJobConclusion": "failure",
+    "inventoryCheckExitCode": 1,
+    "buildAndBrowser": "skipped",
+    "postAdmissionCommitCheck": "PENDING_ON_DOCUMENTARY_COMMIT"
+  },
+  "generatorReceipt": {
+    "path": "runtime-generator-receipt.json",
+    "kind": "DERIVED_FROM_OFFICIAL_CI_LOG_AND_DOWNLOADED_ARTIFACT",
+    "rawReceiptInArtifact": false,
+    "receiptBytesPreservedAfterIndependentReview": true,
+    "statusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED"
+  },
+  "previousAdmissionArchivedByteForByte": {
+    "path": "previous-admission-archive.json",
+    "files": 43,
+    "bytes": 17610835
+  },
+  "earlierAdmissionHistoryPreservedByteForByte": true,
+  "historical20261103InventoryUntouched": true,
+  "postAdmissionV274Untouched": true,
+  "admissionFolderExcludedFromInventory": true,
+  "runtimeInputsAndGateSourcesUnchangedByThisAdmission": true,
+  "fullPrQualification": "PENDING_POST_ADMISSION_PRODUCTION_BUILD_AND_REQUIRED_CHECKS",
+  "humanArtReview": "NOT_GRANTED_BY_THIS_ADMISSION",
+  "runtimeGameplayExecutedByThisAdmission": false,
+  "evidenceFiles": [
+    {
+      "path": "README.md",
+      "bytes": 4138,
+      "sha256": "8d29e90e78461470345c4846c6206b30369b6bba89f76e8eb8761977ded49bde",
+      "gitBlob": "04ca94aa7a31ad9f639f2b13f9c4557d97811ca9"
+    },
+    {
+      "path": "camp-cargo-323774a6/README.md",
+      "bytes": 1711,
+      "sha256": "85b4ae0b8e6ae34725fe66ed7fa91004919b90b05785f4e942033a560ddf14bd",
+      "gitBlob": "501795a6712269c9c01f24220d7e61b99aaad11e"
+    },
+    {
+      "path": "camp-cargo-323774a6/artifact-extraction.json",
+      "bytes": 615,
+      "sha256": "cb6940fe4d16b8a80cd0bbe393d850b9ad0e9b2e01d9aa55ee2f85b0e10b2bb5",
+      "gitBlob": "e54257a8aa5accbe51da9add3860934e9f81ae6b"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/README.md",
+      "bytes": 2114,
+      "sha256": "0b92a3ec26cfa2fc1293bd4e891326b585b83a576812cf67bf2f30624dadafcd",
+      "gitBlob": "bcd4423a0b67cdf857442521d6a0674bb7664375"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/browser-version.txt.gz",
+      "bytes": 49,
+      "sha256": "c0848c0b7ee6ecf1cb8ae8a7e67d1ab29d01198fa4878baee2f416b1480e8410",
+      "gitBlob": "c19dc7da82953712f57c86cfa88059e19a030273"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/cargo-report.json",
+      "bytes": 179482,
+      "sha256": "c1cbb6a6de07fa5bc7ff96fb1e94d62cfcbe762a4d166fea019581ca5236bd26",
+      "gitBlob": "2ce8a9bc031af286ce93fedf9d94d65547ea5d22"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/console-404-investigation.json",
+      "bytes": 1833,
+      "sha256": "e82de482a1afaf9f78a990cbcfe8a8f73778651ae365060091b52448a1a27513",
+      "gitBlob": "6fab6ba02d4d3a72dd77a2997f8b2f060f079d97"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/gauntlet-job.log.gz",
+      "bytes": 75295,
+      "sha256": "b3a0812f80275d5b5d9b240d92df2c7413b595fab7a4ee5dc826a835b8f8ad2f",
+      "gitBlob": "37aef2414b83dd43a4fa46807ecafbcffd9f9c1a"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/gauntlet-jobs-final.json",
+      "bytes": 11215,
+      "sha256": "067295c5d7ed1b275c6ffabbec10cd97d4c8cad40be65796a33eb5fa04bd98a9",
+      "gitBlob": "ae2d13a47c52626e7328064df7a6de32722f161c"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/gauntlet-run-final.json",
+      "bytes": 17425,
+      "sha256": "32ee931086fe1dec3cf9be63e7dae4dda759f98998812cad93836dfb034c6956",
+      "gitBlob": "7252f0a508a1c42dafb2900d3d896521a2dc7118"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/official-api-evidence.json",
+      "bytes": 3634,
+      "sha256": "ca1793a8267c26aae7447937a536c18988e75f20c708f85106307bd082713aa8",
+      "gitBlob": "c3949931b17f463d34e3700c0649cded60993813"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/original-artifact.zip",
+      "bytes": 5628070,
+      "sha256": "b6c4bf9a0cfa36a729f97de3d6cb6f9d9145fb8f21ee17097e5de28a19eab7eb",
+      "gitBlob": "2f243ed37a9ec044851c38cd5a5fc383877cd2bc"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/planetary-job.log.gz",
+      "bytes": 31050,
+      "sha256": "8b7db0d37055dfc26ed99ee325471509381458d6a49a00723aa9ac9d0bd33248",
+      "gitBlob": "8b102a64e14221cf21ca28d9489420a0ace356b2"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/planetary-summary.json",
+      "bytes": 6845,
+      "sha256": "ea845dc8246b431e1ff7e78dde2d49e26a89f37481dc85627408197bdfc0a8f8",
+      "gitBlob": "8a4134f3d13660199f6604065ee6d37237ada4f3"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/reserve-type-job.log.gz",
+      "bytes": 6357,
+      "sha256": "c6eb7878ea668c411b6f06a28130c7c380fde11576c3d1f3a7a1591ef839363e",
+      "gitBlob": "d3adf9a7a71d6703ddf194334578dcf3ed1bef1b"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/reserve-type-jobs-final.json",
+      "bytes": 5235,
+      "sha256": "118eddbe8164b7626587f002ecd86c0091808f20fe2348755aace18a7ff9762b",
+      "gitBlob": "90e1456b00e984255423d8ea391bb7a874f5a108"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/root-ci-review.json",
+      "bytes": 5702,
+      "sha256": "88c06799f6e644cab7eae57aa365bc544c6d07f8a0d68b2fd4058ea05850ceab",
+      "gitBlob": "7dc076111ec00e1eab7fe050ab36eb032c219dca"
+    },
+    {
+      "path": "camp-cargo-323774a6/ci-source/source-commit.txt",
+      "bytes": 41,
+      "sha256": "2fbf183fba868ad839da7c354c2507233d9d8317a1b134528804684b34a57943",
+      "gitBlob": "152a4e37146ba8b657ca21aa3c3dff9084378874"
+    },
+    {
+      "path": "camp-cargo-323774a6/derive-receipt.mjs",
+      "bytes": 4625,
+      "sha256": "0610678af6f76ecbc6032cb694e97a9edfd18dab0afca7bb8786aa6de0695336",
+      "gitBlob": "776ef44dfd0bcb6afb50d5ddc3499d85b62ba61d"
+    },
+    {
+      "path": "camp-cargo-323774a6/derived-receipt-metadata.json",
+      "bytes": 1464,
+      "sha256": "5f85d632cdd479e69112c43fe1b42c81a8cfb2fdd65ea37c7fa37a8aeeb71713",
+      "gitBlob": "01a963833abd46bb12e95b5fd4b64d48fcd28453"
+    },
+    {
+      "path": "camp-cargo-323774a6/official-api-evidence.json",
+      "bytes": 21882,
+      "sha256": "6fc94f6752be5353f39dc8dc2281534ef521dc1e4ffb8de450e87358ff2d86bd",
+      "gitBlob": "9c38c4f2615f09ad788248a03de9358977502433"
+    },
+    {
+      "path": "camp-cargo-323774a6/official-artifact-323774a6.zip",
+      "bytes": 353059,
+      "sha256": "d23726b4858c1187265aa00e0968c4a4f89058006dd355567215ed1aa1b1c389",
+      "gitBlob": "1ddc181ce873bf5eaa9a6ace804d73b605959fab"
+    },
+    {
+      "path": "camp-cargo-323774a6/official-job-log-receipt.json",
+      "bytes": 549,
+      "sha256": "d274bb196bc495f22f4a238a01649f3a10c28b33f4c1a17d535044a7c50dc0cf",
+      "gitBlob": "e43b4ba04fb2affad6ca4afb3ec1be8411c3ed2f"
+    },
+    {
+      "path": "camp-cargo-323774a6/official-job.log.gz",
+      "bytes": 8752,
+      "sha256": "bddefe41640cb3c4120bb82489716d695c49e7de367b7b5511f7b24456a63232",
+      "gitBlob": "539918b3b9ab122f6a66eac1f29aff5dce9623a8"
+    },
+    {
+      "path": "camp-cargo-323774a6/review-candidate.py",
+      "bytes": 7342,
+      "sha256": "ca3fd19415f7a68dcef961d5c07bcc209c0dce845b656e33aa6e9610ce48052f",
+      "gitBlob": "9656529e2c84fa66958972acdf26a5b89d4124ea"
+    },
+    {
+      "path": "camp-cargo-323774a6/root-review-candidate.py",
+      "bytes": 10543,
+      "sha256": "47fd3990532435273b001dcb8c484ca12765a64d4ac6b4f4e3f921c9a03b095c",
+      "gitBlob": "76a248e7951a2cf02c872bd5c7082ce9790bd802"
+    },
+    {
+      "path": "camp-cargo-323774a6/secondary-candidate-review.json",
+      "bytes": 8375,
+      "sha256": "f47021b958e5c4c3964b7dcfffd9033a7f6237c31b3b7715935fd79dff6c5282",
+      "gitBlob": "292c8f28d3c5f5e62c61d8cc3cebc68c2db52ed6"
+    },
+    {
+      "path": "camp-cargo-323774a6/source-binding-review.json",
+      "bytes": 8354,
+      "sha256": "d50d4874c5513a4140ed55a9a0b058cce5ed63c30084a0abe574d794143f3d24",
+      "gitBlob": "2e8079ff19ce835495df16e58f09b8ea479707d2"
+    },
+    {
+      "path": "candidate-git-byte-review.json",
+      "bytes": 8375,
+      "sha256": "f47021b958e5c4c3964b7dcfffd9033a7f6237c31b3b7715935fd79dff6c5282",
+      "gitBlob": "292c8f28d3c5f5e62c61d8cc3cebc68c2db52ed6"
+    },
+    {
+      "path": "candidate-review.json",
+      "bytes": 461,
+      "sha256": "96edf8d07f4736da771b79ecc585e7f0917c8168812b3f033a155a6695e314ca",
+      "gitBlob": "1475d70d4016f075df9d953a55db9625b58c3a2a"
+    },
+    {
+      "path": "previous-admission-archive.json",
+      "bytes": 20998,
+      "sha256": "a5850be1757779f5207c56617ee06d95782ed61f1a0d491de7d504bae3ee673e",
+      "gitBlob": "eb6af1775dfd47c0e26a4017b6bb7af0efbbb99e"
+    },
+    {
+      "path": "root-review.json",
+      "bytes": 8370,
+      "sha256": "6b2cff64bd4bd41d37ef175247b679536e45bfdf6c609b7ebbead12a45595a49",
+      "gitBlob": "6efa3dc5e30ce274744e95e6c0346f9404225117"
+    },
+    {
+      "path": "runtime-generator-receipt.json",
+      "bytes": 1872,
+      "sha256": "f50e55677948ff0f602d91193829547176ecb73c1cb21eb90787812ee0e9c220",
+      "gitBlob": "619abbdf9ef8bd54e45661e949179d432a2376a6"
+    },
+    {
+      "path": "runtime-generator.log",
+      "bytes": 1698,
+      "sha256": "b8bcd16948649a8f0b7bd650f14f5ab414e87256b314d77d3b3e769844ed39db",
+      "gitBlob": "2427d3c9764f4cb721f0d87453af508c4647600f"
+    },
+    {
+      "path": "runtime-inputs.json",
+      "bytes": 1301654,
+      "sha256": "7c2f121ebdc19fc09a9d30dfc44be26194aad4e276c2e99772454b3fb1d33f32",
+      "gitBlob": "49df6166103619e8ffc7daf79c4d994bf6bb455d"
+    }
+  ],
+  "sourceCiEvidence": "camp-cargo-323774a6/ci-source/root-ci-review.json"
+}

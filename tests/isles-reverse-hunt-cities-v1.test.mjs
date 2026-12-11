@@ -1,7 +1,9 @@
 /** The Isles V1 · Chasse inversée in the cities: Calder (the docks) and Dustwater (MODE_THE_ISLES section 15.2, step 6).
  * Same engine and same data file as the other maps; a city adds the optional `city` rule, which runs the people and the
  * five-level alert of the archipelago (islesPeopleV1, `people` of islesLivingWorldV1.json) inside the match.
- * The four maps of step 3 and 5 must play exactly as before: their state digests are frozen here. */
+ * The four earlier maps retain their content and deterministic replays. V3 localises enemy shots;
+ * the intentional combat-only digest migration is audited against 338ffbe9115c41ee667c5ebb62f08b7e0ca78757
+ * in production/biomask-lifecycle-v3/isles/contact-digests/comparison.json. */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
@@ -66,23 +68,28 @@ function openStreet(game, run = 6) {
 /** Clears the people the cells put around the hunter, so that a test speaks of its own witnesses. */
 const emptyStreets = state => { state.city.people = {...state.city.people, people: [], settled: true, scanTimer: 1e9}; };
 
-test('the four maps of steps 3 and 5 play exactly as before (frozen state digests)', () => {
+test('the four established maps retain deterministic replays and their content boundaries after localised shots', () => {
   const frozen = {
     verdant: ['fa026a0a213d7d8f', 'd93f63809427585c', '6c21ca6ae60e4f1d'],
-    tallgrass: ['924a0ea58ac35544', 'a719a8236df10eb8', '0fff64ab02897d73'],
-    saltmarsh: ['a7152dc887d260ea', '0afc12547ec84294', '75de000dce1b3865'],
+    tallgrass: ['fa874a032e47446e', 'c3808de2cc5ffa5f', '7a5c04963c741756'],
+    saltmarsh: ['c42f8d49b94794cf', '4b30560bedd770a8', '685f721a887cb22e'],
     hollowpine: ['a3e50c73619d66aa', '9337a937c9c5fd81', '1abdd59009e71b68'],
   };
   for (const [id, digests] of Object.entries(frozen)) {
     const game = games[id], plain = {movement: tuning.movement, cloak: tuning.cloak};
     [3, 77, 2026].forEach((seed, n) => {
-      const s = R.createReverseHuntV1(game.map, game.rules, plain, seed);
-      for (let i = 0; i < 20 * 240; i++) {
-        const phase = Math.floor(i * DT / 8) % 4;
-        R.stepReverseHuntV1(s, {...R.NO_MOVE_INPUT_V1, moveX: [1, 0, -1, 0][phase], moveZ: [0, 1, 0, -1][phase], run: phase === 1, cloak: i === 40, jump: false,
-          strike: i % 30 === 0, plasma: i % 97 === 0, trophyHeld: false, selfDestruct: false, acceptDuel: false}, game.map, game.rules, plain, DT);
-      }
+      const replay = () => {
+        const s = R.createReverseHuntV1(game.map, game.rules, plain, seed);
+        for (let i = 0; i < 20 * 240; i++) {
+          const phase = Math.floor(i * DT / 8) % 4;
+          R.stepReverseHuntV1(s, {...R.NO_MOVE_INPUT_V1, moveX: [1, 0, -1, 0][phase], moveZ: [0, 1, 0, -1][phase], run: phase === 1, cloak: i === 40, jump: false,
+            strike: i % 30 === 0, plasma: i % 97 === 0, trophyHeld: false, selfDestruct: false, acceptDuel: false}, game.map, game.rules, plain, DT);
+        }
+        return s;
+      };
+      const s = replay();
       assert.equal(createHash('sha256').update(JSON.stringify(s)).digest('hex').slice(0, 16), digests[n], id + ' graine ' + seed);
+      assert.deepEqual(replay(), s, id + ' : rejouer la même graine reproduit exactement l’état');
       assert.ok(!('city' in s) && !('arrival' in s), id + ' : ni ville ni entrée tirée');
     });
   }

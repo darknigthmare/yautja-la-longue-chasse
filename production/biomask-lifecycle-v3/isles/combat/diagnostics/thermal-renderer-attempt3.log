@@ -1,0 +1,6 @@
+Compiled verified fixture: 977 project sources
+Free hub loaded
+Free native hunter ready
+Chromium renderer crashed
+page.waitForFunction: Target crashed 
+    at /workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/scripts/qa-isles-biomask-combat-v3.mjs:106:45

@@ -1,0 +1,18 @@
+2026-12-10T22:28:36.4109925Z     throw new ERR_MODULE_NOT_FOUND(
+2026-12-10T22:28:36.4139801Z           ^
+2026-12-10T22:28:36.4169532Z 
+2026-12-10T22:28:36.4181070Z Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/helpers/homeworld-scene-ssr-v78.mjs' imported from /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/player-prosthetics-return-v1.test.mjs
+2026-12-10T22:28:36.4182951Z     at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+2026-12-10T22:28:36.4183748Z     at moduleResolve (node:internal/modules/esm/resolve:879:10)
+2026-12-10T22:28:36.4191507Z     at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+2026-12-10T22:28:36.4197538Z     at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+2026-12-10T22:28:36.4198344Z     at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+2026-12-10T22:28:36.4199341Z     at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+2026-12-10T22:28:36.4200151Z     at #resolve (node:internal/modules/esm/loader:687:17)
+2026-12-10T22:28:36.4207345Z     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+2026-12-10T22:28:36.4208287Z     at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+2026-12-10T22:28:36.4209345Z     at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+2026-12-10T22:28:36.4210011Z   code: 'ERR_MODULE_NOT_FOUND',
+2026-12-10T22:28:36.4210944Z   url: 'file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/helpers/homeworld-scene-ssr-v78.mjs'
+2026-12-10T22:28:36.4212099Z }
+2026-12-10T22:28:36.4212382Z

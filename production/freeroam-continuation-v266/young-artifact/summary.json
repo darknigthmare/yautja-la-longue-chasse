@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "version": 266,
+  "recordedAtUtc": "2026-12-11T08:39:41.746217+00:00",
+  "status": "PASS",
+  "scope": "Trois enveloppes de découpe Young, preuve de conservation des pixels du membre, comparaison réelle DOM/Canvas sur huit anatomies.",
+  "baseCommit": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+  "humanArtCertification": false,
+  "productionChange": {
+    "path": "app/game/hunterHeadArtV62.ts",
+    "sha256": "8034fc9c0b4f76f581529056b30b3cd48e236d9b5e50f4fb59290e8b370701ac",
+    "bytes": 5272,
+    "linesAdded": 30,
+    "parts": [
+      "lower-arm-front",
+      "lower-arm-back",
+      "hand-back"
+    ],
+    "morphology": "young",
+    "imageFilesEdited": 0,
+    "rigMatricesChanged": false,
+    "historicalV265EvidenceChanged": false
+  },
+  "sourceAudit": {
+    "path": "production/freeroam-continuation-v266/young-artifact/source-audit.json",
+    "sha256": "46a02f03ca2d917de58f8dd6b6e9763ba745040879f08ea5baf139d0bb59e8c2",
+    "bytes": 8655,
+    "status": "PASS",
+    "originalAssetsByteVerified": 12,
+    "contracts": {
+      "checked": 90,
+      "changed": 3,
+      "unchanged": 87
+    },
+    "skinPixelsRetained": 4247,
+    "skinPixelsExcluded": 246,
+    "legitimateLimbPixelsLost": 0,
+    "legitimateRearThumbPixelsRetained": 54,
+    "netPixelsExcludedByPlate": {
+      "lower-arm-front": 237,
+      "lower-arm-back": 0,
+      "hand-back": 0
+    },
+    "domCanvasCoveragePixelCentersPerPlate": 98304,
+    "artFilesChanged": 0
+  },
+  "browser": {
+    "path": "production/freeroam-continuation-v266/young-artifact/browser/latest-report.json",
+    "sha256": "126b2c400131bb4321383805f09fe25879713ba2a55bdb96202304219b91d3f4",
+    "bytes": 274145,
+    "status": "PASS",
+    "startedAt": "2026-12-11T08:32:56.819Z",
+    "finishedAt": "2026-12-11T08:33:48.570Z",
+    "browserVersion": "153.0.8010.0",
+    "playwrightVersion": "1.63.0",
+    "viewport": {
+      "width": 1240,
+      "height": 760
+    },
+    "pairedScenarios": 72,
+    "beforeAndAfterViews": 144,
+    "eachViewContains": [
+      "real-DOM-HunterRigPreview",
+      "real-traversal-Canvas"
+    ],
+    "comparisonsByAnatomy": {
+      "young": 16,
+      "classic": 8,
+      "elder": 8,
+      "super": 8,
+      "feral": 8,
+      "huntress": 8,
+      "hornhead-life-and-death": 8,
+      "spiked-tail-kenner": 8
+    },
+    "otherAnatomyCanvasComparisonsPixelIdentical": 56,
+    "matricesUnchangedComparisons": 72,
+    "captures": 16,
+    "sourceHashes": 802,
+    "servedAssets": 212,
+    "browserErrors": 0,
+    "missingAssets": 0,
+    "changedSourcesDuringRun": 0,
+    "sourceHashesStillMatchAtReview": true,
+    "baselineMeaning": "Même graphe V266, seul le module de découpe est remplacé par la version du commit de base pour le bundle avant."
+  },
+  "visualReview": {
+    "path": "production/freeroam-continuation-v266/young-artifact/visual-review.json",
+    "sha256": "06f09f1efe1f85322e46dce874e6cc079a9d6620e3bc99c3eb6b88f6dec40e5a",
+    "bytes": 13348,
+    "status": "PASS",
+    "capturesOpened": 16,
+    "capturesSha256Verified": 16
+  },
+  "localLint": {
+    "status": "PASS",
+    "exitCode": 0,
+    "evidence": "Sortie de commande observée pendant la tâche ; la recette d’ensemble V266 conserve séparément ses propres logs.",
+    "command": "npx eslint app/game/hunterHeadArtV62.ts scripts/qa-young-limb-browser-v266.mjs tests/browser/young-limb-clipping-v266.fixture.tsx"
+  },
+  "assemblyVerification": {
+    "owner": "root",
+    "includedInThisSummary": false,
+    "scope": "TypeScript et tests assemblés des chantiers V266 ; mise à jour explicite de l’invariant historique des mains arrière pour Young."
+  },
+  "attempts": [
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-30-42-413Z/report.json",
+      "sha256": "0a25ffe02b44bc637ef572cdb0241a300d9c44a175eb9b03e8fe2e7dafbc1ad9",
+      "bytes": 99539,
+      "status": "FAIL",
+      "comparisons": 0,
+      "captures": 1,
+      "note": "Échec de préparation de fixture : référence officielle d’épaule absente, montage refusé par le validateur de production, attente des sept pièces expirée avant toute comparaison. Corrigé dans la fixture uniquement."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-07-924Z/report.json",
+      "sha256": "f979bcc51ea83b3f4a46cee6e2839c408e69a6f445564773eb7462160d42a666",
+      "bytes": 125815,
+      "status": "PASS",
+      "comparisons": 8,
+      "captures": 9,
+      "note": "Contrôle exploratoire Young de cadrage et de montage corrigé. Ses huit scénarios ne sont pas ajoutés aux 72 scénarios finaux."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/report.json",
+      "sha256": "126b2c400131bb4321383805f09fe25879713ba2a55bdb96202304219b91d3f4",
+      "bytes": 274145,
+      "status": "PASS",
+      "comparisons": 72,
+      "captures": 16,
+      "note": "Passe finale complète : 72 comparaisons et 16 captures effectivement relues."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/young-limb-clipping-v266.md",
+      "sha256": "b9e4bdb7a9cd309cc44171c28489140fda6683f51ce382fa184c464916cd4a23",
+      "bytes": 11476
+    },
+    {
+      "path": "scripts/qa-young-limb-source-v266.py",
+      "sha256": "8d9bc0df7f3f0e6a0d8d61fc4066eef575f87de031ac574b2247905b0304859a",
+      "bytes": 8488
+    },
+    {
+      "path": "scripts/qa-young-limb-browser-v266.mjs",
+      "sha256": "6142a4a49e8ab0db33c7ecd958b1f4b23938e67e55cf5013f5955fb5ab125503",
+      "bytes": 12952
+    },
+    {
+      "path": "tests/browser/young-limb-clipping-v266.fixture.tsx",
+      "sha256": "b92fe7716ca0e9b09c736686127983aefb57043d98f525e7909859c02ebd292e",
+      "bytes": 6102
+    }
+  ],
+  "remainingObservations": [
+    "Éléments détachés encore visibles sur Classic, Elder, Feral et Huntress, inchangés par cette correction Young.",
+    "Fidélité artistique complète et certification humaine 1:1 non établies.",
+    "Aucune image générée ou source WEBP retouchée pour cette correction."
+  ]
+}

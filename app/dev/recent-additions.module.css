@@ -16,7 +16,14 @@
 .badge[data-access="campaign"] { color: #e2c58d; border-color: #79623b; }
 .badge[data-access="reference"] { color: #b5c6e0; border-color: #435873; }
 .badge[data-access="lab"] { color: #b2d8d1; border-color: #426d63; }
-.card h3 { margin: 17px 0 10px; color: #f0f3e7; font-size: 18px; font-weight: 500; line-height: 1.35; }
+.badge[data-access="development"] { color: #e6c99c; border-color: #7d6745; }
+.card h3, .card h4 { margin: 17px 0 10px; color: #f0f3e7; font-size: 18px; font-weight: 500; line-height: 1.35; }
+.groupTitle { margin: 22px 0 14px; color: #e5edd8; font-size: 17px; font-weight: 500; }
+.workstreams { margin-top: 28px; padding-top: 4px; border-top: 1px solid #67583e; }
+.workstreamIntro { max-width: 860px; color: #d3c4a8; font-size: 13px; line-height: 1.7; }
+.review { color: #acb89b; font-size: 11px; line-height: 1.6; margin-bottom: 20px; }
+.review a { color: #d2dcbc; text-underline-offset: 3px; }
+.header .filterHint { color: #cbd9b7; font-size: 11px; }
 .summary { flex: 1; margin: 0 0 15px; color: #b5c2a6; font-size: 12px; line-height: 1.7; }
 .card details { color: #bfcca9; font-size: 12px; line-height: 1.6; margin-bottom: 16px; }
 .card summary { cursor: pointer; min-height: 32px; }

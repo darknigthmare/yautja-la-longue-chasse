@@ -18,16 +18,18 @@ import { producedArsenalById } from "./producedArsenal";
 import { userHunterMountParts } from "./userHunterMountParts";
 import type { HunterAppearance, Loadout } from "./types";
 import styles from "./UserHunterVariantEditor.module.css";
+import { UserHunterPartThumbnailV1 } from "./UserHunterSourceImageV1";
 
 interface Props {
   appearance: HunterAppearance;
   onChange: (appearance: HunterAppearance) => void;
   disabled?: boolean;
   loadout?: Loadout;
+  gauntletVariantId?: string;
 }
 
 /** Uses the same callback and durable campaign owner as the rest of the workbench. */
-export default function UserHunterVariants({ appearance, onChange, disabled = false, loadout }: Props) {
+export default function UserHunterVariants({ appearance, onChange, disabled = false, loadout, gauntletVariantId }: Props) {
   const heading = useId();
   const selected = normalizeUserHunterVariant(appearance.userVariant);
   const active = userHunterVariantById(selected?.variantId);
@@ -104,9 +106,9 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
     </div>}
     <figure className={styles.figure}>
       <div className={styles.stage} data-user-variant-comparison={view} data-user-mount-part={view === "mount" ? mountPart?.id : undefined}>
-        {view === "animation" ? <UserMountedAnimationWorkbench key={inspected.id} appearance={appearance} initialMountId={inspected.id} loadout={loadout} />
+        {view === "animation" ? <UserMountedAnimationWorkbench key={inspected.id} appearance={appearance} initialMountId={inspected.id} loadout={loadout} gauntletVariantId={gauntletVariantId} />
           : view === "falmer" ? <UserFalmerAnimationWorkbench appearance={appearance} onChange={onChange} disabled={disabled} loadout={loadout} />
-          : view === "rig" ? <HunterRigPreview appearance={previewAppearance} armorId="hunter" weaponIds={[]} gearIds={[]} size="min(100%, 20rem)"
+          : view === "rig" ? <HunterRigPreview gauntletVariantId={gauntletVariantId} appearance={previewAppearance} armorId="hunter" weaponIds={[]} gearIds={[]} size="min(100%, 20rem)"
           label={`${inspected.name} — pièces assemblées, création d’après votre référence`} />
           : source && failedSrc !== source ? <img key={source} src={source} alt={view === "reference" ? `Référence d’origine — ${inspected.name}`
             : view === "mount" ? mountPart?.name ?? inspected.mountStudy!.name : `Personnage complet — ${inspected.name}`}
@@ -154,7 +156,7 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
           const override = selected!.partOverrides[key];
           return <div className={styles.part} key={key}>
             <span>{USER_HUNTER_SLOT_LABELS[key]}</span>
-            {current ? <img src={current.src} alt="" loading="lazy" /> : <span className={styles.absent}>Retiré</span>}
+            {current ? <UserHunterPartThumbnailV1 src={current.src} sourceRect={current.sourceRect} /> : <span className={styles.absent}>Retiré</span>}
             <select aria-label={USER_HUNTER_SLOT_LABELS[key]} disabled={disabled} value={override === undefined ? "default" : override ?? "none"}
               data-user-part-slot={key} onChange={event => onChange(selectUserHunterPart(appearance, key,
                 event.target.value === "default" ? undefined : event.target.value === "none" ? null : event.target.value))}>

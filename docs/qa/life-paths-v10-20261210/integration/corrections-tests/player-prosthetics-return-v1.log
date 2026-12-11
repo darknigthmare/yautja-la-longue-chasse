@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: the declared contact fixture respects native vacuum perception without a forged signal
+ok 1 - the declared contact fixture respects native vacuum perception without a forged signal
+  ---
+  duration_ms: 1.585234
+  type: 'test'
+  ...
+# Subtest: the exact confirmed sortie reports reconstruction; an unrelated identity cannot claim its wound
+ok 2 - the exact confirmed sortie reports reconstruction; an unrelated identity cannot claim its wound
+  ---
+  duration_ms: 1.526977
+  type: 'test'
+  ...
+# Subtest: an unconfirmed writer result exposes no saved clinical diagnosis
+ok 3 - an unconfirmed writer result exposes no saved clinical diagnosis
+  ---
+  duration_ms: 0.284216
+  type: 'test'
+  ...
+# Subtest: legacy, foreign, invalid and future medical records produce no return claim
+ok 4 - legacy, foreign, invalid and future medical records produce no return claim
+  ---
+  duration_ms: 0.228292
+  type: 'test'
+  ...
+# Subtest: standard and assisted medical returns offer care while preserving the natural arm
+ok 5 - standard and assisted medical returns offer care while preserving the natural arm
+  ---
+  duration_ms: 0.290164
+  type: 'test'
+  ...
+# Subtest: stabilization and actual free treatment update the same return without deleting the loss or history
+ok 6 - stabilization and actual free treatment update the same return without deleting the loss or history
+  ---
+  duration_ms: 0.44111
+  type: 'test'
+  ...
+# Subtest: the actual GameClient callback keeps an ordinary abandonment on its direct deck route
+ok 7 - the actual GameClient callback keeps an ordinary abandonment on its direct deck route
+  ---
+  duration_ms: 107.840384
+  type: 'test'
+  ...
+# Subtest: the actual GameClient callback gives a newly recorded wound its native debrief
+ok 8 - the actual GameClient callback gives a newly recorded wound its native debrief
+  ---
+  duration_ms: 95.622375
+  type: 'test'
+  ...
+# Subtest: an unconfirmed native return retains its lease and blocks medical changes until retry confirms it
+ok 9 - an unconfirmed native return retains its lease and blocks medical changes until retry confirms it
+  ---
+  duration_ms: 107.744801
+  type: 'test'
+  ...
+# Subtest: an unresolved capture writer protects the confirmed medical dossier from a different social action
+ok 10 - an unresolved capture writer protects the confirmed medical dossier from a different social action
+  ---
+  duration_ms: 78.938628
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3097.659686

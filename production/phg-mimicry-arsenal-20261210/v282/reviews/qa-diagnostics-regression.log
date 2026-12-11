@@ -1,0 +1,14 @@
+✔ an unanswered resource CDP request stops delaying the recipe after the diagnostic deadline; late data is discarded (1004.946912ms)
+✔ a delayed browser CDP setup returns in bounded time and disposes a session that arrives later (1002.230146ms)
+✔ an unanswered Performance.enable is also inside the page-session deadline (1006.112068ms)
+✔ immediate collection failures are reported without failing or passing a gameplay assertion, and attempts stay bounded (12.060132ms)
+✔ successful observations retain their metrics and remain capped at sixteen (15.421467ms)
+✔ an unavailable diagnostic log remains visible as a diagnostic write error without changing gameplay errors (2.715529ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3617.06153

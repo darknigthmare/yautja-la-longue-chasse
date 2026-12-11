@@ -20,6 +20,9 @@
 .bodyList .selected { border-color: #e0c888; background: #344031; box-shadow: inset 3px 0 #e0c888; }
 .diagnosis { background: #162020; border-radius: 9px; padding: 20px; }
 .diagnosis > p { margin-top: 14px; color: #c9cdbd; }
+.reconstruction { margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid #415042; text-align: center; }
+.reconstructionStage { height: 300px; width: 100%; max-width: 320px; margin: auto; position: relative; }
+.reconstruction figcaption { margin: 8px 0 12px; color: #c9cdbd; font-size: 13px; }
 .diagnosisTitle { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
 .careBadge, .readyBadge { font-size: 12px; border: 1px solid #697b5b; border-radius: 4px; padding: 4px 8px; color: #cbd9b7; }
 .careBadge { color: #f0c58f; border-color: #9e754d; }

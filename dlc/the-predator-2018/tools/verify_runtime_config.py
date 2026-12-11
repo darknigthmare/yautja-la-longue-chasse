@@ -13,6 +13,9 @@ CURRENT_PATH = 'dlc/the-predator-2018/production/integration-20261208/runtime-co
 TYPESCRIPT_SOURCE_COMMIT = '421688b0a9f614d7d25589a84ac86c98ffd0bbea'
 TYPESCRIPT_PATH = 'dlc/the-predator-2018/production/integration-20261209/typescript-config-pin.json'
 ARCHIVED_FIXTURE_EXCLUSION = 'production/continuity-20261208-v272/optics-clock/attempt01/isles-optics-clock-v272.fixture.tsx'
+CURRENT_TYPESCRIPT_SOURCE_COMMIT = '1c23e1f21ea03f189f118fa2b54896fb91181e95'
+CURRENT_TYPESCRIPT_PATH = 'dlc/the-predator-2018/production/integration-20261211/typescript-config-pin.json'
+ARCHIVED_V284_FIXTURE_EXCLUSION = 'production/phg-mimicry-arsenal-20261210/v284/isles/compile-diagnostic-01/harness-source/tests/browser/isles-phg-v284.fixture.tsx'
 
 
 def git_bytes(root, *arguments):
@@ -45,8 +48,8 @@ def verify_pin(raw, pin, label):
         assert blob == pin['gitBlobSha1'], 'Runtime input Git blob mismatch: ' + label
 
 
-def verify_current_typescript(root, git_root, historical_pin):
-    """Preserve the historical config while binding its reviewed archive exclusion."""
+def verify_previous_typescript(root, git_root, historical_pin):
+    """Keep the v1 admission and its exact published archive exclusion verifiable."""
     admission = json.loads(regular_bytes(root, TYPESCRIPT_PATH))
     assert admission['schema'] == 'yautja.the-predator-2018.typescript-config-pin.v1'
     assert admission['sourceCommit'] == TYPESCRIPT_SOURCE_COMMIT, 'Unexpected TypeScript config source'
@@ -69,16 +72,63 @@ def verify_current_typescript(root, git_root, historical_pin):
         'The TypeScript admission must bind the exact published source blob'
     current_raw = git_bytes(git_root, 'show', TYPESCRIPT_SOURCE_COMMIT + ':tsconfig.json')
     verify_pin(current_raw, current_pin, 'current TypeScript source')
-    verify_pin(regular_bytes(root, 'tsconfig.json'), current_pin, 'tsconfig.json')
 
     historical, current = json.loads(historical_raw), json.loads(current_raw)
     assert current['exclude'] == historical['exclude'] + [ARCHIVED_FIXTURE_EXCLUSION]
     assert {key: value for key, value in current.items() if key != 'exclude'} == \
         {key: value for key, value in historical.items() if key != 'exclude'}, \
         'The archive-only admission must preserve every other TypeScript option'
-    return {'sourceCommit': TYPESCRIPT_SOURCE_COMMIT,
+    return {'role': 'preserved-v1-admission', 'sourceCommit': TYPESCRIPT_SOURCE_COMMIT,
             'gitBlobSha1': current_pin['gitBlobSha1'],
             'historicalPinPreserved': True, 'archiveOnlyExclusion': ARCHIVED_FIXTURE_EXCLUSION}
+
+
+def verify_current_typescript(root, git_root, previous_report):
+    """Bind the mounted configuration to v2 without admitting any other change."""
+    admission = json.loads(regular_bytes(root, CURRENT_TYPESCRIPT_PATH))
+    assert admission['schema'] == 'yautja.the-predator-2018.typescript-config-pin.v2'
+    assert admission['sourceCommit'] == CURRENT_TYPESCRIPT_SOURCE_COMMIT, \
+        'Unexpected current TypeScript config source'
+    assert admission['historicalInventorySourceCommit'] == HISTORICAL_COMMIT
+    assert admission['previousTypescriptSourceCommit'] == TYPESCRIPT_SOURCE_COMMIT
+    assert admission['archiveOnlyExclusion'] == ARCHIVED_V284_FIXTURE_EXCLUSION, \
+        'Unexpected current TypeScript archive exclusion'
+    ensure_commit(git_root, CURRENT_TYPESCRIPT_SOURCE_COMMIT)
+
+    previous_pin = admission['previousTypescriptAdmission']
+    assert previous_pin['path'] == TYPESCRIPT_PATH
+    assert previous_pin['gitBlobSha1'] == git_bytes(
+        git_root, 'rev-parse', CURRENT_TYPESCRIPT_SOURCE_COMMIT + ':' + TYPESCRIPT_PATH).decode().strip(), \
+        'The v1 TypeScript admission must remain the immutable published source object'
+    previous_raw = git_bytes(git_root, 'show', CURRENT_TYPESCRIPT_SOURCE_COMMIT + ':' + TYPESCRIPT_PATH)
+    verify_pin(previous_raw, previous_pin, 'published v1 TypeScript admission')
+    verify_pin(regular_bytes(root, TYPESCRIPT_PATH), previous_pin, TYPESCRIPT_PATH)
+    previous = json.loads(previous_raw)
+    assert previous['sourceCommit'] == previous_report['sourceCommit'] == TYPESCRIPT_SOURCE_COMMIT
+    assert previous['currentPin']['gitBlobSha1'] == previous_report['gitBlobSha1']
+
+    current_pin = admission['currentPin']
+    assert current_pin['path'] == 'tsconfig.json'
+    assert current_pin['gitBlobSha1'] == git_bytes(
+        git_root, 'rev-parse', CURRENT_TYPESCRIPT_SOURCE_COMMIT + ':tsconfig.json').decode().strip(), \
+        'The current TypeScript admission must bind the exact published source blob'
+    current_raw = git_bytes(git_root, 'show', CURRENT_TYPESCRIPT_SOURCE_COMMIT + ':tsconfig.json')
+    verify_pin(current_raw, current_pin, 'current TypeScript v2 source')
+    verify_pin(regular_bytes(root, 'tsconfig.json'), current_pin, 'tsconfig.json')
+
+    previous_config = json.loads(git_bytes(git_root, 'show', TYPESCRIPT_SOURCE_COMMIT + ':tsconfig.json'))
+    current_config = json.loads(current_raw)
+    assert current_config['exclude'] == previous_config['exclude'] + [ARCHIVED_V284_FIXTURE_EXCLUSION], \
+        'The v2 admission permits only the archived V284 diagnostic exclusion'
+    assert {key: value for key, value in current_config.items() if key != 'exclude'} == \
+        {key: value for key, value in previous_config.items() if key != 'exclude'}, \
+        'The v2 archive-only admission must preserve every other TypeScript option'
+    return {'role': 'current-v2-admission', 'sourceCommit': CURRENT_TYPESCRIPT_SOURCE_COMMIT,
+            'gitBlobSha1': current_pin['gitBlobSha1'], 'sha256': current_pin['sha256'],
+            'bytes': current_pin['bytes'], 'previousAdmissionGitBlob': previous_pin['gitBlobSha1'],
+            'previousConfigGitBlob': previous_report['gitBlobSha1'],
+            'historicalPinPreserved': previous_report['historicalPinPreserved'],
+            'archiveOnlyExclusion': ARCHIVED_V284_FIXTURE_EXCLUSION}
 
 
 def verify_runtime_config(root, *, git_root=None):
@@ -125,13 +175,14 @@ def verify_runtime_config(root, *, git_root=None):
                current_pin, 'current config source')
     verify_pin(regular_bytes(root, '.vercelignore'), current_pin, '.vercelignore')
     assert 'tsconfig.json' in by_path, 'Runtime input absent from inventory: tsconfig.json'
-    typescript = verify_current_typescript(root, git_root, by_path['tsconfig.json'])
+    typescript = verify_previous_typescript(root, git_root, by_path['tsconfig.json'])
+    current_typescript = verify_current_typescript(root, git_root, typescript)
     return {'historicalInventoryGitBlob': inventory_pin['gitBlobSha1'],
             'previousAdmissionGitBlob': previous_pin['gitBlobSha1'],
             'previousConfigGitBlob': previous['currentPin']['gitBlobSha1'],
             'currentConfigGitBlob': current_pin['gitBlobSha1'],
             'sourceCommit': SOURCE_COMMIT, 'currentConfigPinsVerified': 2,
-            'typescript': typescript}
+            'typescript': typescript, 'currentTypescript': current_typescript}
 
 
 if __name__ == '__main__':

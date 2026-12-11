@@ -1,0 +1,15 @@
+✔ the actual GameClient owner writes the complete settlement once and refuses the same stale callback (62.226262ms)
+✔ a refused primary preserves all old campaign fields and the actual owner retries its exact receipt (18.455666ms)
+✔ a committed primary with failed confirmation is acknowledged by the real GameClient retry without another write (15.071927ms)
+✔ recovering a written boarding refuses a different stale request before it can erase the recovered progress (11.7297ms)
+✔ the actual GameClient callback preserves a separately confirmed owner write instead of paying a stale result (14.714452ms)
+✔ the actual GameClient launch identity and every relevant session gate refuse settlement before storage (306.048593ms)
+✔ closing the actual already-recorded native report performs no second settlement or campaign write (25.160309ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5386.753532

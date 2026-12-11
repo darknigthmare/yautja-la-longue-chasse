@@ -1,0 +1,7 @@
+{
+  "scope": "Apprentice V5 CPU tests and targeted ESLint; browser proofs have their own manifest",
+  "files": {
+    "tests.log": "ee737702350a168d9079525882d1b8c864d9fa30e89fecdda6a8e09e4f521284",
+    "lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

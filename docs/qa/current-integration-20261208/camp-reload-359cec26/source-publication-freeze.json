@@ -1,0 +1,410 @@
+{
+  "kind": "reviewed-source-publication-freeze",
+  "baseCommit": "b281d31fac0823dd44636b9988153128db9fb7dd",
+  "treeSha": "573c232f6075cb2fe12ad6651afbdddae23a7c33",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "feature/planetes-vivantes-suite-20261210",
+  "expectedSha": "b281d31fac0823dd44636b9988153128db9fb7dd",
+  "message": "feat(planets): recharge carried Wolf tools from regional camps",
+  "files": [
+    {
+      "path": ".github/workflows/planetary-regressions-v2.yml",
+      "mode": "100644",
+      "gitBlobSha": "89360fd44aac6f945c24e4311459d45a02e47731",
+      "bytes": 9507,
+      "sha256": "c58553d0fb516721f0796dab79009a08b8ea1fc937c8282cd6298cae52fb8dd8"
+    },
+    {
+      "path": "app/dev/recent-additions.ts",
+      "mode": "100644",
+      "gitBlobSha": "9ae6cb4ebdc7fbe0cdba3998f63354acde85e771",
+      "bytes": 16256,
+      "sha256": "62da0b413ae23d5390d573ab04b31bf47646fbb249340c3be8c12cd01b05531f"
+    },
+    {
+      "path": "app/game/PlanetaryCampCargoPanelV1.module.css",
+      "mode": "100644",
+      "gitBlobSha": "a3455be6fc92213bd7954aae8e41845c78c96aa0",
+      "bytes": 5314,
+      "sha256": "a31d4a4837e38fd50fa0d2ba5e9db2628ae4132797ff69d4dfcb74d81d96101b"
+    },
+    {
+      "path": "app/game/PlanetaryCampCargoPanelV1.tsx",
+      "mode": "100644",
+      "gitBlobSha": "199cfaf79d8068fba528ed40d325c8e6e82d8c6e",
+      "bytes": 14777,
+      "sha256": "f407c8b167c0c001a8981350ce21e398fb98ff030e8b1fa6a5c4bff1e327c437"
+    },
+    {
+      "path": "app/game/PlanetaryExpeditionV1.tsx",
+      "mode": "100644",
+      "gitBlobSha": "908e37f6b33a8f44f988ae1622d4990046b28b90",
+      "bytes": 25573,
+      "sha256": "2b4887f20f8a69a137837d70e4fd480b0ba882396cdbb8722d4e2057f277f282"
+    },
+    {
+      "path": "app/game/systems/planetaryCampCargoV1.ts",
+      "mode": "100644",
+      "gitBlobSha": "20388cab69ae3d3b092512e32566d8bf425af52d",
+      "bytes": 34103,
+      "sha256": "75cbf3e418caa35c31a1d69f350908407e1e71f151e8fb4b9ed2aa9e76c3602a"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/BIBLE_PLANETES_VIVANTES.md",
+      "mode": "100644",
+      "gitBlobSha": "109402a8db0d7e79342e29501bd3ca894706fd67",
+      "bytes": 47033,
+      "sha256": "5a91bb28d826a896d054cb35eb2ae3794d32b9ad5f7ba828765bd12685b70413"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/DEPOTS_REGIONAUX_V1.md",
+      "mode": "100644",
+      "gitBlobSha": "a5499d6cdd832efd32f4c82c0c801bb47ed1c7d7",
+      "bytes": 7223,
+      "sha256": "bc52459c333d6aa4ca1a02e2258039d6a78d93ebef1db3cfe7d4de0316e19090"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/README.md",
+      "mode": "100644",
+      "gitBlobSha": "004eeb80b93c23990da12c144548708079d87f29",
+      "bytes": 12407,
+      "sha256": "c62c75f0913c027306c1d11846a838a8a22aab5afc4c143794f61731c88aad94"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/RECETTES.md",
+      "mode": "100644",
+      "gitBlobSha": "9ba915db74639c025e2462d4b7ef70d37efa781f",
+      "bytes": 17503,
+      "sha256": "8808d06849e1bc00bd125da1c3bde2faf81eac1685122667b207ed3b2f37ec5c"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/RECHARGE_AU_CAMP_V1.md",
+      "mode": "100644",
+      "gitBlobSha": "e40ce6585e6c329fb0afbec5f07faa2eaaa26f2e",
+      "bytes": 6361,
+      "sha256": "b6cb5e7254bdf4f124ea12b000d379169d44b71f963278907a6bf6685c075258"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/SUIVI_IMPLEMENTATION.md",
+      "mode": "100644",
+      "gitBlobSha": "c877a80672a6c5580ee5932ed627f8835b6f1d38",
+      "bytes": 32292,
+      "sha256": "d2c3245799fe7cba4ba6807f0c7b874e08867fff8108c2ebb0ae2851c84bd832"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/README.md",
+      "mode": "100644",
+      "gitBlobSha": "dbf101812e3449e9b6b3636e8c8a55b26f4352a8",
+      "bytes": 8682,
+      "sha256": "0bef659a9912f032a09dfaadeb472828299c9db455d2bff06da3e898024e9c00"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/01-camp-empty-depot.png",
+      "mode": "100644",
+      "gitBlobSha": "e4d9366959199d23e84d7010ad7aebf90e8dad2d",
+      "bytes": 293349,
+      "sha256": "cd725121586cbaa0d5e1f149d2d96fccc6fd00d09193e30533b7d1ea97181e0e"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/02-depot-ready-reload.png",
+      "mode": "100644",
+      "gitBlobSha": "abbc33c8ee00c4d4c807a2c99791bbd0959a1cd8",
+      "bytes": 289940,
+      "sha256": "402c4e4300c0579698b4054034660e3c1e49d7b55127a95d03d08b5b27208915"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/03-before-write-pending.png",
+      "mode": "100644",
+      "gitBlobSha": "4277149ffdf320eadf84fc00eca33b481bf76bc2",
+      "bytes": 290566,
+      "sha256": "66a1c2142d4cbb9fea663012cfbc9a761d97844fb79a1aa62ca74522f29ee4c1"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/04-mobile-readback-pending.png",
+      "mode": "100644",
+      "gitBlobSha": "655924a5c7b8bacd110d208355cc7e3a91e64067",
+      "bytes": 87468,
+      "sha256": "6cadf299bbba964263f852f4451ee7934d5ba9c3a11bcff337390892bec8e0c4"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/05-mobile-full-tools.png",
+      "mode": "100644",
+      "gitBlobSha": "3bdd9aadd25a8399c6e66b7e45e54d4a1f0d1c69",
+      "bytes": 89120,
+      "sha256": "4edf9aa3915dd6ff2e36284293e9aaa62b26f44ea96e66b4d105020cc21f0391"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/06-native-recharged-and-paused.png",
+      "mode": "100644",
+      "gitBlobSha": "13cff08355238e017836af78ea499d78cd25e719",
+      "bytes": 362956,
+      "sha256": "edbf52b748f95b067a99930f20ebb78129a1806bf800bf63231071c1441dc5b2"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/07-reloaded-tools-and-camp.png",
+      "mode": "100644",
+      "gitBlobSha": "81e088fd51b087dff63336b22b53419a17c8b6bf",
+      "bytes": 297527,
+      "sha256": "1ae72dc4f524814a906d22c8be66d74671f9a30efb3e6436235598827b66f18f"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/declared-precondition.json",
+      "mode": "100644",
+      "gitBlobSha": "2631a35159674faeda5ac814d36cf2baeea32f5a",
+      "bytes": 18208,
+      "sha256": "51757eb5c66c13db34b67387a60eee491baf744a50c8b58219e6b11405ba7da9"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/manifest-addendum.json",
+      "mode": "100644",
+      "gitBlobSha": "617450b3e859b73a4d2f23acb0f2275a74b96bad",
+      "bytes": 1067,
+      "sha256": "11d5697ca9044e37de7aa4ef77f5bade95d2261443ac7c5dbc476577d555e57f"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/observed-assets-complete.json",
+      "mode": "100644",
+      "gitBlobSha": "e6a6b7abb65d47a5fe2945356b8a08f47a42cacb",
+      "bytes": 9006,
+      "sha256": "4c264f589e29fafd93e06a492c4060b60cf2f4f65dc1bd6aa45b4915d256f2ed"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/observed-assets.json",
+      "mode": "100644",
+      "gitBlobSha": "9fe6919887180f102406555cb97c162c1f614821",
+      "bytes": 8784,
+      "sha256": "d889dcff99cf8cf0f6e14274ce399bed23c32505ddd1bfd2d869fd89429acc19"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/browser-02/report.json",
+      "mode": "100644",
+      "gitBlobSha": "a5ed7fbda0dd6ce5fe3022a1a83446f8b2be1ccb",
+      "bytes": 168238,
+      "sha256": "b17c39ecd34bc66add671424207cefde8b510e2a4373242e0f6b98595e894fd4"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/domain/lint.log",
+      "mode": "100644",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/domain/summary.json",
+      "mode": "100644",
+      "gitBlobSha": "16af6ed919df9f58d27a2ac07b2d497128f2254b",
+      "bytes": 981,
+      "sha256": "8d563bd9c01e90a72f84afe54bb4802b2cb2d13bd5a74def896fad32d7c92662"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/domain/tests.log",
+      "mode": "100644",
+      "gitBlobSha": "963f0525e4617c6e50001aaa72f8c28e673e3980",
+      "bytes": 1163,
+      "sha256": "27995197521da6dc895b2f1b7ba0fccffcec6517d20d3831cf959cfe7969398c"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/evidence-files.json",
+      "mode": "100644",
+      "gitBlobSha": "cdbe95e51ce1eca619ad4c636fbcc0f4836b213b",
+      "bytes": 6823,
+      "sha256": "08d66b96f651952d99d9490f22edcf6fd737c73e1779e3a8dd3d73242d44094a"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser.log",
+      "mode": "100644",
+      "gitBlobSha": "55c80962d1e762464f5cdf6352f915a26bf019ec",
+      "bytes": 9461,
+      "sha256": "ae50a2e60f31a0a6643aa1f267c1b0d3c245f9389485a92d74bed89073be8cf5"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser/charognard-01-obstacle.png",
+      "mode": "100644",
+      "gitBlobSha": "dd4688396904906e718927f8b6d4301c5bb07fc8",
+      "bytes": 457973,
+      "sha256": "eda19a41ae968605165592d387e9412d4998f6345d9225e6bd1cd7d2e253701e"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser/charognard-02-observation.png",
+      "mode": "100644",
+      "gitBlobSha": "f09573f17d3d81ad80f6b8732b9ee447ef7121ab",
+      "bytes": 447032,
+      "sha256": "a340cbc333fda26d6d54b9f88dbf766ee6481edc2a27094608bd3a0bf26cdf40"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser/charognard-03-blessure.png",
+      "mode": "100644",
+      "gitBlobSha": "2852362f642ce241d3f5879652f5917b525834cb",
+      "bytes": 452563,
+      "sha256": "4cffd58fc745b70affd406163dabe8708c4b0d2bd869690fea8bf3f809694009"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser/charognard-04-reprise.png",
+      "mode": "100644",
+      "gitBlobSha": "2aa5ad854dbe55c46cf239557dff00c7a675ecb0",
+      "bytes": 544027,
+      "sha256": "6cd96902422abd615a9c599b2299d95489d1036f97e273d96a3e90f0324f4568"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser/charognard-05-carnet.png",
+      "mode": "100644",
+      "gitBlobSha": "4db6149901bb97d75a13ca2ee861808423316e50",
+      "bytes": 153629,
+      "sha256": "9214f0046b85390794ddb596ad0c45571d4463e08534a86ae202c7726d9b1ce6"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser/report.json",
+      "mode": "100644",
+      "gitBlobSha": "5086ad2b4f9574f51af7da583f36297288e22869",
+      "bytes": 1365649,
+      "sha256": "876464b82536f47554bff6a22f7c8075615b552d2aed95e249b310b5881a8cee"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser/tique-01-obstacle.png",
+      "mode": "100644",
+      "gitBlobSha": "ac695c37e3f1e9629a8437334264e24b0b1b13f9",
+      "bytes": 429878,
+      "sha256": "0b7e61b8583013671e60e6195be191b5caf65dda691a520dc947eea66dee4844"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser/tique-02-observation.png",
+      "mode": "100644",
+      "gitBlobSha": "cb427f5f6095f7a2ee8b87bea7dd0c70cd7e2378",
+      "bytes": 424786,
+      "sha256": "459de85992b03e5f09d97edc47ef71f03f12655aa0c943a6d5b56bbef356ee6b"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser/tique-03-blessure.png",
+      "mode": "100644",
+      "gitBlobSha": "c7bb9ac8ed40f6c5e4ce7fa5ffc00635be14689e",
+      "bytes": 434028,
+      "sha256": "4e0926129a55cc7b27dc75904999a8d98983ddb622c4c5dd29f248a5b4880033"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser/tique-04-reprise.png",
+      "mode": "100644",
+      "gitBlobSha": "bbd38d594833d1b614ce0e6bf3ef0c7f0f5ea513",
+      "bytes": 545158,
+      "sha256": "f6a982db8aeb6c083ac3611370b249a3ff091edf9687182bb301fc032b580ef5"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/browser/tique-05-carnet.png",
+      "mode": "100644",
+      "gitBlobSha": "d20b1803ec71754bf4da6ad801ef936197f97124",
+      "bytes": 154985,
+      "sha256": "0936711b3fe0e2c272fa0ecd03abaa83c8f66edc4eb80d2133dbcdb1e8f944fa"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/diff-check.log",
+      "mode": "100644",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/domain-compat.log",
+      "mode": "100644",
+      "gitBlobSha": "ca552fb0d897dfd310b5da9991133b99a09221f8",
+      "bytes": 6602,
+      "sha256": "01883b744b184a508366596f7eb6ca51bd85418cf868c5c7536e5661b0378272"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/lint-final.log",
+      "mode": "100644",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/lint.log",
+      "mode": "100644",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/recipe.diff.gz",
+      "mode": "100644",
+      "gitBlobSha": "59a86091aad284e30ba051d63b50b17300603c73",
+      "bytes": 2464,
+      "sha256": "647ae2a985167a545bb63dfbe4d790870eb3497d12e9e97df496319422ec0a35"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/summary.json",
+      "mode": "100644",
+      "gitBlobSha": "06524de897b5c064e87b51d1249e7942847ec917",
+      "bytes": 7143,
+      "sha256": "70bf3d29e9b4c00d70283e23de2ed15693236761373d0a89e5570b8574fc47f4"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/fauna-recheck/syntax.log",
+      "mode": "100644",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/non-qualifying-browser-01/report.json",
+      "mode": "100644",
+      "gitBlobSha": "c4dd23802225604568298828ff61b618c281f78b",
+      "bytes": 148947,
+      "sha256": "6217ccc58ded6abc60e955ba7ada8cd9a22669786374e102802fc7e2b927f657"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/source-scope-review.json",
+      "mode": "100644",
+      "gitBlobSha": "97841c8e80936eaa31a6fabc32c20b1f22f97503",
+      "bytes": 2142,
+      "sha256": "9d9c5adc387be5e069ab47c9e14613c2df9c79b7e868ebad44d53bc0bca7a710"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/test-finalization/lint.log",
+      "mode": "100644",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/test-finalization/summary.json",
+      "mode": "100644",
+      "gitBlobSha": "5327f113d4d223af18b22a218debcbbf0ade0cd5",
+      "bytes": 1294,
+      "sha256": "725c3a1cd66a9c217d87b986d795f4b7542403f1fee22fdb6167ca32c3b060c3"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/camp-reload-v1/validation-20261211/test-finalization/tests.log",
+      "mode": "100644",
+      "gitBlobSha": "114e3bb45cb6bab1374bc39e3a245fcde0b31bb9",
+      "bytes": 1164,
+      "sha256": "20e00ceb5a5e76d45bb607f6c7f20f5b93dfdba82eff08cb64be7807f07e7cb9"
+    },
+    {
+      "path": "scripts/qa-planetary-camp-reload-browser-v1.mjs",
+      "mode": "100644",
+      "gitBlobSha": "2031a759ae432e74dd90ed136275913f3ae140b6",
+      "bytes": 31089,
+      "sha256": "5b60509486611974963bb051755c8dab68330afeccdd56b3f126ff8c9449eab3"
+    },
+    {
+      "path": "scripts/qa-planetary-fauna-browser-v3.mjs",
+      "mode": "100644",
+      "gitBlobSha": "a7f90ad76940f7edd2fee1052086913d2011492b",
+      "bytes": 34777,
+      "sha256": "cc375059c1b31ece2c95e79c8564e0ff52edd8af22c40fe24f938ac19d6db93f"
+    },
+    {
+      "path": "tests/browser/planetary-camp-reload-v1.fixture.tsx",
+      "mode": "100644",
+      "gitBlobSha": "b405bf597db9985ff837a2d7a4e1b853069e2b5d",
+      "bytes": 9136,
+      "sha256": "fbb8ea15800178ddd667099428a33cf9d07d4896f208e3ea229b241a703fdcce"
+    },
+    {
+      "path": "tests/planetary-camp-reload-v1.test.mjs",
+      "mode": "100644",
+      "gitBlobSha": "b9ad9e3c91ee5a0ddf2fb1ded158c69685934b9d",
+      "bytes": 26375,
+      "sha256": "7c02d4562dfe41189be00aa20555f794cff9d401a609aafbc2bede9d91d0e38a"
+    }
+  ]
+}

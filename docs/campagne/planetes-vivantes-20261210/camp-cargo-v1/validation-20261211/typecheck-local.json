@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=2048",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--incremental",
+    "false",
+    "--pretty",
+    "false"
+  ],
+  "exitCode": 134,
+  "status": "not-qualified",
+  "reason": "V8 heap out of memory at 2048 MiB",
+  "diagnostic": "FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory",
+  "typescriptDiagnostics": null,
+  "evidenceOrigin": "exec_command process 65444 output, collected in this session; no full typecheck success inferred",
+  "previousPublishedTypecheckIsSeparate": true
+}

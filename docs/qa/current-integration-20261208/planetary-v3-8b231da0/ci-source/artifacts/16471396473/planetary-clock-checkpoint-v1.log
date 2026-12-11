@@ -1,0 +1,12 @@
+✔ a busy writer retains the entire interval and retries after one second, not another thirty (0.654431ms)
+✔ a refused suspension checkpoint is confirmed while paused without creating game time (0.315713ms)
+✔ an exception, non-confirming callback or disabled session cannot consume pending time (0.615265ms)
+✔ invalid timestamps and a session clock rollback do not strand a refused checkpoint (0.145923ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 309.79191

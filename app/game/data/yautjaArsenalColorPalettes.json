@@ -4951,7 +4951,10 @@
       "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
       "sourceUrls": [
         "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
-        "https://forum.predator.illfonic.com/uploads/default/original/3X/6/9/69972c2add7580387c04a3dcb41f398ce0880efe.jpeg"
+        "https://forum.predator.illfonic.com/uploads/default/original/3X/6/9/69972c2add7580387c04a3dcb41f398ce0880efe.jpeg",
+        "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds_Exalted_Predator/",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228980/b05f6a663c9a83d08bafecca950bb2e149e70b21/ss_b05f6a663c9a83d08bafecca950bb2e149e70b21.1920x1080.jpg?t=1764096297",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228980/c0dd5cd08eea3e532991e076570ae04da88dafa0/ss_c0dd5cd08eea3e532991e076570ae04da88dafa0.1920x1080.jpg?t=1764096297"
       ],
       "sourceReferenceIds": [
         "exalted-dual-swords-phg-reference"
@@ -5264,22 +5267,35 @@
       "family": "heavy-melee",
       "evidence": "sampled-game-art",
       "producedArsenalEntryId": "war-club-phg",
-      "sourceAssetId": "war-club-phg",
-      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceAssetId": "war-club-phg-v280",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées. Les sources antérieures conservées sont identifiées séparément des visuels actifs.",
       "sourceUrls": [
+        "https://ophionstudios.artstation.com/projects/ob43oB",
+        "https://cdnb.artstation.com/p/assets/images/images/077/425/359/4k/ophion-studios-warclub-thecnical-01.jpg?1719414771",
         "https://forum.predator.illfonic.com/t/patch-notes-1-13/11296",
         "https://forum.predator.illfonic.com/t/hook-is-still-lock-for-me/25552",
         "https://forum.predator.illfonic.com/uploads/default/original/3X/1/8/1882961560baf1624afc73d89f26baa388068229.jpeg"
       ],
       "sourceReferenceIds": [
+        "phg-war-club-ophion-primary-v280",
         "war-club-phg-reference"
       ],
       "channels": {},
       "samples": [
         {
-          "id": "war-club-phg",
+          "id": "war-club-phg-v280",
           "channel": "reference",
           "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#474744",
+            "secondary": "#252524",
+            "accent": "#f0ecea"
+          }
+        },
+        {
+          "id": "war-club-phg",
+          "channel": "reference",
+          "label": "Pigments de la source antérieure conservée",
           "colors": {
             "primary": "#423f42",
             "secondary": "#0f0d0e",
@@ -6698,20 +6714,34 @@
       "family": "sword",
       "evidence": "sampled-game-art",
       "producedArsenalEntryId": "elder-sword-phg",
-      "sourceAssetId": "elder-sword-phg",
-      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceAssetId": "elder-sword-phg-v280",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées. Les sources antérieures conservées sont identifiées séparément des visuels actifs.",
       "sourceUrls": [
+        "https://musaabalazawi.artstation.com/projects/e0OBaG",
+        "https://cdnb.artstation.com/p/assets/images/images/026/597/555/large/musaab-shukri-1.jpg?1589212806",
+        "https://cdnb.artstation.com/p/assets/images/images/026/597/779/large/musaab-shukri-2.jpg?1589213185",
         "https://forum.predator.illfonic.com/uploads/default/original/2X/f/f357dab2e35247f0b5984b675ccb8939436bab0b.png"
       ],
       "sourceReferenceIds": [
+        "phg-elder-sword-musaab-shukri-primary-v280",
         "v275-elder-sword-phg-reference"
       ],
       "channels": {},
       "samples": [
         {
-          "id": "elder-sword-phg",
+          "id": "elder-sword-phg-v280",
           "channel": "reference",
           "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#bbb9b9",
+            "secondary": "#53483a",
+            "accent": "#e5e5e5"
+          }
+        },
+        {
+          "id": "elder-sword-phg",
+          "channel": "reference",
+          "label": "Pigments de la source antérieure conservée",
           "colors": {
             "primary": "#757168",
             "secondary": "#201c18",
@@ -6785,20 +6815,35 @@
       "family": "spear-gun",
       "evidence": "sampled-game-art",
       "producedArsenalEntryId": "feral-crossbolt-gun-phg",
-      "sourceAssetId": "feral-crossbolt-gun-phg",
-      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées.",
+      "sourceAssetId": "feral-crossbolt-gun-phg-v280",
+      "note": "Pigments prélevés sur les sprites produits de ce modèle et de ses états. Les couleurs officielles et la fidélité de la source ne sont pas certifiées. Les sources antérieures conservées sont identifiées séparément des visuels actifs.",
       "sourceUrls": [
+        "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_7798b489ba651877473e4dd6cb0df44cfa6868c2.1920x1080.jpg?t=1764096521",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_ad282e3c37b7edaf1bf4ec8c4005d8839b8e502d.1920x1080.jpg?t=1764096521",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_54e75ac6e8eb37c3a8181a31fadab44e82dbb8a9.1920x1080.jpg?t=1764096521",
         "https://forum.predator.illfonic.com/uploads/default/original/3X/7/6/76d1b2b8944eddf7bbf1e15b84e1db82dbfed04e.jpeg"
       ],
       "sourceReferenceIds": [
+        "phg-feral-crossbolt-official-v280",
         "v275-feral-crossbolt-gun-phg-reference"
       ],
       "channels": {},
       "samples": [
         {
-          "id": "feral-crossbolt-gun-phg",
+          "id": "feral-crossbolt-gun-phg-v280",
           "channel": "reference",
           "label": "Pigments de l’arme",
+          "colors": {
+            "primary": "#2a231f",
+            "secondary": "#130e0b",
+            "accent": "#9d9188"
+          }
+        },
+        {
+          "id": "feral-crossbolt-gun-phg",
+          "channel": "reference",
+          "label": "Pigments de la source antérieure conservée",
           "colors": {
             "primary": "#282120",
             "secondary": "#110b08",

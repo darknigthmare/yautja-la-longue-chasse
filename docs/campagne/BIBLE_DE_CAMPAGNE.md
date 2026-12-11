@@ -2,6 +2,12 @@
 
 Nov 5, 2026 · @darknigthmare
 
+## Planètes vivantes — extension du 10 décembre 2026
+
+La [bible planétaire](planetes-vivantes-20261210/BIBLE_PLANETES_VIVANTES.md) relie carte stellaire, temps actif, conditions de surface, reconnaissance et retours. Le [catalogue](planetes-vivantes-20261210/CATALOGUE_ET_IDENTITES.md) compte 92 corps permanents : 48 planètes, 20 lunes, 13 stations, 5 ceintures, 4 géantes et 2 anomalies. Les recolorations, l’éclairage et les états de jeu ne créent aucune identité supplémentaire.
+
+Les 40 reconnaissances à deux voies utilisent douze familles de terrain et un journal propre. Les huit chasses historiques conservent leurs identités et leurs récompenses. Les ambitions de villes, populations, économie, guerre, grottes et écologie complète sont décrites dans la bible ; leur avancement réel reste indiqué dans le [suivi d’implémentation](planetes-vivantes-20261210/SUIVI_IMPLEMENTATION.md).
+
 ## Du cercle des slums au titre de champion
 
 La carrière de The PIT suit le chasseur de ta sauvegarde au fil de six rangs. Les trente adversaires issus du monde natal sont également jouables en combat libre. La [bible de la carrière](../the-pit/CARRIERE_DE_L_ARENE.md) réunit les affiches, les tenues, les règles du relais et de la mêlée ainsi que les titres gagnés.
@@ -535,6 +541,32 @@ Le Warp n'est plus une invention isolée : il s'appuie sur les bios des figurine
 
 Source : [bios NECA](https://avp.fandom.com/wiki/User_blog:Fox357magnum/NECA_Figures_Biographies). Référence confirmée le 5 novembre 2026 : l'Armored Lost Predator.
 
+### Première enquête jouable — continuation V9 du 10 décembre 2026
+
+Le panneau **Chronique de campagne → Warp · expéditions temporelles** propose désormais **Le relevé du prototype**. Après le rite Blooded, la nomination Adjutant et la remise effective d'une coque personnelle, le joueur entre dans l'Observatoire, rejoint trois postes et compare leurs observations. Il retourne ensuite à la table d'entrée pour déposer sa conclusion. La position, le sens de marche et chaque observation sont conservés dans la sauvegarde de la campagne ; une reprise repart du dernier état confirmé.
+
+La console du signal, le registre du prototype et le relais de départ portent une signature commune, **OR-7**. Ces éléments permettent de rapprocher un passage du prototype et de demander la vérification de son autorisation de sortie. Ils n'établissent ni le pilote ni la position actuelle du vaisseau. Une attribution immédiate à Spiked Tail ou une déclaration de récupération du module est refusée : ces faits n'ont pas été observés. OR-7, les postes et leurs relevés sont des créations de **La Longue Chasse** ; les biographies NECA inspirent l'arc général et ses personnages.
+
+Cette enquête peut être interrompue et reprise. Les chasses, expéditions et trajets engagés doivent d'abord être achevés ; les chroniques closes conservent leur dossier en lecture. La première piste ne remet aucun module, ne choisit aucune affiliation et n'ouvre aucune finale. Le parcours de fabrication du module commun et les époques déjà jouables gardent leurs propres preuves. La continuation jouable dans Saal est détaillée ci-dessous ; les alliances, la trahison et le dénouement restent les étapes suivantes de l'arc proposé ci-dessus.
+
+Le décor de l'Observatoire et le personnage modulaire réutilisent les ressources déjà présentes. Cette tranche ne constitue pas une nouvelle validation artistique des personnages NECA. Voir le [bilan de gameplay V9](../gameplay/life-paths-v9-20261210.md) et la [qualification V9](../qa/life-paths-v9-20261210/qualification.md).
+
+### La signature dans Saal — continuation jouable V10 du 10 décembre 2026
+
+Une fois le rapport OR-7 déposé, le joueur peut rechercher son émetteur dans la **ceinture Saal du système Oseris**, déjà présente sur la carte spatiale. Le registre des routes doit confirmer sa présence dans ce système, avec sa coque personnelle disponible et désamarrée. Une position par défaut de la carte ne suffit pas. Les autres expéditions doivent avoir rendu le personnage ; le premier voyage interstellaire en cours bloque aussi cette sortie et l'enquête de l'Observatoire.
+
+Le joueur choisit de transmettre sa piste au canal du conseil ou de garder une recherche indépendante. Le premier choix apporte une comparaison de signature et demande deux mesures propres ; le second en demande trois. Ce choix d'enquête ne constitue ni une nomination Enforcer ni une entrée chez les Bad Blood. La recherche reste un épisode original de la campagne, construit à partir de la piste OR-7 ; les documents NECA ne décrivent pas cette balise ni cette sortie.
+
+Le canal du conseil exige aussi les droits actuels du clan : un titre Adjutant historique ne rétablit pas ces droits pendant un exil, une déclaration Bad Blood ou une procédure qui les suspend. Une recherche indépendante reste accessible hors détention. La détention bloque tout nouveau départ, mais n'efface pas les rapports déjà remis.
+
+La coque se pilote avec propulsion, inertie et freinage. Tracer un cap engage le pilotage automatique existant ; un geste manuel ou un freinage le coupe. Le premier écho est une réflexion minérale à écarter à faible vitesse. La balise révélée ensuite doit être approchée et récupérée. Sa mémoire relie OR-7 à l'émetteur expérimental ; les mesures du contact mobile permettent de recouper cette empreinte depuis des positions distinctes. Chaque nouvelle mesure exige deux secondes de vol et un déplacement du point d'observation. L'identification concerne l'émission du prototype : aucun visage de pilote n'a été observé.
+
+Après l'identification, maintenir la portée et une vitesse relative faible pendant deux secondes consigne une approche stable. Une rupture de suivi recommence ce maintien. Le joueur doit ensuite piloter jusqu'au point d'entrée, ralentir et déposer le rapport. Un repli suit le même retour physique ; il conserve les indices statiques et permet une nouvelle tentative, avec une nouvelle recherche de la source mobile. Le contact enregistré reste une dernière observation : la suite devra réacquérir la position du prototype avant toute rencontre ou tentative d'abordage.
+
+La campagne enregistre chaque ordre confirmé avec la position, l'inertie, les mesures et le retour. Une pause, un menu ou une fermeture de fenêtre suspend le vol et le déplacement de la source. Recharger demande une reprise explicite, sans rattrapage du temps hors jeu. Tant que la sortie reste engagée, un autre départ ou une autre progression ne peut prendre sa place ; les réglages et le temps de jeu restent disponibles. Un stockage refusé fige le contrôleur sur le dernier état confirmé et propose de réessayer le même ordre.
+
+Cette sortie locale n'ajoute ni arrivée intersystème ni année de campagne. Elle ne remet ni module Warp ni propriété du prototype. L'abordage, les confrontations avec la Rogue Space Tribe et les dénouements restent les étapes suivantes. Le décor d'Oseris et le sprite de la coque possédée sont réutilisés ; le contact non observé visuellement reste un signal de capteur. Voir le [bilan V10](../gameplay/life-paths-v10-20261210.md) et sa [qualification](../qa/life-paths-v10-20261210/qualification.md).
+
 ## Décisions de conception (5 novembre 2026)
 
 Réponses aux 16 questions sur les parties faibles du jeu. Chaque décision est suivie de sa mise en œuvre *(proposée)*.
@@ -999,6 +1031,8 @@ Instrumental 90-second leitmotif for a mercenary alien hunter clan of assassins 
 | BB-E1 Le chef des exilés | vaincre Spiked Tail après sa trahison (fin de l'arc Warp) | le joueur prend la tête de la Rogue Space Tribe ; le prototype devient son navire ; l'épilogue le montre chassant hors de toute loi |
 | BB-E2 La dernière traque | perdre le duel final contre le chef des Enforcers (ou Viper si le Serpent Clan est ennemi) | mort sans réclamation par le Black Warrior ; masque détruit, pas de mausolée |
 | BB-E3 La rédemption tardive | rendre le prototype au conseil et se livrer | jugement par l'Adjudicator ; exil accepté ou fonction de réparation (écho de O4-E3) ; masque gardé aux archives, rayé |
+
+**État d'implémentation au 10 décembre 2026 — V10 :** le relevé OR-7 puis la recherche pilotée dans Saal, l'identification au capteur, l'approche stable et le retour sont jouables. Les trois dénouements de ce tableau restent proposés. **BB-E2 demeure non jouable** : le duel terminal, sa mort persistante et les dispositions effectives de succession doivent encore être réalisés ensemble. La poursuite Enforcer existante, qui permet capture ou reddition, ne vaut pas ce duel. Un testament Elder déjà scellé devra rester une pièce historique distincte de la disposition finale qui interdit de transmettre masque et arme. Les observations OR-7 et Saal n'ajoutent aucun reçu de décès ou d'héritage.
 
 **Musique :** MUS-17 *Exil* pour les trois, avec le motif de la race joué en mineur.
 
@@ -3612,3 +3646,47 @@ La [bible Amengi](amengi/BIBLE_AMENGI.md) détaille **Sous les idoles** et **La 
 Les [données de production](amengi/campaigns.json) distinguent explicitement ces vingt missions **spécifiées, pas encore jouables**, de l'avancement des ressources graphiques. Les personnages vivants sont des adaptations originales des statues du projet ; les sources filmiques, NECA et les inventions sont attribuées séparément. La [relecture culturelle d'Alpha](culture-yautja/ALPHA_ET_AMENGI.md) demeure la référence pour les contributions collectives, les limites d'une attribution de relique et le réemploi des techniques.
 
 Le [raccord Badlands au jeu de base](../BADLANDS_BASE_INTEGRATION_20261209.md) décrit les accès effectivement testés : seuil du Désert de Verre, chasse du Littoral des Strates, armurerie, patrouille en skiff, bestiaire et personnages déjà présents. Le [PDF illustré](amengi/BIBLE_AMENGI.pdf) et le [pack des vingt sprites](amengi/AMENGI_20_SPRITES.zip) accompagnent la bible.
+
+## Predator vs. Spider-Man — Skinner et New York · 11 décembre 2026
+
+Le [bilan d'intégration](SPIDERMAN_SKINNER_INTEGRATION_V1.md) relie le lot de
+45 PNG historiques aux trois chasseurs, à Skinner et à sa tenue de rats : cinq
+configurations, 170 entrées modulaires, quatre biomasks et six armes en neuf vues.
+La longue tresse, les
+revêtements de visage et la marque visible sur Kraven sont des personnalisations
+séparées. Les surfaces cachées et les visages non montrés restent des
+reconstructions, avec une fidélité artistique à qualifier.
+
+La [reprise de fidélité V2](SPIDERMAN_SKINNER_FIDELITE_V2.md) corrige la coiffe
+et la cape comme des assemblages de plusieurs petites peaux de rats attachées.
+La tenue complète conserve une seule longue tresse et expose le harnais du torse.
+Les peaux recouvrent l'épaule à la place des grandes pointes de l'épaulière,
+retirée du préréglage rats mais toujours sélectionnable ;
+le vêtement de visages reste une couche modulaire séparée. Les deux revêtements
+de visage sont adaptés sans sang. Les sources précédentes sont conservées et
+les identifiants déjà sauvegardés restent stables.
+
+Le contrat terrestre **T-NY-SKINNER · Tanière de Skinner**, accessible au rang
+Blooded, utilise le terrain natif. Le poste principal et ses relais commandent
+les lampes, caméras, alarmes et portes reliées. Une panne réduit l'observation
+optique sans effacer la mémoire des gardes. Les passages manuels et le secours
+préservent la traversée. Le checkpoint garde les coupures et les ouvertures,
+avec protection contre les règlements concurrents depuis plusieurs onglets.
+La ville, le vaisseau camouflé autonome et les éléments de tanière possèdent leurs
+sources graphiques ; le camouflage reste un état du vaisseau.
+
+Les présentations de peaux sont attribuées à Skinner et réemploient les actions
+et reçus déjà admis. Le [dossier des trophées](SPIDERMAN_SKINNER_TROPHEES_V1.md)
+précise leurs états, les préférences d'affichage et les limites. La lame courbe
+de main initialement refusée est désormais fournie et ajoutée à l'arsenal.
+La tête humaine écorchée dédiée et le groupe humain suspendu restent non fournis ;
+le corps/tête Yautja du premier lot reste un accessoire statique sans raccord
+actif. Ces limites et les adaptations sèches sont conservées dans le suivi,
+sans déclaration de fidélité matérielle 1:1 intégrale.
+
+La vérification historique V1 comprend 53 tests ciblés et les interactions navigateur de
+coupure, porte manuelle, rechargement et reprise. Les captures de décor sont des
+placements de test ; le parcours complet à pied et l'équilibrage restent à
+qualifier. [Raccord terrestre](SPIDERMAN_SKINNER_TERRE_V1.md) ·
+[Raccord des sprites](SPIDERMAN_SKINNER_SPRITES_V1.md) ·
+[Vérification propre aux corrections V2](SPIDERMAN_SKINNER_FIDELITE_V2.md#vérification-et-portée)

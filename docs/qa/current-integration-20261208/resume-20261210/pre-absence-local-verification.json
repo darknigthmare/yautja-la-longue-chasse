@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-10T09:45:53.832807+00:00",
+  "status": "HISTORICAL_PRE_ABSENCE_CORRECTION_ONLY",
+  "entries": [
+    {
+      "file": "combined-harness-tests.log",
+      "sourceCommit": "4a919835db796908caa03bda5b5f6fe9bc1c6c48",
+      "status": "PASS",
+      "tests": 35,
+      "exitCode": 0,
+      "bytes": 4040,
+      "sha256": "b1b4038f8d9a16dc95a447fe3aad8e7cb70fb4793f19d593e7f3af2fee1642ab",
+      "scope": "Intermediate test-harness check on the listed checkout plus the two test changes subsequently committed in testEditsSubsequentlyCommittedAs. Not claimed as a clean source qualification.",
+      "workingTreeTestEdits": true,
+      "testEditsSubsequentlyCommittedAs": "faaaeed8568c06d266d323ad8245a2e7e83158c1",
+      "executionOnCleanCommit": false
+    },
+    {
+      "file": "combined-targeted-tests.log",
+      "sourceCommit": "80e999a9be14c4c861a2ff55e722b971b21a74a9",
+      "status": "PASS",
+      "tests": 190,
+      "exitCode": 0,
+      "bytes": 21236,
+      "sha256": "d8f9bf1ca407749ac5ef2a79f9bb692e6f6ff381b13570a6853db3a09b5dc834",
+      "scope": "Local targeted suite; overlapping cases are not summed."
+    },
+    {
+      "file": "local-global-typecheck.log",
+      "sourceCommit": "80e999a9be14c4c861a2ff55e722b971b21a74a9",
+      "status": "NOT_QUALIFIED_RESOURCE_LIMIT",
+      "tests": null,
+      "exitCode": 137,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Full tsc stopped by host with exit 137 and no source diagnostic. No typecheck pass claimed."
+    }
+  ],
+  "notFinalCompositionQualification": true
+}

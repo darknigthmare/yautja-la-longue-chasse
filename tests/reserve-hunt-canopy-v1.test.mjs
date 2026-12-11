@@ -13,10 +13,11 @@ const domain = source.load('app/game/systems/reserveHuntV1.ts');
 const saves = source.load('app/game/save.ts');
 const catalogue = source.load('app/game/systems/reserveHuntCatalogueV1.ts');
 const SCENE = 'vharuun-floodplain', terrain = data.reserveHuntHabitatSceneV1(SCENE), tree = terrain.trees[0];
+// Fixed historical geometry: the current preparation default has a separate layout.
 function create({ definitions = ['sere-voss'], supports = [], draft = {}, modern = true } = {}) {
   const field = habitat.enableReserveHuntHabitatV1(tactics.enableReserveHuntTacticsV1(v2.upgradeReserveHuntFieldV2(sim.createReserveHuntFieldV1({
     runId: 'canopy:unit:1', shipId: 'classic-predator-spaceship',
-    draft: { ...domain.createReserveHuntV1('canopy-unit').draft, headStartSeconds: 0, ...draft },
+    draft: { ...domain.createReserveHuntV1('canopy-unit').draft, worldId: 'vharuun', headStartSeconds: 0, ...draft },
     loadout: saves.defaultSave().loadout, paidCost: 64, launchRevision: 1,
     prey: definitions.map((definitionId, i) => ({ id: `prey:${i}`, definitionId, source: 'stasis' })), supports }))));
   return modern ? canopy.enableReserveHuntCanopyV1(field) : field;

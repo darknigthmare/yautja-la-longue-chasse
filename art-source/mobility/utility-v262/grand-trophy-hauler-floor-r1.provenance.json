@@ -1,0 +1,30 @@
+{
+  "version": 262,
+  "status": "generated-unvalidated",
+  "sourceClass": "original-project-design",
+  "generator": "image_gen built-in",
+  "prompt": "Use case: precise-object-edit. Asset type: transparent game-sprite clean deck underlay for an original project vehicle, Grand Trophy Hauler V262. Input image is the edit target, the existing Hauler V261 sprite. Preserve its exact 1536 by 1024 canvas, three-quarter left view, vehicle silhouette, original low forward driver seat position, both handgrip controls and their control stalks, low cockpit bulkheads, all cargo arches, winches, banners, lighting, texture and colors. Change only the two patterned rectangular driver footrest plates in front of the seat and their own short footrest legs: remove those two plates and their footrest-only legs, revealing a continuous matching grated metal cockpit floor beneath them. The affected original source region is approximately x=275..450, y=590..675. Keep the two handgrips and their separate upright control stalks; those are not footrest legs. The cockpit floor should be a plausible original continuation of the adjacent visible worn grating deck, without new pedals, levers, rails, feet or characters. This newly drawn uncovered floor is original concept art, not recovered canonical geometry. No changes to the winches, arches, load deck, nose or other vehicle features. Keep the whole vehicle in precisely the same location and scale so this can be used as a registered local underlay. Actual transparent background outside the vehicle; no solid backdrop, no scene, no text, no labels, no border.",
+  "transparentBackgroundRequested": true,
+  "sourceDimensions": [
+    1536,
+    1024
+  ],
+  "outputSha256": "1c5ba5ea6f9bc34601ae5f05a0d47833d61869bae78f248125df63fab0f14493",
+  "zeroAlphaPixels": 820979,
+  "generatedOriginal": "/workspace/scratch/56aaaa6e9a3c/generated_images/exec-8a5d7856-c6cf-4ce9-b029-045c95a1ffbc.png",
+  "sourceCopy": "art-source/mobility/utility-v262/grand-trophy-hauler-floor-r1.png",
+  "publicCopy": "/game/mobility/utility-v262/grand-trophy-hauler-floor-r1.png",
+  "references": [
+    {
+      "source": "art-source/mobility/utility-v261/grand-trophy-hauler-r1.png",
+      "sha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5"
+    }
+  ],
+  "scope": "Only newly exposed local cockpit-floor regions under moving V261 footplates; never the full replacement vehicle.",
+  "pixelOperations": "Source and public copies are byte-identical to the generated output. No manual raster retouch, recolour or alpha extraction.",
+  "limits": [
+    "Original project creation; no 1:1 franchise certification.",
+    "Human artistic validation remains open.",
+    "V261 source PNGs and their provenance remain intact."
+  ]
+}

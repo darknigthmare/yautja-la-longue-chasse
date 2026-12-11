@@ -1,0 +1,13 @@
+[
+  "tests/homeworld-canopy-glider-v260.test.mjs",
+  "tests/homeworld-traversal-controls-v260.test.mjs",
+  "tests/traversal-anatomy-inspection-v260.test.mjs",
+  "tests/homeworld-traversal-profiles-v251.test.mjs",
+  "tests/homeworld-traversal-profiles-v253.test.mjs",
+  "tests/homeworld-traversal-supports-v258.test.mjs",
+  "tests/hunter-official-arsenal-references-v260.test.mjs",
+  "tests/hunter-official-arsenal-v251.test.mjs",
+  "tests/hunter-city-caster-catalogue-v259.test.mjs",
+  "tests/mounted-attached-equipment-v259.test.mjs",
+  "tests/produced-arsenal-aim.test.mjs"
+]

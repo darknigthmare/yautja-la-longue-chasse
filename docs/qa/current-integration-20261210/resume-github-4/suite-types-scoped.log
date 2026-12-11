@@ -1,0 +1,22 @@
+{"phase":"create-program","base":"d361649b4344638cc45a139bffd2611458d63174","targets":71,"strict":true}
+{"phase":"program-created","sourceFiles":3145}
+{"phase":"options-checked","diagnostics":0}
+Checking app/dev/client.tsx
+Checked app/dev/client.tsx
+Checking app/dev/development-workstreams.ts
+Checked app/dev/development-workstreams.ts
+Checking app/dev/recent-additions-panel.tsx
+Checked app/dev/recent-additions-panel.tsx
+Checking app/dev/recent-additions.ts
+Checked app/dev/recent-additions.ts
+Checking app/dev/search.ts
+Checked app/dev/search.ts
+Checking app/game/BiomaskWorkshopPanelV2.tsx
+Checked app/game/BiomaskWorkshopPanelV2.tsx
+Checking app/game/BiomaskWorkshopPreviewV2.tsx
+Checked app/game/BiomaskWorkshopPreviewV2.tsx
+Checking app/game/EarthDuelSceneV208.tsx
+Checked app/game/EarthDuelSceneV208.tsx
+Checking app/game/EndgamePanelV213.tsx
+Checked app/game/EndgamePanelV213.tsx
+Checking app/game/GameClient.tsx

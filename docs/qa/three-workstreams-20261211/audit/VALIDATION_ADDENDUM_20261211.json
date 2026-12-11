@@ -1,0 +1,75 @@
+{
+  "file": "ADDENDUM_AUDIT_YAUTJA_20261211.xlsx",
+  "bytes": 14899,
+  "sha256": "2229ec5e22f283008edcdb7a5c287f64742d1249a846f72cd13e7c70b9937e70",
+  "sheets": [
+    "Priorités",
+    "Constats"
+  ],
+  "historical_validation": {
+    "file": "ADDENDUM_AUDIT_YAUTJA_20261211.xlsx",
+    "bytes": 12205,
+    "sha256": "70770bf4c87e151205b10b3a9b8e032922c718742f65a59f97c3815f8d3e6ff9",
+    "sheets": [
+      "Priorités",
+      "Constats"
+    ],
+    "priority_rows": 10,
+    "native_source_hyperlinks": 31,
+    "formula_count": 1,
+    "formula_cache": 10,
+    "formula_mutation_test": {
+      "before": 10,
+      "removed_id": 9,
+      "restored": 10
+    },
+    "style_check": "passed",
+    "formula_check": "passed",
+    "worksheet_schema_check": "passed",
+    "rendered_sheets_reviewed": 2,
+    "native_excel_application_opened": false,
+    "original_workbooks_modified": false,
+    "authoring_engine": "@oai/artifact-tool bundled primary runtime"
+  },
+  "edit_scope": "Constats!B33:E60; original two sheets, cells and source pins retained",
+  "original_content_verified": [
+    {
+      "sheet": "Priorités",
+      "original_cells": 114,
+      "native_hyperlinks": 10,
+      "values_formulas_links_columns_rows_and_panes_preserved": true
+    },
+    {
+      "sheet": "Constats",
+      "original_cells": 150,
+      "native_hyperlinks": 21,
+      "values_formulas_links_columns_rows_and_panes_preserved": true
+    }
+  ],
+  "native_source_hyperlinks": 35,
+  "new_native_hyperlinks": {
+    "C35": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/34b285db7748852b9740763ecfffce6175c590b1",
+    "E35": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/328",
+    "E58": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/34b285db7748852b9740763ecfffce6175c590b1/tests/hunter-official-references-v265.test.mjs",
+    "E59": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/328"
+  },
+  "formula_count": 1,
+  "formula_cache": 10,
+  "new_formulas_added": 0,
+  "formula_mutation_test": "Not repeated: no formula or input to the original count formula changed; previous 10→9→10 evidence retained.",
+  "recalculated_with_artifact_tool": true,
+  "style_check": "passed on edited scope; matching Helvetica Neue typography",
+  "formula_check": "passed on edited scope",
+  "worksheet_schema_check": "passed",
+  "rendered_views_reviewed": [
+    "original Constats!A1:E15",
+    "updated Constats!A33:E47",
+    "updated Constats!A48:E60"
+  ],
+  "native_excel_application_opened": false,
+  "original_workbooks_modified": false,
+  "authoring_engine": "@oai/artifact-tool bundled primary runtime",
+  "native_export_fix": "four hyperlink relationships added by narrow XML fix; calculation settings applied with official helper",
+  "current_source_local_commit": "f0256f0f7e959d23f4f0c4a419f4e6818c4c9848",
+  "published_checkpoint": "34b285db7748852b9740763ecfffce6175c590b1"
+}

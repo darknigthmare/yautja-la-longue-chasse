@@ -1,0 +1,6 @@
+{
+  "exitCode": -9,
+  "wallSeconds": 5.151142358779907,
+  "maximumResidentKiB": 416460,
+  "scope": "single HomeworldOpenWorldV225.tsx with unchanged ESLint rules, JIT disabled and a 384 MiB V8 heap"
+}

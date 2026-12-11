@@ -1,0 +1,475 @@
+[
+  {
+    "id": 48676330746,
+    "name": "Planet V114 focused regressions",
+    "event": "pull_request",
+    "source": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+    "tree": "be12fa37c88776d20d58ab24a5e74fc5b40a36da",
+    "updated": "2026-12-11T00:20:32Z",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 149615222557,
+        "name": "domain",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48676330746,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout only game source and focused tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install exact dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run planet V114 and historical generator domain tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Lint new planet modules",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Checkout only game source and focused tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 149615222979,
+        "name": "Full application TypeScript (planet PR)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48676330746,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout real application, configuration and manifests for full types",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install exact locked dependencies without lifecycle scripts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Generate Next route and environment types",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Check the complete application TypeScript",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Checkout real application, configuration and manifests for full types",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 149625387368,
+        "name": "V124 live PNG and ZIP verification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48676330746,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout actual game route and planetary textures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install exact dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Verify live modular PNG pixels and ZIP in Chromium",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Upload V124 browser PNG, ZIP, screenshots and report",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Checkout actual game route and planetary textures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16471312992,
+        "name": "planet-v124-browser-48676330746",
+        "size_in_bytes": 17536634,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16471312992",
+        "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16471312992/zip",
+        "expired": false,
+        "created_at": "2026-12-11T00:20:29Z",
+        "expires_at": "2026-12-18T00:20:28Z",
+        "updated_at": "2026-12-11T00:20:29Z",
+        "digest": "sha256:10ca396429c720cc1a2cb1357f442e50e960a414899f3caa9fe2ea76cbdfc99e",
+        "workflow_run": {
+          "id": 48676330746,
+          "repository_id": 1305104232,
+          "head_repository_id": 1305104232,
+          "head_branch": "feature/planetes-vivantes-suite-20261210",
+          "head_sha": "8b231da0f4eb6768df0185f0a6de7b266b076617"
+        }
+      }
+    ]
+  },
+  {
+    "id": 48676331225,
+    "name": "Planetary V1/V2/V3 focused regressions",
+    "event": "pull_request",
+    "source": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+    "tree": "be12fa37c88776d20d58ab24a5e74fc5b40a36da",
+    "updated": "2026-12-11T00:11:36Z",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 149615225040,
+        "name": "Planetary clock, travel, saves and native regions",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48676331225,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Checkout the active source and planetary art",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Setup Node 24 and npm cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Record the tested revision and install locked dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Require a real browser for the React clock session proof",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run every planetary suite sequentially and retain separate native proofs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run the native fauna browser path and preserve screenshots",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Upload planetary logs, JUnit results and native traversal reports",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Post Setup Node 24 and npm cache",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Post Checkout the active source and planetary art",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16471396473,
+        "name": "planetary-regressions-v2-8b231da0f4eb6768df0185f0a6de7b266b076617-1",
+        "size_in_bytes": 4005247,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16471396473",
+        "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16471396473/zip",
+        "expired": false,
+        "created_at": "2026-12-11T00:11:34Z",
+        "expires_at": "2026-12-25T00:11:33Z",
+        "updated_at": "2026-12-11T00:11:34Z",
+        "digest": "sha256:ea7d1bc6f75984ebfd7ff56090706e5a8b989ca7beb10cec21a50d7fc3123b88",
+        "workflow_run": {
+          "id": 48676331225,
+          "repository_id": 1305104232,
+          "head_repository_id": 1305104232,
+          "head_branch": "feature/planetes-vivantes-suite-20261210",
+          "head_sha": "8b231da0f4eb6768df0185f0a6de7b266b076617"
+        }
+      }
+    ]
+  },
+  {
+    "id": 48676330776,
+    "name": "Player prosthetics V1 — native medical journey",
+    "event": "pull_request",
+    "source": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+    "tree": "be12fa37c88776d20d58ab24a5e74fc5b40a36da",
+    "updated": "2026-12-11T00:36:28Z",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 149618002035,
+        "name": "GameClient ship and clan treatment, departure and reload",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48676330776,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Initialize unsuccessful evidence before setup",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Checkout the exact tested head and native medical inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Bind the checkout and native recipe to the evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Use the repository Node version",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Install the locked dependencies without desktop downloads",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Verify the clinical persistence assertions and medical transactions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Install and select Playwright's pinned Chromium",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Run every existing ship and clan interaction without screenshots",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Preserve incomplete observations and require both full reloads",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Play a native anatomical injury through return and physical reconstruction",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Require observed injury, exact settlement, free reconstruction and reload",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Upload reports, source binding and logs even after failure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Use the repository Node version",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          },
+          {
+            "name": "Post Checkout the exact tested head and native medical inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16472831331,
+        "name": "player-prosthetics-v1-8b231da0f4eb6768df0185f0a6de7b266b076617-1",
+        "size_in_bytes": 2460893,
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16472831331",
+        "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16472831331/zip",
+        "expired": false,
+        "created_at": "2026-12-11T00:36:25Z",
+        "expires_at": "2026-12-25T00:36:23Z",
+        "updated_at": "2026-12-11T00:36:25Z",
+        "digest": "sha256:5895115afe4b5e022ccf44edcbc66d08dbff7f88c28ff8a83772793e49ca6834",
+        "workflow_run": {
+          "id": 48676330776,
+          "repository_id": 1305104232,
+          "head_repository_id": 1305104232,
+          "head_branch": "feature/planetes-vivantes-suite-20261210",
+          "head_sha": "8b231da0f4eb6768df0185f0a6de7b266b076617"
+        }
+      }
+    ]
+  }
+]

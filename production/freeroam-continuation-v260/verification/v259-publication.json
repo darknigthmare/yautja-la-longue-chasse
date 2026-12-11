@@ -1,0 +1,1733 @@
+{
+  "status": "PUBLISHED_AND_VERIFIED",
+  "verifiedAt": "2026-12-10T12:18:15.289Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "fix/modular-characters-recovery-v258-20261210",
+  "prNumber": 318,
+  "prUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/318",
+  "prDraft": true,
+  "merged": false,
+  "transport": "authorized GitHub connector, immutable blob/tree verification, one non-force ref update with expected head",
+  "expectedPreviousHead": "0b0501ab772a92987fabbbb04f6afc0e0683654c",
+  "localCommit": "bb9fe046ad30edc0f4ad23c6c9e3e71fca956718",
+  "remoteCommit": "76ded985b29cce942602337da14e3d2c520f4672",
+  "tree": "34b5650910d262817411a2ce005eeb7393628b1d",
+  "exactTreeMatch": true,
+  "localMergeCommit": "e34d478195c523e6934a0095e7bd56c9461a8af4",
+  "remoteMergeCommit": "2fa1a781e25fed86072315fca748385e6d0984a4",
+  "mergeTree": "6f27d32260f1286badba99b9f328ffa7d8e1b4a5",
+  "mergeParents": [
+    "0b0501ab772a92987fabbbb04f6afc0e0683654c",
+    "47e43fe35612d761af98f25980b3b424db43290c"
+  ],
+  "changedPaths": 195,
+  "uniqueBlobsVerified": 161,
+  "treesVerified": 33,
+  "transferNotes": [
+    "Direct root tree creation returned GitHub 422 processing timeout; tree was then created by 33 exact child-tree operations.",
+    "All immutable uploaded blobs returned their expected SHA. No authorization rejection occurred during this connector publication.",
+    "No new tests run during transfer; prior final receipts and source hashes verified before transfer."
+  ],
+  "limits": [
+    "Draft PR remains open; no PR merge or production deployment performed.",
+    "254 distinct Node controls are consolidated targeted runs, not a single final full-suite execution.",
+    "Artistic 1:1 validation remains open."
+  ],
+  "entries": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5011ace7f8012234f75eb4bbf44938cfa198b0be",
+      "size": 1038761,
+      "status": "M"
+    },
+    {
+      "path": "app/game/HunterKneeGuardChoiceV259.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01bc68a6aa8b8d42af2382a81a4a70560af2c05d",
+      "size": 3127,
+      "status": "A"
+    },
+    {
+      "path": "app/game/HunterPieceForgeV146.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c62b21e8053dfa140a9d4bcf6dcef88d554757c",
+      "size": 76407,
+      "status": "M"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff082312fe8557a7209e0b5248eceb27894698fd",
+      "size": 71600,
+      "status": "M"
+    },
+    {
+      "path": "app/game/MountedHunterPreview.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ff8d9b9b5a485f3742df8d0f083f60b0a485936",
+      "size": 12282,
+      "status": "M"
+    },
+    {
+      "path": "app/game/data/hunterKneeGuardsV259.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8329717c70b354611ebb9c4e02206a262e64b232",
+      "size": 3187,
+      "status": "A"
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01dc9509b802490afde305246ff3393b80adb875",
+      "size": 26352,
+      "status": "M"
+    },
+    {
+      "path": "app/game/hunterHeadArtV62.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a9e685300bc4ebec44ee16277d715bb1623ea8e",
+      "size": 3860,
+      "status": "M"
+    },
+    {
+      "path": "app/game/hunterKneeGuardsV259.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8085e7967b6f296b989809d3131102beeb8b1a31",
+      "size": 7427,
+      "status": "A"
+    },
+    {
+      "path": "app/game/hunterMountedCarry.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "992758ff92d2559d2eec3cf8dd697e8efe1ae4bc",
+      "size": 4562,
+      "status": "M"
+    },
+    {
+      "path": "app/game/hunterOfficialCityCasterV259.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d019701db5bf3269b789d0ab4c77b3a72c1ceee",
+      "size": 1338,
+      "status": "A"
+    },
+    {
+      "path": "app/game/hunterOfficialEquipmentV258.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad267e7ba936e7d37454fb762970a147d959aaa2",
+      "size": 14999,
+      "status": "M"
+    },
+    {
+      "path": "app/game/hunterOfficialVariantsV181.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfff1e85505204226f3da077ee19e18a9fe847b2",
+      "size": 135169,
+      "status": "M"
+    },
+    {
+      "path": "app/game/save.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33303cfb89cfecb302f9c6d3125a653eaa691930",
+      "size": 183710,
+      "status": "M"
+    },
+    {
+      "path": "app/game/systems/nativeImagePreloadV94.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7dd74d81eccdf1a3d05461d597feb8cebde0cf7",
+      "size": 5916,
+      "status": "M"
+    },
+    {
+      "path": "app/game/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2104bc013ebe42156b6f47a2a8d6363f4aa187bf",
+      "size": 41740,
+      "status": "M"
+    },
+    {
+      "path": "app/game/useHunterImageRecoveryV258.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a40202f17b3d8ffbfdcdec132eb8e4103199db44",
+      "size": 5235,
+      "status": "M"
+    },
+    {
+      "path": "docs/equipment-readiness-v259.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de9f2a02bd09a83822035de39f5fa6a3b0f91d51",
+      "size": 7733,
+      "status": "A"
+    },
+    {
+      "path": "docs/freeroam-modular-suite-v259.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "259f4922bf2ee8dcee400e3ca8bcdeb14efa82c1",
+      "size": 10376,
+      "status": "A"
+    },
+    {
+      "path": "docs/jungle-knee-guards-v259.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "791f067bfc30aac481104949057cd0213d3fcf4e",
+      "size": 6162,
+      "status": "A"
+    },
+    {
+      "path": "docs/mounted-equipment-ownership-v259.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d2723b5bdca3ffed29256123c6d172a26d7108a",
+      "size": 2837,
+      "status": "A"
+    },
+    {
+      "path": "docs/official-city-caster-v259.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c62e730845aa98092d477db5431a4122af45b2cd",
+      "size": 4826,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/catalogue/archive-equipment.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b6eb123113d9922c8620360c24991fae4615867",
+      "size": 2373,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/catalogue/catalogue-v259.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e452e207d8573990f5bd6c4edbc0e7ca507bf0b",
+      "size": 177121,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/catalogue/coverage.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ca04ff4355126fc0e5886efe8389040e603f808",
+      "size": 296596,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/catalogue/remaining-references.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c722b920c7b9072bf60dba3a996a3ec1d4a90d2",
+      "size": 169745,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-42-49-281Z/armor-removed-with-selections-retained.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c192612e36fc214e31b0dcc66b03c6d3ef713a4",
+      "size": 402433,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-42-49-281Z/city-active-exterior-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "709d0694fc8ca566a1b1279723ce8ecf6321aae7",
+      "size": 403973,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-42-49-281Z/city-closed-recovered.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42f1c33812b092f9566b86bd3457bb0359384ae6",
+      "size": 449833,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-42-49-281Z/city-open-uses-healthy-interior.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f18a358e5b91f9f727c9b91edde1d361d836f58",
+      "size": 438447,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-42-49-281Z/front-knee-outage-keeps-back-knee.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbc920f83d85381275ade9c40a6c8707218b96f8",
+      "size": 436677,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-42-49-281Z/late-dom-error-keeps-other-equipment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b50534a4d61013dd95d733268b9930dd585cd81",
+      "size": 413171,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-42-49-281Z/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8982747a34ee23ce7d25b1f78b6d09202e1d991b",
+      "size": 226914,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z/armor-removed-with-selections-retained.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c73ca7de81fb9e398e8d946e4338558a051766b7",
+      "size": 402628,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z/city-active-exterior-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "897e0af415019db907a1230f95d60e793f4cad34",
+      "size": 403974,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z/city-closed-recovered.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbc03d21eaa22f86a8a05594125ac29350dc24d1",
+      "size": 449834,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z/city-open-uses-healthy-interior.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eab5fa219947fc1116defd328bdff77dc4cfd884",
+      "size": 438352,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z/failure.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f93ee66802f5093922c62841e9f9846c76a3a608",
+      "size": 485573,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z/front-knee-outage-keeps-back-knee.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d88b9be10327b899475d81d0a68bcb95bc3a627",
+      "size": 436799,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z/late-dom-error-keeps-other-equipment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f88cda4dc7a9296e1ec690989037a21ec6a29d67",
+      "size": 413171,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z/mounted-city-outage-keeps-rider.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f645cd0c4f5c61f397ea3ace2308608091c3f13",
+      "size": 491891,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z/mounted-city-shared-retry.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c91061960d9eef6f700ab1dffd18cf14753ca307",
+      "size": 485573,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z/mounted-far-knee-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "577237c93067d74f0384b48c0ec0464e7a6625de",
+      "size": 492245,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6446cae1958d6bb4d03064a5321a4b6b035ac9ac",
+      "size": 317248,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/armor-removed-with-selections-retained.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f40b12e1aec357e1ba81456a1360f26e9a5cf17",
+      "size": 402628,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/city-active-exterior-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69cf1fbc74291b649465b345e088166a991f19bd",
+      "size": 403974,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/city-closed-recovered.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbc03d21eaa22f86a8a05594125ac29350dc24d1",
+      "size": 449834,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/city-open-uses-healthy-interior.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "134e438074174b65dca0f7087f04c30f8967e796",
+      "size": 440745,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/failure.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2001d99ba0868331b6c73e7080f186eede811407",
+      "size": 711315,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/front-knee-outage-keeps-back-knee.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d88b9be10327b899475d81d0a68bcb95bc3a627",
+      "size": 436799,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/late-dom-error-keeps-other-equipment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f88cda4dc7a9296e1ec690989037a21ec6a29d67",
+      "size": 413171,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/mounted-city-outage-keeps-rider.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56acd8aa854731e956accb0a3079cfb974b21e1d",
+      "size": 491847,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/mounted-city-shared-retry.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf90475fdb4a20de6abe5c522187b4c236e98217",
+      "size": 485602,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/mounted-far-knee-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c28ada7f28e9de98af048e3b08a5fb5d239181f",
+      "size": 491627,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/mounted-far-knee-recovered-from-near-control.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc83d03d3faecad03d6a4e2bfd207857c63f0f8d",
+      "size": 485552,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38ab000c191aade9ab4a9083f6f421a1135be0d6",
+      "size": 328944,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/armor-removed-with-selections-retained.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06693ec0f04fd8df32924aa4b688936a0bdcb712",
+      "size": 402610,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/city-active-exterior-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "897e0af415019db907a1230f95d60e793f4cad34",
+      "size": 403974,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/city-closed-recovered.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbc03d21eaa22f86a8a05594125ac29350dc24d1",
+      "size": 449834,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/city-open-uses-healthy-interior.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "134e438074174b65dca0f7087f04c30f8967e796",
+      "size": 440745,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/forge-native-and-partial-modular-pigments.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c66fa0d1d3c23467a878c336fed9e15842108be3",
+      "size": 115984,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/forge-pair-and-independent-removal.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6b1f76d92d425547917750644aff05276c340ba",
+      "size": 134137,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/front-knee-outage-keeps-back-knee.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbc920f83d85381275ade9c40a6c8707218b96f8",
+      "size": 436677,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/late-dom-error-keeps-other-equipment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f88cda4dc7a9296e1ec690989037a21ec6a29d67",
+      "size": 413171,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/mounted-city-outage-keeps-rider.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "373a4b82146e382236e88284853406cd3ae84ca5",
+      "size": 491903,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/mounted-city-shared-retry.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04f3696649326bfee2763d6302d4e88c229fcf95",
+      "size": 485600,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/mounted-far-knee-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03830ce68672648852e7a6e795411faae554a512",
+      "size": 491703,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/mounted-far-knee-recovered-from-near-control.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80fe7151022e6f592d390faf724b905e8b997599",
+      "size": 485604,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7654fac800a3859f6eb54181bcd993144c7ba129",
+      "size": 335505,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/armor-removed-with-selections-retained.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "962a07a0406be0fdd9fcdbc326773472eef46fbb",
+      "size": 400366,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/city-active-exterior-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a9c2509a02cdd493f130034d376c14f045f12d7",
+      "size": 403262,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/city-closed-recovered.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec0ae38e1494c4b8a24b239ac294ce5af766cccd",
+      "size": 448871,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/city-open-uses-healthy-interior.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "701a54ff1063945f74c0a36d8299b3591009f247",
+      "size": 437503,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/forge-native-and-partial-modular-pigments.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c66fa0d1d3c23467a878c336fed9e15842108be3",
+      "size": 115984,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/forge-pair-and-independent-removal.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6b1f76d92d425547917750644aff05276c340ba",
+      "size": 134137,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/front-knee-outage-keeps-back-knee.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aabfc91c17de641a405532819e2be9137736bad2",
+      "size": 435778,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/late-dom-error-keeps-other-equipment.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1382a50ff363b5de10a0dfbfc0041d54fdaff9b4",
+      "size": 412356,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/mounted-city-outage-keeps-rider.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "763208c202bee99975aa3451475b5efd67b25ab9",
+      "size": 491935,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/mounted-city-shared-retry.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c91061960d9eef6f700ab1dffd18cf14753ca307",
+      "size": 485573,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/mounted-far-knee-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31f85a6b68bdd5354c17895b02667d9e343d4ad1",
+      "size": 491677,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/mounted-far-knee-recovered-from-near-control.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f342e0c81c6d3a7c996a84e0437e7f907d5764a9",
+      "size": 485574,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c2f1cd1d9043b2ac59604d84b296e749cd5febd",
+      "size": 338899,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/latest-report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c2f1cd1d9043b2ac59604d84b296e749cd5febd",
+      "size": 338899,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/visual-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1af0514b3e7a9a17935598fb7b47bb20a3c4dd48",
+      "size": 4134,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-53-56-596Z/city-active-exterior-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78ca701231859d339352468b9665f411244de926",
+      "size": 403973,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-53-56-596Z/city-closed-recovered.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbc03d21eaa22f86a8a05594125ac29350dc24d1",
+      "size": 449834,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-53-56-596Z/city-open-uses-healthy-interior.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b279dc841b9db7959bcf9b3bac393a5294ba45a",
+      "size": 438446,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-53-56-596Z/depth-evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "575f69ca75158292ac3ac666bad1e2184f54ec3f",
+      "size": 899,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-53-56-596Z/native-front-depth43-dom-comparison.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbc03d21eaa22f86a8a05594125ac29350dc24d1",
+      "size": 449834,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-53-56-596Z/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff37a8fc172b79f94e867458b1b8e57ec48bd3dd",
+      "size": 173613,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-05-431Z/city-active-exterior-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f0ae6ea7d5dd23bf9880aec918155cbea8eeb66",
+      "size": 403974,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-05-431Z/city-closed-recovered.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19a165a8b63d9f1a06c45d709fa4b2043bb5d50e",
+      "size": 449834,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-05-431Z/city-open-uses-healthy-interior.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7285e082bf5e7c727b5c13f5e819e04ab905b59",
+      "size": 438433,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-05-431Z/depth-evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "575f69ca75158292ac3ac666bad1e2184f54ec3f",
+      "size": 899,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-05-431Z/native-front-depth43-dom-comparison.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19a165a8b63d9f1a06c45d709fa4b2043bb5d50e",
+      "size": 449834,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-05-431Z/native-front-depth43-without-foot.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef9ed0af56b179711e2b642e2898d4c72ef6f53e",
+      "size": 446369,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-05-431Z/native-front-depth43-without-front-arm.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "252c928d1f12cf823844684dc076827434913c1a",
+      "size": 435509,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-05-431Z/native-front-depth60-dom-comparison.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8622cf89b6e0890658384d4290953e977d90c52",
+      "size": 449721,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-05-431Z/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8299f6e00e10ef78e78205a11419e44cc1c78c6",
+      "size": 206808,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/city-active-exterior-outage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69cf1fbc74291b649465b345e088166a991f19bd",
+      "size": 403974,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/city-closed-recovered.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19a165a8b63d9f1a06c45d709fa4b2043bb5d50e",
+      "size": 449834,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/city-open-uses-healthy-interior.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "925e12292187ffc52d628a500b05ac22a73baede",
+      "size": 438446,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/depth-evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "575f69ca75158292ac3ac666bad1e2184f54ec3f",
+      "size": 899,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/native-front-depth43-dom-comparison.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19a165a8b63d9f1a06c45d709fa4b2043bb5d50e",
+      "size": 449834,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/native-front-depth43-without-body-hand-front.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f57442fa5837bc9f4b25c6d10cf5a328b7c91828",
+      "size": 447583,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/native-front-depth43-without-body-lower-arm-front.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8b8a7808cb1bc2eedcd4efe1edc51c5b03ebb75",
+      "size": 449682,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/native-front-depth43-without-body-upper-arm-front.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "485f0da926319f9279c87d9747b2a58de1feaca1",
+      "size": 448302,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/native-front-depth43-without-foot.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef9ed0af56b179711e2b642e2898d4c72ef6f53e",
+      "size": 446369,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/native-front-depth43-without-front-arm.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "252c928d1f12cf823844684dc076827434913c1a",
+      "size": 435509,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/native-front-depth43-without-net-hand-front.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e9c41c800b7c540b86a3969bd7961aa2250ab63",
+      "size": 449001,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/native-front-depth43-without-net-lower-arm-front.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d3f23de5cb5278d293424308c717d6e8112f035",
+      "size": 444189,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/native-front-depth43-without-net-upper-arm-front.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3de89412454bca4502a55b7d576578fa5d869c17",
+      "size": 448623,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/native-front-depth60-dom-comparison.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8622cf89b6e0890658384d4290953e977d90c52",
+      "size": 449721,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab328162264f939faf91feee6d10d06ba7d54b8d",
+      "size": 273405,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/diagnosis.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bce60cb5fc2d59906f6a8643577ed0787a57e7d2",
+      "size": 1518,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/latest-report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab328162264f939faf91feee6d10d06ba7d54b8d",
+      "size": 273405,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-guards/domain-tests.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44bb1f7d63686e29a95a68103fcf0195863e56e9",
+      "size": 999,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-guards/domain-tests.tap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bddf8574a31d32f1472ca223bc122359d4a10583",
+      "size": 2561,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/mounted-ownership/domain-tests.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9140e033046b38ac664d2e3f41fed0463e8f5ff4",
+      "size": 1009,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/mounted-ownership/domain-tests.tap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef2ffcbaf2304328df8d982185cecb040780b82e",
+      "size": 652,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/native-hand-clips/measurements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8025f97c2821e60fe764dd72dd53e2a1609b1b5d",
+      "size": 4653,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-50-54-195Z/boar-with-inactive-city-source-failure.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef9e50e380473ec44cff6f4cdb477e755b77d9fc",
+      "size": 327465,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-50-54-195Z/boar.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b16b95f9460abd4d426b45e23389872e053d659",
+      "size": 323010,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-50-54-195Z/city-source-failure.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7820ded3dbdc3cbf467d0a0d025d1c5d48df5ef",
+      "size": 397788,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-50-54-195Z/city-wrong-equipped-model.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed593edaff400c1ac842dfbc8235308a0fb96ced",
+      "size": 292706,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-50-54-195Z/city.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "012ef387b881af82518e369dddd070e2c04d0489",
+      "size": 340988,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-50-54-195Z/feral.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68a39c7c140a0de15af176f0ccafed7bd1a6736c",
+      "size": 464560,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-50-54-195Z/jungle.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "086bda41ca23131da7216fefb2f90b90db6989ce",
+      "size": 258672,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-50-54-195Z/lasershot.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fa60febda5dd47d5e5fbbe468f801bf3118e07c",
+      "size": 315215,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-50-54-195Z/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43e6de9a39d9bcaf44a30ea199e63f2632631b3a",
+      "size": 397919,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-53-02-299Z/boar-with-inactive-city-source-failure.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef9e50e380473ec44cff6f4cdb477e755b77d9fc",
+      "size": 327465,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-53-02-299Z/boar.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b16b95f9460abd4d426b45e23389872e053d659",
+      "size": 323010,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-53-02-299Z/city-source-failure.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54ae410cd90d9a0dd33c9e4fa8ed641ce8ea6133",
+      "size": 397789,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-53-02-299Z/city-source-retry.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f13a146c11433eaf19bc51b2db29b3d270dd9d20",
+      "size": 388034,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-53-02-299Z/city-wrong-equipped-model.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c026851d296a015dff541321a64f9cb03bc1359",
+      "size": 292800,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-53-02-299Z/city.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e068ac2f1cc1562af01d394c68082c5e616d76c",
+      "size": 340982,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-53-02-299Z/feral.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9c66fd55a70f3ccd7eb2d63048bb27ece24744c",
+      "size": 461836,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-53-02-299Z/jungle.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "086bda41ca23131da7216fefb2f90b90db6989ce",
+      "size": 258672,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-53-02-299Z/lasershot.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fa60febda5dd47d5e5fbbe468f801bf3118e07c",
+      "size": 315215,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-53-02-299Z/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3aba73fc72773acc4567c724568efe6e6ba9982",
+      "size": 419596,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z/boar-with-inactive-city-source-failure.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67e854734a01cf36a8fc72d1e8c4c4b88f5d3c51",
+      "size": 326684,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z/boar.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64fa89da2fc37b4a4043e64342b4b8e04e2a556f",
+      "size": 322225,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z/city-source-failure.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64717a2f77e418acb8139c700cd487009796d47b",
+      "size": 396584,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z/city-source-retry.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "945486aea1153ef465d5bbcbb896b57a2b9b605d",
+      "size": 386953,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z/city-wrong-equipped-model.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6394ef52cc4dfbe90b0a5688bcba3a6147700338",
+      "size": 292020,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z/city.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb165185baca5950a83e9f710618023882839ad7",
+      "size": 340172,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z/feral.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8b1b8619dfc4878af82cd4282d815d3917bee91",
+      "size": 461330,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z/jungle.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adb49b9c30713ea014f20dacd9ff8e9cb6c832d6",
+      "size": 258315,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z/lasershot.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc0b6845dea9ca2a0b98cac3eef0c45f86a06a1f",
+      "size": 314385,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdc91d380099c8c72f3b71798c6aefc26ebb7e2f",
+      "size": 419596,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/latest-report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdc91d380099c8c72f3b71798c6aefc26ebb7e2f",
+      "size": 419596,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint-batch-1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3714bdf00c8feb12ca043627478e2f45163935b",
+      "size": 258,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint-batch-1.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "614bfde807ef87b49ce0a8651c58e1aac702d27d",
+      "size": 176,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint-batch-2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a40b4cc8afd432c1a672571c41f95c227977e88",
+      "size": 84863,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint-batch-2.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint-batch-3.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d20a9bbc85b837efa96765dd10081ae2ea74b97",
+      "size": 2706,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint-batch-3.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint-batch-4.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cddcf451f0bd4333f3f42f448b751ff56d032fb9",
+      "size": 74315,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint-batch-4.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint-final-addendum.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "753f48154805947a4f505eb572ebe8d704c6d130",
+      "size": 2387,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint-final-addendum.stderr.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint-summary.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0185c89afaa0567c58bf3bffb2a7618efb8507e9",
+      "size": 423,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/eslint.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7cd1206a9e9d4c1a3779705d6b56e46b3df4010",
+      "size": 166572,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/final-source-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78a884d6e61f8ea6c3eae56afdfa0444eae5d58c",
+      "size": 5389,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/native-clip-source-restoration.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9968ac09dc2aa04a333fe2fe05634fadc8ccc7af",
+      "size": 5469,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/native-clip-tests.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5566478228ad31bbd3cc0c66d66e4954acc43ece",
+      "size": 842,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/native-clip-tests.tap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5acb62cc378a262581618a8299c9fbfbdcfe0031",
+      "size": 9855,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/node-tests-attempt1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acdbacf0407586d4dcce32a4a106fabed14e03c6",
+      "size": 2317,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/node-tests-attempt1.tap",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60ad85a1dc0863a3affe216c059b2726ba1bd64b",
+      "size": 70167,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/node-tests-before-native-clip.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d336179a72fb745fdc89bd97dafef0f692f1b791",
+      "size": 1715,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/node-tests.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef2155574d6c3d9d1296e6b989035c3b98d99786",
+      "size": 1989,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/source-recovery-tests.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c9b8b6ebf8882dbf71057b103ee852b7f746db5",
+      "size": 5575,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/typescript-attempt1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68e4d570135f3df669373976ffdcc21a792abf37",
+      "size": 587,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/typescript-attempt1.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca046286363a9926f8ea5c666776dc21e5462245",
+      "size": 197,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/typescript-before-native-clip.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c72781f654e304227d1dfb963e3206a3a7096995",
+      "size": 517,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/typescript-before-native-clip.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/typescript.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce92d66aa188f4459e88a8c9085d4da8e5d88500",
+      "size": 554,
+      "status": "A"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification/typescript.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "status": "A"
+    },
+    {
+      "path": "scripts/audit-modular-recovery-v258.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa454f050ef941b65ae8420f656608beb86a3a17",
+      "size": 5409,
+      "status": "M"
+    },
+    {
+      "path": "scripts/qa-equipment-readiness-v259.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "496f8547d22a62de8259a9510f394623effcd494",
+      "size": 17366,
+      "status": "A"
+    },
+    {
+      "path": "scripts/qa-knee-depth-v259-probe.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8b5ec46a42febd9c4ccc062de372d8b554dd8dd",
+      "size": 15184,
+      "status": "A"
+    },
+    {
+      "path": "scripts/qa-official-equipment-v258.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70ade57e447a0f7002d57385a0968ab41daf9c8e",
+      "size": 15583,
+      "status": "M"
+    },
+    {
+      "path": "tests/browser/equipment-readiness-v259.fixture.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b7d89f0a5aa5134e761e48d49a4fd4036fb818d",
+      "size": 3201,
+      "status": "A"
+    },
+    {
+      "path": "tests/golden-angel-mounted-preload-v252.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0378ff6ecf8630b98e83a9c5e65f25a950a600e6",
+      "size": 19228,
+      "status": "M"
+    },
+    {
+      "path": "tests/golden-angel-scabbard-render-v252.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8db2ad1d247062d9a869e51dbbc9b3690cfe5ef7",
+      "size": 23026,
+      "status": "M"
+    },
+    {
+      "path": "tests/hunter-city-caster-catalogue-v259.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90ea980b4c7bf7d34b85b6072157959890e09449",
+      "size": 5564,
+      "status": "A"
+    },
+    {
+      "path": "tests/hunter-equipment-hunt-integration-v258.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "253135026697716f4536509239e5d9f9f675adf7",
+      "size": 21285,
+      "status": "M"
+    },
+    {
+      "path": "tests/hunter-equipment-traversal-v258.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83b4c901b9081d0638defec572cb36e2c44af1c5",
+      "size": 9803,
+      "status": "M"
+    },
+    {
+      "path": "tests/hunter-image-recovery-v258.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2c896a56f20f5c7ca12950fad54543d7546cdae",
+      "size": 13151,
+      "status": "M"
+    },
+    {
+      "path": "tests/hunter-knee-guards-v259.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b29c3b1382b441b54b93c1a62312468898656e6",
+      "size": 13248,
+      "status": "A"
+    },
+    {
+      "path": "tests/hunter-native-hand-clip-v259.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "218490e833f76d5c890c174b8568daad6b5efe3f",
+      "size": 3374,
+      "status": "A"
+    },
+    {
+      "path": "tests/hunter-official-arsenal-v251.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51fb9525d5c7316c3a4c951df82b8c64a636a3dc",
+      "size": 12321,
+      "status": "M"
+    },
+    {
+      "path": "tests/mounted-attached-equipment-v259.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c5c7e1c91ae2b884cfb16e365ae9ca0f463b3a6",
+      "size": 5152,
+      "status": "A"
+    },
+    {
+      "path": "tests/official-equipment-v258.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8d8324ddb93740384877a19dec0171274066194",
+      "size": 19089,
+      "status": "M"
+    },
+    {
+      "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a418bf75a13a85ff1ffea72baa7240bb0a73d7c",
+      "size": 69268,
+      "status": "M"
+    }
+  ],
+  "createdTrees": [
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-42-49-281Z",
+      "sha": "7395aaae410527b312fca903209124e9cfb210b8"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-49-04-725Z",
+      "sha": "98a3be8c56f6b9afde69c5190dde008372b3fcd5"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-48-02-844Z",
+      "sha": "e446e79a1dc9cf2bb0accb988ebc30010ed56e32"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T09-50-21-875Z",
+      "sha": "4d8edc2f88cc5d173398de23c315343bb4d3156d"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts/2026-12-10T10-02-45-431Z",
+      "sha": "7f3cc5292cbf8872fc271c20939a6eb5b2396161"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-53-02-299Z",
+      "sha": "d0b8e8c661bfcff551082a7a3beae5a592891a42"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T09-50-54-195Z",
+      "sha": "465c68a4046a8525f812e70555eb749256da54ed"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts/2026-12-10T10-03-15-346Z",
+      "sha": "19128ebb8cd132681ec239d261d2383032a104ff"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-49-150Z",
+      "sha": "7da7d3f59e871ee1d239a015b2180304931246cc"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-55-05-431Z",
+      "sha": "b41de1b88421233609a12c5134677392deb424be"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts/2026-12-10T09-53-56-596Z",
+      "sha": "57680d5c6d02d9bd5974baafa8ac0664e3edf950"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness/attempts",
+      "sha": "323c1b7fcaca3ff0bf4e05e945a8527b9d081399"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment/attempts",
+      "sha": "2959a2c8972061eb126ce69a6133f407a80a0506"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe/attempts",
+      "sha": "964682bfa4b9d74a25073ee1c199b3ba9e370870"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/equipment-readiness",
+      "sha": "4d83dfe8c95b96cfd2e0e2f0090fd8cc01b9f202"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/official-equipment",
+      "sha": "fc5b042e89725a5bbb000fd7a1c75829751fe278"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/native-hand-clips",
+      "sha": "df4592ef0c36da154f8a96817126fe7e104d1cd1"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/mounted-ownership",
+      "sha": "dda9b219471c84e8924dc7c768039d0b0a9d2509"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-depth-probe",
+      "sha": "b9fdd6a87673d664dfd492f728b199e7ca0aa3b3"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/verification",
+      "sha": "f2e87567e3f24d8cea6006f48173ad95021e31b8"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/knee-guards",
+      "sha": "d7e1270b13d52a5f3995b7c4e21f04e88c9b00ae"
+    },
+    {
+      "path": "production/freeroam-continuation-v259/catalogue",
+      "sha": "7e7dcb92e80d9f8917023cd4943177d6031d021d"
+    },
+    {
+      "path": "app/game/systems",
+      "sha": "9d085e4d2ec6603a9234bfcebc5079d27e8d34c5"
+    },
+    {
+      "path": "app/game/data",
+      "sha": "bb7c0e019ea3d2bf90e707cc13d6c2c60e490592"
+    },
+    {
+      "path": "production/freeroam-continuation-v259",
+      "sha": "98d90e7e91947938a2748d3f0fc578d82858261d"
+    },
+    {
+      "path": "tests/browser",
+      "sha": "9b74b834985e4dcfe8d4e687da2d155f06c46681"
+    },
+    {
+      "path": "app/game",
+      "sha": "b413a2ead96e77ca1d2e74e81fd334e16e985311"
+    },
+    {
+      "path": "production",
+      "sha": "a98d09cd7363115471d05890d0e959862b28e7be"
+    },
+    {
+      "path": "scripts",
+      "sha": "8a8bac82201b40e3e1f4fedc68b5536288c14dcb"
+    },
+    {
+      "path": "tests",
+      "sha": "1bda65adf434da17cb115c4faad85ba22d1dd0e2"
+    },
+    {
+      "path": "docs",
+      "sha": "ee76ea54824c4559949ddf831c5edc45d78e98f3"
+    },
+    {
+      "path": "app",
+      "sha": "b1a2e3201428473b72f6db06decf167e1aff4e10"
+    },
+    {
+      "path": "",
+      "sha": "34b5650910d262817411a2ce005eeb7393628b1d"
+    }
+  ],
+  "pullRequestTitle": "Personnages modulaires V258–V259 : genouillères, équipements et reprise des sprites"
+}

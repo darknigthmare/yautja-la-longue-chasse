@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: projection and repeated snapshots never change trial, orders, health or clocks
+ok 1 - projection and repeated snapshots never change trial, orders, health or clocks
+  ---
+  duration_ms: 181.510615
+  type: 'test'
+  ...
+# Subtest: a hidden opponent supplies no live damage, position or witness view
+ok 2 - a hidden opponent supplies no live damage, position or witness view
+  ---
+  duration_ms: 144.362714
+  type: 'test'
+  ...
+# Subtest: a witness must share the direct view, and changing cover does not invent a testimony
+ok 3 - a witness must share the direct view, and changing cover does not invent a testimony
+  ---
+  duration_ms: 99.911716
+  type: 'test'
+  ...
+# Subtest: the first strike freezes an insufficient observation instead of offering a late repair
+ok 4 - the first strike freezes an insufficient observation instead of offering a late repair
+  ---
+  duration_ms: 102.736505
+  type: 'test'
+  ...
+# Subtest: a new visible viable opponent replaces the incomplete old kill in the displayed progress
+ok 5 - a new visible viable opponent replaces the incomplete old kill in the displayed progress
+  ---
+  duration_ms: 115.956081
+  type: 'test'
+  ...
+# Subtest: an unwitnessed lethal hit remains unattested when the witness later comes back
+ok 6 - an unwitnessed lethal hit remains unattested when the witness later comes back
+  ---
+  duration_ms: 126.772071
+  type: 'test'
+  ...
+# Subtest: an opponent over-assisted by the mentor is explained without lowering the personal share
+ok 7 - an opponent over-assisted by the mentor is explained without lowering the personal share
+  ---
+  duration_ms: 107.823062
+  type: 'test'
+  ...
+# Subtest: 49.9 percent personal damage is never rendered as an attained 50 percent
+ok 8 - 49.9 percent personal damage is never rendered as an attained 50 percent
+  ---
+  duration_ms: 210.515946
+  type: 'test'
+  ...
+# Subtest: care guidance uses the real Medicomp range, charges and line of sight
+ok 9 - care guidance uses the real Medicomp range, charges and line of sight
+  ---
+  duration_ms: 130.161325
+  type: 'test'
+  ...
+# Subtest: lost companions, a foreign run and a different mission never promise an available recognition
+ok 10 - lost companions, a foreign run and a different mission never promise an available recognition
+  ---
+  duration_ms: 129.136719
+  type: 'test'
+  ...
+# Subtest: a witness injured after seeing the kill keeps his testimony through actual stabilization
+ok 11 - a witness injured after seeing the kill keeps his testimony through actual stabilization
+  ---
+  duration_ms: 112.240687
+  type: 'test'
+  ...
+# Subtest: tests/apprentice-twenty-v7.test.mjs
+not ok 2 - tests/apprentice-twenty-v7.test.mjs
+  ---
+  duration_ms: 17675.009048
+  type: 'test'
+  location: '/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/apprentice-twenty-v7.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21842.918657

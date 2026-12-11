@@ -1,0 +1,52 @@
+{
+  "recordedAtUtc": "2026-12-10T14:06:06.184101+00:00",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--module",
+        "ESNext",
+        "--moduleResolution",
+        "Bundler",
+        "--lib",
+        "ES2023,DOM",
+        "--allowImportingTsExtensions",
+        "--skipLibCheck",
+        "app/game/systems/sceneAudio.ts",
+        "app/game/systems/yautjaVocalAudio.ts"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "app/game/systems/sceneAudio.ts",
+        "app/game/systems/yautjaVocalAudio.ts",
+        "app/game/isles/islesRemoteAudioV270.ts",
+        "tests/yautja-live-mask-v283.test.mjs",
+        "tests/yautja-vocal-restoration.test.mjs",
+        "scripts/qa-yautja-live-mask-v283.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "sources": {
+    "app/game/systems/sceneAudio.ts": "4d3be365bf86de3a81b8425f95a8251b9c5439d36ffc36193b8935d4c3d06c49",
+    "app/game/systems/yautjaVocalAudio.ts": "a449674f6ece43f4afe5bd18fae187def6442a8552a702e4532470bca6c47782",
+    "app/game/isles/islesRemoteAudioV270.ts": "4b847bed23ae53255a63a600ca672180b5ea0b12255e8b1c95edfcbe48a55f8b",
+    "tests/yautja-live-mask-v283.test.mjs": "9ddf1d5bdcd68e46c4de0d58a8a968f07f95ec7d77f807a82679a5d14e694002",
+    "tests/yautja-vocal-restoration.test.mjs": "9d226d74f217774a639f33e8f43908c9682a010daf2f6b5d8a793f61b02e627b",
+    "scripts/qa-yautja-live-mask-v283.mjs": "3f4e25ab77b632389b27d3b34f2098d5c2826fbd13ae5702194d647c7fa84bee"
+  },
+  "limits": "Strict TypeScript scope is the two core audio modules, not a global TypeScript/build result. Remote dispatcher is bundled and behavior tested, and linted."
+}

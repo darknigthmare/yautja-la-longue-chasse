@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "lot": "phg-arsenal-v280-revisions",
+  "scope": "Visual revisions of existing equipment identities; historical native images and generation receipts remain unchanged.",
+  "revisions": [
+    {
+      "modelId": "elder-sword-phg",
+      "previousAssetId": "elder-sword-phg",
+      "baseEntry": {
+        "id": "elder-sword-phg",
+        "label": "PHG — Elder Sword",
+        "family": "sword",
+        "character": "Predator (PHG)",
+        "binding": {
+          "kind": "weapon",
+          "id": "sword"
+        },
+        "referenceIds": [
+          "v275-elder-sword-phg-reference"
+        ],
+        "sourceUrls": [
+          "https://forum.predator.illfonic.com/uploads/default/original/2X/f/f357dab2e35247f0b5984b675ccb8939436bab0b.png"
+        ],
+        "defaultAssetId": "elder-sword-phg",
+        "visuals": [
+          {
+            "assetId": "elder-sword-phg",
+            "role": "main",
+            "state": "default"
+          }
+        ],
+        "grouping": "single-component",
+        "note": "Identité Elder Sword de PHG. Profil reconstitué depuis une petite icône ; matériaux et gravures interprétés. Ne remplace pas l’épée Golden Angel et n’atteste pas l’équipement d’un personnage de film.",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "balanceSource": "la-longue-chasse-game-design"
+      },
+      "asset": {
+        "id": "elder-sword-phg-v280",
+        "src": "/assets/produced-arsenal/elder-sword-phg-v280.png",
+        "width": 2172,
+        "height": 724,
+        "bounds": {
+          "x": 40,
+          "y": 266,
+          "width": 2082,
+          "height": 185
+        },
+        "pivot": {
+          "x": 335,
+          "y": 340
+        },
+        "pivotStatus": "inspected-native-working-grip-v280",
+        "registration": {
+          "anchor": "hand-grip",
+          "rigPivot": {
+            "x": 218,
+            "y": 229
+          },
+          "longSideRigPx": 150,
+          "rotationDegrees": -70,
+          "status": "working-placement"
+        },
+        "sha256": "259750797d8e0ffef7e560f9b6a6aa2a7c5b4a62ce1b5078acde4ef77e04d138",
+        "bytes": 626248,
+        "referenceIds": [
+          "phg-elder-sword-musaab-shukri-primary-v280"
+        ],
+        "sourceUrls": [
+          "https://musaabalazawi.artstation.com/projects/e0OBaG",
+          "https://cdnb.artstation.com/p/assets/images/images/026/597/555/large/musaab-shukri-1.jpg?1589212806",
+          "https://cdnb.artstation.com/p/assets/images/images/026/597/779/large/musaab-shukri-2.jpg?1589213185"
+        ],
+        "revisionOf": "elder-sword-phg",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      "referenceIds": [
+        "phg-elder-sword-musaab-shukri-primary-v280"
+      ],
+      "sourceUrls": [
+        "https://musaabalazawi.artstation.com/projects/e0OBaG",
+        "https://cdnb.artstation.com/p/assets/images/images/026/597/555/large/musaab-shukri-1.jpg?1589212806",
+        "https://cdnb.artstation.com/p/assets/images/images/026/597/779/large/musaab-shukri-2.jpg?1589213185"
+      ],
+      "note": "Elder Sword de PHG, révision visuelle V280 d’après deux rendus de production de Musaab Shukri : tissu beige, acier sans glyphes ajoutés, encoches reprises. Identité, équipement requis et réglages de combat conservés. Les rendus de présentation ne donnent pas de dimensions physiques ni de certification 1:1."
+    },
+    {
+      "modelId": "war-club-phg",
+      "previousAssetId": "war-club-phg",
+      "baseEntry": {
+        "id": "war-club-phg",
+        "label": "War Club — modèle standard PHG",
+        "family": "heavy-melee",
+        "character": "Hunter",
+        "binding": {
+          "kind": "weapon",
+          "id": "heavy-melee"
+        },
+        "referenceIds": [
+          "war-club-phg-reference"
+        ],
+        "sourceUrls": [
+          "https://forum.predator.illfonic.com/t/patch-notes-1-13/11296",
+          "https://forum.predator.illfonic.com/t/hook-is-still-lock-for-me/25552",
+          "https://forum.predator.illfonic.com/uploads/default/original/3X/1/8/1882961560baf1624afc73d89f26baa388068229.jpeg"
+        ],
+        "defaultAssetId": "war-club-phg",
+        "visuals": [
+          {
+            "assetId": "war-club-phg",
+            "role": "main",
+            "state": "default"
+          }
+        ],
+        "grouping": "Arme distincte ; les pièces articulées partagent son identité et son échelle.",
+        "note": "Modèle standard distinct du Hook. Référence complète issue d’une capture du jeu publiée par un joueur sur le forum officiel. Reprojection et face cachée non certifiées ; pièces fixes faute de preuve d’un mouvement interne.",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "balanceSource": "la-longue-chasse-game-design"
+      },
+      "asset": {
+        "id": "war-club-phg-v280",
+        "src": "/assets/produced-arsenal/war-club-phg-v280.png",
+        "width": 1774,
+        "height": 887,
+        "bounds": {
+          "x": 37,
+          "y": 80,
+          "width": 1695,
+          "height": 729
+        },
+        "pivot": {
+          "x": 535,
+          "y": 650
+        },
+        "pivotStatus": "inspected-native-working-grip-v280",
+        "registration": {
+          "anchor": "hand-grip",
+          "rigPivot": {
+            "x": 218,
+            "y": 229
+          },
+          "longSideRigPx": 155,
+          "rotationDegrees": -70,
+          "status": "working-placement"
+        },
+        "sha256": "90a471ef2149c5028bcbf6751b6a681a49a70db30a56aed8f63cedf3f58ef381",
+        "bytes": 1105098,
+        "referenceIds": [
+          "phg-war-club-ophion-primary-v280"
+        ],
+        "sourceUrls": [
+          "https://ophionstudios.artstation.com/projects/ob43oB",
+          "https://cdnb.artstation.com/p/assets/images/images/077/425/359/4k/ophion-studios-warclub-thecnical-01.jpg?1719414771"
+        ],
+        "revisionOf": "war-club-phg",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      "referenceIds": [
+        "phg-war-club-ophion-primary-v280"
+      ],
+      "sourceUrls": [
+        "https://ophionstudios.artstation.com/projects/ob43oB",
+        "https://cdnb.artstation.com/p/assets/images/images/077/425/359/4k/ophion-studios-warclub-thecnical-01.jpg?1719414771"
+      ],
+      "note": "War Club standard PHG, révision visuelle V280 d’après les deux faces publiées par Ophion Studios, créateur de l’arme. Poignée organique, crochets et ouvertures repris ; voyants rouges non présents dans ces références retirés. Sprite natif généré sans retouche de pixels. Reprojection 2D et échelle de jeu non certifiées 1:1 ; modèle distinct du Hook."
+    },
+    {
+      "modelId": "feral-crossbolt-gun-phg",
+      "previousAssetId": "feral-crossbolt-gun-phg",
+      "baseEntry": {
+        "id": "feral-crossbolt-gun-phg",
+        "label": "Feral PHG — Crossbolt Gun",
+        "family": "spear-gun",
+        "character": "Feral (PHG)",
+        "binding": {
+          "kind": "weapon",
+          "id": "spear-gun"
+        },
+        "referenceIds": [
+          "v275-feral-crossbolt-gun-phg-reference"
+        ],
+        "sourceUrls": [
+          "https://forum.predator.illfonic.com/uploads/default/original/3X/7/6/76d1b2b8944eddf7bbf1e15b84e1db82dbfed04e.jpeg"
+        ],
+        "defaultAssetId": "feral-crossbolt-gun-phg",
+        "visuals": [
+          {
+            "assetId": "feral-crossbolt-gun-phg",
+            "role": "main",
+            "state": "default"
+          }
+        ],
+        "grouping": "single-component",
+        "note": "Crossbolt Gun de PHG reconstitué depuis sa vue de jeu, sans projectile flottant intégré au PNG. Identité séparée du lance-projectiles Feral NECA ; guidage et caractéristiques numériques relèvent de La Longue Chasse.",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "balanceSource": "la-longue-chasse-game-design"
+      },
+      "asset": {
+        "id": "feral-crossbolt-gun-phg-v280",
+        "src": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+        "width": 2172,
+        "height": 724,
+        "bounds": {
+          "x": 59,
+          "y": 155,
+          "width": 2059,
+          "height": 397
+        },
+        "pivot": {
+          "x": 300,
+          "y": 400
+        },
+        "pivotStatus": "inspected-native-working-grip-v280",
+        "muzzle": {
+          "x": 2115,
+          "y": 260
+        },
+        "registration": {
+          "anchor": "hand-grip",
+          "rigPivot": {
+            "x": 218,
+            "y": 229
+          },
+          "longSideRigPx": 125,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        },
+        "sha256": "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4",
+        "bytes": 913133,
+        "referenceIds": [
+          "phg-feral-crossbolt-official-v280"
+        ],
+        "sourceUrls": [
+          "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+          "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_7798b489ba651877473e4dd6cb0df44cfa6868c2.1920x1080.jpg?t=1764096521",
+          "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_ad282e3c37b7edaf1bf4ec8c4005d8839b8e502d.1920x1080.jpg?t=1764096521",
+          "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_54e75ac6e8eb37c3a8181a31fadab44e82dbb8a9.1920x1080.jpg?t=1764096521"
+        ],
+        "revisionOf": "feral-crossbolt-gun-phg",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      "referenceIds": [
+        "phg-feral-crossbolt-official-v280"
+      ],
+      "sourceUrls": [
+        "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_7798b489ba651877473e4dd6cb0df44cfa6868c2.1920x1080.jpg?t=1764096521",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_ad282e3c37b7edaf1bf4ec8c4005d8839b8e502d.1920x1080.jpg?t=1764096521",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_54e75ac6e8eb37c3a8181a31fadab44e82dbb8a9.1920x1080.jpg?t=1764096521"
+      ],
+      "note": "Crossbolt Feral de PHG, profil visible repris d’après trois captures officielles Steam. Boîtier circulaire sombre, trois voyants rouges et rail allongé ; panneau blanc doré ornemental non étayé retiré. La poignée partiellement masquée, la face cachée, le chargement et la projection restent reconstruits ou non documentés. Lanceur vide, projectile séparé non certifié. Aucun changement de munition, portée ou famille ; muzzle et prise mesurés dans le nouveau PNG natif. Le départ du trait est placé au-dessus du rail, conformément aux vues de tir, et reste un calage 2D du projet."
+    }
+  ]
+}

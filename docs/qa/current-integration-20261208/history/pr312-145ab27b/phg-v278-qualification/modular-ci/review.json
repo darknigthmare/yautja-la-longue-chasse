@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_CI_LOG_REVIEW_PASS",
+  "reviewedAtUtc": "2026-12-10T08:40:34.809Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b",
+  "workflowRunId": 48503918686,
+  "workflowRunAttempt": 1,
+  "event": "pull_request",
+  "jobId": 149004836241,
+  "workflowConclusion": "success",
+  "jobConclusion": "success",
+  "jobName": "weapon-runtime",
+  "startedAt": "2026-12-10T08:33:44Z",
+  "completedAt": "2026-12-10T08:39:09Z",
+  "sourceVerifiedBy": [
+    "Workflow run head_sha",
+    "Job head_sha",
+    "Checkout log HEAD is now at 648a1208"
+  ],
+  "allFourJobConclusions": [
+    {
+      "id": 149004835893,
+      "name": "PHG device programming and recovery in native HuntCanvas",
+      "conclusion": "success",
+      "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b"
+    },
+    {
+      "id": 149004836165,
+      "name": "The Isles V277 native receiver",
+      "conclusion": "success",
+      "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b"
+    },
+    {
+      "id": 149004836241,
+      "name": "weapon-runtime",
+      "conclusion": "success",
+      "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b"
+    },
+    {
+      "id": 149004836257,
+      "name": "The Isles V277 native multiclient",
+      "conclusion": "success",
+      "sourceCommit": "648a12082152edb9309630912ac0dfdde391e50b"
+    }
+  ],
+  "typecheck": {
+    "status": "PASS",
+    "scope": "Combat and arsenal UI dependency graphs in separate TypeScript processes; not a claim of full application typing from this job.",
+    "targets": [
+      "hunt",
+      "ui"
+    ],
+    "diagnosticsObserved": 0
+  },
+  "lint": {
+    "status": "PASS",
+    "maxWarnings": 0,
+    "scope": "Changed PHG continuation and campaign integration source/tests/QA listed verbatim in raw log."
+  },
+  "testGroups": [
+    {
+      "name": "Model mechanics, native combat, checkpoints, rendering and ownership",
+      "tests": 231,
+      "pass": 231,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "Scout orders, hounds, field gadgets and native support saves",
+      "tests": 199,
+      "pass": 199,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "PHG mimicry, durable programmes, thermal payloads and campaign writes",
+      "tests": 227,
+      "pass": 227,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "name": "Isles scheduler and cancellation",
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "totals": {
+    "tests": 672,
+    "pass": 672,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "otherSuccessfulSteps": [
+    "Native catalogue previews",
+    "Generated gameplay register matches production code",
+    "Portable native arsenal export",
+    "Portable package artifact upload"
+  ],
+  "noLocalTestsRun": true,
+  "noRepositoryFilesEdited": true,
+  "limits": [
+    "This review reads existing CI metadata and logs; it does not rerun tests.",
+    "The other three jobs' success is established by metadata here; their detailed browser/audio reports are reviewed separately by root.",
+    "No complete-campaign, artistic 1:1, new admission-commit qualification or deployment claim."
+  ]
+}

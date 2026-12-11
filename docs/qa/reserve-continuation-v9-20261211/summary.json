@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "kind": "reserve-continuation-v9-local-evidence",
+  "assembledAt": "2026-12-11T11:01:45.875805Z",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 314,
+  "branch": "codex/reserve-loadout-deployment-20261210",
+  "source": {
+    "publishedCommit": "b1b95cb70b925251f4edcd374646c47f3459d24c",
+    "publishedTree": "fc26bb1f4bf7d6ce7a01237b5dec82a4365343d3",
+    "browserRecordedBaseCommit": "d51d165e76fbd6731d8d6d38e4ee7270bc70e909",
+    "binding": "1129 exact published blobs independently match all final browser source and asset hashes; raw report gitHead remains the original sparse asset base."
+  },
+  "browser": {
+    "status": "passed",
+    "startedAt": "2026-12-11T10:51:21.341Z",
+    "finishedAt": "2026-12-11T10:53:18.051Z",
+    "timezoneForDisplay": "Europe/Paris",
+    "browser": "Chromium",
+    "browserVersion": "158.0.8127.0",
+    "checks": 23,
+    "screenshots": 13,
+    "canvasPngs": 3,
+    "viewportJpegs": 10,
+    "scenarios": [
+      "desktop-jaguar-native-capture-recapture",
+      "mobile-delayed-optional-jaguar",
+      "desktop-missing-optional-jaguar",
+      "desktop-missing-required-terrain"
+    ],
+    "scope": "Isolated production capture panel, HuntCanvas, stasis console and Reserve field with canonical reducers/writer. Real net, securing, boarding, deployment, reload, recapture and ship return. GameClient navigation is not mounted. Network faults alter delivery only; observers return copies and the pilot sends ordinary controls.",
+    "fixture": {
+      "source": "isles-fauna-v1",
+      "definitionId": "jaguar",
+      "marine": {
+        "source": "isles-fauna-v1",
+        "definitionId": "requin"
+      },
+      "flying": {
+        "source": "isles-fauna-v1",
+        "definitionId": "aigle"
+      },
+      "note": "Rank, past hunts and an owned netgun are declared prerequisites. Clan foundation and personal ship acquisition use their real reducers. All capture, restraint, securing and boarding inputs are played by the native Canvas engine; no body position, health, restraint, receipt or counter is injected. V9 selects the exact native Isles jaguar profile. Optional art faults affect network requests only."
+    },
+    "captureFormats": {
+      "page": "JPEG of actual viewport",
+      "canvas": "PNG export of untouched native Canvas pixels under the DOM pause dialog"
+    },
+    "exceptions": 0,
+    "unexpectedMissing": 0,
+    "deliberateFaultRecords": 14,
+    "changedSources": [],
+    "changedAssets": [],
+    "assetFailures": [],
+    "rawReport": {
+      "file": "report.json",
+      "bytes": 156526,
+      "sha256": "9c38f509e0b31c298949540d16edc065e9cee81fb1f6898c1bec420098da61c8"
+    }
+  },
+  "byteVerification": {
+    "browserSources": 973,
+    "browserAssets": 156,
+    "distinctPublishedPaths": 1129,
+    "worktreeAssetOrigins": 154,
+    "exactBaseGitAssetOrigins": 2,
+    "sourceBytes": 21353141,
+    "assetBytes": 41127555,
+    "mismatches": 0
+  },
+  "quality": {
+    "regressions": {
+      "argv": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-concurrency=1",
+        "tests/reserve-isles-native-art-v9.test.mjs",
+        "tests/reserve-required-assets-v9.test.mjs",
+        "tests/reserve-capture-native-preload-v9.test.mjs",
+        "tests/reserve-hunt-art-canvas-v5.test.mjs",
+        "tests/reserve-hunt-art-presentation-v5.test.mjs",
+        "tests/reserve-hunt-renderer-v1.test.mjs",
+        "tests/reserve-hunt-renderer-v2.test.mjs",
+        "tests/reserve-hunt-deployment-renderer-v1.test.mjs",
+        "tests/reserve-capture-catalogue-v2.test.mjs",
+        "tests/reserve-capture-panel-renderer-v2.test.mjs",
+        "tests/reserve-hunt-deployment-native-bounds-v9.test.mjs",
+        "tests/reserve-hunt-deployment-composition-v2.test.mjs"
+      ],
+      "stdoutAndStderr": "outputs/reserve-native-v9-local/regressions-final.log",
+      "exitCode": 0,
+      "observedSession": 88376,
+      "tests": 119,
+      "passed": 119,
+      "failed": 0,
+      "durationMs": 83020.967775
+    },
+    "types": {
+      "argv": [
+        "node",
+        "--max-old-space-size=3072",
+        "scripts/check-reserve-continuation-v9-types.mjs",
+        "outputs/reserve-native-v9-local/types-final.json"
+      ],
+      "stdoutAndStderr": "outputs/reserve-native-v9-local/types-final.log",
+      "exitCode": 0,
+      "observedSession": 3770,
+      "status": "PASS_SCOPED",
+      "semanticAndSyntacticTargets": 14,
+      "resolvedInputs": 1638
+    },
+    "lint": {
+      "argv": [
+        "node_modules/.bin/eslint",
+        "app/dev/recent-additions.ts",
+        "app/game/HuntCanvas.tsx",
+        "app/game/ReserveHuntActorArtV5.tsx",
+        "app/game/ReserveHuntCommandV1.tsx",
+        "app/game/ReserveHuntDeploymentSceneV1.tsx",
+        "app/game/ReserveHuntFieldV1.tsx",
+        "app/game/ReserveHuntFieldV2.tsx",
+        "app/game/systems/reserveCaptureCatalogueV2.ts",
+        "app/game/systems/reserveHuntArtCanvasV5.ts",
+        "app/game/systems/reserveHuntArtPresentationV5.ts",
+        "app/game/systems/reserveHuntCatalogueV1.ts",
+        "app/game/systems/reserveHuntRequiredAssetsV9.ts",
+        "app/game/systems/reserveIslesNativeArtV9.ts",
+        "scripts/check-reserve-continuation-v9-types.mjs",
+        "scripts/qa-reserve-hybrid-browser.mjs",
+        "scripts/qa-reserve-native-models-browser-v9.mjs",
+        "scripts/render-reserve-isles-native-v9.mjs",
+        "tests/browser/reserve-native-models-v9.fixture.tsx",
+        "tests/reserve-capture-catalogue-v2.test.mjs",
+        "tests/reserve-capture-native-preload-v9.test.mjs",
+        "tests/reserve-capture-panel-renderer-v2.test.mjs",
+        "tests/reserve-hunt-deployment-native-bounds-v9.test.mjs",
+        "tests/reserve-hunt-renderer-v1.test.mjs",
+        "tests/reserve-isles-native-art-v9.test.mjs",
+        "tests/reserve-required-assets-v9.test.mjs"
+      ],
+      "invocation": "Python subprocess with the exact listed arguments",
+      "stdoutAndStderr": "outputs/reserve-native-v9-local/lint-final.log",
+      "exitCode": 0,
+      "observedSession": 17012,
+      "targets": 25,
+      "note": "The archived output contains one Babel styling deoptimisation note for the large HuntCanvas source; no ESLint diagnostic."
+    },
+    "nativeExport": {
+      "argv": [
+        "node",
+        "scripts/render-reserve-isles-native-v9.mjs",
+        "--check"
+      ],
+      "stdoutAndStderr": "outputs/reserve-native-v9-local/native-export-check.log",
+      "exitCode": 0,
+      "status": "PASS",
+      "models": 8,
+      "views": 16
+    },
+    "typeResolvedInputHashesVerified": 1638,
+    "typeConfigHashesVerified": 6,
+    "lintCurrentSourcesMatchedPublishedCommit": 25
+  },
+  "nativeArt": {
+    "models": 8,
+    "projections": 16,
+    "exactProfiles": 11,
+    "pngBytes": 1824584,
+    "status": "human-review-pending",
+    "sourceSkins": 0,
+    "sourceAnimations": 0,
+    "openWork": [
+      "locomotion cycles",
+      "attack and impact poses",
+      "dedicated living restraint and stasis poses",
+      "fall and death poses",
+      "human artistic review"
+    ],
+    "verification": "24 source/export files match manifest, worktree and published commit; 8 source GLBs also match the exact V8 base."
+  },
+  "quarterBoundsRegression": {
+    "scope": "SSR renderer plus independent decoded PNG source pixel/affine geometry checks, not browser pixel measurement",
+    "world": "vharuun",
+    "dropZone": "near",
+    "animals": 8,
+    "tick": 295,
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "coveredSourceAlphaPixelsBefore": 302,
+    "coveredOpaqueSourcePixelsBefore": 224,
+    "coveredSourceAlphaPixelsAfter": 0,
+    "test": "tests/reserve-hunt-deployment-native-bounds-v9.test.mjs",
+    "invariants": [
+      "ground origin and body rendering retained",
+      "source transport pivot retained",
+      "state and next simulation tick unchanged"
+    ]
+  },
+  "previousAttempts": [
+    {
+      "name": "attempt1",
+      "status": "failed",
+      "startedAt": "2026-12-11T10:40:14.936Z",
+      "finishedAt": "2026-12-11T10:41:28.237Z",
+      "checks": 1,
+      "listedScreenshots": 0,
+      "failure": {
+        "message": "page.waitForFunction: Timeout 60000ms exceeded.",
+        "stack": "page.waitForFunction: Timeout 60000ms exceeded.\n    at nativeReady (/workspace/scratch/a066ff818ccd/yautja-reserve/scripts/qa-reserve-native-models-browser-v9.mjs:170:14)\n    at /workspace/scratch/a066ff818ccd/yautja-reserve/scripts/qa-reserve-native-models-browser-v9.mjs:332:73"
+      },
+      "sourcePathsDifferentFromFinal": [
+        "scripts/qa-reserve-native-models-browser-v9.mjs",
+        "app/game/systems/reserveIslesNativeArtV9.ts",
+        "app/game/HuntCanvas.tsx",
+        "app/game/ReserveHuntDeploymentSceneV1.tsx",
+        "tests/browser/reserve-native-models-v9.fixture.tsx"
+      ],
+      "reportArchivePath": "outputs/reserve-native-models-v9-attempt1/report.json",
+      "logArchivePath": "execution-logs/reserve-native-v9-attempt1.log"
+    },
+    {
+      "name": "attempt2",
+      "status": "failed",
+      "startedAt": "2026-12-11T10:43:49.025Z",
+      "finishedAt": "2026-12-11T10:45:13.960Z",
+      "checks": 7,
+      "listedScreenshots": 4,
+      "failure": {
+        "message": "page.waitForFunction: Timeout 20000ms exceeded.",
+        "stack": "page.waitForFunction: Timeout 20000ms exceeded.\n    at waitNativeArt (/workspace/scratch/a066ff818ccd/yautja-reserve/scripts/qa-reserve-native-models-browser-v9.mjs:289:14)\n    at /workspace/scratch/a066ff818ccd/yautja-reserve/scripts/qa-reserve-native-models-browser-v9.mjs:371:34"
+      },
+      "sourcePathsDifferentFromFinal": [
+        "scripts/qa-reserve-native-models-browser-v9.mjs",
+        "app/game/systems/reserveIslesNativeArtV9.ts",
+        "app/game/ReserveHuntDeploymentSceneV1.tsx"
+      ],
+      "reportArchivePath": "outputs/reserve-native-models-v9-attempt2/report.json",
+      "logArchivePath": "execution-logs/reserve-native-v9-attempt2.log"
+    },
+    {
+      "name": "attempt3",
+      "status": "passed",
+      "startedAt": "2026-12-11T10:45:58.913Z",
+      "finishedAt": "2026-12-11T10:47:45.279Z",
+      "checks": 23,
+      "listedScreenshots": 13,
+      "failure": null,
+      "sourcePathsDifferentFromFinal": [
+        "scripts/qa-reserve-native-models-browser-v9.mjs",
+        "app/game/systems/reserveIslesNativeArtV9.ts",
+        "app/game/ReserveHuntDeploymentSceneV1.tsx"
+      ],
+      "reportArchivePath": "outputs/reserve-native-models-v9-attempt3/report.json",
+      "logArchivePath": "execution-logs/reserve-native-v9-attempt3.log"
+    }
+  ],
+  "archive": {
+    "file": "reserve-v9-proofs.zip",
+    "bytes": 9510306,
+    "sha256": "d9014ab9b3481aac199cc487fb534e11bff1d0fd7ab6fd2258a99ed3d311ab31",
+    "archiveCrc32": "31957f1b",
+    "members": 70,
+    "uncompressedBytes": 13609499,
+    "allMemberCrcChecked": true,
+    "allMemberSha256Checked": true,
+    "badMember": null
+  },
+  "notEstablished": [
+    "full GameClient navigation",
+    "browser journeys for all eight animal species",
+    "full repository TypeScript diagnostics",
+    "production build",
+    "remote CI result",
+    "official runtime inventory admission",
+    "merge",
+    "deployment",
+    "human art approval",
+    "film-canon fidelity"
+  ]
+}

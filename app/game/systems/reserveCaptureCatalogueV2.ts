@@ -13,6 +13,7 @@ import { HUNT_CREATURE_ART_V242 } from '../homeworldHuntAssetsV242';
 import { LIFE_ENEMIES_V227, SPAWN_CAMPS_V229 } from './openWorldLifeV227';
 import { homeworldYouthFrameV74 } from './homeworldYouthMotionV74';
 import { RESERVE_CAPTURE_EXTENDED_SOURCES_V2 } from './reserveCaptureExtendedSourcesV2';
+import { reserveIslesNativeArtV9 } from './reserveIslesNativeArtV9';
 import type { LifeEnemyV227 } from './openWorldLifeV227';
 import type { HomeworldRegionIdV68 } from './homeworldRegionsV68';
 import type { HuntRoleV242 } from './homeworldHuntsV242';
@@ -53,7 +54,7 @@ export interface ReserveCaptureProfileV2 extends ReservePreyDefinitionV1 {
   nativeModel?: Readonly<ReserveCaptureNativeModelV2>;
   /** Includes controlled SVG transfers of the native procedural fallback. */
   art: ReserveArtV1;
-  nativeVisual: 'distinct-image' | 'distinct-sheet' | 'shared-native-image' | 'shared-native-sheet' | 'shared-native-frame' | 'native-fauna-outline' | 'native-yautja' | 'native-isles-volume';
+  nativeVisual: 'distinct-image' | 'distinct-sheet' | 'shared-native-image' | 'shared-native-sheet' | 'shared-native-frame' | 'native-fauna-outline' | 'native-yautja' | 'native-isles-volume' | 'native-isles-model';
   artGap: string | null;
 }
 const list = (value: string): readonly string[] => Object.freeze(value.trim().split(/\s+/));
@@ -235,7 +236,9 @@ function makeProfile(source: ReserveCaptureSourceV2, definitionId: string, name:
     : nativeVisual === 'native-yautja'
       ? 'Repère procédural de secours du renderer source ; le corps V74 complet demande son cadrage natif.'
       : nativeVisual === 'native-isles-volume'
-        ? 'Projection des volumes procéduraux natifs de The Isles ; la silhouette du modèle GLB spécifique n’est pas reproduite ni validée artistiquement.' : null;
+        ? 'Projection des volumes procéduraux natifs de The Isles ; la silhouette du modèle GLB spécifique n’est pas reproduite ni validée artistiquement.'
+        : nativeVisual === 'native-isles-model'
+          ? 'Deux vues fixes du modèle natif ; cycles de déplacement, attaque, impact, contention, stase et mort encore à produire. Revue artistique humaine en attente.' : null;
   const frozenArt = Object.freeze({ ...art, ...(art.nativeFrame ? { nativeFrame: Object.freeze({ ...art.nativeFrame,
     rect: Object.freeze([...art.nativeFrame.rect]) as readonly [number, number, number, number] }) } : {}) });
   return Object.freeze({ id: reserveDefinitionId, reserveDefinitionId, source, definitionId, name, role, description,
@@ -266,7 +269,9 @@ const ecologyProfiles = [...ECOLOGY_V8_ENEMIES, ...EARTH_FAUNA_V1, ...BADLANDS_F
     : definition.distribution === 'badlands' ? 'Yautja Prime · Côte de Badlands'
       : definition.homePlanetId ? PLANET_NAMES[definition.homePlanetId] : 'Mondes de chasse · espèce itinérante';
   return makeProfile('hunt-ecology-v8', definition.id, definition.name, definition.role, definition.behavior,
-    origin, bodyKind, definition.threat, definition.singleSpriteV1 ? { src: definition.sheetPath, kind: 'image' } : sheet(definition.sheetPath),
+    origin, bodyKind, definition.threat, definition.singleSpriteV1
+      ? { src: definition.sheetPath, kind: 'image', nativeFacing: definition.singleSpriteV1.facing }
+      : { ...sheet(definition.sheetPath), frameWidth: 256, frameHeight: 192, animationFps: runtime.animationFps },
     definition.singleSpriteV1 ? 'distinct-image' : 'distinct-sheet', runtime, eligibility,
     eligibility === 'requires-combat-proof' ? 'Le dossier ne prouve pas un individu armé ; une hostilité effectivement enregistrée est requise.' : '');
 });
@@ -275,7 +280,8 @@ const legacyProfiles = ENEMY_V7_DEFINITIONS.map(definition => {
     : definition.category === 'flora' ? 'flora' : definition.category === 'humanoid' ? 'human'
       : definition.category === 'bad-blood' ? 'yautja' : 'animal';
   return makeProfile('hunt-legacy-v7', definition.id, definition.name, definition.role, definition.behavior,
-    MISSION_ORIGINS[definition.missionId], bodyKind, definition.threat, sheet(definition.sheetPath), 'distinct-sheet',
+    MISSION_ORIGINS[definition.missionId], bodyKind, definition.threat,
+    { ...sheet(definition.sheetPath), frameWidth: 256, frameHeight: 192, animationFps: definition.animationFps }, 'distinct-sheet',
     { width: definition.width, height: definition.height, animationFps: definition.animationFps },
     v7Reviewed.has(definition.id) ? 'eligible' : 'unclassified');
 });
@@ -320,6 +326,16 @@ lifeProfiles.push(lifeProfile({ id: 'pillard-bad-blood', region: 'first-city-rui
   at: { f: 0, side: 0 }, tell: 0, capturable: false }));
 
 const HUNT_ROLES: readonly HuntRoleV242[] = ['guard', 'boss', 'giant', 'world-boss'];
+/** These thirty identities were selectable before their native lifetime
+ * contracts were enforced. Only historical readers may retain those issued
+ * configurations/receipts; this list never authorizes a fresh occurrence. */
+const historicalNamedHuntsV242 = new Set([
+  'ash-marches', 'glass-desert', 'pillar-jungle', 'luminous-marshes', 'storm-chain',
+  'leviathan-coast', 'thermal-caves', 'cold-crown', 'first-city-ruins', 'forbidden-reserve',
+].flatMap(region => ['boss', 'giant', 'world-boss'].map(role => region + '-' + role)));
+export function reserveCaptureHistoricalNamedV242(source: unknown, definitionId: unknown): boolean {
+  return source === 'homeworld-hunt-v242' && typeof definitionId === 'string' && historicalNamedHuntsV242.has(definitionId);
+}
 const huntProfiles = (Object.keys(HUNT_QUARRY) as HomeworldRegionIdV68[]).flatMap(region => HUNT_ROLES.map(role => {
   const source = HUNT_CREATURE_ART_V242[region][role], stats = HUNT_STATS[role];
   const bodyKind: ReserveCaptureBodyKindV2 = region === 'first-city-ruins' && (role === 'giant' || role === 'world-boss') ? 'synthetic'
@@ -329,7 +345,9 @@ const huntProfiles = (Object.keys(HUNT_QUARRY) as HomeworldRegionIdV68[]).flatMa
     'Corps du moteur de chasse régional ; tout contrat exigeant sa mort ferme cette occurrence.',
     'Yautja Prime · ' + REGION_NAMES[region], bodyKind, role === 'guard' ? 2 : role === 'boss' ? 3 : role === 'giant' ? 4 : 5,
     sheet(source.src), 'shared-native-sheet', { radius: stats.radius, maxHealth: stats.hp, eliteMaxHealth: stats.eliteHp,
-      damage: stats.damage, speed: stats.speed, width: stats.radius * 2, height: stats.radius * 2 });
+      damage: stats.damage, speed: stats.speed, width: stats.radius * 2, height: stats.radius * 2 },
+    role === 'guard' ? 'eligible' : 'excluded', role === 'guard' ? ''
+      : `${name} est une identité nommée à trophée unique. Sa mort ou sa neutralisation clôt un contrat régional ; aucun nouveau départ de capture n’est autorisé.`);
 }));
 
 /** Orthographic transfer of buildPrey/buildHuman in islesSceneV1, expressed in
@@ -352,10 +370,14 @@ export function reserveNativeIslesArtV2(kind: 'animal' | 'human', vest = '#5a3a3
   return Object.freeze({ src: 'data:image/svg+xml,' + encodeURIComponent(svg), kind: 'image' });
 }
 const extendedProfiles = RESERVE_CAPTURE_EXTENDED_SOURCES_V2.map(definition => {
-  const art = definition.nativeArt ?? reserveNativeIslesArtV2(definition.bodyKind === 'human' ? 'human' : 'animal',
+  const fallback = definition.nativeArt ?? reserveNativeIslesArtV2(definition.bodyKind === 'human' ? 'human' : 'animal',
     definition.nativeVest, definition.bodyKind !== 'human' || definition.sourcePhysical.damage !== 0);
+  const nativeArt = !definition.nativeArt && definition.bodyKind === 'animal'
+    ? reserveIslesNativeArtV9(definition, fallback) : null;
+  const art = nativeArt ?? fallback;
   const profile = makeProfile(definition.source, definition.definitionId, definition.name, definition.role,
-    definition.description, definition.nativeOrigin, definition.bodyKind, definition.danger, art, definition.nativeVisual,
+    definition.description, definition.nativeOrigin, definition.bodyKind, definition.danger, art,
+    nativeArt ? 'native-isles-model' : definition.nativeVisual,
     definition.sourcePhysical, definition.eligibility, definition.reason, definition.reserveTransport);
   return definition.nativeModel ? Object.freeze({ ...profile, nativeModel: Object.freeze({ ...definition.nativeModel }) }) : profile;
 });

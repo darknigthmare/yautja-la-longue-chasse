@@ -6,6 +6,19 @@
   padding: 10px 0;
 }
 
+.firstPersonCanvasV1 { height: min(72svh, 760px) !important; aspect-ratio: auto !important; object-fit: fill; }
+.firstPersonNativePanelsV1 { border: 1px solid #769e8e66; border-radius: 6px; background: #101f18; }
+.firstPersonNativePanelsV1 > summary { min-height: 44px; padding: 7px 12px; color: #d7e5d9; cursor: pointer; }
+.firstPersonNativePanelsV1 > summary > span { margin-right: 10px; font-size: 11px; color: #b7c9be; }
+.firstPersonNativePanelsV1 > summary > strong { font-size: 12px; overflow-wrap: anywhere; }
+.firstPersonNativePanelsV1 > summary:focus-visible { outline: 2px solid #f0dfb8; outline-offset: 2px; }
+.firstPersonChoiceV1 { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 14px; margin: 12px 0; border: 1px solid #769e8e66; border-radius: 8px; }
+.firstPersonChoiceV1 legend { padding: 0 7px; color: #e6dfc2; }
+.firstPersonChoiceV1 label { display: flex; align-items: center; gap: 7px; min-height: 36px; }
+.firstPersonChoiceV1 p { flex-basis: 100%; margin: 0; color: #b7c9be; font-size: 13px; line-height: 1.5; }
+.firstPersonPassageToolsV1 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; color: #b7c9be; font-size: 12px; }
+.firstPersonPassageToolsV1 button { min-height: 40px; padding: 7px 14px; color: #f0dfb8; background: #16271f; border: 1px solid #769e8e88; border-radius: 6px; }
+
 .actionControls { min-width: 0; }
 .quickControls, .secondaryControls { display: flex; flex-wrap: wrap; gap: 7px; }
 .quickControls { justify-content: flex-end; }
@@ -173,3 +186,6 @@
 .shotLocked { display:block; font-size:.72rem; font-weight:600; line-height:1.15; color:#ffcbad; }
 
 .actionButton[data-weapon-control] > kbd { justify-self:start; }
+
+.firstPersonPassageToolsV1 label { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.firstPersonPassageToolsV1 select { max-width: min(230px, 60vw); min-height: 40px; padding: 6px; color: #f0dfb8; background: #16271f; border: 1px solid #769e8e88; border-radius: 6px; }

@@ -1,0 +1,174 @@
+{
+  "schema": "isles-native-audio-continuity-v280-1",
+  "capturedAt": "2026-12-10T10:50:58.620Z",
+  "browser": "158.0.8127.0",
+  "ref": "0d4edafb8f22e1d61247e94b7f127600c6ca77c8",
+  "method": "Production IslesAudioV1/GameAudio/GameSceneAudio with a trusted DOM click, real transport and native AnalyserNode stereo PCM RMS",
+  "note": "Original synthesis and native audio lifecycle; empty optional recording inventory. No mounted Isles UI or artistic certification.",
+  "sources": {
+    "app/game/isles/islesAudioEngineV1.ts": "0a9caf463275ee6a1d5cbc0ccc0f33bc809f84e05718a226e14df23455721f92",
+    "app/game/isles/islesAudioV1.ts": "e910c64065ee31cfb56f464ab92cbd869ab1ae8b16c777aba0ee93e042c5722c",
+    "app/game/data/islesAmbientV1.json": "b50e82ba6e07b65e2debb241fea55b75f8261a11970aa6bcf0ff6f11cce58d87",
+    "app/game/sound.ts": "ba6e67bd78c5844e6f2d9c238e31ef818bdf99995a783eb72f7197116aaa83db",
+    "app/game/audioFiles.ts": "2ec8944e6b3ae7654893f2bc46741d2c8cd2836bc369bf3309c5b706feb02d27",
+    "app/game/systems/sceneAudio.ts": "28630979b9619b42c18eb87f2523ccc4a963020418e5ea5fba372d3547812a79",
+    "app/game/systems/yautjaVocalAudio.ts": "02a4eca14f60c195950bf5ba2b44b2d8503b0a964dfe3aa60eb65baac05115f7"
+  },
+  "bundleSha256": "6f87c35a0cd90514c9e90ef0eb9905cdf39ea29ed0f6b83469958d0060da4992",
+  "cold": {
+    "userActivated": false,
+    "contextCreated": false
+  },
+  "cases": {
+    "unlocked": {
+      "state": "running",
+      "live": {
+        "wind": 0,
+        "surf": 0,
+        "jungle": 0,
+        "city": 0,
+        "rain": 0,
+        "pines": 0,
+        "engine": 0,
+        "rotor": 0,
+        "pad": 0
+      }
+    },
+    "transport": {
+      "initial": {
+        "wind": 2,
+        "surf": 2,
+        "jungle": 3,
+        "city": 2,
+        "rain": 2,
+        "pines": 0,
+        "engine": 3,
+        "rotor": 4,
+        "pad": 2
+      },
+      "paused": {
+        "state": "suspended",
+        "live": {
+          "wind": 0,
+          "surf": 0,
+          "jungle": 0,
+          "city": 0,
+          "rain": 0,
+          "pines": 0,
+          "engine": 0,
+          "rotor": 0,
+          "pad": 0
+        }
+      },
+      "restored": {
+        "wind": 0,
+        "surf": 0,
+        "jungle": 0,
+        "city": 0,
+        "rain": 0,
+        "pines": 0,
+        "engine": 0,
+        "rotor": 0,
+        "pad": 0
+      },
+      "oldSourceReused": false,
+      "stable": true
+    },
+    "spatial": [
+      {
+        "kind": "engine",
+        "before": [
+          0.03887916083158209,
+          0
+        ],
+        "after": [
+          0.06476943863924559,
+          0
+        ],
+        "held": true,
+        "removed": [
+          0,
+          0
+        ]
+      },
+      {
+        "kind": "rotor",
+        "before": [
+          0.09930732657195321,
+          0
+        ],
+        "after": [
+          0.11398448175829944,
+          0
+        ],
+        "held": true,
+        "removed": [
+          0,
+          0
+        ]
+      }
+    ],
+    "score": {
+      "musicWithEffectsZero": 0,
+      "effectsWithMusicZero": 0,
+      "identityAfterMix": false,
+      "beforePause": 0,
+      "afterResume": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "initial request obeys the actual browser gesture policy",
+      "pass": true
+    },
+    {
+      "name": "first trusted click starts every unchanged requested bed",
+      "pass": false
+    },
+    {
+      "name": "real context pause releases all owned loop sources",
+      "pass": true
+    },
+    {
+      "name": "real resume restores all unchanged beds",
+      "pass": false
+    },
+    {
+      "name": "resume creates current sources once and never restarts retired nodes",
+      "pass": true
+    },
+    {
+      "name": "engine: native stereo follows a half-turn",
+      "pass": false
+    },
+    {
+      "name": "engine: movement retains the current source, removal is silent",
+      "pass": true
+    },
+    {
+      "name": "rotor: native stereo follows a half-turn",
+      "pass": false
+    },
+    {
+      "name": "rotor: movement retains the current source, removal is silent",
+      "pass": true
+    },
+    {
+      "name": "music is audible with effects volume zero",
+      "pass": false
+    },
+    {
+      "name": "music volume zero is silent with effects enabled",
+      "pass": true
+    },
+    {
+      "name": "bus volume updates preserve the actual pad sources",
+      "pass": false
+    },
+    {
+      "name": "native musical signal returns after pause",
+      "pass": false
+    }
+  ],
+  "passed": false
+}

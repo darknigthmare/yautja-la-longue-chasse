@@ -89,7 +89,14 @@ try{
   assert.equal(methodPreviews?.length,1,'the selected native method must have its exact quality preview');
   const quality=methodPreviews[0].quality;assert.equal(Number.isFinite(quality),true);
   assert.ok((await action('harvest-hide').innerText()).includes('qualité '+quality+'/100'));
-  await click(action('harvest-hide'));await invoke('tick',1500);let after=await state();assert.equal(after.rites.specimensV112.length,1);assert.equal(after.rites.specimensV112[0].quality,quality);assert.equal(after.rites.specimensV112[0].methodV281,selectedMethod);assert.equal(after.menu.canAnalyze,false);assert.match(after.menu.analysisLockedReason,/analys|prélèvement/i);assert.equal(await action('analyze').isDisabled(),true);
+  await click(action('harvest-hide'));await invoke('tick',1500);let after=await state();assert.equal(after.rites.specimensV112.length,1);assert.equal(after.rites.specimensV112[0].quality,quality);assert.equal(after.rites.specimensV112[0].methodV281,selectedMethod);assert.equal(after.menu.canAnalyze,false);assert.match(after.menu.analysisLockedReason,/analys|prélèvement/i);
+  // The native V282 presentation closes field work after a completed take.
+  // Reopen through its real button before checking the post-harvest controls.
+  const completedRites=after.rites;
+  const reopen=page.getByRole('button',{name:'Examiner la proie vaincue',exact:true});
+  if(await reopen.count())await click(reopen);
+  after=await state();assert.deepEqual(after.rites,completedRites,'reopening changes no source, receipt, specimen or quality');
+  assert.equal(await action('analyze').isDisabled(),true);
   const reason=page.locator('[data-rite-analysis-reason-v112]');await reason.scrollIntoViewIfNeeded();assert.ok((await reason.innerText()).length>15);const reasonId=await reason.getAttribute('id');assert.ok(reasonId);assert.ok((await action('analyze').getAttribute('aria-describedby')).split(/\s+/).includes(reasonId));
   check('first real harvest locks analysis with a visible accessible reason and preserves assigned quality',{quality,reason:await reason.innerText()});await capture('analysis-locked');
   await page.getByLabel('Entrée native du menu de prélèvement',{exact:true}).focus();await invoke('nativeTick',1);

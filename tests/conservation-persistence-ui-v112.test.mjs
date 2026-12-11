@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
@@ -10,6 +11,10 @@ import {build} from "esbuild";
 import {Linter} from "eslint";
 const compiled=await build({stdin:{contents:`export * from "./app/game/save";export * from "./app/game/systems/harvestInventoryV112";export {huntCargoWasExtractedV1} from "./app/game/systems/huntRetreatV1";
 export * from "./app/game/systems/mimicrySaveReferencesV276";
+export {forgeReinforcedFieldToolV1} from "./app/game/systems/fieldToolForgeV1";
+export {actFieldToolServiceV1} from "./app/game/systems/fieldToolServiceV1";
+export {fieldToolPostPresenceV2} from "./app/game/systems/fieldToolPostAccessV2";
+export {prepareHomeworldFieldToolPostV2} from "./tests/helpers/field-tool-post-v2";
 export {confirmedMainlineYearV1} from "./app/game/systems/galacticChronologyV1";
 export {historicalDepartureOnArrivalV1} from "./app/game/systems/historicalDepartureV1";
 export {temporalDepartureWarningV1,temporalDeparturePreflightBlockV1,temporalHistoricalSaveIntegrityV1,temporalConsentMatchesV1,temporalWarningFingerprintV1} from "./app/game/systems/temporalDepartureWarningV1";
@@ -18,6 +23,8 @@ const api=await import("data:text/javascript;base64,"+Buffer.from(compiled.outpu
 const source=await readFile(new URL("../app/game/GameClient.tsx",import.meta.url),"utf8");
 const ast=ts.createSourceFile("GameClient.tsx",source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 function callback(name,bindings) {
+  attachGameClientPlanetaryWriteV1(bindings);
+
   let declaration;
   function visit(node){if((ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text===name)||
     (ts.isFunctionDeclaration(node)&&node.name?.text===name))declaration=node;ts.forEachChild(node,visit);}
@@ -69,7 +76,7 @@ test("the lifecycle browser harness binds its real callbacks and persists extrac
   const mission=runtime.MISSION_BY_ID["jungle-vey"];
   const encounterRun=saveRef.current.missionProgress[mission.id].attempts;
   const activeHuntSessionRef={current:{
-    runId:"v112-conservation-run",missionId:mission.id,encounterRun,ownerSaveCreatedAt:saveRef.current.createdAt,configuration:{},
+    runId:"v112-conservation-run",missionId:mission.id,encounterRun,ownerSaveCreatedAt:saveRef.current.createdAt,configuration:{},sequence:0,
   }};
   const callbacks=runtime.makeGameClientCallbacksV112({saveRef,sessionAliveRef:{current:true},activeHuntSessionRef,
     reserveCapturePendingUpdateRefV1,setReserveCaptureWritePendingV1:value=>{observed.captureWritePending=value;},
@@ -103,11 +110,13 @@ test("the lifecycle browser harness binds its real callbacks and persists extrac
 });
 
 function harness(confirm=true){
-  const base=api.defaultSave("2026-10-28T00:00:00.000Z");base.profile.clanMarks=100;base.inventory.fieldToolIds=["flaying-tool"];
+  const base=api.prepareHomeworldFieldToolPostV2(api.defaultSave("2026-10-28T00:00:00.000Z"),"market-armory");base.profile.clanMarks=100;base.inventory.fieldToolIds=["flaying-tool"];
   base.inventory.harvestV112.specimens=[{...specimen}];
   const saveRef={current:base},updates=[];
-  const bindings={...api,saveRef,screen:"trophies",settingsOpen:false,archiveTransferBusy:false,archiveRecoveryIssue:null,campaignSaveBusy:false,
+  const bindings={...api,saveRef,entry:{ownerCreatedAt:base.createdAt},activeHuntSessionRef:{current:null},loadActiveHuntSave:()=>({save:null,failure:null}),screen:"trophies",settingsOpen:false,archiveTransferBusy:false,archiveRecoveryIssue:null,campaignSaveBusy:false,
     persistSocialProgress(update){updates.push(update);if(!confirm)return false;saveRef.current={...saveRef.current,...update};return true;}};
+  bindings.readFieldToolPostV2=current=>api.fieldToolPostPresenceV2(current,{
+    site:bindings.screen==="armory"?"homeworld":"remote",selectedShipId:"",observation:null});
   const handler=callback("performConservationActionV112",bindings);
   return {handler,bindings,saveRef,updates,base};
 }
@@ -144,7 +153,7 @@ test("tool repair is acknowledged with the same inventory write and preserves it
 test("terminal delivery preflight retains an incompatible result without retiring the active hunt or writing campaign rewards",()=>{
   const s=api.defaultSave(),saveRef={current:s},pending=[],toasts=[];
   let writes=0,clears=0;
-  const bindings={...api,saveRef,entry:{ownerCreatedAt:s.createdAt},mimicryWriteAttemptRefV276:{current:null},pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},missionSettlementRef:{current:false},
+  const bindings={...api,saveRef,entry:{ownerCreatedAt:s.createdAt},mimicryWriteAttemptRefV276:{current:null},pendingTrophyCommitRef:{current:null},pendingSocialWriteRef:{current:null},sessionAliveRef:{current:true},missionSettlementRef:{current:false},
     checkHuntSessionForSettlement:()=>true,activeHuntSessionRef:{current:{runId:"live"}},
     deliverHarvestV112:api.deliverHarvestV112,huntCargoWasExtractedV1:api.huntCargoWasExtractedV1,setPendingHuntResult:x=>pending.push(x),setToast:x=>toasts.push(x),
     writeSaveWithStatus:()=>{writes++;throw Error("must not write");},clearHuntSession:()=>{clears++;},
@@ -274,4 +283,30 @@ test("failed suspension acknowledgement reconciles the same receipt once before 
   assert.equal(h.saveRef.current.inventory.harvestV112.jobs[0].unitsDone,1);
   assert.equal(h.saveRef.current.profile.clanMarks,98);
   h.setConfirm(true);assert.equal(h.handler("resume",jobId).ok,true);assert.equal(h.saveRef.current.profile.clanMarks,98);
+});
+
+test("actual forge callback refuses owner drift, active hunt, suspended hunt and storage-read error before debit",()=>{
+  for(const change of [
+    h=>h.bindings.entry={ownerCreatedAt:"another"},
+    h=>h.bindings.activeHuntSessionRef.current={runId:"active"},
+    h=>h.bindings.loadActiveHuntSave=()=>({save:{ownerSaveCreatedAt:h.base.createdAt},failure:null}),
+    h=>h.bindings.loadActiveHuntSave=()=>({save:null,failure:"read-failed"}),
+  ]){
+    const h=harness();h.bindings.screen="armory";
+    h.base.inventory.harvestV112.archive=[{speciesId:"echange-clan-v147",partId:"CL7",label:"Métal",count:2,qualityTotal:150}];
+    change(h);const run=callback("performConservationActionV112",h.bindings);
+    assert.equal(run("forge-tool","CL7").ok,false);assert.equal(h.updates.length,0);
+    assert.equal(h.base.inventory.harvestV112.archive[0].count,2);
+  }
+});
+test("actual armory callback deposits once then uses stable expected service revisions",()=>{
+  const h=harness();h.bindings.screen="armory";
+  h.base.inventory.harvestV112.archive=[{speciesId:"echange-clan-v147",partId:"CL7",label:"Métal",count:2,qualityTotal:150}];
+  const run=callback("performConservationActionV112",h.bindings);
+  assert.equal(run("forge-tool","CL7").ok,true);assert.equal(run("forge-tool","CL7").ok,false);
+  const request="flaying-tool-reinforcement-v1@0";
+  assert.equal(run("tool-service-work",request).ok,true);
+  assert.equal(run("tool-service-work",request).ok,true);
+  assert.equal(h.saveRef.current.inventory.harvestV112.fieldToolServiceV1.workDone,1);
+  assert.equal(h.saveRef.current.inventory.harvestV112.archive.length,0);
 });

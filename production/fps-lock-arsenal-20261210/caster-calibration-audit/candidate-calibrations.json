@@ -1,0 +1,450 @@
+{
+  "scope": "Apparent image-plane axis proposals from native pixels; no hidden faces, physical dimensions or franchise fidelity inferred; this audit never edits runtime calibration.",
+  "candidates": [
+    {
+      "index": 38,
+      "rear": [
+        414,
+        224
+      ],
+      "muzzle": [
+        1225,
+        237
+      ],
+      "uncertaintyPx": 18,
+      "landmarks": "Visible circular rear cap centre and registered forward nozzle tip; apparent image-axis only.",
+      "assetId": "wolf-plasma-caster-avpr",
+      "src": "/assets/produced-arsenal/wolf-plasma-caster-avpr.png",
+      "sourceSha256": "030318e208986b646249b37b0d1de54f814951213d6c918b3b3459784fab8f7f",
+      "status": "renderer-owner-reviewed-and-applied",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 1225,
+        "y": 237
+      },
+      "rearAlpha": 253,
+      "muzzleAlpha": 253
+    },
+    {
+      "index": 39,
+      "rear": [
+        250,
+        280
+      ],
+      "muzzle": [
+        1430,
+        292
+      ],
+      "uncertaintyPx": 20,
+      "landmarks": "Apparent rear body cap centre to visible dark mouth centre; proposed mouth differs from the metadata rim point.",
+      "assetId": "scar-plasma-caster-avp",
+      "src": "/assets/produced-arsenal/scar-plasma-caster-avp.png",
+      "sourceSha256": "e854b04696d84326ae7743ed44d885329f166f15889ec9898e87aba406ecee6d",
+      "status": "renderer-owner-reviewed-and-applied",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 1445,
+        "y": 292
+      },
+      "rearAlpha": 253,
+      "muzzleAlpha": 252
+    },
+    {
+      "index": 40,
+      "rear": [
+        540,
+        445
+      ],
+      "muzzle": [
+        1387,
+        433
+      ],
+      "uncertaintyPx": 20,
+      "landmarks": "Proximal barrel housing midline to visible mouth; large lower rear rotation wheel deliberately excluded.",
+      "assetId": "celtic-plasma-caster-avp",
+      "src": "/assets/produced-arsenal/celtic-plasma-caster-avp.png",
+      "sourceSha256": "a378be08fbecb7fa8f69c177d1caeda0311ac626a4da316e07d49367bfea1c24",
+      "status": "renderer-owner-reviewed-and-applied",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 1387,
+        "y": 433
+      },
+      "rearAlpha": 253,
+      "muzzleAlpha": 253
+    },
+    {
+      "index": 41,
+      "rear": [
+        565,
+        292
+      ],
+      "muzzle": [
+        1316,
+        292
+      ],
+      "uncertaintyPx": 18,
+      "landmarks": "Visible proximal barrel midline to registered mouth; mount arm excluded.",
+      "assetId": "chopper-plasma-caster-avp",
+      "src": "/assets/produced-arsenal/chopper-plasma-caster-avp.png",
+      "sourceSha256": "8502b9ca51f319d40a0094ca5656d9caed1c72c749d72d36bcbff6459d1ebfba",
+      "status": "renderer-owner-reviewed-and-applied",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 1316,
+        "y": 292
+      },
+      "rearAlpha": 253,
+      "muzzleAlpha": 253
+    },
+    {
+      "index": 30,
+      "rear": [
+        50,
+        36
+      ],
+      "muzzle": [
+        125,
+        35
+      ],
+      "uncertaintyPx": 4,
+      "landmarks": "Small oblique barrel segment to apparent right opening; metadata side conflict, independent review required.",
+      "assetId": "user-series03-red-open-face-statue-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-red-open-face-statue-weapon-1.png",
+      "sourceSha256": "f8c2370f64fd6bdac004cdd4221525c4fba1fbba5f4ba7dbb905d1378a6c2980",
+      "status": "renderer-owner-reviewed-and-applied",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 8.1,
+        "y": 34.5
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255
+    },
+    {
+      "index": 5,
+      "rear": [
+        170,
+        30
+      ],
+      "muzzle": [
+        5,
+        32
+      ],
+      "uncertaintyPx": 5,
+      "landmarks": "Single visible elongated housing to its left rectangular front; no internal bore inferred.",
+      "assetId": "user-ref03-crimson-horned-mask-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-2.png",
+      "sourceSha256": "cd3731bbd69586e20cb620db1e46b1d028002c47d2015953cec26f30fe0d44a6",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 4.4,
+        "y": 32.25
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 10,
+      "rear": [
+        330,
+        51
+      ],
+      "muzzle": [
+        11,
+        51
+      ],
+      "uncertaintyPx": 5,
+      "landmarks": "Visible lateral barrel body midline to the left rectangular opening; mounting hinge excluded.",
+      "assetId": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-3.png",
+      "sourceSha256": "4fb5ef52621ef0ec721352a73129c6782bd6123b08ca8d8ed30fbbc2b077898c",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 4.48,
+        "y": 50.4
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 16,
+      "rear": [
+        119,
+        132
+      ],
+      "muzzle": [
+        28,
+        160
+      ],
+      "uncertaintyPx": 6,
+      "landmarks": "Visible proximal cylindrical segment to the large single lower mouth; ornament behind the segment is not used as a hidden rear.",
+      "assetId": "user-ref17-axe-cannon-statue-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref17-axe-cannon-statue-weapon-1.png",
+      "sourceSha256": "6b993cee733900e6e329503c7ac5ffc92215bbc0feecfb395f14029cb4647803",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 15.6,
+        "y": 158.92
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 17,
+      "rear": [
+        89,
+        25
+      ],
+      "muzzle": [
+        16,
+        37
+      ],
+      "uncertaintyPx": 3,
+      "landmarks": "Apparent rear barrel body centre to the dark circular opening; metadata point lies near the left rim.",
+      "assetId": "user-ref19-blooded-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref19-blooded-weapon-1.png",
+      "sourceSha256": "128469fc8d50cb376352b0393ccd383e45814a14746be542f5c33b1e0532c944",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 3.33,
+        "y": 38.0
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 18,
+      "rear": [
+        89,
+        23
+      ],
+      "muzzle": [
+        13,
+        31
+      ],
+      "uncertaintyPx": 3,
+      "landmarks": "Visible rear cap/body midline to circular mouth; the arm below is excluded.",
+      "assetId": "user-series02-engraved-spikes-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-engraved-spikes-weapon-1.png",
+      "sourceSha256": "ce49bf9cc42c012e7e795d3ad056f26428044f23e6679639a10c683976840d9f",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 8.64,
+        "y": 32.4
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 19,
+      "rear": [
+        93,
+        26
+      ],
+      "muzzle": [
+        16,
+        54
+      ],
+      "uncertaintyPx": 4,
+      "landmarks": "Visible rear body centre to circular mouth; oblique image-axis only.",
+      "assetId": "user-series02-bone-blue-weapon-1",
+      "src": "/assets/produced-arsenal/user-series02-bone-blue-weapon-1.png",
+      "sourceSha256": "9f941f164b09c0a76b205fd9b3f3714ffd674b8669f715c2c00d0d6e1e3de3a0",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 3.51,
+        "y": 49.5
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 20,
+      "rear": [
+        102,
+        25
+      ],
+      "muzzle": [
+        15,
+        51
+      ],
+      "uncertaintyPx": 4,
+      "landmarks": "Rear box-like barrel body to the circular front opening; handle/mount excluded.",
+      "assetId": "user-series03-black-panther-horned-leader-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-black-panther-horned-leader-weapon-2.png",
+      "sourceSha256": "cf251158deb3225043b4a4ae096bbb7ce96d5474216c85adede993f6ed076bff",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 13.75,
+        "y": 43.209999999999994
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 21,
+      "rear": [
+        95,
+        50
+      ],
+      "muzzle": [
+        17,
+        82
+      ],
+      "uncertaintyPx": 5,
+      "landmarks": "Visible proximal cylindrical body to luminous aperture; static blue core is not an animated flash or a second port.",
+      "assetId": "user-series03-cyber-jawmask-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-cyber-jawmask-weapon-1.png",
+      "sourceSha256": "b0f7debc612cb8737474a7bf51b22ba57a667bb0281a0cfcb955f9dfa4018364",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 16.72,
+        "y": 75.85
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 23,
+      "rear": [
+        79,
+        30
+      ],
+      "muzzle": [
+        15,
+        23
+      ],
+      "uncertaintyPx": 4,
+      "landmarks": "Rear of the visible cylindrical body to dark mouth centre; current metadata point sits lower on the mouth.",
+      "assetId": "user-series03-grey-red-chain-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-grey-red-chain-weapon-1.png",
+      "sourceSha256": "ecda126ba496d15aae5903d004ee076ef5ffb55915fea95ca2b1f554e46ae5c7",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 17.27,
+        "y": 32.4
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 27,
+      "rear": [
+        61,
+        24
+      ],
+      "muzzle": [
+        16,
+        31
+      ],
+      "uncertaintyPx": 3,
+      "landmarks": "Visible rear body cap to triangular front aperture; this left-facing source was inspected independently.",
+      "assetId": "user-series03-bone-crown-lineart-weapon-3",
+      "src": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-3.png",
+      "sourceSha256": "032198844a650c0e86c1bbd1e73f1a174680b97b15159cdd8ac2cff8d4435540",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 9.48,
+        "y": 31.62
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 28,
+      "rear": [
+        19,
+        24
+      ],
+      "muzzle": [
+        67,
+        31
+      ],
+      "uncertaintyPx": 3,
+      "landmarks": "Visible rear body cap to triangular front aperture; this right-facing source was inspected independently, not automatically mirrored.",
+      "assetId": "user-series03-bone-crown-lineart-weapon-4",
+      "src": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-4.png",
+      "sourceSha256": "13b0df3bc89eca41a62ddc1755e4bb0daf81042d7df8076759a5a6610359074d",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 73.04,
+        "y": 31.62
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 29,
+      "rear": [
+        32,
+        52
+      ],
+      "muzzle": [
+        127,
+        19
+      ],
+      "uncertaintyPx": 4,
+      "landmarks": "Visible rear barrel segment to the oblique dark front opening; registered muzzle is lower on the exterior body.",
+      "assetId": "user-series03-dino-tomic-green-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-dino-tomic-green-weapon-1.png",
+      "sourceSha256": "0d1c29783250b6053cf78e02159ce7eccf9b9bef5068182c4921207dd70f3ed7",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 130.24,
+        "y": 41.1
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    },
+    {
+      "index": 34,
+      "rear": [
+        190,
+        36
+      ],
+      "muzzle": [
+        108,
+        33
+      ],
+      "uncertaintyPx": 4,
+      "landmarks": "Visible rear box-like emitter body to its single rectangular front aperture; articulated mount below excluded.",
+      "assetId": "user-series03-bronze-engraved-equipment-weapon-3",
+      "src": "/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-3.png",
+      "sourceSha256": "e97101e60248f742c64a0fa8d9a3ef93688284b5210348c09d10aac3225fd72a",
+      "status": "proposal-awaiting-independent-renderer-review",
+      "canonicalFidelity": "not-certified",
+      "nativeMetadataMuzzle": {
+        "x": 108.47999999999999,
+        "y": 33.0
+      },
+      "rearAlpha": 255,
+      "muzzleAlpha": 255,
+      "method": "native-grid manual visual inspection; indicative visual tolerance, not a statistical accuracy guarantee"
+    }
+  ]
+}

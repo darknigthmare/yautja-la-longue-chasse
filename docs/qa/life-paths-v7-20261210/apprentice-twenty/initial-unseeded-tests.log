@@ -1,0 +1,78 @@
+✔ apprentice-korr: preserve the failed uniform V5 control plan as a bounded diagnostic (709.004491ms)
+✔ apprentice-rhaak: preserve the failed uniform V5 control plan as a bounded diagnostic (489.189082ms)
+✔ cadet-sable: personal native proof, living witness, recognition and persistent Blooded memory (1357.404768ms)
+✔ cadet-cendre: personal native proof, living witness, recognition and persistent Blooded memory (629.573842ms)
+✔ apprentice-kaira: personal native proof, living witness, recognition and persistent Blooded memory (328.544773ms)
+✔ apprentice-drauk: personal native proof, living witness, recognition and persistent Blooded memory (626.713137ms)
+✖ apprentice-selka: personal native proof, living witness, recognition and persistent Blooded memory (254.07101ms)
+✔ apprentice-torek: personal native proof, living witness, recognition and persistent Blooded memory (355.243145ms)
+✔ apprentice-yhara: personal native proof, living witness, recognition and persistent Blooded memory (326.621163ms)
+✔ apprentice-keshri: personal native proof, living witness, recognition and persistent Blooded memory (406.372422ms)
+✖ apprentice-vorr: personal native proof, living witness, recognition and persistent Blooded memory (1563.518328ms)
+✔ apprentice-mahka: personal native proof, living witness, recognition and persistent Blooded memory (1866.726294ms)
+✔ apprentice-narek: personal native proof, living witness, recognition and persistent Blooded memory (395.400918ms)
+✔ apprentice-tseya: personal native proof, living witness, recognition and persistent Blooded memory (391.055157ms)
+✔ apprentice-rekhan: personal native proof, living witness, recognition and persistent Blooded memory (905.318757ms)
+✔ apprentice-veyra: personal native proof, living witness, recognition and persistent Blooded memory (767.06224ms)
+✔ apprentice-orrak: personal native proof, living witness, recognition and persistent Blooded memory (383.643794ms)
+✔ apprentice-syra: personal native proof, living witness, recognition and persistent Blooded memory (376.957546ms)
+✔ apprentice-korr: personal native proof, living witness, recognition and persistent Blooded memory (306.079834ms)
+✔ apprentice-azhra: personal native proof, living witness, recognition and persistent Blooded memory (612.007071ms)
+✔ apprentice-rhaak: personal native proof, living witness, recognition and persistent Blooded memory (604.917595ms)
+✔ apprentice-velka: personal native proof, living witness, recognition and persistent Blooded memory (261.458337ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 20
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16889.028956
+
+✖ failing tests:
+
+test at tests/apprentice-twenty-v7.test.mjs:56:31
+✖ apprentice-selka: personal native proof, living witness, recognition and persistent Blooded memory (254.07101ms)
+  AssertionError [ERR_ASSERTION]: only the admitted prior wound may belong to another actor
+  
+  31.5 !== 49.5
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/apprentice-twenty-v7.test.mjs:63:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 31.5,
+    expected: 49.5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/apprentice-twenty-v7.test.mjs:56:31
+✖ apprentice-vorr: personal native proof, living witness, recognition and persistent Blooded memory (1563.518328ms)
+  AssertionError [ERR_ASSERTION]: native approach engagement failed: {"pupil":{"id":"apprentice-vorr","x":1182.9151207861185,"y":512,"width":64,"height":112,"health":0,"maxHealth":89,"velocityX":0,"velocityY":0,"facing":1,"grounded":true,"climbing":false,"order":"follow","status":"downed","attackCooldown":0,"attackFlash":0,"invulnerability":0,"blockedSeconds":0,"jumpTargetX":null},"enemy":{"x":1136.0998400000037,"health":15.439499999999988,"active":true},"trial":{"version":1,"nativeRunId":"ruins-ancient-guardian:5","intent":{"version":1,"ownerCreatedAt":"2026-12-01T10:00:00.000Z","id":"apprentice-vorr","missionId":"ruins-ancient-guardian","acceptedRevision":160,"runId":"trial-v5-apprentice-vorr-first-5","encounterRun":5,"witnessId":"karhek"},"lastAt":33.28333333333273,"lastBody":{"x":1214.9151207861185,"y":568},"opponents":[{"enemyId":"ruins-ancient-guardian-foragers-0","archetype":"acheron-sigma--nanite-swarm","kind":"beast","maxHealth":109.88999999999999,"firstSeenAt":0.016666666666666666,"firstStrikeAt":3.1499999999999937,"lastStrikeAt":21.550000000000058,"strikes":9,"damage":45,"lethalAt":null,"witnessedAt":null,"approachDistance":679.4984541194517,"holdSeconds":0,"holdContinuous":0,"observeSeconds":20,"observeContinuous":0,"observedBeforeStrike":3.1166666666666605,"regroupDistance":0,"regrouped":false}]}}
+  
+  true !== false
+  
+      at Object.performNativeTrial (file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/helpers/apprentice-trial-v5-fixture.mjs:147:12)
+      at Object.perform (file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/helpers/apprentice-twenty-v7.mjs:47:22)
+      at TestContext.<anonymous> (file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/apprentice-twenty-v7.test.mjs:59:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

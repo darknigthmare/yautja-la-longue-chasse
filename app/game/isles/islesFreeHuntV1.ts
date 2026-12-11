@@ -9,6 +9,7 @@ import {recordAltarFragment} from "./islesAltarFragmentsV211";
 import {islesReputationV1, type IslesProfileV1, type IslesReadyWeapon, type IslesTrophyV1} from "./islesSaveV1";
 import type {IslesWorldSiteV1} from "./islesWorldGenV1";
 import {visibleIslesCompanionTargetV268, type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
+import { fireIslesEnemyShotV3, islesShotTargetV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3, type IslesShotContactV3 } from "./islesShotContactV3";
 
 interface HumanRules { label: string; model: string; armed: boolean; specialist?: boolean; health: number; damage?: number; range?: number; fireSeconds?: number; accuracy?: number; speed: number; thermal?: boolean; color: string }
 interface AnimalRules { label: string; model: string; health: number; damage: number; speed: number; temper: "charge-when-hurt" | "hunter" | "ambush" | "tracker"; aggroRange: number }
@@ -82,7 +83,8 @@ export interface FreeNpcV1 {
 export interface FreeHuntInputV1 extends IslesMoveInputV1 { useReadyWeapon?: boolean; strike: boolean; plasma: boolean; trophyHeld: boolean; interact: boolean }
 
 export interface FreeHuntStateV1 {
-  mitigateDamageV268?: (amount:number,attackerId?:string)=>number;
+  /** Raw incoming damage; only real local-player shot rays supply a contact. */
+  mitigateDamageV268?: (amount:number,attackerId?:string,contactV3?:IslesShotContactV3)=>number;
   supportTargetsV268?: readonly IslesCompanionTargetV268[];
   damageSupportV268?: (id:string,amount:number)=>void;
   thermalVisibilityV268?:number;
@@ -315,14 +317,33 @@ function canSee(state: FreeHuntStateV1, map: IslesMapV1, rules: FreeHuntRulesV1,
 
 /** Line of sight on the tile columns; bushes hide what is below their cover. */
 export function lineOfSightFreeV1(map: IslesMapV1, from: {x: number; y: number; z: number}, to: {x: number; y: number; z: number}, bushCover: number): boolean {
-  const steps = Math.max(1, Math.ceil(Math.hypot(to.x - from.x, to.z - from.z) / 0.5));
-  for (let i = 1; i < steps; i++) {
-    const k = i / steps, x = from.x + (to.x - from.x) * k, y = from.y + (to.y - from.y) * k, z = from.z + (to.z - from.z) * k;
-    const [tx, tz] = tileAtV1(map, x, z);
-    const top = kindAtV1(map, tx, tz) === "bush" ? heightAtV1(map, tx, tz) + bushCover : heightAtV1(map, tx, tz);
-    if (y < top) return false;
+  const tile = map.tileMeters, dx = to.x - from.x, dy = to.y - from.y, dz = to.z - from.z;
+  if (![from.x, from.y, from.z, to.x, to.y, to.z, dx, dy, dz, tile].every(Number.isFinite) || tile <= 0) return false;
+  const topAt = (x: number, z: number) => heightAtV1(map, x, z) + (kindAtV1(map, x, z) === "bush" ? bushCover : 0);
+  let [tx, tz] = tileAtV1(map, from.x, from.z), start = 0;
+  const stepX = Math.sign(dx), stepZ = Math.sign(dz);
+  const deltaX = dx === 0 ? Infinity : tile / Math.abs(dx), deltaZ = dz === 0 ? Infinity : tile / Math.abs(dz);
+  let nextX = dx === 0 ? Infinity : ((tx + (stepX > 0 ? 1 : 0)) * tile - from.x) / dx;
+  let nextZ = dz === 0 ? Infinity : ((tz + (stepZ > 0 ? 1 : 0)) * tile - from.z) / dz;
+  const crossings = Math.ceil(Math.abs(dx) / tile) + Math.ceil(Math.abs(dz) / tile) + 3;
+  // Every crossed column owns a continuous interval of this same 3D segment.
+  // Checking its lowest ray height also catches vertical shots and brief corner
+  // crossings; an X/Z-only sampling interval misses both short FPS rays and bullets.
+  for (let i = 0; i < crossings && start < 1; i++) {
+    const end = Math.min(1, nextX, nextZ);
+    if (end > start) {
+      const low = Math.min(from.y + dy * start, end === 1 ? to.y : from.y + dy * end);
+      if (low + 1e-8 < topAt(tx, tz)) return false;
+    }
+    if (end === 1) break;
+    if (nextX <= end) { tx += stepX; nextX += deltaX; }
+    if (nextZ <= end) { tz += stepZ; nextZ += deltaZ; }
+    start = end;
   }
-  return true;
+  // The destination may be exactly on a boundary and belong to the next solid
+  // column. Keep surface contact legal, but never accept an endpoint below it.
+  const [endX, endZ] = tileAtV1(map, to.x, to.z);
+  return to.y + 1e-8 >= topAt(endX, endZ);
 }
 
 function raiseAlert(state: FreeHuntStateV1, rules: FreeHuntRulesV1, world: FreeHuntWorldV1, x: number, z: number, reason: string, force = false) {
@@ -418,10 +439,10 @@ function hurtNpc(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHunt
   else if (npc.role === "human") { npc.state = "flee"; npc.pathKey = ""; }
 }
 
-function hurtPlayer(state: FreeHuntStateV1, amount: number, source: string, attackerId?:string) {
+function hurtPlayer(state: FreeHuntStateV1, amount: number, source: string, attackerId?:string, contactV3?:IslesShotContactV3) {
   const p = state.player;
   if (p.dead) return;
-  amount=state.mitigateDamageV268?.(amount,attackerId)??amount;
+  amount=state.mitigateDamageV268?.(amount,attackerId,contactV3)??amount;
   if (!(amount>0)) return;
   p.health -= amount; p.lastHurt = state.time;
   if (p.health <= 0) {
@@ -530,9 +551,13 @@ function stepNpcs(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHun
           if (d <= range && npc.fireTimer <= 0 && sees) {
             npc.fireTimer = human.fireSeconds ?? 1.2;
             const chance = (human.accuracy ?? 0.4) * (target.cloaked ? 0.35 : 1) * (1 - 0.5 * d / range);
-            if (random(state) < chance) {
-              if(companion)state.damageSupportV268!(companion.id,damage);
-              else hurtPlayer(state, damage, (npc.name ?? human.label) + " tire",npc.id);
+            const roll = random(state);
+            if (companion) { if (roll < chance) state.damageSupportV268!(companion.id,damage); }
+            else {
+              const shot = fireIslesEnemyShotV3({ map, sourceId: npc.id,
+                origin: { x: npc.x, y: heightAtV1(map, ...tileAtV1(map, npc.x, npc.z)) + ISLES_HUMAN_MUZZLE_HEIGHT_V3, z: npc.z },
+                target: islesShotTargetV3(a), range, accuracy: chance, roll, cover: { shrubHeight: rules.perception.bushCover } });
+              if (shot.contact) hurtPlayer(state, damage, (npc.name ?? human.label) + " tire",npc.id,shot.contact);
             }
           } else if (d > range * 0.8) { plan(map, npc, target, "chase:" + Math.round(target.x / 6) + ":" + Math.round(target.z / 6)); npc.running = true; walk(map, npc, human.speed * 1.2, dt, target); }
           else npc.moving = false;

@@ -1,0 +1,35 @@
+{
+  "version": 264,
+  "reviewedOn": "2026-12-10",
+  "relationship": "same-documented-equipment-existing-art",
+  "links": [
+    {
+      "referenceId": "arme-phganubis-anubis-eye-of-ra",
+      "slot": "arme",
+      "modelId": "anubis-eye-of-ra-phg",
+      "assetId": "anubis-eye-of-ra-phg",
+      "assetSha256": "c62501467cdd01ff1ebbdfd820acbdbd9c89584f517bdf3f0e0edbe5de1b1a94",
+      "sourceReferenceId": "anubis-eye-of-ra-phg-reference",
+      "referenceSourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078",
+      "assetSourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078",
+      "primaryEvidenceUrl": "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078",
+      "weaponId": "energy-rifle",
+      "state": "default",
+      "note": "Canon à main PHG Anubis raccordé au master déjà produit depuis la même annonce IllFonic. La poignée masquée, la projection orthographique et la face opposée restent des reconstructions à vérifier. Aucun chargeur, mécanisme interne ou déblocage nouveau n’est déduit."
+    },
+    {
+      "referenceId": "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames",
+      "slot": "lames-poignet",
+      "modelId": "ahab-wrist-blades-three-neca",
+      "assetId": "ahab-wrist-blades-three-neca",
+      "assetSha256": "fd7cca6c5731d4f32f691c3fddacbc1c15fbf103bc20e4c56b88556683fd7cf8",
+      "sourceReferenceId": "ahab-wrist-blades-three-neca-reference",
+      "referenceSourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "assetSourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "primaryEvidenceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-ahab-ultimate-dream-sequence-jason-and-chucky-thanos-groot-head-knockers-1",
+      "weaponId": "wristblades",
+      "state": "default",
+      "note": "Gantelet Ahab NECA à trois lames droites raccordé à son master propre depuis la même édition Ultimate. Le modèle à deux lames conserve son identité et sa fiche distinctes. Côté droit, échelle, course et pièces natives restent inchangés ; finition et proportions requièrent encore leur validation artistique."
+    }
+  ]
+}

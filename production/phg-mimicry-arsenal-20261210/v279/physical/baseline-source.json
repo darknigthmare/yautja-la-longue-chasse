@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "145ab27bdcbde05a74589a08af264ba67c287207",
+  "sourceTree": "fab514ab8af7905e018bb364d5bbba06a4bcb982",
+  "capturedAtUtc": "2026-12-10T09:29:24.809166+00:00",
+  "sourceFiles": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1030084,
+      "sha256": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71"
+    }
+  ]
+}

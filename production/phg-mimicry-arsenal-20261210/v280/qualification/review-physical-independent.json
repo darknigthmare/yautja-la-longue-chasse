@@ -1,0 +1,38 @@
+{
+  "schema": "physical-independent-review-v280-1",
+  "capturedAt": "2026-12-10T11:03:45.544087+00:00",
+  "status": "NO_BLOCKER_FOUND_READ_ONLY",
+  "reviewer": "mimicry_audio_review",
+  "sourceFileSha256AtRead": "0133a2416ee9b69bacc0569670e205eddf7bad1fde508c83774aa2c5c3220bec",
+  "functionSlicesSha256": {
+    "restoreCheckpoint": "f5d7e4a043e4a2da1f8f80fcb26ef4236d5bb6f441034482fa20507754d2a9b4",
+    "settleRecoverableProjectile": "9a9701ab557b0e377a33f589586f55fa78944eaca912d218b1b48c0a076c0189",
+    "updateProjectiles": "3d96e643da2a5a2efc12d77bf2209c64f96d990c0131d6fac7608f0c8f53f636",
+    "updateBoss": "683b7936953ab1da9cdcd7fd36a853f290d634c4579199da2544ff36b347dedd"
+  },
+  "testFilesSha256": {
+    "tests/phg-projectile-boundaries-native-v280.test.mjs": "c9ba90c60ff08cc6252b5e86d6a8b198b7791834fe20dfa96317c8dc7fe57728",
+    "tests/phg-cover-breakage-native-v280.test.mjs": "c9bb6bd9504551272076a45d11275f10407125f1a3c2deb3a6c4fc5b0a1e0c33"
+  },
+  "scope": [
+    "Active projectile lifetime and delayed-launch residual",
+    "Real floor supports and pit loss of spent objects",
+    "Charged destruction of derived custom-cover platforms",
+    "Semantic restore and immutable authored world cache"
+  ],
+  "findings": [],
+  "reasoning": [
+    "Flight time is clamped before movement/contact; already expired checkpoints finish without an extra sweep. Recovery semantics remain those of the previous terminal branch.",
+    "Pit supports retain real rims/bridges. A spent object below the native loss depth is removed without entering any ammunition-refund path.",
+    "Cover destruction removes only the derived blocker on a copied world/platform array; restore rebuilds from authored geometry then filters recorded destruction. The original source/cache is not mutated.",
+    "New tests invoke actual native launch/contact/destruction/codec and inventory paths, with positive controls for in-time hits, a bridge, narrow gap support and one collection."
+  ],
+  "limitations": [
+    "Read-only source/test review; no duplicate heavy application run. Author test logs remain the execution evidence.",
+    "Renderer Exalted changes are outside this review and may change the whole-file hash after this read.",
+    "No claim of artistic/1:1 validation."
+  ],
+  "finalPhysicalSourceFileSha256AtRead": "95a196e6cd04216e24c4ac4b435a245dfe3bb3864ae6d70b0e5acb8a7b1ddf7b",
+  "finalQualification": "Later restore filter is restricted to --cover-block IDs; renderer Exalted changes remain outside the physical review.",
+  "restorationFilterConfirmed": true
+}

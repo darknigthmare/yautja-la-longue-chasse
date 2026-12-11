@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "scope": "Actual updateRegularEnemy hearing → native paused neutralization → resumed perception",
+  "before": {
+    "agentId": "jungle-patrol-0",
+    "role": "beast",
+    "mode": "suspicion",
+    "suspicion": 0.00535596326011867,
+    "morale": 0.82,
+    "timeInMode": 0,
+    "lostContactSeconds": 0.016,
+    "lastKnownTarget": {
+      "x": 1071.4639539159891,
+      "y": 619
+    },
+    "searchDirection": 1,
+    "coverId": null,
+    "coordinationEpoch": 0,
+    "alertedAllyIds": []
+  },
+  "after": {
+    "agentId": "jungle-patrol-0",
+    "role": "beast",
+    "mode": "suspicion",
+    "suspicion": 0.00479596326011867,
+    "morale": 0.82,
+    "timeInMode": 0.016,
+    "lostContactSeconds": 0.032,
+    "lastKnownTarget": {
+      "x": 1071.4639539159891,
+      "y": 619
+    },
+    "searchDirection": 1,
+    "coverId": null,
+    "coordinationEpoch": 0,
+    "alertedAllyIds": []
+  }
+}

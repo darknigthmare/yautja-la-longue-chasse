@@ -12,7 +12,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { RUNTIME_AUDIO_ADMISSION_20261208 as audioAdmission } from "./lib/runtime-audio-admission-20261208.mjs";
 import { RUNTIME_AUDIO_GENERATION_20261208 as audioGeneration } from "./lib/runtime-audio-generation-20261208.mjs";
-import { RUNTIME_AUDIO_MIMICRY_20261209 as audioMimicry, runtimeAudioRecordingPins20261209, RUNTIME_AUDIO_ATOMIC_20261210 as audioAtomic, verifyRuntimeAudioAtomic20261210 } from "./lib/runtime-audio-mimicry-20261209.mjs";
+import { RUNTIME_AUDIO_MIMICRY_20261209 as audioMimicry, runtimeAudioRecordingPins20261209, RUNTIME_AUDIO_ATOMIC_20261210 as audioAtomic } from "./lib/runtime-audio-mimicry-20261209.mjs";
+import { RUNTIME_AUDIO_SOUND_V281 as audioSoundV281 } from "./lib/runtime-audio-sound-v281.mjs";
+import { RUNTIME_AUDIO_COMPOSITION_20261210 as audioComposition, verifyRuntimeAudioComposition20261210 } from "./lib/runtime-audio-composition-20261210.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const inventoryPath = "docs/qa/current-integration-20261103/runtime-inputs.json";
@@ -53,6 +55,10 @@ ensureCommit(audioMimicry.sourceCommit);
 ensureCommit(audioMimicry.sourceParent);
 ensureCommit(audioAtomic.sourceCommit);
 ensureCommit(audioAtomic.sourceParent);
+ensureCommit(audioSoundV281.sourceCommit);
+ensureCommit(audioSoundV281.sourceParent);
+ensureCommit(audioComposition.sourceCommit);
+ensureCommit(audioComposition.sourceParent);
 const inventoryBytes = execFileSync("git", ["show", historicalMain + ":" + inventoryPath], { cwd: root, maxBuffer: 16 * 1024 * 1024 });
 const [registerBytes, manifestBytes] = await Promise.all([
   fs.readFile(path.join(root, registerPath)), fs.readFile(path.join(root, manifestPath)),
@@ -106,6 +112,15 @@ for (const [commit, file, expectedBlob] of [
   [audioAtomic.sourceCommit, audioMimicry.path, audioMimicry.current.gitBlob],
   [audioAtomic.sourceParent, audioMimicry.sound.path, audioMimicry.sound.gitBlob],
   [audioAtomic.sourceCommit, audioMimicry.sound.path, audioMimicry.sound.gitBlob],
+  [audioSoundV281.sourceParent, audioMimicry.sound.path, audioMimicry.sound.gitBlob],
+  [audioSoundV281.sourceCommit, audioSoundV281.sound.path, audioSoundV281.sound.gitBlob],
+  [audioSoundV281.sourceParent, audioAtomic.script.path, audioAtomic.script.gitBlob],
+  [audioSoundV281.sourceCommit, audioAtomic.script.path, audioAtomic.script.gitBlob],
+  [audioSoundV281.sourceParent, audioMimicry.path, audioMimicry.current.gitBlob],
+  [audioSoundV281.sourceCommit, audioMimicry.path, audioMimicry.current.gitBlob],
+  [audioComposition.sourceCommit, audioComposition.sound.path, audioComposition.sound.gitBlob],
+  [audioComposition.sourceCommit, audioAtomic.script.path, audioAtomic.script.gitBlob],
+  [audioComposition.sourceCommit, audioMimicry.path, audioMimicry.current.gitBlob],
 ]) assert.equal(git(["rev-parse", commit + ":" + file]), expectedBlob, "Audio admission must bind the exact historical/source object: " + file);
 assert.deepEqual(git(["cat-file", "-p", audioAdmission.sourceCommit]).split("\n").filter(line => line.startsWith("parent ")),
   ["parent " + audioAdmission.sourceParent], "The audio producer revision must retain its exact parent");
@@ -179,7 +194,7 @@ for (const file of files) {
   if (replacements.has(file)) assert.equal(entry.id, replacements.get(file).current.gitBlob, "Final source must preserve the declared replacement: " + file);
   if (file === audioAdmission.path) assert.equal(entry.id, audioMimicry.current.gitBlob, "Final source must preserve the generated mimicry audio declaration");
 }
-for (const producer of [audioAtomic.script, audioMimicry.sound])
+for (const producer of [audioAtomic.script, audioComposition.sound])
   assert.equal(tree.get(producer.path)?.id, producer.gitBlob, "Final source must preserve the declared current audio producer: " + producer.path);
 execFileSync("git", ["sparse-checkout", "add", "--stdin"], {
   cwd: root, input: [...new Set([...files, ...audioRecordingPins.map(pin => pin.path)])].sort().map(file => "/" + file).join("\n") + "\n", stdio: ["pipe", "inherit", "inherit"],
@@ -199,7 +214,7 @@ for (const pin of audioRecordingPins) {
     ...(origin ? { originPath: origin.originPath, originCommit: audioMimicry.sourceParent, copiedWithoutChanges: true } : {}),
     supplementalToHistoricalInventory: !pins.has(pin.path) });
 }
-const entries = [], replacementReceipts = [], currentAudioReceipts = [], currentAudioProducerReceipts = [];
+const entries = [], replacementReceipts = [], currentAudioReceipts = [], currentAudioProducerReceipts = [], currentAudioSoundReceipts = [], currentAudioCompositionReceipts = [];
 let unchangedPublicPinsVerified = 0;
 for (const file of files) {
   const absolute = path.join(root, file);
@@ -219,18 +234,32 @@ for (const file of files) {
       scope: "Explicit technical source replacement; historical pin verified on the original blob and preserved unchanged. No visual or canonical approval.",
     });
   } else if (file === audioAdmission.path) {
-    const audioVerification = await verifyRuntimeAudioAtomic20261210({
-      mimicryInput: {
-        previousInput: { historicalPin: pins.get(file), historicalBytes: historicalAudioBytes, previousBytes: previousAudioBytes,
-          currentBytes: pinnedAudioBytes, headGitBlob: audioGeneration.current.gitBlob, scriptBytes: audioScriptBytes, soundBytes: audioSoundBytes },
-        currentBytes: bytes, headGitBlob: tree.get(file).id, scriptBytes: mimicryScriptBytes, soundBytes: mimicrySoundBytes,
-        audioRoot: path.join(root, "public/audio"),
+    const audioVerification = await verifyRuntimeAudioComposition20261210({
+      v281Input: {
+        atomicInput: {
+          mimicryInput: {
+            previousInput: { historicalPin: pins.get(file), historicalBytes: historicalAudioBytes, previousBytes: previousAudioBytes,
+              currentBytes: pinnedAudioBytes, headGitBlob: audioGeneration.current.gitBlob, scriptBytes: audioScriptBytes, soundBytes: audioSoundBytes },
+            currentBytes: bytes, headGitBlob: tree.get(file).id, scriptBytes: mimicryScriptBytes, soundBytes: mimicrySoundBytes,
+            audioRoot: path.join(root, "public/audio"),
+          },
+          scriptBytes: atomicScriptBytes, headScriptGitBlob: tree.get(audioAtomic.script.path).id,
+          sourceCommitBytes: atomicSourceCommitBytes,
+        },
+        // The V280 component keeps its original source. It is not relabelled
+        // as the current composed HEAD containing physical biomask dispatch.
+        soundBytes: execFileSync("git", ["cat-file", "blob", audioSoundV281.sound.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 }),
+        headSoundGitBlob: git(["rev-parse", audioSoundV281.sourceCommit + ":" + audioSoundV281.sound.path]),
+        sourceCommitBytes: execFileSync("git", ["cat-file", "commit", audioSoundV281.sourceCommit], { cwd: root, maxBuffer: 1024 * 1024 }),
       },
-      scriptBytes: atomicScriptBytes, headScriptGitBlob: tree.get(audioAtomic.script.path).id,
-      sourceCommitBytes: atomicSourceCommitBytes,
+      soundBytes: await fs.readFile(path.join(root, audioComposition.sound.path)),
+      headSoundGitBlob: tree.get(audioComposition.sound.path).id,
+      sourceCommitBytes: execFileSync("git", ["cat-file", "commit", audioComposition.sourceCommit], { cwd: root, maxBuffer: 1024 * 1024 }),
     });
     currentAudioReceipts.push({ ...audioVerification.historicalReceipt, currentSourceCommit: sourceCommit });
     currentAudioProducerReceipts.push({ ...audioVerification.producerTransition, currentSourceCommit: sourceCommit });
+    currentAudioSoundReceipts.push({ ...audioVerification.soundTransition, currentSourceCommit: sourceCommit });
+    currentAudioCompositionReceipts.push({ ...audioVerification.compositionTransition, currentSourceCommit: sourceCommit });
   } else if (pins.has(file)) {
     assert.equal(row.bytes, pins.get(file).bytes, "Unlisted public input size changed: " + file);
     assert.equal(row.sha256, pins.get(file).sha256, "Unlisted public input bytes changed: " + file);
@@ -241,6 +270,8 @@ for (const file of files) {
 assert.equal(replacementReceipts.length, 4);
 assert.equal(currentAudioReceipts.length, 1);
 assert.equal(currentAudioProducerReceipts.length, 1);
+assert.equal(currentAudioSoundReceipts.length, 1);
+assert.equal(currentAudioCompositionReceipts.length, 1);
 assert.equal(unchangedPublicPinsVerified, 832);
 assert.equal(unchangedPublicPinsVerified + replacementReceipts.length + currentAudioReceipts.length, pins.size);
 const report = {
@@ -253,6 +284,8 @@ const report = {
   unchangedPublicPinsVerified, historicalReplacementPinsVerified: replacementReceipts.length,
   replacementReceipts, currentAudioPinsVerified: currentAudioReceipts.length, currentAudioReceipts,
   currentAudioProducerPinsVerified: currentAudioProducerReceipts.length, currentAudioProducerReceipts,
+  currentAudioSlotSourcePinsVerified: currentAudioSoundReceipts.length, currentAudioSoundReceipts,
+  currentAudioCompositionPinsVerified: currentAudioCompositionReceipts.length, currentAudioCompositionReceipts,
   currentAudioSourceReceipts, supplementalCurrentAudioFiles: currentAudioSourceReceipts.filter(row => row.supplementalToHistoricalInventory).length,
   substituteAssets: false, humanArtReview: false, canonCertified: false, entries,
 };
@@ -261,4 +294,8 @@ await fs.mkdir(path.dirname(output), { recursive: true });
 await fs.writeFile(output, JSON.stringify(report, null, 2) + "\n");
 await fs.writeFile(path.join(path.dirname(output), "audio-producer-atomic-transition.json"),
   JSON.stringify(currentAudioProducerReceipts[0], null, 2) + "\n");
+await fs.writeFile(path.join(path.dirname(output), "audio-slot-source-transition-v281.json"),
+  JSON.stringify(currentAudioSoundReceipts[0], null, 2) + "\n");
+await fs.writeFile(path.join(path.dirname(output), "audio-composition-transition-20261210.json"),
+  JSON.stringify(currentAudioCompositionReceipts[0], null, 2) + "\n");
 console.log(JSON.stringify({ sourceCommit, files: report.files, bytes: report.bytes, unchangedPublicPinsVerified, explicitReplacementsVerified: replacementReceipts.length, currentAudioPinsVerified: currentAudioReceipts.length }));

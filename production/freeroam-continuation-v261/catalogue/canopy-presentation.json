@@ -1,0 +1,13 @@
+{
+  "version": 261,
+  "modelId": "canopy_glider",
+  "mode": "single-source-continuous-2d-deformation",
+  "runtimeSourceCount": 1,
+  "source": "/game/mobility/canopy-v260/deployed.png",
+  "sha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+  "limits": [
+    "Original image-preserving texture deformation, not a canonical vehicle or a physical wing simulation.",
+    "The suspended harness stays fixed. Wing silhouettes fold continuously from one source, without crossfading multiple contours.",
+    "No independent membrane thickness, reverse surfaces, compact backpack or installation gesture is authored by this rig."
+  ]
+}

@@ -1,0 +1,48 @@
+✔ one frozen manifest contains the actual individuals, support roster and existing loadout, with each transport phase (6.986621ms)
+✔ zero, fifteen and sixty seconds show all stages and simulate exactly the same world when skipped (1804.771087ms)
+✔ held combat, motion and rescue controls cannot affect the descent or its handoff tick (282.676791ms)
+✔ wild fauna is already on the ground, legacy sessions keep their own clocks and opt-in is closed after launch (16.717758ms)
+✔ imports reject changed clocks, cargo, identities, locations and future deployment payloads (5.305782ms)
+✔ all four Reserve worlds use their actual scene anchors and valid collision ground at the handoff (335.62711ms)
+✔ a real admitted capture launches, reloads and retries the exact skip after quota/readback refusal without charging twice (505.112821ms)
+✔ registre initial vide et accès Élite + propriété explicite, sans prime automatique (6.81625ms)
+✔ la flotte vérifiée respecte la coque choisie après acquisition, sans remplacer le reçu moderne (11.227254ms)
+✔ achat unique, débit et reçu atomiques ; rejeu idempotent et falsification refusée (3.125436ms)
+✔ manifestes périmés et personnes inexistantes refusés au lancement (4.26214ms)
+✔ doctrine de clan, armement des proies et contrat Yautja sont distincts (8.432344ms)
+✔ capture non létale, retour, admission en stase et nouvelle chasse de la même identité (62.640491ms)
+✔ expédition de capture locale : aucun achat et création du seul vivant ramené (65.755762ms)
+✔ abattre reste irréversible, nouveau convoi finit avec une identité nouvelle (24.252589ms)
+✔ avance maximale conserve une fenêtre réelle pour intercepter la proie (116.462111ms)
+✔ absence de poursuite laisse une fuite réelle et ne restitue pas un mort ou évadé (76.997348ms)
+✔ paquetage sans équipement : pas de tir à distance ni camouflage prêtés (11.89805ms)
+✔ partenaire recruté et chien vivant uniquement ; déplacement continu et réservation (19.535771ms)
+✔ monture recrutée : lien requis, position selle réelle et fatigue au retour (19.358226ms)
+✔ imports malformés et versions futures refusés sans casser la lecture (2.790053ms)
+✔ le writer rejoue les entrées et rejette un faux résultat ou un lot surdimensionné (2.691475ms)
+✔ un captif ancien reste référencé au bilan après trente-deux pertes plus récentes (338.019498ms)
+✔ Vharuun : sept secteurs avec rythme, points physiques et identités stables (1.729423ms)
+✔ Vharuun : sorties réciproques, boucles et contournements montables (0.540821ms)
+✔ Vharuun : volumes bornés et approches praticables pour chaque gabarit (13.472691ms)
+✔ Avar’Kesh : sept secteurs avec rythme, points physiques et identités stables (0.242053ms)
+✔ Avar’Kesh : sorties réciproques, boucles et contournements montables (0.287051ms)
+✔ Avar’Kesh : volumes bornés et approches praticables pour chaque gabarit (8.042358ms)
+✔ Khar-Duun : sept secteurs avec rythme, points physiques et identités stables (0.169004ms)
+✔ Khar-Duun : sorties réciproques, boucles et contournements montables (0.182934ms)
+✔ Khar-Duun : volumes bornés et approches praticables pour chaque gabarit (8.477611ms)
+✔ Iskhel : sept secteurs avec rythme, points physiques et identités stables (0.332899ms)
+✔ Iskhel : sorties réciproques, boucles et contournements montables (0.213481ms)
+✔ Iskhel : volumes bornés et approches praticables pour chaque gabarit (6.086366ms)
+✔ la topologie et la géométrie des quatre réserves ne sont pas des recolorations (0.606459ms)
+✔ les projections partagent les mêmes pieds au sol et séparent réellement leurs axes (0.431267ms)
+✔ trous, paliers et ancrages d’art correspondent aux métriques du contrôleur (6179.268118ms)
+✔ les chemins de décor sont des ressources natives suivies dans le dépôt (29.304296ms)
+✔ la navigation réelle rejoint chaque entrée physique avec une enveloppe libre (32.248208ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24518.343123

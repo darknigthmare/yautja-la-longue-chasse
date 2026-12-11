@@ -1,0 +1,3450 @@
+[
+  {
+    "scenario": "desktop",
+    "audio": [],
+    "commands": [],
+    "save": {
+      "version": 13,
+      "createdAt": "2026-12-09T12:00:00.000Z",
+      "updatedAt": "2026-12-10T23:27:04.100Z",
+      "profile": {
+        "hunterName": "Darknigthmare",
+        "rankId": "elder",
+        "acquiredRankIdV166": "elder",
+        "honor": 25000,
+        "clanMarks": 49790,
+        "playTimeSeconds": 0
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster",
+          "polearm",
+          "sword",
+          "hook",
+          "energy-rifle",
+          "grappling-hook",
+          "wrist-cannon"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy",
+          "netgun"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "yautja-bow": 0,
+          "smart-disc": 0,
+          "polearm": 0,
+          "sword": 0,
+          "heavy-melee": 0,
+          "rifle": 0,
+          "energy-rifle": 0,
+          "spear-gun": 0,
+          "shuriken": 0,
+          "hook": 0,
+          "grappling-hook": 0,
+          "whip": 0,
+          "wrist-cannon": 0,
+          "wrist-gauntlet": 0,
+          "wrist-shield": 0,
+          "articulated-arm": 0,
+          "recon-drone": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0,
+          "wolf-trace-syringe": 0,
+          "wolf-cleaner": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "loadout": {
+        "armorId": "hunter",
+        "weaponIds": [
+          "combistick",
+          "plasma-caster"
+        ],
+        "gearIds": [
+          "netgun",
+          "motion-sensor"
+        ]
+      },
+      "appearance": {
+        "presetId": "custom",
+        "bodyMorphId": "classic",
+        "headStyleId": "reference",
+        "skinId": "ochre-mottle",
+        "biomaskId": "jungle",
+        "dreadStyleId": "ringed",
+        "dreadTintId": "obsidian",
+        "armorStyleId": "classic",
+        "armorTintId": "bronze",
+        "trophyAdornmentId": "skull-spine",
+        "laserColorId": "crimson",
+        "chromaticsV113": {
+          "skinHex": null,
+          "dreadHex": null,
+          "outfitHex": null,
+          "armorHex": null,
+          "maskHex": null,
+          "maskOriginId": null,
+          "maskDecalId": null,
+          "faceDecalId": null,
+          "bodyDecalId": null,
+          "armorDecalId": null,
+          "skinMaterialId": null,
+          "dreadMaterialId": null,
+          "outfitMaterialId": null,
+          "armorMaterialId": null,
+          "maskMaterialId": null
+        }
+      },
+      "missionProgress": {
+        "jungle-vey": {
+          "status": "available",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "ice-cryostalker": {
+          "status": "completed",
+          "attempts": 0,
+          "completions": 2,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "volcano-bad-blood": {
+          "status": "available",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "swamp-hydra": {
+          "status": "locked",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "desert-sandmaw": {
+          "status": "locked",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "ocean-leviathan": {
+          "status": "locked",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "fungal-hivemind": {
+          "status": "locked",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "ruins-ancient-guardian": {
+          "status": "locked",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        }
+      },
+      "trophies": [],
+      "gauntletV134": {
+        "version": 1,
+        "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+        "equippedId": "jungle-hunter",
+        "claimedStudies": []
+      },
+      "expeditionRoster": {
+        "version": 2,
+        "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+        "members": [
+          {
+            "id": "karhek",
+            "assignedShipId": "classic-predator-spaceship",
+            "availability": "ready"
+          }
+        ],
+        "settledRunIds": []
+      },
+      "endgameV213": {
+        "version": 1,
+        "owner": "2026-12-09T12:00:00.000Z",
+        "capture": null,
+        "hold": [],
+        "reserve": [],
+        "dishonor": 0,
+        "intrusion": null,
+        "held": {},
+        "warlord": false,
+        "arena": null,
+        "arenaHunts": 0,
+        "hives": {},
+        "queenMother": {
+          "phase": "landing",
+          "landing": null,
+          "front": 0,
+          "view": null,
+          "descent": null
+        },
+        "adjudicator": false,
+        "philosopher": false,
+        "captureIntakeV1": {
+          "version": 1,
+          "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+          "revision": 11,
+          "issuedSequence": 1,
+          "closedThrough": 1,
+          "active": null,
+          "pending": null,
+          "lastCommand": {
+            "type": "admit-reserve",
+            "captureId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+            "expectedRevision": 10,
+            "reserveCommand": {
+              "type": "admit-capture",
+              "captureId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+              "expectedSourceRevision": 10,
+              "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+              "expectedRevision": 0,
+              "commandId": "reserve-intake:1"
+            }
+          }
+        }
+      },
+      "clanLeaderV212": {
+        "version": 1,
+        "owner": "2026-12-09T12:00:00.000Z",
+        "hives": {
+          "xp-z05-faille": {
+            "descent": {
+              "revision": 35,
+              "run": null,
+              "bestExtracted": 5,
+              "chitine": 5,
+              "fragments": 1,
+              "last": {
+                "outcome": "extracted",
+                "cleared": 5
+              }
+            },
+            "crest": true
+          },
+          "xp-z08-puits": {
+            "descent": {
+              "revision": 35,
+              "run": null,
+              "bestExtracted": 5,
+              "chitine": 5,
+              "fragments": 1,
+              "last": {
+                "outcome": "extracted",
+                "cleared": 5
+              }
+            },
+            "crest": true
+          },
+          "xp-z10-colonnes": {
+            "descent": {
+              "revision": 35,
+              "run": null,
+              "bestExtracted": 5,
+              "chitine": 5,
+              "fragments": 1,
+              "last": {
+                "outcome": "extracted",
+                "cleared": 5
+              }
+            },
+            "crest": true
+          }
+        },
+        "path": "fondation",
+        "duels": [],
+        "followers": [
+          "saar",
+          "vek"
+        ],
+        "clanName": "Les Veilleurs du Givre",
+        "leads": true,
+        "reserveCeded": true
+      },
+      "codex": {
+        "unlockedEntryIds": [
+          "yautja-honor",
+          "biomask",
+          "cloaking-device"
+        ],
+        "scanCounts": {},
+        "discoveredEnemyIds": []
+      },
+      "exploration": {
+        "abilityIds": [],
+        "openedGateIds": [],
+        "secretIds": [],
+        "discoveredRoomIds": []
+      },
+      "statistics": {
+        "missionsStarted": 0,
+        "missionsCompleted": 0,
+        "missionsFailed": 0,
+        "totalKills": 0,
+        "totalScans": 0,
+        "secondWindsUsed": 0,
+        "bestHuntStreak": 0,
+        "currentHuntStreak": 0
+      },
+      "settings": {
+        "huntAccessibility": {
+          "version": 1,
+          "ritualTiming": "normal",
+          "ritualConfirm": "press",
+          "gripInput": "hold",
+          "aimInput": "hold",
+          "fieldGuide": true,
+          "hudStyle": "biomask",
+          "largeGlyphs": true,
+          "gamepadButtons": {
+            "jump": 0,
+            "melee": 2,
+            "weapon": 7,
+            "scan": 4,
+            "cloak": 3,
+            "heal": 5,
+            "interact": 1,
+            "weaponNext": 8,
+            "gearOne": 10,
+            "gearTwo": 11,
+            "pause": 9,
+            "aim": 6
+          }
+        },
+        "difficultyId": "hunter",
+        "masterVolume": 0.7,
+        "musicVolume": 0,
+        "effectsVolume": 0.7,
+        "screenShake": true,
+        "reducedGore": false,
+        "highContrastVision": false,
+        "controlBindings": {
+          "hunt.moveLeft": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "hunt.moveRight": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "hunt.moveUp": [
+            "KeyZ",
+            "ArrowUp"
+          ],
+          "hunt.moveDown": [
+            "KeyS",
+            "ArrowDown"
+          ],
+          "hunt.jump": [
+            "Space"
+          ],
+          "hunt.leap": [
+            "KeyB"
+          ],
+          "hunt.melee": [
+            "KeyJ"
+          ],
+          "hunt.weaponPrimary": [
+            "KeyK"
+          ],
+          "hunt.selectWeaponOne": [
+            "Digit1",
+            "Numpad1"
+          ],
+          "hunt.selectWeaponTwo": [
+            "Digit2",
+            "Numpad2"
+          ],
+          "hunt.nextWeapon": [
+            "KeyR"
+          ],
+          "hunt.aim": [
+            "ShiftLeft",
+            "ShiftRight"
+          ],
+          "hunt.toggleMask": [
+            "KeyM"
+          ],
+          "hunt.cycleVision": [
+            "KeyF"
+          ],
+          "hunt.scan": [
+            "KeyV"
+          ],
+          "hunt.wristcompTrack": [
+            "KeyG"
+          ],
+          "hunt.toggleCloak": [
+            "KeyC"
+          ],
+          "hunt.heal": [
+            "KeyH"
+          ],
+          "hunt.useGearOne": [
+            "Digit3",
+            "Numpad3"
+          ],
+          "hunt.useGearTwo": [
+            "Digit4",
+            "Numpad4"
+          ],
+          "hunt.interact": [
+            "KeyE"
+          ],
+          "hunt.podSelfDestruct": [
+            "KeyX"
+          ],
+          "hunt.houndOrder": [
+            "KeyT"
+          ],
+          "hunt.pause": [
+            "Escape"
+          ],
+          "pit.p1MoveLeft": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "pit.p1MoveRight": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "pit.p1MoveDown": [
+            "KeyS",
+            "ArrowDown"
+          ],
+          "pit.p1Jump": [
+            "Space"
+          ],
+          "pit.p1AttackLight": [
+            "KeyJ"
+          ],
+          "pit.p1AttackMedium": [
+            "KeyK"
+          ],
+          "pit.p1AttackHeavy": [
+            "KeyL"
+          ],
+          "pit.p1AttackTechnique": [
+            "KeyU"
+          ],
+          "pit.p1GuardHigh": [
+            "KeyI"
+          ],
+          "pit.p1GuardLow": [
+            "KeyO"
+          ],
+          "pit.p1Throw": [
+            "KeyP"
+          ],
+          "pit.p1Resource": [
+            "KeyH"
+          ],
+          "pit.p2MoveLeft": [
+            "Numpad4"
+          ],
+          "pit.p2MoveRight": [
+            "Numpad6"
+          ],
+          "pit.p2MoveDown": [
+            "Numpad2"
+          ],
+          "pit.p2Jump": [
+            "Numpad8"
+          ],
+          "pit.p2AttackLight": [
+            "Numpad1"
+          ],
+          "pit.p2AttackMedium": [
+            "Numpad3"
+          ],
+          "pit.p2AttackHeavy": [
+            "Numpad5"
+          ],
+          "pit.p2AttackTechnique": [
+            "Numpad7"
+          ],
+          "pit.p2GuardHigh": [
+            "Numpad9"
+          ],
+          "pit.p2GuardLow": [
+            "Numpad0"
+          ],
+          "pit.p2Throw": [
+            "NumpadEnter"
+          ],
+          "pit.p2Resource": [
+            "NumpadSubtract"
+          ],
+          "pit.pause": [
+            "Escape"
+          ],
+          "galaxy.flyLeft": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "galaxy.flyRight": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "galaxy.flyUp": [
+            "KeyZ",
+            "ArrowUp"
+          ],
+          "galaxy.flyDown": [
+            "KeyS",
+            "ArrowDown"
+          ],
+          "galaxy.previousTarget": [
+            "PageUp",
+            "KeyR"
+          ],
+          "galaxy.nextTarget": [
+            "PageDown",
+            "KeyE"
+          ],
+          "galaxy.activate": [
+            "Enter",
+            "Space"
+          ],
+          "galaxy.back": [
+            "Escape",
+            "Backspace"
+          ],
+          "galaxy.returnToGalaxy": [
+            "KeyG"
+          ],
+          "shipHub.previousRoom": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "shipHub.nextRoom": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "shipHub.previousAction": [
+            "ArrowUp"
+          ],
+          "shipHub.nextAction": [
+            "ArrowDown"
+          ],
+          "shipHub.activate": [
+            "Enter",
+            "Space"
+          ],
+          "shipHub.returnToBridge": [
+            "Escape"
+          ],
+          "shipHub.firstRoom": [
+            "Home"
+          ],
+          "shipHub.lastRoom": [
+            "End"
+          ],
+          "training.left": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "training.right": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "training.primary": [
+            "Space",
+            "KeyJ",
+            "Enter"
+          ],
+          "training.secondary": [
+            "KeyE",
+            "KeyK",
+            "ShiftLeft",
+            "ShiftRight"
+          ],
+          "training.cancel": [
+            "Escape"
+          ],
+          "workshop.left": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "workshop.up": [
+            "KeyZ",
+            "ArrowUp"
+          ],
+          "workshop.down": [
+            "KeyS",
+            "ArrowDown"
+          ],
+          "workshop.right": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "workshop.confirm": [
+            "Enter",
+            "Space",
+            "KeyE"
+          ],
+          "workshop.restart": [
+            "KeyR"
+          ],
+          "workshop.cancel": [
+            "Escape"
+          ]
+        }
+      },
+      "storyCompleted": false,
+      "homeworld": {
+        "version": 1,
+        "cntlipV77": {
+          "version": 1,
+          "revision": 0,
+          "state": {
+            "version": 1,
+            "knownLore": false,
+            "totalServings": 0,
+            "activeDoses": 0,
+            "worldElapsedMs": 0,
+            "memories": [],
+            "pending": null
+          },
+          "invitedSiteIds": [],
+          "stock": {
+            "clan-common": 0,
+            "market-halt": 0,
+            "pit-rest": 0,
+            "council-gathering": 0
+          }
+        },
+        "contractsV68": {
+          "version": 1,
+          "serial": 0,
+          "entries": []
+        },
+        "sideStoryV66": {
+          "version": 1,
+          "accepted": false,
+          "clues": [],
+          "archiveRead": false,
+          "chronologyVerified": false,
+          "deductionVerified": false,
+          "testimonyHeard": false,
+          "resolution": null,
+          "branchVerified": false,
+          "completed": false
+        },
+        "npcMissionsV66": {
+          "version": 1,
+          "ash": {
+            "accepted": false,
+            "report": null,
+            "delivered": false
+          },
+          "glass": {
+            "accepted": false,
+            "report": null,
+            "delivered": false
+          }
+        },
+        "mausoleum": {
+          "version": 1,
+          "examinedIds": [],
+          "consultedIds": []
+        },
+        "inquiry": {
+          "version": 1,
+          "convoyReviewed": false,
+          "archiveReviewed": false,
+          "approach": null,
+          "followupVerified": false,
+          "audienceFiled": false
+        },
+        "expeditions": {
+          "ash-marches": null,
+          "glass-desert": null
+        },
+        "visitedDistrictIds": [],
+        "evidenceIds": [],
+        "greetedNpcIds": [],
+        "witnessChoice": null,
+        "audienceOutcome": null,
+        "relations": {
+          "first-blood-houses": 0,
+          "forge-circle": 0,
+          "reserve-keepers": 0,
+          "star-navigators": 0,
+          "throne-court": 0,
+          "exile-network": 0
+        }
+      },
+      "justice": {
+        "version": 1,
+        "originChoice": null,
+        "declaration": "recognized",
+        "incidents": [],
+        "evidence": [],
+        "identifications": [],
+        "warrants": [],
+        "pressure": {
+          "homeworld": 0,
+          "clan-core": 0,
+          "frontier": 0,
+          "neutral-station": 0,
+          "renegade-port": 0
+        },
+        "clandestineNotoriety": 0,
+        "detention": null,
+        "intervention": {
+          "stage": "none",
+          "jurisdictionId": null,
+          "remainingBudget": 2,
+          "cooldownTicks": 0
+        }
+      },
+      "prologue": null,
+      "youthTraining": null,
+      "soloV66": null,
+      "soloV67": null,
+      "soloV68": null,
+      "soloV69": null,
+      "soloV70": null,
+      "homeworldRegionV68": null,
+      "homeworldPassageV67": null,
+      "gameReserveV66": null,
+      "reserveHuntV1": {
+        "version": 1,
+        "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+        "revision": 31,
+        "lastCommand": {
+          "type": "field-advance",
+          "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+          "expectedRevision": 30,
+          "commandId": "field-v2:30:762",
+          "frames": [
+            {
+              "move": 0,
+              "moveY": 0,
+              "jump": false,
+              "dodge": false,
+              "scan": false,
+              "capture": false,
+              "extract": false,
+              "interact": false,
+              "cloak": false,
+              "mount": false,
+              "rescue": false
+            },
+            {
+              "move": 0,
+              "moveY": 0,
+              "jump": false,
+              "dodge": false,
+              "scan": false,
+              "capture": false,
+              "extract": false,
+              "interact": false,
+              "cloak": false,
+              "mount": false,
+              "rescue": false
+            }
+          ]
+        },
+        "lastContext": {
+          "shipId": "classic-predator-spaceship",
+          "personalShipAvailable": true
+        },
+        "purchasedOfferIds": [
+          "shipment:1:sere-voss"
+        ],
+        "captives": [
+          {
+            "id": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+            "definitionId": "nivalis-cryostalker",
+            "status": "deployed",
+            "provenance": {
+              "kind": "endgame-capture",
+              "receipt": {
+                "version": 1,
+                "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+                "captureId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sequence": 1,
+                "captive": "cryostalker",
+                "origin": "Nivalis-K",
+                "method": "net",
+                "startCommand": {
+                  "type": "capture-start",
+                  "captive": "cryostalker",
+                  "intakeRules": "reserve-v1"
+                },
+                "actions": [
+                  "parry",
+                  "strike",
+                  "feint",
+                  "strike",
+                  "pursue",
+                  "strike",
+                  "parry",
+                  "strike",
+                  "spare"
+                ],
+                "outcome": "captured"
+              },
+              "acquiredRevision": 1
+            },
+            "recaptures": 0,
+            "lastRunId": "reserve:2026-12-09T12:00:00.000Z:1"
+          },
+          {
+            "id": "stasis:1:sere-voss",
+            "definitionId": "sere-voss",
+            "status": "deployed",
+            "provenance": {
+              "kind": "market",
+              "offerId": "shipment:1:sere-voss",
+              "paidMarks": 110,
+              "acquiredRevision": 2
+            },
+            "recaptures": 0,
+            "lastRunId": "reserve:2026-12-09T12:00:00.000Z:1"
+          }
+        ],
+        "draft": {
+          "worldId": "vharuun-expanse-v3",
+          "source": "stasis",
+          "preyIds": [
+            "capture:endgame:2026-12-09T12:00:00.000Z:1",
+            "stasis:1:sere-voss"
+          ],
+          "allyIds": [
+            "karhek"
+          ],
+          "houndId": null,
+          "mountId": null,
+          "equipment": "standard",
+          "preyArmament": "original",
+          "doctrine": "clan",
+          "headStartSeconds": 0,
+          "dropZoneId": "near"
+        },
+        "active": {
+          "version": 1,
+          "runId": "reserve:2026-12-09T12:00:00.000Z:1",
+          "worldId": "vharuun-expanse-v3",
+          "shipId": "classic-predator-spaceship",
+          "tick": 764,
+          "phase": "hunt",
+          "draft": {
+            "worldId": "vharuun-expanse-v3",
+            "source": "stasis",
+            "preyIds": [
+              "capture:endgame:2026-12-09T12:00:00.000Z:1",
+              "stasis:1:sere-voss"
+            ],
+            "allyIds": [
+              "karhek"
+            ],
+            "houndId": null,
+            "mountId": null,
+            "equipment": "standard",
+            "preyArmament": "original",
+            "doctrine": "clan",
+            "headStartSeconds": 0,
+            "dropZoneId": "near"
+          },
+          "loadout": {
+            "armorId": "hunter",
+            "weaponIds": [
+              "combistick",
+              "plasma-caster"
+            ],
+            "gearIds": [
+              "netgun",
+              "motion-sensor"
+            ]
+          },
+          "paidCost": 100,
+          "launchRevision": 4,
+          "player": {
+            "x": 613.4907405045469,
+            "y": 984.509259495454,
+            "hp": 100,
+            "energy": 100,
+            "facing": 1,
+            "cooldown": 0,
+            "cloak": false,
+            "mounted": false,
+            "landTick": 702,
+            "previousCloak": false,
+            "previousMount": false
+          },
+          "prey": [
+            {
+              "id": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+              "definitionId": "nivalis-cryostalker",
+              "source": "stasis",
+              "x": 990.9227330297814,
+              "y": 1099.5422484237083,
+              "facing": 1,
+              "hp": 140,
+              "stun": 0,
+              "status": "active",
+              "landTick": 348,
+              "cooldown": 0,
+              "stunnedUntil": 0,
+              "captureTicks": 0,
+              "transport": "heavy"
+            },
+            {
+              "id": "stasis:1:sere-voss",
+              "definitionId": "sere-voss",
+              "source": "stasis",
+              "x": 1610.8946556192184,
+              "y": 1276.813426484986,
+              "facing": 1,
+              "hp": 70,
+              "stun": 0,
+              "status": "active",
+              "landTick": 348,
+              "cooldown": 0,
+              "stunnedUntil": 0,
+              "captureTicks": 0,
+              "transport": "parachute"
+            }
+          ],
+          "supports": [
+            {
+              "id": "karhek",
+              "kind": "acolyte",
+              "name": "Ka’rhek",
+              "maxHealth": 100,
+              "x": 545.9401305387444,
+              "y": 1052.05049267247,
+              "hp": 100,
+              "facing": 1,
+              "cooldown": 0,
+              "status": "active",
+              "landTick": 636,
+              "transport": "parachute"
+            }
+          ],
+          "extractionTicks": 0,
+          "honorIncidents": 0,
+          "lastEvent": "Au sol. Lis les pistes dans le territoire, puis franchis les entrées pour poursuivre la chasse.",
+          "recoveryV1": {
+            "version": 1,
+            "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+            "departedAt": "2026-12-10T23:26:35.941Z",
+            "dossierRevision": 0,
+            "mode": "standard",
+            "moveSpeedMultiplier": 1
+          },
+          "hybrid": {
+            "version": 2,
+            "sceneId": "vharuun-landing-expanse-v3",
+            "player": {
+              "sceneId": "vharuun-landing-expanse-v3",
+              "z": 0,
+              "vz": 0,
+              "grounded": true,
+              "lastPortalTick": 0,
+              "lastSafeX": 613.4907405045469,
+              "lastSafeY": 984.509259495454,
+              "route": [],
+              "routeGoal": "",
+              "routeTick": 0,
+              "previousJump": false,
+              "previousInteract": false,
+              "previousDodge": false,
+              "previousScan": false,
+              "aimX": 0.7071067811865475,
+              "aimY": -0.7071067811865475,
+              "jumpBufferUntil": 0,
+              "coyoteUntil": 767
+            },
+            "actors": {
+              "capture:endgame:2026-12-09T12:00:00.000Z:1": {
+                "sceneId": "vharuun-landing-expanse-v3",
+                "z": 0,
+                "vz": 0,
+                "grounded": true,
+                "lastPortalTick": 0,
+                "lastSafeX": 990.9227330297814,
+                "lastSafeY": 1099.5422484237083,
+                "route": [
+                  {
+                    "x": 1085,
+                    "y": 1144
+                  }
+                ],
+                "routeGoal": "vharuun-landing-expanse-v3:23:24",
+                "routeTick": 720
+              },
+              "stasis:1:sere-voss": {
+                "sceneId": "vharuun-landing-expanse-v3",
+                "z": 0,
+                "vz": 0,
+                "grounded": true,
+                "lastPortalTick": 0,
+                "lastSafeX": 1610.8946556192184,
+                "lastSafeY": 1276.813426484986,
+                "route": [
+                  {
+                    "x": 2040,
+                    "y": 1265
+                  }
+                ],
+                "routeGoal": "vharuun-landing-expanse-v3:43:26",
+                "routeTick": 753
+              },
+              "karhek": {
+                "sceneId": "vharuun-landing-expanse-v3",
+                "z": 0,
+                "vz": 0,
+                "grounded": true,
+                "lastPortalTick": 0,
+                "lastSafeX": 545.9401305387444,
+                "lastSafeY": 1052.05049267247,
+                "route": [
+                  {
+                    "x": 571.0643336333541,
+                    "y": 1026.9356663666467
+                  }
+                ],
+                "routeGoal": "vharuun-landing-expanse-v3:12:21",
+                "routeTick": 754
+              }
+            },
+            "visitedSceneIds": [
+              "vharuun-landing-expanse-v3"
+            ],
+            "transition": null,
+            "order": "follow",
+            "holdPosition": {
+              "sceneId": "vharuun-landing-expanse-v3",
+              "x": 432,
+              "y": 1166
+            },
+            "scanUntil": 0,
+            "scanCooldownUntil": 0,
+            "dodgeUntil": 0,
+            "dodgeCooldownUntil": 0,
+            "combo": 0,
+            "comboUntil": 0,
+            "hitFlashUntil": 0,
+            "preyEscapeTick": 15102,
+            "lastAttack": null,
+            "tracks": [
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 958.7262965514221,
+                "y": 1159.2430797351349,
+                "tick": 360,
+                "facing": -1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 830.1238142039575,
+                "y": 1298.3083322405391,
+                "tick": 360,
+                "facing": 1
+              },
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 882.3040896367504,
+                "y": 1149.827863843249,
+                "tick": 420,
+                "facing": -1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 946.0798797606845,
+                "y": 1295.1160195045659,
+                "tick": 420,
+                "facing": 1
+              },
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 864.4722413566603,
+                "y": 1147.6309801351422,
+                "tick": 480,
+                "facing": -1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 1062.0359453174094,
+                "y": 1291.9237067685926,
+                "tick": 480,
+                "facing": 1
+              },
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 865.3887484235794,
+                "y": 1146.7326710342577,
+                "tick": 540,
+                "facing": 1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 1177.9920108741296,
+                "y": 1288.7313940326194,
+                "tick": 540,
+                "facing": 1
+              },
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 920.3791724387202,
+                "y": 1092.8341249811883,
+                "tick": 600,
+                "facing": 1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 1293.9480764308498,
+                "y": 1285.5390812966461,
+                "tick": 600,
+                "facing": 1
+              },
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 938.709313777099,
+                "y": 1074.8679429634985,
+                "tick": 660,
+                "facing": 1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 1409.90414198757,
+                "y": 1282.346768560673,
+                "tick": 660,
+                "facing": 1
+              },
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 939.8696119827142,
+                "y": 1075.4162608626143,
+                "tick": 720,
+                "facing": 1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 1525.8602075442902,
+                "y": 1279.1544558246997,
+                "tick": 720,
+                "facing": 1
+              }
+            ],
+            "tactics": {
+              "version": 1,
+              "prey": {
+                "capture:endgame:2026-12-09T12:00:00.000Z:1": {
+                  "intent": "unaware",
+                  "alert": 0,
+                  "lastKnown": null,
+                  "attack": null,
+                  "phaseUntil": 0,
+                  "revealedUntil": 0,
+                  "home": {
+                    "x": 960,
+                    "y": 1144,
+                    "z": 0,
+                    "sceneId": "vharuun-landing-expanse-v3"
+                  },
+                  "lookX": 0.9041284719079035,
+                  "lookY": 0.4272607006096857,
+                  "searchStep": 0
+                },
+                "stasis:1:sere-voss": {
+                  "intent": "unaware",
+                  "alert": 0,
+                  "lastKnown": null,
+                  "attack": null,
+                  "phaseUntil": 0,
+                  "revealedUntil": 0,
+                  "home": {
+                    "x": 805,
+                    "y": 1299,
+                    "z": 0,
+                    "sceneId": "vharuun-landing-expanse-v3"
+                  },
+                  "lookX": 0.9996212547993621,
+                  "lookY": -0.027519937379081087,
+                  "searchStep": 0
+                }
+              },
+              "noises": [
+                {
+                  "x": 437.18544972870137,
+                  "y": 1160.8145502712987,
+                  "z": 0,
+                  "sceneId": "vharuun-landing-expanse-v3",
+                  "id": "player:720:step",
+                  "actorId": "player",
+                  "tick": 720,
+                  "radius": 150,
+                  "kind": "step"
+                },
+                {
+                  "x": 514.9671956592219,
+                  "y": 1083.032804340779,
+                  "z": 0,
+                  "sceneId": "vharuun-landing-expanse-v3",
+                  "id": "player:735:step",
+                  "actorId": "player",
+                  "tick": 735,
+                  "radius": 150,
+                  "kind": "step"
+                },
+                {
+                  "x": 463.59236931460566,
+                  "y": 1133.9842109852789,
+                  "z": 0,
+                  "sceneId": "vharuun-landing-expanse-v3",
+                  "id": "karhek:740:step",
+                  "actorId": "karhek",
+                  "tick": 740,
+                  "radius": 130,
+                  "kind": "step"
+                },
+                {
+                  "x": 592.7489415897417,
+                  "y": 1005.2510584102592,
+                  "z": 0,
+                  "sceneId": "vharuun-landing-expanse-v3",
+                  "id": "player:750:step",
+                  "actorId": "player",
+                  "tick": 750,
+                  "radius": 150,
+                  "kind": "step"
+                }
+              ],
+              "observations": {
+                "capture:endgame:2026-12-09T12:00:00.000Z:1": {
+                  "x": 990.9227330297814,
+                  "y": 1099.5422484237083,
+                  "z": 0,
+                  "sceneId": "vharuun-landing-expanse-v3",
+                  "tick": 764,
+                  "source": "vision"
+                },
+                "stasis:1:sere-voss": {
+                  "x": 971.2036939646421,
+                  "y": 1294.424351745105,
+                  "z": 0,
+                  "sceneId": "vharuun-landing-expanse-v3",
+                  "tick": 433,
+                  "source": "vision"
+                }
+              },
+              "knownTracks": [],
+              "feedback": [],
+              "snaredUntil": 0,
+              "lastPlayerNoiseTick": 750
+            },
+            "habitat": {
+              "version": 3,
+              "actors": {
+                "player": {
+                  "perchId": null,
+                  "traversal": null,
+                  "exposedUntil": 0,
+                  "movingUntil": 760,
+                  "canopyUntil": 0,
+                  "shelter": null
+                },
+                "capture:endgame:2026-12-09T12:00:00.000Z:1": {
+                  "perchId": null,
+                  "traversal": null,
+                  "exposedUntil": 0,
+                  "movingUntil": 770,
+                  "canopyUntil": 0,
+                  "shelter": null
+                },
+                "stasis:1:sere-voss": {
+                  "perchId": null,
+                  "traversal": null,
+                  "exposedUntil": 0,
+                  "movingUntil": 770,
+                  "canopyUntil": 0,
+                  "shelter": null
+                },
+                "karhek": {
+                  "perchId": null,
+                  "traversal": null,
+                  "exposedUntil": 0,
+                  "movingUntil": 763,
+                  "canopyUntil": 0,
+                  "shelter": null
+                }
+              }
+            },
+            "canopy": {
+              "version": 1,
+              "dive": null,
+              "previousDive": false,
+              "feedback": null,
+              "rivals": {
+                "capture:endgame:2026-12-09T12:00:00.000Z:1": {
+                  "nextLeapTick": 0,
+                  "previousPerchId": null,
+                  "leaps": 0
+                },
+                "stasis:1:sere-voss": {
+                  "nextLeapTick": 0,
+                  "previousPerchId": null,
+                  "leaps": 0
+                }
+              }
+            },
+            "rescue": {
+              "version": 1,
+              "attempt": null,
+              "stabilizedIds": [],
+              "awaitRelease": false
+            },
+            "nativeMobility": {
+              "version": 1,
+              "flyerIds": []
+            }
+          },
+          "presentationV1": {
+            "version": 1,
+            "rules": "loadout-v1",
+            "runId": "reserve:2026-12-09T12:00:00.000Z:1",
+            "player": {
+              "name": "Darknigthmare",
+              "appearance": {
+                "presetId": "custom",
+                "bodyMorphId": "classic",
+                "headStyleId": "reference",
+                "skinId": "ochre-mottle",
+                "biomaskId": "jungle",
+                "dreadStyleId": "ringed",
+                "dreadTintId": "obsidian",
+                "armorStyleId": "classic",
+                "armorTintId": "bronze",
+                "trophyAdornmentId": "skull-spine",
+                "laserColorId": "crimson",
+                "chromaticsV113": {
+                  "skinHex": null,
+                  "dreadHex": null,
+                  "outfitHex": null,
+                  "armorHex": null,
+                  "maskHex": null,
+                  "maskOriginId": null,
+                  "maskDecalId": null,
+                  "faceDecalId": null,
+                  "bodyDecalId": null,
+                  "armorDecalId": null,
+                  "skinMaterialId": null,
+                  "dreadMaterialId": null,
+                  "outfitMaterialId": null,
+                  "armorMaterialId": null,
+                  "maskMaterialId": null
+                }
+              },
+              "outfitName": null,
+              "gauntletVariantId": "jungle-hunter",
+              "heavyWear": {}
+            },
+            "acolytes": [
+              {
+                "id": "karhek",
+                "name": "Ka’rhek",
+                "appearance": {
+                  "presetId": "custom",
+                  "bodyMorphId": "classic",
+                  "headStyleId": "legacy-clan",
+                  "skinId": "ashen-mottle",
+                  "biomaskId": "jungle",
+                  "dreadStyleId": "braided",
+                  "dreadTintId": "obsidian",
+                  "armorStyleId": "classic",
+                  "armorTintId": "gunmetal",
+                  "trophyAdornmentId": "none",
+                  "laserColorId": "cyan",
+                  "chromaticsV113": {
+                    "skinHex": null,
+                    "dreadHex": null,
+                    "outfitHex": null,
+                    "armorHex": null,
+                    "maskHex": null,
+                    "maskOriginId": null,
+                    "maskDecalId": null,
+                    "faceDecalId": null,
+                    "bodyDecalId": null,
+                    "armorDecalId": null,
+                    "skinMaterialId": null,
+                    "dreadMaterialId": null,
+                    "outfitMaterialId": null,
+                    "armorMaterialId": null,
+                    "maskMaterialId": null
+                  }
+                },
+                "loadout": {
+                  "armorId": "scout",
+                  "weaponIds": [
+                    "combistick",
+                    "wristblades"
+                  ],
+                  "gearIds": [
+                    "motion-sensor",
+                    "audio-decoy"
+                  ]
+                }
+              }
+            ]
+          },
+          "deploymentV1": {
+            "version": 1,
+            "rules": "airdrop-v1",
+            "runId": "reserve:2026-12-09T12:00:00.000Z:1",
+            "readyTick": 702,
+            "preyReadyTick": 366,
+            "hunterReleaseTick": 426,
+            "loadout": {
+              "weaponIds": [
+                "combistick",
+                "plasma-caster"
+              ],
+              "gearIds": [
+                "netgun",
+                "motion-sensor"
+              ],
+              "equipment": "standard"
+            },
+            "events": [
+              {
+                "id": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 960,
+                "y": 1144,
+                "kind": "prey",
+                "name": "Cryostalker de Nivalis-K · prise 1",
+                "transport": "heavy",
+                "releaseTick": 90,
+                "openTick": 198,
+                "landTick": 348,
+                "readyTick": 366
+              },
+              {
+                "id": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 805,
+                "y": 1299,
+                "kind": "prey",
+                "name": "Sere Voss · convoi 1",
+                "transport": "parachute",
+                "releaseTick": 108,
+                "openTick": 216,
+                "landTick": 348,
+                "readyTick": 366
+              },
+              {
+                "id": "cargo:reserve:2026-12-09T12:00:00.000Z:1:loadout",
+                "kind": "cargo",
+                "name": "Caisse du paquetage de chasse",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 364.11774900609146,
+                "y": 1233.8822509939087,
+                "transport": "parachute",
+                "releaseTick": 366,
+                "openTick": 474,
+                "landTick": 606,
+                "readyTick": 624
+              },
+              {
+                "id": "karhek",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 327,
+                "y": 1271,
+                "kind": "support",
+                "name": "Ka’rhek",
+                "transport": "parachute",
+                "releaseTick": 396,
+                "openTick": 504,
+                "landTick": 636,
+                "readyTick": 654
+              },
+              {
+                "id": "player",
+                "kind": "player",
+                "name": "Chasseur",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 432,
+                "y": 1166,
+                "transport": "parachute",
+                "releaseTick": 426,
+                "openTick": 540,
+                "landTick": 666,
+                "readyTick": 702
+              }
+            ]
+          }
+        },
+        "history": [],
+        "nextRun": 2,
+        "spentMarks": 210,
+        "marketShipment": 1,
+        "shipmentAfterRun": 0
+      },
+      "shipAcquisitionV89": {
+        "version": 1,
+        "ownerSaveCreatedAt": "2026-12-09T12:00:00.000Z",
+        "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+        "revision": 142,
+        "candidateId": "shipyard-v89:hull-01",
+        "shipId": "classic-predator-spaceship",
+        "actor": {
+          "x": 1416,
+          "facing": 1,
+          "steps": 131
+        },
+        "intent": "A",
+        "deferred": false,
+        "interruptions": 0,
+        "checks": {
+          "hull": true,
+          "load": true,
+          "hangarCrossed": true
+        },
+        "latch": {
+          "alignment": 0,
+          "seated": true,
+          "locked": true,
+          "faultObserved": true,
+          "repaired": true,
+          "verified": true,
+          "failedTests": 1
+        },
+        "reportedFindings": [
+          "hull",
+          "load",
+          "sas-fault",
+          "sas-repaired"
+        ],
+        "dialogueAuthority": {
+          "version": 1,
+          "ownerSaveCreatedAt": "2026-12-09T12:00:00.000Z",
+          "sourceId": "R2-M021",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "candidateId": "shipyard-v89:hull-01",
+          "shipId": "classic-predator-spaceship",
+          "issuerId": "shipyard-v89:responsible",
+          "instanceId": "coque-personnelle-v161:2026-12-09T12:00:00.000Z",
+          "agreementReceiptId": "accord-r2-m020-blooded:2026-12-09T12:00:00.000Z",
+          "meansReceiptId": "moyens-r2-m021-remise-en-etat:2026-12-09T12:00:00.000Z",
+          "meansConsumed": true
+        },
+        "authorityReceipt": {
+          "version": 1,
+          "ownerSaveCreatedAt": "2026-12-09T12:00:00.000Z",
+          "sourceId": "R2-M021",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "candidateId": "shipyard-v89:hull-01",
+          "shipId": "classic-predator-spaceship",
+          "issuerId": "shipyard-v89:responsible",
+          "instanceId": "coque-personnelle-v161:2026-12-09T12:00:00.000Z",
+          "agreementReceiptId": "accord-r2-m020-blooded:2026-12-09T12:00:00.000Z",
+          "meansReceiptId": "moyens-r2-m021-remise-en-etat:2026-12-09T12:00:00.000Z",
+          "meansConsumed": true
+        },
+        "issuedAtRevision": 89,
+        "issuedAtStep": 78,
+        "enteredAtStep": 131,
+        "presentedLineIds": [
+          "D6-C-R2-M021-OUV---01",
+          "D6-C-R2-M021-CHOIX-A-01",
+          "D6-C-R2-M021-REPONSE-A-01"
+        ]
+      }
+    }
+  },
+  {
+    "scenario": "mobile",
+    "audio": [
+      {
+        "method": "unlock",
+        "port": 4,
+        "tick": 0
+      },
+      {
+        "method": "unlock",
+        "port": 1,
+        "tick": 0
+      },
+      {
+        "method": "unlock",
+        "port": 2,
+        "tick": 0
+      },
+      {
+        "method": "unlock",
+        "port": 3,
+        "tick": 0
+      },
+      {
+        "method": "loop:reserve:2026-12-09T12:00:00.000Z:1:vharuun-landing-expanse-v3:freefallWind",
+        "port": 1,
+        "tick": 90
+      },
+      {
+        "method": "stop",
+        "port": 2,
+        "tick": 90
+      },
+      {
+        "method": "play",
+        "accepted": true,
+        "sound": {
+          "tones": [
+            {
+              "frequency": 150,
+              "endFrequency": 65,
+              "duration": 0.12,
+              "gain": 0.016,
+              "type": "triangle",
+              "filterFrequency": 500
+            }
+          ],
+          "noises": [
+            {
+              "duration": 0.26,
+              "gain": 0.026,
+              "filterFrequency": 950,
+              "endFilterFrequency": 220
+            }
+          ]
+        },
+        "cue": "release",
+        "offset": 0,
+        "port": 2,
+        "tick": 90
+      },
+      {
+        "method": "loop:reserve:2026-12-09T12:00:00.000Z:1:vharuun-landing-expanse-v3:freefallWind",
+        "port": 1,
+        "tick": 91
+      },
+      {
+        "method": "loop:reserve:2026-12-09T12:00:00.000Z:1:vharuun-landing-expanse-v3:freefallWind",
+        "port": 1,
+        "tick": 93
+      },
+      {
+        "method": "loop:reserve:2026-12-09T12:00:00.000Z:1:vharuun-landing-expanse-v3:freefallWind",
+        "port": 1,
+        "tick": 94
+      },
+      {
+        "method": "loop:reserve:2026-12-09T12:00:00.000Z:1:vharuun-landing-expanse-v3:freefallWind",
+        "port": 1,
+        "tick": 95
+      },
+      {
+        "method": "stop",
+        "port": 4,
+        "tick": 95
+      },
+      {
+        "method": "stop",
+        "port": 1,
+        "tick": 95
+      },
+      {
+        "method": "stop",
+        "port": 2,
+        "tick": 95
+      },
+      {
+        "method": "stop",
+        "port": 3,
+        "tick": 95
+      }
+    ],
+    "commands": [
+      {
+        "command": {
+          "type": "launch",
+          "layout": "hybrid-v2",
+          "encounterRules": "tactics-v1",
+          "terrainRules": "habitat-v4",
+          "rescueRules": "support-rescue-v1",
+          "medicalRules": "recovery-v1",
+          "deploymentRules": "airdrop-v1",
+          "presentationRules": "loadout-v1",
+          "mobilityRules": "native-v1",
+          "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+          "expectedRevision": 3,
+          "commandId": "reserve-ui:3:1"
+        },
+        "persisted": true
+      },
+      {
+        "command": {
+          "type": "field-advance",
+          "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+          "expectedRevision": 4,
+          "commandId": "field-v2:4:0",
+          "frames": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "persisted": true
+      },
+      {
+        "command": {
+          "type": "field-advance",
+          "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+          "expectedRevision": 5,
+          "commandId": "field-v2:5:30",
+          "frames": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "persisted": true
+      },
+      {
+        "command": {
+          "type": "field-advance",
+          "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+          "expectedRevision": 6,
+          "commandId": "field-v2:6:60",
+          "frames": [
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "persisted": true
+      },
+      {
+        "command": {
+          "type": "field-advance",
+          "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+          "expectedRevision": 7,
+          "commandId": "field-v2:7:90",
+          "frames": [
+            {},
+            {},
+            {},
+            {},
+            {}
+          ]
+        },
+        "persisted": true
+      },
+      {
+        "command": {
+          "type": "deployment-skip",
+          "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+          "expectedRevision": 8,
+          "commandId": "deployment-skip:8:95"
+        },
+        "persisted": true
+      }
+    ],
+    "save": {
+      "version": 13,
+      "createdAt": "2026-12-09T12:00:00.000Z",
+      "updatedAt": "2026-12-10T23:27:11.229Z",
+      "profile": {
+        "hunterName": "Darknigthmare",
+        "rankId": "elder",
+        "acquiredRankIdV166": "elder",
+        "honor": 25000,
+        "clanMarks": 49790,
+        "playTimeSeconds": 0
+      },
+      "inventory": {
+        "fieldToolIds": [],
+        "harvestV112": {
+          "version": 1,
+          "specimens": [],
+          "toolCondition": 100,
+          "toolUseIds": [],
+          "jobs": [],
+          "settledEncounterRuns": {},
+          "archive": []
+        },
+        "unlockedWeaponIds": [
+          "wristblades",
+          "combistick",
+          "plasma-caster",
+          "polearm",
+          "sword",
+          "hook",
+          "energy-rifle",
+          "grappling-hook",
+          "wrist-cannon"
+        ],
+        "unlockedGearIds": [
+          "motion-sensor",
+          "audio-decoy",
+          "netgun"
+        ],
+        "unlockedArmorIds": [
+          "hunter"
+        ],
+        "weaponUpgrades": {
+          "wristblades": 0,
+          "combistick": 0,
+          "plasma-caster": 0,
+          "yautja-bow": 0,
+          "smart-disc": 0,
+          "polearm": 0,
+          "sword": 0,
+          "heavy-melee": 0,
+          "rifle": 0,
+          "energy-rifle": 0,
+          "spear-gun": 0,
+          "shuriken": 0,
+          "hook": 0,
+          "grappling-hook": 0,
+          "whip": 0,
+          "wrist-cannon": 0,
+          "wrist-gauntlet": 0,
+          "wrist-shield": 0,
+          "articulated-arm": 0,
+          "recon-drone": 0
+        },
+        "gearUpgrades": {
+          "netgun": 0,
+          "motion-sensor": 0,
+          "audio-decoy": 0,
+          "snare": 0,
+          "wolf-trace-syringe": 0,
+          "wolf-cleaner": 0
+        },
+        "armorUpgrades": {
+          "scout": 0,
+          "hunter": 0,
+          "berserker": 0
+        }
+      },
+      "loadout": {
+        "armorId": "hunter",
+        "weaponIds": [
+          "combistick",
+          "plasma-caster"
+        ],
+        "gearIds": [
+          "netgun",
+          "motion-sensor"
+        ]
+      },
+      "appearance": {
+        "presetId": "custom",
+        "bodyMorphId": "classic",
+        "headStyleId": "reference",
+        "skinId": "ochre-mottle",
+        "biomaskId": "jungle",
+        "dreadStyleId": "ringed",
+        "dreadTintId": "obsidian",
+        "armorStyleId": "classic",
+        "armorTintId": "bronze",
+        "trophyAdornmentId": "skull-spine",
+        "laserColorId": "crimson",
+        "chromaticsV113": {
+          "skinHex": null,
+          "dreadHex": null,
+          "outfitHex": null,
+          "armorHex": null,
+          "maskHex": null,
+          "maskOriginId": null,
+          "maskDecalId": null,
+          "faceDecalId": null,
+          "bodyDecalId": null,
+          "armorDecalId": null,
+          "skinMaterialId": null,
+          "dreadMaterialId": null,
+          "outfitMaterialId": null,
+          "armorMaterialId": null,
+          "maskMaterialId": null
+        }
+      },
+      "missionProgress": {
+        "jungle-vey": {
+          "status": "available",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "ice-cryostalker": {
+          "status": "completed",
+          "attempts": 0,
+          "completions": 2,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "volcano-bad-blood": {
+          "status": "available",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "swamp-hydra": {
+          "status": "locked",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "desert-sandmaw": {
+          "status": "locked",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "ocean-leviathan": {
+          "status": "locked",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "fungal-hivemind": {
+          "status": "locked",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        },
+        "ruins-ancient-guardian": {
+          "status": "locked",
+          "attempts": 0,
+          "completions": 0,
+          "bestScore": 0,
+          "bestTimeSeconds": null,
+          "bestDifficultyId": null,
+          "completedObjectiveIds": [],
+          "lastPlayedAt": null
+        }
+      },
+      "trophies": [],
+      "gauntletV134": {
+        "version": 1,
+        "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+        "equippedId": "jungle-hunter",
+        "claimedStudies": []
+      },
+      "expeditionRoster": {
+        "version": 2,
+        "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+        "members": [
+          {
+            "id": "karhek",
+            "assignedShipId": "classic-predator-spaceship",
+            "availability": "ready"
+          }
+        ],
+        "settledRunIds": []
+      },
+      "endgameV213": {
+        "version": 1,
+        "owner": "2026-12-09T12:00:00.000Z",
+        "capture": null,
+        "hold": [],
+        "reserve": [],
+        "dishonor": 0,
+        "intrusion": null,
+        "held": {},
+        "warlord": false,
+        "arena": null,
+        "arenaHunts": 0,
+        "hives": {},
+        "queenMother": {
+          "phase": "landing",
+          "landing": null,
+          "front": 0,
+          "view": null,
+          "descent": null
+        },
+        "adjudicator": false,
+        "philosopher": false,
+        "captureIntakeV1": {
+          "version": 1,
+          "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+          "revision": 11,
+          "issuedSequence": 1,
+          "closedThrough": 1,
+          "active": null,
+          "pending": null,
+          "lastCommand": {
+            "type": "admit-reserve",
+            "captureId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+            "expectedRevision": 10,
+            "reserveCommand": {
+              "type": "admit-capture",
+              "captureId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+              "expectedSourceRevision": 10,
+              "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+              "expectedRevision": 0,
+              "commandId": "reserve-intake:1"
+            }
+          }
+        }
+      },
+      "clanLeaderV212": {
+        "version": 1,
+        "owner": "2026-12-09T12:00:00.000Z",
+        "hives": {
+          "xp-z05-faille": {
+            "descent": {
+              "revision": 35,
+              "run": null,
+              "bestExtracted": 5,
+              "chitine": 5,
+              "fragments": 1,
+              "last": {
+                "outcome": "extracted",
+                "cleared": 5
+              }
+            },
+            "crest": true
+          },
+          "xp-z08-puits": {
+            "descent": {
+              "revision": 35,
+              "run": null,
+              "bestExtracted": 5,
+              "chitine": 5,
+              "fragments": 1,
+              "last": {
+                "outcome": "extracted",
+                "cleared": 5
+              }
+            },
+            "crest": true
+          },
+          "xp-z10-colonnes": {
+            "descent": {
+              "revision": 35,
+              "run": null,
+              "bestExtracted": 5,
+              "chitine": 5,
+              "fragments": 1,
+              "last": {
+                "outcome": "extracted",
+                "cleared": 5
+              }
+            },
+            "crest": true
+          }
+        },
+        "path": "fondation",
+        "duels": [],
+        "followers": [
+          "saar",
+          "vek"
+        ],
+        "clanName": "Les Veilleurs du Givre",
+        "leads": true,
+        "reserveCeded": true
+      },
+      "codex": {
+        "unlockedEntryIds": [
+          "yautja-honor",
+          "biomask",
+          "cloaking-device"
+        ],
+        "scanCounts": {},
+        "discoveredEnemyIds": []
+      },
+      "exploration": {
+        "abilityIds": [],
+        "openedGateIds": [],
+        "secretIds": [],
+        "discoveredRoomIds": []
+      },
+      "statistics": {
+        "missionsStarted": 0,
+        "missionsCompleted": 0,
+        "missionsFailed": 0,
+        "totalKills": 0,
+        "totalScans": 0,
+        "secondWindsUsed": 0,
+        "bestHuntStreak": 0,
+        "currentHuntStreak": 0
+      },
+      "settings": {
+        "huntAccessibility": {
+          "version": 1,
+          "ritualTiming": "normal",
+          "ritualConfirm": "press",
+          "gripInput": "hold",
+          "aimInput": "hold",
+          "fieldGuide": true,
+          "hudStyle": "biomask",
+          "largeGlyphs": true,
+          "gamepadButtons": {
+            "jump": 0,
+            "melee": 2,
+            "weapon": 7,
+            "scan": 4,
+            "cloak": 3,
+            "heal": 5,
+            "interact": 1,
+            "weaponNext": 8,
+            "gearOne": 10,
+            "gearTwo": 11,
+            "pause": 9,
+            "aim": 6
+          }
+        },
+        "difficultyId": "hunter",
+        "masterVolume": 0.7,
+        "musicVolume": 0,
+        "effectsVolume": 0.7,
+        "screenShake": true,
+        "reducedGore": false,
+        "highContrastVision": false,
+        "controlBindings": {
+          "hunt.moveLeft": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "hunt.moveRight": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "hunt.moveUp": [
+            "KeyZ",
+            "ArrowUp"
+          ],
+          "hunt.moveDown": [
+            "KeyS",
+            "ArrowDown"
+          ],
+          "hunt.jump": [
+            "Space"
+          ],
+          "hunt.leap": [
+            "KeyB"
+          ],
+          "hunt.melee": [
+            "KeyJ"
+          ],
+          "hunt.weaponPrimary": [
+            "KeyK"
+          ],
+          "hunt.selectWeaponOne": [
+            "Digit1",
+            "Numpad1"
+          ],
+          "hunt.selectWeaponTwo": [
+            "Digit2",
+            "Numpad2"
+          ],
+          "hunt.nextWeapon": [
+            "KeyR"
+          ],
+          "hunt.aim": [
+            "ShiftLeft",
+            "ShiftRight"
+          ],
+          "hunt.toggleMask": [
+            "KeyM"
+          ],
+          "hunt.cycleVision": [
+            "KeyF"
+          ],
+          "hunt.scan": [
+            "KeyV"
+          ],
+          "hunt.wristcompTrack": [
+            "KeyG"
+          ],
+          "hunt.toggleCloak": [
+            "KeyC"
+          ],
+          "hunt.heal": [
+            "KeyH"
+          ],
+          "hunt.useGearOne": [
+            "Digit3",
+            "Numpad3"
+          ],
+          "hunt.useGearTwo": [
+            "Digit4",
+            "Numpad4"
+          ],
+          "hunt.interact": [
+            "KeyE"
+          ],
+          "hunt.podSelfDestruct": [
+            "KeyX"
+          ],
+          "hunt.houndOrder": [
+            "KeyT"
+          ],
+          "hunt.pause": [
+            "Escape"
+          ],
+          "pit.p1MoveLeft": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "pit.p1MoveRight": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "pit.p1MoveDown": [
+            "KeyS",
+            "ArrowDown"
+          ],
+          "pit.p1Jump": [
+            "Space"
+          ],
+          "pit.p1AttackLight": [
+            "KeyJ"
+          ],
+          "pit.p1AttackMedium": [
+            "KeyK"
+          ],
+          "pit.p1AttackHeavy": [
+            "KeyL"
+          ],
+          "pit.p1AttackTechnique": [
+            "KeyU"
+          ],
+          "pit.p1GuardHigh": [
+            "KeyI"
+          ],
+          "pit.p1GuardLow": [
+            "KeyO"
+          ],
+          "pit.p1Throw": [
+            "KeyP"
+          ],
+          "pit.p1Resource": [
+            "KeyH"
+          ],
+          "pit.p2MoveLeft": [
+            "Numpad4"
+          ],
+          "pit.p2MoveRight": [
+            "Numpad6"
+          ],
+          "pit.p2MoveDown": [
+            "Numpad2"
+          ],
+          "pit.p2Jump": [
+            "Numpad8"
+          ],
+          "pit.p2AttackLight": [
+            "Numpad1"
+          ],
+          "pit.p2AttackMedium": [
+            "Numpad3"
+          ],
+          "pit.p2AttackHeavy": [
+            "Numpad5"
+          ],
+          "pit.p2AttackTechnique": [
+            "Numpad7"
+          ],
+          "pit.p2GuardHigh": [
+            "Numpad9"
+          ],
+          "pit.p2GuardLow": [
+            "Numpad0"
+          ],
+          "pit.p2Throw": [
+            "NumpadEnter"
+          ],
+          "pit.p2Resource": [
+            "NumpadSubtract"
+          ],
+          "pit.pause": [
+            "Escape"
+          ],
+          "galaxy.flyLeft": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "galaxy.flyRight": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "galaxy.flyUp": [
+            "KeyZ",
+            "ArrowUp"
+          ],
+          "galaxy.flyDown": [
+            "KeyS",
+            "ArrowDown"
+          ],
+          "galaxy.previousTarget": [
+            "PageUp",
+            "KeyR"
+          ],
+          "galaxy.nextTarget": [
+            "PageDown",
+            "KeyE"
+          ],
+          "galaxy.activate": [
+            "Enter",
+            "Space"
+          ],
+          "galaxy.back": [
+            "Escape",
+            "Backspace"
+          ],
+          "galaxy.returnToGalaxy": [
+            "KeyG"
+          ],
+          "shipHub.previousRoom": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "shipHub.nextRoom": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "shipHub.previousAction": [
+            "ArrowUp"
+          ],
+          "shipHub.nextAction": [
+            "ArrowDown"
+          ],
+          "shipHub.activate": [
+            "Enter",
+            "Space"
+          ],
+          "shipHub.returnToBridge": [
+            "Escape"
+          ],
+          "shipHub.firstRoom": [
+            "Home"
+          ],
+          "shipHub.lastRoom": [
+            "End"
+          ],
+          "training.left": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "training.right": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "training.primary": [
+            "Space",
+            "KeyJ",
+            "Enter"
+          ],
+          "training.secondary": [
+            "KeyE",
+            "KeyK",
+            "ShiftLeft",
+            "ShiftRight"
+          ],
+          "training.cancel": [
+            "Escape"
+          ],
+          "workshop.left": [
+            "KeyQ",
+            "ArrowLeft"
+          ],
+          "workshop.up": [
+            "KeyZ",
+            "ArrowUp"
+          ],
+          "workshop.down": [
+            "KeyS",
+            "ArrowDown"
+          ],
+          "workshop.right": [
+            "KeyD",
+            "ArrowRight"
+          ],
+          "workshop.confirm": [
+            "Enter",
+            "Space",
+            "KeyE"
+          ],
+          "workshop.restart": [
+            "KeyR"
+          ],
+          "workshop.cancel": [
+            "Escape"
+          ]
+        }
+      },
+      "storyCompleted": false,
+      "homeworld": {
+        "version": 1,
+        "cntlipV77": {
+          "version": 1,
+          "revision": 0,
+          "state": {
+            "version": 1,
+            "knownLore": false,
+            "totalServings": 0,
+            "activeDoses": 0,
+            "worldElapsedMs": 0,
+            "memories": [],
+            "pending": null
+          },
+          "invitedSiteIds": [],
+          "stock": {
+            "clan-common": 0,
+            "market-halt": 0,
+            "pit-rest": 0,
+            "council-gathering": 0
+          }
+        },
+        "contractsV68": {
+          "version": 1,
+          "serial": 0,
+          "entries": []
+        },
+        "sideStoryV66": {
+          "version": 1,
+          "accepted": false,
+          "clues": [],
+          "archiveRead": false,
+          "chronologyVerified": false,
+          "deductionVerified": false,
+          "testimonyHeard": false,
+          "resolution": null,
+          "branchVerified": false,
+          "completed": false
+        },
+        "npcMissionsV66": {
+          "version": 1,
+          "ash": {
+            "accepted": false,
+            "report": null,
+            "delivered": false
+          },
+          "glass": {
+            "accepted": false,
+            "report": null,
+            "delivered": false
+          }
+        },
+        "mausoleum": {
+          "version": 1,
+          "examinedIds": [],
+          "consultedIds": []
+        },
+        "inquiry": {
+          "version": 1,
+          "convoyReviewed": false,
+          "archiveReviewed": false,
+          "approach": null,
+          "followupVerified": false,
+          "audienceFiled": false
+        },
+        "expeditions": {
+          "ash-marches": null,
+          "glass-desert": null
+        },
+        "visitedDistrictIds": [],
+        "evidenceIds": [],
+        "greetedNpcIds": [],
+        "witnessChoice": null,
+        "audienceOutcome": null,
+        "relations": {
+          "first-blood-houses": 0,
+          "forge-circle": 0,
+          "reserve-keepers": 0,
+          "star-navigators": 0,
+          "throne-court": 0,
+          "exile-network": 0
+        }
+      },
+      "justice": {
+        "version": 1,
+        "originChoice": null,
+        "declaration": "recognized",
+        "incidents": [],
+        "evidence": [],
+        "identifications": [],
+        "warrants": [],
+        "pressure": {
+          "homeworld": 0,
+          "clan-core": 0,
+          "frontier": 0,
+          "neutral-station": 0,
+          "renegade-port": 0
+        },
+        "clandestineNotoriety": 0,
+        "detention": null,
+        "intervention": {
+          "stage": "none",
+          "jurisdictionId": null,
+          "remainingBudget": 2,
+          "cooldownTicks": 0
+        }
+      },
+      "prologue": null,
+      "youthTraining": null,
+      "soloV66": null,
+      "soloV67": null,
+      "soloV68": null,
+      "soloV69": null,
+      "soloV70": null,
+      "homeworldRegionV68": null,
+      "homeworldPassageV67": null,
+      "gameReserveV66": null,
+      "reserveHuntV1": {
+        "version": 1,
+        "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+        "revision": 9,
+        "lastCommand": {
+          "type": "deployment-skip",
+          "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+          "expectedRevision": 8,
+          "commandId": "deployment-skip:8:95"
+        },
+        "lastContext": {
+          "shipId": "classic-predator-spaceship",
+          "personalShipAvailable": true
+        },
+        "purchasedOfferIds": [
+          "shipment:1:sere-voss"
+        ],
+        "captives": [
+          {
+            "id": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+            "definitionId": "nivalis-cryostalker",
+            "status": "deployed",
+            "provenance": {
+              "kind": "endgame-capture",
+              "receipt": {
+                "version": 1,
+                "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+                "captureId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sequence": 1,
+                "captive": "cryostalker",
+                "origin": "Nivalis-K",
+                "method": "net",
+                "startCommand": {
+                  "type": "capture-start",
+                  "captive": "cryostalker",
+                  "intakeRules": "reserve-v1"
+                },
+                "actions": [
+                  "parry",
+                  "strike",
+                  "feint",
+                  "strike",
+                  "pursue",
+                  "strike",
+                  "parry",
+                  "strike",
+                  "spare"
+                ],
+                "outcome": "captured"
+              },
+              "acquiredRevision": 1
+            },
+            "recaptures": 0,
+            "lastRunId": "reserve:2026-12-09T12:00:00.000Z:1"
+          },
+          {
+            "id": "stasis:1:sere-voss",
+            "definitionId": "sere-voss",
+            "status": "deployed",
+            "provenance": {
+              "kind": "market",
+              "offerId": "shipment:1:sere-voss",
+              "paidMarks": 110,
+              "acquiredRevision": 2
+            },
+            "recaptures": 0,
+            "lastRunId": "reserve:2026-12-09T12:00:00.000Z:1"
+          }
+        ],
+        "draft": {
+          "worldId": "vharuun-expanse-v3",
+          "source": "stasis",
+          "preyIds": [
+            "capture:endgame:2026-12-09T12:00:00.000Z:1",
+            "stasis:1:sere-voss"
+          ],
+          "allyIds": [
+            "karhek"
+          ],
+          "houndId": null,
+          "mountId": null,
+          "equipment": "standard",
+          "preyArmament": "original",
+          "doctrine": "clan",
+          "headStartSeconds": 0,
+          "dropZoneId": "near"
+        },
+        "active": {
+          "version": 1,
+          "runId": "reserve:2026-12-09T12:00:00.000Z:1",
+          "worldId": "vharuun-expanse-v3",
+          "shipId": "classic-predator-spaceship",
+          "tick": 702,
+          "phase": "hunt",
+          "draft": {
+            "worldId": "vharuun-expanse-v3",
+            "source": "stasis",
+            "preyIds": [
+              "capture:endgame:2026-12-09T12:00:00.000Z:1",
+              "stasis:1:sere-voss"
+            ],
+            "allyIds": [
+              "karhek"
+            ],
+            "houndId": null,
+            "mountId": null,
+            "equipment": "standard",
+            "preyArmament": "original",
+            "doctrine": "clan",
+            "headStartSeconds": 0,
+            "dropZoneId": "near"
+          },
+          "loadout": {
+            "armorId": "hunter",
+            "weaponIds": [
+              "combistick",
+              "plasma-caster"
+            ],
+            "gearIds": [
+              "netgun",
+              "motion-sensor"
+            ]
+          },
+          "paidCost": 100,
+          "launchRevision": 4,
+          "player": {
+            "x": 432,
+            "y": 1166,
+            "hp": 100,
+            "energy": 100,
+            "facing": 1,
+            "cooldown": 0,
+            "cloak": false,
+            "mounted": false,
+            "landTick": 702,
+            "previousCloak": false,
+            "previousMount": false
+          },
+          "prey": [
+            {
+              "id": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+              "definitionId": "nivalis-cryostalker",
+              "source": "stasis",
+              "x": 938.709313777099,
+              "y": 1074.8679429634985,
+              "facing": 1,
+              "hp": 140,
+              "stun": 0,
+              "status": "active",
+              "landTick": 348,
+              "cooldown": 0,
+              "stunnedUntil": 0,
+              "captureTicks": 0,
+              "transport": "heavy"
+            },
+            {
+              "id": "stasis:1:sere-voss",
+              "definitionId": "sere-voss",
+              "source": "stasis",
+              "x": 1491.0733878772742,
+              "y": 1280.1121496454916,
+              "facing": 1,
+              "hp": 70,
+              "stun": 0,
+              "status": "active",
+              "landTick": 348,
+              "cooldown": 0,
+              "stunnedUntil": 0,
+              "captureTicks": 0,
+              "transport": "parachute"
+            }
+          ],
+          "supports": [
+            {
+              "id": "karhek",
+              "kind": "acolyte",
+              "name": "Ka’rhek",
+              "maxHealth": 100,
+              "x": 329.69178187362434,
+              "y": 1264.71917562821,
+              "hp": 100,
+              "facing": 1,
+              "cooldown": 0,
+              "status": "active",
+              "landTick": 636,
+              "transport": "parachute"
+            }
+          ],
+          "extractionTicks": 0,
+          "honorIncidents": 0,
+          "lastEvent": "Au sol. Lis les pistes dans le territoire, puis franchis les entrées pour poursuivre la chasse.",
+          "recoveryV1": {
+            "version": 1,
+            "ownerCreatedAt": "2026-12-09T12:00:00.000Z",
+            "departedAt": "2026-12-10T23:26:35.941Z",
+            "dossierRevision": 0,
+            "mode": "standard",
+            "moveSpeedMultiplier": 1
+          },
+          "hybrid": {
+            "version": 2,
+            "sceneId": "vharuun-landing-expanse-v3",
+            "player": {
+              "sceneId": "vharuun-landing-expanse-v3",
+              "z": 0,
+              "vz": 0,
+              "grounded": true,
+              "lastPortalTick": 0,
+              "lastSafeX": 432,
+              "lastSafeY": 1166,
+              "route": [],
+              "routeGoal": "",
+              "routeTick": 0,
+              "previousJump": false,
+              "previousInteract": false,
+              "previousDodge": false,
+              "previousScan": false,
+              "aimX": 1,
+              "aimY": 0,
+              "jumpBufferUntil": 0,
+              "coyoteUntil": 705
+            },
+            "actors": {
+              "capture:endgame:2026-12-09T12:00:00.000Z:1": {
+                "sceneId": "vharuun-landing-expanse-v3",
+                "z": 0,
+                "vz": 0,
+                "grounded": true,
+                "lastPortalTick": 0,
+                "lastSafeX": 938.709313777099,
+                "lastSafeY": 1074.8679429634985,
+                "route": [
+                  {
+                    "x": 960,
+                    "y": 1054
+                  }
+                ],
+                "routeGoal": "vharuun-landing-expanse-v3:20:22",
+                "routeTick": 585
+              },
+              "stasis:1:sere-voss": {
+                "sceneId": "vharuun-landing-expanse-v3",
+                "z": 0,
+                "vz": 0,
+                "grounded": true,
+                "lastPortalTick": 0,
+                "lastSafeX": 1491.0733878772742,
+                "lastSafeY": 1280.1121496454916,
+                "route": [
+                  {
+                    "x": 2040,
+                    "y": 1265
+                  }
+                ],
+                "routeGoal": "vharuun-landing-expanse-v3:43:26",
+                "routeTick": 663
+              },
+              "karhek": {
+                "sceneId": "vharuun-landing-expanse-v3",
+                "z": 0,
+                "vz": 0,
+                "grounded": true,
+                "lastPortalTick": 0,
+                "lastSafeX": 329.69178187362434,
+                "lastSafeY": 1264.71917562821,
+                "route": [
+                  {
+                    "x": 372,
+                    "y": 1166
+                  }
+                ],
+                "routeGoal": "vharuun-landing-expanse-v3:8:24",
+                "routeTick": 702
+              }
+            },
+            "visitedSceneIds": [
+              "vharuun-landing-expanse-v3"
+            ],
+            "transition": null,
+            "order": "follow",
+            "holdPosition": {
+              "sceneId": "vharuun-landing-expanse-v3",
+              "x": 432,
+              "y": 1166
+            },
+            "scanUntil": 0,
+            "scanCooldownUntil": 0,
+            "dodgeUntil": 0,
+            "dodgeCooldownUntil": 0,
+            "combo": 0,
+            "comboUntil": 0,
+            "hitFlashUntil": 0,
+            "preyEscapeTick": 15102,
+            "lastAttack": null,
+            "tracks": [
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 958.7262965514221,
+                "y": 1159.2430797351349,
+                "tick": 360,
+                "facing": -1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 830.1238142039575,
+                "y": 1298.3083322405391,
+                "tick": 360,
+                "facing": 1
+              },
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 882.3040896367504,
+                "y": 1149.827863843249,
+                "tick": 420,
+                "facing": -1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 946.0798797606845,
+                "y": 1295.1160195045659,
+                "tick": 420,
+                "facing": 1
+              },
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 864.4722413566603,
+                "y": 1147.6309801351422,
+                "tick": 480,
+                "facing": -1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 1062.0359453174094,
+                "y": 1291.9237067685926,
+                "tick": 480,
+                "facing": 1
+              },
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 865.3887484235794,
+                "y": 1146.7326710342577,
+                "tick": 540,
+                "facing": 1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 1177.9920108741296,
+                "y": 1288.7313940326194,
+                "tick": 540,
+                "facing": 1
+              },
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 920.3791724387202,
+                "y": 1092.8341249811883,
+                "tick": 600,
+                "facing": 1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 1293.9480764308498,
+                "y": 1285.5390812966461,
+                "tick": 600,
+                "facing": 1
+              },
+              {
+                "actorId": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 938.709313777099,
+                "y": 1074.8679429634985,
+                "tick": 660,
+                "facing": 1
+              },
+              {
+                "actorId": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 1409.90414198757,
+                "y": 1282.346768560673,
+                "tick": 660,
+                "facing": 1
+              }
+            ],
+            "tactics": {
+              "version": 1,
+              "prey": {
+                "capture:endgame:2026-12-09T12:00:00.000Z:1": {
+                  "intent": "unaware",
+                  "alert": 0,
+                  "lastKnown": null,
+                  "attack": null,
+                  "phaseUntil": 0,
+                  "revealedUntil": 0,
+                  "home": {
+                    "x": 960,
+                    "y": 1144,
+                    "z": 0,
+                    "sceneId": "vharuun-landing-expanse-v3"
+                  },
+                  "lookX": 0.7141613508459672,
+                  "lookY": -0.6999811175723694,
+                  "searchStep": 0
+                },
+                "stasis:1:sere-voss": {
+                  "intent": "unaware",
+                  "alert": 0,
+                  "lastKnown": null,
+                  "attack": null,
+                  "phaseUntil": 0,
+                  "revealedUntil": 0,
+                  "home": {
+                    "x": 805,
+                    "y": 1299,
+                    "z": 0,
+                    "sceneId": "vharuun-landing-expanse-v3"
+                  },
+                  "lookX": 0.9996212547993621,
+                  "lookY": -0.027519937379081087,
+                  "searchStep": 0
+                }
+              },
+              "noises": [],
+              "observations": {
+                "capture:endgame:2026-12-09T12:00:00.000Z:1": {
+                  "x": 938.709313777099,
+                  "y": 1074.8679429634985,
+                  "z": 0,
+                  "sceneId": "vharuun-landing-expanse-v3",
+                  "tick": 702,
+                  "source": "vision"
+                },
+                "stasis:1:sere-voss": {
+                  "x": 971.2036939646421,
+                  "y": 1294.424351745105,
+                  "z": 0,
+                  "sceneId": "vharuun-landing-expanse-v3",
+                  "tick": 433,
+                  "source": "vision"
+                }
+              },
+              "knownTracks": [],
+              "feedback": [],
+              "snaredUntil": 0,
+              "lastPlayerNoiseTick": 0
+            },
+            "habitat": {
+              "version": 3,
+              "actors": {
+                "player": {
+                  "perchId": null,
+                  "traversal": null,
+                  "exposedUntil": 0,
+                  "movingUntil": 672,
+                  "canopyUntil": 0,
+                  "shelter": null
+                },
+                "capture:endgame:2026-12-09T12:00:00.000Z:1": {
+                  "perchId": null,
+                  "traversal": null,
+                  "exposedUntil": 0,
+                  "movingUntil": 626,
+                  "canopyUntil": 0,
+                  "shelter": null
+                },
+                "stasis:1:sere-voss": {
+                  "perchId": null,
+                  "traversal": null,
+                  "exposedUntil": 0,
+                  "movingUntil": 708,
+                  "canopyUntil": 0,
+                  "shelter": null
+                },
+                "karhek": {
+                  "perchId": null,
+                  "traversal": null,
+                  "exposedUntil": 0,
+                  "movingUntil": 708,
+                  "canopyUntil": 0,
+                  "shelter": null
+                }
+              }
+            },
+            "canopy": {
+              "version": 1,
+              "dive": null,
+              "previousDive": false,
+              "feedback": null,
+              "rivals": {
+                "capture:endgame:2026-12-09T12:00:00.000Z:1": {
+                  "nextLeapTick": 0,
+                  "previousPerchId": null,
+                  "leaps": 0
+                },
+                "stasis:1:sere-voss": {
+                  "nextLeapTick": 0,
+                  "previousPerchId": null,
+                  "leaps": 0
+                }
+              }
+            },
+            "rescue": {
+              "version": 1,
+              "attempt": null,
+              "stabilizedIds": [],
+              "awaitRelease": false
+            },
+            "nativeMobility": {
+              "version": 1,
+              "flyerIds": []
+            }
+          },
+          "presentationV1": {
+            "version": 1,
+            "rules": "loadout-v1",
+            "runId": "reserve:2026-12-09T12:00:00.000Z:1",
+            "player": {
+              "name": "Darknigthmare",
+              "appearance": {
+                "presetId": "custom",
+                "bodyMorphId": "classic",
+                "headStyleId": "reference",
+                "skinId": "ochre-mottle",
+                "biomaskId": "jungle",
+                "dreadStyleId": "ringed",
+                "dreadTintId": "obsidian",
+                "armorStyleId": "classic",
+                "armorTintId": "bronze",
+                "trophyAdornmentId": "skull-spine",
+                "laserColorId": "crimson",
+                "chromaticsV113": {
+                  "skinHex": null,
+                  "dreadHex": null,
+                  "outfitHex": null,
+                  "armorHex": null,
+                  "maskHex": null,
+                  "maskOriginId": null,
+                  "maskDecalId": null,
+                  "faceDecalId": null,
+                  "bodyDecalId": null,
+                  "armorDecalId": null,
+                  "skinMaterialId": null,
+                  "dreadMaterialId": null,
+                  "outfitMaterialId": null,
+                  "armorMaterialId": null,
+                  "maskMaterialId": null
+                }
+              },
+              "outfitName": null,
+              "gauntletVariantId": "jungle-hunter",
+              "heavyWear": {}
+            },
+            "acolytes": [
+              {
+                "id": "karhek",
+                "name": "Ka’rhek",
+                "appearance": {
+                  "presetId": "custom",
+                  "bodyMorphId": "classic",
+                  "headStyleId": "legacy-clan",
+                  "skinId": "ashen-mottle",
+                  "biomaskId": "jungle",
+                  "dreadStyleId": "braided",
+                  "dreadTintId": "obsidian",
+                  "armorStyleId": "classic",
+                  "armorTintId": "gunmetal",
+                  "trophyAdornmentId": "none",
+                  "laserColorId": "cyan",
+                  "chromaticsV113": {
+                    "skinHex": null,
+                    "dreadHex": null,
+                    "outfitHex": null,
+                    "armorHex": null,
+                    "maskHex": null,
+                    "maskOriginId": null,
+                    "maskDecalId": null,
+                    "faceDecalId": null,
+                    "bodyDecalId": null,
+                    "armorDecalId": null,
+                    "skinMaterialId": null,
+                    "dreadMaterialId": null,
+                    "outfitMaterialId": null,
+                    "armorMaterialId": null,
+                    "maskMaterialId": null
+                  }
+                },
+                "loadout": {
+                  "armorId": "scout",
+                  "weaponIds": [
+                    "combistick",
+                    "wristblades"
+                  ],
+                  "gearIds": [
+                    "motion-sensor",
+                    "audio-decoy"
+                  ]
+                }
+              }
+            ]
+          },
+          "deploymentV1": {
+            "version": 1,
+            "rules": "airdrop-v1",
+            "runId": "reserve:2026-12-09T12:00:00.000Z:1",
+            "readyTick": 702,
+            "preyReadyTick": 366,
+            "hunterReleaseTick": 426,
+            "loadout": {
+              "weaponIds": [
+                "combistick",
+                "plasma-caster"
+              ],
+              "gearIds": [
+                "netgun",
+                "motion-sensor"
+              ],
+              "equipment": "standard"
+            },
+            "events": [
+              {
+                "id": "capture:endgame:2026-12-09T12:00:00.000Z:1",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 960,
+                "y": 1144,
+                "kind": "prey",
+                "name": "Cryostalker de Nivalis-K · prise 1",
+                "transport": "heavy",
+                "releaseTick": 90,
+                "openTick": 198,
+                "landTick": 348,
+                "readyTick": 366
+              },
+              {
+                "id": "stasis:1:sere-voss",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 805,
+                "y": 1299,
+                "kind": "prey",
+                "name": "Sere Voss · convoi 1",
+                "transport": "parachute",
+                "releaseTick": 108,
+                "openTick": 216,
+                "landTick": 348,
+                "readyTick": 366
+              },
+              {
+                "id": "cargo:reserve:2026-12-09T12:00:00.000Z:1:loadout",
+                "kind": "cargo",
+                "name": "Caisse du paquetage de chasse",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 364.11774900609146,
+                "y": 1233.8822509939087,
+                "transport": "parachute",
+                "releaseTick": 366,
+                "openTick": 474,
+                "landTick": 606,
+                "readyTick": 624
+              },
+              {
+                "id": "karhek",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 327,
+                "y": 1271,
+                "kind": "support",
+                "name": "Ka’rhek",
+                "transport": "parachute",
+                "releaseTick": 396,
+                "openTick": 504,
+                "landTick": 636,
+                "readyTick": 654
+              },
+              {
+                "id": "player",
+                "kind": "player",
+                "name": "Chasseur",
+                "sceneId": "vharuun-landing-expanse-v3",
+                "x": 432,
+                "y": 1166,
+                "transport": "parachute",
+                "releaseTick": 426,
+                "openTick": 540,
+                "landTick": 666,
+                "readyTick": 702
+              }
+            ]
+          }
+        },
+        "history": [],
+        "nextRun": 2,
+        "spentMarks": 210,
+        "marketShipment": 1,
+        "shipmentAfterRun": 0
+      },
+      "shipAcquisitionV89": {
+        "version": 1,
+        "ownerSaveCreatedAt": "2026-12-09T12:00:00.000Z",
+        "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+        "revision": 142,
+        "candidateId": "shipyard-v89:hull-01",
+        "shipId": "classic-predator-spaceship",
+        "actor": {
+          "x": 1416,
+          "facing": 1,
+          "steps": 131
+        },
+        "intent": "A",
+        "deferred": false,
+        "interruptions": 0,
+        "checks": {
+          "hull": true,
+          "load": true,
+          "hangarCrossed": true
+        },
+        "latch": {
+          "alignment": 0,
+          "seated": true,
+          "locked": true,
+          "faultObserved": true,
+          "repaired": true,
+          "verified": true,
+          "failedTests": 1
+        },
+        "reportedFindings": [
+          "hull",
+          "load",
+          "sas-fault",
+          "sas-repaired"
+        ],
+        "dialogueAuthority": {
+          "version": 1,
+          "ownerSaveCreatedAt": "2026-12-09T12:00:00.000Z",
+          "sourceId": "R2-M021",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "candidateId": "shipyard-v89:hull-01",
+          "shipId": "classic-predator-spaceship",
+          "issuerId": "shipyard-v89:responsible",
+          "instanceId": "coque-personnelle-v161:2026-12-09T12:00:00.000Z",
+          "agreementReceiptId": "accord-r2-m020-blooded:2026-12-09T12:00:00.000Z",
+          "meansReceiptId": "moyens-r2-m021-remise-en-etat:2026-12-09T12:00:00.000Z",
+          "meansConsumed": true
+        },
+        "authorityReceipt": {
+          "version": 1,
+          "ownerSaveCreatedAt": "2026-12-09T12:00:00.000Z",
+          "sourceId": "R2-M021",
+          "sourceSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+          "candidateId": "shipyard-v89:hull-01",
+          "shipId": "classic-predator-spaceship",
+          "issuerId": "shipyard-v89:responsible",
+          "instanceId": "coque-personnelle-v161:2026-12-09T12:00:00.000Z",
+          "agreementReceiptId": "accord-r2-m020-blooded:2026-12-09T12:00:00.000Z",
+          "meansReceiptId": "moyens-r2-m021-remise-en-etat:2026-12-09T12:00:00.000Z",
+          "meansConsumed": true
+        },
+        "issuedAtRevision": 89,
+        "issuedAtStep": 78,
+        "enteredAtStep": 131,
+        "presentedLineIds": [
+          "D6-C-R2-M021-OUV---01",
+          "D6-C-R2-M021-CHOIX-A-01",
+          "D6-C-R2-M021-REPONSE-A-01"
+        ]
+      }
+    }
+  }
+]

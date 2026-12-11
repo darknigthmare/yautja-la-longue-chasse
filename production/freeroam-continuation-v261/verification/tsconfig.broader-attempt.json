@@ -1,0 +1,15 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": []
+  },
+  "include": [],
+  "files": [
+    "../../../node_modules/next/types/global.d.ts",
+    "../../../types/clan-war-v120-css.d.ts",
+    "../../../app/game/homeworldTraversalRendererV231.ts",
+    "../../../app/game/hunterOfficialVariantsV181.ts",
+    "../../../tests/browser/city-support-v261.fixture.tsx"
+  ]
+}

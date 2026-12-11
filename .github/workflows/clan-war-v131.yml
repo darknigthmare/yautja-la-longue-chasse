@@ -48,6 +48,7 @@ on:
       - 'tests/browser/gauntlet-campaign-v144.fixture.tsx'
       - 'scripts/qa-gauntlet-campaign-v144.mjs'
       - 'app/game/systems/clanWarTurnGateV143.ts'
+      - 'tests/helpers/gauntlet-visual-runtime-v141.mjs'
       - 'tests/gauntlet-actor-rig-v139.test.mjs'
       - 'tests/gauntlet-mission-v141.test.mjs'
       - 'tests/gauntlet-mission-resume-v142.test.mjs'
@@ -143,6 +144,7 @@ jobs:
             /tests/clan-war-turn-gate-v143.test.mjs
             /tests/gauntlet-preference-v144.test.mjs
             /app/game/systems/clanWarTurnGateV143.ts
+            /tests/helpers/gauntlet-visual-runtime-v141.mjs
             /tests/gauntlet-actor-rig-v139.test.mjs
             /tests/gauntlet-mission-v141.test.mjs
             /tests/gauntlet-mission-resume-v142.test.mjs

@@ -244,6 +244,8 @@
     },
     {
       "id": "swamp_skimmer",
+      "adjustableHandgrips": true,
+      "handgripFitProvenance": "V260 original adjustment of already drawn command extensions; source sockets retained; not a new canonical control model",
       "station": [
         1030,
         390
@@ -406,6 +408,8 @@
     },
     {
       "id": "jungle_strider",
+      "adjustableHandgrips": true,
+      "handgripFitProvenance": "V260 original adjustment of already drawn command extensions; source sockets retained; not a new canonical control model",
       "station": [
         951,
         269

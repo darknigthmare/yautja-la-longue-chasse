@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "status": "PHYSICAL_CONTACT_V279_TARGETED_PASS",
+  "completedAtUtc": "2026-12-10T09:40:33.633227+00:00",
+  "sourceCommit": "145ab27bdcbde05a74589a08af264ba67c287207",
+  "sourceTree": "fab514ab8af7905e018bb364d5bbba06a4bcb982",
+  "ownedSourceFiles": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1032244,
+      "sha256": "f38397df1df2b566021d0f9e67672af77e7d95cf9bf4b97f736eb5f5447a9d62"
+    },
+    {
+      "path": "tests/phg-device-contact-native-v279.test.mjs",
+      "bytes": 17159,
+      "sha256": "2d01980f4505e1b4a7fe0235dac6b6505ed1c211540814c139b004821062af5d"
+    },
+    {
+      "path": "tests/hunt-melee-combat.test.mjs",
+      "bytes": 30294,
+      "sha256": "abad92b1c9c6c642079ebf0b396f3271e45ba4e2c9466ebb8870332017593227"
+    },
+    {
+      "path": "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "bytes": 68791,
+      "sha256": "db24fa84d3da1f233ad34ecca9a365863774431ecd6ed24ae61920736bda04ad"
+    }
+  ],
+  "changes": [
+    "Native melee considers the actual device contact box within active frames and shares nearest-contact ordering and hit budgets with actors.",
+    "Neutralization removes the physical emitter and queued audio without changing the corpse or refunding a device charge.",
+    "Projectile grace is limited to the actual launch origin, never the beginning of a later frame or the Smart Disc return.",
+    "Actual muzzle coordinates have an optional, bounded, deeply copied checkpoint contract; older projectiles remain valid without guessing an exemption.",
+    "Two legacy harness connections preserve all existing behavioral assertions; two pre-existing unused destructuring bindings were replaced with plain copies deleting only scanned."
+  ],
+  "baselineCore": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=spec",
+      "/workspace/scratch/56ef028fbb44/v279-work/physical/baseline-final-fixtures.test.mjs"
+    ],
+    "cwd": "/workspace/scratch/56ef028fbb44/yautja-vocalisations",
+    "exitCode": 1,
+    "seconds": 3.48,
+    "sourceSha256": "fda8cb4a0540a99b5c9d927fcd8a060888a02fb8e5b8b96cdcdcb45922399b71",
+    "productionTestSha256": "80b8806557cec783e9d35d161905504ae6d2e7260729cfb9cd86d80dabd2f57e",
+    "harnessSha256": "9a78da98ef2fb7c3c037ac78cdb63fe2fa59496e1fe48a2773e3a790467b5837",
+    "logSha256": "5805f7e049aab1d9094f54724481882026bb87b9cef8a28c5faef5238d205e95",
+    "harnessChanges": "Only import/require roots and source input point at frozen V278 source. All ten test bodies/assertions are byte-identical to current V279 tests.",
+    "tests": 10,
+    "pass": 0,
+    "fail": 10,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "reviewRegression": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=spec",
+      "--test-name-pattern=actual launch origin",
+      "tests/phg-device-contact-native-v279.test.mjs"
+    ],
+    "exitCode": 1,
+    "seconds": 2.748,
+    "sourceSha256": "05b6c04fdf7ad41aa18f7d3af2373f47f382c95149cf66b9d9541732f86df40a",
+    "testSha256": "6e3722dc4d3e1d3e604ff152190796f5ec9f1ff4e6df9e91400fc14c1bdce105",
+    "tests": 1,
+    "pass": 0,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "newNativeTests": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/phg-device-contact-native-v279.test.mjs"
+    ],
+    "exitCode": 0,
+    "seconds": 2.586,
+    "sourceSha256": "f38397df1df2b566021d0f9e67672af77e7d95cf9bf4b97f736eb5f5447a9d62",
+    "testSha256": "2d01980f4505e1b4a7fe0235dac6b6505ed1c211540814c139b004821062af5d",
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "targetedRegression": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/phg-device-contact-native-v279.test.mjs",
+      "tests/phg-device-flight-native-v278.test.mjs",
+      "tests/hunt-mimicry-native-v275.test.mjs",
+      "tests/phg-arsenal-native-v275.test.mjs",
+      "tests/weapon-model-world-collision.test.mjs",
+      "tests/weapon-model-recovery-physics.test.mjs",
+      "tests/hunt-melee-combat.test.mjs",
+      "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "tests/weapon-model-checkpoint.test.mjs"
+    ],
+    "cwd": "/workspace/scratch/56ef028fbb44/yautja-vocalisations",
+    "exitCode": 0,
+    "seconds": 29.125,
+    "sourceSha256": "f38397df1df2b566021d0f9e67672af77e7d95cf9bf4b97f736eb5f5447a9d62",
+    "testSha256": "2d01980f4505e1b4a7fe0235dac6b6505ed1c211540814c139b004821062af5d",
+    "logSha256": "7a4a4db6ec636354f2fec282676d36d8767a66a724730b73ad93ec246c9c3181",
+    "tests": 114,
+    "pass": 114,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "finalHarnessOnlyConfirmation": {
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=spec",
+      "--test-concurrency=1",
+      "tests/produced-arsenal-hunt-runtime.test.mjs"
+    ],
+    "exitCode": 0,
+    "seconds": 3.786,
+    "sourceSha256": "f38397df1df2b566021d0f9e67672af77e7d95cf9bf4b97f736eb5f5447a9d62",
+    "testSha256": "db24fa84d3da1f233ad34ecca9a365863774431ecd6ed24ae61920736bda04ad",
+    "logSha256": "6b514e7995a9897dfb65933079cd0c3c8128daeb587a2dc23db98daa1dc2191b",
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "lint": {
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "tests/phg-device-contact-native-v279.test.mjs",
+      "tests/hunt-melee-combat.test.mjs",
+      "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "--max-warnings=0"
+    ],
+    "exitCode": 0,
+    "seconds": 3.529,
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "diffCheckExitCode": 0,
+  "evidenceFiles": [
+    {
+      "path": "baseline-source.json",
+      "bytes": 364,
+      "sha256": "fc800de5639457e40da1c17e1321b2851007809b69f31e62f117dd16406e4978"
+    },
+    {
+      "path": "baseline-final-fixtures.json",
+      "bytes": 786,
+      "sha256": "d1eecf62f926f48b87157c726ff1880b27670e91e9750d7d79f88ef63eaca6e7"
+    },
+    {
+      "path": "baseline-final-fixtures.log",
+      "bytes": 11440,
+      "sha256": "5805f7e049aab1d9094f54724481882026bb87b9cef8a28c5faef5238d205e95"
+    },
+    {
+      "path": "review-frame-origin-baseline.json",
+      "bytes": 384,
+      "sha256": "a05de6de069d39923618dceb8492711be48b5cc116ffa998b1280c6d6dac4df8"
+    },
+    {
+      "path": "review-frame-origin-baseline.log",
+      "bytes": 1212,
+      "sha256": "724eafa5dec342a1fbe11fc6d8e9d72790278b37e17a31ad27e7dfad16a6f963"
+    },
+    {
+      "path": "fixed-contact-origin.json",
+      "bytes": 364,
+      "sha256": "71c3b55a67c7fce5a27a51bc03eff93ddeb7d711eb3abe02041686ae86dd33f4"
+    },
+    {
+      "path": "fixed-contact-origin.log",
+      "bytes": 1437,
+      "sha256": "8a08fa2e33cbe0510552e6620aaa0196fb06e42bdfe6d9734c7e991e1d6cde73"
+    },
+    {
+      "path": "native-contact-final-v279.json",
+      "bytes": 899,
+      "sha256": "f9a1b6915ea45de20e0772ccf95e9efa72ac485bc158763f37dcccaf3943f5f2"
+    },
+    {
+      "path": "native-contact-final-v279.log",
+      "bytes": 13047,
+      "sha256": "7a4a4db6ec636354f2fec282676d36d8767a66a724730b73ad93ec246c9c3181"
+    },
+    {
+      "path": "produced-harness-final.json",
+      "bytes": 446,
+      "sha256": "2c9ad263bb6e0f23510eb60bf1a4d549cdc162a4965f3d3aa4e8b70a26686f51"
+    },
+    {
+      "path": "produced-harness-final.log",
+      "bytes": 3659,
+      "sha256": "6b514e7995a9897dfb65933079cd0c3c8128daeb587a2dc23db98daa1dc2191b"
+    },
+    {
+      "path": "lint-tests-final.json",
+      "bytes": 364,
+      "sha256": "e688d2fb6769cfb769730eb6ba5267deb1666496d7e1a9df227c44d7481728fb"
+    },
+    {
+      "path": "lint-tests-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "materialization.json",
+      "bytes": 355,
+      "sha256": "de3e2e93f8d81dc06317340259b588b1d71f568216d2d6081b33ec3fb0fedbe9"
+    }
+  ],
+  "browserHandoff": {
+    "meleeKey": "KeyJ",
+    "requires": "grounded, aiming false, no held up/down; otherwise native controls choose parry/throw/heavy/aerial",
+    "defaultLoadout": [
+      "combistick",
+      "plasma-caster"
+    ],
+    "initialActiveWeaponSlot": 1,
+    "meleeFallback": "wristblades with default appearance, no produced model",
+    "deterministicTarget": "real corpse lure at corpse.y - 12, approximately 45 px in front of hunter centre",
+    "groundDeviceCaveat": "The standing light blade mask ends at floorY - 16.24 while the ground device top is floorY - 15. Use the actual corpse lure or an aerial hit rather than enlarging attack geometry."
+  },
+  "limits": [
+    "These are native-function controlled encounters, not a full campaign or an artistic PHG 1:1 validation.",
+    "No invented device health values, new hostile target-selection AI or altered deployment charges.",
+    "No browser run, full PHG runner, golden/inventory modification or remote commit/publication by this agent.",
+    "The 29 harness confirmations are a rerun of an existing subset after the lint-only assertion-preserving cleanup, not additional distinct tests."
+  ],
+  "historicalAttemptsPreserved": [
+    "Initial fixture-development failures remain separate from the corrected ten genuine baseline failures.",
+    "The initial nearest-contact implementation used frame-start coordinates; its one failing review scenario remains recorded.",
+    "The missing tracked modular spec and original lint warnings remain in historical logs, followed by exact-blob materialization and clean confirmation."
+  ]
+}

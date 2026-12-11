@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "scripts/build-produced-arsenal-previews.mjs",
+    "--check"
+  ],
+  "cwd": ".",
+  "startedAt": "2026-12-10T11:20:19.748603+00:00",
+  "timeoutSeconds": 300,
+  "log": "production/phg-mimicry-arsenal-20261210/v280/art/producer-checks/producer-muzzle260-final-previews-check.log",
+  "exitCode": 0,
+  "endedAt": "2026-12-10T11:20:31.625985+00:00",
+  "durationSeconds": 11.877,
+  "logSha256": "ff3f9c2ffda9f0b6da4e1afd1bf25f685a9d4f04380bf2b6308b6ed43ff9b000",
+  "pathConvention": "Paths are relative to the repository root; raw process output is retained byte for byte."
+}

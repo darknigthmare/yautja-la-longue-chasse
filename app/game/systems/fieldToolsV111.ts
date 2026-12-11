@@ -1,4 +1,5 @@
 import type {FieldToolId, PlayerInventory, SaveGame} from "../types";
+import { normalizeHarvestInventoryV112 } from "./harvestInventoryV112.ts";
 
 /** Original balance values. Permanent tools have no charges or active gear slot. */
 export const FIELD_TOOLS_V111 = Object.freeze([Object.freeze({
@@ -14,6 +15,16 @@ export function normalizeFieldToolIdsV111(raw: unknown): FieldToolId[] {
 
 export function ownsFieldToolV111(inventory: Pick<PlayerInventory, "fieldToolIds">, id: FieldToolId): boolean {
   return normalizeFieldToolIdsV111(inventory.fieldToolIds).includes(id);
+}
+
+/** Ownership stays permanent; a tool deposited at the forge cannot do field work. */
+export function fieldToolAvailableV111(
+  inventory: Pick<PlayerInventory, "fieldToolIds"> & Partial<Pick<PlayerInventory, "harvestV112">>,
+  id: FieldToolId,
+): boolean {
+  if(!ownsFieldToolV111(inventory,id))return false;
+  const harvest=normalizeHarvestInventoryV112(inventory.harvestV112);
+  return !!harvest && (!harvest.fieldToolServiceV1 || harvest.fieldToolServiceV1.status==="received");
 }
 
 export type FieldToolPurchaseFailureV111 = "unknown-tool" | "already-owned" | "invalid-balance" | "insufficient-clan-marks";

@@ -1,0 +1,45 @@
+✔ the copied model map supplies actual PHG reserves without granting extra family weapons (4.210832ms)
+✔ Crossbolt has three live magazine shots, a finite reserve and an actual reload (10.139018ms)
+✔ switching and suspension cancel a magazine swap without refilling it (7.13184ms)
+✔ Crossbolt turns in three dimensions only toward an observable point and keeps its launch identity (0.758226ms)
+✔ Crossbolt guidance stops after a weapon switch, lost mask permission or obstruction beyond the projectile (1.433258ms)
+✔ Crossbolt pierces the allowed number of targets and is stopped by real cover (3.479736ms)
+✔ the thrown Trident has one copy, wristblade fallback and unobstructed single recovery (9.982122ms)
+✔ Oni fires a real tether, pulls only the contacted target, and respects cover (2.812866ms)
+✔ Oni and Crossbolt resolve contacts in travel order even when target storage is reversed (0.804907ms)
+✔ refused attacks, death and expired recoveries cannot spend or manufacture ammunition (5.999362ms)
+✔ a blocked return drops its original weapon on native terrain and never refunds through a wall (1.108842ms)
+✔ handheld-plasma-caster-phg shoots immediately, arcs downward and rearms a finite energy magazine (11.332606ms)
+✔ anubis-eye-of-ra-phg shoots immediately, arcs downward and rearms a finite energy magazine (5.875527ms)
+✔ City wrist launcher consumes exactly its eight projectiles with no held charge or global heat (7.603817ms)
+✔ named melee combos and support techniques use the same frozen profile (0.958056ms)
+✔ the support Trident technique uses wristblades after its only copy is thrown (0.349634ms)
+✖ Exalted's heavy lunge uses real world collision and never grants dodge immunity (19.191856ms)
+✔ thermal feedback reads the selected model while legacy plasma retains its original gauge (1.037195ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 509.053646
+
+✖ failing tests:
+
+test at tests/isles-phg-models-v283.test.mjs:273:1
+✖ Exalted's heavy lunge uses real world collision and never grants dodge immunity (19.191856ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(blocked.actor.z<free.actor.z)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-phg-models-v283.test.mjs:293:40)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

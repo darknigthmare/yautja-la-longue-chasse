@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "branch": "feature/fps-continuation-20261210",
+  "recordedAt": "2026-12-10T17:56:51.701Z",
+  "regressions": {
+    "commandFile": "final-regressions-command.txt",
+    "log": "final-regressions.log",
+    "exitCode": 1,
+    "files": 23,
+    "cases": 274,
+    "passed": 273,
+    "failed": 1,
+    "skipped": 0,
+    "knownFailureEvidence": "known-ice-hint-failure/",
+    "otherKnownSuite": "known-legacy-parity/"
+  },
+  "build": {
+    "command": "npm --ignore-scripts run build",
+    "exitCode": 0,
+    "result": "source-build-result.json",
+    "scope": "vinext source compiler; prebuild omitted in partial checkout"
+  },
+  "typegen": {
+    "command": "node_modules/.bin/next typegen",
+    "exitCode": 0,
+    "log": "final-typegen.log"
+  },
+  "types": {
+    "command": "npm run typecheck",
+    "exitCode": 0,
+    "log": "final-typecheck.log"
+  },
+  "lint": {
+    "scope": "all changed or new TS/TSX/MJS files outside production evidence; see exact file list in log",
+    "exitCode": 0,
+    "log": "final-lint.log",
+    "additionalEvidenceFilesLog": "final-evidence-lint.log"
+  },
+  "ui": {
+    "runs": 3,
+    "passed": 41,
+    "failed": 0,
+    "report": "qualification.json",
+    "captures": 36
+  },
+  "limits": [
+    "No full GameClient campaign or complete mission victory qualification",
+    "Native corridor uses 2.5D; Isles camera is 3D",
+    "Generated artwork and source projection are not certified franchise 1:1",
+    "Full release pipeline, private DLC and physical GPU performance are outside these checks"
+  ]
+}

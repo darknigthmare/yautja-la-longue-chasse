@@ -198,10 +198,20 @@ test('the current audio proof rejects a corrupted recording even when its size a
 });
 
 test('all 837 historical public paths admit exactly four original PNG replacements and one audio revision', () => {
-  const tree = commit => new Map(git(['ls-tree', '-r', '-z', commit]).split('\0').filter(Boolean).map(row => {
-    const [metadata, file] = row.split('\t');
-    return [file, metadata.split(' ')[2]];
-  }));
+  const publicPaths = [...historicalRows.keys()].filter(file => file.startsWith('public/'));
+  const tree = commit => {
+    const rows = [];
+    // Bound argv and output to the immutable inventory. Unrelated new assets
+    // must not exhaust the buffer before these same 837 paths are compared.
+    for (let offset = 0; offset < publicPaths.length; offset += 128) {
+      rows.push(...git(['--literal-pathspecs', 'ls-tree', '-r', '-z', commit, '--',
+        ...publicPaths.slice(offset, offset + 128)]).split('\0').filter(Boolean));
+    }
+    return new Map(rows.map(row => {
+      const [metadata, file] = row.split('\t');
+      return [file, metadata.split(' ')[2]];
+    }));
+  };
   const old = tree(declaration.historicalMain), current = tree('HEAD');
   const changed = [...historicalRows.keys()].filter(file => file.startsWith('public/') && old.get(file) !== current.get(file));
   assert.deepEqual(changed.sort(), [audioAdmission.path, ...declaration.replacements.map(row => row.path)].sort());

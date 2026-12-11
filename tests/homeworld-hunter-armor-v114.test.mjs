@@ -22,8 +22,14 @@ test("all 14 V3 armor plates used by Homeworld exist, with intact WebP RIFF sign
 test("Homeworld custom hero forwards the same owned appearance and loadout",()=>{
   const hub=readFileSync("app/game/HomeworldHub.tsx","utf8");
   const mod=readFileSync("app/game/HomeworldModularHunter.tsx","utf8");
-  assert.match(hub,/showArmor armorId=\{save\.loadout\.armorId\}/);
-  assert.match(hub,/hasWristblades=\{save\.loadout\.weaponIds\.includes\("wristblades"\)\}/);
+  const heroes = [...hub.matchAll(/<HomeworldModularHunter\b[\s\S]*?\/>/g)];
+  assert.equal(heroes.length,1,"the owned Homeworld hero has one modular renderer");
+  const hero = heroes[0][0];
+  assert.match(hero,/\bshowArmor\s/);
+  assert.match(hero,/appearance=\{save\.appearance\}/);
+  assert.match(hero,/armorId=\{save\.loadout\.armorId\}/);
+  assert.match(hero,/reducedGore=\{save\.settings\.reducedGore\}/);
+  assert.match(hero,/hasWristblades=\{save\.loadout\.weaponIds\.includes\("wristblades"\)\}/);
   assert.match(mod,/hunterArmorPlate\(appearance, "chest"\)/);
   // Fitting/clipping now lives in each body's extracted PNG and placement.
   assert.match(mod,/hunterNativeArmorAsset\(morphId, plate.id, plate.greave\)/);

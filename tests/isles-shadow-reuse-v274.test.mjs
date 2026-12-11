@@ -23,7 +23,7 @@ const first = statements.findIndex(statement => ts.isVariableStatement(statement
 assert.ok(first >= 0, "extract the actual refracting-group selection through the end of render");
 const actualBlock = statements.slice(first).map(statement => statement.getText(ast)).join("\n");
 const { code } = await transform(actualBlock, { loader: "ts", target: "es2022" });
-const executeRenderBlock = new Function("pool", "vision", "renderer", "scene", "view", "cloakScene", code);
+const executeRenderBlock = new Function("pool", "vision", "renderer", "scene", "activeView", "cloakScene", code);
 
 function fixture({ autoUpdate = true, needsUpdate = false, caster = false, hiddenCaster = false,
   visible = true, cloak = 1, modular = true, vision = "normal", throwOnPass = null } = {}) {

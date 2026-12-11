@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "release": "V113",
-  "scope": "Verified original public files used by Homeworld, native forge and Preserve V6, with newly integrated W-02 scenery and field hound art and their original source images. The unchanged WARP-199 bay and WARP-193 bell source PNGs are reused in the pilot and W-02. The Quatza-Rij sprite sheet and trophies are pinned with their provenance manifest.",
+  "scope": "Verified original public files used by Homeworld, native forge and Preserve V6, with newly integrated W-02 scenery and field hound art and their original source images. The unchanged WARP-199 bay and WARP-193 bell source PNGs are reused in the pilot and W-02. The Quatza-Rij sprite sheet and trophies are pinned with their provenance manifest. Includes the separate generated-unvalidated City/Super closed-jaw sibling and its exact original generation receipt; existing shared heads and original runtime pins remain unchanged, without human art certification. Includes the V258 City wrist-computer exterior lid as generated-unvalidated artwork, with an exact copy of the original PR318 equipment source manifest preserved under art-source/v113; this source copy is not an independent image-generation receipt or a 1:1 art certification. All existing asset and original runtime pins remain unchanged. Includes fifteen unchanged PNG inputs from the fixed Reserve V5 and Canopy V260 continuation heads: six original endgame artworks, five derived live-capture pose sheets and four restored Canopy deployment poses. Their exact input bytes are pinned independently of runtime execution. Existing statuses remain distinct: Reserve generated-integrating/human-review-pending; Canopy generated-unvalidated/original-not-franchise-replica. No historical public pin is replaced and this extension grants no 1:1 or human art certification.",
   "sourceSnapshot": {
     "commit": "03cf51badd450338d748da55599a317a71debd28",
     "tree": "8955aa3ae57f3c1c5151fc6e2980d083bbcd0aaa"
   },
   "assets": [
     {
+      "path": "public/assets/official-equipment-v258/city-computer-lid-exterior.png",
+      "bytes": 1996113,
+      "sha256": "c5d35fb01ce98622db67153089bc766db81ecae0c19b3f4c41144b03fc9edc23"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/huntress-reference.webp",
+      "bytes": 884676,
+      "sha256": "703a9113328a8d29c7a92dce8348d72bca71eada437075f1975515c7ddf5c5a2"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/super-reference-city-v2.png",
+      "bytes": 1784044,
+      "sha256": "f89b305d530778d76d74dd99b51dc9f775aa04aba50f6cd1ba6b063d7f58392b"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/young-reference.webp",
+      "bytes": 759558,
+      "sha256": "6c62dca5674ca5f8e6f2bbb385a8e9c983e5c80e1c7ad6201f77f5d02b3448eb"
+    },
+    {
       "path": "public/game/hounds/v147/field-hound.webp",
       "bytes": 19826,
       "sha256": "25ff327482e87e9fc5fa73edb223a74612290521a5d25842e4de89ea97a627d4"
-    },
-    {
-      "path": "public/game/warp/w02/cedar-pass-1629.webp",
-      "bytes": 248416,
-      "sha256": "45aa9c38a40fb0f5c209e10b2c8bbe302ed6b7f560c536b11592d6cdf2e77136"
-    },
-    {
-      "path": "public/game/quatza-rij/poses.png",
-      "bytes": 116961,
-      "sha256": "5299f3228c1ad96fd2c40ca1fe4f3849958ca29bc81b3a18471ae068b2965633"
-    },
-    {
-      "path": "public/game/quatza-rij/skull.png",
-      "bytes": 8358,
-      "sha256": "965dc1980d2213af7c5b7df2562bb1db2c3447b3ccd51b1ed272362f3c94dffd"
-    },
-    {
-      "path": "public/game/quatza-rij/hide.png",
-      "bytes": 10153,
-      "sha256": "826df71b7646950aee05e8cc08feabd831ac488563d73e29537086fa6c80df7a"
     },
     {
       "path": "public/game/mobility/mounts/41_swamp_strider_mount.webp",
@@ -81,6 +81,36 @@
       "path": "public/game/mobility/mounts/50_storm_runner.webp",
       "bytes": 10234,
       "sha256": "6f70636b9d71230bae1429a960a442c68295f149bd6250e158a6a0fadddddb86"
+    },
+    {
+      "path": "public/game/quatza-rij/hide.png",
+      "bytes": 10153,
+      "sha256": "826df71b7646950aee05e8cc08feabd831ac488563d73e29537086fa6c80df7a"
+    },
+    {
+      "path": "public/game/quatza-rij/poses.png",
+      "bytes": 116961,
+      "sha256": "5299f3228c1ad96fd2c40ca1fe4f3849958ca29bc81b3a18471ae068b2965633"
+    },
+    {
+      "path": "public/game/quatza-rij/skull.png",
+      "bytes": 8358,
+      "sha256": "965dc1980d2213af7c5b7df2562bb1db2c3447b3ccd51b1ed272362f3c94dffd"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/huntress-head.png",
+      "bytes": 1306231,
+      "sha256": "751469e53dd9c5be6e32fea192e6b26fa19e667b16259398cf3f7cb0b5992a99"
+    },
+    {
+      "path": "public/game/sprites/v62/heads/young-head.png",
+      "bytes": 1108398,
+      "sha256": "e925204401104726be80dea2ba5f11679061e59ac277049ee1bb2705f96ae23d"
+    },
+    {
+      "path": "public/game/warp/w02/cedar-pass-1629.webp",
+      "bytes": 248416,
+      "sha256": "45aa9c38a40fb0f5c209e10b2c8bbe302ed6b7f560c536b11592d6cdf2e77136"
     }
   ],
   "provenance": [
@@ -95,9 +125,34 @@
       "sha256": "0b60b93e8233549599b41d50b6e2835f726afe3803e1543d305ccec1221710ed"
     },
     {
-      "path": "docs/suivi-production/v113-warp-p0p1-20261120.md",
-      "bytes": 1978,
-      "sha256": "3dc6253a85f0bf857ed202fedc9fd0ab2fa05bc749550e8bafc3261a8033573f"
+      "path": "art-source/v113/20261210-biomask-calibration/super-city-head-generation.json",
+      "bytes": 3018,
+      "sha256": "611a86448958292bed8623ccd584f74e194323efa0a55bc4fdc5cc3dcaf09d67"
+    },
+    {
+      "path": "art-source/v113/20261210-city-lid/official-equipment-v258-source.json",
+      "bytes": 15161,
+      "sha256": "a225327c986ab50e6bca5428a685c1d392ac857c4b392c4f8a157536b7959eb7"
+    },
+    {
+      "path": "art-source/v113/20261210-distinct-heads/prompts-bare.json",
+      "bytes": 3393,
+      "sha256": "df4d1e3e9c8a78832bee24d235b7af0134607dedb5a94e456d0bf17995984ff9"
+    },
+    {
+      "path": "art-source/v113/20261210-distinct-heads/prompts-folded.json",
+      "bytes": 2179,
+      "sha256": "3d461e944655ed1676b377c7e1029b17136249b2f5bc2824469a72dce40005e9"
+    },
+    {
+      "path": "art-source/v113/20261210-distinct-heads/registration-provenance.json",
+      "bytes": 3169,
+      "sha256": "58dd6472444cd59faad3e1b6945b48bfd119d8ca69414243b079563fd9f6eb19"
+    },
+    {
+      "path": "docs/suivi-production/v113-montures-lot-xvii-20261129/manifest.json",
+      "bytes": 3199,
+      "sha256": "5e6fd53a80cb59d3cc83dbaf565c9dd898dee2ad094d7dae836d61ea32f2762c"
     },
     {
       "path": "docs/suivi-production/v113-quatza-rij-20261121/manifest.json",
@@ -105,9 +160,9 @@
       "sha256": "3355eb75dca1d04ecd6ddc2b9046197299ba5f3163e5c44fc5fe742d1eded96a"
     },
     {
-      "path": "docs/suivi-production/v113-montures-lot-xvii-20261129/manifest.json",
-      "bytes": 3199,
-      "sha256": "5e6fd53a80cb59d3cc83dbaf565c9dd898dee2ad094d7dae836d61ea32f2762c"
+      "path": "docs/suivi-production/v113-warp-p0p1-20261120.md",
+      "bytes": 1978,
+      "sha256": "3dc6253a85f0bf857ed202fedc9fd0ab2fa05bc749550e8bafc3261a8033573f"
     }
   ],
   "runtimeAssets": [
@@ -786,7 +841,22 @@
     "public/game/homeworld/city-v1/residence-tiered.webp",
     "public/game/homeworld/city-v1/residence-tower.webp",
     "public/game/homeworld/city-v1/residence-vault.webp",
-    "public/game/homeworld/city-v1/stair-flight.webp"
+    "public/game/homeworld/city-v1/stair-flight.webp",
+    "public/game/mobility/canopy-v260/deployed.png",
+    "public/game/mobility/canopy-v260/folded.png",
+    "public/game/mobility/canopy-v260/opening-half.png",
+    "public/game/mobility/canopy-v260/opening-quarter.png",
+    "public/game/reserve-v5/endgame/ash-salamander.png",
+    "public/game/reserve-v5/endgame/canopy-prowler.png",
+    "public/game/reserve-v5/endgame/dune-burrower.png",
+    "public/game/reserve-v5/endgame/mire-hydra-young.png",
+    "public/game/reserve-v5/endgame/obsidian-sentry.png",
+    "public/game/reserve-v5/endgame/spore-bearer.png",
+    "public/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+    "public/game/reserve-v5/poses/colonial-marine-live-capture.png",
+    "public/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+    "public/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+    "public/game/reserve-v5/poses/xeno-drone-live-capture.png"
   ],
   "originalRuntimeInputs": [
     {
@@ -4168,6 +4238,81 @@
       "path": "public/game/homeworld/city-v1/stair-flight.webp",
       "bytes": 112820,
       "sha256": "ab85a6026f011c560accef78732354221e9cb885a99debb2dbfb8f80dc598ddc"
+    },
+    {
+      "path": "public/game/mobility/canopy-v260/deployed.png",
+      "bytes": 2022347,
+      "sha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70"
+    },
+    {
+      "path": "public/game/mobility/canopy-v260/folded.png",
+      "bytes": 1593050,
+      "sha256": "d610caf8b2630c625bc163910cd0f980f0d4130d9b04ccf225a15aa9db116ceb"
+    },
+    {
+      "path": "public/game/mobility/canopy-v260/opening-half.png",
+      "bytes": 1869421,
+      "sha256": "e226f7cb5a07c39aa6bc2a4dcecc042891c4c5217f07464f2a776cdbd12701db"
+    },
+    {
+      "path": "public/game/mobility/canopy-v260/opening-quarter.png",
+      "bytes": 1629149,
+      "sha256": "4cb80a46ecfc7484671aa9e6e47b3238ef14e67452089a99b82d88a3f2a93acc"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/ash-salamander.png",
+      "bytes": 1491997,
+      "sha256": "4259b44c940212ad257f0d1fb5e9a3af04160d76063fb7877fc4aede26e565c5"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/canopy-prowler.png",
+      "bytes": 1880257,
+      "sha256": "351915af7f1aac2861cca7b1a9459e3612c4f0ac6ae87aefed59a8e0dd1b1e48"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/dune-burrower.png",
+      "bytes": 2026415,
+      "sha256": "9f6aba75830f57bf0ed1358390e83c125a492d04b2aa26e5c916852b9f9719cb"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/mire-hydra-young.png",
+      "bytes": 1700786,
+      "sha256": "7c5dbc0f76889220c16b783ec7f91bfbc08f50019ab3a73d635aec36f079ce58"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/obsidian-sentry.png",
+      "bytes": 1662769,
+      "sha256": "27a63650ed7580376f1811b640eda412428fffa1f40f4c9ca017d16e7f75540c"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/spore-bearer.png",
+      "bytes": 2456329,
+      "sha256": "aa386dbcec3572657706b829cf14bcde1727f3f90521121190aa38e0d4da89de"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+      "bytes": 1483156,
+      "sha256": "5ab57078404b22bf6388c2c8ac4251af9b43fdc21870a8b6561e7b9296df7d59"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/colonial-marine-live-capture.png",
+      "bytes": 1442401,
+      "sha256": "8edde9801ddf2d0007951234261511ea8fc19038715a8aa939929595859abda2"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+      "bytes": 1147003,
+      "sha256": "b688dde0f411d1b278560919bc40adb5f737d67ae9e263bd08e441f1ef2c0f82"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+      "bytes": 1542288,
+      "sha256": "4f9b66a740d9686c8c7d7c671be6403d21d9e1fbc3b9fde7cc428472afaf78d8"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/xeno-drone-live-capture.png",
+      "bytes": 1221724,
+      "sha256": "0d3861a0d069269e740ab87b2201b50ef32959ddcc33bbb769f28fc8909fbb49"
     }
   ],
   "additionalToR7Freeze": [
@@ -4392,6 +4537,21 @@
     "public/game/homeworld/city-v1/residence-tiered.webp",
     "public/game/homeworld/city-v1/residence-tower.webp",
     "public/game/homeworld/city-v1/residence-vault.webp",
-    "public/game/homeworld/city-v1/stair-flight.webp"
+    "public/game/homeworld/city-v1/stair-flight.webp",
+    "public/game/mobility/canopy-v260/deployed.png",
+    "public/game/mobility/canopy-v260/folded.png",
+    "public/game/mobility/canopy-v260/opening-half.png",
+    "public/game/mobility/canopy-v260/opening-quarter.png",
+    "public/game/reserve-v5/endgame/ash-salamander.png",
+    "public/game/reserve-v5/endgame/canopy-prowler.png",
+    "public/game/reserve-v5/endgame/dune-burrower.png",
+    "public/game/reserve-v5/endgame/mire-hydra-young.png",
+    "public/game/reserve-v5/endgame/obsidian-sentry.png",
+    "public/game/reserve-v5/endgame/spore-bearer.png",
+    "public/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+    "public/game/reserve-v5/poses/colonial-marine-live-capture.png",
+    "public/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+    "public/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+    "public/game/reserve-v5/poses/xeno-drone-live-capture.png"
   ]
 }

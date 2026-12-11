@@ -1,13 +1,14 @@
 import { HUNTER_RIG_CANVAS, solveHunterRig, type HunterRigFrame, type HunterRigInput, type RigPoint } from '../hunterRig.ts';
 import {
-  HUNT_FIELD_TOOL_LENGTH_V112, solveHuntFieldWorkRigV112, huntFieldWorkReachableV112,
+  HUNT_FIELD_TOOL_LENGTH_V112, huntFieldWorkReachableV112,
   type HuntFieldWorkInputV112, type HuntFieldWorkRigOptionsV112,
 } from './huntFieldPresentationV112.ts';
 import {
   describeHuntFieldWorkV272, drawHuntFieldWorkV272, huntFieldWorkCutEventsV272,
-  solveHuntFieldWorkRigV272, type HuntFieldWorkV272, type HuntFieldWorkCutEventV272,
+  type HuntFieldWorkV272, type HuntFieldWorkCutEventV272,
 } from './huntFieldworkPresentationV272.ts';
-import { CANOPY_BACK_HAND_GRIP_V112 } from './canopyGripPresentationV112.ts';
+import { resolveHuntFieldWorkPoseV282 } from './huntFieldworkPresentationV282.ts';
+import type { HuntTrophyShapeV282 } from './huntAnatomyPoseV282.ts';
 import {
   huntRiteTechniqueIndexV281, huntRiteWorkFamilyV281,
   type HuntRiteMethodV281, type HuntRiteTechniqueV281, type HuntRiteWorkFamilyV281,
@@ -44,6 +45,9 @@ export interface HuntFieldWorkOptionsV281 {
    * guessed universal human skeleton. Admission remains owned by the rite. */
   incisionPointV281?: RigPoint;
   bracePointV281?: RigPoint;
+  anatomySpeciesIdV282?: string;
+  anatomyPartIdV282?: string;
+  heldShapeV282?: HuntTrophyShapeV282;
 }
 export interface HuntFieldWorkV281 extends HuntFieldWorkV272 {
   methodV281: HuntRiteMethodV281;
@@ -56,6 +60,12 @@ export interface HuntFieldWorkV281 extends HuntFieldWorkV272 {
   bodyPoseV281: BodyPose;
   frontGripTargetV281: RigPoint;
   supportReferenceV281: RigPoint;
+  anatomySpeciesIdV282?: string;
+  anatomyPartIdV282?: string;
+  heldShapeV282: HuntTrophyShapeV282 | null;
+  liftProgressV282: number;
+  secureProgressV282: number;
+  releaseBraceWeightV282: number;
 }
 export type HuntFieldWorkPresentationV281 = HuntFieldWorkV272 | HuntFieldWorkV281;
 export interface HuntFieldWorkObservationV281 { corpseId: string; work: HuntFieldWorkPresentationV281 }
@@ -80,6 +90,16 @@ const familyDirection: Readonly<Record<HuntRiteWorkFamilyV281, {
   head: { pitch: -.12, slope: .32, liftX: .63, liftY: .54, rotation: .18 },
   spine: { pitch: .28, slope: -.42, liftX: .75, liftY: .35, rotation: -.14 },
   limb: { pitch: .36, slope: .55, liftX: .84, liftY: .61, rotation: .62 },
+  finger: { pitch: .08, slope: -.18, liftX: .34, liftY: .48, rotation: .22 },
+  ear: { pitch: -.18, slope: .20, liftX: .30, liftY: .43, rotation: -.20 },
+  eye: { pitch: -.28, slope: -.12, liftX: .28, liftY: .41, rotation: .08 },
+  tooth: { pitch: .30, slope: -.28, liftX: .32, liftY: .44, rotation: -.32 },
+  hand: { pitch: .32, slope: .38, liftX: .50, liftY: .56, rotation: .38 },
+  mandible: { pitch: .20, slope: -.44, liftX: .46, liftY: .48, rotation: -.24 },
+  claw: { pitch: .34, slope: -.16, liftX: .34, liftY: .46, rotation: -.46 },
+  horn: { pitch: .40, slope: .46, liftX: .48, liftY: .42, rotation: -.18 },
+  jaw: { pitch: .22, slope: .32, liftX: .50, liftY: .50, rotation: .18 },
+  component: { pitch: -.06, slope: .14, liftX: .44, liftY: .55, rotation: -.08 },
 };
 const stance: Readonly<Record<HuntRiteMethodV281, readonly [BodyPose, BodyPose]>> = {
   quick: [
@@ -141,6 +161,14 @@ function heldPart(action: WorkAction): HuntHeldPartV281 | null {
   return action === 'harvest-skull' ? 'skull-spine' : action === 'harvest-head' ? 'head' :
     action === 'harvest-spine' ? 'spine' : action === 'harvest-limb' ? 'limb' : null;
 }
+function heldShape(family: HuntRiteWorkFamilyV281): HuntTrophyShapeV282 | null {
+  if (family === 'flay') return null;
+  if (family === 'skull') return 'heavy';
+  if (family === 'head') return 'head';
+  if (family === 'spine' || family === 'limb' || family === 'horn' || family === 'mandible' || family === 'bone') return 'elongated';
+  if (family === 'hide' || family === 'hand' || family === 'jaw') return 'heavy';
+  return 'small';
+}
 function cutPose(profile: ChoreographyV281, progress: number) {
   let previousEnd = .12;
   for (let index = 0; index < profile.cuts.length; index++) {
@@ -169,10 +197,16 @@ export function describeHuntFieldWorkV281(input: HuntFieldWorkInputV112,
   if (!profile) return base;
   const progress = base.progress, facing = base.facing, family = huntRiteWorkFamilyV281(base.action)!;
   const reducedMotion = options.reducedMotion === true;
-  const settle = smooth(progress / .12) * (1 - smooth((progress - .94) / .06));
+  const shape = options.heldShapeV282 ?? heldShape(family);
+  // A detached specimen remains in the same resolved hand through the receipt.
+  // The short native victory/secure state owns its subsequent return to idle.
+  const settle = smooth(progress / .12) * (shape ? 1 : 1 - smooth((progress - .94) / .06));
   const cut = cutPose(profile, progress);
   const incisionPoint = finitePoint(options.incisionPointV281) ? { ...options.incisionPointV281 } : { ...base.incisionPoint };
-  const upright = options.suspendedV281
+  // An inspected death cell can remain kneeling or curled. Its measured
+  // incision may sit as high as a hanging body's: choose the working stance
+  // from that real height, instead of crouching below every grounded source.
+  const upright = options.suspendedV281 || finitePoint(options.incisionPointV281)
     ? smooth((input.player.y + input.player.height * .76 - incisionPoint.y) / (input.player.height * .34)) : 0;
   const bodyWidth = clamp(Number.isFinite(input.corpse.width) ? input.corpse.width! : 48, 20, 180);
   const supportReference = finitePoint(options.bracePointV281) ? { ...options.bracePointV281 } : {
@@ -234,6 +268,11 @@ export function describeHuntFieldWorkV281(input: HuntFieldWorkInputV112,
       head: profile.bodyPose.head * (1 - upright * .5) - inspection * .15,
     },
     frontGripTargetV281: frontGripTarget, supportReferenceV281: supportReference,
+    anatomySpeciesIdV282: options.anatomySpeciesIdV282, anatomyPartIdV282: options.anatomyPartIdV282,
+    heldShapeV282: shape, liftProgressV282: lift,
+    secureProgressV282: smooth((progress - .94) / .06),
+    releaseBraceWeightV282: 1 - smooth((profile.releaseProgress - profile.bladeStowStart) /
+      (profile.releaseProgress - profile.bladeStowStart + .02)),
   };
 }
 
@@ -242,13 +281,7 @@ export function describeHuntFieldWorkV281(input: HuntFieldWorkInputV112,
 export function solveHuntFieldWorkRigV281(input: HunterRigInput, work: HuntFieldWorkPresentationV281,
   retargetFrame: (frame: HunterRigFrame) => HunterRigFrame = frame => frame,
 ): HunterRigFrame {
-  if (!isHuntFieldWorkV281(work)) return solveHuntFieldWorkRigV272(input, work, retargetFrame);
-  return solveHuntFieldWorkRigV112(input, work, retargetFrame, {
-    backPalmTarget: work.bracePoint, backPalmWeight: work.braceWeight,
-    backPalmOffset: CANOPY_BACK_HAND_GRIP_V112, allowFreeHand: true,
-    bodyPose: work.bodyPoseV281, frontGripTarget: work.frontGripTargetV281,
-    supportReference: work.supportReferenceV281,
-  });
+  return resolveHuntFieldWorkPoseV282(input, work, retargetFrame).frame;
 }
 
 /** Admission for a selected method and the real source-body contact. The
@@ -302,7 +335,9 @@ export function huntFieldWorkCueProgressV281(action: string, method: HuntRiteMet
   const profile = profileFor(action, method, technique);
   if (!profile) return [];
   const cues = profile.cuts.map((cut, index) => ({ kind: 'cut' as 'cut' | 'release', index, progress: (cut.start + cut.end) / 2 }));
-  if (heldPart(action as WorkAction)) cues.push({ kind: 'release', index: cues.length, progress: profile.releaseProgress });
+  const family = huntRiteWorkFamilyV281(action);
+  if (heldPart(action as WorkAction) || family && !['flay', 'hide', 'tissue', 'bone'].includes(family))
+    cues.push({ kind: 'release', index: cues.length, progress: profile.releaseProgress });
   return cues;
 }
 export function huntFieldWorkCutEventsV281(before: HuntFieldWorkObservationV281 | null,

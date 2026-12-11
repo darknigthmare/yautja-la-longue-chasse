@@ -8,7 +8,7 @@ import {
 } from "../app/game/systems/clanWarGauntletCatalogV132.ts";
 import {
   gauntletRigSpriteV139,GAUNTLET_RIG_REGISTRATION_V139,
-} from "../app/game/systems/gauntletRigSpritesV139.ts";
+} from "./helpers/gauntlet-visual-runtime-v141.mjs";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
 const read=relative=>readFileSync(root+relative,"utf8");

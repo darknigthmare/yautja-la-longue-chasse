@@ -1,0 +1,12 @@
+{
+  "version": 261,
+  "affectedReport": "browser/attempts/2026-12-10T13-13-07-073Z/report.json",
+  "status": "partially-invalidated-by-harness-review",
+  "reason": "The fixture supplied crouch, which is not a valid HunterRigPose. Its six crouch-labelled views used the rig default instead of the requested pose.",
+  "invalidatedViews": 6,
+  "unaffectedEvidence": "Six real Forge selection/confirmation/save/reload paths and six climb views; source hashes, image availability and fixed kit identity remain observed.",
+  "correction": "Replace the invalid pose with the existing run pose, retain climb, remove crouch from the fixture's accepted values, and rerun the full browser recipe.",
+  "runtimeChanged": false,
+  "existingActualDomCanvasTest": "108 configurations already use only idle, run and climb; unaffected.",
+  "receiptPolicy": "The affected report and captures are retained unchanged; later run is a separate attempt."
+}

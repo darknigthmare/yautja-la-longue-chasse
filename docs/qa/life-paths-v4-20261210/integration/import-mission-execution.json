@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "previousPublishedCommit": "57ee878f105264bcb456daa44944e833eb60f86b",
+  "issue": "After mission closure, an imported death receipt could name a nonexistent mission and later break the apprentice dossier.",
+  "fix": "The receipt requires an own key of the existing MISSION_BY_ID registry. Unknown names, __proto__ and constructor are rejected.",
+  "redLog": "import-mission-red.log.gz",
+  "greenLog": "import-mission-green.log",
+  "command": "NODE_OPTIONS=--max-old-space-size=512 node --experimental-strip-types --test --test-concurrency=1 tests/companion-death-v4.test.mjs tests/companion-death-campaign-v4.test.mjs",
+  "passed": 18,
+  "failed": 0,
+  "dedicatedDeathGroups": 12,
+  "campaignGroups": 6,
+  "lint": "Both changed files passed targeted ESLint with zero errors and zero warnings.",
+  "scope": "Supplement to the initial delivery qualification. The original source fingerprints and test logs are preserved as executed; this record identifies the final import guard.",
+  "sourceSha256": {
+    "app/game/systems/companionDeathV4.ts": "485d61a8f6254b36f0f6cba7ecc3b2f8a255b60ca4eaceacfac110855c74e463",
+    "tests/companion-death-v4.test.mjs": "1184a156b69bf6bf8773b80bd80d88b52c9cdb417e6f3ac616f2641a13133fd6",
+    "tests/companion-death-campaign-v4.test.mjs": "04132c88e6e87a13e4dad5b9b22a16fc491d4e90aecc5e3301c4798726fdf6b3"
+  },
+  "redLogEncoding": "gzip; decompressed bytes preserve the exact original test output"
+}

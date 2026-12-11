@@ -1,3 +1,4 @@
+import { assertProducedArsenalSourceCompositionV329, composedProducedArsenalSourceV329 } from "./helpers/produced-arsenal-sources-v329.mjs";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -7,7 +8,7 @@ import { build } from "esbuild";
 import { confirmedBadlandsEraFixtureV1 } from './helpers/badlands-era-fixture-v1.mjs';
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const raw = JSON.parse(await readFile(root + "app/game/data/producedArsenal.json", "utf8"));
+const raw = composedProducedArsenalSourceV329;
 const bundle = await build({
   stdin: { contents: `
     export * from "./app/game/producedArsenal.ts";
@@ -41,6 +42,7 @@ function saveFixture() {
 }
 
 test("every declared produced model and preferred image is admitted once, with native PNG bytes", async () => {
+  assertProducedArsenalSourceCompositionV329(m);
   assert.equal(m.PRODUCED_ARSENAL.length, raw.entries.length);
   assert.equal(m.PRODUCED_ARSENAL_ASSETS.length, raw.assets.length);
   assert.equal(new Set(m.PRODUCED_ARSENAL.map(entry => entry.id)).size, raw.entries.length);

@@ -4,13 +4,29 @@ on:
   pull_request:
     paths:
       - 'app/game/data/producedArsenal.json'
+      - 'app/game/data/spidermanSkinnerArsenalV1.json'
+      - 'app/game/data/hunterMuzzleFlashV258.json'
       - 'app/game/data/modularWeaponKits.json'
       - 'production/modular-weapons-20261207/**'
       - 'production/phg-mimicry-arsenal-20261209/art/**'
+      - 'production/phg-mimicry-arsenal-20261210/v280/art/**'
       - 'public/assets/modular-weapons/**'
       - 'scripts/build-modular-weapons.mjs'
+      - 'scripts/lib/modular-city-support-v261.mjs'
       - 'tests/modular-weapons.test.mjs'
       - 'app/game/data/userHunterVariants.json'
+      - 'production/workshop-v264/installed-body-composition-v1.json'
+      - 'production/workshop-v264/spiked-head-generation.json'
+      - 'production/workshop-v264/upgraded-registration.json'
+      - 'production/workshop-v264/art-export.json'
+      - 'public/assets/user-variants/observations-spiked-tail/head-front-v264.png'
+      - 'public/assets/user-variants/observations-upgraded/**'
+      - 'public/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png'
+      - 'tests/test_registered_bodies_v264.py'
+      - 'tests/test_city_short_mount_source_v261.py'
+      - 'tests/test_supplemental_arsenal_v1.py'
+      - 'production/freeroam-continuation-v261/city-support/integration-records.json'
+      - 'production/freeroam-continuation-v261/city-support/native-extraction.json'
       - 'production/user-variants-*/compiled/**'
       - 'production/user-body-observations-*/*/compiled/**'
       - 'production/arsenal-v251/explicit-view-models.json'
@@ -59,6 +75,7 @@ on:
       - 'public/assets/user-variants/series03-bronze-engraved-ref.webp'
       - 'public/assets/user-variants/series03-green-chitin-warrior-ref.webp'
       - 'tests/produced-arsenal-ci-inputs.test.mjs'
+      - 'tests/phg-visual-revisions-v280.test.mjs'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
   push:
@@ -66,13 +83,29 @@ on:
       - 'feat/customisation-arsenal-lot08'
     paths:
       - 'app/game/data/producedArsenal.json'
+      - 'app/game/data/spidermanSkinnerArsenalV1.json'
+      - 'app/game/data/hunterMuzzleFlashV258.json'
       - 'app/game/data/modularWeaponKits.json'
       - 'production/modular-weapons-20261207/**'
       - 'production/phg-mimicry-arsenal-20261209/art/**'
+      - 'production/phg-mimicry-arsenal-20261210/v280/art/**'
       - 'public/assets/modular-weapons/**'
       - 'scripts/build-modular-weapons.mjs'
+      - 'scripts/lib/modular-city-support-v261.mjs'
       - 'tests/modular-weapons.test.mjs'
       - 'app/game/data/userHunterVariants.json'
+      - 'production/workshop-v264/installed-body-composition-v1.json'
+      - 'production/workshop-v264/spiked-head-generation.json'
+      - 'production/workshop-v264/upgraded-registration.json'
+      - 'production/workshop-v264/art-export.json'
+      - 'public/assets/user-variants/observations-spiked-tail/head-front-v264.png'
+      - 'public/assets/user-variants/observations-upgraded/**'
+      - 'public/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png'
+      - 'tests/test_registered_bodies_v264.py'
+      - 'tests/test_city_short_mount_source_v261.py'
+      - 'tests/test_supplemental_arsenal_v1.py'
+      - 'production/freeroam-continuation-v261/city-support/integration-records.json'
+      - 'production/freeroam-continuation-v261/city-support/native-extraction.json'
       - 'production/user-variants-*/compiled/**'
       - 'production/user-body-observations-*/*/compiled/**'
       - 'production/arsenal-v251/explicit-view-models.json'
@@ -121,6 +154,7 @@ on:
       - 'public/assets/user-variants/series03-bronze-engraved-ref.webp'
       - 'public/assets/user-variants/series03-green-chitin-warrior-ref.webp'
       - 'tests/produced-arsenal-ci-inputs.test.mjs'
+      - 'tests/phg-visual-revisions-v280.test.mjs'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
   workflow_dispatch:
@@ -145,12 +179,28 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /app/game/data/producedArsenal.json
+            /app/game/data/spidermanSkinnerArsenalV1.json
+            /app/game/data/hunterMuzzleFlashV258.json
             /app/game/data/modularWeaponKits.json
             /production/modular-weapons-20261207/
             /production/phg-mimicry-arsenal-20261209/art/
+            /production/phg-mimicry-arsenal-20261210/v280/art/
             /public/assets/modular-weapons/
             /scripts/build-modular-weapons.mjs
+            /scripts/lib/modular-city-support-v261.mjs
             /app/game/data/userHunterVariants.json
+            /production/workshop-v264/installed-body-composition-v1.json
+            /production/workshop-v264/spiked-head-generation.json
+            /production/workshop-v264/upgraded-registration.json
+            /production/workshop-v264/art-export.json
+            /public/assets/user-variants/observations-spiked-tail/head-front-v264.png
+            /public/assets/user-variants/observations-upgraded/
+            /public/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png
+            /tests/test_registered_bodies_v264.py
+            /tests/test_city_short_mount_source_v261.py
+            /tests/test_supplemental_arsenal_v1.py
+            /production/freeroam-continuation-v261/city-support/integration-records.json
+            /production/freeroam-continuation-v261/city-support/native-extraction.json
             /production/user-variants-*/compiled/
             /production/user-body-observations-*/*/compiled/
             /production/arsenal-v251/explicit-view-models.json
@@ -199,10 +249,17 @@ jobs:
             /public/assets/user-variants/series03-bronze-engraved-ref.webp
             /public/assets/user-variants/series03-green-chitin-warrior-ref.webp
             /tests/produced-arsenal-ci-inputs.test.mjs
+            /tests/phg-visual-revisions-v280.test.mjs
             /.github/workflows/produced-arsenal-assets.yml
             /scripts/build-produced-arsenal-manifest.py
       - name: Verify that CI includes every standalone equipment input
         run: node --test tests/produced-arsenal-ci-inputs.test.mjs
+      - name: Verify the pinned V264 body registrations and rejected invalid sources
+        run: python3 tests/test_registered_bodies_v264.py
+      - name: Verify the City study source, alpha threshold and rejected substitutions
+        run: python3 tests/test_city_short_mount_source_v261.py
+      - name: Verify the independent atlas catalogue and reject unregistered images
+        run: python3 tests/test_supplemental_arsenal_v1.py
       - name: Verify coverage, PNG integrity and catalogue freshness
         run: python3 scripts/build-produced-arsenal-manifest.py --check
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020

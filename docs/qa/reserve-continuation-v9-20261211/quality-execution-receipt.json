@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "retrospective-command-record",
+  "recordedAt": "2026-12-11T11:01:45.875805Z",
+  "provenance": "Command arguments, exit codes and execution session identifiers were supplied by the root agent from its observed tool results. Original process logs remain archived byte-for-byte; this record is newly authored and is not an original process receipt.",
+  "regressions": {
+    "argv": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/reserve-isles-native-art-v9.test.mjs",
+      "tests/reserve-required-assets-v9.test.mjs",
+      "tests/reserve-capture-native-preload-v9.test.mjs",
+      "tests/reserve-hunt-art-canvas-v5.test.mjs",
+      "tests/reserve-hunt-art-presentation-v5.test.mjs",
+      "tests/reserve-hunt-renderer-v1.test.mjs",
+      "tests/reserve-hunt-renderer-v2.test.mjs",
+      "tests/reserve-hunt-deployment-renderer-v1.test.mjs",
+      "tests/reserve-capture-catalogue-v2.test.mjs",
+      "tests/reserve-capture-panel-renderer-v2.test.mjs",
+      "tests/reserve-hunt-deployment-native-bounds-v9.test.mjs",
+      "tests/reserve-hunt-deployment-composition-v2.test.mjs"
+    ],
+    "stdoutAndStderr": "outputs/reserve-native-v9-local/regressions-final.log",
+    "exitCode": 0,
+    "observedSession": 88376,
+    "tests": 119,
+    "passed": 119,
+    "failed": 0,
+    "durationMs": 83020.967775
+  },
+  "types": {
+    "argv": [
+      "node",
+      "--max-old-space-size=3072",
+      "scripts/check-reserve-continuation-v9-types.mjs",
+      "outputs/reserve-native-v9-local/types-final.json"
+    ],
+    "stdoutAndStderr": "outputs/reserve-native-v9-local/types-final.log",
+    "exitCode": 0,
+    "observedSession": 3770,
+    "status": "PASS_SCOPED",
+    "semanticAndSyntacticTargets": 14,
+    "resolvedInputs": 1638
+  },
+  "lint": {
+    "argv": [
+      "node_modules/.bin/eslint",
+      "app/dev/recent-additions.ts",
+      "app/game/HuntCanvas.tsx",
+      "app/game/ReserveHuntActorArtV5.tsx",
+      "app/game/ReserveHuntCommandV1.tsx",
+      "app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "app/game/ReserveHuntFieldV1.tsx",
+      "app/game/ReserveHuntFieldV2.tsx",
+      "app/game/systems/reserveCaptureCatalogueV2.ts",
+      "app/game/systems/reserveHuntArtCanvasV5.ts",
+      "app/game/systems/reserveHuntArtPresentationV5.ts",
+      "app/game/systems/reserveHuntCatalogueV1.ts",
+      "app/game/systems/reserveHuntRequiredAssetsV9.ts",
+      "app/game/systems/reserveIslesNativeArtV9.ts",
+      "scripts/check-reserve-continuation-v9-types.mjs",
+      "scripts/qa-reserve-hybrid-browser.mjs",
+      "scripts/qa-reserve-native-models-browser-v9.mjs",
+      "scripts/render-reserve-isles-native-v9.mjs",
+      "tests/browser/reserve-native-models-v9.fixture.tsx",
+      "tests/reserve-capture-catalogue-v2.test.mjs",
+      "tests/reserve-capture-native-preload-v9.test.mjs",
+      "tests/reserve-capture-panel-renderer-v2.test.mjs",
+      "tests/reserve-hunt-deployment-native-bounds-v9.test.mjs",
+      "tests/reserve-hunt-renderer-v1.test.mjs",
+      "tests/reserve-isles-native-art-v9.test.mjs",
+      "tests/reserve-required-assets-v9.test.mjs"
+    ],
+    "invocation": "Python subprocess with the exact listed arguments",
+    "stdoutAndStderr": "outputs/reserve-native-v9-local/lint-final.log",
+    "exitCode": 0,
+    "observedSession": 17012,
+    "targets": 25,
+    "note": "The archived output contains one Babel styling deoptimisation note for the large HuntCanvas source; no ESLint diagnostic."
+  },
+  "nativeExport": {
+    "argv": [
+      "node",
+      "scripts/render-reserve-isles-native-v9.mjs",
+      "--check"
+    ],
+    "stdoutAndStderr": "outputs/reserve-native-v9-local/native-export-check.log",
+    "exitCode": 0,
+    "status": "PASS",
+    "models": 8,
+    "views": 16
+  }
+}

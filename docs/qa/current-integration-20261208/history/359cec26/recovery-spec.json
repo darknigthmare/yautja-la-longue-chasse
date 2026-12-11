@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "f33a290298953607253ce9e1543f8b97ed10cfeb",
+  "sourceTree": "10ce62940cfa596d709a130ead817e1a6b0f513a",
+  "previousAdmission": "8fad777cccb34a430369cee40e979e81003ea377",
+  "previousGenerationSource": "2bb340e4130caca66bd30bd86dd4c8ac2af112ad",
+  "previousGenerationTree": "0f3a84f043111e64d4840542de15a03bd0107adc",
+  "previousPr303Head": "bc55e901d88b70425b4fd972efa10d09cccb39b7",
+  "sourcePr303Head": "5995d718ede15852bba072e5a8230fa580f45224",
+  "officialRunId": 48399067061,
+  "officialJobId": 148643422431,
+  "workflowRunAttempt": 1,
+  "artifactId": 16331487941,
+  "zipSha256": "5dbb0e5246d9fb9f4d71a3d28f50ea5c11c6dbd221a4671671acff565e074174",
+  "zipBytes": 1296526,
+  "previousCandidateSha256": "24157f750c96d3221c400494ccfad67cab7c6bb178088a2f7c057a6652003b83",
+  "previousInventoryBytes": 1276845,
+  "expectedEntries": 6576,
+  "expectedNativeEntries": 2939,
+  "expectedAppFiles": 2793,
+  "expectedDeclaredInputs": 2950,
+  "expectedSourceFiles": 6257,
+  "allowedChangedPaths": [
+    ".github/workflows/clan-war-v131.yml",
+    ".github/workflows/reserve-hunt-tactics.yml",
+    "scripts/qa-reserve-continuation-browser.mjs"
+  ],
+  "targetBranch": "integration/reserve-qualification-5995d718-20261209"
+}

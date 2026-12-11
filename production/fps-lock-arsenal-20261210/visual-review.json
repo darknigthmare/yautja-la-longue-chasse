@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T20:45:00.370Z",
+  "status": "PASS_LIMITED_VISIBLE_PARTS_REVIEW",
+  "scope": "Read-only human review of selected final actual-game and technical-renderer PNGs. This is separate from automated state/pixel tests, static presentations and source-axis calibration.",
+  "selection": "production/fps-lock-arsenal-20261210/selected/captures.json",
+  "personallyInspectedByBrowserQa": [
+    {
+      "file": "production/fps-lock-arsenal-20261210/native-mobile-final/native-rest-vp-canvas.png",
+      "observed": "Legacy barrel visible at the left, muzzle facing the target region; native hands and arms continuous on visible surfaces. The offscreen support is not observable."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/native-mobile-final/native-search-1-searching-canvas.png",
+      "observed": "Three separated search points, no closed triangle. Native HUD indicates active laser; actual recorded state remains searching."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/native-mobile-final/native-acquisition-1-acquiring-canvas.png",
+      "observed": "Acquisition13% appears in the native HUD; points remain unjoined. This raw image was sampled during the actual intermediate phase."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/native-mobile-final/native-acquisition-2-locked-canvas.png",
+      "observed": "Closed red triangle visible over the live target; native HUD says locked. The sample records native progress1, not a gallery-supplied lock."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/native-portrait-final/native-acquisition-2-locked-canvas.png",
+      "observed": "Actual fixed-mode portrait target/triangle, peripheral barrel portion and hands visible inside the native canvas. Hidden shoulder mounting is not qualified."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/native-portrait-final/native-owned-gear-0-viewport.png",
+      "observed": "Held sensor and actual deployed effect are visible. Native HUD stock2 agrees with the real charge debit; the canvas and hands fit the390×844 viewport."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/isles-final/isles-fixed-offset-search-viewport.png",
+      "observed": "Actual world screenshot with an off-centre search pattern, peripheral cannon and visible hands. This empty-island witness has no acquired enemy or closed lock."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/gallery-measured-final/gallery-model-jungle-plasmacaster-desktop-manual.png",
+      "observed": "Inspected Jungle tube and mouth are visible, with continuous visible native arms. This is a declared static technical presentation."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/gallery-measured-final/gallery-model-city-plasma-caster-portrait-manual.png",
+      "observed": "Only the forward peripheral portion at the left is visible; the mouth is visible while the support is offscreen. The entire mount is not visually attested."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/previews/gallery-families-final/families-weapons-1.png",
+      "observed": "Weapons remain source-specific; corrected Sword rises above its held hilt. The extreme desktop Sword point is cropped by the top edge; the raw source is preserved."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/previews/gallery-families-final/families-weapons-2.png",
+      "observed": "Source families differ visually. The explicit default whip presentation is the extended catalogue source, not a claim about a native resting state."
+    },
+    {
+      "file": "production/fps-lock-arsenal-20261210/previews/gallery-families-final/families-gear.png",
+      "observed": "Six distinct tool sources identifiable in the held-item region. The sheet is a uniformly reduced derivative; raw PNGs and their hashes remain authoritative."
+    }
+  ],
+  "independentRendererReview": {
+    "agent": "/root/fps_view",
+    "kind": "Read-only review of final images, no source changes",
+    "files": [
+      "production/fps-lock-arsenal-20261210/native-mobile-final/native-acquisition-2-locked-canvas.png",
+      "production/fps-lock-arsenal-20261210/gallery-measured-final/gallery-model-jungle-plasmacaster-desktop-manual.png",
+      "production/fps-lock-arsenal-20261210/gallery-measured-final/gallery-model-city-plasma-caster-portrait-manual.png",
+      "production/fps-lock-arsenal-20261210/previews/gallery-families-final/families-gear.png",
+      "production/fps-lock-arsenal-20261210/previews/gallery-families-final/families-weapons-1.png"
+    ],
+    "statement": "Native locked triangle and visible Legacy tube converge toward the shared centre. Jungle manual desktop retains visible mouth/tube and continuous arms. City390 manual shows only the front portion at the left with its mouth visible; hidden support is not qualified. Small gear tools are identifiable in the grip; Sword is visible above the hand with its known extreme desktop tip cropped. No new blocking defect in these visible portions. No source was changed, and no1:1 or hidden42-axis attestation is made."
+  },
+  "supportingExploratoryReview": {
+    "files": [
+      "production/fps-lock-arsenal-20261210/coiled-calibration-01/gallery-weapon-whip-desktop-rest.png",
+      "production/fps-lock-arsenal-20261210/coiled-calibration-01/gallery-weapon-whip-portrait-rest.png"
+    ],
+    "scope": "These remain exploratory files, not new final runs. Root and renderer reviewed the explicit coiled source and found the centre/cross free, loop beside the right-hand grip and partial lateral cropping at390. No fit change was required after that review."
+  },
+  "limitations": [
+    "Twenty-one inspected source axes have separate calibration provenance; this review does not certify every one of the42 produced caster artworks.",
+    "The86 final raw PNGs and248 produced state observations are not86 or248 artistic certifications. Only the listed images/visible portions received this human review.",
+    "Technical hand/item poses do not establish ownership, loot, native attacks, campaign victory, film accuracy or multiplayer behavior.",
+    "Viewport and separately exported game canvas frames are consecutive unless the raw phase sampler records one synchronous simulation frame. No later screenshot is relabelled as the intermediate acquiring phase."
+  ]
+}

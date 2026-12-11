@@ -1,0 +1,24 @@
+✔ an already finished silent facial action cannot replay after scene time rewinds (8.694453ms)
+✔ rewinding before a still-active silent onset consumes it instead of scheduling a replay (1.090374ms)
+✔ scene rewinds consume old deliberate blinks and observation gestures (0.585057ms)
+✔ an independent live audio receipt continues through a scene rewind without restarting its clock (1.150955ms)
+✔ a refused pending request cannot restore a previous silent action from the old timeline (0.834101ms)
+✔ a pending request retains its still-audible predecessor across the scene discontinuity (0.444947ms)
+✔ fresh gestures and genuine new receipts remain admissible in the new scene timeline (1.209172ms)
+✔ new silent gestures delivered before the first rewound render remain visible (0.595863ms)
+✔ a living rewound render admits new gestures delivered after the former death watermark (0.853068ms)
+✔ a dead rewound render consumes deferred gestures and their received voice without reviving them (0.652919ms)
+✔ without a real clock rewind the inactive watermark still rejects old gestures permanently (0.575002ms)
+✔ idle, explicit release and refused requests cancel a deferred silent voice before rewinding (1.277805ms)
+✔ the death rewind cannot re-admit a consumed receipt, while a newly received voice keeps its own age (1.331816ms)
+✔ refusing a deferred receipt consumes it before a later death sample and living rewind (0.361812ms)
+✔ replacing a deferred voice consumes its receipt even when the replacement is deliberately silent (0.42691ms)
+✔ accepting the exact deferred receipt preserves its live audio clock across a living rewind (0.557726ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 443.774451

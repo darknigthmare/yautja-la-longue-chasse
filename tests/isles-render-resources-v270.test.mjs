@@ -136,6 +136,8 @@ class RendererStub {
   setPixelRatio(value) { this.ratio = value; }
   setSize(width, height) { this.width = width; this.height = height; }
   getDrawingBufferSize(value) { return value.set(this.width * this.ratio, this.height * this.ratio); }
+  getContext() { return {isContextLost: () => false}; }
+  initTexture(texture) { assert.equal(texture.isTexture, true); }
   setRenderTarget() {}
   render(scene, camera) { this.scene = scene; this.camera = camera; this.info.render.calls++; }
   dispose() { this.disposals++; }

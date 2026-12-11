@@ -1,0 +1,19 @@
+✔ real world owner deploys, holds open at zero speed, folds while parked and reverses continuously on remount (4.468191ms)
+✔ world owner freezes at the paused simulation tick and snaps correctly for reduced motion and rewind (1.591533ms)
+✔ two actual world canvases retain independent owner states and model switches clear the prior cache (0.566509ms)
+✔ three observed seats retain exact source images, source roles and four unresolved driver stations (564.367094ms)
+✔ actual renderer clips all occupant passes, restores state and puts glass patches after hands (5.806145ms)
+✔ previous stations preserve their pass order and closed cabins still have no exterior rider (0.7014ms)
+✔ the short-leg failure is detected without the declared rest adaptation, while prior stations opt out (69.03092ms)
+✔ real renderer draws the passenger before restraints and links each adjusted foot to its unchanged source socket (1.35507ms)
+✔ missing stations do not paint a fictitious driver in the cargo cage or workshop (0.428021ms)
+✔ utility stations keep generated PNG identity, transparent space and measured visible contacts separate from legacy art (154.889367ms)
+✔ real renderer switches source, occupant occlusion and owner diagnostics together, with an intact old-art fallback (23.148223ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9411.308617

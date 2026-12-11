@@ -1,0 +1,411 @@
+{
+  "at": "2026-12-10T21:13:31.472663+00:00",
+  "operation": "Dematerialize only unchanged, committed, remotely published V262 QA captures. Exact bytes remain in Git; no source asset, code, report or persistent repository path deleted.",
+  "localCommit": "062d30f021debca899d7c9244111a1809ca74f0f",
+  "remoteCommit": "3b700d2ebb2b1d1cf28dcb46eb9766796a62e46a",
+  "freedBytes": 95477586,
+  "captures": [
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-29-27.618Z/classic-zoom-1.png",
+      "gitBlob": "cec93bae3f66e0d793b06fc4f442c8ff2159b7a0",
+      "bytes": 3867454,
+      "sha256": "43198927413bb1e70f112bcc4278b480189e3bae3a7ecf2aac0c64402fcb92c0"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-30-44.176Z/classic-zoom-1.png",
+      "gitBlob": "cec93bae3f66e0d793b06fc4f442c8ff2159b7a0",
+      "bytes": 3867454,
+      "sha256": "43198927413bb1e70f112bcc4278b480189e3bae3a7ecf2aac0c64402fcb92c0"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-29-27.618Z/super-zoom-1.png",
+      "gitBlob": "d1194dca71130af709bb32c3a2a295d46cf67922",
+      "bytes": 3866968,
+      "sha256": "84c3e75c12215bb796016b858ef5c87d00032920278ff52edd098a18585677a6"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-30-44.176Z/super-zoom-1.png",
+      "gitBlob": "d1194dca71130af709bb32c3a2a295d46cf67922",
+      "bytes": 3866968,
+      "sha256": "84c3e75c12215bb796016b858ef5c87d00032920278ff52edd098a18585677a6"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-29-27.618Z/classic-zoom-2.png",
+      "gitBlob": "fa5214de630a01ddefc036ad76f0f5423fab99c4",
+      "bytes": 3692207,
+      "sha256": "a2f17bc3c4924d4d6556283dd691fdcb65101e30225f2428222382ac6b654b2b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-30-44.176Z/classic-zoom-2.png",
+      "gitBlob": "fa5214de630a01ddefc036ad76f0f5423fab99c4",
+      "bytes": 3692207,
+      "sha256": "a2f17bc3c4924d4d6556283dd691fdcb65101e30225f2428222382ac6b654b2b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-29-27.618Z/super-zoom-2.png",
+      "gitBlob": "6840213350b2b0ac7ebf4d834d4485f9e4859912",
+      "bytes": 3690276,
+      "sha256": "b6c5131ad2393e784e89c96ab9c0025472c7d2df1b6c1f3433f98f0dcba05f32"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/flight-canvas/attempts/2026-12-10T15-30-44.176Z/super-zoom-2.png",
+      "gitBlob": "6840213350b2b0ac7ebf4d834d4485f9e4859912",
+      "bytes": 3690276,
+      "sha256": "b6c5131ad2393e784e89c96ab9c0025472c7d2df1b6c1f3433f98f0dcba05f32"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T14-49-13.209Z/mobile_forge-source-rest.png",
+      "gitBlob": "3dd1f76f6ff2e0efbc080742a99bacafdb24e75e",
+      "bytes": 2588909,
+      "sha256": "5fb445953a80bd47ff7dd8b21a02569d7fafcdc33366cacfa8c86620e4e1df81"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-source-rest.png",
+      "gitBlob": "3dd1f76f6ff2e0efbc080742a99bacafdb24e75e",
+      "bytes": 2588909,
+      "sha256": "5fb445953a80bd47ff7dd8b21a02569d7fafcdc33366cacfa8c86620e4e1df81"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-source-moving.png",
+      "gitBlob": "e746518a2c39a7533763e2e12963e534ab79888b",
+      "bytes": 2588765,
+      "sha256": "5f46cd2c1388e3f7399a14296a74e0a44e016ab71c4450cb35b1ba3d718d330f"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T14-49-13.209Z/mobile_forge-source-moving.png",
+      "gitBlob": "cb9b8692ceab17d8e0e4bd071eaefa992e61af7e",
+      "bytes": 2587920,
+      "sha256": "918a75a3a0a1287f8f98f96e632e834c2c5a47b6cc69efeef8e0b17d0bbd5e31"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-source-rest.png",
+      "gitBlob": "1a6bbc76d7977e45c9143b5cd8e3d52884a9f980",
+      "bytes": 2244184,
+      "sha256": "a589f6a6d1be91bee466a37306f65d951296faa66bcc5ba79c9f31a5c4186129"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-source-moving.png",
+      "gitBlob": "c1d2d03a8f2f6a305f9c2a1d44807999204dac8c",
+      "bytes": 2243888,
+      "sha256": "4d30d8e680db8bd8e1d7f3859f6d76bd81cea59897af209d7618319bf7414af3"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-41-34.463Z/mobile_forge-moving.png",
+      "gitBlob": "7bb01fd83d39853486b724a3ffc21181c1463c9a",
+      "bytes": 1956734,
+      "sha256": "a34be30a00224c4437e954eaf187ebb9c341dbb69640ac127eb6be6bcb27a258"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-39-25.049Z/mobile_forge-moving.png",
+      "gitBlob": "0bc18125039956639cccc8769eda2b932a1f361a",
+      "bytes": 1956703,
+      "sha256": "d56170ca86105ea5aeb698d71363fe2420503a438320c358e17ae17484b1c25a"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/trophy_thief_sled-source-moving.png",
+      "gitBlob": "fbd604e52052e84a6bc356b53cd64f45ead44e8f",
+      "bytes": 1927707,
+      "sha256": "ef308993e9936d3cf92b6675af76b0437604e8583c20b268321b1f09b79133ee"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/trophy_thief_sled-source-rest.png",
+      "gitBlob": "18f401140413c9001a38b5db6a6a35cbefb16be1",
+      "bytes": 1926965,
+      "sha256": "709edf94399622c9568fd2c703e42d2ae431bcfbf9e6f68e04f751c9031c517b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-modular-footplate-detail.png",
+      "gitBlob": "bbb0907e5ce96820ead4b35c473bd5f0625c5374",
+      "bytes": 1885142,
+      "sha256": "f64709075c24a48a4e92d3271767a95260821a39c672d7dd3e0e4a66a5056dfa"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-auxiliary-fallback.png",
+      "gitBlob": "57c7299bc98517b418753730c8b4ae5dff019252",
+      "bytes": 1883739,
+      "sha256": "4f302a783b209dbe90f319d1f95bb5d839db48d37bed61b8214cd59ac0e82695"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-modular-footplate-detail.png",
+      "gitBlob": "51791eb3f0929832e87fa0d85d4f3af935170e52",
+      "bytes": 1796720,
+      "sha256": "5b347a2a400bd11d2fda576342d65ac4318ae8a64ff56ac862bf38238248bc36"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-auxiliary-fallback.png",
+      "gitBlob": "91a42886d6e46227992c00cbd1eac905fdcb68d2",
+      "bytes": 1795392,
+      "sha256": "93e5f3eba6cd1ef0e1cc27f470e907f2f2b38629e9965b23566bc3f07b1db335"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-41-34.463Z/grand_trophy_hauler-moving.png",
+      "gitBlob": "0cb00e34d7bda16ede1cab3f2244ebf21afd7a67",
+      "bytes": 1693308,
+      "sha256": "fbeb9507de1a3357a756e1ccb3c11c05c2fa5e7e644ebc6c42828f5060150c98"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/trophy_thief_sled-modular-footplate-detail.png",
+      "gitBlob": "cd20f99eebdec920703598c321f4a2ebdb489c81",
+      "bytes": 1665545,
+      "sha256": "60f8f12aab2ce869e64c2a461d36c047df7a431490fd928c3652ecf27cd4e13b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/trophy_thief_sled-auxiliary-fallback.png",
+      "gitBlob": "b7eb13f2319fc6be9eb77b6712ceba5a674c3988",
+      "bytes": 1664900,
+      "sha256": "1ab8f59414aee6f40156341c045b06970c62ee3aece4a0239e3bb4ffd2e8944d"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/pixels/2026-12-10T14-41-34.463Z/trophy_thief_sled-moving.png",
+      "gitBlob": "810909c03b7a609694db9abe04ff75b22f43f427",
+      "bytes": 1425896,
+      "sha256": "953f74a3e0e607eb5bb813aa9010133a869d9752b518b0dbbcb586461d53849b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-modular-bare.png",
+      "gitBlob": "58c2d82a9d5218af82a0308c036eae448e62ba8c",
+      "bytes": 1299240,
+      "sha256": "4b690f04d639b3100358a33541336da989301c5bb3516e807382ef1a60eb09ac"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-modular-bare.png",
+      "gitBlob": "f1e223df1065648971d63be7cbea03ccabdb3618",
+      "bytes": 1244695,
+      "sha256": "aaba52e3d014524a4c85f8704a1e3715f300728f507011ebff37ee65fa1bfeb6"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/trophy_thief_sled-modular-bare.png",
+      "gitBlob": "5f3b137aeb84251417c10c531e77aef924be46a3",
+      "bytes": 973434,
+      "sha256": "842c2cc8474059e9640b3f469d1bba8e1559697dc86f3d0e4871c1db3564797c"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-native-footplate-detail.png",
+      "gitBlob": "6ba893bf5a3f58b020176f371a9f4f342136e4db",
+      "bytes": 947266,
+      "sha256": "fb0c14640054ae572106330a4d06567c370b53535578b274c6aacfb588c95b45"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T14-49-13.209Z/mobile_forge-native-footplate-detail.png",
+      "gitBlob": "6e4ad2044a616833988f3ee9a5cabf32e483db08",
+      "bytes": 914574,
+      "sha256": "930c5bb4a643360b556e54daa72ea820f59641727048b136251c720f43e09378"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-native-footplate-detail.png",
+      "gitBlob": "75d96dc4277dc06571350f38208565adf8719085",
+      "bytes": 904469,
+      "sha256": "3c4512e5dc0f5454e5ab0a50f57f8e8e8bbdc1fffb0ff6bd93bca71d7a9fb55f"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T14-49-13.209Z/mobile_forge-modular-footplate-detail.png",
+      "gitBlob": "6e3c75a57e5cd5db3631d2c0804ca931622f646a",
+      "bytes": 900268,
+      "sha256": "774d65f1ad86029c8c0da7fdb6772451dd78ba970e196a6515ec997548222d83"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T14-49-13.209Z/mobile_forge-auxiliary-fallback.png",
+      "gitBlob": "7a2c7fde02eb473ff2ddbf34a8791523d4936b48",
+      "bytes": 898944,
+      "sha256": "a48f1d6d1743e61130a45909a04957548080b4bc8709b7328fc323a1693b084e"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/trophy_thief_sled-native-footplate-detail.png",
+      "gitBlob": "07f0bdf9446e93b9074d6bee1f86b76a8455eca3",
+      "bytes": 842751,
+      "sha256": "9485792f695d9684ca928958862bec5d29bce2f0bd00710f9255decc9dc1389e"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T14-43-10.494Z/classic-lift.png",
+      "gitBlob": "5fa7aea8758a475cd367b12b3abd717000ee26d4",
+      "bytes": 694538,
+      "sha256": "c74092caee71de901b59dcd432f61bdb800b886d8922667237429aa28eebd450"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T14-43-10.494Z/classic-place.png",
+      "gitBlob": "b591404bd12d99a8d97188dc52aab2de4ab4ccad",
+      "bytes": 689908,
+      "sha256": "1b1849e249771d6eeffa5f39ce10eac09a501ea312c7e9489e4206407e28ca6a"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T14-49-13.209Z/mobile_forge-contact-markers.png",
+      "gitBlob": "7088b8780ed8e167113ae34d927b9bfa5fcf49af",
+      "bytes": 656938,
+      "sha256": "c5ceac3955a82b62a38a87924e6850368a87d5928249b67603c2c13c9f0ed7a1"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T14-49-13.209Z/mobile_forge-classic-detail.png",
+      "gitBlob": "600acef43616f9deca590cce434297f5db75dbaa",
+      "bytes": 656497,
+      "sha256": "f241a5555c0a933751f21c550190c0c75c69703c0f70dea61de7f33af20c8f53"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T14-49-13.209Z/mobile_forge-native-bare.png",
+      "gitBlob": "aaeca7c45bcc4e4356345daf8b9bfe57bb3b1d02",
+      "bytes": 656496,
+      "sha256": "c4d8b733594096cf0c2a38c5868b5f5753ecc07ca86063c3a29fc6cec5c85600"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-contact-markers.png",
+      "gitBlob": "41fa0456678c9b1b80c8175f3aaab0e52ad01569",
+      "bytes": 655146,
+      "sha256": "1b07fdbccebf21f5f0bcd2421ad8a93881be03e3b4584b99bc09287035362bd6"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T14-49-13.209Z/mobile_forge-modular-bare.png",
+      "gitBlob": "1d130e2d5909a6f11f161e3716d7d77398bef37c",
+      "bytes": 654870,
+      "sha256": "105b0ad7ec0d6360079c4ecdf42e4944ddd43c791ece87eb83336df8d00f013d"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-classic-detail.png",
+      "gitBlob": "d42eac5692a0d0c38a0be08932fe274f7baa8811",
+      "bytes": 654269,
+      "sha256": "81ef5dad5e1216b45f0a6b26592cb2be664f7aa10523d1db73c0ef1c9bae76de"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-native-bare.png",
+      "gitBlob": "9428ec716d0534d3e5e5e18144cd3ca3a9321745",
+      "bytes": 654204,
+      "sha256": "78f351dce07ef6ac8fc9a9392f0c712e7cd5ba10bd4a360e06a042f290df135e"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-parked.png",
+      "gitBlob": "7763fc8702afd7dd75c97c642fb52e50cd9b1269",
+      "bytes": 648481,
+      "sha256": "bf5ebbd26d5a20dcf725e109978d0bebea1b9b67790e6c9637f42a3ef8104580"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T14-49-13.209Z/mobile_forge-parked.png",
+      "gitBlob": "7b907277317305f2e89f1fb328f58b79532349f7",
+      "bytes": 648441,
+      "sha256": "8504e4b5f3c9ecb84068705e0679e041515450952dc54de24df3707c5d1601a9"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-contact-markers.png",
+      "gitBlob": "04c18bd7de0803d11b3ef6f862bd3bf04746cfef",
+      "bytes": 627738,
+      "sha256": "d5d6c203dccc5781aa98a753243b4b3fdcaf62bcfb08ceb29671ef20ec5b06e6"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-classic-detail.png",
+      "gitBlob": "a9829475ad257e4c8211996144d97cb63f617836",
+      "bytes": 627079,
+      "sha256": "f7c19f50a7dab1aeb8e50396534aebc484bbfeb4951df05b877dcb57f0e5b00c"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-native-bare.png",
+      "gitBlob": "61efc44d1bcc753c392cd20e7c5991be055377db",
+      "bytes": 627067,
+      "sha256": "7f9dac4e9756bbd0782efb574fe8b537588c51f101d356583bfc8739e9537cce"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-parked.png",
+      "gitBlob": "1595d5a124f7f83f1aa6d7a14294bfc8b770407c",
+      "bytes": 622866,
+      "sha256": "0d063d70944fb0d0f7a5e2f5d348ceaa8df99eeaf556ae5e87361d4f78f741b5"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/ui/attempts/2026-12-10T15-18-09.550Z/07-placed-at-new-point.png",
+      "gitBlob": "1142f6725cfeeb02435769c00a607e9e5b0d01bf",
+      "bytes": 619687,
+      "sha256": "10ddf3c5e4ad8f05be59f559a4294b0e2e797d75476260bd4013c68ddf3a1438"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/super-place.png",
+      "gitBlob": "d82ffd76fe9189ab365cc64e75feadaa1f7f749f",
+      "bytes": 612452,
+      "sha256": "dacb2fe99ef4ec77f30a70fd4c7e1fdcaca7eb28295c34564fe6c7b646afd9a9"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/ui/attempts/2026-12-10T15-18-09.550Z/06-place-interrupted-by-walking.png",
+      "gitBlob": "3b7f022893bd378b86891dfe2d860f9d5b4af66f",
+      "bytes": 612409,
+      "sha256": "4a3a71cc30193401e7b118eebc8ee09fe53e9a4c966ca9cff7fee8ad110b361a"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/super-lift.png",
+      "gitBlob": "a238145b927626da7dc93e7194299c17c81d0451",
+      "bytes": 612133,
+      "sha256": "bd12a6cc73360e2a1d408e424b08c879bb1efbd0169f64a9321c7af80222c073"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/ui/attempts/2026-12-10T15-18-09.550Z/08-remounted-deployed.png",
+      "gitBlob": "e7a9d20499e3bd372c6c549d89e56db8c15be3d6",
+      "bytes": 611339,
+      "sha256": "e8a63ccd73f38628790d4c54ff689ed0f0485d0e26b59710dd0ee9ed83cf3216"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/ui/attempts/2026-12-10T15-17-00.721Z/03-carried-after-reload.png",
+      "gitBlob": "06583c4fef449ed84edaf30cae78eae8cbe50373",
+      "bytes": 599230,
+      "sha256": "9b8fe9fd06578bb031187fce3708d125e362a644ca9dea7af13774bac9750dd0"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/ui/attempts/2026-12-10T15-18-09.550Z/03-carried-after-reload.png",
+      "gitBlob": "06583c4fef449ed84edaf30cae78eae8cbe50373",
+      "bytes": 599230,
+      "sha256": "9b8fe9fd06578bb031187fce3708d125e362a644ca9dea7af13774bac9750dd0"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/elder-lift.png",
+      "gitBlob": "9fe7dc2563efa02b7cf7fa49274b8cd1bbb96a6f",
+      "bytes": 593849,
+      "sha256": "aa4d81675a39f2449f3a480c4d9248e2a2f218f6997f5c86a400597552b62100"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/elder-place.png",
+      "gitBlob": "fea1a80795b76b77ebf229ffe44946bf14509a34",
+      "bytes": 593346,
+      "sha256": "4da78d0bd230d85dd0d7e2ef6d6d43b0228bc011f79358a288e114fac898e5b3"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/ui/attempts/2026-12-10T15-17-00.721Z/01-parked-pickup-point.png",
+      "gitBlob": "1cb3ece97db7ad2e7fdd44f9fc549cbe7f0e6a08",
+      "bytes": 589231,
+      "sha256": "492300d803b04ceb2ea21c7946df3de1bc056af5bbeb05f3a68ae21608470244"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/ui/attempts/2026-12-10T15-18-09.550Z/01-parked-pickup-point.png",
+      "gitBlob": "1cb3ece97db7ad2e7fdd44f9fc549cbe7f0e6a08",
+      "bytes": 589231,
+      "sha256": "492300d803b04ceb2ea21c7946df3de1bc056af5bbeb05f3a68ae21608470244"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/feral-lift.png",
+      "gitBlob": "576832cbff5f97f1621d0189ce7dd29f1e2e2d1d",
+      "bytes": 589093,
+      "sha256": "395dbab371be3d71a666969756bb0974321363f6fe1c6bc039f9a033a05dbb92"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/feral-place.png",
+      "gitBlob": "e44439d5502fa4104020cf5aa336c4252144e1a2",
+      "bytes": 588342,
+      "sha256": "9e619715796f73c9d973b06290be8a5b17ea4012300188a471c7d6558ae89252"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/ui/attempts/2026-12-10T15-18-09.550Z/05-source-recovered-same-owner.png",
+      "gitBlob": "cf504f6f436efc854d570519a06a4b505faa7f72",
+      "bytes": 583549,
+      "sha256": "dc312ddd4b0dd9d99c1d382f718e415c0095955b9bf634e6ae0e3421fbd5dda1"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-21-23.587Z/classic-lift.png",
+      "gitBlob": "0e4e96cba80c6c86fde6c987ad1bec1247c3041c",
+      "bytes": 576670,
+      "sha256": "8c67d82ac9b1affaf64192292a8ff292e950629a636bb4d05dc30de93d981ab6"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-23-23.574Z/classic-lift.png",
+      "gitBlob": "0e4e96cba80c6c86fde6c987ad1bec1247c3041c",
+      "bytes": 576670,
+      "sha256": "8c67d82ac9b1affaf64192292a8ff292e950629a636bb4d05dc30de93d981ab6"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/canopy-carry/gallery/attempts/2026-12-10T15-21-23.587Z/classic-place.png",
+      "gitBlob": "10d6f58146b538eccd3ab50c2300dd01c85177c4",
+      "bytes": 575810,
+      "sha256": "6dc68862449f561ce1abbe9866c1fda2785f0d6a97e0de738083ed19597fde67"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+✔ real campaign writer imports, persists and reloads three regions without automatic cache awards (47.443059ms)
+✔ V1 active sorties round-trip unchanged and migrate only after their confirmed legacy return (7.609079ms)
+✔ failed readback keeps exactly the reserved kit and reconciles the same departure without a second debit (15.739564ms)
+✔ V2 corrupt or future primary remains protected against normalization, backup and ordinary writes (9.356252ms)
+✔ ordinary campaign writes cannot fabricate a region report or drop a V2 journal (62.578994ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1690.792983

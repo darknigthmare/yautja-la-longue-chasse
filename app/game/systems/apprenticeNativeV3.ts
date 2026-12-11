@@ -16,7 +16,7 @@ export const isNativeApprenticeV3 = (id: unknown): id is NativeApprenticeIdV3 =>
   NATIVE_APPRENTICE_IDS_V3.some(candidate => candidate === id);
 export const NATIVE_APPRENTICES_V3 = NATIVE_APPRENTICE_IDS_V3.map(id => {
   const profile = apprenticeProfileV2(id)!;
-  return { id, name: profile.name, role: `Apprenti Unblooded · ${profile.specialty}`,
+  return { id, name: profile.name, role: `Chasseur du cercle · ${profile.specialty}`,
     color: profile.accent, invitation: 'Consigne les trois enseignements, maintiens son accord personnel, puis prépare avec lui la reconnaissance et son alcôve. La sortie reste supervisée ; aucun rite Blooded n’est attribué.',
     health: 60 + profile.stats.endurance * 4 + profile.stats.resolve,
     attack: { cooldown: Math.round((2.65 - profile.stats.agility * 0.06) * 100) / 100,

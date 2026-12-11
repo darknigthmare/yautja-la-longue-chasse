@@ -17,10 +17,15 @@ const bundle = await build({
     export { defaultSave } from "./app/game/save.ts";
     export { WEAPON_BY_ID } from "./app/game/data.ts";
     export { effectiveWeaponStats } from "./app/game/systems/arsenal.ts";
+    export * from "./app/game/playerProstheticsVisualV1.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/systems/huntMeleeCombat.ts";
     export * from "./app/game/systems/modularWeaponMeleePose.ts";
+    export * from "./app/game/systems/phgCrossboltV282.ts";
     export * from "./app/game/producedArsenal.ts";
+    export * from "./app/game/hunterClanLeaderTentacleV266.ts";
+    export * from "./app/game/hunterClanLeaderTentacleV265.ts";
     export * from "./app/game/modularWeapons.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/hunterNativeAccessories.ts";
@@ -45,9 +50,10 @@ const m = loaded.exports;
 // image selection, colour descriptors, poses and fallback branches stay native.
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "clamp", "selectedHandWeapon", "applyAffine",
+const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalCrossboltLoadedV282", "clamp", "selectedHandWeapon", "applyAffine",
+  "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
-  "drawHunterHandWeapon", "drawHunterWristCannon",
+  "hunterBackWristTentacleV266", "drawHunterHandWeapon", "drawHunterWristCannon",
   "wristCannonActionBlocked", "wristCannonAimAngle"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||

@@ -34,7 +34,12 @@ export function historicalDepartureOnArrivalV1(save:SaveGame,nextRoutes:SpaceRou
      roster.status==="invalid-save" || roster.status==="future-version")
     return none("Registre des compagnons ou triade incompatible : aucune transition temporelle écrite.",false);
   const members=residence.state?.members??[];
-  const toLeave=HISTORICAL_FILM_FATES_V1.filter(person=>person.fateYear<=nextYear);
+  // A native V4 casualty remains a death in this campaign. The later film
+  // calendar cannot send that person away again or erase the terminal receipt.
+  const deceased=new Set<string>(roster.state?.members.filter(member=>member.availability==="dead")
+    .map(member=>member.id)??[]);
+  const toLeave=HISTORICAL_FILM_FATES_V1.filter(person=>
+    person.fateYear<=nextYear&&!deceased.has(person.id));
   const historical=new Set<string>(toLeave.map(person=>person.id));
   const affected=members.filter(member=>historical.has(member.id) &&
     (member.relation!=="suspended" || member.installation!==null ||
@@ -82,8 +87,12 @@ export function historicalDepartureOnArrivalV1(save:SaveGame,nextRoutes:SpaceRou
  * arrival can release a cabin; a transaction is never triggered on load. */
 export function historicalDeparturePendingV1(save:SaveGame):boolean {
   const year=galacticChronologyV1(save).year;
+  const roster=inspectExpeditionRoster(save.expeditionRoster,save.createdAt);
+  const deceased=new Set<string>(roster.state?.members.filter(member=>member.availability==="dead")
+    .map(member=>member.id)??[]);
   return year!==null &&
     !!save.companionResidence?.members.some(member=>
+      !deceased.has(member.id) &&
       HISTORICAL_FILM_FATES_V1.some(person=>person.id===member.id&&person.fateYear<=year) &&
       (member.relation!=="suspended"||!!member.installation));
 }

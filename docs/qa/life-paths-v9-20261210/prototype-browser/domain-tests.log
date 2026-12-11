@@ -1,0 +1,21 @@
+✔ an absent archive is read without creating a visit or exposing an unread clue (1.890223ms)
+✔ opening requires the actual campaign, rank, nomination, hull and an available activity (0.729307ms)
+✔ observations require the next physical post and cannot teleport the hunter (0.580673ms)
+✔ each confirmed walk advances once, respects the ends and resumes from JSON (0.749397ms)
+✔ the entire lead is walked, read, returned and reported without changing its evidence (1.081897ms)
+✔ the dialogue refuses an unobserved accusation and an uncollected module (1.267356ms)
+✔ returning too early never creates a conclusion (0.497388ms)
+✔ a lost acknowledgement reuses the exact last command without duplicating a step (0.362135ms)
+✔ a stale writer cannot remove, roll back, skip steps or rebind the lead (1.525885ms)
+✔ incompatible archives remain protected instead of becoming a new investigation (0.772051ms)
+✔ a record cannot claim a return without the walked distance or with a forged last act (1.777844ms)
+✔ the confirmed dossier stays readable during an unrelated gate without changing facts (1.286565ms)
+✔ a completed report cannot restart, move or create a second conclusion (1.26964ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 633.072947

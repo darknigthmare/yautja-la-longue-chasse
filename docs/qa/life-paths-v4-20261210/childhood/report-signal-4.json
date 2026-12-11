@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "scope": "Real NurseryPrologueScreen with real native atlases, both childhood reducers and local-storage checkpoint fixture. Not a complete GameClient/new-game playthrough.",
+  "resumeMethod": "Complete Chromium close and reopen using the same on-disk browser profile, without replacing the saved checkpoint.",
+  "softwareCanvas": true,
+  "sourceBudgets": [
+    {
+      "key": "classic-balanced",
+      "foyerImages": 5,
+      "completeImages": 19,
+      "foyerRgbaBytes": 31451712,
+      "completeRgbaBytes": 119541120
+    }
+  ],
+  "decodedBudgetNote": "Width × height × four bytes for one RGBA buffer, excluding the current backdrop. This is not a measured browser RSS and does not establish the V3 crash cause.",
+  "reports": [
+    {
+      "clan": "canopy",
+      "played": [
+        "canopy-trail",
+        "canopy-partner"
+      ],
+      "loadedPlate": "/game/childhood/v3/clan-canopy-grounds.webp",
+      "realSpatialActions": true,
+      "returnAndReportSeparate": true,
+      "reloadedFirstTaskAndReturnAndReport": true,
+      "viewport": "1024x768",
+      "noOverflow": true,
+      "touch": false,
+      "keyboardObservation": true,
+      "refusedWritePreservesState": true,
+      "pauseFreezesStateAndVisualClock": true,
+      "pauseFreezesGesture": true,
+      "gamepadAxis": true,
+      "reducedMotion": false,
+      "foyerBankImages": 5,
+      "deferredDuelAndAdultAssets": true,
+      "observedGestureCells": true
+    },
+    {
+      "clan": "crags",
+      "played": [
+        "crags-relay",
+        "crags-partner"
+      ],
+      "loadedPlate": "/game/childhood/v3/clan-crags-grounds.webp",
+      "realSpatialActions": true,
+      "returnAndReportSeparate": true,
+      "reloadedFirstTaskAndReturnAndReport": true,
+      "viewport": "1024x768",
+      "noOverflow": true,
+      "touch": false,
+      "keyboardObservation": false,
+      "refusedWritePreservesState": false,
+      "pauseFreezesStateAndVisualClock": false,
+      "pauseFreezesGesture": false,
+      "gamepadAxis": false,
+      "reducedMotion": false,
+      "foyerBankImages": 5,
+      "deferredDuelAndAdultAssets": true,
+      "observedGestureCells": true
+    }
+  ],
+  "pageErrors": [],
+  "assetFailures": []
+}

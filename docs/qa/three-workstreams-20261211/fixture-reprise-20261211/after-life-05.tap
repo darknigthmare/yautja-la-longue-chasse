@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the actual departure callback publishes no scene or stale temporal consent until both warrant and interception are durable
+ok 1 - the actual departure callback publishes no scene or stale temporal consent until both warrant and interception are durable
+  ---
+  duration_ms: 610.42349
+  type: 'test'
+  ...
+# Subtest: focus, owner, overlay and active hunt guards prevent a new interception and preserve its previous destination
+ok 2 - focus, owner, overlay and active hunt guards prevent a new interception and preserve its previous destination
+  ---
+  duration_ms: 2240.589165
+  type: 'test'
+  ...
+# Subtest: the actual mission launch is intercepted before it can create an arrival or deploy a companion
+ok 3 - the actual mission launch is intercepted before it can create an arrival or deploy a companion
+  ---
+  duration_ms: 263.054265
+  type: 'test'
+  ...
+# Subtest: the actual field callback refuses portable start/clearance and settles surrender only after confirmed storage
+ok 4 - the actual field callback refuses portable start/clearance and settles surrender only after confirmed storage
+  ---
+  duration_ms: 221.927387
+  type: 'test'
+  ...
+# Subtest: a tampered incident, foreign owner or missing warrant cannot turn the persistent interception into a cleared departure
+ok 5 - a tampered incident, foreign owner or missing warrant cannot turn the persistent interception into a cleared departure
+  ---
+  duration_ms: 172.664582
+  type: 'test'
+  ...
+# Subtest: the portable mentor callback cannot assemble witnesses, mark Blooded or fabricate a return
+ok 6 - the portable mentor callback cannot assemble witnesses, mark Blooded or fabricate a return
+  ---
+  duration_ms: 224.692275
+  type: 'test'
+  ...
+# Subtest: actual archive commands assemble both returned bodies and confirm Blooded only after a durable ceremony
+ok 7 - actual archive commands assemble both returned bodies and confirm Blooded only after a durable ceremony
+  ---
+  duration_ms: 1209.675361
+  type: 'test'
+  ...
+# Subtest: the actual archive callback requires the owned present hull, real archive location and unobstructed campaign
+ok 8 - the actual archive callback requires the owned present hull, real archive location and unobstructed campaign
+  ---
+  duration_ms: 2277.145584
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12751.668479

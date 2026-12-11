@@ -1,0 +1,5 @@
+{
+  "status": "INCOMPLETE",
+  "reason": "Grouped check of 37 final files, killed by SIGKILL before JSON output.",
+  "diagnosticsProduced": false
+}

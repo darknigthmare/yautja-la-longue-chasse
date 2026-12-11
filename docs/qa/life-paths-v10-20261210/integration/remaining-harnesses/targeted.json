@@ -1,0 +1,36 @@
+{
+  "started_at": "2026-12-11T00:44:09.355393+00:00",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "tests/game-client-solo-v70-integration.test.mjs",
+    "tests/game-client-solo-v90-integration.test.mjs",
+    "tests/hunt-support-native-v4.test.mjs"
+  ],
+  "NODE_OPTIONS": "--max-old-space-size=3072",
+  "head_at_start": "6ef66104d6279cc4418a977a94777d188edc17b6",
+  "production_source_blobs": {
+    "app/game/GameClient.tsx": "75374b98f9806cdcbe70ffea4fba23ba7a1ed7dc",
+    "app/game/HuntCanvas.tsx": "01c5513d71e8b770af97ba5a7343f3bfbf4a5c48",
+    "app/game/systems/warpPrototypeSearchCampaignV10.ts": "81cd9e84844d9e08baf2a78df50db0d281a4e86f"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 38.669,
+  "maximum_child_rss_kib": 1036540,
+  "tap_counts": {
+    "tests": 25,
+    "pass": 25,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "test_worktree_blobs": {
+    "tests/game-client-solo-v70-integration.test.mjs": "c15acc1dbcc2f694456c9e5d44dd92262c70d5c6",
+    "tests/game-client-solo-v90-integration.test.mjs": "fbde8ae9dcce4429793c3586697708873fa1806b",
+    "tests/hunt-support-native-v4.test.mjs": "5d16c9e64e730ffd84e7e102068f570c345808a5"
+  }
+}

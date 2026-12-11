@@ -606,6 +606,161 @@ def validate_accessory_compiled(compiled, path, root=ROOT):
     return compiled
 
 
+BODY_COMPOSITION_V264 = "production/workshop-v264/installed-body-composition-v1.json"
+
+
+def compose_registered_bodies_v264(variants, installed_parts, root=ROOT):
+    """Apply two explicitly sourced body records without weakening compiled equality.
+
+    The historical Spiked Tail compiled file is immutable. Its new face has its
+    own pinned generation receipt. Upgraded derives from the pinned 15-window
+    registration plus an explicitly recorded detachable predlock part. Neither
+    record adds weapons or admits generated art as franchise-certified.
+    """
+    spiked_id, upgraded_id = "observations-spiked-tail", "observations-upgraded"
+    head_src = "/assets/user-variants/observations-spiked-tail/head-front-v264.png"
+    active = upgraded_id in variants or any(p.get("variantId") == spiked_id and p.get("src") == head_src
+                                           for p in installed_parts)
+    if not active and not (root / BODY_COMPOSITION_V264).exists():
+        return {}, {}
+    manifest_path = accessory_source_file(root, BODY_COMPOSITION_V264, "production", "V264 composition")
+    manifest = json.loads(manifest_path.read_text())
+    if (set(manifest) != {"schemaVersion", "scope", "artStatus", "canonicalFidelity", "spikedTail", "upgraded"}
+            or manifest.get("schemaVersion") != 1 or manifest.get("artStatus") != "generated-unvalidated"
+            or manifest.get("canonicalFidelity") != "not-certified-1-to-1"):
+        raise ValueError("Unsupported V264 body composition schema or fidelity")
+    spiked, upgraded = manifest["spikedTail"], manifest["upgraded"]
+    if (set(spiked) != {"variantId", "baseCompiled", "headGeneration", "partId", "fidelityNoteSuffix", "previousHead"}
+            or spiked.get("variantId") != spiked_id or spiked.get("partId") != spiked_id + "-head"
+            or set(upgraded) != {"variantId", "registration", "artExport", "sourceAssetId", "runtimeParts", "detachableDreadsAsset"}
+            or upgraded.get("variantId") != upgraded_id
+            or upgraded.get("sourceAssetId") != "upgraded-balanced-workshop-front-v264"):
+        raise ValueError("Unsupported V264 body composition identity")
+
+    def pinned_json(record, expected_path):
+        if (not isinstance(record, dict) or set(record) != {"path", "sha256"}
+                or record.get("path") != expected_path
+                or not re.fullmatch(r"[a-f0-9]{64}", str(record.get("sha256", "")))):
+            raise ValueError("Invalid V264 source path or pin: " + expected_path)
+        data = accessory_source_file(root, expected_path, "production", "V264 pinned source").read_bytes()
+        if hashlib.sha256(data).hexdigest() != record["sha256"]:
+            raise ValueError("V264 source pin mismatch: " + expected_path)
+        return json.loads(data)
+
+    base_path = "production/user-body-observations-20261208/spiked-tail/compiled/observations-spiked-tail.json"
+    base = pinned_json(spiked["baseCompiled"], base_path)
+    generation = pinned_json(spiked["headGeneration"], "production/workshop-v264/spiked-head-generation.json")
+    registration = pinned_json(upgraded["registration"], "production/workshop-v264/upgraded-registration.json")
+    art = pinned_json(upgraded["artExport"], "production/workshop-v264/art-export.json")
+    if (base.get("variant", {}).get("id") != spiked_id or generation.get("runtimeSrc") != head_src
+            or generation.get("previousSourcePreserved") != "/assets/user-variants/observations-spiked-tail/head.png"
+            or generation.get("artStatus") != "generated-unvalidated"
+            or generation.get("canonicalFidelity") != "not-certified-1-to-1"):
+        raise ValueError("Invalid V264 Spiked Tail source identity or fidelity")
+    previous = spiked["previousHead"]
+    if not isinstance(previous, dict) or set(previous) != {"path", "sha256", "bytes", "width", "height"}:
+        raise ValueError("Invalid V264 historical head evidence")
+    original_heads = [a for a in base.get("verification", {}).get("assets", [])
+                      if a.get("path") == "public" + generation["previousSourcePreserved"]]
+    if len(original_heads) != 1 or any(previous[k] != original_heads[0].get(k) for k in previous):
+        raise ValueError("V264 historical head evidence differs from the pinned compiled source")
+    suffix = spiked["fidelityNoteSuffix"]
+    if not isinstance(suffix, str) or not suffix.startswith(" V264 :") or not suffix.endswith("aucune homologation 1:1."):
+        raise ValueError("Invalid V264 head fidelity note")
+    revised = json.loads(json.dumps(base))
+    revised["variant"]["fidelityNote"] += suffix
+    heads = [p for p in revised["parts"] if p.get("id") == spiked["partId"]]
+    if len(heads) != 1 or heads[0].get("src") != generation["previousSourcePreserved"]:
+        raise ValueError("Invalid V264 historical head part identity")
+    heads[0]["src"] = generation["runtimeSrc"]
+
+    variant = registration.get("variant", {})
+    if (registration.get("schemaVersion") != 1 or variant.get("id") != upgraded_id
+            or registration.get("artStatus") != "generated-unvalidated"
+            or variant.get("artStatus") != "generated-unvalidated" or variant.get("weaponEntryIds") != []
+            or variant.get("fullBodySrc") != "/assets/user-variants/observations-upgraded/full.png"
+            or art.get("artStatus") != "generated-unvalidated"
+            or art.get("canonicalFidelity") != "not-certified-1-to-1"):
+        raise ValueError("Invalid V264 Upgraded registration identity or fidelity")
+    source_assets = [a for a in art.get("receipts", []) if a.get("id") == upgraded["sourceAssetId"]]
+    if len(source_assets) != 1:
+        raise ValueError("Missing or duplicate V264 Upgraded source asset")
+    master = source_assets[0]
+    if (master.get("src") != "/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png"
+            or master.get("sha256") != registration.get("sourceHash")
+            or {k: master.get(k) for k in ("width", "height")} != registration.get("sourceDimensions")):
+        raise ValueError("V264 Upgraded master differs from its registration")
+    bones = {"head": "head", "torso": "torso", "pelvis": "pelvis",
+             **{part + "-" + side: bone.format(side=title)
+                for side, title in (("back", "Back"), ("front", "Front"))
+                for part, bone in (("upper-arm", "arm{side}Upper"), ("forearm", "arm{side}Lower"),
+                                   ("hand", "hand{side}"), ("thigh", "leg{side}Upper"),
+                                   ("shin", "leg{side}Lower"), ("foot", "foot{side}"))}}
+    windows = unique_by(registration.get("parts", []), "slot", "V264 registered body slot")
+    if set(windows) != set(bones):
+        raise ValueError("V264 Upgraded must preserve all fifteen registered body windows")
+    parts = upgraded["runtimeParts"]
+    if not isinstance(parts, list) or len(parts) != 16:
+        raise ValueError("V264 Upgraded needs fifteen body parts and one detachable predlock part")
+    by_slot = unique_by(parts, "slot", "V264 installed body slot")
+    if set(by_slot) != set(bones) | {"dreads"} or [p.get("id") for p in parts] != variant.get("defaultPartIds"):
+        raise ValueError("V264 Upgraded part identities differ from the registration")
+    scale = registration.get("coordinateScale")
+    if not finite_number(scale) or scale <= 0:
+        raise ValueError("Invalid V264 source coordinate scale")
+    translation = None
+    image_records = [("public" + head_src, generation), ("public" + master["src"], master),
+                     ("public" + variant["fullBodySrc"], master)]
+    for slot, part in by_slot.items():
+        if (set(part) != {"id", "variantId", "slot", "name", "src", "bone", "z", "placement", "removable"}
+                or part.get("id") != upgraded_id + "-" + slot or part.get("variantId") != upgraded_id
+                or part.get("src") != f"/assets/user-variants/{upgraded_id}/{slot}.png"
+                or part.get("bone") != ("head" if slot == "dreads" else bones[slot])
+                or part.get("removable") is not (slot == "dreads") or not finite_number(part.get("z"))):
+            raise ValueError("Invalid V264 registered body part: " + slot)
+        placement = part.get("placement")
+        if (not isinstance(placement, dict) or set(placement) != {"x", "y", "width", "height"}
+                or any(not finite_number(placement[k]) for k in placement)
+                or placement["width"] <= 0 or placement["height"] <= 0):
+            raise ValueError("Invalid V264 registered body placement: " + slot)
+        if slot == "dreads":
+            evidence = upgraded["detachableDreadsAsset"]
+            if not isinstance(evidence, dict) or set(evidence) != {"path", "sha256", "bytes", "width", "height"} or evidence["path"] != "public" + part["src"]:
+                raise ValueError("Invalid V264 detachable predlock evidence")
+        else:
+            window = windows[slot]["sourceWindow"]
+            expected_size = (round(window["width"] * scale, 5), round(window["height"] * scale, 5))
+            if (placement["width"], placement["height"]) != expected_size:
+                raise ValueError("V264 body placement changes native source proportions: " + slot)
+            offset = (placement["x"] - window["left"] * scale, placement["y"] - window["top"] * scale)
+            if translation is None:
+                translation = offset
+            if any(abs(a - b) > .00002 for a, b in zip(offset, translation)):
+                raise ValueError("V264 body windows no longer share their registered origin: " + slot)
+            evidence = {"sha256": windows[slot]["sha256"], "width": window["width"], "height": window["height"]}
+        image_records.append(("public" + part["src"], evidence))
+    added = {"variant": variant, "parts": parts, "weapons": [], "weaponAssets": []}
+    for ident, compiled in ((spiked_id, revised), (upgraded_id, added)):
+        if variants.get(ident) != compiled["variant"]:
+            raise ValueError("Registered V264 variant differs from installed catalogue: " + ident)
+        actual_parts = unique_by([p for p in installed_parts if p.get("variantId") == ident], "id", "installed V264 part")
+        if actual_parts != unique_by(compiled["parts"], "id", "composed V264 part"):
+            raise ValueError("Registered V264 parts differ from installed catalogue: " + ident)
+    summaries = {}
+    for relative, expected in image_records:
+        data = accessory_source_file(root, relative, "public/assets", "V264 native PNG").read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != expected.get("sha256") or ("bytes" in expected and len(data) != expected["bytes"]):
+            raise ValueError("V264 native PNG pin mismatch: " + relative)
+        if digest not in summaries:
+            summaries[digest] = png_alpha_summary(data, include_legacy_stats=True)
+        summary = summaries[digest]
+        if (summary["width"] != expected.get("width") or summary["height"] != expected.get("height")
+                or summary["visiblePixels"] <= 0 or summary["transparentPixels"] <= 0):
+            raise ValueError("V264 native PNG geometry or transparency mismatch: " + relative)
+    return {base_path: revised}, {upgraded_id: added}
+
+
 def include_user_variant_arsenal(result, root=ROOT):
     """Compose installed variant weapons from their compiled production sources.
 
@@ -633,6 +788,7 @@ def include_user_variant_arsenal(result, root=ROOT):
     if not isinstance(runtime, dict) or runtime.get("schemaVersion") != 1 or not isinstance(runtime.get("variants"), list):
         raise ValueError("Invalid installed user-variant catalogue")
     variants = unique_by(runtime["variants"], "id", "installed user variant")
+    registered_replacements, registered_additions = compose_registered_bodies_v264(variants, runtime.get("parts", []), root)
     collections = unique_by(runtime.get("accessoryCollections", []), "id", "installed accessory collection")
     if set(variants) & set(collections):
         raise ValueError("An accessory collection cannot duplicate a playable variant identity")
@@ -640,7 +796,7 @@ def include_user_variant_arsenal(result, root=ROOT):
     for path in paths:
         if path.is_symlink():
             raise ValueError(f"Compiled user variant must not be a symlink: {path.name}")
-        compiled = json.loads(path.read_text())
+        compiled = registered_replacements.get(path.relative_to(root).as_posix()) or json.loads(path.read_text())
         if not isinstance(compiled, dict) or not isinstance(compiled.get("variant"), dict):
             raise ValueError(f"Invalid compiled user variant: {path.name}")
         variant = compiled["variant"]
@@ -652,6 +808,14 @@ def include_user_variant_arsenal(result, root=ROOT):
         if variants.get(variant_id) != variant:
             raise ValueError(f"Compiled user variant differs from installed catalogue: {variant_id}")
         weapons, images = validate_compiled_weapon_records(variant, compiled,
+            existing_weapon_ids={entry["id"] for entry in result["entries"]})
+        additions.extend(weapons)
+        assets.extend(images)
+    for variant_id, compiled in registered_additions.items():
+        if variant_id in compiled_ids or variants.get(variant_id) != compiled["variant"]:
+            raise ValueError(f"Registered body duplicates or differs from a compiled identity: {variant_id}")
+        compiled_ids.add(variant_id)
+        weapons, images = validate_compiled_weapon_records(compiled["variant"], compiled,
             existing_weapon_ids={entry["id"] for entry in result["entries"]})
         additions.extend(weapons)
         assets.extend(images)
@@ -862,11 +1026,186 @@ def include_phg_arsenal_v275(result, root=ROOT):
     return retain_installed_arsenal_order(combined, root)
 
 
+def include_phg_visual_revisions_v280(result, root=ROOT):
+    """Apply source revisions to V275 and earlier models, without new equipment IDs.
+
+    Original files/rows remain historical assets. A revision only replaces
+    its model's default visual; gameplay bindings and existing saved IDs stay
+    owned by the original source. Receipts do not grant artistic certification.
+    Missing sparse inputs fail closed.
+    """
+    directory = root / "production/phg-mimicry-arsenal-20261210/v280/art"
+    path = directory / "compiled-revisions.json"
+    if not path.is_file():
+        installed_path = root / "app/game/data/producedArsenal.json"
+        installed = json.loads(installed_path.read_text()) if installed_path.is_file() else {}
+        if any(isinstance(row.get("id"), str) and row["id"].endswith("-v280") and row.get("revisionOf")
+               for catalogue in (result, installed) for row in catalogue.get("assets", [])):
+            raise ValueError("Missing PHG V280 visual revision source")
+        return result
+    review_path = directory / "generation-review.json"
+    if path.is_symlink() or review_path.is_symlink():
+        raise ValueError("PHG V280 revision sources must be regular files")
+    payload, review = json.loads(path.read_text()), json.loads(review_path.read_text())
+    if (not isinstance(payload, dict) or not isinstance(review, dict)
+            or payload.get("schemaVersion") != 1 or payload.get("lot") != "phg-arsenal-v280-revisions"
+            or not isinstance(payload.get("revisions"), list) or not payload["revisions"]
+            or review.get("schemaVersion") != 1 or review.get("lot") != payload["lot"]
+            or review.get("nativePixelEditsApplied") is not False
+            or review.get("pixelEditsApplied") is not False or not isinstance(review.get("images"), list)):
+        raise ValueError("Invalid PHG V280 visual revision source or receipt")
+    revisions = unique_by(payload["revisions"], "modelId", "PHG V280 model revision")
+    receipts = unique_by(review["images"], "id", "PHG V280 generation receipt")
+    if set(receipts) != {row["asset"]["id"] for row in revisions.values()}:
+        raise ValueError("PHG V280 revisions and generation receipts differ")
+    assets_by_id = unique_by(result["assets"], "id", "pre-revision native image")
+    entries_by_id = unique_by(result["entries"], "id", "pre-revision equipment")
+    combined = {**result, "assets": list(result["assets"]), "entries": list(result["entries"])}
+    for model_id, revision in revisions.items():
+        base, asset = revision.get("baseEntry"), revision.get("asset")
+        previous_id = revision.get("previousAssetId")
+        if (not isinstance(base, dict) or not isinstance(asset, dict) or base.get("id") != model_id
+                or not ID_PATTERN.fullmatch(model_id) or model_id not in entries_by_id
+                or previous_id != base.get("defaultAssetId") or previous_id not in assets_by_id
+                or asset.get("id") != model_id + "-v280" or asset.get("revisionOf") != previous_id
+                or asset.get("id") == previous_id
+                or asset.get("src") != f"/assets/produced-arsenal/{asset['id']}.png"
+                or base.get("binding") != entries_by_id[model_id].get("binding")
+                or asset.get("artStatus") != "generated-unvalidated"
+                or asset.get("canonicalFidelity") != "not-certified-1-to-1"
+                or not isinstance(revision.get("note"), str) or not revision["note"].strip()
+                or not isinstance(revision.get("referenceIds"), list) or not revision["referenceIds"]
+                or any(not isinstance(value, str) or not value for value in revision["referenceIds"])
+                or not isinstance(revision.get("sourceUrls"), list) or not revision["sourceUrls"]
+                or any(not isinstance(value, str) or not value.startswith("https://")
+                       for value in revision["sourceUrls"])
+                or asset.get("referenceIds") != revision["referenceIds"]
+                or asset.get("sourceUrls") != revision["sourceUrls"]):
+            raise ValueError(f"Invalid PHG V280 identity or provenance: {model_id}")
+        binding = base.get("binding")
+        pivot, registration = asset.get("pivot"), asset.get("registration")
+        rig_pivot = registration.get("rigPivot") if isinstance(registration, dict) else None
+        equipment = binding.get("id") if isinstance(binding, dict) else None
+        anchors = ({"gear-mount"} if isinstance(binding, dict) and binding.get("kind") == "gear" else
+                   {"plasma-caster": {"shoulder-cannon"}, "wristblades": {"wrist-blades"},
+                    "wrist-cannon": {"wrist-cannon"}, "whip": {"hand-grip", "wrist-gauntlet"}}.get(equipment, {"hand-grip"}))
+        if (not isinstance(binding, dict) or binding.get("kind") not in ("weapon", "gear")
+                or not isinstance(pivot, dict) or set(pivot) != {"x", "y"}
+                or any(not finite_number(pivot.get(axis)) or not finite_number(asset.get(dimension))
+                       or not 0 <= pivot[axis] < asset[dimension] for axis, dimension in (("x", "width"), ("y", "height")))
+                or not isinstance(registration, dict) or registration.get("anchor") not in anchors
+                or registration.get("status") != "working-placement"
+                or not isinstance(rig_pivot, dict) or set(rig_pivot) != {"x", "y"}
+                or any(not finite_number(rig_pivot.get(axis)) for axis in ("x", "y"))
+                or not -256 <= rig_pivot["x"] <= 512 or not -384 <= rig_pivot["y"] <= 768
+                or not finite_number(registration.get("longSideRigPx")) or registration["longSideRigPx"] <= 0
+                or not finite_number(registration.get("rotationDegrees"))
+                or ("flipX" in registration and not isinstance(registration["flipX"], bool))
+                or asset.get("boundsAlphaMinimum", 128) != 128):
+            raise ValueError(f"Invalid PHG V280 native attachment: {model_id}")
+        if equipment in ("rifle", "energy-rifle", "spear-gun", "wrist-cannon", "plasma-caster"):
+            muzzle = asset.get("muzzle")
+            if (not isinstance(muzzle, dict) or set(muzzle) != {"x", "y"}
+                    or any(not finite_number(muzzle.get(axis)) or not 0 <= muzzle[axis] < asset[dimension]
+                           for axis, dimension in (("x", "width"), ("y", "height")))):
+                raise ValueError(f"Invalid PHG V280 native muzzle: {model_id}")
+        if not any(view.get("assetId") == previous_id and view.get("role") == "main"
+                   for view in base.get("visuals", [])):
+            raise ValueError(f"PHG V280 revision lacks its original complete visual: {model_id}")
+        updated = {**base, "defaultAssetId": asset["id"],
+                   "visuals": [{**view, "assetId": asset["id"]} if view["assetId"] == previous_id else dict(view)
+                               for view in base["visuals"]],
+                   "referenceIds": revision["referenceIds"], "sourceUrls": revision["sourceUrls"],
+                   "note": revision["note"], "artStatus": asset["artStatus"],
+                   "canonicalFidelity": asset["canonicalFidelity"]}
+        if entries_by_id[model_id] not in (base, updated):
+            raise ValueError(f"Divergent PHG V280 base equipment: {model_id}")
+        receipt = receipts[asset["id"]]
+        if (receipt.get("assetPath") != "public" + asset["src"]
+                or receipt.get("targetEntryId") != model_id
+                or receipt.get("dimensions") != [asset.get("width"), asset.get("height")]
+                or receipt.get("bytes") != asset.get("bytes") or receipt.get("sha256") != asset.get("sha256")
+                or receipt.get("boundsAlphaMinimum") != 128 or receipt.get("alphaBounds") != asset.get("bounds")
+                or receipt.get("pivot") != asset.get("pivot") or type(receipt.get("pivotAlpha")) is not int
+                or (asset.get("muzzle") is not None and receipt.get("muzzle") != asset["muzzle"])
+                or not 128 <= receipt["pivotAlpha"] <= 255 or receipt.get("byteIdenticalToGeneratedSource") is not True
+                or receipt.get("humanArtReviewGranted") is not False
+                or receipt.get("artStatus") != asset["artStatus"]
+                or receipt.get("canonicalFidelity") != asset["canonicalFidelity"]
+                or receipt.get("runtimeRecommendation") != {"useAsDefaultCompleteWeapon": True,
+                    "preserveEquipmentId": model_id, "preserveHistoricalAsset": previous_id}):
+            raise ValueError(f"Stale PHG V280 generation receipt: {model_id}")
+        verify_native_png_records([asset], root, pivot_alphas={asset["id"]: receipt["pivotAlpha"]})
+        if asset["id"] in assets_by_id:
+            if assets_by_id[asset["id"]] != asset:
+                raise ValueError(f"Divergent PHG V280 revised image: {asset['id']}")
+        else:
+            combined["assets"].append(asset)
+        index = next(index for index, row in enumerate(combined["entries"]) if row["id"] == model_id)
+        combined["entries"][index] = updated
+    return retain_installed_arsenal_order(combined, root)
+
+
+CITY_SHORT_MOUNT_V261_SOURCES = {
+    "production/freeroam-continuation-v261/city-support/integration-records.json":
+        "b5ada53e4f6c3e913601353d3274e1bd1fb3f2ef25889a03ab655ef4a907e614",
+    "production/freeroam-continuation-v261/city-support/native-extraction.json":
+        "dbf0220c1f31b137ea429e0c4c21bb879b2fcb25ff6ba20978b8718632ae5baa",
+}
+
+
+def include_city_short_mount_v261(result, root=ROOT):
+    """Retain the inspected City study from its original extraction records.
+
+    The installed catalogue only controls ordering. The immutable extraction
+    measures alpha >= 24, unlike the default alpha >= 128 used by older lots;
+    this explicit metadata preserves its existing native bounds and pixels.
+    """
+    sources = []
+    for relative, expected in CITY_SHORT_MOUNT_V261_SOURCES.items():
+        data = accessory_source_file(root, relative, "production", "City V261 pinned source").read_bytes()
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError("City V261 source pin mismatch: " + relative)
+        sources.append(json.loads(data))
+    records, extraction = sources
+    ident = "city-neca-short-mount-study-v261"
+    if (set(records) != {"asset", "entry", "kit"} or extraction.get("version") != 261
+            or extraction.get("operation") != "native-rectangle-extraction-no-resampling-no-alpha-change"
+            or extraction.get("master") != records["asset"] or extraction.get("kit") != records["kit"]
+            or any(records[key].get("id") != ident for key in ("asset", "entry", "kit"))):
+        raise ValueError("Invalid City V261 extraction identity")
+    asset = {**records["asset"], "boundsAlphaMinimum": 24}
+    verify_native_png_records([asset], root)
+    combined = {**result, "assets": [*result["assets"], asset],
+                "entries": [*result["entries"], records["entry"]]}
+    for field in ("assets", "entries"):
+        unique_by(combined[field], "id", "City V261 " + field)
+    return retain_installed_arsenal_order(combined, root)
+
+
 def build_runtime_catalogue(inventory, assets, root=ROOT):
     variants = include_user_variant_arsenal(build(inventory, assets), root)
     models = include_explicit_view_models_v251(variants, root)
-    return include_phg_arsenal_v275(include_hunt_support_arsenal(
-        include_modular_weapon_arsenal(models, root), root), root)
+    return include_city_short_mount_v261(include_muzzle_calibration_v258(
+        include_phg_visual_revisions_v280(include_phg_arsenal_v275(
+            include_hunt_support_arsenal(include_modular_weapon_arsenal(models, root), root), root), root), root), root)
+
+
+def include_muzzle_calibration_v258(result, root=ROOT):
+    """One measured mouth, without replacing an image or its historical mount."""
+    spec = json.loads((root / "app/game/data/hunterMuzzleFlashV258.json").read_text())
+    records = [item for item in result["assets"] if item["id"] == spec["barrel"]["assetId"]]
+    if len(records) != 1 or records[0]["sha256"] != spec["barrel"]["sha256"]:
+        raise ValueError("Missing or substituted Jungle muzzle source V258")
+    image = records[0]
+    muzzle = spec["barrel"]["muzzle"]
+    if any(not isinstance(muzzle.get(k), (int, float)) or not math.isfinite(muzzle[k]) or
+           not 0 <= muzzle[k] < image[dimension] for k, dimension in (("x", "width"), ("y", "height"))):
+        raise ValueError("Invalid Jungle muzzle point V258")
+    if image.get("muzzle") not in (None, muzzle):
+        raise ValueError("Conflicting Jungle muzzle point V258")
+    return {**result, "assets": [{**item, "muzzle": muzzle} if item["id"] == image["id"] else item
+                                for item in result["assets"]]}
 
 
 def hunt_support_receipt(result):
@@ -891,7 +1230,7 @@ def verify_hunt_support_receipt(result, path):
     return {"verifiedHuntSupportRecords": 3}
 
 
-def png_alpha_summary(data, include_legacy_stats=False, bounds_alpha_min=128):
+def png_alpha_summary(data, include_legacy_stats=False, bounds_alpha_min=128, sample_point=None):
     """Read native non-interlaced RGBA8 alpha with stdlib only. No PNG is rewritten."""
     if type(bounds_alpha_min) is not int or not 1 <= bounds_alpha_min <= 255:
         raise ValueError("Invalid native bounds alpha minimum")
@@ -919,6 +1258,12 @@ def png_alpha_summary(data, include_legacy_stats=False, bounds_alpha_min=128):
     width, height, depth, colour, compression, filtering, interlace = header
     if not (0 < width <= 8192 and 0 < height <= 8192) or (depth, colour, compression, filtering, interlace) != (8, 6, 0, 0, 0):
         raise ValueError("Expected a non-interlaced RGBA8 PNG")
+    sampled_alpha = None
+    if sample_point is not None:
+        if (not isinstance(sample_point, dict) or any(not finite_number(sample_point.get(axis))
+                or not 0 <= sample_point[axis] < bound for axis, bound in (("x", width), ("y", height)))):
+            raise ValueError("Invalid native alpha sample point")
+        sample_x, sample_y = math.floor(sample_point["x"]), math.floor(sample_point["y"])
     raw = zlib.decompress(compressed)
     stride = width * 4 + 1
     if len(raw) != stride * height:
@@ -949,6 +1294,8 @@ def png_alpha_summary(data, include_legacy_stats=False, bounds_alpha_min=128):
                 alpha[x] = (alpha[x] + predictor) & 255
         elif filter_kind != 0:
             raise ValueError("Invalid PNG scanline filter")
+        if sample_point is not None and y == sample_y:
+            sampled_alpha = alpha[sample_x]
         minimum, maximum = min(minimum, min(alpha)), max(maximum, max(alpha))
         occupied = [x for x, value in enumerate(alpha) if value >= bounds_alpha_min]
         if occupied:
@@ -971,21 +1318,77 @@ def png_alpha_summary(data, include_legacy_stats=False, bounds_alpha_min=128):
     if include_legacy_stats:
         result.update(visiblePixels=positive_pixels, transparentPixels=transparent_pixels,
                       alphaPositiveBounds=[positive_left, positive_top, positive_right, positive_bottom])
+    if sample_point is not None:
+        result["sampledAlpha"] = sampled_alpha
     return result
+
+
+SUPPLEMENTAL_ARSENAL_V1 = "app/game/data/spidermanSkinnerArsenalV1.json"
+SUPPLEMENTAL_ARSENAL_V1_SHA256 = "6bc13034ba3596278080c0f17cc0038d28ec72ad35d635610407d3e61ca18032"
+
+
+def verify_supplemental_arsenal_v1(root=ROOT):
+    """Verify the separate published atlas catalogue without merging its identities.
+
+    These drawings have declared source windows, so their bounds describe a
+    selected cell rather than the alpha rectangle of the entire PNG. Verify
+    pinned catalogue bytes, complete native PNG bytes, dimensions and window
+    containment; do not reinterpret a neighbouring cell as part of the weapon.
+    """
+    data = accessory_source_file(root, SUPPLEMENTAL_ARSENAL_V1, "app/game/data", "supplemental arsenal").read_bytes()
+    if hashlib.sha256(data).hexdigest() != SUPPLEMENTAL_ARSENAL_V1_SHA256:
+        raise ValueError("Supplemental arsenal source pin mismatch")
+    source = json.loads(data)
+    if (source.get("schemaVersion") != 1 or source.get("sourcePixelsEdited") is not False
+            or len(source.get("assets", [])) != 9 or len(source.get("entries", [])) != 6):
+        raise ValueError("Invalid supplemental arsenal source")
+    assets = unique_by(source["assets"], "id", "supplemental arsenal asset")
+    entries = unique_by(source["entries"], "id", "supplemental arsenal model")
+    if {v["assetId"] for e in entries.values() for v in e["visuals"]} != set(assets):
+        raise ValueError("Supplemental arsenal has an unbound or missing native view")
+    total_bytes = 0
+    for asset in assets.values():
+        ident, rect, bounds = asset["id"], asset["sourceRect"], asset["bounds"]
+        if (not ID_PATTERN.fullmatch(ident) or asset["src"] != f"/assets/produced-arsenal/{ident}.png"
+                or asset["artStatus"] != "generated-unvalidated"
+                or asset["canonicalFidelity"] != "not-certified-1-to-1"
+                or set(rect) != {"x", "y", "width", "height", "imageWidth", "imageHeight"}
+                or any(type(value) is not int for value in rect.values())
+                or rect["imageWidth"] != asset["width"] or rect["imageHeight"] != asset["height"]
+                or min(rect["x"], rect["y"]) < 0 or min(rect["width"], rect["height"]) <= 0
+                or rect["x"] + rect["width"] > asset["width"] or rect["y"] + rect["height"] > asset["height"]
+                or bounds["x"] < rect["x"] or bounds["y"] < rect["y"]
+                or bounds["x"] + bounds["width"] > rect["x"] + rect["width"]
+                or bounds["y"] + bounds["height"] > rect["y"] + rect["height"]):
+            raise ValueError("Invalid supplemental arsenal source window: " + ident)
+        native = accessory_source_file(root, "public" + asset["src"], "public/assets/produced-arsenal",
+                                       "supplemental native PNG").read_bytes()
+        if len(native) != asset["bytes"] or hashlib.sha256(native).hexdigest() != asset["sha256"]:
+            raise ValueError("Supplemental native byte integrity mismatch: " + ident)
+        measured = png_alpha_summary(native)
+        if measured["width"] != asset["width"] or measured["height"] != asset["height"]:
+            raise ValueError("Supplemental native dimensions mismatch: " + ident)
+        total_bytes += len(native)
+    return source, {"verifiedSupplementalPngFiles": len(assets), "supplementalNativeBytes": total_bytes,
+                    "supplementalModels": len(entries)}
 
 
 def verify_native_files(result, root=ROOT):
     directory = root / "public/assets/produced-arsenal"
-    declared = {asset["id"] + ".png" for asset in result["assets"]}
+    supplemental, supplemental_report = verify_supplemental_arsenal_v1(root)
+    for field in ("assets", "entries"):
+        unique_by([*result[field], *supplemental[field]], "id", "composed arsenal " + field)
+    declared = {asset["id"] + ".png" for asset in [*result["assets"], *supplemental["assets"]]}
     present = {path.relative_to(directory).as_posix() for path in directory.rglob("*")
                if path.is_file() and path.suffix.lower() == ".png"}
     if present != declared:
         missing, extra = sorted(declared - present), sorted(present - declared)
         raise ValueError(f"PNG coverage mismatch; missing={missing}; unregistered={extra}")
-    return verify_native_png_records(result["assets"], root)
+    return {**verify_native_png_records(result["assets"], root), **supplemental_report,
+            "completeNativePngFiles": len(declared)}
 
 
-def verify_native_png_records(assets, root=ROOT):
+def verify_native_png_records(assets, root=ROOT, pivot_alphas=None):
     """Verify native bytes and geometry of declared rows before or after merging."""
     total_bytes = 0
     for asset in assets:
@@ -995,10 +1398,14 @@ def verify_native_png_records(assets, root=ROOT):
         data = path.read_bytes()
         if len(data) != asset["bytes"] or hashlib.sha256(data).hexdigest() != asset["sha256"]:
             raise ValueError(f"Native byte integrity mismatch for {asset['id']}")
-        summary = png_alpha_summary(data, bounds_alpha_min=asset.get("boundsAlphaMinimum", 128))
+        expected_alpha = pivot_alphas.get(asset["id"]) if pivot_alphas is not None else None
+        summary = png_alpha_summary(data, bounds_alpha_min=asset.get("boundsAlphaMinimum", 128),
+                                    sample_point=asset.get("pivot") if expected_alpha is not None else None)
         for key in ("width", "height", "bounds"):
             if summary[key] != asset[key]:
                 raise ValueError(f"Native {key} mismatch for {asset['id']}")
+        if expected_alpha is not None and summary.get("sampledAlpha") != expected_alpha:
+            raise ValueError(f"Native pivot alpha mismatch for {asset['id']}")
         total_bytes += len(data)
     return {"verifiedPngFiles": len(assets), "nativeBytes": total_bytes}
 

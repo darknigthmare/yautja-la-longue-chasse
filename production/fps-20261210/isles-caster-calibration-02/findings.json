@@ -1,0 +1,8 @@
+{
+  "status": "PORTRAIT_FRAMING_REQUIRES_CORRECTION",
+  "scope": "Human review of exploratory presentations; raw report/images preserved unchanged.",
+  "desktop": "Former edge-on caster plane removed; native body is visible and vertical near the left hand.",
+  "portrait": "Hands are too large and overlap the central view/reticle. The caster cannot yet be judged: the screenshot still shows the previous Combistick HUD label although the later readonly snapshot has selected=1. The image may precede the demand-loaded weapon texture.",
+  "correctionToInitialDiagnosis": "Do not treat this frame as proof that the caster is outside the frustum. Future captures wait for the real Plasmacaster label, network idle and two actual animation frames.",
+  "scopeLimit": "No shot, terrain collision, encounter victory, physical touchscreen or franchise 1:1 claim."
+}

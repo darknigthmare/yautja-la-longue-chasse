@@ -1,0 +1,115 @@
+{
+  "version": 266,
+  "status": "PASS_WITH_DOCUMENTED_LIMITS",
+  "recordedAtUtc": "2026-12-11T08:43:58.922723+00:00",
+  "capturesIndependentlyOpenedByRoot": 12,
+  "captures": [
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb-1-native.jpg",
+      "sha256": "0eb44c994e476703982b0f80596c526fa6067d8fceffd397e2d771dea55de89c",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Les fragments ocre proches des bras présents avant sont absents après; les mains natives et de prise restent visibles, dans le mannequin DOM et le Canvas."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-before-climb-1-grip.jpg",
+      "sha256": "108ad1f9b87b15bca96eb7b95f3e5496c6c04751b0cb67898ba53ce379590969",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Les fragments ocre proches des bras présents avant sont absents après; les mains natives et de prise restent visibles, dans le mannequin DOM et le Canvas."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb-1-native.jpg",
+      "sha256": "4c645c95260af7e0c75a504e2177e5e82c2f1628768d840708e742ce4f275eb6",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Les fragments ocre proches des bras présents avant sont absents après; les mains natives et de prise restent visibles, dans le mannequin DOM et le Canvas."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/young-artifact/browser/attempts/2026-12-11T08-32-56-819Z/young-after-climb-1-grip.jpg",
+      "sha256": "2a04175f8006c71380690b96f507f82baa9c7df43ea265e6f28779347a3e3c18",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Les fragments ocre proches des bras présents avant sont absents après; les mains natives et de prise restent visibles, dans le mannequin DOM et le Canvas."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/01-detailed-quote-secondary-chassis.jpg",
+      "sha256": "ca2de69055bf27bf1efd53e85656bff72853ee5c87f7c28d075932e28e2f9659",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Le châssis, les deux montants, le prix total et les commandes de confirmation ou reprise sont lisibles. Le texte write-failed de la capture d’échec appartient à la fixture."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/02-confirmed-complete-service.jpg",
+      "sha256": "a49f7d763984531883db901cf82925411a8c5ef26e297a5ede3867e2a1d0db96",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Le châssis, les deux montants, le prix total et les commandes de confirmation ou reprise sont lisibles. Le texte write-failed de la capture d’échec appartient à la fixture."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/03-retry-exact-quote-after-storage-failure.jpg",
+      "sha256": "7ba15ba287b938bb7db16bb99ca7379ea4aadd305b7cc9163917629f71e4586b",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Le châssis, les deux montants, le prix total et les commandes de confirmation ou reprise sont lisibles. Le texte write-failed de la capture d’échec appartient à la fixture."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-31-53.483Z-browser/04-reloaded-newer-campaign-remaining-repair.jpg",
+      "sha256": "8ab812c9e2164c887a026cf47d36a90e125c1cdd8a2cc9e286cf067c1d3a6ff7",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Le châssis, les deux montants, le prix total et les commandes de confirmation ou reprise sont lisibles. Le texte write-failed de la capture d’échec appartient à la fixture."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/01-wide-carried-route.jpg",
+      "sha256": "7ea7f2558788487da6eee64517ad54c95c24b5f444c9e33b325995bf4541110a",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Consigne et bouton de pose lisibles. Le tracé refusé conserve sa destination sans prochain passage. Superposition locale de libellés au centre de la capture du seuil."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/02-placed-pedestrian-route.jpg",
+      "sha256": "ccaa592c16d8f30d6de334387fd9304f22ee008f1ec3162dda442ba57ca77be8",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Consigne et bouton de pose lisibles. Le tracé refusé conserve sa destination sans prochain passage. Superposition locale de libellés au centre de la capture du seuil."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/03-narrow-trail-refusal.jpg",
+      "sha256": "360948d503a4befa5c0003c0bb4335a3c18da7c2c2878d49533273deba9dc44d",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Consigne et bouton de pose lisibles. Le tracé refusé conserve sa destination sans prochain passage. Superposition locale de libellés au centre de la capture du seuil."
+    },
+    {
+      "path": "production/freeroam-continuation-v266/canopy/browser/2026-12-11T08-37-39.682Z/04-threshold-placement-instruction.jpg",
+      "sha256": "48c90a9611f708e69d33d090c9c690cdb277904f22b31b8bd23bd685a0f101e3",
+      "matchesReceipt": true,
+      "openedWithViewImage": true,
+      "reviewer": "root assistant",
+      "observation": "Consigne et bouton de pose lisibles. Le tracé refusé conserve sa destination sans prochain passage. Superposition locale de libellés au centre de la capture du seuil."
+    }
+  ],
+  "additionalAgentReviews": {
+    "young": 16,
+    "utility": 4,
+    "canopy": 4
+  },
+  "humanArtCertification": false,
+  "limits": [
+    "Root independently opened twelve of the twenty-four final captures; specialist agents opened all twenty-four.",
+    "Source attribution is technical; no claim of global art cleanliness or human 1:1 validation.",
+    "The threshold screenshot has overlapping local labels; guidance panel and placement control remain legible."
+  ]
+}

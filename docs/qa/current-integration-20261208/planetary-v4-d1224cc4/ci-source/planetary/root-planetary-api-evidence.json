@@ -1,0 +1,270 @@
+{
+  "sourceCommit": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "runId": 48798758118,
+  "jobId": 150030802477,
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Checkout the active source and planetary art",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Setup Node 24 and npm cache",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Record the tested revision and install locked dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Require a real browser for the React clock session proof",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Run every planetary suite sequentially and retain separate native proofs",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Run the native fauna browser path and preserve screenshots",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Traverse the camp depot and confirm sealed cargo transfers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Upload planetary logs, JUnit results and native traversal reports",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Recharge carried Wolf tools from the regional camp depot",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Upload camp reload interaction evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 11
+    },
+    {
+      "name": "Observe and revisit the persistent regional encounters",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Upload regional encounter V4 interaction evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    },
+    {
+      "name": "Post Setup Node 24 and npm cache",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 25
+    },
+    {
+      "name": "Post Checkout the active source and planetary art",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 26
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 27
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16533890664,
+      "name": "planetary-camp-reload-v1-d1224cc4a2b20de44df9972c663fe23a199b0552-1",
+      "size_in_bytes": 1797446,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16533890664",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16533890664/zip",
+      "expired": false,
+      "created_at": "2026-12-11T14:37:45Z",
+      "expires_at": "2026-12-25T14:37:44Z",
+      "updated_at": "2026-12-11T14:37:45Z",
+      "digest": "sha256:363b423b606f3cfc11bc9004f834ebdac722168c787066cd1f3f539be6e56571",
+      "workflow_run": {
+        "id": 48798758118,
+        "repository_id": 1305104232,
+        "head_repository_id": 1305104232,
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "head_sha": "d1224cc4a2b20de44df9972c663fe23a199b0552"
+      }
+    },
+    {
+      "id": 16532862004,
+      "name": "planetary-fauna-v4-d1224cc4a2b20de44df9972c663fe23a199b0552-1",
+      "size_in_bytes": 7049573,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16532862004",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16532862004/zip",
+      "expired": false,
+      "created_at": "2026-12-11T14:41:09Z",
+      "expires_at": "2026-12-25T14:41:07Z",
+      "updated_at": "2026-12-11T14:41:09Z",
+      "digest": "sha256:b28018f38e39246c90f069a447e85e7c96ed65d2532a9af8576698df8fab01a1",
+      "workflow_run": {
+        "id": 48798758118,
+        "repository_id": 1305104232,
+        "head_repository_id": 1305104232,
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "head_sha": "d1224cc4a2b20de44df9972c663fe23a199b0552"
+      }
+    },
+    {
+      "id": 16531821753,
+      "name": "planetary-regressions-v2-d1224cc4a2b20de44df9972c663fe23a199b0552-1",
+      "size_in_bytes": 5712791,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16531821753",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16531821753/zip",
+      "expired": false,
+      "created_at": "2026-12-11T14:36:34Z",
+      "expires_at": "2026-12-25T14:36:32Z",
+      "updated_at": "2026-12-11T14:36:34Z",
+      "digest": "sha256:37a22b5f15fe79acc42fbb465f86c77756a4d7d1c3061774a8d32bde8f41a7a5",
+      "workflow_run": {
+        "id": 48798758118,
+        "repository_id": 1305104232,
+        "head_repository_id": 1305104232,
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "head_sha": "d1224cc4a2b20de44df9972c663fe23a199b0552"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": 150030802477,
+      "name": "Planetary clock, travel, saves and native regions",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48798758118,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout the active source and planetary art",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Setup Node 24 and npm cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Record the tested revision and install locked dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Require a real browser for the React clock session proof",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run every planetary suite sequentially and retain separate native proofs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run the native fauna browser path and preserve screenshots",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Traverse the camp depot and confirm sealed cargo transfers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Upload planetary logs, JUnit results and native traversal reports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Recharge carried Wolf tools from the regional camp depot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Upload camp reload interaction evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Observe and revisit the persistent regional encounters",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Upload regional encounter V4 interaction evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Setup Node 24 and npm cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Checkout the active source and planetary art",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    }
+  ]
+}

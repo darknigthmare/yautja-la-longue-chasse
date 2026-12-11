@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-10T14:55:57.360970+00:00",
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/isles/islesPlasmaLockV284.ts",
+    "tests/isles-plasma-lock-v284.test.mjs"
+  ],
+  "exitCode": 0
+}

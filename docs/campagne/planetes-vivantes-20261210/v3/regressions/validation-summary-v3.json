@@ -1,0 +1,1178 @@
+{
+  "schemaVersion": 3,
+  "date": "2026-12-10",
+  "scope": "planetary-v3-local-validation-and-legacy-regressions",
+  "status": "local-evidence-collected-global-typecheck-unqualified-ci-pending",
+  "baseRemoteCommit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "candidateRemoteCommit": null,
+  "provenance": {
+    "workspace": "/workspace/scratch/60a4955ce4c8/yautja-planets-v3",
+    "collectionMethod": "Read existing reports and exact saved stdout/stderr; extract V1 JSON, copy V2 JSON and art handoff byte-for-byte, gzip original logs with mtime 0, compare recorded source SHA-256 to current files. No tests, lint, builds or typechecks were rerun by the collation agent.",
+    "countingPolicy": "Node test cases, browser assertions, structural layout checks, physical traversals and sprite poses are different units. No aggregate pass count is computed.",
+    "sourceHashPolicy": "Native and browser reports retain their historical source hashes. Native report hashes still match current files. The browser fixture alone received a TypeScript-only parameter annotation correction after its recorded run; its current SHA differs and is explicitly linked to the separate type-erasure equivalence proof. The report and its 56 checks are not rewritten or rerun. Contract/dispatch logs have no embedded source manifest; their sources are hashed at collection time. Domain/sprite test counts remain session observations without a saved raw stdout artifact.",
+    "currentSourceSetSha256": "572b5b54f059d5b75317cd8cc9bdbea6cf65b673272b52a533fc85f71747b409",
+    "candidateCommitNote": "The remote base is S2. Local reconstruction HEAD and S2 CI results are not evidence of V3 admission.",
+    "initialCollectionSourceSetSha256": "b90ee05407a9968ce4bf4b6690753460c6dbaa46afb003934c343eb490295a19",
+    "summaryRefresh": {
+      "date": "2026-12-10",
+      "reason": "Record the current browser fixture after the isolated TypeScript parameter narrowing, without moving historical browser evidence to an unexecuted source hash.",
+      "changedSource": "tests/browser/planetary-fauna-v3.fixture.tsx",
+      "beforeSha256": "4f64f0de6c977e62c24d651b8354707c66c27f083ca430a8accb0fb72a1fd840",
+      "afterSha256": "917ce3d8c4b1316148a82955f8d5e24d558d81c76746c4a248fdc056d3f6d2fd",
+      "equivalenceEvidence": {
+        "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/type-only-fixture-equivalence.json",
+        "bytes": 1853,
+        "sha256": "0a021e896c493276c5aa084dd403ea1b1743a6edab0f88383c4b991de4bc328b"
+      },
+      "testsRerun": false,
+      "historicalReportsModified": false,
+      "scope": "Only validation-summary-v3.json was updated by the collation agent. The proof and fixture correction were supplied by the parent agent."
+    }
+  },
+  "suites": [
+    {
+      "id": "legacy-contracts",
+      "unit": "node-test-case",
+      "status": "passed",
+      "counts": {
+        "tests": 28,
+        "suites": 0,
+        "pass": 28,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 9155.293386
+      },
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-legacy-contracts-2.log.gz"
+      ],
+      "testFiles": [
+        "tests/planetary-campaign-access-v1.test.mjs",
+        "tests/planetary-journal-save-v2.test.mjs",
+        "tests/planetary-pending-retry-v2.test.mjs",
+        "tests/planetary-persistence-v1.test.mjs",
+        "tests/planetary-replacement-guards-v1.test.mjs"
+      ],
+      "sourceHashProvenance": "current-files-at-collection; original log has no source hashes",
+      "scope": "Actual campaign access, V2 save/migration, pending retry ownership, strict persistence and replacement guards."
+    },
+    {
+      "id": "root-version-dispatch",
+      "unit": "node-test-case",
+      "status": "passed",
+      "counts": {
+        "tests": 5,
+        "suites": 0,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 3361.625072
+      },
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-root-dispatch.log.gz"
+      ],
+      "testFiles": [
+        "tests/planetary-root-dispatch-v3.test.mjs"
+      ],
+      "sourceHashProvenance": "current-files-at-collection; original log has no source hashes",
+      "scope": "Actual V3 departure callback and write gate; retained V1/V2 return dispatch; malformed V3 report cannot erase its individual."
+    },
+    {
+      "id": "native-v1-compatibility",
+      "unit": "node-test-case",
+      "status": "passed",
+      "counts": {
+        "tests": 83,
+        "suites": 0,
+        "pass": 83,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 8542.181257
+      },
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/native-v1-summary.json",
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-native-legacy-v1-2.log.gz"
+      ],
+      "physicalCoverage": {
+        "approaches": 80,
+        "destinations": 40,
+        "terrainFamilies": 12
+      },
+      "limits": [
+        "fixed departure conditions; no exhaustive weather-cycle coverage",
+        "no browser storage or GameClient UI test",
+        "no physical device",
+        "no manual 1:1 art calibration",
+        "native visual dreadlock drive restarts on resume"
+      ]
+    },
+    {
+      "id": "native-v2-compatibility",
+      "unit": "node-test-case",
+      "status": "passed",
+      "counts": {
+        "tests": 245,
+        "suites": 0,
+        "pass": 245,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 34676.307456
+      },
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/native-v2-report.json",
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-native-legacy-regions.log.gz"
+      ],
+      "physicalCoverage": {
+        "approaches": 240,
+        "regions": 120,
+        "destinations": 40,
+        "terrainFamilies": 12
+      },
+      "checks": {
+        "partialHold": true,
+        "campRevisit": true,
+        "fractionalReturns": {
+          "v1": true,
+          "v2": true
+        }
+      },
+      "limits": [
+        "fixed departure conditions; no exhaustive weather-cycle coverage",
+        "no browser storage or GameClient UI test",
+        "no physical device",
+        "no manual 1:1 art calibration",
+        "native visual dreadlock drive restarts on resume"
+      ]
+    },
+    {
+      "id": "v3-domain",
+      "unit": "node-test-case",
+      "status": "passed-observed-in-session",
+      "counts": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "duration_ms": 2138.144294
+      },
+      "command": "node --experimental-strip-types --test --test-concurrency=1 tests/planetary-fauna-v3.test.mjs",
+      "testFiles": [
+        "tests/planetary-fauna-v3.test.mjs"
+      ],
+      "primaryRawLogAvailable": false,
+      "evidenceKind": "Retained agent tool-output observation; no standalone exact log was saved. The test and domain source hashes are included in currentSourceSnapshot. Not rerun to manufacture a primary log.",
+      "structuralCoverage": {
+        "validatedLayouts": 240,
+        "persistentIndividuals": 120,
+        "species": 2,
+        "fullPhysicalFaunaTraversals": false
+      },
+      "scope": "Closed-journal migrations, optional fauna, stable identity, bounded health/knowledge persistence, strict reports, no resurrection or duplicate logistics, full native decoder gate."
+    },
+    {
+      "id": "v3-native-fauna",
+      "unit": "node-test-case",
+      "status": "passed",
+      "counts": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 5446.885131
+      },
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/v3/native-fauna-validation-v3.json",
+        "docs/campagne/planetes-vivantes-20261210/v3/native-fauna-validation-v3.log.gz"
+      ],
+      "physicalCoverage": {
+        "completedApproaches": 7,
+        "expectedApproaches": 7,
+        "regionKinds": [
+          "first-surface",
+          "second-surface",
+          "interior"
+        ],
+        "species": [
+          "common--interplanetary-scavenger",
+          "common--spore-tick"
+        ]
+      },
+      "limits": [
+        "representative native paths, not 240 full native fauna traversals",
+        "fixed departure conditions and seeded randomness",
+        "memory-backed real campaign writer, no browser UI or physical devices",
+        "explicit added-wall fixture isolates native LOS and is never persisted",
+        "two existing species; 120 regional identities are not 120 visual models"
+      ]
+    },
+    {
+      "id": "v3-fauna-sprites",
+      "unit": "node-test-case",
+      "status": "passed-reported-in-art-handoff",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0
+      },
+      "command": "node --experimental-strip-types --test tests/planetary-fauna-sprites-v3.test.mjs",
+      "testFiles": [
+        "tests/planetary-fauna-sprites-v3.test.mjs"
+      ],
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/art-handoff-v3.json"
+      ],
+      "primaryRawLogAvailable": false,
+      "evidenceKind": "Art agent handoff records the successful run observed in tool stdout. It is an attestation, not a reconstructed exact test log.",
+      "limits": [
+        "Two original sprite sheets are reused; six cells per sheet, with two locomotion poses, are not six complete animation cycles.",
+        "No human art approval or canon certification."
+      ]
+    },
+    {
+      "id": "v3-browser",
+      "unit": "browser-assertion",
+      "status": "passed",
+      "counts": {
+        "assertions": 56,
+        "passed": 56,
+        "failed": 0,
+        "screenshots": 10
+      },
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/report.json",
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/art-handoff-v3.json",
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/type-only-fixture-equivalence.json"
+      ],
+      "fixturePreparation": "Blooded fixture; ship acquisition and orbital scan use their real reducers. Player placements and one temporary solid obstacle isolate geometry checks. No scan flag, health, objective completion, checkpoint or result is injected.",
+      "assetScope": "Only the two existing fauna sheets and planetary props are certified by this run. Missing historical hunter/HUD/ship resources remain listed; no substitute fauna is injected.",
+      "javascriptErrors": 0,
+      "historicalMissingResourcePaths": 138,
+      "ownFaunaAndPlanetaryResourceFailures": 0,
+      "fullGameClientJourney": false,
+      "limits": [
+        "Both 01-obstacle captures precede camera catch-up; LOS proof is the native V scan, world geometry and assertions, not those two images.",
+        "Historical hunter/HUD/ship assets missing in sparse checkout; native hunter fallback visible. The two fauna sheets and planetary props are original images loaded successfully.",
+        "Geometry setup explicitly moves only the player and adds/removes a temporary wall. Native scan/combat/health/objective/checkpoint/result are not injected.",
+        "Browser reports are confirmed native withdrawals; representative physical extractions belong to the separate native V3 report."
+      ],
+      "sourceAfterRun": {
+        "historicalFixtureSha256": "4f64f0de6c977e62c24d651b8354707c66c27f083ca430a8accb0fb72a1fd840",
+        "currentFixtureSha256": "917ce3d8c4b1316148a82955f8d5e24d558d81c76746c4a248fdc056d3f6d2fd",
+        "exactSourceMatch": false,
+        "equivalenceEvidencePath": "docs/campagne/planetes-vivantes-20261210/v3/regressions/type-only-fixture-equivalence.json",
+        "typeErasedJavascriptByteIdentical": true,
+        "subsequentMinificationByteIdentical": true,
+        "directTsxMinificationByteIdentical": false,
+        "browserRerun": false,
+        "globalTypecheckQualification": false
+      }
+    }
+  ],
+  "failedOrInterruptedAttempts": [
+    {
+      "id": "legacy-contracts-attempt-01",
+      "status": "failed-asset-setup",
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-legacy-contracts.log.gz"
+      ],
+      "nodeSummary": {
+        "tests": 13,
+        "suites": 0,
+        "pass": 10,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 5272.493482
+      },
+      "reason": "esbuild could not resolve runtime manifests in the restored sparse checkout; three test files failed setup. Ten individual checks passed before the setup failures.",
+      "missingPaths": [
+        "public/game/amengi-v1/runtime/manifest.json",
+        "public/game/amengi-v1/production-v2/manifest.json",
+        "public/game/assets/v15/trophies/manifest.json"
+      ],
+      "supersededBySuite": "legacy-contracts"
+    },
+    {
+      "id": "native-v1-attempt-01",
+      "status": "failed-asset-setup",
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-native-legacy-v1.log.gz"
+      ],
+      "nodeSummary": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 414.547975
+      },
+      "reason": "The suite bundle failed before native traversals ran; one test-file failure is not one failed physical route.",
+      "missingPaths": [
+        "public/game/assets/v18/enemy-trophy-gameplay/manifest.json",
+        "public/game/companions/actors-v1/manifest.json"
+      ],
+      "supersededBySuite": "native-v1-compatibility"
+    },
+    {
+      "id": "native-v3-attempt-01",
+      "status": "failed-pilot-expectation",
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/v3/native-fauna-attempt-01.json",
+        "docs/campagne/planetes-vivantes-20261210/v3/native-fauna-attempt-01.log.gz"
+      ],
+      "nodeSummary": {
+        "tests": 9,
+        "suites": 0,
+        "pass": 6,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 3801.958876
+      },
+      "reason": "The pilot expected ground beneath a point occupied by a real region-2 high step; later unfinished-scenario failures followed. The pilot was corrected to walk off the actual step. No production source was changed for that correction.",
+      "historicalReportCaveat": "The failed report lists intended region kinds; those entries do not establish completed physical coverage. Only the final successful report supplies achieved coverage.",
+      "supersededBySuite": "v3-native-fauna"
+    }
+  ],
+  "lint": {
+    "rootTargetedLint": {
+      "status": "failed-resource-oom",
+      "passed": false,
+      "heapLimitReportedMiB": 2048,
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-root-lint.log.gz"
+      ],
+      "reason": "FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory. No lint success is claimed."
+    },
+    "domainTargetedLint": {
+      "status": "passed-observed-in-session",
+      "exitCode": 0,
+      "primaryRawLogAvailable": false,
+      "command": "npx eslint app/game/systems/planetaryFaunaV3.ts app/game/systems/planetaryExpeditionV3.ts app/game/systems/planetarySceneCheckpointV3.ts tests/planetary-fauna-v3.test.mjs tests/planetary-native-fauna-v3.test.mjs",
+      "scope": "Three V3 domain/codec modules and their two tests only; this does not certify the root lint or full application."
+    }
+  },
+  "globalGates": {
+    "typescriptV3": {
+      "status": "not-qualified-local-oom",
+      "command": "node --max-old-space-size=2560 node_modules/typescript/bin/tsc --noEmit --incremental false --pretty false > /tmp/planet-v3-typecheck.log 2>&1",
+      "commandWorkingDirectory": "/tmp/yautja-planets-v3-60a4955ce4c8",
+      "commandAndExitCodeProvenance": "Exact command and executor completion reported by parent agent; saved output archived unchanged.",
+      "exitCode": 134,
+      "heapLimitMiB": 2560,
+      "lastGcElapsedMilliseconds": 37962,
+      "evidencePaths": [
+        "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-typecheck.log.gz"
+      ],
+      "typescriptDiagnosticsInSavedOutput": 0,
+      "qualification": "The process exhausted its bounded local heap before returning a typing result. This is neither a typecheck success nor evidence of a code type error.",
+      "ciStatus": "pending"
+    },
+    "productionBuildV3": {
+      "status": "not-executed-locally",
+      "ciStatus": "pending"
+    },
+    "ciAdmissionV3": {
+      "status": "pending",
+      "s2SuccessDoesNotCertifyV3": true
+    }
+  },
+  "integrity": {
+    "v1JsonExtractedFromExactLog": true,
+    "v2JsonCopiedByteForByte": {
+      "sourceInput": "/tmp/planet-v3-native-legacy-regions.json",
+      "sha256": "c6ce662e55b2ed8d911b4d2623a56d7f38056ab95f1ccff29d03500fcb0effe3",
+      "matchesLogSummary": true
+    },
+    "artHandoffCopiedByteForByte": {
+      "sourceInput": "/workspace/scratch/60a4955ce4c8/fauna-v3-inspection/final-art-v3-handoff.json",
+      "sha256": "33d470497498b7c4c5d28944183333ac9e8755787b73435497cab7b03da2c136"
+    },
+    "newCompressedLogs": 8,
+    "allNewGzipLogsDecompressToExactInputs": true,
+    "existingNativeV3GzipLogsMatchTheirSavedRawInputs": true,
+    "allLinkedEvidenceFilesPresent": true,
+    "artHandoffFileEntriesVerified": 16,
+    "restoredOriginalSpriteSourcesVerified": 2,
+    "sourceReportComparisons": [
+      {
+        "report": "nativeV1",
+        "recordedSourceCount": 2,
+        "allMatchCurrentFiles": true,
+        "sources": [
+          {
+            "path": "app/game/HuntCanvas.tsx",
+            "recordedSha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+            "currentSha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+            "matches": true
+          },
+          {
+            "path": "tests/planetary-native-scene-v1.test.mjs",
+            "recordedSha256": "cafbce73ff98f4480f544428044e458e1f4c4c026bba4a67407079b08b7b58ba",
+            "currentSha256": "cafbce73ff98f4480f544428044e458e1f4c4c026bba4a67407079b08b7b58ba",
+            "matches": true
+          }
+        ]
+      },
+      {
+        "report": "nativeV2",
+        "recordedSourceCount": 5,
+        "allMatchCurrentFiles": true,
+        "sources": [
+          {
+            "path": "app/game/HuntCanvas.tsx",
+            "recordedSha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+            "currentSha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryExpeditionV2.ts",
+            "recordedSha256": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+            "currentSha256": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryRegionsV2.ts",
+            "recordedSha256": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+            "currentSha256": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetarySceneCheckpointV1.ts",
+            "recordedSha256": "8cf72abfe1177f9a7fc233ae64e91bcc911c93dee2310a5b781f62a295e1843e",
+            "currentSha256": "8cf72abfe1177f9a7fc233ae64e91bcc911c93dee2310a5b781f62a295e1843e",
+            "matches": true
+          },
+          {
+            "path": "tests/planetary-native-regions-v2.test.mjs",
+            "recordedSha256": "77f072d20c410c3974c0a1c61d0a033399ceff7c9bbf885b4ea959650a13b1c9",
+            "currentSha256": "77f072d20c410c3974c0a1c61d0a033399ceff7c9bbf885b4ea959650a13b1c9",
+            "matches": true
+          }
+        ]
+      },
+      {
+        "report": "nativeV3",
+        "recordedSourceCount": 6,
+        "allMatchCurrentFiles": true,
+        "sources": [
+          {
+            "path": "app/game/HuntCanvas.tsx",
+            "recordedSha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+            "currentSha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryExpeditionV3.ts",
+            "recordedSha256": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c",
+            "currentSha256": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryFaunaV3.ts",
+            "recordedSha256": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11",
+            "currentSha256": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetarySceneCheckpointV3.ts",
+            "recordedSha256": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d",
+            "currentSha256": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+            "recordedSha256": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc",
+            "currentSha256": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc",
+            "matches": true
+          },
+          {
+            "path": "tests/planetary-native-fauna-v3.test.mjs",
+            "recordedSha256": "2db3a5cb1cf7b799f3a49fb698d02d7a33b87ce54a127e2a5300989ba76a0383",
+            "currentSha256": "2db3a5cb1cf7b799f3a49fb698d02d7a33b87ce54a127e2a5300989ba76a0383",
+            "matches": true
+          }
+        ]
+      },
+      {
+        "report": "browserV3",
+        "recordedSourceCount": 17,
+        "allMatchCurrentFiles": false,
+        "sources": [
+          {
+            "path": "app/game/PlanetaryExpeditionV1.tsx",
+            "recordedSha256": "bcfcda435bed4259ce498bbafcc6b8b7b04065210b6865641ede76d6fdd4ea8e",
+            "currentSha256": "bcfcda435bed4259ce498bbafcc6b8b7b04065210b6865641ede76d6fdd4ea8e",
+            "matches": true
+          },
+          {
+            "path": "app/game/HuntCanvas.tsx",
+            "recordedSha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+            "currentSha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+            "matches": true
+          },
+          {
+            "path": "app/game/huntPlanetaryFaunaSpriteV3.ts",
+            "recordedSha256": "6ca82ec49c69aa3fbe7fa3b3e2321ce4d979e99fbdb4e6461c06514e2c39bd7f",
+            "currentSha256": "6ca82ec49c69aa3fbe7fa3b3e2321ce4d979e99fbdb4e6461c06514e2c39bd7f",
+            "matches": true
+          },
+          {
+            "path": "app/game/huntAuthoredSceneV1.ts",
+            "recordedSha256": "6503d42251f66bab7c809a5d10c7d58aa23bc3b7bdfc9bfdc6b981848aef3030",
+            "currentSha256": "6503d42251f66bab7c809a5d10c7d58aa23bc3b7bdfc9bfdc6b981848aef3030",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryFaunaV3.ts",
+            "recordedSha256": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11",
+            "currentSha256": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryExpeditionV3.ts",
+            "recordedSha256": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c",
+            "currentSha256": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetarySceneCheckpointV3.ts",
+            "recordedSha256": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d",
+            "currentSha256": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+            "recordedSha256": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc",
+            "currentSha256": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryJournalV2.ts",
+            "recordedSha256": "dd2ab1980341b53d455015a4afea000a10c64a9e38470a7b100b638ea8ce18d8",
+            "currentSha256": "dd2ab1980341b53d455015a4afea000a10c64a9e38470a7b100b638ea8ce18d8",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryPersistenceV1.ts",
+            "recordedSha256": "b02e04af530a8e48d72db71f09b2db256e6be03ff7eae7e5b9cb4502ab1b63bf",
+            "currentSha256": "b02e04af530a8e48d72db71f09b2db256e6be03ff7eae7e5b9cb4502ab1b63bf",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryRegionsV2.ts",
+            "recordedSha256": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+            "currentSha256": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryExpeditionV2.ts",
+            "recordedSha256": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+            "currentSha256": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/huntCustomLevelV1.ts",
+            "recordedSha256": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1",
+            "currentSha256": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+            "recordedSha256": "3091c97783e4c5765fce9b6c39824855988e60b091914af6313708b5da1d9c02",
+            "currentSha256": "3091c97783e4c5765fce9b6c39824855988e60b091914af6313708b5da1d9c02",
+            "matches": true
+          },
+          {
+            "path": "app/game/save.ts",
+            "recordedSha256": "06fb1a4d75ab4e81898dc9a8fd1e0b235765d93fc98e6e247dc60493e241a28f",
+            "currentSha256": "06fb1a4d75ab4e81898dc9a8fd1e0b235765d93fc98e6e247dc60493e241a28f",
+            "matches": true
+          },
+          {
+            "path": "tests/browser/planetary-fauna-v3.fixture.tsx",
+            "recordedSha256": "4f64f0de6c977e62c24d651b8354707c66c27f083ca430a8accb0fb72a1fd840",
+            "currentSha256": "917ce3d8c4b1316148a82955f8d5e24d558d81c76746c4a248fdc056d3f6d2fd",
+            "matches": false,
+            "difference": "TypeScript-only annotation changed after the historical browser run.",
+            "equivalenceEvidencePath": "docs/campagne/planetes-vivantes-20261210/v3/regressions/type-only-fixture-equivalence.json",
+            "typeErasedJavascriptByteIdentical": true,
+            "subsequentMinificationByteIdentical": true,
+            "directTsxMinificationByteIdentical": false
+          },
+          {
+            "path": "scripts/qa-planetary-fauna-browser-v3.mjs",
+            "recordedSha256": "8298a1df2624a9b2d984cd3deee2f8e3da98a3fb08125f85e56e313d5d556821",
+            "currentSha256": "8298a1df2624a9b2d984cd3deee2f8e3da98a3fb08125f85e56e313d5d556821",
+            "matches": true
+          }
+        ],
+        "nonMatchingSourceCount": 1,
+        "differenceEvidencePaths": [
+          "docs/campagne/planetes-vivantes-20261210/v3/regressions/type-only-fixture-equivalence.json"
+        ]
+      },
+      {
+        "report": "artHandoffRuntime",
+        "recordedSourceCount": 17,
+        "allMatchCurrentFiles": false,
+        "sources": [
+          {
+            "path": "app/game/PlanetaryExpeditionV1.tsx",
+            "recordedSha256": "bcfcda435bed4259ce498bbafcc6b8b7b04065210b6865641ede76d6fdd4ea8e",
+            "currentSha256": "bcfcda435bed4259ce498bbafcc6b8b7b04065210b6865641ede76d6fdd4ea8e",
+            "matches": true
+          },
+          {
+            "path": "app/game/HuntCanvas.tsx",
+            "recordedSha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+            "currentSha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+            "matches": true
+          },
+          {
+            "path": "app/game/huntPlanetaryFaunaSpriteV3.ts",
+            "recordedSha256": "6ca82ec49c69aa3fbe7fa3b3e2321ce4d979e99fbdb4e6461c06514e2c39bd7f",
+            "currentSha256": "6ca82ec49c69aa3fbe7fa3b3e2321ce4d979e99fbdb4e6461c06514e2c39bd7f",
+            "matches": true
+          },
+          {
+            "path": "app/game/huntAuthoredSceneV1.ts",
+            "recordedSha256": "6503d42251f66bab7c809a5d10c7d58aa23bc3b7bdfc9bfdc6b981848aef3030",
+            "currentSha256": "6503d42251f66bab7c809a5d10c7d58aa23bc3b7bdfc9bfdc6b981848aef3030",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryFaunaV3.ts",
+            "recordedSha256": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11",
+            "currentSha256": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryExpeditionV3.ts",
+            "recordedSha256": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c",
+            "currentSha256": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetarySceneCheckpointV3.ts",
+            "recordedSha256": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d",
+            "currentSha256": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+            "recordedSha256": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc",
+            "currentSha256": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryJournalV2.ts",
+            "recordedSha256": "dd2ab1980341b53d455015a4afea000a10c64a9e38470a7b100b638ea8ce18d8",
+            "currentSha256": "dd2ab1980341b53d455015a4afea000a10c64a9e38470a7b100b638ea8ce18d8",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryPersistenceV1.ts",
+            "recordedSha256": "b02e04af530a8e48d72db71f09b2db256e6be03ff7eae7e5b9cb4502ab1b63bf",
+            "currentSha256": "b02e04af530a8e48d72db71f09b2db256e6be03ff7eae7e5b9cb4502ab1b63bf",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryRegionsV2.ts",
+            "recordedSha256": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+            "currentSha256": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryExpeditionV2.ts",
+            "recordedSha256": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+            "currentSha256": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/huntCustomLevelV1.ts",
+            "recordedSha256": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1",
+            "currentSha256": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+            "recordedSha256": "3091c97783e4c5765fce9b6c39824855988e60b091914af6313708b5da1d9c02",
+            "currentSha256": "3091c97783e4c5765fce9b6c39824855988e60b091914af6313708b5da1d9c02",
+            "matches": true
+          },
+          {
+            "path": "app/game/save.ts",
+            "recordedSha256": "06fb1a4d75ab4e81898dc9a8fd1e0b235765d93fc98e6e247dc60493e241a28f",
+            "currentSha256": "06fb1a4d75ab4e81898dc9a8fd1e0b235765d93fc98e6e247dc60493e241a28f",
+            "matches": true
+          },
+          {
+            "path": "tests/browser/planetary-fauna-v3.fixture.tsx",
+            "recordedSha256": "4f64f0de6c977e62c24d651b8354707c66c27f083ca430a8accb0fb72a1fd840",
+            "currentSha256": "917ce3d8c4b1316148a82955f8d5e24d558d81c76746c4a248fdc056d3f6d2fd",
+            "matches": false,
+            "difference": "TypeScript-only annotation changed after the historical browser run.",
+            "equivalenceEvidencePath": "docs/campagne/planetes-vivantes-20261210/v3/regressions/type-only-fixture-equivalence.json",
+            "typeErasedJavascriptByteIdentical": true,
+            "subsequentMinificationByteIdentical": true,
+            "directTsxMinificationByteIdentical": false
+          },
+          {
+            "path": "scripts/qa-planetary-fauna-browser-v3.mjs",
+            "recordedSha256": "8298a1df2624a9b2d984cd3deee2f8e3da98a3fb08125f85e56e313d5d556821",
+            "currentSha256": "8298a1df2624a9b2d984cd3deee2f8e3da98a3fb08125f85e56e313d5d556821",
+            "matches": true
+          }
+        ],
+        "nonMatchingSourceCount": 1,
+        "differenceEvidencePaths": [
+          "docs/campagne/planetes-vivantes-20261210/v3/regressions/type-only-fixture-equivalence.json"
+        ]
+      }
+    ],
+    "artHandoffFileVerificationScope": {
+      "verifiedAtInitialCollection": true,
+      "verifiedFileEntries": 16,
+      "historicalAttestationPreserved": true,
+      "currentSourceException": "tests/browser/planetary-fauna-v3.fixture.tsx",
+      "historicalSha256": "4f64f0de6c977e62c24d651b8354707c66c27f083ca430a8accb0fb72a1fd840",
+      "currentSha256": "917ce3d8c4b1316148a82955f8d5e24d558d81c76746c4a248fdc056d3f6d2fd",
+      "equivalenceEvidencePath": "docs/campagne/planetes-vivantes-20261210/v3/regressions/type-only-fixture-equivalence.json",
+      "note": "The copied art handoff remains an attestation attached to its original fixture. Its verification at collection is not a claim that every historical file hash still matches the later fixture."
+    }
+  },
+  "currentSourceSnapshot": [
+    {
+      "path": "app/game/GameClient.tsx",
+      "bytes": 729524,
+      "sha256": "55f5106560d7d1d08b1f5f4001332b58ffe6d7b4cf4fc32e9fa7334242e7a0a6"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1042284,
+      "sha256": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61"
+    },
+    {
+      "path": "app/game/PlanetaryExpeditionV1.tsx",
+      "bytes": 19900,
+      "sha256": "bcfcda435bed4259ce498bbafcc6b8b7b04065210b6865641ede76d6fdd4ea8e"
+    },
+    {
+      "path": "app/game/huntAuthoredSceneV1.ts",
+      "bytes": 4989,
+      "sha256": "6503d42251f66bab7c809a5d10c7d58aa23bc3b7bdfc9bfdc6b981848aef3030"
+    },
+    {
+      "path": "app/game/huntPlanetaryFaunaSpriteV3.ts",
+      "bytes": 4904,
+      "sha256": "6ca82ec49c69aa3fbe7fa3b3e2321ce4d979e99fbdb4e6461c06514e2c39bd7f"
+    },
+    {
+      "path": "app/game/save.ts",
+      "bytes": 186110,
+      "sha256": "06fb1a4d75ab4e81898dc9a8fd1e0b235765d93fc98e6e247dc60493e241a28f"
+    },
+    {
+      "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+      "bytes": 20277,
+      "sha256": "3091c97783e4c5765fce9b6c39824855988e60b091914af6313708b5da1d9c02"
+    },
+    {
+      "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+      "bytes": 39101,
+      "sha256": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc"
+    },
+    {
+      "path": "app/game/systems/huntCustomLevelV1.ts",
+      "bytes": 59621,
+      "sha256": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1"
+    },
+    {
+      "path": "app/game/systems/planetaryCampaignV1.ts",
+      "bytes": 4351,
+      "sha256": "6647e576814ce41a0a6aaaf45f6cc7e315ab3b4fa5662aa16be3d3a16da20490"
+    },
+    {
+      "path": "app/game/systems/planetaryDestinationsV1.ts",
+      "bytes": 52816,
+      "sha256": "80a9a78e63a0755a98b90ee3fddbcbffa546a326d47fd7f3d801fd081a232e9f"
+    },
+    {
+      "path": "app/game/systems/planetaryExpeditionV1.ts",
+      "bytes": 41548,
+      "sha256": "90db33d54c7b5a35434cd767ed59f6079dfdb0e3f3d4581f7fae268f083abfdc"
+    },
+    {
+      "path": "app/game/systems/planetaryExpeditionV2.ts",
+      "bytes": 35807,
+      "sha256": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa"
+    },
+    {
+      "path": "app/game/systems/planetaryExpeditionV3.ts",
+      "bytes": 35635,
+      "sha256": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c"
+    },
+    {
+      "path": "app/game/systems/planetaryFaunaV3.ts",
+      "bytes": 13971,
+      "sha256": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11"
+    },
+    {
+      "path": "app/game/systems/planetaryJournalV2.ts",
+      "bytes": 1731,
+      "sha256": "dd2ab1980341b53d455015a4afea000a10c64a9e38470a7b100b638ea8ce18d8"
+    },
+    {
+      "path": "app/game/systems/planetaryPersistenceV1.ts",
+      "bytes": 5888,
+      "sha256": "b02e04af530a8e48d72db71f09b2db256e6be03ff7eae7e5b9cb4502ab1b63bf"
+    },
+    {
+      "path": "app/game/systems/planetaryRegionsV2.ts",
+      "bytes": 4702,
+      "sha256": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870"
+    },
+    {
+      "path": "app/game/systems/planetarySceneCheckpointV1.ts",
+      "bytes": 9354,
+      "sha256": "8cf72abfe1177f9a7fc233ae64e91bcc911c93dee2310a5b781f62a295e1843e"
+    },
+    {
+      "path": "app/game/systems/planetarySceneCheckpointV3.ts",
+      "bytes": 10493,
+      "sha256": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d"
+    },
+    {
+      "path": "app/game/types.ts",
+      "bytes": 42100,
+      "sha256": "3f4682367a1cca8a86b6707440b113e5e1b212b8b94c7994fc6d0e6aa7bd2dfd"
+    },
+    {
+      "path": "scripts/qa-planetary-fauna-browser-v3.mjs",
+      "bytes": 30299,
+      "sha256": "8298a1df2624a9b2d984cd3deee2f8e3da98a3fb08125f85e56e313d5d556821"
+    },
+    {
+      "path": "tests/browser/planetary-fauna-v3.fixture.tsx",
+      "bytes": 11782,
+      "sha256": "917ce3d8c4b1316148a82955f8d5e24d558d81c76746c4a248fdc056d3f6d2fd"
+    },
+    {
+      "path": "tests/planetary-campaign-access-v1.test.mjs",
+      "bytes": 8039,
+      "sha256": "a76de4f78a163c59222b1a99f5357fbc9e1929214857b83c6ebeed62bd491e94"
+    },
+    {
+      "path": "tests/planetary-fauna-sprites-v3.test.mjs",
+      "bytes": 7956,
+      "sha256": "4f7cb4ead4534011bcb4d4add31dba1c119c7894ff5c76e249e8cff69915ca9a"
+    },
+    {
+      "path": "tests/planetary-fauna-v3.test.mjs",
+      "bytes": 16715,
+      "sha256": "24b03b2cbedc4af8ef810ccb529fb79afe18cafe7569719547a472f625b432e5"
+    },
+    {
+      "path": "tests/planetary-journal-save-v2.test.mjs",
+      "bytes": 9568,
+      "sha256": "b3ed91a2f225a09b02f16d452755b7da149feac929a3ad2ee4ca57812b1a38e0"
+    },
+    {
+      "path": "tests/planetary-native-fauna-v3.test.mjs",
+      "bytes": 22533,
+      "sha256": "2db3a5cb1cf7b799f3a49fb698d02d7a33b87ce54a127e2a5300989ba76a0383"
+    },
+    {
+      "path": "tests/planetary-native-regions-v2.test.mjs",
+      "bytes": 28825,
+      "sha256": "77f072d20c410c3974c0a1c61d0a033399ceff7c9bbf885b4ea959650a13b1c9"
+    },
+    {
+      "path": "tests/planetary-native-scene-v1.test.mjs",
+      "bytes": 20967,
+      "sha256": "cafbce73ff98f4480f544428044e458e1f4c4c026bba4a67407079b08b7b58ba"
+    },
+    {
+      "path": "tests/planetary-pending-retry-v2.test.mjs",
+      "bytes": 10193,
+      "sha256": "bc7191e0a8480eff27127dae0bfd84501941b5bb59fbdc90162f1e2d619ff507"
+    },
+    {
+      "path": "tests/planetary-persistence-v1.test.mjs",
+      "bytes": 8534,
+      "sha256": "0cfe4295663f179dc3f10aea0c06e37911522cf1edadf2fa7bbd140c86573aa7"
+    },
+    {
+      "path": "tests/planetary-replacement-guards-v1.test.mjs",
+      "bytes": 6579,
+      "sha256": "806099baae98c67e5b1ff1ecba25370f468e6ae31251c30b2d5ed2d6adedc56a"
+    },
+    {
+      "path": "tests/planetary-root-dispatch-v3.test.mjs",
+      "bytes": 6930,
+      "sha256": "75d3aed09e54b0d498dfe6db7ce89befacfb38d3152d6f6bca4af65cc3a9666d"
+    }
+  ],
+  "newEvidenceFiles": [
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/native-v1-summary.json",
+      "bytes": 3366,
+      "sha256": "f2f7fa3b1deb43464c3422ef54d41cce4b4524f83234bb3d21c981f28118cb44"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/native-v2-report.json",
+      "bytes": 246527,
+      "sha256": "c6ce662e55b2ed8d911b4d2623a56d7f38056ab95f1ccff29d03500fcb0effe3"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/art-handoff-v3.json",
+      "bytes": 9003,
+      "sha256": "33d470497498b7c4c5d28944183333ac9e8755787b73435497cab7b03da2c136"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-legacy-contracts-2.log.gz",
+      "bytes": 1490,
+      "sha256": "adc8ac151bae0dae9ae86cce5142bf16003334a8470eb4490e25bb862252548a",
+      "sourceInput": "/tmp/planet-v3-legacy-contracts-2.log",
+      "uncompressedBytes": 3284,
+      "uncompressedSha256": "03b103ffd281a9c0c51543be3cac4bf30e9d7f51a0f9b0ed52c753aa680e25d9",
+      "decompressedBytesEqualSource": true,
+      "nodeTestSummary": {
+        "tests": 28,
+        "suites": 0,
+        "pass": 28,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 9155.293386
+      }
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-root-dispatch.log.gz",
+      "bytes": 364,
+      "sha256": "d84aedab9af783ffbf1103099098bb80dca2fc8a5ab302a55b267d43a4f84627",
+      "sourceInput": "/tmp/planet-v3-root-dispatch.log",
+      "uncompressedBytes": 628,
+      "uncompressedSha256": "16e44ff811adfd55917f928a62d280be3aed6a9284ba91f516ff5b65c60deec9",
+      "decompressedBytesEqualSource": true,
+      "nodeTestSummary": {
+        "tests": 5,
+        "suites": 0,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 3361.625072
+      }
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-native-legacy-v1-2.log.gz",
+      "bytes": 2423,
+      "sha256": "0ac709566f8cb9b0f7c60413d66735ad71e506cb2e65c1aff40decb6098a70e6",
+      "sourceInput": "/tmp/planet-v3-native-legacy-v1-2.log",
+      "uncompressedBytes": 11779,
+      "uncompressedSha256": "b3343a168c2d003f488b431df11504f59b468bf96429c2f2bedd359e08495db1",
+      "decompressedBytesEqualSource": true,
+      "nodeTestSummary": {
+        "tests": 83,
+        "suites": 0,
+        "pass": 83,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 8542.181257
+      }
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-native-legacy-regions.log.gz",
+      "bytes": 3979,
+      "sha256": "3283c675dc533d3117bc2f3593c8f03a4217bc013f33a55d48ef07fef4cdf42d",
+      "sourceInput": "/tmp/planet-v3-native-legacy-regions.log",
+      "uncompressedBytes": 27512,
+      "uncompressedSha256": "8fa400748a586397ceb1b317f31afa099d4922df38f648cb8f2ba685af40ecf0",
+      "decompressedBytesEqualSource": true,
+      "nodeTestSummary": {
+        "tests": 245,
+        "suites": 0,
+        "pass": 245,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 34676.307456
+      }
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-root-lint.log.gz",
+      "bytes": 597,
+      "sha256": "5325b1b91619a9180fd775bc67e716ce3a6039c423fc2f190ca87d827a054b27",
+      "sourceInput": "/tmp/planet-v3-root-lint.log",
+      "uncompressedBytes": 1009,
+      "uncompressedSha256": "1d0d5eb415dbf31505604225bfc0ed435e7ce71b8383a7abcc0df7b10f5731c1",
+      "decompressedBytesEqualSource": true,
+      "nodeTestSummary": {}
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-legacy-contracts.log.gz",
+      "bytes": 1370,
+      "sha256": "5bc39c2ec56c7730101a87a0074017a0f9a151a53f978fe7eca8b69dfdbdfde1",
+      "sourceInput": "/tmp/planet-v3-legacy-contracts.log",
+      "uncompressedBytes": 6963,
+      "uncompressedSha256": "fb1e58958f31ed6dcdd6148ae589863d6d5290c5344e50c129ead7eb4631bffa",
+      "decompressedBytesEqualSource": true,
+      "nodeTestSummary": {
+        "tests": 13,
+        "suites": 0,
+        "pass": 10,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 5272.493482
+      }
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-native-legacy-v1.log.gz",
+      "bytes": 671,
+      "sha256": "7ef4f40b15cc44da52a8c9a4d62f9153b2d9b2dc9c4fde25ce7d9a1af4765c01",
+      "sourceInput": "/tmp/planet-v3-native-legacy-v1.log",
+      "uncompressedBytes": 1884,
+      "uncompressedSha256": "1a7880319291feb72a99ddeb415fd0027526ea0516d0fb6feef32d2fad3a27b1",
+      "decompressedBytesEqualSource": true,
+      "nodeTestSummary": {
+        "tests": 1,
+        "suites": 0,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 414.547975
+      }
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/planet-v3-typecheck.log.gz",
+      "bytes": 456,
+      "sha256": "82b9454f15cbd2477e154c93cc95b66424c82fea077292a764e311405e6a9dae",
+      "sourceInput": "/tmp/planet-v3-typecheck.log",
+      "uncompressedBytes": 814,
+      "uncompressedSha256": "cd4681f511b4e2bd0398e00c28a736fadd8f91c0bdfaef2a163ae335dda1f2e0",
+      "decompressedBytesEqualSource": true
+    }
+  ],
+  "existingEvidenceFiles": [
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/native-fauna-validation-v3.json",
+      "bytes": 5903,
+      "sha256": "32011368c3c719a2b04d8fec3f3ae5abaf005c3f3058899bb448b1dbd8b0b777"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/native-fauna-validation-v3.log.gz",
+      "bytes": 1267,
+      "sha256": "2d480ed3a14b4390361dba6fc489441724d8e7cfca598cbefd2c538eda6c987c",
+      "uncompressedBytes": 2309,
+      "uncompressedSha256": "e107be52ac07c37fc25664f410a49b5ad71b138c4568b459144674d71e898ec0",
+      "decompressedBytesEqualSavedRawLog": true
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/native-fauna-attempt-01.json",
+      "bytes": 4974,
+      "sha256": "a4d856332394925a24abadffcfa79996749dca3e8defb67c069e5a2c9e1b4505"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/native-fauna-attempt-01.log.gz",
+      "bytes": 1960,
+      "sha256": "0da1a4e3278d9b4e30348dfcdd181f86893e04eaf42577b6709becacd9c3fa5e",
+      "uncompressedBytes": 6601,
+      "uncompressedSha256": "66e121f8ea8f9cab39f08ac35b8347287d2f0d272843622010c1b2c93eef6f51",
+      "decompressedBytesEqualSavedRawLog": true
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/report.json",
+      "bytes": 889513,
+      "sha256": "ed17d6b7cb50ad7154f51a5fa359ee181b647bfc026d1b136b9cec465cedeccf"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/charognard-01-obstacle.png",
+      "bytes": 402012,
+      "sha256": "f4a7ec82780fb8cf39e0d7b1dd67d2f3e7600e5c3d2e6a850d6d959d4e0c0661"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/charognard-02-observation.png",
+      "bytes": 428831,
+      "sha256": "3f2f962723b595de6985a42caa73de4ecee5b2f532d8ab91c27cbf4134e48a00"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/charognard-03-blessure.png",
+      "bytes": 396314,
+      "sha256": "1dba47fddb70338d72bc2431f62f6f174141c8944be80bcd47fc6194d483b2c0"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/charognard-04-reprise.png",
+      "bytes": 500889,
+      "sha256": "09d75c5a8210ff5b437a0c2dbb7812d80f92e9d747ce3f784777a29df8dcef13"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/charognard-05-carnet.png",
+      "bytes": 116798,
+      "sha256": "4b69188758319f2a15acb4467254de97303a6b8a49f1b5ec5dab34dd3a3d8249"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/tique-01-obstacle.png",
+      "bytes": 375894,
+      "sha256": "6d67dafe6989e79ae71f4a6a57776781c4e277b9d80dce5ee9583ec5dd8883a1"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/tique-02-observation.png",
+      "bytes": 402444,
+      "sha256": "58da20e70f40440d9999048d3d60bb53eaf941534565da204d83b5a8b04ed750"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/tique-03-blessure.png",
+      "bytes": 422158,
+      "sha256": "81a5da9f42efec4fa01420edea548a3f7fa711e96c615bea2d5df52807cec932"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/tique-04-reprise.png",
+      "bytes": 499469,
+      "sha256": "ff2f97a99bf11953d63e575153d9212c4656fe7420a97e1608a145ad6253e016"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/art-verification/v3/fauna-ui/tique-05-carnet.png",
+      "bytes": 117840,
+      "sha256": "612a15a5f9f4dc373fc2aa1b7e6569bfbc4c54159e82b2549e8be58cb6c5eeab"
+    },
+    {
+      "path": "docs/campagne/planetes-vivantes-20261210/v3/regressions/type-only-fixture-equivalence.json",
+      "bytes": 1853,
+      "sha256": "0a021e896c493276c5aa084dd403ea1b1743a6edab0f88383c4b991de4bc328b"
+    }
+  ],
+  "remainingLimits": [
+    "This dossier certifies the reported scopes only. Physical weather-cycle permutations, real devices and manual 1:1 art calibration are not covered.",
+    "V3 validates 240 layouts structurally; representative native fauna traversal covers seven approaches, not all 240.",
+    "Two reused species produce 120 stable regional individuals, not 120 distinct visual models.",
+    "Browser geometry setup repositions the player and adds/removes a temporary wall; scan, damage, observation, checkpoint and terminal reports remain native. It is not a full GameClient campaign journey.",
+    "The restored sparse checkout has 138 historical missing resource paths in browser QA; the two fauna sheets and planetary props loaded successfully.",
+    "Domain and sprite test pass counts lack a standalone exact stdout artifact. This limitation is retained rather than reconstructing or silently rerunning those logs.",
+    "Root lint exhausted an approximately 2 GiB heap. The local global V3 TypeScript attempt exhausted a 2560 MiB heap without any TypeScript diagnostic and remains unqualified; this is not a successful check or an established code type error. Production build was not executed locally. Global CI admission is still required.",
+    "The historical browser report uses fixture SHA 4f64f0de6c977e62c24d651b8354707c66c27f083ca430a8accb0fb72a1fd840. The current fixture SHA 917ce3d8c4b1316148a82955f8d5e24d558d81c76746c4a248fdc056d3f6d2fd differs only in the supplied TypeScript parameter annotation correction. A separate proof verifies identical type-erased JavaScript and identical subsequent minification. Direct TSX minification is not byte-identical. This does not constitute a new browser run or a global TypeScript qualification."
+  ]
+}

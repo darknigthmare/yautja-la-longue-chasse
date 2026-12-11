@@ -1,0 +1,16 @@
+{
+  "startedAt": "2026-12-10T14:48:11.767925+00:00",
+  "finishedAt": "2026-12-10T14:48:16.436135+00:00",
+  "command": [
+    "node",
+    "--max-old-space-size=700",
+    "--input-type=module",
+    "-e",
+    "import ts from \"typescript\";\nconst file=\"app/game/isles/islesWeaponStatusesV284.ts\";\nconst read=ts.readConfigFile(\"tsconfig.json\",ts.sys.readFile);\nif(read.error)throw Error(ts.flattenDiagnosticMessageText(read.error.messageText,\"\\n\"));\nconst parsed=ts.parseJsonConfigFileContent(read.config,ts.sys,process.cwd());\nconst options={...parsed.options,noEmit:true,incremental:false,types:[]};\nconst program=ts.createProgram([file],options),source=program.getSourceFile(file);\nif(!source)throw Error(\"Target module not loaded\");\nconst diagnostics=[...program.getOptionsDiagnostics(),...program.getSyntacticDiagnostics(source),...program.getSemanticDiagnostics(source)];\nconsole.log(JSON.stringify({scope:\"Only the explicit status module: syntax and semantic diagnostics with real imported types. No whole-project claim.\",file,strict:options.strict,diagnostics:diagnostics.map(d=>({file:d.file?.fileName,code:d.code,message:ts.flattenDiagnosticMessageText(d.messageText,\"\\n\"),start:d.start}))},null,2));\nif(diagnostics.length)process.exitCode=1;"
+  ],
+  "exitCode": -9,
+  "sourceSha256": {
+    "app/game/isles/islesWeaponStatusesV284.ts": "e12360aa71563210c1d6094d2a4f5f53e9b4633da2e73914df6254d8224cb148"
+  },
+  "scope": "Explicit module syntax and semantics under strict project compiler options; no global-project result."
+}

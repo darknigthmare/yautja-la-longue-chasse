@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "previousLocalCommit": "e5b8a6febaf39863471c3fc6a2738cb5eee8771a",
+  "changes": {
+    "app/game/homeworldTraversalRendererV231.ts": {
+      "oldSha256": "c6bff1fc98ce39e48d82dc184c4d6b0e54c15464f1568670f1b88ab96f2e0ab2",
+      "newSha256": "c28acaab8260b8750bd10586cb99aa7fc249f9139c52771df3f02ebeefe8cb99",
+      "reason": "type-only annotation; emitted JavaScript byte-identical"
+    },
+    "tests/homeworld-utility-work-v263.test.mjs": {
+      "oldSha256": "caa37d27d821531a997ed47c7b213b81254b002d2c4d4c307aa893479ba52e43",
+      "newSha256": "4f1c7717fb016de2161c810b69788fe6b232e104d13b5ae492c54faf9bb88cdd",
+      "reason": "remove two unused test bindings; all six existing tests rerun and pass, not counted twice"
+    }
+  },
+  "rendererProof": {
+    "path": "production/freeroam-continuation-v263/verification/renderer-type-reconciliation.json",
+    "bytes": 852,
+    "sha256": "e658f5e05af16780691d9771372ba204d662836a6d2fa054374b5edcda96b4ea"
+  },
+  "utilityRerun": {
+    "path": "production/freeroam-continuation-v263/verification/utility-tests-resume.json",
+    "bytes": 872,
+    "sha256": "f0178c3e7abea85029eedf4f87809d3f71cee2e7b5d3b0e76494507abadc053e"
+  },
+  "evidenceChecks": [
+    {
+      "receipt": {
+        "path": "production/freeroam-continuation-v263/canopy-carry/ui/latest-report.json",
+        "bytes": 647031,
+        "sha256": "497cfdde5e39543898ee9b6d0230e707ec5169ce3540f18b64c8e807ac90d82f"
+      },
+      "sourceFingerprints": 852,
+      "allSourcesAccountedFor": true,
+      "allMatchFinalDisk": false,
+      "declarationOnlyChanges": [
+        "app/game/homeworldTraversalRendererV231.ts"
+      ],
+      "captureHashesRechecked": 12
+    },
+    {
+      "receipt": {
+        "path": "production/freeroam-continuation-v263/canopy-compact/gallery/latest-report.json",
+        "bytes": 343956,
+        "sha256": "2ebe8bcc72c3a330e774d3e44d7e064137dcd98d29a52a377b3c0f7998481c36"
+      },
+      "sourceFingerprints": 776,
+      "allSourcesAccountedFor": true,
+      "allMatchFinalDisk": true,
+      "declarationOnlyChanges": [],
+      "captureHashesRechecked": 8
+    },
+    {
+      "receipt": {
+        "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/report.json",
+        "bytes": 560735,
+        "sha256": "4e0d687e206ff4b08ae237d22190fb471518f6cdf78157423e10cec17e41202f"
+      },
+      "sourceFingerprints": 845,
+      "allSourcesAccountedFor": true,
+      "allMatchFinalDisk": true,
+      "declarationOnlyChanges": [],
+      "captureHashesRechecked": 29
+    },
+    {
+      "receipt": {
+        "path": "production/freeroam-continuation-v263/utility-crews/quotation-fix/browser.json",
+        "bytes": 183353,
+        "sha256": "dadb95852f8a89e7715a60c1181ab98815718ea73dec5834dc9234830ecb2430"
+      },
+      "sourceFingerprints": 910,
+      "allSourcesAccountedFor": true,
+      "allMatchFinalDisk": false,
+      "declarationOnlyChanges": [
+        "app/game/homeworldTraversalRendererV231.ts"
+      ],
+      "captureHashesRechecked": 1
+    },
+    {
+      "manifest": {
+        "path": "production/freeroam-continuation-v263/canopy-compact/verification/manifest.json",
+        "bytes": 127567,
+        "sha256": "3d828664292125066dce231a821d0b8f28c581772303d5fbc9467bc30bf82eef"
+      },
+      "filesRechecked": 44,
+      "allFilesAccountedFor": true,
+      "allMatchFinalDisk": true,
+      "reconciledChanges": []
+    },
+    {
+      "manifest": {
+        "path": "production/freeroam-continuation-v263/arsenal-references/manifest.json",
+        "bytes": 44270,
+        "sha256": "cb0a9c51664619ab8a934bc1673085d49b7bef6b9e6bfbf5af9dd99d9edfe4ff"
+      },
+      "filesRechecked": 74,
+      "allFilesAccountedFor": true,
+      "allMatchFinalDisk": true,
+      "reconciledChanges": []
+    },
+    {
+      "manifest": {
+        "path": "production/freeroam-continuation-v263/utility-crews/manifest.json",
+        "bytes": 7132,
+        "sha256": "79d5e543e119de6a5f80520c65e0b2c4148d6213085e575a23f81b85aee7bdd0"
+      },
+      "filesRechecked": 30,
+      "allFilesAccountedFor": true,
+      "allMatchFinalDisk": false,
+      "reconciledChanges": [
+        "tests/homeworld-utility-work-v263.test.mjs"
+      ],
+      "sourceFilesRechecked": 10,
+      "evidenceFilesRechecked": 20
+    }
+  ],
+  "note": "Original browser and manifest receipts keep their original hashes. Only the explicitly checked declaration-only renderer change and cleanup of two unused test bindings are reconciled. No art or gameplay change; no extra successful test count."
+}

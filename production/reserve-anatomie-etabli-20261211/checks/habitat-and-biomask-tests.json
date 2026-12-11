@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "counts": {
+    "tests": 29,
+    "suites": 0,
+    "pass": 29,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "tests/reserve-hunt-habitat-worlds-v2.test.mjs",
+    "tests/biomask-modular-fit-v1.test.mjs"
+  ],
+  "purpose": "Re-run native habitat assertions after restoring seven exact base blobs; verify measured modular mask attachments. No runtime edits.",
+  "sourceSha256": {
+    "tests/reserve-hunt-habitat-worlds-v2.test.mjs": "0c26b883f5bfe81af2baa07e0cb6630478d7380ed23e2dd17b485d8ebdd0b84d",
+    "tests/biomask-modular-fit-v1.test.mjs": "a2b887dea80cd760f64ae99d196e3046e7c6b528004b6438f5469e78b77e166e"
+  },
+  "logSha256": "ee9075a8454e53022c38330ae49d61adeecb8c50954c5c4ac897b1a238873b6a"
+}

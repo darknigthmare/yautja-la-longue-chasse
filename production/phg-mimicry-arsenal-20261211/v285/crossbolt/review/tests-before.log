@@ -1,0 +1,495 @@
+✖ the actual native and modular Hunt renderers keep the other active firearm while Golden is stowed (2.335095ms)
+✖ Feral, Golden and an active rifle coexist in the actual renderers without loading or painting the replaced modular backpack (0.802628ms)
+✖ switching the real active slot draws the sword, while climbing, extraction and field work stow only its hand copy (0.362716ms)
+✖ the actual loader adds only the calibrated sheath for its carried model and deduplicates retained images (0.326502ms)
+✖ production DOM and traversal layers keep the same secondary sword without suppressing another hand model (0.353632ms)
+✖ a valid owned two-weapon campaign keeps its active rifle and Golden selection through actual normalization (0.393232ms)
+✖ the actual DOM and Canvas agree on every articulated piece throughout real melee phases on both sides (4.109517ms)
+✖ walking speed and the global clock cannot initiate or retime a weapon strike (0.745702ms)
+✖ pause and checkpoint restoration reproduce the same chain pose without another animation clock (0.946595ms)
+✖ a different weapon or native model cannot animate the carried chain (0.343808ms)
+✖ climbing and trophy extraction keep carried chains at rest even with a retained melee state (0.363357ms)
+✖ Assassin and Warrior remain fixed native assemblies during a melee action (0.40507ms)
+✖ a missing articulated piece falls back to one complete master, never a partial or duplicate weapon (0.448345ms)
+✔ native aim compensates real articulated hand rotation while preserving grip, scale and reflection (4.373054ms)
+✖ the actual DOM and Canvas agree on native firing axes and exact grips on both sides (2.601316ms)
+ℹ 23 installed native models, including every historical firearm and grapple
+✖ each produced rifle fires from its visible native launch point across aim, facing and body scale (0.625161ms)
+ℹ 18 installed firearms tested across aim, facing and body scale
+✖ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (1.765478ms)
+ℹ 40 native shoulder cannons with authored muzzles
+✔ complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming (7677.292585ms)
+ℹ 32 complete native cannon assemblies, including 2 equipment collections, six poses, both facings and three aim angles (1152 cases)
+✖ the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports (0.733164ms)
+✖ only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks (1.925809ms)
+✔ Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin (117.085826ms)
+✖ native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig (1.11591ms)
+✖ compact modular cannon aiming and real climb shots use the moving barrel (0.585311ms)
+✖ a worn custom biomask acquires the real caster lock even if the historical mask was absent (0.636459ms)
+✖ the grappling hook still launches from the rendered hand (0.295555ms)
+✖ rifle targeting agrees with the native muzzle rendered after the aim update (0.262375ms)
+✖ a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change (0.428275ms)
+✔ the authored legacy bow aim convention remains unchanged in both renderers (26.927007ms)
+✖ the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot (8.80835ms)
+✔ wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged (0.897541ms)
+✖ the mounted cannon follows the resting/climbing/extracting arm instead of residual aim (17.717402ms)
+✖ the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly (26.150017ms)
+✔ the installed recon drone assembly preserves every native part and its whole-master fallback (1.099184ms)
+✔ the actual world scout painter follows finite simulated flight and ignores a legacy drone countdown (3.322112ms)
+✖ the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting (0.321805ms)
+✖ a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact (0.297338ms)
+✖ Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle (0.307192ms)
+node:internal/fs/promises:1345
+  return new FileHandle(await PromisePrototypeThen(
+                        ^
+
+Error: ENOENT: no such file or directory, open '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/production/modular-weapons-20261207/spec.json'
+    at async open (node:internal/fs/promises:1345:25)
+    at async readFile (node:internal/fs/promises:2003:14)
+    at async file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-hunt-runtime.test.mjs:10:40 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/production/modular-weapons-20261207/spec.json'
+}
+
+Node.js v24.24.0
+✖ tests/produced-arsenal-hunt-runtime.test.mjs (768.749214ms)
+✖ LOT16 the native bow preview nocks the existing arrow only while aiming on both facings (25.975395ms)
+✖ LOT16 Canvas draws the native bow and existing arrow under the same hand aim without scaling the arrow as a PNG bow (0.652172ms)
+✖ LOT16 produced and legacy bows use the same aiming, cooldown and in-flight arrow visibility gates (0.988438ms)
+✔ LOT16 the actual HuntCanvas preload keeps the arrow when a native bow replaces only the bow body (2.881027ms)
+✔ LOT16 the legacy bow and arrow retain their original two-sided aim transforms in both renderers (36.001849ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 9
+ℹ fail 34
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17501.701345
+
+✖ failing tests:
+
+test at tests/golden-angel-scabbard-render-v252.test.mjs:186:1
+✖ the actual native and modular Hunt renderers keep the other active firearm while Golden is stowed (2.335095ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:971:17)
+      at fixture (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:140:25)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:190:17)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/golden-angel-scabbard-render-v252.test.mjs:211:1
+✖ Feral, Golden and an active rifle coexist in the actual renderers without loading or painting the replaced modular backpack (0.802628ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:971:17)
+      at fixture (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:140:25)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:216:20)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests/golden-angel-scabbard-render-v252.test.mjs:255:1
+✖ switching the real active slot draws the sword, while climbing, extraction and field work stow only its hand copy (0.362716ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:971:17)
+      at fixture (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:140:25)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:257:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/golden-angel-scabbard-render-v252.test.mjs:276:1
+✖ the actual loader adds only the calibrated sheath for its carried model and deduplicates retained images (0.326502ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:971:17)
+      at fixture (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:140:25)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:277:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/golden-angel-scabbard-render-v252.test.mjs:287:1
+✖ production DOM and traversal layers keep the same secondary sword without suppressing another hand model (0.353632ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:971:17)
+      at fixture (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:140:25)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:289:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/golden-angel-scabbard-render-v252.test.mjs:309:1
+✖ a valid owned two-weapon campaign keeps its active rifle and Golden selection through actual normalization (0.393232ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:971:17)
+      at fixture (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:140:25)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/golden-angel-scabbard-render-v252.test.mjs:310:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/modular-weapon-melee-render.test.mjs:178:1
+✖ the actual DOM and Canvas agree on every articulated piece throughout real melee phases on both sides (4.109517ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:216:69)
+      at paint (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:136:5)
+      at assertNativeAgreement (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:165:51)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:186:21)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/modular-weapon-melee-render.test.mjs:197:1
+✖ walking speed and the global clock cannot initiate or retime a weapon strike (0.745702ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:216:69)
+      at paint (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:136:5)
+      at assertNativeAgreement (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:165:51)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:202:25)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests/modular-weapon-melee-render.test.mjs:212:1
+✖ pause and checkpoint restoration reproduce the same chain pose without another animation clock (0.946595ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:216:69)
+      at paint (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:136:5)
+      at assertNativeAgreement (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:165:51)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:217:22)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/modular-weapon-melee-render.test.mjs:227:1
+✖ a different weapon or native model cannot animate the carried chain (0.343808ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:216:69)
+      at paint (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:136:5)
+      at assertNativeAgreement (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:165:51)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:230:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/modular-weapon-melee-render.test.mjs:241:1
+✖ climbing and trophy extraction keep carried chains at rest even with a retained melee state (0.363357ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:216:69)
+      at paint (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:136:5)
+      at assertNativeAgreement (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:165:51)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:246:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/modular-weapon-melee-render.test.mjs:252:1
+✖ Assassin and Warrior remain fixed native assemblies during a melee action (0.40507ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:216:69)
+      at paint (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:136:5)
+      at assertNativeAgreement (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:165:51)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:256:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/modular-weapon-melee-render.test.mjs:264:1
+✖ a missing articulated piece falls back to one complete master, never a partial or duplicate weapon (0.448345ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.drawHunterHandWeapon [as paint] (evalmachine.<anonymous>:216:69)
+      at paint (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:136:5)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/modular-weapon-melee-render.test.mjs:271:22)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:305:1
+✖ the actual DOM and Canvas agree on native firing axes and exact grips on both sides (2.601316ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:220:69)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:314:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests/produced-arsenal-aim.test.mjs:337:1
+✖ each produced rifle fires from its visible native launch point across aim, facing and body scale (0.625161ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:347:29)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:361:1
+✖ each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon (1.765478ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at Object.playerWeapon (evalmachine.<anonymous>:881:22)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:369:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:424:1
+✖ the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports (0.733164ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:440:54)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:459:1
+✖ only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks (1.925809ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:481:56)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:525:1
+✖ native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig (1.11591ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at Object.updateAimState (evalmachine.<anonymous>:968:19)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:539:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:553:1
+✖ compact modular cannon aiming and real climb shots use the moving barrel (0.585311ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at Object.updateAimState (evalmachine.<anonymous>:968:19)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:570:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:603:1
+✖ a worn custom biomask acquires the real caster lock even if the historical mask was absent (0.636459ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at Object.updateAimState (evalmachine.<anonymous>:968:19)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:616:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:624:1
+✖ the grappling hook still launches from the rendered hand (0.295555ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:628:27)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:637:1
+✖ rifle targeting agrees with the native muzzle rendered after the aim update (0.262375ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:645:27)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:661:1
+✖ a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer after a nearby angle or facing change (0.428275ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at Object.updateAimState (evalmachine.<anonymous>:968:19)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:675:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:706:1
+✖ the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot (8.80835ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:733:32)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:761:1
+✖ the mounted cannon follows the resting/climbing/extracting arm instead of residual aim (17.717402ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at Object.playerWeapon (evalmachine.<anonymous>:881:22)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:789:11)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:800:1
+✖ the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly (26.150017ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at drawHunterHandWeapon (evalmachine.<anonymous>:220:69)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:819:5)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:932:1
+✖ the Jotun emitter follows the real raised forearm and shares its sonic origin between Canvas, DOM and targeting (0.321805ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.drawHunterWeaponMechanisms (evalmachine.<anonymous>:293:48)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:939:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:961:1
+✖ a calibrated Dek bow launches at its visible arrow point and leaves the historical bow convention intact (0.297338ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:966:27)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-aim.test.mjs:983:1
+✖ Oni's wrist-mounted chain launches at its rendered native emitter on either facing and aimed angle (0.307192ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at solvePlayerRigFrame (evalmachine.<anonymous>:665:17)
+      at Object.playerWeapon (evalmachine.<anonymous>:881:22)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-arsenal-aim.test.mjs:989:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at tests/produced-arsenal-hunt-runtime.test.mjs:1:1
+✖ tests/produced-arsenal-hunt-runtime.test.mjs (768.749214ms)
+  'test failed'
+
+test at tests/produced-bow-nocking-lot16.test.mjs:151:1
+✖ LOT16 the native bow preview nocks the existing arrow only while aiming on both facings (25.975395ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:220:69)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-bow-nocking-lot16.test.mjs:170:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tests/produced-bow-nocking-lot16.test.mjs:177:1
+✖ LOT16 Canvas draws the native bow and existing arrow under the same hand aim without scaling the arrow as a PNG bow (0.652172ms)
+  ReferenceError [Error]: hunterWeaponRecoilV285 is not defined
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:220:69)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-bow-nocking-lot16.test.mjs:184:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests/produced-bow-nocking-lot16.test.mjs:200:1
+✖ LOT16 produced and legacy bows use the same aiming, cooldown and in-flight arrow visibility gates (0.988438ms)
+  ReferenceError [Error]: hunterWeaponRecoilSecondsV285 is not defined
+      at Object.drawHunterHandWeapon (evalmachine.<anonymous>:262:23)
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/produced-bow-nocking-lot16.test.mjs:217:13)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)

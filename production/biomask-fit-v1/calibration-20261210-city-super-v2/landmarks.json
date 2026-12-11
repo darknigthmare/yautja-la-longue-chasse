@@ -1,0 +1,123 @@
+{
+  "method": "Amber pixel centroid in fixed eye ROIs; threshold a>200,r>150,65<g<195,b<105,r>1.25g. This is a technical comparison, not a feature identity or art validation.",
+  "sources": [
+    {
+      "name": "super-reference.webp",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "eyes": [
+        {
+          "roi": {
+            "id": "near",
+            "x0": 605,
+            "x1": 680,
+            "y0": 588,
+            "y1": 656
+          },
+          "qualifyingPixels": 422,
+          "amberCentroid": {
+            "x": 634.2109004739336,
+            "y": 625.6232227488151
+          }
+        },
+        {
+          "roi": {
+            "id": "far",
+            "x0": 866,
+            "x1": 941,
+            "y0": 574,
+            "y1": 650
+          },
+          "qualifyingPixels": 354,
+          "amberCentroid": {
+            "x": 902.3022598870057,
+            "y": 624.276836158192
+          }
+        }
+      ],
+      "sha256": "bc2e6a696fa9278a1780206edc67906450ab10cb48b4dd1269d3bfe4f9a7df15",
+      "alphaBounds": [
+        118,
+        66,
+        1002,
+        1221
+      ],
+      "visiblePixels": 579928
+    },
+    {
+      "name": "super-reference-city-v2.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "eyes": [
+        {
+          "roi": {
+            "id": "near",
+            "x0": 605,
+            "x1": 680,
+            "y0": 588,
+            "y1": 656
+          },
+          "qualifyingPixels": 559,
+          "amberCentroid": {
+            "x": 634.4168157423971,
+            "y": 624.9463327370304
+          }
+        },
+        {
+          "roi": {
+            "id": "far",
+            "x0": 866,
+            "x1": 941,
+            "y0": 574,
+            "y1": 650
+          },
+          "qualifyingPixels": 374,
+          "amberCentroid": {
+            "x": 901.1122994652407,
+            "y": 622.8449197860963
+          }
+        }
+      ],
+      "sha256": "f89b305d530778d76d74dd99b51dc9f775aa04aba50f6cd1ba6b063d7f58392b",
+      "alphaBounds": [
+        119,
+        63,
+        1001,
+        1262
+      ],
+      "visiblePixels": 734895
+    }
+  ],
+  "eyeDisplacementsInRig": [
+    {
+      "eye": "near",
+      "dx": 0.014610014601915055,
+      "dy": -0.04802641945443833,
+      "distance": 0.050199496932557236
+    },
+    {
+      "eye": "far",
+      "dx": -0.0844295775996256,
+      "dy": -0.10159673671151653,
+      "distance": 0.13209939622905326
+    }
+  ],
+  "comparison": {
+    "file": "comparison-before-after.jpg",
+    "sha256": "d513661c316d3f6aa825ce8fb9888c7b378c3c1f5788e32ac1c6597df686ddff",
+    "sources": [
+      {
+        "file": "production/biomask-fit-v1/calibration-20261210/09-city-super-attachment.jpg",
+        "sha256": "9fcdb04a4697d5eaf0e0c4f163523230a46865de43d11fdc28f4a0216b455b46"
+      },
+      {
+        "file": "production/biomask-fit-v1/calibration-20261210-city-super-v2/01-city-super-attachment.jpg",
+        "sha256": "b365d30f7eea3e598493a8beac1e499b120b125468d4b074d31b946caa752ae0"
+      }
+    ]
+  }
+}

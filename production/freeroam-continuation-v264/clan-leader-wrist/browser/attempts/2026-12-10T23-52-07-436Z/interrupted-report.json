@@ -1,0 +1,12 @@
+{
+  "status": "INTERRUPTED",
+  "exitCode": 130,
+  "reason": "SIGINT to release the single Chromium slot for the root Canopy UI recipe. The prior complete PASS receipt remains authoritative; reframing resumes in a dedicated two-case receipt.",
+  "completedBodyMessages": [
+    "classic",
+    "elder",
+    "super"
+  ],
+  "lastStartedBody": "feral",
+  "productionCodeChanged": false
+}

@@ -1,0 +1,18 @@
+{
+  "sourceCommit": "fab34b53bf84115817c3b6825466b88fb61f0199",
+  "command": [
+    "node",
+    "--max-old-space-size=4096",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--incremental",
+    "false",
+    "--pretty",
+    "false"
+  ],
+  "exitCode": 0,
+  "seconds": 121.85,
+  "logBytes": 0,
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "previousFailures": "typed-fab34b53 fixes the bare Loadout tuples and three real clinical save bindings; Vite hosting inputs materialized from exact Git blobs"
+}

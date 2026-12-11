@@ -5,7 +5,7 @@ import type { EarthRealtimeResultV1 } from './systems/earthRealtimeV1';
 
 /** The hunter and settings the real-time Earth missions need, taken from the campaign save by the owner. */
 export type EarthRealtimeHunterV1 = Pick<EarthRealtimeV1Props, 'loadout' | 'inventory' | 'appearance' | 'difficulty'
-  | 'controlBindings' | 'huntAccessibility' | 'reducedGore' | 'screenShake' | 'highContrastVision' | 'onSound' | 'onMusicContext'>;
+  | 'ownerSaveCreatedAt' | 'settlementContextV1' | 'prostheticsVisualV1' | 'playerRecoverySpeedV1' | 'playerInjuryModeV1' | 'controlBindings' | 'huntAccessibility' | 'reducedGore' | 'screenShake' | 'highContrastVision' | 'onSound' | 'onMusicContext'>;
 
 /**
  * Hand-off from the Earth register to a mission played in real time. Covers
@@ -15,7 +15,7 @@ export type EarthRealtimeHunterV1 = Pick<EarthRealtimeV1Props, 'loadout' | 'inve
 export default function EarthRealtimeHandoffV1({ request, hunter, onConclude, onExit }: {
   request: EarthRealtimeRequestV1;
   hunter: EarthRealtimeHunterV1;
-  onConclude(receipt: EarthRealtimeResultV1): void;
+  onConclude(receipt: EarthRealtimeResultV1): boolean;
   onExit(): void;
 }) {
   return <div data-earth-realtime-handoff

@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "7f7c6b76bdf4554be04779d9360c9ca4f11fd86d",
+  "generator": "built-in image_gen.imagegen",
+  "prompts": "production/hunt-feedback-v284/art/cleaned-prompts.json",
+  "method": "Four independent generation calls; last two are edits of the paired raw PNG; original outputs copied without image retouching. Pixel analysis is read-only.",
+  "status": "generated and visually inspected; runtime admission and browser integration owned by parent task",
+  "limitations": [
+    "Artwork does not grant anatomical harvest permissions. Exact species/part/stage registry admission is required.",
+    "These are game-reference-guided generated sprites, not extracted source pixels or proof of canonical 1:1 anatomy.",
+    "No claim of human artistic approval.",
+    "The two square assets contain faint alpha=1 pixels on the canvas border; no content with alpha>=24 touches any border. Original generator bytes are preserved."
+  ],
+  "assets": [
+    {
+      "speciesId": "weyland-synth",
+      "partId": "head",
+      "stage": "cleaned",
+      "path": "public/game/assets/v284/hunt-trophy-art/cleaned-weyland-synth-head.png",
+      "sha256": "dc6afc4e1e5a92ea28ab893327cac7bbdf92f49fbd3dba724596d45d6c66f8ef",
+      "bytes": 578149,
+      "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-88b2d72e-27c6-4e22-b473-b888e3ef9b69.png",
+      "originalBytesMatch": true,
+      "derivedFromRaw": false,
+      "sources": [
+        {
+          "path": "public/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png",
+          "sha256": "33f43fc22a82f48dfa9d90f89878a8d59c6f1759e3316e79437b8c58f62ba752",
+          "inspectedWith": "view_image"
+        }
+      ],
+      "visualInspection": "complete isolated object; attachment high; extremity low; no text; washed/dry finish; identity and margins checked",
+      "image": {
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA",
+        "hasAlpha": true,
+        "fullyTransparentFraction": 0.80149963,
+        "fullyOpaqueFraction": 0.00020604,
+        "maxBorderAlpha": 1,
+        "contentBoundsByMinimumAlpha": {
+          "1": [
+            0,
+            0,
+            1218,
+            1212
+          ],
+          "24": [
+            348,
+            138,
+            855,
+            1025
+          ],
+          "128": [
+            349,
+            139,
+            854,
+            1024
+          ],
+          "250": [
+            350,
+            139,
+            851,
+            1021
+          ]
+        },
+        "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]"
+      }
+    },
+    {
+      "speciesId": "hell-hound-stalker",
+      "partId": "jaw",
+      "stage": "cleaned",
+      "path": "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+      "sha256": "6ff636e06cb2d91f86fa58fab4a89c339a374b14f427ee9a38ea97c358e9cfab",
+      "bytes": 909540,
+      "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-115f7b74-bf73-44b8-b38e-3918f8d597e3.png",
+      "originalBytesMatch": true,
+      "derivedFromRaw": false,
+      "sources": [
+        {
+          "path": "public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png",
+          "sha256": "fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204",
+          "inspectedWith": "view_image"
+        },
+        {
+          "path": "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crane-canin-a-crete.webp",
+          "sha256": "76f633737d1ed627673f12fed756b279dee7e602fe27fdffe5de4f1794f96551",
+          "inspectedWith": "view_image"
+        }
+      ],
+      "visualInspection": "complete isolated object; attachment high; extremity low; no text; washed/dry finish; identity and margins checked",
+      "image": {
+        "width": 1254,
+        "height": 1254,
+        "mode": "RGBA",
+        "hasAlpha": true,
+        "fullyTransparentFraction": 0.80450056,
+        "fullyOpaqueFraction": 0.00014499,
+        "maxBorderAlpha": 1,
+        "contentBoundsByMinimumAlpha": {
+          "1": [
+            0,
+            21,
+            1192,
+            1222
+          ],
+          "24": [
+            201,
+            110,
+            1141,
+            1053
+          ],
+          "128": [
+            202,
+            111,
+            1141,
+            1052
+          ],
+          "250": [
+            205,
+            112,
+            1140,
+            1051
+          ]
+        },
+        "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]"
+      }
+    },
+    {
+      "speciesId": "bad-blood-duelist",
+      "partId": "mandible",
+      "stage": "cleaned",
+      "path": "public/game/assets/v284/hunt-trophy-art/cleaned-badblood-left-mandible.png",
+      "sha256": "d227b652da406e3435099f6b3b3bd092d999048a613e209bcfbb16e2a6cdaeda",
+      "bytes": 1406994,
+      "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-8a992ff2-a7fd-4ad8-9e2e-2449fa041102.png",
+      "originalBytesMatch": true,
+      "derivedFromRaw": true,
+      "sources": [
+        {
+          "path": "public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+          "sha256": "2e02768c99bccee73dedae66709502837cb17ebc6fcfebb138b690d6c13e5a58",
+          "inspectedWith": "view_image"
+        }
+      ],
+      "visualInspection": "complete isolated object; attachment high; extremity low; no text; washed/dry finish; identity and margins checked",
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "hasAlpha": true,
+        "fullyTransparentFraction": 0.86222267,
+        "fullyOpaqueFraction": 0.0,
+        "maxBorderAlpha": 0,
+        "contentBoundsByMinimumAlpha": {
+          "1": [
+            25,
+            55,
+            990,
+            1520
+          ],
+          "24": [
+            268,
+            122,
+            676,
+            1279
+          ],
+          "128": [
+            269,
+            123,
+            676,
+            1278
+          ],
+          "250": [
+            270,
+            126,
+            675,
+            1276
+          ]
+        },
+        "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]"
+      }
+    },
+    {
+      "speciesId": "xeno-drone",
+      "partId": "jaw",
+      "stage": "cleaned",
+      "path": "public/game/assets/v284/hunt-trophy-art/cleaned-xeno-drone-inner-jaw.png",
+      "sha256": "34e78f5b198e60d865c7821ea2ae95ffdd406aaae32b1dd21702a2731e3c6470",
+      "bytes": 1233547,
+      "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-f7ed8e3b-9b34-468a-bd0d-ff6cc428042a.png",
+      "originalBytesMatch": true,
+      "derivedFromRaw": true,
+      "sources": [
+        {
+          "path": "public/game/assets/v284/hunt-trophy-art/raw-xeno-drone-inner-jaw.png",
+          "sha256": "ac70a1cd88586663e4d69d4f782eb993fd605af333f7017dd573d056024c3c2c",
+          "inspectedWith": "view_image"
+        }
+      ],
+      "visualInspection": "complete isolated object; attachment high; extremity low; no text; washed/dry finish; identity and margins checked",
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "hasAlpha": true,
+        "fullyTransparentFraction": 0.88760757,
+        "fullyOpaqueFraction": 0.0,
+        "maxBorderAlpha": 0,
+        "contentBoundsByMinimumAlpha": {
+          "1": [
+            65,
+            71,
+            984,
+            1416
+          ],
+          "24": [
+            341,
+            136,
+            712,
+            1353
+          ],
+          "128": [
+            341,
+            136,
+            711,
+            1352
+          ],
+          "250": [
+            343,
+            140,
+            710,
+            1352
+          ]
+        },
+        "boundsConvention": "[left, top, right-exclusive, bottom-exclusive]"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "desktop-frame-11.png": {
+    "bytes": 267259,
+    "sha256": "02e2fcabe032582052e34d1e1932a80a76143e08d68deb12884dbdb5fd167dbb"
+  },
+  "desktop-frame-2.png": {
+    "bytes": 329102,
+    "sha256": "a6b3a68b0e1173fcf0c1c37391181ebf8ded9a7c01fdb28a73874b4f4f5d184c"
+  },
+  "desktop-frame-8.png": {
+    "bytes": 304939,
+    "sha256": "3e11ae29abf41e1fdb731d43b6ffbb23badb823d5e68d11aa79578fee92c9b39"
+  },
+  "desktop-restrained.png": {
+    "bytes": 287512,
+    "sha256": "fe337d2c362f5a66d409cd3407e095b3daed0736e95f083f6a640d4173063f04"
+  },
+  "desktop-walk.png": {
+    "bytes": 311401,
+    "sha256": "89dd3dde7aaa97536aabb8863e5ae70da41e1e7480a4b539d55c4af3325a5b9c"
+  },
+  "engine-samples.json": {
+    "bytes": 196282,
+    "sha256": "ef5d4ed57b343d4b0807c65a526944cdcfe523fa3c88de7a0089c78ad9a1e5fc"
+  },
+  "engine.cjs": {
+    "bytes": 7244546,
+    "sha256": "afcf899a71826659bd0cad5e3b1a1c534c3d4e9d2adcd60a0f45d1e9e5e2bf7a"
+  },
+  "eslint-final.json": {
+    "bytes": 274,
+    "sha256": "b16006fafc28df167a4e71edbf5d67c5207ceacd4cc802d3eeeae321eaf8a0b2"
+  },
+  "mobile-stasis.png": {
+    "bytes": 293725,
+    "sha256": "69e3af90f3a73533b80f4bf0d7518eccca9317b2b6a49962ed308da0054c2189"
+  },
+  "report.json": {
+    "bytes": 2592650,
+    "sha256": "6dd7d01a04c21be297314664262bb613fbec827b5c2f938f204830c309b6eacc"
+  },
+  "run.log": {
+    "bytes": 160846,
+    "sha256": "50a2ecb5bc87938ba83a9bbdbbcb4dc0af8d00c5e8a26419742042841ad72b1f"
+  }
+}

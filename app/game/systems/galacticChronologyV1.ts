@@ -1,6 +1,7 @@
 import { ADDITIONAL_HISTORICAL_FILM_FATES_V20 } from './additionalCanonicalHeroesV20';
 import type { SaveGame } from "../types";
 import { inspectSpaceRoutesV159 } from "./spaceRoutesV159";
+import { chronologyArrivalSequenceV8 } from './chronologyArrivalClockV8';
 
 /**
  * Proposed calendar for the fan-game's main branch, NOT a claim that the
@@ -35,14 +36,15 @@ export type GalacticChronologySnapshotV1 = {
   year:number|null;
   era:string;
   source:"travel-arrivals"|"none";
+  /** Historical calendar position plus V8 real arrivals; not a departure ID. */
   completedVoyageSequence:number;
   nextYear:number|null;
   nextVoyages:number|null;
 };
 
-/** Reads the last confirmed travel receipt, not the tripSequence of a pending
- * departure. A duplicate or merely engaged trip cannot advance the calendar.
- * Routes older than 32 entries are allowed because their final trip ID is kept.
+/** Old archives retain the calendar already reached by their last receipt.
+ * After the V8 migration, a durable counter advances once per real arrival,
+ * independently of departure IDs and the rotating window of 64 receipts.
  */
 export function galacticChronologyFromRoutesV1(raw:unknown, owner:string):GalacticChronologySnapshotV1 {
   const checked=inspectSpaceRoutesV159(raw,owner);
@@ -50,11 +52,8 @@ export function galacticChronologyFromRoutesV1(raw:unknown, owner:string):Galact
     checked.status==="future-version"?"invalid-route":"pre-space",year:null,era:"Avant le premier voyage",
     source:"none",completedVoyageSequence:0,nextYear:null,nextVoyages:null};
   if(checked.status!=="valid"||!checked.state)return empty;
-  const recent=checked.state.arrivals;
-  const completed=recent.reduce((maximum,receipt)=>{
-    const match=/^voyage-v159-(\d+)$/.exec(receipt.tripId);
-    return Math.max(maximum,match?Number(match[1]):0);
-  },0);
+  const completed=chronologyArrivalSequenceV8(checked.state,owner);
+  if(completed===null)return {...empty,status:'invalid-route'};
   let active:GalacticChronologyStageV1=GALACTIC_CHRONOLOGY_STAGES_V1[0];
   let next:GalacticChronologyStageV1|undefined;
   for(const stage of GALACTIC_CHRONOLOGY_STAGES_V1){

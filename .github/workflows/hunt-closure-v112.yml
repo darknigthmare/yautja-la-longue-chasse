@@ -71,6 +71,7 @@ jobs:
             /public/**/manifest.json
             /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
             /content/the-pit/les-masques-brises/poses.v209.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -257,7 +258,9 @@ jobs:
           import {createHash} from 'node:crypto';
           import {RUNTIME_AUDIO_ADMISSION_20261208 as previousAudio} from './scripts/lib/runtime-audio-admission-20261208.mjs';
           import {RUNTIME_AUDIO_GENERATION_20261208 as generatedAudio} from './scripts/lib/runtime-audio-generation-20261208.mjs';
-          import {RUNTIME_AUDIO_MIMICRY_20261209 as audio, runtimeAudioRecordingPins20261209, RUNTIME_AUDIO_ATOMIC_20261210 as atomicAudio, verifyRuntimeAudioAtomic20261210} from './scripts/lib/runtime-audio-mimicry-20261209.mjs';
+          import {RUNTIME_AUDIO_MIMICRY_20261209 as audio, runtimeAudioRecordingPins20261209, RUNTIME_AUDIO_ATOMIC_20261210 as atomicAudio} from './scripts/lib/runtime-audio-mimicry-20261209.mjs';
+          import {RUNTIME_AUDIO_SOUND_V281 as currentSound} from './scripts/lib/runtime-audio-sound-v281.mjs';
+          import {RUNTIME_AUDIO_COMPOSITION_20261210 as composedSound, verifyRuntimeAudioComposition20261210} from './scripts/lib/runtime-audio-composition-20261210.mjs';
           const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
           const rawGit=(...args)=>execFileSync('git',args,{maxBuffer:8*1024*1024});
           const ensureCommit=commit=>{
@@ -276,7 +279,7 @@ jobs:
           assert.deepEqual(releaseCatalog,{path:trackedCatalog,bytes:previousAudio.current.bytes,sha256:previousAudio.current.sha256});
           const originalCatalog=index.assets.find(asset=>asset.path===trackedCatalog);
           const originalSource=index.repinnedChanges.findLast(change=>change.after?.gitBlob===originalCatalog.gitBlob).sourceRef;
-          for(const commit of [originalSource,previousAudio.historicalCommit,previousAudio.sourceCommit,generatedAudio.sourceCommit,audio.sourceParent,audio.sourceCommit,atomicAudio.sourceParent,atomicAudio.sourceCommit])ensureCommit(commit);
+          for(const commit of [originalSource,previousAudio.historicalCommit,previousAudio.sourceCommit,generatedAudio.sourceCommit,audio.sourceParent,audio.sourceCommit,atomicAudio.sourceParent,atomicAudio.sourceCommit,currentSound.sourceParent,currentSound.sourceCommit,composedSound.sourceParent,composedSound.sourceCommit])ensureCommit(commit);
           const originalBytes=rawGit('show',originalSource+':'+trackedCatalog);
           assert.equal(originalBytes.length,originalCatalog.bytes);
           assert.equal(createHash('sha256').update(originalBytes).digest('hex'),originalCatalog.sha256);
@@ -293,10 +296,17 @@ jobs:
             [atomicAudio.sourceParent,{path:trackedCatalog,...audio.current}],
             [atomicAudio.sourceCommit,{path:trackedCatalog,...audio.current}],
             [atomicAudio.sourceParent,audio.sound],[atomicAudio.sourceCommit,audio.sound],
+            [currentSound.sourceParent,audio.sound],[currentSound.sourceCommit,currentSound.sound],
+            [currentSound.sourceParent,atomicAudio.script],[currentSound.sourceCommit,atomicAudio.script],
+            [currentSound.sourceParent,{path:trackedCatalog,...audio.current}],
+            [currentSound.sourceCommit,{path:trackedCatalog,...audio.current}],
+            [composedSound.sourceCommit,composedSound.sound],
+            [composedSound.sourceCommit,atomicAudio.script],
+            [composedSound.sourceCommit,{path:trackedCatalog,...audio.current}],
           ])assert.equal(git('rev-parse',commit+':'+pin.path),pin.gitBlob);
           assert.equal(git('rev-parse',atomicAudio.sourceCommit+'^{tree}'),atomicAudio.sourceTree);
           assert.deepEqual(rawGit('cat-file','commit',atomicAudio.sourceCommit).toString('utf8').split('\n\n',1)[0].split('\n').filter(line=>line.startsWith('parent ')),['parent '+atomicAudio.sourceParent]);
-          for(const producer of [atomicAudio.script,audio.sound])assert.equal(git('rev-parse','HEAD:'+producer.path),producer.gitBlob);
+          for(const producer of [atomicAudio.script,composedSound.sound])assert.equal(git('rev-parse','HEAD:'+producer.path),producer.gitBlob);
           const assets = index.assets.map(asset => asset.path === trackedCatalog
             ? {path:trackedCatalog,...audio.current}
             : asset);
@@ -325,27 +335,36 @@ jobs:
             assert.equal(createHash('sha256').update(raw).digest('hex'),asset.sha256,asset.path);
             assert.equal(execFileSync('git',['hash-object','--',asset.path],{encoding:'utf8'}).trim(),asset.gitBlob,asset.path);
           }
-          const audioVerification=await verifyRuntimeAudioAtomic20261210({
-            mimicryInput:{
-              previousInput:{
-                historicalPin:{path:trackedCatalog,bytes:previousAudio.previous.bytes,sha256:previousAudio.previous.sha256},
-                historicalBytes:rawGit('show',previousAudio.historicalCommit+':'+trackedCatalog),
-                previousBytes:rawGit('show',previousAudio.sourceCommit+':'+trackedCatalog),
-                currentBytes:generatedAudioBytes,headGitBlob:generatedAudio.current.gitBlob,
-                scriptBytes:rawGit('show',generatedAudio.sourceCommit+':'+generatedAudio.script.path),
-                soundBytes:rawGit('show',generatedAudio.sourceCommit+':'+generatedAudio.sound.path),
+          const audioVerification=await verifyRuntimeAudioComposition20261210({
+            v281Input:{
+              atomicInput:{
+                mimicryInput:{
+                  previousInput:{
+                    historicalPin:{path:trackedCatalog,bytes:previousAudio.previous.bytes,sha256:previousAudio.previous.sha256},
+                    historicalBytes:rawGit('show',previousAudio.historicalCommit+':'+trackedCatalog),
+                    previousBytes:rawGit('show',previousAudio.sourceCommit+':'+trackedCatalog),
+                    currentBytes:generatedAudioBytes,headGitBlob:generatedAudio.current.gitBlob,
+                    scriptBytes:rawGit('show',generatedAudio.sourceCommit+':'+generatedAudio.script.path),
+                    soundBytes:rawGit('show',generatedAudio.sourceCommit+':'+generatedAudio.sound.path),
+                  },
+                  currentBytes:readFileSync(trackedCatalog),headGitBlob:git('rev-parse','HEAD:'+trackedCatalog),
+                  scriptBytes:rawGit('show',audio.sourceCommit+':'+audio.script.path),
+                  soundBytes:rawGit('show',audio.sourceCommit+':'+audio.sound.path),
+                  audioRoot:'public/audio',
+                },
+                scriptBytes:readFileSync(atomicAudio.script.path),headScriptGitBlob:git('rev-parse','HEAD:'+atomicAudio.script.path),
+                sourceCommitBytes:rawGit('cat-file','commit',atomicAudio.sourceCommit),
               },
-              currentBytes:readFileSync(trackedCatalog),headGitBlob:git('rev-parse','HEAD:'+trackedCatalog),
-              scriptBytes:rawGit('show',audio.sourceCommit+':'+audio.script.path),
-              soundBytes:rawGit('show',audio.sourceCommit+':'+audio.sound.path),
-              audioRoot:'public/audio',
+              soundBytes:rawGit('show',currentSound.sourceCommit+':'+currentSound.sound.path),
+              headSoundGitBlob:git('rev-parse',currentSound.sourceCommit+':'+currentSound.sound.path),
+              sourceCommitBytes:rawGit('cat-file','commit',currentSound.sourceCommit),
             },
-            scriptBytes:readFileSync(atomicAudio.script.path),headScriptGitBlob:git('rev-parse','HEAD:'+atomicAudio.script.path),
-            sourceCommitBytes:rawGit('cat-file','commit',atomicAudio.sourceCommit),
+            soundBytes:readFileSync(composedSound.sound.path),headSoundGitBlob:git('rev-parse','HEAD:'+composedSound.sound.path),
+            sourceCommitBytes:rawGit('cat-file','commit',composedSound.sourceCommit),
           });
           const audioReceipt=audioVerification.historicalReceipt;
           console.log(JSON.stringify({originalAssets:index.assets.length,materializedAssets:seen.size,bytes,
-            originalAudioPinVerified:true,audioReceipt,audioProducerTransition:audioVerification.producerTransition,substituteAssets:false}));
+            originalAudioPinVerified:true,audioReceipt,audioProducerTransition:audioVerification.producerTransition,audioSlotSourceTransition:audioVerification.soundTransition,audioCompositionTransition:audioVerification.compositionTransition,substituteAssets:false}));
           NODE
       - name: Install locked dependencies without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund

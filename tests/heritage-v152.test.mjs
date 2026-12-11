@@ -53,8 +53,11 @@ test("sceller : Elder requis, arme possédée, masque porté, une seule fois", (
   assert.equal(again.ok, false);
 });
 
-test("boucle complète : sceller dans la partie 1, créer l’héritier dans la partie 2, déplacer l’original, refuser une seconde réception", async () => {
-  const ancestor = sealed();
+test("boucle complète : sceller et prendre sa retraite dans la partie 1, créer l’héritier dans la partie 2, déplacer l’original, refuser une seconde réception", async () => {
+  const live = sealed();
+  const retirement = source.load("app/game/systems/lifePathsV1.ts").actLifePathV1(live, { type: "retire", acknowledge: true, expectedRevision: 0 }, now);
+  assert.equal(retirement.ok, true, retirement.message);
+  const ancestor = { ...live, lifePathsV1: retirement.state };
   const s = store([[S.SAVE_STORAGE_KEY, JSON.stringify(ancestor)]]);
   const migrated = await S.migrateLegacyCampaignSlot(s);
   assert.equal(migrated.ok, true, migrated.message);

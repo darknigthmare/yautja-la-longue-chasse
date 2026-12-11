@@ -1,0 +1,12 @@
+✔ 92 identities keep 44 historical portraits, 26 explicit atlas portraits and 22 honest symbols (1.307931ms)
+✔ source images match the recorded hashes, dimensions and alpha; every used frame contains its visible subject (145.839735ms)
+✔ native clipping remains bounded and preserves the separately measured giant ring (0.388589ms)
+✔ the real component preserves old images and renders new auxiliaries as symbols without a borrowed portrait (38.80879ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 601.622408

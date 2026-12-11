@@ -97,6 +97,7 @@ jobs:
             /public/game/hud/
             /public/game/vfx/
             /public/game/portraits/v200/
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - name: Include the interior artwork and shared ship services
         run: |
           node --input-type=module <<'NODE'

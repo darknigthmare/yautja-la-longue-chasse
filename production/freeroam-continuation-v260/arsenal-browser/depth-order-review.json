@@ -1,0 +1,225 @@
+{
+  "status": "PASS",
+  "reviewedAt": "2026-12-10T12:28:32.499482+00:00",
+  "browserReport": "production/freeroam-continuation-v260/arsenal-browser/attempts/2026-12-10T12-25-41-525Z/report.json",
+  "observedKits": 14,
+  "orders": [
+    {
+      "scenario": "native-arme-phgfather-father-yautja-sword",
+      "modelId": "father-yautja-sword-phg",
+      "groupZIndex": 49,
+      "partOrder": [
+        "hilt",
+        "blade"
+      ],
+      "partDepths": [
+        0,
+        1
+      ]
+    },
+    {
+      "scenario": "native-arme-phgjotun-jotun-shock-gauntlet",
+      "modelId": "jotun-shock-gauntlet-phg",
+      "groupZIndex": 48,
+      "partOrder": [
+        "emitter-stem",
+        "sonic-dish",
+        "housing",
+        "crank"
+      ],
+      "partDepths": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "scenario": "native-gauntlet-phgjotun-jotun-shock-gauntlet",
+      "modelId": "jotun-shock-gauntlet-phg",
+      "groupZIndex": 48,
+      "partOrder": [
+        "emitter-stem",
+        "sonic-dish",
+        "housing",
+        "crank"
+      ],
+      "partDepths": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "scenario": "native-v182-illfonic-arme-samurai-katana",
+      "modelId": "samurai-katana-phg",
+      "groupZIndex": 49,
+      "partOrder": [
+        "grip",
+        "blade",
+        "housing"
+      ],
+      "partDepths": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "scenario": "native-v182-golden-arme-secondaire-golden-angel-smart-disc",
+      "modelId": "golden-angel-smart-disc-neca",
+      "groupZIndex": 49,
+      "partOrder": [
+        "left-half-ring",
+        "right-half-ring",
+        "hub"
+      ],
+      "partDepths": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "scenario": "native-plasmacaster-necalaser-lasershot-assault-cannon-et-cable-grappin",
+      "modelId": "lasershot-assault-cannon-neca",
+      "groupZIndex": 24,
+      "partOrder": [
+        "mount-base",
+        "swivel",
+        "cannon"
+      ],
+      "partDepths": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "scenario": "native-city-plasma-caster-reference",
+      "modelId": "city-plasma-caster",
+      "groupZIndex": 60,
+      "partOrder": [
+        "housing",
+        "muzzle-section"
+      ],
+      "partDepths": [
+        0,
+        1
+      ]
+    },
+    {
+      "scenario": "modular-arme-phgfather-father-yautja-sword",
+      "modelId": "father-yautja-sword-phg",
+      "groupZIndex": 49,
+      "partOrder": [
+        "hilt",
+        "blade"
+      ],
+      "partDepths": [
+        0,
+        1
+      ]
+    },
+    {
+      "scenario": "modular-arme-phgjotun-jotun-shock-gauntlet",
+      "modelId": "jotun-shock-gauntlet-phg",
+      "groupZIndex": 48,
+      "partOrder": [
+        "emitter-stem",
+        "sonic-dish",
+        "housing",
+        "crank"
+      ],
+      "partDepths": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "scenario": "modular-gauntlet-phgjotun-jotun-shock-gauntlet",
+      "modelId": "jotun-shock-gauntlet-phg",
+      "groupZIndex": 48,
+      "partOrder": [
+        "emitter-stem",
+        "sonic-dish",
+        "housing",
+        "crank"
+      ],
+      "partDepths": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "scenario": "modular-v182-illfonic-arme-samurai-katana",
+      "modelId": "samurai-katana-phg",
+      "groupZIndex": 49,
+      "partOrder": [
+        "grip",
+        "blade",
+        "housing"
+      ],
+      "partDepths": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "scenario": "modular-v182-golden-arme-secondaire-golden-angel-smart-disc",
+      "modelId": "golden-angel-smart-disc-neca",
+      "groupZIndex": 49,
+      "partOrder": [
+        "left-half-ring",
+        "right-half-ring",
+        "hub"
+      ],
+      "partDepths": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "scenario": "modular-plasmacaster-necalaser-lasershot-assault-cannon-et-cable-grappin",
+      "modelId": "lasershot-assault-cannon-neca",
+      "groupZIndex": 24,
+      "partOrder": [
+        "mount-base",
+        "swivel",
+        "cannon"
+      ],
+      "partDepths": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "scenario": "modular-city-plasma-caster-reference",
+      "modelId": "city-plasma-caster",
+      "groupZIndex": 60,
+      "partOrder": [
+        "housing",
+        "muzzle-section"
+      ],
+      "partDepths": [
+        0,
+        1
+      ]
+    }
+  ],
+  "comparisonScope": "Actual browser DOM part order and computed CSS depths compared to native kit depths. Canvas drawProducedHunterArsenal directly iterates solveModularWeapon in the same source-depth order. This receipt is an ordering comparison, not pixel or animated Canvas equivalence for every model; City native crop matrices were separately executed through both real renderers in 108 configurations.",
+  "sourceHashes": {
+    "app/game/HunterRigPreview.tsx": "4182db668a4785b7440bf7707cde4e617848aeda666ab4e91f5353ed06a5e3d2",
+    "app/game/HuntCanvas.tsx": "6b17a9b8fb92f790b282c04ad5800a0b3ddb28c7055f481f2a1ac608693d1bb1",
+    "app/game/modularWeapons.ts": "a27b561b0f703d2e13bf55eeadd3ecb94ee6cc7d0940c0b7b65e98095f859cfe",
+    "app/game/data/modularWeaponKits.json": "0ee0e2c9d72b0f6b5fd0c46e49d0c5b656e6b88e424a8adfd240ba38ba2bf838"
+  }
+}

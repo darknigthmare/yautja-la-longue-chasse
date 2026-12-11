@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-10T14:50:14.517609+00:00",
+  "finishedAt": "2026-12-10T14:50:15.484695+00:00",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "tests/isles-weapon-feedback-v284.test.mjs"
+  ],
+  "exitCode": 0,
+  "sourceHashes": {
+    "tests/isles-weapon-feedback-v284.test.mjs": "391416a2a4479d22570eaccfab045b737ea971ddddaf2003f6aecbc0ff068bec",
+    "app/game/isles/islesWeaponFeedbackV284.ts": "74a95735f0080ed8f60856262da64abf71431ad77073ca13eb0e507802397526",
+    "app/game/isles/islesWeaponEffectMeshV284.ts": "6f8aefeb30de69c7ae7d3d82de68a71cce7b2cca484bd02dce0f7811b21fdc50",
+    "app/game/isles/islesRenderResourcesV270.ts": "a43c36eb1ef1ac28dc008db382618d13413e64303a7eee4c64c6d41e6c9adee8",
+    "app/game/systems/huntWeaponEffectsV276.ts": "6ac085fad24a7c18a4332ee5bb98e2187f222e46715b2e57aa7b8462813311d2",
+    "app/game/systems/weaponModelGameplay.ts": "846357a10c2b381a16792cc6e2d5c346b3f4736593da4d5a5e8087fa059f7b23",
+    "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+  },
+  "changedDuringRun": [],
+  "limitation": "Native Three geometry/resources and simulation-clock sampling; browser art/Canvas confirmation remains a separate gate."
+}

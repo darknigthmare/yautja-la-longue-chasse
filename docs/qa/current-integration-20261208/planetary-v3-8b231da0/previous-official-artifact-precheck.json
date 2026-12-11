@@ -1,0 +1,13 @@
+{
+  "source": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "admissionCommit": "d390d16e99d6abdd9d750ed6e2830df5ee2c6b22",
+  "officialArtifactId": 16465446047,
+  "historicalZip": "/workspace/scratch/60a4955ce4c8/planetary-s2-root-review/admission-files/planetary-s2-70d8f6f5/official-artifact-70d8f6f5.zip",
+  "zipBytes": 352707,
+  "zipSha256": "a87ec67416cd0bfe4f2cf0cd6e3e737c0802e8c8b0fe2553de70e12b7109eda8",
+  "zipGitBlob": "edc1ec3ff7af9a613211edbe12b0b3543003a727",
+  "publishedDZipObjectMatchesHistoricalFile": true,
+  "crcPassed": true,
+  "onlyMember": "runtime-inputs.json",
+  "memberBytesEqualPublishedDInventory": true
+}

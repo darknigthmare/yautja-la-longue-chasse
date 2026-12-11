@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/ci_visual_audit",
+  "recordedAtUtc": "2026-12-10T12:11:38.687877+00:00",
+  "sourceBaseCommit": "1b909364ba462a39eeb57b0a055b7cfd1f632f11",
+  "sourceSha256": {
+    "app/game/isles/islesVocalOcclusionV281.ts": "927a9947a5a6cf71ea847cf9dd6865e87f645ae6ca674701e9fd75d1974d448b",
+    "app/game/isles/islesRemoteAudioV270.ts": "93415ccd43137a71dc8977333a05345e9c3d0e65498b987b9293b47e2a4b4185",
+    "app/game/IslesModeV1.tsx": "7466478a981a811b024aa52110085b45a1375ecf7961f563a4ada5daaf454bc9",
+    "tests/isles-vocal-occlusion-v281.test.mjs": "04bae060ee360b3d221c5728d6f5ba7b333eb3c59f6564da622588177101c0b9"
+  },
+  "result": "NO_BLOCKING_DEFECT_FOUND",
+  "method": [
+    "Read-only review of the DDA cell trace against actual Isles map column/base contracts and actor positions.",
+    "Read native caller, source-owned vocal channel and dynamic filter integration; checked that underground positions use the same map provider.",
+    "Ran original remote receiver and onset/dispatch tests plus new obstruction suite.",
+    "Compared 20,000 deterministic rays, seed 281, against independent analytical segment-versus-wall-column slab intersection and reverse direction."
+  ],
+  "checks": {
+    "targetedTests": {
+      "command": [
+        "node",
+        "--test",
+        "tests/isles-vocal-occlusion-v281.test.mjs",
+        "tests/isles-remote-audio-v270.test.mjs",
+        "tests/isles-remote-audio-dispatch-v272.test.mjs",
+        "tests/isles-vocal-onset-v272.test.mjs"
+      ],
+      "passed": 41,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "independentGeometry": {
+      "seed": 281,
+      "rays": 20000,
+      "mapRows": [
+        ".#..#.",
+        "..##..",
+        ".#....",
+        "...##.",
+        "#.....",
+        ".##.#."
+      ],
+      "tileMeters": 2,
+      "wallHeight": 3.5,
+      "headHeight": 1.6,
+      "mismatches": 0,
+      "reverseDirectionMismatches": 0,
+      "exitCode": 0
+    }
+  },
+  "findings": [],
+  "preservedContracts": [
+    "One existing channel per peer with no restart or re-admission when obstruction changes.",
+    "World filter independent of authored mask layers and global effects mix.",
+    "Pause, death, source expiry, range loss, late preparation and stale onset consumption remain enforced.",
+    "Native map columns and optional stream provider read without mutations; bounded traversal is conservative on an unexamined remainder."
+  ],
+  "limits": [
+    "Tests overlap the producer suites and must not be added to them as distinct scenarios.",
+    "The independent analytical oracle used solid columns on one deterministic map; vegetation cases remain covered by native regression tests.",
+    "No full Isles journey, physical audio listening session or artistic 1:1 validation performed by this review."
+  ]
+}

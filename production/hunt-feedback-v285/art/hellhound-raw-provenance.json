@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "baseCommit": "5b7d112d05c21a0375431c5bbcd84f374ad9324c",
+  "tool": "image_gen.imagegen",
+  "mode": "built-in-edit",
+  "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-f3c7fc24-a70d-43be-b4e1-d47e2da6178d.png",
+  "output": {
+    "path": "public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+    "sha256": "8fb5971eacd713d23b0df630fd0da4841cda2a9f5be40c2b6e8979e2042a5918",
+    "bytes": 898959,
+    "width": 1254,
+    "height": 1254,
+    "hasAlpha": true,
+    "alphaBounds": {
+      "left": 200,
+      "top": 103,
+      "width": 946,
+      "height": 955
+    },
+    "alpha": {
+      "threshold": 24,
+      "visiblePixels": 310891,
+      "strictlyTransparentPixels": 1244923,
+      "strictlyTransparentFraction": 0.7916758875585368,
+      "maximum": 255,
+      "visibleEdgePixels": 0
+    }
+  },
+  "byteIdenticalToGeneratedOutput": true,
+  "transformations": [],
+  "references": [
+    {
+      "path": "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+      "sha256": "6ff636e06cb2d91f86fa58fab4a89c339a374b14f427ee9a38ea97c358e9cfab",
+      "bytes": 909540,
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": true,
+      "alphaBounds": {
+        "left": 201,
+        "top": 110,
+        "width": 940,
+        "height": 943
+      },
+      "alpha": {
+        "threshold": 24,
+        "visiblePixels": 290989,
+        "strictlyTransparentPixels": 1265090,
+        "strictlyTransparentFraction": 0.8045005583409008,
+        "maximum": 255,
+        "visibleEdgePixels": 0
+      },
+      "role": "edit-target"
+    },
+    {
+      "path": "public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png",
+      "materializedPath": "tmp/hunt-trophy-art-v285/references/hell-hound-stalker-sheet.png",
+      "sha256": "fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204",
+      "width": 1536,
+      "height": 192,
+      "role": "material-reference"
+    }
+  ],
+  "review": {
+    "status": "generated-review-draft",
+    "inspectedWith": "view_image",
+    "singleLowerJaw": true,
+    "openUShapePreserved": true,
+    "twoLongCaninesPreserved": true,
+    "toothLayoutPreservedVisually": true,
+    "viewAnglePreservedVisually": true,
+    "upperSkullAbsent": true,
+    "canonicalApproval": false
+  },
+  "limitations": [
+    "Visual paired review preserves the existing jaw identity; it is not a pixel-identical geometry guarantee.",
+    "Fresh external tissue is an original game-art adaptation of the source material reference.",
+    "No harvest permission, corpse removal mask or data registry was changed by asset generation."
+  ],
+  "registrationSuggestion": {
+    "pivot": {
+      "x": 565,
+      "y": 155
+    },
+    "tip": {
+      "x": 408,
+      "y": 990
+    },
+    "basis": "same points as cleaned base; raw pixels at both points have alpha253; final registry remains root-owned"
+  },
+  "sourceWorkContact": {
+    "speciesId": "hell-hound-stalker",
+    "partId": "jaw",
+    "point": {
+      "x": 187,
+      "y": 121
+    },
+    "rgba": [
+      135,
+      80,
+      45,
+      255
+    ],
+    "sourceSha256": "fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204",
+    "observation": "Near lower-jaw hinge on the visible tooth-bearing branch. The far branch is hidden by the skull and this contact is not a removal mask.",
+    "groundExample": {
+      "input": {
+        "speciesId": "hell-hound-stalker",
+        "partId": "jaw",
+        "corpse": {
+          "x": 317,
+          "y": 426
+        },
+        "width": 64,
+        "height": 104
+      },
+      "result": {
+        "x": 335.3961352657005,
+        "y": 423.2173913043478
+      }
+    },
+    "suspendedExample": {
+      "ankles": {
+        "x": 320,
+        "y": 220
+      },
+      "rotation": 0.2,
+      "result": {
+        "x": 307.846827970161,
+        "y": 256.3661602832715
+      }
+    }
+  },
+  "technicalInspection": {
+    "path": "production/hunt-feedback-v285/art/hellhound-raw-inspection.png",
+    "width": 1480,
+    "height": 1000,
+    "sha256": "a2805e8e5b90b7d5cd451a96acc32c9069d91c9f0d39ce94d98605a6e0cf2117",
+    "scope": "Canvas draws unmodified final PNGs over a neutral background and marks the source contact. This is a technical inspection figure, not an edited sprite."
+  },
+  "verification": {
+    "sourceWorkPointTests": {
+      "command": "node --test --test-concurrency=1 tests/hunt-corpse-source-work-points-v284.test.mjs",
+      "passed": 6,
+      "failed": 0
+    },
+    "eslint": {
+      "files": [
+        "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+        "tests/hunt-corpse-source-work-points-v284.test.mjs"
+      ],
+      "exitCode": 0
+    },
+    "diffCheck": {
+      "exitCode": 0
+    },
+    "browserRun": false,
+    "gameplayAcceptance": false
+  }
+}

@@ -16,7 +16,20 @@ const bundle = await build({
     export { default as ModularWeaponInspector } from "./app/game/ModularWeaponInspector.tsx";
     export { default as WeaponModelGameplayDetails } from "./app/game/WeaponModelGameplayDetails.tsx";
     export { defaultSave } from "./app/game/save.ts";
+    export * from "./app/game/playerProstheticsVisualV1.ts";
+    export * from "./app/game/biomaskPresentationV1.ts";
+    export { biomaskWornV1 } from "./app/game/systems/biomaskLifecycleV1.ts";
+    export { biomaskInspectionAllowsUserSlotV1 } from "./app/game/hunterBiomaskInspectionV1.ts";
+    export * from "./app/game/hunterKneeGuardsV259.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
+    export * from "./app/game/hunterEquipmentReadinessV258.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
+    export * from "./app/game/feralMedicompV258.ts";
+    export * from "./app/game/systems/huntTrophyVictoryV282.ts";
+    export { carriedFieldSpecimensV112 } from "./app/game/systems/fieldStashV112.ts";
     export * from "./app/game/producedArsenal.ts";
+    export * from "./app/game/hunterClanLeaderTentacleV265.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/modularWeapons.ts";
     export * from "./app/game/hunterRig.ts";
@@ -25,6 +38,11 @@ const bundle = await build({
     export * from "./app/game/hunterNativeAccessories.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/hunterFeralBackpackV253.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterEquipmentReadinessV258.ts";
+    export * from "./app/game/hunterKneeGuardsV259.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
     export * from "./app/game/hunterVisionV269.ts";
     export * from "./app/game/visionCanvas.ts";
     export * from "./app/game/hunterEquipmentColors.ts";
@@ -56,9 +74,11 @@ const rawCatalogue = JSON.parse(await readFile(root + "app/game/data/producedArs
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS", "clamp",
+  "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258",
   "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
-  "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin"];
+  "drawPlayerProstheticArmV1", "currentFieldTrophyVictoryV282",
+  "hunterBiomaskWornV1", "hunterBiomaskAttachmentV1", "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "wristCannonAimAngle", "wristCannonActionBlocked", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin"];
 const code = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -75,9 +95,9 @@ const runtime = runInNewContext(`${ts.transpileModule(code, {
   solvePlayerRigFrame: () => renderInput.frame,
   drawAtomicBodyPart(context, assets, frame, appearance, partId) { context.body(partId); },
   drawPaintedUserHunterLayerV251(context, image, layer) { context.body(layer.part.slot); },
-  drawHunterHandWeapon() {}, drawHunterBeltLoadout() {}, drawHunterWristCannon() {}, drawHunterWeaponMechanisms() {},
+  drawHunterHandWeapon(context, state, loadout) { if (loadout.weaponIds.includes("whip")) context.body("tentacle-v265"); }, drawHunterBeltLoadout() {}, drawHunterWristCannon() {}, drawHunterWeaponMechanisms() {},
   drawWrappedLayerV145() {}, drawMarksV146() {},
-  selectedHandWeapon: () => null,
+  selectedHandWeapon: (loadout, active) => loadout.weaponIds[active] === "whip" ? "whip" : null,
   missionWearV146: () => 0, armorFilter: () => "none", wearFilterV146: () => "none",
   hunterNativeArmorAsset: () => ({}),
   pieceZoneColorsV148: () => null, casterZoneColorsV188: () => null,
@@ -159,6 +179,31 @@ function domPart(markup, slot, part) {
     }) };
 }
 
+function modularOwnerDepth(markup, slot, visual, modelId) {
+  const ancestors = [];
+  for (const [tag] of markup.matchAll(/<\/?span\b[^>]*>/g)) {
+    if (tag.startsWith("</")) { ancestors.pop(); continue; }
+    if (tag.includes(`data-rig-placement="${slot}"`)) {
+      const parent = [...ancestors].reverse().find(ancestor => ancestor.includes("data-modular-visual=") || ancestor.includes("data-modular-model="));
+      assert.ok(parent?.includes(`data-modular-visual="${visual.src}"`) && parent.includes(`data-modular-model="${modelId}"`),
+        `${slot}: exact native modular owner`);
+      const depth = Number(parent.match(/z-index:([-\d.]+)/)?.[1]);
+      assert.ok(Number.isInteger(depth), `${slot}: integer owner depth`);
+      return depth;
+    }
+    ancestors.push(tag);
+  }
+  assert.fail(`${slot}: native placement is missing`);
+}
+
+function domAssemblyDepth(markup, modelId) {
+  const group = markup.match(new RegExp(`<span\\b[^>]*data-modular-model="${modelId}"[^>]*>`));
+  assert.ok(group, `${modelId}: the actual assembly stacking context is present`);
+  const depth = Number(group[0].match(/z-index:([-\d.]+)/)?.[1]);
+  assert.ok(Number.isInteger(depth), `${modelId}: CSS assembly depth must be an integer`);
+  return depth;
+}
+
 test("anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit", () => {
   for (const id of models) assert.ok(m.producedArsenalById(id));
   for (const wristSide of ["front", "Left", 1, null, ["left"], { side: "left" }]) {
@@ -197,12 +242,17 @@ test("both real Viper kits use the correct forearm in DOM and both Hunt painters
       const sourceToRig = m.producedArsenalRigPlacement(f.visual).sourceToRig;
       const draws = canvas.draws.filter(draw => f.kit.parts.some(part => part.src === draw.src));
       assert.equal(draws.length, f.kit.parts.length, id);
+      assert.equal(domAssemblyDepth(f.markup, id), left ? 48 : 31, `${id}: anatomical forearm assembly depth`);
       for (const { part, matrix } of m.solveModularWeapon(f.kit, { deployment })) {
         const actual = draws.find(draw => draw.src === part.src), expected = multiply(mount, multiply(sourceToRig, matrix));
         matrixClose(actual.matrix, expected, `${id}:${pose}:${part.id}:Canvas`);
-        const dom = domPart(f.markup, `produced-wristblades-${id}-${part.id}`, part);
+        const slot = `produced-wristblades-${id}-${part.id}`;
+        const dom = domPart(f.markup, slot, part);
         matrixClose(dom.matrix, actual.matrix, `${id}:${pose}:${part.id}:DOM`);
-        assert.ok(left ? dom.z >= 48 : dom.z >= 31 && dom.z < 32, `${id}: forearm depth`);
+        assert.ok(Number.isInteger(dom.z), `${id}:${part.id}: CSS part depth must be an integer`);
+        assert.equal(dom.z, Math.round(part.z), `${id}:${part.id}: native order inside its forearm stacking context`);
+        assert.equal(dom.z, Math.round(part.z), `${id}: integer local part depth`);
+        assert.equal(modularOwnerDepth(f.markup, slot, f.visual, f.kit.modelId), left ? 48 : 31, `${id}: forearm depth`);
         assert.equal(actual.alpha, 1, `${id}: housing stays visible while retracted`);
       }
       const nativePivot = m.transformPoint(multiply(mount, sourceToRig), f.visual.pivot);
@@ -317,5 +367,22 @@ test("support calculators show zero damage at every upgrade, while Jotun keeps i
     const markup = render(entry.id);
     for (const action of ["combo de trois coups", "lourd", "aérien", "parade", "projection", "exécution", "lancer", "récupération"])
       assert.ok(markup.includes(action), `${entry.id}: ${action} exposed in the real component`);
+  }
+});
+
+test("V265 native collar tentacles draw once over the torso and below the head/front limbs", () => {
+  const c = m.CLAN_LEADER_TENTACLE_V265;
+  for (const side of ["shoulder-left", "shoulder-right"]) for (const facing of [-1, 1]) for (const pose of ["idle", "walk", "climb"]) {
+    const f = fixture(models[0], { pose, phase: .42, facing, deployment: 0 });
+    f.appearance = { ...f.appearance, producedArsenalSelections: { whip: c.modelId }, clanLeaderTentacleMountV265: side,
+      officialSelectionsV181: { [side === "shoulder-left" ? "epaule-gauche" : "epaule-droite"]:
+        side === "shoulder-left" ? c.leftShoulderReference : c.rightShoulderReference } };
+    f.loadout.weaponIds = ["whip"]; const canvas = recorder(); renderInput.frame = f.frame;
+    runtime.drawHunterLayered(canvas.context, f.state, f.loadout, f.appearance, f.assets, 1, false);
+    const events = canvas.events.filter(event => event.kind === "body").map(event => event.slot);
+    assert.equal(events.filter(slot => slot === "tentacle-v265").length, 1, "one full attachment, no later hand pass");
+    const index = events.indexOf("tentacle-v265");
+    assert.ok(index > events.indexOf("torso")); assert.ok(index < events.indexOf("head"));
+    assert.ok(index < events.indexOf("upper-arm-front"));
   }
 });

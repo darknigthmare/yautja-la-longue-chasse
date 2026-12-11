@@ -5,15 +5,15 @@
 import type { ArmorId, SaveGame, UpgradeLevel } from "../types";
 import type { SaveWriteFailure, SaveWriteResult, SaveWriteReconciliation } from "../save";
 import type { HunterPieceIdV146 } from "../hunterPiecesV146";
-import { normalizeHarvestInventoryV112, type HarvestInventoryV112 } from "./harvestInventoryV112";
+import { normalizeHarvestInventoryV112, harvestArchiveKeyV285, type HarvestInventoryV112 } from "./harvestInventoryV112";
 import { payRepairFromArchiveV146, repairCostV146, repairPieceV146 } from "./hunterCustomizationV146";
 import { quoteUpgrade } from "./arsenal";
 import { ownsFieldToolV111 } from "./fieldToolsV111";
+import { depositFieldToolServiceV1, type FieldToolServiceContextV1 } from "./fieldToolServiceV1";
 
 type ArchivedMaterialV146 = HarvestInventoryV112["archive"][number];
 
-export const forgeMaterialKeyV146 = ({ speciesId, partId }: ArchivedMaterialV146): string =>
-  JSON.stringify([speciesId, partId]);
+export const forgeMaterialKeyV146 = (entry: ArchivedMaterialV146): string => harvestArchiveKeyV285(entry);
 
 export const FORGE_COMBINED_LOTS_V146 = "combined-lots";
 
@@ -233,16 +233,19 @@ export const FORGE_FIELD_TOOL_BONE_COST_V146 = 2;
 export function planForgeToolReinforcementV146(current: SaveGame, materialKey: string | null):
   { harvest: HarvestInventoryV112; quote: ForgeRepairQuoteV146 } | null {
   const harvest = normalizeHarvestInventoryV112(current.inventory.harvestV112);
-  if (!harvest || harvest.reinforcedTool || !ownsFieldToolV111(current.inventory, "flaying-tool")) return null;
+  if (!harvest || harvest.reinforcedTool || harvest.fieldToolServiceV1 || !ownsFieldToolV111(current.inventory, "flaying-tool")) return null;
   const payment = planForgeIngredientV146(harvest.archive, "bone", FORGE_FIELD_TOOL_BONE_COST_V146, materialKey);
   if (!payment) return null;
-  return { harvest: { ...harvest, archive: payment.archive, reinforcedTool: true }, quote: payment.quote };
+  return { harvest: { ...harvest, archive: payment.archive }, quote: payment.quote };
 }
 
-export function applyHunterForgeToolReinforcementV146(current: SaveGame, expected: ForgeRepairQuoteV146): SaveGame | null {
+export function applyHunterForgeToolReinforcementV146(
+  current: SaveGame, expected: ForgeRepairQuoteV146, context:FieldToolServiceContextV1,
+): SaveGame | null {
   const plan = planForgeToolReinforcementV146(current, expected.materialKey);
   if (!plan || JSON.stringify(plan.quote) !== JSON.stringify(expected)) return null;
-  return { ...current, inventory: { ...current.inventory, harvestV112: plan.harvest } };
+  const result=depositFieldToolServiceV1(current,plan.harvest,"bone",context);
+  return result.ok?result.save:null;
 }
 
 export type HunterCustomizationCommitV146 =

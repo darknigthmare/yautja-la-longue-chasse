@@ -1,0 +1,7 @@
+{
+  "status": "not-completed",
+  "exitCode": 137,
+  "heapMiB": 3072,
+  "diagnosticsProduced": false,
+  "reason": "Process terminated by the operating system; no TypeScript compliance result."
+}

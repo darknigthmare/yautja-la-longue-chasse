@@ -15,10 +15,14 @@ on:
       - 'scripts/qa-pit-personal-appearance.mjs'
       - 'scripts/audit-yautja-color-coverage.mjs'
       - 'production/yautja-colors-20261207/*.json'
+      - 'production/yautja-colors-20261211/source-rect-v1/**'
+      - 'production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json'
+      - 'production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json'
       - 'production/yautja-colors-continuation-20261207/**'
       - 'public/**/*.json'
       - 'public/assets/user-variants/**'
       - 'public/assets/produced-arsenal/**'
+      - 'public/assets/comics/spiderman-skinner/**'
       - 'public/game/imports/v85/drive-latest/**'
       - 'public/game/assets/v113/phg/**'
       - 'public/game/assets/v12[5-9]/**'
@@ -47,10 +51,14 @@ on:
       - 'scripts/qa-pit-personal-appearance.mjs'
       - 'scripts/audit-yautja-color-coverage.mjs'
       - 'production/yautja-colors-20261207/*.json'
+      - 'production/yautja-colors-20261211/source-rect-v1/**'
+      - 'production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json'
+      - 'production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json'
       - 'production/yautja-colors-continuation-20261207/**'
       - 'public/**/*.json'
       - 'public/assets/user-variants/**'
       - 'public/assets/produced-arsenal/**'
+      - 'public/assets/comics/spiderman-skinner/**'
       - 'public/game/imports/v85/drive-latest/**'
       - 'public/game/assets/v113/phg/**'
       - 'public/game/assets/v12[5-9]/**'
@@ -105,6 +113,7 @@ jobs:
             /public/**/*.json
             /public/assets/user-variants/
             /public/assets/produced-arsenal/
+            /public/assets/comics/spiderman-skinner/
             /public/game/imports/v85/drive-latest/
             /public/game/assets/v113/phg/
             /public/game/assets/v125/phg-studies/
@@ -142,6 +151,9 @@ jobs:
             /public/game/customisation/biomasks/legacy/biomask-avp2010-serpent-alien-avp-2010-precommande/
             /public/game/customisation/biomasks/legacy/biomask-avp2010-stalker-demi-masque-avp-2010/
             /production/yautja-colors-20261207/*.json
+            /production/yautja-colors-20261211/source-rect-v1/legacy-extended-sampler.py
+            /production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json
+            /production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json
             /production/yautja-colors-continuation-20261207/**/*.json
             /production/yautja-colors-continuation-20261207/expanded-universe/
             /production/yautja-colors-continuation-20261207/phg/
@@ -161,7 +173,11 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/yautja-color-sampler"
           "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m pip install --disable-pip-version-check Pillow==13.0.0 numpy==2.3.5
       - name: Verify that all arsenal pigments still match their native PNGs
-        run: '"$RUNNER_TEMP/yautja-color-sampler/bin/python" scripts/build-yautja-arsenal-colors.py --check'
+        run: |
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m unittest discover -s tests -p test_yautja_color_source_windows.py -v
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m unittest discover -s tests -p test_yautja_arsenal_colors.py -v
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" scripts/build-yautja-arsenal-colors.py --check
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" scripts/build-yautja-color-library.py --check
       - name: Verify small coloured details and every checked-out modular source
         run: |
           "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m unittest discover -s tests -p test_yautja_extended_pigments.py -v
@@ -179,6 +195,7 @@ jobs:
             tests/hunter-color-library.test.mjs \
             tests/yautja-archive-colors.test.mjs \
             tests/yautja-arsenal-colors.test.mjs \
+            tests/yautja-color-composed-coverage.test.mjs \
             tests/yautja-extended-pigments.test.mjs \
             tests/yautja-expanded-universe-colors.test.mjs \
             tests/user-hunter-colors.test.mjs \

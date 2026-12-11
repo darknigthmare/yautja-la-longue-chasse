@@ -4,7 +4,6 @@ import { createRequire } from 'node:module';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { build } from 'esbuild';
-import ts from 'typescript';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
@@ -50,27 +49,18 @@ test('browser: the actual hunting draw path and traversal preserve the same colo
   { skip: !process.env.CHROMIUM_PATH }, async () => {
     const { chromium } = await import('playwright-core');
     const source = await readFile(resolve(root, 'app/game/HuntCanvas.tsx'), 'utf8');
-    const ast = ts.createSourceFile('HuntCanvas.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-    // Execute these actual production functions. Empty weapon/gear slots keep
-    // combat art outside this test without replacing the avatar painter.
-    const names = ['drawUserHunterInHunt', 'currentHuntFieldWorkV112', 'drawHunterHandWeapon',
-      'drawHunterBeltLoadout', 'drawHunterWristCannon', 'selectedHandWeapon'];
-    const functions = names.map(name => {
-      const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name);
-      assert.ok(node, name); return node.getText(ast);
-    }).join('\n');
+    // Export the actual painter only inside this test bundle, retaining its
+    // production imports and local helpers (equipment, clinical anatomy and
+    // field presentation). Empty weapon/gear slots still isolate body paint.
     const bundle = await build({ stdin: { resolveDir: root, loader: 'tsx', contents: `
 import React from 'react';import{createRoot}from'react-dom/client';import{flushSync}from'react-dom';
 import{HunterRigPreview}from'./app/game/HunterRigPreview';
 import{defaultSave}from'./app/game/save';
-import{selectUserHunterVariant,userHunterVariantParts,userHunterVariantLayers,retargetUserHunterRigFrame}from'./app/game/userHunterVariants';
-import{drawPaintedUserHunterLayerV251,paintedUserHunterPartV251}from'./app/game/userHunterPartCanvasV251';
-import{goldenAngelScabbardV252,drawGoldenAngelScabbardLayerV252}from'./app/game/hunterGoldenAngelScabbardV252';
-import{feralBackpackV253,feralBackpackSelectedV253,drawFeralBackpackLayerV253}from'./app/game/hunterFeralBackpackV253';
+import{selectUserHunterVariant,userHunterVariantParts}from'./app/game/userHunterVariants';
+import{paintedUserHunterPartV251}from'./app/game/userHunterPartCanvasV251';
 import{drawTraversalAvatarV246}from'./app/game/homeworldTraversalAvatarV246';
 import{solveHunterRig}from'./app/game/hunterRig';
-import{hunterWeaponIsCarried}from'./app/game/systems/huntSystems';
-${functions}
+import{drawUserHunterInHunt}from'hunt-canvas-part-paint';
 const base=defaultSave('2026-12-08T00:00:00.000Z'),ids=['observations-spiked-tail','observations-hornhead','observations-bone-crown'];
 const root=createRoot(document.getElementById('dom')),bank={hunterUserVariants:{}},empty={weaponIds:[],gearIds:[],armorId:'hunter'};
 let appearance,frame,plain;const make=id=>({...selectUserHunterVariant(base.appearance,id),piecesV146:{},chromaticsV113:undefined,skinPatternIdV146:null});
@@ -93,7 +83,15 @@ changedFromPlain(){return pixels(document.getElementById('hunt')).some((v,i)=>v!
 pattern(){return appearance.skinPatternIdV146;},
 domParity(){return userHunterVariantParts(appearance).filter(p=>!p.removable).every(part=>{const actual=document.querySelector('canvas[data-user-painted-surface-v251="ready"][data-rig-slot="user-variant-'+part.slot+'"]'),expected=paintedUserHunterPartV251(bank.hunterUserVariants[part.id],part,appearance);if(!actual||!expected)return false;const a=pixels(actual),b=pixels(expected);return a.every((v,i)=>v===b[i]);});},
 alpha(){return userHunterVariantParts(appearance).filter(p=>!p.removable).every(part=>{const image=bank.hunterUserVariants[part.id],painted=paintedUserHunterPartV251(image,part,appearance);if(!painted)return false;const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;c.getContext('2d').drawImage(image,0,0);const a=pixels(c),b=pixels(painted);return a.every((v,i)=>i%4!==3||v===b[i]);});}};
-` }, bundle: true, platform: 'browser', format: 'iife', jsx: 'automatic', write: false, logLevel: 'silent' });
+` }, bundle: true, platform: 'browser', format: 'iife', jsx: 'automatic', write: false, logLevel: 'silent',
+      loader: { '.module.css': 'empty' },
+      plugins: [{ name: 'actual-hunt-painter', setup(build) {
+        build.onResolve({ filter: /^hunt-canvas-part-paint$/ }, () => ({ path: 'HuntCanvas.tsx', namespace: 'actual-hunt-painter' }));
+        build.onLoad({ filter: /.*/, namespace: 'actual-hunt-painter' }, () => ({
+          contents: source + '\nexport { drawUserHunterInHunt };', resolveDir: resolve(root, 'app/game'), loader: 'tsx',
+        }));
+      } }],
+    });
     const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, headless: true,
       args: ['--no-sandbox', '--disable-dev-shm-usage', '--no-zygote', '--single-process', '--disable-gpu'] });
     const errors = [], missing = [], cases = [];
@@ -159,7 +157,9 @@ alpha(){return userHunterVariantParts(appearance).filter(p=>!p.removable).every(
       assert.ok(animation.articulationsMoved, 'The same painted surfaces must still follow the animated rig');
       assert.ok(animation.canvasSourcesUnchanged, 'Pose-only changes preserve already composed pixels');
       await settle();
-      const out = resolve(root, 'production/freeroam-modular-presence-20261208/continuation-v251/part-paint');
+      const out = process.env.USER_HUNTER_PART_PAINT_OUTPUT
+        ? resolve(process.env.USER_HUNTER_PART_PAINT_OUTPUT)
+        : resolve(root, 'production/freeroam-modular-presence-20261208/continuation-v251/part-paint');
       await mkdir(out, { recursive: true });
       await page.screenshot({ path: resolve(out, 'three-renderers.png') });
       assert.deepEqual(errors, []); assert.deepEqual(missing, []);

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "baseCommit": "2f00adf86d07e29bdcf4a50a9ffb60a9202c4ec2",
+  "sourceHashes": {
+    "app/dev/recent-additions.ts": "376fe8c4c5b87cf3395d346131f78447583e67402df7d4d026e57dfd107a996b",
+    "app/game/GameClient.tsx": "18bdb9e686518d46e01d8539786316d39e75d8485ec1dc75be06c27e39854e39",
+    "app/game/HuntCanvas.tsx": "eddf2d475f9d666e42cbda018b67ba9a32ac3dc781ab0a0569f473fc1828d6f6",
+    "app/game/PlanetaryExpeditionV1.module.css": "8eb14ffaab0f7a7fea094c3ef0aea49c953279d7777bf6e687f484b01b665005",
+    "app/game/PlanetaryExpeditionV1.tsx": "11db8bfba36cbaa41ea9cc7d5ecc406cc547b858f026a1e5a5f2f15f1102620a",
+    "app/game/save.ts": "365c5fae0a9e5720c485d03b3a45ab4c07b6c737f2cdad1f6e550b41dc9deaad",
+    "app/game/types.ts": "e08e26513a6324097e1ab21ecfda2986d83a3fc029e00987a619668a88c43682",
+    "app/game/PlanetaryCampCargoPanelV1.module.css": "30e201fb4caabc0807c5d0e4b55db4e220438939184e1c722ed071eb19dec892",
+    "app/game/PlanetaryCampCargoPanelV1.tsx": "5149631d0170c6a3c407a514e82ce316b9a9ee3c2ff723e240c5f8dccb928862",
+    "app/game/systems/planetaryCampCargoV1.ts": "6fd89c6520928bbcb4de672808521483840a8153afd1bc8214fccea5c6e8962a",
+    "tests/planetary-camp-cargo-v1.test.mjs": "08b3d3c825b2e5ab907afa394e0e022f55884d1d1b8f583a9cb277c3630b2998",
+    "tests/planetary-root-dispatch-v3.test.mjs": "ff97554fef8caf8cb160e94f6be567eb509c8491c9def9348572f47cb49320db",
+    "tests/browser/planetary-camp-cargo-v1.fixture.tsx": "a9de99adf7b380cc1afeb7ca02c7403c376cc587c0e4dcc138a498b862c92a32",
+    "scripts/qa-planetary-camp-cargo-browser-v1.mjs": "cf707061b807432dc4c10b711fd3ed910bb06aa450360ebc880a437185e5a1c3",
+    ".github/workflows/planetary-regressions-v2.yml": "de0ab35121f0e851aba8fe2bd820b42623a8e2ce99b7889f151b8d205229f714"
+  },
+  "tests": {
+    "cargoDomainAndActualRootCallback": {
+      "passed": 18,
+      "failed": 0,
+      "log": "cargo-domain-root.log"
+    },
+    "legacySaveAndRootDispatch": {
+      "passed": 35,
+      "failed": 0,
+      "suites": 6,
+      "log": "compatibility.log",
+      "junit": "compatibility.junit.xml"
+    },
+    "totalDistinctPassed": 53
+  },
+  "browser": {
+    "status": "passed",
+    "passedChecks": 106,
+    "inputHashes": 885,
+    "changedInputs": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "missingAssets": [],
+    "requestFailures": [],
+    "screenshotCount": 9,
+    "report": "browser/report.json",
+    "chromium": "158.0.8127.0",
+    "binaryProvider": "@sparticuz/chromium@158.0.1 isolated QA installation; project dependencies unchanged",
+    "lifecycle": "native trusted blur/focus; declared synthetic pagehide; see browser observations"
+  },
+  "localLimitations": {
+    "fullTypecheck": "V8 out of memory at 2048 MiB; exit134; no success claimed",
+    "lintWithGameClientAndHuntCanvas": "V8 out of memory at 1536 MiB; exit134; original log retained"
+  },
+  "reviewedScreenshots": [
+    "browser/05-mobile-confirmed-stock-top.png",
+    "browser/02-camp-physically-reached.png",
+    "browser/08-other-route-shared-camp.png"
+  ],
+  "scope": [
+    "isolated React host with production dossier/native canvas/writer",
+    "actual GameClient callbacks executed separately through AST extraction",
+    "native physical extraction in domain suite",
+    "not full GameClient navigation, production Next build or human art approval"
+  ],
+  "remoteQualification": "new source not yet published at local evidence capture; historic CI audit belongs to71c55f15",
+  "boundedLint": {
+    "exitCode": 0,
+    "status": "passed",
+    "fileCount": 10,
+    "warnings": 0,
+    "log": "lint-bounded.log",
+    "excludedLargeComponents": [
+      "app/game/GameClient.tsx",
+      "app/game/HuntCanvas.tsx"
+    ]
+  }
+}

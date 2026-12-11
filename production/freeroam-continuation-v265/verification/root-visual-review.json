@@ -1,0 +1,43 @@
+{
+  "reviewer": "assistant",
+  "humanArtCertification": false,
+  "findings": [
+    "Two final Canopy views distinguish the parked flight instruction from the carried instruction. The pickup target shows the actual carry button and clears after lifting.",
+    "Two native-save Garage preflight views keep the reference while distinguishing a free back from the named field-pack blocker; departure remains available.",
+    "Four independent Clan Leader views (Classic both sides, Young right climb, Hornhead left idle) retain the complete chain and torso contact without armor or an invented receiver. All sixteen shoulder captures are also reviewed in the sublot visual receipt."
+  ],
+  "captures": [
+    {
+      "path": "production/freeroam-continuation-v265/canopy-equipment/ui/2026-12-11T00-59-56.279Z/01-pickup-command.jpg",
+      "sha256": "fa444b744680a4bbf350550dba7df43d9b44324060893ceda1c26e6fe742aabf"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/canopy-equipment/ui/2026-12-11T00-59-56.279Z/02-carried-guidance.jpg",
+      "sha256": "4953ea6067b2385b81b723c1dfdff808901de6485c0ac6c85a6b3e6f5a976530"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-59-29.659Z/06-canopy-remembered-reference.jpg",
+      "sha256": "af9b89a27da0b2ba532a17363c86401bd058d29333b94dfd0e834ec607e32a98"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/utility-availability/attempts/2026-12-11T00-59-29.659Z/07-canopy-equipped-pack.jpg",
+      "sha256": "b3cc4f75a6ad77caf293e5606c28190bb63a104118a0560fbb3c8ad8eb7aa928"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/classic-shoulder-left-idle-1.jpg",
+      "sha256": "263e46f3b6db4a8e15b8f6dfbea18c8f35670b2608323bcd9b1fb3a68734946f"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/classic-shoulder-right-idle--1.jpg",
+      "sha256": "2e6aa689fd066cd53c1699b37a4ab59ae16c786dd41ee66a5520d7c2bf288d02"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/young-shoulder-right-climb--1.jpg",
+      "sha256": "3bb933b39bda050d7e8df2a8794b01e24a84f2b96eb1fb17e3b5763e6384a574"
+    },
+    {
+      "path": "production/freeroam-continuation-v265/clan-leader-shoulder/browser/attempts/2026-12-11T00-57-16-278Z/hornhead-life-and-death-shoulder-left-idle-1.jpg",
+      "sha256": "b47dc9fddde81694eb0e68cd0744fff54fe2327b5d1eb05ca1650de5d3b20c6a"
+    }
+  ]
+}

@@ -12,6 +12,9 @@ const mimicryReferences = qa.load('app/game/systems/mimicrySaveReferencesV276.ts
 const bridge = qa.load('app/game/huntSupportCampaignV2.ts');
 const fieldSupply = qa.load('app/game/systems/fieldSupplyV3.ts');
 const fieldCampaign = qa.load('app/game/fieldSupplyCampaignV3.ts');
+const biomaskCampaign = qa.load('app/game/systems/biomaskCampaignV2.ts');
+const biomaskBridge = qa.load('app/game/biomaskCampaignBridgeV2.ts');
+const biomaskIdentity = qa.load('app/game/systems/biomaskIdentityV2.ts');
 const arsenal = qa.load('app/game/systems/arsenal.ts');
 const active = qa.load('app/game/systems/activeHuntSave.ts');
 const exploration = qa.load('app/game/systems/explorationProgress.ts');
@@ -142,8 +145,16 @@ test('verified returns preserve worn reserves across a new departure and a renew
   }).ok, false, 'a repeated callback cannot replace the original outcome');
 });
 
-function client(kind = FALCONER, withSupplies = false) {
+function client(kind = FALCONER, withSupplies = false, withBiomask = false) {
   const f = departure(kind, withSupplies), data = new Map(), writes = [], clears = [], publications = [], toasts = [], capturePendingStates = [];
+  if (withBiomask) {
+    // A separate current-departure scenario. Existing legacy fixtures keep
+    // their original absence of both a mask ledger and a mask contract.
+    const mask = biomaskBridge.prepareCampaignBiomaskV2(f.save, f.flight.lease.runId, 'jungle-vey', f.save.appearance);
+    assert.equal(mask.ok, true, mask.message);
+    f.save.biomaskCampaignV2 = mask.state;
+    f.configuration = { ...f.configuration, biomaskFlightV2: mask.flight, biomaskAppearanceV2: copy(f.save.appearance) };
+  }
   const disk = {
     failCampaign: false, failClear: false, uncertain: false, denyReadback: false,
     get length() { return data.size; }, key: i => [...data.keys()][i] ?? null,
@@ -162,7 +173,11 @@ function client(kind = FALCONER, withSupplies = false) {
     configuration: f.configuration, snapshot: { ...checkpoint(f), checksum: 'corrupted' }, retryCheckpoint: null }, { storage: disk });
   assert.equal(sidecar.persisted, true, sidecar.failure);
   const env = {
-    ...bridge, ...fieldCampaign, ...mimicryReferences, isExplorationMission: exploration.isExplorationMission, confirmedMainlineYearV1,
+    ...bridge, ...fieldCampaign, ...biomaskCampaign, ...biomaskBridge, ...biomaskIdentity, ...mimicryReferences,
+    forfeitFieldSupplySortieV3: fieldSupply.forfeitFieldSupplySortieV3,
+    isFieldSupplyFlightV3: fieldSupply.isFieldSupplyFlightV3, restoreFieldSupplyV3: fieldSupply.restoreFieldSupplyV3,
+    normalizeHunterAppearanceV146: saves.normalizeHunterAppearanceV146,
+    isExplorationMission: exploration.isExplorationMission, confirmedMainlineYearV1,
     entry: { ownerCreatedAt: stored.save.createdAt }, mimicryWriteAttemptRefV276: { current: null },
     sessionAliveRef: { current: true }, saveRef: { current: stored.save }, activeHuntWriteFailureRef: { current: null },
     activeHuntSessionRef: { current: { ...sidecar.save, lastPersisted: sidecar.save, lastAttempted: sidecar.save } },
@@ -182,6 +197,8 @@ function client(kind = FALCONER, withSupplies = false) {
     clearActiveHuntSave: options => active.clearActiveHuntSave({ ...options, storage: disk }),
     clearHuntSession: () => assert.fail('managed corruption must offer a choice before any automatic deletion'),
   };
+  env.isJsonObject = native('isJsonObject', env);
+  env.legacyHuntBiomaskIdentityV2 = native('legacyHuntBiomaskIdentityV2', env);
   env.explorationWriteFailure = native('explorationWriteFailure', env);
   env.trackReserveCaptureWriteV1 = native('trackReserveCaptureWriteV1', env);
   env.reconcileMimicryAttemptV276 = native('reconcileMimicryAttemptV276', env);
@@ -196,8 +213,25 @@ function client(kind = FALCONER, withSupplies = false) {
   };
 }
 
+function assertNoBiomaskCreated(c) {
+  for (const save of [c.env.saveRef.current, JSON.parse(c.data.get(saves.SAVE_STORAGE_KEY)), ...c.writes]) {
+    assert.equal(Object.hasOwn(save, 'biomaskCampaignV2'), false,
+      'an untracked legacy mask must remain absent in memory and every persisted campaign');
+  }
+}
+function assertRefusedUnchanged(c, operation, label) {
+  const before = [...c.data], memory = JSON.stringify(c.env.saveRef.current);
+  const writes = c.writes.length, clears = c.clears.length;
+  assert.equal(operation(), false, label);
+  assert.deepEqual([...c.data], before, label + ': exact campaign and sidecar bytes remain');
+  assert.equal(JSON.stringify(c.env.saveRef.current), memory, label + ': live campaign remains');
+  assert.equal(c.writes.length, writes, label + ': no campaign write');
+  assert.equal(c.clears.length, clears, label + ': no sidecar retirement');
+}
+
 test('the actual invalid-resume callback offers a choice, then saves loss before deleting its sidecar', () => {
   const c = client(ANIMAL), original = c.data.get(active.ACTIVE_HUNT_STORAGE_KEY);
+  assertNoBiomaskCreated(c);
   c.reject(); assert.ok(c.env.unreadableHuntRecoveryV2);
   assert.equal(c.writes.length, 0); assert.equal(c.clears.length, 0);
   assert.equal(c.data.get(active.ACTIVE_HUNT_STORAGE_KEY), original);
@@ -208,6 +242,11 @@ test('the actual invalid-resume callback offers a choice, then saves loss before
   assert.equal(c.data.has(active.ACTIVE_HUNT_STORAGE_KEY), false);
   assert.equal(c.env.activeHuntSessionRef.current, null); assert.equal(c.env.unreadableHuntRecoveryV2, null);
   assert.equal(c.env.screen, 'title');
+  assertNoBiomaskCreated(c);
+  const settled = [...c.data];
+  assert.equal(c.confirm(), false, 'a consumed confirmation cannot repeat its loss');
+  assert.deepEqual([...c.data], settled);
+  assert.equal(c.writes.length, 1);
 });
 
 test('keeping an unreadable reprise preserves its exact bytes and returns to the title without mutations', () => {
@@ -224,6 +263,7 @@ test('a failed or uncertain campaign write cannot erase the hunt and retries wit
     assert.equal(c.confirm(), false);
     assert.deepEqual(c.env.saveRef.current, before);
     assert.equal(c.clears.length, 0); assert.ok(c.data.has(active.ACTIVE_HUNT_STORAGE_KEY));
+    assertNoBiomaskCreated(c);
     c.disk[mode] = false;
     assert.equal(c.confirm(), true);
     assert.equal(c.writes.length, 1);
@@ -233,6 +273,7 @@ test('a failed or uncertain campaign write cannot erase the hunt and retries wit
     assert.equal(c.env.saveRef.current.fieldSupplyV3.supplies['wolf-trace-syringe'], 0);
     assert.equal(c.env.saveRef.current.fieldSupplyV3.supplies['wolf-cleaner'], 2);
     assert.equal(c.env.saveRef.current.profile.clanMarks, 100);
+    assertNoBiomaskCreated(c);
   }
 });
 
@@ -271,8 +312,185 @@ test('a sidecar deletion failure leaves a repeatable closure and never applies i
   assert.equal(c.confirm(), false); assert.equal(c.writes.length, 1);
   const returned = copy(c.env.saveRef.current.supportFacilitiesV2);
   assert.ok(c.data.has(active.ACTIVE_HUNT_STORAGE_KEY));
+  assertNoBiomaskCreated(c);
   c.disk.failClear = false; assert.equal(c.confirm(), true);
   assert.equal(c.writes.length, 1); assert.deepEqual(c.env.saveRef.current.supportFacilitiesV2, returned);
+  assertNoBiomaskCreated(c);
+});
+
+test('a failed sidecar deletion preserves the already forfeited support and supplies without another write', () => {
+  const c = client(FALCONER, true); c.reject(); c.disk.failClear = true;
+  assert.equal(c.confirm(), false); assert.equal(c.writes.length, 1);
+  const settled = copy(c.env.saveRef.current);
+  assert.equal(settled.fieldSupplyV3.lastReturn.forfeited, true);
+  assert.equal(settled.fieldSupplyV3.activeSortie, null);
+  assertNoBiomaskCreated(c);
+  c.disk.failClear = false;
+  assert.equal(c.confirm(), true); assert.equal(c.writes.length, 1);
+  assert.deepEqual(c.env.saveRef.current, settled);
+  assert.deepEqual(JSON.parse(c.data.get(saves.SAVE_STORAGE_KEY)), settled);
+  assert.equal(c.data.has(active.ACTIVE_HUNT_STORAGE_KEY), false);
+  assertNoBiomaskCreated(c);
+});
+
+test('a different pending transaction is retained instead of being flushed or replaced by legacy renouncement', () => {
+  const c = client(); c.reject(); c.disk.failCampaign = true;
+  assert.equal(c.env.persistSocialProgress({ profile: { ...c.env.saveRef.current.profile, honor: 7 } }), false);
+  const pending = c.env.pendingSocialWriteRef.current; assert.ok(pending);
+  c.disk.failCampaign = false;
+  assertRefusedUnchanged(c, c.confirm, 'different pending progression');
+  assert.equal(c.env.pendingSocialWriteRef.current, pending);
+  assertNoBiomaskCreated(c);
+});
+
+test('a retirement with no campaign patch cannot authorize clearing an unconfirmed pending write', () => {
+  const c = client();
+  const retire = () => c.env.retireArrivalRecovery(c.env.activeHuntSessionRef.current, false);
+  assert.equal(retire(), true, 'the existing no-op remains available with no pending transaction');
+  assert.equal(c.writes.length, 0); assert.equal(c.clears.length, 0);
+  c.disk.failCampaign = true;
+  assert.equal(c.env.persistSocialProgress({ profile: { ...c.env.saveRef.current.profile, honor: 7 } }), false);
+  const pending = c.env.pendingSocialWriteRef.current; assert.ok(pending);
+  c.disk.failCampaign = false;
+  assertRefusedUnchanged(c, retire, 'no-op retirement with an unconfirmed progression');
+  assert.equal(c.env.pendingSocialWriteRef.current, pending);
+  assertNoBiomaskCreated(c);
+});
+
+test('a current biomask renouncement retries its exact quota or uncertain write without becoming permanently blocked', () => {
+  for (const mode of ['failCampaign', 'uncertain']) {
+    const c = client(WITCH, true, true), before = copy(c.env.saveRef.current);
+    assert.ok(before.biomaskCampaignV2.activeSortie);
+    c.reject(); assert.ok(c.env.unreadableHuntRecoveryV2.biomaskRunIdV2);
+    c.disk[mode] = true;
+    assert.equal(c.confirm(), false);
+    assert.deepEqual(c.env.saveRef.current, before);
+    assert.ok(c.env.pendingSocialWriteRef.current);
+    assert.equal(c.clears.length, 0);
+    c.disk[mode] = false;
+    assert.equal(c.confirm(), true); assert.equal(c.writes.length, 1);
+    assert.equal(c.env.pendingSocialWriteRef.current, null);
+    const settled = c.env.saveRef.current;
+    assert.equal(settled.biomaskCampaignV2.activeSortie, null);
+    assert.equal(settled.biomaskCampaignV2.lastReturn.forfeited, true);
+    assert.equal(settled.biomaskCampaignV2.lastReturn.report.lease.runId,
+      before.biomaskCampaignV2.activeSortie.flight.lease.runId);
+    assert.deepEqual(settled.biomaskCampaignV2.pieces, before.biomaskCampaignV2.pieces,
+      'unreadable sidecar abandonment preserves the last campaign-confirmed mask without inventing damage or loss');
+    assert.equal(settled.fieldSupplyV3.lastReturn.forfeited, true);
+    assert.equal(c.data.has(active.ACTIVE_HUNT_STORAGE_KEY), false);
+  }
+});
+
+test('a matching legacy loss receipt keeps read refusals and a replacement campaign protected', () => {
+  for (const mode of ['unreadable', 'foreign-owner']) {
+    const c = client(WITCH, true); c.reject(); c.disk.failCampaign = true;
+    assert.equal(c.confirm(), false);
+    const pending = c.env.pendingSocialWriteRef.current; assert.ok(pending);
+    c.disk.failCampaign = false;
+    if (mode === 'unreadable') c.disk.denyReadback = true;
+    else c.data.set(saves.SAVE_STORAGE_KEY, JSON.stringify(saves.defaultSave('2026-12-08T15:00:00.000Z')));
+    assertRefusedUnchanged(c, c.confirm, mode + ' while the exact loss receipt is pending');
+    assert.equal(c.env.pendingSocialWriteRef.current, pending);
+    assertNoBiomaskCreated(c);
+    if (mode === 'unreadable') {
+      assert.equal(c.confirm(), true); assert.equal(c.writes.length, 1);
+      assertNoBiomaskCreated(c);
+    }
+  }
+});
+
+test('the repeated cleanup verifies the fresh sidecar owner and both actual resource receipts', () => {
+  for (const changed of ['owner', 'support-receipt', 'supply-receipt']) {
+    const c = client(FALCONER, true); c.reject(); c.disk.failClear = true;
+    assert.equal(c.confirm(), false); assert.equal(c.writes.length, 1);
+    c.disk.failClear = false;
+    if (changed === 'owner') {
+      const sidecar = active.loadActiveHuntSave({ storage: c.disk }).save;
+      c.data.set(active.ACTIVE_HUNT_STORAGE_KEY, JSON.stringify({ ...sidecar, ownerSaveCreatedAt: '2026-12-08T16:00:00.000Z' }));
+    } else {
+      const replacement = copy(c.env.saveRef.current);
+      const lease = changed === 'support-receipt' ? replacement.supportFacilitiesV2.lastReturn.lease
+        : replacement.fieldSupplyV3.lastReturn.report.lease;
+      lease.runId = 'different-return';
+      c.env.saveRef.current = replacement;
+      c.data.set(saves.SAVE_STORAGE_KEY, JSON.stringify(replacement));
+    }
+    assertRefusedUnchanged(c, c.confirm, changed + ' after the original loss was confirmed');
+    assertNoBiomaskCreated(c);
+  }
+});
+
+test('legacy renouncement never bypasses a biomask ledger that appears after consent, including invalid data', () => {
+  const empty = biomaskCampaign.initializeBiomaskCampaignV2(undefined, OWNER);
+  assert.equal(empty.ok, true);
+  const registered = biomaskCampaign.registerBiomaskPieceV2(empty.state,
+    { ownerCreatedAt: OWNER, expectedRevision: empty.state.revision, maskId: 'jungle-hunter' });
+  assert.equal(registered.ok, true);
+  for (const [label, ledger] of [['valid empty ledger', empty.state], ['registered piece', registered.state],
+    ['null ledger', null], ['malformed ledger', {}], ['future ledger', { ...empty.state, version: 3 }]]) {
+    const c = client(); c.reject(); assert.ok(c.env.unreadableHuntRecoveryV2);
+    // Model newly observed or malformed data after consent; the actual callbacks
+    // must retain it rather than normalize it into the legacy absence case.
+    c.env.saveRef.current = { ...c.env.saveRef.current, biomaskCampaignV2: copy(ledger) };
+    c.data.set(saves.SAVE_STORAGE_KEY, JSON.stringify(c.env.saveRef.current));
+    assertRefusedUnchanged(c, c.confirm, label);
+  }
+});
+
+test('legacy renouncement never bypasses a present or invalid biomask contract in the current sidecar', () => {
+  const actual = biomaskBridge.prepareCampaignBiomaskV2(saves.defaultSave(OWNER),
+    'separate-mask-departure', 'jungle-vey', saves.defaultSave(OWNER).appearance);
+  assert.equal(actual.ok, true);
+  for (const [label, contract] of [['valid orphan contract', actual.flight], ['null contract', null],
+    ['malformed contract', {}], ['wrong contract type', 'unreadable']]) {
+    const c = client(); c.reject(); assert.ok(c.env.unreadableHuntRecoveryV2);
+    const sidecar = active.loadActiveHuntSave({ storage: c.disk }).save;
+    // This is an adverse replacement, not a fabricated departure for the
+    // successful legacy fixture. The original corrupt checksum remains intact.
+    c.data.set(active.ACTIVE_HUNT_STORAGE_KEY, JSON.stringify({ ...sidecar,
+      configuration: { ...sidecar.configuration, biomaskFlightV2: contract } }));
+    assertRefusedUnchanged(c, c.confirm, label);
+    assertNoBiomaskCreated(c);
+  }
+});
+
+test('ordinary retirement and terminal reports cannot use the legacy renouncement exception', () => {
+  const ordinary = client();
+  assertRefusedUnchanged(ordinary, () => ordinary.env.retireArrivalRecovery(
+    ordinary.env.activeHuntSessionRef.current, true), 'ordinary retirement without consent');
+  for (const [field, value] of [['supportReport', null], ['fieldSupplyReport', null], ['biomaskReportV2', null],
+    ['biomaskReportV2', {}], ['supportReport', 'actual']]) {
+    const c = client(); c.reject(); assert.ok(c.env.unreadableHuntRecoveryV2);
+    const report = value === 'actual'
+      ? { lease: c.f.flight.lease, outcome: 'failed', scout: c.f.flight.scoutsV1[FALCONER] } : value;
+    assertRefusedUnchanged(c, () => c.env.retireArrivalRecovery(c.env.activeHuntSessionRef.current, true,
+      { renounce: c.env.unreadableHuntRecoveryV2, [field]: report }), field + ':' + String(value));
+    assertNoBiomaskCreated(c);
+  }
+});
+
+test('legacy renouncement preserves a missing or invalid configuration instead of treating it as an empty contract', () => {
+  for (const [label, configuration] of [['missing', undefined], ['null', null], ['array', []]]) {
+    const c = client(); c.reject(); assert.ok(c.env.unreadableHuntRecoveryV2);
+    const sidecar = active.loadActiveHuntSave({ storage: c.disk }).save;
+    c.data.set(active.ACTIVE_HUNT_STORAGE_KEY, JSON.stringify({ ...sidecar, configuration }));
+    assertRefusedUnchanged(c, c.confirm, label + ' configuration');
+    assertNoBiomaskCreated(c);
+  }
+});
+
+test('legacy renouncement cannot settle a replaced owner even when run and sequence match the consent', () => {
+  const c = client(); c.reject(); assert.ok(c.env.unreadableHuntRecoveryV2);
+  const sidecar = active.loadActiveHuntSave({ storage: c.disk }).save;
+  const foreign = { ...sidecar, ownerSaveCreatedAt: '2026-12-08T14:00:00.000Z' };
+  c.data.set(active.ACTIVE_HUNT_STORAGE_KEY, JSON.stringify(foreign));
+  const observed = active.loadActiveHuntSave({ storage: c.disk });
+  assert.equal(observed.failure, null, 'the sidecar is readable but belongs to another campaign');
+  assert.equal(observed.save.runId, sidecar.runId);
+  assert.equal(observed.save.sequence, sidecar.sequence);
+  assertRefusedUnchanged(c, c.confirm, 'foreign owner with otherwise matching consent');
+  assertNoBiomaskCreated(c);
 });
 
 test('a confirmation from an old browser run cannot retire or erase a newly claimed hunt', () => {

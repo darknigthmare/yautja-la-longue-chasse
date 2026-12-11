@@ -1,0 +1,190 @@
+✖ natural recording completion releases a speaker before its simulation deadline without replaying its serial (2.992417ms)
+✖ a finished preview clears its status and one new click starts the same recording again (0.641141ms)
+✖ a click between native ended and the next render starts replay; a click on a live preview still stops it (0.346169ms)
+✔ completion of a retired source cannot end a newer preview or a world speaker (0.641522ms)
+✖ native cancellation ends preview state even when its presentation deadline has not elapsed (0.365558ms)
+✖ an observed audio interruption cancels the recording and cannot resume it after unlock (0.465338ms)
+✖ Yautja receipt survives partial layer endings and ends with the final native source (1.56765ms)
+✖ an ended high-priority vocal no longer blocks a fresh cue, while live layers retain their priority (3.535882ms)
+✖ lost-graph receipts cancel their actual sources without an obsolete receipt silencing its replacement (1.384626ms)
+✔ legacy recorded ports retain the bounded deadline when native liveness is unavailable (0.480751ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 2
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.268215
+
+✖ failing tests:
+
+test at tests/mimicry-lifecycle-v279.test.mjs:57:1
+✖ natural recording completion releases a speaker before its simulation deadline without replaying its serial (2.992417ms)
+  AssertionError [ERR_ASSERTION]: the completed native source is no longer an active speaker
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/mimicry-lifecycle-v279.test.mjs:62:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mimicry-lifecycle-v279.test.mjs:70:1
+✖ a finished preview clears its status and one new click starts the same recording again (0.641141ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'playing' !== 'idle'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/mimicry-lifecycle-v279.test.mjs:74:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'playing',
+    expected: 'idle',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mimicry-lifecycle-v279.test.mjs:80:1
+✖ a click between native ended and the next render starts replay; a click on a live preview still stops it (0.346169ms)
+  AssertionError [ERR_ASSERTION]: no animation-frame race requires two clicks
+  
+  'idle' !== 'playing'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/mimicry-lifecycle-v279.test.mjs:84:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'idle',
+    expected: 'playing',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mimicry-lifecycle-v279.test.mjs:108:1
+✖ native cancellation ends preview state even when its presentation deadline has not elapsed (0.365558ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'playing' !== 'idle'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/mimicry-lifecycle-v279.test.mjs:112:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'playing',
+    expected: 'idle',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mimicry-lifecycle-v279.test.mjs:119:1
+✖ an observed audio interruption cancels the recording and cannot resume it after unlock (0.465338ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'playing' !== 'idle'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/mimicry-lifecycle-v279.test.mjs:124:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'playing',
+    expected: 'idle',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mimicry-lifecycle-v279.test.mjs:136:1
+✖ Yautja receipt survives partial layer endings and ends with the final native source (1.56765ms)
+  AssertionError [ERR_ASSERTION]: preset duration cannot keep a receipt alive without a source
+  + actual - expected
+  
+  + 0.6999999999999993
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/mimicry-lifecycle-v279.test.mjs:143:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0.6999999999999993,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/mimicry-lifecycle-v279.test.mjs:149:1
+✖ an ended high-priority vocal no longer blocks a fresh cue, while live layers retain their priority (3.535882ms)
+  AssertionError [ERR_ASSERTION]: all roar layers ended before the 2.1 s preset boundary
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/mimicry-lifecycle-v279.test.mjs:155:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/mimicry-lifecycle-v279.test.mjs:160:1
+✖ lost-graph receipts cancel their actual sources without an obsolete receipt silencing its replacement (1.384626ms)
+  AssertionError [ERR_ASSERTION]: invalid receipt cannot leave suspended sources for a later replay
+      at TestContext.<anonymous> (file:///workspace/scratch/56ef028fbb44/yautja-vocalisations/tests/mimicry-lifecycle-v279.test.mjs:167:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

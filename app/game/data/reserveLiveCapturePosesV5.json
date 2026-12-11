@@ -1,0 +1,247 @@
+{
+  "version": 5,
+  "sourceCommit": "c1895947d6bd14afdb6126fe999bf6544f574d1d",
+  "identityBinding": "Exact existing sprite path; aliases only when the Git blob is identical.",
+  "entries": [
+    {
+      "id": "colonial-marine",
+      "sourceSprites": [
+        "/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png"
+      ],
+      "sourceReference": "public/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png",
+      "sourceSha256": "ee0549e4e4c97c4a9ec625069a785f3300313a99b12adbc275d46619ddacdb22",
+      "spriteSha256": "8edde9801ddf2d0007951234261511ea8fc19038715a8aa939929595859abda2",
+      "poses": {
+        "restrained": {
+          "src": "/game/reserve-v5/poses/colonial-marine-live-capture.png",
+          "sourceWidth": 1536,
+          "sourceHeight": 1024,
+          "rect": [
+            193,
+            349,
+            427,
+            495
+          ],
+          "pivot": [
+            219.5,
+            479
+          ],
+          "referenceBodyWidth": 768,
+          "referenceBodyHeight": 576
+        },
+        "stasis": {
+          "src": "/game/reserve-v5/poses/colonial-marine-live-capture.png",
+          "sourceWidth": 1536,
+          "sourceHeight": 1024,
+          "rect": [
+            961,
+            349,
+            427,
+            495
+          ],
+          "pivot": [
+            178.0,
+            479
+          ],
+          "referenceBodyWidth": 768,
+          "referenceBodyHeight": 576
+        }
+      },
+      "productionStatus": "generated-integrating",
+      "artisticStatus": "human-review-pending",
+      "canonicalFidelity": "not-certified"
+    },
+    {
+      "id": "bad-blood-netmaster",
+      "sourceSprites": [
+        "/game/sprites/v7/enemies/humanoid-badblood/bad-blood-netmaster-sheet.png"
+      ],
+      "sourceReference": "public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-netmaster-sheet.png",
+      "sourceSha256": "3adcabb21e249da325e47409072e9b666ee00ca48d0eba48b87f8c1e0044fc6d",
+      "spriteSha256": "5ab57078404b22bf6388c2c8ac4251af9b43fdc21870a8b6561e7b9296df7d59",
+      "poses": {
+        "restrained": {
+          "src": "/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+          "sourceWidth": 1536,
+          "sourceHeight": 1024,
+          "rect": [
+            150,
+            308,
+            512,
+            525
+          ],
+          "pivot": [
+            256.0,
+            509
+          ],
+          "referenceBodyWidth": 768,
+          "referenceBodyHeight": 576
+        },
+        "stasis": {
+          "src": "/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+          "sourceWidth": 1536,
+          "sourceHeight": 1024,
+          "rect": [
+            918,
+            308,
+            512,
+            525
+          ],
+          "pivot": [
+            236.5,
+            500
+          ],
+          "referenceBodyWidth": 768,
+          "referenceBodyHeight": 576
+        }
+      },
+      "productionStatus": "generated-integrating",
+      "artisticStatus": "human-review-pending",
+      "canonicalFidelity": "not-certified"
+    },
+    {
+      "id": "hell-hound-stalker",
+      "sourceSprites": [
+        "/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png"
+      ],
+      "sourceReference": "public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png",
+      "sourceSha256": "fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204",
+      "spriteSha256": "b688dde0f411d1b278560919bc40adb5f737d67ae9e263bd08e441f1ef2c0f82",
+      "poses": {
+        "restrained": {
+          "src": "/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+          "sourceWidth": 1536,
+          "sourceHeight": 1024,
+          "rect": [
+            79,
+            486,
+            651,
+            337
+          ],
+          "pivot": [
+            325.5,
+            321
+          ],
+          "referenceBodyWidth": 768,
+          "referenceBodyHeight": 576
+        },
+        "stasis": {
+          "src": "/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+          "sourceWidth": 1536,
+          "sourceHeight": 1024,
+          "rect": [
+            847,
+            486,
+            651,
+            337
+          ],
+          "pivot": [
+            354.5,
+            311
+          ],
+          "referenceBodyWidth": 768,
+          "referenceBodyHeight": 576
+        }
+      },
+      "productionStatus": "generated-integrating",
+      "artisticStatus": "human-review-pending",
+      "canonicalFidelity": "not-certified"
+    },
+    {
+      "id": "river-ghost-brute",
+      "sourceSprites": [
+        "/game/sprites/v7/enemies/fauna/river-ghost-brute-sheet.png"
+      ],
+      "sourceReference": "public/game/sprites/v7/enemies/fauna/river-ghost-brute-sheet.png",
+      "sourceSha256": "0e73ab40e6d1bc57e22c61c6e4054c8e30211a2632ab889a815ce82bf038320e",
+      "spriteSha256": "4f9b66a740d9686c8c7d7c671be6403d21d9e1fbc3b9fde7cc428472afaf78d8",
+      "poses": {
+        "restrained": {
+          "src": "/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+          "sourceWidth": 1536,
+          "sourceHeight": 1024,
+          "rect": [
+            128,
+            303,
+            510,
+            529
+          ],
+          "pivot": [
+            255.0,
+            511
+          ],
+          "referenceBodyWidth": 768,
+          "referenceBodyHeight": 576
+        },
+        "stasis": {
+          "src": "/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+          "sourceWidth": 1536,
+          "sourceHeight": 1024,
+          "rect": [
+            896,
+            303,
+            510,
+            529
+          ],
+          "pivot": [
+            258.0,
+            513
+          ],
+          "referenceBodyWidth": 768,
+          "referenceBodyHeight": 576
+        }
+      },
+      "productionStatus": "generated-integrating",
+      "artisticStatus": "human-review-pending",
+      "canonicalFidelity": "not-certified"
+    },
+    {
+      "id": "xeno-drone",
+      "sourceSprites": [
+        "/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png"
+      ],
+      "sourceReference": "public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png",
+      "sourceSha256": "5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9",
+      "spriteSha256": "0d3861a0d069269e740ab87b2201b50ef32959ddcc33bbb769f28fc8909fbb49",
+      "poses": {
+        "restrained": {
+          "src": "/game/reserve-v5/poses/xeno-drone-live-capture.png",
+          "sourceWidth": 1536,
+          "sourceHeight": 1024,
+          "rect": [
+            160,
+            370,
+            560,
+            398
+          ],
+          "pivot": [
+            280.0,
+            382
+          ],
+          "referenceBodyWidth": 768,
+          "referenceBodyHeight": 576
+        },
+        "stasis": {
+          "src": "/game/reserve-v5/poses/xeno-drone-live-capture.png",
+          "sourceWidth": 1536,
+          "sourceHeight": 1024,
+          "rect": [
+            928,
+            370,
+            560,
+            398
+          ],
+          "pivot": [
+            229.0,
+            382
+          ],
+          "referenceBodyWidth": 768,
+          "referenceBodyHeight": 576
+        }
+      },
+      "productionStatus": "generated-integrating",
+      "artisticStatus": "human-review-pending",
+      "canonicalFidelity": "not-certified"
+    }
+  ]
+}

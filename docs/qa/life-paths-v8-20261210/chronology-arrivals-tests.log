@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: many engaged and cancelled departures followed by one arrival do not skip film eras
+ok 1 - many engaged and cancelled departures followed by one arrival do not skip film eras
+  ---
+  duration_ms: 32.710805
+  type: 'test'
+  ...
+# Subtest: native return piloting and cancellation never count as completed arrivals
+ok 2 - native return piloting and cancellation never count as completed arrivals
+  ---
+  duration_ms: 8.963513
+  type: 'test'
+  ...
+# Subtest: the durable clock survives more than 64 detailed receipts, reloads and interleaved cancelled routes
+ok 3 - the durable clock survives more than 64 detailed receipts, reloads and interleaved cancelled routes
+  ---
+  duration_ms: 463.757443
+  type: 'test'
+  ...
+# Subtest: legacy calendars and sparse historical receipts stay byte-for-byte unchanged on read
+ok 4 - legacy calendars and sparse historical receipts stay byte-for-byte unchanged on read
+  ---
+  duration_ms: 2.239624
+  type: 'test'
+  ...
+# Subtest: legacy migration preserves the reached calendar without counting discarded cancelled trip numbers
+ok 5 - legacy migration preserves the reached calendar without counting discarded cancelled trip numbers
+  ---
+  duration_ms: 7.763424
+  type: 'test'
+  ...
+# Subtest: a voyage already pending in a legacy archive adds exactly one arrival after lazy migration
+ok 6 - a voyage already pending in a legacy archive adds exactly one arrival after lazy migration
+  ---
+  duration_ms: 1.144003
+  type: 'test'
+  ...
+# Subtest: a pending legacy voyage may be cancelled or returned without granting its arrival
+ok 7 - a pending legacy voyage may be cancelled or returned without granting its arrival
+  ---
+  duration_ms: 0.929722
+  type: 'test'
+  ...
+# Subtest: rejected commands and a replayed arrival neither install a clock nor increment it
+ok 8 - rejected commands and a replayed arrival neither install a clock nor increment it
+  ---
+  duration_ms: 0.811795
+  type: 'test'
+  ...
+# Subtest: clock owner, schema, version and most recent actual arrival are validated strictly
+ok 9 - clock owner, schema, version and most recent actual arrival are validated strictly
+  ---
+  duration_ms: 2.690809
+  type: 'test'
+  ...
+# Subtest: same-life successor refuses extension removal, rolled-back counters, changed anchor and invented arrival
+ok 10 - same-life successor refuses extension removal, rolled-back counters, changed anchor and invented arrival
+  ---
+  duration_ms: 2.664309
+  type: 'test'
+  ...
+# Subtest: V12 predictions and exact-trip consent use four real arrivals despite additional departure IDs
+ok 11 - V12 predictions and exact-trip consent use four real arrivals despite additional departure IDs
+  ---
+  duration_ms: 9.639874
+  type: 'test'
+  ...
+# Subtest: mainline chronology starts before film deaths and moves only on completed space receipts
+ok 12 - mainline chronology starts before film deaths and moves only on completed space receipts
+  ---
+  duration_ms: 5.019916
+  type: 'test'
+  ...
+# Subtest: historical Scar, Celtic and Chopper can exist early but original memory successors require the canon event
+ok 13 - historical Scar, Celtic and Chopper can exist early but original memory successors require the canon event
+  ---
+  duration_ms: 1.401498
+  type: 'test'
+  ...
+# Subtest: the 2004 arrival removes historical hunters from active roster and frees the berth without deleting memories
+ok 14 - the 2004 arrival removes historical hunters from active roster and frees the berth without deleting memories
+  ---
+  duration_ms: 3.263226
+  type: 'test'
+  ...
+# Subtest: film departure refuses to erase a fighter mid-mission or consume paid refit resources
+ok 15 - film departure refuses to erase a fighter mid-mission or consume paid refit resources
+  ---
+  duration_ms: 0.702211
+  type: 'test'
+  ...
+# Subtest: an unfinished pre-2004 recruitment call is cancelled at the film departure, without blocking later calls
+ok 16 - an unfinished pre-2004 recruitment call is cancelled at the film departure, without blocking later calls
+  ---
+  duration_ms: 0.496643
+  type: 'test'
+  ...
+# Subtest: film epochs 1987 and 1997 retire Jungle and City hunters while opening different memorial Yautja
+ok 17 - film epochs 1987 and 1997 retire Jungle and City hunters while opening different memorial Yautja
+  ---
+  duration_ms: 0.552016
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13043.197502

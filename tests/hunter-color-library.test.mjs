@@ -11,7 +11,10 @@ const read = path => readFileSync(root + path);
 const json = path => JSON.parse(read(path));
 const measured = json("app/game/data/yautjaColorLibrary.json");
 const receipt = json("production/yautja-colors-20261207/sampling-receipt.json");
-const users = json("app/game/data/userHunterVariants.json");
+const userSourcePaths = ["app/game/data/userHunterVariants.json", "app/game/data/spidermanSkinnerVariantsV1.json"];
+const userSources = userSourcePaths.map(json);
+const users = Object.fromEntries(["variants", "parts", "accessoryCollections"].map(field =>
+  [field, userSources.flatMap(source => source[field] ?? [])]));
 const archived = json("app/game/data/phgDriveV120Catalog.json");
 const installedArchive = json("app/game/data/phgDriveV120Installed.json");
 
@@ -198,6 +201,9 @@ test("all 156 archive pigments retain the V120 original SHA-256 and exact ZIP me
   assert.equal(receipt.palettes, measured.palettes.length);
   assert.equal(receipt.sampleCount, receipt.samples.length);
   assert.equal(receipt.sourceCatalogueSha256, sha(read("app/game/data/userHunterVariants.json")));
+  for (const path of [...userSourcePaths, "public/assets/comics/spiderman-skinner/manifest.json"]) {
+    assert.equal(receipt.inputSha256[path], sha(read(path)), path);
+  }
 });
 
 test("every runtime pigment is valid and source identities never become invented official colour certifications", () => {

@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "version": 266,
+  "status": "PASS",
+  "recordedAtUtc": "2026-12-11T08:37:00.837854+00:00",
+  "baseCommit": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+  "executionHead": "d64af65411c8f13e2387e2b73c522072e3abfc6f",
+  "sourceModuleSha256": "8034fc9c0b4f76f581529056b30b3cd48e236d9b5e50f4fb59290e8b370701ac",
+  "scriptSha256": "8d9bc0df7f3f0e6a0d8d61fc4066eef575f87de031ac574b2247905b0304859a",
+  "alphaRule": "All pixels with alpha > 0, including antialias edges; 8-connected source components.",
+  "assets": {
+    "lower-arm-front": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-front.webp",
+      "bytes": 5284,
+      "sha256": "88ac6bb26a83e8ffd517ff2409c2acdf2fa163c5443e45b7280ad8c3082fe43b",
+      "gitBlob": "f03b21a1bd403a5c854d01943d63796f132b2c80",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "lower-arm-back": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/lower-arm-back.webp",
+      "bytes": 6558,
+      "sha256": "84a228261db557b501aa306dbae301d85a0f0e563429bf6e91e480ac79700e7e",
+      "gitBlob": "b668c9af019e5f081b1b5b1d6e3203e62001f837",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "hand-back": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-back.webp",
+      "bytes": 2642,
+      "sha256": "45eddd1ba476ba36216ab1f98a8c5a7c9d00456bf257c85584bdd153b3ed60bb",
+      "gitBlob": "83c2346ed952d0bcabfe1d32643129f4c56e1431",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "torso": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/torso.webp",
+      "bytes": 13144,
+      "sha256": "b966fa4d49dd182b2ea9603857ea022fd2397fa74bfb03a0cce08cbfd12e346b",
+      "gitBlob": "912a447dd3620de955af797d2f6f25c597bbb27a",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "pelvis": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/pelvis.webp",
+      "bytes": 8976,
+      "sha256": "397ac1a0dc6daed4bd9c7d39391108ff141de453689973c2378a3552b6cac307",
+      "gitBlob": "fb0636dc7850efe3cc96ce1a2814466197519efc",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "thigh-front": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-front.webp",
+      "bytes": 6588,
+      "sha256": "cd5b4a79f5150c5e3ac6435a45943e17c48d85755a7e5f9028d70da5401b8f3f",
+      "gitBlob": "9154f533d5fbe6569b7d78352afbe48649981d83",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "thigh-back": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/thigh-back.webp",
+      "bytes": 6532,
+      "sha256": "dc2ae8eb254985ac4ff31e5eea455356366bb55da541b3863765db0a71a6334e",
+      "gitBlob": "59a62781b43b7450cd385c9cf3955a36d6a3d758",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "shin-back": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/shin-back.webp",
+      "bytes": 5610,
+      "sha256": "121ff1f8eed41b43c448da0cfc7124b1363eee9fa420c833b09a74035342b450",
+      "gitBlob": "3a963888f4782afeac8bd76d4e4af3e432639147",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "net-lower-arm-front": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/lower-arm-front.webp",
+      "bytes": 5296,
+      "sha256": "61ecb451c9864cfaeaf02dd179cc1d090558e9eb0a037b2c0ee64709fdcc5740",
+      "gitBlob": "563c9f1164337370b36459ecc7d4789f56827274",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "net-lower-arm-back": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/lower-arm-back.webp",
+      "bytes": 1998,
+      "sha256": "9d3703884e04f6209c1d7c830e74bcbe4eef195f5dd966da8e83c374f3335f7c",
+      "gitBlob": "19a82828d2798afec6773c746f1afd1e152406c1",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "net-hand-back": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/hand-back.webp",
+      "bytes": 184,
+      "sha256": "9cc2bffa6d9813d001e5302c88f33976a947fa63bfb585e06dd23697fa38be37",
+      "gitBlob": "0260affa56b9b1dbfecd87080706c42dca3b10be",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    },
+    "full": {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/full.webp",
+      "bytes": 75332,
+      "sha256": "2f00a34282b7cda670c6b89454ca59982e36048f3f888d7299c71f560f40bcdf",
+      "gitBlob": "3318c6dc91233de053b369c5643a5af3139f326b",
+      "unchangedFromBaseCommit": true,
+      "size": [
+        256,
+        384
+      ]
+    }
+  },
+  "measurements": [
+    {
+      "part": "lower-arm-front",
+      "rectangles": [
+        [
+          0,
+          0,
+          256,
+          190
+        ],
+        [
+          175,
+          190,
+          81,
+          16
+        ],
+        [
+          186,
+          206,
+          70,
+          178
+        ]
+      ],
+      "css": "polygon(0% 0%, 100% 0%, 100% 100%, 72.65625% 100%, 72.65625% 53.645833333333336%, 68.359375% 53.645833333333336%, 68.359375% 49.47916666666667%, 0% 49.47916666666667%)",
+      "skinPixels": 1603,
+      "skinPixelsRetained": 1471,
+      "skinPixelsExcluded": 132,
+      "legitimateSkinPixelsLost": 0,
+      "excludedIslands": [
+        {
+          "pixels": 73,
+          "bbox": [
+            175,
+            206,
+            186,
+            225
+          ],
+          "overlappingOriginalPlates": {
+            "thigh-front": 48
+          }
+        },
+        {
+          "pixels": 59,
+          "bbox": [
+            164,
+            190,
+            175,
+            205
+          ],
+          "overlappingOriginalPlates": {
+            "pelvis": 28,
+            "thigh-front": 16
+          }
+        }
+      ],
+      "netPixels": 2013,
+      "netPixelsRetained": 1776,
+      "netPixelsExcluded": 237,
+      "netPixelsOnRetainedSkin": 469,
+      "domCanvasPixelCentersCompared": 98304
+    },
+    {
+      "part": "lower-arm-back",
+      "rectangles": [
+        [
+          0,
+          0,
+          87,
+          384
+        ]
+      ],
+      "css": "polygon(0% 0%, 33.984375% 0%, 33.984375% 100%, 0% 100%)",
+      "skinPixels": 2140,
+      "skinPixelsRetained": 2043,
+      "skinPixelsExcluded": 97,
+      "legitimateSkinPixelsLost": 0,
+      "excludedIslands": [
+        {
+          "pixels": 97,
+          "bbox": [
+            87,
+            189,
+            95,
+            206
+          ],
+          "overlappingOriginalPlates": {
+            "torso": 23,
+            "pelvis": 27,
+            "thigh-back": 13
+          }
+        }
+      ],
+      "netPixels": 840,
+      "netPixelsRetained": 840,
+      "netPixelsExcluded": 0,
+      "netPixelsOnRetainedSkin": 399,
+      "domCanvasPixelCentersCompared": 98304
+    },
+    {
+      "part": "hand-back",
+      "rectangles": [
+        [
+          0,
+          0,
+          256,
+          268
+        ]
+      ],
+      "css": "polygon(0% 0%, 100% 0%, 100% 69.79166666666666%, 0% 69.79166666666666%)",
+      "skinPixels": 750,
+      "skinPixelsRetained": 733,
+      "skinPixelsExcluded": 17,
+      "legitimateSkinPixelsLost": 0,
+      "excludedIslands": [
+        {
+          "pixels": 15,
+          "bbox": [
+            65,
+            271,
+            69,
+            280
+          ],
+          "overlappingOriginalPlates": {
+            "thigh-back": 3,
+            "shin-back": 15
+          }
+        },
+        {
+          "pixels": 2,
+          "bbox": [
+            70,
+            268,
+            71,
+            270
+          ],
+          "overlappingOriginalPlates": {
+            "thigh-back": 2
+          }
+        }
+      ],
+      "netPixels": 32,
+      "netPixelsRetained": 32,
+      "netPixelsExcluded": 0,
+      "netPixelsOnRetainedSkin": 8,
+      "domCanvasPixelCentersCompared": 98304
+    }
+  ],
+  "contracts": {
+    "checked": 90,
+    "changed": 3,
+    "unchanged": 87
+  },
+  "skinPixelsRetained": 4247,
+  "skinPixelsExcluded": 246,
+  "legitimateRearThumbPixelsRetained": 54,
+  "artFilesChanged": 0,
+  "scope": "Native Young clip envelopes only; existing source art and other morph/part contracts are retained. Pixel attribution is source-coordinate evidence, not human artistic certification."
+}

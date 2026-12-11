@@ -1,0 +1,145 @@
+{
+  "checkedAt": "2026-12-10T10:01:55.954284+00:00",
+  "sourceCommit": "e34d478195c523e6934a0095e7bd56c9461a8af4",
+  "method": "Exact bytes from Git; no re-encoding",
+  "files": [
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/head.webp",
+      "restored": true,
+      "sha256": "84cbd3b70a450f15542649bd9fffdf9c886bafbf9152ceff83154e24d7a3ee10",
+      "bytes": 14936
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/head.webp",
+      "restored": true,
+      "sha256": "08fc005377f5c438b7f5a5ed616d7e23e15e6c092273e4e4bc290dbe57d91893",
+      "bytes": 15110
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/head.webp",
+      "restored": true,
+      "sha256": "0e5c41252b91fb3d84b71c0c57cb1e07402a5681d4e2315efbd95a87beefc83e",
+      "bytes": 14598
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/head.webp",
+      "restored": true,
+      "sha256": "ab3a84fcbacef538e03134128d567dc38e8b63ab8423879fd6186eca780327eb",
+      "bytes": 15792
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/head.webp",
+      "restored": true,
+      "sha256": "45055e6e2fb39bad33b058763c92ec0bb011bf1e76c53f9546eda1c86b6205a1",
+      "bytes": 16836
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/head.webp",
+      "restored": true,
+      "sha256": "5c1a11e91073b2049aa5921eafab0d29dbfc35815145a7acfc4f5728b3666d7a",
+      "bytes": 16078
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "fda2af229ced15fe2dd1e00392c0c8a04d149e81ac6a80132e72b8873afb0c46",
+      "bytes": 3834
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "91ab8f6afadcc6b2fc7577673b976153aa6b7085ee76ee72e57333d9a9d29040",
+      "bytes": 2770
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "fa761ceffae3593e948a1096a32c15c0df2b596d2f0081b0bf68d4756564f614",
+      "bytes": 3012
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "ca66d146cd59ba54e9ec1375a43be8d7facdb7026b45661423fc650542e3520f",
+      "bytes": 2078
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "84b4a010ecdb7ca83c87886acf0c826afc2de8b2bf7779102f4685d3d5f837bf",
+      "bytes": 2698
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/huntress/net/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "71d696955d565e09181611111e4648d304c773d59e8c4d2457360e00c08b3d44",
+      "bytes": 1280
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "a5328b461cd2582374a304a90a22c12a1718ae2f0087e443c1c6f867fb5b5f0c",
+      "bytes": 3410
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/net/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "69ef6928938c4abd00866e3cb94923e6428a1c022a2c774006328bddc680687b",
+      "bytes": 468
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "0561f9040e7cef83b92d39d31d4bf253807c232f42eaba934a30065159b06f79",
+      "bytes": 3374
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/net/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "caf7ead6513ca79f82adf79422c31c456de2258fad0d433223eacde673e9f029",
+      "bytes": 1198
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "ec12aeff761ef1af95ad32d312f6a84098b48b0b028f35f9aa5d10a699cb006a",
+      "bytes": 2912
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/net/parts/hand-front.webp",
+      "restored": true,
+      "sha256": "0a632774c72ccdb8fcd32dd00819a76d85b857b8952e3d504a157272829ad95d",
+      "bytes": 390
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/upper-arm-front.webp",
+      "restored": true,
+      "sha256": "a3ebfff4bac56eb182e9e3eb48d307633b5e09a13259e5b9ba15101aac4dfca2",
+      "bytes": 5642
+    },
+    {
+      "path": "public/game/sprites/v62/heads/classic-head.png",
+      "restored": true,
+      "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd",
+      "bytes": 1434487
+    },
+    {
+      "path": "public/game/sprites/v62/heads/elder-head.png",
+      "restored": true,
+      "sha256": "f9aae9ef9723b7bf20002a66b75130c34c8898ba49ceab91fa9b4b870103d12a",
+      "bytes": 1581931
+    },
+    {
+      "path": "public/game/sprites/v62/heads/super-head.png",
+      "restored": true,
+      "sha256": "8d6009d77cbd860a67b2adec2864c15b0ad998aa15cd9034284091b603f399d9",
+      "bytes": 1802252
+    },
+    {
+      "path": "public/game/sprites/v62/heads/feral-head.png",
+      "restored": true,
+      "sha256": "98e248ad3fce6d6157f8b0d79593dbe822dd9b09652eff84cb6ba3527852ec0c",
+      "bytes": 1228956
+    }
+  ]
+}

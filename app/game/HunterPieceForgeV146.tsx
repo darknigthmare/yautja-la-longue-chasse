@@ -1,4 +1,5 @@
 "use client";
+import type { FieldToolPostV2 } from "./systems/fieldToolPostV2";
 /**
  * V146 customisation workshop (campaign bible, "Personnalisation"):
  * per-piece colours in three zones plus light, glowing effects, skin pattern,
@@ -27,6 +28,7 @@ import {
 } from "./systems/hunterCustomizationV146";
 import { normalizeHunterAppearanceV146 } from "./save";
 import { fieldToolWearPerUseV112, harvestInventoryForV112 } from "./systems/harvestInventoryV112";
+import { anatomyMissingPartsLabelV282 } from "./AnatomyTrophyGlyphV282";
 import {
   applyHunterForgeArmorUpgradeV146, applyHunterForgeRepairV146, forgeArmorRecipeV146,
   applyHunterForgeToolReinforcementV146, FORGE_COMBINED_LOTS_V146, FORGE_FIELD_TOOL_BONE_COST_V146, forgeMaterialKeyV146,
@@ -54,15 +56,22 @@ import { hunterMorphologyVariantV250 } from "./hunterMorphologyAssetsV250";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
 import UserHunterVariantEditor from "./UserHunterVariantEditor";
-import { hunterAppearanceHasMask } from "./userHunterVariants";
+import { userHunterVariantParts } from "./userHunterVariants";
 import BiomaskFitEditorV1 from "./BiomaskFitEditorV1";
 import { preserveBiomaskFitsV1 } from "./biomaskFitProfilesV1";
 import ProducedBodyStudy from "./ProducedBodyStudy";
 import HunterOfficialVariantArchiveV181, { OFFICIAL_SLOT_LABELS_V181 } from "./HunterOfficialVariantArchiveV181";
 import { applyHunterOfficialVariantV181 } from "./hunterOfficialVariantsV181";
 import { clearFeralBackpackV253, feralBackpackReferenceV253 } from "./hunterFeralBackpackV253";
+import { clearHunterOfficialEquipmentV258, hunterOfficialEquipmentV258 } from "./hunterOfficialEquipmentV258";
+import { clearFeralMedicompV258, feralMedicompReferenceV258 } from "./feralMedicompV258";
+import HunterKneeGuardChoiceV259 from "./HunterKneeGuardChoiceV259";
+import { hunterKneeGuardV259 } from "./hunterKneeGuardsV259";
 import { hunterCustomizationCoverageV249 } from "./hunterCustomizationCoverageV249";
 import styles from "./HunterPieceForgeV146.module.css";
+
+import FieldToolServicePanelV1 from "./FieldToolServicePanelV1";
+import { actFieldToolServiceV1 } from "./systems/fieldToolServiceV1";
 
 type Tab = "anatomy" | "extensions" | "collection" | "assemblies" | "catalogue" | "palettes" | "pieces" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
 const TABS: readonly [Tab, string][] = [
@@ -94,11 +103,16 @@ function earnedForSave(save: SaveGame) {
 export type CustomizationApplyV146 = (save: SaveGame) => SaveGame | null;
 
 export default function HunterPieceForgeV146({
-  save, disabled = false, allowEquipmentUpgrades = false, onPreview, onInspectMask, onCommit, onToolUpgrade, onOpenGauntletLocker,
+  save, disabled = false, allowEquipmentUpgrades = false, atFieldToolForge = false, fieldToolPost, resolveFieldToolPost, onPreview, onInspectMask, onCommit, onToolUpgrade, onOpenGauntletLocker,
 }: {
   save: SaveGame;
   disabled?: boolean;
   allowEquipmentUpgrades?: boolean;
+  /** The Homeworld forge; the ship quarter and medical lab do not receive this order. */
+  atFieldToolForge?: boolean;
+  fieldToolPost?: FieldToolPostV2|null;
+  /** Re-read the live host at the actual commit, never trust the display snapshot. */
+  resolveFieldToolPost?: (current:SaveGame)=>FieldToolPostV2|null;
   /** Draft appearance for the preview; null restores the saved one. */
   onPreview?: (appearance: HunterAppearance | null) => void;
   /** Show the equipped draft mask when opening or changing its fit controls. */
@@ -144,9 +158,17 @@ export default function HunterPieceForgeV146({
 
   const dirty = JSON.stringify(normalizeHunterAppearanceV146(draft)) !== JSON.stringify(savedAppearance);
   const plateSlot = pieceId === "chest" || pieceId === "shoulder" ? pieceId : null;
-  const plateChanged = JSON.stringify(draft.armorPlateStyles) !== JSON.stringify(savedAppearance.armorPlateStyles);
+  const plateChanged = JSON.stringify(draft.armorPlateStyles) !== JSON.stringify(savedAppearance.armorPlateStyles)
+    || JSON.stringify(draft.kneeGuardsV259) !== JSON.stringify(savedAppearance.kneeGuardsV259);
   const piece = HUNTER_PIECES_V146.find(item => item.id === pieceId)!;
   const colors = draft.piecesV146?.[pieceId] ?? EMPTY;
+  const selectedKneeSourcesV259 = pieceId === "knee"
+    && Boolean(hunterKneeGuardV259(draft.kneeGuardsV259?.back) || hunterKneeGuardV259(draft.kneeGuardsV259?.front));
+  const previousKneeSlotsV259 = selectedKneeSourcesV259 && draft.userVariant
+    ? userHunterVariantParts(draft).filter(part => part.slot === "knee-back" || part.slot === "knee-front").map(part => part.slot)
+    : ["knee-front"];
+  const kneePigmentsUnavailableV259 = selectedKneeSourcesV259 && previousKneeSlotsV259.every(slot =>
+    hunterKneeGuardV259(draft.kneeGuardsV259?.[slot === "knee-back" ? "back" : "front"]));
   const laserSpectrum = hunterLaserSpectrum(draft);
   const laserCustom = customHunterLaserHex(draft);
   const morphologyProfile = hunterMorphologyProfileV185(draft.morphologyProfileIdV185);
@@ -155,7 +177,7 @@ export default function HunterPieceForgeV146({
     ? morphologyVariantV250 : null;
   const coverage = useMemo(() => hunterCustomizationCoverageV249(), []);
   const inspectMask = (appearance: HunterAppearance = draft) => {
-    if (!disabled && hunterAppearanceHasMask(appearance)) onInspectMask?.(appearance);
+    if (!disabled) onInspectMask?.(appearance);
   };
 
   const setPieceColor = (zone: keyof PieceColorsV146, value: string | null) => setDraft(current => {
@@ -437,7 +459,7 @@ export default function HunterPieceForgeV146({
     </div>}
 
     {tab === "collection" && <div className={styles.panel} data-workshop-collection-v249>
-      <UserHunterVariantEditor appearance={draft} loadout={save.loadout} disabled={disabled}
+      <UserHunterVariantEditor appearance={draft} loadout={save.loadout} gauntletVariantId={save.gauntletV134?.equippedId} disabled={disabled}
         onChange={next => { if (!disabled) setDraft(next); }} />
     </div>}
 
@@ -447,6 +469,8 @@ export default function HunterPieceForgeV146({
     </div>}
 
     {tab === "catalogue" && <div className={styles.panel} data-workshop-catalogue-v249>
+      <HunterKneeGuardChoiceV259 appearance={draft} disabled={disabled}
+        onChange={next => { if (!disabled) setDraft(next); }} />
       <details className={styles.group}>
         <summary>Couverture de toutes les catégories</summary>
         <p className={styles.note}>Les pièces modulaires, les modèles d’arsenal et les accessoires raccordés sont comptés séparément des modules natifs et des études fixes restantes. Plusieurs pièces ou modèles liés à une même référence comptent une seule fois ; leur adaptation reste à valider.</p>
@@ -464,7 +488,9 @@ export default function HunterPieceForgeV146({
       </details>
       <HunterOfficialVariantArchiveV181 appearance={draft} disabled={disabled}
         onApply={(id, modelId) => { if (!disabled) setDraft(current => applyHunterOfficialVariantV181(current, id, modelId)); }}
-        onRemove={id => { if (!disabled && feralBackpackReferenceV253(id)) setDraft(current => clearFeralBackpackV253(current)); }} />
+        onRemove={id => { if (!disabled) setDraft(current => feralBackpackReferenceV253(id)
+          ? clearFeralBackpackV253(current) : feralMedicompReferenceV258(id) ? clearFeralMedicompV258(current)
+          : hunterOfficialEquipmentV258(id) ? clearHunterOfficialEquipmentV258(current, id) : current); }} />
     </div>}
 
     {tab === "pieces" && <div className={styles.panel}>
@@ -483,6 +509,10 @@ export default function HunterPieceForgeV146({
       <fieldset className={styles.editor} disabled={disabled || (Boolean(draft.userVariant) && NATIVE_ONLY_PIECES_V250.has(pieceId))}
         style={{ border: 0, minWidth: 0, margin: 0 }}>
         <h3>{piece.label}</h3>
+        {pieceId === "biomask" && onInspectMask && <button type="button" data-biomask-inspect-fit
+          onClick={() => inspectMask()}>Examiner le raccord sans armure</button>}
+        {pieceId === "knee" && <HunterKneeGuardChoiceV259 appearance={draft} disabled={disabled}
+          onChange={next => { if (!disabled) setDraft(next); }} />}
         {pieceId === "biomask" && <BiomaskFitEditorV1 appearance={draft} disabled={disabled}
           onChange={next => { if (!disabled) { setDraft(next); inspectMask(next); } }} />}
         {draft.userVariant && NATIVE_ONLY_PIECES_V250.has(pieceId) && <p className={styles.note}>
@@ -501,8 +531,14 @@ export default function HunterPieceForgeV146({
           </select><span />
         </label>}
         {draft.userVariant && plateSlot && <p className={styles.note}>La forme de cette pièce se choisit dans « Variantes modulaires ». Les couleurs et finitions ci-dessous s’appliquent aux pièces présentes.</p>}
-        {save.loadout.armorId === "scout" && (pieceId === "thigh" || pieceId === "knee" || pieceId === "shin" || pieceId === "bracer") &&
+        {save.loadout.armorId === "scout" && (pieceId === "thigh" || pieceId === "knee" && !draft.kneeGuardsV259 || pieceId === "shin" || pieceId === "bracer") &&
           <p className={styles.note}>Cette pièce sera visible avec une armure équipée qui la porte.</p>}
+        {selectedKneeSourcesV259 && <p className={styles.note}>
+          {kneePigmentsUnavailableV259 ? "Les genouillères portées conservent leurs couleurs d’origine. Retire leur remplacement pour retrouver les réglages des pièces précédentes."
+            : "Les réglages ci-dessous colorent uniquement les genouillères précédentes encore portées."}
+        </p>}
+        <fieldset disabled={disabled || kneePigmentsUnavailableV259} data-knee-pigments-v259={pieceId === "knee" ? "true" : undefined}
+          className={styles.editor} aria-label="Couleurs et finition de la pièce" style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
         {ZONES.map(zone => piece.zones[zone] ? zoneInput(zone, `${ZONE_LABELS[zone]} : ${piece.zones[zone]}`) : null)}
         {piece.light && zoneInput("light", `Lumière : ${piece.light}`)}
         {pieceId !== "skin-pattern" && <label className={styles.zone}><span>Finition</span>
@@ -533,12 +569,12 @@ export default function HunterPieceForgeV146({
             {ZONES.filter(zone => piece.zones[zone]).map(zone => <option key={zone} value={zone}>{ZONE_LABELS[zone]}</option>)}
           </select><span />
         </label>
-        <HunterPigmentPicker label="Choisir dans toutes les palettes Yautja" disabled={disabled}
+        <HunterPigmentPicker label="Choisir dans toutes les palettes Yautja" disabled={disabled || kneePigmentsUnavailableV259}
           initialChannel={piece.channel ?? "armor"} currentHex={colors[piece.zones[paletteZone] ? paletteZone : "primary"]}
           onPick={hex => setDraft(current => applyHunterPigmentToPiece(current, pieceId,
             piece.zones[paletteZone] ? paletteZone : "primary", hex))}
           onPickColors={pigments => setDraft(current => applyHunterPigmentsToPiece(current, pieceId, pigments))} />
-        <p className={styles.note}>{pieceId === "skin-pattern"
+        {!selectedKneeSourcesV259 && <p className={styles.note}>{pieceId === "skin-pattern"
           ? "Ces deux teintes colorent le motif choisi dans « Peau ». Choisis « Aucun » pour retrouver le dessin de peau d’origine."
           : draft.userVariant
           ? "Les couleurs et finitions s’appliquent aux modules présents. Les zones suivent les ombres et reflets du dessin ; leur séparation artistique reste à valider. Les pigments des armes se règlent depuis leur famille d’équipement."
@@ -546,7 +582,8 @@ export default function HunterPieceForgeV146({
           ? "L’aperçu et le brassard porté reprennent le boîtier, le couvercle, les rivets et les éléments lumineux de ce modèle. Sans teinte de lumière locale, le brassard reprend la couleur d’écran réglée dans Lumières."
           : piece.light
           ? "Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées. La couleur de lumière s'affichera avec ces planches."
-          : "Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées."}</p>
+          : "Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées."}</p>}
+        </fieldset>
       </fieldset>
     </div>}
 
@@ -673,6 +710,7 @@ export default function HunterPieceForgeV146({
         <legend>Berserker féminin — étude graphique V181 (non validée)</legend>
         <p className={styles.note}>Un aperçu indépendant haute définition a été produit. Il ne remplace pas la Huntress actuellement affichée par le rig et ne prouve pas une correspondance visuelle 1:1 avec la classe PHG. La vue de dos, les pièces articulées et les animations sont encore manquantes.</p>
         <figure className={styles.draftFigure}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Preserve the original draft PNG in standalone native reference viewers. */}
           <img src="/game/assets/v181/draft/berserker-f-3q-unmasked.png"
             width={256} height={384} loading="lazy"
             alt="Concept Berserker féminin en trois quarts, sans masque, non certifié PHG 1:1" />
@@ -685,6 +723,7 @@ export default function HunterPieceForgeV146({
         <legend>Jotun — Shock Gauntlet V182 (concept non validé)</legend>
         <p className={styles.note}>Le dessin individuel est une proposition artistique produite pour cette bible, et non une capture extraite de Hunting Grounds. La coque, les manivelles et le cône émetteur devront être reconstruits en pièces animables après comparaison aux vues officielles. Aucun changement d&apos;arme ou de gameplay n&apos;est appliqué ici.</p>
         <figure className={styles.draftFigure}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- Preserve the original draft PNG in standalone native reference viewers. */}
           <img src="/game/assets/v182/draft/jotun-shock-gauntlet-3q.png"
             width={384} height={256} loading="lazy"
             alt="Étude Jotun Shock Gauntlet en trois quarts ; carcasse avec deux leviers et émetteur rouge, non certifiée 1:1" />
@@ -822,7 +861,19 @@ export default function HunterPieceForgeV146({
               : "Amélioration d’arme non enregistrée. Vérifie la réserve et la chasse en cours.");
           }} />
       </>}
-      {onToolUpgrade && <FieldToolForgeV112 save={save} disabled={disabled} onUpgrade={(apply, confirmation) => {
+      <FieldToolServicePanelV1 inventory={save.inventory} atForge={atFieldToolForge} post={fieldToolPost}
+        disabled={disabled||!onToolUpgrade} onAction={(action,request)=>{
+          const message=action==="tool-service-receive"?"Flaying Tool remis et renfort installé.":
+            action==="tool-service-take-charge"?"Commande reprise ici ; origine non consignée.":
+            action==="tool-service-pause"?"Travail de forge suspendu.":action==="tool-service-resume"?"Travail repris sans frais.":"Geste de forge enregistré.";
+          setMessage(onToolUpgrade?.(current=>{
+            const post=resolveFieldToolPost?.(current);
+            const result=actFieldToolServiceV1(current,action,request,{atForge:atFieldToolForge,
+              ...(resolveFieldToolPost?{post:post??null}:{})});
+            return result.ok?result.save:null;
+          },message)?message:"Geste non confirmé. Relis la commande au poste avant de poursuivre.");
+        }} />
+      {onToolUpgrade && <FieldToolForgeV112 save={save} disabled={disabled} atForge={atFieldToolForge} resolveFieldToolPost={resolveFieldToolPost} onUpgrade={(apply, confirmation) => {
         setMessage(onToolUpgrade(apply, confirmation) ? confirmation : "Renfort non enregistré. Vérifie la réserve et la chasse en cours.");
       }} />}
       <p className={styles.note}>Prépare puis archive les prises de chasse pour remplir la réserve de la forge.
@@ -845,7 +896,10 @@ function forgeMaterialSpeciesV146(entry: ArchiveMaterialV146): string {
 }
 
 function forgeMaterialLabelV146(entry: ArchiveMaterialV146): string {
-  return `${entry.label} · ${forgeMaterialSpeciesV146(entry)} · ${entry.count} · qualité ${Math.round(entry.qualityTotal / entry.count)}`;
+  const missing=entry.anatomyV282?.excludedPartIds;
+  const anatomy=missing?.length?` · parties absentes : ${anatomyMissingPartsLabelV282(missing)}`
+    :missing?' · pièce complète':'';
+  return `${entry.label} · ${forgeMaterialSpeciesV146(entry)} · ${entry.count} · qualité ${Math.round(entry.qualityTotal / entry.count)}${anatomy}`;
 }
 
 function ForgeCombinedLotsOptionV146({ lots, cost }: { lots: readonly ArchiveMaterialV146[]; cost: number }) {
@@ -857,7 +911,8 @@ function ForgeCombinedLotsOptionV146({ lots, cost }: { lots: readonly ArchiveMat
 
 function forgeMaterialDebitV146(quote: { units: ForgeRepairQuoteV146["units"] }, combined: boolean): string {
   return quote.units.map(entry =>
-    `${entry.consumed} × ${entry.label}${combined ? ` (${forgeMaterialSpeciesV146(entry)})` : ""}`,
+    `${entry.consumed} × ${entry.label}${combined ? ` (${forgeMaterialSpeciesV146(entry)})` : ""}`+
+      (entry.anatomyV282?.excludedPartIds.length?` · parties absentes : ${anatomyMissingPartsLabelV282(entry.anatomyV282.excludedPartIds)}`:''),
   ).join(" · ");
 }
 
@@ -1006,25 +1061,29 @@ function WeaponForgeMaterialsV146({ save, disabled, huntBlocksUpgrade, onUpgrade
   </fieldset>;
 }
 
-function FieldToolForgeV112({ save, disabled, onUpgrade }: {
+function FieldToolForgeV112({ save, disabled, atForge, resolveFieldToolPost, onUpgrade }: {
   save: SaveGame;
   disabled: boolean;
+  atForge: boolean;
+  resolveFieldToolPost?: (current:SaveGame)=>FieldToolPostV2|null;
   onUpgrade: (apply: CustomizationApplyV146, confirmation: string) => void;
 }) {
   const [material, setMaterial] = useState("");
   const harvest = harvestInventoryForV112(save.inventory);
   if (!save.inventory.fieldToolIds.includes("flaying-tool")) return null;
+  if(harvest.fieldToolServiceV1 && harvest.fieldToolServiceV1.status!=="received")return null;
   if (harvest.reinforcedTool) return <p data-forge-tool-reinforced="true">
     Outil de dépeçage renforcé · {fieldToolWearPerUseV112(true)} points d’usure par geste achevé.
   </p>;
   const stock = harvest.archive.filter(entry => entry.partId === "bone");
-  const payment = material ? planForgeToolReinforcementV146(save, material) : null;
+  const payment = atForge && material ? planForgeToolReinforcementV146(save, material) : null;
   return <fieldset className={styles.group}>
-    <legend>Renforcer l’outil de dépeçage</legend>
+    <legend>Déposer l’outil pour son renfort</legend>
+    {!atForge&&<p>Rejoins l’armurerie ou le poste des Forges : le quartier du vaisseau ne reçoit pas cet outil.</p>}
     <p className={styles.note}>Usure par geste achevé {fieldToolWearPerUseV112()} → {fieldToolWearPerUseV112(true)} points.</p>
     <label className={styles.repairSources}>
       Os secondaire · {FORGE_FIELD_TOOL_BONE_COST_V146} unités
-      <select data-forge-tool-material value={material} disabled={disabled || !stock.length}
+      <select data-forge-tool-material value={material} disabled={disabled || !atForge || !stock.length}
         onChange={event => setMaterial(event.target.value)}>
         <option value="">Choisir les lots</option>
         <ForgeCombinedLotsOptionV146 lots={stock} cost={FORGE_FIELD_TOOL_BONE_COST_V146} />
@@ -1042,8 +1101,9 @@ function FieldToolForgeV112({ save, disabled, onUpgrade }: {
         : "Choisis la répartition ou un lot contenant assez d’os."}
     </small>
     <button type="button" data-forge-tool-apply disabled={disabled || !payment}
-      onClick={() => payment && onUpgrade(current => applyHunterForgeToolReinforcementV146(current, payment.quote), "Outil de dépeçage renforcé.")}>
-      Poser le renfort
+      onClick={() => payment && onUpgrade(current => applyHunterForgeToolReinforcementV146(current, payment.quote, {atForge,
+        ...(resolveFieldToolPost?{post:resolveFieldToolPost(current)}:{})}), "Flaying Tool déposé. Matières payées ; trois gestes puis une remise restent nécessaires.")}>
+      Déposer l’outil et payer les matières
     </button>
   </fieldset>;
 }

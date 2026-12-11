@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: 24 cancelled departures and three real arrivals do not trigger the fourth-arrival historical warning
+ok 1 - 24 cancelled departures and three real arrivals do not trigger the fourth-arrival historical warning
+  ---
+  duration_ms: 481.92653
+  type: 'test'
+  ...
+# Subtest: the real fourth-arrival warning can be cancelled without consuming a voyage or removing its companion
+ok 2 - the real fourth-arrival warning can be cancelled without consuming a voyage or removing its companion
+  ---
+  duration_ms: 238.632278
+  type: 'test'
+  ...
+# Subtest: confirmed launch retries quota without changing trip identity or duplicating the arrival clock
+ok 3 - confirmed launch retries quota without changing trip identity or duplicating the arrival clock
+  ---
+  duration_ms: 476.452987
+  type: 'test'
+  ...
+# Subtest: confirmed launch retries readback without changing trip identity or duplicating the arrival clock
+ok 4 - confirmed launch retries readback without changing trip identity or duplicating the arrival clock
+  ---
+  duration_ms: 408.357833
+  type: 'test'
+  ...
+# Subtest: arrival and historical roster loss remain one transaction through quota and retry
+ok 5 - arrival and historical roster loss remain one transaction through quota and retry
+  ---
+  duration_ms: 220.497478
+  type: 'test'
+  ...
+# Subtest: arrival and historical roster loss remain one transaction through readback and retry
+ok 6 - arrival and historical roster loss remain one transaction through readback and retry
+  ---
+  duration_ms: 240.736686
+  type: 'test'
+  ...
+# Subtest: ordinary campaign writes refuse clock removal, route deletion, a rewritten anchor and a stale rewind
+ok 7 - ordinary campaign writes refuse clock removal, route deletion, a rewritten anchor and a stale rewind
+  ---
+  duration_ms: 1185.274095
+  type: 'test'
+  ...
+# Subtest: an unrelated ordinary save keeps the clock while explicit same-owner import or replacement remains available
+ok 8 - an unrelated ordinary save keeps the clock while explicit same-owner import or replacement remains available
+  ---
+  duration_ms: 234.347665
+  type: 'test'
+  ...
+# Subtest: a legacy in-flight consent for 2025 is reviewed again before its real next arrival in 2004
+ok 9 - a legacy in-flight consent for 2025 is reviewed again before its real next arrival in 2004
+  ---
+  duration_ms: 226.803008
+  type: 'test'
+  ...
+# Subtest: malformed clock writes are refused and a future primary cannot recover an older backup silently
+ok 10 - malformed clock writes are refused and a future primary cannot recover an older backup silently
+  ---
+  duration_ms: 723.452916
+  type: 'test'
+  ...
+# Subtest: a native historical casualty remains a death before and after the authored film threshold
+ok 11 - a native historical casualty remains a death before and after the authored film threshold
+  ---
+  duration_ms: 93.08496
+  type: 'test'
+  ...
+# Subtest: real route callbacks cross 1987 repeatedly without losing, resurrecting or departing the fallen companion
+ok 12 - real route callbacks cross 1987 repeatedly without losing, resurrecting or departing the fallen companion
+  ---
+  duration_ms: 589.460717
+  type: 'test'
+  ...
+# Subtest: the departure fix keeps the existing guard against deleting or resurrecting a native casualty
+ok 13 - the departure fix keeps the existing guard against deleting or resurrecting a native casualty
+  ---
+  duration_ms: 15.917266
+  type: 'test'
+  ...
+# Subtest: unresolved absence and recovery still block a living historical companion at the threshold
+ok 14 - unresolved absence and recovery still block a living historical companion at the threshold
+  ---
+  duration_ms: 20.083229
+  type: 'test'
+  ...
+# Subtest: a living historical companion keeps the ordinary warned departure and cabin release
+ok 15 - a living historical companion keeps the ordinary warned departure and cabin release
+  ---
+  duration_ms: 6.756253
+  type: 'test'
+  ...
+# Subtest: foreign, future or incomplete casualty registers never become a known death or an accepted era crossing
+ok 16 - foreign, future or incomplete casualty registers never become a known death or an accepted era crossing
+  ---
+  duration_ms: 34.916412
+  type: 'test'
+  ...
+# Subtest: the production chronology panel shows the recorded death without a living claim or a departure task
+ok 17 - the production chronology panel shows the recorded death without a living claim or a departure task
+  ---
+  duration_ms: 17.436483
+  type: 'test'
+  ...
+# Subtest: tests/companion-death-campaign-v4.test.mjs
+not ok 3 - tests/companion-death-campaign-v4.test.mjs
+  ---
+  duration_ms: 3287.512711
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/companion-death-campaign-v4.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: tests/life-campaign-v5.test.mjs
+not ok 4 - tests/life-campaign-v5.test.mjs
+  ---
+  duration_ms: 2663.288701
+  type: 'test'
+  location: '/dev/shm/yautja-integration-51b6b89c6452/tests/life-campaign-v5.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: ~
+  signal: 'SIGKILL'
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 17
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29585.619754

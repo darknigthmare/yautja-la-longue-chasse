@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "version": 266,
+  "recordedAtUtc": "2026-12-11T08:46:41.874197+00:00",
+  "status": "PASS",
+  "method": "Sixteen unchanged files retain the initial successful lint result; the final Canopy test uses its targeted successful rerun.",
+  "distinctFiles": 17,
+  "reusedUnchangedFiles": 16,
+  "targetedFinalFiles": 1,
+  "errors": 0,
+  "warnings": 0,
+  "originalReceipt": {
+    "path": "production/freeroam-continuation-v266/verification/eslint/2026-12-11T08-38-07.222503+00-00/report.json",
+    "sha256": "08e6a00e40953e9211f7aee1caba1b6c34dd769ccb0dc958bd4bf166c764fe58",
+    "bytes": 5419
+  },
+  "finalTargetReceipt": {
+    "path": "production/freeroam-continuation-v266/verification/eslint/2026-12-11T08-43-27.038849+00-00-canopy-final/report.json",
+    "sha256": "b943d849eb3e89fdb2d74ea4ad159191aacb9ec4463a09d7aa948d5e6580c4a0",
+    "bytes": 1568
+  },
+  "paths": [
+    "app/game/HomeworldOpenWorldV225.tsx",
+    "app/game/UtilityAvailabilityV265.tsx",
+    "app/game/UtilityCrewWorkshopV263.tsx",
+    "app/game/hunterHeadArtV62.ts",
+    "app/game/systems/homeworldCanopyNavigationV266.ts",
+    "app/game/systems/homeworldNavigationCacheV263.ts",
+    "app/game/systems/homeworldUtilityWorkV263.ts",
+    "app/game/systems/mobility/ledger.ts",
+    "scripts/qa-canopy-navigation-v266.mjs",
+    "scripts/qa-utility-maintenance-v266.mjs",
+    "scripts/qa-young-limb-browser-v266.mjs",
+    "tests/browser/canopy-navigation-v266.fixture.tsx",
+    "tests/browser/utility-maintenance-v266.fixture.tsx",
+    "tests/browser/young-limb-clipping-v266.fixture.tsx",
+    "tests/canopy-navigation-v266.test.mjs",
+    "tests/homeworld-utility-maintenance-v266.test.mjs",
+    "tests/hunter-native-hand-clip-v259.test.mjs"
+  ],
+  "finalHashes": {
+    "app/game/HomeworldOpenWorldV225.tsx": "68b1dcbc2e4210585bfe6b74b8cf80b524ca8367f1e14f44e73a249ccdffd6b3",
+    "app/game/UtilityAvailabilityV265.tsx": "2eecaa951636ca6cb49b1e1a0778fcd029b48d3cb960ab9c05467e42c0eeeb55",
+    "app/game/UtilityCrewWorkshopV263.tsx": "8df659bbeec6b446986e81296ab0eed65ed55a0fa671246cfb95fd0775236e65",
+    "app/game/hunterHeadArtV62.ts": "8034fc9c0b4f76f581529056b30b3cd48e236d9b5e50f4fb59290e8b370701ac",
+    "app/game/systems/homeworldCanopyNavigationV266.ts": "a30b98aa5387c5c9a7d13e6691b33458d210f467eaad959679a322b6694a0cdd",
+    "app/game/systems/homeworldNavigationCacheV263.ts": "f74f5f99da67b38c7a659a91f1154fe7c44f79cfedfc195d7af0759e9fd1df56",
+    "app/game/systems/homeworldUtilityWorkV263.ts": "b56772fa6f5700574cd523372f9769af3919988b5722eaef0b9169ea3e3b5b44",
+    "app/game/systems/mobility/ledger.ts": "779ad33f82bce509990620f751971984bb179f9dd17b4cbb246fb98f77acda4d",
+    "scripts/qa-canopy-navigation-v266.mjs": "463ac59ec588b8d8f9cead895bdc5a0885c0b814e45b766c2fce88a9ebf7dd46",
+    "scripts/qa-utility-maintenance-v266.mjs": "9899e3c5aca02ed7e6202c8ff305f277fd05c5530b73dd04efdd17df2264cb0f",
+    "scripts/qa-young-limb-browser-v266.mjs": "6142a4a49e8ab0db33c7ecd958b1f4b23938e67e55cf5013f5955fb5ab125503",
+    "tests/browser/canopy-navigation-v266.fixture.tsx": "5c4d142470d75017a614f08ab14653546b0f33eef6bcefa248b8bb66e55604f2",
+    "tests/browser/utility-maintenance-v266.fixture.tsx": "555804d81f8fa54d52df84bf0e8b2f8785ee1dacd818f2a49d0220ee275ee065",
+    "tests/browser/young-limb-clipping-v266.fixture.tsx": "b92fe7716ca0e9b09c736686127983aefb57043d98f525e7909859c02ebd292e",
+    "tests/canopy-navigation-v266.test.mjs": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd",
+    "tests/homeworld-utility-maintenance-v266.test.mjs": "c2adbc34df72ad10fee39a0d7d23f750bddf6eab302f80f9f67848a310ec3df2",
+    "tests/hunter-native-hand-clip-v259.test.mjs": "2066e0803a40271e7815dcaae71c23efd656d20816148210e600b695f35f587c"
+  },
+  "retainedPaths": [
+    "app/game/HomeworldOpenWorldV225.tsx",
+    "app/game/UtilityAvailabilityV265.tsx",
+    "app/game/UtilityCrewWorkshopV263.tsx",
+    "app/game/hunterHeadArtV62.ts",
+    "app/game/systems/homeworldCanopyNavigationV266.ts",
+    "app/game/systems/homeworldNavigationCacheV263.ts",
+    "app/game/systems/homeworldUtilityWorkV263.ts",
+    "app/game/systems/mobility/ledger.ts",
+    "scripts/qa-canopy-navigation-v266.mjs",
+    "scripts/qa-utility-maintenance-v266.mjs",
+    "scripts/qa-young-limb-browser-v266.mjs",
+    "tests/browser/canopy-navigation-v266.fixture.tsx",
+    "tests/browser/utility-maintenance-v266.fixture.tsx",
+    "tests/browser/young-limb-clipping-v266.fixture.tsx",
+    "tests/homeworld-utility-maintenance-v266.test.mjs",
+    "tests/hunter-native-hand-clip-v259.test.mjs"
+  ],
+  "targetedPath": "tests/canopy-navigation-v266.test.mjs",
+  "initialInputVerification": {
+    "checked": 29,
+    "currentHashes": {
+      "app/game/HomeworldModularHunter.tsx": "02a59d9a921fc3906e88fc8ecb8a6538a3c12dc4c6a5c4944b0d063023b7cd6d",
+      "app/game/HomeworldOpenWorldV225.tsx": "68b1dcbc2e4210585bfe6b74b8cf80b524ca8367f1e14f44e73a249ccdffd6b3",
+      "app/game/HuntCanvas.tsx": "83ae915c7c11bd5e3954e4c8063be6c894becc9175be54b67fa4f3370def365c",
+      "app/game/HunterRigPreview.tsx": "7035bac1836ae41f264d2c1583dee3b205058ebe1cc55ad58b9eca73931ca98e",
+      "app/game/UtilityAvailabilityV265.tsx": "2eecaa951636ca6cb49b1e1a0778fcd029b48d3cb960ab9c05467e42c0eeeb55",
+      "app/game/UtilityCrewWorkshopV263.tsx": "8df659bbeec6b446986e81296ab0eed65ed55a0fa671246cfb95fd0775236e65",
+      "app/game/homeworldTraversalAvatarV246.ts": "a53c079e6bc76edd1e9f87f42bb029c68ef9d792140607d7743182568d07a5e7",
+      "app/game/hunterHeadArtV62.ts": "8034fc9c0b4f76f581529056b30b3cd48e236d9b5e50f4fb59290e8b370701ac",
+      "app/game/pitFighterRendering.ts": "4982131fedd6452a492d2d16c98a1a57286bbb9a17b3fbd7def0ee19eb0d7386",
+      "app/game/pitPersonalFighterArt.ts": "f89a781913b2d5ca01a1196026744f1fbd7c796a25e1ce2c2079732e77a421dc",
+      "app/game/systems/homeworldCanopyNavigationV266.ts": "a30b98aa5387c5c9a7d13e6691b33458d210f467eaad959679a322b6694a0cdd",
+      "app/game/systems/homeworldNavigationCacheV263.ts": "f74f5f99da67b38c7a659a91f1154fe7c44f79cfedfc195d7af0759e9fd1df56",
+      "app/game/systems/homeworldUtilityWorkV263.ts": "b56772fa6f5700574cd523372f9769af3919988b5722eaef0b9169ea3e3b5b44",
+      "app/game/systems/mobility/ledger.ts": "779ad33f82bce509990620f751971984bb179f9dd17b4cbb246fb98f77acda4d",
+      "eslint.config.mjs": "5edaa63581b3b29e4fe70d094b5e465f4a97417c9f53dd1ec5fda956bb3e99c9",
+      "node_modules/next/types/global.d.ts": "7caf3c4129eb3eadfa1a6033206d56145984ebbd46ada269509bcb64d508b9c1",
+      "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+      "scripts/qa-canopy-navigation-v266.mjs": "463ac59ec588b8d8f9cead895bdc5a0885c0b814e45b766c2fce88a9ebf7dd46",
+      "scripts/qa-utility-maintenance-v266.mjs": "9899e3c5aca02ed7e6202c8ff305f277fd05c5530b73dd04efdd17df2264cb0f",
+      "scripts/qa-young-limb-browser-v266.mjs": "6142a4a49e8ab0db33c7ecd958b1f4b23938e67e55cf5013f5955fb5ab125503",
+      "tests/browser/canopy-navigation-v266.fixture.tsx": "5c4d142470d75017a614f08ab14653546b0f33eef6bcefa248b8bb66e55604f2",
+      "tests/browser/utility-maintenance-v266.fixture.tsx": "555804d81f8fa54d52df84bf0e8b2f8785ee1dacd818f2a49d0220ee275ee065",
+      "tests/browser/young-limb-clipping-v266.fixture.tsx": "b92fe7716ca0e9b09c736686127983aefb57043d98f525e7909859c02ebd292e",
+      "tests/canopy-navigation-v266.test.mjs": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd",
+      "tests/homeworld-utility-maintenance-v266.test.mjs": "c2adbc34df72ad10fee39a0d7d23f750bddf6eab302f80f9f67848a310ec3df2",
+      "tests/hunter-native-hand-clip-v259.test.mjs": "2066e0803a40271e7815dcaae71c23efd656d20816148210e600b695f35f587c",
+      "tsconfig.freeroam-v266.json": "e7af2128c644239f7964c3837494589f5a7e267ea8d44aa8f9b775978c321c3e",
+      "tsconfig.json": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba",
+      "types/clan-war-v120-css.d.ts": "8c55e3a1451a8dce764607b62700191fdec821ba444861c74e54a7d669b8d466"
+    },
+    "mismatches": [
+      "tests/canopy-navigation-v266.test.mjs"
+    ]
+  },
+  "targetedInputVerification": {
+    "checked": 3,
+    "currentHashes": {
+      "tests/canopy-navigation-v266.test.mjs": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd",
+      "eslint.config.mjs": "5edaa63581b3b29e4fe70d094b5e465f4a97417c9f53dd1ec5fda956bb3e99c9",
+      "package-lock.json": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87"
+    },
+    "mismatches": []
+  },
+  "configurationVerification": {
+    "tsconfig.json": {
+      "recordedSha256": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba",
+      "currentSha256": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba",
+      "unchanged": true
+    },
+    "tsconfig.freeroam-v266.json": {
+      "recordedSha256": "e7af2128c644239f7964c3837494589f5a7e267ea8d44aa8f9b775978c321c3e",
+      "currentSha256": "e7af2128c644239f7964c3837494589f5a7e267ea8d44aa8f9b775978c321c3e",
+      "unchanged": true
+    },
+    "package-lock.json": {
+      "recordedSha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+      "currentSha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+      "unchanged": true
+    },
+    "eslint.config.mjs": {
+      "recordedSha256": "5edaa63581b3b29e4fe70d094b5e465f4a97417c9f53dd1ec5fda956bb3e99c9",
+      "currentSha256": "5edaa63581b3b29e4fe70d094b5e465f4a97417c9f53dd1ec5fda956bb3e99c9",
+      "unchanged": true
+    }
+  },
+  "rawInitialStatus": "PASS",
+  "rawInitialFileCount": 17,
+  "scope": "Changed JavaScript/TypeScript production files, scripts, browser fixtures and test files in the V266 working tree."
+}

@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: native audio-decoy destroyed in flight never arms, emits or refunds after resume
+ok 1 - native audio-decoy destroyed in flight never arms, emits or refunds after resume
+  ---
+  duration_ms: 32.087336
+  type: 'test'
+  ...
+# Subtest: native snare destroyed in flight never arms, emits or refunds after resume
+ok 2 - native snare destroyed in flight never arms, emits or refunds after resume
+  ---
+  duration_ms: 11.244594
+  type: 'test'
+  ...
+# Subtest: native motion-sensor destroyed in flight never arms, emits or refunds after resume
+ok 3 - native motion-sensor destroyed in flight never arms, emits or refunds after resume
+  ---
+  duration_ms: 11.063413
+  type: 'test'
+  ...
+# Subtest: the first wall or flying device decides the native shot contact in both orders
+ok 4 - the first wall or flying device decides the native shot contact in both orders
+  ---
+  duration_ms: 6.378772
+  type: 'test'
+  ...
+# Subtest: a flying device only intercepts fire when it is ahead of the actual actor contact
+ok 5 - a flying device only intercepts fire when it is ahead of the actual actor contact
+  ---
+  duration_ms: 6.515315
+  type: 'test'
+  ...
+# Subtest: native projectile radius governs grazing device contact during flight and after landing
+ok 6 - native projectile radius governs grazing device contact during flight and after landing
+  ---
+  duration_ms: 12.619856
+  type: 'test'
+  ...
+# Subtest: a paid Combistick remains one recoverable weapon after intercepting a flying trap
+ok 7 - a paid Combistick remains one recoverable weapon after intercepting a flying trap
+  ---
+  duration_ms: 9.36025
+  type: 'test'
+  ...
+# Subtest: a returning Smart Disc deposits once when a flying device blocks its final path
+ok 8 - a returning Smart Disc deposits once when a flying device blocks its final path
+  ---
+  duration_ms: 2.759977
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3334.790146

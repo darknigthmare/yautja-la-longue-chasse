@@ -10,8 +10,8 @@ import type { HunterAppearance, HunterMorphologyProfileIdV185 } from "./types";
 import { HUNTER_MORPHOLOGY_PROFILES_V185, HUNTER_MORPH_PROFILE_KIND_LABELS_V186, hunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import { hunterMorphologyVariantV250 } from "./hunterMorphologyAssetsV250";
 import {
-  HUNTER_LINEAGE_OPTIONS_V180, HUNTER_BODY_BUILD_OPTIONS_V180, hunterBuildAllowedV180,
-  HUNTER_DREAD_ADORNMENTS_V180, HUNTER_FACE_MANDIBLES_V180, HUNTER_FACE_EYES_V180,
+  HUNTER_BODY_BUILD_OPTIONS_V180, hunterBuildAllowedV180,
+  HUNTER_DREAD_ADORNMENTS_V180, HUNTER_FACE_MANDIBLES_V180, HUNTER_FACE_TUSKS_V264, HUNTER_FACE_EYES_V180,
   HUNTER_CYBER_LIMBS_V180, HUNTER_CYBER_EYES_V180,
   HUNTER_BACKPACKS_V180, HUNTER_BACK_ARMORS_V180,
 } from "./hunterCustomizationV180";
@@ -22,6 +22,13 @@ import BiomaskFitEditorV1 from "./BiomaskFitEditorV1";
 import BiomaskArchive from "./BiomaskArchive";
 import ProducedBodyStudy from "./ProducedBodyStudy";
 import UserHunterVariantEditor from "./UserHunterVariantEditor";
+import HunterWorkshopInspectionV264 from "./HunterWorkshopInspectionV264";
+import HunterWorkshopHairV264 from "./HunterWorkshopHairV264";
+import { HunterPigmentPicker } from "./HunterColorLibrary";
+import type { HunterPigments } from "./hunterColorCatalog";
+import { HUNTER_SKIN_TONES } from "./hunterSkinTones";
+import { HUNTER_WORKSHOP_FAMILIES_V264, hunterWorkshopFamilyV264, applyHunterWorkshopPigmentsV264 } from "./hunterWorkshopV264";
+import { userHunterVariantParts } from "./userHunterVariants";
 import styles from "./HunterLookBasics.module.css";
 
 interface LookOption<Id> {
@@ -34,6 +41,7 @@ interface LookOption<Id> {
 interface HunterLookBasicsProps {
   appearance: HunterAppearance;
   loadout?: import("./types").Loadout;
+  gauntletVariantId?: string;
   trainingPreview?: boolean;
   skinOptions: readonly LookOption<HunterAppearance["skinId"]>[];
   onChange: (appearance: HunterAppearance, field: HunterLookField) => void;
@@ -42,6 +50,8 @@ interface HunterLookBasicsProps {
   /** Unmask for facial inspection without permanently unequipping the biomask. */
   onInspectFace?: () => void;
   onInspectRear?: () => void;
+  /** Anatomy-only preview of the selected head and mask, without changing equipped gear. */
+  onInspectMask?: (appearance: HunterAppearance) => void;
   /** V196: progression du joueur pour les verrous des accroches du biomask. */
   assemblyProgressV188?: import("./hunterAssembliesV188").PlayerProgressV188;
   editorLinks?: {
@@ -107,11 +117,14 @@ function Hint({ children, label = "Aide" }: { children: ReactNode; label?: strin
 
 export default function HunterLookBasics({
   appearance, trainingPreview = false, skinOptions, onChange, armorName, disabled = false, assemblyProgressV188,
-  onInspectFace, onInspectRear, editorLinks, loadout,
+  onInspectFace, onInspectRear, onInspectMask, editorLinks, loadout, gauntletVariantId,
 }: HunterLookBasicsProps) {
   const headingId = useId();
   const choose = <Key extends HunterLookField>(field: Key, value: HunterAppearance[Key]) => {
-    if (!disabled) onChange(applyHunterLookChoice(appearance, field, value), field);
+    if (disabled) return;
+    const next = applyHunterLookChoice(appearance, field, value);
+    onChange(next, field);
+    if (field === "biomaskId" || field === "biomaskFitsV1") onInspectMask?.(next);
   };
   const selectedMorphologyV185 = hunterMorphologyProfileV185(appearance.morphologyProfileIdV185);
   const morphologyVariantV250 = hunterMorphologyVariantV250(appearance.morphologyProfileIdV185);
@@ -123,6 +136,17 @@ export default function HunterLookBasics({
   ];
   const selectedBuild = HUNTER_BODY_BUILD_OPTIONS_V180.filter(option =>
     hunterBuildAllowedV180(appearance.bodyMorphId, option.id));
+  const familyId = hunterWorkshopFamilyV264(appearance);
+  const selectedParts = userHunterVariantParts(appearance);
+  const selectedHair = selectedParts.find(part => part.slot === "dreads");
+  const selectedMask = selectedParts.find(part => part.slot === "mask");
+  const hasSeparateDreads = !appearance.userVariant || Boolean(selectedHair);
+  const facialControlsAvailable = Boolean(appearance.userVariant) || appearance.headStyleId !== "legacy-clan";
+  const pigment = (channel: "skin" | "dreads", colors: HunterPigments) => {
+    if (disabled) return;
+    const next = applyHunterWorkshopPigmentsV264(appearance, channel, colors);
+    onChange(next, appearance.userVariant ? "userVariant" : "piecesV146");
+  };
   const cyber = appearance.cyberneticsV180 ?? {};
   const chooseLimb = (slot: "leftArm" | "rightArm" | "leftLeg" | "rightLeg",
     value: NonNullable<HunterAppearance["cyberneticsV180"]>["leftArm"]) =>
@@ -130,6 +154,13 @@ export default function HunterLookBasics({
   const chooseEye = (slot: "leftEye" | "rightEye",
     value: NonNullable<HunterAppearance["cyberneticsV180"]>["leftEye"]) =>
     choose("cyberneticsV180", { ...cyber, [slot]: value });
+  const chooseVariant = (next: HunterAppearance) => {
+    if (disabled) return;
+    const headAndMask = (value: HunterAppearance) => [value.userVariant?.variantId,
+      ...userHunterVariantParts(value).filter(part => part.slot === "head" || part.slot === "mask").map(part => part.id)].join(":");
+    onChange(next, "userVariant");
+    if (headAndMask(next) !== headAndMask(appearance)) onInspectMask?.(next);
+  };
   const dread = DREAD_OPTIONS.find(option => option.id === appearance.dreadStyleId);
   const skin = skinOptions.find(option => option.id === appearance.skinId);
   const mask = MASK_OPTIONS.find(option => option.id === appearance.biomaskId);
@@ -141,6 +172,10 @@ export default function HunterLookBasics({
   });
 
   const [drawer, setDrawer] = useState<DrawerId>("body");
+  const openDrawer = (id: DrawerId) => {
+    setDrawer(id);
+    if (id === "mask" && !disabled) onInspectMask?.(appearance);
+  };
   const tabIds = useId();
   const modified: Partial<Record<DrawerId, boolean>> = {
     variants: Boolean(appearance.userVariant),
@@ -148,7 +183,7 @@ export default function HunterLookBasics({
     lineage: Boolean(appearance.morphologyProfileIdV185),
     dreads: Boolean(appearance.dreadAdornmentIdV180) || hunterLookToneOverridden(appearance, "dreadTintId"),
     skin: hunterLookToneOverridden(appearance, "skinId"),
-    face: Boolean(appearance.faceMandiblesIdV180 || appearance.faceEyesIdV180),
+    face: Boolean(appearance.faceMandiblesIdV180 || appearance.faceTusksIdV264 || appearance.faceEyesIdV180),
     armor: hunterLookToneOverridden(appearance, "armorTintId"),
     back: Boolean(appearance.backArmorIdV180 || appearance.backpackIdV180),
     cyber: Object.values(cyber).some(v => v && v !== "none"),
@@ -160,7 +195,7 @@ export default function HunterLookBasics({
     const target = event.key === "Home" ? 0 : event.key === "End" ? DRAWERS.length - 1 : step ? (i + step + DRAWERS.length) % DRAWERS.length : -1;
     if (target < 0) return;
     event.preventDefault();
-    setDrawer(DRAWERS[target].id);
+    openDrawer(DRAWERS[target].id);
     document.getElementById(`${tabIds}-tab-${DRAWERS[target].id}`)?.focus();
   };
   const panel = (id: DrawerId, title: string, content: ReactNode, actions?: ReactNode) => drawer === id &&
@@ -175,31 +210,38 @@ export default function HunterLookBasics({
     <header className={styles.forgeHeader}>
       <h2 id={headingId}><span aria-hidden="true" className={styles.glyph}>⏣</span> Établi du clan</h2>
       <ul className={styles.chips} role="status" aria-label="Tenue actuelle">
-        {[dread?.label, skin?.label, mask?.label, armorName, armor?.label].filter(Boolean).map(chip => <li key={chip}>{chip}</li>)}
+        {[appearance.userVariant ? selectedHair?.name ?? "Coiffure d’origine" : dread?.label,
+          skin?.label, appearance.userVariant ? selectedMask?.name ?? "Visage découvert" : mask?.label,
+          armorName, appearance.userVariant ? undefined : armor?.label].filter(Boolean).map(chip => <li key={chip}>{chip}</li>)}
       </ul>
       <Hint label="À propos de l'établi">
         <p>Choisissez un gabarit anatomique ou un corps de la collection Variantes. Les pièces disponibles
           se combinent dans l’atelier ; chaque référence indique les éléments produits et ceux qui restent à compléter ou valider.</p>
       </Hint>
     </header>
+    <HunterWorkshopInspectionV264 appearance={appearance} loadout={loadout} gauntletVariantId={gauntletVariantId} inspectFace={drawer === "face"} />
     <div className={styles.workbench}>
       <nav className={styles.rail} role="tablist" aria-orientation="vertical" aria-label="Tiroirs de l'établi">
         {DRAWERS.map(d => <button key={d.id} type="button" role="tab" id={`${tabIds}-tab-${d.id}`}
           aria-selected={drawer === d.id} aria-controls={`${tabIds}-panel-${d.id}`} tabIndex={drawer === d.id ? 0 : -1}
-          className={styles.railTab} onClick={() => setDrawer(d.id)} onKeyDown={onTabKey}>
+          className={styles.railTab} onClick={() => openDrawer(d.id)} onKeyDown={onTabKey}>
           <span aria-hidden="true" className={styles.glyph}>{d.glyph}</span>
           <span>{d.label}</span>
           {modified[d.id] ? <span className={styles.dot} aria-label="modifié" /> : null}
         </button>)}
       </nav>
       <div className={styles.drawerHost}>
-        {panel("variants", "Personnages et pièces de votre collection", <UserHunterVariantEditor appearance={appearance} loadout={loadout}
-          disabled={disabled} onChange={next => onChange(next, "userVariant")} />)}
+        {panel("variants", "Personnages et pièces de votre collection", <UserHunterVariantEditor appearance={appearance} loadout={loadout} gauntletVariantId={gauntletVariantId}
+          disabled={disabled} onChange={chooseVariant} />)}
         {panel("body", "Anatomie et corpulence", <>
           {trainingPreview && <TrainingPortraitV214 appearance={appearance} />}
-          <LookSelect label="Gabarit anatomique" value={appearance.userVariant ? null : appearance.bodyMorphId}
-            options={appearance.userVariant ? [{ id: null, label: "Corps modulaire actuel", disabled: true }, ...HUNTER_LINEAGE_OPTIONS_V180] : HUNTER_LINEAGE_OPTIONS_V180}
-            onSelect={value => { if (value) choose("bodyMorphId", value); }} />
+          <LookSelect label="Famille anatomique" value={familyId}
+            options={familyId === "modular" ? [{ id: "modular", label: "Corps modulaire actuel", disabled: true }, ...HUNTER_WORKSHOP_FAMILIES_V264] : HUNTER_WORKSHOP_FAMILIES_V264}
+            onSelect={value => {
+              const family = HUNTER_WORKSHOP_FAMILIES_V264.find(item => item.id === value);
+              if (family?.field === "bodyMorphId") choose(family.field, family.value);
+              else if (family) choose(family.field, family.value);
+            }} />
           <LookSelect label="Corpulence" value={appearance.bodyBuildIdV180 &&
             hunterBuildAllowedV180(appearance.bodyMorphId, appearance.bodyBuildIdV180)
             ? appearance.bodyBuildIdV180 : "balanced"}
@@ -242,22 +284,36 @@ export default function HunterLookBasics({
         </>)}
 
         {panel("dreads", "Dreadlocks et bagues", <>
-          <LookSelect label="Coiffure" value={appearance.dreadStyleId} options={DREAD_OPTIONS} disabled={Boolean(appearance.userVariant)}
+          {!appearance.userVariant && <LookSelect label="Coiffure" value={appearance.dreadStyleId} options={DREAD_OPTIONS}
             onSelect={value => choose("dreadStyleId", value)} />
-          <LookSelect label="Teinte des dreadlocks" value={appearance.dreadTintId} options={DREAD_TINT_OPTIONS} disabled={Boolean(appearance.userVariant)}
+          }
+          <HunterWorkshopHairV264 appearance={appearance} disabled={disabled} onChange={chooseVariant} />
+          <LookSelect label="Teinte des dreadlocks" value={appearance.dreadTintId} options={DREAD_TINT_OPTIONS} disabled={!hasSeparateDreads}
             onSelect={value => choose("dreadTintId", value)}
             restoreLabel={hunterLookToneOverridden(appearance, "dreadTintId") ? "Rétablir la teinte de base des dreadlocks" : undefined} />
-          {appearance.userVariant && <p>La coiffure de ce corps se choisit dans Variantes. Ses couleurs se règlent par pièce dans l’atelier.</p>}
-          <LookSelect label="Parure des mèches" value={appearance.dreadAdornmentIdV180 ?? "none"}
+          <HunterPigmentPicker label="Toutes les teintes des mèches, pointes et bagues" disabled={disabled || !hasSeparateDreads} initialChannel="dreads"
+            onPick={hex => pigment("dreads", { primary: hex, secondary: null, accent: null })}
+            onPickColors={colors => pigment("dreads", colors)} />
+          <LookSelect label="Parure des mèches" value={appearance.dreadAdornmentIdV180 ?? "none"} disabled={!hasSeparateDreads}
             options={HUNTER_DREAD_ADORNMENTS_V180}
             onSelect={value => choose("dreadAdornmentIdV180", value)} />
-        </>, dread ? <Hint><p>{dread.detail}. Les coiffures Annelées et Vétéran portent des bagues.</p></Hint> : null)}
+          {!hasSeparateDreads && <p className={styles.inspectionNote}>Choisis une coiffure indépendante dans la collection pour teinter ses mèches et y accrocher une parure.</p>}
+        </>, dread && !appearance.userVariant ? <Hint><p>{dread.detail}. Les coiffures Annelées et Vétéran portent des bagues.</p></Hint> : null)}
 
         {panel("skin", "Peau", <>
-          <LookSelect label="Pigmentation de base" value={appearance.skinId} options={skinOptions} disabled={Boolean(appearance.userVariant)}
+          <LookSelect label="Pigmentation de base" value={appearance.skinId} options={skinOptions}
             onSelect={value => choose("skinId", value)}
             restoreLabel={hunterLookToneOverridden(appearance, "skinId") ? "Rétablir la pigmentation de base" : undefined} />
-          {appearance.userVariant && <p>Les pigments natifs ne s’appliquent pas à ce corps. Utilise les couleurs et matières par pièce dans l’atelier pour le personnaliser.</p>}
+          <div className={styles.skinSwatches} role="group" aria-label="Pigmentations de base">
+            {HUNTER_SKIN_TONES.map(tone => <button type="button" key={tone.id} className={styles.skinSwatch}
+              disabled={disabled} aria-pressed={appearance.skinId === tone.id} title={tone.label} onClick={() => choose("skinId", tone.id)}>
+              <i style={{ backgroundColor: tone.swatch }} aria-hidden="true" /><span>{tone.label}</span>
+            </button>)}
+          </div>
+          <HunterPigmentPicker label="Nuancier de peau et pigments de la collection" disabled={disabled} initialChannel="skin"
+            onPick={hex => pigment("skin", { primary: hex, secondary: null, accent: null })}
+            onPickColors={colors => pigment("skin", colors)} />
+          <p className={styles.inspectionNote}>La teinte de base suit la tête, le cou et le corps qui héritent de la palette commune. Les couleurs choisies par pièce restent prioritaires. Le nuancier peut appliquer les mêmes pigments à toute l’anatomie.</p>
         </>,
           skin?.detail ? <Hint><p>{skin.detail}</p></Hint> : null)}
 
@@ -269,10 +325,13 @@ export default function HunterLookBasics({
             ]}
             onSelect={value => { onInspectFace?.(); choose("headStyleId", value); }} />
           {appearance.userVariant && <p>Le visage et le masque de ce corps se choisissent dans Variantes modulaires.</p>}
-          <LookSelect label="Mandibules et crocs" value={appearance.faceMandiblesIdV180 ?? "natural"}
+          <LookSelect label="Mandibules" value={appearance.faceMandiblesIdV180 ?? "natural"} disabled={!facialControlsAvailable}
             options={HUNTER_FACE_MANDIBLES_V180}
             onSelect={value => { onInspectFace?.(); choose("faceMandiblesIdV180", value); }} />
-          <LookSelect label="Yeux et cicatrices" value={appearance.faceEyesIdV180 ?? "natural"}
+          <LookSelect label="Forme des crocs" value={appearance.faceTusksIdV264 ?? "natural"} disabled={!facialControlsAvailable}
+            options={HUNTER_FACE_TUSKS_V264}
+            onSelect={value => { onInspectFace?.(); choose("faceTusksIdV264", value); }} />
+          <LookSelect label="Yeux et cicatrices" value={appearance.faceEyesIdV180 ?? "natural"} disabled={!facialControlsAvailable}
             options={HUNTER_FACE_EYES_V180}
             onSelect={value => { onInspectFace?.(); choose("faceEyesIdV180", value); }} />
         </>, <>
@@ -280,10 +339,12 @@ export default function HunterLookBasics({
             Examiner le visage sans masque
           </button>}
           <Hint><p>Le masque est seulement masqué pendant l&apos;inspection, il reste équipé dans la sauvegarde.
-            Les variantes de crocs et d&apos;yeux attendent leurs calques anatomiques.</p></Hint>
+            Utilise les gestes de l’inspection pour observer l’écartement des mandibules et les crocs choisis.</p></Hint>
         </>)}
 
         {panel("mask", "Masque et décalcomanies", <>
+          {onInspectMask && <button type="button" className={styles.iconAction} data-biomask-inspect-fit
+            onClick={() => onInspectMask(appearance)}>Examiner le raccord sans armure</button>}
           <LookSelect label="Biomask" value={appearance.biomaskId} options={MASK_OPTIONS} disabled={Boolean(appearance.userVariant)}
             onSelect={value => choose("biomaskId", value)} />
           {appearance.userVariant && <p>Le visage et le masque de ce corps se choisissent dans Variantes modulaires.</p>}

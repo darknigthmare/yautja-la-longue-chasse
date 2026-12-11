@@ -31,6 +31,11 @@ export {restoredHoundFieldV147,updateHoundV147};
 export {restoreHoundMarkV147} from "./systems/huntingHoundsV147";
 export {cloneHuntInsertion,restoreHuntInsertion,samePlanetInsertion,insertionCheckpointConsistent,updateHuntInsertionCompanions,updateHuntPodRecovery};
 export {fieldSupplyCheckpointMatchesV3,huntSupportCheckpointMatchesV2,nativePredationCheckpointMatchesV3};
+export {enforcerCheckpointMatchesV5,apprenticeTrialCheckpointMatchesV5,biomaskCheckpointMatchesV1,biomaskForRetryV1};
+export {restoreFieldTrophyVictoryV282,reconcileHuntMimicryNoiseV281};
+export {createHuntContactRadioV1,cloneHuntContactRadioV1,restoreHuntContactRadioV1,contactRadioActorsV1};
+export {validEnforcerMarkerV5,ENFORCER_PURSUIT_LEVEL_ID_V5,ENFORCER_CONTACT_LOSS_SECONDS_V5};
+export * from "./systems/biomaskLifecycleV1";
 export {isValidSerializedWeaponBleed,updateWeaponBleeding};
 export {isValidSerializedWeaponAmmoV275,isValidSerializedWeaponBurnV275,isValidSerializedNetCaptureV275};
 export {isValidSerializedLaserMineNetwork,updateLaserMines,recoverPlayerLaserMine};
@@ -75,13 +80,18 @@ const api = runtime(names, environment);
 const plain = value => JSON.parse(JSON.stringify(value));
 const missionId = "jungle-vey";
 const rooms = world.worldScreensFor(missionId).screens;
-function fixture() {
+function fixture(fixtureMissionId = missionId) {
   const campaign = nativeHelpers.defaultSave("2026-10-28T00:00:00.000Z");
+  const runId = fixtureMissionId + ":0";
+  const fixtureRooms = world.worldScreensFor(fixtureMissionId).screens;
   const player = Object.fromEntries(["previousY", "velocityX", "velocityY", "medicomps", "activeWeaponSlot", "aimAngle", "gauntletOpen", "bladeExtension", "attackFlash", "invulnerability", "meleeCooldown", "weaponCooldown", "weaponChargeSeconds", "scanCooldown", "healCooldown"].map(key => [key, 0]));
-  Object.assign(player, { x: rooms[2].startX + 100, y: 400, width: 72, height: 116, health: 80, maxHealth: 100, stamina: 80, maxStamina: 100, energy: 50, maxEnergy: 100, facing: 1, grounded: true, cloaked: false, maskOn: true, aiming: false, climbing: false, aimPoint: { x: 100, y: 100 }, weaponAmmo: [6, -1], dreadAngles: [], dreadVelocities: [] });
+  Object.assign(player, { x: fixtureRooms[2].startX + 100, y: 400, width: 72, height: 116, health: 80, maxHealth: 100, stamina: 80, maxStamina: 100, energy: 50, maxEnergy: 100, facing: 1, grounded: true, cloaked: false, maskOn: true, aiming: false, climbing: false, aimPoint: { x: 100, y: 100 }, weaponAmmo: [6, -1], dreadAngles: [], dreadVelocities: [] });
   const state = Object.fromEntries(["ecologySpawnIndex", "honor", "kills", "scans", "supportKills", "damageTaken", "trophyExtraction", "nextProjectileId", "nextSignalId"].map(key => [key, 0]));
-  Object.assign(state, { phase: "tracking", elapsed: 120, cameraX: 0, cameraY: 0, player, visitedScreenIds: [rooms[0].id, rooms[2].id], world: { width: 8400, missionId }, nextCheckpointIndex: 1, bossVulnerabilityMultiplier: 1, bossThermalVisibility: 1, boss: { x: 7400, y: 400, width: 120, height: 150, health: 300, maxHealth: 300, alive: true, active: false }, bossMechanics: { missionId }, aiBrains: {}, mud: {},
+  Object.assign(state, { phase: "tracking", elapsed: 120, cameraX: 0, cameraY: 0, player, visitedScreenIds: [fixtureRooms[0].id, fixtureRooms[2].id], world: { width: 8400, missionId: fixtureMissionId }, nextCheckpointIndex: 1, bossVulnerabilityMultiplier: 1, bossThermalVisibility: 1, boss: { x: 7400, y: 400, width: 120, height: 150, health: 300, maxHealth: 300, alive: true, active: false }, bossMechanics: { missionId: fixtureMissionId }, aiBrains: {}, mud: {},
     arsenal: nativeHelpers.createArsenalRuntime({ loadout: campaign.loadout, inventory: campaign.inventory, difficultyId: "hunter" }),
+    huntRites: nativeHelpers.createRitesOfHuntV77(runId, fixtureMissionId),
+    ecosystem: nativeHelpers.createCorpseDiscoveryV112(runId),
+    contactRadioV1: { ...nativeHelpers.createHuntContactRadioV1(runId, fixtureMissionId), elapsed: 120 },
     mimicryProgramV275: nativeHelpers.cloneMimicryProgramV275(nativeHelpers.DEFAULT_MIMICRY_PROGRAM_V275),
     mimicryAvailableClipIdsV275: nativeHelpers.availableMimicryClipsV275([]).map(clip => clip.id),
     motionSensorsV275: [], motionRevealsV275: {}, mimicryAudioEventsV275: [], mimicryCaptionV275: null,
@@ -120,8 +130,10 @@ test("vertical camera position is derived from the hunter and never serialized",
   assert.equal(restored.cameraY, world.targetOserisCameraY(missionId, -242, 720));
   assert.ok(restored.cameraY < 0 && restored.cameraY >= world.OSERIS_VERTICAL_BOUNDS.minY);
 
-  state.world = world.worldBlueprintFor("ice-cryostalker");
-  const otherMission = api.restoreCheckpoint(state, api.captureCheckpoint(state, "resume"), "resume");
+  const otherState = fixture("ice-cryostalker");
+  otherState.world = world.worldBlueprintFor("ice-cryostalker");
+  otherState.cameraY = -123;
+  const otherMission = api.restoreCheckpoint(otherState, api.captureCheckpoint(otherState, "resume"), "resume");
   assert.equal(otherMission.cameraY, 0, "missions without a vertical layout always restore a neutral camera");
 });
 
@@ -268,7 +280,7 @@ test("real jump handler grants one aerial pulse only and requires neutral after 
 });
 
 test("ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions", () => {
-  const state = fixture(); state.world = world.worldBlueprintFor("ice-cryostalker");
+  const state = fixture("ice-cryostalker"); state.world = world.worldBlueprintFor("ice-cryostalker");
   state.exploration = world.defaultExplorationProgress();
   const checkpoint = api.captureCheckpoint(state, "resume");
   checkpoint.exploration = { abilityIds: ["aerial-boost"], openedGateIds: ["ice-mine-relay", "jungle-resonance-seal"], secretIds: ["jungle-clan-cache", "ice-clan-cache"], discoveredRoomIds: [] };

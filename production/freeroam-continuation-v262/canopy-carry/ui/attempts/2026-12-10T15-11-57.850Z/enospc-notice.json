@@ -1,0 +1,12 @@
+{
+  "status": "INCOMPLETE_NO_RESULT",
+  "cause": "Workspace ENOSPC during recipe startup",
+  "browserStarted": false,
+  "captures": [],
+  "emptyTracesPreserved": [
+    "seed.json.empty",
+    "failure.json.empty",
+    "../../../verification/ui-first.log"
+  ],
+  "note": "The zero-byte files are retained as failed attempt traces. The JSON names now use the .empty suffix documented by empty-file-preservation.json. They contain no test result and are not validation evidence."
+}

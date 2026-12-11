@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-12-10T20:47:26.408430+00:00",
+  "checkoutBase": "fac494d65f2b5cd768976e071ce7d97ee8b5251e",
+  "command": "node --experimental-strip-types --test --test-concurrency=1 tests/fps-targeting-host-v1.test.mjs",
+  "result": {
+    "tests": 9,
+    "pass": 9,
+    "fail": 0,
+    "skipped": 0
+  },
+  "scope": "Actual native Hunt frame/aim/fire/stepGame consumers, real Isles ray/native-lock adapter/equipment; declared isolated engine fixtures. Does not execute the Isles React host, browser rendering, or certify film fidelity. Hashes below cover entry points, not a complete module-graph snapshot.",
+  "entryPointSha256": {
+    "tests/fps-targeting-host-v1.test.mjs": "e597db2aa35013ae0a15a3bed988ee20f5c068b07ef8157d2239a958d32dcfcb",
+    "app/game/HuntCanvas.tsx": "243b64e6f01e46f1df017d236af71d62a32626cc9e71ad6ea31815b257076a43",
+    "app/game/IslesModeV1.tsx": "1ea8d8592e59921bd1b5cbd644f9d4fc81ae7e794bc52ab405b2a8a5d2fa40e4",
+    "app/game/isles/islesFpsPlasmaTargetingV1.ts": "425d3a77351079dae27c4bce4665d8baf05c0c5c3d9b84d86eb17dbb1d5a5f38",
+    "app/game/isles/islesEquipmentV268.ts": "da7067e46aa024dceea0144ac5685d79ba90f02f72f468bb6179a3506c879419",
+    "app/game/fps/fpsHandsV1.ts": "498e20129e511c205f7ff29dcc08e59622abd614a067b181d80ca0af79ba256c",
+    "app/game/fps/fpsBoreCalibrationV1.ts": "28a7d09ae7bee4abd6576e553643101d7aaf9d45d594985ff2c187a3700be8ff",
+    "app/game/fps/fpsTargetingPresentationV1.ts": "f69b53b9ad55866891b10914bf1656e43300151c3e1eb98104e19067324dee22",
+    "app/game/fps/fpsBiomaskHudV1.ts": "5a9b9b0771ed2e7e8fee9ab3bf13c4362ad5258021297232d13198593a079203",
+    "app/game/fps/huntFirstPersonV1.ts": "9e288025f70812593ad484d43dec0d41fca89d6ac4b22de9813a7109ee421c58"
+  },
+  "logSha256": "1acc4ac309b152e61d862a1dc9834001ff623f142685c3d3439a5d5567feebfa",
+  "entryPointHashTiming": "Recorded after the completed run on the reported frozen sources; these are not in-loader dependency hashes."
+}

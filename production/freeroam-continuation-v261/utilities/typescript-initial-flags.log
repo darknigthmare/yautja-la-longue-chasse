@@ -1,0 +1,300 @@
+app/game/FieldPackV112.tsx(3,20): error TS2307: Cannot find module './FieldPackV112.module.css' or its corresponding type declarations.
+app/game/FirstHuntGuide.tsx(5,20): error TS2307: Cannot find module './FirstHuntGuide.module.css' or its corresponding type declarations.
+app/game/HuntCanopyHudV112.tsx(11,20): error TS2307: Cannot find module './HuntCanopyHudV112.module.css' or its corresponding type declarations.
+app/game/HuntCanvas.tsx(179,26): error TS2307: Cannot find module './HuntAccessibilityV112.module.css' or its corresponding type declarations.
+app/game/HuntCanvas.tsx(183,32): error TS2307: Cannot find module './HuntCanvas.module.css' or its corresponding type declarations.
+app/game/HuntCanvas.tsx(285,39): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/HuntCanvas.tsx(16872,35): error TS2339: Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; } | { ok: false; reason: HoundLeashRefusalV1; }'.
+  Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; }'.
+app/game/HuntCanvas.tsx(16873,16): error TS2339: Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; } | { ok: false; reason: HoundLeashRefusalV1; }'.
+  Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; }'.
+app/game/HuntCanvas.tsx(16874,16): error TS2339: Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; } | { ok: false; reason: HoundLeashRefusalV1; }'.
+  Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; }'.
+app/game/HuntCanvas.tsx(16888,50): error TS2339: Property 'reason' does not exist on type '{ ok: true; state: HoundLeashStateV1; } | { ok: false; reason: HoundLeashResizeRefusalV1; }'.
+  Property 'reason' does not exist on type '{ ok: true; state: HoundLeashStateV1; }'.
+app/game/HuntCanvas.tsx(16889,18): error TS2339: Property 'reason' does not exist on type '{ ok: true; state: HoundLeashStateV1; } | { ok: false; reason: HoundLeashResizeRefusalV1; }'.
+  Property 'reason' does not exist on type '{ ok: true; state: HoundLeashStateV1; }'.
+app/game/HuntCanvas.tsx(16890,18): error TS2339: Property 'reason' does not exist on type '{ ok: true; state: HoundLeashStateV1; } | { ok: false; reason: HoundLeashResizeRefusalV1; }'.
+  Property 'reason' does not exist on type '{ ok: true; state: HoundLeashStateV1; }'.
+app/game/HuntCanvas.tsx(16918,30): error TS2339: Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; } | { ok: false; reason: HoundOrderRefusalV147; }'.
+  Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; }'.
+app/game/HuntCanvas.tsx(16919,18): error TS2339: Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; } | { ok: false; reason: HoundOrderRefusalV147; }'.
+  Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; }'.
+app/game/HuntCanvas.tsx(16920,18): error TS2339: Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; } | { ok: false; reason: HoundOrderRefusalV147; }'.
+  Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; }'.
+app/game/HuntCanvas.tsx(16922,18): error TS2339: Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; } | { ok: false; reason: HoundOrderRefusalV147; }'.
+  Property 'reason' does not exist on type '{ ok: true; field: HoundFieldV147; }'.
+app/game/HuntFieldGuideV112.tsx(8,20): error TS2307: Cannot find module './HuntAccessibilityV112.module.css' or its corresponding type declarations.
+app/game/HuntFieldHud.tsx(4,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/HuntFieldHud.tsx(12,20): error TS2307: Cannot find module './HuntFieldHud.module.css' or its corresponding type declarations.
+app/game/HuntRitesMenuV77.tsx(6,20): error TS2307: Cannot find module './HuntRitesMenuV77.module.css' or its corresponding type declarations.
+app/game/HuntRitualMeterV112.tsx(2,20): error TS2307: Cannot find module './HuntAccessibilityV112.module.css' or its corresponding type declarations.
+app/game/HuntScoutOrdersV1.tsx(9,20): error TS2307: Cannot find module './HuntScoutOrdersV1.module.css' or its corresponding type declarations.
+app/game/HuntScoutTargetV4.tsx(6,20): error TS2307: Cannot find module './HuntScoutTargetV4.module.css' or its corresponding type declarations.
+app/game/HuntWristcomp.tsx(2,20): error TS2307: Cannot find module './HuntWristcomp.module.css' or its corresponding type declarations.
+app/game/HydraHeadArchive.tsx(7,20): error TS2307: Cannot find module './HydraHeadArchive.module.css' or its corresponding type declarations.
+app/game/biomaskOpticsV270.ts(1,95): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/components/HuntMimicryControlsV275.tsx(10,20): error TS2307: Cannot find module './HuntMimicryControlsV275.module.css' or its corresponding type declarations.
+app/game/conceptMaskFitV137.ts(5,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/decalCanvasV133.ts(7,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/ecologyV8.ts(10,41): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/facialCanvasV267.ts(2,70): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/facialMixerV269.ts(1,170): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/galaxyNavigation.ts(360,10): error TS2550: Property 'toSorted' does not exist on type 'MissionDefinition[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2023' or later.
+app/game/gauntletRigArtV139.ts(1,59): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/huntFacePerformance.ts(1,90): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/huntFacePerformance.ts(2,91): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/huntFacePerformance.ts(4,149): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/huntFacePerformance.ts(5,102): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterAppearanceControlsV178.ts(6,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterAppearanceControlsV178.ts(7,51): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterChromaticCanvasV113.ts(9,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterChromaticCanvasV113.ts(11,58): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterChromaticsV113.ts(1,58): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterChromaticsV113.ts(2,44): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterChromaticsV113.ts(3,45): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterChromaticsV113.ts(4,43): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterChromaticsV113.ts(5,42): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterChromaticsV113.ts(6,71): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterChromaticsV113.ts(7,70): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterChromaticsV113.ts(8,73): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterCloakCanvas.ts(1,124): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterDreadColorsV145.ts(1,52): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterEquipmentColors.ts(2,62): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterEquipmentColors.ts(3,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterLaserOptics.ts(1,79): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterLaserOptics.ts(2,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterLaserOptics.ts(3,104): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterLaserOptics.ts(5,33): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterNativeAccessories.ts(6,102): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterNativeColorCanvas.ts(7,64): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterNativeColorCanvas.ts(8,38): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterNativeColorCanvas.ts(9,57): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterOfficialVariantsV181.ts(11,45): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterPaletteFiltersV114.ts(2,35): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterPieceZonesV148.ts(17,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterPieceZonesV148.ts(18,65): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterPiecesV146.ts(14,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterSkinTones.ts(1,79): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterVisionV269.ts(2,85): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterVisuals.ts(1,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterVisuals.ts(19,83): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterVisuals.ts(20,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterVisuals.ts(21,43): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterVisuals.ts(23,85): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterVisuals.ts(25,60): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterVisuals.ts(26,51): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/hunterWorldMorphologyV1.ts(2,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/phgBiomaskStudiesV132.ts(7,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/phgBiomaskTintsV131.ts(3,32): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/save.ts(10,45): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/save.ts(969,34): error TS2339: Property 'toSorted' does not exist on type 'readonly MissionDefinition[]'.
+app/game/save.ts(2923,42): error TS2550: Property 'findLast' does not exist on type 'EarthOkavangoOrderV171[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2023' or later.
+app/game/sound.ts(2,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/sound.ts(3,32): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/sound.ts(4,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/anatomyHarvestV112.ts(2,97): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/badBloodNativeV3.ts(367,46): error TS2339: Property 'reason' does not exist on type 'HardcoreChangeV155'.
+  Property 'reason' does not exist on type '{ ok: true; hardcore: HardcoreStateV155; heritage: HeritageStateV152; message: string; }'.
+app/game/systems/blackGodV162.ts(272,56): error TS2339: Property 'reason' does not exist on type 'HardcoreChangeV155'.
+  Property 'reason' does not exist on type '{ ok: true; hardcore: HardcoreStateV155; heritage: HeritageStateV152; message: string; }'.
+app/game/systems/blackGodV162.ts(305,56): error TS2339: Property 'reason' does not exist on type 'HeritageChangeV152'.
+  Property 'reason' does not exist on type '{ ok: true; state: HeritageStateV152; message: string; }'.
+app/game/systems/canopyGripPresentationV112.ts(4,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/canopySupportRendererV112.ts(1,115): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/carcassSupportsV112.ts(3,42): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/clanHullProjectV171.ts(64,47): error TS2322: Type 'unknown' is not assignable to type 'ClanHullPledgeV171'.
+app/game/systems/earthFieldAdjutant.ts(1,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthFieldContracts.ts(2,55): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthFieldContracts.ts(3,126): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthFieldContracts.ts(4,117): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthFieldContracts.ts(5,100): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthFieldContracts.ts(9,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthFieldElder.ts(2,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthFieldElder.ts(3,35): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthFieldHunts.ts(2,49): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthFieldHuntsFichesV208.ts(10,41): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthFieldHuntsFichesV208.ts(11,42): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthFieldHuntsFichesV208.ts(12,39): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/earthOkavangoV171.ts(403,74): error TS2339: Property 'reason' does not exist on type 'EarthOkavangoAccessV171'.
+  Property 'reason' does not exist on type '{ allowed: true; owner: string; hullInstanceId: string; fieldAdmission?: EarthFieldAdmission; }'.
+app/game/systems/earthOkavangoV171.ts(436,70): error TS2322: Type '3 | 4 | 5 | 6 | 7 | 8 | 9 | EarthSurveyVersion' is not assignable to type 'EarthSurveyVersion'.
+  Type '3' is not assignable to type 'EarthSurveyVersion'.
+app/game/systems/earthOkavangoV171.ts(440,24): error TS2322: Type '3 | 4 | 5 | 6 | 7 | 8 | 9 | EarthSurveyVersion' is not assignable to type 'EarthSurveyVersion'.
+  Type '3' is not assignable to type 'EarthSurveyVersion'.
+app/game/systems/earthOkavangoV171.ts(445,27): error TS2322: Type '3 | 4 | 5 | 6 | 7 | 8 | 9 | EarthSurveyVersion' is not assignable to type 'EarthSurveyVersion'.
+  Type '3' is not assignable to type 'EarthSurveyVersion'.
+app/game/systems/earthOkavangoV171.ts(447,5): error TS2322: Type '{ owner: string; hullInstanceId: string; orders: EarthOkavangoOrderV171[]; version: 3 | 4 | 5 | 6 | 7 | 8 | 9 | EarthSurveyVersion; }' is not assignable to type 'EarthOkavangoStateV171'.
+  Type '{ owner: string; hullInstanceId: string; orders: EarthOkavangoOrderV171[]; version: 3 | 4 | 5 | 6 | 7 | 8 | 9 | EarthSurveyVersion; }' is not assignable to type '{ owner: string; hullInstanceId: string; orders: EarthOkavangoOrderV171[]; } & { version: 3 | 4 | 5 | 6 | 7 | 8 | 9; surveyVersion: EarthSurveyVersion; }'.
+    Property 'surveyVersion' is missing in type '{ owner: string; hullInstanceId: string; orders: EarthOkavangoOrderV171[]; version: 3 | 4 | 5 | 6 | 7 | 8 | 9 | EarthSurveyVersion; }' but required in type '{ version: 3 | 4 | 5 | 6 | 7 | 8 | 9; surveyVersion: EarthSurveyVersion; }'.
+app/game/systems/elderAssemblyV168.ts(57,120): error TS2322: Type 'unknown' is not assignable to type 'ElderResponsibility'.
+app/game/systems/eliteMasteryV170.ts(99,36): error TS2322: Type 'unknown' is not assignable to type '"duel" | "trap" | "track" | "mobility"'.
+app/game/systems/eliteRecognitionV174.ts(118,26): error TS2322: Type 'unknown' is not assignable to type 'EliteRecognitionAudience'.
+app/game/systems/fieldStashV112.ts(1,68): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/fieldStashV112.ts(2,59): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/firstHuntSoloV70.ts(153,9): error TS2322: Type '{ oneWay?: boolean; x: any; y: any; width: any; }[]' is not assignable to type 'SoloV70Platform[]'.
+  Type '{ oneWay?: boolean; x: any; y: any; width: any; }' is not assignable to type 'SoloV70Platform'.
+    Types of property 'oneWay' are incompatible.
+      Type 'boolean' is not assignable to type 'true'.
+app/game/systems/firstHuntSoloV70.ts(284,61): error TS2365: Operator '+' cannot be applied to types 'unknown' and '45'.
+app/game/systems/firstHuntSoloV70.ts(285,25): error TS2365: Operator '+' cannot be applied to types 'unknown' and '420'.
+app/game/systems/firstHuntSoloV70.ts(337,55): error TS2365: Operator '<' cannot be applied to types 'unknown' and 'number'.
+app/game/systems/firstHuntSoloV70.ts(346,35): error TS2322: Type 'unknown' is not assignable to type 'number'.
+app/game/systems/firstHuntSoloV90.ts(116,49): error TS2322: Type 'unknown' is not assignable to type '"yena-tov"'.
+app/game/systems/firstHuntSoloV90.ts(162,64): error TS2322: Type 'unknown' is not assignable to type '"yena-tov"'.
+app/game/systems/firstHuntSoloV90.ts(171,96): error TS2322: Type 'unknown' is not assignable to type '"yena-tov"'.
+app/game/systems/firstInterstellarV173.ts(229,79): error TS2339: Property 'reason' does not exist on type 'FirstInterstellarAccessV173'.
+  Property 'reason' does not exist on type '{ allowed: true; owner: string; hullInstanceId: string; shipId: ShipId; }'.
+app/game/systems/gameReserveV66.ts(309,58): error TS2365: Operator '<' cannot be applied to types 'unknown' and 'number'.
+app/game/systems/gauntletCampaignV134.ts(6,55): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/gauntletMissionVisualV141.ts(2,62): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/gauntletRigSpritesV139.ts(1,57): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/gauntletRigSpritesV139.ts(2,41): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/gauntletRigSpritesV139.ts(3,41): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/gauntletRigSpritesV139.ts(4,85): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/hardcoreV155.ts(146,56): error TS2339: Property 'reason' does not exist on type 'HeritageChangeV152'.
+  Property 'reason' does not exist on type '{ ok: true; state: HeritageStateV152; message: string; }'.
+app/game/systems/harvestInventoryV112.ts(2,85): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/harvestInventoryV112.ts(3,122): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/heritageV152.ts(181,3): error TS2322: Type '{ lineageField?: HeritageFieldProofV152; lineageCompleted?: unknown; testament: HeritageTestamentV152; heirOwnerCreatedAt: string; receivedAt: string; bonusHonorApplied: 100; reputation: "descendant-de"; weapon: HeritageWeaponOriginalV152; }' is not assignable to type 'HeritageInheritanceV152'.
+  Types of property 'lineageCompleted' are incompatible.
+    Type 'unknown' is not assignable to type '2 | 1 | 3'.
+app/game/systems/homeworldArchivePlaqueLedgerV109.ts(60,112): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+app/game/systems/homeworldArchivePlaqueLedgerV109.ts(60,238): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+app/game/systems/homeworldHuntMountV1.ts(33,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/homeworldHuntMountV1.ts(34,36): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/honorTribunalV147.ts(267,33): error TS2322: Type '{ sanctionDeclaration?: unknown; verdictId: string; definitive: boolean; surrendered: boolean; previousDeclaration: JusticeDeclaration; }' is not assignable to type '{ verdictId: string; definitive: boolean; surrendered: boolean; sanctionDeclaration?: "bad-blood" | "exiled"; previousDeclaration: JusticeDeclaration; }'.
+  Types of property 'sanctionDeclaration' are incompatible.
+    Type 'unknown' is not assignable to type '"bad-blood" | "exiled"'.
+app/game/systems/houndKennelV147.ts(227,19): error TS2322: Type 'KennelChangeV147' is not assignable to type 'KennelSaveChangeV147'.
+  Type '{ readonly ok: true; readonly state: HuntingHoundsV147; }' is not assignable to type 'KennelSaveChangeV147'.
+    Type '{ readonly ok: true; readonly state: HuntingHoundsV147; }' is missing the following properties from type '{ ok: true; houndsV147: HuntingHoundsV147; clanMarks: number; message: string; }': houndsV147, clanMarks, message
+app/game/systems/huntCarcassCarryPresentationV278.ts(4,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntCarcassCarryPresentationV278.ts(5,68): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldFeedbackV112.ts(2,61): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldFeedbackV112.ts(3,49): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldFeedbackV112.ts(4,46): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldPresentationV112.ts(1,59): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldPresentationV112.ts(7,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldworkPresentationV272.ts(5,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldworkPresentationV272.ts(6,44): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldworkPresentationV281.ts(1,108): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldworkPresentationV281.ts(5,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldworkPresentationV281.ts(9,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldworkPresentationV281.ts(10,44): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntFieldworkPresentationV281.ts(14,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntRitesRuntimeV77.ts(1,41): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntRitesRuntimeV77.ts(3,148): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntRitesRuntimeV77.ts(4,63): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntRitesRuntimeV77.ts(6,53): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntRitesRuntimeV77.ts(8,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntRitesRuntimeV77.ts(11,62): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntRitesRuntimeV77.ts(13,125): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntRitualPresentationV270.ts(2,65): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntRitualPresentationV270.ts(3,48): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntRitualPresentationV270.ts(4,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntSuspensionPresentationV271.ts(4,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntSuspensionPresentationV271.ts(5,68): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntSuspensionPresentationV271.ts(7,77): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntTrophyPartsV281.ts(2,31): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntWeaponEffectsV276.ts(2,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/huntWeaponEffectsV276.ts(3,68): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/hunterCustomizationV146.ts(12,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/hunterCustomizationV146.ts(13,72): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/legacyFinaleR2.ts(461,9): error TS2322: Type '{ kind: "belongings"; at: number; clanProof: { berth: ClanShipDockingState; trophy: unknown; }; }' is not assignable to type 'StoredEpilogueOrder'.
+  The types of 'clanProof.trophy' are incompatible between these types.
+    Type 'unknown' is not assignable to type 'ClanShipTrophyVerdict'.
+app/game/systems/medicompPresentationV270.ts(4,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/medicompPresentationV270.ts(5,44): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/medicompPresentationV270.ts(6,42): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/medicompPresentationV270.ts(7,37): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/course.ts(2,94): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/ledger.ts(1,178): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/ledger.ts(2,219): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/ledger.ts(249,38): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'MobilityRoute'.
+app/game/systems/mobility/mountExpeditionsV153.ts(3,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountExpeditionsXVII.ts(2,48): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountRidingV156.ts(41,91): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountRidingV156.ts(44,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountRidingV156.ts(45,86): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountRidingV156.ts(50,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountRidingV156.ts(55,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountRidingV156.ts(57,64): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountRidingV156.ts(61,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountTerrainXVIII.ts(1,64): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountsV153.ts(30,87): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountsV153.ts(31,75): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountsV153.ts(33,86): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountsV153.ts(35,73): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountsV153.ts(36,42): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/mobility/mountsV153.ts(39,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/modularWeaponMeleePose.ts(6,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/originCohortRaceO6.ts(179,5): error TS2322: Type 'unknown' is not assignable to type '"observe" | "lead"'.
+app/game/systems/originCohortRaceO6.ts(179,96): error TS2322: Type 'unknown' is not assignable to type 'OutcomeO6'.
+app/game/systems/originRivalRaceO6.ts(130,9): error TS2322: Type '{ outcome: "visit"; firstVisit: "workshop" | "kennel"; } | { outcome: "postpone"; firstVisit: unknown; }' is not assignable to type 'TownWitnessO6'.
+  Type '{ outcome: "postpone"; firstVisit: unknown; }' is not assignable to type 'TownWitnessO6'.
+    Types of property 'firstVisit' are incompatible.
+      Type 'unknown' is not assignable to type '"workshop" | "kennel"'.
+app/game/systems/pathObjectsV158.ts(388,19): error TS2322: Type 'OriginTrophyChangeV157' is not assignable to type 'TrophyWithOriginalsChangeV158'.
+  Type '{ ok: true; state: OriginStateV151; message: string; }' is not assignable to type 'TrophyWithOriginalsChangeV158'.
+    Type '{ ok: true; state: OriginStateV151; message: string; }' is missing the following properties from type '{ ok: true; origin: OriginStateV151; objects: PathObjectsV158; message: string; }': origin, objects
+app/game/systems/pathObjectsV158.ts(434,95): error TS2322: Type 'SceneChangeV154' is not assignable to type 'SceneWithStockChangeV158'.
+  Type '{ ok: true; state: ResidenceScenesV154; message: string; }' is not assignable to type 'SceneWithStockChangeV158'.
+    Type '{ ok: true; state: ResidenceScenesV154; message: string; }' is missing the following properties from type '{ ok: true; scenes: ResidenceScenesV154; objects: PathObjectsV158; message: string; }': scenes, objects
+app/game/systems/pathObjectsV158.ts(438,19): error TS2322: Type 'SceneChangeV154' is not assignable to type 'SceneWithStockChangeV158'.
+  Type '{ ok: true; state: ResidenceScenesV154; message: string; }' is not assignable to type 'SceneWithStockChangeV158'.
+    Type '{ ok: true; state: ResidenceScenesV154; message: string; }' is missing the following properties from type '{ ok: true; scenes: ResidenceScenesV154; objects: PathObjectsV158; message: string; }': scenes, objects
+app/game/systems/pitCombat.ts(3140,97): error TS2339: Property 'round' does not exist on type 'unknown'.
+app/game/systems/pitCombat.ts(3141,97): error TS2339: Property 'round' does not exist on type 'unknown'.
+app/game/systems/playerProstheticsV1.ts(1,107): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/residenceV149.ts(544,28): error TS2339: Property 'state' does not exist on type 'ResidenceChangeV149'.
+  Property 'state' does not exist on type '{ ok: false; reason: string; }'.
+app/game/systems/ritesOfHuntV77.ts(1,66): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/ritesOfHuntV77.ts(2,109): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/ritesOfHuntV77.ts(4,40): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/ritesOfHuntV77.ts(6,122): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/shipAcquisitionV89.ts(184,5): error TS2322: Type 'unknown' is not assignable to type '"A" | "B"'.
+app/game/systems/shipBoardingNativeResumeV14.ts(730,100): error TS2339: Property 'phase' does not exist on type 'JsonValue'.
+  Property 'phase' does not exist on type 'string'.
+app/game/systems/shipPreparationV88.ts(240,69): error TS2339: Property 'stationId' does not exist on type 'never'.
+app/game/systems/spaceRoutesV159.ts(515,70): error TS2322: Type 'unknown' is not assignable to type '0 | 1'.
+app/game/systems/spaceRoutesV159.ts(516,64): error TS2345: Argument of type 'unknown' is not assignable to parameter of type '0 | 1'.
+app/game/systems/trainingDrill.ts(1,26): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/warConquestR2M037.ts(173,30): error TS2339: Property 'state' does not exist on type '{ ok: true; hullInstanceId: string; } | { ok: true; view: ConquestViewR2M037; } | { ok: true; state: WarConquestR2M037; message: string; }'.
+  Property 'state' does not exist on type '{ ok: true; hullInstanceId: string; }'.
+app/game/systems/warConquestR2M037.ts(173,73): error TS2339: Property 'state' does not exist on type '{ ok: true; hullInstanceId: string; } | { ok: true; view: ConquestViewR2M037; } | { ok: true; state: WarConquestR2M037; message: string; }'.
+  Property 'state' does not exist on type '{ ok: true; hullInstanceId: string; }'.
+app/game/systems/warConquestR2M037.ts(174,12): error TS2339: Property 'state' does not exist on type '{ ok: true; hullInstanceId: string; } | { ok: true; view: ConquestViewR2M037; } | { ok: true; state: WarConquestR2M037; message: string; }'.
+  Property 'state' does not exist on type '{ ok: true; hullInstanceId: string; }'.
+app/game/systems/warConquestR2M037.ts(174,67): error TS2339: Property 'state' does not exist on type '{ ok: true; hullInstanceId: string; } | { ok: true; view: ConquestViewR2M037; } | { ok: true; state: WarConquestR2M037; message: string; }'.
+  Property 'state' does not exist on type '{ ok: true; hullInstanceId: string; }'.
+app/game/systems/warConquestR2M037.ts(175,12): error TS2339: Property 'state' does not exist on type '{ ok: true; hullInstanceId: string; } | { ok: true; view: ConquestViewR2M037; } | { ok: true; state: WarConquestR2M037; message: string; }'.
+  Property 'state' does not exist on type '{ ok: true; hullInstanceId: string; }'.
+app/game/systems/warpEpochsV165.ts(576,31): error TS2322: Type 'unknown' is not assignable to type 'string'.
+app/game/systems/warpEpochsV165.ts(576,69): error TS2322: Type 'unknown' is not assignable to type 'string'.
+app/game/systems/warpEpochsV165.ts(609,3): error TS2322: Type '{ contractsR2?: WarpContractBook; firstSurveyR2?: WarpSurveyR2; commonRouteR2?: WarpCommonRecordR2; warpQuestOutcome: "reussi" | "echoue" | "non_commence" | "en_cours"; ... 15 more ...; ownerCreatedAt: string; }' is not assignable to type 'WarpEpochsStateV165'.
+  Types of property 'cinderChapter' are incompatible.
+    Type 'unknown' is not assignable to type 'number'.
+app/game/systems/weaponModelGameplay.ts(446,67): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'PropertyKey'.
+app/game/systems/weaponModelGameplay.ts(447,62): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'PropertyKey'.
+app/game/systems/weaponModelGameplay.ts(448,66): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'PropertyKey'.
+app/game/systems/wolfCastle.ts(268,76): error TS2345: Argument of type 'unknown' is not assignable to parameter of type '"royal-court" | "royal-berth" | "royal-airlock" | "royal-vestibule" | "royal-gallery" | "royal-audience" | "royal-council" | "royal-archives" | "royal-service-pass"'.
+app/game/systems/wolfCastle.ts(272,61): error TS2345: Argument of type 'unknown' is not assignable to parameter of type '"royal-court" | "royal-berth" | "royal-airlock" | "royal-vestibule" | "royal-gallery" | "royal-audience" | "royal-council" | "royal-archives" | "royal-service-pass"'.
+app/game/systems/yautjaVocalAudio.ts(1,76): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/systems/youthTraining.ts(689,116): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'YouthWorkshopOpeningV176'.
+app/game/systems/youthTraining.ts(734,5): error TS2322: Type '{ tick: number; phaseTick: number; phaseStartedAt: number; inputArmed: false; previousButtons: Required<Omit<YouthInput, "choice" | "move">>; player: YouthActor; ... 14 more ...; cage: YouthCageProgress; }' is not assignable to type 'YouthState'.
+  Types of property 'firstWorkshopV176' are incompatible.
+    Type 'unknown' is not assignable to type 'YouthWorkshopOpeningV176'.
+app/game/trainingArchetypesV214.ts(3,8): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/userHunterColors.ts(1,107): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/userHunterColors.ts(2,88): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/userHunterColors.ts(3,78): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/userHunterMountAnimations.ts(83,21): error TS2345: Argument of type 'Readonly<{ foregroundSrc?: unknown; id: string; src: string; width: number; height: number; durationMs: number; anchors: Readonly<Readonly<Record<"handFront" | "handBack" | "footFront" | "footBack" | "ground" | "saddle", Readonly<...>>>>; contactSource: "authored-interpreted"; }>' is not assignable to parameter of type 'UserMountAnimationFrame'.
+  Types of property 'foregroundSrc' are incompatible.
+    Type 'unknown' is not assignable to type 'string'.
+app/game/userHunterMountAnimations.ts(97,53): error TS2698: Spread types may only be created from object types.
+app/game/userHunterVariants.ts(6,34): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/userHunterVariants.ts(223,60): error TS2698: Spread types may only be created from object types.
+app/game/visionCanvas.ts(1,116): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/visionCanvas.ts(2,41): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.
+app/game/visionPaintV271.ts(1,74): error TS5097: An import path can only end with a '.ts' extension when 'allowImportingTsExtensions' is enabled.

@@ -1,6 +1,9 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import HunterRigPreview from "./HunterRigPreview";
+import { playerProstheticsVisualV1 } from "./playerProstheticsVisualV1";
+import type { HunterAppearance } from "./types";
 import {
   emptyPlayerProstheticsV1, inspectPlayerProstheticsV1, PLAYER_BODY_LABELS_V1, PLAYER_BODY_SLOTS_V1,
   PLAYER_PROSTHESIS_MODELS_V1, playerLimbNeedsCareV1, playerLimbStatusV1, playerProsthesisFitsV1,
@@ -12,6 +15,8 @@ import styles from "./ProstheticsWorkshopPanelV1.module.css";
 export interface ProstheticsWorkshopPanelV1Props {
   state: unknown;
   ownerCreatedAt: string;
+  /** Actual campaign appearance, supplied only by the owning player scene. */
+  appearance?: HunterAppearance;
   clanMarks: number;
   isBadBlood: boolean;
   /** Derived by the scene owner from actual proximity, not chosen inside this panel. */
@@ -27,7 +32,7 @@ const MODES: readonly { id: PlayerInjuryModeV1; label: string; description: stri
   { id: "severe", label: "Chasses à risque", description: "Une perte de membre peut suivre un traumatisme grave identifié. La reconstruction essentielle reste gratuite." },
 ];
 
-export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt, clanMarks, isBadBlood,
+export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt, appearance, clanMarks, isBadBlood,
   presence, disabled = false, onCommand, onClose }: ProstheticsWorkshopPanelV1Props) {
   const uid = useId();
   const commandSequence = useRef(0);
@@ -35,6 +40,7 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
   const [selected, setSelected] = useState<PlayerBodySlotV1>(() => playerProstheticsCareSlotV1(raw, ownerCreatedAt) ?? "left-arm");
   const [acknowledgedSlot, setAcknowledgedSlot] = useState<PlayerBodySlotV1 | null>(null);
   const [pending, setPending] = useState(false);
+  const [previewFacing, setPreviewFacing] = useState<1 | -1>(1);
   const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);
   const inspection = inspectPlayerProstheticsV1(raw, ownerCreatedAt);
   const supported = inspection.status === "legacy" || inspection.status === "ready";
@@ -45,6 +51,7 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
   const needsCare = playerLimbNeedsCareV1(limb);
   const models = PLAYER_PROSTHESIS_MODELS_V1.filter(model => playerProsthesisFitsV1(model, selected));
   const effects = playerProstheticsEffectsV1(state);
+  const reconstructionVisual = playerProstheticsVisualV1(raw, ownerCreatedAt);
 
   async function act(command: Omit<PlayerProstheticsCommandV1, "id" | "expectedRevision">) {
     if (blocked || inFlight.current) return;
@@ -86,8 +93,26 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
       </nav>
 
       <div className={styles.diagnosis}>
+        {appearance && reconstructionVisual && <figure className={styles.reconstruction}>
+          <div className={styles.reconstructionStage}>
+            <HunterRigPreview appearance={appearance} prostheticsVisualV1={reconstructionVisual}
+              armorId="scout" showArmor={false} showNativeArmor={false} showGauntlet={false}
+              weaponIds={[]} gearIds={[]} size="100%" framing="contain" facing={previewFacing}
+              label="Votre chasseur et son état clinique" />
+          </div>
+          <figcaption>{[...reconstructionVisual.missingArms.map(slot => `${PLAYER_BODY_LABELS_V1[slot]} · membre absent`),
+            ...reconstructionVisual.arms.map(arm => `${PLAYER_BODY_LABELS_V1[arm.slot]} · ${arm.damaged ? "prothèse à réparer" : "prothèse fonctionnelle"}`),
+            ...(reconstructionVisual.missingLegs ?? []).map(slot => `${PLAYER_BODY_LABELS_V1[slot]} · membre absent`),
+            ...(reconstructionVisual.legs ?? []).map(leg => `${PLAYER_BODY_LABELS_V1[leg.slot]} · ${leg.damaged ? "prothèse à réparer" : "prothèse fonctionnelle"}`)].join(" — ")}</figcaption>
+          <button type="button" onClick={() => setPreviewFacing(value => value === 1 ? -1 : 1)}>
+            Tourner le chasseur
+          </button>
+        </figure>}
         <div className={styles.diagnosisTitle}><div><p className={styles.eyebrow}>Diagnostic</p><h3>{PLAYER_BODY_LABELS_V1[selected]}</h3></div>
           <span className={needsCare ? styles.careBadge : styles.readyBadge}>{playerLimbStatusV1(limb)}</span></div>
+        {selected.endsWith("eye") && <p className={styles.notice} data-prosthesis-ocular-appearance="unrepresented">
+          Le diagnostic et les soins de cet œil sont conservés. Ce modèle ne modifie pas encore l’apparence du visage.
+        </p>}
         {limb.prosthesis && <p>{playerProsthesisModelV1(limb.prosthesis.modelId)?.label} · {limb.prosthesis.reason === "elective" ? "choix volontaire" : "reconstruction"}</p>}
         {needsCare ? <>
           <p>La marche et les actions essentielles restent possibles. Le soigneur peut rétablir vos fonctions sans perte d’honneur ni paiement.</p>

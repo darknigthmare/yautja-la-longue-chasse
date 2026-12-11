@@ -1,0 +1,43 @@
+{
+  "version": 263,
+  "modelId": "canopy_glider",
+  "sourceClass": "original-project-design",
+  "artStatus": "generated-unvalidated",
+  "source": "/game/mobility/canopy-v260/deployed.png",
+  "sourceSize": [1536, 1024],
+  "sourceSha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+  "auxiliary": "/game/mobility/canopy-v263/compact-auxiliary.png",
+  "auxiliarySize": [1536, 1024],
+  "worldWidth": 220,
+  "coreTranslation": [-110, 253],
+  "bundleSpread": 0.18,
+  "arms": [
+    { "id": "far", "pivot": [610, 422], "angle": -1.984, "wingAngle": 3.461592653589793 },
+    { "id": "near", "pivot": [674, 434], "angle": 1.56, "wingAngle": -3.0 }
+  ],
+  "parts": [
+    { "id": "far-stirrup", "mask": [[368, 841], [428, 822], [461, 844], [457, 916], [365, 918]], "pivot": [440, 842], "angle": -1.95 },
+    { "id": "near-stirrup", "mask": [[506, 885], [566, 856], [614, 860], [613, 960], [505, 960]], "pivot": [584, 867], "angle": 1.9 },
+    { "id": "far-strap", "mask": [[524, 446], [572, 454], [548, 576], [529, 652], [498, 714], [469, 705], [491, 640], [508, 559]], "from": [552, 473], "to": [491, 687], "arm": 0, "bend": -1 },
+    { "id": "near-strap", "mask": [[695, 460], [740, 468], [728, 602], [697, 742], [666, 776], [642, 763], [674, 653], [684, 541]], "from": [716, 490], "to": [677, 731], "arm": 1, "bend": 1 },
+    { "id": "far-frame", "mask": [[0, 0], [609, 0], [609, 458], [575, 490], [521, 489], [506, 640], [0, 650]], "arm": 0 },
+    { "id": "near-frame", "mask": [[668, 0], [1536, 0], [1536, 850], [808, 850], [801, 600], [776, 507], [710, 506], [665, 454]], "arm": 1 },
+    { "id": "core", "mask": [[607, 0], [674, 0], [674, 466], [607, 466]] }
+  ],
+  "auxiliaryCrops": {
+    "backplate": [60, 96, 452, 368],
+    "hingeOpen": [630, 39, 305, 414],
+    "hingeClosed": [1138, 133, 307, 289],
+    "pocketOpen": [48, 572, 429, 388],
+    "pocketClosed": [546, 615, 435, 344],
+    "straps": [1072, 555, 395, 412]
+  },
+  "limits": [
+    "The native ribs, arms, seat, controls and stirrups retain their own pixel scale; the complete glider is never uniformly shrunk into a backpack.",
+    "The existing angular membrane fold is followed by rigid arm and wing-joint rotations, preserving every rib radius.",
+    "The two visible suspension straps fold into two equal rigid lengths with their native endpoints retained; no stretched hunter or vehicle limb is introduced.",
+    "The generated auxiliary atlas supplies the original backplate, retaining pocket, closure collars and shoulder straps. It is not a canonical franchise asset or human artistic validation.",
+    "Only V263 departures select this presentation; V262 pose, owners, replay, physics and images remain available as an atomic fallback.",
+    "This is a flat articulated projection; the reflected heading does not certify an unproduced reverse view."
+  ]
+}

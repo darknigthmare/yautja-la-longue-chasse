@@ -1,0 +1,21 @@
+{
+  "sourceCommitFromArtifactApi": "d1224cc4a2b20de44df9972c663fe23a199b0552",
+  "validation": {
+    "artifactId": 16533890664,
+    "file": "/tmp/planetary-v4-ci-d1224cc4-20261211/artifact-reload.zip",
+    "bytes": 1797446,
+    "sha256": "363b423b606f3cfc11bc9004f834ebdac722168c787066cd1f3f539be6e56571",
+    "crc": "passed",
+    "members": 11,
+    "uncompressedBytes": 1962918
+  },
+  "browser": {
+    "status": "passed",
+    "checks": 111,
+    "screenshots": 7,
+    "errors": [],
+    "consoleErrors": [],
+    "missingAssets": [],
+    "changedSources": []
+  }
+}

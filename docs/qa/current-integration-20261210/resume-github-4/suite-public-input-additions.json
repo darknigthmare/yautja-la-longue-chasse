@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "compositionHead": "579a9a0f667f1037d156b19eb4ec40b19f593c2a",
+  "added": [
+    {
+      "path": "public/game/mobility/canopy-v260/deployed.png",
+      "bytes": 2022347,
+      "sha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+      "gitBlob": "4a3875a7b74a728cad05115442142655ba3080ea",
+      "sourceCommit": "16084af4470a79508b0f32b3acc2c19b28865965"
+    },
+    {
+      "path": "public/game/mobility/canopy-v260/folded.png",
+      "bytes": 1593050,
+      "sha256": "d610caf8b2630c625bc163910cd0f980f0d4130d9b04ccf225a15aa9db116ceb",
+      "gitBlob": "1fd2f0c69038f0ebcadf34e19c76d145fa23034e",
+      "sourceCommit": "16084af4470a79508b0f32b3acc2c19b28865965"
+    },
+    {
+      "path": "public/game/mobility/canopy-v260/opening-half.png",
+      "bytes": 1869421,
+      "sha256": "e226f7cb5a07c39aa6bc2a4dcecc042891c4c5217f07464f2a776cdbd12701db",
+      "gitBlob": "5b2d19d5f9e10919f269deaace25838ad0a43ea2",
+      "sourceCommit": "16084af4470a79508b0f32b3acc2c19b28865965"
+    },
+    {
+      "path": "public/game/mobility/canopy-v260/opening-quarter.png",
+      "bytes": 1629149,
+      "sha256": "4cb80a46ecfc7484671aa9e6e47b3238ef14e67452089a99b82d88a3f2a93acc",
+      "gitBlob": "866a313cee9833fd76f5dae792ac5fe2e8ebb6b3",
+      "sourceCommit": "16084af4470a79508b0f32b3acc2c19b28865965"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/ash-salamander.png",
+      "bytes": 1491997,
+      "sha256": "4259b44c940212ad257f0d1fb5e9a3af04160d76063fb7877fc4aede26e565c5",
+      "gitBlob": "1f5d1f3de69ca12fb42cf291a4dfe659120b927d",
+      "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/canopy-prowler.png",
+      "bytes": 1880257,
+      "sha256": "351915af7f1aac2861cca7b1a9459e3612c4f0ac6ae87aefed59a8e0dd1b1e48",
+      "gitBlob": "6cf8e78810c6b85b29d895effbab49b2a69b92e9",
+      "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/dune-burrower.png",
+      "bytes": 2026415,
+      "sha256": "9f6aba75830f57bf0ed1358390e83c125a492d04b2aa26e5c916852b9f9719cb",
+      "gitBlob": "559978430b1c091f9de32f07c3a6bf6bc53f2bf7",
+      "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/mire-hydra-young.png",
+      "bytes": 1700786,
+      "sha256": "7c5dbc0f76889220c16b783ec7f91bfbc08f50019ab3a73d635aec36f079ce58",
+      "gitBlob": "212d566ac7248e46dcd3ef1e0ff8e14d6c1662ad",
+      "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/obsidian-sentry.png",
+      "bytes": 1662769,
+      "sha256": "27a63650ed7580376f1811b640eda412428fffa1f40f4c9ca017d16e7f75540c",
+      "gitBlob": "2b7ca79714cbd2263d01a11cee6d3396e931988b",
+      "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    },
+    {
+      "path": "public/game/reserve-v5/endgame/spore-bearer.png",
+      "bytes": 2456329,
+      "sha256": "aa386dbcec3572657706b829cf14bcde1727f3f90521121190aa38e0d4da89de",
+      "gitBlob": "46704debecaf6f7e18d2c6ee2b536f99e79b2416",
+      "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/bad-blood-netmaster-live-capture.png",
+      "bytes": 1483156,
+      "sha256": "5ab57078404b22bf6388c2c8ac4251af9b43fdc21870a8b6561e7b9296df7d59",
+      "gitBlob": "9aefc5694b5f5c7a4433d17a05db23deb8bd43f7",
+      "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/colonial-marine-live-capture.png",
+      "bytes": 1442401,
+      "sha256": "8edde9801ddf2d0007951234261511ea8fc19038715a8aa939929595859abda2",
+      "gitBlob": "5500892999a15b5a714788658a54c1700df96bd6",
+      "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/hell-hound-stalker-live-capture.png",
+      "bytes": 1147003,
+      "sha256": "b688dde0f411d1b278560919bc40adb5f737d67ae9e263bd08e441f1ef2c0f82",
+      "gitBlob": "de565b6813d3607e26ae5be2d65fc52e8d7d0713",
+      "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/river-ghost-brute-live-capture.png",
+      "bytes": 1542288,
+      "sha256": "4f9b66a740d9686c8c7d7c671be6403d21d9e1fbc3b9fde7cc428472afaf78d8",
+      "gitBlob": "6911ac9dae7920dd4aeef3fa02acc19cc724e829",
+      "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    },
+    {
+      "path": "public/game/reserve-v5/poses/xeno-drone-live-capture.png",
+      "bytes": 1221724,
+      "sha256": "0d3861a0d069269e740ab87b2201b50ef32959ddcc33bbb769f28fc8909fbb49",
+      "gitBlob": "9442a01d89af6672788f3e8f72a550030c175edd",
+      "sourceCommit": "08ac600fe0c50058381ec134e019a19f912e2fc9"
+    }
+  ],
+  "oldPublicPinsUnchanged": true,
+  "oldArtworkAndProvenancePinsUnchanged": true,
+  "artReview": false
+}

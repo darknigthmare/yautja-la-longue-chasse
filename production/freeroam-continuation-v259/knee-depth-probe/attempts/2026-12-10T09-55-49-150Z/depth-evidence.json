@@ -1,0 +1,27 @@
+{
+  "kneeZ": "42",
+  "footZ": "42",
+  "kneePrecedesFoot": true,
+  "footSource": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+  "footBounds": {
+    "x": 153.58609008789062,
+    "y": 219.04722595214844,
+    "width": 404.9137268066406,
+    "height": 607.37060546875
+  },
+  "kneeImageBounds": {
+    "x": 421.7518310546875,
+    "y": 599.558837890625,
+    "width": 67.87576293945312,
+    "height": 63.03948974609375
+  },
+  "matrix": {
+    "a": 0.030010695187165776,
+    "b": -0.002951871657754008,
+    "c": 0.002951871657754008,
+    "d": 0.030010695187165776,
+    "e": 169.54333689839572,
+    "f": 245.77649516559399
+  },
+  "placement": "position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: fill; transform-origin: 0px 0px; pointer-events: none; user-select: none; z-index: 42; filter: none; transform: translate(0%, 0.346739%) matrix(1, 0, 0, 1, 0, 0);"
+}

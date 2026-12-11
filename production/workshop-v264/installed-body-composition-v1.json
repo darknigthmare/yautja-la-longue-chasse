@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "scope": "Explicit composition of two registered V264 body changes; historical compiled sources and installed runtime data are never rewritten.",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "spikedTail": {
+    "variantId": "observations-spiked-tail",
+    "baseCompiled": {
+      "path": "production/user-body-observations-20261208/spiked-tail/compiled/observations-spiked-tail.json",
+      "sha256": "995e0925191c81bae28c086cb78ce0628946cac938262eb8f406105b4f653f7b"
+    },
+    "headGeneration": {
+      "path": "production/workshop-v264/spiked-head-generation.json",
+      "sha256": "e4695f14bc927ef97936c68b0217eb32f55d75b57c7e6785ae8921fec6292c33"
+    },
+    "partId": "observations-spiked-tail-head",
+    "fidelityNoteSuffix": " V264 : tête frontale corrigée avec deux yeux et quatre mandibules visibles. Couronne et yeux guidés par le gros plan NECA Series 16 ; bas du visage caché par le respirateur officiel reconstruit pour le jeu. Ancienne tête conservée en archive, aucune homologation 1:1.",
+    "previousHead": {
+      "path": "public/assets/user-variants/observations-spiked-tail/head.png",
+      "sha256": "8db830d998fe83476636998f4d913b338f0bfd2b431140a8d74b4e5700b87667",
+      "bytes": 87952,
+      "width": 236,
+      "height": 265
+    }
+  },
+  "upgraded": {
+    "variantId": "observations-upgraded",
+    "registration": {
+      "path": "production/workshop-v264/upgraded-registration.json",
+      "sha256": "74560d3a1efc29635e7379fbc180ee582d2c7da8786c69541635b81fe92340f6"
+    },
+    "artExport": {
+      "path": "production/workshop-v264/art-export.json",
+      "sha256": "4f49e10ea020ccca8029ef6394b0d4c8362cacba44088da76c8c20920004c156"
+    },
+    "sourceAssetId": "upgraded-balanced-workshop-front-v264",
+    "runtimeParts": [
+      {
+        "id": "observations-upgraded-head",
+        "variantId": "observations-upgraded",
+        "slot": "head",
+        "name": "Tête",
+        "src": "/assets/user-variants/observations-upgraded/head.png",
+        "bone": "head",
+        "z": 40,
+        "placement": {
+          "x": 97.57979,
+          "y": 19.25532,
+          "width": 60.84043,
+          "height": 75.70745
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-torso",
+        "variantId": "observations-upgraded",
+        "slot": "torso",
+        "name": "Torse",
+        "src": "/assets/user-variants/observations-upgraded/torso.png",
+        "bone": "torso",
+        "z": 25,
+        "placement": {
+          "x": 86.82979,
+          "y": 82.6117,
+          "width": 82.34043,
+          "height": 96.06383
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-pelvis",
+        "variantId": "observations-upgraded",
+        "slot": "pelvis",
+        "name": "Bassin couvert",
+        "src": "/assets/user-variants/observations-upgraded/pelvis.png",
+        "bone": "pelvis",
+        "z": 27,
+        "placement": {
+          "x": 89.34574,
+          "y": 158.09043,
+          "width": 77.30851,
+          "height": 59.23936
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-upper-arm-back",
+        "variantId": "observations-upgraded",
+        "slot": "upper-arm-back",
+        "name": "Bras arrière",
+        "src": "/assets/user-variants/observations-upgraded/upper-arm-back.png",
+        "bone": "armBackUpper",
+        "z": 18,
+        "placement": {
+          "x": 61.67021,
+          "y": 79.86702,
+          "width": 42.77128,
+          "height": 68.61702
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-forearm-back",
+        "variantId": "observations-upgraded",
+        "slot": "forearm-back",
+        "name": "Avant-bras arrière",
+        "src": "/assets/user-variants/observations-upgraded/forearm-back.png",
+        "bone": "armBackLower",
+        "z": 19,
+        "placement": {
+          "x": 44.9734,
+          "y": 126.75532,
+          "width": 39.56915,
+          "height": 72.2766
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-hand-back",
+        "variantId": "observations-upgraded",
+        "slot": "hand-back",
+        "name": "Main arrière",
+        "src": "/assets/user-variants/observations-upgraded/hand-back.png",
+        "bone": "handBack",
+        "z": 20,
+        "placement": {
+          "x": 39.25532,
+          "y": 180.73404,
+          "width": 31.56383,
+          "height": 51.92021
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-upper-arm-front",
+        "variantId": "observations-upgraded",
+        "slot": "upper-arm-front",
+        "name": "Bras avant",
+        "src": "/assets/user-variants/observations-upgraded/upper-arm-front.png",
+        "bone": "armFrontUpper",
+        "z": 45,
+        "placement": {
+          "x": 151.55851,
+          "y": 79.86702,
+          "width": 42.77128,
+          "height": 68.61702
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-forearm-front",
+        "variantId": "observations-upgraded",
+        "slot": "forearm-front",
+        "name": "Avant-bras avant",
+        "src": "/assets/user-variants/observations-upgraded/forearm-front.png",
+        "bone": "armFrontLower",
+        "z": 46,
+        "placement": {
+          "x": 171.45745,
+          "y": 126.75532,
+          "width": 39.56915,
+          "height": 72.2766
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-hand-front",
+        "variantId": "observations-upgraded",
+        "slot": "hand-front",
+        "name": "Main avant",
+        "src": "/assets/user-variants/observations-upgraded/hand-front.png",
+        "bone": "handFront",
+        "z": 47,
+        "placement": {
+          "x": 185.18085,
+          "y": 180.73404,
+          "width": 31.56383,
+          "height": 51.92021
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-thigh-back",
+        "variantId": "observations-upgraded",
+        "slot": "thigh-back",
+        "name": "Cuisse arrière",
+        "src": "/assets/user-variants/observations-upgraded/thigh-back.png",
+        "bone": "legBackUpper",
+        "z": 8,
+        "placement": {
+          "x": 80.19681,
+          "y": 180.2766,
+          "width": 47.11702,
+          "height": 94.92021
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-shin-back",
+        "variantId": "observations-upgraded",
+        "slot": "shin-back",
+        "name": "Jambe arrière",
+        "src": "/assets/user-variants/observations-upgraded/shin-back.png",
+        "bone": "legBackLower",
+        "z": 9,
+        "placement": {
+          "x": 73.33511,
+          "y": 249.12234,
+          "width": 42.54255,
+          "height": 101.55319
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-foot-back",
+        "variantId": "observations-upgraded",
+        "slot": "foot-back",
+        "name": "Pied arrière",
+        "src": "/assets/user-variants/observations-upgraded/foot-back.png",
+        "bone": "footBack",
+        "z": 10,
+        "placement": {
+          "x": 66.70213,
+          "y": 331.69149,
+          "width": 39.79787,
+          "height": 36.36702
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-thigh-front",
+        "variantId": "observations-upgraded",
+        "slot": "thigh-front",
+        "name": "Cuisse avant",
+        "src": "/assets/user-variants/observations-upgraded/thigh-front.png",
+        "bone": "legFrontUpper",
+        "z": 12,
+        "placement": {
+          "x": 128.68617,
+          "y": 180.2766,
+          "width": 47.11702,
+          "height": 94.92021
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-shin-front",
+        "variantId": "observations-upgraded",
+        "slot": "shin-front",
+        "name": "Jambe avant",
+        "src": "/assets/user-variants/observations-upgraded/shin-front.png",
+        "bone": "legFrontLower",
+        "z": 13,
+        "placement": {
+          "x": 140.12234,
+          "y": 249.12234,
+          "width": 42.54255,
+          "height": 101.55319
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-foot-front",
+        "variantId": "observations-upgraded",
+        "slot": "foot-front",
+        "name": "Pied avant",
+        "src": "/assets/user-variants/observations-upgraded/foot-front.png",
+        "bone": "footFront",
+        "z": 14,
+        "placement": {
+          "x": 149.5,
+          "y": 331.69149,
+          "width": 39.79787,
+          "height": 36.36702
+        },
+        "removable": false
+      },
+      {
+        "id": "observations-upgraded-dreads",
+        "variantId": "observations-upgraded",
+        "slot": "dreads",
+        "name": "Predlocks Assassin à bagues rouges",
+        "src": "/assets/user-variants/observations-upgraded/dreads.png",
+        "bone": "head",
+        "z": 17,
+        "placement": {
+          "x": 86,
+          "y": 18,
+          "width": 84,
+          "height": 83
+        },
+        "removable": true
+      }
+    ],
+    "detachableDreadsAsset": {
+      "path": "public/assets/user-variants/observations-upgraded/dreads.png",
+      "sha256": "98396d68844b627ae708ed0444fd8ec2367af2fc8aa03cdb85b5e92a84406f40",
+      "bytes": 1290760,
+      "width": 1312,
+      "height": 1199
+    }
+  }
+}

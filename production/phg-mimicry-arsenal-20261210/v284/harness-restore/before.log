@@ -1,0 +1,194 @@
+TAP version 13
+# Subtest: checkpoint captures detached discovery and saves/restores it through the real checksum schema
+not ok 1 - checkpoint captures detached discovery and saves/restores it through the real checksum schema
+  ---
+  duration_ms: 9.452825
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: 'reconcileHuntMimicryNoiseV281 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:104:24)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+  ...
+# Subtest: vertical camera position is derived from the hunter and never serialized
+not ok 2 - vertical camera position is derived from the hunter and never serialized
+  ---
+  duration_ms: 1.677034
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:110:1'
+  failureType: 'testCodeFailure'
+  error: 'reconcileHuntMimicryNoiseV281 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:119:24)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: legacy checkpoints reveal only their actual room and foreign ids never enter the map
+not ok 3 - legacy checkpoints reveal only their actual room and foreign ids never enter the map
+  ---
+  duration_ms: 2.932974
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:128:1'
+  failureType: 'testCodeFailure'
+  error: 'reconcileHuntMimicryNoiseV281 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:133:22)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: retry preserves knowledge found after the checkpoint without revealing skipped rooms
+not ok 4 - retry preserves knowledge found after the checkpoint without revealing skipped rooms
+  ---
+  duration_ms: 1.237864
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:139:1'
+  failureType: 'testCodeFailure'
+  error: 'reconcileHuntMimicryNoiseV281 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:143:24)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a newly entered sector is discovered before the checkpoint on the same simulation frame
+ok 5 - a newly entered sector is discovered before the checkpoint on the same simulation frame
+  ---
+  duration_ms: 23.014369
+  type: 'test'
+  ...
+# Subtest: checksum-valid but malformed combat snapshots are rejected before restoration
+ok 6 - checksum-valid but malformed combat snapshots are rejected before restoration
+  ---
+  duration_ms: 14.257019
+  type: 'test'
+  ...
+# Subtest: pilot acquisitions survive retry and resume without stacking the permanent energy bonus
+not ok 7 - pilot acquisitions survive retry and resume without stacking the permanent energy bonus
+  ---
+  duration_ms: 2.007431
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:192:1'
+  failureType: 'testCodeFailure'
+  error: 'reconcileHuntMimicryNoiseV281 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:211:23)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: legacy hunter embedded in a new floor returns safely to insertion with objectives intact
+not ok 8 - legacy hunter embedded in a new floor returns safely to insertion with objectives intact
+  ---
+  duration_ms: 0.929569
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:224:1'
+  failureType: 'testCodeFailure'
+  error: 'reconcileHuntMimicryNoiseV281 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:231:22)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: real jump handler grants one aerial pulse only and requires neutral after action locks
+ok 9 - real jump handler grants one aerial pulse only and requires neutral after action locks
+  ---
+  duration_ms: 12.486944
+  type: 'test'
+  ...
+# Subtest: ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions
+not ok 10 - ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions
+  ---
+  duration_ms: 1.600269
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:270:1'
+  failureType: 'testCodeFailure'
+  error: 'reconcileHuntMimicryNoiseV281 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:275:24)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: jump buffers and coyote timers never survive checkpoint roundtrip
+not ok 11 - jump buffers and coyote timers never survive checkpoint roundtrip
+  ---
+  duration_ms: 2.619002
+  type: 'test'
+  location: '/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:289:1'
+  failureType: 'testCodeFailure'
+  error: 'reconcileHuntMimicryNoiseV281 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+    TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/hunt-exploration-save-runtime.test.mjs:296:24)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 3
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4826.005444

@@ -1,0 +1,14 @@
+✔ a native loss is admitted only by its completed departure, and an older campaign cannot resurrect it (63.610817ms)
+✔ resuming a real casualty keeps the survivor field mastery, excludes the dead and forbids a new departure (79.090814ms)
+✔ the real GameClient return section distinguishes the dead apprentice from the extracted survivor (37.487235ms)
+✔ the actual GameClient commits the permanent fact before the sidecar and can retry a refused sidecar (187.204959ms)
+✔ failed and uncertain campaign writes keep the old live state until the identical fact is confirmed (374.79158ms)
+✔ the actual casualty callback rejects wrong attempt, terminal settlement and corrupt native proof without writes (1399.301646ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4908.314572

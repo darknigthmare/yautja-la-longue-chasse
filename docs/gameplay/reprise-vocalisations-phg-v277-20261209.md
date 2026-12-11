@@ -1,5 +1,7 @@
 # Vocalisations et PHG — continuation V277
 
+Suite du chantier : [reprise V278 du 10 décembre 2026](reprise-vocalisations-phg-v278-20261210.md).
+
 Base : `main`, commit `86fa64f75eca9a109f620591c6a9b9fdddac4679`, après fusion des PR #302 et #291. Cette continuation conserve les programmes de campagne, les captures acquises, les dispositifs physiques et l'arsenal intégré en V275/V276.
 
 La continuation est ensuite raccordée à `0165053d205959a1992e29d0fce58ea30dd5cf54`, qui intègre la PR #305 de capture, déploiement et persistance de la Réserve. Les contrôles CI de V277 doivent porter sur cet assemblage ; les relevés locaux ci-dessous restent attachés à leur source initiale.

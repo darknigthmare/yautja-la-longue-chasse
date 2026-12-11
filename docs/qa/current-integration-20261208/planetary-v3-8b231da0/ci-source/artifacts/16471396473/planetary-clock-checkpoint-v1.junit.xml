@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="a busy writer retains the entire interval and retries after one second, not another thirty" time="0.000654" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-clock-checkpoint-v1.test.mjs"/>
+	<testcase name="a refused suspension checkpoint is confirmed while paused without creating game time" time="0.000316" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-clock-checkpoint-v1.test.mjs"/>
+	<testcase name="an exception, non-confirming callback or disabled session cannot consume pending time" time="0.000615" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-clock-checkpoint-v1.test.mjs"/>
+	<testcase name="invalid timestamps and a session clock rollback do not strand a refused checkpoint" time="0.000146" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-clock-checkpoint-v1.test.mjs"/>
+	<!-- tests 4 -->
+	<!-- suites 0 -->
+	<!-- pass 4 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 309.79191 -->
+</testsuites>

@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {execFileSync} from 'node:child_process';
+import {execFile,execFileSync} from 'node:child_process';
 import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
@@ -19,6 +19,14 @@ import tailwind from '@tailwindcss/postcss';
 import ts from 'typescript';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
+const rendererRequire=createRequire(import.meta.url);
+const dependencyBindings={
+  mode:'root-react-singleton-with-native-next-image',
+  react:{root:path.dirname(rendererRequire.resolve('react/package.json')),version:rendererRequire('react/package.json').version,modules:[]},
+  reactDom:{root:path.dirname(rendererRequire.resolve('react-dom/package.json')),version:rendererRequire('react-dom/package.json').version,modules:[]},
+  nextImage:{module:rendererRequire.resolve('next/dist/client/image-component'),version:rendererRequire('next/package.json').version},
+};
+assert.equal(dependencyBindings.react.version,dependencyBindings.reactDom.version,'the native renderer and its React have matching versions');
 const out=path.resolve(root,process.env.SKINNING_CANOPY_QA_OUTPUT??'outputs/qa-skinning-canopy-20261109');
 const only=process.env.SKINNING_CANOPY_QA_CASE??'both';
 const bufferedTransfer=process.env.SKINNING_CANOPY_QA_TRANSFER==='buffered';
@@ -32,7 +40,7 @@ const hash=value=>createHash('sha256').update(typeof value==='string'||ArrayBuff
 const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const dirty=execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean);
 const source=await readFile(path.join(root,'app/game/HuntCanvas.tsx'),'utf8');
-const observer='    window.__onSkinningCanopyMountV112?.({get game(){return game;},input,get alive(){return alive;},resumed:resumeSnapshot!=null,mission,encounterRun,native:{makeEnemy,damageEnemy,createDropShipArrival,canopySupportReachableV112,solvePlayerRigFrame}});\n';
+const observer='    window.__onSkinningCanopyMountV112?.({get game(){return game;},input,get alive(){return alive;},get assetsReady(){return assetsLoaded;},resumed:resumeSnapshot!=null,mission,encounterRun,native:{makeEnemy,damageEnemy,createDropShipArrival,canopySupportReachableV112,solvePlayerRigFrame}});\n';
 function nodesWithin(node,predicate){
   const found=[];
   const visit=current=>{if(predicate(current))found.push(current);ts.forEachChild(current,visit);};
@@ -143,9 +151,12 @@ if(process.argv.includes('--check-instrumentation')){
   process.exit(0);
 }
 await mkdir(out,{recursive:true});
-const bootstrap=await build({stdin:{contents:'export {applyMissionResult,defaultSave,SAVE_STORAGE_KEY} from "./app/game/save";export {GALAXY_NAVIGATION} from "./app/game/galaxyNavigation";export {applyHunterForgeToolReinforcementV146,forgeMaterialKeyV146,planForgeToolReinforcementV146} from "./app/game/systems/hunterCustomizationPersistenceV146";',resolveDir:root,loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node',logLevel:'silent'});
+const bootstrap=await build({stdin:{contents:'export {applyMissionResult,defaultSave,SAVE_STORAGE_KEY} from "./app/game/save";export {GALAXY_NAVIGATION} from "./app/game/galaxyNavigation";export {applyHunterForgeToolReinforcementV146,forgeMaterialKeyV146,planForgeToolReinforcementV146} from "./app/game/systems/hunterCustomizationPersistenceV146";export {anatomyPartsV112,anatomyPartEligibleV112} from "./app/game/systems/anatomyHarvestV112";',resolveDir:root,loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node',logLevel:'silent'});
 const mod={exports:{}};
-runInNewContext(bootstrap.outputFiles[0].text,{module:mod,exports:mod.exports,require:createRequire(import.meta.url),structuredClone,TextEncoder});
+// Playwright returns host-realm objects. Decode the unchanged JSON in the
+// reducer's own VM so its strict ledger object and array prototypes match.
+const parseBootstrapJson=runInNewContext(bootstrap.outputFiles[0].text+'\n;JSON.parse;',
+  {module:mod,exports:mod.exports,require:createRequire(import.meta.url),structuredClone,TextEncoder});
 let admission=mod.exports.defaultSave('2026-11-09T00:00:00.000Z');
 admission.profile.clanMarks=100;
 admission.inventory.fieldToolIds=['flaying-tool'];
@@ -165,13 +176,18 @@ admission.settings.screenShake=false;
 const storageKey=mod.exports.SAVE_STORAGE_KEY;
 const route=mod.exports.GALAXY_NAVIGATION.sectors.flatMap(sector=>sector.systems.flatMap(system=>system.bodies.flatMap(body=>body.missions.map(mission=>({sector,system,body,mission}))))).find(item=>item.mission.id==='jungle-vey');
 assert.ok(route);
-const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/skinning-canopy-durable-20261109.fixture.jsx'],bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',outfile:'fixture.js',metafile:true,logLevel:'silent',external:['/game/*'],define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'native-gameclient-with-declared-observers',setup(builder){
+const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/skinning-canopy-durable-20261109.fixture.jsx'],bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',outfile:'fixture.js',metafile:true,logLevel:'silent',external:['/game/*'],define:{'process.env.NODE_ENV':'"production"'},alias:{react:dependencyBindings.react.root,'react-dom':dependencyBindings.reactDom.root},plugins:[{name:'native-gameclient-with-declared-observers',setup(builder){
   // Bind the lowercase catalogue explicitly: esbuild can otherwise choose the
   // component with the same basename and a different case before its .ts file.
   builder.onResolve({filter:/^\.\/biomaskEditions$/},args=>path.dirname(args.importer)===path.join(root,'app/game')?{path:path.join(root,'app/game/biomaskEditions.ts')}:undefined);
   builder.onLoad({filter:/\/app\/globals\.css$/},async args=>({loader:'css',resolveDir:path.dirname(args.path),contents:(await postcss([tailwind({base:root})]).process(await readFile(args.path,'utf8'),{from:args.path})).css}));
   builder.onLoad({filter:/\/HuntCanvas\.tsx$/},()=>({loader:'tsx',resolveDir:path.join(root,'app/game'),contents:instrumentedSource}));
 }}]});
+for(const [name,binding] of [['react',dependencyBindings.react],['react-dom',dependencyBindings.reactDom]]){
+  binding.modules=Object.keys(bundle.metafile.inputs).map(file=>path.resolve(root,file)).filter(file=>file.includes('/node_modules/'+name+'/')).sort();
+  assert.ok(binding.modules.length>0&&binding.modules.every(file=>file.startsWith(binding.root+path.sep)),
+    'every '+name+' import, including native next/image from a linked Next package, shares the root renderer');
+}
 const js=bundle.outputFiles.find(file=>file.path.endsWith('.js')),css=bundle.outputFiles.find(file=>file.path.endsWith('.css'));
 assert.ok(js&&css);
 const sourceHashes={};
@@ -182,7 +198,7 @@ const report={
   schemaVersion:1,startedAt:new Date().toISOString(),sourceCommit:revision,workingTreeDirty:dirty.length>0,workingTreeOverlay:dirty,
   classification:'IN_PROGRESS',browserExecuted:false,passed:false,checks:[],captures:[],errors:[],cases:{},admissionArrivals:[],
   rendering:softwareRendering?'Chromium software rendering (--disable-gpu); no hardware-GPU qualification':'Chromium default rendering',
-  sourceHashes,instrumentationBinding,hookSha256:hash(observer),boardingObserverSha256:hash(boardingObserver),bundleSha256:hash(js.contents),cssBundleSha256:hash(css.contents),
+  sourceHashes,dependencyBindings,instrumentationBinding,hookSha256:hash(observer),boardingObserverSha256:hash(boardingObserver),bundleSha256:hash(js.contents),cssBundleSha256:hash(css.contents),
   inputTimestampSemantics:'Input logs use the nearest decision observation, not the exact browser event-dispatch clock. Native simulation continues while screenshots, DOM inspection and protocol messages are processed.',
   instrumentation:['One declared Canvas mount hook exposes read-only state plus the disclosed initial/terminal fixture setup','A read-only Canvas observer copies the actual native transport result immediately before the existing finish callback, preserving the success/physical-retreat decision','A passthrough Storage.prototype.setItem observer records the successful native platform call without changing bytes or acknowledgements','No production GameClient callback, ownership check, sidecar encoder, writer or claim is substituted'],
   admission:{kind:'Declared saved field tool at 25/100'+(reinforceTool?', with the forge reducer applied to two archived bones':''),sha256:hash(admission),save:admission},
@@ -191,16 +207,24 @@ const report={
 };
 const tracked=new Map(execFileSync('git',['ls-tree','-r',revision,'--','public'],{cwd:root,encoding:'utf8',maxBuffer:16*1024*1024}).trim().split('\n').filter(Boolean).map(line=>{const [meta,name]=line.split('\t');return[name,meta.split(' ')[2]];}));
 const requests=new Map(),pending=new Map();
+let gitReaders=0;const gitQueue=[];
+async function readOriginalGitBlob(oid){
+  if(gitReaders>=3)await new Promise(resolve=>gitQueue.push(resolve));else gitReaders++;
+  try{return await new Promise((resolve,reject)=>execFile('git',['cat-file','blob',oid],
+    {cwd:root,encoding:'buffer',maxBuffer:64*1024*1024},(error,stdout)=>error?reject(error):resolve(stdout)));}
+  finally{const next=gitQueue.shift();if(next)next();else gitReaders--;}
+}
 async function asset(pathname){
   if(!pending.has(pathname))pending.set(pathname,(async()=>{
+    const requestedAt=performance.now();
     const oid=tracked.get('public'+pathname);
     let bytes,origin='workspace';
     try{bytes=await readFile(path.join(root,'public',pathname));}catch{
       if(!oid)throw Error('Missing public asset '+pathname);
-      origin='exact-git-blob';bytes=execFileSync('git',['cat-file','blob',oid],{cwd:root,maxBuffer:64*1024*1024});
+      origin='exact-git-blob';bytes=await readOriginalGitBlob(oid);
     }
     const actual=createHash(oid?.length===64?'sha256':'sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
-    requests.set(pathname,{url:pathname,status:200,origin:oid&&actual===oid?origin:'declared-workspace-overlay',gitBlob:oid??null,matchesHead:oid?actual===oid:null,bytes:bytes.length,sha256:hash(bytes)});
+    requests.set(pathname,{url:pathname,status:200,origin:oid&&actual===oid?origin:'declared-workspace-overlay',gitBlob:oid??null,matchesHead:oid?actual===oid:null,bytes:bytes.length,sha256:hash(bytes),readDurationMs:performance.now()-requestedAt});
     return bytes;
   })());
   return pending.get(pathname);
@@ -339,7 +363,13 @@ async function field(){
     const tool=await page.locator('[data-rite-tool-preview-v112]').innerText();
     const stock=await page.locator('[data-rite-stock-v112]').innerText();
     assert.match(tool,/25\s*\/\s*100/);
-    assert.match(stock,/2\s*\/\s*2/);
+    const initial=await observation(),corpse=initial.rites.corpses.find(item=>item.id==='qa-durable-field-prey');
+    const parts=Array.from(mod.exports.anatomyPartsV112(corpse.sourceEnemyId)).filter(part=>mod.exports.anatomyPartEligibleV112(part,corpse));
+    assert.ok(parts.some(part=>part.action==='harvest-hide')&&parts.some(part=>part.action==='harvest-tissue'),'the original hide and tissue remain authored');
+    assert.equal(initial.rites.specimensV112.length,0);
+    const quantities=/(\d+)\s*\/\s*(\d+)/.exec(stock);assert.ok(quantities,'the native menu displays remaining and total choices');
+    assert.deepEqual(quantities.slice(1).map(Number),[parts.length,parts.length],'all eligible authored choices are intact before work');
+    assert.deepEqual((await page.locator('[data-rite-action-v112^="harvest-"]').evaluateAll(buttons=>buttons.map(button=>button.getAttribute('data-rite-action-v112')))).sort(),parts.map(part=>part.action).sort(),'every displayed choice belongs to the actual species catalogue');
     assert.equal(await page.locator('[data-rite-action-v112="flay"]').isEnabled(),true);
     data.initialMenu={tool,stock,text:await page.locator('[data-hunt-rites-v77]').innerText()};
     await capture('01-field-before-work');
@@ -426,6 +456,9 @@ async function field(){
     assert.equal(state.rites.completedEventIds.filter(id=>id.startsWith('harvest-')).length,1);
     assert.equal(state.rites.specimensV112[0].stage,'raw');
     data.specimen=state.rites.specimensV112[0];
+    const reopen=page.getByRole('button',{name:'Examiner la proie vaincue',exact:true});
+    if(await reopen.count())await reopen.click();
+    assert.deepEqual((await observation()).rites.specimensV112,[data.specimen],'reopening the worksite preserves the harvested identity and quality');
     assert.equal(await page.locator('[data-rite-action-v112="harvest-hide"]').isDisabled(),true);
     assert.equal(await page.locator('[data-rite-action-v112="analyze"]').isDisabled(),true);
     await capture('03-native-harvest-complete');
@@ -500,7 +533,11 @@ async function field(){
     const harvestReceipt=sourcePrefix+'harvest-hide:'+preyId;
     const flayReceipt=sourcePrefix+'flay:'+preyId;
     assert.deepEqual([...terminal.toolUseIdsV112].sort(),[flayReceipt,harvestReceipt].sort());
-    const withoutPart=mod.exports.applyMissionResult(before,{...terminal,specimensV112:[]});
+    const beforeJson=JSON.stringify(before),resultJson=JSON.stringify({...terminal,specimensV112:[]});
+    const oracleBefore=parseBootstrapJson(beforeJson),oracleResult=parseBootstrapJson(resultJson);
+    assert.equal(JSON.stringify(oracleBefore),beforeJson,'The reward oracle retains the exact persisted campaign snapshot');
+    assert.equal(JSON.stringify(oracleResult),resultJson,'The reward oracle retains the exact native result except the declared part removal');
+    const withoutPart=mod.exports.applyMissionResult(oracleBefore,oracleResult);
     assert.equal(save.profile.honor,withoutPart.profile.honor+3,'Only the returned part adds three points to the other hunt rewards');
     assert.equal(save.missionProgress[missionId].attempts,before.missionProgress[missionId].attempts+1);
     assert.equal(save.inventory.harvestV112.settledEncounterRuns[missionId],run);
@@ -794,7 +831,7 @@ try{
 }catch(error){
   report.failure=String(error.stack??error);report.classification='FAILED_ATTEMPT';
   if(page&&!page.isClosed()){
-    try{report.failureState=await observation();report.failureSidecar=await disk();report.failureText=await page.locator('body').innerText();await capture('failure');}catch{/* preserve the original failure */}
+    try{report.failureState=await observation();report.failureSidecar=await disk();report.failureAdmission=await page.evaluate(()=>({assetsReady:window.__skinningCanopyQaV112.runtime?.assetsReady,planetArrival:window.__skinningCanopyQaV112.campaign()?.planetArrival,planetArrivalRun:window.__skinningCanopyQaV112.campaign()?.planetArrivalRun}));report.failureText=await page.locator('body').innerText();await capture('failure');}catch{/* preserve the original failure */}
   }
 }finally{
   report.assets=[...requests.values()];report.assetFailures=report.assets.filter(item=>item.status!==200);

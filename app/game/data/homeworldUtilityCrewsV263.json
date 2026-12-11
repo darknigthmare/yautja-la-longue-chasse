@@ -1,0 +1,102 @@
+{
+  "version": 263,
+  "status": "original-project-crew-on-generated-unvalidated-vehicle-art",
+  "anatomy": "Existing native modular cutouts and world-stature ratios. These four original workers are not canonical named characters or new anatomical sources.",
+  "sourceDimensions": [1536, 1024],
+  "nativeWorldHeight": 68,
+  "utilities": [
+    {
+      "id": "mobile_forge",
+      "worldWidth": 300,
+      "title": "Atelier de la Forge mobile",
+      "source": "/game/mobility/utility-v261/mobile-forge-r1.png",
+      "sourceSha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3",
+      "community": "Artisans de la Roche Chaude",
+      "scope": "Two artisans at the existing physical workshop counter. No mobile-forge chassis, ammunition, Plasma Caster charge or mission buff is granted.",
+      "operators": [
+        {
+          "id": "forge-assembly",
+          "name": "Artisan des assemblages",
+          "bodyMorphId": "classic",
+          "skinId": "ochre-mottle",
+          "armorTintId": "bronze",
+          "floor": [837, 713],
+          "crouch": 28,
+          "lean": 0.22,
+          "facing": 1,
+          "hands": [[888, 577], [854, 604]],
+          "task": "Contrôle de l’appui d’enclume et de l’assemblage ; reprise des attaches après la réparation ou la pose du module confirmée au comptoir.",
+          "perception": "La demande locale, le devis accepté et le signal de son partenaire. Aucun savoir sur un événement distant.",
+          "surface": "Left edge of the existing anvil and the adjacent upright support; neither painted tool is detached or replaced."
+        },
+        {
+          "id": "forge-power",
+          "name": "Artisan de l’outillage",
+          "bodyMorphId": "elder",
+          "skinId": "ochre-mottle",
+          "armorTintId": "gunmetal",
+          "floor": [1266, 710],
+          "crouch": 38,
+          "lean": 0.24,
+          "facing": -1,
+          "hands": [[1214, 564], [1196, 553]],
+          "task": "Vérifie les deux outils rangés près du creuset et leurs supports pendant le service confirmé, puis contrôle le relâchement des prises.",
+          "perception": "Les outils à portée, le service transmis par le comptoir et le signal de l’artisan des assemblages.",
+          "surface": "The two existing tool handles at the right of the furnace. Their pixels do not prove a power-control function; no lever, forge hammer or moving hidden machine surface is invented."
+        }
+      ],
+      "foreground": [
+        [[635, 684], [814, 681], [856, 726], [816, 745], [642, 738]],
+        [[1095, 726], [1126, 678], [1284, 678], [1320, 722], [1287, 738]],
+        [[854, 651], [993, 651], [999, 706], [847, 706]],
+        [[786, 0], [1536, 0], [1536, 376], [1406, 375], [1320, 351], [1140, 365], [961, 337], [788, 329]]
+      ]
+    },
+    {
+      "id": "grand_trophy_hauler",
+      "worldWidth": 360,
+      "title": "Poste des treuils du Grand Trophy Hauler",
+      "source": "/game/mobility/utility-v261/grand-trophy-hauler-r1.png",
+      "sourceSha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5",
+      "community": "Équipe de portage du clan",
+      "scope": "Empty-rig inspection only. No Colossus proof, giant cargo ownership, lifting, service acquisition or extraction transaction exists in the current trophy model.",
+      "operators": [
+        {
+          "id": "hauler-chain",
+          "name": "Opérateur des chaînes",
+          "bodyMorphId": "feral",
+          "skinId": "ochre-mottle",
+          "armorTintId": "bronze",
+          "floor": [762, 558],
+          "crouch": 45,
+          "lean": 0.20,
+          "facing": -1,
+          "hands": [[713, 447], [740, 482]],
+          "task": "Vérifie à la main la chaîne et son attache à vide, puis attend le signal de l’autre opérateur.",
+          "perception": "L’ordre de contrôle donné à ce poste, l’absence visible de charge et le signe de son partenaire.",
+          "surface": "Existing left hanging chain and its deck-side attachment. No winch reinterpreted as a driving handle."
+        },
+        {
+          "id": "hauler-anchor",
+          "name": "Opérateur des ancrages",
+          "bodyMorphId": "huntress",
+          "skinId": "ochre-mottle",
+          "armorTintId": "gunmetal",
+          "floor": [1326, 521],
+          "crouch": 75,
+          "lean": 0.40,
+          "facing": -1,
+          "hands": [[1289, 480], [1258, 460]],
+          "task": "Palpe l’attache du treuil arrière et contrôle la retenue pendant que le premier opérateur relâche sa prise.",
+          "perception": "L’attache à portée, le contrôle local demandé et le signal du premier opérateur ; aucune connaissance d’un trophée non présenté.",
+          "surface": "Existing rear winch attachment and its adjacent arch support, on the visible right cargo deck."
+        }
+      ],
+      "foreground": [
+        [[916, 378], [946, 363], [976, 419], [1000, 518], [1024, 545], [1026, 584], [973, 594], [941, 565], [945, 522]],
+        [[1183, 329], [1228, 344], [1245, 393], [1256, 454], [1273, 489], [1273, 535], [1226, 546], [1204, 515], [1201, 470]],
+        [[1287, 548], [1494, 522], [1496, 548], [1336, 580], [1289, 563]]
+      ]
+    }
+  ]
+}

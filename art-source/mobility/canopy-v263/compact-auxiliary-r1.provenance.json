@@ -1,0 +1,190 @@
+{
+  "version": 263,
+  "modelId": "canopy_glider",
+  "sourceClass": "original-project-design",
+  "artStatus": "generated-unvalidated",
+  "tool": "built-in image_gen",
+  "transparentBackgroundRequested": true,
+  "reference": "public/game/mobility/canopy-v260/deployed.png",
+  "referenceSha256": "de5a46c170e1356d910c747e3ea0a68a0bba6285d52209d990e9b3fb243cfb70",
+  "generatedRawPath": "/workspace/scratch/56aaaa6e9a3c/generated_images/exec-dcfbca98-def7-4781-8bc1-4d8b2ba835ea.png",
+  "artSource": "art-source/mobility/canopy-v263/compact-auxiliary-r1.png",
+  "runtime": "public/game/mobility/canopy-v263/compact-auxiliary.png",
+  "sha256": "3ce302cd35007e614b73ccb39e1b3aaf4dd889d4e88d28d925fe2af21a9a65de",
+  "bytes": 2389973,
+  "rawAndRuntimeByteIdentical": true,
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "mode": "RGBA",
+  "alphaRange": [
+    0,
+    254
+  ],
+  "prompt": {
+    "path": "art-source/mobility/canopy-v263/compact-auxiliary-prompt.txt",
+    "sha256": "0eed2fd2333335c7de52c211008fd3f23d27f6af8c93a5829f8398966bad6abf"
+  },
+  "operations": [
+    "byte-for-byte copy",
+    "fixed rectangular crop at Canvas render time"
+  ],
+  "cells": [
+    {
+      "cell": [
+        0,
+        0
+      ],
+      "pixelsAlpha0": 135377,
+      "pixelsAlphaAtMost10": 156502,
+      "pixelsAlphaAbove200": 103710,
+      "alphaAbove16Bounds": [
+        63,
+        98,
+        510,
+        460
+      ],
+      "edgeSamples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cell": [
+        1,
+        0
+      ],
+      "pixelsAlpha0": 171701,
+      "pixelsAlphaAtMost10": 197154,
+      "pixelsAlphaAbove200": 62939,
+      "alphaAbove16Bounds": [
+        121,
+        42,
+        418,
+        449
+      ],
+      "edgeSamples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "cell": [
+        2,
+        0
+      ],
+      "pixelsAlpha0": 171181,
+      "pixelsAlphaAtMost10": 197281,
+      "pixelsAlphaAbove200": 63264,
+      "alphaAbove16Bounds": [
+        117,
+        136,
+        416,
+        418
+      ],
+      "edgeSamples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "cell": [
+        0,
+        1
+      ],
+      "pixelsAlpha0": 112033,
+      "pixelsAlphaAtMost10": 127459,
+      "pixelsAlphaAbove200": 132861,
+      "alphaAbove16Bounds": [
+        51,
+        63,
+        472,
+        443
+      ],
+      "edgeSamples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "pixelsAlpha0": 125752,
+      "pixelsAlphaAtMost10": 143867,
+      "pixelsAlphaAbove200": 116605,
+      "alphaAbove16Bounds": [
+        37,
+        106,
+        467,
+        442
+      ],
+      "edgeSamples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "cell": [
+        2,
+        1
+      ],
+      "pixelsAlpha0": 143185,
+      "pixelsAlphaAtMost10": 171845,
+      "pixelsAlphaAbove200": 85930,
+      "alphaAbove16Bounds": [
+        51,
+        47,
+        440,
+        450
+      ],
+      "edgeSamples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "limits": [
+    "No pixel edits, alpha repair, recolouring or offline resampling.",
+    "Generated original retaining kit, not a franchise reference or human artistic approval.",
+    "The rendered six-cell atlas is not evidence of independent 3D back surfaces."
+  ]
+}

@@ -1,0 +1,41 @@
+✔ launch uses actual drop, clear trajectory, ownership and opened wings; no flat-ground takeoff (1.807427ms)
+✔ launch and a complete safe glide consume no energy, move in altitude, and settle exactly once (15.355912ms)
+✔ held launch cannot trigger another flight; descent and remount need a full wing transition (9.479374ms)
+✖ braking can stall; a controlled dive restores airspeed while paying altitude (6.564818ms)
+✔ steering banks the complete glider and costs height; releasing levels it (1.554828ms)
+✔ an environmental current adds lift but boost never creates propulsion (7.261843ms)
+✔ solid collisions do not tunnel or teleport the actor; impact cooldown limits wear (2.085743ms)
+✔ hard ground landing applies bounded wear; an unlandable floor cannot become a safe parking point (0.29413ms)
+✔ old journeys and other models gain no flight state or action (0.60741ms)
+✔ recorded control sequence reproduces every flight field and resource (13.299314ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 383.726301
+
+✖ failing tests:
+
+test at tests/canopy-flight-model-v262.test.mjs:42:1
+✖ braking can stall; a controlled dive restores airspeed while paying altitude (6.564818ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(s.canopyFlightV262.verticalSpeed<-20)
+
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/canopy-flight-model-v262.test.mjs:44:58)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

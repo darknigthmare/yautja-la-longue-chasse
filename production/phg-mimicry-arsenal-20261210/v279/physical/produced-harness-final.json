@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "--test-concurrency=1",
+    "tests/produced-arsenal-hunt-runtime.test.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 3.786,
+  "sourceSha256": "f38397df1df2b566021d0f9e67672af77e7d95cf9bf4b97f736eb5f5447a9d62",
+  "testSha256": "db24fa84d3da1f233ad34ecca9a365863774431ecd6ed24ae61920736bda04ad",
+  "logSha256": "6b514e7995a9897dfb65933079cd0c3c8128daeb587a2dc23db98daa1dc2191b"
+}

@@ -10,9 +10,16 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const batchModels = new Set(JSON.parse(await readFile(root + "production/modular-weapons-20261207/spec.json", "utf8")).weapons.map(entry => entry.modelId ?? entry.id));
 const bundle = await build({
   stdin: { contents: `
+    export * from "./app/game/playerProstheticsVisualV1.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
+    export * from "./app/game/hunterEquipmentReadinessV258.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
+    export * from "./app/game/feralMedicompV258.ts";
     export * from "./app/game/producedArsenal.ts";
     export * from "./app/game/modularWeapons.ts";
     export * from "./app/game/systems/modularWeaponMeleePose.ts";
+    export * from "./app/game/systems/phgCrossboltV282.ts";
     export { hunterAppearanceHasMask } from "./app/game/userHunterVariants.ts";
     export { heavyHitPieceV146 } from "./app/game/systems/hunterCustomizationV146.ts";
     export { armorWearPieceIsWornV172 } from "./app/game/hunterArmorWearV172.ts";
@@ -28,6 +35,11 @@ const bundle = await build({
     export { normalizeYautjaEffectsPreferences } from "./app/game/biomaskStealthEffectsV267.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/hunterFeralBackpackV253.ts";
+    export * from "./app/game/feralMedicompV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
+    export * from "./app/game/hunterKneeGuardsV259.ts";
     export { effectiveWeaponStats, effectiveArmorStats, effectiveGearStats, createArsenalRuntime,
       useGearSlot as activateArsenalGearSlot, tickArsenalRuntime, removeGearEffect,
       stepArsenalFieldGadgetsV1 } from "./app/game/systems/arsenal.ts";
@@ -53,6 +65,8 @@ const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = [
   "GRAVITY",
+  "externalCrossboltLoadedV282",
+  "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
   "producedArsenalRuntimeVisuals", "queueProducedArsenalRuntime", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "huntCloakDisturbance", "disturbCloak",
@@ -90,6 +104,7 @@ function nativeRuntime(options = {}) {
     queueSound: (_state, sound) => sounds.push(sound), emitNoise() {},
     recordPlasmaRestraintViolation() {},
     hitHuntDeviceV275: () => null, // This weapon renderer fixture has no deployed trap; real device collisions have V275 native coverage.
+    huntContactDevicesV279: () => [], // Empty-device renderer fixture; V279 runs the paid native device/blade contacts.
     damageEnemy: (_state, _mission, enemy, damage, kind) => {
       hits.push({ id: enemy.id, damage, kind });
       enemy.health -= damage;
@@ -589,7 +604,7 @@ test("charged energy-rifle splash uses the real cover-aware collision path", () 
   }
 });
 
-test("native thrown sprites and selected caster effects render without borrowing rifle art", () => {
+test("native thrown sprites retain their art and airborne plasma excludes muzzle flashes", () => {
   const runtime = nativeRuntime(), f = fixture("shuriken");
   const commands = [];
   const context = Object.fromEntries(["save", "restore", "translate", "rotate", "scale", "transform", "beginPath", "moveTo", "lineTo", "stroke", "arc", "fill", "drawImage"]
@@ -598,8 +613,15 @@ test("native thrown sprites and selected caster effects render without borrowing
   runtime.drawHunterProjectile(context, f.state, {}, bank, projectile("shuriken"));
   assert.equal(commands.find(command => command[0] === "drawImage")[1].id, "alpha-bone-shuriken");
   commands.length = 0;
-  runtime.drawHunterProjectile(context, f.state, { producedArsenalSelections: { "plasma-caster": "jungle-plasmacaster" } }, bank, projectile("plasma-caster"));
-  assert.equal(commands.find(command => command[0] === "drawImage")[1].id, "jungle-plasmacaster-blast");
+  const plasma = projectile("plasma-caster");
+  assert.ok(bank.hunterProducedArsenal["jungle-plasmacaster-blast"], "the selected muzzle source is available");
+  assert.equal(m.hunterEffectIsMuzzleV258("jungle-plasmacaster-blast"), true);
+  runtime.drawHunterProjectile(context, f.state, { producedArsenalSelections: { "plasma-caster": "jungle-plasmacaster" } }, bank, plasma);
+  assert.equal(commands.filter(command => command[0] === "drawImage").length, 0,
+    "the available muzzle flash belongs to the barrel, never to the flying projectile");
+  assert.deepEqual(commands.filter(command => command[0] === "arc"),
+    [["arc", plasma.x, plasma.y, plasma.radius, 0, Math.PI * 2]], "the airborne plasma still paints its actual contact radius");
+  assert.ok(commands.some(command => command[0] === "fill"), "the plasma arc is visibly filled");
   commands.length = 0;
   runtime.drawHunterProjectile(context, f.state, {}, bank, projectile("rifle"));
   assert.equal(commands.filter(command => command[0] === "drawImage").length, 0);
@@ -910,7 +932,9 @@ test("the delivered Feral gauntlet marks only its two nearest visible in-cone ta
   assert.equal(f.state.player.weaponMechanics.models[modelId].heat, 0);
   assert.equal(f.state.player.weaponMechanics.shieldRemainingSeconds, 0);
   for (const enemy of f.state.enemies) {
-    const { scanned, ...after } = plain(enemy), { scanned: previousScan, ...previous } = before.get(enemy.id);
+    const after = plain(enemy), previous = plain(before.get(enemy.id));
+    delete after.scanned;
+    delete previous.scanned;
     assert.deepEqual(after, previous, `${enemy.id}: targeting changes no damage, restraint, telegraph or velocity`);
   }
   runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);

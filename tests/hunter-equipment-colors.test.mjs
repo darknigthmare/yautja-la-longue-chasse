@@ -11,6 +11,7 @@ import { confirmedBadlandsEraFixtureV1 } from './helpers/badlands-era-fixture-v1
 
 const root = new URL("../", import.meta.url).pathname;
 const common = [
+  'export * from "./app/game/playerProstheticsVisualV1.ts";',
   'export * from "./app/game/hunterEquipmentColors.ts";',
   'export * from "./app/game/hunterPiecesV146.ts";',
   'export * from "./app/game/hunterPieceZonesV148.ts";',

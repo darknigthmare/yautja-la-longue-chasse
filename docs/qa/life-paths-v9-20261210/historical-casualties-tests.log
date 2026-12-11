@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: a native historical casualty remains a death before and after the authored film threshold
+ok 1 - a native historical casualty remains a death before and after the authored film threshold
+  ---
+  duration_ms: 83.148529
+  type: 'test'
+  ...
+# Subtest: real route callbacks cross 1987 repeatedly without losing, resurrecting or departing the fallen companion
+ok 2 - real route callbacks cross 1987 repeatedly without losing, resurrecting or departing the fallen companion
+  ---
+  duration_ms: 452.790248
+  type: 'test'
+  ...
+# Subtest: the departure fix keeps the existing guard against deleting or resurrecting a native casualty
+ok 3 - the departure fix keeps the existing guard against deleting or resurrecting a native casualty
+  ---
+  duration_ms: 12.0143
+  type: 'test'
+  ...
+# Subtest: unresolved absence and recovery still block a living historical companion at the threshold
+ok 4 - unresolved absence and recovery still block a living historical companion at the threshold
+  ---
+  duration_ms: 17.016653
+  type: 'test'
+  ...
+# Subtest: a living historical companion keeps the ordinary warned departure and cabin release
+ok 5 - a living historical companion keeps the ordinary warned departure and cabin release
+  ---
+  duration_ms: 6.426246
+  type: 'test'
+  ...
+# Subtest: foreign, future or incomplete casualty registers never become a known death or an accepted era crossing
+ok 6 - foreign, future or incomplete casualty registers never become a known death or an accepted era crossing
+  ---
+  duration_ms: 31.250624
+  type: 'test'
+  ...
+# Subtest: the production chronology panel shows the recorded death without a living claim or a departure task
+ok 7 - the production chronology panel shows the recorded death without a living claim or a departure task
+  ---
+  duration_ms: 12.788065
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8507.234152

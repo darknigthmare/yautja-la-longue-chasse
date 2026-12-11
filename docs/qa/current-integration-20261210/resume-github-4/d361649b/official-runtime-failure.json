@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "d361649b4344638cc45a139bffd2611458d63174",
+  "workflowRunId": 48553172861,
+  "jobId": 149175292766,
+  "jobUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48553172861/job/149175292766",
+  "node": "22.23.5",
+  "conclusion": "failure",
+  "step": "Materialize exact official paths and preserve historical public bytes",
+  "exitCode": 1,
+  "actualSoundGitBlob": "f6f7cde0f28882fad1d5c509b4e05b648043c7e0",
+  "expectedSoundGitBlob": "44df195efb746332cb29c919deca7f434cfc0f14",
+  "officialCandidateProduced": false,
+  "artifacts": [],
+  "localFailureReproducedOnDifferentNode": true,
+  "rawLogExcerpt": "official-runtime-failure.log"
+}

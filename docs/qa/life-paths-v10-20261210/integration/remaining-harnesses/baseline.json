@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-12-11T00:42:39.501180+00:00",
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "tests/game-client-solo-v70-integration.test.mjs",
+    "tests/game-client-solo-v90-integration.test.mjs",
+    "tests/hunt-support-native-v4.test.mjs"
+  ],
+  "NODE_OPTIONS": "--max-old-space-size=3072",
+  "exit_code": 1,
+  "elapsed_seconds": 31.627,
+  "maximum_child_rss_kib": 909508,
+  "tap_counts": {
+    "tests": 11,
+    "pass": 8,
+    "fail": 3,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  }
+}

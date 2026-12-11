@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import ts from "typescript";
-import {loadGauntletRigPartV141} from "../app/game/systems/gauntletMissionVisualV141.ts";
+import {loadGauntletRigPartV141} from "./helpers/gauntlet-visual-runtime-v141.mjs";
 import {GAUNTLET_CATALOG_V132} from "../app/game/systems/clanWarGauntletCatalogV132.ts";
-import {gauntletRigSpriteV139} from "../app/game/systems/gauntletRigSpritesV139.ts";
+import {gauntletRigSpriteV139} from "./helpers/gauntlet-visual-runtime-v141.mjs";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const read=p=>readFileSync(root+p,"utf8");
 

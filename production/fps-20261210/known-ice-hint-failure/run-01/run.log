@@ -1,0 +1,3 @@
+historical47: ORIGINAL FAIL; actual hint="Passage cryothermique scellé. Pour poursuivre la chasse, redescends par le bord ouest du gradin et passe sous la grille."; expected=/volcan requise/i.
+current: ORIGINAL FAIL; actual hint="Passage cryothermique scellé. Pour poursuivre la chasse, redescends par le bord ouest du gradin et passe sous la grille."; expected=/volcan requise/i.
+REPRODUCED: one historical and one current original hint assertion failure; 12 runtime inputs byte-identical to47. No FPS regression reproduced.

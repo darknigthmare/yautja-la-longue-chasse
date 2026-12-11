@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceCommit": "b78edcca2fbc0340989215ac3007b51df3c0c2f2",
+  "observedAt": "2026-12-10T15:00:11Z",
+  "scope": "Recovery of existing session-stored V6 CI receipts only. This is not a V7 execution, qualification or admission record.",
+  "snapshotException": "The complete Reserve job log was retrieved at14:35UTC for the same exact V6 SHA; it records the absent /tmp/chromium executable and the later readability/fauna steps.",
+  "preservation": {
+    "filesystemUsed": false,
+    "createdObjects": "Git blobs only",
+    "refsCreatedOrMoved": false,
+    "commitsCreated": false,
+    "pullRequestsCreatedOrUpdated": false,
+    "missingStores": [],
+    "analyticalSummary": "summary-1500.json is preserved as stored, including its then-current statement that local filesystem persistence was unavailable. The present blob receipt records the subsequent recovery.",
+    "rawContent": "REST content strings, Vercel text and job logs are passed unchanged as UTF-8. Structured tool results and the analytical summary are serialized without altering their fields. Four named JSON receipts are exact payload substrings extracted from their corresponding preserved complete job logs."
+  },
+  "limitations": [
+    "The official V6 candidate remains CANDIDATE_GENERATED_NOT_ADMITTED / pending-independent-review.",
+    "No inventory gate was changed or bypassed.",
+    "The equipment native GameClient proof is bounded:12 checks and14 captures, not a complete-game certification.",
+    "The V7 hunter browser recipe has no final complete pass in these receipts."
+  ],
+  "files": [
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/summary-1500.json",
+      "gitBlobSha": "7d70cda919e2b5fe5be5955fea332ff970eaa2aa",
+      "utf8Bytes": 1384,
+      "sourceStore": "v7ciReconnect-summary",
+      "representation": "JSON serialization of the stored analytical summary; no source fields changed"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/workflow-runs-1500.json",
+      "gitBlobSha": "f1b5e33a9a6f549746d4709cec8151cbaa4ff069",
+      "utf8Bytes": 718090,
+      "sourceStore": "v7ciReconnect-runs",
+      "representation": "Exact structuredContent.content string returned by GitHub REST fetch"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/check-runs-1500.json",
+      "gitBlobSha": "075ac1e4d1fe56ff9c87f2f2163b2c1222f4368e",
+      "utf8Bytes": 238150,
+      "sourceStore": "v7ciReconnect-checks",
+      "representation": "Exact structuredContent.content string returned by GitHub REST fetch"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/candidate-jobs-1500.tool-response.json",
+      "gitBlobSha": "1615852c61e56cf65c8b73024b44f59e846d3e72",
+      "utf8Bytes": 8640,
+      "sourceStore": "v7ciReconnect-candidate",
+      "representation": "Complete stored tool result serialized as JSON"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/candidate-artifacts-1500.tool-response.json",
+      "gitBlobSha": "2a30d1a4614418ae3f139bc94c032f6c4905fc51",
+      "utf8Bytes": 2069,
+      "sourceStore": "v7ciReconnect-candidate-artifacts",
+      "representation": "Complete stored tool result serialized as JSON"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/candidate-job-149195009624.log",
+      "gitBlobSha": "33c323cc6f0ceda933bcd2ec7de35c20540462a6",
+      "utf8Bytes": 56720,
+      "sourceStore": "v7ciReconnect-candidate-log",
+      "representation": "Exact full stored job log string"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/equipment-job-149195009178.log",
+      "gitBlobSha": "28720ffcc7300409c5cc20f01e0e69bbeba7434a",
+      "utf8Bytes": 403221,
+      "sourceStore": "v7ciReconnect-equipment-log",
+      "representation": "Exact full stored job log string, including embedded native PNG receipts"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/vercel-deployment-1500.json",
+      "gitBlobSha": "6a4b3f7f3ce4ac6938316af78da797422880377d",
+      "utf8Bytes": 1218,
+      "sourceStore": "v7ciReconnect-vercel",
+      "representation": "Exact text content of the stored Vercel tool response"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/reserve-job-149195013307.log",
+      "gitBlobSha": "ad713183070a6fb28214eebb00713eb574116460",
+      "utf8Bytes": 385312,
+      "sourceStore": "v7ci1435-reserve-log",
+      "representation": "Exact full stored Reserve job log string retrieved at14:35UTC for the same exact V6 SHA"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/official-candidate-receipt.json",
+      "gitBlobSha": "17e87633593ba2a2d67749a6858865609729e624",
+      "utf8Bytes": 1257,
+      "sourceStore": "v7ciReconnect-candidate-log",
+      "representation": "Exact JSON payload extracted from the marker line of the saved complete candidate log; timestamp stays in the complete log"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/equipment-native-gameclient-summary.json",
+      "gitBlobSha": "639329fb94a32edcfc2e2e3dfc87416451d5eadd",
+      "utf8Bytes": 268,
+      "sourceStore": "v7ciReconnect-equipment-log",
+      "representation": "Exact JSON payload extracted from the saved complete equipment log"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/equipment-next-smoke-summary.json",
+      "gitBlobSha": "7cadafc6996336e7cfce626822fd61cd71d6474a",
+      "utf8Bytes": 212,
+      "sourceStore": "v7ciReconnect-equipment-log",
+      "representation": "Exact JSON payload extracted from the saved complete equipment log"
+    },
+    {
+      "path": "docs/qa/reserve-v7-offline-recovery-20261210/ci-v6/equipment-production-assets-summary.json",
+      "gitBlobSha": "e7a0e176f94bcf91c51cadedec40aa36eef37ab6",
+      "utf8Bytes": 145,
+      "sourceStore": "v7ciReconnect-equipment-log",
+      "representation": "Exact JSON payload extracted from the saved complete equipment log"
+    }
+  ]
+}

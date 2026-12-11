@@ -1,0 +1,21 @@
+{
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/GameClient.tsx",
+    "app/game/save.ts",
+    "app/game/systems/warpPrototypeLeadCampaignV9.ts"
+  ],
+  "nodeOptions": "--max-old-space-size=4096",
+  "exitCode": 0,
+  "seconds": 54.258,
+  "sources": {
+    "app/game/GameClient.tsx": "5bdf8aa7c17227d739e37e3cad7ea43faa362f5693b1c70441bede9998201e65",
+    "app/game/save.ts": "dda9fd8ccc641a58a2d7054a807f2d946b92da6d3a21a9b1ce8d260e19d42958",
+    "app/game/systems/warpPrototypeLeadCampaignV9.ts": "433abc57130e0761e0d816ea99c0b34359957ee7e41a5263d187dd8d8f892ef1"
+  },
+  "sourcesUnchanged": true,
+  "log": "docs/qa/life-paths-v9-20261210/integration/root-eslint-current.log",
+  "logBytes": 176,
+  "passed": true
+}

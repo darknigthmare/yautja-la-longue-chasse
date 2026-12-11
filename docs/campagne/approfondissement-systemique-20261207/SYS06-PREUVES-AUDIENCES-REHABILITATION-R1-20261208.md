@@ -195,3 +195,10 @@ Toutes ont le statut **À IMPLÉMENTER**. « Dépendances » désigne un ordre d
 [SYS06-SCENARIOS-R1-20261208.json](SYS06-SCENARIOS-R1-20261208.json) contient **12 scénarios déclaratifs non exécutés** : rumeur, doublons, transmission, ordre, contradiction, récidive, exil, réparation, preuve tardive, reprise, juridiction et sortie d'audience.
 
 Le passage à PARTIEL exige une boucle jouable identifiée, ses raccords et ses limites. TESTÉ exige résultats exécutés sur un commit et un environnement précis. VALIDÉ ART exige revue des sources et apparences ; une recette de données ne suffit pas. Le document et son JSON constituent une conception auditable, sans certification de gameplay, sans nouveau rang, sans scène ou sprite réputé livré.
+
+
+## Raccord partiel du 10 décembre 2026 — SYS06-R1-07
+
+Le panneau existant permet désormais d’ajourner et reprendre une audience en conservant son dossier. Une révision persistante empêche une sauvegarde périmée de réactiver l’audience. Aucun verdict ni sanction ne résulte de l’ajournement. [Implémentation, tests et limites](../../tribunal-ajournement-sys06-20261210.md).
+
+Le point devient `partially-implemented` dans le cumul R7. L’audience au lieu réel, le parcours naturel complet et l’équivalence manette/tactile restent ouverts. Les constats de conception précédents restent datés; ce raccord ne clôt ni SYS-06 ni les autres lignes du registre.

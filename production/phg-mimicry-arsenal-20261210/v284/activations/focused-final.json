@@ -1,0 +1,20 @@
+{
+  "recordedAtUtc": "2026-12-10T14:51:35.985114+00:00",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "--test-concurrency=1",
+    "tests/isles-weapon-activations-v284.test.mjs",
+    "tests/isles-phg-models-v283.test.mjs",
+    "tests/isles-hunter-support-v268.test.mjs",
+    "tests/isles-projectile-collision-v283.test.mjs"
+  ],
+  "exitCode": 1,
+  "sourceSha256": {
+    "app/game/isles/islesEquipmentV268.ts": "d7fc8d62b7211af17388e0cfa0b1f7b9960678388731d6d95e3f4ef7b1c6932d",
+    "app/game/isles/islesWeaponActivationsV284.ts": "2cb0df66fd667c0470024ea8767da75df2ca14021d9c5660b2dd8ee6c83e2802",
+    "tests/isles-weapon-activations-v284.test.mjs": "52272f1d5f740573c3fcd88a51c0187db4ba2d30b6c5bd61c6ed93e9177e1b4d"
+  },
+  "changedDuringCheck": []
+}

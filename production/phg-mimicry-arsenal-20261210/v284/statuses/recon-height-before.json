@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-10T14:55:47.915385+00:00",
+  "finishedAt": "2026-12-10T14:55:48.279662+00:00",
+  "command": [
+    "node",
+    "--test",
+    "tests/isles-recon-target-height-v284.test.mjs"
+  ],
+  "exitCode": 1,
+  "sourceSha256": {
+    "app/game/isles/islesCompanionTargetV268.ts": "f8a0b393ee2f67e2ef90d990dfb19451bbc4e6340954b0800881e15063a3356e",
+    "app/game/isles/islesPeopleV1.ts": "1846f4c22e023605eb4268954fe8d3292ccffca7c5237c40f2fbb16cd679d2ab",
+    "app/game/isles/islesFreeHuntV1.ts": "2644a2f15f90a24380757f7fd1f2614f7982f933f2ead5e53416710be7342883",
+    "app/game/isles/islesReverseHuntV1.ts": "f6ca63e8ac9b9cab2aaf78b9ecb697d07aa80f12acb7a84b2dd97e5149516d36",
+    "app/game/isles/islesFaunaV1.ts": "2450143d51df8fc9d8572688a46ce26d44734062bee1097bc3582c95da30e1e4",
+    "tests/isles-recon-target-height-v284.test.mjs": "5a0e0f6ecddb737a8b58cacb7276e0aa4dbf20a248cc548e136376f706fb8439"
+  },
+  "changedDuringProof": []
+}

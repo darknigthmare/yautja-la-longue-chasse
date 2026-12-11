@@ -7806,6 +7806,610 @@
       ]
     },
     {
+      "id": "user-observations-upgraded",
+      "label": "Assassin / Upgraded · The Predator (2018)",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "referenceId": "assassin-upgrade-neca-unarmored-2018",
+      "variantId": "observations-upgraded",
+      "note": "Couleurs prélevées sur les sprites du jeu. Les parties reconstruites gardent leurs réserves de fidélité.",
+      "channels": {
+        "skin": {
+          "primary": "#755d37",
+          "secondary": "#1e1509",
+          "accent": "#ceba90"
+        },
+        "dreads": {
+          "primary": "#242121",
+          "secondary": "#0e0d0c",
+          "accent": "#63534f"
+        }
+      },
+      "samples": [
+        {
+          "id": "upper-arm-front",
+          "label": "Peau",
+          "channel": "skin",
+          "colors": {
+            "primary": "#755d37",
+            "secondary": "#1e1509",
+            "accent": "#ceba90"
+          }
+        },
+        {
+          "id": "dreads",
+          "label": "Dreads",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#242121",
+            "secondary": "#0e0d0c",
+            "accent": "#63534f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "user-spiderman-hunter-01",
+      "label": "Chasseur 01 — Predator vs Spider-Man",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "referenceId": "predator-vs-spider-man-2025-user-photos",
+      "variantId": "spiderman-hunter-01",
+      "note": "Couleurs prélevées sur les sprites du jeu. Les parties reconstruites gardent leurs réserves de fidélité.",
+      "channels": {
+        "skin": {
+          "primary": "#905b3c",
+          "secondary": "#643f2e",
+          "accent": "#efc4a0"
+        },
+        "dreads": {
+          "primary": "#2c2321",
+          "secondary": "#100c0b",
+          "accent": "#9f8b80"
+        },
+        "biomask": {
+          "primary": "#493938",
+          "secondary": "#1e1513",
+          "accent": "#cabcc0"
+        },
+        "armor": {
+          "primary": "#6e4c3c",
+          "secondary": "#1d120e",
+          "accent": "#b1886c"
+        },
+        "outfit": {
+          "primary": "#754f3a",
+          "secondary": "#1b110c",
+          "accent": "#c4afa4"
+        }
+      },
+      "samples": [
+        {
+          "id": "upper-arm-front",
+          "label": "Peau",
+          "channel": "skin",
+          "colors": {
+            "primary": "#905b3c",
+            "secondary": "#643f2e",
+            "accent": "#efc4a0"
+          }
+        },
+        {
+          "id": "dreads",
+          "label": "Dreads",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#2c2321",
+            "secondary": "#100c0b",
+            "accent": "#9f8b80"
+          }
+        },
+        {
+          "id": "mask",
+          "label": "Biomask",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#493938",
+            "secondary": "#1e1513",
+            "accent": "#cabcc0"
+          }
+        },
+        {
+          "id": "chest",
+          "label": "Armure",
+          "channel": "armor",
+          "colors": {
+            "primary": "#6e4c3c",
+            "secondary": "#1d120e",
+            "accent": "#b1886c"
+          }
+        },
+        {
+          "id": "loincloth",
+          "label": "Étoffes et filets",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#754f3a",
+            "secondary": "#1b110c",
+            "accent": "#c4afa4"
+          }
+        },
+        {
+          "id": "belt",
+          "label": "Ceinture",
+          "channel": "armor",
+          "colors": {
+            "primary": "#483126",
+            "secondary": "#1e1410",
+            "accent": "#e0d3d4"
+          }
+        },
+        {
+          "id": "trophies",
+          "label": "Pochette olive",
+          "channel": "armor",
+          "colors": {
+            "primary": "#6c5c3b",
+            "secondary": "#1a140a",
+            "accent": "#ccba89"
+          }
+        }
+      ]
+    },
+    {
+      "id": "user-spiderman-hunter-02",
+      "label": "Chasseur 02 — Predator vs Spider-Man",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "referenceId": "predator-vs-spider-man-2025-user-photos",
+      "variantId": "spiderman-hunter-02",
+      "note": "Couleurs prélevées sur les sprites du jeu. Les parties reconstruites gardent leurs réserves de fidélité.",
+      "channels": {
+        "skin": {
+          "primary": "#905b3c",
+          "secondary": "#643f2e",
+          "accent": "#efc4a0"
+        },
+        "dreads": {
+          "primary": "#252222",
+          "secondary": "#0a0909",
+          "accent": "#766a68"
+        },
+        "biomask": {
+          "primary": "#645a5b",
+          "secondary": "#0d0909",
+          "accent": "#ebe7e5"
+        },
+        "armor": {
+          "primary": "#674a3d",
+          "secondary": "#100a08",
+          "accent": "#c8a187"
+        },
+        "outfit": {
+          "primary": "#b6a6a2",
+          "secondary": "#0c0909",
+          "accent": "#d9cbc5"
+        }
+      },
+      "samples": [
+        {
+          "id": "upper-arm-front",
+          "label": "Peau",
+          "channel": "skin",
+          "colors": {
+            "primary": "#905b3c",
+            "secondary": "#643f2e",
+            "accent": "#efc4a0"
+          }
+        },
+        {
+          "id": "dreads",
+          "label": "Dreads",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#252222",
+            "secondary": "#0a0909",
+            "accent": "#766a68"
+          }
+        },
+        {
+          "id": "mask",
+          "label": "Biomask",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#645a5b",
+            "secondary": "#0d0909",
+            "accent": "#ebe7e5"
+          }
+        },
+        {
+          "id": "chest",
+          "label": "Armure",
+          "channel": "armor",
+          "colors": {
+            "primary": "#674a3d",
+            "secondary": "#100a08",
+            "accent": "#c8a187"
+          }
+        },
+        {
+          "id": "loincloth",
+          "label": "Étoffes et filets",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#b6a6a2",
+            "secondary": "#0c0909",
+            "accent": "#d9cbc5"
+          }
+        },
+        {
+          "id": "belt",
+          "label": "Ceinture",
+          "channel": "armor",
+          "colors": {
+            "primary": "#3a2a22",
+            "secondary": "#0f0a08",
+            "accent": "#c2a18e"
+          }
+        },
+        {
+          "id": "chest-accent",
+          "label": "Collier de trois crânes",
+          "channel": "armor",
+          "colors": {
+            "primary": "#c9b1a0",
+            "secondary": "#100907",
+            "accent": "#f2e5da"
+          }
+        }
+      ]
+    },
+    {
+      "id": "user-spiderman-hunter-03",
+      "label": "Chasseur 03 — Predator vs Spider-Man",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "referenceId": "predator-vs-spider-man-2025-user-photos",
+      "variantId": "spiderman-hunter-03",
+      "note": "Couleurs prélevées sur les sprites du jeu. Les parties reconstruites gardent leurs réserves de fidélité.",
+      "channels": {
+        "skin": {
+          "primary": "#905b3c",
+          "secondary": "#643f2e",
+          "accent": "#efc4a0"
+        },
+        "dreads": {
+          "primary": "#2a2320",
+          "secondary": "#100d0b",
+          "accent": "#ab8566"
+        },
+        "biomask": {
+          "primary": "#988e8a",
+          "secondary": "#1b1512",
+          "accent": "#e9e5e3"
+        },
+        "armor": {
+          "primary": "#a1542c",
+          "secondary": "#2c140b",
+          "accent": "#d9d4ce"
+        },
+        "outfit": {
+          "primary": "#6c4637",
+          "secondary": "#21140e",
+          "accent": "#9c654b"
+        }
+      },
+      "samples": [
+        {
+          "id": "upper-arm-front",
+          "label": "Peau",
+          "channel": "skin",
+          "colors": {
+            "primary": "#905b3c",
+            "secondary": "#643f2e",
+            "accent": "#efc4a0"
+          }
+        },
+        {
+          "id": "dreads",
+          "label": "Dreads",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#2a2320",
+            "secondary": "#100d0b",
+            "accent": "#ab8566"
+          }
+        },
+        {
+          "id": "mask",
+          "label": "Biomask",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#988e8a",
+            "secondary": "#1b1512",
+            "accent": "#e9e5e3"
+          }
+        },
+        {
+          "id": "chest",
+          "label": "Armure",
+          "channel": "armor",
+          "colors": {
+            "primary": "#a1542c",
+            "secondary": "#2c140b",
+            "accent": "#d9d4ce"
+          }
+        },
+        {
+          "id": "loincloth",
+          "label": "Étoffes et filets",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#6c4637",
+            "secondary": "#21140e",
+            "accent": "#9c654b"
+          }
+        },
+        {
+          "id": "belt",
+          "label": "Ceinture",
+          "channel": "armor",
+          "colors": {
+            "primary": "#3a312a",
+            "secondary": "#16100c",
+            "accent": "#ede6dd"
+          }
+        },
+        {
+          "id": "trophies",
+          "label": "Deux crânes à la ceinture",
+          "channel": "armor",
+          "colors": {
+            "primary": "#cba880",
+            "secondary": "#1e1008",
+            "accent": "#ead3b5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "user-spiderman-skinner",
+      "label": "Skinner — Bad Blood",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "referenceId": "predator-vs-spider-man-2025-user-photos",
+      "variantId": "spiderman-skinner",
+      "note": "Couleurs prélevées sur les sprites du jeu. Les parties reconstruites gardent leurs réserves de fidélité.",
+      "channels": {
+        "skin": {
+          "primary": "#c27d3b",
+          "secondary": "#341d0b",
+          "accent": "#f9c989"
+        },
+        "dreads": {
+          "primary": "#222225",
+          "secondary": "#09090a",
+          "accent": "#b6b2b5"
+        },
+        "biomask": {
+          "primary": "#938795",
+          "secondary": "#211d1f",
+          "accent": "#e8e2e6"
+        },
+        "armor": {
+          "primary": "#69493e",
+          "secondary": "#1e120f",
+          "accent": "#cea381"
+        },
+        "outfit": {
+          "primary": "#604238",
+          "secondary": "#110a07",
+          "accent": "#e6c8ab"
+        }
+      },
+      "samples": [
+        {
+          "id": "upper-arm-front",
+          "label": "Peau",
+          "channel": "skin",
+          "colors": {
+            "primary": "#c27d3b",
+            "secondary": "#341d0b",
+            "accent": "#f9c989"
+          }
+        },
+        {
+          "id": "dreads",
+          "label": "Dreads",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#222225",
+            "secondary": "#09090a",
+            "accent": "#b6b2b5"
+          }
+        },
+        {
+          "id": "mask",
+          "label": "Biomask",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#938795",
+            "secondary": "#211d1f",
+            "accent": "#e8e2e6"
+          }
+        },
+        {
+          "id": "chest",
+          "label": "Armure",
+          "channel": "armor",
+          "colors": {
+            "primary": "#69493e",
+            "secondary": "#1e120f",
+            "accent": "#cea381"
+          }
+        },
+        {
+          "id": "loincloth",
+          "label": "Étoffes et filets",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#604238",
+            "secondary": "#110a07",
+            "accent": "#e6c8ab"
+          }
+        },
+        {
+          "id": "belt",
+          "label": "Ceinture",
+          "channel": "armor",
+          "colors": {
+            "primary": "#463027",
+            "secondary": "#1a110d",
+            "accent": "#d9ad8b"
+          }
+        },
+        {
+          "id": "trophies",
+          "label": "Pochette de cuir",
+          "channel": "armor",
+          "colors": {
+            "primary": "#6e4a3d",
+            "secondary": "#130b08",
+            "accent": "#cf9d7d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "user-spiderman-skinner-rat-outfit",
+      "label": "Skinner — tenue en peaux de rats",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "referenceId": "predator-vs-spider-man-2025-user-photos",
+      "variantId": "spiderman-skinner-rat-outfit",
+      "note": "Couleurs prélevées sur les sprites du jeu. Les parties reconstruites gardent leurs réserves de fidélité.",
+      "channels": {
+        "skin": {
+          "primary": "#c27d3b",
+          "secondary": "#341d0b",
+          "accent": "#f9c989"
+        },
+        "dreads": {
+          "primary": "#222225",
+          "secondary": "#09090a",
+          "accent": "#b6b2b5"
+        },
+        "armor": {
+          "primary": "#69493e",
+          "secondary": "#1e120f",
+          "accent": "#cea381"
+        },
+        "outfit": {
+          "primary": "#604238",
+          "secondary": "#110a07",
+          "accent": "#e6c8ab"
+        }
+      },
+      "samples": [
+        {
+          "id": "upper-arm-front",
+          "label": "Peau",
+          "channel": "skin",
+          "colors": {
+            "primary": "#c27d3b",
+            "secondary": "#341d0b",
+            "accent": "#f9c989"
+          }
+        },
+        {
+          "id": "dreads",
+          "label": "Dreads",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#222225",
+            "secondary": "#09090a",
+            "accent": "#b6b2b5"
+          }
+        },
+        {
+          "id": "chest",
+          "label": "Armure",
+          "channel": "armor",
+          "colors": {
+            "primary": "#69493e",
+            "secondary": "#1e120f",
+            "accent": "#cea381"
+          }
+        },
+        {
+          "id": "loincloth",
+          "label": "Étoffes et filets",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#604238",
+            "secondary": "#110a07",
+            "accent": "#e6c8ab"
+          }
+        },
+        {
+          "id": "belt",
+          "label": "Ceinture",
+          "channel": "armor",
+          "colors": {
+            "primary": "#463027",
+            "secondary": "#1a110d",
+            "accent": "#d9ad8b"
+          }
+        },
+        {
+          "id": "cape",
+          "label": "Mantelet assemblé en peaux de rats",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#645752",
+            "secondary": "#252221",
+            "accent": "#998980"
+          }
+        },
+        {
+          "id": "chest-accent",
+          "label": "Vêtement en peaux de visages",
+          "channel": "armor",
+          "colors": {
+            "primary": "#7e5353",
+            "secondary": "#221614",
+            "accent": "#d9aea7"
+          }
+        },
+        {
+          "id": "head-crown",
+          "label": "Coiffe assemblée en plusieurs peaux de rats",
+          "channel": "armor",
+          "colors": {
+            "primary": "#7d6e65",
+            "secondary": "#2b2523",
+            "accent": "#b3a496"
+          }
+        },
+        {
+          "id": "trophies",
+          "label": "Pochette de cuir",
+          "channel": "armor",
+          "colors": {
+            "primary": "#6e4a3d",
+            "secondary": "#130b08",
+            "accent": "#cf9d7d"
+          }
+        }
+      ]
+    },
+    {
       "id": "user-series02-masks",
       "label": "Biomasks de la planche de références",
       "origin": "user-reference",

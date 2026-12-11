@@ -1,0 +1,35 @@
+{
+  "scope": "Removing only the added three real declarations and the single new regression reconstructs every original test file byte-for-byte.",
+  "files": [
+    {
+      "file": "tests/produced-bow-nocking-lot16.test.mjs",
+      "oldBytesReconstructedExactly": true,
+      "beforeSha256": "6f208d33bda7501d510973c913541fa88f413457444e0e6d574b237376e56020",
+      "afterSha256": "73ab517855af60c2b89ed3360bc24fa4e53c92066c71d2ad648f4f3d51cb1fa1"
+    },
+    {
+      "file": "tests/modular-weapon-melee-render.test.mjs",
+      "oldBytesReconstructedExactly": true,
+      "beforeSha256": "692c6d8a7c9b23caf8abaadb732b391877f7d797d8c127fb4197a0c836b48308",
+      "afterSha256": "b8d02af32ea77ea107781e917b6803184ecac61cdf4f9e902b10703f3a3b78fb"
+    },
+    {
+      "file": "tests/produced-arsenal-aim.test.mjs",
+      "oldBytesReconstructedExactly": true,
+      "beforeSha256": "2706c6a7161aba80845fa47cfdc58b74d3bbfb14c1981ec90d396972a5384555",
+      "afterSha256": "06ff09e704f5ce8f0145a380d8bfd89b8392f720392bcd9b9b13192240544911"
+    },
+    {
+      "file": "tests/golden-angel-scabbard-render-v252.test.mjs",
+      "oldBytesReconstructedExactly": true,
+      "beforeSha256": "4a4a20d62131bf3b4f1deb78646a63d406245ed05a74b35e4df3418e6586bc8b",
+      "afterSha256": "1d2f76183048fe90b099ee8e262ba2c4505f4ce1be9e8b98f2fc822fd8f98f54"
+    },
+    {
+      "file": "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "oldBytesReconstructedExactly": true,
+      "beforeSha256": "7cfa930f5aea95521b7fb0c537fca8b8346de4cca0ed6f97fdc4969e008de312",
+      "afterSha256": "379c46b4300462b8ed2f483df9bff6619fd164a4715af57796de4d4888e9b5c9"
+    }
+  ]
+}

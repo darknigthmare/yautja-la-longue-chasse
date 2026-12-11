@@ -1,0 +1,14 @@
+{"phase":"desktop","checks":30,"revision":117,"ticks":105}
+{"status":"failed","checks":55,"captures":2,"output":"/tmp/yautja-v10-search-browser-final"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Target crashed 
+    at enabled (/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/scripts/qa-warp-prototype-search-v10.mjs:104:14)
+    at /workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/scripts/qa-warp-prototype-search-v10.mjs:236:11 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.22.3

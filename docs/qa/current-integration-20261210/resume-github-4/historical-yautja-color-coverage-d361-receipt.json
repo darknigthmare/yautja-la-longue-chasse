@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "d361649b4344638cc45a139bffd2611458d63174",
+  "sourcePath": "production/yautja-colors-continuation-20261207/coverage.json",
+  "gitBlob": "bcf7b9c32c6ff9836c3e1733cad72459cbc0693d",
+  "bytes": 654062,
+  "sha256": "d16013febc780ffc6a0c091b0bfa01ad0b8e63e8756d37a447ca63260edfdb6e",
+  "archive": "docs/qa/current-integration-20261210/resume-github-4/historical-yautja-color-coverage-d361.json",
+  "totals": {
+    "palettes": 923,
+    "sourceSamples": 3866,
+    "distinctHexPigments": 25515,
+    "distinctTripletHexPigments": 9119,
+    "supplementaryPigmentSwatches": 20519,
+    "modularCharacters": 83,
+    "modularParts": 2460,
+    "colorSlotBindings": 57,
+    "producedArsenalModels": 235,
+    "documentedReferences": 357,
+    "documentedSources": 214,
+    "referencesWithPalette": 289,
+    "referencesWithoutReviewedPigment": 68
+  }
+}

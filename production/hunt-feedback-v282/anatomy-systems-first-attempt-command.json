@@ -1,0 +1,37 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "tests/hunt-anatomy-profiles-v282.test.mjs",
+    "tests/carcass-anatomy-v112.test.mjs",
+    "tests/hunt-rite-methods-v281.test.mjs",
+    "tests/harvest-inventory-v112.test.mjs",
+    "tests/hunt-rites-v77.test.mjs",
+    "tests/isles-fieldcraft-v268.test.mjs"
+  ],
+  "environment": {
+    "GOMAXPROCS": "2"
+  },
+  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "sourceSha256": {
+    "app/game/systems/anatomyCatalogueDataV282.ts": "3a152b45451edb02bff65a380e17ce2e031a0639c428eeeb9c088b3218625c32",
+    "app/game/systems/anatomyProfilesV282.ts": "24175fd7645b0d88c5077612f80b153b062829d6d8f2606efd952647556a11e4",
+    "app/game/systems/anatomyHarvestV112.ts": "fae5af9d980507d747f199c63547a97d026270d179a3a8b0cb7afce822ac920d",
+    "app/game/systems/huntRiteMethodsV281.ts": "d43bce4b80868808c1dc4e146a06f376c9d8e8be3f3ef3e5cb27d7f95c7f4200",
+    "app/game/systems/ritesOfHuntV77.ts": "a95da3bd7dadaf95cef7a9b3be46f7677e32c8e2c5c01a846176e771e5c621f0",
+    "app/game/systems/huntRitesRuntimeV77.ts": "7312833ca13bbf0d2bdbfa4a926f90003eda1f365abe263b4699a6a1a5d37d67",
+    "app/game/systems/harvestInventoryV112.ts": "ada229553e7a05de2aa3fc6170c2dad9216d8c138f4dc66040be346a01f58824",
+    "app/game/isles/islesFieldcraftV268.ts": "01097d752adf2e126df78c8e2b3f444eda3c2f0d13b6a5b3e35f384acec0590c",
+    "tests/hunt-anatomy-profiles-v282.test.mjs": "cc8e999cc28a9c853ccfcff4a759d1343537a2b76985c54bda40a1bcd121dbc2",
+    "tests/carcass-anatomy-v112.test.mjs": "37b2a697da7882aa21c87a19a5b79b4bbf167d39f2471db5c1ba9aaba66862d8",
+    "tests/hunt-rite-methods-v281.test.mjs": "e8917273a61a86bafa7337137dc7bc36ed936c9591dc69765a2fa3618ecd3fa6"
+  },
+  "startedAt": "2026-12-10T08:19:37.200345+00:00",
+  "log": "production/hunt-feedback-v282/anatomy-systems-tests.tap",
+  "exitCode": 1,
+  "completedAt": "2026-12-10T08:19:51.327153+00:00"
+}

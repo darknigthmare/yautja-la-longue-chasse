@@ -172,9 +172,10 @@ const MODEL_TUNING: Readonly<Record<string, Tuning & { weaponId: WeaponId }>> = 
     projectileGravityPx: 35,
     gameplayNote: "Œil de Râ : chargeur énergétique plus petit, projectile plus rapide et moins courbe, cadence plus lente que le canon plasma portatif. Tir immédiat sans charge maintenue ; valeurs d’équilibrage propres au jeu." },
   "city-wrist-launcher-phg": { weaponId: "wrist-cannon", mechanism: "projectile", canCharge: false,
-    reserveAmmoCapacity: 10, damageMultiplier: 0.65, cooldownMultiplier: 0.9, energyMultiplier: 0,
+    // PHG 2.39 reduced the base reserve from ten to eight: https://forum.predator.illfonic.com/t/patch-notes-2-39/27316
+    reserveAmmoCapacity: 8, damageMultiplier: 0.65, cooldownMultiplier: 0.9, energyMultiplier: 0,
     heatPerUse: 0, coolingPerSecond: 0, projectileGravityPx: 95,
-    gameplayNote: "Lanceur thermique de poignet PHG : dix projectiles consommables, impact et brûlure temporaire. Pas de recharge par changement d’arme, ni de charge plasma. Quantité, durée et dégâts sont adaptés au jeu." },
+    gameplayNote: "Lanceur thermique de poignet PHG : huit projectiles consommables selon le correctif PHG 2.39, impact et brûlure temporaire. Pas de recharge par changement d’arme, ni de charge plasma. Durée, dégâts et cadence sont adaptés au jeu." },
   "jungle-wrist-gauntlet": { weaponId: "wrist-gauntlet", mechanism: "targeting",
     gameplayNote: "Repérage ciblé sans dégâts : adaptation de jeu du calculateur de poignet, pas un pouvoir canonique certifié." },
   "city-wrist-gauntlet": { weaponId: "wrist-gauntlet", mechanism: "targeting", cooldownMultiplier: 0.9,

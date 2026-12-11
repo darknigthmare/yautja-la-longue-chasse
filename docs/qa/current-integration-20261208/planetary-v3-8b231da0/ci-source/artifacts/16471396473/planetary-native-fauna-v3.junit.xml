@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="native V3 scans a living individual, wounds it with inputs, resumes exact actor/AI and abandons through the writer" time="0.266524" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-native-fauna-v3.test.mjs"/>
+	<testcase name="native V3 revisits the same wounded animal, neutralizes it through combat and still physically extracts" time="0.368020" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-native-fauna-v3.test.mjs"/>
+	<testcase name="native V3 high approach installs a durable camp, saves the dead individual and does not resurrect or rescan it" time="0.236790" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-native-fauna-v3.test.mjs"/>
+	<testcase name="native V3 established camp insertion retains modern scans and can return west without duplicate material" time="0.168679" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-native-fauna-v3.test.mjs"/>
+	<testcase name="native V3 region-2/low observes optional fauna and physically returns" time="0.311520" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-native-fauna-v3.test.mjs"/>
+	<testcase name="native V3 region-2/high observes optional fauna and physically returns" time="0.316097" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-native-fauna-v3.test.mjs"/>
+	<testcase name="native V3 region-3/low observes optional fauna and physically returns" time="0.343486" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-native-fauna-v3.test.mjs"/>
+	<testcase name="native V3 region-3/high observes optional fauna and physically returns" time="0.320150" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-native-fauna-v3.test.mjs"/>
+	<testcase name="native V3 actual LOS refuses an alive nearby contact behind a physical test wall, then permits observation after jumping it" time="0.116882" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-native-fauna-v3.test.mjs"/>
+	<!-- tests 9 -->
+	<!-- suites 0 -->
+	<!-- pass 9 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 3711.06293 -->
+</testsuites>

@@ -87,8 +87,10 @@ export function companionWardrobeBaseV21(appearance: HunterAppearance): Companio
   return {
     dreadStyleId:(WARDROBE_DREAD_STYLES_V21 as readonly string[]).includes(appearance.dreadStyleId)
       ? appearance.dreadStyleId as CompanionWardrobeStyleV21["dreadStyleId"] : "classic",
-    dreadTintId:appearance.dreadTintId,
-    armorTintId:appearance.armorTintId,
+    dreadTintId:(WARDROBE_DREAD_TINTS_V21 as readonly string[]).includes(appearance.dreadTintId)
+      ? appearance.dreadTintId as CompanionWardrobeStyleV21["dreadTintId"] : "obsidian",
+    armorTintId:(WARDROBE_ARMOR_TINTS_V21 as readonly string[]).includes(appearance.armorTintId)
+      ? appearance.armorTintId as CompanionWardrobeStyleV21["armorTintId"] : "gunmetal",
     laserColorId:appearance.laserColorId ?? "amber",
   };
 }

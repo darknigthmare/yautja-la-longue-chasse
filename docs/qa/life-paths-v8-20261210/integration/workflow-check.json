@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "name": "Life paths V8 — real arrivals, apprentice memory and succession",
+  "steps": 23,
+  "globalTypescriptGateRetained": true,
+  "chronologyPanelTriggers": [
+    "push",
+    "pull_request"
+  ],
+  "qualificationScriptsIncludeV8": true
+}

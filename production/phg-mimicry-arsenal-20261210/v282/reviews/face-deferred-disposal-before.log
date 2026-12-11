@@ -1,0 +1,100 @@
+✔ an already finished silent facial action cannot replay after scene time rewinds (4.604966ms)
+✔ rewinding before a still-active silent onset consumes it instead of scheduling a replay (0.445407ms)
+✔ scene rewinds consume old deliberate blinks and observation gestures (0.381772ms)
+✔ an independent live audio receipt continues through a scene rewind without restarting its clock (5.128649ms)
+✔ a refused pending request cannot restore a previous silent action from the old timeline (0.90812ms)
+✔ a pending request retains its still-audible predecessor across the scene discontinuity (0.816844ms)
+✔ fresh gestures and genuine new receipts remain admissible in the new scene timeline (0.466339ms)
+✔ new silent gestures delivered before the first rewound render remain visible (0.314842ms)
+✔ a living rewound render admits new gestures delivered after the former death watermark (0.47394ms)
+✔ a dead rewound render consumes deferred gestures and their received voice without reviving them (0.466388ms)
+✔ without a real clock rewind the inactive watermark still rejects old gestures permanently (0.265338ms)
+✔ idle, explicit release and refused requests cancel a deferred silent voice before rewinding (0.400169ms)
+✔ the death rewind cannot re-admit a consumed receipt, while a newly received voice keeps its own age (0.421911ms)
+✖ refusing a deferred receipt consumes it before a later death sample and living rewind (1.906135ms)
+✖ replacing a deferred voice consumes its receipt even when the replacement is deliberately silent (0.562302ms)
+✔ accepting the exact deferred receipt preserves its live audio clock across a living rewind (0.257806ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 14
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 207.536748
+
+✖ failing tests:
+
+test at tests/yautja-face-timeline-v282.test.mjs:205:1
+✖ refusing a deferred receipt consumes it before a later death sample and living rewind (1.906135ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   jawOpen: 1,
+  -   jawOpen: 0,
+      mandibles: {
+  +     lowerLeft: 0.27857096767607287,
+  +     lowerRight: -0.28928612909153445,
+  +     upperLeft: -0.22500032262674902,
+  +     upperRight: 0.1764282795281795
+  -     lowerLeft: 0,
+  -     lowerRight: 0,
+  -     upperLeft: 0,
+  -     upperRight: 0
+      },
+  +   throatCompression: 0.52
+  -   throatCompression: 0
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/yautja-face-timeline-v282.test.mjs:216:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { jawOpen: 1, throatCompression: 0.52, mandibles: { upperLeft: -0.22500032262674902, upperRight: 0.1764282795281795, lowerLeft: 0.27857096767607287, lowerRight: -0.28928612909153445 } },
+    expected: { jawOpen: 0, throatCompression: 0, mandibles: { upperLeft: 0, upperRight: 0, lowerLeft: 0, lowerRight: 0 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/yautja-face-timeline-v282.test.mjs:219:1
+✖ replacing a deferred voice consumes its receipt even when the replacement is deliberately silent (0.562302ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   jawOpen: 1,
+  -   jawOpen: 0,
+      mandibles: {
+  +     lowerLeft: 0.27857096767607287,
+  +     lowerRight: -0.28928612909153445,
+  +     upperLeft: -0.22500032262674902,
+  +     upperRight: 0.1764282795281795
+  -     lowerLeft: 0,
+  -     lowerRight: 0,
+  -     upperLeft: 0,
+  -     upperRight: 0
+      },
+  +   throatCompression: 0.52
+  -   throatCompression: 0
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/yautja-face-timeline-v282.test.mjs:231:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { jawOpen: 1, throatCompression: 0.52, mandibles: { upperLeft: -0.22500032262674902, upperRight: 0.1764282795281795, lowerLeft: 0.27857096767607287, lowerRight: -0.28928612909153445 } },
+    expected: { jawOpen: 0, throatCompression: 0, mandibles: { upperLeft: 0, upperRight: 0, lowerLeft: 0, lowerRight: 0 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -2297,6 +2297,42 @@
       "height": 171,
       "nativeSha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
       "sha256": "05c02a9c38ac9f227bb7247916b3407c7e4db19332d705254bb00813782f83ca"
+    },
+    {
+      "id": "elder-sword-phg-v280",
+      "src": "/assets/produced-arsenal/previews/elder-sword-phg-v280.webp",
+      "nativeSrc": "/assets/produced-arsenal/elder-sword-phg-v280.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "259750797d8e0ffef7e560f9b6a6aa2a7c5b4a62ce1b5078acde4ef77e04d138",
+      "sha256": "17417c40438fa8f60f528b10c520c9ff0502eae2dcc311a43f3b58f08e48a03b"
+    },
+    {
+      "id": "war-club-phg-v280",
+      "src": "/assets/produced-arsenal/previews/war-club-phg-v280.webp",
+      "nativeSrc": "/assets/produced-arsenal/war-club-phg-v280.png",
+      "width": 512,
+      "height": 256,
+      "nativeSha256": "90a471ef2149c5028bcbf6751b6a681a49a70db30a56aed8f63cedf3f58ef381",
+      "sha256": "8de298b6fc245d9a858e1d03ef9b3f37299064a9b9f0d6dc2577ecfb687086e8"
+    },
+    {
+      "id": "feral-crossbolt-gun-phg-v280",
+      "src": "/assets/produced-arsenal/previews/feral-crossbolt-gun-phg-v280.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+      "width": 512,
+      "height": 171,
+      "nativeSha256": "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4",
+      "sha256": "e68b2450193361363d43b48a26fb95683237f7ca6ecc9f9f57aa428b256e8e54"
+    },
+    {
+      "id": "city-neca-short-mount-study-v261",
+      "src": "/assets/produced-arsenal/previews/city-neca-short-mount-study-v261.webp",
+      "nativeSrc": "/assets/produced-arsenal/city-neca-short-mount-study-v261.png",
+      "width": 512,
+      "height": 341,
+      "nativeSha256": "308db4fd3b4523666df7e7bfdeb8ec39dd8d817dcdb744f472a1abbea2d87b99",
+      "sha256": "72ebb21e1f24253a7c38404526c9e73ce36d1a669dab36b927494214dfc409a1"
     }
   ]
 }

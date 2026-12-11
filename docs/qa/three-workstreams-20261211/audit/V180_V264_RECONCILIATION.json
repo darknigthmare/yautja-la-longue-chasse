@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "status": "local-targeted-tests-passed-full-arsenal-ci-required",
+  "observedGitSource": "cf202427f6eda7e21162af6866d1446be75f22e0",
+  "sourceKind": "immutable-local-git-reference-not-a-published-link",
+  "failedPublishedHead": "34b285db7748852b9740763ecfffce6175c590b1",
+  "failedRuns": {
+    "registry": {
+      "runId": 48796811609,
+      "jobId": 150024022886
+    },
+    "arsenal": {
+      "runId": 48796812201,
+      "jobId": 150024028320
+    }
+  },
+  "registry": {
+    "source": "cf202427f6eda7e21162af6866d1446be75f22e0",
+    "runtime_count": 408,
+    "csv_before": 407,
+    "csv_after": 408,
+    "csv_lines_with_header": 409,
+    "missing_before": [
+      "city-neca-short-mount-study-v261-reference"
+    ],
+    "missing_after": [],
+    "removed_runtime_ids": [],
+    "original_407_rows_byte_prefix_unchanged": true,
+    "original_407_fields_unchanged": true,
+    "all_408_source_identity_metadata_fields_match_runtime": true,
+    "all_408_visual_certified_1to1_false": true,
+    "added_record": {
+      "variant_id": "city-neca-short-mount-study-v261-reference",
+      "part_slot": "plasmacaster",
+      "label": "City Hunter — étude du canon à support court",
+      "medium": "figurine",
+      "origin": "NECA · Ultimate City Hunter, vue arrière ; adaptation générée V261",
+      "source_url": "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+      "source_level": "editeur-ou-fabricant",
+      "integration": "reference-a-illustrer",
+      "existing_illustration": "local-existing",
+      "visual_certified_1to1": "false",
+      "needs_new_art": "true",
+      "material_or_native_id": "city-neca-short-mount-study-v261",
+      "notes": "Étude générée distincte du canon HCG : canon, montant court et pied séparés dans leurs pixels natifs. La vue arrière NECA montre une attache courte ; les proportions et surfaces cachées de cette adaptation ne sont pas certifiées. Joints fixes, aucune course télescopique ni mécanique interne revendiquée. Vue trois-quarts à valider ; la sélection change l’apparence sans débloquer l’arme.",
+      "continuity_v183": "licensed-figure",
+      "morphology_ref_v185": ""
+    },
+    "basis": {
+      "reference": "app/game/hunterOfficialCitySupportV261.ts",
+      "produced_model": "app/game/data/producedArsenal.json#city-neca-short-mount-study-v261",
+      "asset_sha256": "308db4fd3b4523666df7e7bfdeb8ec39dd8d817dcdb744f472a1abbea2d87b99",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "no_gameplay_entitlement_change": true
+    },
+    "before_sha256": "c5b58caca63644f30adc1cfc1a705475835a20b5b732de230e0bf258f406e09a",
+    "after_sha256": "6043ca3f39dbb11de53594d42fc68e1e894d15397cd8f302bcb97fbb99673a08"
+  },
+  "bodyComposition": {
+    "manifestPath": "production/workshop-v264/installed-body-composition-v1.json",
+    "manifestSha256": "cf6fd06723a54e4ca44a30c14fb41e369b672c1bc961393cc3d2f86dd41d5f92",
+    "scope": [
+      "Exact historical compiled variant equality remains in force, including fidelityNote and all bindPoints.",
+      "Spiked Tail: pinned historical compiled record plus pinned V264 face receipt; only recorded fidelity-note suffix and head source are composed.",
+      "Upgraded: pinned 15-window registration, pinned source art receipt and explicit 16-part runtime placement record, with detachable predlocks.",
+      "Final identities remain exhaustive. Missing, future, foreign or duplicate sources and modified native PNG bytes are rejected.",
+      "No weapon entitlement, raw user catalogue, historical compiled record or image pixels changed."
+    ],
+    "sourcePins": {
+      "historicalSpikedCompiled": {
+        "path": "production/user-body-observations-20261208/spiked-tail/compiled/observations-spiked-tail.json",
+        "sha256": "995e0925191c81bae28c086cb78ce0628946cac938262eb8f406105b4f653f7b"
+      },
+      "spikedHeadGeneration": {
+        "path": "production/workshop-v264/spiked-head-generation.json",
+        "sha256": "e4695f14bc927ef97936c68b0217eb32f55d75b57c7e6785ae8921fec6292c33"
+      },
+      "upgradedRegistration": {
+        "path": "production/workshop-v264/upgraded-registration.json",
+        "sha256": "74560d3a1efc29635e7379fbc180ee582d2c7da8786c69541635b81fe92340f6"
+      },
+      "upgradedArtExport": {
+        "path": "production/workshop-v264/art-export.json",
+        "sha256": "4f49e10ea020ccca8029ef6394b0d4c8362cacba44088da76c8c20920004c156"
+      }
+    },
+    "rawCatalogueSha256": "aaf7c4756dfc21827b4f2c43cc0bb25f6949a005e5d4d87b13152d8cb6e5620e",
+    "nativeImages": [
+      {
+        "path": "public/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png",
+        "sha256": "07665b557074b8ba48b2461e318a51827a8d31915b1062205498c15dea0aba12",
+        "bytes": 2068287,
+        "width": 1024,
+        "height": 1536,
+        "git_blob_sha1": "3211ce9b80f707b0d527f7d201b81b2bef51d8eb"
+      },
+      {
+        "path": "public/assets/user-variants/observations-spiked-tail/head-front-v264.png",
+        "sha256": "ff32adf61606fc5e543485d6ea9cc6b5de41437d72f9cd53d3401b6aaf7cb8dc",
+        "bytes": 2436984,
+        "width": 1184,
+        "height": 1328,
+        "git_blob_sha1": "3128027f1baec01291a3072ef7124738c92703df"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/dreads.png",
+        "sha256": "98396d68844b627ae708ed0444fd8ec2367af2fc8aa03cdb85b5e92a84406f40",
+        "bytes": 1290760,
+        "width": 1312,
+        "height": 1199,
+        "git_blob_sha1": "87495b09a825c252cf988661015756a9be0a1df3"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/foot-back.png",
+        "sha256": "ca099b93d9ac497972a811781394e2512bb5358dfb15b07d1f1ae8ed6a89da0f",
+        "bytes": 47218,
+        "width": 174,
+        "height": 159,
+        "git_blob_sha1": "aa115c9510a0a2119c0616d59c397f4fce8d5c92"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/foot-front.png",
+        "sha256": "cbcd7a6b9661317137b20303a0af76bf3bf627b28fad4d40c12d7fba19b980ca",
+        "bytes": 48026,
+        "width": 174,
+        "height": 159,
+        "git_blob_sha1": "829285e5ee8fae56b5c305467a7e7ed43f76f332"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/forearm-back.png",
+        "sha256": "c7bfb8e6c554f50b537e9cd11a10f573fe7adbd936b102ff55b8830b4496a811",
+        "bytes": 81816,
+        "width": 173,
+        "height": 316,
+        "git_blob_sha1": "5f2f0b4e7b561a58c678d9c2954cf64be9524811"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/forearm-front.png",
+        "sha256": "e7617d62ee69454dbc0537f398512ccfd9a707724da8934831cf33c76714680a",
+        "bytes": 82298,
+        "width": 173,
+        "height": 316,
+        "git_blob_sha1": "04e2abc7fe8f8ec41bae78c0c9bfa51f3ffe723e"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/full.png",
+        "sha256": "07665b557074b8ba48b2461e318a51827a8d31915b1062205498c15dea0aba12",
+        "bytes": 2068287,
+        "width": 1024,
+        "height": 1536,
+        "git_blob_sha1": "3211ce9b80f707b0d527f7d201b81b2bef51d8eb"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/hand-back.png",
+        "sha256": "92315cfd028530787fdffb51b294d6d0f8a2b682a5543fcc8d5d2f78344057ba",
+        "bytes": 54758,
+        "width": 138,
+        "height": 227,
+        "git_blob_sha1": "6a669965938fbe71a823ee7737349504c52468c6"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/hand-front.png",
+        "sha256": "b3221bfd834986862426519f05655700b371fe9a5e95904d5775d07cc77d141c",
+        "bytes": 54817,
+        "width": 138,
+        "height": 227,
+        "git_blob_sha1": "ff987a1f73974f74552eae82c25aaa4de9916329"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/head.png",
+        "sha256": "e8308db34a3e3d9230eeaa29cfe1fc7533a68f06cac3bae045564e5dba960602",
+        "bytes": 174666,
+        "width": 266,
+        "height": 331,
+        "git_blob_sha1": "82bf9995af5669985295ca0c0e26f0cde741b7fe"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/pelvis.png",
+        "sha256": "b698a9a9cd7a06c69ccfd6702dc5cb9a9e3cc245888694917c9b589239a57668",
+        "bytes": 230765,
+        "width": 338,
+        "height": 259,
+        "git_blob_sha1": "ede148811e660fb26399c71e483d4d235e16c92a"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/shin-back.png",
+        "sha256": "dcc0e7fdff89dfd3a125a4a2f19ad464c29d3ecd7e851ae3f7dcfb394ccacece",
+        "bytes": 129376,
+        "width": 186,
+        "height": 444,
+        "git_blob_sha1": "e8fdff7d489ea7db6ee72624601cd4946096e4fd"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/shin-front.png",
+        "sha256": "412b11450787bd41d1f651deed5317a77935b861bd4002d32806b099c795013b",
+        "bytes": 130914,
+        "width": 186,
+        "height": 444,
+        "git_blob_sha1": "587e3da0d9a564a93b508c244f8c92900273cbf1"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/thigh-back.png",
+        "sha256": "0e0393b54a6d11e6307b762ec7489d0002946f6ad4eb9cf9415bc94c5e0e46cc",
+        "bytes": 180397,
+        "width": 206,
+        "height": 415,
+        "git_blob_sha1": "33b05ba89d2814e3979f6e1a3fd070f52a4b6900"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/thigh-front.png",
+        "sha256": "97bb19205dd450bc3add23980b46772f340d81834d935230c70c3bf447a286ea",
+        "bytes": 180255,
+        "width": 206,
+        "height": 415,
+        "git_blob_sha1": "eca250ca96364b34e220bd36a458e5b4d236efd6"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/torso.png",
+        "sha256": "96489e2d7f4faff7cf57d3d3b7ad685e4a8eab54e6da9df6a57a5a71fa4d806a",
+        "bytes": 371151,
+        "width": 360,
+        "height": 420,
+        "git_blob_sha1": "41cf045486b40216c00036d8044f81735588f8c3"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/upper-arm-back.png",
+        "sha256": "53bc05671ff8b3f599602defdcb523bfa2dd177c264ec19dbdda6cf76d240c51",
+        "bytes": 107637,
+        "width": 187,
+        "height": 300,
+        "git_blob_sha1": "3f6b330c4ad840f51e12226a797497825c2c8e17"
+      },
+      {
+        "path": "public/assets/user-variants/observations-upgraded/upper-arm-front.png",
+        "sha256": "39e23262088763ad7324051a7a5313be8263a30f1d2d13d670b65ed84945dcdf",
+        "bytes": 108333,
+        "width": 187,
+        "height": 300,
+        "git_blob_sha1": "939a93f00420b6205b7a7b5419761cbc90ffaf88"
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  },
+  "tests": {
+    "registry": {
+      "tests": 58,
+      "pass": 58,
+      "fail": 0,
+      "skipped": 0,
+      "log": "evidence-v180-v264/v180-registry-58.tap",
+      "logSha256": "9a770c54f28305aafe7e87eb9099f50bb4cbc4da779b4201d53dece70ab3ea38",
+      "nodeVersion": "24.24.0",
+      "command": "node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 tests/hunter-look-basics.test.mjs tests/hunter-customization-v180.test.mjs tests/hunter-official-variants-v181.test.mjs tests/hunter-official-additions-v182.test.mjs tests/hunter-official-additions-v183.test.mjs tests/hunter-official-assemblies-v183.test.mjs tests/hunter-official-additions-v184.test.mjs tests/hunter-morphology-v185.test.mjs tests/hunter-morphology-v186.test.mjs",
+      "inputPins": [
+        {
+          "path": "tests/hunter-look-basics.test.mjs",
+          "sha256": "1fd795b5f1a040198d59e5b80cef7fbc927cf5112850ae503aae9700cca40e46"
+        },
+        {
+          "path": "tests/hunter-customization-v180.test.mjs",
+          "sha256": "398c5de83321215d649f497dbce55fa202fdfd7bc3dc500fe210c6b0f6eaaa04"
+        },
+        {
+          "path": "tests/hunter-official-variants-v181.test.mjs",
+          "sha256": "fef9ef731628ddc41814c88ecd01fa1be2254cfed2e11ddbf60a5de1d2b94720"
+        },
+        {
+          "path": "tests/hunter-official-additions-v182.test.mjs",
+          "sha256": "ce3416cbbf76fa1c638b1946fb3ace915ec08a8b7d73d694c8fbdbd4250fad4d"
+        },
+        {
+          "path": "tests/hunter-official-additions-v183.test.mjs",
+          "sha256": "6e0bdca065ff30d4e5c8cf03fc23fff64a8f05c901b24722d5f794bfd95d82c3"
+        },
+        {
+          "path": "tests/hunter-official-assemblies-v183.test.mjs",
+          "sha256": "1da61a6210be24757ad1cd302a12a5ac2f8f9950b1700c9e7c779134ec5188b1"
+        },
+        {
+          "path": "tests/hunter-official-additions-v184.test.mjs",
+          "sha256": "f473af9ceff5cb8d2335e889a6ef422f365bf49f770be0c15660c098d7eec107"
+        },
+        {
+          "path": "tests/hunter-morphology-v185.test.mjs",
+          "sha256": "95ef67f4eb154048f0488484092b0d292a0b421095150bab73151ec57326a78e"
+        },
+        {
+          "path": "tests/hunter-morphology-v186.test.mjs",
+          "sha256": "1133edbd32f0bd20ba4abf14e4fe23aff71fef41593732d698a802fed0164c9c"
+        },
+        {
+          "path": "docs/customisation-yautja-v181-source-inventory.csv",
+          "sha256": "6043ca3f39dbb11de53594d42fc68e1e894d15397cd8f302bcb97fbb99673a08"
+        },
+        {
+          "path": "docs/customisation-yautja-v184-official-gaps.md",
+          "sha256": "52325057581af3dc444e4417e18228f238f2352574486510ce65634c66a7cbbd"
+        },
+        {
+          "path": "docs/customisation-yautja-v185-art-angle-backlog.csv",
+          "sha256": "f624921587073db179a76068a2ca8d029fc95d8ab013eea528ef8cb7ec1cb995"
+        },
+        {
+          "path": "docs/customisation-yautja-v185-morphology-profiles.csv",
+          "sha256": "c022f0f960ab6171d14ea132525fcf0b14450a5fb7beab9394d9c5b425417365"
+        },
+        {
+          "path": "docs/customisation-yautja-v185-neca-morphologie.md",
+          "sha256": "92ca132ad03fc14223a1582942f9a752ddc6b82be9b2f69dd10cfcc59e9b88e0"
+        },
+        {
+          "path": "docs/customisation-yautja-v186-new-parts.csv",
+          "sha256": "8768710e8999fa8ea3ff9e4a9b0a5e9e878442aaab60a3c78083ef3e4d9e8265"
+        },
+        {
+          "path": "docs/customisation-yautja-v181-references.md",
+          "sha256": "f0f3c082ef9ae5d014d1d1c188733bf9ae5c618b726162b9c8a5dbb8c0c0cbf9"
+        }
+      ],
+      "historicalInputsNowAbsentFromSparseWorktree": [
+        "docs/customisation-yautja-v184-official-gaps.md",
+        "docs/customisation-yautja-v185-art-angle-backlog.csv",
+        "docs/customisation-yautja-v185-morphology-profiles.csv",
+        "docs/customisation-yautja-v185-neca-morphologie.md",
+        "docs/customisation-yautja-v186-new-parts.csv",
+        "docs/customisation-yautja-v181-references.md"
+      ]
+    },
+    "v264": {
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "log": "evidence-v180-v264/v264-body-composition-15.log",
+      "logSha256": "4e4b93f583ccb0ba53bb94021a5530f55a0be03c7b54106eeec3642e3590790f",
+      "command": "python3 tests/test_registered_bodies_v264.py",
+      "sourceImagesActuallyVerified": 19
+    },
+    "v264CiInputs": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "log": "evidence-v180-v264/v264-ci-inputs-1.log",
+      "logSha256": "54ba924ed2b64d8e50c2f34542d1e567395cc3b1d244fd272bb420c189c1e22e",
+      "command": "node --test --test-name-pattern='V264 body' tests/produced-arsenal-ci-inputs.test.mjs"
+    }
+  },
+  "limitations": {
+    "fullArsenalCheck": {
+      "passed": false,
+      "command": "python3 scripts/build-produced-arsenal-manifest.py --check",
+      "observedFailure": "Missing production/arsenal-lot07/inventory.json in local sparse checkout; no full manifest admission result.",
+      "additionalUnavailableHistoricalCompiledSources": 82,
+      "action": "Run the complete arsenal workflow on the published candidate, with all original sparse inputs and the added V264 authorities/native files."
+    },
+    "browserObserved": false,
+    "artApproval": false,
+    "pr329": "Its separate active sidecars remain distinct authorities; the V264 raw historical catalogue contract does not certify their palette/provenance integration."
+  },
+  "requiredRuntimeInputs": [
+    ".github/workflows/produced-arsenal-assets.yml",
+    "app/game/data/userHunterVariants.json",
+    "production/user-body-observations-20261208/spiked-tail/compiled/observations-spiked-tail.json",
+    "production/workshop-v264/art-export.json",
+    "production/workshop-v264/installed-body-composition-v1.json",
+    "production/workshop-v264/spiked-head-generation.json",
+    "production/workshop-v264/upgraded-registration.json",
+    "public/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png",
+    "public/assets/user-variants/observations-spiked-tail/head-front-v264.png",
+    "public/assets/user-variants/observations-upgraded/dreads.png",
+    "public/assets/user-variants/observations-upgraded/foot-back.png",
+    "public/assets/user-variants/observations-upgraded/foot-front.png",
+    "public/assets/user-variants/observations-upgraded/forearm-back.png",
+    "public/assets/user-variants/observations-upgraded/forearm-front.png",
+    "public/assets/user-variants/observations-upgraded/full.png",
+    "public/assets/user-variants/observations-upgraded/hand-back.png",
+    "public/assets/user-variants/observations-upgraded/hand-front.png",
+    "public/assets/user-variants/observations-upgraded/head.png",
+    "public/assets/user-variants/observations-upgraded/pelvis.png",
+    "public/assets/user-variants/observations-upgraded/shin-back.png",
+    "public/assets/user-variants/observations-upgraded/shin-front.png",
+    "public/assets/user-variants/observations-upgraded/thigh-back.png",
+    "public/assets/user-variants/observations-upgraded/thigh-front.png",
+    "public/assets/user-variants/observations-upgraded/torso.png",
+    "public/assets/user-variants/observations-upgraded/upper-arm-back.png",
+    "public/assets/user-variants/observations-upgraded/upper-arm-front.png",
+    "scripts/build-produced-arsenal-manifest.py",
+    "tests/produced-arsenal-ci-inputs.test.mjs",
+    "tests/test_registered_bodies_v264.py"
+  ],
+  "missingRuntimeSourceInputsAtReview": [
+    "app/game/data/userHunterVariants.json",
+    "production/user-body-observations-20261208/spiked-tail/compiled/observations-spiked-tail.json",
+    "production/workshop-v264/art-export.json",
+    "production/workshop-v264/installed-body-composition-v1.json",
+    "production/workshop-v264/spiked-head-generation.json",
+    "production/workshop-v264/upgraded-registration.json",
+    "tests/test_registered_bodies_v264.py"
+  ],
+  "changedImplementationFiles": [
+    {
+      "path": "docs/customisation-yautja-v181-source-inventory.csv",
+      "sha256": "6043ca3f39dbb11de53594d42fc68e1e894d15397cd8f302bcb97fbb99673a08"
+    },
+    {
+      "path": "tests/hunter-morphology-v186.test.mjs",
+      "sha256": "1133edbd32f0bd20ba4abf14e4fe23aff71fef41593732d698a802fed0164c9c"
+    },
+    {
+      "path": "scripts/build-produced-arsenal-manifest.py",
+      "sha256": "987ee31fe7cdce851f91b78d4cd774c867d9cf64611b1ea0bd6e2c4f55e40c79"
+    },
+    {
+      "path": "production/workshop-v264/installed-body-composition-v1.json",
+      "sha256": "cf6fd06723a54e4ca44a30c14fb41e369b672c1bc961393cc3d2f86dd41d5f92"
+    },
+    {
+      "path": "tests/test_registered_bodies_v264.py",
+      "sha256": "4071dc9026003e4fc0965419a04739534be310926e28470ebedd80b1dc584320"
+    },
+    {
+      "path": "tests/produced-arsenal-ci-inputs.test.mjs",
+      "sha256": "3e643017c991881205231625c221bae95a476a7c414b98ac9defc1eb9bc1b5a0"
+    },
+    {
+      "path": ".github/workflows/produced-arsenal-assets.yml",
+      "sha256": "d10f061a4744c11240a6b7755e7ea1f5046e84f421cb69659e1e14170a8c62d3"
+    }
+  ],
+  "verification": {
+    "scopedDiffCheck": "passed",
+    "pythonSyntax": "passed",
+    "nativeImageVerificationAtTest": {
+      "count": 19,
+      "unchanged": true
+    },
+    "nativeImagesReverifiedAtHandoff": [],
+    "nativeImagesAbsentFromSparseWorktreeAtHandoff": [
+      "public/assets/produced-bodies/upgraded-balanced-workshop-front-v264.png",
+      "public/assets/user-variants/observations-spiked-tail/head-front-v264.png",
+      "public/assets/user-variants/observations-upgraded/dreads.png",
+      "public/assets/user-variants/observations-upgraded/foot-back.png",
+      "public/assets/user-variants/observations-upgraded/foot-front.png",
+      "public/assets/user-variants/observations-upgraded/forearm-back.png",
+      "public/assets/user-variants/observations-upgraded/forearm-front.png",
+      "public/assets/user-variants/observations-upgraded/full.png",
+      "public/assets/user-variants/observations-upgraded/hand-back.png",
+      "public/assets/user-variants/observations-upgraded/hand-front.png",
+      "public/assets/user-variants/observations-upgraded/head.png",
+      "public/assets/user-variants/observations-upgraded/pelvis.png",
+      "public/assets/user-variants/observations-upgraded/shin-back.png",
+      "public/assets/user-variants/observations-upgraded/shin-front.png",
+      "public/assets/user-variants/observations-upgraded/thigh-back.png",
+      "public/assets/user-variants/observations-upgraded/thigh-front.png",
+      "public/assets/user-variants/observations-upgraded/torso.png",
+      "public/assets/user-variants/observations-upgraded/upper-arm-back.png",
+      "public/assets/user-variants/observations-upgraded/upper-arm-front.png"
+    ],
+    "rawUserCatalogueUnchangedAtHandoff": true,
+    "pinnedSourceJsonAbsentFromSparseWorktreeAtHandoff": [
+      "production/user-body-observations-20261208/spiked-tail/compiled/observations-spiked-tail.json",
+      "production/workshop-v264/spiked-head-generation.json",
+      "production/workshop-v264/upgraded-registration.json",
+      "production/workshop-v264/art-export.json"
+    ],
+    "gitIndexChangedByThisTask": false
+  }
+}

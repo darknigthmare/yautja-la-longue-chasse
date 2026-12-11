@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "status": "ADMITTED_FOR_CURRENT_INTEGRATION",
+  "reviewedAtUtc": "2026-12-11T11:05:58.416873+00:00",
+  "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+  "sourceCommit": "b1b95cb70b925251f4edcd374646c47f3459d24c",
+  "sourceTree": "fc26bb1f4bf7d6ce7a01237b5dec82a4365343d3",
+  "publishedSourceCommit": "b1b95cb70b925251f4edcd374646c47f3459d24c",
+  "sourcePullRequest": 314,
+  "candidate": {
+    "path": "runtime-inputs.json",
+    "bytes": 1391312,
+    "sha256": "0a245632fc475cf9041159fcc271c99aabc48e9da2e1d1aece98d238ac30cd57",
+    "gitBlob": "0ab0597ae974f16a50b118127c1ceb5d672a4157",
+    "runtimeFiles": 7166,
+    "runtimeBytes": 2872348898
+  },
+  "comparisonToPreviousAdmission": {
+    "added": 63,
+    "modified": 17,
+    "removed": 0,
+    "identical": 7086
+  },
+  "previousAdmission": "history/d51d165e-before-reserve-v9/admission.json",
+  "previousAdmissionArchive": "previous-admission-v9-archive.json",
+  "rootReview": "root-review-v9.json",
+  "independentReviews": [
+    "independent-review-v9.json"
+  ],
+  "sourceImportClosure": "source-closure-review-v9.json",
+  "browserCoverage": "../reserve-continuation-v9-20261211/input-verification.json",
+  "officialGeneration": {
+    "environment": "GITHUB_ACTIONS",
+    "sourceCommit": "b1b95cb70b925251f4edcd374646c47f3459d24c",
+    "runId": 48768225846,
+    "jobId": 149925348970,
+    "runAttempt": 1,
+    "artifactId": 16516050282,
+    "artifactSha256": "af946aff34a6a032c530e6ef2db046cefbc2f98cb7ff3d2e16c7328a54443e6e",
+    "artifact": "official-artifact-b1b95cb7.zip",
+    "exitCode": 0,
+    "receipt": "runtime-generator-receipt.json",
+    "receiptGitBlob": "7b223a8b9120dbc2881f637e50081fe4bfc3f248",
+    "rawReceiptStatusPreserved": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "rawReceiptAdmissionPreserved": "pending-independent-review",
+    "candidateReproduction": "PASS",
+    "currentSourceCheck": "PASS_CURRENT_SOURCE_INPUTS",
+    "sourceJobConclusion": "failure",
+    "sourceJobFailureScope": "Only comparison against the then-committed V8 inventory failed; generation, candidate reproduction and exact current source checks passed.",
+    "provenanceReview": "official-job-review-v9.json"
+  },
+  "officialChecks": "PENDING_ON_ADMISSION_PUBLICATION_HEAD",
+  "humanArtReview": "NOT_GRANTED",
+  "runtimeInputsAndGateSourcesUnchangedByAdmission": true,
+  "admissionFolderExcludedFromInventory": true
+}

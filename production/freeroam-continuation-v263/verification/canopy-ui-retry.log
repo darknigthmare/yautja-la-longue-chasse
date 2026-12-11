@@ -1,0 +1,16 @@
+2026-12-10T21:44:43.077Z pw:browser <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-dev-shm-usage --no-zygote --single-process --disable-gpu --js-flags=--max-old-space-size=384 --user-data-dir=/tmp/playwright_chromiumdev_profile-PO3IVP --remote-debugging-pipe --no-startup-window
+2026-12-10T21:44:43.082Z pw:browser <launched> pid=44
+2026-12-10T21:44:43.093Z pw:browser [pid=44][err] [1210/224443.092506:ERROR:../net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+2026-12-10T21:46:10.201Z pw:browser [pid=44] <process did exit: exitCode=null, signal=SIGKILL>
+2026-12-10T21:46:10.202Z pw:browser [pid=44] starting temporary directories cleanup
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at observe (/workspace/scratch/56aaaa6e9a3c/yautja-modular/scripts/qa-canopy-carry-ui-v263.mjs:85:28)
+    at /workspace/scratch/56aaaa6e9a3c/yautja-modular/scripts/qa-canopy-carry-ui-v263.mjs:207:16 {
+  log: []
+}
+
+Node.js v24.22.3

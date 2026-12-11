@@ -1,0 +1,31 @@
+{
+  "method": "Same idle matrices as the baseline receipt. Source alpha sampled on a 0.25px rig grid, x112..164/y86..108, threshold32; geometric overlap only, no artistic claim.",
+  "headMatrix": {
+    "a": 0.9999904349005728,
+    "b": 0.0043737978192047704,
+    "c": -0.0043737978192047704,
+    "d": 0.9999904349005728,
+    "e": 1.7808565546301338,
+    "f": 0.5274288244009853
+  },
+  "torsoMatrix": {
+    "a": 0.9999139152030452,
+    "b": 0.013121058772726851,
+    "c": -0.013121058772726851,
+    "d": 0.9999139152030452,
+    "e": 2.622023464985915,
+    "f": -0.6286875111523216
+  },
+  "rows": [
+    {
+      "file": "super-reference.webp",
+      "overlapSamples": 497,
+      "approximateOverlapRigArea": 31.0625
+    },
+    {
+      "file": "super-reference-city-v2.png",
+      "overlapSamples": 1833,
+      "approximateOverlapRigArea": 114.5625
+    }
+  ]
+}

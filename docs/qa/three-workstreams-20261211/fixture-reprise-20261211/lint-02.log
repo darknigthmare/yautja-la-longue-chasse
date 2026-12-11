@@ -1,0 +1,9 @@
+
+/dev/shm/yautja-integration-51b6b89c6452/scripts/qa-isles-multiclient-v272.mjs
+  172:279  warning  'image' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/dev/shm/yautja-integration-51b6b89c6452/scripts/qa-isles-vocal-v272.mjs
+  44:272  warning  'image' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (0 errors, 2 warnings)
+

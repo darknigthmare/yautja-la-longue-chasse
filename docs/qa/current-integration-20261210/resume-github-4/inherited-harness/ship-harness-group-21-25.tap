@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: two actual cloaked sorties consume 100 to 70 to 40, then the real recharge callback charges twenty marks once
+ok 1 - two actual cloaked sorties consume 100 to 70 to 40, then the real recharge callback charges twenty marks once
+  ---
+  duration_ms: 1922.53084
+  type: 'test'
+  ...
+# Subtest: the actual hunt configuration refuses cloak without its saved energy receipt and original departure identity
+ok 2 - the actual hunt configuration refuses cloak without its saved energy receipt and original departure identity
+  ---
+  duration_ms: 1364.317934
+  type: 'test'
+  ...
+# Subtest: arrival checkpoint and handoff reject a substituted insertion plan without replacing the frozen run
+ok 3 - arrival checkpoint and handoff reject a substituted insertion plan without replacing the frozen run
+  ---
+  duration_ms: 1235.282056
+  type: 'test'
+  ...
+# Subtest: real triad extraction or abandonment settles availability with mission rewards once in the same campaign write
+ok 4 - real triad extraction or abandonment settles availability with mission rewards once in the same campaign write
+  ---
+  duration_ms: 2753.580968
+  type: 'test'
+  ...
+# Subtest: a missing or mismatched triad report retains the live hunt and campaign until a matching actual outcome arrives
+ok 5 - a missing or mismatched triad report retains the live hunt and campaign until a matching actual outcome arrives
+  ---
+  duration_ms: 1384.894192
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9745.740904

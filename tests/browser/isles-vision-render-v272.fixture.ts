@@ -2,7 +2,7 @@ import {Raycaster, Vector2, Vector3, type Camera, type Mesh, type Material, type
 import {createIslesSceneV1, type IslesViewEntityV1, type IslesViewStateV1} from "../../app/game/isles/islesSceneV1";
 import type {IslesMapV1} from "../../app/game/isles/islesMapV1";
 import type {ModularHunterCanvasFrame} from "../../app/game/HuntCanvas";
-import type {VisionMode} from "../../app/game/visionMaterials";
+import type {VisionRenderMode} from "../../app/game/visionMaterials";
 
 type Check = {name: string; status: "PASS" | "FAIL"; details?: unknown; error?: string};
 const result: {ready: boolean; checks: Check[]; error?: string; scope: string; resourcesAfterDispose?: unknown} = {
@@ -26,9 +26,10 @@ const rgb = (hex: string) => [1, 3, 5].map(start => parseInt(hex.slice(start, st
 const source = document.createElement("canvas"), optics = document.createElement("canvas");
 source.width = optics.width = 384; source.height = optics.height = 512;
 const sourceContext = source.getContext("2d")!;
-const nativeColours: Record<VisionMode, [string, string]> = {
+const nativeColours: Record<VisionRenderMode, [string, string]> = {
   normal: ["#cc2355", "#20bdda"], thermal: ["#f2a418", "#165bd1"],
   electro: ["#e9f4f9", "#380818"], predtech: ["#bee8a6", "#08331b"],
+  "native-red": ["#e8450a", "#600303"],
 };
 const painter = {canvas: source, maskOpticsCanvas: optics, maskOpticsIntensity: 0,
   footAnchor: {x: .5, y: 436 / 512}, missingAssets: [] as string[],
@@ -37,7 +38,9 @@ const painter = {canvas: source, maskOpticsCanvas: optics, maskOpticsIntensity: 
     sourceContext.clearRect(0, 0, 384, 512);
     sourceContext.fillStyle = colours[0]; sourceContext.fillRect(16, 32, 176, 448);
     sourceContext.fillStyle = colours[1]; sourceContext.fillRect(192, 32, 176, 448);
-  }, dispose() {},
+  },
+  renderBiomaskObjectV3(): boolean { throw new Error("This material fixture does not request a grounded biomask"); },
+  dispose() {},
 };
 const map: IslesMapV1 = {id: "vision-v272", name: "Material fixture", width: 24, depth: 24, tileMeters: 1,
   kinds: [], heights: new Float32Array(), markers: {},
@@ -52,7 +55,7 @@ const marker: IslesViewEntityV1 = {id: "aim", kind: "marker", x: 4, y: 0, z: 10,
 const vehicle: IslesViewEntityV1 = {id: "bus", kind: "vehicle", x: 10, y: 0, z: 10, facing: 0, color: "#d128bc", size: [3, 2, 2]};
 const hunter: IslesViewEntityV1 = {id: "me", kind: "yautja", x: 17, y: 0, z: 10, facing: 0, hunterFrame: {seconds: 1, pose: "idle"}};
 let seconds = 0;
-function render(vision: VisionMode, moving = false) {
+function render(vision: VisionRenderMode, moving = false) {
   const view: IslesViewStateV1 = {target: {x: 12, y: 0, z: 10}, feet: {x: 12, y: 0, z: 10}, yaw: 0, zoomHalfHeight: 8,
     entities: [marker, {...vehicle, moving}, hunter], vision, thermal: vision === "thermal", seconds: ++seconds};
   scene.render(view);
@@ -152,7 +155,7 @@ async function run() {
   });
   await check("already coloured native canvas crosses the actual attachment shader exactly once", async () => {
     const samples = [];
-    for (const vision of ["normal", "thermal", "electro", "predtech"] as const) {
+    for (const vision of ["normal", "thermal", "electro", "predtech", "native-red"] as const) {
       render(vision);
       const plane = meshes(actor(hunter)).find(mesh => mesh.name === "native-modular-hunter"); expect(plane, "Native attachment missing");
       const width = 3.2 * 384 / 512;

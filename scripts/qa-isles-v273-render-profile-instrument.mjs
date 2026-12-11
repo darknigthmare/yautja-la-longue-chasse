@@ -16,6 +16,11 @@ export function instrumentIslesSourceV273(path,original){
     contents=contents.replace(anchor,replacement);
     operations.push({name,anchor,before,after,anchorSha256:sha256(anchor),insertedSha256:sha256(before+after)});
   };
+  const oneOf=(name,anchors)=>{
+    const found=anchors.filter(anchor=>contents.includes(anchor));
+    assert.equal(found.length,1,`${path}: one current ${name} anchor required`);
+    return found[0];
+  };
   if(path==='app/game/IslesModeV1.tsx'){
     // The existing stopped guard runs before the first probe.
     around('production callback entry','    const frame = (now: number) => {\n      if (stopped) return;','',
@@ -32,8 +37,8 @@ export function instrumentIslesSourceV273(path,original){
     // Keep creation, colour space, filtering and mipmap settings in their order.
     const textureAnchor='const texture=new CanvasTexture(canvas);texture.colorSpace=SRGBColorSpace;texture.minFilter=LinearFilter;texture.generateMipmaps=false;';
     around('observe native texture immediately before return',textureAnchor,'',`${probe}.observeTexture(texture);`);
-    around('scene preparation entry','    const pitch = camera.pitchDegrees * Math.PI / 180;',
-      `    ${probe}.beginStage("scene.prepare");\n`);
+    around('scene preparation entry','  function render(state: IslesViewStateV1) {\n    if(disposed)return;','',
+      `\n    ${probe}.beginStage("scene.prepare");`);
     around('streaming included within preparation','    stream(state.target.x, state.target.z, streamedOnce ? 4 : Infinity);',
       `    ${probe}.beginStage("scene.stream");\n`, `\n    ${probe}.endStage("scene.stream");`);
     around('entity loop entry','    const seen = new Set<string>();',
@@ -46,10 +51,10 @@ export function instrumentIslesSourceV273(path,original){
       `        ${probe}.nativeEnd(painter, entity.hunterFrame, slot.cloak?.uIslesOpticsEnabled.value);\n`);
     around('entity loop completion','    for (const [id, slot] of pool) if (!seen.has(id)) { removeSlot(slot); pool.delete(id); }',
       `    ${probe}.endStage("scene.entities");\n    ${probe}.beginStage("scene.passPreparation");\n`);
-    around('refraction pass','renderer.render(scene,view);',
+    around('refraction pass',oneOf('refraction pass',['renderer.render(scene,view);','renderer.render(scene,activeView);']),
       `${probe}.endStage("scene.passPreparation");${probe}.beginPass("refraction");`,
       `${probe}.endPass("refraction",renderer.info);${probe}.beginStage("scene.passPreparation");`);
-    around('main pass','    renderer.render(scene, view);',
+    around('main pass',oneOf('main pass',['    renderer.render(scene, view);','      renderer.render(scene, activeView);']),
       `    ${probe}.endStage("scene.passPreparation");\n    ${probe}.beginPass("main");\n`,
       `\n    ${probe}.endPass("main",renderer.info);`);
   }else return{contents,audit:null};

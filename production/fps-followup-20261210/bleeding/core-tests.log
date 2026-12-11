@@ -1,0 +1,57 @@
+$ node tests/isles-equipment-bleeding-v1.test.mjs
+✔ only explicit selected Samurai blade contacts propose bleeding, never a cosmetic or default sword (17.77021ms)
+✔ confirmation requires accepted real health loss, a surviving active target, and an unconsumed receipt (5.565205ms)
+✔ a real 3D blade hit emits four native pulses through the normal hit channel, without touching health (8.327891ms)
+✔ refresh and stacking keep the native next-pulse deadline and cap at three stacks (13.272078ms)
+✔ pause and inactive targets freeze wounds; death, removal and dead-hunter time cannot fabricate damage (10.132068ms)
+✔ switching weapons preserves the wound identity, while cover, vertical separation and body throws create no wound (8.046575ms)
+✔ the actual free-hunt host can reject damage and grants a pulse kill and honour only once (6.269326ms)
+✔ actual reverse-hunt duel and surrender rules remain authoritative over a valid geometric blade contact (3.659704ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.880906
+
+
+EXIT 0
+$ node tests/isles-boss-hit-feedback-v1.test.mjs
+✔ boss receipts keep original impact indices and exclude damage to a separate part (2.091684ms)
+✔ phase health floors and disarmed final choices never forge a body-health receipt (0.455794ms)
+✔ a lethal body impact reports actual health once and no subsequent hit can claim the kill (0.220513ms)
+✔ without a callback native boss state and events remain byte-identical to the exact f92ec49e source (10.898889ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18.754618
+
+
+EXIT 0
+$ node tests/isles-equipment-models-v1.test.mjs
+✔ without the option the legacy state and attack remain unchanged, while selections are frozen and family checked (5.80367ms)
+✔ selected melee identities control real startup, range, impact and one hit per swing through cover (13.366035ms)
+✔ selected casters use their own charge, damage and heat without the historical global heat gate (6.227657ms)
+✔ energy magazines fire immediately and cannot refill through switching or interrupted reloads (10.891288ms)
+✔ spear-gun magazines preserve finite reserves, model identity and physical recovery (8.645279ms)
+✔ PHG crossbolts turn in three dimensions only toward a visible aim point while the NECA model stays ballistic (2.390628ms)
+✔ crossbolt penetration is model specific and stops at cover, while an exhausted reserve never refills on reload (20.672637ms)
+✔ the sonic model spends energy only on grounded cone attacks and cannot hit through walls or behind the hunter (1.133779ms)
+✔ the real sonic and targeting cones follow vertical FPS aim instead of striking ground targets beneath a skyward reticle (2.494351ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.776236
+
+
+EXIT 0

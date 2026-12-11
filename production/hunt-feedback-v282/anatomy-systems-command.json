@@ -1,0 +1,72 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "--experimental-strip-types",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "tests/hunt-anatomy-profiles-v282.test.mjs",
+    "tests/carcass-anatomy-v112.test.mjs",
+    "tests/hunt-rite-methods-v281.test.mjs",
+    "tests/harvest-inventory-v112.test.mjs",
+    "tests/hunt-rites-v77.test.mjs",
+    "tests/isles-fieldcraft-v268.test.mjs"
+  ],
+  "environment": {
+    "GOMAXPROCS": "2"
+  },
+  "baseCommit": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "sourceSha256": {
+    "app/game/systems/anatomyCatalogueDataV282.ts": "3a152b45451edb02bff65a380e17ce2e031a0639c428eeeb9c088b3218625c32",
+    "app/game/systems/anatomyProfilesV282.ts": "24175fd7645b0d88c5077612f80b153b062829d6d8f2606efd952647556a11e4",
+    "app/game/systems/anatomyHarvestV112.ts": "b79d9a10c5ddc1d83255b0b650904849d11d82dcc4b78171cc2929b4310e2eb4",
+    "app/game/systems/huntRiteMethodsV281.ts": "d43bce4b80868808c1dc4e146a06f376c9d8e8be3f3ef3e5cb27d7f95c7f4200",
+    "app/game/systems/ritesOfHuntV77.ts": "1e306680a3ba72970f70415829acc5cec0f1f31363c11002f90008f542e0b6bb",
+    "app/game/systems/huntRitesRuntimeV77.ts": "7312833ca13bbf0d2bdbfa4a926f90003eda1f365abe263b4699a6a1a5d37d67",
+    "app/game/systems/harvestInventoryV112.ts": "eb7e96a7bef673025b24502dd0b340c2b4c261e0756e4ae025db0a0fac8e0f7e",
+    "app/game/isles/islesFieldcraftV268.ts": "01097d752adf2e126df78c8e2b3f444eda3c2f0d13b6a5b3e35f384acec0590c",
+    "tests/hunt-anatomy-profiles-v282.test.mjs": "3794891d4eadb576a241a28c00d5450965be4899dd08fcd777568b97e0a69cc1",
+    "tests/carcass-anatomy-v112.test.mjs": "37b2a697da7882aa21c87a19a5b79b4bbf167d39f2471db5c1ba9aaba66862d8",
+    "tests/hunt-rite-methods-v281.test.mjs": "e8917273a61a86bafa7337137dc7bc36ed936c9591dc69765a2fa3618ecd3fa6"
+  },
+  "startedAt": "2026-12-10T08:25:36.367207+00:00",
+  "log": "production/hunt-feedback-v282/anatomy-systems-tests.tap",
+  "previousAttempt": {
+    "log": "production/hunt-feedback-v282/anatomy-systems-first-attempt.tap",
+    "command": "production/hunt-feedback-v282/anatomy-systems-first-attempt-command.json",
+    "result": "115 passed / 1 failed: legacy receipt compatibility. Fixed before this run."
+  },
+  "lint": {
+    "command": [
+      "node",
+      "--max-old-space-size=512",
+      "node_modules/eslint/bin/eslint.js",
+      "app/game/systems/anatomyCatalogueDataV282.ts",
+      "app/game/systems/anatomyProfilesV282.ts",
+      "app/game/systems/anatomyHarvestV112.ts",
+      "app/game/systems/huntRiteMethodsV281.ts",
+      "app/game/systems/ritesOfHuntV77.ts",
+      "app/game/systems/huntRitesRuntimeV77.ts",
+      "app/game/systems/harvestInventoryV112.ts",
+      "app/game/isles/islesFieldcraftV268.ts",
+      "tests/hunt-anatomy-profiles-v282.test.mjs",
+      "tests/carcass-anatomy-v112.test.mjs",
+      "tests/hunt-rite-methods-v281.test.mjs"
+    ],
+    "environment": {
+      "GOMAXPROCS": "2"
+    },
+    "log": "production/hunt-feedback-v282/anatomy-lint.txt",
+    "exitCode": 0,
+    "completedAt": "2026-12-10T08:25:51.401828+00:00"
+  },
+  "reviewRegression": "A metadata-free legacy parent cannot regain a child proven absent by an earlier field receipt.",
+  "preReviewRun": {
+    "log": "production/hunt-feedback-v282/anatomy-systems-pre-review-tests.tap",
+    "command": "production/hunt-feedback-v282/anatomy-systems-pre-review-command.json",
+    "result": "116 passed / 0 failed before the additional missing-metadata delivery regression."
+  },
+  "exitCode": 0,
+  "completedAt": "2026-12-10T08:25:48.198825+00:00"
+}

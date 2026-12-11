@@ -60,7 +60,7 @@ test('protected native profiles stay visibly unavailable instead of becoming a c
   }
 });
 
-test('selection renders actual crop metadata and declares native Isles projection instead of claiming its GLB silhouette', () => {
+test('selection crops native atlases and declares held model views while initially retaining the unloaded source fallback', () => {
   const badBlood = reserveCaptureDefinitionV2('homeworld-life-v229', 'ruines-badbloods');
   const cropped = render(badBlood.source, badBlood.definitionId);
   assert.ok(cropped.includes('data-reserve-native-frame="173:10:200:502"'));
@@ -70,8 +70,13 @@ test('selection renders actual crop metadata and declares native Isles projectio
   assert.equal(animal.nativeModel.url, '/game/isles/models/jaguar.glb');
   const procedural = render(animal.source, animal.definitionId);
   assert.ok(procedural.includes('src="data:image/svg+xml,'));
-  assert.ok(procedural.includes('modèle GLB spécifique'));
+  assert.ok(procedural.includes('data-reserve-art-fallback="native-isles-source-loading"'));
+  assert.ok(procedural.includes(animal.artGap));
+  assert.match(animal.artGap, /cycles.*encore à produire/i);
   assert.ok(!procedural.includes('src="' + animal.nativeModel.url + '"'));
+  const pending = reserveCaptureDefinitionV2('isles-fauna-v1', 'puma');
+  assert.ok(render(pending.source, pending.definitionId).includes('modèle GLB spécifique'),
+    'A related species without an exact export keeps its existing artistic limitation.');
 });
 
 test('selection labels synthetic and flora capture as intact confinement while biological fauna stays living', () => {

@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_INDEPENDENT_INCREMENTAL_RUNTIME_INVENTORY_REVIEW_NOT_ADMISSION",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+  "sourceTree": "c4c8f2d6410715f42eb193e3ead2fcf3187bc4f5",
+  "decision": {
+    "officialGenerationPassed": true,
+    "officialReproductionPassed": true,
+    "currentSourceFingerprintPassed": true,
+    "bibleCombinedQualificationPassed": true,
+    "independentMetadataReconstructionPassed": true,
+    "nativeCandidateByteEqualityPassed": true,
+    "originalGeneratorReceiptPreserved": true,
+    "admitted": false,
+    "refsModifiedByReviewer": false
+  },
+  "incrementalBase": {
+    "publishingCommit": "971e17995462d5c00d217c2c9fe6d5da7486521a",
+    "admittedSourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+    "runtimeInventoryGitBlob": "28036550379f787000772121f18248e99c2481fc",
+    "runtimeInventorySha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a",
+    "bytes": 1454379,
+    "files": 7507,
+    "priorIndependentReviewGitBlob": "f65334b24f23735dd103870b19f675258d14fc2a",
+    "priorStaticAuditGitBlob": "f2dffcb6c78a21c2af8cadbd88344cdfc305b77a",
+    "unchangedRows": 7505,
+    "sourceDeclarationFilesUnchanged": 3758,
+    "applicationTreeUnchanged": "5864fb2226fc1603a926394d9a3f094cba5da8bb",
+    "sourceDiffVerifiedThroughExactParentChain": [
+      "971e17995462d5c00d217c2c9fe6d5da7486521a",
+      "87f2ec17aed774bc174996c7aa0e0676d09cc3c6",
+      "4cd0a9263d544f9c2226be2bee4a39a61612572f"
+    ],
+    "onlyChangedSourcePaths": [
+      ".github/workflows/bible-continuation-20261210.yml",
+      "tests/hunt-exploration-save-runtime.test.mjs"
+    ],
+    "fullPriorPinsNotReRead": true
+  },
+  "officialProducer": {
+    "runId": 48708418362,
+    "runAttempt": 1,
+    "jobId": 149725335122,
+    "headSha": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "conclusion": "success",
+    "officialGenerator": {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7",
+      "unchanged": true
+    },
+    "originalGeneratorReceipt": {
+      "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+      "startedAt": "2026-12-11T03:51:20.962Z",
+      "finishedAt": "2026-12-11T03:51:32.629Z",
+      "command": [
+        "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "scripts/snapshot-runtime-v113.mjs",
+        "--write",
+        "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json"
+      ],
+      "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+      "exitCode": 0,
+      "path": "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "protectedInventories": [
+        {
+          "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+          "bytes": 630955,
+          "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372"
+        },
+        {
+          "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+          "bytes": 1454379,
+          "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a"
+        }
+      ],
+      "committedInventoryUnchanged": true,
+      "workflowRunId": "48708418362",
+      "workflowRunAttempt": "1",
+      "schemaVersion": 1,
+      "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+      "admission": "pending-independent-review",
+      "runtimeFiles": 7507,
+      "runtimeBytes": 2976932636,
+      "bytes": 1454379,
+      "sha256": "9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a",
+      "gitBlob": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
+      "completeInventoryInArtifact": true,
+      "admittedInventorySelfReference": false
+    },
+    "reproduction": {
+      "status": "PASS",
+      "path": "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+      "bytes": 1454379,
+      "sha256": "9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a"
+    },
+    "currentSourceFingerprint": {
+      "result": "PASS_CURRENT_SOURCE_INPUTS",
+      "sourceRef": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+      "files": 6602,
+      "bytes": 205842191,
+      "inventorySha256": "299f59138da01ada73aea37fb32b90d80a8480ee0c14dda0aba618434c3d0f48",
+      "currentSourceCovered": true,
+      "runtimeExecuted": false,
+      "historicalInventoryRewritten": false
+    },
+    "declaredInputMaterialization": {
+      "schemaVersion": 1,
+      "status": "PASS_DECLARED_RUNTIME_INPUTS_MATERIALIZED",
+      "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+      "declaredFiles": 3758,
+      "verifiedFiles": 3758,
+      "materializedFiles": 2561,
+      "bytes": 1818203077,
+      "inventorySha256": "6c5fc2c9c53ca43721d37d50814ee21619e5485f4ca660097eced94e87d12229",
+      "scope": "Exact regular HEAD declaration and sourceInputs only; local/staged work is refused. This is source materialization, not gameplay or inventory admission.",
+      "runtimeExecuted": false
+    },
+    "committedInventoryAdmissionStep": "skipped",
+    "equipmentAndNativeNextBrowserJob": "skipped"
+  },
+  "deltaReport": {
+    "schemaVersion": 1,
+    "status": "STRICT_RUNTIME_INVENTORY_DELTA_METADATA_ONLY",
+    "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "base": {
+      "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a",
+      "bytes": 1454379,
+      "files": 7507
+    },
+    "candidate": {
+      "sha256": "9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a",
+      "gitBlob": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
+      "bytes": 1454379,
+      "files": 7507,
+      "entryBytes": 2976932636
+    },
+    "unchangedCount": 7505,
+    "added": [],
+    "changed": [
+      {
+        "before": {
+          "path": ".github/workflows/bible-continuation-20261210.yml",
+          "bytes": 23985,
+          "sha256": "63d231895d2d86885109f90cf8a994a2f4403f7d664c309d2f9f1216dacc5289"
+        },
+        "after": {
+          "path": ".github/workflows/bible-continuation-20261210.yml",
+          "bytes": 24030,
+          "sha256": "906b62ae1a1c3a0ca38650501e63fe0fa18ad2b50852a20d75e12701cd3f9ba3"
+        }
+      },
+      {
+        "before": {
+          "path": "tests/hunt-exploration-save-runtime.test.mjs",
+          "bytes": 21295,
+          "sha256": "37c0c1d8696397c71ccb9c01946e5dbf108fc66c9f73ba76c2787880f176fbf0"
+        },
+        "after": {
+          "path": "tests/hunt-exploration-save-runtime.test.mjs",
+          "bytes": 21954,
+          "sha256": "1de644c806edf1034cc735ce7538ad82c0f532ad1bbdbba7f84779d4c043e53e"
+        }
+      }
+    ],
+    "removed": []
+  },
+  "independentReconstruction": {
+    "source": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "files": 7507,
+    "entryBytes": 2976932636,
+    "metadataBytes": 1454379,
+    "sha256": "9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a",
+    "gitBlob": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
+    "baseFiles": 7507,
+    "unchanged": 7505,
+    "added": 0,
+    "changed": 2,
+    "removed": 0,
+    "deltaReportBytes": 1428,
+    "deltaReportSha256": "2743638e9eb3847e67442d07a0f9c4c70c885b02bf35b234ede27e537551e62a",
+    "maximumLineBytes": 545,
+    "baseNativeUtf8BytesIndependentlyRead": true,
+    "strictHeaderCount": 1,
+    "strictDeltaRowCount": 2,
+    "strictEndCount": 1,
+    "sortedUniqueSafeMetadataRows": true,
+    "baseAndBeforeRowsValidated": true,
+    "exactCanonicalJson": true,
+    "candidateEqualsIndependentTwoRowPrediction": true,
+    "reportEqualsIndependentPrediction": true,
+    "sha256AndGitSha1IndependentlyCalculated": true,
+    "originalReceiptBytesAndFieldsNotRewritten": true
+  },
+  "nativeMaterialization": {
+    "helperHead": "9bf7fe318f9af66af43de066dfee0077d49c0326",
+    "helperParentAndCheckedOutSource": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "runId": 48708516418,
+    "jobId": 149725668162,
+    "conclusion": "success",
+    "workflow": ".github/workflows/materialize-runtime-blobi4b-20261211.yml",
+    "method": "Regenerate with the unchanged official producer on fixed source4cd, verify source HEAD and exact digest/count guards, POST a Git blob, GET it and compare every byte. The inventory reviewer then independently GETs the native object and compares it against the reconstructed and predicted UTF8 JSON.",
+    "nativeBytes": {
+      "status": "PASS_NATIVE_BYTES_IDENTICAL_TO_INDEPENDENT_RECONSTRUCTION_AND_PREDICTION",
+      "gitBlob": "3dd468525e4afd3b415d8373d5467af4cc1a133e",
+      "bytes": 1454379,
+      "sha256": "9e6a91c1493763ab75f0a5ba60ae0ab2176e4f0a381d7475137dc9eaa9d0a98a",
+      "files": 7507,
+      "entryBytes": 2976932636,
+      "exactByteEquality": true
+    },
+    "checkoutLogObserved": true,
+    "finalMetadataStdoutObserved": true,
+    "candidateContentsNotPrinted": true
+  },
+  "parserRegression": {
+    "priorIndependentReviewGitBlob": "f65334b24f23735dd103870b19f675258d14fc2a",
+    "sameIndependentStrictParserUsedForThisStream": true,
+    "priorEightNegativeCases": [
+      {
+        "case": "duplicate-row",
+        "refused": true,
+        "reason": "end count"
+      },
+      {
+        "case": "row-order",
+        "refused": true,
+        "reason": "delta order"
+      },
+      {
+        "case": "source-mismatch",
+        "refused": true,
+        "reason": "source"
+      },
+      {
+        "case": "traversal",
+        "refused": true,
+        "reason": "path"
+      },
+      {
+        "case": "extra-field",
+        "refused": true,
+        "reason": "delta schema"
+      },
+      {
+        "case": "sum-mismatch",
+        "refused": true,
+        "reason": "candidate count/sum"
+      },
+      {
+        "case": "removed-stream-end",
+        "refused": true,
+        "reason": "stream envelope"
+      },
+      {
+        "case": "wrong-report-digest",
+        "refused": true,
+        "reason": "report digest"
+      }
+    ],
+    "negativeCasesNotReexecutedAsCurrentSourceTests": true,
+    "currentOfficialEmitterAndRegressionStep": "success",
+    "emitterGitBlobUnchanged": "7c4a2a898439cfa266f08a440c9943332c3550ff"
+  },
+  "bibleCombinedQualification": {
+    "runId": 48707573335,
+    "jobId": 149722570045,
+    "headSha": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "conclusion": "success",
+    "runConclusionIndependentlyReadFromApi": true,
+    "targetedEvidenceGitBlob": "0a940b8da1b58a53dc835abb120513024ef845b6",
+    "detailedLogsReviewedBy": "qualification_github_resume",
+    "passedTests": 372,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "radioDiscoveryCheckpointTests": 53,
+    "existingExplorationTestNamesObservedPassing": 11,
+    "assertionLinesUnchanged": true,
+    "scope": "Exact corrected source4cd targeted Node and isolated browser recipes; excludes later publishing-head checks and whole-repository readiness."
+  },
+  "publicationBoundary": {
+    "status": "PASS_23_METADATA_PATHS_DISJOINT_FROM_RUNTIME_DECLARATION_AND_CURRENT_FINGERPRINT_SCOPE",
+    "sourceCommit": "4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "paths": [
+      "docs/qa/bible-continuation-20261210/README.md",
+      "docs/qa/current-integration-20261208/README.md",
+      "docs/qa/current-integration-20261208/admission.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/README.md",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/admission.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/root-review.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/artifact-api-metadata.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/current-source-check.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/generator-receipt-from-log.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/github-pr-snapshot.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/independent-review.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/native-delta.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/publication-boundary.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/reproduction-stdout.log",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/runtime-inputs.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/targeted-evidence.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-4cd0a926/workbook-reproduction.json",
+      "docs/qa/current-integration-20261208/bible-continuation-20261210/source-971e1799/fresh-ci-evidence.json",
+      "docs/qa/current-integration-20261208/root-review.json",
+      "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "production/BIBLE_CONTINUATION_20261210.json",
+      "production/BIBLE_CONTINUATION_20261210.xlsx"
+    ],
+    "files": 23,
+    "runtimeFiles": 7507,
+    "declaredSourceInputs": 3758,
+    "runtimeIntersection": [],
+    "declaredInputIntersection": [],
+    "currentSourceFingerprintScopeIntersection": [],
+    "excludedNeverAdmittedSource87Objects": true
+  },
+  "evidenceBlobs": {
+    "generator-receipt-from-log": {
+      "gitBlob": "b1d2d0b185f96afa7e17a4097af59c29ef56f43d",
+      "bytes": 1437,
+      "sha256": "be482ea273fec7d79cf3ca7a66ae0e2674463111e8670e345297829e2a394bf5"
+    },
+    "reproduction-stdout": {
+      "gitBlob": "dc9ba06be82f9db162ef65f265fe81c040bd6ab9",
+      "bytes": 184,
+      "sha256": "2a744788507b34dc7febea1200c1af6db0f22ec4178dee1b55d0e5066d5fa5dd"
+    },
+    "current-source-check": {
+      "gitBlob": "365bb86790940308e7351ae883075bc75f70be13",
+      "bytes": 300,
+      "sha256": "459b95af62a61dbcabc33fc1be75402eb6e31c5c8dafd180e348d00c44b79a4b"
+    },
+    "native-delta": {
+      "gitBlob": "99491cca3e68d380665ac58ffd262098436404eb",
+      "bytes": 1428,
+      "sha256": "2743638e9eb3847e67442d07a0f9c4c70c885b02bf35b234ede27e537551e62a"
+    },
+    "artifact-api-metadata": {
+      "gitBlob": "6b5f53d9bd53ce9607ce20ae4317339949eb2591",
+      "bytes": 853,
+      "sha256": "179fee5a2dfb55865a43ad383cc0d44e1b3417f8f054aa7732ec9790947eabb5"
+    }
+  },
+  "producerArtifactApi": {
+    "id": 16484993063,
+    "name": "asset-raccords-runtime-4cd0a9263d544f9c2226be2bee4a39a61612572f",
+    "size_in_bytes": 1426403,
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16484993063",
+    "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16484993063/zip",
+    "expired": false,
+    "created_at": "2026-12-11T03:51:57Z",
+    "expires_at": "2027-01-10T03:51:56Z",
+    "updated_at": "2026-12-11T03:51:57Z",
+    "digest": "sha256:f064e56a9aa4b141302aa3efc07822d9d32066bbbeb6eb8294b80070816734ad",
+    "workflow_run": {
+      "id": 48708418362,
+      "repository_id": 1305104232,
+      "head_repository_id": 1305104232,
+      "head_branch": "qualification/runtime-candidate-20261209-consolidation-25",
+      "head_sha": "4cd0a9263d544f9c2226be2bee4a39a61612572f"
+    }
+  },
+  "limitations": {
+    "admitted": false,
+    "allRepositoryChecksCertified": false,
+    "publishingHeadCiNotClaimed": true,
+    "publishingHeadNextBuildNotClaimed": true,
+    "fullCampaignQualified": false,
+    "artifactZipDownloaded": false,
+    "artifactZipCrcVerified": false,
+    "artifactApiDigestOnly": true,
+    "rawPngBytesIndependentlyRead": false,
+    "screenshotsVisuallyReviewed": false,
+    "artisticFidelityCertified": false,
+    "workbookOutputsAreRuntimeInputs": false,
+    "unqualifiedIntermediate87NeverAdmitted": true
+  },
+  "historicalPreservation": {
+    "baseI3InventoryAndReceiptsRemainSeparate": true,
+    "priorFourCurrentAliasesMustBePreservedByteForByteUnder": "docs/qa/current-integration-20261208/bible-continuation-20261210/previous-current-5a4032f9/",
+    "historicalFreshI3EvidenceOnlyExtraPath": "docs/qa/current-integration-20261208/bible-continuation-20261210/source-971e1799/fresh-ci-evidence.json",
+    "unqualifiedIntermediate87ObjectsExcludedFromPublishingTree": true
+  }
+}

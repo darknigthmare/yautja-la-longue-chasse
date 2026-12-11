@@ -1,0 +1,10 @@
+{
+  "head": "d361649b4344638cc45a139bffd2611458d63174",
+  "tree": "f94a8a08008dd6d9481fbde2cb54c8edcbd76843",
+  "node": "v24.22.3",
+  "nodeModules": "/workspace/scratch/cd1b1a8c3960/yautja/node_modules",
+  "packageLockSha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+  "dependencyTargetPackageLockSha256": "402954cd546ed76dfb48ef1e7c41685ff882ff943cb58db45cb09a74b1dc2a87",
+  "trackedStatus": "",
+  "sparseCone": "false"
+}

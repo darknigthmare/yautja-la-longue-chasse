@@ -9,12 +9,12 @@ const ts=createRequire(import.meta.url)('typescript');
 // The opening callbacks use the production jump and leap implementations.
 // Bundle their complete modules so interruption retains its native state machine.
 const nativeBundle=await build({stdin:{
-  contents:'export {freshJumpAssistState} from "./systems/jumpAssist"; export {interruptPredatorLeap,predatorLeapState} from "./systems/predatorLeapHunt";',
+  contents:'export {freshJumpAssistState} from "./systems/jumpAssist"; export {interruptPredatorLeap,predatorLeapState} from "./systems/predatorLeapHunt"; export {playerProstheticsForAnatomicalTraumaV1} from "./playerProstheticsVisualV1";',
   resolveDir:fileURLToPath(new URL('../app/game/',import.meta.url)),loader:'ts',
 },bundle:true,write:false,format:'cjs',platform:'node',logLevel:'silent'});
 const nativeModule={exports:{}};
 runInNewContext(nativeBundle.outputFiles[0].text,{module:nativeModule,exports:nativeModule.exports});
-const {freshJumpAssistState,interruptPredatorLeap,predatorLeapState}=nativeModule.exports;
+const {freshJumpAssistState,interruptPredatorLeap,predatorLeapState,playerProstheticsForAnatomicalTraumaV1}=nativeModule.exports;
 const source=fs.readFileSync('app/game/HuntCanvas.tsx','utf8');
 const file=ts.createSourceFile('HuntCanvas.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 const component=file.statements.find(node=>ts.isFunctionDeclaration(node)&&node.name?.text==='HuntCanvas');
@@ -35,10 +35,11 @@ function actual(name,context){
 }
 
 test('fresh insertion gate refuses legacy/retry/passage checkpoint and dismissed encounter',()=>{
-  const base={invalidResume:false,resumeSnapshot:null,resumeRetryCheckpoint:null,openingSeenRunRef:{current:null},openingRunId:'jungle-vey:3'};
+  const base={game:{enforcerPursuitV5:undefined},invalidResume:false,resumeSnapshot:null,resumeRetryCheckpoint:null,openingSeenRunRef:{current:null},openingRunId:'jungle-vey:3'};
   assert.equal(actual('openingActive',{...base}),true);
   for(const change of[{resumeSnapshot:{checkpoint:{elapsed:0}}},{resumeSnapshot:{checkpoint:{elapsed:127,worldScreenId:'passage'}}},
-    {resumeRetryCheckpoint:{checkpoint:{elapsed:20}}},{invalidResume:true},{openingSeenRunRef:{current:'jungle-vey:3'}}]){
+    {resumeRetryCheckpoint:{checkpoint:{elapsed:20}}},{invalidResume:true},{openingSeenRunRef:{current:'jungle-vey:3'}},
+    {game:{enforcerPursuitV5:{runId:'pursuit:3'}}},{game:{enforcerPursuitV5:{runId:'capture-relay'}}}]){
     assert.equal(actual('openingActive',{...base,...change}),false);
   }
 });
@@ -50,11 +51,14 @@ test('actual briefing frame returns before AI, elapsed, objective and checkpoint
   const runtime={alive:true,assetsLoaded:true,openingActive:true,lastTime:0,accumulator:.1,lastUiPush:0,frameId:0,lastObservedPaused:false,
     game,input,context:{},mission:{},loadout:{},appearance:{},runtimeAppearance:{},assets:{},encounterRun:3,deviceScale:1,
     nativeBoardingInputRefV13:{current:null},nativeDecisionNotifiedV13:false,window:{},
+    firstPersonPresentationRefV1:{current:{mode:'classic',pointer:null}},
     fieldMotionPreference:{matches:false},externallyPausedRef:{current:false},frozenHeavyWear:undefined,frozenBoardingDecksV16:null,
+    lastRenderedAnatomicalTraumaV1:undefined,frozenProstheticsVisualV1:null,playerProstheticsForAnatomicalTraumaV1,
     pollGamepad:()=>null,huntDialogRef:{current:null},navigateHuntDialogWithGamepad:()=>{},
     snapshot:state=>({elapsed:state.elapsed}),setUi:()=>{},renderGame:()=>drawn++,requestAnimationFrame:()=>++scheduled,
     stepGame:()=>{stepped++;game.elapsed++;game.enemies[0].x++;},emitPersistence:()=>persisted++,persistHuntRef:{current:null}};
   runtime.publishNativeDecisionV13=actual('publishNativeDecisionV13',runtime);
+  runtime.syncAnatomicalVisualV1=actual('syncAnatomicalVisualV1',runtime);
   const frame=actual('frame',runtime);runtime.frame=frame;
   frame(1500);frame(3000);
   assert.equal(stepped,0);assert.equal(game.elapsed,0);assert.equal(game.enemies[0].x,600);

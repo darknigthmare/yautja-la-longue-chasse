@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "scope": "Seven additional catalogue references to already installed exact-edition models; ported without the three V263/V264 duplicates from PR318 at 8653b2c4811bc2cef6f2a03822b7e396b4757cb4. No new art, equipment, acquisition or artistic approval.",
+  "sourceCommit": "8653b2c4811bc2cef6f2a03822b7e396b4757cb4",
+  "links": [
+    {
+      "referenceId": "official-v181-arme-witch-drone",
+      "slot": "arme",
+      "modelId": "witch-scout-drone-phg",
+      "assetId": "witch-scout-drone-phg",
+      "assetSha256": "48ef97d55742870cb66dde981d0e572d6dbd28333b59753f09432a8e72c3dd94",
+      "sourceReferenceId": "witch-scout-drone-phg-reference",
+      "referenceSourceUrl": "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
+      "assetSourceUrl": "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
+      "primaryEvidenceUrl": "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
+      "weaponId": "recon-drone",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1536,
+        "height": 1024,
+        "bounds": {
+          "x": 55,
+          "y": 15,
+          "width": 1302,
+          "height": 996
+        },
+        "pivot": {
+          "x": 1008,
+          "y": 507
+        },
+        "registration": {
+          "anchor": "companion",
+          "rigPivot": {
+            "x": 218,
+            "y": 229
+          },
+          "longSideRigPx": 65,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        }
+      },
+      "note": "Drone PHG Witch existant, avec ses six appendices et son déploiement de reconnaissance. La vue de face reprojetée ne certifie pas le profil 1:1 ; le camouflage est un effet de gameplay, pas un second modèle."
+    },
+    {
+      "referenceId": "gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable",
+      "slot": "gauntlet",
+      "modelId": "lasershot-wrist-shield-neca",
+      "assetId": "lasershot-wrist-shield-neca",
+      "assetSha256": "1c26a31eb6dcb0d25c18ba03412fc3e5f63d879e9aa45d6a27145cedb86f2c42",
+      "sourceReferenceId": "lasershot-wrist-shield-neca-reference",
+      "referenceSourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1",
+      "assetSourceUrl": "https://necaonline.com/2019/05/predator-7-scale-action-figure-ultimate-lasershot-predator/",
+      "primaryEvidenceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-lasershot-predator-8-cloth-new-nightmare-freddy-and-restocks-of-the-life-size-groot-flasher-gremlins-and-e-t-stunt-puppets-1",
+      "weaponId": "wrist-shield",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1254,
+        "height": 1254,
+        "bounds": {
+          "x": 42,
+          "y": 45,
+          "width": 1149,
+          "height": 1155
+        },
+        "pivot": {
+          "x": 534,
+          "y": 607
+        },
+        "registration": {
+          "anchor": "wrist-shield",
+          "rigPivot": {
+            "x": 198,
+            "y": 211
+          },
+          "longSideRigPx": 125,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        }
+      },
+      "note": "Bouclier détachable de l’édition Ultimate Lasershot NECA, confirmé par la page fabricant. L’émetteur et son champ visible appartiennent au même équipement existant ; le champ ou sa couleur ne crée pas un modèle supplémentaire."
+    },
+    {
+      "referenceId": "v182-viper-bras-droit-viper-gauntlet-lame-droit",
+      "slot": "bras-droit",
+      "modelId": "viper-wrist-gauntlet-right-neca",
+      "assetId": "viper-wrist-gauntlet-right-neca",
+      "assetSha256": "7b8937ed679ad58b471a634a1b7619d6ed15d4f3ce1b0026576e3bb075026792",
+      "sourceReferenceId": "viper-wrist-gauntlet-right-neca-reference",
+      "referenceSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "assetSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "primaryEvidenceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "weaponId": "wristblades",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1536,
+        "height": 1024,
+        "bounds": {
+          "x": 27,
+          "y": 319,
+          "width": 1479,
+          "height": 382
+        },
+        "pivot": {
+          "x": 635,
+          "y": 548
+        },
+        "registration": {
+          "anchor": "wrist-blades",
+          "rigPivot": {
+            "x": 198,
+            "y": 211
+          },
+          "longSideRigPx": 110,
+          "rotationDegrees": 0,
+          "status": "working-placement",
+          "wristSide": "right"
+        }
+      },
+      "note": "NECA Series 12 montre des gantelets à lames aux deux avant-bras. Ce choix réutilise le master et l’ancrage droits existants ; il ne crée pas une nouvelle géométrie. La famille wristblades possède une sélection à la fois : choisir le côté droit remplace le choix gauche."
+    },
+    {
+      "referenceId": "v182-viper-bras-gauche-viper-gauntlet-lame-gauche",
+      "slot": "bras-gauche",
+      "modelId": "viper-wrist-gauntlet-left-neca",
+      "assetId": "viper-wrist-gauntlet-left-neca",
+      "assetSha256": "310d5bdfb20e3b54f203215b17347ba31800956288506eeb15f55c40283e8807",
+      "sourceReferenceId": "viper-wrist-gauntlet-left-neca-reference",
+      "referenceSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "assetSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "primaryEvidenceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "weaponId": "wristblades",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 2172,
+        "height": 724,
+        "bounds": {
+          "x": 39,
+          "y": 107,
+          "width": 2095,
+          "height": 522
+        },
+        "pivot": {
+          "x": 900,
+          "y": 391
+        },
+        "registration": {
+          "anchor": "wrist-blades",
+          "rigPivot": {
+            "x": 198,
+            "y": 211
+          },
+          "longSideRigPx": 110,
+          "rotationDegrees": 0,
+          "status": "working-placement",
+          "wristSide": "left"
+        }
+      },
+      "note": "NECA Series 12 montre des gantelets à lames aux deux avant-bras. Ce choix réutilise le master et l’ancrage gauches existants ; il ne crée pas une nouvelle géométrie. La famille wristblades possède une sélection à la fois : choisir le côté gauche remplace le choix droit."
+    },
+    {
+      "referenceId": "v182-kwei-bouclier-kwei-bouclier",
+      "slot": "bouclier",
+      "modelId": "kwei-shield-badlands",
+      "assetId": "kwei-shield-badlands",
+      "assetSha256": "f1a8d8bcbd2a66325b7bcdca5b415f5630ebb4177a9091345f79efe6626f799d",
+      "sourceReferenceId": "kwei-shield-badlands-reference",
+      "referenceSourceUrl": "https://store.necaonline.com/collections/latest-drops/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
+      "assetSourceUrl": "https://store.necaonline.com/collections/predator/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
+      "primaryEvidenceUrl": "https://store.necaonline.com/collections/predator/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
+      "weaponId": "wrist-shield",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1254,
+        "height": 1254,
+        "bounds": {
+          "x": 21,
+          "y": 132,
+          "width": 1212,
+          "height": 923
+        },
+        "pivot": {
+          "x": 627,
+          "y": 900
+        },
+        "registration": {
+          "anchor": "wrist-shield",
+          "rigPivot": {
+            "x": 198,
+            "y": 211
+          },
+          "longSideRigPx": 120,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        }
+      },
+      "note": "Bouclier de la même édition NECA Ultimate Kwei / Badlands. La source fabricant montre un prototype ; le kit conserve son pivot et ses deux ailes existants. Les angles de fermeture restent une adaptation de jeu, sans fidélité cinématographique 1:1 certifiée."
+    },
+    {
+      "referenceId": "v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc",
+      "slot": "arme-secondaire",
+      "modelId": "cleopatra-ancient-disc-phg",
+      "assetId": "cleopatra-ancient-disc-phg",
+      "assetSha256": "03755b7a390e345da9c006074ac51cb976f8ec3148f241701e0a050d0cda5bb6",
+      "sourceReferenceId": "cleopatra-ancient-disc-phg-reference",
+      "referenceSourceUrl": "https://predator.illfonic.com/",
+      "assetSourceUrl": "https://blog.playstation.com/2021/08/31/become-the-fearsome-cleopatra-with-this-months-new-additions-to-predator-hunting-grounds/",
+      "primaryEvidenceUrl": "https://blog.playstation.com/2021/08/31/become-the-fearsome-cleopatra-with-this-months-new-additions-to-predator-hunting-grounds/",
+      "weaponId": "smart-disc",
+      "state": "default",
+      "identityKind": "existing-appearance",
+      "placement": {
+        "width": 1536,
+        "height": 1024,
+        "bounds": {
+          "x": 269,
+          "y": 9,
+          "width": 999,
+          "height": 989
+        },
+        "pivot": {
+          "x": 768,
+          "y": 502
+        },
+        "registration": {
+          "anchor": "hand-grip",
+          "rigPivot": {
+            "x": 218,
+            "y": 229
+          },
+          "longSideRigPx": 85,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        }
+      },
+      "note": "Apparence Cleopatra du Smart Disc, décrite comme skin par IllFonic sur PlayStation Blog. Elle réutilise le master et le kit déjà produits ; ce raccord ne crée ni une nouvelle identité physique d’arme, ni un déblocage, ni un modèle à compter en plus."
+    },
+    {
+      "referenceId": "v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche",
+      "slot": "bras-gauche",
+      "modelId": "clan-leader-tentacle-neca",
+      "assetId": "clan-leader-tentacle-neca",
+      "assetSha256": "f0439f8f5891f038dddb8f77846816858c795936dd75df7174415fe6526fb2ae",
+      "sourceReferenceId": "clan-leader-tentacle-neca-reference",
+      "referenceSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader",
+      "assetSourceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader",
+      "primaryEvidenceUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader",
+      "weaponId": "whip",
+      "state": "default",
+      "identityKind": "existing-equipment",
+      "placement": {
+        "width": 1774,
+        "height": 887,
+        "bounds": {
+          "x": 52,
+          "y": 254,
+          "width": 1678,
+          "height": 386
+        },
+        "pivot": {
+          "x": 82,
+          "y": 580
+        },
+        "registration": {
+          "anchor": "wrist-gauntlet",
+          "rigPivot": {
+            "x": 205,
+            "y": 220
+          },
+          "longSideRigPx": 225,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        }
+      },
+      "note": "Tentacule NECA Deluxe Clan Leader existant : la source fabricant autorise un montage aux poignets ou aux épaules. Ce raccord couvre seulement l’adaptateur gauche actuellement fonctionnel. Les trois autres emplacements ne sont pas couverts, et les groupes de maillons animés ne prétendent pas reproduire une mécanique canonique mesurée."
+    }
+  ]
+}

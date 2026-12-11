@@ -1,0 +1,773 @@
+{
+  "version": 262,
+  "createdAt": "2026-12-10T14:29:34.653170+00:00",
+  "baseCommit": "b5cb5c33639149f855026dbd75b780198a94449a",
+  "status": "TARGETED-BROWSER-AND-GEOMETRY-PASS",
+  "scope": "One strict City PHG catalogue reference linked to an already installed single master; bounded Assassin source audit. No artwork, renderer, registration, gameplay, inventory unlock or save-contract change.",
+  "runtimeChanges": [
+    "app/game/hunterOfficialCityReferenceV262.ts",
+    "app/game/hunterOfficialArsenalLinksV251.ts"
+  ],
+  "outcome": {
+    "linkedReferenceId": "v182-illfonic-gauntlet-city-hunter-97-wrist-launcher",
+    "existingModelId": "city-wrist-launcher-phg",
+    "newArtAssets": 0,
+    "newModels": 0,
+    "newArticulatedKits": 0,
+    "newAssassinAnatomy": false,
+    "canonicalFidelity": "not-certified-1-to-1"
+  },
+  "coverage": {
+    "before": {
+      "referenceCount": 408,
+      "runtimeModuleCount": 72,
+      "modularReferenceCount": 6,
+      "arsenalReferenceCount": 58,
+      "accessoryReferenceCount": 5,
+      "tintStudyCount": 13,
+      "materialStudyCount": 15,
+      "referenceOnlyCount": 239,
+      "producedStudyCount": 5,
+      "missingArtCount": 234
+    },
+    "beforeEvidence": "production/freeroam-continuation-v262/city-assassin/coverage-before.json",
+    "after": {
+      "referenceCount": 408,
+      "arsenalReferenceCount": 59,
+      "referenceOnlyCount": 238,
+      "producedStudyCount": 5,
+      "missingArtCount": 233
+    },
+    "afterEvidence": {
+      "test": "tests/hunter-city-reference-v262.test.mjs",
+      "case": "stale source registrations fail closed and one missing reference becomes one existing-model link",
+      "log": "production/freeroam-continuation-v262/verification/historical-city-catalogue.tap",
+      "method": "Actual coverage assertions passed again in the complete historical V260/V251/City three-file regression: 20/20. No separate final global-audit invocation is claimed.",
+      "assertedFields": [
+        "referenceCount",
+        "arsenalReferenceCount",
+        "referenceOnlyCount",
+        "producedStudyCount",
+        "missingArtCount"
+      ]
+    },
+    "interpretation": "One existing-model source link, not an additional produced model or newly certified 1:1 asset."
+  },
+  "tests": [
+    {
+      "files": [
+        "tests/hunter-official-arsenal-references-v260.test.mjs",
+        "tests/hunter-official-arsenal-v251.test.mjs",
+        "tests/hunter-city-reference-v262.test.mjs"
+      ],
+      "status": "PASS",
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "cityTests": 4,
+      "log": "production/freeroam-continuation-v262/verification/historical-city-catalogue.tap",
+      "logSha256": "ca14b92d7964a38aa08cd467a162aacfbccccfec14655dc2d23cc0e001061512",
+      "rootReceipt": "production/freeroam-continuation-v262/verification/root-regressions.json",
+      "startedAt": "2026-12-10T15:24:09.927140+00:00",
+      "finishedAt": "2026-12-10T15:24:49.878036+00:00",
+      "scope": "Exact source and family identity; apply/normalize on Classic, Super and Hornhead; immutable original appearance/inventory/loadout/body; acquisition gate; source SHA/dimensions; single-master contract; stale/duplicate source records rejected; coverage totals. Includes all sixteen historical V251/V260 tests; their earlier SIGKILL receipts remain historical."
+    },
+    {
+      "file": "tests/produced-arsenal-aim.test.mjs",
+      "status": "PASS",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "log": "production/freeroam-continuation-v262/city-assassin/aim-tests-isolated.tap",
+      "cityPhgCases": 36,
+      "cityHcgCases": 108,
+      "cityV261ShortMountCases": 108,
+      "scope": "Real catalogue selection, DOM and Canvas transforms, one existing wrist master, and projectile origin/direction at its authored aperture; existing HCG and V261 support geometry remains covered."
+    }
+  ],
+  "interruptedAttempts": [
+    {
+      "log": "production/freeroam-continuation-v262/city-assassin/catalogue-tests.tap",
+      "status": "PROCESS-FAILURES",
+      "note": "Concurrent three-file batch: 14 assertions passed; two file processes SIGKILLed."
+    },
+    {
+      "log": "production/freeroam-continuation-v262/city-assassin/catalogue-tests-serial.tap",
+      "status": "PARTIAL",
+      "note": "Four new City tests pass; the older V260 and V251 file processes SIGKILLed before their assertions."
+    },
+    {
+      "log": "production/freeroam-continuation-v262/city-assassin/aim-tests.tap",
+      "status": "SIGKILL",
+      "note": "Initial aim process stopped before tests; superseded for that suite by 27/27 isolated pass."
+    }
+  ],
+  "lint": {
+    "status": "CITY-FILES-PASS-CENTRAL-SCOPE-HAS-INHERITED-ERRORS",
+    "cityFiles": [
+      {
+        "path": "app/game/hunterOfficialCityReferenceV262.ts",
+        "errorCount": 0,
+        "warningCount": 0
+      },
+      {
+        "path": "app/game/hunterOfficialArsenalLinksV251.ts",
+        "errorCount": 0,
+        "warningCount": 0
+      },
+      {
+        "path": "tests/hunter-city-reference-v262.test.mjs",
+        "errorCount": 0,
+        "warningCount": 0
+      },
+      {
+        "path": "tests/hunter-official-arsenal-v251.test.mjs",
+        "errorCount": 0,
+        "warningCount": 0
+      },
+      {
+        "path": "tests/hunter-official-arsenal-references-v260.test.mjs",
+        "errorCount": 0,
+        "warningCount": 0
+      },
+      {
+        "path": "tests/produced-arsenal-aim.test.mjs",
+        "errorCount": 0,
+        "warningCount": 0
+      },
+      {
+        "path": "tests/browser/city-reference-v262.fixture.tsx",
+        "errorCount": 0,
+        "warningCount": 0
+      },
+      {
+        "path": "scripts/qa-city-reference-v262.mjs",
+        "errorCount": 0,
+        "warningCount": 0
+      }
+    ],
+    "cityErrors": 0,
+    "cityWarnings": 0,
+    "centralScope": {
+      "receipt": "production/freeroam-continuation-v262/verification/eslint-result.json",
+      "currentReport": "production/freeroam-continuation-v262/verification/eslint-final.json",
+      "baselineReport": "production/freeroam-continuation-v262/verification/eslint-existing-homeworld.json",
+      "files": 47,
+      "cleanFiles": 46,
+      "newErrors": 0,
+      "newWarnings": 0,
+      "inheritedErrors": 4,
+      "fullScopeExitCode": 1,
+      "comparison": "Same rules, severity and unchanged offending source statements in local V261 HEAD and current worktree. No rule disabled."
+    },
+    "historicalInterruptedAttempt": {
+      "status": "INCOMPLETE",
+      "exitCode": 137,
+      "log": "production/freeroam-continuation-v262/city-assassin/lint.log",
+      "codeDiagnostics": null,
+      "observedOutput": "npm http-proxy configuration warning followed by Killed; no ESLint code diagnostic was returned.",
+      "retryPerformedAfterStop": false
+    }
+  },
+  "whitespace": {
+    "gitDiffCheckExitCode": 0,
+    "gitDiffCheckOutput": "",
+    "ownedFileTrailingWhitespace": []
+  },
+  "browser": {
+    "status": "PASS",
+    "report": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/report.json",
+    "startedAt": "2026-12-10T15:27:58.246Z",
+    "finishedAt": "2026-12-10T15:28:34.457Z",
+    "command": "GOMAXPROCS=1 CHROMIUM_PATH=/tmp/chromium node --max-old-space-size=512 scripts/qa-city-reference-v262.mjs",
+    "exitCode": 0,
+    "log": "production/freeroam-continuation-v262/city-assassin/browser-run-restored-host-final.log",
+    "plannedPaths": 3,
+    "completedPaths": 3,
+    "plannedViews": 12,
+    "completedViews": 12,
+    "captures": 15,
+    "completedScenarios": [
+      "native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher",
+      "super-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher",
+      "modular-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher"
+    ],
+    "allSelectionsApplied": true,
+    "allSelectionsSurvivedReload": true,
+    "inventoryUnchanged": true,
+    "loadoutUnchanged": true,
+    "bodyIdentityUnchanged": true,
+    "errors": [],
+    "missingAssets": [],
+    "changedSourcesDuringRun": [],
+    "sourceCount": 842,
+    "assetCount": 78,
+    "bundleSha256": "644ed3d138b75a93c88dadcd232160718a149c047f9b59965b7da80fd9bac9cd",
+    "harnessMemory": {
+      "nodeExecArgv": [
+        "--max-old-space-size=512"
+      ],
+      "explicitSharedContext": true,
+      "singleProcess": false,
+      "assetBytesRetainedBetweenReloads": false,
+      "observations": [
+        {
+          "stage": "bundle-ready",
+          "rss": 190271488,
+          "heapTotal": 52625408,
+          "heapUsed": 40843352,
+          "external": 53178982,
+          "arrayBuffers": 49085429
+        },
+        {
+          "stage": "native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher:before-reload",
+          "rss": 195559424,
+          "heapTotal": 58216448,
+          "heapUsed": 46008536,
+          "external": 52775740,
+          "arrayBuffers": 48631766
+        },
+        {
+          "stage": "native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher:after-reload",
+          "rss": 195559424,
+          "heapTotal": 58216448,
+          "heapUsed": 46987984,
+          "external": 52866208,
+          "arrayBuffers": 48722234
+        },
+        {
+          "stage": "super-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher:before-reload",
+          "rss": 197652480,
+          "heapTotal": 68575232,
+          "heapUsed": 51663192,
+          "external": 53028313,
+          "arrayBuffers": 48884339
+        },
+        {
+          "stage": "super-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher:after-reload",
+          "rss": 197652480,
+          "heapTotal": 68575232,
+          "heapUsed": 52528560,
+          "external": 53053265,
+          "arrayBuffers": 48909291
+        },
+        {
+          "stage": "modular-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher:before-reload",
+          "rss": 198762496,
+          "heapTotal": 87187456,
+          "heapUsed": 53399752,
+          "external": 61581805,
+          "arrayBuffers": 57439207
+        },
+        {
+          "stage": "modular-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher:after-reload",
+          "rss": 198762496,
+          "heapTotal": 87187456,
+          "heapUsed": 54248896,
+          "external": 61606420,
+          "arrayBuffers": 57463822
+        }
+      ]
+    },
+    "inspectionPresentation": {
+      "previewOnly": true,
+      "appearanceHelper": "traversalInspectionAppearanceV260",
+      "showArmor": false,
+      "showNativeArmor": false,
+      "showGauntlet": false,
+      "nativeNet": "DOM nodes retained; portrait-only display:none; effective visibility and zero bounds asserted",
+      "savedAppearanceModified": false,
+      "inspectedCannonRetained": true
+    },
+    "visualReview": "production/freeroam-continuation-v262/city-assassin/visual-review-final.json",
+    "dependencyComparison": "production/freeroam-continuation-v262/city-assassin/final-evidence-check.json",
+    "attempts": [
+      {
+        "report": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-15-06-812Z/report.json",
+        "status": "FAIL",
+        "startedAt": "2026-12-10T14:15:06.812Z",
+        "finishedAt": "2026-12-10T14:15:12.503Z",
+        "completedPaths": 0,
+        "completedViews": 0,
+        "captures": 0,
+        "failure": "Error: page.reload: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for navigation until \"domcontentloaded\"\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:39071/?body=native&reference=v182-illfonic-gauntlet-city-hunter-97-wrist-launcher\"\u001b[22m\n"
+      },
+      {
+        "report": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-18-40-035Z/report.json",
+        "status": "FAIL",
+        "startedAt": "2026-12-10T14:18:40.035Z",
+        "finishedAt": "2026-12-10T14:18:46.310Z",
+        "completedPaths": 1,
+        "completedViews": 0,
+        "captures": 1,
+        "failure": "Error: page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:41849/?body=super&reference=v182-illfonic-gauntlet-city-hunter-97-wrist-launcher\", waiting until \"domcontentloaded\"\u001b[22m\n"
+      },
+      {
+        "report": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-19-40-020Z/report.json",
+        "status": "FAIL",
+        "startedAt": "2026-12-10T14:19:40.020Z",
+        "finishedAt": "2026-12-10T14:19:49.256Z",
+        "completedPaths": 1,
+        "completedViews": 0,
+        "captures": 1,
+        "failure": "Error: page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:45221/?body=super&reference=v182-illfonic-gauntlet-city-hunter-97-wrist-launcher\", waiting until \"domcontentloaded\"\u001b[22m\n"
+      },
+      {
+        "report": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/report.json",
+        "status": "PASS",
+        "startedAt": "2026-12-10T15:27:58.246Z",
+        "finishedAt": "2026-12-10T15:28:34.457Z",
+        "completedPaths": 3,
+        "completedViews": 12,
+        "captures": 15
+      }
+    ],
+    "finalRetryAfterHostRestoration": {
+      "count": 1,
+      "runtimeChanged": false,
+      "runnerChanged": false,
+      "fixtureChanged": false,
+      "artChanged": false
+    },
+    "scopeLimit": "Actual HunterPieceForgeV146 catalogue action and confirmation, exact arsenal source selection, localStorage-backed normalized SaveGame after reload. Preview-only V260 inspection appearance removes modular equipment; armor and gauntlet props are disabled; a documented portrait-only CSS filter hides native net nodes without changing bone transforms or dimensions. Original logical appearance and save are preserved, with the selected cannon retained. One exact City PHG Wrist Launcher reference selects its existing single master; no new model or articulated kit is added. Three morphologies, plus twelve run/climb visibility views. Climb views do not claim firing permission. Isolated component recipe, not full campaign or human artistic 1:1 validation."
+  },
+  "protectedInputs": [
+    {
+      "path": "app/game/producedArsenal.ts",
+      "bytes": 27417,
+      "sha256": "83eee1c03df126d933c5472164bcc70f4e0cb5594c5a169cf6d9ed2ec7b1f826",
+      "baseGitBlobSha": "76ddc10556a226eccd6088cdcbb99e1721c8c5e1",
+      "currentGitBlobSha": "76ddc10556a226eccd6088cdcbb99e1721c8c5e1",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/data/producedArsenal.json",
+      "bytes": 550723,
+      "sha256": "08b99ea398801bbe191943a142da7977e7b1715530ab900d14013325ee29028e",
+      "baseGitBlobSha": "453811918024aa2bb2f8fcd387b61e34fc96d6c6",
+      "currentGitBlobSha": "453811918024aa2bb2f8fcd387b61e34fc96d6c6",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/data/modularWeaponKits.json",
+      "bytes": 220158,
+      "sha256": "c0ae01a6ba47cb7c1683378421b8b2eb212c803374a9c54ec965f86767925137",
+      "baseGitBlobSha": "654a3dcf98e71c74e642d6f720fec9b44148c4ca",
+      "currentGitBlobSha": "654a3dcf98e71c74e642d6f720fec9b44148c4ca",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/modularWeapons.ts",
+      "bytes": 7129,
+      "sha256": "a27b561b0f703d2e13bf55eeadd3ecb94ee6cc7d0940c0b7b65e98095f859cfe",
+      "baseGitBlobSha": "4d41d9c12c5478dec93c7cea76f955eaaeeec3ff",
+      "currentGitBlobSha": "4d41d9c12c5478dec93c7cea76f955eaaeeec3ff",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/systems/weaponModelGameplay.ts",
+      "bytes": 50808,
+      "sha256": "8519a6453b2416c070546bb29752fd8912f239bd88781aa4fa104cc79a22de44",
+      "baseGitBlobSha": "cec743f27a9c9a1afa539abb1117076c4138e7a7",
+      "currentGitBlobSha": "cec743f27a9c9a1afa539abb1117076c4138e7a7",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalReferencesV260.ts",
+      "bytes": 2884,
+      "sha256": "c30a5e8e8391c4c67c2c9b29c3b169e5018cc6811df1bfb0d2aaf3780d114f95",
+      "baseGitBlobSha": "7f6edd29892fc106d31c1ebb7e46c8d6b5ebc579",
+      "currentGitBlobSha": "7f6edd29892fc106d31c1ebb7e46c8d6b5ebc579",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/hunterMorphologyProfilesV249.ts",
+      "bytes": 3151,
+      "sha256": "3818a2aa705c2d24831bd39c89c4ae2782aefe489fb2bea8e6d3afbc583e3e48",
+      "baseGitBlobSha": "039a111200f82663d324cdb5b147bf9d6e8df919",
+      "currentGitBlobSha": "039a111200f82663d324cdb5b147bf9d6e8df919",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "bytes": 71787,
+      "sha256": "4182db668a4785b7440bf7707cde4e617848aeda666ab4e91f5353ed06a5e3d2",
+      "baseGitBlobSha": "2c639b157a568e975db7cb76ad67b93aab5bbf71",
+      "currentGitBlobSha": "2c639b157a568e975db7cb76ad67b93aab5bbf71",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1038761,
+      "sha256": "6b17a9b8fb92f790b282c04ad5800a0b3ddb28c7055f481f2a1ac608693d1bb1",
+      "baseGitBlobSha": "5011ace7f8012234f75eb4bbf44938cfa198b0be",
+      "currentGitBlobSha": "5011ace7f8012234f75eb4bbf44938cfa198b0be",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/hunterOfficialVariantsV181.ts",
+      "bytes": 135294,
+      "sha256": "189841810ce29eb01a5ddd7057d06d6863c6ae120580f285b34ef619c19a6ebd",
+      "baseGitBlobSha": "658d60e1d2a260dee8ac613f646b21322040ff76",
+      "currentGitBlobSha": "658d60e1d2a260dee8ac613f646b21322040ff76",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "app/game/save.ts",
+      "bytes": 183710,
+      "sha256": "40c361e6a25f7efb126a85ee33b8273449115139708cc074fa5f41a87265ec36",
+      "baseGitBlobSha": "33303cfb89cfecb302f9c6d3125a653eaa691930",
+      "currentGitBlobSha": "33303cfb89cfecb302f9c6d3125a653eaa691930",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/city-wrist-launcher-phg.png",
+      "bytes": 1755081,
+      "sha256": "5d56fa4c9cc5bd23be4cddaaac1f7a8b343515edfbd041ac322d6444e05f6a55",
+      "baseGitBlobSha": "51e8ffe16ea3627bc5ff6fe09ec1d775323aa1ac",
+      "currentGitBlobSha": "51e8ffe16ea3627bc5ff6fe09ec1d775323aa1ac",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "public/assets/produced-arsenal/previews/city-wrist-launcher-phg.webp",
+      "bytes": 36874,
+      "sha256": "cc4054e2a14b79d83a70ac525adeb6cc239261e83fed82aa7fa64e489d5cd36f",
+      "baseGitBlobSha": "c2051610f835476894b7e95212ea0d5896ad4537",
+      "currentGitBlobSha": "c2051610f835476894b7e95212ea0d5896ad4537",
+      "unchangedFromBase": true
+    }
+  ],
+  "codeAndDocFingerprints": [
+    {
+      "path": "app/game/hunterOfficialCityReferenceV262.ts",
+      "bytes": 1844,
+      "sha256": "4a9093eed218f49bbd8e30f9c5074794bb7937f8c50cc88968a49fb2fa532e4f"
+    },
+    {
+      "path": "app/game/hunterOfficialArsenalLinksV251.ts",
+      "bytes": 4136,
+      "sha256": "724fc6903b8f31e308e4d421a1c57f56c0c8e2503dc80c3e0e65dcc6bfe8fdc2"
+    },
+    {
+      "path": "tests/hunter-city-reference-v262.test.mjs",
+      "bytes": 6939,
+      "sha256": "e83fc8b209165947946b80881b974e9587e419e9a4c56b5d296d291ad5e714bc"
+    },
+    {
+      "path": "tests/hunter-official-arsenal-v251.test.mjs",
+      "bytes": 12348,
+      "sha256": "bf335ef06b52c40b2a12f4b25777ec46a1b2d20090772598460f68897ed1ffcf"
+    },
+    {
+      "path": "tests/hunter-official-arsenal-references-v260.test.mjs",
+      "bytes": 9155,
+      "sha256": "361869758c652e0153087cfe35ae139d8b905e673c47fab4a26f3b7cb542b90b"
+    },
+    {
+      "path": "tests/produced-arsenal-aim.test.mjs",
+      "bytes": 74819,
+      "sha256": "bdb2a728c1e06a41bf3631c1f51e9d1b4197a58afe30c717996563365aadcd91"
+    },
+    {
+      "path": "tests/browser/city-reference-v262.fixture.tsx",
+      "bytes": 4639,
+      "sha256": "0ab50d8b4d6ba7d77d7e3ca910bdba8ae782a72ddf463b8c5023ce936436a87c"
+    },
+    {
+      "path": "scripts/qa-city-reference-v262.mjs",
+      "bytes": 17943,
+      "sha256": "6aa7d0490b15b239716d216fd769d1caa19dba37d6fd1128bdbe52e837314e6f"
+    },
+    {
+      "path": "docs/city-phg-reference-and-assassin-sources-v262.md",
+      "bytes": 13414,
+      "sha256": "d07218a4476d8ffaa55baf01dcc852a0e030897305c7766131459cfafb7bebd9"
+    }
+  ],
+  "receiptFingerprints": [
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/aim-tests-isolated.tap",
+      "bytes": 8382,
+      "sha256": "771d6c6159a1bef7c8ce8f11bc37d85135296439a9d6c2d7126d3a288d8e21d0"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/aim-tests.tap",
+      "bytes": 486,
+      "sha256": "a431a02ae301226bab039b49eb2e420b47b5bb32c1edfe4487d594821f34bef5"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/archive-zip-inspection.json",
+      "bytes": 12559,
+      "sha256": "42c91f3df7a215a0c2d5b6b684803b4d6fb7b04a156f2d04c147f1b1945f3009"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser-run-explicit-context.log",
+      "bytes": 651,
+      "sha256": "7a169d7f493fc281521701fe95149d0a6696e4b25edea1c59eef110c2972033e"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser-run-memory-bounded.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser-run-restored-host-final.log",
+      "bytes": 660,
+      "sha256": "20d44bda11d03a59044716a5434284711f21abc6f17668109c07250cdcd87964"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser-run-standard-processes.log",
+      "bytes": 3735,
+      "sha256": "6785d935f83ac06ef07ea172db8ee2f863e6a0c808c2ae2b98953e2b097ee59f"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser-run.log",
+      "bytes": 512,
+      "sha256": "96ca34fccaab6cac578964bdbc80bfee54a75c130f36a2f9b911d3ed6e093cb4"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-15-06-812Z/report.json",
+      "bytes": 104897,
+      "sha256": "f7b961494b7a54e437807449ba8e1c6b52054a1c3c5705cdde697f0d783f922b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-18-40-035Z/native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher.jpg",
+      "bytes": 142638,
+      "sha256": "f99e659c271f3f532584c2c5a596121d79369233d968f053d19d303f5f3a8434"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-18-40-035Z/report.json",
+      "bytes": 117718,
+      "sha256": "0e5370758dbe45fca8d22319a0cd448af250411aedf6f6d7a8d016de34c5ec3c"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-19-40-020Z/native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher.jpg",
+      "bytes": 138424,
+      "sha256": "5429e6a07bc1d506786a67a51dd8ca23c15c6484aa47511ebab2ad503c385016"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-19-40-020Z/report.json",
+      "bytes": 117744,
+      "sha256": "335663e345ca905fd38dfdfdc9b7497a540f6aa899a8d409c40b92e32e591dc2"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/modular-climb--1.jpg",
+      "bytes": 148530,
+      "sha256": "b6680b629511722ae12525b36eb47a068e4672b7118c4b536c5cf782d17c6934"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/modular-climb-1.jpg",
+      "bytes": 148349,
+      "sha256": "c1362e316b6de58a3718e7b7e9a7edc37bb15e2bb6c382810caab7a20f66fe35"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/modular-run--1.jpg",
+      "bytes": 153040,
+      "sha256": "e77b4bb551e996c22bcf8e87ed253269860628a70640d485d84d59c94483e108"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/modular-run-1.jpg",
+      "bytes": 152982,
+      "sha256": "68b9020999580900a40dc37a65781eb3c9f4a5c5e8de32046bd5d94ac811a109"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/modular-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher.jpg",
+      "bytes": 138796,
+      "sha256": "4cddd5cbb5c1b7ec57eff7cf6c49353d482de24420980cd8e81f35e0e2f84583"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/native-climb--1.jpg",
+      "bytes": 130695,
+      "sha256": "c92c00affaa5fb93b654a9f79fb5069dfc2ee1c67d1916e0d9e0aeccd1206860"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/native-climb-1.jpg",
+      "bytes": 130852,
+      "sha256": "3993ae2159273c5c6789dc1543f9ac3956f414854c4e5d194fee088fc83e2b8c"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/native-run--1.jpg",
+      "bytes": 132512,
+      "sha256": "f2ef9e96b6f82d802ef425f08f727f1ea6189396c3f0c6cceaadcdf9f6341327"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/native-run-1.jpg",
+      "bytes": 132295,
+      "sha256": "d60c24dbbef08ebf2549ed8d195dcf0c4ef78381f4efb78794f2422a6406ca6a"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher.jpg",
+      "bytes": 138424,
+      "sha256": "5429e6a07bc1d506786a67a51dd8ca23c15c6484aa47511ebab2ad503c385016"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/report.json",
+      "bytes": 241985,
+      "sha256": "f20f095171738416f9c464b5f1865f0427b5352e8820815a64250a92706e68c5"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/super-climb--1.jpg",
+      "bytes": 112769,
+      "sha256": "1345e2f13955bf2563a235a4ee3aa8a5701e8e060e5f807c6d16c80566a41d36"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/super-climb-1.jpg",
+      "bytes": 112782,
+      "sha256": "77dad5e6969e7a1e0bf4b93bd4bea012f77d0b57b9e583464cba8576d57074d9"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/super-run--1.jpg",
+      "bytes": 101236,
+      "sha256": "b22b17611547fb599e725b1d31b5e79d69b46977c013a41d209f84d99d973fdf"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/super-run-1.jpg",
+      "bytes": 113771,
+      "sha256": "8fdc2fc35983b09d88955f47692eb4b827d2327aa9585670cd953265e6aefaf3"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T15-27-58-246Z/super-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher.jpg",
+      "bytes": 133335,
+      "sha256": "8a82753b445d2fbc8adad8d8f57e524f38b0ed16c6376e7370a8d2bcbe1389fa"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/browser/latest-report.json",
+      "bytes": 241985,
+      "sha256": "f20f095171738416f9c464b5f1865f0427b5352e8820815a64250a92706e68c5"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/catalogue-tests-serial.tap",
+      "bytes": 2012,
+      "sha256": "cb110cfafeb2e88ee9bd413bb616df3e54a4f0996c7eeeae0d9c2cdf415ecbe4"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/catalogue-tests.tap",
+      "bytes": 4615,
+      "sha256": "4be7a33c5c7b4fc169aebfc8862173433debce54c227b516af914193600fb42b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/coverage-before.json",
+      "bytes": 283,
+      "sha256": "a45a850cb6f98427b548f52a5a2a534dd98dde1de9458ddfe66b9b7cdb0f02e4"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/environment-restoration.json",
+      "bytes": 775,
+      "sha256": "63e9cf6e198517eb8016e4032e317d54341bff06f36032af7c597d9b1efe52f4"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/final-evidence-check.json",
+      "bytes": 1143,
+      "sha256": "b9bcd939c7aed108d7d52993e0f1a2f1b8955c78ccadc59b9df99b7f19aaa0b4"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/history/before-host-recovery/documentation.md",
+      "bytes": 11647,
+      "sha256": "35e4c1734adb1440ba7f562e8eb74189cf4326bafdc7396d813bed61ae288273"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/history/before-host-recovery/validation.json",
+      "bytes": 31742,
+      "sha256": "db5bdeeac06aadfe57f1370f80fa53266ab6e5d94eb75228da99c07563ba862d"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/lint.log",
+      "bytes": 157,
+      "sha256": "6f707a68e65e52e2da3d69ac8b2679e9599ad358d298e6875313dddb0c5dd91d"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/source-audit.json",
+      "bytes": 10416,
+      "sha256": "b01ecbe304741dee5b673ea6c8428980bae2e08f0438a32944947a0dd7af138b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/visual-review-final.json",
+      "bytes": 24519,
+      "sha256": "814e984e989d53ffd2d6c1dbdd97a59b23a5f287207ef0eb8c1fcb8ef47ad84b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/city-assassin/visual-review.json",
+      "bytes": 2291,
+      "sha256": "151f35e1cf61df74aff53421840e6f9877bbbddecb6db2f7ed196d856e89debd"
+    }
+  ],
+  "sourceAudit": {
+    "path": "production/freeroam-continuation-v262/city-assassin/source-audit.json",
+    "newAdmissibleAssassinKitFound": false,
+    "newCitySideProfileFound": false,
+    "newGenerationRequests": 0,
+    "rejectedSourcesReused": false,
+    "scope": "Listed recent branch trees/manifests, two actual ZIPs and MPC primary production text; not an exhaustive pixel review of all archives."
+  },
+  "fullTypecheckRun": false,
+  "fullBuildRun": false,
+  "commitOrPushPerformed": false,
+  "updatedAt": "2026-12-10T15:35:36.760Z",
+  "targetedTypecheck": {
+    "status": "PASS",
+    "exitCode": 0,
+    "command": "node --max-old-space-size=3072 node_modules/typescript/bin/tsc --project production/freeroam-continuation-v262/verification/tsconfig.scoped.json",
+    "scope": "Strict project options on actual renderer, Homeworld scene, flight school, MobilityGarage and City reference, including their transitive imports; not whole project build.",
+    "log": "typescript-final.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "correction": "Declared concrete Canopy art width as required in its exported type; runtime value unchanged.",
+    "checkedAt": "2026-12-10T15:20:17.608990+00:00",
+    "receipt": "production/freeroam-continuation-v262/verification/typescript.json",
+    "fullProject": false
+  },
+  "history": {
+    "priorValidation": {
+      "path": "production/freeroam-continuation-v262/city-assassin/history/before-host-recovery/validation.json",
+      "bytes": 31742,
+      "sha256": "db5bdeeac06aadfe57f1370f80fa53266ab6e5d94eb75228da99c07563ba862d"
+    },
+    "priorDocumentation": {
+      "path": "production/freeroam-continuation-v262/city-assassin/history/before-host-recovery/documentation.md",
+      "bytes": 11647,
+      "sha256": "35e4c1734adb1440ba7f562e8eb74189cf4326bafdc7396d813bed61ae288273"
+    },
+    "priorVisualReview": {
+      "path": "production/freeroam-continuation-v262/city-assassin/visual-review.json",
+      "bytes": 2291,
+      "sha256": "151f35e1cf61df74aff53421840e6f9877bbbddecb6db2f7ed196d856e89debd"
+    },
+    "note": "Earlier failed browser attempts, SIGKILL logs and their partial/dependency states are preserved as historical evidence. Only the later dated report establishes the complete three-body browser pass."
+  },
+  "sharedVerificationFingerprints": [
+    {
+      "path": "production/freeroam-continuation-v262/verification/root-regressions.json",
+      "bytes": 3417,
+      "sha256": "4421f2d01c5f64a7849828c40d87cac12db291073e67f104e441ea9391b5f21e"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/verification/historical-city-catalogue.tap",
+      "bytes": 5451,
+      "sha256": "ca14b92d7964a38aa08cd467a162aacfbccccfec14655dc2d23cc0e001061512"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/verification/eslint-result.json",
+      "bytes": 1309,
+      "sha256": "17dc40dba3dac36447c17d57c6f0aa6a00e6de846f18478b8708d331d331c0fc"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/verification/eslint-final.json",
+      "bytes": 118553,
+      "sha256": "8c10bbff370f666022844372e09b3c8154970defdb5f9010bd2866228392962c"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/verification/eslint-existing-homeworld.json",
+      "bytes": 97616,
+      "sha256": "c5e2bdcbf8a26549a936c1859ca1af76f2efc33b96925be6ef30299c6bc3b6cf"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/verification/typescript.json",
+      "bytes": 666,
+      "sha256": "3b229502725c1f032329c8a11f56723433a1828fe5dd7bce36bafb4041ae39ea"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/verification/typescript-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

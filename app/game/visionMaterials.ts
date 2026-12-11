@@ -9,6 +9,9 @@ export const VISION_MODES = [
   { id: "predtech", label: "Technologie Yautja" },
 ] as const;
 export type VisionMode = typeof VISION_MODES[number]["id"];
+/** Native sight is a rendering state of an unassisted hunter, never a fifth
+ * selectable electronic mode or a persisted device preference. */
+export type VisionRenderMode = VisionMode | "native-red";
 export type VisionMaterial = "terrain" | "vegetation" | "water" | "mineral" | "metal" |
   "human" | "fauna" | "xenomorph" | "yautja" | "synthetic" | "technology" | "plasma" | "fire" | "corpse";
 export interface VisionSignature {
@@ -59,6 +62,13 @@ const THERMAL_STOPS: readonly (readonly [number, VisionRgb])[] = [
   [0, [3, 5, 28]], [.12, [12, 21, 94]], [.28, [20, 77, 202]], [.42, [42, 184, 224]],
   [.55, [232, 224, 52]], [.7, [255, 104, 13]], [.85, [235, 21, 29]], [1, [255, 247, 215]],
 ];
+/** Authored interpretation of Jungle Hunter's unmasked 1987 POV. This narrower
+ * red/orange range is deliberately separate from the biomask's false-colour
+ * thermal palette. It is not a universal Yautja biology claim or film sampling. */
+const NATIVE_RED_STOPS: readonly (readonly [number, VisionRgb])[] = [
+  [0, [96, 3, 3]], [.2, [151, 9, 4]], [.45, [198, 29, 6]],
+  [.7, [232, 69, 10]], [.9, [249, 118, 18]], [1, [255, 164, 30]],
+];
 function mix(a: VisionRgb, b: VisionRgb, t: number): VisionRgb {
   return a.map((value, i) => Math.round(value + (b[i] - value) * t)) as unknown as VisionRgb;
 }
@@ -71,8 +81,22 @@ export function thermalPalette(heat: number): VisionRgb {
   }
   return THERMAL_STOPS[THERMAL_STOPS.length - 1][1];
 }
-export function getVisionResponse(mode: VisionMode, signature: VisionSignature, luminance = .5): VisionRgb {
+export function nativeRedPaletteV1(heat: number): VisionRgb {
+  const h = unit(heat, .12);
+  for (let i = 1; i < NATIVE_RED_STOPS.length; i++) {
+    const [upper, b] = NATIVE_RED_STOPS[i];
+    const [lower, a] = NATIVE_RED_STOPS[i - 1];
+    if (h <= upper) return mix(a, b, (h - lower) / (upper - lower));
+  }
+  return NATIVE_RED_STOPS[NATIVE_RED_STOPS.length - 1][1];
+}
+export function getVisionResponse(mode: VisionRenderMode, signature: VisionSignature, luminance = .5): VisionRgb {
   const light = unit(luminance, .5), signal = visionSignal(signature);
+  if (mode === "native-red") {
+    // Skin colour/paint is texture only. Mud, corpse cooling and actual source
+    // heat still determine visibility, without electronic/tech classification.
+    return nativeRedPaletteV1(signal.heat + (light - .5) * .07);
+  }
   if (mode === "thermal") {
     // Restrict texture variation: a bright white tree must still remain cold/blue.
     return thermalPalette(signal.heat + (light - .5) * .16);

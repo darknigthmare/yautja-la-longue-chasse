@@ -12,9 +12,10 @@ const domain = source.load('app/game/systems/reserveHuntV1.ts');
 const saves = source.load('app/game/save.ts');
 const BELT = 'vharuun-floodplain';
 const scene = (field, id = field.hybrid.sceneId) => terrain.reserveHuntSceneV2(field.worldId, id);
+// Fixed historical geometry: the current preparation default has a separate layout.
 function create({ definitions = ['sere-voss'], supports = [], draft = {}, tactical = true } = {}) {
   const field = v2.upgradeReserveHuntFieldV2(sim.createReserveHuntFieldV1({ runId: 'tactics:unit:1', shipId: 'classic-predator-spaceship',
-    draft: { ...domain.createReserveHuntV1('tactics-unit').draft, headStartSeconds: 0, ...draft }, loadout: saves.defaultSave().loadout,
+    draft: { ...domain.createReserveHuntV1('tactics-unit').draft, worldId: 'vharuun', headStartSeconds: 0, ...draft }, loadout: saves.defaultSave().loadout,
     paidCost: 64, launchRevision: 1, prey: definitions.map((definitionId, index) => ({ id: `prey:${index}`, definitionId, source: 'stasis' })), supports }));
   return tactical ? tactics.enableReserveHuntTacticsV1(field) : field;
 }

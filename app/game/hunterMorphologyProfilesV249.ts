@@ -32,12 +32,13 @@ export const HUNTER_MORPHOLOGY_PROFILES_V249: readonly HunterMorphProfileV185[] 
   {
     id: "assassin-upgrade-screen", label: "Assassin / Upgrade • Yautja augmenté (2018)",
     classType: "screen-individual", bodyMorphId: "super", origin: "film-with-neca-reference",
-    notes: "Upgrade / Assassin est un Yautja génétiquement modifié : volume massif, exopeau et articulation de jambe propres. Le corps Super agrandi reste un proxy incomplet. « Augmented One » n'est pas attesté comme nom officiel ; il n'est pas assimilé au Bionic cybernétique.",
-    missingParts: ["assassin-leg-topology", "assassin-exoskin-states", "assassin-head-mandibles", "assassin-directional-body"],
+    notes: "Upgrade / Assassin est un Yautja génétiquement modifié : volume massif, exopeau et articulation de jambe propres. Le kit observations-upgraded possède maintenant son propre corps généré, quinze pièces articulées et une tête à repères faciaux dédiés. Les articulations cachées et les vues reconstruites restent à valider ; aucune fidélité 1:1 n’est certifiée. « Augmented One » n'est pas attesté comme nom officiel ; il n'est pas assimilé au Bionic cybernétique.",
+    missingParts: ["assassin-hidden-joint-surfaces-validation", "assassin-exoskin-states", "assassin-directional-animated-body"],
     sourceUrls: [
       "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure",
-      "https://www.artofvfx.com/the-predator-matt-sloan-overall-vfx-supervisor/",
+      "https://store.necaonline.com/products/predator-2018-deluxe-ultimate-assassin-predator-unarmored-12-inch-action-figure",
+      "https://www.mpcvfx.com/en/filmography/predator/",
     ],
-    assetStatus: "reference-only-no-certified-1to1-rig",
+    assetStatus: "generated-modular-awaiting-art-review",
   },
 ]);

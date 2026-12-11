@@ -1,0 +1,139 @@
+{
+  "heapMiB": 3072,
+  "results": [
+    {
+      "suite": "life-paths-v1",
+      "exitCode": 0,
+      "seconds": 13.842,
+      "sha256": "04ef3a945c7a678288bcdd9fdd1a09f997b57cf8fc2f215a66a5290b3cad5f4b",
+      "sourceUnchanged": true,
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/life-paths-v1.test.mjs"
+      ]
+    },
+    {
+      "suite": "trophy-workshop-commit-v94",
+      "exitCode": 0,
+      "seconds": 3.707,
+      "sha256": "8df5eb3fd3ce1d46c56a0cf0178e03014011f7d9350607a1459bb63ada211e32",
+      "sourceUnchanged": true,
+      "counts": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/trophy-workshop-commit-v94.test.mjs"
+      ]
+    },
+    {
+      "suite": "reserve-hunt-routing-v1",
+      "exitCode": 0,
+      "seconds": 1.882,
+      "sha256": "a9aa65475e87e8ab116961c6297de448eff27bfcad8ddf43070daca3d6c45dae",
+      "sourceUnchanged": true,
+      "counts": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/reserve-hunt-routing-v1.test.mjs"
+      ]
+    },
+    {
+      "suite": "amengi-game-client-v1",
+      "exitCode": 0,
+      "seconds": 8.402,
+      "sha256": "ec14e4a9d53adce4e867dadae9b68c40f1ebf27571c7de38953e6a2ba1509d59",
+      "sourceUnchanged": true,
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/amengi-game-client-v1.test.mjs"
+      ]
+    },
+    {
+      "suite": "game-client-reserve-capture-v2",
+      "exitCode": 0,
+      "seconds": 11.142,
+      "sha256": "f9b675143cb05e1526ee179f6afa29e825b731fa956d3dbc7ecc89ed809fa4ef",
+      "sourceUnchanged": true,
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/game-client-reserve-capture-v2.test.mjs"
+      ]
+    },
+    {
+      "suite": "player-prosthetics-return-v1",
+      "exitCode": 0,
+      "seconds": 3.156,
+      "sha256": "f033d13fb6807e37c818d997b59fa0f61addcc051e6be34363bac77e73e0e96e",
+      "sourceUnchanged": true,
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "command": [
+        "node",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=tap",
+        "--test-concurrency=1",
+        "tests/player-prosthetics-return-v1.test.mjs"
+      ]
+    }
+  ],
+  "complete": true,
+  "allPassed": true
+}

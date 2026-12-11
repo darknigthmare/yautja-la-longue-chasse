@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-12-10T14:04:11.506110+00:00",
+  "sourceHashes": {
+    "app/game/systems/phgCrossboltV282.ts": "9c4bce134d221a93613abab4f919b0ad11a87a2baed0dba1d42986057ef938ff"
+  },
+  "command": [
+    "node",
+    "scripts/check-phg-continuation-types-v276.mjs",
+    "--worker",
+    "[\"app/game/systems/phgCrossboltV282.ts\"]"
+  ],
+  "exitCode": -9,
+  "sourcesStable": true,
+  "checkerParseFailed": true
+}

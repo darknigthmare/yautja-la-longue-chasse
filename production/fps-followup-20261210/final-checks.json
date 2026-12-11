@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "baseCommit": "f92ec49e46e37426de50c5a5904c5fb6d568fc7e",
+  "recordedAt": "2026-12-10T19:19:18.914Z",
+  "regressions": {
+    "files": 26,
+    "cases": 298,
+    "passed": 298,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "commandFile": "regressions-command.txt",
+    "log": "regressions.log",
+    "scope": "targeted checks; known historical expectations preserved separately"
+  },
+  "build": {
+    "command": "npm --ignore-scripts run build",
+    "exitCode": 0,
+    "result": "source-build-result.json",
+    "scope": "vinext source compiler, prebuild omitted in partial checkout"
+  },
+  "typegen": {
+    "command": "node_modules/.bin/next typegen",
+    "exitCode": 0,
+    "log": "typegen.log"
+  },
+  "types": {
+    "command": "npm run typecheck",
+    "exitCode": 0,
+    "log": "typecheck.log"
+  },
+  "lint": {
+    "exitCode": 0,
+    "log": "lint.log",
+    "scope": "changed/new TS/TSX/MJS files outside production evidence; explicit list in log"
+  },
+  "browser": {
+    "contexts": 3,
+    "passed": 17,
+    "failed": 0,
+    "scope": "targeted real component controls; no full mission victory or pixel fidelity certificate"
+  },
+  "bleeding": {
+    "scope": "shared Samurai bleeding only; exact damage receipts; no new poison profile",
+    "legacySteps": 4800,
+    "bossSteps": 720,
+    "proof": "bleeding/README.md"
+  }
+}

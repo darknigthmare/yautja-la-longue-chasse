@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "command": "node --max-old-space-size=3072 node_modules/typescript/bin/tsc --project production/freeroam-continuation-v262/verification/tsconfig.scoped.json",
+  "scope": "Strict project options on actual renderer, Homeworld scene, flight school, MobilityGarage and City reference, including their transitive imports; not whole project build.",
+  "log": "typescript-final.log",
+  "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "correction": "Declared concrete Canopy art width as required in its exported type; runtime value unchanged.",
+  "checkedAt": "2026-12-10T15:20:17.608990+00:00"
+}

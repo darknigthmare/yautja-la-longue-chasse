@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-10T13:33:33.314708+00:00",
+  "status": "passed-with-art-review-open",
+  "baseCommit": "bfda06a7f64ef5518bfb5ce6614fc2cb85b076d2",
+  "node": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-utility-stations-v261.test.mjs tests/homeworld-canopy-owner-v260.test.mjs",
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "log": "tests.log",
+    "logSha256": "5431c99c948d0dc03631e6b5d1312125d7d27baacb18b1641800c9a8b64c8ac7"
+  },
+  "matrix": {
+    "configurations": 5778,
+    "appearanceRequests": 107,
+    "nativeMorphs": 6,
+    "requestedBuildsPerNative": 4,
+    "modularVariants": 83,
+    "headings": 2,
+    "speeds": 3,
+    "zooms": 3,
+    "worstContactError": 9.591299992494103e-06,
+    "maximumAdditionalGripAdjustmentAtZoom1": 2.643164846320977,
+    "maximumAdditionalFootAdjustmentAtZoom1": 15.108729588751201,
+    "note": "Additional adjustment is measured from the requested support after stature fitting. Source/request/fitted points are independently retained."
+  },
+  "rendererRegressions": {
+    "passed": 4,
+    "failed": 0,
+    "log": "renderer-regressions.log",
+    "logSha256": "fd6d36f259908604b9c7a8901a6b0cb1a6621d39d21bb77b3d81d7a92188f329"
+  },
+  "typescript": {
+    "command": "node node_modules/typescript/bin/tsc --project production/freeroam-continuation-v261/utilities/tsconfig.scoped.json",
+    "exitCode": 0,
+    "log": "typescript.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "New utility module and actual world renderer, transitive sources, strict project options and Next global declarations. No full Next build.",
+    "initialAttempt": "typescript-initial-flags.log",
+    "initialAttemptNote": "Direct-file invocation omitted project strict/import/lib flags and Next CSS declarations; the inherited scoped project corrects the invocation."
+  },
+  "eslint": {
+    "errors": 0,
+    "warnings": 0,
+    "log": "eslint.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "finalBrowserScript": {
+      "command": "node node_modules/eslint/bin/eslint.js scripts/qa-utility-stations-v261.mjs",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "log": "browser-lint-final.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "browser": {
+    "preliminaryRuns": [
+      {
+        "modelId": "trophy_thief_sled",
+        "status": "passed",
+        "caseCount": 48,
+        "assetCount": 122,
+        "report": "browser/attempts/2026-12-10T12-58-13.530Z/report.json",
+        "sha256": "f44428f2aee286b8e7904363a4b10cc8bc6eacd47dcf479602b4d8c6649d1c18",
+        "changedDependencies": []
+      },
+      {
+        "modelId": "mobile_forge",
+        "status": "passed",
+        "caseCount": 48,
+        "assetCount": 122,
+        "report": "browser/attempts/2026-12-10T13-02-35.741Z/report.json",
+        "sha256": "57443a66a4d228cbb7ba23f38c68184e1cf50033947106090a41f91930dd3304",
+        "changedDependencies": []
+      },
+      {
+        "modelId": "grand_trophy_hauler",
+        "status": "passed",
+        "caseCount": 48,
+        "assetCount": 122,
+        "report": "browser/attempts/2026-12-10T13-06-16.263Z/report.json",
+        "sha256": "c41279781044bea1e9e5954de6f00cb2e479cf9460bc658209590b796721e102",
+        "changedDependencies": []
+      }
+    ],
+    "finalRun": {
+      "command": "CHROMIUM_PATH=/tmp/chromium node scripts/qa-utility-stations-v261.mjs",
+      "status": "passed",
+      "caseCount": 144,
+      "assetCount": 126,
+      "pageErrorCount": 0,
+      "missingAssetCount": 0,
+      "report": "browser/attempts/2026-12-10T13-27-43.588Z/report.json",
+      "sha256": "04a9b80ee4221c9f680cc039055f7a24a657c6e23f58d019a1881f9ddec01ed5",
+      "changedDependencies": [],
+      "postRunDependencyRecheckChanged": [],
+      "matrixDistance": 137,
+      "matrixReducedMotion": false,
+      "fallbackPixelEquality": {
+        "trophy_thief_sled": true,
+        "mobile_forge": true,
+        "grand_trophy_hauler": true
+      },
+      "extraChecks": "Reduced-motion poses remain identical across distance/speed changes; parked capture remains empty.",
+      "captureCount": 18,
+      "script": "scripts/qa-utility-stations-v261.mjs",
+      "scriptSha256": "cd819af2a7f4e9e2706240cd94a81cace00539dad9a9d528a2bf956a7ec25dbc"
+    },
+    "retainedAttemptsNote": "Earlier single-model passes, Chromium implicit-context closure and ENOSPC retry are retained. The final script uses one explicit browser context and resets distance=137 for every model. An earlier grouped pass used a carried-over distance after reduced-motion checks; it is superseded by the final report."
+  },
+  "sourceImages": [
+    {
+      "modelId": "trophy_thief_sled",
+      "source": "art-source/mobility/utility-v261/trophy-thief-sled-r1.png",
+      "public": "/game/mobility/utility-v261/trophy-thief-sled-r1.png",
+      "sha256": "2e87ae6afc123544f86d25760a3ba1c5a13805c3b10828ed858dab7e004a9c11",
+      "sourceCopySha256": "2e87ae6afc123544f86d25760a3ba1c5a13805c3b10828ed858dab7e004a9c11",
+      "publicCopySha256": "2e87ae6afc123544f86d25760a3ba1c5a13805c3b10828ed858dab7e004a9c11"
+    },
+    {
+      "modelId": "mobile_forge",
+      "source": "art-source/mobility/utility-v261/mobile-forge-r1.png",
+      "public": "/game/mobility/utility-v261/mobile-forge-r1.png",
+      "sha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3",
+      "sourceCopySha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3",
+      "publicCopySha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3"
+    },
+    {
+      "modelId": "grand_trophy_hauler",
+      "source": "art-source/mobility/utility-v261/grand-trophy-hauler-r1.png",
+      "public": "/game/mobility/utility-v261/grand-trophy-hauler-r1.png",
+      "sha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5",
+      "sourceCopySha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5",
+      "publicCopySha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5"
+    }
+  ],
+  "visualReview": "visual-review.json",
+  "limits": [
+    "Assistant and agent composition checks are not human artistic approval.",
+    "New utility art is generated-unvalidated, original project design.",
+    "Static single view reflected for reverse heading.",
+    "Existing presentation links adjust support endpoints; independently moving mechanical pieces are not claimed.",
+    "No acquisition, simulation, new forging/loading ability, or full campaign run is claimed."
+  ],
+  "rendererFinal": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 --test-name-pattern='station|renderer|world owner|canvases' tests/homeworld-utility-stations-v261.test.mjs tests/homeworld-canopy-owner-v260.test.mjs tests/homeworld-traversal-profiles-v253.test.mjs tests/homeworld-traversal-supports-v258.test.mjs",
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "log": "final-renderer-tests.log",
+    "logSha256": "02a7435b2c99936048c1fd3857a730be06bbea56ff43dc60c31df027abb47332",
+    "note": "These checks overlap the earlier seven-test run; the counts must not be added as distinct tests."
+  },
+  "finalCodeSha256": {
+    "app/game/homeworldUtilityStationsV261.ts": "ce096a627c40180f65d13d2ac4c67cb94eba1f83109af6e3a7fe7b2c134836c9",
+    "app/game/data/homeworldUtilityStationsV261.json": "65de3a2cd3842e76ca5ec531b2b9d8a6bb3c705c592e9866f31b3a7699753f5f",
+    "app/game/homeworldTraversalRendererV231.ts": "46598a34eb945222c90c4b68c33281d47483055eb8874742b8f2b41418f540c0",
+    "app/game/homeworldTraversalRiderV246.ts": "4f0fd1716c4e53e186d91c281da4eebb704c4f9e3068c9d412793727c45dbef3",
+    "app/game/homeworldTraversalAvatarV246.ts": "f8d1ba07ac1e02f3d62213e7f2cebfa7bde209616cc5c142deb41d3ecb5c496c",
+    "app/game/homeworldTraversalGripFitV260.ts": "d20d9eaef2739360f92c4c70f5295198af94ac40826321fc07265d674cc1624c",
+    "app/game/homeworldTraversalSupportFitV258.ts": "906766b2c862e67a3528d8ff216e56e59f5a62e2c235df21e82a54cb4d177ebb",
+    "app/game/hunterMountedPose.ts": "0ee2586c0ad99b6d18d416a4788907e632892c9e6208d818b687c901e1435982",
+    "app/game/hunterRig.ts": "91663484cf9d6c683d8604aee97cf11bdef00db750856236897d19e6ce5f1b64",
+    "app/game/hunterWorldMorphologyV1.ts": "ea9969db925a4609d615289ae4d54bc25e4183533b2fdbed6d810c05c65d609c",
+    "app/game/userHunterVariants.ts": "c75fbbd90827b0cf3f19789d8f73fe63f1ce9403ed1bbdc2a2a80814035d5852"
+  },
+  "verificationSourceSha256": {
+    "tests/homeworld-utility-stations-v261.test.mjs": "50dfec389552c6eee05620cc1b643642c060fa403407c0985ff5126cfd7ac997",
+    "tests/homeworld-canopy-owner-v260.test.mjs": "0b86bd17592a650765e85878e582a17ae8a7a30c107e54b61c6c42498cf9cbc1",
+    "tests/homeworld-traversal-profiles-v253.test.mjs": "af9612180e2a6468e0eee70ada4141bb655816dea826fdc3aa70b0af13737700",
+    "tests/homeworld-traversal-supports-v258.test.mjs": "258fab3ef9f7cfc96c39aa549ab0dc8749c11ae96901294cdc5d000f9215d021",
+    "scripts/qa-utility-stations-v261.mjs": "cd819af2a7f4e9e2706240cd94a81cace00539dad9a9d528a2bf956a7ec25dbc"
+  },
+  "visualReviewSha256": "2ce5ace6a2ed7f0f0134ffe56339aed668823212d2a07e499a990194c29f830b",
+  "sourceSnapshotNote": "code-snapshot.json was captured after the main domain tests, not before them. The final browser report contains its own before/after dependency hashes; all those files were rechecked unchanged when closing this receipt.",
+  "logFormatting": {
+    "receipt": "../verification/log-formatting.json",
+    "note": "Whitespace normalization for git diff --check; exact original bytes are preserved in the named gzip archive."
+  }
+}

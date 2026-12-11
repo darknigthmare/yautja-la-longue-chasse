@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: real attached models keep their existing owner and never occupy a generic hip or back carry slot
+ok 1 - real attached models keep their existing owner and never occupy a generic hip or back carry slot
+  ---
+  duration_ms: 3.970278
+  type: 'test'
+  ...
+# Subtest: the real mounted renderer keeps exactly one attached presentation across far, near and grip passes
+ok 2 - the real mounted renderer keeps exactly one attached presentation across far, near and grip passes
+  ---
+  duration_ms: 289.031511
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1974.520911

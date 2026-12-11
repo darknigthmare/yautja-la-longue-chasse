@@ -1,0 +1,784 @@
+{
+  "method": "Nearest source-pixel alpha samples in the unanimated 256x384 rig; no source or placement modified.",
+  "rows": [
+    {
+      "morph": "classic",
+      "torsoDimensions": [
+        256,
+        384
+      ],
+      "torsoAlphaBounds": [
+        85,
+        89,
+        165,
+        202
+      ],
+      "headPlacement": [
+        88.83758,
+        11.42584,
+        96.98817,
+        96.98817
+      ],
+      "scans": [
+        {
+          "y": 86,
+          "head": [
+            120,
+            141
+          ],
+          "torso": null
+        },
+        {
+          "y": 90,
+          "head": [
+            120,
+            140
+          ],
+          "torso": null
+        },
+        {
+          "y": 94,
+          "head": [
+            120,
+            138
+          ],
+          "torso": [
+            120,
+            136
+          ]
+        },
+        {
+          "y": 98,
+          "head": [
+            124,
+            139
+          ],
+          "torso": [
+            120,
+            148
+          ]
+        },
+        {
+          "y": 102,
+          "head": [
+            134,
+            140
+          ],
+          "torso": [
+            120,
+            151
+          ]
+        },
+        {
+          "y": 106,
+          "head": null,
+          "torso": [
+            120,
+            152
+          ]
+        }
+      ]
+    },
+    {
+      "morph": "elder",
+      "torsoDimensions": [
+        256,
+        384
+      ],
+      "torsoAlphaBounds": [
+        85,
+        89,
+        166,
+        202
+      ],
+      "headPlacement": [
+        89.98429,
+        12.35368,
+        95.68223,
+        95.68223
+      ],
+      "scans": [
+        {
+          "y": 86,
+          "head": [
+            120,
+            141
+          ],
+          "torso": null
+        },
+        {
+          "y": 90,
+          "head": [
+            120,
+            140
+          ],
+          "torso": null
+        },
+        {
+          "y": 94,
+          "head": [
+            120,
+            138
+          ],
+          "torso": [
+            120,
+            136
+          ]
+        },
+        {
+          "y": 98,
+          "head": [
+            125,
+            138
+          ],
+          "torso": [
+            120,
+            148
+          ]
+        },
+        {
+          "y": 102,
+          "head": [
+            135,
+            140
+          ],
+          "torso": [
+            120,
+            152
+          ]
+        },
+        {
+          "y": 106,
+          "head": null,
+          "torso": [
+            120,
+            153
+          ]
+        }
+      ]
+    },
+    {
+      "morph": "super",
+      "torsoDimensions": [
+        256,
+        384
+      ],
+      "torsoAlphaBounds": [
+        84,
+        89,
+        170,
+        202
+      ],
+      "headPlacement": [
+        94.66194,
+        13.3172,
+        85.07095,
+        93.08848
+      ],
+      "scans": [
+        {
+          "y": 86,
+          "head": [
+            120,
+            134
+          ],
+          "torso": null
+        },
+        {
+          "y": 90,
+          "head": [
+            120,
+            132
+          ],
+          "torso": null
+        },
+        {
+          "y": 94,
+          "head": [
+            124,
+            131
+          ],
+          "torso": [
+            120,
+            136
+          ]
+        },
+        {
+          "y": 98,
+          "head": [
+            132,
+            133
+          ],
+          "torso": [
+            120,
+            148
+          ]
+        },
+        {
+          "y": 102,
+          "head": null,
+          "torso": [
+            120,
+            155
+          ]
+        },
+        {
+          "y": 106,
+          "head": null,
+          "torso": [
+            120,
+            155
+          ]
+        }
+      ]
+    },
+    {
+      "morph": "feral",
+      "torsoDimensions": [
+        256,
+        384
+      ],
+      "torsoAlphaBounds": [
+        85,
+        89,
+        166,
+        202
+      ],
+      "headPlacement": [
+        96.29784,
+        11.91847,
+        79.34276,
+        99.14309
+      ],
+      "scans": [
+        {
+          "y": 86,
+          "head": [
+            120,
+            137
+          ],
+          "torso": null
+        },
+        {
+          "y": 90,
+          "head": [
+            122,
+            136
+          ],
+          "torso": null
+        },
+        {
+          "y": 94,
+          "head": [
+            126,
+            137
+          ],
+          "torso": [
+            120,
+            136
+          ]
+        },
+        {
+          "y": 98,
+          "head": [
+            130,
+            140
+          ],
+          "torso": [
+            120,
+            148
+          ]
+        },
+        {
+          "y": 102,
+          "head": [
+            136,
+            142
+          ],
+          "torso": [
+            120,
+            152
+          ]
+        },
+        {
+          "y": 106,
+          "head": null,
+          "torso": [
+            120,
+            153
+          ]
+        }
+      ]
+    }
+  ],
+  "fragments": [
+    {
+      "sourcePoint": {
+        "x": 500,
+        "y": 1030
+      },
+      "headRgba": [
+        111,
+        107,
+        81,
+        252
+      ],
+      "rig": {
+        "x": 130.1377323269391,
+        "y": 86.39733292682926
+      },
+      "masks": [
+        {
+          "mask": "jungle",
+          "sourcePoint": {
+            "x": 470.16795304195495,
+            "y": 1150.138319663195
+          },
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "mask": "city",
+          "sourcePoint": {
+            "x": 464.8459648122361,
+            "y": 1116.2982726518987
+          },
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePoint": {
+        "x": 520,
+        "y": 1000
+      },
+      "headRgba": [
+        250,
+        228,
+        220,
+        252
+      ],
+      "rig": {
+        "x": 131.5567640200167,
+        "y": 84.26878536585366
+      },
+      "masks": [
+        {
+          "mask": "jungle",
+          "sourcePoint": {
+            "x": 491.8662332619214,
+            "y": 1117.5908990066434
+          },
+          "rgba": [
+            54,
+            44,
+            32,
+            253
+          ]
+        },
+        {
+          "mask": "city",
+          "sourcePoint": {
+            "x": 483.6609231534172,
+            "y": 1088.075834856925
+          },
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePoint": {
+        "x": 540,
+        "y": 1010
+      },
+      "headRgba": [
+        183,
+        60,
+        58,
+        253
+      ],
+      "rig": {
+        "x": 132.97579571309424,
+        "y": 84.97830121951219
+      },
+      "masks": [
+        {
+          "mask": "jungle",
+          "sourcePoint": {
+            "x": 513.5645134818874,
+            "y": 1128.4400392254938
+          },
+          "rgba": [
+            65,
+            55,
+            46,
+            253
+          ]
+        },
+        {
+          "mask": "city",
+          "sourcePoint": {
+            "x": 502.4758814945979,
+            "y": 1097.4833141219162
+          },
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "sourcePoint": {
+        "x": 490,
+        "y": 1020
+      },
+      "headRgba": [
+        95,
+        90,
+        72,
+        252
+      ],
+      "rig": {
+        "x": 129.42821648040032,
+        "y": 85.68781707317073
+      },
+      "masks": [
+        {
+          "mask": "jungle",
+          "sourcePoint": {
+            "x": 459.318812931972,
+            "y": 1139.2891794443444
+          },
+          "rgba": [
+            31,
+            20,
+            11,
+            196
+          ]
+        },
+        {
+          "mask": "city",
+          "sourcePoint": {
+            "x": 455.4384856416458,
+            "y": 1106.8907933869075
+          },
+          "rgba": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "liveIdleLayers": {
+    "method": "Actual traversal layer matrices, inverse-projected nearest source alpha; threshold32, rig grid0.25px.",
+    "rows": [
+      {
+        "morph": "classic",
+        "headMatrix": {
+          "a": 0.9999904349005728,
+          "b": 0.0043737978192047704,
+          "c": -0.0043737978192047704,
+          "d": 0.9999904349005728,
+          "e": 1.7808565546301338,
+          "f": 0.5274288244009853
+        },
+        "torsoMatrix": {
+          "a": 0.9999139152030452,
+          "b": 0.013121058772726851,
+          "c": -0.013121058772726851,
+          "d": 0.9999139152030452,
+          "e": 2.622023464985915,
+          "f": -0.6286875111523216
+        },
+        "headClip": null,
+        "overlap": {
+          "sampleStep": 0.25,
+          "samples": 2365,
+          "approxRigArea": 147.8125,
+          "bounds": {
+            "x0": 115.5,
+            "y0": 93,
+            "x1": 143,
+            "y1": 104
+          }
+        },
+        "points": [
+          {
+            "x": 140,
+            "y": 92,
+            "headAlpha": 253,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 145,
+            "y": 94,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 148,
+            "y": 96,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 150,
+            "y": 98,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          }
+        ]
+      },
+      {
+        "morph": "elder",
+        "headMatrix": {
+          "a": 0.9999904349005728,
+          "b": 0.0043737978192047704,
+          "c": -0.0043737978192047704,
+          "d": 0.9999904349005728,
+          "e": 1.7808565546301338,
+          "f": 0.5274288244009853
+        },
+        "torsoMatrix": {
+          "a": 0.9999139152030452,
+          "b": 0.013121058772726851,
+          "c": -0.013121058772726851,
+          "d": 0.9999139152030452,
+          "e": 2.622023464985915,
+          "f": -0.6286875111523216
+        },
+        "headClip": null,
+        "overlap": {
+          "sampleStep": 0.25,
+          "samples": 2297,
+          "approxRigArea": 143.5625,
+          "bounds": {
+            "x0": 114.25,
+            "y0": 92,
+            "x1": 142.25,
+            "y1": 104
+          }
+        },
+        "points": [
+          {
+            "x": 140,
+            "y": 92,
+            "headAlpha": 253,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 145,
+            "y": 94,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 148,
+            "y": 96,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 150,
+            "y": 98,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          }
+        ]
+      },
+      {
+        "morph": "super",
+        "headMatrix": {
+          "a": 0.9999904349005728,
+          "b": 0.0043737978192047704,
+          "c": -0.0043737978192047704,
+          "d": 0.9999904349005728,
+          "e": 1.7808565546301338,
+          "f": 0.5274288244009853
+        },
+        "torsoMatrix": {
+          "a": 0.9999139152030452,
+          "b": 0.013121058772726851,
+          "c": -0.013121058772726851,
+          "d": 0.9999139152030452,
+          "e": 2.622023464985915,
+          "f": -0.6286875111523216
+        },
+        "headClip": null,
+        "overlap": {
+          "sampleStep": 0.25,
+          "samples": 497,
+          "approxRigArea": 31.0625,
+          "bounds": {
+            "x0": 121.75,
+            "y0": 93,
+            "x1": 136.25,
+            "y1": 100.75
+          }
+        },
+        "points": [
+          {
+            "x": 140,
+            "y": 92,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 145,
+            "y": 94,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 148,
+            "y": 96,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 150,
+            "y": 98,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          }
+        ]
+      },
+      {
+        "morph": "feral",
+        "headMatrix": {
+          "a": 0.9999904349005728,
+          "b": 0.0043737978192047704,
+          "c": -0.0043737978192047704,
+          "d": 0.9999904349005728,
+          "e": 1.7808565546301338,
+          "f": 0.5274288244009853
+        },
+        "torsoMatrix": {
+          "a": 0.9999139152030452,
+          "b": 0.013121058772726851,
+          "c": -0.013121058772726851,
+          "d": 0.9999139152030452,
+          "e": 2.622023464985915,
+          "f": -0.6286875111523216
+        },
+        "headClip": null,
+        "overlap": {
+          "sampleStep": 0.25,
+          "samples": 1613,
+          "approxRigArea": 100.8125,
+          "bounds": {
+            "x0": 126.75,
+            "y0": 93.25,
+            "x1": 147.25,
+            "y1": 104
+          }
+        },
+        "points": [
+          {
+            "x": 140,
+            "y": 92,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 145,
+            "y": 94,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 148,
+            "y": 96,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          },
+          {
+            "x": 150,
+            "y": 98,
+            "headAlpha": 0,
+            "torsoAlpha": 0,
+            "maskAlpha": 0
+          }
+        ]
+      }
+    ]
+  },
+  "sourceSha256": [
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/super-reference.webp",
+      "sha256": "bc2e6a696fa9278a1780206edc67906450ab10cb48b4dd1269d3bfe4f9a7df15"
+    },
+    {
+      "path": "public/game/sprites/v62/masks/jungle.png",
+      "sha256": "8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709"
+    },
+    {
+      "path": "public/game/sprites/v62/masks/city.png",
+      "sha256": "012836522b6e78090d272d26cc452c61050df6d3cb71148862b26959a608ca12"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "sha256": "be437baf62b45a8485339d746537316a82ea6a06a37953d5e20577d0801c0206"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/elder-reference.webp",
+      "sha256": "10d157b53786b42ca0a1823a5ea81fed03a726b05e1623a5a09394af5f5c0ab4"
+    },
+    {
+      "path": "public/game/customisation/biomasks/rig-heads/feral-reference.webp",
+      "sha256": "0526c823f8636ff8b7c668125d03c7aeb7236e38c792b0b9e657332609ad0ca2"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+      "sha256": "a7e6741ff184bde8af00b25867c675b1c10835935004f32308dc049c5f50297e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/elder/parts/torso.webp",
+      "sha256": "15c7303dbd9ad9b9b0b34e264b984f47b77a55078be670f126533cb7372fcd28"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/super/parts/torso.webp",
+      "sha256": "0613a4b390845add9c1c555e9a748b5e4ded352598bd871d1a7ac0be79b8ce3e"
+    },
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/feral/parts/torso.webp",
+      "sha256": "2c08496ebd901bc89ceff6fca8dafcecae992891d1131973d281dd8af2e22636"
+    }
+  ],
+  "review": "Assisted pixel diagnosis; source pixels and runtime placements unchanged; no artistic validation."
+}

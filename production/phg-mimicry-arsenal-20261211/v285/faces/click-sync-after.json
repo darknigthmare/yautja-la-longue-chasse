@@ -1,0 +1,103 @@
+{
+  "scope": "After correction. Controlled immutable synthetic receipt, production face functions and authored sound data; no browser playback or film fidelity claim.",
+  "createdAt": "2026-12-11T10:41:01.697Z",
+  "sourceSha256": {
+    "app/game/facialMixerV269.ts": "e5329dafa0fa4d3099561d344e987f9b2837dcf27669fe387a686d13a3e84934",
+    "app/game/huntFacePerformance.ts": "8ae80fc3bc5eb6cd8f0c694824267bb18c152a4487c0a89b2805b4a7ec8f916d",
+    "app/game/systems/yautjaVocalAudio.ts": "d030e28efc476700ecb2b23dd5ea14a661f6bd14662505fa90bbede49e4526ca",
+    "app/game/systems/yautjaVocalTimingV285.ts": "d4e42eecdfdbe98f5c6086d4c85e215ed10e40a6fefca96aed7580f312103cee",
+    "tests/yautja-click-articulation-v285.test.mjs": "f2c47d1c166bbef1a9b117fc9217c551e75494080d2c1fa5a11b4481adeaec2c",
+    "tests/browser/yautja-click-articulation-v285.fixture.ts": "54c991330f32f3603a981505f1ee4b0b47720c16840de36964db3e455f547319",
+    "scripts/qa-yautja-click-articulation-v285.mjs": "f9d5432f3edf9bed1f1f9a93756ac74dd0f77a8a839716693ca2386838e77e99"
+  },
+  "samples": [
+    {
+      "age": 0.018,
+      "audioLayerActive": true,
+      "jawOpen": 0.37861334418888665,
+      "mandibles": {
+        "upperLeft": -0.0805356788674479,
+        "upperRight": 0.0710074565783717,
+        "lowerLeft": 0.11211703670269213,
+        "lowerRight": -0.10354587282957588
+      }
+    },
+    {
+      "age": 0.13,
+      "audioLayerActive": false,
+      "jawOpen": 0,
+      "mandibles": {
+        "upperLeft": 0,
+        "upperRight": 0,
+        "lowerLeft": 0,
+        "lowerRight": 0
+      }
+    },
+    {
+      "age": 0.178,
+      "audioLayerActive": true,
+      "jawOpen": 0.38,
+      "mandibles": {
+        "upperLeft": -0.08690475582269226,
+        "upperRight": 0.06577188758899272,
+        "lowerLeft": 0.10385034882472534,
+        "lowerRight": -0.11173468605774721
+      }
+    },
+    {
+      "age": 0.32,
+      "audioLayerActive": false,
+      "jawOpen": 0,
+      "mandibles": {
+        "upperLeft": 0,
+        "upperRight": 0,
+        "lowerLeft": 0,
+        "lowerRight": 0
+      }
+    },
+    {
+      "age": 0.388,
+      "audioLayerActive": true,
+      "jawOpen": 0.3786133441888866,
+      "mandibles": {
+        "upperLeft": -0.07977774414163608,
+        "upperRight": 0.07169320704458235,
+        "lowerLeft": 0.11319980059670896,
+        "lowerRight": -0.10257138532496068
+      }
+    },
+    {
+      "age": 0.54,
+      "audioLayerActive": false,
+      "jawOpen": 0,
+      "mandibles": {
+        "upperLeft": 0,
+        "upperRight": 0,
+        "lowerLeft": 0,
+        "lowerRight": 0
+      }
+    },
+    {
+      "age": 0.688,
+      "audioLayerActive": true,
+      "jawOpen": 0.38,
+      "mandibles": {
+        "upperLeft": -0.07475320853021045,
+        "upperRight": 0.07676614466314292,
+        "lowerLeft": 0.12120970209969933,
+        "lowerRight": -0.09611126811027058
+      }
+    },
+    {
+      "age": 0.85,
+      "audioLayerActive": false,
+      "jawOpen": 0,
+      "mandibles": {
+        "upperLeft": 0,
+        "upperRight": 0,
+        "lowerLeft": 0,
+        "lowerRight": 0
+      }
+    }
+  ]
+}

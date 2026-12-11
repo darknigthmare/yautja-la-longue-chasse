@@ -9,18 +9,20 @@ import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlight
 import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
 import { isShipId } from "./shipCatalogue";
 import { STATION_SHOP_V6, SPACE_STATION_PORTS_V6, stationPortSpecV6 } from "./systems/spaceStationPortV6";
+import { stationLocationV3 } from './systems/spaceStationOpsV3';
 import type { SpaceRoutesActionV159, SpaceRoutesResultV159, SpaceRoutesStateV159 } from "./systems/spaceRoutesV159";
 import type { GearId, UpgradeLevel } from "./types";
 import styles from "./SpaceStationPortV6.module.css";
 
 export default function SpaceStationPortV6({
   displayedSystemId, routes, shipId, disabled, flightPosition, aspect,
-  confirmedYear, marks, unlockedGearIds, gearUpgrades,
+  confirmedYear, marks, unlockedGearIds, gearUpgrades, elapsedGameMs,
   onAction, onApproach,
 }:{
   displayedSystemId:string|null; routes:SpaceRoutesStateV159;
   shipId:string|null; disabled:boolean; flightPosition:GalaxyFlightPoint;
   aspect:number; confirmedYear:number|null; marks:number;
+  elapsedGameMs?:number;
   unlockedGearIds:readonly GearId[];
   gearUpgrades:Readonly<Record<GearId,UpgradeLevel>>;
   onAction:(action:SpaceRoutesActionV159)=>SpaceRoutesResultV159;
@@ -126,8 +128,7 @@ export default function SpaceStationPortV6({
       <p>Une coque acquise, les trois observations et une approche réelle sont obligatoires.</p></div></div>
     <div className={styles.portList}>
       {ports.map(port=>{
-        const station=GALAXY_SYSTEM_REGISTRY.find(system=>system.id===displayedSystemId)
-          ?.bodies.find(body=>body.id===port.stationId);
+        const station=stationLocationV3(port.stationId,elapsedGameMs)?.station;
         const recon=routes.stationReconV3?.find(entry=>entry.stationId===port.stationId);
         const near=!!station&&isGalaxyFlightNear(
           galaxyFlightPointFromMapPosition(flightPosition,aspect),

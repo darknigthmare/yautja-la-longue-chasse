@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "method": "opaque-pixel-weighted-clusters-v2",
-  "sourceCatalogueSha256": "b469490b5aaf33bc1e6c70921b9f67e6f03128f2c3b966c28035094462551e12",
+  "sourceCatalogueSha256": "9a5a895a520c7435ba6b588c22bd0e6257eefa5a56a5d32337d9bcf12275bf9d",
   "sourceLabelCatalogueSha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24",
   "sampler": {
     "path": "scripts/build-yautja-color-library.py",
@@ -10,8 +10,8 @@
   "palettes": 242,
   "modelPaletteCount": 235,
   "accessoryPaletteCount": 7,
-  "sampleCount": 257,
-  "sourceAssetCount": 255,
+  "sampleCount": 260,
+  "sourceAssetCount": 258,
   "samples": [
     {
       "paletteId": "arsenal-ahab-engineer-gun",
@@ -3713,7 +3713,10 @@
       ],
       "sourceUrls": [
         "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
-        "https://forum.predator.illfonic.com/uploads/default/original/3X/6/9/69972c2add7580387c04a3dcb41f398ce0880efe.jpeg"
+        "https://forum.predator.illfonic.com/uploads/default/original/3X/6/9/69972c2add7580387c04a3dcb41f398ce0880efe.jpeg",
+        "https://store.steampowered.com/app/3228980/Predator_Hunting_Grounds_Exalted_Predator/",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228980/b05f6a663c9a83d08bafecca950bb2e149e70b21/ss_b05f6a663c9a83d08bafecca950bb2e149e70b21.1920x1080.jpg?t=1764096297",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3228980/c0dd5cd08eea3e532991e076570ae04da88dafa0/ss_c0dd5cd08eea3e532991e076570ae04da88dafa0.1920x1080.jpg?t=1764096297"
       ],
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
@@ -3945,6 +3948,28 @@
     },
     {
       "paletteId": "arsenal-war-club-phg",
+      "sampleId": "war-club-phg-v280",
+      "modelId": "war-club-phg",
+      "assetId": "war-club-phg-v280",
+      "path": "/assets/produced-arsenal/war-club-phg-v280.png",
+      "sha256": "90a471ef2149c5028bcbf6751b6a681a49a70db30a56aed8f63cedf3f58ef381",
+      "bytes": 1105098,
+      "width": 1774,
+      "height": 887,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "phg-war-club-ophion-primary-v280"
+      ],
+      "sourceUrls": [
+        "https://ophionstudios.artstation.com/projects/ob43oB",
+        "https://cdnb.artstation.com/p/assets/images/images/077/425/359/4k/ophion-studios-warclub-thecnical-01.jpg?1719414771"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-war-club-phg",
       "sampleId": "war-club-phg",
       "modelId": "war-club-phg",
       "assetId": "war-club-phg",
@@ -3953,8 +3978,8 @@
       "bytes": 1194521,
       "width": 2172,
       "height": 724,
-      "role": "main",
-      "state": "default",
+      "role": "retained-revision",
+      "state": "superseded",
       "referenceIds": [
         "war-club-phg-reference"
       ],
@@ -3964,7 +3989,8 @@
         "https://forum.predator.illfonic.com/uploads/default/original/3X/1/8/1882961560baf1624afc73d89f26baa388068229.jpeg"
       ],
       "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
+      "canonicalFidelity": "not-certified-1-to-1",
+      "retainedForAssetId": "war-club-phg-v280"
     },
     {
       "paletteId": "arsenal-wolf-chain-whip-avpr",
@@ -4995,6 +5021,29 @@
     },
     {
       "paletteId": "arsenal-elder-sword-phg",
+      "sampleId": "elder-sword-phg-v280",
+      "modelId": "elder-sword-phg",
+      "assetId": "elder-sword-phg-v280",
+      "path": "/assets/produced-arsenal/elder-sword-phg-v280.png",
+      "sha256": "259750797d8e0ffef7e560f9b6a6aa2a7c5b4a62ce1b5078acde4ef77e04d138",
+      "bytes": 626248,
+      "width": 2172,
+      "height": 724,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "phg-elder-sword-musaab-shukri-primary-v280"
+      ],
+      "sourceUrls": [
+        "https://musaabalazawi.artstation.com/projects/e0OBaG",
+        "https://cdnb.artstation.com/p/assets/images/images/026/597/555/large/musaab-shukri-1.jpg?1589212806",
+        "https://cdnb.artstation.com/p/assets/images/images/026/597/779/large/musaab-shukri-2.jpg?1589213185"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-elder-sword-phg",
       "sampleId": "elder-sword-phg",
       "modelId": "elder-sword-phg",
       "assetId": "elder-sword-phg",
@@ -5003,8 +5052,8 @@
       "bytes": 746180,
       "width": 2172,
       "height": 724,
-      "role": "main",
-      "state": "default",
+      "role": "retained-revision",
+      "state": "superseded",
       "referenceIds": [
         "v275-elder-sword-phg-reference"
       ],
@@ -5012,7 +5061,8 @@
         "https://forum.predator.illfonic.com/uploads/default/original/2X/f/f357dab2e35247f0b5984b675ccb8939436bab0b.png"
       ],
       "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
+      "canonicalFidelity": "not-certified-1-to-1",
+      "retainedForAssetId": "elder-sword-phg-v280"
     },
     {
       "paletteId": "arsenal-city-wrist-launcher-phg",
@@ -5058,6 +5108,30 @@
     },
     {
       "paletteId": "arsenal-feral-crossbolt-gun-phg",
+      "sampleId": "feral-crossbolt-gun-phg-v280",
+      "modelId": "feral-crossbolt-gun-phg",
+      "assetId": "feral-crossbolt-gun-phg-v280",
+      "path": "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+      "sha256": "d12932916f1fe79fa17d402deedb8767c7065cfa0506e48da4f9b560bfb78fd4",
+      "bytes": 913133,
+      "width": 2172,
+      "height": 724,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "phg-feral-crossbolt-official-v280"
+      ],
+      "sourceUrls": [
+        "https://store.steampowered.com/app/3189160/Predator_Hunting_Grounds_Feral_Predator/",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_7798b489ba651877473e4dd6cb0df44cfa6868c2.1920x1080.jpg?t=1764096521",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_ad282e3c37b7edaf1bf4ec8c4005d8839b8e502d.1920x1080.jpg?t=1764096521",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3189160/ss_54e75ac6e8eb37c3a8181a31fadab44e82dbb8a9.1920x1080.jpg?t=1764096521"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-feral-crossbolt-gun-phg",
       "sampleId": "feral-crossbolt-gun-phg",
       "modelId": "feral-crossbolt-gun-phg",
       "assetId": "feral-crossbolt-gun-phg",
@@ -5066,8 +5140,8 @@
       "bytes": 1059562,
       "width": 2172,
       "height": 724,
-      "role": "main",
-      "state": "default",
+      "role": "retained-revision",
+      "state": "superseded",
       "referenceIds": [
         "v275-feral-crossbolt-gun-phg-reference"
       ],
@@ -5075,7 +5149,8 @@
         "https://forum.predator.illfonic.com/uploads/default/original/3X/7/6/76d1b2b8944eddf7bbf1e15b84e1db82dbfed04e.jpeg"
       ],
       "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
+      "canonicalFidelity": "not-certified-1-to-1",
+      "retainedForAssetId": "feral-crossbolt-gun-phg-v280"
     },
     {
       "paletteId": "arsenal-accessory-city-plasmacaster-effect",

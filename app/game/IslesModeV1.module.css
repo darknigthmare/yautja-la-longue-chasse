@@ -138,16 +138,45 @@
 .cards .mapNote { font-size: .85rem; color: #a9bab1; }
 
 /* Shared field actions, kept above the WebGL canvas and usable by keyboard or touch. */
-.fieldControls{display:flex;flex-wrap:wrap;gap:.3rem;max-width:min(760px,68vw);margin:.5rem 0;pointer-events:auto}
+.fieldControls{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.3rem;max-width:min(760px,68vw);margin:.5rem 0;pointer-events:auto}
 .fieldControls button,.fieldControls summary,.touchMove button{min-height:36px;border:1px solid #536957;background:#111e1ce8;color:#e3efdb;border-radius:4px;padding:.35rem .6rem;font:inherit;font-size:.72rem;touch-action:none}
 .fieldControls button:focus-visible,.fieldControls summary:focus-visible,.touchMove button:focus-visible{outline:2px solid #ceec9e;outline-offset:2px}
 .fieldControls button:disabled,.touchMove button:disabled{opacity:.42}
 .fieldControls details{position:relative}
+.fieldControls details[data-isles-biomask-panel]{flex-basis:100%}
+.fieldControls details[data-isles-biomask-panel] p{margin:.45rem 0}
 .fieldControls details[open]{background:#10201e;padding:.3rem;border:1px solid #536957;border-radius:4px}
 .touchMove{display:none;pointer-events:auto;gap:.3rem}
 .pauseOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;background:#07110ee8;color:#eff4e8;z-index:45;padding:1.5rem;text-align:center}
 .pauseOverlay h2{font-size:clamp(1.3rem,3vw,2rem);margin:0}
 .pauseOverlay button{padding:.75rem 1.2rem;background:#d1e9ab;color:#162219;border:1px solid #e3f1cd;border-radius:4px;font:inherit}
+.fpsOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.presentationControls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.presentationControls button[aria-pressed=true]{outline:2px solid #ff7259;outline-offset:3px}
+.fpsLookControls{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:min(440px,calc(100% - 24px));font-size:11px}
+.fpsLookControls button{border:1px solid #b0bca5;border-radius:3px;background:#17241de8;color:#f0f3e7;padding:5px 7px;font:inherit;touch-action:none}
+.fpsLookControls span{width:100%;text-align:center;background:#101b15a8;padding:3px 5px}
+.play[data-isles-presentation^=fps] .canvas{cursor:crosshair}
+.play[data-isles-presentation^=fps] .labels{display:none}
+.play[data-isles-presentation^=fps] .status,.play[data-isles-presentation^=fps] .team{z-index:4;top:125px;max-height:24vh;overflow:auto;width:min(220px,29vw);font-size:11px;gap:3px;padding:7px}
+.play[data-isles-presentation^=fps] .footer{z-index:4;max-height:110px;overflow:auto}
+.play[data-isles-presentation^=fps] .fieldControls{max-height:48px;overflow:auto;flex-wrap:nowrap;white-space:nowrap;pointer-events:auto}
+.play[data-isles-presentation^=fps] .fieldControls>button{flex-shrink:0}
+.nativeDetails>summary{display:none}
+.fpsNativeDetails,.fpsObjectiveDetails{position:absolute;top:370px;z-index:8;max-width:calc(50% - 18px);font-size:11px}
+.fpsNativeDetails{left:12px}.fpsObjectiveDetails{right:12px}
+.fpsNativeDetails>summary,.fpsObjectiveDetails>summary{cursor:pointer;background:#14251de8;color:#e8efdf;border:1px solid #6c8065;border-radius:4px;padding:5px 7px}
+.play[data-isles-presentation^=fps] .fpsNativeDetails>.status,.play[data-isles-presentation^=fps] .fpsObjectiveDetails>.team{position:static;inset:auto;width:min(300px,calc(100vw - 28px));max-height:24vh;margin-top:4px}
+.fpsNotice{position:absolute;top:415px;left:12px;max-width:min(330px,calc(100% - 24px));z-index:5;font-size:12px;background:#102019b0;margin:0;padding:5px 7px;pointer-events:none}
+.play[data-isles-photo=true] :is(.fpsOverlay,.fpsLookControls,.fpsNativeDetails,.fpsObjectiveDetails,.fpsNotice){display:none}
+@media(max-width:600px){
+  .fpsLookControls{top:68px;width:calc(100% - 16px);max-width:none;gap:3px}
+  .fpsLookControls button{padding:5px;font-size:10px}
+  .play[data-isles-presentation^=fps] .status,.play[data-isles-presentation^=fps] .team{top:144px;width:calc(50% - 18px);max-height:20vh;font-size:10px;padding:5px}
+  .play[data-isles-presentation^=fps] .footer{max-height:100px;bottom:4px}
+  .fpsNativeDetails,.fpsObjectiveDetails{top:300px;font-size:10px}
+  .fpsNotice{top:338px;font-size:11px}
+}
 @media (pointer:coarse),(max-width:760px){.touchMove{display:flex}.fieldControls{max-width:100%;max-height:124px;overflow:auto;gap:.25rem}.fieldControls button{min-height:40px}.touchMove button{min-width:42px;min-height:42px}.keys{display:none}}
 
 @media(max-width:720px){.status{max-height:24svh;width:min(200px,55vw)}.team{max-height:16svh}.footer{max-height:35svh;overflow:auto}.prompts{max-height:12svh;overflow:auto}.fieldControls{max-height:98px;margin:.2rem 0}.touchMove{position:sticky;bottom:0;background:#0b100de8;padding:.15rem 0}}

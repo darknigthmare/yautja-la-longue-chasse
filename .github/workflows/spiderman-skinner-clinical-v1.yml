@@ -1,0 +1,232 @@
+name: Spider-Man Skinner V1 — atlas, clinical and Earth continuity
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/game/**'
+      - 'tests/**'
+      - 'scripts/qa-spiderman-skinner-clinical-v1.mjs'
+      - 'scripts/materialize-spiderman-skinner-v1.mjs'
+      - 'scripts/homeworld-qa-model-v64.mjs'
+      - 'scripts/lib/**'
+      - 'public/assets/comics/spiderman-skinner/**'
+      - 'public/assets/produced-arsenal/spiderman-*.png'
+      - 'public/**/manifest.json'
+      - 'content/the-pit/les-masques-brises/*.json'
+      - 'package*.json'
+      - '.github/workflows/spiderman-skinner-clinical-v1.yml'
+  push:
+    branches: [main, integration/three-workstreams-20261211]
+    paths:
+      - 'app/game/**'
+      - 'tests/**'
+      - 'scripts/qa-spiderman-skinner-clinical-v1.mjs'
+      - 'scripts/materialize-spiderman-skinner-v1.mjs'
+      - 'scripts/homeworld-qa-model-v64.mjs'
+      - 'scripts/lib/**'
+      - 'public/assets/comics/spiderman-skinner/**'
+      - 'public/assets/produced-arsenal/spiderman-*.png'
+      - 'public/**/manifest.json'
+      - 'content/the-pit/les-masques-brises/*.json'
+      - 'package*.json'
+      - '.github/workflows/spiderman-skinner-clinical-v1.yml'
+permissions:
+  contents: read
+concurrency:
+  group: skinner-clinical-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-atlas-clinical-earth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CI: '1'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=3072'
+      GOMEMLIMIT: '1GiB'
+      QA_SKINNER_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Initialize unsuccessful evidence before setup
+        run: |
+          printf 'YAUTJA_SKINNER_CLINICAL_QA_OUTPUT=%s/spiderman-skinner-clinical-v1\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ['RUNNER_TEMP']) / 'spiderman-skinner-clinical-v1'
+          out.mkdir(parents=True, exist_ok=True)
+          (out / 'SPIDERMAN_SKINNER_CLINICAL_RECEIPT.json').write_text(json.dumps({
+              'passed': False, 'error': 'Browser observation has not completed.',
+              'source': None, 'tests': [], 'captures': [], 'workingSources': [], 'assets': [],
+              'runtimeErrors': [], 'consoleErrors': [], 'failedRequests': [], 'unavailableAssets': []}, indent=2) + '\n')
+          (out / 'ci-context.json').write_text(json.dumps({
+              'expectedHead': os.environ['QA_SKINNER_SOURCE_SHA'], 'runId': os.environ['GITHUB_RUN_ID'],
+              'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'], 'artStatus': 'generated-unvalidated',
+              'scope': 'Declared fixture with production renderers and native transactions. No new Earth trauma or human 1:1 approval.'}, indent=2) + '\n')
+          PY
+      - name: Check out the exact source and its static inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/spiderman-skinner-clinical-v1.yml
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /app/
+            /desktop/LocalLink.tsx
+            /tests/
+            /scripts/lib/
+            /scripts/qa-spiderman-skinner-clinical-v1.mjs
+            /scripts/materialize-spiderman-skinner-v1.mjs
+            /scripts/homeworld-qa-model-v64.mjs
+            /content/the-pit/les-masques-brises/*.json
+            /public/**/manifest.json
+      - name: Bind exact checkout and materialize declared artwork
+        env:
+          QA_SKINNER_GIT_READ_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$QA_SKINNER_SOURCE_SHA"
+          skinner_git_auth="$(printf 'x-access-token:%s' "$QA_SKINNER_GIT_READ_TOKEN" | base64 -w 0)"
+          printf '::add-mask::%s\n' "$skinner_git_auth"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $skinner_git_auth"
+          export GIT_TERMINAL_PROMPT=0
+          unset QA_SKINNER_GIT_READ_TOKEN skinner_git_auth
+          node scripts/materialize-spiderman-skinner-v1.mjs 2>&1 | tee "$YAUTJA_SKINNER_CLINICAL_QA_OUTPUT/materialization.log"
+      - name: Use Node 24
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies without desktop downloads
+        timeout-minutes: 8
+        run: npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee "$YAUTJA_SKINNER_CLINICAL_QA_OUTPUT/dependencies.log"
+      - name: Install and explicitly select pinned Chromium
+        timeout-minutes: 10
+        run: |
+          node node_modules/playwright-core/cli.js install --with-deps chromium 2>&1 | tee "$YAUTJA_SKINNER_CLINICAL_QA_OUTPUT/chromium-install.log"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { appendFileSync, existsSync, writeFileSync } from 'node:fs';
+          import { createRequire } from 'node:module';
+          import { chromium } from 'playwright-core';
+          const executablePath = chromium.executablePath();
+          assert.ok(existsSync(executablePath), 'Pinned Chromium is required, not an optional skip.');
+          appendFileSync(process.env.GITHUB_ENV, `CHROMIUM_PATH=${executablePath}\n`);
+          const require = createRequire(import.meta.url);
+          writeFileSync(process.env.YAUTJA_SKINNER_CLINICAL_QA_OUTPUT + '/browser-runtime.json', JSON.stringify({
+            executablePath, node: process.version, playwright: require('playwright-core/package.json').version}, null, 2) + '\n');
+          JS
+      - name: Check anatomy, masks, electricity and durable Earth settlement
+        id: domains
+        timeout-minutes: 8
+        run: |
+          set +e
+          node --test --test-concurrency=1 --test-reporter=tap \
+            tests/spiderman-skinner-clinical-atlas-v1.test.mjs tests/spiderman-skinner-sprites-v1.test.mjs \
+            tests/earth-power-grid-v1.test.mjs tests/earth-new-york-skinner-v1.test.mjs \
+            tests/comics-skinner-scene-v1.test.mjs tests/skinner-trophy-presentation-v1.test.mjs \
+            tests/earth-realtime-transaction-v1.test.mjs tests/earth-realtime-resume-v1.test.mjs \
+            tests/earth-realtime-v1.test.mjs tests/earth-okavango-v171.test.mjs \
+            2>&1 | tee "$YAUTJA_SKINNER_CLINICAL_QA_OUTPUT/domain-tests.log"
+          skinner_status=("${PIPESTATUS[@]}")
+          printf '%s\n' "${skinner_status[0]}" > "$YAUTJA_SKINNER_CLINICAL_QA_OUTPUT/domain-exit-code.txt"
+          if [ "${skinner_status[0]}" -ne 0 ]; then exit "${skinner_status[0]}"; fi
+          exit "${skinner_status[1]}"
+      - name: Observe five configurations, clinical writes and native ground masks
+        id: browser
+        timeout-minutes: 12
+        env:
+          QA_SKINNER_GIT_READ_TOKEN: ${{ github.token }}
+        run: |
+          skinner_git_auth="$(printf 'x-access-token:%s' "$QA_SKINNER_GIT_READ_TOKEN" | base64 -w 0)"
+          printf '::add-mask::%s\n' "$skinner_git_auth"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $skinner_git_auth"
+          export GIT_TERMINAL_PROMPT=0
+          unset QA_SKINNER_GIT_READ_TOKEN skinner_git_auth
+          set +e
+          timeout --signal=TERM --kill-after=30s 10m node scripts/qa-spiderman-skinner-clinical-v1.mjs \
+            2>&1 | tee "$YAUTJA_SKINNER_CLINICAL_QA_OUTPUT/browser.log"
+          skinner_status=("${PIPESTATUS[@]}")
+          printf '%s\n' "${skinner_status[0]}" > "$YAUTJA_SKINNER_CLINICAL_QA_OUTPUT/browser-exit-code.txt"
+          if [ "${skinner_status[0]}" -ne 0 ]; then exit "${skinner_status[0]}"; fi
+          exit "${skinner_status[1]}"
+      - name: Require complete source-bound observations and seven actual captures
+        if: always()
+        env:
+          QA_DOMAIN_OUTCOME: ${{ steps.domains.outcome }}
+          QA_BROWSER_OUTCOME: ${{ steps.browser.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+          out = Path(os.environ['YAUTJA_SKINNER_CLINICAL_QA_OUTPUT'])
+          result = {'passed': False, 'expectedHead': os.environ['QA_SKINNER_SOURCE_SHA']}
+          try:
+              report = json.loads((out / 'SPIDERMAN_SKINNER_CLINICAL_RECEIPT.json').read_text())
+              context = json.loads((out / 'ci-context.json').read_text())
+              material = json.loads((out / 'source-materialization.json').read_text())
+              assert os.environ['QA_DOMAIN_OUTCOME'] == os.environ['QA_BROWSER_OUTCOME'] == 'success'
+              assert (out / 'domain-exit-code.txt').read_text().strip() == (out / 'browser-exit-code.txt').read_text().strip() == '0'
+              log = (out / 'domain-tests.log').read_text()
+              summary = {k: int(v) for k,v in re.findall(r'^# (tests|pass|fail|cancelled|skipped|todo) (\d+)\s*$', log, re.M)}
+              assert summary['tests'] == summary['pass'] == 76, summary
+              assert all(summary[k] == 0 for k in ['fail','cancelled','skipped','todo']), summary
+              expected = os.environ['QA_SKINNER_SOURCE_SHA']
+              assert report['source'] == context['expectedHead'] == material['sourceCommit'] == expected
+              assert subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip() == expected
+              assert report['runId'] == context['runId'] == os.environ['GITHUB_RUN_ID']
+              assert report['runAttempt'] == context['runAttempt'] == os.environ['GITHUB_RUN_ATTEMPT']
+              assert report['passed'] is True and not report.get('error')
+              assert all(report[k] == [] for k in ['runtimeErrors','consoleErrors','failedRequests','unavailableAssets'])
+              assert len(report['tests']) == 9 and all(t['passed'] is True for t in report['tests'])
+              ids = ['spiderman-hunter-01','spiderman-hunter-02','spiderman-hunter-03','spiderman-skinner','spiderman-skinner-rat-outfit']
+              captures = {c['file']: c for c in report['captures']}
+              assert set(captures) == {i+'.png' for i in ids} | {'ground-mask-'+i+'.png' for i in ids[:2]}
+              for name, capture in captures.items():
+                  raw = (out / name).read_bytes()
+                  assert raw.startswith(b'\x89PNG\r\n\x1a\n') and hashlib.sha256(raw).hexdigest() == capture['sha256']
+              assert report['workingSources'] and report['assets'] and material['entries']
+              tree = {}
+              for row in subprocess.check_output(['git','ls-tree','-r','-z','--full-tree',expected]).split(b'\0'):
+                  if not row: continue
+                  metadata, name = row.split(b'\t', 1)
+                  mode, kind, blob = metadata.decode().split(' ')
+                  tree[name.decode()] = (mode, kind, blob)
+              for entry in report['workingSources']:
+                  raw = Path(entry['path']).read_bytes()
+                  assert hashlib.sha256(raw).hexdigest() == entry['sha256'], entry['path']
+                  blob = hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+                  mode, kind, expected_blob = tree[entry['path']]
+                  assert kind == 'blob' and mode in ['100644','100755']
+                  assert blob == entry['gitBlob'] == expected_blob, entry['path']
+              for entry in report['assets'] + material['entries']:
+                  exact = subprocess.check_output(['git','rev-parse',expected+':'+entry['path']], text=True).strip()
+                  assert exact == entry['gitBlob'], entry['path']
+                  raw = subprocess.check_output(['git','cat-file','blob',exact])
+                  assert len(raw) == entry['bytes'] and hashlib.sha256(raw).hexdigest() == entry['sha256'], entry['path']
+              result.update(passed=True, tests=summary, observations=len(report['tests']), captures=len(captures), source=expected)
+          except Exception as error:
+              result['error'] = str(error)
+          finally:
+              (out / 'ci-verdict.json').write_text(json.dumps(result, indent=2) + '\n')
+          if not result['passed']: raise SystemExit(result.get('error','Incomplete observations'))
+          PY
+      - name: Preserve exact logs, hashes and browser captures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: spiderman-skinner-clinical-v1-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: ${{ env.YAUTJA_SKINNER_CLINICAL_QA_OUTPUT }}
+          if-no-files-found: error
+          retention-days: 14

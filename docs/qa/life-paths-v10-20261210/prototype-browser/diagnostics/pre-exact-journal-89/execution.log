@@ -1,0 +1,3 @@
+{"phase":"desktop","checks":30,"revision":118,"ticks":106}
+{"phase":"mobile","checks":75,"revision":125,"ticks":113}
+{"status":"passed","checks":89,"captures":4,"output":"/tmp/yautja-v10-search-browser-chunked"}
