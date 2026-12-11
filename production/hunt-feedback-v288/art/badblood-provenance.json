@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "version": "V288",
+  "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "createdOn": "2026-12-11",
+  "artStatus": "generated-review-draft",
+  "identity": {
+    "speciesId": "bad-blood-duelist",
+    "partId": "tooth",
+    "slotId": "selected-tooth",
+    "description": "The visible terminal crown from the original left-lower mandible. No hidden root is invented."
+  },
+  "references": [
+    {
+      "path": "public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+      "role": "Primary original raw crown geometry and finish",
+      "sha256": "2e02768c99bccee73dedae66709502837cb17ebc6fcfebb138b690d6c13e5a58",
+      "bytes": 1428393
+    },
+    {
+      "path": "public/game/assets/v284/hunt-trophy-art/cleaned-badblood-left-mandible.png",
+      "role": "Supporting visual inspection of same crown geometry; generation attempt01 only",
+      "sha256": "d227b652da406e3435099f6b3b3bd092d999048a613e209bcfbb16e2a6cdaeda",
+      "bytes": 1406994
+    },
+    {
+      "path": "public/game/assets/v287/hunt-trophy-art/raw-badblood-selected-tooth.png",
+      "role": "Previous isolated baseline, remains unchanged",
+      "sha256": "19ed686f5bc6ef6a40869c8caa0b9084c686033063427e63759e87acdcad7882",
+      "bytes": 811025
+    },
+    {
+      "path": "public/game/assets/v286/hunt-trophy-art/raw-badblood-left-mandible-without-tooth.png",
+      "role": "Identity cross-check of the removed terminal tusk",
+      "sha256": "3350c6045711886d44e92cffb62ea35c099eefb67ab328dfaf05c7818e794470",
+      "bytes": 1236386
+    }
+  ],
+  "output": {
+    "path": "public/game/assets/v288/hunt-trophy-art/raw-badblood-selected-tooth.png",
+    "sha256": "b8f394b8b95f8003bcce3761bc98718959fbb6cd1c3a65adbf0b6ba8536d325e",
+    "gitBlob": "ff8393fd322b8bd56a779f4d41df1a210222ab41",
+    "bytes": 709277,
+    "width": 1024,
+    "height": 1536,
+    "bounds24": {
+      "left": 385,
+      "top": 883,
+      "width": 278,
+      "height": 395
+    },
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "visiblePixels24": 37306,
+    "fullyTransparentPixels": 1532921
+  },
+  "selectedAttempt": 3,
+  "previousSprite": {
+    "path": "public/game/assets/v287/hunt-trophy-art/raw-badblood-selected-tooth.png",
+    "role": "Previous isolated baseline, remains unchanged",
+    "sha256": "19ed686f5bc6ef6a40869c8caa0b9084c686033063427e63759e87acdcad7882",
+    "bytes": 811025
+  },
+  "physicalCalibration": {
+    "sourcePivot": {
+      "x": 592,
+      "y": 902
+    },
+    "sourceTip": {
+      "x": 392,
+      "y": 1272
+    },
+    "outputPivot": {
+      "x": 592,
+      "y": 902
+    },
+    "outputTip": {
+      "x": 392,
+      "y": 1272
+    },
+    "sourceAndOutputCrownAxisPixels": 420.5948168962618,
+    "sourcePixelsPerOutputPixel": 1,
+    "estimatedLandmarkUncertaintyPixels": 6,
+    "rawCrownWorldSpanAtReferenceHunterHeight62": 3.514499811910691,
+    "referenceHeightForNewAlphaBounds": 4.008198626642067,
+    "rule": "Retain the original parent pixel-to-world scale. The full aligned alpha bounding height changes only because the restored crown edge and fine boundary pixels are now included.",
+    "hiddenRootIncluded": false
+  },
+  "selection": {
+    "reason": "Attempt03 improves full-crown and unoccluded-shaft overlap, upper-crest position, row-edge P95 and mean RGB difference versus V287 while preserving original canvas and landmarks.",
+    "baselineFullCrownIoU": 0.9357645861782741,
+    "selectedFullCrownIoU": 0.958337739240774,
+    "baselineShaftIoU": 0.9637201919806507,
+    "selectedShaftIoU": 0.9798576404664546,
+    "baselineRGBDifference": 14.948246919232384,
+    "selectedRGBDifference": 13.395518408179779,
+    "baselineCrestTop": 897,
+    "selectedCrestTop": 883,
+    "interpretedSourceCrestTop": 880,
+    "baselineEdgeP95": 5.0,
+    "selectedEdgeP95": 2.0
+  },
+  "attemptDecisions": [
+    {
+      "attempt": 1,
+      "decision": "rejected",
+      "reason": "Crest improved to887 and overlap improved slightly, but tooth was noticeably brighter and RGB difference worsened to24.19."
+    },
+    {
+      "attempt": 2,
+      "decision": "rejected",
+      "reason": "Shaft shape improved, but crest stayed too low at894 and RGB difference slightly worsened; attempt03 improves both."
+    },
+    {
+      "attempt": 3,
+      "decision": "selected-generated-review-draft",
+      "reason": "Best measured source match across the compared criteria. Upper crest remains around3px below interpreted source; no claim of pixel identity."
+    }
+  ],
+  "review": {
+    "allReferencesVisuallyInspected": true,
+    "allThreeGeneratedOutputsVisuallyInspected": true,
+    "correctToothObserved": true,
+    "sameCanvasAndPlacement": true,
+    "noHiddenRootAddedObserved": true,
+    "tissueAndCollarRemoved": true,
+    "noNewLoreOrHarvestRights": true,
+    "noRuntimeIntegrationByThisAgent": true,
+    "humanArtApproval": false,
+    "remainingLimitations": [
+      "Texture and individual grooves are still generated reinterpretations; not pixel-identical.",
+      "Upper crest starts at883 instead of the manually interpreted880.",
+      "Small local edge deviations remain; unoccluded shaft P95 edge error is2px.",
+      "Manual crown boundary and landmarks are uncertain; comparison does not certify canonical film fidelity."
+    ]
+  },
+  "generation": {
+    "tool": "image_gen.imagegen",
+    "mode": "builtin reference edit",
+    "generatedPixelsModified": false,
+    "copiedByteForByte": true,
+    "transparentBackgroundRequested": true,
+    "promptsPath": "production/hunt-feedback-v288/art/badblood-prompts.json",
+    "measurementPath": "production/hunt-feedback-v288/art/badblood-measurements.json"
+  },
+  "guidance": [
+    "e0/.system/imagegen",
+    "AGENTS.md",
+    "docs/GAMEDEV_AGENT_GUIDE.md",
+    "docs/campagne/culture-yautja/README.md",
+    "docs/campagne/culture-yautja/RELECTURE_DES_CREATIONS.md"
+  ]
+}

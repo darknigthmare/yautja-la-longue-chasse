@@ -24,7 +24,12 @@ export interface HuntTrophySpriteRegistrationV284 {
   readonly sha256:string;
   readonly imageWidth:number;
   readonly imageHeight:number;
-  /** Occupied bounds measured with alpha >= 24, in original PNG coordinates. */
+  /** Optional visible child contour inside an exact registered parent PNG.
+   * V288 keeps the parent's original pixels rather than inventing hidden
+   * roots or repainting a crown. It is not a new image or a harvest right. */
+  readonly sourceClip?:Readonly<{referenceId:string;polygon:readonly (readonly [number,number])[]}>;
+  /** Occupied bounds measured with alpha >= 24, in original PNG coordinates,
+   * restricted to sourceClip when one is explicitly registered. */
   readonly alphaBounds:Readonly<{left:number;top:number;width:number;height:number}>;
   /** Attachment at the cut/socket and an authored point along the held axis. */
   readonly pivot:TrophySpritePointV284;
@@ -84,6 +89,32 @@ function intactReference(registration:HuntTrophySpriteRegistrationV284):HuntTrop
 
 function validRegistration(registration:HuntTrophySpriteRegistrationV284):boolean {
   if(!validMetadata(registration))return false;
+  if(registration.sourceClip!==undefined){
+    // Only an intact child may use a measured parent contour. Partial parents
+    // retain their separate, exact-footprint images and their original API.
+    if(registration.intactReferenceId!==undefined||(registration.excludedPartIds?.length??0)>0)return false;
+    const clip=registration.sourceClip;
+    if(!clip||typeof clip.referenceId!=='string'||!Array.isArray(clip.polygon)
+      ||clip.polygon.length<3||clip.polygon.length>64)return false;
+    if(clip.polygon.some(point=>!Array.isArray(point)||point.length!==2
+      ||!point.every(Number.isFinite)||point[0]<0||point[1]<0
+      ||point[0]>registration.imageWidth||point[1]>registration.imageHeight))return false;
+    const area=clip.polygon.reduce((sum,point,index)=>{
+      const next=clip.polygon[(index+1)%clip.polygon.length];return sum+point[0]*next[1]-next[0]*point[1];
+    },0);
+    if(Math.abs(area)<1)return false;
+    const references=HUNT_TROPHY_SPRITE_ART_V284.filter(entry=>entry.id===clip.referenceId);
+    if(references.length!==1)return false;
+    const reference=references[0],parent=anatomyPartDescriptorV282(reference.speciesId,reference.partId);
+    const child=anatomyPartDescriptorV282(registration.speciesId,registration.partId);
+    return reference!==registration&&reference.sourceClip===undefined&&reference.intactReferenceId===undefined
+      &&validMetadata(reference)&&exclusionKey(reference.speciesId,reference.partId,reference.excludedPartIds)==='[]'
+      &&reference.speciesId===registration.speciesId&&reference.partId!==registration.partId
+      &&reference.imageSrc===registration.imageSrc&&reference.sha256===registration.sha256
+      &&reference.imageWidth===registration.imageWidth&&reference.imageHeight===registration.imageHeight
+      &&registration.stages.every(stage=>reference.stages.includes(stage))
+      &&!!parent&&!!child&&child.resourceIds.every(id=>parent.resourceIds.includes(id));
+  }
   return registration.excludedPartIds?.length?!!intactReference(registration):registration.intactReferenceId===undefined;
 }
 
@@ -110,6 +141,7 @@ export interface HuntTrophySpritePreviewV284 {
   readonly height:number;
   readonly artStatus:'generated-review-draft';
   readonly preserveParentFrame?:true;
+  readonly clipPolygon?:readonly (readonly [number,number])[];
 }
 
 /** Paired whole/partial previews share the union of their occupied bounds.
@@ -128,6 +160,7 @@ export function huntTrophySpritePreviewV284(speciesId:string,partId:string,
   const bottom=Math.max(...family.map(entry=>entry.alphaBounds.top+entry.alphaBounds.height));
   return {href:registration.imageSrc,viewBox:`${left} ${top} ${right-left} ${bottom-top}`,
     width:registration.imageWidth,height:registration.imageHeight,artStatus:registration.artStatus,
+    ...(registration.sourceClip?{clipPolygon:registration.sourceClip.polygon.map(([x,y])=>[x,y] as const)}:{}),
     ...(registration.excludedPartIds?.length?{preserveParentFrame:true as const}:{})};
 }
 
@@ -179,8 +212,16 @@ export function drawHuntTrophySpriteArtV284(context:CanvasRenderingContext2D,ima
     context.scale(input.facing*scale,scale);
     context.rotate(uprightRotation);
     context.translate(-pivot.x,-pivot.y);
+    if(registration.sourceClip){
+      context.beginPath();
+      registration.sourceClip.polygon.forEach(([x,y],index)=>{
+        if(index===0)context.moveTo(x,y);else context.lineTo(x,y);
+      });
+      context.closePath();context.clip();
+    }
     // Draw the complete transparent PNG: alpha-bounds measurement is placement
-    // metadata, not permission to discard translucent edge pixels.
+    // metadata, not permission to discard translucent edge pixels. An explicit
+    // sourceClip is the only additional contour; the source bytes stay intact.
     context.drawImage(image,0,0,registration.imageWidth,registration.imageHeight);
   }finally{context.restore();}
   return true;

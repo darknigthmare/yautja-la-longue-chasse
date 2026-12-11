@@ -1,0 +1,887 @@
+{
+  "schemaVersion": 1,
+  "version": "V288",
+  "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "date": "2026-12-11",
+  "scope": "Candidate visible-crown clip geometry for native Canvas/SVG rendering from unchanged parent PNGs. This is measured renderer data, not two newly generated PNG assets.",
+  "status": "measured-source-clips-ready-for-runtime-review",
+  "sourcePixelPolicy": "The runtime must draw the original parent image under this polygon. Clipping and normal display sampling may affect the boundary; no material, cracks or internal pixels are repainted, and source PNG bytes remain unchanged.",
+  "guidance": "Use the parent pixel-to-world calibration with the source pivot/tip. A child clip must not inherit the full parent alpha bounds as its occupied dimensions. The lower contour uncertainty does not reconstruct hidden anatomy.",
+  "entries": [
+    {
+      "id": "raw-hell-hound-selected-tooth-source-clip",
+      "stage": "raw",
+      "speciesId": "hell-hound-stalker",
+      "partId": "tooth",
+      "resourceId": "selected-tooth",
+      "parentSpriteId": "raw-hell-hound-lower-jaw",
+      "source": {
+        "path": "public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+        "sha256": "8fb5971eacd713d23b0df630fd0da4841cda2a9f5be40c2b6e8979e2042a5918",
+        "gitBlobSha": "5e40be7989bb71d33fea139bf8aeead3b9148de1",
+        "bytes": 898959,
+        "imageWidth": 1254,
+        "imageHeight": 1254,
+        "sourceBytesModified": false,
+        "verifiedUnchangedAfterInspection": true
+      },
+      "polygon": {
+        "points": [
+          [
+            462.75,
+            700
+          ],
+          [
+            468.25,
+            701
+          ],
+          [
+            470.25,
+            703
+          ],
+          [
+            471.25,
+            705
+          ],
+          [
+            472.25,
+            707
+          ],
+          [
+            472.25,
+            710
+          ],
+          [
+            472.25,
+            715
+          ],
+          [
+            472.25,
+            720
+          ],
+          [
+            471.25,
+            730
+          ],
+          [
+            470.25,
+            740
+          ],
+          [
+            469.25,
+            750
+          ],
+          [
+            468.25,
+            760
+          ],
+          [
+            467.25,
+            770
+          ],
+          [
+            467.25,
+            780
+          ],
+          [
+            467.25,
+            790
+          ],
+          [
+            467.25,
+            800
+          ],
+          [
+            467.25,
+            805
+          ],
+          [
+            467.25,
+            810
+          ],
+          [
+            468.25,
+            815
+          ],
+          [
+            467.75,
+            820
+          ],
+          [
+            466.5,
+            825
+          ],
+          [
+            467.3,
+            834
+          ],
+          [
+            468,
+            843
+          ],
+          [
+            468,
+            855
+          ],
+          [
+            465.5,
+            868
+          ],
+          [
+            461.5,
+            877
+          ],
+          [
+            454.5,
+            887
+          ],
+          [
+            449,
+            898
+          ],
+          [
+            443,
+            909
+          ],
+          [
+            437.5,
+            919
+          ],
+          [
+            431,
+            931
+          ],
+          [
+            425,
+            941
+          ],
+          [
+            420,
+            948
+          ],
+          [
+            416,
+            952
+          ],
+          [
+            411,
+            953
+          ],
+          [
+            407,
+            950
+          ],
+          [
+            404,
+            945
+          ],
+          [
+            400.5,
+            938
+          ],
+          [
+            397,
+            927
+          ],
+          [
+            394.5,
+            915
+          ],
+          [
+            393,
+            902
+          ],
+          [
+            392.5,
+            887
+          ],
+          [
+            392.5,
+            870
+          ],
+          [
+            393.5,
+            853
+          ],
+          [
+            395,
+            836
+          ],
+          [
+            397,
+            821
+          ],
+          [
+            397,
+            820
+          ],
+          [
+            397.75,
+            815
+          ],
+          [
+            398.75,
+            810
+          ],
+          [
+            400.75,
+            805
+          ],
+          [
+            402.75,
+            800
+          ],
+          [
+            405.75,
+            790
+          ],
+          [
+            409.75,
+            780
+          ],
+          [
+            413.75,
+            770
+          ],
+          [
+            418.75,
+            760
+          ],
+          [
+            423.75,
+            750
+          ],
+          [
+            429.75,
+            740
+          ],
+          [
+            435.75,
+            730
+          ],
+          [
+            443.75,
+            720
+          ],
+          [
+            446.75,
+            715
+          ],
+          [
+            451.75,
+            710
+          ],
+          [
+            454.75,
+            707
+          ],
+          [
+            456.75,
+            705
+          ],
+          [
+            458.75,
+            703
+          ]
+        ],
+        "coordinateSystem": "Original source PNG pixels; no normalisation, resize or translation. Close final point to first.",
+        "bounds": {
+          "left": 392,
+          "top": 700,
+          "width": 81,
+          "height": 253
+        },
+        "enclosedAreaSquarePixels": 13037.700000000012,
+        "pixelCentresInsideAndAlphaAtLeast24": 12828,
+        "nativeCanvasMeasurement": {
+          "renderer": "@napi-rs/canvas, source PNG drawn at native dimensions with polygon clip",
+          "alphaThreshold": 24,
+          "alphaBounds": {
+            "left": 392,
+            "top": 701,
+            "width": 80,
+            "height": 252
+          },
+          "occupiedPixels": 12938,
+          "interiorPixelDefinition": "Source alpha>=24, centre inside polygon, distance to every polygon edge >2px",
+          "interiorPixels": 11919,
+          "interiorRgbaEqualToUnclippedSourceDraw": 11919,
+          "maxInteriorRgbaDelta": 0,
+          "visiblePixelsBeyond2pxOutsideClip": 0
+        }
+      },
+      "landmarks": {
+        "pivot": {
+          "x": 415,
+          "y": 943,
+          "rgba": [
+            55,
+            39,
+            28,
+            253
+          ],
+          "insideClip": true
+        },
+        "tip": {
+          "x": 464,
+          "y": 707,
+          "rgba": [
+            225,
+            207,
+            188,
+            250
+          ],
+          "insideClip": true
+        },
+        "upperEnamel": {
+          "x": 438,
+          "y": 735,
+          "rgba": [
+            205,
+            182,
+            150,
+            252
+          ],
+          "insideClip": true
+        },
+        "middleEnamel": {
+          "x": 427,
+          "y": 783,
+          "rgba": [
+            203,
+            177,
+            139,
+            253
+          ],
+          "insideClip": true
+        },
+        "lowerEnamel": {
+          "x": 415,
+          "y": 912,
+          "rgba": [
+            130,
+            106,
+            86,
+            252
+          ],
+          "insideClip": true
+        }
+      },
+      "excludedProbePoints": [
+        {
+          "x": 375,
+          "y": 820,
+          "insideClip": false
+        },
+        {
+          "x": 503,
+          "y": 834,
+          "insideClip": false
+        },
+        {
+          "x": 390,
+          "y": 840,
+          "insideClip": false
+        },
+        {
+          "x": 477,
+          "y": 850,
+          "insideClip": false
+        },
+        {
+          "x": 440,
+          "y": 946,
+          "insideClip": false
+        },
+        {
+          "x": 420,
+          "y": 960,
+          "insideClip": false
+        }
+      ],
+      "selectionGuide": {
+        "path": "public/game/assets/v286/hunt-trophy-art/raw-hell-hound-lower-jaw-without-tooth.png",
+        "role": "Identifies which visible canine is removed; its generated textures do not define the source crown.",
+        "sha256": "a255e143bc560ba4e7f2ce8420733ff18888accb766154f7f5405eade28d7c39"
+      },
+      "boundaryReview": {
+        "top": "Source alpha contour sampled from y701/702 to820, with 1.25px padding into transparency; the native source alpha remains authoritative.",
+        "lower": "Manual visible enamel boundary read from the original jaw at 3x inspection; excludes adjacent gum/bone, with conservative inward placement in ambiguous dark pixels.",
+        "estimatedUncertaintyPixels": {
+          "freeAlphaOutline": 1.5,
+          "darkEnamelGumOrBoneBoundary": 3
+        },
+        "hiddenRootIncluded": false,
+        "canonicalToothNumberClaimed": false,
+        "requiresHumanArtApproval": true,
+        "transitionAtY820": "The alpha begins to connect to nearby gum/bone at this level. The final left/right points are adjusted to the visible enamel boundary and connect smoothly to the authored lower outline.",
+        "artisticHumanApproval": false
+      },
+      "calibration": {
+        "sourcePivot": {
+          "x": 415,
+          "y": 943
+        },
+        "sourceTip": {
+          "x": 464,
+          "y": 707
+        },
+        "sourceVisibleAxisLengthPixels": 241.03319273494262,
+        "sourceVisibleAxisLengthWorldAtSize62": 2.2485992700968667,
+        "parentPixelWorldScaleAtSize62": 0.009329002551816951,
+        "uprightRotationRadians": 2.936874197787911,
+        "projectedAlphaBoundsHeightPixels": 263.00112146674496,
+        "referenceHeightAtSize62": 2.453538133293984
+      },
+      "reviewImage": {
+        "path": "production/hunt-feedback-v288/art/hellhound-raw-source-clip-review.png",
+        "sha256": "4f13732d21f39c8244660d85645622a6dc981da64c8b849b02d9b5689446e04d",
+        "bytes": 210224,
+        "description": "Technical Canvas comparison, not a game screenshot and not a generated sprite: parent with clip outline, clipped parent texture, V287 generated tooth.",
+        "visualReview": "Inspected by the producing agent at 3x after refining the free-alpha/enamel boundary transition at y820. No human art approval."
+      }
+    },
+    {
+      "id": "cleaned-hell-hound-selected-tooth-source-clip",
+      "stage": "cleaned",
+      "speciesId": "hell-hound-stalker",
+      "partId": "tooth",
+      "resourceId": "selected-tooth",
+      "parentSpriteId": "cleaned-hell-hound-lower-jaw",
+      "source": {
+        "path": "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+        "sha256": "6ff636e06cb2d91f86fa58fab4a89c339a374b14f427ee9a38ea97c358e9cfab",
+        "gitBlobSha": "6be581eb9e4155dd74df9ed183304b8324bb908f",
+        "bytes": 909540,
+        "imageWidth": 1254,
+        "imageHeight": 1254,
+        "sourceBytesModified": false,
+        "verifiedUnchangedAfterInspection": true
+      },
+      "polygon": {
+        "points": [
+          [
+            461.75,
+            701
+          ],
+          [
+            467.25,
+            702
+          ],
+          [
+            469.25,
+            703
+          ],
+          [
+            470.25,
+            705
+          ],
+          [
+            471.25,
+            707
+          ],
+          [
+            472.25,
+            710
+          ],
+          [
+            472.25,
+            715
+          ],
+          [
+            472.25,
+            720
+          ],
+          [
+            471.25,
+            730
+          ],
+          [
+            469.25,
+            740
+          ],
+          [
+            468.25,
+            750
+          ],
+          [
+            467.25,
+            760
+          ],
+          [
+            466.25,
+            770
+          ],
+          [
+            466.25,
+            780
+          ],
+          [
+            465.25,
+            790
+          ],
+          [
+            465.25,
+            800
+          ],
+          [
+            465.25,
+            805
+          ],
+          [
+            465.25,
+            810
+          ],
+          [
+            466.25,
+            815
+          ],
+          [
+            465.5,
+            820
+          ],
+          [
+            464.5,
+            825
+          ],
+          [
+            465.5,
+            834
+          ],
+          [
+            467,
+            843
+          ],
+          [
+            467,
+            855
+          ],
+          [
+            464.5,
+            868
+          ],
+          [
+            460,
+            876
+          ],
+          [
+            453.5,
+            885
+          ],
+          [
+            448.5,
+            893
+          ],
+          [
+            443.5,
+            901
+          ],
+          [
+            438.5,
+            910
+          ],
+          [
+            433.5,
+            920
+          ],
+          [
+            427.5,
+            931
+          ],
+          [
+            422,
+            941
+          ],
+          [
+            416.5,
+            947
+          ],
+          [
+            413,
+            950.5
+          ],
+          [
+            409,
+            949
+          ],
+          [
+            405,
+            944
+          ],
+          [
+            401.5,
+            937
+          ],
+          [
+            398,
+            925
+          ],
+          [
+            395,
+            913
+          ],
+          [
+            393.5,
+            900
+          ],
+          [
+            392.5,
+            884
+          ],
+          [
+            392.5,
+            870
+          ],
+          [
+            393.5,
+            853
+          ],
+          [
+            395.5,
+            835
+          ],
+          [
+            398,
+            821
+          ],
+          [
+            398,
+            820
+          ],
+          [
+            397.75,
+            815
+          ],
+          [
+            398.75,
+            810
+          ],
+          [
+            400.75,
+            805
+          ],
+          [
+            402.75,
+            800
+          ],
+          [
+            405.75,
+            790
+          ],
+          [
+            409.75,
+            780
+          ],
+          [
+            414.75,
+            770
+          ],
+          [
+            419.75,
+            760
+          ],
+          [
+            424.75,
+            750
+          ],
+          [
+            430.75,
+            740
+          ],
+          [
+            436.75,
+            730
+          ],
+          [
+            443.75,
+            720
+          ],
+          [
+            447.75,
+            715
+          ],
+          [
+            451.75,
+            710
+          ],
+          [
+            454.75,
+            707
+          ],
+          [
+            456.75,
+            705
+          ],
+          [
+            459.75,
+            703
+          ]
+        ],
+        "coordinateSystem": "Original source PNG pixels; no normalisation, resize or translation. Close final point to first.",
+        "bounds": {
+          "left": 392,
+          "top": 701,
+          "width": 81,
+          "height": 250
+        },
+        "enclosedAreaSquarePixels": 12414.125,
+        "pixelCentresInsideAndAlphaAtLeast24": 12238,
+        "nativeCanvasMeasurement": {
+          "renderer": "@napi-rs/canvas, source PNG drawn at native dimensions with polygon clip",
+          "alphaThreshold": 24,
+          "alphaBounds": {
+            "left": 392,
+            "top": 702,
+            "width": 80,
+            "height": 249
+          },
+          "occupiedPixels": 12335,
+          "interiorPixelDefinition": "Source alpha>=24, centre inside polygon, distance to every polygon edge >2px",
+          "interiorPixels": 11317,
+          "interiorRgbaEqualToUnclippedSourceDraw": 11317,
+          "maxInteriorRgbaDelta": 0,
+          "visiblePixelsBeyond2pxOutsideClip": 0
+        }
+      },
+      "landmarks": {
+        "pivot": {
+          "x": 415,
+          "y": 943,
+          "rgba": [
+            51,
+            41,
+            31,
+            252
+          ],
+          "insideClip": true
+        },
+        "tip": {
+          "x": 464,
+          "y": 707,
+          "rgba": [
+            207,
+            182,
+            147,
+            250
+          ],
+          "insideClip": true
+        },
+        "upperEnamel": {
+          "x": 438,
+          "y": 735,
+          "rgba": [
+            200,
+            180,
+            146,
+            249
+          ],
+          "insideClip": true
+        },
+        "middleEnamel": {
+          "x": 427,
+          "y": 783,
+          "rgba": [
+            193,
+            171,
+            135,
+            252
+          ],
+          "insideClip": true
+        },
+        "lowerEnamel": {
+          "x": 415,
+          "y": 912,
+          "rgba": [
+            174,
+            143,
+            106,
+            252
+          ],
+          "insideClip": true
+        }
+      },
+      "excludedProbePoints": [
+        {
+          "x": 375,
+          "y": 820,
+          "insideClip": false
+        },
+        {
+          "x": 503,
+          "y": 834,
+          "insideClip": false
+        },
+        {
+          "x": 390,
+          "y": 840,
+          "insideClip": false
+        },
+        {
+          "x": 477,
+          "y": 850,
+          "insideClip": false
+        },
+        {
+          "x": 440,
+          "y": 946,
+          "insideClip": false
+        },
+        {
+          "x": 420,
+          "y": 960,
+          "insideClip": false
+        }
+      ],
+      "selectionGuide": {
+        "path": "public/game/assets/v286/hunt-trophy-art/cleaned-hell-hound-lower-jaw-without-tooth.png",
+        "role": "Identifies which visible canine is removed; its generated textures do not define the source crown.",
+        "sha256": "702644b3d42d7115675d484cc4fe21d28a1f0d26ccd108cfed026fa29da6aba1"
+      },
+      "boundaryReview": {
+        "top": "Source alpha contour sampled from y701/702 to820, with 1.25px padding into transparency; the native source alpha remains authoritative.",
+        "lower": "Manual visible enamel boundary read from the original jaw at 3x inspection; excludes adjacent gum/bone, with conservative inward placement in ambiguous dark pixels.",
+        "estimatedUncertaintyPixels": {
+          "freeAlphaOutline": 1.5,
+          "darkEnamelGumOrBoneBoundary": 3
+        },
+        "hiddenRootIncluded": false,
+        "canonicalToothNumberClaimed": false,
+        "requiresHumanArtApproval": true,
+        "transitionAtY820": "The alpha begins to connect to nearby gum/bone at this level. The final left/right points are adjusted to the visible enamel boundary and connect smoothly to the authored lower outline.",
+        "artisticHumanApproval": false
+      },
+      "calibration": {
+        "sourcePivot": {
+          "x": 415,
+          "y": 943
+        },
+        "sourceTip": {
+          "x": 464,
+          "y": 707
+        },
+        "sourceVisibleAxisLengthPixels": 241.03319273494262,
+        "sourceVisibleAxisLengthWorldAtSize62": 2.2749624151727788,
+        "parentPixelWorldScaleAtSize62": 0.00943837813107546,
+        "uprightRotationRadians": 2.936874197787911,
+        "projectedAlphaBoundsHeightPixels": 260.0637666901414,
+        "referenceHeightAtSize62": 2.4545801682133415
+      },
+      "reviewImage": {
+        "path": "production/hunt-feedback-v288/art/hellhound-cleaned-source-clip-review.png",
+        "sha256": "f60536c31e4f1fb3ea07e24dd13c3125ac7348ec92c24583d883e0f838b1d94b",
+        "bytes": 215734,
+        "description": "Technical Canvas comparison, not a game screenshot and not a generated sprite: parent with clip outline, clipped parent texture, V287 generated tooth.",
+        "visualReview": "Inspected by the producing agent at 3x after refining the free-alpha/enamel boundary transition at y820. No human art approval."
+      }
+    }
+  ],
+  "producerReview": {
+    "bothComparisonPlatesInspected": true,
+    "selfIntersectingPolygons": false,
+    "pivotAndTipInsideEachPolygon": true,
+    "otherToothAndGumProbePointsExcluded": true,
+    "runtimeIntegrationByParentPending": true,
+    "noPublicRuntimePngAdded": true,
+    "newGeneratedImagesIntegrated": 0
+  }
+}

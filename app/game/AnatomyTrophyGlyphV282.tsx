@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type SVGProps } from 'react';
+import { useId, useState, type SVGProps } from 'react';
 import { anatomyTrophyGeometryV282, type AnatomyTrophyGeometryOptionsV282 } from './systems/anatomyTrophyGeometryV282';
 import { huntTrophySpritePreviewV284 } from './systems/huntTrophySpriteArtV284';
 
@@ -10,6 +10,7 @@ export function AnatomyTrophyGlyphV282({speciesId,partId,options,title,...props}
 } & Omit<SVGProps<SVGSVGElement>,'children'>) {
   const [unavailableSource,setUnavailableSource]=useState<string|null>(null);
   const [loadedSource,setLoadedSource]=useState<string|null>(null);
+  const clipId=useId();
   const geometry=anatomyTrophyGeometryV282(speciesId,partId,options);
   const registered=huntTrophySpritePreviewV284(speciesId,partId,options);
   const sprite=registered?.href===unavailableSource?null:registered;
@@ -32,7 +33,11 @@ export function AnatomyTrophyGlyphV282({speciesId,partId,options,title,...props}
     </g>
     {sprite&&<svg x={box.x} y={box.y} width={box.width} height={box.height}
       viewBox={sprite.viewBox} preserveAspectRatio="xMidYMid meet">
+      {sprite.clipPolygon&&<defs><clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+        <polygon points={sprite.clipPolygon.map(point=>point.join(',')).join(' ')}/>
+      </clipPath></defs>}
       <image href={sprite.href} width={sprite.width} height={sprite.height}
+        clipPath={sprite.clipPolygon?`url(#${clipId})`:undefined}
         opacity={loadedSource===sprite.href?1:0}
         onLoad={()=>setLoadedSource(sprite.href)} onError={()=>setUnavailableSource(sprite.href)}/>
     </svg>}

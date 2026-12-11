@@ -6,7 +6,9 @@ import {build} from "esbuild";
 const compiled=await build({stdin:{contents:[
   "anatomyHarvestV112","carcassSupportsV112","canopyTraversalV112",
   "harvestInventoryV112","huntAccessibilityV112","ritesOfHuntV77","huntRitesRuntimeV77",
+  "anatomyProfilesV282","huntRiteMethodsV281",
 ].map(name=>'export * from "./app/game/systems/'+name+'";').join("\n")+
+  '\nexport {LEGACY_ANATOMY_CATALOGUE_V112} from "./app/game/systems/anatomyCatalogueDataV282";'+
   '\nexport {defaultSave,normalizeSave,parseSaveImport} from "./app/game/save";',
   resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
 const api=await import("data:text/javascript;base64,"+Buffer.from(compiled.outputFiles[0].text).toString("base64"));
@@ -38,9 +40,9 @@ const parameter=number=>{
   assert.ok(row,"Parameter identity remains available");assert.equal(typeof row.value,"number");return row;
 };
 
-test("every one of the 39 documented V112 fauna species retains its exact production parts and physical values",()=>{
+test("the 39 historical V112 fauna species retain their 56 exact parts inside the cumulative catalogue",()=>{
   assert.equal(species.length,39);
-  const legacySpecies=Object.keys(api.ANATOMY_CATALOGUE_V112).filter(id=>
+  const legacySpecies=Object.keys(api.LEGACY_ANATOMY_CATALOGUE_V112).filter(id=>
     !id.startsWith("isles:")&&!api.HUMAN_SKULL_PREY_IDS_V270.includes(id));
   assert.deepEqual(legacySpecies.sort(),[...species].sort());
   const catalogue=rows.filter(row=>/^CAT112-\d+$/.test(row.id)&&row.id!=="CAT112-00");
@@ -48,7 +50,7 @@ test("every one of the 39 documented V112 fauna species retains its exact produc
   assert.deepEqual(catalogue.map(row=>row.topic).sort(),[...species].sort());
   let parts=0;
   for(const id of species){
-    const actual=api.anatomyPartsV112(id),row=catalogue.find(entry=>entry.topic===id);
+    const actual=api.anatomyPartsV112(id).filter(part=>expectedSpeciesActions[id].includes(part.partId)),row=catalogue.find(entry=>entry.topic===id);
     assert.deepEqual(actual.map(part=>part.partId),expectedSpeciesActions[id],id+": compatibility");
     assert.deepEqual(actual.map(partFields),documentedParts(row),id+": all names, masses, volumes, durations, fragilities and preparation guards");
     for(const part of actual){
@@ -60,7 +62,7 @@ test("every one of the 39 documented V112 fauna species retains its exact produc
     parts+=actual.length;
   }
   assert.equal(parts,56);
-  for(const id of ["unknown-human","weyland-synth","unknown-species","unknown--plant"]){
+  for(const id of ["unknown-human","unknown-synthetic","unknown-species","unknown--plant"]){
     assert.deepEqual(api.anatomyPartsV112(id),[]);
     for(const action of ["harvest-hide","harvest-tissue","harvest-bone"])
       assert.equal(api.makeAnatomySpecimenV112("jungle-vey:0","corpse",id,action,100,true),null);
@@ -84,16 +86,24 @@ function operate(f,action,{rejectAtCompletion=false}={}){
   assert.equal(begin.accepted,true,begin.message);f.state=begin.state;
   const original=f.options.acceptSpecimen;
   if(rejectAtCompletion)f.options.acceptSpecimen=()=>false;
+  const duration=api.riteOperationSecondsV77(action,f.actors[0].archetype,
+    f.options.toolWorkMultiplier??1,f.state.operation.methodV281);
+  assert.ok(Number.isFinite(duration)&&duration>0,"The admitted production clock bounds the fixture");
   let completion;
-  for(let tick=0;tick<160&&f.state.operation;tick++){
+  for(let tick=0;tick<Math.ceil(duration/.05)+2&&f.state.operation;tick++){
     completion=api.stepHuntRiteV77(f.state,.05,f.context());f.state=completion.state;
   }
   f.options.acceptSpecimen=original;
   assert.equal(f.state.operation,null,"Bounded operation must finish");
   assert.equal(completion.accepted,!rejectAtCompletion,completion.message);
 }
-for(const id of species)test("finite anatomy, actual source restore and single campaign delivery: "+id,()=>{
-  const f=scene(id),parts=api.anatomyPartsV112(id);
+for(const id of species)test("finite cumulative anatomy, actual source restore and single campaign delivery: "+id,()=>{
+  // Keep the new anatomy in these behavioral cases. Children precede their
+  // parents, so every still-available resource is exercised without asking a
+  // consumed tooth to regrow after its jaw or head has already been removed.
+  const f=scene(id),parts=[...api.anatomyPartsV112(id)].sort((a,b)=>
+    (api.anatomyPartDescriptorV282(id,a.partId)?.resourceIds.length??1)-
+    (api.anatomyPartDescriptorV282(id,b.partId)?.resourceIds.length??1));
   for(const action of ["harvest-hide","harvest-tissue","harvest-bone"]){
     if(!parts.some(part=>part.action===action))
       assert.equal(api.startHuntRiteV77(f.state,"body",action,f.context()).accepted,false,"Absent part is unavailable");
@@ -112,14 +122,29 @@ for(const id of species)test("finite anatomy, actual source restore and single c
     assert.equal(f.state.specimensV112.length,count,"Last-tick refusal leaves the part in the corpse");
     assert.equal(f.state.completedEventIds.includes(part.action+":body"),false);
     const preview=api.huntRiteMenuSnapshotV77(f.state,f.context().actor,"body",true,f.options).parts.find(p=>p.action===part.action);
-    assert.equal(preview.available,true);assert.equal(preview.seconds,part.seconds);
-    assert.equal(preview.massKg,part.massKg);assert.equal(preview.volumeUnits,part.volumeUnits);
+    assert.equal(preview.available,true);
+    assert.equal(preview.seconds,api.riteOperationSecondsV77(part.action,id,1,api.defaultHuntRiteMethodV281(part.action)));
+    const descriptor=api.anatomyPartDescriptorV282(id,part.partId);
+    const claimed=new Set(f.state.specimensV112.flatMap(item=>item.anatomyV282?.resourceIds??
+      api.anatomyPartDescriptorV282(id,item.partId)?.resourceIds??[]));
+    if(!part.requiresAnatomyV282){
+      assert.equal(preview.massKg,part.massKg);assert.equal(preview.volumeUnits,part.volumeUnits);
+    }
     operate(f,part.action);
     const item=f.state.specimensV112.at(-1);
     assert.equal(item.id,"jungle-vey:0:body:"+part.partId);
     assert.equal(item.sourceId,"jungle-vey:0:body");assert.equal(item.speciesId,id);
-    assert.equal(item.massKg,part.massKg);assert.equal(item.volumeUnits,part.volumeUnits);
-    assert.equal(item.quality,preview.quality);assert.equal(item.quality,Math.round(100-20*part.fragility));
+    assert.equal(item.massKg,preview.massKg);assert.equal(item.volumeUnits,preview.volumeUnits);
+    assert.ok(item.massKg>0&&item.massKg<=part.massKg);
+    assert.ok(item.volumeUnits>0&&item.volumeUnits<=part.volumeUnits);
+    assert.equal(item.quality,preview.quality);
+    if(!part.requiresAnatomyV282)assert.equal(item.quality,Math.round(100-20*part.fragility));
+    else {
+      assert.ok(item.quality<=Math.round(100-20*part.fragility),"A new method cannot heal combat damage");
+      assert.deepEqual(item.anatomyV282.resourceIds,descriptor.resourceIds.filter(resource=>!claimed.has(resource)));
+      assert.ok(item.anatomyV282.resourceIds.every(resource=>!claimed.has(resource)),"No physical child may belong to two collected pieces");
+    }
+    assert.equal(f.state.completedEventIds.filter(event=>event===part.action+":body").length,1);
     const restored=api.restoreRitesRuntimeV77(JSON.parse(JSON.stringify(f.state)),f.state.runId,f.state.missionId,
       f.actors,f.state.elapsed,f.label,f.options);
     assert.ok(restored,"Real defeated source admits its checkpoint");f.state=restored;

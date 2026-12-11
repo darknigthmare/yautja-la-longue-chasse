@@ -21,6 +21,17 @@ const points = [
   // flattened death pose; this contact cannot define a whole-jaw cutout.
   {speciesId:'hell-hound-stalker',partId:'jaw',x:187,y:121,
     sha256:'fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204'},
+  // V288: the selected teeth use the visible mouth boundary of their exact
+  // death cell instead of a generic body contact. The duelist's biomask and
+  // the drone's closed face hide the crown; a contact never supplies missing
+  // anatomy or a pixel-removal mask. The hound point is the lower-front gum
+  // boundary, not the rear jaw hinge and not an individually resolved root.
+  {speciesId:'bad-blood-duelist',partId:'tooth',x:184,y:173,
+    sha256:'0a5c0bd72b7ac615ffc46c72ed137c6bc932b9b73f9f68138982f549a0820d4b'},
+  {speciesId:'xeno-drone',partId:'tooth',x:183,y:170,
+    sha256:'5c8c72333dd0eead9721e90d1024f96cfc0e33aaec30ff10d2b09cb94d6dd9f9'},
+  {speciesId:'hell-hound-stalker',partId:'tooth',x:211,y:123,
+    sha256:'fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204'},
 ] as const;
 
 /** Source-cell coordinates, independent of bitmap loading. Exact species,

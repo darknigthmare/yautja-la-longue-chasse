@@ -23,10 +23,10 @@ const pixelToWorld=entry=>{
   return entry.referenceHeightAtSize62/(Math.abs(Math.sin(angle))*entry.alphaBounds.width+Math.abs(Math.cos(angle))*entry.alphaBounds.height);
 };
 
-test('six tooth PNGs have exact raw/prepared identity, original bytes and transparent measured bounds',async()=>{
+test('the six original V287 tooth PNGs retain their bytes and logical IDs through later visual replacements',async()=>{
   const all=api.HUNT_TROPHY_SPRITE_ART_V284,teeth=api.HUNT_TROPHY_SPRITE_DATA_V287;
   assert.equal(all.length,24);assert.equal(new Set(all.map(entry=>entry.id)).size,24);
-  assert.equal(new Set(all.map(entry=>entry.imageSrc)).size,24);assert.equal(teeth.length,6);
+  assert.equal(teeth.length,6);
   assert.equal(all.filter(entry=>entry.stages.includes('raw')).length,11);
   assert.equal(all.filter(entry=>entry.stages.includes('cleaned')).length,13);
   const expected=new Set(['bad-blood-duelist','xeno-drone','hell-hound-stalker'].flatMap(id=>[id+'/raw',id+'/cleaned']));
@@ -64,7 +64,7 @@ test('the actual canvas transform preserves the measured crown size of each exac
   const references=api.HUNT_TROPHY_TOOTH_REFERENCES_V287;
   assert.equal(references.length,6);assert.equal(new Set(references.map(entry=>entry.spriteId)).size,6);
   for(const source of references){
-    const entry=api.HUNT_TROPHY_SPRITE_DATA_V287.find(value=>value.id===source.spriteId);
+    const entry=api.HUNT_TROPHY_SPRITE_ART_V284.find(value=>value.id===source.spriteId);
     const parent=api.HUNT_TROPHY_SPRITE_ART_V284.find(value=>value.id===source.parentSpriteId);
     assert.ok(entry&&parent);assert.equal(entry.speciesId,parent.speciesId);
     assert.equal(parent.partId,entry.speciesId==='bad-blood-duelist'?'mandible':'jaw');
@@ -76,7 +76,7 @@ test('the actual canvas transform preserves the measured crown size of each exac
     assert.ok(expected>0&&expected<parent.referenceHeightAtSize62);
     if(entry.speciesId==='xeno-drone')assert.ok(expected<.5,'the tiny source tooth must not acquire a generic large-fang size');
     for(const facing of [-1,1])for(const size of [31,62,120]){
-      const calls=[],context=Object.fromEntries(['save','restore','translate','rotate','scale','drawImage'].map(name=>[name,(...args)=>calls.push([name,...args])]));
+      const calls=[],context=Object.fromEntries(['save','restore','translate','rotate','scale','beginPath','moveTo','lineTo','closePath','clip','drawImage'].map(name=>[name,(...args)=>calls.push([name,...args])]));
       const image={complete:true,naturalWidth:entry.imageWidth,naturalHeight:entry.imageHeight,src:entry.imageSrc};
       assert.equal(api.drawHuntTrophySpriteArtV284(context,image,{speciesId:entry.speciesId,partId:'tooth',stage:entry.stages[0],
         anchor:{x:127,y:83},size,elapsed:2,progress:1,facing,rotation:.43}),true);
@@ -88,24 +88,24 @@ test('the actual canvas transform preserves the measured crown size of each exac
   }
 });
 
-test('the field queues three distinct raw teeth and never prepared art; bad handles retain the existing fallback',()=>{
+test('the field queues three distinct raw tooth IDs and never prepared art; bad handles retain the existing fallback',()=>{
   const bank={},requests=[];const queue=(url,assign)=>requests.push({url,assign});
   api.queueHuntTrophySpriteArtV284(bank,queue,true);assert.equal(requests.length,0);
   api.queueHuntTrophySpriteArtV284(bank,queue,false);assert.equal(requests.length,11);
-  const toothRequests=requests.filter(entry=>entry.url.includes('/v287/'));assert.equal(toothRequests.length,3);
+  const rawTeeth=api.HUNT_TROPHY_SPRITE_ART_V284.filter(entry=>entry.partId==='tooth'&&entry.stages.includes('raw'));assert.equal(rawTeeth.length,3);
   assert.ok(requests.every(entry=>!entry.url.includes('/cleaned-')));
-  for(const request of toothRequests){
-    const entry=api.HUNT_TROPHY_SPRITE_DATA_V287.find(value=>value.imageSrc===request.url);
+  for(const entry of rawTeeth){
+    const ownRequests=requests.filter(request=>request.url===entry.imageSrc);assert.ok(ownRequests.length>=1);
     const own={complete:true,naturalWidth:entry.imageWidth,naturalHeight:entry.imageHeight,src:entry.imageSrc};
-    request.assign(own);assert.equal(bank[entry.id],own);
+    ownRequests.forEach(request=>request.assign(own));assert.equal(bank[entry.id],own);
     const calls=[],context=new Proxy({},{get:(_,key)=>(...args)=>calls.push([key,...args])});
     const input={speciesId:entry.speciesId,partId:'tooth',stage:'raw',anchor:{x:0,y:0},size:62,elapsed:1,progress:1,facing:1};
-    const other=api.HUNT_TROPHY_SPRITE_DATA_V287.find(value=>value.speciesId!==entry.speciesId&&value.stages[0]==='raw');
+    const other=rawTeeth.find(value=>value.speciesId!==entry.speciesId);
     for(const candidate of [null,{...own,complete:false},{...own,naturalWidth:0},{...own,src:other.imageSrc},
       {...own,src:own.src+'?stale=1'}]){
       assert.equal(api.drawHuntTrophySpriteArtV284(context,candidate,input),false);assert.equal(calls.length,0);
     }
-    request.assign({...own,src:other.imageSrc});assert.equal(bank[entry.id],null);
+    ownRequests.forEach(request=>request.assign({...own,src:other.imageSrc}));assert.equal(bank[entry.id],null);
   }
 });
 
@@ -130,7 +130,10 @@ test('three real teeth and their remaining jaws survive paid conservation, save 
       const item=state.ledger.specimens.find(value=>value.id===original.id),{stage,...identity}=item;
       const {stage:oldStage,...before}=original;assert.equal(oldStage,'raw');assert.equal(stage,step.to);assert.deepEqual(identity,before);
       const art=api.huntTrophySpriteArtV284(item.speciesId,item.partId,{stage,excludedPartIds:item.anatomyV282.excludedPartIds});
-      assert.ok(art.imageSrc.includes(item.partId==='tooth'?'/v287/':'/v286/'));
+      if(item.partId==='tooth'){
+        const logical=api.HUNT_TROPHY_SPRITE_DATA_V287.find(entry=>entry.speciesId===item.speciesId&&entry.stages.includes(stage));
+        assert.equal(art.id,logical.id,'Later reference revisions keep the same physical tooth and stage');
+      }else assert.ok(art.imageSrc.includes('/v286/'));
     }
   }
   assert.equal(state.marks,116);assert.equal(state.ledger.jobs.length,24);

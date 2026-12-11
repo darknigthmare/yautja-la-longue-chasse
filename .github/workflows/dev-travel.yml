@@ -29,6 +29,9 @@ on:
       - 'app/game/data.ts'
       - 'next.config.ts'
       - 'tests/dev-travel-*.test.mjs'
+      - 'tests/hunt-tooth-work-contacts-v288.test.mjs'
+      - 'tests/hunt-trophy-reference-clips-v288.test.mjs'
+      - 'tests/hunt-trophy-teeth-art-v288.test.mjs'
       - 'tests/fixtures/clan-ship-browser-assets.json'
       - 'tests/fixtures/wolf-arrival-browser-assets.json'
       - 'public/game/wolf-castle/**'
@@ -38,6 +41,10 @@ on:
       - 'public/game/assets/v285/hunt-trophy-art/**'
       - 'public/game/assets/v286/hunt-trophy-art/**'
       - 'public/game/assets/v287/hunt-trophy-art/**'
+      - 'public/game/assets/v288/hunt-trophy-art/**'
+      - 'production/hunt-feedback-v288/art/hellhound-source-clips.json'
+      - 'production/hunt-feedback-v288/art/integration.json'
+      - 'production/hunt-feedback-v288/art/badblood-provenance.json'
       - 'scripts/qa-dev-travel-browser.mjs'
       - '.github/workflows/dev-travel.yml'
   workflow_dispatch:
@@ -130,6 +137,10 @@ jobs:
             /public/game/assets/v285/hunt-trophy-art/
             /public/game/assets/v286/hunt-trophy-art/
             /public/game/assets/v287/hunt-trophy-art/
+            /public/game/assets/v288/hunt-trophy-art/
+            /production/hunt-feedback-v288/art/hellhound-source-clips.json
+            /production/hunt-feedback-v288/art/integration.json
+            /production/hunt-feedback-v288/art/badblood-provenance.json
             /public/game/assets/clan-field-20261103/
             /public/game/imports/v85/library/9e0307785b151ef569f02344983f755fb55bb9a4f871636b6a5b2a22a05a1187.png
             /public/game/imports/v85/library/fef76897a4b581bae4bd91b49961638fcd01d97ab7b6de2470aa88df226f6e9d.png
@@ -179,6 +190,12 @@ jobs:
           tests/dev-travel-*.test.mjs
           tests/clan-ship-docking.test.mjs tests/clan-ship-save.test.mjs
           tests/clan-ship-interior.test.mjs
+      - name: Exercise V288 measured tooth contacts, reference clips and selected tooth art
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/hunt-tooth-work-contacts-v288.test.mjs
+          tests/hunt-trophy-reference-clips-v288.test.mjs
+          tests/hunt-trophy-teeth-art-v288.test.mjs
       - name: Install the pinned Chromium browser
         run: node node_modules/playwright-core/cli.js install --with-deps chromium
       - name: Materialize the current local DLC producer inputs

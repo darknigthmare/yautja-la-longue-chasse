@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "version": "V288",
+  "baseCommit": "75c4d38df45bdd102e735c0f9d24cfd066c5b71c",
+  "scope": "Five referenced generation attempts compared against the original source crown and V287. All rejected as an overall visual fidelity improvement. Two source clip polygons prepared instead.",
+  "metrics": {
+    "alphaThreshold": 24,
+    "upperWindow": {
+      "left": 396,
+      "top": 703,
+      "width": 84,
+      "height": 87
+    },
+    "upperWindowMeaning": "Unoccluded upper crown at original source pixel coordinates; a local comparison, not a full crown or canonical fidelity score. RGB MAE uses pixels alpha>=24 in both source and output.",
+    "wholeCrownMaskMeaning": "Native-position silhouette comparison against the authored visible-crown clip. Its dark lower boundary carries about3px uncertainty; this is not a pose-calibrated world metric."
+  },
+  "reviews": [
+    {
+      "stage": "raw",
+      "baselineV287": {
+        "path": "public/game/assets/v287/hunt-trophy-art/raw-hell-hound-selected-tooth.png",
+        "sha256": "701dec172be64a6b51bb41ad71482d30ed92c081bf96f2e603056faf322cff94",
+        "gitBlobSha": "116fca986cd3f8d3ba1461834e598a3a6ef7e752",
+        "bytes": 97684,
+        "imageWidth": 1254,
+        "imageHeight": 1254,
+        "alphaBounds": {
+          "left": 383,
+          "top": 702,
+          "width": 92,
+          "height": 268
+        },
+        "alphaThreshold": 24,
+        "occupiedPixels": 14943,
+        "upperVisibleMaskIoU": 0.9259259259259259,
+        "upperVisibleRgbMeanAbsoluteError": 17.840863309352518,
+        "nativePositionWholeCrownMaskIoUVersusAuthoredClip": 0.8491809828206153
+      },
+      "attempts": [
+        {
+          "path": "production/hunt-feedback-v288/art/hellhound-rejected-raw-attempt01.png",
+          "sha256": "dbf0468b5e2c81674595a63398db7da35f944762742edfdd0c7df3140bd86cb8",
+          "gitBlobSha": "cdfecbb75523d2a6be378086011be7e0e7553c88",
+          "bytes": 98026,
+          "imageWidth": 1254,
+          "imageHeight": 1254,
+          "alphaBounds": {
+            "left": 378,
+            "top": 702,
+            "width": 98,
+            "height": 270
+          },
+          "alphaThreshold": 24,
+          "occupiedPixels": 16057,
+          "upperVisibleMaskIoU": 0.863670225974671,
+          "upperVisibleRgbMeanAbsoluteError": 20.467510063254743,
+          "nativePositionWholeCrownMaskIoUVersusAuthoredClip": 0.7899857470409618,
+          "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-c114fde6-2ba8-4b28-a6f7-e77d2dee7e37.png",
+          "attempt": 1,
+          "status": "rejected-not-an-overall-fidelity-improvement",
+          "newRuntimeAsset": false,
+          "copiedByteForByte": true,
+          "reason": "Does not improve the original crown contour and source markings together; upper-source mask IoU and/or RGB error regress from V287. Source clipping is preferred."
+        },
+        {
+          "path": "production/hunt-feedback-v288/art/hellhound-rejected-raw-attempt02.png",
+          "sha256": "cb540dd50d2f74ee6a5db2564ee136e6fd4617317a4a953a20da304dd8181de8",
+          "gitBlobSha": "606cff6a6a34a0898d80bd633572239fe62ccdda",
+          "bytes": 103396,
+          "imageWidth": 1254,
+          "imageHeight": 1254,
+          "alphaBounds": {
+            "left": 377,
+            "top": 698,
+            "width": 100,
+            "height": 292
+          },
+          "alphaThreshold": 24,
+          "occupiedPixels": 17685,
+          "upperVisibleMaskIoU": 0.8334531512101605,
+          "upperVisibleRgbMeanAbsoluteError": 21.19235192639448,
+          "nativePositionWholeCrownMaskIoUVersusAuthoredClip": 0.7205932107815496,
+          "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-334c8455-ed4c-489f-a9dd-f7d2f1b40f80.png",
+          "attempt": 2,
+          "status": "rejected-not-an-overall-fidelity-improvement",
+          "newRuntimeAsset": false,
+          "copiedByteForByte": true,
+          "reason": "Does not improve the original crown contour and source markings together; upper-source mask IoU and/or RGB error regress from V287. Source clipping is preferred."
+        },
+        {
+          "path": "production/hunt-feedback-v288/art/hellhound-rejected-raw-attempt03.png",
+          "sha256": "92440ea0424d9bf4a7eebb2954ae891e70af89b03e4d5ce3335789cc3f37e2e0",
+          "gitBlobSha": "6a35b22f064915b09422c159763e24797350763d",
+          "bytes": 95220,
+          "imageWidth": 1254,
+          "imageHeight": 1254,
+          "alphaBounds": {
+            "left": 384,
+            "top": 701,
+            "width": 92,
+            "height": 268
+          },
+          "alphaThreshold": 24,
+          "occupiedPixels": 14451,
+          "upperVisibleMaskIoU": 0.9125295508274232,
+          "upperVisibleRgbMeanAbsoluteError": 19.277106121665707,
+          "nativePositionWholeCrownMaskIoUVersusAuthoredClip": 0.8533188395950811,
+          "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-a69342b2-97ca-4620-beb9-0f66b2ec57c7.png",
+          "attempt": 3,
+          "status": "rejected-not-an-overall-fidelity-improvement",
+          "newRuntimeAsset": false,
+          "copiedByteForByte": true,
+          "reason": "Does not improve the original crown contour and source markings together; upper-source mask IoU and/or RGB error regress from V287. Source clipping is preferred."
+        }
+      ],
+      "decision": "Use measured runtime source clip candidate; do not replace V287 with any of these generated PNGs."
+    },
+    {
+      "stage": "cleaned",
+      "baselineV287": {
+        "path": "public/game/assets/v287/hunt-trophy-art/cleaned-hell-hound-selected-tooth.png",
+        "sha256": "04cdea22fa0416b49c7e581a16c639fd1f42eeb3972dfde7f98e3fb1c1194ec0",
+        "gitBlobSha": "f681e497a8c6b44eadd8bdcfd828c0782099b163",
+        "bytes": 97189,
+        "imageWidth": 1254,
+        "imageHeight": 1254,
+        "alphaBounds": {
+          "left": 382,
+          "top": 703,
+          "width": 87,
+          "height": 264
+        },
+        "alphaThreshold": 24,
+        "occupiedPixels": 14102,
+        "upperVisibleMaskIoU": 0.8781101481688566,
+        "upperVisibleRgbMeanAbsoluteError": 28.165340125225512,
+        "nativePositionWholeCrownMaskIoUVersusAuthoredClip": 0.8220807969009408
+      },
+      "attempts": [
+        {
+          "path": "production/hunt-feedback-v288/art/hellhound-rejected-cleaned-attempt01.png",
+          "sha256": "f44f5fe38ea0cb17dfe0c2bdc021b43b69c062952d1f512f17ced58d6714552b",
+          "gitBlobSha": "9c532269eddb2fcd46fd442b4433c87d4dab6cdb",
+          "bytes": 105471,
+          "imageWidth": 1254,
+          "imageHeight": 1254,
+          "alphaBounds": {
+            "left": 377,
+            "top": 700,
+            "width": 97,
+            "height": 288
+          },
+          "alphaThreshold": 24,
+          "occupiedPixels": 17310,
+          "upperVisibleMaskIoU": 0.8487057049509927,
+          "upperVisibleRgbMeanAbsoluteError": 26.206593623531734,
+          "nativePositionWholeCrownMaskIoUVersusAuthoredClip": 0.7069901790872328,
+          "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-ada34c9c-ed16-4cc8-9c6b-92fd956f2b01.png",
+          "attempt": 1,
+          "status": "rejected-not-an-overall-fidelity-improvement",
+          "newRuntimeAsset": false,
+          "copiedByteForByte": true,
+          "reason": "Does not improve the original crown contour and source markings together; upper-source mask IoU and/or RGB error regress from V287. Source clipping is preferred."
+        },
+        {
+          "path": "production/hunt-feedback-v288/art/hellhound-rejected-cleaned-attempt02.png",
+          "sha256": "04cc6ab9e13bb04cba598df5a5c1d5dee6877927f7519f56e6c39e647e4e0931",
+          "gitBlobSha": "3b2555c58a475ff3636613f5c317d582493245a4",
+          "bytes": 94448,
+          "imageWidth": 1254,
+          "imageHeight": 1254,
+          "alphaBounds": {
+            "left": 380,
+            "top": 703,
+            "width": 89,
+            "height": 251
+          },
+          "alphaThreshold": 24,
+          "occupiedPixels": 13636,
+          "upperVisibleMaskIoU": 0.8445287107258939,
+          "upperVisibleRgbMeanAbsoluteError": 31.264271969211034,
+          "nativePositionWholeCrownMaskIoUVersusAuthoredClip": 0.8103834312902323,
+          "generatedPath": "/workspace/scratch/d052a02814c0/generated_images/exec-c0c8aaef-1b3a-4880-9050-5c5e3d152d6f.png",
+          "attempt": 2,
+          "status": "rejected-not-an-overall-fidelity-improvement",
+          "newRuntimeAsset": false,
+          "copiedByteForByte": true,
+          "reason": "Basal height is closer to source, but the leftward shape deviation and surface-marking errors remain; upper mask IoU and RGB error regress from V287. Source clipping is preferred."
+        }
+      ],
+      "decision": "Use measured runtime source clip candidate; do not replace V287 with any of these generated PNGs."
+    }
+  ],
+  "summary": {
+    "generatedAttempts": 5,
+    "newRuntimePngs": 0,
+    "rawAttempts": 3,
+    "cleanedAttempts": 2,
+    "selectedSourceClips": 2,
+    "sourcePngBytesModified": false,
+    "artisticHumanApproval": false
+  }
+}
