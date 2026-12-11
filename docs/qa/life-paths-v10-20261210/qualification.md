@@ -63,7 +63,7 @@ La signature, la balise et les étapes sont des créations pour **La Longue Chas
 
 ## Inventaire officiel
 
-L'inventaire V113 a été écrit puis reproduit après les corrections d'intégration et leur étape CI, avec le fallback Git du commit V10 `c442d2d31b25d524d18fec97f795254a6fa7a916`. Il couvre **6 793 entrées**, soit **2 762 316 871 octets** de sources et ressources. Le fichier généré mesure **1 314 909 octets** et porte le SHA-256 `5f617040b57113c7fa27aec394876a9b8f2783d8aa5549cca04b86b3cd1b9842`.
+L'inventaire V113 a été écrit puis reproduit après les deux lots de corrections d'intégration et leur étape CI, avec le fallback Git du commit `6ef66104d6279cc4418a977a94777d188edc17b6`. Il couvre **6 793 entrées**, soit **2 762 318 445 octets** de sources et ressources. Le fichier généré mesure **1 314 909 octets** et porte le SHA-256 `1bcc5480b1d2eeec6af5a96027d5541f1f596ac7108926306891108039b06aae`.
 
 Les nouvelles recettes, les tests réellement exécutés par le workflow et leurs helpers sont déclarés dans `runtime-v113-inputs.json`. Les ressources absentes du checkout partiel sont lues depuis les blobs suivis ; les quatre nouveaux fichiers applicatifs sont inclus par l'énumération de `app/`. Les rapports générés restent exclus de leurs propres entrées. Les [journaux d'écriture et de contrôle](integration/inventory-verification.json) conservent les commandes et leurs résultats.
 
@@ -82,4 +82,14 @@ Après le retour de l'environnement local, les sept suites ciblées ont réussi 
 
 Le workflow V10 exécute désormais ces sept suites séquentiellement avec le plafond de 3 072 Mio, en complément du TypeScript global, des suites V10 et des recettes navigateur. Tous leurs fichiers et le helper SSR sont pris en compte par les déclencheurs ; le test de chargement différé rejoint l'inventaire des sources.
 
-À la lecture du premier run V10, la compilation TypeScript complète, le lint, les régressions V3 à V9 et l'étape des quatre suites V10/vol/V173 ont réussi. Les recettes navigateur sont encore en cours à ce point de publication. Le résultat distant complet et celui du commit correctif seront indiqués dans la PR ; cette étape réussie n'est pas présentée comme une recette entière terminée.
+Le premier run V10 est désormais terminé : **32 étapes sur 32 réussies**, avec TypeScript global, lint, domaine **20/20**, transactions de campagne **24/24**, vol **14/14**, premier trajet V173 **8/8** et recette Saal **94 contrôles / 4 captures**. La [preuve CI relue](integration/v10-first-ci-success.json) conserve les conclusions d'étapes et les extraits TAP. Ce résultat porte sur `c442d2d3` ; le résultat du dernier commit correctif est suivi dans la PR.
+
+## Complément — hydratation et reprise native
+
+La lecture de tous les workflows du premier lot a ensuite révélé deux autres compatibilités de test à rétablir. Les scénarios d'hydratation V70 et V90 n'injectaient pas encore le helper réel de la sortie Saal dans leur chargeur existant. Le test de soutien natif cherchait une déclaration `const invalidResume` alors que le composant utilisait déjà `let invalidResume` en V9.
+
+Les deux VM chargent maintenant le module de campagne réel. L'extraction du contrôle natif accepte les deux déclarations et conserve toute la tranche de reprise. Elle exécute aussi la déclaration native du contrôle d'épreuve et reçoit les références hôtes explicites de sa fixture de soutien au sol sans décès enregistré. Les règles de reprise, d'insertion, de rite, d'épreuve et de compagnons ne sont pas supprimées.
+
+Les trois suites réussissent **25/25 tests** : V70 **6**, V90 **4**, soutien natif **15**. Leur lint réussit ; **238 assertions métier ont été comparées et conservées textuellement**. La [preuve ciblée](integration/remaining-harnesses/targeted.json), la [reproduction avant correction](integration/remaining-harnesses/baseline.json) et la [note de périmètre](integration/remaining-harnesses/README.md) restent séparées. Avant correction, l'erreur de chargement empêchait les quinze scénarios natifs de s'enregistrer : le runner rapportait huit succès et trois échecs sur onze résultats, sans avoir joué ces quinze scénarios.
+
+Le lot cumulé qualifie donc **150 tests locaux dans dix suites ciblées**, sans compter deux fois une suite. Le workflow V10 exécute maintenant ces dix suites en plus des contrôles de campagne et navigateur déjà présents. Les trois fichiers figuraient déjà dans l'inventaire officiel, qui a été reproduit après mise à jour de leurs empreintes. Aucun fichier applicatif ni ressource artistique n'est modifié par ces deux lots correctifs.

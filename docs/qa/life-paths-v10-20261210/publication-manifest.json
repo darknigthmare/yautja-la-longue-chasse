@@ -1,25 +1,26 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "repository": "darknigthmare/yautja-la-longue-chasse",
   "pullRequest": 315,
   "targetBranch": "feature/life-paths-v4-20261210",
   "baseHead": "768d181085e2994785bda3c1940d8f994da8e996",
   "baseTree": "c647b13760979d0723d170a2b45a3eeaa6761084",
-  "publicationParent": "c442d2d31b25d524d18fec97f795254a6fa7a916",
-  "previousPublication": "c442d2d31b25d524d18fec97f795254a6fa7a916",
+  "publicationParent": "6ef66104d6279cc4418a977a94777d188edc17b6",
+  "previousPublication": "6ef66104d6279cc4418a977a94777d188edc17b6",
+  "applicationSourceHead": "c442d2d31b25d524d18fec97f795254a6fa7a916",
   "mainExamined": "47e43fe35612d761af98f25980b3b424db43290c",
-  "scope": "Aggregate V10 search and its verified integration corrections, native regression tests, bible, qualification and runtime inventory",
-  "listedFiles": 99,
-  "listedBytes": 7122270,
+  "scope": "Aggregate V10 playable search, verified native integration regressions, complete initial CI evidence and refreshed runtime inventory",
+  "listedFiles": 112,
+  "listedBytes": 7207994,
   "manifestExcludedFromOwnHashes": true,
   "originalArtworkModified": false,
   "files": [
     {
       "path": ".github/workflows/life-paths-v3.yml",
-      "bytes": 51252,
-      "sha256": "00c6d4204285defed8a937362b36c5fb285f7b11501707e6616e571ea013c13a",
-      "gitBlob": "d4b38401dac1a28a9985e59a04b547e8f09fed66",
+      "bytes": 51831,
+      "sha256": "ec1063ed29831bee2f4b08f43311a241fb9579e6df75267d744f717ab2339b07",
+      "gitBlob": "4240a727aca651a33e6ac9ec146cc775b55a937c",
       "encoding": "utf-8"
     },
     {
@@ -116,8 +117,8 @@
     {
       "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
       "bytes": 1314909,
-      "sha256": "5f617040b57113c7fa27aec394876a9b8f2783d8aa5549cca04b86b3cd1b9842",
-      "gitBlob": "ec390fa801be35d3fed5e0cb742f32756c381448",
+      "sha256": "1bcc5480b1d2eeec6af5a96027d5541f1f596ac7108926306891108039b06aae",
+      "gitBlob": "3849f5e24bf901b9bc5c768aa5b92654a19b2818",
       "encoding": "utf-8"
     },
     {
@@ -213,9 +214,9 @@
     },
     {
       "path": "docs/qa/life-paths-v10-20261210/integration/final-integrity.json",
-      "bytes": 819,
-      "sha256": "ed4063c5efb5a3a3640f3e5c3ae02a629734bbd844f8447725ec93f8bb08d411",
-      "gitBlob": "08766ab72d9fa436e05d64e3fc3c0132fc424f4d",
+      "bytes": 815,
+      "sha256": "b53408e089724add9005bf9b87edec0f78a8d73babd968b59d7cebda491a2544",
+      "gitBlob": "c6e71471c2b169e7d795db36686aba4ec5237337",
       "encoding": "utf-8"
     },
     {
@@ -235,22 +236,22 @@
     {
       "path": "docs/qa/life-paths-v10-20261210/integration/inventory-check-final.log",
       "bytes": 176,
-      "sha256": "e9d0053fdbb2550b9263f5156a2600b1c13ce8c13b44d708d68b54ba015bc815",
-      "gitBlob": "aedd8385445e2aabcfd1179ef2100225b6b7ec66",
+      "sha256": "7a2c1dc4573a02b9c1b0b698768aa00dc8b9e12dac9d83a11d8db6f85610c065",
+      "gitBlob": "1c87a15a6c9c83697b3e24b6f335ad49673cae8b",
       "encoding": "utf-8"
     },
     {
       "path": "docs/qa/life-paths-v10-20261210/integration/inventory-verification.json",
       "bytes": 914,
-      "sha256": "3a7d7e465a5de53040d388b805acc23400c4a7ff058c3188cd217a7c6315c272",
-      "gitBlob": "b579b9ab7172ddc39f8242a53083100d281918fc",
+      "sha256": "d036a4ad09cb48f485362eeac1ffaad9fa5ba54c771240ba952f3bb1a9d431e9",
+      "gitBlob": "2124721ad2773d19207f6791dcd93de41cf8714c",
       "encoding": "utf-8"
     },
     {
       "path": "docs/qa/life-paths-v10-20261210/integration/inventory-write-final.log",
       "bytes": 188,
-      "sha256": "f9615ad3a0d75a4a9d64871e9329fab7a8e1bc15e6df886421a1fdcdfad9c4eb",
-      "gitBlob": "b2936a0a3c083437a07d61e80042e7d60a64186d",
+      "sha256": "20d3f23d5e7d9f135eb2eb817f1a3475b50619503cb9f4fab806ff70dc95694f",
+      "gitBlob": "e79c8912c793fd02688a7b8b60ca18c74455373a",
       "encoding": "utf-8"
     },
     {
@@ -296,6 +297,69 @@
       "encoding": "utf-8"
     },
     {
+      "path": "docs/qa/life-paths-v10-20261210/integration/remaining-harnesses/README.md",
+      "bytes": 6169,
+      "sha256": "fe30423b9e1572f38d0f47e781eaefdd3136ac7d5775153609493480d12ce946",
+      "gitBlob": "651fdcf53a0703d55f8f0c827d7d77054ae4f6b3",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "docs/qa/life-paths-v10-20261210/integration/remaining-harnesses/assertion-preservation.json",
+      "bytes": 600,
+      "sha256": "0a9e6190530b44b2da8adee42b4aa2b48b2573aedcc467af011a82704ba9f96b",
+      "gitBlob": "9134b81added14515a1207525e17c15e4617720c",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "docs/qa/life-paths-v10-20261210/integration/remaining-harnesses/baseline-launch.log",
+      "bytes": 60,
+      "sha256": "6933a7e0df95783acf93ed90af942334f7d1619d9a6a1f897c79ed256537f3c9",
+      "gitBlob": "d872fbe139ea7e4f346b618bf5916defc13ec406",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "docs/qa/life-paths-v10-20261210/integration/remaining-harnesses/baseline.json",
+      "bytes": 595,
+      "sha256": "fa0f3b631cd93baae7f1d47c7e926413d27188df31674c87c028898c813a7aa2",
+      "gitBlob": "8551a22e1922ff0f706c0962a6ba6af84c948d93",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "docs/qa/life-paths-v10-20261210/integration/remaining-harnesses/baseline.tap.log",
+      "bytes": 5533,
+      "sha256": "aaf7a7bfd4e1b160a26acc1a08c651f4369125a7f9df9e67d2823ba2a040c51e",
+      "gitBlob": "fb535dd9f86f7740117eeb6b911293627a0f1323",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "docs/qa/life-paths-v10-20261210/integration/remaining-harnesses/lint.json",
+      "bytes": 454,
+      "sha256": "fc22e734ff594835418ebfca7c8b0d5f0ed286c188170791d3869693a5498ccb",
+      "gitBlob": "0f3e9112d18a06697775066d2440fd8639e171d2",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "docs/qa/life-paths-v10-20261210/integration/remaining-harnesses/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "docs/qa/life-paths-v10-20261210/integration/remaining-harnesses/targeted.json",
+      "bytes": 1265,
+      "sha256": "fcae75813a5fa71fac7ec5576a165c66c11762132c21d604782591eac6e60e40",
+      "gitBlob": "0a36d33b016385e07ec108bcd63467c1b0b5d696",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "docs/qa/life-paths-v10-20261210/integration/remaining-harnesses/targeted.tap.log",
+      "bytes": 7032,
+      "sha256": "04158a0c44c3a0f9281b3e84eb33f35ca94caad7e5a84ea38e2419e532164429",
+      "gitBlob": "1df0a1f4fc117fd70aed88e196b33fed0421d79d",
+      "encoding": "utf-8"
+    },
+    {
       "path": "docs/qa/life-paths-v10-20261210/integration/reproduce-v9-v173-concurrency.mjs",
       "bytes": 4036,
       "sha256": "1d7444b472cedf9d72cbd1f07a2d6f35ad60154c7a2b33d88e2b11a0a4a16209",
@@ -305,8 +369,8 @@
     {
       "path": "docs/qa/life-paths-v10-20261210/integration/runtime-inputs-git-read.json",
       "bytes": 867775,
-      "sha256": "8eb6a93050d0c1aaf45ccffcdf873a1955368db541a70b263cde215a9f8a1390",
-      "gitBlob": "a9ca164c2e8b4af7d01faf2d872bb12da9e7ebb4",
+      "sha256": "2e5f4ed157728f0a5d0c077fbd9d72050b3f90126cf5cc78c7fb05e307ea0e08",
+      "gitBlob": "035da730a78731ed29039fab5e69bd70505752fa",
       "encoding": "utf-8"
     },
     {
@@ -314,6 +378,13 @@
       "bytes": 3486,
       "sha256": "3a3b1b07d788ec3e787279371e8266802ef67598ad9075fe90761dc05c383cc3",
       "gitBlob": "b3baf9d0de2f187e58945763cfbf24f5fdbd1298",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "docs/qa/life-paths-v10-20261210/integration/v10-first-ci-success.json",
+      "bytes": 9291,
+      "sha256": "6161c97bee42ce395b6171c25f085d9900ce1b69e3303cd39fd50e72a39d2bc0",
+      "gitBlob": "2ae3ede50ba1a77c332682a169649402d4bbf843",
       "encoding": "utf-8"
     },
     {
@@ -619,9 +690,9 @@
     },
     {
       "path": "docs/qa/life-paths-v10-20261210/qualification.md",
-      "bytes": 12948,
-      "sha256": "4b0a83aba9757812127f0e87bc6514386171e8fce9bd723c206fbfaea4f7976d",
-      "gitBlob": "cf191f86094b074a3071a9301a534140faabc105",
+      "bytes": 14991,
+      "sha256": "4d8924bfecf9d159f61c1c8da3c76101aaded5d5b4eaedac4cd63674b1afcc86",
+      "gitBlob": "7c8022a1d301767e5e25fe74fd8610353e86a1ea",
       "encoding": "utf-8"
     },
     {
@@ -667,10 +738,31 @@
       "encoding": "utf-8"
     },
     {
+      "path": "tests/game-client-solo-v70-integration.test.mjs",
+      "bytes": 12570,
+      "sha256": "720c1cb55c47818a33f06b699bf225703ea3d1fc9d8f9be791abe886985dd6ed",
+      "gitBlob": "c15acc1dbcc2f694456c9e5d44dd92262c70d5c6",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "tests/game-client-solo-v90-integration.test.mjs",
+      "bytes": 7595,
+      "sha256": "89bb6cafb90a934e4e81a205684a7938ea655764099f7547b711ed505335db8f",
+      "gitBlob": "fbde8ae9dcce4429793c3586697708873fa1806b",
+      "encoding": "utf-8"
+    },
+    {
       "path": "tests/helpers/warp-prototype-search-campaign-v10.mjs",
       "bytes": 9540,
       "sha256": "31b7ebcd9dae3dcfa890065654cf99f5e61c4f114a7ac631c7f4fbc0443d19e7",
       "gitBlob": "f690a9ed617203477d6297f3a904b00900444086",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "tests/hunt-support-native-v4.test.mjs",
+      "bytes": 31942,
+      "sha256": "0124cc268be8ad3be78b8ed0acd721fb0704394152ed7632cdb5db188c61e70c",
+      "gitBlob": "5d16c9e64e730ffd84e7e102068f570c345808a5",
       "encoding": "utf-8"
     },
     {

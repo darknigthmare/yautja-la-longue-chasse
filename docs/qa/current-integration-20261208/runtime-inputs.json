@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 6793,
-  "bytes": 2762316871,
+  "bytes": 2762318445,
   "entries": [
     {
       "path": ".github/workflows/acolyte-wardrobe-v21.yml",
@@ -180,8 +180,8 @@
     },
     {
       "path": ".github/workflows/life-paths-v3.yml",
-      "bytes": 51252,
-      "sha256": "00c6d4204285defed8a937362b36c5fb285f7b11501707e6616e571ea013c13a"
+      "bytes": 51831,
+      "sha256": "ec1063ed29831bee2f4b08f43311a241fb9579e6df75267d744f717ab2339b07"
     },
     {
       "path": ".github/workflows/modular-weapons-gameplay.yml",
@@ -32365,13 +32365,13 @@
     },
     {
       "path": "tests/game-client-solo-v70-integration.test.mjs",
-      "bytes": 12534,
-      "sha256": "01207d2f034738471c3177bb0a0ff8f71d40d379bf27ccc507946591fc3bc996"
+      "bytes": 12570,
+      "sha256": "720c1cb55c47818a33f06b699bf225703ea3d1fc9d8f9be791abe886985dd6ed"
     },
     {
       "path": "tests/game-client-solo-v90-integration.test.mjs",
-      "bytes": 7559,
-      "sha256": "b6daf4f163c4259c5e7e658756a03663d6b11a91e7f64b500e9c6d9a0540b96b"
+      "bytes": 7595,
+      "sha256": "89bb6cafb90a934e4e81a205684a7938ea655764099f7547b711ed505335db8f"
     },
     {
       "path": "tests/game-reserve-biomes-persistence-v109.test.mjs",
@@ -33250,8 +33250,8 @@
     },
     {
       "path": "tests/hunt-support-native-v4.test.mjs",
-      "bytes": 31019,
-      "sha256": "8555e62f3499f8b3aeb44b6c2763bf75f1f8fa11903b03bede59bb397ebea6c9"
+      "bytes": 31942,
+      "sha256": "0124cc268be8ad3be78b8ed0acd721fb0704394152ed7632cdb5db188c61e70c"
     },
     {
       "path": "tests/hunt-support-recovery-v2.test.mjs",

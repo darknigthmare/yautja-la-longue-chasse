@@ -133,6 +133,9 @@ on:
       - 'scripts/qa-warp-prototype-search-v10.mjs'
       - 'tests/life-paths-v1.test.mjs'
       - 'tests/game-client-code-splitting.test.mjs'
+      - 'tests/game-client-solo-v70-integration.test.mjs'
+      - 'tests/game-client-solo-v90-integration.test.mjs'
+      - 'tests/hunt-support-native-v4.test.mjs'
       - 'tests/player-prosthetics-return-v1.test.mjs'
       - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
       - 'tests/trophy-workshop-commit-v94.test.mjs'
@@ -296,6 +299,9 @@ on:
       - 'scripts/qa-warp-prototype-search-v10.mjs'
       - 'tests/life-paths-v1.test.mjs'
       - 'tests/game-client-code-splitting.test.mjs'
+      - 'tests/game-client-solo-v70-integration.test.mjs'
+      - 'tests/game-client-solo-v90-integration.test.mjs'
+      - 'tests/hunt-support-native-v4.test.mjs'
       - 'tests/player-prosthetics-return-v1.test.mjs'
       - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
       - 'tests/trophy-workshop-commit-v94.test.mjs'
@@ -647,6 +653,8 @@ jobs:
             tests/warp-prototype-search-v10.test.mjs tests/warp-prototype-search-campaign-v10.test.mjs \
             tests/helpers/warp-prototype-search-campaign-v10.mjs tests/browser/warp-prototype-search-v10.fixture.tsx \
             tests/life-paths-v1.test.mjs tests/game-client-code-splitting.test.mjs \
+            tests/game-client-solo-v70-integration.test.mjs tests/game-client-solo-v90-integration.test.mjs \
+            tests/hunt-support-native-v4.test.mjs \
             tests/player-prosthetics-return-v1.test.mjs \
             tests/trophy-workshop-commit-v94.test.mjs tests/reserve-hunt-routing-v1.test.mjs \
             tests/amengi-game-client-v1.test.mjs tests/game-client-reserve-capture-v2.test.mjs \
@@ -750,7 +758,7 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=3072
         run: |
           mkdir -p outputs/life-paths-v10
-          for suite in life-paths-v1 game-client-code-splitting trophy-workshop-commit-v94 reserve-hunt-routing-v1 amengi-game-client-v1 game-client-reserve-capture-v2 player-prosthetics-return-v1; do
+          for suite in life-paths-v1 game-client-code-splitting game-client-solo-v70-integration game-client-solo-v90-integration hunt-support-native-v4 trophy-workshop-commit-v94 reserve-hunt-routing-v1 amengi-game-client-v1 game-client-reserve-capture-v2 player-prosthetics-return-v1; do
             node --experimental-strip-types --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v10/${suite}.log"
           done
       - name: Install Chromium from the locked Playwright version
