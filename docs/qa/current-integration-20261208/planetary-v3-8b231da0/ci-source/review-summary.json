@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUTC": "2026-12-11T00:41:51.317992+00:00",
+  "sourceCommit": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+  "sourceTree": "be12fa37c88776d20d58ab24a5e74fc5b40a36da",
+  "legacyTestedMergeCommit": "4861dfb312f524c6e1b2de2bf4a8419ccaadb527",
+  "legacyTestedMergeTree": "be12fa37c88776d20d58ab24a5e74fc5b40a36da",
+  "legacyMergeTreeMatchesSource": true,
+  "artifacts": [
+    {
+      "id": 16471312992,
+      "runId": 48676330746,
+      "name": "planet-v124-browser-48676330746",
+      "bytes": 17536634,
+      "sha256": "10ca396429c720cc1a2cb1357f442e50e960a414899f3caa9fe2ea76cbdfc99e",
+      "githubDigestMatches": true,
+      "zipCRCFailure": null,
+      "entries": 57,
+      "head": "8b231da0f4eb6768df0185f0a6de7b266b076617"
+    },
+    {
+      "id": 16471396473,
+      "runId": 48676331225,
+      "name": "planetary-regressions-v2-8b231da0f4eb6768df0185f0a6de7b266b076617-1",
+      "bytes": 4005247,
+      "sha256": "ea7d1bc6f75984ebfd7ff56090706e5a8b989ca7beb10cec21a50d7fc3123b88",
+      "githubDigestMatches": true,
+      "zipCRCFailure": null,
+      "entries": 66,
+      "head": "8b231da0f4eb6768df0185f0a6de7b266b076617"
+    },
+    {
+      "id": 16472831331,
+      "runId": 48676330776,
+      "name": "player-prosthetics-v1-8b231da0f4eb6768df0185f0a6de7b266b076617-1",
+      "bytes": 2460893,
+      "sha256": "5895115afe4b5e022ccf44edcbc66d08dbff7f88c28ff8a83772793e49ca6834",
+      "githubDigestMatches": true,
+      "zipCRCFailure": null,
+      "entries": 21,
+      "head": "8b231da0f4eb6768df0185f0a6de7b266b076617"
+    }
+  ],
+  "fullTypeScript": {
+    "runId": 48676330746,
+    "jobId": 149615222979,
+    "result": "success",
+    "routeTypeGeneration": "success",
+    "actualCommand": "npm run typecheck -> tsc --noEmit",
+    "heapMiB": 6144,
+    "buildClaim": false
+  },
+  "historicalDomain": {
+    "runId": 48676330746,
+    "jobId": 149615222557,
+    "totals": {
+      "tests": [
+        164
+      ],
+      "pass": [
+        164
+      ],
+      "fail": [
+        0
+      ],
+      "cancelled": [
+        0
+      ],
+      "skipped": [
+        0
+      ],
+      "todo": [
+        0
+      ]
+    }
+  },
+  "planetaryRegressions": {
+    "runId": 48676331225,
+    "jobId": 149615225040,
+    "testedSourceFromArtifact": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+    "suites": [
+      {
+        "file": "planetary-art-v1.junit.xml",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-camp-level-v2.junit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-campaign-access-v1.junit.xml",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-catalogue-v1.junit.xml",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-cavern-backdrop-v2.junit.xml",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-clock-checkpoint-v1.junit.xml",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-clock-session-v1.junit.xml",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-expeditions-v1.junit.xml",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-fauna-sprites-v3.junit.xml",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-fauna-v3.junit.xml",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-journal-save-v2.junit.xml",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-native-fauna-v3.junit.xml",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-native-regions-v2.junit.xml",
+        "tests": 245,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-native-scene-v1.junit.xml",
+        "tests": 83,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-navigation-live-v1.junit.xml",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-orbits-v1.junit.xml",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-pending-retry-v2.junit.xml",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-persistence-v1.junit.xml",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-regions-v2.junit.xml",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-replacement-guards-v1.junit.xml",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-root-dispatch-v3.junit.xml",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "file": "planetary-routes-v1.junit.xml",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "totals": {
+      "tests": 451,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "nativeReports": [
+      {
+        "file": "planetary-native-fauna-v3.native.json",
+        "success": true,
+        "completedApproaches": 7,
+        "sourceMatches": [
+          {
+            "path": "app/game/HuntCanvas.tsx",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryExpeditionV3.ts",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryFaunaV3.ts",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetarySceneCheckpointV3.ts",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+            "matches": true
+          },
+          {
+            "path": "tests/planetary-native-fauna-v3.test.mjs",
+            "matches": true
+          }
+        ],
+        "limitations": [
+          "representative native paths, not 240 full native fauna traversals",
+          "fixed departure conditions and seeded randomness",
+          "memory-backed real campaign writer, no browser UI or physical devices",
+          "explicit added-wall fixture isolates native LOS and is never persisted",
+          "two existing species; 120 regional identities are not 120 visual models"
+        ]
+      },
+      {
+        "file": "planetary-native-regions-v2.native.json",
+        "success": true,
+        "completedApproaches": 240,
+        "sourceMatches": [
+          {
+            "path": "app/game/HuntCanvas.tsx",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryExpeditionV2.ts",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetaryRegionsV2.ts",
+            "matches": true
+          },
+          {
+            "path": "app/game/systems/planetarySceneCheckpointV1.ts",
+            "matches": true
+          },
+          {
+            "path": "tests/planetary-native-regions-v2.test.mjs",
+            "matches": true
+          }
+        ],
+        "limitations": [
+          "fixed departure conditions; no exhaustive weather-cycle coverage",
+          "no browser storage or GameClient UI test",
+          "no physical device",
+          "no manual 1:1 art calibration",
+          "native visual dreadlock drive restarts on resume"
+        ]
+      },
+      {
+        "file": "planetary-native-scene-v1.native.json",
+        "success": true,
+        "completedApproaches": 80,
+        "sourceMatches": [
+          {
+            "path": "app/game/HuntCanvas.tsx",
+            "matches": true
+          },
+          {
+            "path": "tests/planetary-native-scene-v1.test.mjs",
+            "matches": true
+          }
+        ],
+        "limitations": [
+          "fixed departure conditions; no exhaustive weather-cycle coverage",
+          "no browser storage or GameClient UI test",
+          "no physical device",
+          "no manual 1:1 art calibration",
+          "native visual dreadlock drive restarts on resume"
+        ]
+      }
+    ]
+  },
+  "medicalTests": {
+    "runId": 48676330776,
+    "jobId": 149618002035,
+    "totals": {
+      "tests": [
+        47
+      ],
+      "pass": [
+        47
+      ],
+      "fail": [
+        0
+      ],
+      "cancelled": [
+        0
+      ],
+      "skipped": [
+        0
+      ],
+      "todo": [
+        0
+      ]
+    }
+  },
+  "browserReports": [
+    {
+      "artifactId": 16471312992,
+      "file": "qa-planet-modular-v124/report.json",
+      "status": true,
+      "checks": 37,
+      "failedChecks": [],
+      "errors": [],
+      "missingAssets": null,
+      "changedSources": null,
+      "executedAt": null,
+      "schema": "str",
+      "firstCheck": "browser preview is a genuine V115 recipe"
+    },
+    {
+      "artifactId": 16471312992,
+      "file": "qa-planet-regional-kit-v128/result.json",
+      "status": true,
+      "checks": 65,
+      "failedChecks": [],
+      "errors": [],
+      "missingAssets": null,
+      "changedSources": null,
+      "executedAt": null,
+      "schema": "str",
+      "firstCheck": "The region kit acts on a canonical V115 world"
+    },
+    {
+      "artifactId": 16471312992,
+      "file": "qa-planet-random-v144/result.json",
+      "status": true,
+      "checks": 27,
+      "failedChecks": [],
+      "errors": [],
+      "missingAssets": null,
+      "changedSources": null,
+      "executedAt": null,
+      "schema": "str",
+      "firstCheck": "V144 has one visible global random button even before V115 is enabled"
+    },
+    {
+      "artifactId": 16471312992,
+      "file": "qa-planet-regional-random-v145/result.json",
+      "status": true,
+      "checks": 17,
+      "failedChecks": [],
+      "errors": [],
+      "missingAssets": null,
+      "changedSources": null,
+      "executedAt": null,
+      "schema": "str",
+      "firstCheck": "V145 materials editor supplies global and region/domain random controls"
+    },
+    {
+      "artifactId": 16471312992,
+      "file": "qa-planet-environment-v146/result.json",
+      "status": true,
+      "checks": 13,
+      "failedChecks": [],
+      "errors": [],
+      "missingAssets": null,
+      "changedSources": null,
+      "executedAt": null,
+      "schema": "str",
+      "firstCheck": "V146 creates a real diagnostic for the exact V115 world"
+    },
+    {
+      "artifactId": 16471312992,
+      "file": "qa-planet-earth-v147/result.json",
+      "status": true,
+      "checks": 12,
+      "failedChecks": [],
+      "errors": [],
+      "missingAssets": null,
+      "changedSources": null,
+      "executedAt": null,
+      "schema": "str",
+      "firstCheck": "V147 source opens only on user action, without generating or overwriting an alien world"
+    },
+    {
+      "artifactId": 16471312992,
+      "file": "qa-planet-relief-v150/result.json",
+      "status": true,
+      "checks": 14,
+      "failedChecks": [],
+      "errors": [],
+      "missingAssets": null,
+      "changedSources": null,
+      "executedAt": null,
+      "schema": "str",
+      "firstCheck": "V150 produces a real elevation map for this exact V115 world"
+    },
+    {
+      "artifactId": 16471312992,
+      "file": "qa-planet-traversal-v154/result.json",
+      "status": true,
+      "checks": 12,
+      "failedChecks": [],
+      "errors": [],
+      "missingAssets": null,
+      "changedSources": null,
+      "executedAt": null,
+      "schema": "str",
+      "firstCheck": "V154 playable traversal is tied to exact canonical planet, not another front"
+    },
+    {
+      "artifactId": 16471396473,
+      "file": "fauna-ui-v3/report.json",
+      "status": "passed",
+      "checks": 56,
+      "failedChecks": [],
+      "errors": [],
+      "missingAssets": [],
+      "changedSources": [],
+      "executedAt": "2026-12-11T00:09:59.020Z",
+      "schema": "str",
+      "firstCheck": "charognard: real acquired-ship approach opens the V3 dossier"
+    },
+    {
+      "artifactId": 16472831331,
+      "file": "player-prosthetics-v1/report.json",
+      "status": true,
+      "checks": 19,
+      "failedChecks": [],
+      "errors": [],
+      "missingAssets": [],
+      "changedSources": null,
+      "executedAt": "2026-12-11T00:33:30.755Z",
+      "schema": "dict",
+      "firstCheck": {
+        "name": "The real GameClient opens the declared ship campaign",
+        "passed": true
+      }
+    },
+    {
+      "artifactId": 16472831331,
+      "file": "player-prosthetics-hunt-return-v1/report.json",
+      "status": true,
+      "checks": 12,
+      "failedChecks": [],
+      "errors": [],
+      "missingAssets": [],
+      "changedSources": null,
+      "executedAt": "2026-12-11T00:35:02.029Z",
+      "schema": "dict",
+      "firstCheck": {
+        "name": "The initial campaign and native checkpoint contain no anatomical trauma",
+        "passed": true,
+        "detail": {
+          "missionId": "ruins-ancient-guardian",
+          "mode": "severe",
+          "health": 8,
+          "medicomps": 1,
+          "marks": 0,
+          "elapsedSeconds": 12,
+          "player": {
+            "x": 6850.8,
+            "y": 508
+          },
+          "boss": {
+            "x": 6910.8,
+            "y": 474,
+            "attackId": "guardian-blade",
+            "telegraphSeconds": 0.9
+          },
+          "originalWorld": true,
+          "originalEnemies": true,
+          "guardianSignal": {
+            "kind": "contact",
+            "strength": 1
+          },
+          "structuralBarrier": false,
+          "traumasBefore": 0,
+          "checkpointAnatomicalTrauma": null
+        }
+      }
+    }
+  ],
+  "sourceBindingsReview": "source-binding-review.json",
+  "limitations": [
+    "Separate test sets and reruns are reported separately; local 52 tests are included in the 451 remote planetary tests.",
+    "No complete Next production build claim follows from these three runs.",
+    "V3 fauna has 7 representative native extractions and 2 browser species scenarios, not 240 V3 fauna traversals.",
+    "V2 covers all 240 regional routes and V1 covers 80 historical route approaches in native engine tests; fixed departure conditions are not full weather-cycle or device coverage.",
+    "Medical ship/clan browser runs use declared serious torso fixtures, and hunt-return uses one pre-impact encounter; neither certifies art, whole campaign, Next routing, server rendering or hydration.",
+    "Artifact schemas contain historical date labels; workflow execution timestamps and source commit bind the new run.",
+    "No human 1:1 art certification and no new visual review of remote screenshots are claimed."
+  ]
+}

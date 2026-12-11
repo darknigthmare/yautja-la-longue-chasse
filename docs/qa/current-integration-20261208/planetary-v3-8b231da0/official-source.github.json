@@ -1,0 +1,35 @@
+{
+  "sha": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+  "node_id": "C_kwDOTcpPaNoAKDhiMjMxZGEwZjRlYjY3NjhkZjAxODVmMGE2ZGU3YjI2NmIwNzY2MTc",
+  "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/8b231da0f4eb6768df0185f0a6de7b266b076617",
+  "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/8b231da0f4eb6768df0185f0a6de7b266b076617",
+  "author": {
+    "name": "darknigthmare",
+    "email": "chuckykill@hotmail.fr",
+    "date": "2026-12-10T23:51:16Z"
+  },
+  "committer": {
+    "name": "darknigthmare",
+    "email": "chuckykill@hotmail.fr",
+    "date": "2026-12-10T23:51:16Z"
+  },
+  "tree": {
+    "sha": "be12fa37c88776d20d58ab24a5e74fc5b40a36da",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/be12fa37c88776d20d58ab24a5e74fc5b40a36da"
+  },
+  "message": "feat(planets): persist native regional fauna and qualify survey returns\n\nContinue the living-planets V2 source with two existing species across 120\npersistent regional individuals, native observation, combat and exact resume.\n\nInclude the recovered V3 source, documented provenance, 52 focused tests,\n56 browser checks without missing resources, 13-file targeted lint and\nworkflow dependency fixes. Full V3 TypeScript/build remain CI gates; the\nlocal global check was killed without diagnostics. Preserve all inventory\nguards and prior admission evidence unchanged.",
+  "parents": [
+    {
+      "sha": "d390d16e99d6abdd9d750ed6e2830df5ee2c6b22",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/d390d16e99d6abdd9d750ed6e2830df5ee2c6b22",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/d390d16e99d6abdd9d750ed6e2830df5ee2c6b22"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

@@ -1,7 +1,8 @@
 {
   "status": "PASS_READY_FOR_SEPARATE_ADMISSION",
-  "sourceCommit": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
-  "verbatimReview": "planetary-s2-70d8f6f5/candidate-review.json",
-  "verbatimReviewSha256": "e09818232af016c95dfefb78c8f4e4ab5c8fc9667a273d1f3d96736a69b0c64e",
-  "candidateSha256": "078087e36b5f8daf4cf2bd18388b9003809275dfd73d008e313a8d797d037242"
+  "sourceCommit": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+  "review": "planetary-v3-8b231da0/independent-candidate-review.json",
+  "candidateSha256": "cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d",
+  "admissionDecision": "admission.json",
+  "receiptStatusUnchanged": "CANDIDATE_GENERATED_NOT_ADMITTED"
 }

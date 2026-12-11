@@ -1,0 +1,491 @@
+﻿2026-12-10T23:56:33.6959154Z Current runner version: '2.338.2'
+2026-12-10T23:56:33.6991983Z ##[group]Runner Image Provisioner
+2026-12-10T23:56:33.6992973Z Hosted Compute Agent
+2026-12-10T23:56:33.6993579Z Version: 20261207.648
+2026-12-10T23:56:33.6994196Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-10T23:56:33.6995044Z Build Date: 2026-12-07T12:11:09Z
+2026-12-10T23:56:33.6995779Z Worker ID: {868ab63a-c4a4-4f20-baca-209a0f4c9196}
+2026-12-10T23:56:33.6996528Z Region: westus
+2026-12-10T23:56:33.6997125Z Cloud: Azure
+2026-12-10T23:56:33.6997683Z ##[endgroup]
+2026-12-10T23:56:33.6999788Z ##[group]Operating System
+2026-12-10T23:56:33.7000507Z Ubuntu
+2026-12-10T23:56:33.7001103Z 26.04.1
+2026-12-10T23:56:33.7001631Z LTS
+2026-12-10T23:56:33.7002167Z ##[endgroup]
+2026-12-10T23:56:33.7002777Z ##[group]Runner Image
+2026-12-10T23:56:33.7003404Z Image: ubuntu-26.04
+2026-12-10T23:56:33.7003957Z Version: 20261207.23.1
+2026-12-10T23:56:33.7005287Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261207.23/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T23:56:33.7006890Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261207.23
+2026-12-10T23:56:33.7007879Z ##[endgroup]
+2026-12-10T23:56:33.7009069Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T23:56:33.7011601Z Contents: read
+2026-12-10T23:56:33.7012209Z Metadata: read
+2026-12-10T23:56:33.7013008Z ##[endgroup]
+2026-12-10T23:56:33.7015324Z Secret source: Actions
+2026-12-10T23:56:33.7016355Z Cache mode: write
+2026-12-10T23:56:33.7017068Z Prepare workflow directory
+2026-12-10T23:56:33.7491334Z Prepare all required actions
+2026-12-10T23:56:33.7562221Z Getting action download info
+2026-12-10T23:56:34.1807511Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T23:56:34.3523833Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T23:56:34.5232766Z Complete job name: domain
+2026-12-10T23:56:34.6237848Z ##[group]Run actions/checkout@v4
+2026-12-10T23:56:34.6238800Z with:
+2026-12-10T23:56:34.6239234Z   fetch-depth: 1
+2026-12-10T23:56:34.6239900Z   sparse-checkout-cone-mode: false
+2026-12-10T23:56:34.6241593Z   sparse-checkout: /app/game/
+/tests/
+/package.json
+/package-lock.json
+/eslint.config.mjs
+/public/game/planets/earth/ne_110m_land.geojson
+/public/game/amengi-v1/runtime/manifest.json
+/public/game/amengi-v1/production-v2/manifest.json
+
+2026-12-10T23:56:34.6243336Z   repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T23:56:34.6247271Z   token: ***
+2026-12-10T23:56:34.6247722Z   ssh-strict: true
+2026-12-10T23:56:34.6248167Z   ssh-user: git
+2026-12-10T23:56:34.6248621Z   persist-credentials: true
+2026-12-10T23:56:34.6249117Z   clean: true
+2026-12-10T23:56:34.6249664Z   fetch-tags: false
+2026-12-10T23:56:34.6250124Z   show-progress: true
+2026-12-10T23:56:34.6250587Z   lfs: false
+2026-12-10T23:56:34.6251019Z   submodules: false
+2026-12-10T23:56:34.6251523Z   set-safe-directory: true
+2026-12-10T23:56:34.6252055Z   allow-unsafe-pr-checkout: false
+2026-12-10T23:56:34.6252847Z env:
+2026-12-10T23:56:34.6253287Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T23:56:34.6253825Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T23:56:34.6254424Z ##[endgroup]
+2026-12-10T23:56:34.9080871Z Syncing repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T23:56:34.9083645Z ##[group]Getting Git version info
+2026-12-10T23:56:34.9084574Z Working directory is '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T23:56:34.9086264Z [command]/usr/bin/git version
+2026-12-10T23:56:34.9122178Z git version 2.56.1
+2026-12-10T23:56:34.9149527Z ##[endgroup]
+2026-12-10T23:56:34.9177660Z Temporarily overriding HOME='/home/runner/work/_temp/3dbeb1c2-4a86-4482-8072-61408afc93a7' before making global git config changes
+2026-12-10T23:56:34.9181022Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T23:56:34.9199714Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T23:56:34.9261088Z Deleting the contents of '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T23:56:34.9266775Z ##[group]Initializing the repository
+2026-12-10T23:56:34.9271327Z [command]/usr/bin/git init /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T23:56:34.9384058Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T23:56:34.9385724Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T23:56:34.9387354Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T23:56:34.9388575Z hint: call:
+2026-12-10T23:56:34.9389476Z hint:
+2026-12-10T23:56:34.9390317Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T23:56:34.9391412Z hint:
+2026-12-10T23:56:34.9392335Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T23:56:34.9393896Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T23:56:34.9395129Z hint:
+2026-12-10T23:56:34.9395776Z hint: 	git branch -m <name>
+2026-12-10T23:56:34.9396529Z hint:
+2026-12-10T23:56:34.9397591Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T23:56:34.9399750Z Initialized empty Git repository in /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/.git/
+2026-12-10T23:56:34.9408544Z [command]/usr/bin/git remote add origin https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T23:56:34.9470062Z ##[endgroup]
+2026-12-10T23:56:34.9471658Z ##[group]Disabling automatic garbage collection
+2026-12-10T23:56:34.9474401Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T23:56:34.9516040Z ##[endgroup]
+2026-12-10T23:56:34.9517216Z ##[group]Setting up auth
+2026-12-10T23:56:34.9550904Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T23:56:34.9594690Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T23:56:35.0144692Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T23:56:35.0191705Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T23:56:35.0494486Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T23:56:35.0535223Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T23:56:35.0844550Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T23:56:35.0898045Z ##[endgroup]
+2026-12-10T23:56:35.0899039Z ##[group]Fetching the repository
+2026-12-10T23:56:35.0913232Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +4861dfb312f524c6e1b2de2bf4a8419ccaadb527:refs/remotes/pull/322/merge
+2026-12-10T23:56:35.6451419Z From https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T23:56:35.6453130Z  * [new ref]         4861dfb312f524c6e1b2de2bf4a8419ccaadb527 -> pull/322/merge
+2026-12-10T23:56:35.6457868Z ##[endgroup]
+2026-12-10T23:56:35.6460061Z ##[group]Determining the checkout info
+2026-12-10T23:56:35.6462121Z ##[endgroup]
+2026-12-10T23:56:35.6464208Z ##[group]Setting up sparse checkout
+2026-12-10T23:56:35.6466000Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-10T23:56:35.6513205Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-10T23:56:35.6537840Z .git/info/sparse-checkout
+2026-12-10T23:56:35.6546850Z ##[endgroup]
+2026-12-10T23:56:35.6548301Z ##[group]Checking out the ref
+2026-12-10T23:56:35.6552080Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/322/merge
+2026-12-10T23:56:43.9369216Z Updating files:   0% (1/4926)
+2026-12-10T23:56:43.9418703Z Updating files:   1% (50/4926)
+2026-12-10T23:56:43.9466214Z Updating files:   2% (99/4926)
+2026-12-10T23:56:43.9513487Z Updating files:   3% (148/4926)
+2026-12-10T23:56:43.9550964Z Updating files:   4% (198/4926)
+2026-12-10T23:56:43.9614709Z Updating files:   5% (247/4926)
+2026-12-10T23:56:43.9645734Z Updating files:   6% (296/4926)
+2026-12-10T23:56:43.9692725Z Updating files:   7% (345/4926)
+2026-12-10T23:56:43.9726247Z Updating files:   8% (395/4926)
+2026-12-10T23:56:43.9803366Z Updating files:   9% (444/4926)
+2026-12-10T23:56:43.9846892Z Updating files:  10% (493/4926)
+2026-12-10T23:56:43.9884458Z Updating files:  11% (542/4926)
+2026-12-10T23:56:43.9933068Z Updating files:  12% (592/4926)
+2026-12-10T23:56:43.9975550Z Updating files:  13% (641/4926)
+2026-12-10T23:56:44.0018812Z Updating files:  14% (690/4926)
+2026-12-10T23:56:44.0064274Z Updating files:  15% (739/4926)
+2026-12-10T23:56:44.0097887Z Updating files:  16% (789/4926)
+2026-12-10T23:56:44.0135489Z Updating files:  17% (838/4926)
+2026-12-10T23:56:44.0275615Z Updating files:  18% (887/4926)
+2026-12-10T23:56:44.0313851Z Updating files:  19% (936/4926)
+2026-12-10T23:56:44.0497535Z Updating files:  20% (986/4926)
+2026-12-10T23:56:44.0588980Z Updating files:  21% (1035/4926)
+2026-12-10T23:56:44.0651567Z Updating files:  22% (1084/4926)
+2026-12-10T23:56:44.0834890Z Updating files:  23% (1133/4926)
+2026-12-10T23:56:44.1002799Z Updating files:  24% (1183/4926)
+2026-12-10T23:56:44.1163623Z Updating files:  25% (1232/4926)
+2026-12-10T23:56:44.1206141Z Updating files:  26% (1281/4926)
+2026-12-10T23:56:44.1245406Z Updating files:  27% (1331/4926)
+2026-12-10T23:56:44.1293305Z Updating files:  28% (1380/4926)
+2026-12-10T23:56:44.1338199Z Updating files:  29% (1429/4926)
+2026-12-10T23:56:44.1409045Z Updating files:  30% (1478/4926)
+2026-12-10T23:56:44.1463591Z Updating files:  31% (1528/4926)
+2026-12-10T23:56:44.1509554Z Updating files:  32% (1577/4926)
+2026-12-10T23:56:44.1559599Z Updating files:  33% (1626/4926)
+2026-12-10T23:56:44.1606988Z Updating files:  34% (1675/4926)
+2026-12-10T23:56:44.1651460Z Updating files:  35% (1725/4926)
+2026-12-10T23:56:44.1718891Z Updating files:  36% (1774/4926)
+2026-12-10T23:56:44.1770053Z Updating files:  37% (1823/4926)
+2026-12-10T23:56:44.1813991Z Updating files:  38% (1872/4926)
+2026-12-10T23:56:44.1862106Z Updating files:  39% (1922/4926)
+2026-12-10T23:56:44.1898917Z Updating files:  40% (1971/4926)
+2026-12-10T23:56:44.1936945Z Updating files:  41% (2020/4926)
+2026-12-10T23:56:44.1980293Z Updating files:  42% (2069/4926)
+2026-12-10T23:56:44.2021267Z Updating files:  43% (2119/4926)
+2026-12-10T23:56:44.2063493Z Updating files:  44% (2168/4926)
+2026-12-10T23:56:44.2113063Z Updating files:  45% (2217/4926)
+2026-12-10T23:56:44.2156014Z Updating files:  46% (2266/4926)
+2026-12-10T23:56:44.2198914Z Updating files:  47% (2316/4926)
+2026-12-10T23:56:44.2259833Z Updating files:  48% (2365/4926)
+2026-12-10T23:56:44.2300160Z Updating files:  49% (2414/4926)
+2026-12-10T23:56:44.2343994Z Updating files:  50% (2463/4926)
+2026-12-10T23:56:44.2402132Z Updating files:  51% (2513/4926)
+2026-12-10T23:56:44.2447137Z Updating files:  52% (2562/4926)
+2026-12-10T23:56:44.2492264Z Updating files:  53% (2611/4926)
+2026-12-10T23:56:44.2537636Z Updating files:  54% (2661/4926)
+2026-12-10T23:56:44.2595667Z Updating files:  55% (2710/4926)
+2026-12-10T23:56:44.2642263Z Updating files:  56% (2759/4926)
+2026-12-10T23:56:44.2673924Z Updating files:  57% (2808/4926)
+2026-12-10T23:56:44.2709764Z Updating files:  58% (2858/4926)
+2026-12-10T23:56:44.2743443Z Updating files:  59% (2907/4926)
+2026-12-10T23:56:44.2780940Z Updating files:  60% (2956/4926)
+2026-12-10T23:56:44.2827661Z Updating files:  61% (3005/4926)
+2026-12-10T23:56:44.2868900Z Updating files:  62% (3055/4926)
+2026-12-10T23:56:44.2910044Z Updating files:  63% (3104/4926)
+2026-12-10T23:56:44.2944524Z Updating files:  64% (3153/4926)
+2026-12-10T23:56:44.2986115Z Updating files:  65% (3202/4926)
+2026-12-10T23:56:44.3033255Z Updating files:  66% (3252/4926)
+2026-12-10T23:56:44.3065389Z Updating files:  67% (3301/4926)
+2026-12-10T23:56:44.3099547Z Updating files:  68% (3350/4926)
+2026-12-10T23:56:44.4471543Z Updating files:  69% (3399/4926)
+2026-12-10T23:56:44.5796100Z Updating files:  70% (3449/4926)
+2026-12-10T23:56:44.5849192Z Updating files:  71% (3498/4926)
+2026-12-10T23:56:44.5887722Z Updating files:  72% (3547/4926)
+2026-12-10T23:56:44.5914764Z Updating files:  73% (3596/4926)
+2026-12-10T23:56:44.5948302Z Updating files:  74% (3646/4926)
+2026-12-10T23:56:44.5988474Z Updating files:  75% (3695/4926)
+2026-12-10T23:56:44.6032928Z Updating files:  76% (3744/4926)
+2026-12-10T23:56:44.6070814Z Updating files:  77% (3794/4926)
+2026-12-10T23:56:44.6109469Z Updating files:  78% (3843/4926)
+2026-12-10T23:56:44.6149528Z Updating files:  79% (3892/4926)
+2026-12-10T23:56:44.6195517Z Updating files:  80% (3941/4926)
+2026-12-10T23:56:44.6242457Z Updating files:  81% (3991/4926)
+2026-12-10T23:56:44.6275510Z Updating files:  82% (4040/4926)
+2026-12-10T23:56:44.6321869Z Updating files:  83% (4089/4926)
+2026-12-10T23:56:44.6367784Z Updating files:  84% (4138/4926)
+2026-12-10T23:56:44.6405767Z Updating files:  85% (4188/4926)
+2026-12-10T23:56:44.6529980Z Updating files:  86% (4237/4926)
+2026-12-10T23:56:44.6540695Z Updating files:  87% (4286/4926)
+2026-12-10T23:56:44.6541442Z Updating files:  88% (4335/4926)
+2026-12-10T23:56:44.6562567Z Updating files:  89% (4385/4926)
+2026-12-10T23:56:44.6602476Z Updating files:  90% (4434/4926)
+2026-12-10T23:56:44.6641547Z Updating files:  91% (4483/4926)
+2026-12-10T23:56:44.6677871Z Updating files:  92% (4532/4926)
+2026-12-10T23:56:44.6723044Z Updating files:  93% (4582/4926)
+2026-12-10T23:56:44.6768420Z Updating files:  94% (4631/4926)
+2026-12-10T23:56:44.6814393Z Updating files:  95% (4680/4926)
+2026-12-10T23:56:44.6858324Z Updating files:  96% (4729/4926)
+2026-12-10T23:56:44.6891334Z Updating files:  97% (4779/4926)
+2026-12-10T23:56:44.6932837Z Updating files:  98% (4828/4926)
+2026-12-10T23:56:44.6969889Z Updating files:  99% (4877/4926)
+2026-12-10T23:56:44.6970405Z Updating files: 100% (4926/4926)
+2026-12-10T23:56:44.6970771Z Updating files: 100% (4926/4926), done.
+2026-12-10T23:56:44.7552339Z Note: switching to 'refs/remotes/pull/322/merge'.
+2026-12-10T23:56:44.7552759Z 
+2026-12-10T23:56:44.7553096Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T23:56:44.7553834Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T23:56:44.7554559Z state without impacting any branches by switching back to a branch.
+2026-12-10T23:56:44.7554990Z 
+2026-12-10T23:56:44.7555266Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T23:56:44.7555941Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T23:56:44.7556343Z 
+2026-12-10T23:56:44.7556508Z   git switch -c <new-branch-name>
+2026-12-10T23:56:44.7556842Z 
+2026-12-10T23:56:44.7556996Z Or undo this operation with:
+2026-12-10T23:56:44.7557249Z 
+2026-12-10T23:56:44.7557381Z   git switch -
+2026-12-10T23:56:44.7557567Z 
+2026-12-10T23:56:44.7557842Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T23:56:44.7558225Z 
+2026-12-10T23:56:44.7558643Z HEAD is now at 4861dfb Merge 8b231da0f4eb6768df0185f0a6de7b266b076617 into 47e43fe35612d761af98f25980b3b424db43290c
+2026-12-10T23:56:44.7603988Z ##[endgroup]
+2026-12-10T23:56:44.7656338Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T23:56:44.7684634Z 4861dfb312f524c6e1b2de2bf4a8419ccaadb527
+2026-12-10T23:56:44.7965315Z ##[group]Run actions/setup-node@v4
+2026-12-10T23:56:44.7965635Z with:
+2026-12-10T23:56:44.7965832Z   node-version: 22
+2026-12-10T23:56:44.7966048Z   cache: npm
+2026-12-10T23:56:44.7966248Z   always-auth: false
+2026-12-10T23:56:44.7966461Z   check-latest: false
+2026-12-10T23:56:44.7968998Z   token: ***
+2026-12-10T23:56:44.7969197Z env:
+2026-12-10T23:56:44.7969541Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T23:56:44.7969993Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T23:56:44.7970250Z ##[endgroup]
+2026-12-10T23:56:44.9492545Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-10T23:56:44.9497378Z (node:2416) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T23:56:44.9498889Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T23:56:44.9513616Z ##[group]Environment details
+2026-12-10T23:56:45.3856298Z node: v22.23.5
+2026-12-10T23:56:45.3856699Z npm: 10.9.9
+2026-12-10T23:56:45.3857080Z yarn: 1.22.22
+2026-12-10T23:56:45.3858203Z ##[endgroup]
+2026-12-10T23:56:45.3878572Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+2026-12-10T23:56:45.5119713Z /home/runner/.npm
+2026-12-10T23:56:45.7830095Z Cache hit for: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T23:56:45.7941631Z (node:2416) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T23:56:47.0507848Z Received 16777216 of 213540764 (7.9%), 16.0 MBs/sec
+2026-12-10T23:56:48.0555349Z Received 134217728 of 213540764 (62.9%), 63.8 MBs/sec
+2026-12-10T23:56:48.5012934Z Received 213540764 of 213540764 (100.0%), 83.1 MBs/sec
+2026-12-10T23:56:48.5050099Z Cache Size: ~204 MB (213540764 B)
+2026-12-10T23:56:48.5129060Z [command]/usr/bin/tar -xf /home/runner/work/_temp/b4e6ed00-9e30-4f8c-bc90-5ea74cf587d8/cache.tzst -P -C /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse --use-compress-program unzstd
+2026-12-10T23:56:48.8927383Z Cache restored successfully
+2026-12-10T23:56:48.9025733Z Cache restored from key: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T23:56:48.9244297Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-10T23:56:48.9244827Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-10T23:56:48.9292146Z shell: /usr/bin/bash -e {0}
+2026-12-10T23:56:48.9292419Z env:
+2026-12-10T23:56:48.9292628Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T23:56:48.9292892Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T23:56:48.9293144Z ##[endgroup]
+2026-12-10T23:56:49.7606829Z npm warn EBADENGINE Unsupported engine {
+2026-12-10T23:56:49.7607492Z npm warn EBADENGINE   package: 'yautja-la-longue-chasse@1.0.0',
+2026-12-10T23:56:49.7608106Z npm warn EBADENGINE   required: { node: '24.x' },
+2026-12-10T23:56:49.7609011Z npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '10.9.9' }
+2026-12-10T23:56:49.7609941Z npm warn EBADENGINE }
+2026-12-10T23:56:53.7661693Z npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+2026-12-10T23:56:53.9153837Z npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+2026-12-10T23:57:01.4353074Z 
+2026-12-10T23:57:01.4353685Z added 557 packages in 12s
+2026-12-10T23:57:01.5634678Z ##[group]Run node --test --test-reporter=spec --test-concurrency=1 tests/planet-export-zip-v114.test.mjs tests/planet-modular-export-v124.test.mjs tests/planet-physical-material-v125.test.mjs tests/planet-region-material-kit-v128.test.mjs tests/planet-regional-shader-v129.test.mjs tests/planet-extra-materials-v130.test.mjs tests/planet-coastal-regions-v131.test.mjs tests/planet-regional-pbr-v131.test.mjs tests/planet-visual-fidelity-v132.test.mjs tests/planet-visual-profile-v134.test.mjs tests/planet-surface-fallback-v135.test.mjs tests/planet-war-atlas-visual-v142.test.mjs tests/planet-render-identity-v143.test.mjs tests/planet-random-generator-v144.test.mjs tests/planet-regional-material-random-v145.test.mjs tests/planet-environment-v146.test.mjs tests/planet-climate-map-v146.test.mjs tests/planet-earth-reference-v147.test.mjs tests/planet-lore-settings-v148.test.mjs tests/planet-preflight-v149.test.mjs tests/planet-relief-v150.test.mjs tests/planet-export-studies-v151.test.mjs tests/planet-terrain-slope-v152.test.mjs tests/planet-traversal-exercise-v154.test.mjs tests/planet-traversal-section-v155.test.mjs tests/planet-surface-budget-v136.test.mjs tests/planet-shape-library-v137.test.mjs tests/planet-projection-parity-v138.test.mjs tests/planet-topology-advisor-v139.test.mjs tests/planet-strategy-v114.test.mjs tests/planet-generator-draft-v103.test.mjs tests/planet-generator-v103.test.mjs tests/planet-generator-v115.test.mjs tests/planet-material-v101.test.mjs
+2026-12-10T23:57:01.5646408Z [36;1mnode --test --test-reporter=spec --test-concurrency=1 tests/planet-export-zip-v114.test.mjs tests/planet-modular-export-v124.test.mjs tests/planet-physical-material-v125.test.mjs tests/planet-region-material-kit-v128.test.mjs tests/planet-regional-shader-v129.test.mjs tests/planet-extra-materials-v130.test.mjs tests/planet-coastal-regions-v131.test.mjs tests/planet-regional-pbr-v131.test.mjs tests/planet-visual-fidelity-v132.test.mjs tests/planet-visual-profile-v134.test.mjs tests/planet-surface-fallback-v135.test.mjs tests/planet-war-atlas-visual-v142.test.mjs tests/planet-render-identity-v143.test.mjs tests/planet-random-generator-v144.test.mjs tests/planet-regional-material-random-v145.test.mjs tests/planet-environment-v146.test.mjs tests/planet-climate-map-v146.test.mjs tests/planet-earth-reference-v147.test.mjs tests/planet-lore-settings-v148.test.mjs tests/planet-preflight-v149.test.mjs tests/planet-relief-v150.test.mjs tests/planet-export-studies-v151.test.mjs tests/planet-terrain-slope-v152.test.mjs tests/planet-traversal-exercise-v154.test.mjs tests/planet-traversal-section-v155.test.mjs tests/planet-surface-budget-v136.test.mjs tests/planet-shape-library-v137.test.mjs tests/planet-projection-parity-v138.test.mjs tests/planet-topology-advisor-v139.test.mjs tests/planet-strategy-v114.test.mjs tests/planet-generator-draft-v103.test.mjs tests/planet-generator-v103.test.mjs tests/planet-generator-v115.test.mjs tests/planet-material-v101.test.mjs[0m
+2026-12-10T23:57:01.5694099Z shell: /usr/bin/bash -e {0}
+2026-12-10T23:57:01.5694377Z env:
+2026-12-10T23:57:01.5694586Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T23:57:01.5694860Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T23:57:01.5695131Z ##[endgroup]
+2026-12-10T23:57:01.7924690Z ✔ each of thirteen region biomes maps to a physical distinct RGBA palette (1.295497ms)
+2026-12-10T23:57:01.7934122Z ✔ actual sea, inland lakes and rivers remain transparent in ecology mask (0.818828ms)
+2026-12-10T23:57:01.7935178Z ✔ unknown regional indices and fictional biomes fail before creating false map colors (0.539296ms)
+2026-12-10T23:57:01.8951624Z ✔ land IDs remain exact, oceans beyond coast range stay native (1.635622ms)
+2026-12-10T23:57:01.8953293Z ✔ longitude seam wraps but latitude does not fabricate a second pole (0.296894ms)
+2026-12-10T23:57:01.8958042Z ✔ coastal influence is physical kilometres, not an unscaled number of pixels (1.124598ms)
+2026-12-10T23:57:01.8960756Z ✔ null surface choices never create new ocean materials (0.367456ms)
+2026-12-10T23:57:01.8965807Z ✔ coastal transitions include a progressive distance-limited fade (0.421857ms)
+2026-12-10T23:57:01.8972102Z ✔ forged masks and invalid physical parameters are refused (0.548143ms)
+2026-12-10T23:57:01.9922499Z ✔ public-domain Natural Earth source is real geometry with stable overview identifiers (3.672583ms)
+2026-12-10T23:57:01.9927535Z ✔ Earth coastline locations stay attached to actual Earth coordinates, not alien planets (2.482843ms)
+2026-12-10T23:57:01.9932916Z ✔ invalid coordinates and fabricated geography never enter the Earth reference (0.511304ms)
+2026-12-10T23:57:03.3931289Z ✔ real regional latitudes yield correct day/night on both solstices and equinox (1.140759ms)
+2026-12-10T23:57:03.3946903Z ✔ six physically scaled planets retain exactly their canonical biome, code and region geometry (498.10388ms)
+2026-12-10T23:57:03.3948608Z ✔ all ten real surface media retain their physical classes and do not invent water (548.221583ms)
+2026-12-10T23:57:03.3950197Z ✔ world-building latitude warnings flag exceptions without pretending to be game rules (47.144577ms)
+2026-12-10T23:57:03.3952637Z ✔ legacy planet without a physical radius gets no invented kilometre measurements (37.204279ms)
+2026-12-10T23:57:03.3957295Z ✔ invalid polar/season/tilt values are rejected instead of yielding NaN (102.924221ms)
+2026-12-10T23:57:04.2516562Z ✔ V151 packs real V115 height-map descriptors and complete world reports without saving war data (144.881491ms)
+2026-12-10T23:57:04.2524489Z ✔ V103 worlds export truthful audit and environment but no fabricated measured heights (52.745526ms)
+2026-12-10T23:57:04.2535928Z ✔ six world size variants never lose their original canonical identities in a ZIP study receipt (474.421129ms)
+2026-12-10T23:57:07.4057306Z ✔ ZIP32 holds independent PNG layers and the exact JSON manifest (2.345888ms)
+2026-12-10T23:57:07.4066376Z ✔ ZIP32 protects memory, names, paths, and repeated entries (3048.903202ms)
+2026-12-10T23:57:07.4078251Z ✔ ZIP32 permits a zero-length layer and nested safe filenames (0.540778ms)
+2026-12-10T23:57:07.4079774Z ✔ V151 extends the same ZIP32 encoding up to 24 entries, without altering the stable V114 limit (1.531947ms)
+2026-12-10T23:57:07.8116253Z ✔ V130 adds 16 materials without reordering V125 (1.681626ms)
+2026-12-10T23:57:07.8124797Z ✔ new renderer preserves every legacy byte across all five channels (41.095352ms)
+2026-12-10T23:57:07.8131589Z ✔ 16 studies provide deterministic opaque albedo and independent PBR sources (29.559838ms)
+2026-12-10T23:57:07.8133357Z ✔ V130 optional sources respect the original default recommendations and biome (140.040198ms)
+2026-12-10T23:57:08.7627457Z ✔ terrestrial and extraterrestrial bases respect every editor lock (4.09046ms)
+2026-12-10T23:57:08.7633997Z ✔ preset count compatibility never overrides a locked format (5.69888ms)
+2026-12-10T23:57:08.7642757Z ✔ explicit legacy variant creates a new draft and leaves the old recipe and code intact (0.789462ms)
+2026-12-10T23:57:08.7648856Z ✔ the four editor sections expose every recipe module once and offer all validated defaults (0.282577ms)
+2026-12-10T23:59:48.1873619Z ✔ V103 codes strictly encode every independent field, uint32 seeds and compatible strategic counts (9.884247ms)
+2026-12-10T23:59:48.1876534Z ✔ deterministic randomization respects editor locks and all count constraints (36.99108ms)
+2026-12-10T23:59:48.1879691Z ✔ all 27 valid strategic count pairs and both balance modes produce connected playable fronts (32521.643899ms)
+2026-12-10T23:59:48.1882717Z ✔ all landforms and arrangements retain valid centers, reciprocal graphs and coherent regional descriptions (7735.776941ms)
+2026-12-10T23:59:48.1885425Z ✔ piecewise affine Voronoi cells fill organic coastlines exactly without overlap or folded polygons (16243.270754ms)
+2026-12-10T23:59:48.1888350Z ✔ inland basins and channel ribbons are simple, disjoint, inside their landmass and clear of markers (11220.870522ms)
+2026-12-10T23:59:48.1891657Z ✔ biomes, sea materials, eight material modules and atmosphere never move geography or strategic routes (25563.143004ms)
+2026-12-10T23:59:48.1896855Z ✔ geographic modules and territorial format each alter actual geometry while hydrology preserves the underlying partition (44513.617288ms)
+2026-12-10T23:59:48.1899524Z ✔ cold regeneration, bounded LRU and cheap catalogue summaries preserve complete identity (11909.18965ms)
+2026-12-10T23:59:48.1902752Z ✔ published V103 codes preserve fixed geography, hydrology, route and gameplay-site fingerprints (8768.956021ms)
+2026-12-10T23:59:49.3754575Z ✔ 120 explicit silhouettes across three categories, with 10 distinct motifs and four scales each (1.249592ms)
+2026-12-10T23:59:49.3760061Z ✔ 32 independently addressable true land/liquid bitmap definitions (0.224107ms)
+2026-12-10T23:59:49.3765242Z ✔ all six radii preserve angular topology but scale kilometers and square kilometers (0.303557ms)
+2026-12-10T23:59:49.3769493Z ✔ V115 recipes roundtrip exactly and reject malformed codes or unrecognized extra fields (4.399577ms)
+2026-12-10T23:59:49.3773537Z ✔ V115 generated world is a playable connected front and all physical paths are consistent (570.916072ms)
+2026-12-10T23:59:49.3778082Z ✔ V115 shapes and material choices affect canonically distinct worlds while V103 bytes stay fixed (405.681195ms)
+2026-12-10T23:59:49.4781617Z ✔ official film-setting sources distinguish terrestrial plots from alien planets (1.599815ms)
+2026-12-10T23:59:49.4783796Z ✔ only city-level Earth settings get a physical point; regions are not faked as coordinates (0.213819ms)
+2026-12-10T23:59:49.4799542Z ✔ fictional planets cannot inherit real Earth landmarks or unidentified alien films (0.156432ms)
+2026-12-10T23:59:49.4805316Z ✔ film city marker obeys the same orthographic/map Earth projection (0.422198ms)
+2026-12-10T23:59:49.4808277Z ✔ a foreign or forged alien setting cannot acquire Earth coordinates (0.232193ms)
+2026-12-10T23:59:51.9571400Z ✔ inverse texture projection keeps world coordinates aligned with the real atlas at rotated and tilted views (9.216032ms)
+2026-12-10T23:59:51.9577325Z ✔ planispheres use the same north-up coordinates and the atlas vertical offset (0.357838ms)
+2026-12-10T23:59:51.9584769Z ✔ dateline masks preserve narrow continents instead of drawing across the whole map (12.880958ms)
+2026-12-10T23:59:51.9591025Z ✔ all thirty recipes honor effective profiles, reuse independent materials and leave game data untouched (111.711972ms)
+2026-12-10T23:59:51.9596500Z ✔ SSR retains territory keyboard access and geographic fallback while material layers remain decorative (415.431904ms)
+2026-12-10T23:59:52.9360238Z ✔ region mask writes exactly one-based red indices and excludes liquids (1.950739ms)
+2026-12-10T23:59:52.9364933Z ✔ V115 mask manifest mirrors real terrain / regional atlas at 18 territories (136.720785ms)
+2026-12-10T23:59:52.9370254Z ✔ V115 mask manifest mirrors real terrain / regional atlas at 36 territories (85.649805ms)
+2026-12-10T23:59:52.9383885Z ✔ V115 mask manifest mirrors real terrain / regional atlas at 72 territories (237.632683ms)
+2026-12-10T23:59:52.9385321Z ✔ V115 mask manifest mirrors real terrain / regional atlas at 96 territories (255.250705ms)
+2026-12-10T23:59:52.9386705Z ✔ V103 keeps its historical source material identity and valid region indices (68.415884ms)
+2026-12-10T23:59:52.9394170Z ✔ independent inland paths use exactly their own features and wrap copies (0.710155ms)
+2026-12-10T23:59:52.9395883Z ✔ all 15 PNG layers and manifest fit deterministic ZIP32 limit of 16 files (1.030783ms)
+2026-12-10T23:59:53.6611191Z ✔ 120 unique named shapes split into three independent families and four sizes (1.408848ms)
+2026-12-10T23:59:53.6614420Z ✔ all 120 shape recipes produce bounded and distinct radial contour signatures (8.292059ms)
+2026-12-10T23:59:53.6621566Z ✔ physical size scales region and territory area and route distances without changing geography (403.795678ms)
+2026-12-10T23:59:53.6625368Z ✔ original V102 and V103 codes remain independent of radius and supplemental material catalog (105.58852ms)
+2026-12-10T23:59:53.6630179Z ✔ 32 new material definitions contain 16 land and 16 liquid, each half Earthlike / alien (0.333392ms)
+2026-12-10T23:59:53.6633587Z ✔ supplemental materials generate deterministic, opaque, distinct channels from one source (22.891863ms)
+2026-12-10T23:59:54.4085057Z ✔ real canonical V115 worlds have no blocking structural defects across size and landform (418.221027ms)
+2026-12-10T23:59:54.4087564Z ✔ broken symmetric graph, unknown region and lost landmass are real blocking issues (1.184079ms)
+2026-12-10T23:59:54.4096262Z ✔ invalid inland geography and incompatible region material sidecars are detected (1.181323ms)
+2026-12-10T23:59:54.4099226Z ✔ extreme fictional climates are warnings not forced biome edits (3.271463ms)
+2026-12-10T23:59:54.4109149Z ✔ report is serializable, stable and never reveals enemy stock or campaign progress (1.660637ms)
+2026-12-10T23:59:54.5113856Z ✔ the equirectangular forward and inverse projections preserve geodetic positions (1.96706ms)
+2026-12-10T23:59:54.5120212Z ✔ the globe forward mapper matches the playable inverse shader coordinates (2.134131ms)
+2026-12-10T23:59:54.5133832Z ✔ exact globe camera centre equals the same position sampled on the map (0.97581ms)
+2026-12-10T23:59:54.5135202Z ✔ back-facing or forged points are rejected instead of mirrored onto the front (0.606661ms)
+2026-12-10T23:59:54.7240547Z ✔ all four real V103 sections can be independently rolled without altering other fields (3.268947ms)
+2026-12-10T23:59:54.7253645Z ✔ V103 global lottery truly changes its seed and legacy sections, not the inactive V115 fields (0.39666ms)
+2026-12-10T23:59:54.7258552Z ✔ global V115 roll includes all six advanced fields and generates an independently encoded world (1.450045ms)
+2026-12-10T23:59:54.7269848Z ✔ V115 size / shapes / textures rolls are independent and bound to the real catalog limits (3.557677ms)
+2026-12-10T23:59:54.7271483Z ✔ every per-field roll changes exactly the requested unlocked field (2.782871ms)
+2026-12-10T23:59:54.7273263Z ✔ locks protect the full randomizer, geography section, advanced sections and individual controls (0.414333ms)
+2026-12-10T23:59:54.7275168Z ✔ explicit seed roll works independently from physical shape and all visual fields (1.246065ms)
+2026-12-10T23:59:54.7276783Z ✔ random scopes reject unknown fields, invalid entropy and invalid draft without falling back (0.673436ms)
+2026-12-10T23:59:54.7278136Z ✔ same recipe, entropy, scopes and locks produce identical deterministic drafts (0.708501ms)
+2026-12-10T23:59:55.3004167Z ✔ every published land biome has compatible, real material sources (1.300706ms)
+2026-12-10T23:59:55.3009881Z ✔ ten surface kinds preserve physical meaning and reject invented liquids (0.865524ms)
+2026-12-10T23:59:55.3021013Z ✔ regional source kits are deterministic for small and large planets (1.92437ms)
+2026-12-10T23:59:55.3022830Z ✔ region-specific material editing cannot corrupt another region or the planet code (1.087899ms)
+2026-12-10T23:59:55.3024184Z ✔ nonliquid worlds do not invent a liquid asset, even when edited (0.265215ms)
+2026-12-10T23:59:55.3025519Z ✔ foreign, reordered or forged manifests fail without altering any game world (0.374568ms)
+2026-12-10T23:59:55.3026433Z ✔ historic V102 codes also support read-only region material exports (40.231641ms)
+2026-12-10T23:59:55.6312962Z ✔ global randomized regional materials use all actual regions and remain V128-compatible (4.863963ms)
+2026-12-10T23:59:55.6315041Z ✔ each scope changes only the intended material domain and region (0.677214ms)
+2026-12-10T23:59:55.6320683Z ✔ per-region land and sea locks survive every scope, including global (0.634443ms)
+2026-12-10T23:59:55.6324277Z ✔ non-liquid sand/spores/crystal worlds never invent fluid data (0.677595ms)
+2026-12-10T23:59:55.6328019Z ✔ biome-specific material pools are respected for all 48 V125/V130 sources (0.492118ms)
+2026-12-10T23:59:55.6332642Z ✔ foreign sidecars, unknown regions/scopes/locks and forged entropy are rejected (0.570905ms)
+2026-12-10T23:59:55.7356544Z ✔ packed channels preserve height, roughness and emissive while saving samplers (1.428614ms)
+2026-12-10T23:59:55.7361554Z ✔ forged channel byte counts are refused before GPU upload (0.467873ms)
+2026-12-10T23:59:56.2997417Z ✔ physical visual density responds to all six planet radii without rewriting a shape (347.911519ms)
+2026-12-10T23:59:56.3002135Z ✔ atlas identity follows only real region assignments, and keeps a stable source world (50.939997ms)
+2026-12-10T23:59:56.4644574Z ✔ land elevation is a genuine 16-bit RG texture: non-land, lake, river and sea are transparent zero (31.532322ms)
+2026-12-10T23:59:56.4649984Z ✔ relief is higher inland than the shoreline of the same actual continent (5.219566ms)
+2026-12-10T23:59:56.4656621Z ✔ longitude seam wraps; latitude edges never invent a second polar continent (1.467207ms)
+2026-12-10T23:59:56.4662549Z ✔ spherical ridges are deterministic, biome-aware and require no generated war save changes (12.677019ms)
+2026-12-10T23:59:56.4673056Z ✔ radius affects shoreline distance in km, not identity or count of land pixels (13.349664ms)
+2026-12-10T23:59:56.4678679Z ✔ invalid region IDs, options, physical dimensions and byte decoder reject corrupted input (0.920817ms)
+2026-12-10T23:59:56.5535862Z ✔ identical content and world geometry give the same render signature (0.88434ms)
+2026-12-10T23:59:56.5543298Z ✔ all three view dimensions and PBR material changes invalidate a drawn canvas (0.416336ms)
+2026-12-10T23:59:56.5551269Z ✔ invalid camera numbers, world identity and revision cannot claim a rendered frame (0.458555ms)
+2026-12-10T23:59:56.6417755Z ✔ all 120 V115 shapes remain searchable and paginated without creating duplicates (1.483537ms)
+2026-12-10T23:59:56.6424402Z ✔ search handles French accents and produces the matching true V115 indices (1.556574ms)
+2026-12-10T23:59:56.6431807Z ✔ pages cannot escape the actual library and invalid controls are rejected (1.23835ms)
+2026-12-11T00:00:01.2745088Z ✔ six strategic presets stay valid and preserve locked material modules (1.403869ms)
+2026-12-11T00:00:01.2750134Z ✔ eight ambience presets change materials without changing strategic geometry fields (0.547501ms)
+2026-12-11T00:00:01.2756276Z ✔ strategic dossier agrees with every preset graph and public region incomes (3120.680228ms)
+2026-12-11T00:00:01.2762453Z ✔ legacy V102 worlds also receive a public graph dossier without changing identity (34.018289ms)
+2026-12-11T00:00:01.2767237Z ✔ all published land and sea materials have descriptions, without introducing a new recipe field (0.267699ms)
+2026-12-11T00:00:01.2773294Z ✔ regional material descriptions match exact V102/V103 region IDs without changing generation (1296.883411ms)
+2026-12-11T00:00:03.1271315Z ✔ V136 accounts for all three classes of surface exactly, without subtracting lakes twice (786.264361ms)
+2026-12-11T00:00:03.1273161Z ✔ physical areas scale quadratically with radius while angular geography stays unchanged (540.523493ms)
+2026-12-11T00:00:03.1274591Z ✔ dry worlds have no invented inland medium and legacy V103 has no radius (159.948309ms)
+2026-12-11T00:00:03.1275822Z ✔ area tags depend on physical footprint instead of political territory counts (161.534937ms)
+2026-12-11T00:00:03.4374848Z ✔ mobile WebGL1 keeps local water on its 8 fragment samplers (1.165084ms)
+2026-12-11T00:00:03.4380854Z ✔ shader budget guards large atlases without invented fluid (0.437036ms)
+2026-12-11T00:00:03.4387394Z ✔ sea material and region identities invalidate the exact atlas (129.456143ms)
+2026-12-11T00:00:03.8310858Z ✔ V152 uses strictly the V150 land mask: no fabricated slopes in oceans, rivers or channels (8.577702ms)
+2026-12-11T00:00:03.8316153Z ✔ V152 obeys radius in metres: identical terrain elevation on larger planet has gentler percentage grade (6.885525ms)
+2026-12-11T00:00:03.8323460Z ✔ V152 longitude seam is periodic; poles never sample the opposite hemisphere (7.930855ms)
+2026-12-11T00:00:03.8328462Z ✔ V152 strict reader rejects mismatched land mask and out-of-range region indices (1.218614ms)
+2026-12-11T00:00:03.8333536Z ✔ existing V115 war graph is preserved and every official route is classified without applying terrain restrictions (177.052485ms)
+2026-12-11T00:00:03.8339011Z ✔ V152 slope transparency and unchanged original bytes are deterministic under repeated analysis (17.055537ms)
+2026-12-11T00:00:10.4828357Z ✔ six physical sizes offer valid bounded density recommendations (2.289251ms)
+2026-12-11T00:00:10.4833368Z ✔ locked controls are never overwritten (0.276626ms)
+2026-12-11T00:00:10.4839150Z ✔ predicted archipelago sizes match the real generator across physical counts (6471.976172ms)
+2026-12-11T00:00:10.4844169Z ✔ invalid counts and dimensions are rejected (0.5574ms)
+2026-12-11T00:00:10.5957374Z ✔ six actual clan-war RTS unit IDs have distinct prototype mobility caps (1.542387ms)
+2026-12-11T00:00:10.5962837Z ✔ true coast pixels are blocked and can't be bypassed by diagonal or fictional bridge (1.082229ms)
+2026-12-11T00:00:10.5970346Z ✔ a pisteur can follow the one actual dry pass, while a chariot cannot cross the 22% ridge (1.772073ms)
+2026-12-11T00:00:10.5976024Z ✔ the playable exercise advances one real adjacent tile at a time; bad cross-world plan is ignored (0.855326ms)
+2026-12-11T00:00:10.5981177Z ✔ antimeridian wraps, pole edges are out-of-world instead of mirrored, inputs remain immutable (0.383786ms)
+2026-12-11T00:00:10.5986989Z ✔ invalid local resolution, foreign region gradient and unusable slope map are rejected (0.603025ms)
+2026-12-11T00:00:10.6888909Z ✔ V155 profile includes the actual starting altitude with no fabricated points (1.240996ms)
+2026-12-11T00:00:10.6901756Z ✔ V155 profile follows a real V154 path; one step moves the marker, not the terrain (1.91363ms)
+2026-12-11T00:00:10.6907532Z ✔ V155 refuses a different world, a forged teleport and a submerged route (0.685008ms)
+2026-12-11T00:00:10.6912258Z ✔ an uninhabitable grid gives an honest empty elevation profile (0.196176ms)
+2026-12-11T00:00:10.7903281Z ✔ fidelity register covers all 120 real shapes and 48 selectable source materials (1.532669ms)
+2026-12-11T00:00:10.7921780Z ✔ no generator placeholder is misrepresented as a certified film asset (0.369449ms)
+2026-12-11T00:00:10.7928495Z ✔ official production sources are evidence candidates, not copyrighted assets (0.179585ms)
+2026-12-11T00:00:11.1702743Z ✔ V134 stores independent appearance with quality and physical coast range (2.544166ms)
+2026-12-11T00:00:11.1710184Z ✔ foreign world, invalid JSON and extra save fields never restore (0.731755ms)
+2026-12-11T00:00:11.1717130Z ✔ storage denial and quota failures do not claim success (0.376742ms)
+2026-12-11T00:00:11.1719909Z ✔ saved profile does not modify any world source recipe or tactical data (2.585924ms)
+2026-12-11T00:00:11.5301267Z ✔ battle atlas remains native until the player explicitly selects locally saved visuals (2.081984ms)
+2026-12-11T00:00:11.5306337Z ✔ explicit generator preview overrides local materials and an explicit reset stays native (0.356675ms)
+2026-12-11T00:00:11.5312195Z ✔ foreign or malformed visual profiles cannot modify a different world's atlas (0.259384ms)
+2026-12-11T00:00:11.5315825Z ✔ a browser-read of an exact-world local sidecar does not alter the planet or war (2.949743ms)
+2026-12-11T00:00:11.5491542Z ℹ tests 164
+2026-12-11T00:00:11.5491828Z ℹ suites 0
+2026-12-11T00:00:11.5492048Z ℹ pass 164
+2026-12-11T00:00:11.5492262Z ℹ fail 0
+2026-12-11T00:00:11.5492475Z ℹ cancelled 0
+2026-12-11T00:00:11.5492708Z ℹ skipped 0
+2026-12-11T00:00:11.5492916Z ℹ todo 0
+2026-12-11T00:00:11.5493172Z ℹ duration_ms 189942.288237
+2026-12-11T00:00:11.5592702Z ##[group]Run npx eslint app/game/systems/clanWarPlanetStrategyV114.ts app/game/planetModularExportV124.ts app/game/planetRegionKitRasterV128.ts app/game/planetRegionalShaderAtlasV129.ts app/game/planetCoastalRegionsV131.ts app/game/planetRegionalPbrAtlasesV131.ts app/game/planetRegionalSurfaceAlbedoV135.ts app/game/PlanetRegionalPreviewV129.tsx app/game/systems/clanWarRegionalMaterialKitV128.ts app/game/PlanetLayerExportV102.tsx app/game/planetMaterialRendererV101.ts app/game/systems/planetExportZipV114.ts app/game/systems/clanWarPlanetDraftV103.ts app/game/systems/clanWarPlanetGeneratorV115.ts app/game/systems/clanWarShapeAtlasV115.ts app/game/systems/clanWarTextureLibraryV115.ts app/game/systems/clanWarPlanetPhysicalIndexV125.ts app/game/systems/clanWarPlanetSurfaceBudgetV136.ts app/game/systems/clanWarTextureLibraryV125.ts app/game/systems/clanWarTextureLibraryV130.ts app/game/PlanetGeneratorV103.tsx app/game/ClanWarAtlasV95.tsx app/game/PlanetShapePreviewV125.tsx app/game/PlanetShapeLibraryV137.tsx app/game/systems/clanWarShapeLibraryV137.ts app/game/systems/clanWarAtlasVisualV142.ts app/game/systems/planetRenderSignatureV143.ts app/game/systems/clanWarPlanetDraftRandomV144.ts app/game/systems/clanWarRegionalMaterialRandomV145.ts app/game/systems/clanWarPlanetEnvironmentV146.ts app/game/planetClimateMapV146.ts app/game/PlanetEnvironmentalDossierV146.tsx app/game/earthGeoReferenceV147.ts app/game/PlanetEarthReferenceV147.tsx app/game/systems/planetLoreSettingsV148.ts app/game/systems/clanWarPlanetPreflightV149.ts app/game/PlanetPreflightV149.tsx app/game/systems/clanWarPlanetReliefV150.ts app/game/PlanetReliefV150.tsx app/game/planetAssetStudiesV151.ts app/game/systems/clanWarPlanetTerrainV152.ts app/game/systems/clanWarPlanetTraverseV154.ts app/game/systems/clanWarPlanetTraverseSectionV155.ts app/game/PlanetTraversalLabV154.tsx app/game/systems/planetProjectionParityV138.ts app/game/systems/clanWarPlanetTopologyAdvisorV139.ts
+2026-12-11T00:00:11.5608199Z [36;1mnpx eslint app/game/systems/clanWarPlanetStrategyV114.ts app/game/planetModularExportV124.ts app/game/planetRegionKitRasterV128.ts app/game/planetRegionalShaderAtlasV129.ts app/game/planetCoastalRegionsV131.ts app/game/planetRegionalPbrAtlasesV131.ts app/game/planetRegionalSurfaceAlbedoV135.ts app/game/PlanetRegionalPreviewV129.tsx app/game/systems/clanWarRegionalMaterialKitV128.ts app/game/PlanetLayerExportV102.tsx app/game/planetMaterialRendererV101.ts app/game/systems/planetExportZipV114.ts app/game/systems/clanWarPlanetDraftV103.ts app/game/systems/clanWarPlanetGeneratorV115.ts app/game/systems/clanWarShapeAtlasV115.ts app/game/systems/clanWarTextureLibraryV115.ts app/game/systems/clanWarPlanetPhysicalIndexV125.ts app/game/systems/clanWarPlanetSurfaceBudgetV136.ts app/game/systems/clanWarTextureLibraryV125.ts app/game/systems/clanWarTextureLibraryV130.ts app/game/PlanetGeneratorV103.tsx app/game/ClanWarAtlasV95.tsx app/game/PlanetShapePreviewV125.tsx app/game/PlanetShapeLibraryV137.tsx app/game/systems/clanWarShapeLibraryV137.ts app/game/systems/clanWarAtlasVisualV142.ts app/game/systems/planetRenderSignatureV143.ts app/game/systems/clanWarPlanetDraftRandomV144.ts app/game/systems/clanWarRegionalMaterialRandomV145.ts app/game/systems/clanWarPlanetEnvironmentV146.ts app/game/planetClimateMapV146.ts app/game/PlanetEnvironmentalDossierV146.tsx app/game/earthGeoReferenceV147.ts app/game/PlanetEarthReferenceV147.tsx app/game/systems/planetLoreSettingsV148.ts app/game/systems/clanWarPlanetPreflightV149.ts app/game/PlanetPreflightV149.tsx app/game/systems/clanWarPlanetReliefV150.ts app/game/PlanetReliefV150.tsx app/game/planetAssetStudiesV151.ts app/game/systems/clanWarPlanetTerrainV152.ts app/game/systems/clanWarPlanetTraverseV154.ts app/game/systems/clanWarPlanetTraverseSectionV155.ts app/game/PlanetTraversalLabV154.tsx app/game/systems/planetProjectionParityV138.ts app/game/systems/clanWarPlanetTopologyAdvisorV139.ts[0m
+2026-12-11T00:00:11.5652655Z shell: /usr/bin/bash -e {0}
+2026-12-11T00:00:11.5652909Z env:
+2026-12-11T00:00:11.5653301Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-11T00:00:11.5653579Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-11T00:00:11.5653841Z ##[endgroup]
+2026-12-11T00:00:20.2223932Z Post job cleanup.
+2026-12-11T00:00:20.3540704Z (node:3173) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T00:00:20.3541645Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T00:00:20.3544881Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336, not saving cache.
+2026-12-11T00:00:20.3706186Z Post job cleanup.
+2026-12-11T00:00:20.4598065Z [command]/usr/bin/git version
+2026-12-11T00:00:20.4646150Z git version 2.56.1
+2026-12-11T00:00:20.4729192Z Temporarily overriding HOME='/home/runner/work/_temp/10a19ec0-3459-486c-b3d1-f7707f4c42e9' before making global git config changes
+2026-12-11T00:00:20.4730907Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T00:00:20.4735410Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-11T00:00:20.4784159Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T00:00:20.4825956Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T00:00:20.8600807Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T00:00:20.8620670Z http.https://github.com/.extraheader
+2026-12-11T00:00:20.8632939Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T00:00:20.8677547Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T00:00:20.9066267Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T00:00:20.9107365Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T00:00:20.9640040Z Cleaning up orphan processes
+2026-12-11T00:00:21.0220612Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,13 @@
+✔ all body markers, orbital rings and radar anchors agree on one active-time projection (13.515807ms)
+✔ a survey pulse measures the current body position instead of its old chart coordinate (3.234786ms)
+✔ station observations retain their own orbital times through reload and lead to physical live docking (2.705671ms)
+✔ untimed historical station proofs still reload and cannot authorize one of the seven chart-only stations (2.316867ms)
+✔ native space hunt departures require the live anchor after a real survey pulse (4.078786ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1252.986437

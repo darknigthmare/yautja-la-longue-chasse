@@ -1,0 +1,25 @@
+✔ 40 original reconnaissance destinations expose 80 supported low/high routes across 12 terrain families (27.307681ms)
+✔ historical hunts and orbital-only bodies never alias a reconnaissance host (0.516441ms)
+✔ new and legacy campaigns migrate additively, without simulating an absence (0.385905ms)
+✔ foreign, future, malformed, cyclic and accessor-based journals are refused without erasing the original (0.629782ms)
+✔ departure retains one immutable light and time sample through duplicate launch and reload (0.844846ms)
+✔ invalid light samples and nonfinite departure clocks are refused before launch (0.315009ms)
+✔ a different orbital departure changes lighting and local cycles while preserving terrain geometry (0.426106ms)
+✔ actual authored operations require location, standing, prerequisite, observed hold time and the appropriate input (0.606505ms)
+✔ a completed return records knowledge once and awards no historical hunt, honor, currency or trophy (0.815282ms)
+✔ abandonment preserves only completed observations and a second route revisits the same prepared camp (0.665153ms)
+✔ success without return, foreign host, wrong route, missing prerequisites and instant camp receipts are rejected (0.709718ms)
+✔ native snapshots preserve player state, actual authored operations and partial hold across JSON reload (3.940807ms)
+✔ foreign identity, route, terrain fingerprint, corrupt checksum and authored progress disagreement reject restore (5.524423ms)
+✔ stale snapshots and regressed observations cannot overwrite a more advanced saved position (4.171242ms)
+✔ return cannot precede saved elapsed time or erase observations already checkpointed (2.142291ms)
+✔ bounded receipt history remains replay-safe after more than 64 returns (12.388673ms)
+✔ all 40 body ledgers remain independent after both approaches and exact JSON roundtrip (33.849631ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.079959
