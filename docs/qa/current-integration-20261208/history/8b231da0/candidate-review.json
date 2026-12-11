@@ -1,0 +1,8 @@
+{
+  "status": "PASS_READY_FOR_SEPARATE_ADMISSION",
+  "sourceCommit": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+  "review": "planetary-v3-8b231da0/independent-candidate-review.json",
+  "candidateSha256": "cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d",
+  "admissionDecision": "admission.json",
+  "receiptStatusUnchanged": "CANDIDATE_GENERATED_NOT_ADMITTED"
+}

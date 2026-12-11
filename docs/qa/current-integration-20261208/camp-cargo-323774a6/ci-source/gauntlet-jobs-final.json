@@ -1,0 +1,292 @@
+{
+  "retrieved_at": "2026-12-11T09:16:12.223Z",
+  "data": {
+    "total_count": 1,
+    "jobs": [
+      {
+        "id": 149862730522,
+        "run_id": 48749883398,
+        "workflow_name": "V136 Full Gauntlet Campaign and Build Integration",
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48749883398",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOTcpPaM8AAAAi5IPLGg",
+        "head_sha": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+        "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/jobs/149862730522",
+        "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48749883398/job/149862730522",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-11T08:59:53Z",
+        "started_at": "2026-12-11T09:08:18Z",
+        "completed_at": "2026-12-11T09:15:01Z",
+        "name": "Full repository typecheck and production frontend build",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-11T09:08:19Z",
+            "completed_at": "2026-12-11T09:08:19Z"
+          },
+          {
+            "name": "Checkout complete TypeScript graph without 13GB art archives",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-11T09:08:19Z",
+            "completed_at": "2026-12-11T09:08:31Z"
+          },
+          {
+            "name": "Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-11T09:08:31Z",
+            "completed_at": "2026-12-11T09:08:35Z"
+          },
+          {
+            "name": "Install pinned dependency tree",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-11T09:08:35Z",
+            "completed_at": "2026-12-11T09:08:49Z"
+          },
+          {
+            "name": "Full TypeScript graph, including GameClient, save and live scenarios",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-11T09:08:49Z",
+            "completed_at": "2026-12-11T09:11:02Z"
+          },
+          {
+            "name": "Realistic artwork audit lives in sparse dedicated workflow",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-11T09:11:02Z",
+            "completed_at": "2026-12-11T09:11:02Z"
+          },
+          {
+            "name": "Real V13 campaign export-import and multitab conflict tests",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-11T09:11:02Z",
+            "completed_at": "2026-12-11T09:11:11Z"
+          },
+          {
+            "name": "Ensure QA galleries are private in non-local environments",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-11T09:11:11Z",
+            "completed_at": "2026-12-11T09:11:11Z"
+          },
+          {
+            "name": "Exercise actual Next QA proxy deny logic in Node",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-11T09:11:11Z",
+            "completed_at": "2026-12-11T09:11:12Z"
+          },
+          {
+            "name": "Verify 54 actor-rig gauntlet identities and exact source regeneration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10,
+            "started_at": "2026-12-11T09:11:12Z",
+            "completed_at": "2026-12-11T09:11:13Z"
+          },
+          {
+            "name": "V140 geometry across 360 real rig configurations and 720 hinge states",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11,
+            "started_at": "2026-12-11T09:11:13Z",
+            "completed_at": "2026-12-11T09:11:13Z"
+          },
+          {
+            "name": "Check V141 equipped gauntlet during live missions and V3 fallback",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-11T09:11:13Z",
+            "completed_at": "2026-12-11T09:11:14Z"
+          },
+          {
+            "name": "Confirm V142 active hunt sidecar preserves the captured cosmetic on resume",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-11T09:11:14Z",
+            "completed_at": "2026-12-11T09:11:23Z"
+          },
+          {
+            "name": "Real HuntCanvas mission, V1 suspension, two-tab preference and V3 fallback",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-11T09:11:23Z",
+            "completed_at": "2026-12-11T09:11:56Z"
+          },
+          {
+            "name": "Preserve exact mission visual and suspend/resume browser evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-11T09:11:56Z",
+            "completed_at": "2026-12-11T09:11:57Z"
+          },
+          {
+            "name": "Browser QA of production actor rig across models, morphologies, poses and facing",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-11T09:11:57Z",
+            "completed_at": "2026-12-11T09:12:11Z"
+          },
+          {
+            "name": "Preserve real actor pose captures and checks",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-11T09:12:11Z",
+            "completed_at": "2026-12-11T09:12:13Z"
+          },
+          {
+            "name": "Browser interactions on all 54 models (real Chrome, not screenshots-only)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18,
+            "started_at": "2026-12-11T09:12:13Z",
+            "completed_at": "2026-12-11T09:12:16Z"
+          },
+          {
+            "name": "Preserve evidence for browser UI and mobile layouts",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19,
+            "started_at": "2026-12-11T09:12:16Z",
+            "completed_at": "2026-12-11T09:12:17Z"
+          },
+          {
+            "name": "Browser contract of real V131 wrapper, single mounted atlas and mobile skins",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20,
+            "started_at": "2026-12-11T09:12:17Z",
+            "completed_at": "2026-12-11T09:12:19Z"
+          },
+          {
+            "name": "Preserve screenshots from dual-view and camera-state regression",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21,
+            "started_at": "2026-12-11T09:12:19Z",
+            "completed_at": "2026-12-11T09:12:20Z"
+          },
+          {
+            "name": "V144 owner-bound challenge preference preserves earned studies without granting new rights",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22,
+            "started_at": "2026-12-11T09:12:20Z",
+            "completed_at": "2026-12-11T09:12:20Z"
+          },
+          {
+            "name": "V144 true campaign trophy claim in live clan-war armory, SaveGame V13 reload and second-tab forgery test",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23,
+            "started_at": "2026-12-11T09:12:20Z",
+            "completed_at": "2026-12-11T09:12:40Z"
+          },
+          {
+            "name": "Preserve V144 real campaign / war armory screenshot evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24,
+            "started_at": "2026-12-11T09:12:40Z",
+            "completed_at": "2026-12-11T09:12:41Z"
+          },
+          {
+            "name": "Real V143 clan-war panel, fenced turn, two views and world sessions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25,
+            "started_at": "2026-12-11T09:12:41Z",
+            "completed_at": "2026-12-11T09:13:00Z"
+          },
+          {
+            "name": "Preserve actual strategic panel UI and archive-turn screenshots",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 26,
+            "started_at": "2026-12-11T09:13:00Z",
+            "completed_at": "2026-12-11T09:13:01Z"
+          },
+          {
+            "name": "Materialize the current local DLC producer inputs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 27,
+            "started_at": "2026-12-11T09:13:01Z",
+            "completed_at": "2026-12-11T09:13:38Z"
+          },
+          {
+            "name": "Frontend production build (code-only checkout, diagnostic)",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 28,
+            "started_at": "2026-12-11T09:13:38Z",
+            "completed_at": "2026-12-11T09:14:59Z"
+          },
+          {
+            "name": "Sanity check real campaign persistence test bundle",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 29,
+            "started_at": "2026-12-11T09:14:59Z",
+            "completed_at": "2026-12-11T09:14:59Z"
+          },
+          {
+            "name": "Post Node 22",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 57,
+            "started_at": "2026-12-11T09:14:59Z",
+            "completed_at": "2026-12-11T09:14:59Z"
+          },
+          {
+            "name": "Post Checkout complete TypeScript graph without 13GB art archives",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 58,
+            "started_at": "2026-12-11T09:14:59Z",
+            "completed_at": "2026-12-11T09:14:59Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 59,
+            "started_at": "2026-12-11T09:14:59Z",
+            "completed_at": "2026-12-11T09:14:59Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/check-runs/149862730522",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "runner_id": 1000080206,
+        "runner_name": "GitHub Actions 1000080206",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}
