@@ -1,0 +1,1 @@
+{"targets":["app/game/HuntCanvas.tsx","app/game/biomaskGroundAttacksV5.ts","app/game/biomaskDamageSurfaceV5.ts","app/game/biomaskPresentationV1.ts","tests/browser/biomask-damage-surface-v5.fixture.ts"],"diagnosticCount":0,"resolvedSourceFiles":1123,"changedDuringRun":[],"report":"production/biomask-lifecycle-v5/typecheck/hunt-and-surface.json"}

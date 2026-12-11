@@ -18,6 +18,9 @@ import {normalizeMarksDisplayV146, SKIN_PATTERN_IDS_V146, type CustomizationV146
 import {GAUNTLET_CATALOG_V132, DEFAULT_GAUNTLET_ID_V132} from "../systems/clanWarGauntletCatalogV132";
 import {normalizeYautjaEffectsPreferences, YAUTJA_CLOAK_PROFILES_V267, type YautjaCloakStyleV267} from "../biomaskStealthEffectsV267";
 import {normalizeAssembliesV188} from "../hunterAssembliesV188";
+import {hunterBiomaskIdentityV2} from "../systems/biomaskIdentityV2";
+import {createIslesBiomaskTrackV3, parseIslesBiomaskPacketV3, receiveIslesBiomaskTrackV3,
+  viewIslesBiomaskTrackV3, type IslesBiomaskTrackV3, type IslesBiomaskViewV3} from "./islesBiomaskNetworkV3";
 
 export const ISLES_PRESENTATION_LIMITS_V269 = Object.freeze({version: 1, peers: 8, profileBytes: 12288, frameBytes: 2048,
   transportBytes: 16384, freshMs: 750, cueMs: 2000, presentationIntervalMs: 75, appearanceIntervalMs: 500});
@@ -42,6 +45,8 @@ export interface IslesHunterPresentationViewV269 {
   session: string; revision: number; profile: IslesHunterAppearanceV269; frame: IslesHunterPresentationFrameV269 | null;
   receivedAt: number; ageMs: number; fresh: boolean; maskFlashAt: number | null;
   faceCue: {cue: IslesFaceCueV269; at: number; seq: number} | null;
+  /** Additive V3 companion stream; undefined is an older peer. */
+  biomask?: IslesBiomaskViewV3;
 }
 export const islesRecordV269 = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value);
@@ -184,6 +189,7 @@ interface Peer {
   session: string; revision: number; profile: IslesHunterAppearanceV269 | null; frame: IslesHunterPresentationFrameV269 | null;
   seq: number; t: number; offset: number | null; receivedAt: number; arrivalAt: number; pacedAt: number; cuedAt: number; appearanceAt: number; flashSeq: number; faceSeq: number;
   flashAt: number | null; face: IslesHunterPresentationViewV269["faceCue"];
+  biomask: IslesBiomaskTrackV3;
 }
 /** Local-only clock mapping shared by transient companion streams; never sent on V269 wire. */
 export interface IslesPresentationClockV269 {
@@ -225,14 +231,24 @@ export function createIslesPresentationStoreV269(maxPeers: number = ISLES_PRESEN
       for (const id of peers.keys()) if (!ids.has(id)) peers.delete(id);
       for (const member of accepted) if (peers.get(member.id)?.session !== member.presentationSession) peers.set(member.id, {
         session: member.presentationSession!, revision: 0, profile: null, frame: null, seq: 0, t: -1, offset: null, receivedAt: -Infinity, arrivalAt: -Infinity, pacedAt: -Infinity, cuedAt: -Infinity, appearanceAt: -Infinity,
-        flashSeq: 0, faceSeq: 0, flashAt: null, face: null});
+        flashSeq: 0, faceSeq: 0, flashAt: null, face: null, biomask: createIslesBiomaskTrackV3()});
     },
     appearance(id: string, raw: unknown, now: number): boolean {
       const peer = peers.get(id); if (!peer || !Number.isFinite(now)) return false;
       const packet = parseIslesAppearancePacketV269(raw);
       if (!packet || packet.session !== peer.session || packet.revision <= peer.revision || now - peer.appearanceAt < 250) return false;
       peer.appearanceAt = now; peer.profile = packet.profile; peer.revision = packet.revision; peer.frame = null; peer.flashAt = null; peer.face = null;
+      peer.biomask = createIslesBiomaskTrackV3();
       return true;
+    },
+    biomask(id: string, raw: unknown, now: number): boolean {
+      const peer = peers.get(id), packet = parseIslesBiomaskPacketV3(raw);
+      return !!peer?.profile && !!packet && packet.session === peer.session && packet.revision === peer.revision &&
+        receiveIslesBiomaskTrackV3(peer.biomask, packet, hunterBiomaskIdentityV2(peer.profile.appearance), now, peer.offset);
+    },
+    biomaskReceivedAt(id: string): number | null {
+      const track = peers.get(id)?.biomask;
+      return track?.seq ? track.receivedAt : null;
     },
     receivePresentation,
     // Legacy publication admission. False may still replace a valid
@@ -244,7 +260,8 @@ export function createIslesPresentationStoreV269(maxPeers: number = ISLES_PRESEN
       return {session: peer.session, revision: peer.revision, profile: peer.profile, frame: peer.frame, receivedAt: peer.receivedAt, ageMs,
         fresh: ageMs <= ISLES_PRESENTATION_LIMITS_V269.freshMs,
         maskFlashAt: peer.flashAt !== null && now / 1000 - peer.flashAt < ISLES_PRESENTATION_LIMITS_V269.cueMs / 1000 ? peer.flashAt : null,
-        faceCue: peer.face && now / 1000 - peer.face.at < ISLES_PRESENTATION_LIMITS_V269.cueMs / 1000 ? peer.face : null};
+        faceCue: peer.face && now / 1000 - peer.face.at < ISLES_PRESENTATION_LIMITS_V269.cueMs / 1000 ? peer.face : null,
+        ...(peer.biomask.seq ? {biomask: viewIslesBiomaskTrackV3(peer.biomask, now)} : {})};
     },
     clock(id: string): IslesPresentationClockV269 | null {
       const peer = peers.get(id);

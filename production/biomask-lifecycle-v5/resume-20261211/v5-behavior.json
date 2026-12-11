@@ -1,0 +1,32 @@
+{
+  "startedAt": "2026-12-11T16:08:48.717019+00:00",
+  "durationSeconds": 12.322,
+  "command": [
+    "node",
+    "--max-old-space-size=640",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "tests/biomask-ground-attacks-v5.test.mjs",
+    "tests/biomask-ground-contact-v4.test.mjs",
+    "tests/biomask-damage-surface-v5.test.mjs",
+    "tests/biomask-presentation-v1.test.mjs",
+    "tests/isles-ground-biomask-v5.test.mjs"
+  ],
+  "exitCode": 0,
+  "counts": {
+    "tests": 86,
+    "pass": 86,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": {
+    "tests/biomask-ground-attacks-v5.test.mjs": "a8925c9a3a1505713c42e0854702e7e8b7c4a706113204a9cc59e35b1bfd555b",
+    "tests/biomask-ground-contact-v4.test.mjs": "f0cd000811e01d71a259b6be558c1f212ceffe2d2e5be6afd3bf5bed08694c29",
+    "tests/biomask-damage-surface-v5.test.mjs": "b12b048fdf6a71dcbb5a7c596ace4cee8144c8880de53ac233e8a849500c763a",
+    "tests/biomask-presentation-v1.test.mjs": "ea5d35316c4e4ec12a2ca1f509e35d1e6345ac6c9906a142ba29751883e8a9c0",
+    "tests/isles-ground-biomask-v5.test.mjs": "4d08ffa1d61d14a2af52f4e41d8060ca25a1c7b481fcf45f2c1ddee6cb1d935b"
+  }
+}

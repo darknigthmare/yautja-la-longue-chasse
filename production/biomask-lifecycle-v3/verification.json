@@ -1,0 +1,331 @@
+{
+  "schema": 3,
+  "status": "PARTIAL_VALIDATION",
+  "generatedAt": "2026-12-10T15:54:20.545402+01:00",
+  "baseCommit": "338ffbe9115c41ee667c5ebb62f08b7e0ca78757",
+  "scope": "Isles geometric human gunshot contacts, owner biomask presentation over existing transports, confirmed profile exits, reserve capture and route-owned native boarding campaign persistence.",
+  "functionalTests": {
+    "status": "PASS_SCOPED_SUITES",
+    "distinctCases": 239,
+    "distinctTestFiles": 16,
+    "skipped": 0,
+    "cancelled": 0,
+    "note": "Latest successful invocation for each distinct file, executed in separate targeted runs. Not the entire repository suite.",
+    "groups": [
+      {
+        "path": "isles/contact-digests/verification.json",
+        "cases": 111,
+        "files": 6
+      },
+      {
+        "path": "logs/root-tests.json",
+        "cases": 26,
+        "files": 2
+      },
+      {
+        "path": "logs/network-tests.json",
+        "cases": 9,
+        "files": 1
+      },
+      {
+        "path": "logs/native-pool-tests.json",
+        "cases": 4,
+        "files": 1
+      },
+      {
+        "path": "specialized-hosts/verification.json",
+        "cases": 89,
+        "files": 6
+      }
+    ]
+  },
+  "historicalEvidenceExcludedFromFinalCount": [
+    {
+      "path": "specialized-hosts/verification.json",
+      "cases": 12,
+      "openCaptureProfiles": 528,
+      "reason": "Earlier capture/codec invocation, not the final host gate."
+    },
+    {
+      "cases": 80,
+      "path": null,
+      "reason": "Initial network-associated tests observed in tool output only; no file log preserved. Final9+4 logged gates cover later edits."
+    }
+  ],
+  "determinism": {
+    "path": "isles/contact-digests/comparison.json",
+    "status": "DETERMINISTIC_GEOMETRIC_COMBAT_CHANGE",
+    "scenarios": 12,
+    "same": 6,
+    "changed": 6,
+    "currentReplaysEqual": true,
+    "firstChangedField": "yautja.health only; same RNG and human cadences at that instant",
+    "addedToTestCount": false
+  },
+  "browser": {
+    "networkCombined": {
+      "path": "network-browser/verification.json",
+      "status": "PASS_WITH_LIMITATIONS",
+      "checks": 10,
+      "productSources": 971,
+      "sourceMatches": "network-browser/current-product-sources.json",
+      "functionalOwner": "production Node NetClient and real Isles lifecycle adapter, QA positions/contacts",
+      "observer": "actual IslesModeV1 Chromium",
+      "rawCycleStatus": "FAIL",
+      "rawCyclePassedChecks": 9,
+      "isolatedNativeProbe": "PASS",
+      "twoGraphicalHosts": "FAIL_PARTIAL",
+      "preservedPngFiles": 10,
+      "uniquePngHashes": 8
+    },
+    "freeCombat": {
+      "path": "isles/combat/verification.json",
+      "status": "FAIL",
+      "validatedChecks": 0,
+      "reason": "Renderer crash before completed run; real production engine gunfire is tested separately in Node."
+    }
+  },
+  "staticAnalysis": {
+    "standardEslint": {
+      "status": "PASS",
+      "distinctFiles": 42,
+      "files": [
+        "app/game/ReserveCaptureExpeditionRunV2.tsx",
+        "app/game/ShipBoardingV1.tsx",
+        "app/game/SpaceTravelBoardingHandoffV1.tsx",
+        "app/game/isles/islesBiomaskCombatV3.ts",
+        "app/game/isles/islesBiomaskNetworkV3.ts",
+        "app/game/isles/islesBiomaskV1.ts",
+        "app/game/isles/islesFreeHuntV1.ts",
+        "app/game/isles/islesHunterPresentationV269.ts",
+        "app/game/isles/islesNetClientV1.ts",
+        "app/game/isles/islesPeopleV1.ts",
+        "app/game/isles/islesRealtimeV1.ts",
+        "app/game/isles/islesRemoteHunterV269.ts",
+        "app/game/isles/islesReverseHuntV1.ts",
+        "app/game/isles/islesRoomV1.ts",
+        "app/game/isles/islesSaveV1.ts",
+        "app/game/isles/islesSceneV1.ts",
+        "app/game/isles/islesShotContactV3.ts",
+        "app/game/save.ts",
+        "app/game/systems/biomaskBoardingV3.ts",
+        "app/game/systems/biomaskReserveCaptureV3.ts",
+        "app/game/systems/biomaskReserveEntryV3.ts",
+        "app/game/systems/reserveCaptureExpeditionV2.ts",
+        "app/game/systems/shipBoardingNativeResumeV14.ts",
+        "app/game/systems/shipBoardingSupportCampaignV14.ts",
+        "scripts/qa-isles-biomask-combat-v3.mjs",
+        "scripts/qa-isles-biomask-peer-v3.mjs",
+        "scripts/qa-isles-contact-digests-v3.mjs",
+        "scripts/serve-isles-room-v1.mjs",
+        "tests/biomask-specialized-hosts-v3.test.mjs",
+        "tests/browser/isles-biomask-combat-v3.fixture.tsx",
+        "tests/browser/isles-biomask-peer-v3.fixture.tsx",
+        "tests/game-client-reserve-capture-v2.test.mjs",
+        "tests/helpers/isles-shot-runtime-v3.mjs",
+        "tests/helpers/reserve-capture-runtime-v2.mjs",
+        "tests/isles-biomask-combat-v3.test.mjs",
+        "tests/isles-biomask-network-v3.test.mjs",
+        "tests/isles-biomask-profile-v3.test.mjs",
+        "tests/isles-native-pool-v269.test.ts",
+        "tests/isles-reverse-hunt-cities-v1.test.mjs",
+        "tests/isles-shot-contact-v3.test.mjs",
+        "tests/ship-boarding-campaign-owner-v15.test.mjs",
+        "tests/ship-boarding-campaign-settlement-v15.test.mjs"
+      ],
+      "proofs": [
+        "logs/small-eslint.json",
+        "specialized-hosts/verification.json"
+      ]
+    },
+    "gameClientHooks": {
+      "status": "PASS",
+      "proof": "specialized-hosts/verification.json"
+    },
+    "incompleteGates": [
+      {
+        "name": "isles-eslint",
+        "path": "logs/isles-eslint.json",
+        "status": "RESOURCE_LIMIT_EXIT137",
+        "exitCode": 137,
+        "diagnosticsProduced": false
+      },
+      {
+        "name": "hunt-eslint",
+        "path": "logs/hunt-eslint.json",
+        "status": "RESOURCE_LIMIT_EXIT137",
+        "exitCode": 137,
+        "diagnosticsProduced": false
+      },
+      {
+        "name": "runtime-hooks",
+        "path": "logs/runtime-hooks.json",
+        "status": "RESOURCE_LIMIT_EXIT137",
+        "exitCode": 137,
+        "diagnosticsProduced": false
+      },
+      {
+        "name": "runtime-typescript",
+        "path": "logs/runtime-typescript.json",
+        "status": "RESOURCE_LIMIT_EXIT137",
+        "exitCode": 137,
+        "diagnosticsProduced": false
+      },
+      {
+        "name": "models-typescript",
+        "path": "logs/models-typescript.json",
+        "status": "RESOURCE_LIMIT_EXIT137",
+        "exitCode": 137,
+        "diagnosticsProduced": false
+      }
+    ],
+    "fullGameClientCompilerLint": "NOT_RUN_V3",
+    "fullNextBuild": "NOT_RUN",
+    "note": "Raw gate reports retain FAIL. Empty logs are not passes; V2 static successes are historical, not certification of V3."
+  },
+  "publicationTarget": {
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "pullRequest": 319,
+    "branch": "feature/biomask-lifecycle-v1-20261210",
+    "mergeAuthorizedInThisSlice": false,
+    "deploymentAttested": false,
+    "note": "The final commit and current remote checks are recorded in the PR body after publication; this file does not self-reference its commit."
+  },
+  "limits": [
+    "Upright registered gameplay volumes, not exact per-mask or per-anatomy collision meshes; unsupported poses and unlocalised attacks do not wear the local mask.",
+    "Spatial dispersion can change hit results; original raw amounts and weapon cooldowns are retained.",
+    "No projectile collision with dropped pieces; no new native art or cinematic1:1 certification; procedural timings and synthetic cues are gameplay adaptations.",
+    "No completed Chromium Free combat proof or completed two-graphical-host sequence, no external Realtime deployment or target-device performance benchmark.",
+    "Campaign specialized continuity covers reserve captureV2 and route-owned native attack boarding only. Isles keeps a separate ledger and no new campaign workshop link.",
+    "Conflicting legacy capture archives are preserved and refused before play; no automatic reconciliation is delivered.",
+    "Controlled exits confirm writes; external browser/process shutdown is still best effort."
+  ],
+  "sourceSHA256": {
+    "app/game/GameClient.tsx": "f41c21cb7a2bcfdccbd67ff7921e6eaa4ca484485a7213cc9e053a27b6f9b4ca",
+    "app/game/HuntCanvas.tsx": "22be397939a2bf179b737ad66ed84684a2a6767ce13501c342707dd4ce63e009",
+    "app/game/IslesModeV1.tsx": "ab4968a43c214c484643547ee93cd0229768b460748d30470d86173b171e86ca",
+    "app/game/ReserveCaptureExpeditionRunV2.tsx": "68c839812b93cea31e978be469cccd1ac5cf56cd9787a3a3b718884e5ef61c5b",
+    "app/game/ShipBoardingV1.tsx": "b5028440ee147ed00127b88e4d2a1128eb5d9e11c3f48e57c3b1fb5a2fa41536",
+    "app/game/SpaceTravelBoardingHandoffV1.tsx": "0aeaa57c3bc5a458ac3096af0ae08ad86533896580270eafdc848905db38c47c",
+    "app/game/isles/islesBiomaskCombatV3.ts": "1780ab1995fa1c03fe152d5558c59699048fba401f524617e36c3e689b31fca3",
+    "app/game/isles/islesBiomaskNetworkV3.ts": "ccdeb3d69e25db55a6aea499f595decf12e73b7980cfe3a7cd12a2b3421ac30f",
+    "app/game/isles/islesBiomaskV1.ts": "6f558d5498f44423c0bbe80f79855edb949e446bab523e7fae9494d85385a0a2",
+    "app/game/isles/islesFreeHuntV1.ts": "e87aa6dec14ac7d6a50604154b7d0355222454b7350d0fe8442d1ecc47499ea8",
+    "app/game/isles/islesHunterPresentationV269.ts": "a11a66aca7c7b29b6cd13beb984a0b1ac3528d476e53f16cb53f05624fe89713",
+    "app/game/isles/islesNetClientV1.ts": "16ed7005d64e9e7d4a5b7d14a912deaa6bb8eb8c97f4d12d322954c5bf41ea29",
+    "app/game/isles/islesPeopleV1.ts": "99ebc41dea7c1da9e8f23343f8fa2b9e27c8dd862f374d530ac36c74f24761c4",
+    "app/game/isles/islesRealtimeV1.ts": "c57a900d9410eed50df7b65a136ffd6f68c5dd30986d7a9a407c3ecda849f5ff",
+    "app/game/isles/islesRemoteHunterV269.ts": "b98288ae2c643e285a4f855aef9727e862778f3c4f483ea12f0d20bf8c325ba2",
+    "app/game/isles/islesReverseHuntV1.ts": "2789c27196b4d33c82ce1bffad622649e7e42701fd3fd7ff95e630fca58578d4",
+    "app/game/isles/islesRoomV1.ts": "69e5b4ebf064927ba726988717aaca72162d38f4254e59ec90bd46b1d44e90d1",
+    "app/game/isles/islesSaveV1.ts": "babd8dfbe375008316373b1b253de130dbf1386eacbfee622326bb28899a016b",
+    "app/game/isles/islesSceneV1.ts": "ecd6ccef05227460ae89d4ccab2ea32be97653becf29bfa89471f7f8e8ef27a4",
+    "app/game/isles/islesShotContactV3.ts": "52e00203e866a6b6e828e21c514874449c79c32f532483ef4ef9032359a90c9e",
+    "app/game/save.ts": "d1f67e49200d28877a575914e3cf9b46e3b39adbf97a44e92df6438688f5a3c2",
+    "app/game/systems/biomaskBoardingV3.ts": "4e16283aa7ced4e8dcec3687aadcd6e1fba936580814afaa1ec6e84ced75cd05",
+    "app/game/systems/biomaskReserveCaptureV3.ts": "3d79300db7bc85708071020a16d946a69e85d4895826021f4e2ad2ca83ea74a1",
+    "app/game/systems/biomaskReserveEntryV3.ts": "1a62a4eefe12e83f2e0c18a770826d8e18fdc25a392f991d5e0566e97f718306",
+    "app/game/systems/reserveCaptureExpeditionV2.ts": "7b8f0747751c7c09cf3106762d5a238509e310179c520cbe4089404b474dae5e",
+    "app/game/systems/shipBoardingNativeResumeV14.ts": "61fde72422d802c7445abe3029dca13960de01bd49896c58cfda69a8c7f867e3",
+    "app/game/systems/shipBoardingSupportCampaignV14.ts": "b1b5b05eb26125b976c6a73643c37117fd10da5e99d6e5a4fea670781dcbde26",
+    "docs/gameplay/biomask-campaign-workshop-v2.md": "ab16bb907b250854e09dcf8af23dae89c7b0155f2a7edb4d4f56bcde8a7be719",
+    "docs/gameplay/biomask-contact-reseau-v3.md": "4a84dc0f8903e0208917323acbfa66a430eeaf971a293103aaba7eebdee68e47",
+    "docs/gameplay/biomask-specialized-hosts-v3.md": "07d9c4141810ea1c4ad7adfaa673e541e9f9fddd798ffda23cc65c653161b584",
+    "docs/gameplay/isles-biomask-contacts-v3.md": "ba75bc8fd4d745055ef7066ec241a0088578fc597151a254a053cc70faef8854",
+    "docs/gameplay/isles-biomask-network-v3.md": "3eeffe0ac9cfebfd36d9678f5ac0f31c4aa4e4286e46d9552f9fe086f5436d90",
+    "scripts/qa-isles-biomask-combat-v3.mjs": "816d369e36225e57c9e806b7d5c2a4eeacc9b497f2d10c9505110e9cc2375685",
+    "scripts/qa-isles-biomask-peer-v3.mjs": "313b225dd42a1307e21ec83c662f959fbc71c2a2f8c68f10fe85f9bfe08b243d",
+    "scripts/qa-isles-contact-digests-v3.mjs": "fd814cfa95075cfe3e3bb4724a9dbf4bf8a95a21a24f3429af779ece07d1eca1",
+    "scripts/serve-isles-room-v1.mjs": "c552c8f07d2694645ef588ab637a70936b131f65abcd39c57e8ab7b71b4b6021",
+    "tests/biomask-specialized-hosts-v3.test.mjs": "da3c7287c8dde69cec03775ec475a64f6ebf83ed6187bf74cbf3b5710ceeab90",
+    "tests/browser/isles-biomask-combat-v3.fixture.tsx": "805d38f0cbf80440b11b150ba27b189ebba7de03034c6400b6f5771c58659724",
+    "tests/browser/isles-biomask-peer-v3.fixture.tsx": "a61e43cb0c7c69295f706ed094f0a406f3e9f8625ae6466875124ea193bc0ddf",
+    "tests/game-client-reserve-capture-v2.test.mjs": "cf1330ef15518af817838d1cc7cdf5426a9f8488a7e70c486933d2db3776e3ff",
+    "tests/helpers/isles-shot-runtime-v3.mjs": "24ed579e4fa19261a7cd8b07275c152a7f8a080da0b479841ee5beed432c5f5e",
+    "tests/helpers/reserve-capture-runtime-v2.mjs": "018df7fcebcc4d839a14168674da3702be2171bfdf80061a014c199e3d4027ce",
+    "tests/isles-biomask-combat-v3.test.mjs": "8bc3544b05385813ef62233eb747a9242661eaac69abfc811c9982e8062e06f9",
+    "tests/isles-biomask-network-v3.test.mjs": "0102d21a4c9647fe8682f2460cbe644885ab358ce16e47f5fcf46832356a8c1e",
+    "tests/isles-biomask-profile-v3.test.mjs": "ffb754ddafb45e9af86af5e3f4c968c512a95afee1d35c71c9d32502eda7b6d6",
+    "tests/isles-native-pool-v269.test.ts": "4c5e678aa4755fbc98a76b76fb4591f1c9aeac37ea90c7db206c2eb04575d9f1",
+    "tests/isles-reverse-hunt-cities-v1.test.mjs": "f9cfc81a26cb2905fdc173a1d43e892d21540e7af240ac502de23ef4927d08d7",
+    "tests/isles-shot-contact-v3.test.mjs": "fb480e0293d12f86f2a66019ceb669187a30ea1615a008b070cf6eb0525919c5",
+    "tests/ship-boarding-campaign-owner-v15.test.mjs": "f9c9164c3503ce325c2fbff8042e7e9118f6d05214a5280e792b53d1a0d1e3dc",
+    "tests/ship-boarding-campaign-settlement-v15.test.mjs": "0b2837daadc0162e3a0418953d5e2c444d066c6e19466b5fc33ac0103893f2c7",
+    "tsconfig.biomask-models-v3.json": "e3cdc3789dc695f7483645c33048b73b83777276e81f86c8f7003616d7128139",
+    "tsconfig.biomask-runtime-v3.json": "07d23dd2f71a32cd63f5972e4934535c9df5fee3ee711a0d4a2b396d4ed8acc7"
+  },
+  "evidenceSHA256": {
+    "README.md": "3bbd5afc5cbe7e1a8567ffb0383ad35166416b383ccba07a87da8e8b470abe4a",
+    "isles/combat/diagnostics/compile-attempt1.log": "986658b68b8ea89c2e1e06b678cee9b50c899eaa848c242b06621793134234d3",
+    "isles/combat/diagnostics/initialization-attempt2.json": "177025fd59dd4663154ae546477b3bf64dac9e6dbf50af8ea92750552cf01d4e",
+    "isles/combat/diagnostics/initialization-attempt2.log": "ec754eae1c21b581d193bf916973f027491103ccdf006bbf172e96619ae82202",
+    "isles/combat/diagnostics/native-renderer-attempt4.log": "1c27fd29b0340c24e29322f9c5084c5bf73dbe11d9098ee3f07cc134f62d02b5",
+    "isles/combat/diagnostics/thermal-renderer-attempt3.json": "2b34277d19038f789d6dbfbf6fef47f5cdf9db2f2d0a9e063ef7f6b33fbcac7a",
+    "isles/combat/diagnostics/thermal-renderer-attempt3.log": "4ec7228482610f5208c07a1f0bf38ea02485fb37f91b3c25dea8e283612dc57f",
+    "isles/combat/verification.json": "8f63ac4e3cc2e638ee65caccc7c2be0da2953239f033b81afb2d024ad59c5dbc",
+    "isles/contact-digests/audit.log": "0dec06db55dd58f99761c0450a9a0a2f50c2f7ff1f8708bac4af0de856a32165",
+    "isles/contact-digests/comparison.json": "a1e484bc9cea056fa1863c4c903d95f434c94f7c34d9f30a14cf0b6eec392a82",
+    "isles/contact-digests/regression.log": "52e8ae06ac618af982bd56d3e8d8c73f3b209c2ecda2f7e4f0286cc1d469c0e6",
+    "isles/contact-digests/verification.json": "0cf1e28076498917677a6b882d42f05df496636e74c4236185693c8b21712421",
+    "logs/hunt-eslint.json": "9d3b77757cfcd2eb8be929d2b44ef3d9087911edc4b8fd60f93ea19e953f482c",
+    "logs/hunt-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/isles-eslint.json": "af1f438f61af0fe9d03058f819bbc8b684a6665b7eb422aaf51217577497a307",
+    "logs/isles-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/models-typescript.json": "b316293e009e4d4987e7e43a928cc87913e7a54eb1827a75d5e9dd2e43004131",
+    "logs/models-typescript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/native-pool-tests.json": "ca0fb48d243892debb8940cefa820f344dd5265e99b73d6c7c9f718b1ccf206d",
+    "logs/native-pool-tests.log": "2a019d427d334b1d769c2d747a6e61c5c993b2674b7cb3dfebc19250f88e7a4a",
+    "logs/network-tests.json": "fc45ecf74ba0c4824e3a871f5b07e5fdaedd70c9abd3df71712ed3d7272adeb2",
+    "logs/network-tests.log": "34f26e8afe491b9f1fd0cd76db0ea26caa370885e16af9295e62e64cab01bcc6",
+    "logs/root-tests.json": "2855ed1408462442fd9ffe88f859577db4705cf782542e73ac06a1225f78c251",
+    "logs/root-tests.log": "5aafe9a3865c5765a2ac7336c6c77aea6fcb22722ffc4558dc04463aca874ca6",
+    "logs/runtime-hooks.json": "06a128e0fd7078119609c63fb7f664e8b38ddf7dfed796d210d592cfdc86cf02",
+    "logs/runtime-hooks.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/runtime-typescript.json": "006b71789804a1609dd16f27caf8a7a57b4e2e2b9b75343738891188bc9ea84d",
+    "logs/runtime-typescript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/small-eslint.json": "5e15cbd679a1f1c277823b8485953844a5f1e5244b5e1b6bfe0559ae8bb290a5",
+    "logs/small-eslint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "network/ws-observations.json": "27728f93fc5f367c35c696902560c2c4a483cb263d1b0719c554359bdfa152c7",
+    "network-browser/current-product-sources.json": "bd667a4066557acfe94a5922b7a465c60f17e7fe4e2c7081547ba7c401961749",
+    "network-browser/cycle/01-observer-two-native-hunters.png": "393dd06732f9cd5a6780e6fb8ea45acfd8b338d283ab63cdb1b9ce91ec65794a",
+    "network-browser/cycle/02-native-disconnected.png": "0b1ca8ceb24f4e4e3174f2a13e4a635935ecd2393cd55dd17aa275cc84e59d8c",
+    "network-browser/cycle/03-exact-remote-ground-mask.png": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6",
+    "network-browser/cycle/05-unmasked-owner-without-ground-duplicate.png": "df4540b959d7147c548bf189d47e636b3d7ddc343964f49b90b461c160510d81",
+    "network-browser/cycle/06-ground-remains-after-owner-walks.png": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6",
+    "network-browser/cycle/07-reconnected-owner-mask-equipped.png": "d31b60adab91f8df11a483bc30b202f362f18edfd79cb12c2b01993e93b790f1",
+    "network-browser/cycle/08-broken-remote-ground-mask.png": "8101e0c5a8ddaa17700998780c136f78a1c746ed49ac66130b80b715f62a1cec",
+    "network-browser/cycle/verification.json": "e105956178aafdcafafde2cde95deaa2e31dbb3dea17a341ccbb68299f083fa7",
+    "network-browser/native-copy/native-ground-1987.png": "824e8da7eeec541d3a6f5b04314d2310f2278196f92de49edf291ac61aa9c2f3",
+    "network-browser/native-copy/native-ground-normal.png": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6",
+    "network-browser/native-copy/verification.json": "45889c09e1a2096184fb036b0f3b81a75190aeb5b6823ebcc845b7af0206414c",
+    "network-browser/two-ui-partial/02-native-disconnected.png": "5230f8c55792b3774400240f017822703357a18e24836a91aea577d62368f792",
+    "network-browser/two-ui-partial/artifact-preservation.json": "f2f8f0843e966e5d02afda75bf2b96b8250a8dec313af7f892a779e30e6587c0",
+    "network-browser/two-ui-partial/verification.json": "4cff04be9beaec5a7edf3f775e4e69b8543bf4749a623ead311c23dcf8c3fe72",
+    "network-browser/verification.json": "ebff359d3752e4fd9b4a512a50aa99bbe257df9186bac40534c23a6164088b4f",
+    "specialized-hosts/capture-codec-earlier.log": "c1a55b0b352d99e8b4182d296f4b98740bfc5091dbe56fa2365428d6902f3016",
+    "specialized-hosts/compat-boarding-owner-final.log": "b23a7e5f643300a2fe052bc1ef177585a75d8bad674fa79653f43d2fb56504f8",
+    "specialized-hosts/compat-boarding-resume-final.log": "b7b28c15dc3ebdf4750c266b043b5e3fb68e55aece98558089d8dbbae4c11f0c",
+    "specialized-hosts/compat-boarding-settlement-final.log": "39b9fb23ea196fa03d106f294ae4417d0c78c6410b51aa3083d43cad805c5c42",
+    "specialized-hosts/compat-boarding-settlement-initial-failure.log": "d5a4b40acdfa3b2dce51f0888238fa81a97be2edc8d48b9c2ebfa1f195bf3ed7",
+    "specialized-hosts/compat-boarding-supports-final.log": "6ace58b4669912179330920b0880504d64eaccc200035f4cb63f83889f725972",
+    "specialized-hosts/compat-reserve-capture-final.log": "c99ab16c34dbe8ac0dcaea43a7ce46e8c0a121e9c8f80e8ad9379b6fd756978b",
+    "specialized-hosts/eslint-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "specialized-hosts/game-client-hooks-final.log": "5f832972f384e47381e1b8800eb7825fe61cf73f93e11fe6e2bacb7efa7a7491",
+    "specialized-hosts/specialized-hosts-final.log": "0e9f4e3391f284425776ef861af89465845b1aae9c852e42b066151bd53183e4",
+    "specialized-hosts/verification.json": "8d8af65473d17327f10c286ffa7d547929ee7c9e25ad7f33574be1d19f6844c8"
+  },
+  "diffFormatCheck": {
+    "status": "PASS_EXCLUDING_RAW_LOG_FORMATTING",
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      ".",
+      ":(exclude,glob)production/biomask-lifecycle-v3/**/*.log"
+    ],
+    "exitCode": 0,
+    "note": "Raw logs retain original trailing whitespace and SHA256; code, docs and JSON pass. This is only a formatting check."
+  }
+}

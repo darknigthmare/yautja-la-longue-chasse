@@ -38,6 +38,7 @@ import {
 } from "./systems/shipInterior25d";
 import styles from "./ShipInterior25D.module.css";
 import type { PlayerMedicalStationObserverV1 } from "./systems/playerProstheticsAccessV1";
+import type { BiomaskWorkshopObserverV2 } from "./systems/biomaskWorkshopAccessV2";
 
 const WALL_HEIGHT = 240;
 const ACTOR_WIDTH = 124;
@@ -106,6 +107,7 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
   onOpenPersonalTrophyHall?: () => void;
   /** Read-only live proximity; unlike an interface shortcut, this never invents presence. */
   onMedicalStationObserverV1?: (observer: PlayerMedicalStationObserverV1 | null) => void;
+  onBiomaskWorkshopObserverV2?: (observer: BiomaskWorkshopObserverV2 | null) => void;
   trophyHallSlots?: 4 | 6;
   trophyDisplays?: readonly ShipTrophyExhibitV147[];
   onOpenLegacyArchive?: () => void;
@@ -213,6 +215,18 @@ export default function ShipInterior25D(props: Omit<PhysicalShipDeckProps, "trop
     registerMedicalObserverV1?.(observe);
     return () => registerMedicalObserverV1?.(null);
   }, [registerMedicalObserverV1]);
+
+  const registerBiomaskObserverV2 = props.onBiomaskWorkshopObserverV2;
+  useEffect(() => {
+    const observe: BiomaskWorkshopObserverV2 = () => {
+      const current = frameRef.current;
+      const actual = nearbyShipInterior25dInteraction(current.roomId, current.actor);
+      return actual?.type === "service" && actual.station.id === "wall-armory"
+        ? { roomId: current.roomId, x: current.actor.x, y: current.actor.y } : null;
+    };
+    registerBiomaskObserverV2?.(observe);
+    return () => registerBiomaskObserverV2?.(null);
+  }, [registerBiomaskObserverV2]);
 
   const openService = useCallback((id: PhysicalShipStationId, atFixture = false) => {
     if (suspendedRef.current) return;

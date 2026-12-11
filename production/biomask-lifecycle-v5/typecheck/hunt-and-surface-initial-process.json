@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=3000",
+    "scripts/typecheck-biomask-targets-v4.mjs",
+    "--report",
+    "production/biomask-lifecycle-v5/typecheck/hunt-and-surface.json",
+    "app/game/HuntCanvas.tsx",
+    "app/game/biomaskGroundAttacksV5.ts",
+    "app/game/biomaskDamageSurfaceV5.ts",
+    "app/game/biomaskPresentationV1.ts",
+    "tests/browser/biomask-damage-surface-v5.fixture.ts"
+  ],
+  "exitCode": 1,
+  "seconds": 12.228,
+  "log": "production/biomask-lifecycle-v5/typecheck/hunt-and-surface.log"
+}

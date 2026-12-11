@@ -1,0 +1,4 @@
+tests/browser/biomask-damage-surface-v5.fixture.ts(66,61): error TS2322: Type '{ userVariant: undefined; bodyMorphId: HunterBodyMorphId; headStyleId: "reference"; biomaskId: string; trophyAdornmentId: "none"; producedArsenalSelections: undefined; ... 25 more ...; phgBodyReferenceIdV177?: string; }' is not assignable to type 'HunterAppearance'.
+  Types of property 'biomaskId' are incompatible.
+    Type 'string' is not assignable to type 'BiomaskId | null'.
+{"targets":["app/game/HuntCanvas.tsx","app/game/biomaskGroundAttacksV5.ts","app/game/biomaskDamageSurfaceV5.ts","app/game/biomaskPresentationV1.ts","tests/browser/biomask-damage-surface-v5.fixture.ts"],"diagnosticCount":1,"resolvedSourceFiles":1123,"changedDuringRun":[],"report":"production/biomask-lifecycle-v5/typecheck/hunt-and-surface.json"}

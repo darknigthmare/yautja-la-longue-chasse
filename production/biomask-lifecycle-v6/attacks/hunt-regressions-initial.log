@@ -1,0 +1,125 @@
+Native V5 attack asset {"source":"/game/sprites/v62/masks/jungle.png","sha256":"8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709","width":1254,"height":1254}
+✔ real plasma impact applies splash to the exposed shell without touching the hunter body (703.918385ms)
+✔ real splash is stopped by an intervening cover while the primary impact remains real (8.593965ms)
+✔ real splash is stopped by an intervening solid while the primary impact remains real (5.671803ms)
+✔ partial cover attenuates real splash and an out-of-radius impact leaves the object intact (9.519469ms)
+✔ a direct plasma-caster shell contact applies its direct dose once, without an extra splash dose (3.394112ms)
+✔ a direct energy-rifle shell contact applies its direct dose once, without an extra splash dose (5.369257ms)
+✔ an authored boss area attack affects the object in its real envelope and respects both obstruction paths (11.84359ms)
+✔ the authored neurospore cloud still harms a living body without wearing its detached shell (3.806003ms)
+✔ real aerial melee input damages the same object once per action and survives a mid-action checkpoint (96.91526ms)
+✔ two earlier bodies consume the actual two-target aerial budget before the shell (43.556207ms)
+✔ the real aerial hitbox cannot damage the shell through a cover (35.360031ms)
+✔ the real aerial hitbox cannot damage the shell through a solid (29.897574ms)
+✔ an executed boss melee can contact the shell, while an earlier hunter body keeps primary collision priority (5.86202ms)
+✔ a real regular-enemy telegraph resolves once against the nearer ground shell (2.722671ms)
+✔ a real regular-enemy telegraph resolves once against the earlier body (2.116658ms)
+✔ the actual terminal sanctuary purge breaks the detached shell before retaining the existing lethal body outcome (3.987767ms)
+✖ a broken shell stays recoverable and a later area attack cannot follow it across pickup transfer (6.713963ms)
+✔ missing native art and a paused fixed step create neither a phantom target nor a new attack (33.651678ms)
+✔ blast and hitbox contacts use the fitted polygon, reject empty corners and retain the exact pickup guard (2.539174ms)
+Native mask evidence {"source":"/game/sprites/v62/masks/jungle.png","sha256":"8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709","width":1254,"height":1254}
+✔ the real authored alpha is measured once and follows the native fit without owner-facing drift (631.032293ms)
+✔ a fast actual projectile damages only the grounded shell and keeps its identity/contact point (5.125862ms)
+✔ the nearest physical contact wins with a thin cover before the mask (3.022082ms)
+✔ the nearest physical contact wins with a thin cover after the mask (2.795872ms)
+✔ an actual hunter body in front receives the hit before the ground object (3.39944ms)
+✔ the mutating device resolver wins before the mask (2.815001ms)
+✔ the mutating device resolver does not mutate behind the mask (2.347636ms)
+✔ alpha padding and absent/unreadable images do not create a phantom plate (3.493702ms)
+✖ condition zero remains a solid recoverable piece and survives the real checkpoint codec (4.627401ms)
+✖ pickup transfers the exact object once: ground hits apply before transfer, never after (3.635537ms)
+✔ a friendly recoverable projectile keeps its pickup path on mask contact (2.478113ms)
+✔ a friendly recoverable projectile keeps its return path on mask contact (2.146374ms)
+✔ the real fixed-step host forwards its loaded assets to the projectile collision (13.84096ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 29
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15061.811207
+
+✖ failing tests:
+
+test at tests/biomask-ground-attacks-v5.test.mjs:206:1
+✖ a broken shell stays recoverable and a later area attack cannot follow it across pickup transfer (6.713963ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(f.command('recover'))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:213:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/biomask-ground-hunt-v4.test.mjs:90:1
+✖ condition zero remains a solid recoverable piece and survives the real checkpoint codec (4.627401ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      condition: 0,
+      ground: {
+        x: 287,
+        y: 624
+  ...
+        remainder: 0,
+  +     spin: 5.165,
+  -     spin: 4,
+        version: 6,
+  +     vx: 179.2,
+  -     vx: 140,
+        vy: 0,
+        vz: 103
+      },
+      location: 'ground',
+      maskId: 'jungle',
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-hunt-v4.test.mjs:95:55)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { version: 1, maskId: 'jungle', location: 'ground', condition: 0, ground: { x: 287, y: 624 }, operation: null, groundMotionV6: { version: 6, vx: 179.2, vy: 0, lift: 0, vz: 103, angle: 0, spin: 5.165, age: 0, remainder: 0 } },
+    expected: { version: 1, maskId: 'jungle', location: 'ground', condition: 0, ground: { x: 287, y: 624 }, operation: null, groundMotionV6: { version: 6, vx: 140, vy: 0, lift: 0, vz: 103, angle: 0, spin: 4, age: 0, remainder: 0 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/biomask-ground-hunt-v4.test.mjs:104:1
+✖ pickup transfers the exact object once: ground hits apply before transfer, never after (3.635537ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'ground' !== 'stowed'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-hunt-v4.test.mjs:109:26)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ground',
+    expected: 'stowed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

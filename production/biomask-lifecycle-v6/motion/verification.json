@@ -1,0 +1,66 @@
+{
+  "createdAt": "2026-12-11T16:51:26.008100+00:00",
+  "scope": "Pure motion module and its new behavior tests; no host/browser proof",
+  "runs": {
+    "tests": {
+      "command": [
+        "node",
+        "--max-old-space-size=384",
+        "--experimental-strip-types",
+        "--test",
+        "--test-reporter=spec",
+        "tests/biomask-ground-motion-v6.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.318,
+      "log": "tests.log",
+      "counts": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      }
+    },
+    "lint": {
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "node_modules/eslint/bin/eslint.js",
+        "app/game/biomaskGroundMotionV6.ts",
+        "tests/biomask-ground-motion-v6.test.mjs"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 2.235,
+      "log": "lint.log"
+    },
+    "typecheck": {
+      "command": [
+        "node",
+        "--max-old-space-size=512",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--skipLibCheck",
+        "--moduleResolution",
+        "bundler",
+        "--module",
+        "esnext",
+        "--target",
+        "es2022",
+        "--allowImportingTsExtensions",
+        "true",
+        "app/game/biomaskGroundMotionV6.ts"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 2.124,
+      "log": "typecheck.log"
+    }
+  },
+  "sources": {
+    "app/game/biomaskGroundMotionV6.ts": "b01d703a74784452d70ae8db71b31b096b37886ff4dd8496bcdd11beae84674a",
+    "tests/biomask-ground-motion-v6.test.mjs": "cae8cd75ad8e7f89906c6b3e071cb9208299ea344e9d8ef37ece7adb9cdffbe0",
+    "docs/gameplay/biomask-ground-motion-v6.md": "e8a1ac5da951558dc854fc6840846daece544565cfb1108b4d89708268fa0bb6"
+  },
+  "pass": true
+}

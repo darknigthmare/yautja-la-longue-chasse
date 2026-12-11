@@ -1,0 +1,15 @@
+✔ Every legitimate V142 unlocked identity survives saved/reloaded sidecar configuration (2.526268ms)
+✔ Saved Wolf stays Wolf after a different cosmetic preference is equipped elsewhere (0.251158ms)
+✔ Legacy V141 sidecar without optional model preserves previous behavior (0.129234ms)
+✔ An old/future/hostile cosmetic receipt cannot unlock an unearned gauntlet (0.15273ms)
+✔ V1 active hunt sidecar roundtrip persists optional selected identity, no schema break (27.618231ms)
+✔ GameClient writes launch-time visual identity, preserves it across writes, and passes it to HuntCanvas on resume (325.382805ms)
+✔ Arrival handoff and first-mount recovery retain the captured gauntlet after another tab changes a legacy preference (252.62719ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9883.888889

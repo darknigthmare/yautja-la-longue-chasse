@@ -1,0 +1,25 @@
+{
+  "scope": "Unmodified V3 baseline; not a claim about later V4 edits",
+  "baseCommit": "8a535b4829800832c3a04e0e927c7f541200b87d",
+  "name": "models",
+  "startedAt": "2026-12-11T00:42:16.947268+00:00",
+  "durationSeconds": 24.459,
+  "command": [
+    "node",
+    "--max-old-space-size=1800",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--extendedDiagnostics",
+    "-p",
+    "tsconfig.biomask-models-v3.json"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "128MiB"
+  },
+  "exitCode": 137,
+  "maxRssKiB": 1789508,
+  "log": "models.log",
+  "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

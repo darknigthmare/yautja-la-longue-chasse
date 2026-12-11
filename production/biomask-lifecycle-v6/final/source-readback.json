@@ -1,0 +1,5451 @@
+{
+  "comparisons": 1089,
+  "mismatches": [],
+  "checks": [
+    {
+      "report": "final/tests.json",
+      "path": "app/game/HuntCanvas.tsx",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/IslesModeV1.tsx",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/biomaskGroundContactV4.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/biomaskGroundMotionV6.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/biomaskGroundRuntimeV6.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/biomaskPresentationV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesBiomaskNetworkV3.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesBiomaskV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesFaunaV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesFreeHuntV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesGroundMaskGeometryV5.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesHunterSupportV268.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesLocalGroundMaskAudioV5.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesMaterialStrikeV6.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesPeopleV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesRemoteHunterV269.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesReverseHuntV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/isles/islesSceneV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "app/game/systems/biomaskLifecycleV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "package-lock.json",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "package.json",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "scripts/qa-isles-biomask-motion-v6.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/biomask-campaign-hunt-v2.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/biomask-ground-attacks-v5.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/biomask-ground-contact-v4.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/biomask-ground-hunt-v4.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/biomask-ground-hunt-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/biomask-ground-motion-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/biomask-ground-presentation-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/biomask-ground-runtime-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/biomask-hunt-integration-v1.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/biomask-lifecycle-v1.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/biomask-presentation-v1.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/gauntlet-mission-resume-v142.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/helpers/biomask-hunt-runtime-v1.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/helpers/isles-material-strike-runtime-v6.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/helpers/isles-shot-runtime-v3.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-biomask-combat-v3.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-biomask-lifecycle-v1.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-biomask-motion-network-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-biomask-network-v3.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-biomask-profile-v3.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-biomask-sfx-v4.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-ground-biomask-v5.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-ground-mask-presentation-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-hunter-support-v268.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-material-strike-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-parity-v268.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/tests.json",
+      "path": "tests/isles-shot-contact-v3.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "tests/browser/isles-biomask-ground-v5.fixture.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/sound.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesBiomaskSfxV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/IslesModeV1.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/save.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesHunterLoadoutV268.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskPresentationV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesBiomaskV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterRig.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/userHunterVariants.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/biomaskLifecycleV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/hunterModeAppearanceV147.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesHunterSupportV268.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mainMenuModesV81.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/useHunterGauntletV133.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/progression.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesFieldcraftV268.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/audioFiles.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/yautjaVocalAudio.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/hunterCustomizationV146.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/sceneAudio.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescuePresenceR1EF.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanChronicle.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescuePresenceR1EE.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanWarGauntletCatalogV132.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/visionCanvas.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskDamageSurfaceV5.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterPiecesV146.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterChromaticsV113.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskGroundMotionV6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/shipCatalogue.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesEquipmentV268.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/companionResidence.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/archiveTransferGuard.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntingHoundsV147.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/planetInsertion.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntInsertion.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntMeleeCombat.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntSystems.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/honorSourcesV169.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/houndKennelV147.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesMaterialStrikeV6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/visionMaterials.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanShipDocking.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueHomingR1E.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskVisionV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/visionPaintV271.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/userHunterVariants.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskGroundRuntimeV6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterMaskEyes.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/honorProgressionV166.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/biomaskIdentityV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/userHunterPartFitV251.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/feralBackpackV253.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterBodyIdentityV253.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/fieldToolsV111.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskFitProfilesV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueSortieR1EB.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueTransferR1EE.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipReceiptV161.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueTransportContinuityR1EG.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/honorTribunalV147.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueRecoveryR1EH.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueRecoveryPresenceR1EH.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/arsenal.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/anatomyHarvestV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/ritesOfHuntV77.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/fieldStashV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/clanWarGauntletCatalogV132.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/harvestInventoryV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntWristcomp.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/worldBlueprints.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/carcassSupportsV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRouteHullR1C.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/phgRecentMaterialsV126.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/phgHistoricalMaterialsV127.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/phgPlatformStudiesV128.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/phgPatchStudiesV129.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/yautjaDecalsV133.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/phgDriveV120Installed.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/phgBiomaskTintsV131.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/phgDriveV120Catalog.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterMaterialsV113.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/phgBiomaskStudiesV132.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/badBloodPredationV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mimicryProfileV276.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mimicryCapturedGoalsV276.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mimicryTrapsV275.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/pitCampaignCareerSave.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/badlandsNativeProgressV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/amengiCampaignV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskStealthEffectsV267.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/lastLooks.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskEditions.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthExtractionWindows.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/playerProstheticsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/phgCustomizationReferencesV177.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntRetreatV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntPreyContinuityV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/campaignCoopRewards.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/ledger.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/residenceV149.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/residenceLifeV150.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/residenceScenesV154.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originsV151.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originContinuationO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originSoloReturnO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originFirstShockO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originCohortRaceO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originTownBellO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originTownBellPlacesO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/explorationProgress.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originRivalRaceO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/badBloodNativeV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originLittleTrailO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/lifeActivitiesV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originTwilightReturnO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originHorizonsO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/mountsV153.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/pathObjectsV158.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/heritageV152.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/mountRidingV156.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/hardcoreV155.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/trophyTutorialV6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/blackGodV162.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArrivalRecoveryLedgerV111.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/lifePathsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchiveContinuationLedgerV111.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntAccessibilityV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/apprenticeMentorshipV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/campaignSaveLimitsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterLore.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldWildsV229.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/biomaskBoardingV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpEpochsV165.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/legacyFinaleR2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpCommonRouteR2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/tantalusV164.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/queenHuntV163.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldHuntDiscoveryV243.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterOfficialVariantsV181.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldQuestsV244.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/endgameCampaignV213.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldQuestsV245.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/firstInterstellarV173.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/gauntletCampaignV134.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterArmorAppearance.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterCustomizationV180.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/minorArcsV160.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterAssembliesV188.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/badlandsFaunaV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterMorphologyProfilesV185.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/elderAssemblyV168.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthOkavangoV171.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/elderWorkshopV172.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthHuntInfractionV171.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanShipOperations.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/eliteMasteryV170.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/bloodedTempleV174.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/ancientHearingR2M056.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/eliteRecognitionV174.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/elderNarrativeRank.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanShipIncidents.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/campaignSoloV90.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanHullProjectV171.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldRegionsV68.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldPassageV67.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldSideStoryV66.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/quatzaRij.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldNpcMissionsV66.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldContractsV68.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/wolfCastle.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/buriedCradleCampaign.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanShipTrophyHearing.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/gameReserveV66.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/elderPassageJudgmentV168.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveSurvey.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/elderMentoringV168.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanLeaderV212.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntIntakeV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanShipReturnEscort.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveCaptureIntakeV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/planetArrival.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveCaptureExpeditionV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/planetArrivalRun.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipPreparationV88.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/endgameV213.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipInsertionEnergy.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipAcquisitionV89.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRoutesV159.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceTravelBoardingV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipAppearance.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueContinuityR1E.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/playerAnchorage.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntSupportFacilitiesV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warNarrativeR2M035.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingJournalV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingResumeV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/campaignSoloV70.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueCrewProofR1E.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/justice.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/tribunalReparationSaveV147.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchiveLedgerV106.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/producedArsenal.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworld.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchiveComparisonLedgerV107.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldTriadM016.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCargoLedgerV108.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/trophyUsagesV147.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/cntlipLedgerV77.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchivePlaqueLedgerV109.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCntlipPhysicalV77.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/biomaskCampaignV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCheckpointV77.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/youthCampaign.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/bibleSceneCulturalV86.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCartographyLedgerV104.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/nurseryCampaign.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCartographyLedgerV105.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldChildhoodV175.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/youthCityErrandV172.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/campaignSoloV66.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/youthCityGuideM003.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/youthCityPlacesM003.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/campaignSoloV67.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldAdjutantM029.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/campaignSoloV68.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldRegionalLoopM014.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/campaignSoloV69.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/biomaskReserveCaptureV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/ecologyV8.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warConquestR2M037.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/controlBindings.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/enemyRosterV7.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/fieldSupplyV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthPackOuting.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterSkinTones.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldHuntsV242.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesGroundMaskGeometryV5.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/predatorLeap.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesBiomaskCombatV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterVisuals.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/IslesFieldPanelsV268.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterLeapPose.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesRemoteBiomaskAudioV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesLocalGroundMaskAudioV5.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesInputV268.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesLeapV268.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesHunterPresentationV269.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesSessionSubjectsV268.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesRemoteHunterV269.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesAltarFragmentsV211.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesShotContactV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesBossV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesRemoteAudioV270.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesVocalOnsetV272.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntCanvas.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesUndergroundV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesArchipelagoV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesWorldGenV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesTrophyV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesSceneV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesSaveV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesArchipelagoHuntV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/cloudAccountConfigV71.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesFrameSchedulerV277.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesFaunaV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesMissionsV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesBossesV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesEventsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskOpticsV270.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesAmbientV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesCordonV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesSiegeIronhookV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesCordonV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesSiegeIronhookV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesPeopleV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesAmbientV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesArchipelagoGenV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesTransportV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesWorldClockV269.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesPathV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesCameraV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesMapHollowpineV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesMapV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesMovementV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesMapCalderDocksV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesReverseHuntV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesMapDustwaterV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesReverseHuntMapsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesLabelLayoutV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesMapSaltmarshV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesFreeHuntV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesWeatherV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesArchipelagoHuntV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesMissionsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesVerdantWorldV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesModelsV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesMapVerdantV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/IslesProfileAtlas.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesAudioEngineV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/IslesModeV1.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesReverseHuntMapsV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesReverseHuntV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/IslesVerdantRack.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/IslesSeasonAtlas.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesMapTestV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/IslesHudGlyph.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesMapTallgrassV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesFreeHuntV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesTuningV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesNetClientV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesRealtimeV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesBossSpoilsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesLivingWorldV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesUndergroundRegistryV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/knownYoungBloodCompanionsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanShipCrewNames.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/acolyteProfilesV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/apprenticeNativeV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/rareHuntCompanionsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/historicalYoungBloodsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthWarriorGifts.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/companionCatalogueV56.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "public/game/companions/actors-v1/manifest.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntHoundCatalogueV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/houndCatalogueAdditionsV251.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/residentHoundArtV147.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/houndLeashV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/animalAppearance.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntTacticalOrdersV25.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/platformCollision.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntStructuralBarrierV94.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntPodRecovery.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingDeckNavigationV16.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/companionMasteryV22.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/companionTrainingV23.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/companionCombatBalanceV251.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/companionCloseCombatV27.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/companionMeleeRepositionV27.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/apprenticeRosterV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/companionBracerV24.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/additionalCanonicalHeroesV20.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipInterior25d.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/historicalFarewellsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/galacticChronologyV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/cadetSparringV24.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/apprenticeDepartureV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/companionWardrobeV21.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/cadetMentorsV25.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/companionLoyaltyContractsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanShipInterior.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueWalkR1EE.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/biomaskFitCatalogueV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueTransportR1EG.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntRiteMethodsV281.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/tribunalReparationHuntV147.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueSafeReturnR1E.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntDeviceRecoveryV276.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/fieldGadgetsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mimicryCapturedGoalsV275.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthFieldContracts.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/phgRecentV126Installed.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/phgRecentV126Catalog.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthCongoVoice.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mimicryProgramV275.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldWayfindingV75.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntPreyIntersectorR4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/eliteClanRitesV175.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originTrainingYardO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originPracticeO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldNavigationV109.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldStreetContactsV100.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldWorldV77.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/youthCityStreetM003.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/residencesV149.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/activeHuntSave.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescuePilotR1EC.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCivicWorldV80.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthFieldAdjutant.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueDockingR1ED.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceRescueInterventionR1EF.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originRivalRacePlaceO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/rivalRaceCourseO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldGeometryV64.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldInteriorsV64.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/conceptBiomasksV133.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchiveContinuationDefinitionV111.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/phgBiomaskV132Catalog.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/phgBiomaskV132Installed.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/mountTournamentV156.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/playerProstheticsCombatV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/decalCatalogV133.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldOpenWorldV225.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/catalogue.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/mountTerrainXVIII.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/badlandsCoastalSkiffV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/vehicleLiveryV20.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/chassisV21.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/wreckSalvageV22.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/derelictRecoveryV23.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/elderWorkshopRecordV172.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingNativeResumeV14.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskCampaignBridgeV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingLayoutV14.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingCampaignCheckpointV14.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/originsV151.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originDepartureO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/worldScreens.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/longMemoryR2M055.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskCatalogueV62.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/canopyTraversalV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntLevelCoherenceV157.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntExpansionLayoutsV157.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldExplorationV232.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldQuestCatalogueV244.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldInstancesV241.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldRoadNetworkV237.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldTerrainV231.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldEliteZonesV242.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldRegionalCombatV243.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldTraversalParkingV238.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/v6Visuals.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originTrophyV157.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/pathObjectsV158.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntCustomLevelV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanShipTrophyCase.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipFlightV87.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/phgPatchV129References.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldPackTrialM029.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthFieldJournal.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthArgosEscape.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthLionSurveyV174.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthSundarbans.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthPantanal.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/course.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/mountExpeditionsV153.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/littleTrailRouteO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/hunterSocialStandingV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/birthClansV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/lifePathContentV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/cohortRaceCourseO6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/nurseryCohortV172.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/nurseryOpening.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/biomaskEditions.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/biomaskEditionsArchives.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldQuestCatalogueV245.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpFjordW01.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpFortressW01.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpCliffW01.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/campaignTrainingSourceV90.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpVillageR2M048.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/campaignSoloV90Progress.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpHarborW03.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/firstHuntSoloV90.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/queenDescent.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/originCompanionsO6M27.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/openWorldLifeV227.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpPlainsW04.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpAirfieldW05.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpGreybackWGB.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpFieldJournalV165.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpBranchEncounterV165.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warpContractsR2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanHullExteriorV172.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldAccessV69.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warCommandIntroR2M036.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCity.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanShipCharterV209.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/dekClanAllianceV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanShipSpaceEncounter.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/warReturnR2M047.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/oserisReturnR2M053.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/successorTrialR2M054.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/endgameCaptureIntakeV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterMorphologyAssetsV250.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterMorphologyProfilesV249.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterMorphologyProfilesV250.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterMorphologyProfilesV186.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/glassDesert.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldExpedition.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterOfficialNativeSelectionV251.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterOfficialAdditionsV182.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterOfficialAdditionsV183.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterOfficialAdditionsV184.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterOfficialAdditionsV185.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterOfficialAdditionsV186.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterOfficialModularPartsV250.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterOfficialArsenalLinksV251.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterFeralBackpackV253.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldResidentNames.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldSkiffProofW3S09.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArtV64.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/buriedCradle.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/buriedCradleReturn.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/buriedCradleApproach.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/buriedCradleSnapshot.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldContractChainsV69.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveCaptureCatalogueV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntCatalogueV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthFieldHunts.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/wolfCastleDungeon.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/wolfCastleCombat.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntSimulationV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntDeploymentV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntMedicalV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntHabitatV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntTacticsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntCanopyV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntRescueV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntSimulationV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/gameReserveLookoutV104.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/gameReserveExpeditionV108.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/gameReserveGrandHunt.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/gameReserveExpeditionV107.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/gameReserveExpeditionV109.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/planetArrivalPodArt.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntCaptureV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/galaxyNavigation.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/galaxyVisuals.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/wolfCastleRuntimeArt.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/planetArrivalArt.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/planetArrivalVfxArt.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipLevelLayout.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/shipPreparationSourceV88.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/physicalShipMotion.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/endgameCaptureSourcesV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/biomaskReserveReconciliationV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/trophyRitual.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntCaptureReturnV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/shipAcquisitionSourceV89.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingEscapeV9.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingAftermathV9.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/spaceTravelBoardingV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/spaceRoutesSourceV159.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceTrafficPatrolV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceHuntCampaignV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceStationPortV6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/orbitalSignalsV175.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/galaxySurveyV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceStationOpsV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/galaxyRegistry.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/w3S18RoutePost.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceHullSupplyR1D.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntScoutV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchiveDefinitionV106.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchiveComparisonDefinitionV107.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingNativeResumeV13.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingResumeShapeV13.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/cntlipV77.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCargoDefinitionV108.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/badlandsEquipmentEraV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/producedArsenal.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/gauntletRigSpritesV139.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/modularWeapons.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldIdentityV72.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/trophyIntroductionR2M038.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/trophyDisplayPresentationV147.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/firstHuntSoloV70.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/firstHuntSoloV70DepthsM017.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchivePlaqueDefinitionV109.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldInquiry.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldRegionHuntLedgerV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCampaignActsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldReturnM039.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCoordinationM028.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldRouteM034.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mausoleum.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/trainingArchetypesV214.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCartographyDefinitionV104.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/nurseryPrologue.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/birthOriginsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/childhoodChaptersV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCartographyDefinitionV105.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldNavigationV77.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/firstTracksSoloV66.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/bibleSourceV85.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/bibleSceneCulturalV86.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/youthWorkshopV174.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/youthCage.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/youthPatrol.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/youthTraining.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/firstHuntSoloV67.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/firstHuntSoloV68.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/firstHuntSoloV69.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanWarCanyonPathM037.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesBiomaskSfxProtocolV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterHeadArtV62.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/conceptMaskFitV137.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/biomaskSocket.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesAudioV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesAltarFragmentsV211.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesVocalProtocolV270.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesBiomaskNetworkV3.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesPropsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesArchipelagoFeaturesV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesCompanionTargetV268.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/IslesAltarArchive.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesRoomV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntSupportArtV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/companionArmorDetailsV23.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesUndergroundV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesUndergroundMetroV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesUndergroundCavesV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesUndergroundMetroV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesUndergroundInteriorsV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesUndergroundCavesV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesUndergroundInteriorsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/companionArmorDyesV22.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/IslesSeasonAtlas.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesVisionV268.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesNativePoolV269.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesRenderResourcesV270.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskGroundContactV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/animalAppearanceCanvas.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/islesUndergroundLookV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/motionDetectorV275.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/IslesVerdantRack.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/isles/islesRoomV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldStreetCompositionMountV92.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldUrbanPopulationV78.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldResidentVisibilityV100.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldResidentConversationsV75.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCapitalPopulationV115.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCivilianRoutinesV84.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldNavigationV99.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCargoV108.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCourtArtV80.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/trainingDrill.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthTargetMarks.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthHiveContainment.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthFieldTraces.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldSpatialCodex.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldAtlasRoutesV70.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/conceptBiomasksV133.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldDressingMountV113.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchiveComparisonSolidsV107.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchiveSolidsV106.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCargoSolidsV108.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldPublicPlacesMountV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldInteriorEnvelopesV64.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldFunctionalInteriorsV72.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldFurnitureV72.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldSecondaryInteriorsV74.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldInteriorDecorV76.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldMonumentInteriorsV81.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldPublicFittingsV82.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldStreetModulesV78.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCivicPublicComplexV83.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldPortPublicComplexV84.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCivicDecorV80.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldDressingV113.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldLifeV69.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchitectureV75.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldExteriorDecorV76.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldRegionConnectionsV72.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldConnectorArtV77.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldConnectorSupportsV82.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldLavaPlacementV77.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldResidentPlacementsV81.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldLegacyPlacementsV81.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldRetainingAssembliesV82.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldTransitJourneyV82.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldStreetDecorV83.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldStreetDecorV84.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldStreetCompositionV92.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldUrbanLayoutV78.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldAuthoredLotsV81.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldFoundationSupportsV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldGroundJointsV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldMarshGroundJointsV113.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldPublicPlacesV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/catalogue-source/11-20.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/catalogue-source/01-10.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/sourceArt.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/catalogue-source/21-30.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/corpseDiscoveryV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntRitesRuntimeV77.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingCaptivesV10.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/weaponModelGameplay.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/laserMineNetwork.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/laserMineRendering.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/shipFlightSourceV87.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/warCommandSourceR2M036.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanWarRtsSquadsV133.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanWarSourceMapsV128.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCompanionMotionV246.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCompanionResumeV251.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldLandmarkAssembliesV241.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldHuntIntegrationV242.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldHuntContentIntegrationV243.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterGoldenAngelScabbardV252.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v244/ash-marches.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v244/glass-desert.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v244/pillar-jungle.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v244/luminous-marshes.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v244/storm-chain.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v244/leviathan-coast.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v244/thermal-caves.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v244/cold-crown.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v244/first-city-ruins.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v244/forbidden-reserve.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthPatientDossier.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthFieldElder.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthAncientRegister.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthFieldBlooded.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldLandmarkLayoutV241.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/towRigV24.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterAppearanceControlsV178.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/jumpAssist.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/mountExpeditionsXVII.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldBrazierV69.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthFieldTharKesh.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthFieldElite.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingInteriorsV5.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/earthFieldHuntsFichesV208.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/catalogue-source/31-40.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/endgameCaptureArtV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/catalogue-source/41-50.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveCaptureExtendedSourcesV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/ecologyEncounterV8.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/homeworldHuntAssetsV242.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldYouthMotionV74.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v245/forbidden-reserve.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v245/ash-marches.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v245/glass-desert.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v245/pillar-jungle.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v245/luminous-marshes.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v245/storm-chain.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v245/leviathan-coast.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v245/thermal-caves.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v245/cold-crown.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/quests-v245/first-city-ruins.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntHabitatGeometryV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntWorldsV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntHabitatWorldsV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/explorationRegions.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/trophyWallCreatureV6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipElevatorCabinV8.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipInteriorPlanV5.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntAuthoredObjectivesV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldForecourtsV76.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/trophyVisualRegistry.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/shipInteriorKit.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/shipInteriorV22.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCityArtV54.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldResidencesV64.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldLifeV68.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldLifeV69.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchitectureArtV75.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArchitectureArtV76.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldNativeArchitectureV81.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldFrontagePlacementsV76.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldBuildingPlacementsV76.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/gameReserveGrandHuntData.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/planetArrivalGroundArt.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/galaxyFlight.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceHuntPlayableV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/interstellarTrafficV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/stationInteriorTraversalV7.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/spaceHuntSitesV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/stationRoomServicesV7.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskLimbClipV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/biomaskGroundAttacksV5.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterVisionV269.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterCloakCanvas.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterFaceDecorations.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/facialCanvasV267.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntEffectsV209.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/modularWeaponMeleePose.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterEquipmentColors.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterNativeColorCanvas.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/userHunterPartCanvasV251.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntPlasmaTargeting.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntWeaponEffectsV276.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/phgWeaponBurnV275.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntScoutRenderingV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntHoundArtV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntHoundMotionV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntHoundTrackingBridgeV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/houndTrackingV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntScoutOrdersV1.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntScoutTargetV4.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntScoutTargetV4.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntFieldGadgetBridgeV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/gauntletMissionVisualV141.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/discoverySignalsV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/medicompPresentationV270.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntBloodV270.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntRitualPresentationV270.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/shipBoardingArtV16.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/shipBoardingArtV17.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingAtmosphereV17.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingProtectionV17.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntSuspensionPresentationV271.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntCarcassCarryPresentationV278.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntTrophyCueV278.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntCameraFeedbackV272.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntCodeV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntFacePerformance.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/FieldPackV112.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntFieldAudioContextV275.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/components/HuntMimicryControlsV275.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mimicryAudioV275.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mimicryPreviewV277.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/deviceSpriteV275.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mimicryPlacementV275.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/fieldStashRenderingV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/carcassTransportV277.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/trophyHarvestV111.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/environmentPropDrawing.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/ExplorationMap.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/FirstHuntGuide.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntFieldGuideV112.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntHeldControls.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/adultHydraSprite.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HydraHeadArchive.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/hydraHeads.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/gauntletRigArtV139.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntFieldHud.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/sanctumPulse.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntCanopyHudV112.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntRitualMeterV112.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntAccessibilityV112.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/missionOpeningV78.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntCanvas.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntAnnouncementQueueV78.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntRitesMenuV77.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/firstHuntGuide.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/pilotRendering.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/PilotExplorationMap.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/IceExplorationMap.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/ExpansionExplorationMap.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/expansionExplorationRendering.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/modularWeaponKits.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/iceExplorationRendering.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/iceExplorationRegion.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/expansionExplorationRegions.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntAuthoredSceneV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntCustomBackdropV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/shipBoardingInteriorDrawV5.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipPressureNetworkV8.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingContinuityV12.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/shipBoardingInteriorArtV5.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntCustomRuntimeV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/bibleArchiveSceneV106.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntTerrainPrimitivesDrawV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldHuntMountV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/huntCustomMaterialsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/metroidvaniaPilot.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/canopyGripPresentationV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/canopyNavigationV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntFieldPresentationV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntFieldworkPresentationV281.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntTrophyPartsV281.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/canopySupportRendererV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldNpcCastV84.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldIdentityArtV72.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/predatorLeapHunt.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/predatorLeapCanvas.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/explorationMap.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterNativeOutfits.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterNativeAccessories.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterDreadsV63.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterChromaticCanvasV113.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/decalCanvasV133.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/worldHazardRendering.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/acheronRefraction.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/heritageFieldV152.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/enemyTrophyGameplayV18.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/controlBindingLabels.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/environmentPropRegistry.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/honorRules.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/acheronVacuum.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntFieldFeedbackV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/planetArrivalSpatial.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterLaserOptics.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterArmorWearV172.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterMarksArtV146.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterPaletteFiltersV114.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterSkinPatterns.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/houndLeashRenderingV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterPieceZonesV148.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterCasterColorsV188.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/shipBoardingV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipEscapeDeckV11.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipEscapeCrewV10.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipEscapeCloakV14.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipEscapeBulkheadVisionV13.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntWristcomp.tsx",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingNativeSessionV13.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingNativeSystemsV13.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/bibleCargoSceneV108.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldCampaignActsV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/bibleCartographySceneV104.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldArchivePlaqueArtV109.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/archiveDlcMausoleum.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/killerOfKillersDlc.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mausoleumCinemaM058.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingResolutionV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingReturnPhysicsV7.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/youthMedicompV172.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingCrewV6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/nurseryContinuityV72.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCityNativeArtV78.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldUsageEnvelopesV81.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldInteriorDecorPlacementsV76.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldActivityAccessV112.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldNpcAdditionsV84.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldNativeDecorV80.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldCityNativePlacementV78.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldUrbanFacadesV78.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldInteriorDecorArtV76.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldFurnitureArtV72.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldArrivalV67.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldStreetDecorMountV84.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/IslesAltarArchive.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/huntSupportArtV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldDressingV113.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldLifeV68.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldStreetDecorPlacementV83.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldLavaArtV77.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldConnectorArtV82.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldConnectorArtV77.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldExteriorArtV76.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldExteriorDecorV76.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldStreetDecorPlacementV84.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldStreetDecorSourcesV83.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldStreetDecorSourcesV84.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldGatewayArtV72.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldRegionConnectionsV72.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldPublicPlacesV112.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldUrbanFacadePlansV83.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldStreetCompositionsV92.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/mobility/source-art-20261202.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingCaptiveNavigationV11.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/clanWarRtsSourceMissionsV129.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldInstanceArtV241.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/goldenAngelScabbardV252.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/homeworldInstanceNavigationV241.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/earthArchiveSitesV211.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldYouthMotionArtV74.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingEcologyV6.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/trophyWallPreyV5.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/userHunterColors.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntSuspensionTimingV279.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/trophyWallPreyProfilesV5.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/components/HuntMimicryControlsV275.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "public/game/assets/v15/trophies/manifest.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/FirstHuntGuide.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/facialMixerV269.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveHuntHabitatWorldsV1.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/FieldPackV112.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldArchitectureArtV75.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldArchitectureArtV76.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldNativeArchitectureV81.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterDreadColorsV145.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntScoutOrdersV1.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HydraHeadArchive.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/facialPerformanceV267.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntScoutTargetV4.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingCrewPhysicsV8.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldCityGeneratedProvenanceV78.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntFieldHud.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/fieldBiomaskCellsV214.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/reserveCaptureAmengiSourcesV2.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/hunterDreadProfilesV63.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntRitesMenuV77.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterNativeAccessoryData.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/homeworldHuntMountV1.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntWristcomp.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/trophyWallHuntsV5.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/huntFieldworkPresentationV272.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/oserisLevelDesign.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/archiveDlcCatalogue.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/environmentPropAvailabilityData.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/environmentPropRuntimeData.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/shipBoardingArtV16.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "public/game/assets/v18/enemy-trophy-gameplay/manifest.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/HuntCanopyHudV112.module.css",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/shipBoardingFollowerNavigationV12.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/data/shipBoardingArtV17.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/systems/platformMotionTraceV13.ts",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "app/game/hunterNativeOutfitData.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "public/game/amengi-v1/production-v2/manifest.json",
+      "matches": true
+    },
+    {
+      "report": "browser/verification.json",
+      "path": "public/game/amengi-v1/runtime/manifest.json",
+      "matches": true
+    },
+    {
+      "report": "typecheck/core-final.json",
+      "path": "types/clan-war-v120-css.d.ts",
+      "matches": true
+    },
+    {
+      "report": "typecheck/core-final.json",
+      "path": "app/game/biomaskGroundMotionV6.ts",
+      "matches": true
+    },
+    {
+      "report": "typecheck/core-final.json",
+      "path": "app/game/systems/biomaskLifecycleV1.ts",
+      "matches": true
+    },
+    {
+      "report": "typecheck/core-final.json",
+      "path": "app/game/biomaskGroundRuntimeV6.ts",
+      "matches": true
+    },
+    {
+      "report": "motion/verification.json",
+      "path": "app/game/biomaskGroundMotionV6.ts",
+      "matches": true
+    },
+    {
+      "report": "motion/verification.json",
+      "path": "tests/biomask-ground-motion-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "motion/verification.json",
+      "path": "docs/gameplay/biomask-ground-motion-v6.md",
+      "matches": true
+    },
+    {
+      "report": "presentation/verification.json",
+      "path": "app/game/biomaskPresentationV1.ts",
+      "matches": true
+    },
+    {
+      "report": "presentation/verification.json",
+      "path": "app/game/biomaskGroundContactV4.ts",
+      "matches": true
+    },
+    {
+      "report": "presentation/verification.json",
+      "path": "app/game/isles/islesGroundMaskGeometryV5.ts",
+      "matches": true
+    },
+    {
+      "report": "presentation/verification.json",
+      "path": "app/game/isles/islesSceneV1.ts",
+      "matches": true
+    },
+    {
+      "report": "presentation/verification.json",
+      "path": "tests/biomask-ground-presentation-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "presentation/verification.json",
+      "path": "tests/isles-ground-mask-presentation-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "presentation/verification.json",
+      "path": "app/game/systems/biomaskLifecycleV1.ts",
+      "matches": true
+    },
+    {
+      "report": "presentation/verification.json",
+      "path": "app/game/biomaskGroundMotionV6.ts",
+      "matches": true
+    },
+    {
+      "report": "presentation/verification.json",
+      "path": "app/game/hunterRig.ts",
+      "matches": true
+    },
+    {
+      "report": "presentation/verification.json",
+      "path": "app/game/isles/islesVisionV268.ts",
+      "matches": true
+    },
+    {
+      "report": "presentation/verification.json",
+      "path": "docs/gameplay/biomask-ground-presentation-v6.md",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/biomaskGroundContactV4.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/biomaskGroundMotionV6.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/biomaskGroundRuntimeV6.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/biomaskPresentationV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesBiomaskNetworkV3.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesBiomaskV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesFaunaV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesFreeHuntV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesGroundMaskGeometryV5.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesHunterSupportV268.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesLocalGroundMaskAudioV5.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesMaterialStrikeV6.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesPeopleV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesRemoteHunterV269.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesReverseHuntV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/isles/islesSceneV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/systems/biomaskLifecycleV1.ts",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "scripts/qa-isles-biomask-motion-v6.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/biomask-ground-attacks-v5.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/biomask-ground-hunt-v4.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/biomask-ground-hunt-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/biomask-ground-motion-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/biomask-ground-presentation-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/biomask-ground-runtime-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/gauntlet-mission-resume-v142.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/helpers/isles-material-strike-runtime-v6.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/isles-biomask-motion-network-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/isles-ground-biomask-v5.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/isles-ground-mask-presentation-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "tests/isles-material-strike-v6.test.mjs",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/HuntCanvas.tsx",
+      "matches": true
+    },
+    {
+      "report": "final/lint-processes.json",
+      "path": "app/game/IslesModeV1.tsx",
+      "matches": true
+    }
+  ]
+}

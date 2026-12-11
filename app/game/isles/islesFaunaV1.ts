@@ -5,6 +5,9 @@
  * Pure and deterministic: no engine, no clock of the machine, no Math.random. Same state, same input, same result. */
 import {visibleIslesCompanionTargetV268,islesCompanionLineOfSightV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 import {heightAtV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
+import type { IslesGroundMaskSurfaceV5 } from "./islesGroundMaskGeometryV5";
+import { islesShotLineClearV3 } from "./islesShotContactV3";
+import { interceptIslesMaterialStrikeV6, type IslesGroundMaterialHitV6 } from "./islesMaterialStrikeV6";
 
 /** One species, as written in the data (`temper` and `active` are read as plain strings: an unknown value is harmless). */
 export interface IslesFaunaSpeciesV1 {
@@ -118,7 +121,7 @@ export interface IslesFaunaClockV1 { hour: number; day?: number }
 /** `cloakSight` multiplies the distance a cloaked hunter is seen from when the rain makes the cloak shimmer (default 1). */
 export interface IslesFaunaWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number }
 /** The hunter as the animals perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot). */
-export interface IslesFaunaPlayerV1 {supportTargetsV268?:readonly IslesCompanionTargetV268[]; x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; decoys?: {x:number;y:number;z:number;range:number}[] }
+export interface IslesFaunaPlayerV1 {supportTargetsV268?:readonly IslesCompanionTargetV268[]; groundBiomaskV6?:()=>IslesGroundMaskSurfaceV5|null; x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; decoys?: {x:number;y:number;z:number;range:number}[] }
 
 /** Where a species lives. */
 export type IslesFaunaHabitatV1 = "sea" | "bank" | "shore" | "anywhere" | "mountain" | "livestock" | "settled" | "land";
@@ -204,6 +207,7 @@ export interface IslesFaunaStateV1 {
 
 export type IslesFaunaEventV1 =
   | {type: "attack"; animalId: string; damage: number; targetId?:string}
+  | {type: "ground-hit"; animalId: string; hit: IslesGroundMaterialHitV6}
   /** Birds taking off: a signal seen from far away. */
   | {type: "flushed"; species: string; x: number; z: number}
   | {type: "spooked"; species: string}
@@ -609,7 +613,13 @@ function flee(c: StepContext, a: IslesFaunaAnimalV1, dx: number, dz: number, d: 
 /** Bites when the cooldown allows, the hunter is within `range` and at about the same height. */
 function strike(c: StepContext, a: IslesFaunaAnimalV1, d: number, range: number): boolean {
   if (d > range || Math.abs(c.player.y - a.y) > c.t.reachHeight) return false;
-  if (a.attackTimer <= 0) { a.attackTimer = c.t.attackSeconds; c.events.push({type: "attack", animalId: a.id, damage: a.damage,...(c.targetId?{targetId:c.targetId}:{})}); }
+  if (a.attackTimer <= 0) {
+    a.attackTimer = c.t.attackSeconds;
+    const contact = interceptIslesMaterialStrikeV6({ kind: "bite", sourceId: a.id, from: a, target: c.player, range,
+      surface: c.player.groundBiomaskV6?.(), clear: (from, to) => islesShotLineClearV3(c.map, from, to) });
+    if (contact) c.events.push({ type: "ground-hit", animalId: a.id, hit: { amount: a.damage, kind: "bite", sourceId: a.id, contact } });
+    else c.events.push({type: "attack", animalId: a.id, damage: a.damage,...(c.targetId?{targetId:c.targetId}:{})});
+  }
   return true;
 }
 

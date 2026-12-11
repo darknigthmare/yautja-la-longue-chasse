@@ -8,6 +8,8 @@ import { createHuntMeleeState, requestHuntMeleeAttack, requestHuntMeleeParry, re
   stepHuntMeleeCombat, currentHuntMeleeAttack, canHuntMeleeHitTarget, registerHuntMeleeTargetHit,
   canHuntMeleeParry, consumeHuntMeleeParry, isHuntMeleeDodgeInvulnerable, cancelHuntMeleeAttack, requestHuntMeleeRiposte, huntMeleeStaminaMultiplier,
   type HuntMeleeState } from "../systems/huntMeleeCombat";
+import { radialIslesGroundMaskV5, sweepIslesGroundMaskV5,
+  type IslesGroundMaskContactV5, type IslesGroundMaskSurfaceV5 } from "./islesGroundMaskGeometryV5";
 
 /** Authored conversion, not a canonical measurement. 40 side-view pixels are one metre. */
 export const ISLES_HUNT_PIXELS_PER_METRE_V268 = 40;
@@ -32,6 +34,7 @@ export interface IslesEquipmentV268 {
 export interface IslesEquipmentInputV268 {
   dt: number; actor: IslesPointV268 & {facing: number; grounded: boolean; running?: boolean}; loadout: Loadout;
   targets: readonly IslesArsenalTargetV268[]; clear: (a: IslesPointV268, b: IslesPointV268) => boolean;
+  groundBiomaskV5?: IslesGroundMaskSurfaceV5 | null;
   melee?: boolean; firePressed?: boolean; fireHeld?: boolean; switchWeapon?: boolean; gear?: 0 | 1;
   heal?: boolean; parry?: boolean; dodge?: boolean; paused?: boolean; locked?: boolean; health: number; maxHealth: number;
   moving?: boolean; rangedLocked?: boolean; aimPoint?:IslesPointV268;
@@ -39,11 +42,11 @@ export interface IslesEquipmentInputV268 {
 }
 export interface IslesEquipmentStepV268 {
   hits: IslesWeaponHitV268[]; events: ("slash" | "plasma" | "netgun" | "snare" | "scan" | "weapon-switch" | "medicomp" | "hit" | "objective")[];
+  groundBiomaskHitsV5: { amount: number; weapon: WeaponId; kind: "projectile" | "splash" | "melee"; sourceId: string; contact: IslesGroundMaskContactV5 }[];
   healed: number; noise: number; dodgeSpeed: number; fired: WeaponId[]; bounce:number;
 }
 const PX = ISLES_HUNT_PIXELS_PER_METRE_V268;
 const distance = (a: IslesPointV268, b: IslesPointV268) => Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
-const unit = (value: number) => Math.max(0, Math.min(1, value));
 export function createIslesEquipmentV268(loadout: Loadout,options:{upgrades?:Pick<PlayerInventory,"weaponUpgrades"|"armorUpgrades"|"gearUpgrades">;difficultyId?:DifficultyId}={}): IslesEquipmentV268 {
   const armor = effectiveArmorStats(loadout.armorId,options.upgrades?.armorUpgrades[loadout.armorId]??0);
   const weapons=Object.fromEntries(WEAPONS.map(w=>[w.id,effectiveWeaponStats(w.id,options.upgrades?.weaponUpgrades[w.id]??0)])) as Record<WeaponId,EffectiveWeaponStats>;
@@ -57,10 +60,12 @@ export function createIslesEquipmentV268(loadout: Loadout,options:{upgrades?:Pic
 function attackFor(state:IslesEquipmentV268,weapon: WeaponId, seconds=0): ResolvedHunterWeaponAttack {
   return resolveHunterWeaponAttack(weapon,state.weapons[weapon],seconds);
 }
-function segmentDistance(p: IslesPointV268,a: IslesPointV268,b: IslesPointV268): number {
-  const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,den=dx*dx+dy*dy+dz*dz;
-  const t=den>0?unit(((p.x-a.x)*dx+(p.y-a.y)*dy+(p.z-a.z)*dz)/den):0;
-  return Math.hypot(p.x-a.x-dx*t,p.y-a.y-dy*t,p.z-a.z-dz*t);
+function segmentSphereTime(p: IslesPointV268,a: IslesPointV268,b: IslesPointV268,radius:number):number|null {
+  const d={x:b.x-a.x,y:b.y-a.y,z:b.z-a.z},v={x:a.x-p.x,y:a.y-p.y,z:a.z-p.z};
+  const aa=d.x*d.x+d.y*d.y+d.z*d.z,bb=2*(v.x*d.x+v.y*d.y+v.z*d.z),cc=v.x*v.x+v.y*v.y+v.z*v.z-radius*radius;
+  if(cc<=0)return 0;if(aa<=1e-12)return null;
+  const discriminant=bb*bb-4*aa*cc;if(discriminant<0)return null;
+  const t=(-bb-Math.sqrt(discriminant))/(2*aa);return t>=0&&t<=1?t:null;
 }
 export function suspendIslesEquipmentV268(state: IslesEquipmentV268): void {
   state.chargeSeconds=0;state.chargeWeapon=null;state.healRemaining=0;
@@ -76,7 +81,7 @@ export function mitigateIslesHitV268(state: IslesEquipmentV268,amount:number,att
 }
 /** Mutates only a live session. It neither reads nor writes campaign/profile storage. */
 export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquipmentInputV268):IslesEquipmentStepV268 {
-  const out:IslesEquipmentStepV268={hits:[],events:[],healed:0,noise:0,dodgeSpeed:0,fired:[],bounce:0};
+  const out:IslesEquipmentStepV268={hits:[],groundBiomaskHitsV5:[],events:[],healed:0,noise:0,dodgeSpeed:0,fired:[],bounce:0};
   if(input.paused)return out;
   const dt=Number.isFinite(input.dt)?Math.max(0,Math.min(.05,input.dt)):0;
   state.time+=dt;
@@ -92,6 +97,8 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
   state.stamina=Math.min(state.maxStamina,Math.max(0,state.stamina+(input.actor.running&&!locked?-12:16)*dt));
   if(input.switchWeapon&&!locked){state.selected=state.selected===0?1:0;state.chargeWeapon=null;state.chargeSeconds=0;out.events.push("weapon-switch");}
   const weapon=input.loadout.weaponIds[state.selected],origin={x:input.actor.x,y:input.actor.y+1.35,z:input.actor.z};
+  const ground=input.groundBiomaskV5;
+  const groundKey=ground?`biomask-ground:${ground.world}:${ground.maskId}:${ground.ground.x}:${ground.ground.y}:${ground.ground.z}`:null;
   const fx=Math.sin(input.actor.facing),fz=Math.cos(input.actor.facing);
   if(input.heal&&!locked&&input.health<input.maxHealth&&state.medicomps>0&&state.healRemaining<=0){
     state.healRemaining=2;state.message="Médicomp en cours…";out.events.push("medicomp");
@@ -118,12 +125,20 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
   const swing=currentHuntMeleeAttack(state.melee);
   if(swing&&state.melee.phase==="active"&&!locked){
     const id=state.melee.profile!.weaponId as WeaponId;
-    const targets=input.targets.filter(t=>!t.dead&&distance(origin,{...t,y:t.y+1})<=swing.reachPx/PX+.5)
-      .sort((a,b)=>distance(origin,a)-distance(origin,b));
-    for(const target of targets){const dx=target.x-origin.x,dz=target.z-origin.z,d=Math.hypot(dx,dz);
-      if(d>.5&&(dx*fx+dz*fz)/d<.3||!input.clear(origin,{...target,y:target.y+1})||!canHuntMeleeHitTarget(state.melee,target.id))continue;
+    const candidates:{id:string;point:IslesPointV268;distance:number;target?:IslesArsenalTargetV268;ground?:IslesGroundMaskContactV5}[]=
+      input.targets.filter(t=>!t.dead&&distance(origin,{...t,y:t.y+1})<=swing.reachPx/PX+.5)
+        .map(t=>({id:t.id,point:{...t,y:t.y+1},distance:distance(origin,{...t,y:t.y+1}),target:t}));
+    const groundContact=groundKey?radialIslesGroundMaskV5(origin,swing.reachPx/PX,ground):null;
+    if(groundContact&&groundKey)candidates.push({id:groundKey,point:groundContact.point,distance:groundContact.distance,ground:groundContact});
+    // Earlier bodies consume the actual swing budget before a piece behind them.
+    candidates.sort((a,b)=>a.distance-b.distance||Number(!!a.ground)-Number(!!b.ground));
+    for(const candidate of candidates){const dx=candidate.point.x-origin.x,dz=candidate.point.z-origin.z,d=Math.hypot(dx,dz);
+      if(d>.5&&(dx*fx+dz*fz)/d<.3||!input.clear(origin,candidate.point)||!canHuntMeleeHitTarget(state.melee,candidate.id))continue;
+      state.melee=registerHuntMeleeTargetHit(state.melee,candidate.id);
+      if(candidate.ground){out.groundBiomaskHitsV5.push({amount:swing.damage,weapon:id,kind:"melee",sourceId:`hunter:${id}`,contact:candidate.ground});continue;}
+      const target=candidate.target!;
       if(swing.kind==="aerial")out.bounce=285/PX;
-      state.melee=registerHuntMeleeTargetHit(state.melee,target.id);const c=hunterWeaponImpactControl(id);
+      const c=hunterWeaponImpactControl(id);
       out.hits.push({targetId:target.id,amount:swing.isExecution?Math.max(swing.damage,target.health??0):swing.damage,weapon:id,melee:true,restrain:Math.max(c.restrainSeconds,swing.hitStunSeconds),pull:c.pullSpeedPx/PX,knockback:swing.knockbackSpeed/PX,verticalKnockback:-swing.verticalKnockbackSpeed/PX,hitStun:swing.hitStunSeconds,breaksGuard:swing.breaksGuard});
     }
   }
@@ -196,16 +211,53 @@ export function stepIslesEquipmentV268(state:IslesEquipmentV268,input:IslesEquip
       p.vx=guidance.state.velocityX;p.vz=guidance.state.velocityY;
     }
     const previous={x:p.x,y:p.y,z:p.z},next={x:p.x+p.vx*dt,y:p.y+p.vy*dt,z:p.z+p.vz*dt};
-    const blocked=!p.returning&&!input.clear(previous,next);
-    p.travelled+=distance(previous,next);if(!blocked)Object.assign(p,next);
-    if(!blocked&&!p.returning)for(const t of input.targets){
-      if(t.dead||p.hit.includes(t.id)||segmentDistance({...t,y:t.y+1},previous,next)>(t.radius??.55)+p.attack.projectileRadius/PX)continue;
-      p.hit.push(t.id);const c=hunterWeaponImpactControl(p.weapon);
-      out.hits.push({targetId:t.id,amount:p.attack.damage,weapon:p.weapon,melee:false,restrain:c.restrainSeconds,pull:c.pullSpeedPx/PX});
-      if(p.attack.splashRadius>0)for(const other of input.targets){const d=distance({...other,y:other.y+1},p),radius=p.attack.splashRadius/PX;
-        if(other.id===t.id||other.dead||p.hit.includes(other.id)||d>radius||!input.clear(p,{...other,y:other.y+1}))continue;
-        p.hit.push(other.id);out.hits.push({targetId:other.id,amount:p.attack.damage*.45*(1-d/radius),weapon:p.weapon,melee:false,restrain:0,pull:0});}
-      if(p.hit.length>=p.attack.maxTargetHits)break;
+    const travelled=distance(previous,next),rangeLeft=Math.max(0,p.attack.rangePx/PX-p.travelled);
+    const rangeTime=!p.returning&&travelled>0?Math.min(1,rangeLeft/travelled):1;
+    const endpoint={x:previous.x+(next.x-previous.x)*rangeTime,y:previous.y+(next.y-previous.y)*rangeTime,z:previous.z+(next.z-previous.z)*rangeTime};
+    const blocked=!p.returning&&!input.clear(previous,endpoint);
+    let stoppedAt=endpoint;
+    if(blocked){
+      // clear(from,prefix) is monotone for the host's whole-column terrain ray.
+      // Preserve the last traversable point, not the start of the physics step,
+      // when a penetrating/recoverable weapon hits a mask before a later wall.
+      let clearTime=0,solidTime=1;
+      for(let i=0;i<20;i++){const t=(clearTime+solidTime)/2,point={x:previous.x+(endpoint.x-previous.x)*t,y:previous.y+(endpoint.y-previous.y)*t,z:previous.z+(endpoint.z-previous.z)*t};
+        if(input.clear(previous,point))clearTime=t;else solidTime=t;}
+      stoppedAt={x:previous.x+(endpoint.x-previous.x)*clearTime,y:previous.y+(endpoint.y-previous.y)*clearTime,z:previous.z+(endpoint.z-previous.z)*clearTime};
+    }
+    p.travelled+=distance(previous,stoppedAt);Object.assign(p,stoppedAt);
+    if(!p.returning){
+      const candidates:{id:string;time:number;target?:IslesArsenalTargetV268;ground?:IslesGroundMaskContactV5}[]=[];
+      for(const target of input.targets){
+        if(target.dead||p.hit.includes(target.id))continue;
+        const time=segmentSphereTime({...target,y:target.y+1},previous,endpoint,(target.radius??.55)+p.attack.projectileRadius/PX);
+        if(time!==null)candidates.push({id:target.id,time,target});
+      }
+      const groundContact=groundKey&&!p.hit.includes(groundKey)?sweepIslesGroundMaskV5(previous,endpoint,p.attack.projectileRadius/PX,ground):null;
+      if(groundContact&&groundKey)candidates.push({id:groundKey,time:groundContact.time,ground:groundContact});
+      candidates.sort((a,b)=>Math.abs(a.time-b.time)>1e-9?a.time-b.time:Number(!!a.ground)-Number(!!b.ground));
+      for(const candidate of candidates){
+        if(p.hit.includes(candidate.id)||p.hit.length>=p.attack.maxTargetHits)continue;
+        const impact={x:previous.x+(endpoint.x-previous.x)*candidate.time,y:previous.y+(endpoint.y-previous.y)*candidate.time,z:previous.z+(endpoint.z-previous.z)*candidate.time};
+        // Terrain/cover owns the ray before the first candidate, even when the
+        // end of this fixed step is past the obstacle. A body owns equal times.
+        if(!input.clear(previous,impact))break;
+        if(candidate.ground&&!input.clear(impact,candidate.ground.point))continue;
+        p.hit.push(candidate.id);
+        if(candidate.ground)out.groundBiomaskHitsV5.push({amount:p.attack.damage,weapon:p.weapon,kind:"projectile",sourceId:`arsenal:${p.id}`,contact:candidate.ground});
+        else{const c=hunterWeaponImpactControl(p.weapon);
+          out.hits.push({targetId:candidate.id,amount:p.attack.damage,weapon:p.weapon,melee:false,restrain:c.restrainSeconds,pull:c.pullSpeedPx/PX});}
+        if(p.attack.splashRadius>0){
+          const radius=p.attack.splashRadius/PX;
+          for(const other of input.targets){const d=distance({...other,y:other.y+1},impact);
+            if(other.dead||p.hit.includes(other.id)||d>=radius||!input.clear(impact,{...other,y:other.y+1}))continue;
+            p.hit.push(other.id);out.hits.push({targetId:other.id,amount:p.attack.damage*.45*(1-d/radius),weapon:p.weapon,melee:false,restrain:0,pull:0});}
+          const blast=groundKey&&!p.hit.includes(groundKey)?radialIslesGroundMaskV5(impact,radius,ground):null;
+          if(blast&&groundKey&&blast.distance<radius&&input.clear(impact,blast.point)){
+            p.hit.push(groundKey);out.groundBiomaskHitsV5.push({amount:p.attack.damage*.45*(1-blast.distance/radius),weapon:p.weapon,kind:"splash",sourceId:`arsenal:${p.id}`,contact:blast});}
+        }
+        if(p.hit.length>=p.attack.maxTargetHits){Object.assign(p,impact);break;}
+      }
     }
     const ended=blocked||p.travelled>=p.attack.rangePx/PX||p.hit.length>=p.attack.maxTargetHits||p.remaining<=0;
     if(ended&&!p.returning){

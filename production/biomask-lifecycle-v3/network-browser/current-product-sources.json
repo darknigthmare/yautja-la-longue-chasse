@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-10T14:37:52.533Z",
+  "scope": "Read-only comparison of archived hashes and retained evidence with current files; no test suite or browser executed.",
+  "status": "PASS",
+  "reports": {
+    "cycle": {
+      "path": "/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/production/biomask-lifecycle-v3/network-browser/cycle/verification.json",
+      "rawReportSha256": "e105956178aafdcafafde2cde95deaa2e31dbb3dea17a341ccbb68299f083fa7",
+      "rawStatus": "FAIL",
+      "passedChecks": 9,
+      "productApp": {
+        "recorded": 971,
+        "matching": 971,
+        "changed": [],
+        "missing": [],
+        "recordedTreeSha256": "a086bd1fc2dacd3e754ccd4933daae5231c1fe304588762edf106568e707781b"
+      },
+      "outsideAppChanges": [
+        {
+          "file": "tests/browser/isles-biomask-peer-v3.fixture.tsx",
+          "recorded": "f85cb714c2ec3eb44ccfa6123086661362e70d3b8e4d351cabe43821536ad1ae",
+          "current": "a61e43cb0c7c69295f706ed094f0a406f3e9f8625ae6466875124ea193bc0ddf"
+        },
+        {
+          "file": "scripts/qa-isles-biomask-peer-v3.mjs",
+          "recorded": "82b26f6499b98869ab6bb78714377eb3e8fd85d31362176f32d63782a057a9d0",
+          "current": "313b225dd42a1307e21ec83c662f959fbc71c2a2f8c68f10fe85f9bfe08b243d"
+        }
+      ],
+      "captures": {
+        "declared": 7,
+        "retained": 7,
+        "unavailable": [],
+        "files": [
+          {
+            "file": "01-observer-two-native-hunters.png",
+            "bytes": 187091,
+            "sha256": "393dd06732f9cd5a6780e6fb8ea45acfd8b338d283ab63cdb1b9ce91ec65794a"
+          },
+          {
+            "file": "02-native-disconnected.png",
+            "bytes": 123287,
+            "sha256": "0b1ca8ceb24f4e4e3174f2a13e4a635935ecd2393cd55dd17aa275cc84e59d8c"
+          },
+          {
+            "file": "03-exact-remote-ground-mask.png",
+            "bytes": 20878,
+            "sha256": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6"
+          },
+          {
+            "file": "05-unmasked-owner-without-ground-duplicate.png",
+            "bytes": 140486,
+            "sha256": "df4540b959d7147c548bf189d47e636b3d7ddc343964f49b90b461c160510d81"
+          },
+          {
+            "file": "06-ground-remains-after-owner-walks.png",
+            "bytes": 20878,
+            "sha256": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6"
+          },
+          {
+            "file": "07-reconnected-owner-mask-equipped.png",
+            "bytes": 138016,
+            "sha256": "d31b60adab91f8df11a483bc30b202f362f18edfd79cb12c2b01993e93b790f1"
+          },
+          {
+            "file": "08-broken-remote-ground-mask.png",
+            "bytes": 20939,
+            "sha256": "8101e0c5a8ddaa17700998780c136f78a1c746ed49ac66130b80b715f62a1cec"
+          }
+        ]
+      },
+      "resources": {
+        "nativeDeclared": 112,
+        "nativeBytes": 8496480,
+        "audioDeclared": 29,
+        "audioBytes": 1565096
+      },
+      "pageErrors": 0,
+      "sourceChangesDuringRun": []
+    },
+    "nativeCopy": {
+      "path": "/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/production/biomask-lifecycle-v3/network-browser/native-copy/verification.json",
+      "rawReportSha256": "45889c09e1a2096184fb036b0f3b81a75190aeb5b6823ebcc845b7af0206414c",
+      "rawStatus": "PASS",
+      "passedChecks": 1,
+      "productApp": {
+        "recorded": 971,
+        "matching": 971,
+        "changed": [],
+        "missing": [],
+        "recordedTreeSha256": "a086bd1fc2dacd3e754ccd4933daae5231c1fe304588762edf106568e707781b"
+      },
+      "outsideAppChanges": [],
+      "captures": {
+        "declared": 2,
+        "retained": 2,
+        "unavailable": [],
+        "files": [
+          {
+            "file": "native-ground-normal.png",
+            "bytes": 20878,
+            "sha256": "d9a531df68d16359e644ba24fb2ea8097d7547b580150cd59226773c0ca5dcc6"
+          },
+          {
+            "file": "native-ground-1987.png",
+            "bytes": 14466,
+            "sha256": "824e8da7eeec541d3a6f5b04314d2310f2278196f92de49edf291ac61aa9c2f3"
+          }
+        ]
+      },
+      "resources": {
+        "nativeDeclared": 61,
+        "nativeBytes": 5354396,
+        "audioDeclared": 0,
+        "audioBytes": 0
+      },
+      "pageErrors": 0,
+      "sourceChangesDuringRun": []
+    },
+    "twoUiPartial": {
+      "path": "/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/production/biomask-lifecycle-v3/network-browser/two-ui-partial/verification.json",
+      "rawReportSha256": "4cff04be9beaec5a7edf3f775e4e69b8543bf4749a623ead311c23dcf8c3fe72",
+      "rawStatus": "FAIL",
+      "passedChecks": 2,
+      "captures": {
+        "declared": 2,
+        "retained": 1,
+        "retainedFiles": [
+          "02-native-disconnected.png"
+        ],
+        "unavailable": [
+          "01-observer-two-native-hunters.png"
+        ]
+      },
+      "note": "Incomplete two-UI attempt; world capture was not retained after ENOSPC. This is not a successful full-cycle claim.",
+      "resources": {
+        "nativeDeclared": 112,
+        "audioDeclared": 29,
+        "allIncludedInVerifiedResourceUnion": true,
+        "additionalNative": [],
+        "additionalAudio": []
+      }
+    }
+  },
+  "crossReport": {
+    "allProductAppSourcesIdentical": true,
+    "differentFiles": [
+      "tests/browser/isles-biomask-peer-v3.fixture.tsx",
+      "scripts/qa-isles-biomask-peer-v3.mjs"
+    ],
+    "harnessOnly": true,
+    "retainedCaptureFiles": 10,
+    "distinctCaptureHashes": 8,
+    "uniqueNativeResources": 112,
+    "uniqueAudioResources": 29
+  },
+  "specialChecks": {
+    "islesG": {
+      "file": "app/game/IslesModeV1.tsx",
+      "currentSha256": "ab4968a43c214c484643547ee93cd0229768b460748d30470d86173b171e86ca",
+      "cycleSha256": "ab4968a43c214c484643547ee93cd0229768b460748d30470d86173b171e86ca",
+      "nativeCopySha256": "ab4968a43c214c484643547ee93cd0229768b460748d30470d86173b171e86ca",
+      "currentConditionalConsumptionPresent": true,
+      "guard": "if(runBiomaskCommand({type:\"recover\"}))pressed.delete(\"KeyG\");"
+    }
+  },
+  "logs": {
+    "originalNetwork80": {
+      "file": null,
+      "availableOnDisk": false,
+      "record": "Prior tool result only: exec session43716,80 passed/0 failed.",
+      "note": "Not rerun in this read-only validation. The later250ms gap assertion was checked separately; the pool test was subsequently updated from10 to9 body slots."
+    },
+    "originalNetworkLint": {
+      "file": null,
+      "availableOnDisk": false,
+      "record": "Prior tool result only: exec session65809,exit0, no diagnostics.",
+      "note": "Does not replace final lint of the later runner/fixture edits."
+    },
+    "relatedRetained": [
+      {
+        "path": "/tmp/biomask-v3-root-small-lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "modifiedAt": "2026-12-10T14:15:30.002Z",
+        "scope": "Separate root/host lint artifact; not the original network lint."
+      },
+      {
+        "path": "/tmp/biomask-v3-root-lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "modifiedAt": "2026-12-10T13:50:47.202Z",
+        "scope": "Separate root/host lint artifact; not the original network lint."
+      },
+      {
+        "path": "/tmp/biomask-hosts-v3-lint-first.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "modifiedAt": "2026-12-10T13:43:47.711Z",
+        "scope": "Separate root/host lint artifact; not the original network lint."
+      },
+      {
+        "path": "/tmp/biomask-peer-v3-browser.log",
+        "bytes": 3807,
+        "sha256": "6d56832f23df4ba57693c98dd4d796b2d76866f5b9c2eb8b77bfe085c71f2b72",
+        "modifiedAt": "2026-12-10T14:13:07.232Z",
+        "scope": "Failed two-UI browser attempt; not a test80 or lint log."
+      }
+    ]
+  },
+  "resourceAvailability": {
+    "method": "Local git cat-file --batch-check with lazy fetch disabled, pinned native blob IDs and pinned source-commit audio paths, matching object type and byte count.",
+    "nativePresent": 112,
+    "audioPresent": 29,
+    "unavailable": []
+  },
+  "rawReportsLeftUnchanged": true
+}

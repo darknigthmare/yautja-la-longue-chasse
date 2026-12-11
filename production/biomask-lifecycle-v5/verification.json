@@ -1,0 +1,95 @@
+{
+  "schema": 5,
+  "date": "2026-12-11",
+  "baseCommit": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+  "status": "SCOPED_VALIDATION_WITH_PREEXISTING_REGRESSION_FAILURES",
+  "node": {
+    "distinctTests": 208,
+    "passed": 204,
+    "failed": 4,
+    "newV5Tests": 59,
+    "newV5Passed": 59,
+    "preexistingFailureEvidence": "isles-engine/head-baseline.log"
+  },
+  "browser": {
+    "nativeSurface": {
+      "passed": 20,
+      "report": "damage-surface/report.json"
+    },
+    "realFreeHunt": {
+      "passed": 8,
+      "report": "isles-ground-final/verification.json"
+    }
+  },
+  "typescript": {
+    "explicitTargets": 18,
+    "diagnostics": 0,
+    "reports": [
+      "typecheck/hunt-and-surface.json",
+      "typecheck/isles.json"
+    ],
+    "scope": "Named file implementations with actual resolved imports; not whole-program diagnostics."
+  },
+  "eslint": {
+    "explicitFiles": 23,
+    "diagnostics": 0,
+    "reports": [
+      "lint/surface-and-runners-process.json",
+      "isles-engine/verification.json"
+    ],
+    "excludedLargeHosts": [
+      "app/game/HuntCanvas.tsx",
+      "app/game/IslesModeV1.tsx"
+    ]
+  },
+  "finalEvidenceSourceChecks": [
+    {
+      "report": "typecheck/hunt-and-surface.json",
+      "field": "sourceSHA256",
+      "files": 932,
+      "mismatches": []
+    },
+    {
+      "report": "typecheck/isles.json",
+      "field": "sourceSHA256",
+      "files": 1035,
+      "mismatches": []
+    },
+    {
+      "report": "damage-surface/report.json",
+      "field": "sources",
+      "files": 876,
+      "mismatches": []
+    },
+    {
+      "report": "isles-ground-final/verification.json",
+      "field": "sources",
+      "files": 987,
+      "mismatches": []
+    },
+    {
+      "report": "isles-engine/verification.json",
+      "field": "productSourceSha256",
+      "files": 12,
+      "mismatches": []
+    },
+    {
+      "report": "isles-engine/verification.json",
+      "field": "testSourceSha256",
+      "files": 3,
+      "mismatches": []
+    },
+    {
+      "report": "damage-surface/tests-process.json",
+      "field": "sourceHashes",
+      "files": 9,
+      "mismatches": []
+    }
+  ],
+  "limitations": [
+    "No full local Next V5 build is claimed. Read exact published-commit CI independently.",
+    "No artistic or film-audio 1:1 approval. Existing native assets and original synthesized cues.",
+    "No shell impulse/rolling; measured gameplay envelopes rather than exact hollow geometry.",
+    "No general authority over another player inventory."
+  ]
+}

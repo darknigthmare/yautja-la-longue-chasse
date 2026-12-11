@@ -1,0 +1,53 @@
+{
+  "scope": "Strict syntactic/semantic diagnostics of the explicitly named files, with real resolved production dependencies. Other dependency implementations are not checked; this is not a whole-program or production-build result.",
+  "startedAt": "2026-12-11T17:01:21.767Z",
+  "finishedAt": "2026-12-11T17:01:23.185Z",
+  "typescriptVersion": "5.9.3",
+  "config": "tsconfig.biomask-models-v3.json",
+  "targets": [
+    "app/game/systems/biomaskLifecycleV1.ts",
+    "app/game/biomaskGroundMotionV6.ts",
+    "app/game/biomaskGroundRuntimeV6.ts"
+  ],
+  "resolvedSourceFiles": 194,
+  "configurationSHA256": {
+    "tsconfig.biomask-models-v3.json": "e3cdc3789dc695f7483645c33048b73b83777276e81f86c8f7003616d7128139",
+    "tsconfig.biomask-lifecycle-v1.json": "7664eaf5392dd34644b1b7a5e0716e551cd86a73cec258916c0a8bf5fdd77385",
+    "tsconfig.json": "a33c546f79bdc795e3cea583365b0a857ea88c71f9d90f87b97abb4ab8b161ba"
+  },
+  "effectiveOptions": {
+    "strict": true,
+    "noEmit": true,
+    "incremental": false,
+    "skipLibCheck": true,
+    "allowJs": true,
+    "checkJs": false,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "target": "ES2017",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "ReactJSX",
+    "plugins": [],
+    "types": [
+      "node"
+    ]
+  },
+  "diagnosticCount": 0,
+  "diagnostics": [],
+  "sourceSHA256": {
+    "types/clan-war-v120-css.d.ts": "8c55e3a1451a8dce764607b62700191fdec821ba444861c74e54a7d669b8d466",
+    "app/game/biomaskGroundMotionV6.ts": "b01d703a74784452d70ae8db71b31b096b37886ff4dd8496bcdd11beae84674a",
+    "app/game/systems/biomaskLifecycleV1.ts": "c9f7e0d8d348a2bc5ebacab7ef8b01f97b1dba40604e60607713031b8945dabd",
+    "app/game/biomaskGroundRuntimeV6.ts": "f06de535a5c3fa232e95ba605feefed358ab5da8ff8be2dcc4fe96d70bb0ff1e"
+  },
+  "hashEncoding": "SHA-256 of the exact UTF-8 source/configuration text read by TypeScript; compared to its own filesystem reader after diagnostics.",
+  "changedDuringRun": [],
+  "memory": {
+    "rss": 327966720,
+    "heapTotal": 229457920,
+    "heapUsed": 156065464,
+    "external": 35506899,
+    "arrayBuffers": 9390511
+  }
+}

@@ -1,0 +1,28 @@
+✔ each installed weapon resolves its own durable model identity and documented game balance (4.557573ms)
+✔ unknown designs inherit their family while named mechanisms have explicit differences (0.57123ms)
+✔ the three AVP cannon identities keep distinct heat and trade-offs while supports never fire (0.667825ms)
+✔ new licensed weapon identities preserve side, blade-count and reconnaissance contracts (0.340933ms)
+✔ the six next-wave profiles use their documented family without hidden powered mechanisms (0.554324ms)
+✔ Scout, Renegade and wing gun A have useful distinct direct-fire roles at every upgrade level (0.284719ms)
+✔ Golden Angel preserves guided flight and a real return (0.146711ms)
+✔ scout-long-range-blaster-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.80361ms)
+✔ renegade-rifle-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.590168ms)
+✔ blade-fighter-wing-gun-a-neca: finite magazine, interrupted rearm, checkpoint and depleted reserve stay coherent (0.572842ms)
+✔ Samurai wounds pulse in simulation time, cap stacks and refresh without delaying the next pulse (0.705001ms)
+✔ Samurai bleeding deals the same bounded damage under coarse and fine simulation steps (3.771559ms)
+✔ overheating blocks without spending again, survives slot changes, and cools only in simulation (0.327012ms)
+✔ a magazine swap never creates reserve ammunition and changing models cancels it (0.260763ms)
+✔ retracted blades must finish deploying before their next attack (0.187211ms)
+✔ mechanical snapshots round trip without shared references and reject malformed legacy additions (0.408375ms)
+✔ the shield absorbs only frontal hits, spends energy proportionally and collapses under overload (0.224117ms)
+✔ gauntlet cones have a real range and angle and retain impact identity (0.171568ms)
+✔ support activation expires in game time while ordinary melee remains available (0.219201ms)
+✔ the recon drone preserves legacy checkpoints and deploys and returns in simulation time (0.433093ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 471.779703

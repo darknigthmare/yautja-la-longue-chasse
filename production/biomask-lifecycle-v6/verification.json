@@ -1,0 +1,53 @@
+{
+  "status": "SCOPED_VALIDATION_PASS_WITH_RESOURCE_LIMITS",
+  "baseCommit": "93edb5323b8f932e53e6c31792b89bc9c75d4b49",
+  "scope": "Ground motion, lifecycle integration, material attack producers, native presentation, persistence and read-only peer snapshots; V6 game design is docs/gameplay/biomask-lifecycle-v6.md.",
+  "tests": {
+    "total": 372,
+    "files": 24,
+    "passed": 372,
+    "failed": 0,
+    "skipped": 0,
+    "report": "final/tests.json"
+  },
+  "browser": {
+    "passed": 9,
+    "total": 9,
+    "nativeAssets": 72,
+    "report": "browser/verification.json",
+    "freshBrowserRestartValidated": false,
+    "scope": "Actual Free mode, native sprite and NPC shot, motion/pause, camera-independent contact, real profile write/readback, nearby keyboard pickup and save on exit."
+  },
+  "typecheck": {
+    "targets": [
+      "app/game/systems/biomaskLifecycleV1.ts",
+      "app/game/biomaskGroundMotionV6.ts",
+      "app/game/biomaskGroundRuntimeV6.ts"
+    ],
+    "diagnostics": 0,
+    "report": "typecheck/core-final.json",
+    "largeHostAndWholeProjectCheckCompleted": false
+  },
+  "lint": {
+    "filesPassed": 30,
+    "errors": 0,
+    "warnings": 0,
+    "incompleteFiles": [
+      "app/game/HuntCanvas.tsx",
+      "app/game/IslesModeV1.tsx"
+    ],
+    "report": "final/lint-processes.json"
+  },
+  "sourceReadback": {
+    "comparisons": 1089,
+    "mismatches": 0,
+    "report": "final/source-readback.json"
+  },
+  "limits": [
+    "The broad TypeScript graph exhausted heap or was killed; only the 3 core files have a final strict diagnostic result.",
+    "ESLint passes for 30 files; HuntCanvas.tsx and IslesModeV1.tsx exhausted their heap and are not counted as passed.",
+    "Fresh Chromium restart recipes were interrupted. Historical attempts include a 7/8 partial result before the final same-step sound correction. The current successful 9-check recipe verifies actual durable storage readback and exit without claiming a fresh-process reload.",
+    "Native matrix/collision and sound starts are technical checks, not film-accurate art/audio certification or catalogue-wide validation.",
+    "No full Next production build or all-workflows-success claim is made by this local receipt."
+  ]
+}

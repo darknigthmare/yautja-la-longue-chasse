@@ -1,4 +1,4 @@
-import { getVisionResponse, type VisionMode, type VisionSignature } from "./visionMaterials.ts";
+import { getVisionResponse, type VisionRenderMode, type VisionSignature } from "./visionMaterials.ts";
 
 type Rgba = readonly [number, number, number, number];
 const clamp = (value: number, upper = 1) => Math.max(0, Math.min(upper, value));
@@ -48,7 +48,7 @@ function parseColor(value: string): Rgba | null {
 
 /** Original alpha and neutral black contribution are preserved. RGB paint is
  * shading only; the object's signature supplies heat/electrical/technology. */
-export function spectralCanvasColorV271(value: string, mode: VisionMode,
+export function spectralCanvasColorV271(value: string, mode: VisionRenderMode,
   signature: VisionSignature = { material: "terrain" }, blackNeutral = false): string {
   if (mode === "normal") return value;
   let color = parsed.get(value);

@@ -1,0 +1,8 @@
+Compiled verified fixture: 990 project sources
+PASS real voluntary drop creates the native recoverable collider
+PASS camera quarter turns cannot move or resize the authoritative ground volume
+PASS a real NPC hit launches the shell, refuses a moving pickup and leaves body health intact
+page.evaluate: Target crashed 
+    at /workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/scripts/qa-isles-biomask-motion-v6.mjs:141:16
+    at async check (/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/scripts/qa-isles-biomask-motion-v6.mjs:69:46)
+    at async file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/scripts/qa-isles-biomask-motion-v6.mjs:139:3

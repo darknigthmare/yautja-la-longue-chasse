@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "scope": "56 existing regression tests for physical biomask replication, voices and both production transports; no browser.",
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "--test",
+    "--test-concurrency=1",
+    "tests/isles-biomask-network-v3.test.mjs",
+    "tests/isles-vocal-protocol-v270.test.mjs",
+    "tests/isles-room-coalescing-v271.test.mjs",
+    "tests/isles-room-v1.test.mjs",
+    "tests/isles-remote-audio-v270.test.mjs"
+  ],
+  "cwd": "/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle",
+  "environment": {
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "128MiB"
+  },
+  "head": "8a535b4829800832c3a04e0e927c7f541200b87d",
+  "node": "v24.22.3",
+  "startedAt": "2026-12-11T01:10:14.621504+00:00",
+  "listedSourceSha256": {
+    "app/game/isles/islesBiomaskSfxV4.ts": "700bb0f5d86d0669fc7062d875bf4fe3f33ff74897ff71caa1177e1df307f72c",
+    "app/game/isles/islesBiomaskSfxProtocolV4.ts": "1724d0cbe69bc93ca250859ab1844590e145830f1010cbc38f39fff6fcf6f45a",
+    "app/game/isles/islesRemoteBiomaskAudioV4.ts": "d2c4847581d48e7c4f022d2ffa6fe06c00eec9298f43a3e3e5683c98ca2c1ace",
+    "app/game/isles/islesNetClientV1.ts": "a0b9e3bf75022e70fc35f9d7cbc40d6bed4aa125551c00562cf25ca0e9f82829",
+    "app/game/isles/islesRealtimeV1.ts": "eab70c2c2524e7e0f0c329cb345ece90b6827f0372c90f8566f6cd173d7165d1",
+    "app/game/isles/islesRoomV1.ts": "2f07944990b43d406fa5d28e1095ba3c7620f20d45dc3e0f9fdcff267873663d",
+    "scripts/serve-isles-room-v1.mjs": "91bcac23c52c8cbc9e260d334903eb7f6563997e20d6cecb50d16c41f299d552",
+    "tests/isles-biomask-network-v3.test.mjs": "0102d21a4c9647fe8682f2460cbe644885ab358ce16e47f5fcf46832356a8c1e",
+    "tests/isles-vocal-protocol-v270.test.mjs": "71ce4b156ffd9541f74b429933b26ad8f601cb1a94f9e14d06aebfa337a3cebe",
+    "tests/isles-room-coalescing-v271.test.mjs": "ecd8e77216dcbe5ed4156a569665509378aa5b92f6dc7a878eca5e02ba819683",
+    "tests/isles-room-v1.test.mjs": "0a1ff16eafb47778bdefe92cd34119cc37744ca7471dd5c336ac7693881e9122",
+    "tests/isles-remote-audio-v270.test.mjs": "f30d364fb093f7abbead777f393fe867f0505e5f16784cdaf785a29ad3a16565"
+  },
+  "status": "PASS",
+  "log": "network-regressions.log",
+  "completedAt": "2026-12-11T01:10:22.866182+00:00",
+  "elapsedSeconds": 8.242,
+  "exitCode": 0,
+  "maximumChildResidentSetKiB": 234288,
+  "memoryMetric": "Linux RUSAGE_CHILDREN ru_maxrss; peak child process RSS observed by this wrapper, not a sum of simultaneous processes.",
+  "logSha256": "1938aed8a88380dc112a779d34c64881190c5bc8ad9e0dd8a2e52deae74f3b5a",
+  "listedSourcesUnchangedAtCompletion": true
+}

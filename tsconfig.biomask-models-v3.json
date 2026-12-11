@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.biomask-lifecycle-v1.json",
+  "include": [
+    "types/**/*.d.ts",
+    "node_modules/next/types/global.d.ts",
+    "app/game/isles/islesBiomaskCombatV3.ts",
+    "app/game/isles/islesBiomaskNetworkV3.ts",
+    "app/game/isles/islesShotContactV3.ts",
+    "app/game/systems/biomaskReserveCaptureV3.ts",
+    "app/game/systems/biomaskReserveEntryV3.ts",
+    "app/game/systems/biomaskBoardingV3.ts"
+  ]
+}
