@@ -134,10 +134,10 @@ test("the existing masters and modular pieces retain their exact bytes, dimensio
 test("current coverage retains V260 links, the V261 study and the V262 City source link without completing absent views", () => {
   const totals = api.hunterCustomizationCoverageTotalsV258();
   assert.equal(totals.referenceCount, 408);
-  assert.equal(totals.arsenalReferenceCount, 69);
-  assert.equal(totals.referenceOnlyCount, 228);
+  assert.equal(totals.arsenalReferenceCount, 70);
+  assert.equal(totals.referenceOnlyCount, 227);
   assert.equal(totals.producedStudyCount, 5);
-  assert.equal(totals.missingArtCount, 223);
+  assert.equal(totals.missingArtCount, 222);
   const jotun = links.filter(link => link.entry.id === "jotun-shock-gauntlet-phg");
   assert.equal(jotun.length, 2);
   assert.strictEqual(jotun[0].entry, jotun[1].entry);

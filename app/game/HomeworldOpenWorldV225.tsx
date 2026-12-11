@@ -128,7 +128,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const recoveryOpen = checkpointFailed || returnFailed;
   const showMap = mapOpen && !recoveryOpen;
   const dialogOpen = menuOpen || mapOpen || recoveryOpen;
-  const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { canopyFlightVersion: 263, canopyCarryVersion: 262,
+  const [initial] = useState<OpenWorldStateV225>(() => restored?.state ?? initialState ?? createOpenWorldV225(modelId, { canopyFlightVersion: 264, canopyCarryVersion: 262,
     canopyCarryBackBlockedV262: playerVisualV246 ? canopyCarryBackBlockedV262(playerVisualV246.appearance, playerVisualV246.weaponIds) : false, isMount, energy, condition, companions, convoy, expeditions, net, mountBond, rulesVersion: 2, companionMotionVersion: 246, worldVersion: 231, explorationVersion: 232, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241,
     ...(huntsSetupV242 ? { huntsVersion: 242, huntsSetupV242 } : {}),
     ...(huntsSetupV242 && huntContentSetupV243 ? { huntContentVersion: 243, huntContentSetupV243 } : {}),
@@ -209,7 +209,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     ...(initial.companionMotionVersion === 246 ? { companionMotionVersion: 246 as const } : {}),
     ...(initial.roadNetworkVersion === 237 ? { roadNetworkVersion: 237 as const } : {}),
     ...(initial.traversalMobilityVersion === 238 ? { traversalMobilityVersion: 238 as const } : {}),
-    ...((initial.canopyFlightVersion === 262 || initial.canopyFlightVersion === 263) ? { canopyFlightVersion: initial.canopyFlightVersion } : {}),
+    ...((initial.canopyFlightVersion === 262 || initial.canopyFlightVersion === 263 || initial.canopyFlightVersion === 264) ? { canopyFlightVersion: initial.canopyFlightVersion } : {}),
     ...(initial.canopyCarryVersion === 262 ? { canopyCarryVersion: 262 as const,
       canopyCarryBackBlockedV262: !!initial.canopyCarryV262?.backBlocked } : {}),
     ...(initial.instancesVersion === 241 ? { instancesVersion: 241 as const } : {}),
@@ -391,11 +391,13 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
       if (event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
       if (event.code === 'Escape') {
         event.preventDefault(); event.stopPropagation(); controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false;
+        setHud(stateRef.current);
         if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; }
         if (mapOpen) setMapOpen(false); else setMenuOpen(open => !open);
       } else if (event.code === 'KeyM' || event.code === 'KeyJ') {
         if (canopyTrainingV262) { event.preventDefault(); event.stopPropagation(); return; }
         event.preventDefault(); event.stopPropagation(); controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; setMenuOpen(false);
+        setHud(stateRef.current);
         if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; }
         const tab = event.code === 'KeyJ' ? 'journal' : 'atlas';
         setMapOpen(open => mapTab === tab ? !open : true); setMapTab(tab);
@@ -598,9 +600,10 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const conv = hud.convoy ? openConvoysForV231(hud).find(c => c.id === hud.convoy!.id) : null;
   const district = traversalDistrictNameV231(hud);
   const resume = () => { if (pendingExitRef.current) return; if (checkpointFailed && !preserve()) return; controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; setReturnFailed(false); setMenuOpen(false); setMapOpen(false); };
-  const openMenu = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; setMapOpen(false); setMenuOpen(true); };
-  const openMap = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; } setMenuOpen(false); setMapTab('atlas'); setMapOpen(true); };
-  const openJournal = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; } setMenuOpen(false); setMapTab('journal'); setMapOpen(true); };
+  // The live HUD is throttled; freeze its exact accepted state when opening a paused view.
+  const openMenu = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; setHud(stateRef.current); setMapOpen(false); setMenuOpen(true); };
+  const openMap = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; setHud(stateRef.current); if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; } setMenuOpen(false); setMapTab('atlas'); setMapOpen(true); };
+  const openJournal = () => { controls.current.clear(); clearHuntControls(); pendingInteract.current = false; pendingMobility.current = false; pendingCanopyCarryV262.current = false; pendingCanopyLaunchV262.current = false; setHud(stateRef.current); if (checkpointFailed || returnFailed) { setMapOpen(false); setMenuOpen(true); return; } setMenuOpen(false); setMapTab('journal'); setMapOpen(true); };
   const explorationEnabled = !canopyTrainingV262 && hud.explorationVersion === 232;
   const progress = explorationProgressV232(discoveries);
   const regionalProgress = explorationProgressV232(discoveries, selectedRegion);
@@ -766,7 +769,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         <span>{canopyAirborne ? `${hud.canopyFlightV262?.phase === 'stalled' ? 'Décrochage' : 'Plané'} · ${Math.round(canopyGroundClearanceV262(hud))} u au-dessus du sol · ${Math.round(hud.canopyFlightV262!.airspeed)} u/s`
           : canopyLaunchAction.reason ?? 'Hauteur et trajectoire dégagées : lancement possible.'}</span>
         <small>{canopyAirborne ? 'Avancer : piquer · Reculer : arrondir · Frein : ralentir · Énergie inchangée. Évite l’eau, les failles et les obstacles à l’atterrissage.'
-          : hud.canopyFlightVersion === 263
+          : hud.canopyFlightVersion === 263 || hud.canopyFlightVersion === 264
             ? 'Au sol, gauche/droite orientent le harnais. Pour avancer, descends puis porte-le ; le Canopy prend le vent depuis une hauteur.'
             : 'Le Canopy prend le vent depuis une hauteur ; il ne décolle pas d’un sol plat.'}</small>
         {canopyAirborne && hud.canopyFlightV262?.currentId && <strong>Courant ascendant</strong>}
@@ -852,7 +855,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         {hud.mode === 'foot' ? 'Remonter' : 'Descendre'} <kbd>F</kbd>
       </button>}
     </div>
-    <p className={styles.quickHelp}>{canopyTrainingV262 ? 'ZQSD / flèches · Espace freiner · Prendre le vent pour décoller · Échap pour présenter le vol' : canopyFlightEnabled && hud.canopyFlightVersion === 263 && hud.mode === 'vehicle'
+    <p className={styles.quickHelp}>{canopyTrainingV262 ? 'ZQSD / flèches · Espace freiner · Prendre le vent pour décoller · Échap pour présenter le vol' : canopyFlightEnabled && (hud.canopyFlightVersion === 263 || hud.canopyFlightVersion === 264) && hud.mode === 'vehicle'
       ? canopyAirborne ? 'Gauche/droite : virer · Avancer/reculer : incliner · Espace : freiner · Prendre les courants pour remonter'
         : 'Gauche/droite : orienter · F : descendre · Porter le Canopy pour avancer · Prendre le vent depuis une hauteur'
       : <>ZQSD / flèches · E interagir{mobilityAction.action && (!activeZone || activeZone.kind === 'elite-wilds') ? ' · F transport' : ''} · Maj accélérer · Espace freiner</>}</p>

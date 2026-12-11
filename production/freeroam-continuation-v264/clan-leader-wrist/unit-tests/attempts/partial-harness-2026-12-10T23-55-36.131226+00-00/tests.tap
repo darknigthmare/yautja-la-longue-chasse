@@ -1,0 +1,72 @@
+TAP version 13
+# Subtest: anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+ok 1 - anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit
+  ---
+  duration_ms: 26.713565
+  type: 'test'
+  ...
+# Subtest: both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+not ok 2 - both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms
+  ---
+  duration_ms: 31.880133
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:189:1'
+  failureType: 'testCodeFailure'
+  error: 'hunterMuzzleFlashSampleV258 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:473:23
+    withHunterVisionSignalsV269 (eval at <anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:57:1), <anonymous>:298451:57)
+    Object.drawHunterLayered (evalmachine.<anonymous>:465:5)
+    TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:198:15)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+not ok 3 - complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters
+  ---
+  duration_ms: 9.744962
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:247:1'
+  failureType: 'testCodeFailure'
+  error: 'hunterMuzzleFlashSampleV258 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    evalmachine.<anonymous>:473:23
+    withHunterVisionSignalsV269 (eval at <anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:57:1), <anonymous>:298451:57)
+    Object.drawHunterLayered (evalmachine.<anonymous>:465:5)
+    TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-wrist-side.test.mjs:257:15)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+ok 4 - inspection shows each model's actions and computed upgrade values, including distinct Viper wrists
+  ---
+  duration_ms: 21.746779
+  type: 'test'
+  ...
+# Subtest: support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+ok 5 - support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions
+  ---
+  duration_ms: 22.707549
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2726.297046

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "recordedAt": "2026-12-10T23:57:31.172387+00:00",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/produced-arsenal-wrist-side.test.mjs"
+  ],
+  "counts": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0
+  },
+  "distinctTestNames": [
+    "anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit",
+    "both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms",
+    "complete modular casters share compact poses and the moving barrel muzzle across DOM and both Hunt painters",
+    "inspection shows each model's actions and computed upgrade values, including distinct Viper wrists",
+    "support calculators show zero damage at every upgrade, while Jotun keeps its sonic damage and Combisticks their melee actions"
+  ],
+  "testSourceSha256": "f5f5b817609368aee035ae297213e3c0591a155a313e34c337247acc7ae6a0be",
+  "tapSha256": "de3cf4489d85a75cc71da790119f936c426f183d95d1d28fc19ae3575eae7d3a",
+  "repairs": [
+    "Import real equipment/readiness/muzzle-flash helpers used by the extracted production functions.",
+    "Inspect whole-assembly z-index on its actual V263 stacking-context wrapper, with independent integer-depth checks for source parts; retain all existing transform, socket and occlusion assertions."
+  ]
+}

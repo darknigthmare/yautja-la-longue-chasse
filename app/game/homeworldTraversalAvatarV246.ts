@@ -13,6 +13,7 @@ import { retargetUserHunterRigFrame, userHunterVariantLayers, USER_HUNTER_BODY_S
 import { mountedGripHandSelections, nativeMountedGripHand } from './mountedGripHands';
 import { hunterMountedBoneVisible, type HunterMountedLayerVisibility } from './hunterMountedPose';
 import { mountedHunterCarryLayers } from './hunterMountedCarry';
+import { CLAN_LEADER_TENTACLE_V264, producedArsenalWristOwnerV264 } from './hunterClanLeaderTentacleV264';
 import { goldenAngelScabbardV252, drawGoldenAngelScabbardLayerV252,
   type GoldenAngelScabbardLayerV252 } from './hunterGoldenAngelScabbardV252';
 import { feralBackpackV253, drawFeralBackpackLayerV253,
@@ -60,6 +61,7 @@ export interface TraversalAvatarLayerV246 {
   officialEquipment?: HunterOfficialEquipmentLayerV258;
   nativeEquipmentSlot?: string;
   lasershot?: NonNullable<ReturnType<typeof producedArsenalVisualFor>>;
+  tentacleV264?: NonNullable<ReturnType<typeof producedArsenalVisualFor>>;
   /** Full rig-frame silhouette, used to wrap the front of a plate onto its limb. */
   maskSrc?: string;
 }
@@ -99,6 +101,13 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
     src: claw.src, bone: 'handBack', z: 31, matrix: multiplyAffine(bone('handBack'),
       multiplyAffine(clawRegistration, producedArsenalRigPlacement(claw).sourceToRig)),
     placement: { x: 0, y: 0, width: claw.width, height: claw.height }, lasershot: claw });
+  const tentacle = weaponIds.includes('whip') ? producedArsenalVisualFor(a, 'whip', 'coiled') : null;
+  if (tentacle?.id === CLAN_LEADER_TENTACLE_V264.visualId && tentacle.registration.wristSide === 'right') {
+    const owner = producedArsenalWristOwnerV264(tentacle);
+    layers.push({ id: 'clan-leader-right-wrist-v264', src: tentacle.src, bone: owner, z: 31,
+      matrix: multiplyAffine(bone(owner), producedArsenalRigPlacement(tentacle).sourceToRig),
+      placement: { x: 0, y: 0, width: tentacle.width, height: tentacle.height }, tentacleV264: tentacle });
+  }
   const user = userHunterVariantLayers(a, frame, !visual.inspectionHideEquipmentV260).filter(layer => !backpack || layer.part.slot !== "backpack");
   const grips = mounted ? mountedGripHandSelections(a) : [];
   if (!user.length && a.trophyAdornmentId === 'skull-spine') {
@@ -280,6 +289,8 @@ export function drawTraversalAvatarV246(g: CanvasRenderingContext2D, visual: Tra
   const claw = allLayers.find(layer => layer.lasershot)?.lasershot;
   // Start all independent decodes now; the readiness check itself can short-circuit.
   for (const source of hunterLasershotAssetsV258(claw)) avatarImage(source.src);
+  for (const layer of allLayers) if (layer.tentacleV264)
+    for (const part of modularWeaponKit(layer.tentacleV264.id)?.parts ?? []) avatarImage(part.src);
   const replacesBackHand = hunterLasershotImagesReadyV258(claw, avatarImage);
   const selected = allLayers.filter(layer => hunterMountedBoneVisible(layer.bone, pass)
     && (!layer.officialEquipment || readyEquipment.has(layer.id))
@@ -305,6 +316,26 @@ export function drawTraversalAvatarV246(g: CanvasRenderingContext2D, visual: Tra
         const m = multiplyAffine(layer.matrix, matrix);
         g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f);
         g.drawImage(painted ?? source, 0, 0, part.sourceRect.width, part.sourceRect.height); g.restore();
+      }
+      continue;
+    }
+    if (layer.tentacleV264) {
+      const kit = modularWeaponKit(layer.tentacleV264.id);
+      const parts = kit ? solveModularWeapon(kit, { deployment: 0 }) : [];
+      const decoded = parts.map(({ part, matrix }) => ({ part, matrix, image: avatarImage(part.src) }));
+      const paint = (source: HTMLImageElement) => nativeHunterColorCanvasSource(source, { channel: 'armor',
+        chromatics: a.chromaticsV113, colors: producedArsenalZoneColors(a, layer.tentacleV264!) }) ?? source;
+      // One complete kit, or its unchanged complete source while it decodes. Never a partial chain.
+      if (decoded.length && decoded.every(part => part.image)) {
+        for (const part of decoded) {
+          const m = multiplyAffine(layer.matrix, part.matrix);
+          g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+          g.drawImage(paint(part.image!), 0, 0, part.part.sourceRect.width, part.part.sourceRect.height); g.restore();
+        }
+      } else {
+        const m = layer.matrix;
+        g.save(); g.transform(m.a, m.b, m.c, m.d, m.e, m.f);
+        g.drawImage(paint(image), 0, 0, layer.tentacleV264.width, layer.tentacleV264.height); g.restore();
       }
       continue;
     }

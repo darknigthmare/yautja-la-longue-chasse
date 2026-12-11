@@ -7,7 +7,7 @@ import { CANOPY_ENVIRONMENT_V262, CANOPY_FLIGHT_V262, canopyFlightEnabledV262,
 type CanopyTravelContextV263 = Partial<Pick<OpenWorldStateV225,
   'canopyFlightVersion' | 'worldVersion' | 'roadNetworkVersion' | 'traversalMobilityVersion' | 'modelId' | 'isMount'>>;
 export const canopyPassiveTravelV263 = (s: CanopyTravelContextV263): boolean =>
-  s.canopyFlightVersion === 263 && canopyFlightEnabledV262(s);
+  (s.canopyFlightVersion === 263 || s.canopyFlightVersion === 264) && canopyFlightEnabledV262(s);
 
 /** Own only a mounted, grounded V263 tick after the launch step declined it.
  * The pilot may orient the harness with their feet; translation requires

@@ -128,7 +128,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   if(!openWorld?.onTraversalReturnV236){setTravel(departure);return;}
   const existing=readTraversalCheckpointV236();setPendingTraversal(existing);
   if(existing.observed!==null||existing.failure){setMessage('Reprends ou abandonne explicitement le relevé existant avant de partir.');return;}
-  const baseline=createTraversalBaselineV236(save,selection,{canopyFlightVersion:263,canopyCarryVersion:262,rulesVersion:2,companionMotionVersion:246,roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242,huntContentVersion:243,questVersion:245});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
+  const baseline=createTraversalBaselineV236(save,selection,{canopyFlightVersion:264,canopyCarryVersion:262,rulesVersion:2,companionMotionVersion:246,roadNetworkVersion:237,traversalMobilityVersion:238,instancesVersion:241,huntsVersion:242,huntContentVersion:243,questVersion:245});if(!baseline){setMessage('Ce départ n’est plus disponible. Actualise le hangar.');return;}
   const checkpoint=newTraversalCheckpointV236(baseline,departure.runId,crypto.randomUUID());
   const result=writeTraversalCheckpointV236(checkpoint,null);if(!result.persisted){setMessage('Le départ n’a pas pu être enregistré. Aucun relevé existant n’a été remplacé.');refreshCheckpoint();return;}
   checkpointRef.current=checkpoint;setTravel({...departure,baseline:checkpoint.baseline,resume:resumeTraversalCheckpointV236(checkpoint)});setMessage('Traversée enregistrée.');

@@ -9,6 +9,7 @@ import { CANOPY_WING_RIG_V261, canopyWingSourceReadyV261 } from './canopyWingRig
 import { canopyWingImageV262 } from './canopyWingRasterV262';
 import { drawCanopyCarriedV262 } from './homeworldCanopyCarryPresentationV262';
 import { drawCanopyCarriedV263, CANOPY_COMPACT_RIG_V263 } from './homeworldCanopyCarryPresentationV263';
+import { drawCanopyCarriedV264 } from './homeworldCanopyCarryPresentationV264';
 import { canopyIsCarriedV262, canopyPickupPointV262 } from './systems/homeworldCanopyCarryModelV262';
 import { traversalTransportPilotVisibilityV252 } from './homeworldTraversalProfilesV252';
 import { traversalOccupantLayersV253 } from './homeworldTraversalOccupantV253';
@@ -1102,6 +1103,9 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   canvas.dataset.canopyCarryContactErrorV262 = '';
   canvas.dataset.canopyCompactSourceV263 = '';
   canvas.dataset.canopyCompactProgressV263 = '';
+  canvas.dataset.canopyCarryPresentationV264 = '';
+  canvas.dataset.canopyDorsalLiftV264 = '';
+  canvas.dataset.canopyCompactGroundClearanceV264 = '';
   canvas.dataset.modularPlayerV246 = visual ? visual.appearance.userVariant?.variantId ?? visual.appearance.bodyMorphId : 'legacy';
   const utilityStation = s.mode === 'vehicle' ? traversalUtilityStationV261(s.modelId, s.mode) : null;
   const utilityReady = traversalUtilityImageReadyV261(utilityStation, utilityStation ? sprite(utilityStation.art.src) : null);
@@ -1136,8 +1140,11 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
         y: p.y + (ground.y - s.y) * zoom * .8 - (sampleRoadTerrainV237(ground).elevation - sampleRoadTerrainV237(s).elevation) * zoom * .6 } : p;
       const motion = { ...p, heading: s.heading, speed: s.speed,
         distance: s.distance, tick: s.tick, zoom, reducedMotion: options.reducedMotion };
-      const result: ReturnType<typeof drawCanopyCarriedV262> & { compact?: boolean; compactProgress?: number } = s.canopyFlightVersion === 263
-        ? drawCanopyCarriedV263(context, visual, motion, s.canopyCarryV262, groundPoint,
+      const result: ReturnType<typeof drawCanopyCarriedV262> & { compact?: boolean; compactProgress?: number;
+        carryPresentationVersion?: number; dorsalLift?: number; compactGroundClearance?: number | null } = s.canopyFlightVersion === 264
+        ? drawCanopyCarriedV264(context, visual, motion, s.canopyCarryV262, groundPoint,
+          sprite(CANOPY_WING_RIG_V261.source), sprite(CANOPY_COMPACT_RIG_V263.auxiliary))
+        : s.canopyFlightVersion === 263 ? drawCanopyCarriedV263(context, visual, motion, s.canopyCarryV262, groundPoint,
           sprite(CANOPY_WING_RIG_V261.source), sprite(CANOPY_COMPACT_RIG_V263.auxiliary))
         : drawCanopyCarriedV262(context, visual, motion, s.canopyCarryV262, groundPoint, sprite(CANOPY_WING_RIG_V261.source));
       canvas.dataset.canopyCarrySourceV262 = result.sourceReady ? 'original-harness' : 'missing-source';
@@ -1146,7 +1153,14 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
         canvas.dataset.canopyCompactSourceV263 = result.compact ? 'native-articulated-pack' : 'legacy-complete-fallback';
         canvas.dataset.canopyCompactProgressV263 = String(result.compactProgress);
       }
-      report(result.selected, result.ready, result.contactError, s.canopyFlightVersion === 263 ? 'canopy-carry-v263' : 'canopy-carry-v262'); return;
+      if (s.canopyFlightVersion === 264) {
+        canvas.dataset.canopyCarryPresentationV264 = String(result.carryPresentationVersion);
+        canvas.dataset.canopyDorsalLiftV264 = String(result.dorsalLift);
+        canvas.dataset.canopyCompactGroundClearanceV264 = result.compactGroundClearance?.toFixed(4) ?? '';
+      }
+      const carryCalibration = s.canopyFlightVersion === 264 ? `canopy-carry-v${result.carryPresentationVersion}`
+        : s.canopyFlightVersion === 263 ? 'canopy-carry-v263' : 'canopy-carry-v262';
+      report(result.selected, result.ready, result.contactError, carryCalibration); return;
     }
     const result = drawTraversalFootHunterV246(context, visual, { ...p, heading: s.heading, speed: s.speed,
       distance: s.distance, tick: s.tick, zoom, reducedMotion: options.reducedMotion }); report(result.selected, result.ready);
@@ -1514,7 +1528,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     }
     g.restore();
   });
-  if (s.canopyFlightVersion === 262 || s.canopyFlightVersion === 263) for (const site of canopyLaunchSitesV262()) {
+  if (s.canopyFlightVersion === 262 || s.canopyFlightVersion === 263 || s.canopyFlightVersion === 264) for (const site of canopyLaunchSitesV262()) {
     if (!inBounds(site, bounds, 160)) continue;
     const p = project(site, site.elevation), end = project({ x: site.x + Math.cos(site.heading) * 55, y: site.y + Math.sin(site.heading) * 55 }, site.elevation);
     g.save(); g.strokeStyle = '#b7eee0'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 22 * zoom, 11 * zoom, 0, 0, Math.PI * 2); g.moveTo(p.x, p.y); g.lineTo(end.x, end.y); g.stroke();

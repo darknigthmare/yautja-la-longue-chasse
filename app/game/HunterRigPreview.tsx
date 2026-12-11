@@ -83,6 +83,7 @@ import { mountedGripHandSelections, nativeMountedGripHand } from "./mountedGripH
 import { mountedBodyProfileFor, mountedBodyProfileLayers } from "./mountedBodyProfiles";
 import { hunterNativeAccessoryForSource, hunterNativeAccessoryTransform } from "./hunterNativeAccessories";
 import { mountedHunterCarryLayers } from "./hunterMountedCarry";
+import { CLAN_LEADER_TENTACLE_V264, producedArsenalWristOwnerV264 } from "./hunterClanLeaderTentacleV264";
 import {
   HUNTER_RIG_CANVAS,
   multiplyAffine,
@@ -510,7 +511,10 @@ export function HunterRigPreview({
       : aiming
         ? Math.PI + 0.24
         : Math.PI);
-  const carriedWeaponId = mountedCarry ? undefined : weaponIds.find(hunterWeaponIsCarried);
+  const rightTentacle = weaponIds.includes("whip") ? producedArsenalVisualFor(appearance, "whip") : null;
+  const mountedRightTentacle = rightTentacle?.id === CLAN_LEADER_TENTACLE_V264.visualId
+    && rightTentacle.registration.wristSide === "right";
+  const carriedWeaponId = mountedCarry ? mountedRightTentacle ? "whip" : undefined : weaponIds.find(hunterWeaponIsCarried);
   const showsWristCannon = weaponIds.includes("wrist-cannon");
   const wristCannonReady = (showsWristCannon||weaponIds.includes('wrist-gauntlet')) && !carriedWeaponId && aiming && pose !== "climb" && pose !== "extract";
   const carriedState = pose === "climb" || pose === "extract"
@@ -1231,11 +1235,14 @@ export function HunterRigPreview({
         </span>;
       })}
 
-      {hunterMountedBoneVisible("handFront", layerVisibility) && producedHand && !(carriedWeaponId === "sword" && scabbard?.suppressHandWeapon) && producedLayer(producedHand,
+      {producedHand && hunterMountedBoneVisible(producedHand.registration.anchor === "wrist-gauntlet"
+        ? producedArsenalWristOwnerV264(producedHand) : "handFront", layerVisibility) && !(carriedWeaponId === "sword" && scabbard?.suppressHandWeapon) && producedLayer(producedHand,
         producedHand.registration.anchor==='shoulder-cannon'?multiplyAffine(boneMatrix('casterCannon'),
           producedArsenalCasterRegistration(producedHand,boneMatrix('casterCannon'),boneMatrix(producedArsenalCasterShoulderBone(producedHand)))):
-        producedHand.registration.anchor==='wrist-gauntlet'?boneMatrix('armFrontLower'):handWeaponMatrix,
-        producedHand.registration.anchor==='shoulder-cannon'?24:49, `produced-weapon-${carriedWeaponId}`)}
+        producedHand.registration.anchor==='wrist-gauntlet'?boneMatrix(producedArsenalWristOwnerV264(producedHand)):handWeaponMatrix,
+        producedHand.registration.anchor==='shoulder-cannon'?24:
+          producedHand.registration.anchor==='wrist-gauntlet' && producedArsenalWristOwnerV264(producedHand)==='armBackLower'?31:49,
+        `produced-weapon-${carriedWeaponId}`)}
       {hunterMountedBoneVisible("handFront", layerVisibility) && !producedHand && carriedWeaponId === "combistick" &&
         registeredLayer(
           HUNTER_WEAPONS_V3.combistick,

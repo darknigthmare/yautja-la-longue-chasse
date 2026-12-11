@@ -92,7 +92,7 @@ test('the same real terrace launches and lands V263 at zero energy; post-landing
 
 test('V263 is explicit in compressed recording and replay; unsupported versions and old launch-bit injection remain rejected', () => {
   assert.equal(W.validTravelSetupV227(setup), true);
-  assert.equal(W.validTravelSetupV227({ ...setup, canopyFlightVersion: 264 }), false);
+  assert.equal(W.validTravelSetupV227({ ...setup, canopyFlightVersion: 265 }), false);
   assert.equal(W.validTravelSegmentsV227([[0, 0, 16384, 1]], setup), true);
   assert.equal(W.validTravelSegmentsV227([[0, 0, 16384, 1]], { ...setup, canopyFlightVersion: undefined }), false);
   const segments = []; let live = fresh({ energy: 0 });

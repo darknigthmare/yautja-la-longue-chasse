@@ -6,6 +6,7 @@ import { normalizeBadlandsNativeProgressV1 } from './systems/badlandsNativeProgr
 import { normalizeAmengiCampaignProgressV1 } from './systems/amengiCampaignV1';
 import { normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 import { normalizeBiomaskFitProfilesV1 } from "./biomaskFitProfilesV1";
+import { normalizeClanLeaderTentacleMountV264 } from "./hunterClanLeaderTentacleV264";
 import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
 import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
 import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
@@ -836,6 +837,8 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if (kneeGuardsV259) { appearance.kneeGuardsV259 = kneeGuardsV259; appearance.presetId = "custom"; }
   const producedArsenalSelections = normalizeProducedArsenalSelections(source.producedArsenalSelections);
   if (producedArsenalSelections) appearance.producedArsenalSelections = producedArsenalSelections;
+  const clanLeaderMount = normalizeClanLeaderTentacleMountV264(source.clanLeaderTentacleMountV264, appearance);
+  if (clanLeaderMount) appearance.clanLeaderTentacleMountV264 = clanLeaderMount;
   const userVariant = normalizeUserHunterVariant(source.userVariant);
   if (userVariant) { appearance.userVariant = userVariant; appearance.presetId = "custom"; }
   const biomaskFitsV1 = normalizeBiomaskFitProfilesV1(source.biomaskFitsV1);

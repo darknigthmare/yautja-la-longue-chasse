@@ -1,0 +1,61 @@
+✔ V264 connects one exact NECA wrist socket and adds no physical model or art asset (4.628526ms)
+✔ V264 left/right choices persist exclusively and preserve old saves, unrelated references and inventory (8.769871ms)
+✔ V264 invalid mounts, incorrect sources, foreign models and conflicting references fail closed (3.213045ms)
+✔ V264 a socket choice does not grant the whip, change its cost, or bypass capacity (0.395273ms)
+✔ V264 rigid socket adaptation preserves scale, source handedness and old left attachments on eight anatomies (427.02807ms)
+ℹ 96 actual traversal layer registrations, same source scale, no reflected master, no unequipped or dorsal duplicate
+✔ V264 uses all seven existing native parts with unchanged bytes and dimensions (110.278406ms)
+✔ V264 real traversal painter draws a complete kit or the complete master when a part is unavailable (2132.874415ms)
+✔ nine historical source records expose eight exact existing models without replacing their provenance (1.745996ms)
+✔ the actual catalogue selection survives normalization on native and modular bodies without inventory or loadout changes (23.598101ms)
+✔ reference-only actions and cross-edition models cannot equip a weapon or bypass acquisition (0.690294ms)
+✔ duplicate or stale source registrations fail closed without borrowing a similarly named model (0.370716ms)
+✖ the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha (33.651245ms)
+✔ current coverage retains V260 links, the V261 study and the V262 City source link without completing absent views (3.573324ms)
+✔ ten exact catalogue references reuse their historical source, edition, bytes and placement (1.637623ms)
+✔ all ten actual catalogue selections survive normalization on three anatomies without granting equipment (23.334917ms)
+✔ appearance links keep the real family acquisition and Badlands era gates (1.458405ms)
+✔ incorrect source, placement, side or duplicate registrations fail closed (1.695791ms)
+✔ unsupported editions, missing sides and incomplete pairs remain open (0.282794ms)
+✔ all reused masters and native pieces preserve their real pixels and dimensions (3952.207009ms)
+ℹ 44 unchanged master/part assets, including both Dek poses
+✔ coverage adds ten links and zero physical models; Cleopatra is explicitly an appearance (4.323609ms)
+✔ 45 direct source references expose exact registered equipment or the explicitly mounted Golden Angel sheath (957.75209ms)
+✔ every linked model survives save normalization with the existing body, inventory and loadout intact (54.787513ms)
+✔ Warrior's axe and flail remain explicit alternatives and can restore a changed model (0.327641ms)
+✔ a source-only action and invalid cross-source models never choose a first matching weapon (0.341292ms)
+✔ an unregistered sheath is not promoted by its role alone (0.25404ms)
+✔ the explicit Emissary #2 appearance preserves the historical #1 default and uses the existing rifle equip gate (1.00728ms)
+✔ the Emissary #2 grip and launch point lie on the inspected retained source pixels (37.960712ms)
+✔ folded and deployed references share one model without forcing its pose or adding duplicate inventory (0.537466ms)
+✔ selecting a locked family's art does not bypass the existing campaign equip gate (0.348652ms)
+✔ coverage counts exact and documented arsenal links once, separates mounted/care accessories and retains five unattached studies (3.467497ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 29
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14990.736355
+
+✖ failing tests:
+
+test at tests/hunter-official-arsenal-references-v260.test.mjs:109:1
+✖ the existing masters and modular pieces retain their exact bytes, dimensions and visible alpha (33.651245ms)
+  AssertionError [ERR_ASSERTION]: /assets/produced-arsenal/father-yautja-sword-phg.png
+      at TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/hunter-official-arsenal-references-v260.test.mjs:119:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

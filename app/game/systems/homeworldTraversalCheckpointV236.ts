@@ -96,7 +96,7 @@ export function traversalCompanionsV236(save: SaveGame, includeArtIdentity = fal
  * V242 remains the compatibility default; the Garage opts into later content.
  * Rebuilding a previous departure supplies its exact optional revisions. */
 export function createTraversalBaselineV236(save: SaveGame, selection: TraversalSelectionV236,
-  content: { canopyFlightVersion?: 262 | 263; canopyCarryVersion?: 262; rulesVersion?: 2; companionMotionVersion?: 246; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntContentVersion?: 243; questVersion?: 244 | 245 } = { rulesVersion: 2, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
+  content: { canopyFlightVersion?: 262 | 263 | 264; canopyCarryVersion?: 262; rulesVersion?: 2; companionMotionVersion?: 246; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntContentVersion?: 243; questVersion?: 244 | 245 } = { rulesVersion: 2, roadNetworkVersion: 237, traversalMobilityVersion: 238, instancesVersion: 241, huntsVersion: 242 }): TraversalBaselineV236 | null {
   const { modelId, isMount } = selection;
   const foot = modelId === OPEN_FOOT_ID_V227;
   const vehicle = save.mobilityV1?.owned.find(item => item.id === modelId);
@@ -119,7 +119,7 @@ export function createTraversalBaselineV236(save: SaveGame, selection: Traversal
     mobilityRevision: !foot && !isMount ? save.mobilityV1!.revision : null,
     mountsRevision: isMount ? save.mountsV153!.revision : null,
     setup: {
-      ...((content.canopyFlightVersion === 262 || content.canopyFlightVersion === 263) && modelId === 'canopy_glider' && !isMount
+      ...((content.canopyFlightVersion === 262 || content.canopyFlightVersion === 263 || content.canopyFlightVersion === 264) && modelId === 'canopy_glider' && !isMount
         ? { canopyFlightVersion: content.canopyFlightVersion } : {}),
       ...(content.canopyCarryVersion === 262 && modelId === 'canopy_glider' && !isMount
         ? { canopyCarryVersion: 262 as const, canopyCarryBackBlockedV262: canopyCarryBackBlockedV262(save.appearance, save.loadout.weaponIds) } : {}),

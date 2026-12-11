@@ -117,7 +117,7 @@ test("incorrect source, placement, side or duplicate registrations fail closed",
 
 test("unsupported editions, missing sides and incomplete pairs remain open", () => {
   for (const id of ["official-v181-arme-exalted-dual-swords", "v182-kenner13-arme-renegade-armes-kenner-reinventees",
-    "v182-clan-bras-droit-clan-leader-tentacules-au-poignet-droit",
+    "v182-clan-epaule-droite-clan-leader-tentacules-fixables-a-l-epaule-droite",
     "v182-illfonic-arme-secondaire-city-hunter-97-classic-combistick"])
     assert.deepEqual(api.hunterOfficialArsenalLinksV251(id), [], id);
   const original = api.defaultSave().appearance;
@@ -162,7 +162,7 @@ test("coverage adds ten links and zero physical models; Cleopatra is explicitly 
   assert.deepEqual(api.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V263.filter(s => s.identityKind === "existing-appearance")
     .map(s => s.modelId), ["cleopatra-ancient-disc-phg"]);
   const totals = api.hunterCustomizationCoverageTotalsV258();
-  assert.equal(totals.referenceCount, 408); assert.equal(totals.arsenalReferenceCount, 69);
-  assert.equal(totals.referenceOnlyCount, 228); assert.equal(totals.producedStudyCount, 5);
-  assert.equal(totals.missingArtCount, 223);
+  assert.equal(totals.referenceCount, 408); assert.equal(totals.arsenalReferenceCount, 70);
+  assert.equal(totals.referenceOnlyCount, 227); assert.equal(totals.producedStudyCount, 5);
+  assert.equal(totals.missingArtCount, 222);
 });

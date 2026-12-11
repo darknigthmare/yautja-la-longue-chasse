@@ -25,6 +25,11 @@ const bundle = await build({
     export * from "./app/game/hunterNativeAccessories.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/hunterFeralBackpackV253.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterEquipmentReadinessV258.ts";
+    export * from "./app/game/hunterKneeGuardsV259.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
     export * from "./app/game/hunterVisionV269.ts";
     export * from "./app/game/visionCanvas.ts";
     export * from "./app/game/hunterEquipmentColors.ts";
@@ -56,6 +61,7 @@ const rawCatalogue = JSON.parse(await readFile(root + "app/game/data/producedArs
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS", "clamp",
+  "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258",
   "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin"];
@@ -159,6 +165,14 @@ function domPart(markup, slot, part) {
     }) };
 }
 
+function domAssemblyDepth(markup, modelId) {
+  const group = markup.match(new RegExp(`<span\\b[^>]*data-modular-model="${modelId}"[^>]*>`));
+  assert.ok(group, `${modelId}: the actual assembly stacking context is present`);
+  const depth = Number(group[0].match(/z-index:([-\d.]+)/)?.[1]);
+  assert.ok(Number.isInteger(depth), `${modelId}: CSS assembly depth must be an integer`);
+  return depth;
+}
+
 test("anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit", () => {
   for (const id of models) assert.ok(m.producedArsenalById(id));
   for (const wristSide of ["front", "Left", 1, null, ["left"], { side: "left" }]) {
@@ -197,12 +211,14 @@ test("both real Viper kits use the correct forearm in DOM and both Hunt painters
       const sourceToRig = m.producedArsenalRigPlacement(f.visual).sourceToRig;
       const draws = canvas.draws.filter(draw => f.kit.parts.some(part => part.src === draw.src));
       assert.equal(draws.length, f.kit.parts.length, id);
+      assert.equal(domAssemblyDepth(f.markup, id), left ? 48 : 31, `${id}: anatomical forearm assembly depth`);
       for (const { part, matrix } of m.solveModularWeapon(f.kit, { deployment })) {
         const actual = draws.find(draw => draw.src === part.src), expected = multiply(mount, multiply(sourceToRig, matrix));
         matrixClose(actual.matrix, expected, `${id}:${pose}:${part.id}:Canvas`);
         const dom = domPart(f.markup, `produced-wristblades-${id}-${part.id}`, part);
         matrixClose(dom.matrix, actual.matrix, `${id}:${pose}:${part.id}:DOM`);
-        assert.ok(left ? dom.z >= 48 : dom.z >= 31 && dom.z < 32, `${id}: forearm depth`);
+        assert.ok(Number.isInteger(dom.z), `${id}:${part.id}: CSS part depth must be an integer`);
+        assert.equal(dom.z, Math.round(part.z), `${id}:${part.id}: native order inside its forearm stacking context`);
         assert.equal(actual.alpha, 1, `${id}: housing stays visible while retracted`);
       }
       const nativePivot = m.transformPoint(multiply(mount, sourceToRig), f.visual.pivot);

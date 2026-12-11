@@ -1,4 +1,5 @@
 "use client";
+import { producedArsenalWristOwnerV264 } from "./hunterClanLeaderTentacleV264";
 import { createBadBloodNativeHuntV3, nativePredationAppearanceV3, nativePredationTargetV3,
   type NativePredationTargetIdV3, type NativePredationStrikeV3, type NativePredationPersistenceV3,
   type NativePredationResultV3 } from "./systems/badBloodNativeV3";
@@ -6380,13 +6381,13 @@ function drawHunterHandWeapon(
   if (produced) {
     const shoulder=produced.registration.anchor==='shoulder-cannon';
     const wrist=produced.registration.anchor==='wrist-gauntlet';
-    const bone=shoulder?'casterCannon':wrist?'armFrontLower':'handFront';
+    const bone=shoulder?'casterCannon':wrist?producedArsenalWristOwnerV264(produced):'handFront';
     const thrownOut = weaponProjectileInFlight && weaponId === "smart-disc" || handAmmo === 0 &&
       (weaponId === "combistick" || weaponId === "shuriken" || weaponId === "grappling-hook" ||
         handProfile.thrownAmmoCapacity !== null);
     if (!thrownOut || shoulder) {
       const registration = wrist && produced.muzzle
-        ? producedArsenalWristCannonRegistration(produced, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontLower"),
+        ? producedArsenalWristCannonRegistration(produced, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, bone),
           appearance?.userVariant && normalizeUserHunterVariant(appearance.userVariant) ? "classic" : appearance?.bodyMorphId ?? "classic",
           loadout.weaponIds[state.player.activeWeaponSlot] === weaponId ? wristCannonAimAngle(state) : undefined)
         : !shoulder&&!wrist&&(hunterWeaponUsesHandAim(weaponId) || handProfile.rangedPrimary) && state.player.aiming
@@ -6892,7 +6893,9 @@ function drawUserHunterInHunt(
   for (const layer of scabbard?.layers ?? []) add(layer.z,
     () => { drawGoldenAngelScabbardLayerV252(context, layer, assets.hunterProducedArsenal[layer.visual.id]); });
   if (!handsBusy && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
-    add(49, () => drawHunterHandWeapon(context, state, loadout, assets, frame, appearance));
+    add(selectedHandWeapon(loadout, player.activeWeaponSlot) === "whip"
+      && producedArsenalVisualFor(appearance, "whip")?.registration.wristSide === "right" ? 31 : 49,
+    () => drawHunterHandWeapon(context, state, loadout, assets, frame, appearance));
   add(53, () => drawHunterBeltLoadout(context, assets, frame, loadout, appearance));
   add(48, () => drawHunterWristCannon(context, state, loadout, assets, frame, appearance));
   add(48, () => drawHunterWeaponMechanisms(context, state, loadout, assets, frame, appearance));
@@ -7109,6 +7112,8 @@ function drawHunterLayeredParts(
   const carry = currentHuntCarcassCarryV278(state, player, !!assets.flayedHumanV270);
   const scabbard = goldenAngelScabbardV252(appearance, loadout.weaponIds, frame,
     { activeWeaponId: loadout.weaponIds[player.activeWeaponSlot], handsOccupied: !!(fieldWork || medicomp || suspension || carry) });
+  const handWeaponBehindV264 = selectedHandWeapon(loadout, player.activeWeaponSlot) === "whip"
+    && producedArsenalVisualFor(appearance, "whip")?.registration.wristSide === "right";
   const atomicBodyReady = HUNTER_BODY_PART_IDS.every(
     (partId) => replacesBackHand && partId === "hand-back" || assets.hunterBodyParts[partId],
   );
@@ -7251,6 +7256,8 @@ function drawHunterLayeredParts(
           { registration: bladeFit, pieceTint: { appearance, piece: "wristblades" } });
       }
     }
+    if (handWeaponBehindV264 && !fieldWork && !medicomp && !suspension && !carry)
+      drawHunterHandWeapon(context, state, loadout, assets, frame, appearance);
     for (const partId of HUNTER_CORE_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
     }
@@ -7337,7 +7344,7 @@ function drawHunterLayeredParts(
 
   // L'arme secondaire suit la main avant. La main est redessinée ensuite
   // pour que la poignée reste réellement prise dans les doigts.
-  if (!fieldWork && !medicomp && !suspension && !carry && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
+  if ((!handWeaponBehindV264 || !atomicBodyReady) && !fieldWork && !medicomp && !suspension && !carry && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
     drawHunterHandWeapon(context, state, loadout, assets, frame, appearance);
   if (atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "hand-front");

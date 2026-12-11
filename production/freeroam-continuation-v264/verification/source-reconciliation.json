@@ -1,0 +1,256 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "canopy-units",
+      "report": {
+        "path": "production/freeroam-continuation-v264/verification/canopy-regression-final.json",
+        "bytes": 237268,
+        "sha256": "3ad01f3f283eb140b2db89e153d6bdb7af076dd08ce0167f8c3c36c6a07d357d"
+      },
+      "hashesChecked": 2076,
+      "acceptedReconciliations": [
+        {
+          "path": "app/game/hunterClanLeaderTentacleV264.ts",
+          "reason": "Type-only annotation; emitted JavaScript byte-identical.",
+          "proof": "production/freeroam-continuation-v264/clan-leader-wrist/type-only-reconciliation/report.json"
+        },
+        {
+          "path": "app/game/HomeworldOpenWorldV225.tsx",
+          "reason": "Display snapshot synchronized at pause; separately verified with exact live/checkpoint/fresh-browser comparisons. No simulation change.",
+          "proof": "production/freeroam-continuation-v264/verification/post-unit-display-reconciliation.json"
+        }
+      ],
+      "unexpectedChanges": []
+    },
+    {
+      "id": "canopy-browser",
+      "report": {
+        "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/report.json",
+        "bytes": 408944,
+        "sha256": "b84f69e65f64e27f3db7b2ff3a5e93aa5ba7a97ae4a269577d98b2f0fc6550f5"
+      },
+      "hashesChecked": 780,
+      "acceptedReconciliations": [
+        {
+          "path": "app/game/hunterClanLeaderTentacleV264.ts",
+          "reason": "Type-only annotation; emitted JavaScript byte-identical.",
+          "proof": "production/freeroam-continuation-v264/clan-leader-wrist/type-only-reconciliation/report.json"
+        }
+      ],
+      "unexpectedChanges": []
+    },
+    {
+      "id": "canopy-ui",
+      "report": {
+        "path": "production/freeroam-continuation-v264/canopy-carry/ui/latest-report.json",
+        "bytes": 188937,
+        "sha256": "c51d6fde634af24ff089f02a4997f39e2dfc396bb681df87959a5a3e9d2b8c7d"
+      },
+      "hashesChecked": 855,
+      "acceptedReconciliations": [
+        {
+          "path": "app/game/hunterClanLeaderTentacleV264.ts",
+          "reason": "Type-only annotation; emitted JavaScript byte-identical.",
+          "proof": "production/freeroam-continuation-v264/clan-leader-wrist/type-only-reconciliation/report.json"
+        }
+      ],
+      "unexpectedChanges": []
+    },
+    {
+      "id": "arsenal-browser",
+      "report": {
+        "path": "production/freeroam-continuation-v264/clan-leader-wrist/browser/latest-report.json",
+        "bytes": 1322010,
+        "sha256": "ef6c58d202c9a0ac6a9adaf0569181cb51386d1218aa1576bc46655804adc2de"
+      },
+      "hashesChecked": 847,
+      "acceptedReconciliations": [
+        {
+          "path": "app/game/hunterClanLeaderTentacleV264.ts",
+          "reason": "Type-only annotation; emitted JavaScript byte-identical.",
+          "proof": "production/freeroam-continuation-v264/clan-leader-wrist/type-only-reconciliation/report.json"
+        }
+      ],
+      "unexpectedChanges": []
+    },
+    {
+      "id": "arsenal-frames",
+      "report": {
+        "path": "production/freeroam-continuation-v264/clan-leader-wrist/reframed-captures/latest-report.json",
+        "bytes": 135713,
+        "sha256": "c129b985e12f7942298c45fc54a01d38f400b9feb79f96fb995bfe9682185089"
+      },
+      "hashesChecked": 848,
+      "acceptedReconciliations": [],
+      "unexpectedChanges": []
+    },
+    {
+      "id": "arsenal-units",
+      "report": {
+        "path": "production/freeroam-continuation-v264/clan-leader-wrist/unit-tests/final-reconciliation.json",
+        "bytes": 13153,
+        "sha256": "1e8057d4b577e90c578886d4a81b6e162f832a78d15a8cb2204f70622177f089"
+      },
+      "hashesChecked": 24,
+      "acceptedReconciliations": [],
+      "unexpectedChanges": []
+    },
+    {
+      "id": "typescript",
+      "report": {
+        "path": "production/freeroam-continuation-v264/verification/typescript-verification.json",
+        "bytes": 237962,
+        "sha256": "6486fe55996331b439b65a7f90c00674c9aabc04bdae567c7741e64f1d6111f3"
+      },
+      "hashesChecked": 2076,
+      "acceptedReconciliations": [],
+      "unexpectedChanges": []
+    },
+    {
+      "id": "eslint",
+      "report": {
+        "path": "production/freeroam-continuation-v264/verification/eslint-verification.json",
+        "bytes": 6316,
+        "sha256": "bba0dd760c40e52a89875288bbffab860e6bfae4784f5584efdf9ebf7b6e8fa2"
+      },
+      "hashesChecked": 36,
+      "acceptedReconciliations": [],
+      "unexpectedChanges": []
+    }
+  ],
+  "finalCaptures": 24,
+  "capturedFiles": [
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/classic.jpg",
+      "bytes": 97547,
+      "sha256": "be5ccc0b2e232ef83a4bf13e2596ccee0fab6ae87dad5764634e56e4329e6d37"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/elder.jpg",
+      "bytes": 98608,
+      "sha256": "6c3188ffbaa0b200d231e662b77e85126ed542313c23a0e53886317ba2b98cbe"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/super.jpg",
+      "bytes": 98599,
+      "sha256": "571f1068ce5242eee0d14a8962ef3b1ddb476a8044e260b0a8f56c6a96cfb0b1"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/feral.jpg",
+      "bytes": 96566,
+      "sha256": "87b6d7f7bcf854c1ec5638e7d5cf9cbdb5679652f2ff645ed8f8544ec72e72d7"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/huntress.jpg",
+      "bytes": 93660,
+      "sha256": "8233af7e62595c5da300ab362e8e60e167590d05ef9a1e23ee472719de05a790"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/young.jpg",
+      "bytes": 87233,
+      "sha256": "9f2296d3b0288a5f9bd6551bd85cf81e3d032f25833e940db8611875f1d761fa"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/series03-bone-crown-lineart.jpg",
+      "bytes": 86035,
+      "sha256": "a177765fc20c3e7b9f7a58bebe89cca9da0f17414bfd58aa97bf6ab35af0835f"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-46-33.943Z/observations-spiked-tail.jpg",
+      "bytes": 92395,
+      "sha256": "0c654203dbee8864d4d519bf6bf6359bbbb713c2f028cc0611e84884bd09d8cf"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/classic-hands.jpg",
+      "bytes": 73612,
+      "sha256": "6d5bbd7cf079eb71cd9e5c86bc4f9b822840fa15a16df2e1e8b75721dcdb6bd1"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/elder-hands.jpg",
+      "bytes": 74029,
+      "sha256": "94682db036dfd60f60d6595bc8a1f73e3af018bb8e982c2a07764a11bb07e3e5"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/super-hands.jpg",
+      "bytes": 70878,
+      "sha256": "fdbd74e6d3c18537cdf8d1f50c359eb801e3cfbb79cac55a6b3e2e003ab94315"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/feral-hands.jpg",
+      "bytes": 72985,
+      "sha256": "2e0eae95945e40429fa941f6976b9de0630829174d3ef40f6ce38deb9d92c9d5"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/huntress-hands.jpg",
+      "bytes": 72219,
+      "sha256": "9cef4c8ad4dc50aaa1a1ecac70f127423cc2f6457e7d1a259645723d12776373"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/young-hands.jpg",
+      "bytes": 68730,
+      "sha256": "7086c35c89235672da80956e010d1d03b72f024d5e0f14a610d4897cd3a6cdfa"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/series03-bone-crown-lineart-hands.jpg",
+      "bytes": 70207,
+      "sha256": "38ca35f6344dc8a5575a7c6a24b5998f7927a03920c27df2b202c77fa458195f"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/carry/browser/attempts/2026-12-10T23-50-53.366Z/observations-spiked-tail-hands.jpg",
+      "bytes": 71791,
+      "sha256": "a8ce1a5ecaee7812cf667b6676397a2ac19ba3236913c1e0d79d7a1ad3701d59"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/canopy-carry/ui/2026-12-10T23-52-17.762Z/01-young-carried.jpg",
+      "bytes": 149715,
+      "sha256": "804348bc643106b76324da3f50b1042904dd901261309286c7a2f606b1fbf377"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/canopy-carry/ui/2026-12-10T23-52-17.762Z/02-young-after-walking.jpg",
+      "bytes": 150282,
+      "sha256": "334bd79becb8b800c8d908110a91d4071c7c5bcc874452c72813b68ffa34b9d7"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/canopy-carry/ui/2026-12-10T23-52-17.762Z/03-young-after-reload.jpg",
+      "bytes": 144648,
+      "sha256": "cc5d877c2b865d6920201fbcd47fe2d5171dabaa154b516b2d2e434906500322"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/canopy-carry/ui/2026-12-10T23-52-17.762Z/04-remounted.jpg",
+      "bytes": 150324,
+      "sha256": "14f248eb39edf8ab45db7e822483558ec91973919e28661f8e256dd3e44c7e4c"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/clan-leader-wrist/browser/attempts/2026-12-10T23-49-30-255Z/classic-idle-1.jpg",
+      "bytes": 149719,
+      "sha256": "047a7d1eb6b8be30c42ce5b86186e7235bd374012ccf903a9274a19a9f4f2540"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/clan-leader-wrist/browser/attempts/2026-12-10T23-49-30-255Z/young-walk--1.jpg",
+      "bytes": 147195,
+      "sha256": "29d269bc0eb7cb5e15da0cbfbbf6e960cd4616b71d8d3f1dd5b40404cd7c9266"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/clan-leader-wrist/reframed-captures/attempts/2026-12-10T23-56-17-326Z/hornhead-life-and-death-climb--1.jpg",
+      "bytes": 140033,
+      "sha256": "0ff32a6c465da77facd9df85bf4705bf78a35fd306a2eaa06de10dbeccf0256d"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/clan-leader-wrist/reframed-captures/attempts/2026-12-10T23-56-17-326Z/spiked-tail-kenner-climb-1.jpg",
+      "bytes": 139762,
+      "sha256": "5a89d18ac3af46f0c4e41aad79bace605a1ef209a58ab44c028b1e62e3b996a5"
+    }
+  ],
+  "unexpectedSourceChanges": [],
+  "typeOnlyProof": {
+    "path": "production/freeroam-continuation-v264/clan-leader-wrist/type-only-reconciliation/report.json",
+    "bytes": 767,
+    "sha256": "c8faa0f41be2222c7c712eb4390cda7e33788bea34312cf701c2286754dcf28f"
+  },
+  "pauseHudProof": {
+    "path": "production/freeroam-continuation-v264/verification/post-unit-display-reconciliation.json",
+    "bytes": 1133,
+    "sha256": "33ac0583f3d21cc1c41ac262915a26602a46384dfae9300e5dff8427a462d003"
+  }
+}

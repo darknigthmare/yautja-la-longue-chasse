@@ -22,6 +22,8 @@ const bundle = await build({
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
     export { defaultSave, normalizeSave } from "./app/game/save.ts";
     export * from "./app/game/hunterOfficialArsenalReferencesV263.ts";
+    export * from "./app/game/hunterOfficialArsenalReferencesV264.ts";
+    export * from "./app/game/hunterClanLeaderTentacleV264.ts";
     export { applyHunterMorphologyProfileV185 } from "./app/game/hunterMorphologyProfilesV185.ts";
     export { applyHunterOfficialVariantV181 } from "./app/game/hunterOfficialVariantsV181.ts";
     export { WEAPONS, WEAPON_BY_ID, HUNT_HONOR_CODE } from "./app/game/data.ts";
@@ -1181,4 +1183,62 @@ test("V263 selected Viper sides and Clan Leader wrist retain their actual modula
       cases++;
     }
   t.diagnostic(`${cases} real modular Hunt/DOM assemblies with a source-specific forearm owner`);
+});
+
+test("V264 Clan Leader right wrist stays anatomical on eight bodies in idle, walk and climb in both facings", t => {
+  let cases = 0;
+  for (const body of ["classic", "elder", "super", "feral", "huntress", "young", "hornhead-life-and-death", "spiked-tail-kenner"])
+    for (const facing of [-1, 1]) for (const pose of ["idle", "walk", "climb"]) for (const phase of [.07, .42]) {
+      const f = fixture("whip", undefined, false, facing), original = m.defaultSave().appearance;
+      const anatomy = body.includes("-") ? m.applyHunterMorphologyProfileV185(original, body) : { ...original, bodyMorphId: body };
+      f.appearance = m.applyHunterOfficialVariantV181(anatomy, m.CLAN_LEADER_TENTACLE_V264.rightReference, m.CLAN_LEADER_TENTACLE_V264.modelId);
+      f.appearance = m.normalizeSave({ ...m.defaultSave(), appearance: f.appearance }).appearance;
+      assert.equal(f.appearance.bodyMorphId, anatomy.bodyMorphId, "normalization retains the tested anatomy");
+      f.loadout.weaponIds = ["whip"]; f.state.player.activeWeaponSlot = 0;
+      f.state.player.climbing = pose === "climb";
+      f.visual = m.producedArsenalVisualFor(f.appearance, "whip");
+      assert.equal(f.visual.registration.wristSide, "right");
+      f.assets.hunterProducedArsenal = { [f.visual.id]: { id: f.visual.id, naturalWidth: f.visual.width, naturalHeight: f.visual.height } };
+      const kit = loadNativeParts(f), frame = m.solveHunterRig({ pose, phase, facing });
+      const target = m.retargetUserHunterRigFrame(f.appearance, frame), canvas = canvasRecorder();
+      if (f.appearance.userVariant) {
+        f.assets.hunterUserVariants = Object.fromEntries(m.userHunterVariantParts(f.appearance).map(part => [part.id, { id: part.id }]));
+        assert.equal(runtime.drawUserHunterInHunt(canvas.context, f.state, f.loadout, f.appearance, f.assets, frame, 1, false), true);
+      } else runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, target, f.appearance);
+      const draws = canvas.draws.filter(draw => kit.parts.some(part => part.src === draw.image.id));
+      assert.equal(draws.length, 7, `${body}:${pose}:${facing}: all seven parts and no duplicate`);
+      assert.equal(canvas.draws.some(draw => draw.image.id === f.visual.id), false);
+      const markup = previewMarkup(f, { rigFrame: target, pose, phase, facing, gauntletOpen: true });
+      for (const part of kit.parts) {
+        const dom = domSourceMatrix(markup, `produced-weapon-whip-${part.id}`, { id: part.src,
+          width: part.sourceRect.width, height: part.sourceRect.height });
+        matrixClose(dom, draws.find(draw => draw.image.id === part.src).matrix, .0005, `${body}:${pose}:${facing}:${part.id}`);
+      }
+      const root = kit.parts.find(part => part.parentId === null);
+      const matrix = m.multiplyAffine(draws.find(draw => draw.image.id === root.src).matrix,
+        { a: 1, b: 0, c: 0, d: 1, e: -root.sourceRect.x, f: -root.sourceRect.y });
+      const owner = m.relativeBoneMatrix(target, bind, "armBackLower");
+      pointClose(point(matrix, f.visual.pivot), point(owner, f.visual.registration.rigPivot), 1e-8, `${body}:${pose}:${facing}: right source socket`);
+      const wrong = point(m.relativeBoneMatrix(target, bind, "armFrontLower"), { x: 205, y: 220 });
+      assert.ok(Math.hypot(point(matrix, f.visual.pivot).x - wrong.x, point(matrix, f.visual.pivot).y - wrong.y) > 10);
+      cases++;
+    }
+  t.diagnostic(`${cases} actual DOM/Canvas assemblies; every source pivot follows the right anatomical forearm`);
+});
+
+test("V264 Clan Leader socket choice preserves melee controls and cannot create a front-arm projectile", () => {
+  const model = m.CLAN_LEADER_TENTACLE_V264.modelId;
+  const profile = m.resolveWeaponModelGameplay("whip", model);
+  assert.equal(profile.rangedPrimary, false); assert.equal(profile.damageMultiplier, .72);
+  assert.equal(profile.reachMultiplier, 1.2); assert.equal(profile.restrainSeconds, 1.05);
+  assert.equal(profile.pullSpeedPx, 190); assert.equal(profile.maxTargetHits, 1);
+  const attack = m.resolveWeaponModelAttack("whip", m.effectiveWeaponStats("whip", 0), 0, model);
+  assert.equal(attack.family, "melee"); assert.equal(attack.projectileRadius, 0);
+  assert.equal(attack.maxTargetHits, 1);
+  for (const side of ["left", "right"]) for (const facing of [-1, 1]) {
+    const appearance = m.applyHunterOfficialVariantV181(m.defaultSave().appearance,
+      side === "right" ? m.CLAN_LEADER_TENTACLE_V264.rightReference : m.CLAN_LEADER_TENTACLE_V264.leftReference, model);
+    const visual = m.producedArsenalVisualFor(appearance, "whip"); assert.equal(visual.muzzle, undefined);
+    assert.equal(runtime.hunterWeaponProjectileOrigin(m.solveHunterRig({ pose: "idle", facing, phase: .42 }), "whip", .2, appearance), null);
+  }
 });

@@ -257,7 +257,7 @@ export interface OpenWorldStateV225 {
   canopyCarryVersion?: 262;
   canopyCarryV262?: CanopyCarryStateV262;
   /** Separate opt-in keeps historical Canopy ground recordings immutable. */
-  canopyFlightVersion?: 262 | 263;
+  canopyFlightVersion?: 262 | 263 | 264;
   canopyFlightV262?: CanopyFlightStateV262;
   /** Opt-in local spaces. Historical recordings never acquire new entrances. */
   instancesVersion?: 241;
@@ -380,7 +380,7 @@ export function travellerPositionV227(id: string, tick: number, context?: WorldC
   return { x: c.x + (g.x - c.x) * (.15 + .7 * k) + 40, y: c.y + (g.y - c.y) * (.15 + .7 * k) };
 }
 const FOOT_STATS = { speed: 130, acceleration: 420, turn: 4.2, collisionResistance: 0, capacity: 30, cooling: 12, energyUse: .05 };
-export function createOpenWorldV225(modelId: string, opts: { canopyFlightVersion?: 262 | 263; canopyCarryVersion?: 262; canopyCarryBackBlockedV262?: boolean; worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; isMount?: boolean; energy?: number; condition?: number; companions?: OpenCompanionV225[]; convoy?: OpenConvoyIdV225; expeditions?: Readonly<Record<string, unknown>>; net?: boolean; mountBond?: number; rulesVersion?: 2; companionMotionVersion?: 246 } = {}): OpenWorldStateV225 {
+export function createOpenWorldV225(modelId: string, opts: { canopyFlightVersion?: 262 | 263 | 264; canopyCarryVersion?: 262; canopyCarryBackBlockedV262?: boolean; worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; isMount?: boolean; energy?: number; condition?: number; companions?: OpenCompanionV225[]; convoy?: OpenConvoyIdV225; expeditions?: Readonly<Record<string, unknown>>; net?: boolean; mountBond?: number; rulesVersion?: 2; companionMotionVersion?: 246 } = {}): OpenWorldStateV225 {
   const start = capitalPlacesForV231(opts).forges;
   const companions = (opts.companions ?? []).slice(0, 3).map((c, i) => {
     const point = { x: start.x - 60 - 50 * i, y: start.y + 40 };
@@ -392,7 +392,7 @@ export function createOpenWorldV225(modelId: string, opts: { canopyFlightVersion
     ...(traversalMobilityEnabledV238(opts) ? { traversalMobilityVersion: 238 as const,
       mobilityV238: { parked: null, footEnergy: modelId === OPEN_FOOT_ID_V227 ? opts.energy ?? 100 : 100, footHeat: 0,
         footOverheated: false, transportDistance: 0, toggleHeld: false } } : {}),
-    ...((opts.canopyFlightVersion === 262 || opts.canopyFlightVersion === 263) && modelId === 'canopy_glider' && !opts.isMount && traversalMobilityEnabledV238(opts)
+    ...((opts.canopyFlightVersion === 262 || opts.canopyFlightVersion === 263 || opts.canopyFlightVersion === 264) && modelId === 'canopy_glider' && !opts.isMount && traversalMobilityEnabledV238(opts)
       ? { canopyFlightVersion: opts.canopyFlightVersion, canopyFlightV262: createCanopyFlightV262() } : {}),
     ...(opts.canopyCarryVersion === 262 && modelId === 'canopy_glider' && !opts.isMount && traversalMobilityEnabledV238(opts)
       ? { canopyCarryVersion: 262 as const, canopyCarryV262: createCanopyCarryV262(!!opts.canopyCarryBackBlockedV262) } : {}),
@@ -909,7 +909,7 @@ function stepLifeV227(s: OpenWorldStateV225, input: MobilityInput, armor: number
 
 // ——— V227 · Sauvegarde de la traversée : ordres compressés, rejoués par le registre ———
 export interface OpenTravelHoundOrderV227 { tick: number; order: HoundOrderIdV147 }
-export interface OpenTravelSetupV227 { canopyFlightVersion?: 262 | 263; canopyCarryVersion?: 262; canopyCarryBackBlockedV262?: boolean; worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number; rulesVersion?: 2; companionMotionVersion?: 246; houndOrders?: OpenTravelHoundOrderV227[] }
+export interface OpenTravelSetupV227 { canopyFlightVersion?: 262 | 263 | 264; canopyCarryVersion?: 262; canopyCarryBackBlockedV262?: boolean; worldVersion?: OpenWorldVersionV231; explorationVersion?: 232; roadNetworkVersion?: 237; traversalMobilityVersion?: 238; instancesVersion?: 241; huntsVersion?: 242; huntsSetupV242?: HuntsSetupV242; huntContentVersion?: 243; huntContentSetupV243?: HuntContentSetupV243; questVersion?: 244 | 245; questSetupV244?: RegionalQuestSetupV244; questSetupV245?: RegionalQuestSetupV245; companions: OpenCompanionV225[]; convoy: OpenConvoyIdV225 | null; expeditions: string[]; net?: boolean; mountBond?: number; rulesVersion?: 2; companionMotionVersion?: 246; houndOrders?: OpenTravelHoundOrderV227[] }
 /** [throttle, steer, flags (1 frein, 2 poussée, 4 agir; bits 3–5 ordre chien), nombre de pas].
  * Existing 0–7 flags are unchanged. Codes 1–4 in bits 3–5 mean recall/track/drive/attack.
  * Bit 6 (64) is the V238 mobility action; bits 7–9 hold V242 combat commands.
@@ -963,7 +963,7 @@ export function validTravelSegmentsV227(v: unknown, setup?: OpenTravelSetupV227)
     ((setup?.questVersion === 244 || setup?.questVersion === 245) ? 3072 : 0) |
     (setup?.worldVersion === 231 && setup.companionMotionVersion === undefined ? COMPANION_RESUME_FLAG_V251 : 0)
     | (setup?.canopyCarryVersion === 262 ? CANOPY_CARRY_FLAG_V262 : 0)
-    | ((setup?.canopyFlightVersion === 262 || setup?.canopyFlightVersion === 263) ? CANOPY_FLIGHT_FLAG_V262 : 0);
+    | ((setup?.canopyFlightVersion === 262 || setup?.canopyFlightVersion === 263 || setup?.canopyFlightVersion === 264) ? CANOPY_FLIGHT_FLAG_V262 : 0);
   for (const seg of v) {
     if (!Array.isArray(seg) || seg.length !== 4 || ![-1, 0, 1].includes(seg[0]) || ![-1, 0, 1].includes(seg[1]) ||
       !Number.isSafeInteger(seg[2]) || seg[2] < 0 || seg[2] > 32767 || (seg[2] & ~allowedFlags) !== 0 ||
@@ -989,7 +989,7 @@ export function replayOpenTravelV227(modelId: string, start: { isMount?: boolean
     s = stepOpenWorldV225(s, { throttle: throttle as -1 | 0 | 1, steer: steer as -1 | 0 | 1, brake: !!(flags & 1), boost: !!(flags & 2), interact: !!(flags & 4),
       ...(flags > 7 ? { houndOrder: TRAVEL_HOUND_ORDERS_V232[(flags >>> 3) & 7] } : {}),
       ...(traversalMobilityEnabledV238(setup) ? { toggleMobility: !!(flags & 64) } : {}),
-      ...((setup.canopyFlightVersion === 262 || setup.canopyFlightVersion === 263) ? { launchCanopyV262: !!(flags & CANOPY_FLIGHT_FLAG_V262) } : {}),
+      ...((setup.canopyFlightVersion === 262 || setup.canopyFlightVersion === 263 || setup.canopyFlightVersion === 264) ? { launchCanopyV262: !!(flags & CANOPY_FLIGHT_FLAG_V262) } : {}),
       ...(setup.canopyCarryVersion === 262 ? { toggleCanopyCarryV262: !!(flags & CANOPY_CARRY_FLAG_V262) } : {}),
       ...(setup.huntsVersion === 242 ? { melee: !!(flags & 128), ranged: !!(flags & 256), dodge: !!(flags & 512) } : {}),
       ...((setup.questVersion === 244 || setup.questVersion === 245) && ((flags >>> 10) & 3) ? { questChoice: ((flags >>> 10) & 3) as 1 | 2 } : {}),
@@ -1006,7 +1006,7 @@ export function validTravelSetupV227(v: unknown): v is OpenTravelSetupV227 {
   if (o.houndOrders !== undefined && (o.rulesVersion !== 2 || !Array.isArray(o.houndOrders) || o.houndOrders.length > 20000 ||
       !o.houndOrders.every((command, index) => command && Number.isSafeInteger(command.tick) && command.tick >= 0 && command.tick <= OPEN_TRAVEL_MAX_TICKS_V227 &&
         HOUND_ORDER_IDS_V147.includes(command.order) && (index === 0 || command.tick >= o.houndOrders![index - 1].tick)))) return false;
-  return (o.canopyFlightVersion === undefined || ((o.canopyFlightVersion === 262 || o.canopyFlightVersion === 263) && traversalMobilityEnabledV238(o))) &&
+  return (o.canopyFlightVersion === undefined || ((o.canopyFlightVersion === 262 || o.canopyFlightVersion === 263 || o.canopyFlightVersion === 264) && traversalMobilityEnabledV238(o))) &&
     (o.canopyCarryVersion === undefined ? o.canopyCarryBackBlockedV262 === undefined
     : o.canopyCarryVersion === 262 && traversalMobilityEnabledV238(o) && typeof o.canopyCarryBackBlockedV262 === "boolean") &&
     (o.companionMotionVersion === undefined || o.companionMotionVersion === 246) &&
