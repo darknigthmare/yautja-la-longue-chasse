@@ -10,7 +10,7 @@ import type {HunterAppearance} from "../types";
 import type {ModularHunterCanvasFrame} from "../HuntCanvas";
 
 export const ISLES_BIOMASK_WORLD_EVENTS_V4 = Object.freeze([
-  "seal-release", "air-release", "detach", "stow", "attach", "connect", "ground-impact", "pickup", "impact",
+  "seal-release", "air-release", "detach", "stow", "attach", "connect", "ground-impact", "pickup", "impact", "ground-damage", "ground-failure",
 ] as const);
 export type IslesBiomaskWorldEventTypeV4 = typeof ISLES_BIOMASK_WORLD_EVENTS_V4[number];
 export interface IslesBiomaskWorldSoundV4 {type:IslesBiomaskWorldEventTypeV4;position:IslesBiomaskPointV1}
@@ -68,7 +68,7 @@ export function islesBiomaskSfxEventV4(session:IslesBiomaskSessionV1,events:read
   for(const event of events) {
     if(!islesBiomaskWorldEventV4(event.type,maskId))continue;
     let position={x:actor.x,y:actor.y+islesBiomaskEmitterHeightV4(event.type,options),z:actor.z};
-    if(event.type==="ground-impact"||event.type==="pickup") {
+    if(event.type==="ground-impact"||event.type==="pickup"||event.type==="ground-damage"||event.type==="ground-failure") {
       if(!Number.isFinite(event.x)||!Number.isFinite(event.y))continue;
       const x=event.x!/ISLES_BIOMASK_PIXELS_PER_METRE_V1,z=event.y!/ISLES_BIOMASK_PIXELS_PER_METRE_V1;
       const point=session.item.mask.ground??session.item.mask.operation?.ground;

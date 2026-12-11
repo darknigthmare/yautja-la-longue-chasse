@@ -9,7 +9,7 @@ import {islesBiomaskSoundDurationV4,islesBiomaskSoundV4,islesBiomaskWorldSfxV4,t
 /** Authored gameplay distances in metres; not measurements of film acoustics.
  * A maximum of four independent, owned one-shots may sound at once. */
 export const ISLES_REMOTE_BIOMASK_AUDIO_LIMITS_V4=Object.freeze({peers:7,sounds:4,nearMeters:2,maximumGain:.7,freshMs:750,
-  ranges:Object.freeze({"seal-release":10,"air-release":12,detach:8,stow:8,attach:10,connect:10,"ground-impact":14,pickup:8,impact:20})});
+  ranges:Object.freeze({"seal-release":10,"air-release":12,detach:8,stow:8,attach:10,connect:10,"ground-impact":14,pickup:8,impact:20,"ground-damage":20,"ground-failure":14})});
 export interface IslesBiomaskAudioChannelV4 {
   play(sound:SceneAudioSound,playback?:SceneAudioPlayback):boolean;
   setSpatial(gain:number,pan:number):void;

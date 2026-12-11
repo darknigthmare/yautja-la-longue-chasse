@@ -10,6 +10,8 @@ import {islesReputationV1, type IslesProfileV1, type IslesReadyWeapon, type Isle
 import type {IslesWorldSiteV1} from "./islesWorldGenV1";
 import {visibleIslesCompanionTargetV268, type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 import { fireIslesEnemyShotV3, islesShotTargetV3, ISLES_HUMAN_MUZZLE_HEIGHT_V3, type IslesShotContactV3 } from "./islesShotContactV3";
+import type { IslesGroundMaskSurfaceV5 } from "./islesGroundMaskGeometryV5";
+import type { IslesGroundMaskShotContactV5 } from "./islesShotContactV3";
 
 interface HumanRules { label: string; model: string; armed: boolean; specialist?: boolean; health: number; damage?: number; range?: number; fireSeconds?: number; accuracy?: number; speed: number; thermal?: boolean; color: string }
 interface AnimalRules { label: string; model: string; health: number; damage: number; speed: number; temper: "charge-when-hurt" | "hunter" | "ambush" | "tracker"; aggroRange: number }
@@ -85,6 +87,8 @@ export interface FreeHuntInputV1 extends IslesMoveInputV1 { useReadyWeapon?: boo
 export interface FreeHuntStateV1 {
   /** Raw incoming damage; only real local-player shot rays supply a contact. */
   mitigateDamageV268?: (amount:number,attackerId?:string,contactV3?:IslesShotContactV3)=>number;
+  groundBiomaskV5?: () => IslesGroundMaskSurfaceV5 | null;
+  damageGroundBiomaskV5?: (amount: number, contact: IslesGroundMaskShotContactV5) => void;
   supportTargetsV268?: readonly IslesCompanionTargetV268[];
   damageSupportV268?: (id:string,amount:number)=>void;
   thermalVisibilityV268?:number;
@@ -537,7 +541,8 @@ function stepNpcs(state: FreeHuntStateV1, world: FreeHuntWorldV1, rules: FreeHun
             else {
               const shot = fireIslesEnemyShotV3({ map, sourceId: npc.id,
                 origin: { x: npc.x, y: heightAtV1(map, ...tileAtV1(map, npc.x, npc.z)) + ISLES_HUMAN_MUZZLE_HEIGHT_V3, z: npc.z },
-                target: islesShotTargetV3(a), range, accuracy: chance, roll, cover: { shrubHeight: rules.perception.bushCover } });
+                target: islesShotTargetV3(a), groundBiomaskV5: state.groundBiomaskV5?.(), range, accuracy: chance, roll, cover: { shrubHeight: rules.perception.bushCover } });
+              if (shot.groundContactV5) state.damageGroundBiomaskV5?.(damage,shot.groundContactV5);
               if (shot.contact) hurtPlayer(state, damage, (npc.name ?? human.label) + " tire",npc.id,shot.contact);
             }
           } else if (d > range * 0.8) { plan(map, npc, target, "chase:" + Math.round(target.x / 6) + ":" + Math.round(target.z / 6)); npc.running = true; walk(map, npc, human.speed * 1.2, dt, target); }

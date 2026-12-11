@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=1200",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/biomaskGroundAttacksV5.ts",
+    "app/game/biomaskDamageSurfaceV5.ts",
+    "app/game/biomaskPresentationV1.ts",
+    "tests/biomask-damage-surface-v5.test.mjs",
+    "tests/biomask-ground-attacks-v5.test.mjs",
+    "tests/browser/biomask-damage-surface-v5.fixture.ts",
+    "tests/browser/isles-biomask-ground-v5.fixture.tsx",
+    "scripts/qa-biomask-damage-surface-v5.mjs",
+    "scripts/qa-isles-biomask-ground-v5.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 2.824,
+  "log": "production/biomask-lifecycle-v5/lint/surface-and-runners.log"
+}

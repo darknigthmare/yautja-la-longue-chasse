@@ -7,6 +7,7 @@ import {
   type BiomaskLifecycleV1,
 } from './systems/biomaskLifecycleV1.ts';
 import { withVisionSignature } from './visionCanvas.ts';
+import { biomaskDamageSurfaceV5, type BiomaskDamageSourceV5 } from './biomaskDamageSurfaceV5.ts';
 
 /** Timings are an original gameplay adaptation. The existing mask texture and
  * its per-anatomy fitting remain authoritative; no new film asset is invented. */
@@ -282,9 +283,28 @@ export function drawBiomaskVaporV1(
 export function drawBiomaskDamageV1(
   context: CanvasRenderingContext2D, matrix: AffineMatrix,
   placement: BiomaskAttachmentV1['placement'], condition: number,
+  source?: BiomaskDamageSourceV5 | null,
 ): void {
   if (!Number.isFinite(condition) || condition >= 75) return;
   const severity = clamp((75 - condition) / 75);
+  if (source !== undefined) {
+    if (![matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f,
+      placement.x, placement.y, placement.width, placement.height].every(Number.isFinite) ||
+      placement.width <= 0 || placement.height <= 0) return;
+    const surface = biomaskDamageSurfaceV5(source, condition);
+    if (!surface) return;
+    withVisionSignature(context, { material: 'metal', heat: .08, electrical: 0, predtech: 0 }, () => {
+      context.save();
+      try {
+        context.transform(matrix.a, matrix.b, matrix.c, matrix.d, matrix.e, matrix.f);
+        context.globalAlpha *= .40 + severity * .45;
+        context.drawImage(surface, placement.x, placement.y, placement.width, placement.height);
+      } finally { context.restore(); }
+    });
+    return;
+  }
+  // Legacy four-argument previews already own their source-atop clipping.
+  // Runtime callers pass an explicit image or null and never enter this path.
   const full = placement.width > 160 || placement.height > 180;
   const p = full ? { x: 112, y: 25, width: 67, height: 68 } : placement;
   withVisionSignature(context, { material: 'metal', heat: .08, electrical: 0, predtech: 0 }, () => {

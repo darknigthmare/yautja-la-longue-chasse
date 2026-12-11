@@ -18,6 +18,8 @@ import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from
 import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
 import {createIslesNativePoolV269} from "./islesNativePoolV269";
 import {createIslesModelCacheV270, createIslesRenderResourcesV270, type IslesResourceScopeV270} from "./islesRenderResourcesV270";
+import { measureBiomaskAlphaBoundsV4, type BiomaskBoundsV4 } from "../biomaskGroundContactV4";
+import { createIslesGroundMaskSurfaceV5, type IslesGroundMaskSurfaceV5 } from "./islesGroundMaskGeometryV5";
 
 export type IslesNativeHunterKitV269 = Pick<IslesHunterLoadoutV268,"appearance"|"loadout"> & Partial<Pick<IslesHunterLoadoutV268,"gauntletVariantId"|"heavyWearV146">>;
 import { sampleYautjaCloakV267, normalizeYautjaEffectsPreferences, yautjaCloakStyleForMaskV267, type YautjaCloakStyleV267, type YautjaCloakRupture } from "../biomaskStealthEffectsV267";
@@ -62,6 +64,9 @@ export interface IslesViewEntityV1 {
   hunterKitKey?:string;
   /** Physical mask canvas is copied from this admitted owner's native painter. */
   biomaskOwnerId?:string;
+  /** Local terrain identity for a measured contact; remote display is not authority. */
+  biomaskWorldV5?:string;
+  biomaskSessionV5?:number;
   houndKit?:{catalogueId:string|null;appearance?:AnimalAppearance};
   cloakProfile?: YautjaCloakStyleV267;
   cloakChangedAt?: number;
@@ -168,6 +173,7 @@ export interface IslesSceneV1 {
   stats(): {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number; lodZones: number; loadedTriangles: number; renderTriangles: number; nightLights: number; hunterReady: boolean; hunterMissing: number; nativeSupportReady:number; nativeSupportMissing:number; houndReady:boolean; nativeRemoteReady:number; nativeRemoteMissing:number; nativePool:ReturnType<ReturnType<typeof createIslesNativePoolV269>["stats"]>; resources:ReturnType<ReturnType<typeof createIslesRenderResourcesV270>["stats"]>};
   hunterVisuals(): {id:string;key:string|null;native:boolean;pose:string|null;maskWorn:boolean|null;maskFlashAt:number|null;cloaked:number;optics:number;opticsTexture:boolean;missing:number;aiming:boolean;facing:number;leapRig:boolean;vocalCue:string|null;vocalAge:number|null}[];
   nativeHunterCapture(id:string):string|null;
+  groundBiomaskSurfaceV5():IslesGroundMaskSurfaceV5|null;
   /** Turns the cut-away off (browser QA compares both renders). */
   setCutaway(enabled: boolean): void;
   /** Turns the distant level of detail off (browser QA measures both). */
@@ -849,7 +855,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
   };
 
   // Entity pool; the dropped mask uses the same native asset in its own fixed billboard.
-  interface Slot { resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
+  interface Slot { resources:IslesResourceScopeV270; attachmentResources?:IslesResourceScopeV270; id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; maskPainter?:ModularPainter; maskCanvas?:HTMLCanvasElement; maskRenderKey?:string; maskAlphaV5?:BiomaskBoundsV4|null; maskSurfaceV5?:IslesGroundMaskSurfaceV5|null; texture?:CanvasTexture; opticsTexture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
   const ownSlot = (slot: Omit<Slot, "resources">): Slot => {
@@ -889,7 +895,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     slot.attachmentResources?.dispose();slot.attachmentResources=undefined;
     slot.texture=undefined;slot.opticsTexture=undefined;slot.modular=undefined;slot.painter=undefined;slot.cloak=undefined;
     if(slot.maskCanvas){slot.maskCanvas.width=1;slot.maskCanvas.height=1;}
-    slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;
+    slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;slot.maskAlphaV5=null;slot.maskSurfaceV5=null;
     for(const child of slot.object.children)child.visible=child!==slot.hunter?.outline;
   };
   const attachPartner=(slot:Slot,entity:IslesViewEntityV1)=>{
@@ -915,10 +921,25 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     const frame={...entity.hunterFrame,visionMode:vision};
     // The object is still when its owner turns or walks. Only its actual state,
     // exact appearance or observer palette can require repainting this copy.
-    const key=JSON.stringify([frame.biomaskV1,vision]);
-    if(slot.maskRenderKey!==key&&painter.renderBiomaskObjectV3(frame,slot.maskCanvas!)){
-      slot.maskRenderKey=key;slot.texture!.needsUpdate=true;
+    const piece=frame.biomaskV1;
+    // The recover gesture moves the hand, not the object before pickup. Its
+    // cursor must not cause another full alpha readback of an unchanged copy.
+    const key=JSON.stringify([piece?.maskId,piece?.condition,piece?.location,piece?.ground,vision]);
+    if(slot.maskRenderKey!==key){
+      slot.maskAlphaV5=null;slot.maskSurfaceV5=null;
+      if(painter.renderBiomaskObjectV3(frame,slot.maskCanvas!)){
+        slot.maskRenderKey=key;slot.texture!.needsUpdate=true;
+        // Read the already transformed native copy only when its pixels change.
+        // A missing/tainted/empty copy provides no fallback contact box.
+        const canvas=slot.maskCanvas!,ctx=canvas.getContext("2d");
+        try{slot.maskAlphaV5=ctx?measureBiomaskAlphaBoundsV4(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height):null;}
+        catch{slot.maskAlphaV5=null;}
+      }
     }
+    slot.maskSurfaceV5=ownerId==="me"&&entity.id==="local-biomask"&&entity.biomaskWorldV5&&frame.biomaskV1?.location==="ground"&&(entity.scale??1)===1
+      ?createIslesGroundMaskSurfaceV5({ownerId,session:entity.biomaskSessionV5??0,maskId:frame.biomaskV1.maskId,world:entity.biomaskWorldV5,
+        ground:{x:entity.x,y:entity.y,z:entity.z},width:slot.maskCanvas!.width,height:slot.maskCanvas!.height,
+        footY:painter.footAnchor.y*slot.maskCanvas!.height,alpha:slot.maskAlphaV5??null}):null;
     slot.frame=entity.hunterFrame;slot.object.rotation.set(0,yaw,0);
     if(slot.modular)setIslesMaterialSignature(slot.modular.material as Material,islesEntityVisionSignatureV268(entity));
   };
@@ -997,7 +1018,7 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     if(slot.mixer){slot.mixer.stopAllAction();slot.mixer.uncacheRoot(slot.mixer.getRoot());}
     slot.attachmentResources?.dispose();slot.resources.dispose();slot.object.clear();
     if(slot.maskCanvas){slot.maskCanvas.width=1;slot.maskCanvas.height=1;}
-    slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;
+    slot.maskCanvas=undefined;slot.maskPainter=undefined;slot.maskRenderKey=undefined;slot.maskAlphaV5=null;slot.maskSurfaceV5=null;
     slot.attachmentResources=undefined;slot.texture=undefined;slot.opticsTexture=undefined;slot.houndSprite=undefined;slot.modular=undefined;
     slot.painter=undefined;slot.cloak=undefined;slot.mixer=undefined;slot.walk=undefined;slot.run=undefined;
   };
@@ -1267,6 +1288,8 @@ if(uIslesCloak>0.001 && uIslesVision<0.5){
     },
     hunterVisuals(){return [...pool.entries()].filter(([,slot])=>slot.kind==="yautja").map(([id,slot])=>({id,key:slot.kitKey??null,native:!!slot.modular,pose:slot.frame?.pose??null,maskWorn:slot.frame?.maskWorn??null,maskFlashAt:slot.frame?.maskFlashAt??null,aiming:!!slot.frame?.aiming,facing:slot.frame?.facing??1,leapRig:!!slot.frame?.rigFrame,cloaked:slot.cloak?.uIslesCloak.value??0,optics:(id==="me"?modularPainter:slot.painter)?.maskOpticsIntensity??0,opticsTexture:!!slot.opticsTexture,missing:slot.painter?.missingAssets.length??(id==="me"?hunterMissing:0),vocalCue:slot.frame?.vocalReceipt?.cue??null,vocalAge:slot.frame?.vocalReceipt?.time()??null}));},
     nativeHunterCapture(id){const slot=pool.get(id),canvas=slot?.maskCanvas??(id==="me"?modularPainter:slot?.painter)?.canvas;return canvas?.toDataURL("image/png")??null;},
+    groundBiomaskSurfaceV5(){const surface=pool.get("local-biomask")?.maskSurfaceV5;return surface?{
+      ...surface,ground:{...surface.ground},bounds:{min:{...surface.bounds.min},max:{...surface.bounds.max}},source:{...surface.source,alpha:{...surface.source.alpha}}}:null;},
     dispose() {
       if(disposed)return;
       disposed = true;

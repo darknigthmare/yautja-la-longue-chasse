@@ -1,0 +1,219 @@
+✔ a ray into the front shell wears the worn item and preserves the existing HP damage (8.930571ms)
+✔ front/rear distinction uses the contact orientation at yaw 0 (2.676609ms)
+✔ front/rear distinction uses the contact orientation at yaw 1.5707963267948966 (1.051633ms)
+✔ front/rear distinction uses the contact orientation at yaw 3.141592653589793 (0.917952ms)
+✔ front/rear distinction uses the contact orientation at yaw -1.5707963267948966 (1.084652ms)
+✔ torso ray changes health without inventing mask wear (0.627805ms)
+✔ legs ray changes health without inventing mask wear (0.480954ms)
+✔ unlocalised damage, companion targets, source mismatches and stale feet cannot hit the local mask (0.75125ms)
+✔ the real dodge and parry windows intercept the shell before the parry is consumed (1.66119ms)
+✔ later contacts in a fatal frame cannot damage a dead hunter or his mask (0.874997ms)
+✔ the actual host distinguishes the breaking hit from a later body hit within the same tick (194.117844ms)
+✔ a disconnected shell still on the face takes wear; carried and ground objects do not (1.083311ms)
+✔ actual Free NPC shots drive condition, failure, physical recovery and confirmed profile round-trip (379.84405ms)
+✔ actual centre-mass Free gunfire retains health damage and leaves the mask intact (0.547403ms)
+✔ Isles uses the real disconnect, detach and boot boundaries without overwriting the selected vision (3.920832ms)
+✔ Feral uses the open profile and has no fabricated air release or 1987 spectrum (0.53195ms)
+✔ paused time and draws cannot advance an Isles mask gesture (0.669517ms)
+✔ the dropped mask keeps one metre-based terrain point and is recovered without an inventory grant (0.744721ms)
+✔ recovery checks distance, elevation and actual scene occlusion again at the pickup marker (0.622698ms)
+✔ interruptions settle the reached ownership instead of reconnecting or duplicating a mask (0.27912ms)
+✔ explicit head impacts break the physically worn object; unlocalised body damage does not (0.536658ms)
+✔ an interrupted forced removal resolves its new terrain elevation instead of retaining an old height (0.232219ms)
+✔ the real Isles profile round trip preserves damage and the terrain of a lost mask (1.42882ms)
+✔ saving mid-gesture settles only the copy and cannot replay a remote pickup after respawn (0.569467ms)
+✔ changing the selected design retains the condition of each existing Isles identity (0.256426ms)
+✔ an Isles future version stays opaque and unavailable without repairing or damaging saved items (0.722978ms)
+✔ an Isles malformed top-level structure stays opaque and unavailable without repairing or damaging saved items (0.17327ms)
+✔ an Isles explicit null stays opaque and unavailable without repairing or damaging saved items (0.099761ms)
+✔ an Isles duplicate identities stays opaque and unavailable without repairing or damaging saved items (0.294794ms)
+✔ an Isles malformed known item stays opaque and unavailable without repairing or damaging saved items (0.22567ms)
+✔ only an absent legacy Isles ledger creates the initially equipped physical item (0.190276ms)
+✔ modular masks keep their actual part identity and an explicitly absent part stays absent (495.831764ms)
+✔ ground presentation maps the same asset into its own billboard without mutating terrain coordinates (0.474494ms)
+✔ native WebGL palettes are heat-based and keep the original electronic palette contract (0.770599ms)
+✔ bounded biomask envelopes retain exact condition, operation and fixed terrain point without shared references (3.406437ms)
+✔ closed network shapes reject owner commands, sources, impossible phases and unbounded numbers (0.863459ms)
+✔ membership, exact appearance, revision and monotonic source clocks reject stale or cross-owner mask packets (2.463598ms)
+✔ gesture interpolation stays between received samples inside one phase and never crosses a disconnect latch alone (1.442662ms)
+✔ pause holds the received simulation phase; a baseline restores ground condition without replaying a gesture (0.938473ms)
+✔ remote native frames carry exact physical state and one owner-bound fixed ground object (1.728272ms)
+✔ old presentation parsers still accept unchanged frames and ignore the additive mask message (7311.929237ms)
+✔ two actual WebSocket clients relay the cycle, late join baseline and reconnect without sharing ownership (2018.217786ms)
+✔ two production realtime clients preserve confirmed phases, late replay and same-id reconnect session boundaries (144.156458ms)
+✔ only explicit public mechanical cues cross the boundary; Feral has no hose release or private HUD audio (13.816766ms)
+✔ real lifecycle events use native rig heights and retain the actual ground point after the pickup cursor disappears (2.823349ms)
+✔ closed, byte-bounded envelopes reject internal sounds, invalid profiles, history, owner IDs and accessors (2.873155ms)
+✔ sender drops unavailable calls and bounds starts while retaining one immediate owner stop (0.595637ms)
+✔ fresh events bind exact identity/session/revision and consume stale, future, foreign or already used sequences (3.978158ms)
+✔ confirmed pause blocks events without consulting interpolated phases; unpause never replays the prior batch (1.530163ms)
+✔ late admission and old physical baselines create no audio history (0.927316ms)
+✔ the dispatcher skips join baselines and never infers an onset from a visual gesture, calibration or duplicate receipt (1.366156ms)
+✔ a later latch does not truncate an already audible air release; each expires at its own source deadline (0.557939ms)
+✔ stereo and attenuation use world metres; a ground impact remains at its contact when the owner moves (0.517859ms)
+✔ blocked autoplay and out-of-range events are consumed, with no deferred playback on unlock or approach (0.403557ms)
+✔ pause, hidden, owner stop, reconnect and disposal cannot cut another owner or resurrect a suspended sound (0.937661ms)
+✔ source pause, stale membership and a backwards observer clock establish silent baselines (0.37875ms)
+✔ peer and simultaneous sound budgets remain bounded without touching a local channel (0.792163ms)
+✔ two actual production WebSocket clients transmit physical cues once, exclude join replay and stop before the75ms state throttle (912.056438ms)
+✔ room coalescing publishes prerequisites before audio and excludes a newly joined seat from a pending event (11.59305ms)
+✔ production Realtime clients carry explicit cues, reject stale source sessions and never reannounce audio to a late peer (130.540799ms)
+✔ the real scene-audio channel crops elapsed synthesis and routes every source through its owned stereo bus to shared effects (1.551886ms)
+✔ departed and superseded native decodes dispose instead of resurrecting a hunter (3.991468ms)
+✔ global decoder bound survives rapid leave and rejoin (0.925192ms)
+✔ a failed native decode stays in fallback until appearance changes (0.743089ms)
+✔ the scene's nine body slots admit seven peers and two companions (0.701035ms)
+✔ equipped wristblades reaches a real target with its shared weapon identity (5.838569ms)
+✔ equipped combistick reaches a real target with its shared weapon identity (1.88668ms)
+✔ equipped plasma-caster reaches a real target with its shared weapon identity (1.483103ms)
+✔ equipped yautja-bow reaches a real target with its shared weapon identity (1.01001ms)
+✔ equipped smart-disc reaches a real target with its shared weapon identity (1.53474ms)
+✔ equipped polearm reaches a real target with its shared weapon identity (1.11619ms)
+✔ equipped sword reaches a real target with its shared weapon identity (1.047743ms)
+✔ equipped heavy-melee reaches a real target with its shared weapon identity (0.974737ms)
+✔ equipped rifle reaches a real target with its shared weapon identity (1.058053ms)
+✔ equipped energy-rifle reaches a real target with its shared weapon identity (1.162791ms)
+✔ equipped spear-gun reaches a real target with its shared weapon identity (0.852563ms)
+✔ equipped shuriken reaches a real target with its shared weapon identity (0.950651ms)
+✔ equipped hook reaches a real target with its shared weapon identity (0.779544ms)
+✔ equipped grappling-hook reaches a real target with its shared weapon identity (0.844201ms)
+✔ equipped whip reaches a real target with its shared weapon identity (0.798322ms)
+✔ equipped wrist-cannon reaches a real target with its shared weapon identity (0.746234ms)
+✖ equipped wrist-gauntlet reaches a real target with its shared weapon identity (6.519434ms)
+✖ equipped wrist-shield reaches a real target with its shared weapon identity (1.232706ms)
+✖ equipped articulated-arm reaches a real target with its shared weapon identity (1.03629ms)
+✖ equipped recon-drone reaches a real target with its shared weapon identity (0.952794ms)
+✔ pause freezes charges, projectiles, defenses, heat, resources and medicomp time (0.648346ms)
+✔ melee hit boxes reject a target behind the hunter, cover, and duplicate damage within one swing (1.280327ms)
+✔ projectiles stop at actual cover and cannot hit a target behind it (0.526663ms)
+✔ smart disc uses bounded steering and returns ammunition to the hunter once recalled (0.864792ms)
+✔ recoverable combistick is picked up once and enables its melee again (2.022394ms)
+✔ medicomp channels, consumes one charge on completion and cancels on walking or damage (0.947747ms)
+✔ parry is consumed by one real hit; dodge has a finite invulnerability window (0.96958ms)
+✔ plasma overheat gates further energy shots and cools during simulation only (17.674758ms)
+✔ netgun and snare cause real restraint; sensor and decoy persist at deployed world positions (0.963941ms)
+✔ charged leap preview agrees with real movement and plants the landing without residual glide (3.116441ms)
+✔ leap requires a clear dry landing inside the map and cannot charge during healing (1.44127ms)
+✔ spectral signatures preserve cold vegetation, warm living bodies and warm wounded humans (0.879895ms)
+✔ shared save appearance and loadout are copied without changing campaign storage or ownership (3.162501ms)
+✔ real inventory upgrades carry through to armor, weapon damage, ammunition and gadget cooldowns (1.170362ms)
+✔ an absent or foreign ship sidecar never grants a companion habitat (0.309887ms)
+✔ controller uses saved button swaps; disconnected controllers and tiny drift cannot move or fire (0.385651ms)
+✔ explicit keyboard remapping replaces the Isles action and clears the old shortcut (0.417779ms)
+✔ real reverse hunt reducer still records surrender faults and rejects ranged duel hits (1.669353ms)
+✔ aiming at an elevated observed target changes the real projectile trajectory (1.154177ms)
+✔ a parried real attacker enables one wristblade riposte and expired opportunities do not persist (1.57447ms)
+✔ advanced techniques retain native projection impulses, execution damage and an aerial rebound (2.830912ms)
+✔ the same emport modifiers change both the leap preview and real landing (1.639598ms)
+✔ subject bridge preserves living downed humans and stops exposing a truly removed corpse (0.746664ms)
+✔ the first intersected head, torso and leg surfaces retain metre-space geometry (3.272577ms)
+✔ distance, an off-body ray and a ray pointing away cannot manufacture a contact (0.401544ms)
+✔ a low real map column hides the torso but allows a ray over it to the head (0.513053ms)
+✔ column traversal checks thin diagonal corners, endpoint tiles and elevated terrain (0.514936ms)
+✔ front and rear head surfaces, including a rotated target, remain distinguishable (0.49178ms)
+✔ unresolved poses and stale snapshots do not claim a head or mutate the live target (0.592202ms)
+✔ seeded aim error resolves geometry, is deterministic and does not roll a headshot after damage (0.441695ms)
+✔ a living-world gunman emits a geometric contact with its unchanged shot damage and cadence (2.413233ms)
+✔ People without supplied pose metadata only emits unresolved body contacts (0.710249ms)
+✔ a shot at a visible companion never becomes a local-player mask contact (0.774686ms)
+✔ melee and dog events do not acquire a fictional hitscan origin or head contact (1.219005ms)
+✔ actual Free NPC shots deliver distinct head and torso contacts through the existing mitigation callback (390.071403ms)
+✔ the existing mitigation owns health independently of the raw physically worn mask contact (1.818638ms)
+✔ the authored Verdant ruin blocks a real Free shot even while the gunman's eyes can see the hunter (0.520023ms)
+✔ Reverse gunfire and the downed pistol use their own explicit muzzle heights (6.821219ms)
+✔ a fatal Reverse shot prevents later shots in the same step from reaching equipment mitigation (3.752268ms)
+✔ an actor turned away still takes head health damage while the normal identifies the rear of the skull (0.380933ms)
+ℹ tests 125
+ℹ suites 0
+ℹ pass 121
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23219.603603
+
+✖ failing tests:
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped wrist-gauntlet reaches a real target with its shared weapon identity (6.519434ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped wrist-shield reaches a real target with its shared weapon identity (1.232706ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped articulated-arm reaches a real target with its shared weapon identity (1.03629ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/isles-parity-v268.test.mjs:38:32
+✖ equipped recon-drone reaches a real target with its shared weapon identity (0.952794ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(hits.every(h=>h.amount>0&&h.weapon===weapon.id))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/isles-parity-v268.test.mjs:53:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

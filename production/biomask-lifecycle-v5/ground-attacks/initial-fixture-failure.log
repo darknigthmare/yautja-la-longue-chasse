@@ -1,0 +1,47 @@
+Native V5 attack asset {"source":"/game/sprites/v62/masks/jungle.png","sha256":"8200cc50718767c07ec461808688a1f3e7135e8e325a71dc16a172a2e29ae709","width":1254,"height":1254}
+✔ real plasma impact applies splash to the exposed shell without touching the hunter body (1003.00518ms)
+✔ real splash is stopped by an intervening cover while the primary impact remains real (5.884379ms)
+✔ real splash is stopped by an intervening solid while the primary impact remains real (3.82615ms)
+✔ partial cover attenuates real splash and an out-of-radius impact leaves the object intact (7.298366ms)
+✔ a direct plasma-caster shell contact applies its direct dose once, without an extra splash dose (3.230523ms)
+✔ a direct energy-rifle shell contact applies its direct dose once, without an extra splash dose (6.630131ms)
+✔ an authored boss area attack affects the object in its real envelope and respects both obstruction paths (11.940807ms)
+✔ real aerial melee input damages the same object once per action and survives a mid-action checkpoint (82.428081ms)
+✖ an earlier body consumes the real aerial target budget before the shell (41.474909ms)
+✔ the real aerial hitbox cannot damage the shell through a cover (37.262387ms)
+✔ the real aerial hitbox cannot damage the shell through a solid (36.259015ms)
+✔ an executed boss melee can contact the shell, while an earlier hunter body keeps primary collision priority (15.309097ms)
+✔ a broken shell stays recoverable and a later area attack cannot follow it across pickup transfer (7.273539ms)
+✔ missing native art and a paused fixed step create neither a phantom target nor a new attack (52.756991ms)
+✔ blast and hitbox contacts use the fitted polygon, reject empty corners and retain the exact pickup guard (3.300289ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9993.981127
+
+✖ failing tests:
+
+test at tests/biomask-ground-attacks-v5.test.mjs:135:1
+✖ an earlier body consumes the real aerial target budget before the shell (41.474909ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  70.96 !== 100
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/tests/biomask-ground-attacks-v5.test.mjs:140:50)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 70.96,
+    expected: 100,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

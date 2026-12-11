@@ -3,6 +3,7 @@
  * It is never inferred from an aggregated damage value or a second headshot roll. */
 import { HUNTER_RIG_BIND_POINTS, HUNTER_RIG_CANVAS } from "../hunterRig";
 import { groundAtV1, heightAtV1, isShrubKindV1, kindAtV1, type IslesMapV1 } from "./islesMapV1";
+import { sweepIslesGroundMaskV5, type IslesGroundMaskContactV5, type IslesGroundMaskSurfaceV5 } from "./islesGroundMaskGeometryV5";
 
 export interface IslesShotPointV3 { x: number; y: number; z: number }
 export type IslesShotZoneV3 = "head" | "torso" | "legs" | "unresolved";
@@ -41,7 +42,11 @@ export interface IslesShotContactV3 {
 export interface IslesShotResultV3 {
   hit: boolean;
   contact: IslesShotContactV3 | null;
-  reason: "hit" | "miss" | "range" | "cover" | "invalid";
+  reason: "hit" | "miss" | "range" | "cover" | "invalid" | "ground-object";
+  groundContactV5?: IslesGroundMaskShotContactV5;
+}
+export interface IslesGroundMaskShotContactV5 extends IslesGroundMaskContactV5 {
+  kind: "hitscan"; sourceId: string; origin: IslesShotPointV3; direction: IslesShotPointV3; range: number;
 }
 export interface IslesShotCoverV3 {
   /** Same vegetation heights as the active rules. No visual mesh is invented. */
@@ -57,6 +62,7 @@ export interface IslesShotInputV3 {
   aimPoint: IslesShotPointV3;
   range: number;
   target: IslesShotTargetV3;
+  groundBiomaskV5?: IslesGroundMaskSurfaceV5 | null;
   cover?: IslesShotCoverV3;
 }
 export interface IslesEnemyShotInputV3 extends Omit<IslesShotInputV3, "aimPoint"> {
@@ -174,6 +180,13 @@ export function resolveIslesShotV3(input: IslesShotInputV3): IslesShotResultV3 {
   for (const volume of target.volumes) {
     const hit = intersect(origin, direction, volume);
     if (hit !== null && hit < distance) { chosen = volume; distance = hit; }
+  }
+  const ground = sweepIslesGroundMaskV5(origin, { x: origin.x + direction.x * range,
+    y: origin.y + direction.y * range, z: origin.z + direction.z * range }, 0, input.groundBiomaskV5, distance / range);
+  if (ground) {
+    if (!islesShotLineClearV3(input.map, origin, ground.point, input.cover)) return noContact("cover");
+    return { hit: false, contact: null, reason: "ground-object", groundContactV5: { ...ground, kind: "hitscan", sourceId: input.sourceId,
+      origin: copy(origin), direction, range } };
   }
   if (!chosen) return noContact("miss");
   if (distance > range + EPS) return noContact("range");

@@ -5,10 +5,11 @@ import { hunterBiomaskIdentityV2 } from "../systems/biomaskIdentityV2";
 import { biomaskLifecycleSfxV1, type BiomaskSfxIdV1 } from "../biomaskPresentationV1";
 import { biomaskVisionModeV1 } from "../biomaskVisionV1";
 import type { VisionMode, VisionRenderMode } from "../visionMaterials";
-import { biomaskOnlineV1, commandBiomaskV1, createBiomaskLifecycleV1, damageBiomaskV1,
+import { biomaskOnlineV1, commandBiomaskV1, createBiomaskLifecycleV1, damageBiomaskV1, damageGroundBiomaskV4,
   interruptBiomaskV1, normalizeBiomaskLifecycleV1, stepBiomaskV1,
   type BiomaskCommandV1, type BiomaskContextV1, type BiomaskEventV1, type BiomaskLifecycleV1,
   type BiomaskReasonV1, type BiomaskResultV1 } from "../systems/biomaskLifecycleV1";
+import type { IslesGroundMaskContactV5 } from "./islesGroundMaskGeometryV5";
 
 /** Native billboard: 512 source pixels span 3.2 world metres. Lifecycle ground
  * coordinates are planar x/z in these units; elevation remains explicit. */
@@ -53,6 +54,14 @@ const record = (value: unknown): value is Record<string, unknown> => !!value && 
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 const worldId = (value: unknown): value is string => typeof value === "string" && value.length > 0 && value.length <= 160;
 const scale = ISLES_BIOMASK_PIXELS_PER_METRE_V1;
+const groundContactSessionsV5 = new WeakMap<IslesBiomaskSessionV1, number>();
+let nextGroundContactSessionV5 = 0;
+/** Runtime lifetime guard. It is not persisted or sent as remote inventory authority. */
+export function islesBiomaskContactSessionV5(session: IslesBiomaskSessionV1): number {
+  let id = groundContactSessionsV5.get(session);
+  if (id === undefined) { id = ++nextGroundContactSessionV5; groundContactSessionsV5.set(session, id); }
+  return id;
+}
 
 export function islesBiomaskIdV1(appearance: HunterAppearance): string | null {
   return hunterBiomaskIdentityV2(appearance);
@@ -135,6 +144,8 @@ function apply(session: IslesBiomaskSessionV1, result: BiomaskResultV1, input: I
   }
   if (result.reason) session.message = REFUSALS[result.reason] ?? "Manipulation du biomask indisponible.";
   else if (result.events.some(event => event.type === "failure")) session.message = "Biomask hors service — retrait d’urgence.";
+  else if (result.events.some(event => event.type === "ground-failure")) session.message = "La coque au sol est cassée ; elle reste récupérable.";
+  else if (result.events.some(event => event.type === "ground-damage")) session.message = `Impact sur la coque au sol · intégrité ${Math.ceil(item.mask.condition)} %.`;
   else if (result.events.some(event => event.type === "pickup")) session.message = item.mask.condition > 0
     ? "Biomask récupéré et rangé. Remets-le pour rétablir les capteurs." : "Biomask cassé récupéré ; son état est conservé.";
   else if (result.events.some(event => event.type === "boot")) session.message = "Biomask verrouillé · capteurs synchronisés.";
@@ -168,6 +179,22 @@ export function damageIslesBiomaskV1(session: IslesBiomaskSessionV1, hit: { amou
   if (!session.item) return refused(session, "absent");
   return apply(session, damageBiomaskV1(session.item.mask,
     { hit: hit.hit, amount: finite(hit.amount) && hit.amount >= 0 ? Math.min(60, hit.amount * 2.5) : hit.amount }, context(session, input)), input);
+}
+
+/** Local collision authority only. A stale native copy, a recovered item, a
+ * different terrain/elevation, or another owner's packet cannot damage a piece.
+ * Ground hits have their own physical cues and never trigger a worn failure. */
+export function damageIslesGroundBiomaskV5(session: IslesBiomaskSessionV1,
+  hit: { amount: number; contact: IslesGroundMaskContactV5 }, input: IslesBiomaskInputV1): IslesBiomaskResultV1 {
+  if (session.unavailable) return refused(session, "ledger-unavailable");
+  if (input.paused) return refused(session, "paused");
+  if (!session.item) return refused(session, "absent");
+  const { contact } = hit, item = session.item, ground = item.mask.ground;
+  if (contact.version !== 5 || contact.ownerId !== "me" || contact.session !== islesBiomaskContactSessionV5(session) || contact.maskId !== item.mask.maskId) return refused(session, "unavailable");
+  if (contact.world !== session.world || item.world !== session.world) return refused(session, "other-world");
+  if (!ground || item.mask.location !== "ground") return refused(session, "not-on-ground");
+  if (contact.ground.x !== ground.x / scale || contact.ground.z !== ground.y / scale || contact.ground.y !== item.elevation) return refused(session, "invalid-position");
+  return apply(session, damageGroundBiomaskV4(item.mask, { amount: hit.amount, maskId: contact.maskId, ground }), input);
 }
 
 /** Save a settled copy without advancing the live simulation. A re-opened Isles

@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-11T08:52:00.534562+00:00",
+  "head": "37ffd25699eb3b4a29ef3971822e6f19f207a86b",
+  "node": "v24.24.0",
+  "note": "Reconstructed from unchanged raw logs after the browser runner replaced the initial report path. All twelve product files remain frozen; no raw result was edited.",
+  "environment": {
+    "nodeHeapMiB": 768,
+    "GOMAXPROCS": 2,
+    "GOMEMLIMIT": "256MiB",
+    "testConcurrency": 1
+  },
+  "targeted": {
+    "exitCode": 0,
+    "command": [
+      "node",
+      "--max-old-space-size=768",
+      "--test",
+      "--test-concurrency=1",
+      "tests/isles-ground-biomask-v5.test.mjs"
+    ],
+    "log": "tests.log",
+    "tests": 23,
+    "pass": 23,
+    "fail": 0,
+    "durationMs": 1514.778952
+  },
+  "regressions": {
+    "exitCode": 1,
+    "command": [
+      "node",
+      "--max-old-space-size=768",
+      "--test",
+      "--test-concurrency=1",
+      "tests/isles-shot-contact-v3.test.mjs",
+      "tests/isles-biomask-combat-v3.test.mjs",
+      "tests/isles-biomask-lifecycle-v1.test.mjs",
+      "tests/isles-parity-v268.test.mjs",
+      "tests/isles-biomask-sfx-v4.test.mjs",
+      "tests/isles-biomask-network-v3.test.mjs",
+      "tests/isles-native-pool-v269.test.ts"
+    ],
+    "log": "regressions.log",
+    "tests": 125,
+    "pass": 121,
+    "fail": 4,
+    "durationMs": 23219.603603,
+    "preexistingFailures": [
+      "equipped wrist-gauntlet reaches a real target with its shared weapon identity",
+      "equipped wrist-shield reaches a real target with its shared weapon identity",
+      "equipped articulated-arm reaches a real target with its shared weapon identity",
+      "equipped recon-drone reaches a real target with its shared weapon identity"
+    ],
+    "baselineProof": {
+      "log": "head-baseline.log",
+      "source": "git show HEAD:app/game/isles/islesEquipmentV268.ts",
+      "sourceSha256": "dbd478b4c1c4f5cd35edc223ebcaedaa5ef4a304fec6124b93c68b753df8d9c1",
+      "finding": "The same four assertions fail on the exact HEAD equipment module. All four utility equipment selections use the existing wristblades melee fallback for 22 damage. No runtime change or test relaxation was applied."
+    }
+  },
+  "lint": {
+    "exitCode": 0,
+    "status": "PASS",
+    "heapMiB": 1500,
+    "log": "lint.log",
+    "files": [
+      "app/game/isles/islesGroundMaskGeometryV5.ts",
+      "app/game/isles/islesLocalGroundMaskAudioV5.ts",
+      "app/game/isles/islesBiomaskV1.ts",
+      "app/game/isles/islesBiomaskSfxV4.ts",
+      "app/game/isles/islesEquipmentV268.ts",
+      "app/game/isles/islesFreeHuntV1.ts",
+      "app/game/isles/islesPeopleV1.ts",
+      "app/game/isles/islesRemoteBiomaskAudioV4.ts",
+      "app/game/isles/islesReverseHuntV1.ts",
+      "app/game/isles/islesSceneV1.ts",
+      "app/game/isles/islesShotContactV3.ts",
+      "tests/isles-ground-biomask-v5.test.mjs",
+      "tests/isles-biomask-sfx-v4.test.mjs",
+      "tests/helpers/isles-shot-runtime-v3.mjs"
+    ],
+    "diagnostics": 0,
+    "note": "The large host remains in the root TypeScript/lint gates; this completed pass includes all 11 Isles modules and 3 test/helper sources."
+  },
+  "productSourceSha256": {
+    "app/game/IslesModeV1.tsx": "42f000f1fab697eeb138c065d062266c96cd92a158cfa9beb6cd6fb5030f9562",
+    "app/game/isles/islesGroundMaskGeometryV5.ts": "47c587008e42cecacfd0286ba98371043c46375377926976ff61464c5a90f404",
+    "app/game/isles/islesLocalGroundMaskAudioV5.ts": "af24c63f6b3eb26328d74550d0aa9ba59265e8fd665ad8399531007d7ed869ed",
+    "app/game/isles/islesBiomaskV1.ts": "8b25b4cb3d8d40c3c293fbecfd9810b875bdf9a17f4eabbe797faa4a3ce639ac",
+    "app/game/isles/islesBiomaskSfxV4.ts": "b7bd52ed31aca7b5507dbb3b022ad91137a7b054b8ce9346e8ccd9d91a0f5e1d",
+    "app/game/isles/islesEquipmentV268.ts": "12e98e7e18e8c77a53d112e281e7a2b097e7dc16949121da3a0938267ab9be8b",
+    "app/game/isles/islesFreeHuntV1.ts": "6337bbaff7a72871762c38a61245d929a97f341ebc32df19b9fd71e46af32c00",
+    "app/game/isles/islesPeopleV1.ts": "a37deb558043f8f63fa8efc07a2a1d6e36f96feef0284bd4a00774c8c59a255a",
+    "app/game/isles/islesRemoteBiomaskAudioV4.ts": "d727267d90582053f744f6a01818c9e582efcf85bd9b2bd1559f52732c2fe41c",
+    "app/game/isles/islesReverseHuntV1.ts": "d2e4cf07914674005a04111fcf8c633d4cf0e7e7b37948062baa65bc274b15d0",
+    "app/game/isles/islesSceneV1.ts": "725aa7cbdd07ec50aa03ba4277ee63f594216f7e2af1bbe847a8b2e0dd8ea80a",
+    "app/game/isles/islesShotContactV3.ts": "02032044fadeae394915f0b76aa59ebbbbdc2f4519dde496d4f6ad362c2c556e"
+  },
+  "testSourceSha256": {
+    "tests/isles-ground-biomask-v5.test.mjs": "4d08ffa1d61d14a2af52f4e41d8060ca25a1c7b481fcf45f2c1ddee6cb1d935b",
+    "tests/isles-biomask-sfx-v4.test.mjs": "f2f96ea373c972eab380caf12df68306744e9056ca4affc1ad2a73bcf2dc23e0",
+    "tests/helpers/isles-shot-runtime-v3.mjs": "5682d1717a6159fbc0a0af8f8d14a60c31f2a20e7a4ddbd1237d66bd61b3e436"
+  },
+  "productMtimeAtOrBeforeTargetedLog": {
+    "app/game/IslesModeV1.tsx": true,
+    "app/game/isles/islesGroundMaskGeometryV5.ts": true,
+    "app/game/isles/islesLocalGroundMaskAudioV5.ts": true,
+    "app/game/isles/islesBiomaskV1.ts": true,
+    "app/game/isles/islesBiomaskSfxV4.ts": true,
+    "app/game/isles/islesEquipmentV268.ts": true,
+    "app/game/isles/islesFreeHuntV1.ts": true,
+    "app/game/isles/islesPeopleV1.ts": true,
+    "app/game/isles/islesRemoteBiomaskAudioV4.ts": true,
+    "app/game/isles/islesReverseHuntV1.ts": true,
+    "app/game/isles/islesSceneV1.ts": true,
+    "app/game/isles/islesShotContactV3.ts": true
+  },
+  "scope": "Executed production geometry/reducer/NPCFree/NPCReverse/People/arsenal/audio adapters and AST-extracted host callbacks in Node. Geometry tests use explicit small alpha fixtures; actual native canvas and WebAudio browser observation belong to the separate root browser report.",
+  "limits": [
+    "No cinematic 1:1 validation.",
+    "Measured camera-invariant 2.5D alpha-envelope box, not a reconstructed 3D helmet or per-pixel holes.",
+    "No inferred ground impact from direct-damage NPC bites/duel/partner contracts, Reverse trap trigger radius, or terminal self-destruct.",
+    "Four legacy arsenal identity assertions remain failing on unchanged HEAD behavior.",
+    "An initial grouped lint including the large host exhausted 768 MiB. The subsequent 14-file pass excludes the host, completes under 1500 MiB and reports no diagnostics. Host validation is recorded by root separately."
+  ],
+  "logs": {
+    "head-baseline.log": {
+      "bytes": 1116,
+      "sha256": "868c01e5675cb5ccbfc06bee3e8164f2abba9560c3271fd042a623da08b698a7"
+    },
+    "lint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-oom.log": {
+      "bytes": 850,
+      "sha256": "c10c523cf6e44277eef690610c9e17e2e906c916a079f98335d11c36fd2265f1"
+    },
+    "initial-tests.log": {
+      "bytes": 2157,
+      "sha256": "a854cd436829ed73d006c7a659a7c865a8f3166f1e0b5516e5493b9f7496f29e"
+    },
+    "tests.log": {
+      "bytes": 2561,
+      "sha256": "88b4a0fd8dbdaf033760c5c2c738855c0a0f2a4f89f922d82b532e6d5f865f0f"
+    },
+    "regressions.log": {
+      "bytes": 17016,
+      "sha256": "11d4578e97c1045a29ce01ddd9c8b43db646d533347de84863af4e9e80c3cbab"
+    }
+  },
+  "lintAttempts": [
+    {
+      "exitCode": 134,
+      "status": "INCONCLUSIVE_HEAP_LIMIT",
+      "heapMiB": 768,
+      "log": "lint-oom.log",
+      "files": [
+        "app/game/IslesModeV1.tsx",
+        "app/game/isles/islesGroundMaskGeometryV5.ts",
+        "app/game/isles/islesLocalGroundMaskAudioV5.ts",
+        "app/game/isles/islesBiomaskV1.ts",
+        "app/game/isles/islesBiomaskSfxV4.ts",
+        "app/game/isles/islesEquipmentV268.ts",
+        "app/game/isles/islesFreeHuntV1.ts",
+        "app/game/isles/islesPeopleV1.ts",
+        "app/game/isles/islesRemoteBiomaskAudioV4.ts",
+        "app/game/isles/islesReverseHuntV1.ts",
+        "app/game/isles/islesSceneV1.ts",
+        "app/game/isles/islesShotContactV3.ts",
+        "tests/isles-ground-biomask-v5.test.mjs",
+        "tests/isles-biomask-sfx-v4.test.mjs",
+        "tests/helpers/isles-shot-runtime-v3.mjs"
+      ]
+    }
+  ],
+  "browserProof": {
+    "report": "../isles-ground-final/verification.json",
+    "owner": "root",
+    "status": "PASS",
+    "checks": 8,
+    "note": "Separate actual Chromium/native-assets/WebAudio proof. The first attempt remains in ../isles-ground with its population-isolation failure.",
+    "productSourceAgreement": {
+      "matched": [
+        "app/game/IslesModeV1.tsx",
+        "app/game/isles/islesGroundMaskGeometryV5.ts",
+        "app/game/isles/islesLocalGroundMaskAudioV5.ts",
+        "app/game/isles/islesBiomaskV1.ts",
+        "app/game/isles/islesBiomaskSfxV4.ts",
+        "app/game/isles/islesEquipmentV268.ts",
+        "app/game/isles/islesFreeHuntV1.ts",
+        "app/game/isles/islesPeopleV1.ts",
+        "app/game/isles/islesRemoteBiomaskAudioV4.ts",
+        "app/game/isles/islesReverseHuntV1.ts",
+        "app/game/isles/islesSceneV1.ts",
+        "app/game/isles/islesShotContactV3.ts"
+      ],
+      "missing": [],
+      "different": []
+    }
+  }
+}

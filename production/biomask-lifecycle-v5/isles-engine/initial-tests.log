@@ -1,0 +1,27 @@
+✔ the measured alpha offset around x192 is retained in a fixed envelope, independent of view yaw (2.849339ms)
+✔ missing, empty, unreadable-size or invalid alpha cannot create a mask collider (0.480924ms)
+✔ the first ray contact is on the measured box and ties remain with an earlier solid (0.414314ms)
+✔ the real projectile radius keeps rounded corners, without an inflated square hit (0.333833ms)
+✔ hitscan chooses the ground piece before the body, while a body in front retains health contact (2.786195ms)
+✔ the actual crossed terrain column and range can reject a potential ground contact (3.020508ms)
+✔ ground damage reuses lifecycle condition, cues and broken recoverability without emergency removal (2.115986ms)
+✔ owner, session, identity, terrain and elevation prevent stale or foreign contacts (0.649888ms)
+✔ pause and the real pickup boundary invalidate damage without healing or duplication (0.369807ms)
+✔ real Free NPC fire damages the dropped mask once per shot and leaves hunter health intact (482.604471ms)
+✔ the actual rifle launch, flight and range hit the ground piece once using the authored projectile radius (8.530143ms)
+✔ earlier body and terrain contacts stop a single-hit round before a mask behind them (1.73373ms)
+✔ a charged plasma splash uses nearest measured surface, avoids direct+splash duplication, and respects cover (2.648407ms)
+✔ the real active melee window reaches the surface once; rear, out-of-reach and covered pieces are excluded (3.130583ms)
+✔ pause, absent alpha and harmless gear cannot damage a ground piece (1.120928ms)
+✔ returning and recoverable weapons keep their actual recovery after striking the piece (1.490083ms)
+✔ ground events retain the terrain anchor and only the explicit physical cues cross the audio protocol (1.976736ms)
+✔ local object impacts use bounded spatial channels, immediate stop, and no unlock replay (1.268039ms)
+✔ the real host receiver rejects paused/dead/stale frames and records only successful local contacts (190.74035ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2346.417244

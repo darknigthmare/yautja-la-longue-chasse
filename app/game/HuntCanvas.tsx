@@ -21,6 +21,8 @@ import { sampleBiomaskPresentationV1, solveBiomaskRigV1, biomaskObjectMatrixV1, 
 import { biomaskLimbClipV1 } from "./biomaskLimbClipV1";
 import { createBiomaskGroundColliderV4, measureBiomaskAlphaBoundsV4, placeBiomaskAlphaBoundsV4,
   sweepBiomaskGroundV4, type BiomaskBoundsV4, type BiomaskGroundColliderV4 } from "./biomaskGroundContactV4";
+import { biomaskGroundRadialContactV5, biomaskGroundRectContactV5,
+  type BiomaskGroundAttackContactV5 } from "./biomaskGroundAttacksV5";
 import { createVisionCanvasContext, withVisionSignature, unwrapVisionCanvasContext, markVisionImageImmutable, markVisionProcessed, currentCanvasVision } from "./visionCanvas";
 import { registeredHunterVisionPartV269, userHunterSlotVisionV269, withHunterVisionSignalsV269, withHunterVisionPartV269, type HunterVisionPartV269, type HunterVisionSignalsV269 } from "./hunterVisionV269";
 import type { YautjaFaceIntentV269 } from "./facialMixerV269";
@@ -6965,6 +6967,7 @@ function drawHuntBiomaskObjectV1(context: CanvasRenderingContext2D, state: GameS
   const attachment = hunterBiomaskAttachmentV1(appearance, frame);
   const layer = normalizeUserHunterVariant(appearance.userVariant)
     ? userHunterVariantLayers(appearance, frame, true).find(entry => entry.part.slot === "mask") : undefined;
+  const maskImage = layer ? assets.hunterUserVariants[layer.part.id] : appearance.biomaskId ? assets.hunterMask : null;
   if (layer) {
     const image = assets.hunterUserVariants[layer.part.id];
     if (image) withHunterVisionPartV269(context, "biomask", () =>
@@ -6977,7 +6980,8 @@ function drawHuntBiomaskObjectV1(context: CanvasRenderingContext2D, state: GameS
         channel: "biomask", piece: "biomask" }, decalZone: "biomask" });
     drawMarksV146(context, frame, appearance, "biomask", attachment.placement, matrix);
   }
-  drawBiomaskDamageV1(context, matrix, attachment.placement, state.player.biomaskV1?.condition ?? 100);
+  drawBiomaskDamageV1(context, matrix, attachment.placement, state.player.biomaskV1?.condition ?? 100,
+    maskImage ? { image: maskImage } : null);
 }
 
 function huntGroundBiomaskFrameV4(state: GameState, appearance: HunterAppearance): HunterRigFrame {
@@ -7021,6 +7025,36 @@ function huntGroundBiomaskColliderV4(state: GameState, assets?: AssetBank): Biom
   const alpha = huntBiomaskSourceBoundsV4(image);
   return createBiomaskGroundColliderV4(frame, mask, attachment, alpha
     ? placeBiomaskAlphaBoundsV4(alpha, image.naturalWidth, image.naturalHeight, attachment.placement) : null);
+}
+
+/** All attack families use the lifecycle's exact identity/ground transfer guard.
+ * It keeps a broken shell physical and never damages the owner's body. */
+function hitHuntGroundBiomaskV5(state: GameState, contact: BiomaskGroundAttackContactV5 | null, amount: number): boolean {
+  const mask = state.player.biomaskV1;
+  if (!mask || !contact || !Number.isFinite(amount) || amount <= 0) return false;
+  const damaged = damageGroundBiomaskV4(mask, { amount, maskId: contact.maskId, ground: contact.ground });
+  if (!damaged.accepted) return false;
+  applyHunterBiomaskResultV1(state, damaged);
+  return true;
+}
+
+function huntGroundBiomaskOcclusionV5(state: GameState, origin: RigPoint, contact: BiomaskGroundAttackContactV5): number {
+  return huntStructuralBarrierV94(origin, contact.point, state.world.platforms) ? Infinity :
+    calculateLineOfSightOcclusion(origin, contact.point, state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)));
+}
+
+/** Enemy melee already owns one primary target. A nearer piece can intercept
+ * that executed strike; an earlier body or exact tie retains its normal hit. */
+function strikeHuntGroundBiomaskBeforeBodyV5(state: GameState, origin: RigPoint,
+  contact: BiomaskGroundAttackContactV5 | null, amount: number, facing: -1 | 1,
+  body: BiomaskBoundsV4 | null): boolean {
+  if (!contact || (contact.point.x - origin.x) * facing < 0 || huntGroundBiomaskOcclusionV5(state, origin, contact) >= .5) return false;
+  if (body) {
+    const bodyPoint = { x: clamp(origin.x, body.x, body.x + body.width), y: clamp(origin.y, body.y, body.y + body.height) };
+    if (distance(origin, bodyPoint) <= contact.distance ||
+        sweptProjectileImpactTime(origin, contact.point, 0, body) !== null) return false;
+  }
+  return hitHuntGroundBiomaskV5(state, contact, amount);
 }
 
 function drawHuntGroundBiomaskV1(context: CanvasRenderingContext2D, state: GameState,
@@ -7078,7 +7112,8 @@ function drawUserHunterInHunt(
   };
   const events: { z: number; draw: () => void }[] = layers.map(layer => ({ z: layer.part.z,
     draw: () => { drawLayer(layer);
-      if (layer.part.slot === "mask") drawBiomaskDamageV1(context, layer.matrix, layer.part.placement, state.player.biomaskV1?.condition ?? 100);
+      if (layer.part.slot === "mask") drawBiomaskDamageV1(context, layer.matrix, layer.part.placement, state.player.biomaskV1?.condition ?? 100,
+        assets.hunterUserVariants[layer.part.id] ? { image: assets.hunterUserVariants[layer.part.id]! } : null);
     } }));
   const add = (z: number, draw: () => void) => events.push({ z, draw });
   if (maskPresentation) {
@@ -7646,7 +7681,8 @@ function drawHunterLayeredParts(
   }, 2);
   for (const attachment of headAttachments.sort((a, b) => a.depth - b.depth || a.tieOrder - b.tieOrder)) attachment.draw();
   if (hunterBiomaskWornV1(player)) drawBiomaskDamageV1(context,
-    multiplyAffine(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head"), maskFit.matrix), maskFit.placement, player.biomaskV1?.condition ?? 100);
+    multiplyAffine(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head"), maskFit.matrix), maskFit.placement, player.biomaskV1?.condition ?? 100,
+    assets.hunterMask ? { image: assets.hunterMask } : null);
   if (maskPresentation) {
     drawBiomaskVaporV1(context, frame, maskPresentation);
     if (maskPresentation.drawCarried) {
@@ -11994,6 +12030,7 @@ function updatePlayerMeleeCombat(
   mission: MissionDefinition,
   delta: number,
   cancelled: boolean,
+  assets?: AssetBank,
 ): void {
   const player = state.player;
   if (cancelled) {
@@ -12077,8 +12114,27 @@ function updatePlayerMeleeCombat(
       return left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
     });
 
+  const meleeOrigin = { x: playerCenterX, y: player.y + player.height / 2 };
+  const groundContact = biomaskGroundRectContactV5(meleeOrigin, hitbox, huntGroundBiomaskColliderV4(state, assets));
+  const groundTargetId = groundContact ? `ground-biomask:${groundContact.maskId}` : "";
+  let groundDistance = groundContact ? Math.abs(groundContact.point.x - playerCenterX) : Infinity;
+  if (groundContact) {
+    for (const enemy of targets) if (sweptProjectileImpactTime(meleeOrigin, groundContact.point, 0, enemy) !== null)
+      groundDistance = Math.max(groundDistance, Math.abs(enemy.x + enemy.width / 2 - playerCenterX));
+  }
   let connected = false;
+  const strikeGroundBefore = (beforeDistance: number) => {
+    if (!groundContact || groundDistance >= beforeDistance || !canHuntMeleeHitTarget(player.melee, groundTargetId) ||
+        huntGroundBiomaskOcclusionV5(state, meleeOrigin, groundContact) >= .5) return;
+    if (hitHuntGroundBiomaskV5(state, groundContact, attack.damage)) {
+      player.melee = registerHuntMeleeTargetHit(player.melee, groundTargetId);
+      connected = true;
+    }
+  };
   for (const enemy of targets) {
+    // Keep the existing body ordering and exact-tie priority. The shell shares
+    // the same per-action hit ledger and target budget, including at zero.
+    strikeGroundBefore(Math.abs(enemy.x + enemy.width / 2 - playerCenterX));
     if (!canHuntMeleeHitTarget(player.melee, enemy.id)) break;
     connected = true;
     const resolvedDamage = attack.isExecution
@@ -12125,6 +12181,7 @@ function updatePlayerMeleeCombat(
         player.melee.profile.modelId);
     }
   }
+  strikeGroundBefore(Infinity);
   if (connected && attack.kind === "aerial") {
     player.velocityY = Math.min(player.velocityY, -285);
     player.aerialBoostUsed = false;
@@ -13735,6 +13792,7 @@ function updatePlayer(
   input: InputHub,
   delta: number,
   finish: (result: MissionResult) => void,
+  assets?: AssetBank,
 ): void {
   const player = state.player;
   updateHunterBiomaskV1(state, input, delta);
@@ -14029,7 +14087,7 @@ function updatePlayer(
       ? 0 : frame.speedMultiplier;
     mountAxisV1 = frame.blockedDirection !== 0 ? 0 : frame.chargeDirection;
   }
-  updatePlayerMeleeCombat(state, mission, delta, actionLocked);
+  updatePlayerMeleeCombat(state, mission, delta, actionLocked, assets);
 
   state.fieldLoadV112 = huntFieldLoadV112(state);
   const fieldLoad = state.fieldLoadV112;
@@ -14627,7 +14685,7 @@ function perceivesIncomingProjectileV19(
 /** A transferred marine body stays in its real hosted water strip. Native
  * depth and 3D steering are projected into a shallow capture approach; it
  * never receives walking motion or an invented land attack. */
-function updateAquaticReserveCaptureV2(state: GameState, enemy: EnemyState, mission: MissionDefinition, delta: number): void {
+function updateAquaticReserveCaptureV2(state: GameState, enemy: EnemyState, mission: MissionDefinition, delta: number, assets?: AssetBank): void {
   const water = state.customLevel?.terrain?.waters?.[0];
   if (!water) return;
   const left = water.x + 12, right = water.x + water.width - enemy.width - 12;
@@ -14654,8 +14712,12 @@ function updateAquaticReserveCaptureV2(state: GameState, enemy: EnemyState, miss
     request: !harmless && hunterInWater && range < reach ? regularEnemyAttackRequest(enemy, REGULAR_MELEE_ATTACK_ID) : null });
   enemy.attackCooldown = step.state.cooldownSeconds; enemy.telegraph = step.state.telegraphSeconds;
   enemy.pendingAttackId = step.state.pendingAttackId;
-  if (step.executedAttackId && hunterInWater && range < reach && !resolvePlayerMeleeParry(state, enemy))
-    hurtPlayer(state, enemy.damage, mission, selfX);
+  if (step.executedAttackId && hunterInWater && range < reach) {
+    const origin = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+    const contact = biomaskGroundRadialContactV5(origin, reach, huntGroundBiomaskColliderV4(state, assets));
+    if (!strikeHuntGroundBiomaskBeforeBodyV5(state, origin, contact, enemy.damage, enemy.facing, state.player) &&
+        !resolvePlayerMeleeParry(state, enemy)) hurtPlayer(state, enemy.damage, mission, selfX);
+  }
 }
 
 function updateRegularEnemy(
@@ -14663,6 +14725,7 @@ function updateRegularEnemy(
   enemy: EnemyState,
   mission: MissionDefinition,
   delta: number,
+  assets?: AssetBank,
 ): void {
   if (!enemy.active) {
     if (
@@ -14689,7 +14752,7 @@ function updateRegularEnemy(
   }
   const captureProfile = state.reserveCaptureV2?.config.actorId === enemy.id
     ? reserveCaptureDefinitionV2(state.reserveCaptureV2.config.profileSource, state.reserveCaptureV2.config.profileDefinitionId) : null;
-  if (captureProfile?.sourcePhysical.waterOnly) { updateAquaticReserveCaptureV2(state, enemy, mission, delta); return; }
+  if (captureProfile?.sourcePhysical.waterOnly) { updateAquaticReserveCaptureV2(state, enemy, mission, delta, assets); return; }
   const captureMobility = captureProfile?.sourcePhysical.mobility;
   enemy.hitFlash = Math.max(0, enemy.hitFlash - delta);
   if (
@@ -15052,13 +15115,17 @@ function updateRegularEnemy(
   } else if (
     attackStep.executedAttackId === REGULAR_MELEE_ATTACK_ID
   ) {
-    if (targetDistance < meleeRange &&
-        !huntStructuralBarrierV94(selfPosition, targetPosition, state.world.platforms)) {
+    const bodyInRange = targetDistance < meleeRange &&
+      !huntStructuralBarrierV94(selfPosition, targetPosition, state.world.platforms);
+    const contact = biomaskGroundRadialContactV5(selfPosition, meleeRange, huntGroundBiomaskColliderV4(state, assets));
+    const hitGround = strikeHuntGroundBiomaskBeforeBodyV5(state, selfPosition, contact, enemy.damage,
+      enemy.facing, bodyInRange ? targetCompanion ?? state.player : null);
+    if (hitGround || bodyInRange) {
       if (!targetCompanion && state.reserveCaptureV2?.config.actorId === enemy.id && !state.reserveCaptureV2.hostility)
         state.reserveCaptureV2.hostility = { actorId: enemy.id, target: 'player', tick: huntCaptureTickV2(state.elapsed) };
-      if (targetCompanion) {
+      if (!hitGround && targetCompanion) {
         hurtHuntCompanion(targetCompanion, enemy.damage);
-      } else if (!resolvePlayerMeleeParry(state, enemy)) {
+      } else if (!hitGround && !resolvePlayerMeleeParry(state, enemy)) {
         hurtPlayer(state, enemy.damage, mission, enemy.x + enemy.width / 2);
       }
       emitNoise(state, "melee", 0.6, 360, selfPosition, enemy.id);
@@ -15182,6 +15249,7 @@ function executeBossAttack(
   difficulty: DifficultyId,
   attackId: string,
   damageMultiplier: number,
+  assets?: AssetBank,
 ): void {
   const boss = state.boss;
   const player = state.player;
@@ -15222,7 +15290,12 @@ function executeBossAttack(
   const structuralBarrier = huntStructuralBarrierV94(bossCenter, playerCenter, state.world.platforms);
   // A missed melee telegraph must whiff, never fall through to a ranged attack.
   if (attack.behavior === "melee") {
-    if (Math.abs(dx) < 165 && Math.abs(dy) < 135 && !structuralBarrier &&
+    const bodyInRange = Math.abs(dx) < 165 && Math.abs(dy) < 135 && !structuralBarrier;
+    const contact = biomaskGroundRectContactV5(bossCenter,
+      { x: bossCenter.x - 165, y: bossCenter.y - 135, width: 330, height: 270 }, huntGroundBiomaskColliderV4(state, assets));
+    const hitGround = strikeHuntGroundBiomaskBeforeBodyV5(state, bossCenter, contact, damage, boss.facing,
+      bodyInRange ? player : null);
+    if (!hitGround && bodyInRange &&
         !resolvePlayerMeleeParry(state, boss)) {
       hurtPlayer(state, damage, mission, boss.x + boss.width / 2, attack.id);
     }
@@ -15236,6 +15309,15 @@ function executeBossAttack(
       155,
       Math.min(270, attack.rangePx * 0.45),
     );
+    const groundContact = biomaskGroundRectContactV5(bossCenter, {
+      x: bossCenter.x - attack.rangePx, y: bossCenter.y - verticalReach,
+      width: attack.rangePx * 2, height: verticalReach * 2,
+    }, huntGroundBiomaskColliderV4(state, assets));
+    // Neurospores harm a living body; they have no authored shell-damage effect.
+    if (groundContact && attack.id !== "hivemind-spores") {
+      const occlusion = huntGroundBiomaskOcclusionV5(state, bossCenter, groundContact);
+      if (occlusion < .8) hitHuntGroundBiomaskV5(state, groundContact, damage * (1 - occlusion * .7));
+    }
     if (
       Math.abs(dx) < attack.rangePx &&
       Math.abs(dy) < verticalReach &&
@@ -15422,7 +15504,7 @@ function movePariahOnGroundV19(state: GameState, desiredX: number): void {
 /** Named humanoid encounters use their authored physical attacks. The registry
  * mission is only a host: its sand-worm mechanics and identity never run here. */
 function updateAuthoredBossV1(state: GameState, mission: MissionDefinition,
-  difficulty: DifficultyId, delta: number): void {
+  difficulty: DifficultyId, delta: number, assets?: AssetBank): void {
   const boss = state.boss;
   if (!boss.active) return;
   if (!boss.alive) {
@@ -15468,7 +15550,7 @@ function updateAuthoredBossV1(state: GameState, mission: MissionDefinition,
         if (attack.behavior === 'charge') {
           boss.authoredChargeV1 = { until: state.elapsed + .38, attackId: attack.id, hit: false };
           boss.velocityX = boss.facing * 500;
-        } else if (brain.hasDirectContact) executeBossAttack(state, mission, difficulty, attack.id, phase?.damageMultiplier ?? 1);
+        } else if (brain.hasDirectContact) executeBossAttack(state, mission, difficulty, attack.id, phase?.damageMultiplier ?? 1, assets);
       }
     }
   } else if (boss.authoredChargeV1 && boss.authoredChargeV1.until > state.elapsed) {
@@ -15510,11 +15592,12 @@ function updateBoss(
   mission: MissionDefinition,
   difficulty: DifficultyId,
   delta: number,
+  assets?: AssetBank,
 ): void {
   const boss = state.boss;
   if (state.badBloodNativeV3) {
     if (state.nativePredationBlockedV3) return;
-    if (state.badBloodNativeV3.assault) updateRegularEnemy(state, boss, mission, delta);
+    if (state.badBloodNativeV3.assault) updateRegularEnemy(state, boss, mission, delta, assets);
     else {
       boss.attackCooldown = 1.5; boss.telegraph = 0; boss.pendingAttackId = null;
       boss.facing = boss.x > boss.patrolRight - 4 ? -1 : boss.x < boss.patrolLeft + 4 ? 1 : boss.facing;
@@ -15527,7 +15610,7 @@ function updateBoss(
     return;
   }
   if (boss.authoredActorIdV1) {
-    updateAuthoredBossV1(state, mission, difficulty, delta);
+    updateAuthoredBossV1(state, mission, difficulty, delta, assets);
     return;
   }
   if (!boss.active) return;
@@ -15842,6 +15925,13 @@ function updateBoss(
           -25,
           "violation",
         );
+        // This authored terminal explosion destroys the whole sanctuary; its
+        // existing contract has no cover escape. Keep the dropped shell broken
+        // in the terminal snapshot before the normal lethal body path runs.
+        hitHuntGroundBiomaskV5(state, biomaskGroundRectContactV5(bossCenter,
+          { x: 0, y: (state.world.minY ?? 0) - 128, width: state.world.width,
+            height: state.world.floorY - (state.world.minY ?? 0) + 160 },
+          huntGroundBiomaskColliderV4(state, assets)), player.maxHealth * 2);
         hurtPlayer(state, player.maxHealth * 2, mission);
         break;
       case "hydra-tidal-surge": {
@@ -16022,6 +16112,7 @@ function updateBoss(
       difficulty,
       boss.pendingAttackId,
       mechanicStep.decision.damageMultiplier,
+      assets,
     );
     boss.pendingAttackId = null;
   }
@@ -16542,6 +16633,17 @@ function updateProjectiles(
             const activeCovers = state.world.covers.filter(
               (cover) => !state.brokenPillarIds.has(cover.id),
             );
+            // Only the existing radial-impact branch emits splash. A direct
+            // ground hit was already consumed above, so it never also splashes
+            // the same shell through this path.
+            const groundContact = biomaskGroundRadialContactV5(impact, projectile.splashRadius ?? 0, groundBiomask);
+            if (groundContact) {
+              const occlusion = huntGroundBiomaskOcclusionV5(state, impact, groundContact);
+              if (Number.isFinite(occlusion)) {
+                const damage = resolveHunterSplashDamage(projectile.damage, occlusion);
+                if (damage > projectile.damage * .025) hitHuntGroundBiomaskV5(state, groundContact, damage);
+              }
+            }
             for (const nearby of targets) {
               if (nearby.id === enemy.id || !nearby.alive) continue;
               const nearbyCenter = {
@@ -17959,6 +18061,7 @@ function stepHuntSimulation(
     playerInput,
     delta,
     finish,
+    assets,
   );
   if (state.authoredMemoryExitRequestedV1 && state.customLevel?.authoredScene &&
       state.phase === 'extraction' && state.player.health > 0 &&
@@ -18012,7 +18115,7 @@ function stepHuntSimulation(
   }
   const enemyXsBeforeV1 = state.customLevel?.terrain?.primitives ? state.enemies.map(enemy => enemy.x) : null;
   for (const enemy of state.enemies) {
-    updateRegularEnemy(state, enemy, mission, delta);
+    updateRegularEnemy(state, enemy, mission, delta, assets);
   }
   // Hosted-level V1.2 barriers hold hostiles too (huntCustomRuntimeV1.ts): closed sealed doors and
   // enclosure gates, observation glass, and low ceilings for bodies taller than the clearance.
@@ -18035,7 +18138,7 @@ function stepHuntSimulation(
   input.gamepadHoundOrderV147 = null;
   updateHoundV147(state, mission, playerInput, delta, directHoundOrder, directLeash, appearance, directLeashLength);
   const bossXBeforeUpdate = state.boss.x;
-  updateBoss(state, mission, difficulty, delta);
+  updateBoss(state, mission, difficulty, delta, assets);
   if (state.customLevel?.escort || state.customLevel?.bossMotion) {
     stepHuntCustomExtensionsV1(state, mission, delta, bossXBeforeUpdate);
   }
