@@ -1,29 +1,27 @@
 # Sauvegarde exacte Yautja — lot07
 
-Cette branche d’archives conserve intégralement `YAUTJA_CUSTOMISATION_LOT07_20261204.zip` sous forme de 36 blocs binaires ordonnés d’au plus 8 Mio. Elle constitue une sauvegarde et ne représente pas une intégration dans le jeu.
+Cette branche conserve intégralement `YAUTJA_CUSTOMISATION_LOT07_20261204.zip` sous forme de 36 blocs binaires ordonnés d’au plus 8 Mio. Il s’agit d’une sauvegarde des sources.
 
-## Identité de l’original
+## Identité du ZIP original
 
 - Taille : **294257702 octets**.
 - SHA-256 : `fa12248bf8d36baf07c056ee1d64f3f77908a98bfbc67b88a833d65977d032eb`.
 - Blob Git du ZIP reconstitué : `6747fb0f84aac52bdc03e513c35b1e66789d37b7`.
 - Membres : **382**, total décompressé : **358312560 octets**.
 
-## État de vérification
+## Vérification distante terminée
 
-La préparation locale a relu tous les membres du ZIP, vérifié leurs tailles, SHA-256 et CRC, puis contrôlé chaque bloc contre le plan du 10 décembre 2026. `LOCAL-VERIFICATION.json` décrit ces contrôles. À cet instant, la publication et la relecture indépendante depuis GitHub restent à effectuer : `remote_verified` est donc `false` et `complete` est `false`. Aucune suppression de l’original n’est effectuée par cette préparation.
+Le commit [`edb77bbcc16a45304a306af794463f7533463e71`](https://github.com/darknigthmare/yautja-la-longue-chasse/tree/edb77bbcc16a45304a306af794463f7533463e71) a été téléchargé dans un dépôt Git neuf, indépendant, sans magasin partagé. Les 36 blocs ont été comparés octet par octet au ZIP source actuel ; les 382 membres ont ensuite été contrôlés par taille, SHA-256 et CRC32. La taille et les empreintes globales correspondent exactement. La branche pointait sur le commit attendu avant et après cette relecture.
 
-Le document de validation historique et le plan complet sous `provenance/` sont conservés sans modification. Leurs anciens statuts de publication concernent la préparation du 10 décembre ; l’état de cette reprise figure dans `MANIFEST.json`.
+La preuve détaillée figure dans [REMOTE_READBACK.json](REMOTE_READBACK.json). Le manifeste actuel porte `complete: true` et `remote_verified: true`. Le plan conservé sous `provenance/` et `LOCAL-VERIFICATION.json` gardent leurs statuts historiques de préparation.
 
-## Vérifier ou restaurer
+## Vérifier et restaurer
 
-Après téléchargement complet de cette branche, depuis son dossier :
+Après téléchargement complet de cette branche :
 
 ```bash
 python3 restore_archives.py --check-only
 python3 restore_archives.py --output /chemin/existant/YAUTJA_CUSTOMISATION_LOT07_20261204.zip
 ```
 
-La première commande relit tous les blocs sans créer de ZIP. La seconde écrit le ZIP original uniquement si chaque bloc, la taille finale, le SHA-256 final et l’identité Git correspondent au manifeste. Le dossier de sortie doit déjà exister. Aucun fichier existant n’est écrasé. Le script ne décompresse ni n’exécute aucun membre de l’archive.
-
-La suppression d’une copie source exige une relecture indépendante de la sauvegarde publiée et une nouvelle comparaison avec l’original ciblé.
+Le script refuse d’écraser un fichier existant et ne décompresse ni n’exécute les membres. La vérification publique porte sur le contenu sauvegardé ; le suivi du retrait des copies sources est conservé séparément.
