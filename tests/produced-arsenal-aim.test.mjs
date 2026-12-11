@@ -40,6 +40,8 @@ const bundle = await build({
     export * from "./app/game/hunterNativeColorCanvas.ts";
     export * from "./app/game/hunterPieceZonesV148.ts";
     export * from "./app/game/hunterCasterColorsV188.ts";
+    export * from "./app/game/hunterAssembliesV188.ts";
+    export * from "./app/game/systems/huntCasterMotionV1.ts";
     export * from "./app/game/userHunterColors.ts";
     export * from "./app/game/hunterLeapPose.ts";
     export { predatorLeapState } from "./app/game/systems/predatorLeapHunt.ts";
@@ -85,11 +87,11 @@ function nativeEntriesFor(families, requiredIds) {
 const bind = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalHunterFrames", "clamp", "selectedHandWeapon", "equippedWeapon",
+const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalHunterFrames", "huntCasterAssetBanksV1", "clamp", "selectedHandWeapon", "equippedWeapon",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterWeaponMechanisms",
   "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "currentHuntFieldGadgetWorkV1", "huntCloakDisturbance", "disturbCloak",
-  "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
+  "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "solveIndependentShoulderWeaponRigV1", "drawHuntCasterEmissionV1", "playerWeapon", "updateAimState"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -131,10 +133,10 @@ function pointClose(actual, expected, tolerance = 1e-8, label = "point") {
 function matrixClose(actual, expected, tolerance = 1e-8, label = "matrix") {
   for (const key of ["a", "b", "c", "d", "e", "f"]) close(actual[key], expected[key], tolerance, `${label}.${key}`);
 }
-function directionClose(direction, angle, tolerance = 1e-8) {
+function directionClose(direction, angle, tolerance = 1e-8, label = "aim") {
   const length = Math.hypot(direction.x, direction.y);
-  close(direction.x / length, Math.cos(angle), tolerance, "aim X");
-  close(direction.y / length, Math.sin(angle), tolerance, "aim Y");
+  close(direction.x / length, Math.cos(angle), tolerance, `${label} X`);
+  close(direction.y / length, Math.sin(angle), tolerance, `${label} Y`);
 }
 function rotationAround(pivot, angle) {
   const cos = Math.cos(angle), sin = Math.sin(angle);
@@ -178,6 +180,7 @@ function fixture(weaponId, modelId, aiming = true, facing = 1, angle = 0) {
   const inventory = { ...save.inventory, weaponUpgrades: Object.fromEntries(m.WEAPONS.map(weapon => [weapon.id, 0])) };
   const state = { elapsed: 0, phase: "target", trophyExtracting: false, trophyExtraction: 0, trophyVictory: null,
     projectiles: [], nextProjectileId: 1, screenShakeEnabled: false, energyWeaponsLocked: false,
+    world: { missionId: "ordinary", width: 2000, floorY: 700, platforms: [], covers: [], climbables: [] }, brokenPillarIds: new Set(),
     player: { x: 300, y: 350, width: 72, height: 116, grounded: true, climbing: false, velocityX: 0, velocityY: 0,
       aiming, facing, aimAngle: angle, activeWeaponSlot: 1, weaponAmmo: [-1, m.weaponModelAmmunitionCapacity(weaponId, modelId, m.WEAPON_BY_ID[weaponId].ammo) ?? -1],
       weaponCooldown: 0, weaponChargeSeconds: 0, energy: 100, stamina: 100, maskOn: true,
@@ -186,6 +189,7 @@ function fixture(weaponId, modelId, aiming = true, facing = 1, angle = 0) {
   const image = visual ? { id: visual.id, naturalWidth: visual.width, naturalHeight: visual.height }
     : { id: "legacy-bow", naturalWidth: 256, naturalHeight: 384 };
   const assets = { hunterProducedArsenal: visual ? { [visual.id]: image } : {}, hunterWeapons: { "yautja-bow": image, arrow: null } };
+  runtime.huntCasterAssetBanksV1.set(state, assets);
   return { state, loadout, inventory, appearance, visual, assets };
 }
 /** Populate the actual native part slots: these cases must never pass through the master fallback. */
@@ -320,8 +324,8 @@ test("the actual DOM and Canvas agree on native firing axes and exact grips on b
     const sourceForward = f.visual.id === "user-ref06-polearm-partner-weapon-2"
       ? { x: -1, y: 0 } : f.visual.id === "emissary2-rifle-packout-view-neca"
       ? { x: 0, y: -1 } : vector(m.invertAffine(registered.sourceToRig), { x: 1, y: 0 });
-    directionClose(vector(actual, sourceForward), aimAngle);
-    directionClose(vector(dom, sourceForward), aimAngle, 2e-6);
+    directionClose(vector(actual, sourceForward), aimAngle, 1e-8, `${entry.id}/Canvas`);
+    directionClose(vector(dom, sourceForward), aimAngle, 2e-6, `${entry.id}/DOM`);
     const cannon = m.relativeBoneMatrix(frame, bind, "casterCannon");
     const pivot = f.visual.registration.anchor === "shoulder-cannon"
       ? point(m.multiplyAffine(cannon, m.producedArsenalCasterRegistration(f.visual, cannon,
@@ -358,8 +362,10 @@ test("each produced rifle fires from its visible native launch point across aim,
 });
 
 test("each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon", t => {
-  const entries = nativeEntriesFor(["plasma-caster"], []).filter(entry =>
+  const required = ["jungle-plasmacaster", "boar-removable-shoulder-cannon-neca"];
+  const entries = nativeEntriesFor(["plasma-caster"], required).filter(entry =>
     m.producedArsenalVisualFor({ producedArsenalSelections: { "plasma-caster": entry.id } }, "plasma-caster")?.muzzle);
+  for (const id of required) assert.ok(entries.some(entry => entry.id === id), `${id}: inspected muzzle cannot be filtered out`);
   assert.ok(entries.length > 0);
   t.diagnostic(`${entries.length} native shoulder cannons with authored muzzles`);
   for (const entry of entries) for (const facing of [-1, 1]) for (const localAim of [-.6, 0, .6]) {
@@ -381,6 +387,60 @@ test("each native shoulder cannon fires from the muzzle actually drawn on the ar
   const legacy = fixture("plasma-caster", undefined);
   const frame = runtime.solvePlayerRigFrame(legacy.state);
   pointClose(runtime.hunterWeaponProjectileOrigin(frame, "plasma-caster", 0, legacy.appearance), frame.anchors.muzzle);
+});
+
+test("Jungle and Boar shots leave the inspected source openings and retain the selected model", () => {
+  // Independent visual observations on the source PNGs, not coordinates copied
+  // from the catalogue: a region inside each visible opening, in source pixels.
+  // These calibrate the current sprites and do not certify canonical geometry.
+  const openings = [
+    { model: "jungle-plasmacaster", asset: "jungle-plasmacaster-barrel", left: 150, right: 195, top: 470, bottom: 550 },
+    { model: "boar-removable-shoulder-cannon-neca", asset: "boar-removable-shoulder-cannon-neca", left: 120, right: 138, top: 298, bottom: 330 },
+  ];
+  for (const opening of openings) for (const facing of [-1, 1]) for (const localAim of [-0.5, 0, 0.5])
+    for (const height of [96, 153.6]) {
+      const angle = facing > 0 ? localAim : Math.PI - localAim;
+      const f = fixture("plasma-caster", opening.model, true, facing, angle);
+      f.state.player.height = height;
+      assert.equal(f.visual?.id, opening.asset, "the selected model supplies its own visual");
+      assert.ok(f.visual.muzzle, `${opening.model}: the inspected emitter must be registered`);
+      const kit = m.modularWeaponKit(f.visual.id);
+      if (kit) loadNativeParts(f);
+      runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+      assert.ok(f.state.projectiles.length > 0, `${opening.model}: firing produces a projectile`);
+      const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, undefined, undefined, f.appearance);
+      const canvas = canvasRecorder();
+      runtime.drawProducedArsenalLayer(canvas.context, f.assets, f.visual, frame, "casterCannon");
+      const barrel = kit?.parts.find(part => part.role === "barrel");
+      const drawn = canvas.draws.find(draw => draw.image.id === (barrel?.src ?? f.visual.id));
+      assert.ok(drawn, `${opening.model}: the visible firing piece is actually drawn`);
+      for (const shot of f.state.projectiles) {
+        assert.equal(shot.weaponModelId, opening.model, "damage and feedback retain the selected weapon identity");
+        const source = point(m.invertAffine(drawn.matrix), shot);
+        const sourceX = source.x + (barrel?.sourceRect.x ?? 0);
+        const sourceY = source.y + (barrel?.sourceRect.y ?? 0);
+        assert.ok(sourceX >= opening.left && sourceX <= opening.right && sourceY >= opening.top && sourceY <= opening.bottom,
+          `${opening.model}/${facing}/${localAim}/${height}: shot must leave the visible source opening (${sourceX}, ${sourceY})`);
+        directionClose({ x: shot.velocityX, y: shot.velocityY }, angle);
+      }
+    }
+});
+
+test("an integrated cannon hides the spare articulated support and a bare cannon restores it", () => {
+  for (const model of ["wolf-plasma-caster-avpr", "jungle-plasmacaster"]) {
+    const f = fixture("plasma-caster", model);
+    f.loadout.weaponIds = ["articulated-arm", "plasma-caster"];
+    f.appearance.producedArsenalSelections["articulated-arm"] = "wolf-articulated-arm";
+    const support = m.producedArsenalVisualFor(f.appearance, "articulated-arm"); assert.ok(support);
+    f.assets.hunterProducedArsenal[support.id] = {
+      id: support.id, naturalWidth: support.width, naturalHeight: support.height };
+    const canvas = canvasRecorder();
+    runtime.drawHunterWeaponMechanisms(canvas.context, f.state, f.loadout, f.assets, bind, f.appearance);
+    assert.equal(canvas.draws.some(draw => draw.image.id === support.id), model === "jungle-plasmacaster",
+      `${model}: a retained support selection must not duplicate a complete mount`);
+    assert.equal(f.appearance.producedArsenalSelections["articulated-arm"], "wolf-articulated-arm",
+      "presentation does not consume or erase the retained support");
+  }
 });
 
 test("complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming", t => {
@@ -531,7 +591,7 @@ test("native shoulder cannon aim closes against its muzzle after a direction cha
     // No target lock here: the geometry of the free pointer is the subject.
     f.state.player.maskOn = false;
     Object.assign(f.state, { enemies: [], boss: { active: false }, cameraX: 0, cameraY: 0,
-      world: { missionId: "ordinary", width: 2000, floorY: 700 } });
+      world: { ...f.state.world, missionId: "ordinary", width: 2000, floorY: 700 } });
     f.state.player.aimPoint = { x: 0, y: 0 };
     const target = { x: f.state.player.x + f.state.player.width / 2 + targetSide * 200,
       y: f.state.player.y + f.state.player.height * .45 - 30 };
@@ -549,33 +609,35 @@ test("native shoulder cannon aim closes against its muzzle after a direction cha
   }
 });
 
-test("compact modular cannon aiming and real climb shots use the moving barrel", t => {
+test("compact modular cannons retract during climb and extraction, then resume fire from the moving barrel", t => {
   const ids = ["wolf-plasma-caster-avpr", "scar-plasma-caster-avp", "celtic-plasma-caster-avp", "chopper-plasma-caster-avp"];
   let cases = 0;
   for (const id of ids) for (const custom of [false, true]) for (const pose of ["climb", "extract"])
     for (const initialFacing of [-1, 1]) for (const targetSide of [-1, 1]) {
       const f = fixture("plasma-caster", id, true, initialFacing, initialFacing > 0 ? .4 : Math.PI - .4);
+      const kit = loadNativeParts(f);
       if (custom) f.appearance = m.selectUserHunterVariant(f.appearance, "ref01-comic-blue-dreads");
       f.state.player.maskOn = false;
+      f.state.player.casterMotionV1 = { deployment: 1, recoil: 0, aimAngle: f.state.player.aimAngle,
+        facing: initialFacing, active: true };
       f.state.player.climbing = pose === "climb";
       f.state.player.grounded = pose !== "climb";
       f.state.trophyExtracting = pose === "extract";
       f.state.trophyExtraction = pose === "extract" ? .4 : 0;
       Object.assign(f.state, { enemies: [], boss: { active: false }, cameraX: 0, cameraY: 0,
-        world: { missionId: "ordinary", width: 2000, floorY: 700, climbables: [] } });
+        world: { ...f.state.world, missionId: "ordinary", width: 2000, floorY: 700, climbables: [] } });
       f.state.player.aimPoint = { x: 0, y: 0 };
       const target = { x: f.state.player.x + f.state.player.width / 2 + targetSide * 180,
         y: f.state.player.y + f.state.player.height * .45 - 30 };
       runtime.updateAimState(f.state, { held: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: target },
         f.loadout, 1 / 60, f.inventory, f.appearance);
-      // Extraction is a render/aim case; the existing outer combat gate owns
-      // whether firing input may call playerWeapon during that operation.
-      if (pose === "climb") runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+      const energy = f.state.player.energy;
+      runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+      assert.equal(f.state.projectiles.length, 0, `${id}/${pose}: the folding cannon cannot emit`);
+      close(f.state.player.energy, energy, 1e-8, `${id}/${pose}: no energy consumed`);
+      assert.ok(f.state.player.casterMotionV1.deployment > 0 && f.state.player.casterMotionV1.deployment < 1,
+        `${id}/${pose}: retraction is progressive`);
       const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, undefined, undefined, f.appearance);
-      const kit = m.modularWeaponKit(id);
-      for (const part of kit.parts) f.assets.hunterProducedArsenal[part.src] = {
-        id: part.src, naturalWidth: part.sourceRect.width, naturalHeight: part.sourceRect.height,
-      };
       const canvas = canvasRecorder();
       runtime.drawProducedArsenalLayer(canvas.context, f.assets, f.visual, frame, "casterCannon");
       const barrel = kit.parts.find(part => part.role === "barrel");
@@ -583,20 +645,27 @@ test("compact modular cannon aiming and real climb shots use the moving barrel",
       const muzzle = point(drawn.matrix, { x: f.visual.muzzle.x - barrel.sourceRect.x, y: f.visual.muzzle.y - barrel.sourceRect.y });
       pointClose(runtime.hunterWeaponProjectileOrigin(frame, "plasma-caster", f.state.player.aimAngle, f.appearance), muzzle,
         1e-8, `${id}/${pose}/${custom}: muzzle of rendered barrel`);
-      if (pose === "extract") {
-        directionClose({ x: target.x - muzzle.x, y: target.y - muzzle.y }, f.state.player.aimAngle, 1e-5);
-      } else {
-        const shot = f.state.projectiles[0];
-        assert.ok(shot, `${id}: existing climb firing remains available`);
-        pointClose(shot, muzzle, 1e-8, `${id}: real compact launch point`);
-        const dx = target.x - shot.x, dy = target.y - shot.y, speed = Math.hypot(shot.velocityX, shot.velocityY);
-        assert.ok(dx * shot.velocityX + dy * shot.velocityY > 0, `${id}: target ahead of projectile`);
-        assert.ok(Math.abs(dx * shot.velocityY - dy * shot.velocityX) / speed < .01,
-          `${id}/${custom}/${initialFacing}/${targetSide}: final compact trajectory reaches pointer`);
-      }
+      f.state.player.climbing = false; f.state.player.grounded = true; f.state.trophyExtracting = false;
+      for (let step = 0; step < 8; step++) runtime.updateAimState(f.state,
+        { held: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: target },
+        f.loadout, .1, f.inventory, f.appearance);
+      assert.equal(f.state.player.casterMotionV1.deployment, 1, `${id}: deployment completes after release`);
+      runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+      const shot = f.state.projectiles[0]; assert.ok(shot, `${id}: firing resumes after the action`);
+      const firingFrame = runtime.solvePlayerRigFrame(f.state, f.state.player, undefined, undefined, f.appearance);
+      const firingCanvas = canvasRecorder();
+      runtime.drawProducedArsenalLayer(firingCanvas.context, f.assets, f.visual, firingFrame, "casterCannon");
+      const firingBarrel = firingCanvas.draws.find(draw => draw.image.id === barrel.src);
+      pointClose(shot, point(firingBarrel.matrix,
+        { x: f.visual.muzzle.x - barrel.sourceRect.x, y: f.visual.muzzle.y - barrel.sourceRect.y }),
+        1e-8, `${id}: real compact launch point`);
+      const dx = target.x - shot.x, dy = target.y - shot.y, speed = Math.hypot(shot.velocityX, shot.velocityY);
+      assert.ok(dx * shot.velocityX + dy * shot.velocityY > 0, `${id}: target ahead of projectile`);
+      assert.ok(Math.abs(dx * shot.velocityY - dy * shot.velocityX) / speed < .01,
+        `${id}/${custom}/${initialFacing}/${targetSide}: final compact trajectory reaches pointer`);
       cases++;
     }
-  t.diagnostic(`${cases} compact caster aim cases: four models, both bodies, both facings, target reversals, climb and extraction`);
+  t.diagnostic(`${cases} compact caster cases: four models, both bodies, both facings, target reversals, retraction and resumed emission`);
 });
 
 test("a worn custom biomask acquires the real caster lock even if the historical mask was absent", () => {
@@ -633,13 +702,43 @@ test("the grappling hook still launches from the rendered hand", () => {
   }
 });
 
+test("the Lasershot shoulder grapple aims and fires independently while its equipped plasmacaster is folded", () => {
+  for (const facing of [-1, 1]) for (const custom of [false, true]) {
+    const f = fixture("grappling-hook", "lasershot-assault-cannon-neca", true, facing, facing > 0 ? 0 : Math.PI);
+    f.loadout.weaponIds = ["plasma-caster", "grappling-hook"];
+    f.appearance.producedArsenalSelections["plasma-caster"] = "wolf-plasma-caster-avpr";
+    if (custom) f.appearance = m.selectUserHunterVariant(f.appearance, "ref01-comic-blue-dreads");
+    f.state.player.casterMotionV1 = { deployment: .3, recoil: .8, aimAngle: facing > 0 ? .8 : Math.PI - .8,
+      facing, active: false };
+    f.state.player.maskOn = false; f.state.player.aimPoint = { x: 0, y: 0 };
+    Object.assign(f.state, { enemies: [], boss: { active: false }, cameraX: 0, cameraY: 0 });
+    const target = { x: f.state.player.x + f.state.player.width / 2 - facing * 230, y: f.state.player.y + 25 };
+    runtime.updateAimState(f.state, { held: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: target },
+      f.loadout, 1 / 60, f.inventory, f.appearance);
+    assert.ok(f.state.player.casterMotionV1.deployment < .3);
+    assert.equal(f.state.player.casterMotionV1.active, false);
+    runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
+    const shot = f.state.projectiles[0]; assert.ok(shot, "the independent grapple remains usable");
+    const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, undefined, undefined, f.appearance);
+    const canvas = canvasRecorder();
+    runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    const drawn = canvas.draws.find(draw => draw.image.id === f.visual.id); assert.ok(drawn);
+    pointClose(shot, point(drawn.matrix, f.visual.muzzle), 1e-8, "the actual Lasershot emission stays on its own mouth");
+    const sourceForward = vector(m.invertAffine(m.producedArsenalRigPlacement(f.visual).sourceToRig), { x: 1, y: 0 });
+    directionClose(vector(drawn.matrix, sourceForward), f.state.player.aimAngle, 1e-8, "independent cannon axis");
+    const dx = target.x - shot.x, dy = target.y - shot.y;
+    assert.ok(Math.abs(dx * shot.velocityY - dy * shot.velocityX) / Math.hypot(shot.velocityX, shot.velocityY) < .01,
+      "the independent cannon reaches the pointer after the facing change");
+  }
+});
+
 test("rifle targeting agrees with the native muzzle rendered after the aim update", () => {
   const entries = m.PRODUCED_ARSENAL.filter(entry => ["rifle", "energy-rifle", "spear-gun"].includes(entry.binding.id));
   for (const entry of entries) for (const facing of [-1, 1]) {
     const aimAngle = facing > 0 ? 0.45 : Math.PI - 0.45;
     const f = fixture(entry.binding.id, entry.id, true, facing, aimAngle);
     Object.assign(f.state, { enemies: [], boss: { active: false }, cameraX: 0, cameraY: 0,
-      world: { missionId: "ordinary", width: 2000, floorY: 700 } });
+      world: { ...f.state.world, missionId: "ordinary", width: 2000, floorY: 700 } });
     f.state.player.aimPoint = { x: 0, y: 0 };
     const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, aimAngle);
     const canvas = canvasRecorder();
@@ -667,7 +766,7 @@ test("a newly aimed rifle, calibrated bow or mounted grapple reaches the pointer
     const initialAngle = initialFacing > 0 ? 0.6 : Math.PI - 0.6;
     const f = fixture(entry.binding.id, entry.id, true, initialFacing, initialAngle);
     Object.assign(f.state, { enemies: [], boss: { active: false }, cameraX: 0, cameraY: 0,
-      world: { missionId: "ordinary", width: 2000, floorY: 700 } });
+      world: { ...f.state.world, missionId: "ordinary", width: 2000, floorY: 700 } });
     f.state.player.aimPoint = { x: 0, y: 0 };
     const target = { x: f.state.player.x + f.state.player.width / 2 + targetSide * separation,
       y: f.state.player.y + f.state.player.height * 0.45 + verticalOffset };

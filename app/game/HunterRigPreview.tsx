@@ -16,6 +16,7 @@ import { containHunterPreview, HUNTER_PREVIEW_CANVAS_BOUNDS, transformHunterPrev
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone, producedArsenalCarryDeployment,
   producedArsenalWristCannonRegistration, producedArsenalWristbladeBone, producedArsenalWristbladeRegistration,
+  producedArsenalCasterAssemblyV1, producedArsenalMuzzlePoint,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./systems/huntSystems";
 import { modularWeaponKit, solveModularWeapon } from "./modularWeapons";
@@ -27,7 +28,8 @@ import { producedArsenalColorPiece, producedArsenalZoneColors } from "./hunterEq
 import HunterArmorWearLayerV172 from "./HunterArmorWearLayerV172";
 import type { CustomizationV146 } from "./systems/hunterCustomizationV146";
 import { pieceZoneColorsV148 } from "./hunterPieceZonesV148";
-import { casterZoneColorsV188 } from "./hunterCasterColorsV188";
+import { casterEnergyColorV1, casterZoneColorsV188 } from "./hunterCasterColorsV188";
+import { casterMountSideV1 } from "./hunterAssembliesV188";
 import type { HunterPieceIdV146 } from "./hunterPiecesV146";
 import ChromaticSurfaceV113 from "./ChromaticSurfaceV113";
 import { hunterFarGreaveColorPieceV178, pieceForArmorSlotV146 } from "./hunterPiecesV146";
@@ -120,6 +122,9 @@ export interface HunterRigPreviewProps {
   extractionProgress?: number;
   aimAngle?: number;
   recoil?: number;
+  /** Shared shoulder deployment; preview state never alters the saved outfit. */
+  casterDeployment?: number;
+  casterCharge?: number;
   /** Existing combat clock for a real attack preview; locomotion never starts a chain strike. */
   weaponMeleeState?: HuntMeleeState;
   debugBones?: boolean;
@@ -418,6 +423,8 @@ export function HunterRigPreview({
   extractionProgress = 0,
   aimAngle,
   recoil = 0,
+  casterDeployment,
+  casterCharge = 0,
   weaponMeleeState,
   debugBones = false,
   heavyWearV146,
@@ -504,6 +511,9 @@ export function HunterRigPreview({
     ? carriedWeaponId === "whip" ? "coiled" : "folded" : "default";
   const producedHand = carriedWeaponId ? producedArsenalVisualFor(appearance, carriedWeaponId, carriedState) : null;
   const producedCaster = producedArsenalVisualFor(appearance, "plasma-caster");
+  const casterSide = casterMountSideV1(appearance.assembliesV188);
+  const requestedCasterDeployment = Number.isFinite(casterDeployment)
+    ? Math.max(0, Math.min(1, casterDeployment!)) : producedArsenalCarryDeployment(pose);
   const showsWristblades = weaponIds.includes("wristblades");
   const producedBlades = showsWristblades ? producedArsenalVisualsFor(appearance, "wristblades") : [];
   const frontBlades = producedBlades.filter(visual => producedArsenalWristbladeBone(visual) === "armFrontLower");
@@ -513,7 +523,9 @@ export function HunterRigPreview({
   const producedWristCannon = producedArsenalVisualFor(appearance, "wrist-cannon");
   const producedGauntlet = showGauntlet && weaponIds.includes("wrist-gauntlet") ? producedArsenalVisualFor(appearance, "wrist-gauntlet", gauntletOpen ? "deployed" : "default") : null;
   const producedShield = weaponIds.includes("wrist-shield") ? producedArsenalVisualFor(appearance, "wrist-shield", aiming ? "default" : "folded") : null;
-  const producedArm = weaponIds.includes("articulated-arm") ? producedArsenalVisualFor(appearance, "articulated-arm") : null;
+  const producedArm = weaponIds.includes("articulated-arm")
+    && !(weaponIds.includes("plasma-caster") && producedArsenalCasterIncludesMount(producedCaster))
+    ? producedArsenalVisualFor(appearance, "articulated-arm") : null;
   const producedDrone = weaponIds.includes("recon-drone") ? producedArsenalVisualFor(appearance, "recon-drone") : null;
   const [failedModularAssets,setFailedModularAssets]=useState<Readonly<Record<string,true>>>({});
   const producedLayer = (visual: ProducedArsenalVisual, matrix: AffineMatrix,
@@ -522,23 +534,35 @@ export function HunterRigPreview({
     const fit = producedArsenalRigPlacement(visual);
     const kit = modularWeaponKit(visual.id);
     const piece = producedArsenalColorPiece(visual);
+    const articulatedCaster = visual.id === producedCaster?.id && weaponIds.includes("plasma-caster")
+      && frame.casterDeployment !== undefined;
     const meleeProfile = weaponMeleeState?.profile;
     const attacksThisModel = visual.id === producedHand?.id && meleeProfile?.weaponId === carriedWeaponId &&
       (!meleeProfile?.modelId || meleeProfile.modelId === kit?.modelId);
-    if (kit&&!kit.parts.some(part=>failedModularAssets[part.src])) return <span key={slot} data-modular-visual={visual.src} data-modular-model={kit.modelId}>
+    if (kit && !(articulatedCaster && frame.casterModular === false)
+      && !kit.parts.some(part => failedModularAssets[part.src])) return <span key={slot} data-modular-visual={visual.src} data-modular-model={kit.modelId}>
       {solveModularWeapon(kit, { deployment: visual.registration.anchor==='wrist-blades'&&kit.includesHousing ? bladesExtended ? 1 : 0 :
         visual.registration.anchor==='wrist-gauntlet'?gauntletOpen?1:0:
-        visual.registration.anchor==='wrist-shield'?aiming?1:0:producedArsenalCarryDeployment(frame.pose), recoil,
+        visual.registration.anchor==='wrist-shield'?aiming?1:0:visual.registration.anchor==='shoulder-cannon'
+          ? frame.casterDeployment ?? requestedCasterDeployment : producedArsenalCarryDeployment(frame.pose), recoil,
+        ...(articulatedCaster
+          ? producedArsenalCasterAssemblyV1(visual, boneMatrix("casterCannon"),
+            boneMatrix(producedArsenalCasterShoulderBone(visual, casterSide)), boneMatrix("torso"), casterSide,
+            { deployment: frame.casterDeployment, recoil }).pose : {}),
         ...modularWeaponMeleePose(attacksThisModel && frame.pose !== "climb" && frame.pose !== "extract"
           ? weaponMeleeState : null) }).map(({part,matrix:partMatrix})=>{
-        const transform = multiplyAffine(matrix, multiplyAffine(fit.sourceToRig, partMatrix));
+        const modelMatrix = articulatedCaster
+          ? producedArsenalCasterAssemblyV1(visual, boneMatrix("casterCannon"),
+            boneMatrix(producedArsenalCasterShoulderBone(visual, casterSide)), boneMatrix("torso"), casterSide,
+            { deployment: frame.casterDeployment, recoil }).matrix : matrix;
+        const transform = multiplyAffine(modelMatrix, multiplyAffine(fit.sourceToRig, partMatrix));
         const placement = {x:0,y:0,width:part.sourceRect.width,height:part.sourceRect.height};
         const partSlot = `${slot}-${part.id}`;
         const partZ = z + part.z * .001;
         includeFrameLayer(transform, placement, opacity);
         const base = registeredLayerBase(part.src, transform, partZ, partSlot,
           undefined, opacity, placement, undefined,()=>setFailedModularAssets(old=>({...old,[part.src]:true})));
-        return piece ? <HunterEquipmentColorLayer key={partSlot} src={part.src} colors={producedArsenalZoneColors(appearance, visual)}
+        return piece ? <HunterEquipmentColorLayer key={partSlot} src={part.src} colors={producedArsenalZoneColors(appearance, visual, part)}
           chromatics={appearance.chromaticsV113} piece={piece} slot={partSlot} base={base} placement={placement}
           style={{ zIndex: partZ, opacity, transformOrigin: "0 0", transform: cssMatrix(transform) }} /> : base;
       })}
@@ -565,7 +589,10 @@ export function HunterRigPreview({
         : undefined,
     wristAimAngle: wristCannonReady ? resolvedAimAngle : undefined,
     recoil,
+    casterDeployment: producedArsenalCasterIncludesMount(producedCaster) ? 1 : requestedCasterDeployment,
+    casterMountSide: casterSide,
   });
+  if (!rigFrame || casterDeployment !== undefined) frame = { ...frame, casterDeployment: requestedCasterDeployment, casterRecoil: recoil };
   const boneMatrix = (boneId: HunterRigBoneId) =>
     relativeBoneMatrix(frame, BIND_FRAME, boneId);
   const [failedUserAssets, setFailedUserAssets] = useState<Readonly<Record<string, true>>>({});
@@ -763,7 +790,23 @@ export function HunterRigPreview({
     producedArsenalWristCannonRegistration(producedWristCannon, boneMatrix("armFrontLower"),
       userVariantActive ? "classic" : appearance.bodyMorphId, wristCannonReady ? resolvedAimAngle : undefined),
   ) : null;
-  const muzzle = frame.anchors.muzzle;
+  const casterKit = producedCaster ? modularWeaponKit(producedCaster.id) : null;
+  const casterPartsReady = !!casterKit && frame.casterModular !== false
+    && !casterKit.parts.some(part => failedModularAssets[part.src]);
+  const casterAssembly = producedCaster ? casterPartsReady
+    ? producedArsenalCasterAssemblyV1(producedCaster,
+      boneMatrix("casterCannon"), boneMatrix(producedArsenalCasterShoulderBone(producedCaster, casterSide)),
+      boneMatrix("torso"), casterSide, { deployment: frame.casterDeployment ?? requestedCasterDeployment, recoil })
+    : { matrix: multiplyAffine(boneMatrix("casterCannon"), producedArsenalCasterRegistration(producedCaster,
+        boneMatrix("casterCannon"), boneMatrix(producedArsenalCasterShoulderBone(producedCaster, casterSide)), casterSide)),
+      pose: undefined } : null;
+  const muzzle = producedCaster && casterAssembly
+    ? producedArsenalMuzzlePoint(producedCaster, casterAssembly.matrix, casterAssembly.pose) ?? frame.anchors.muzzle
+    : frame.anchors.muzzle;
+  const charge = Number.isFinite(casterCharge) ? Math.max(0, Math.min(1, casterCharge)) : 0;
+  const plasmaColor = casterEnergyColorV1(appearance, "#80dfff");
+  // An emitter hidden behind the head cannot paint a false glow on the mask.
+  const casterEffectDepth = producedArsenalCasterDrawsBehindBody(producedCaster) ? 25 : 61;
   const reticleDistance = aiming ? 126 : 92;
   const reticle = {
     x: muzzle.x + Math.cos(resolvedAimAngle) * reticleDistance,
@@ -1042,7 +1085,7 @@ export function HunterRigPreview({
           {registeredLayer(HUNTER_EQUIPMENT_V3.plasma.yoke, boneMatrix("casterYoke"), 59, "caster-yoke")}
         </>}
         {producedLayer(producedCaster, multiplyAffine(boneMatrix("casterCannon"),
-          producedArsenalCasterRegistration(producedCaster, boneMatrix("casterCannon"), boneMatrix(producedArsenalCasterShoulderBone(producedCaster)))),
+          producedArsenalCasterRegistration(producedCaster, boneMatrix("casterCannon"), boneMatrix(producedArsenalCasterShoulderBone(producedCaster, casterSide)), casterSide)),
           producedArsenalCasterDrawsBehindBody(producedCaster) ? 24 : 60, "produced-caster")}
       </> : (
         <>
@@ -1162,7 +1205,7 @@ export function HunterRigPreview({
 
       {hunterMountedBoneVisible("handFront", layerVisibility) && producedHand && !(carriedWeaponId === "sword" && scabbard?.suppressHandWeapon) && producedLayer(producedHand,
         producedHand.registration.anchor==='shoulder-cannon'?multiplyAffine(boneMatrix('casterCannon'),
-          producedArsenalCasterRegistration(producedHand,boneMatrix('casterCannon'),boneMatrix(producedArsenalCasterShoulderBone(producedHand)))):
+          producedArsenalCasterRegistration(producedHand,boneMatrix('casterCannon'),boneMatrix(producedArsenalCasterShoulderBone(producedHand, casterSide)), casterSide)):
         producedHand.registration.anchor==='wrist-gauntlet'?boneMatrix('armFrontLower'):handWeaponMatrix,
         producedHand.registration.anchor==='shoulder-cannon'?24:49, `produced-weapon-${carriedWeaponId}`)}
       {hunterMountedBoneVisible("handFront", layerVisibility) && !producedHand && carriedWeaponId === "combistick" &&
@@ -1216,7 +1259,23 @@ export function HunterRigPreview({
         </g>}
       </svg>}
 
-      {hunterMountedBoneVisible("casterCannon", layerVisibility) && aiming && showsCaster && (
+      {showsCaster && hunterMountedBoneVisible("casterCannon", layerVisibility) && charge > 0 && <span
+        aria-hidden="true" data-caster-charge-v1 data-caster-energy-color={plasmaColor} style={{
+          position: "absolute", zIndex: casterEffectDepth, left: cssPercentage(muzzle.x, HUNTER_RIG_CANVAS.width),
+          top: cssPercentage(muzzle.y, HUNTER_RIG_CANVAS.height), translate: "-50% -50%",
+          width: `${3 + charge * 4}%`, aspectRatio: "1", borderRadius: "50%", opacity: .4 + charge * .6,
+          background: `radial-gradient(circle, #fff 0%, ${plasmaColor} 35%, transparent 72%)`,
+          boxShadow: `0 0 ${4 + charge * 9}px ${plasmaColor}`,
+        }} />}
+      {showsCaster && charge > 0 && recoil > 0 && <span aria-hidden="true" data-caster-shot-v1 style={{
+        position: "absolute", zIndex: casterEffectDepth,
+        left: cssPercentage(muzzle.x + Math.cos(resolvedAimAngle) * (1 - recoil) * 100, HUNTER_RIG_CANVAS.width),
+        top: cssPercentage(muzzle.y + Math.sin(resolvedAimAngle) * (1 - recoil) * 100, HUNTER_RIG_CANVAS.height),
+        width: "7%", height: "1.8%", borderRadius: "50%", translate: "-50% -50%",
+        rotate: `${resolvedAimAngle}rad`, background: plasmaColor, boxShadow: `0 0 7px ${plasmaColor}`,
+      }} />}
+
+      {hunterMountedBoneVisible("casterCannon", layerVisibility) && maskWorn && aiming && showsCaster && (
         <span
           aria-hidden="true"
           data-hunter-rig-reticle=""

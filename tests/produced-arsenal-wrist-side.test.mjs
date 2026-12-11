@@ -28,6 +28,10 @@ const bundle = await build({
     export * from "./app/game/hunterVisionV269.ts";
     export * from "./app/game/visionCanvas.ts";
     export * from "./app/game/hunterEquipmentColors.ts";
+    export * from "./app/game/hunterAssembliesV188.ts";
+    export * from "./app/game/hunterCasterColorsV188.ts";
+    export * from "./app/game/systems/huntCasterMotionV1.ts";
+    export { WEAPON_BY_ID } from "./app/game/data.ts";
     export * from "./app/game/hunterNativeColorCanvas.ts";
     export * from "./app/game/huntFacePerformance.ts";
     export * from "./app/game/systems/medicompPresentationV270.ts";
@@ -56,9 +60,9 @@ const rawCatalogue = JSON.parse(await readFile(root + "app/game/data/producedArs
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS", "clamp",
-  "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278",
+  "externalHunterFrames", "huntCasterAssetBanksV1", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "huntFieldWorkSourceV281", "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
-  "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin"];
+  "drawUserHunterInHunt", "drawHunterLayered", "drawHuntCasterEmissionV1", "wristCannonActionBlocked", "drawHunterLayeredParts", "hunterModelUsesWristAimV275", "hunterWeaponProjectileOrigin"];
 const code = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));

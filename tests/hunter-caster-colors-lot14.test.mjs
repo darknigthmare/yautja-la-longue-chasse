@@ -12,6 +12,7 @@ const root = new URL("../", import.meta.url).pathname;
 const core = await build({
   stdin: { contents: [
     'export * from "./app/game/hunterCasterColorsV188.ts";',
+    'export * from "./app/game/hunterAssembliesV188.ts";',
     'export * from "./app/game/hunterPieceZonesV148.ts";',
     'export * from "./app/game/hunterRig.ts";',
     'export * from "./app/game/hunterNativeAccessories.ts";',
@@ -112,7 +113,7 @@ test("LOT14 the real DOM preview supplies the three pigments to its seven native
   assert.ok(fallback.parts.every(part => JSON.stringify(part.colors) === JSON.stringify(authored)));
 });
 
-test("LOT14 the DOM renderer keeps produced native models outside joint-specific caster recolouring", () => {
+test("LOT14 the DOM renderer retains authored whole-model pigments without inventing segmented joint zones", () => {
   const entries = api.PRODUCED_ARSENAL.filter(entry => entry.binding.id === "plasma-caster");
   assert.ok(entries.some(entry => entry.id === "boar-removable-shoulder-cannon-neca"));
   for (const entry of entries) {

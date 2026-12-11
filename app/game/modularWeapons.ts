@@ -29,6 +29,9 @@ export interface ModularWeaponPose {
   readonly deployment?: number; readonly recoil?: number; readonly attack?: number;
   readonly phase?: number; readonly explode?: number;
   readonly projectileVisible?: boolean;
+  /** Opt-in shoulder aiming in master-source space. Only the single barrel
+   * branch turns; the base and support retain their own mechanical joints. */
+  readonly barrelAimRadians?: number;
 }
 const identity = (): AffineMatrix => ({a:1,b:0,c:0,d:1,e:0,f:0});
 const finite = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
@@ -91,6 +94,13 @@ export function solveModularWeapon(kit:ModularWeaponKit, pose:ModularWeaponPose=
       dx=(joint.axis?.x??-1)*travel;dy=(joint.axis?.y??0)*travel;
     }
     rotation=clamp(rotation,joint.minimum??-180,joint.maximum??180);
+    if(part.role==='barrel'&&finite(pose.barrelAimRadians)){
+      const parent=part.parentId?parents.get(part.parentId):undefined;
+      const parentRotation=parent?Math.atan2(parent.b,parent.a):0;
+      const current=parentRotation+rotation*Math.PI/180;
+      const change=Math.atan2(Math.sin(pose.barrelAimRadians-current),Math.cos(pose.barrelAimRadians-current));
+      rotation+=change*deployment*180/Math.PI;
+    }
     const radians=rotation*Math.PI/180,cos=Math.cos(radians),sin=Math.sin(radians);
     const own={a:cos,b:sin,c:-sin,d:cos,e:pivot.x-cos*pivot.x+sin*pivot.y+dx,f:pivot.y-sin*pivot.x-cos*pivot.y+dy};
     const masterMatrix=multiplyAffine(part.parentId?parents.get(part.parentId)??identity():identity(),own);

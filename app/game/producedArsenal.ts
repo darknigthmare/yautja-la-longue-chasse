@@ -319,8 +319,9 @@ export function producedArsenalCasterIncludesMount(visual: ProducedArsenalAsset 
     || producedArsenalCasterDrawsBehindBody(visual) || !!visual && modularWeaponKit(visual.id)?.includesMount === true;
 }
 
-export function producedArsenalCasterShoulderBone(visual: ProducedArsenalAsset): "armBackUpper" | "armFrontUpper" {
-  return visual.registration.shoulderBone ?? "armFrontUpper";
+export function producedArsenalCasterShoulderBone(visual: ProducedArsenalAsset, mountSide?: "left" | "right"): "armBackUpper" | "armFrontUpper" {
+  return mountSide === "left" ? "armFrontUpper" : mountSide === "right" ? "armBackUpper"
+    : visual.registration.shoulderBone ?? "armFrontUpper";
 }
 
 /** Use the rendered rig's pose, including extraction poses supplied by a custom rig. */
@@ -370,15 +371,50 @@ export function producedArsenalCasterRegistration(
   visual: ProducedArsenalAsset,
   cannonMatrix: AffineMatrix,
   shoulderMatrix: AffineMatrix,
+  mountSide?: "left" | "right",
 ): AffineMatrix {
   if (!producedArsenalCasterDrawsBehindBody(visual)) {
     return { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
   }
-  const shoulder = transformPoint(shoulderMatrix, HUNTER_RIG_BIND_POINTS[producedArsenalCasterShoulderBone(visual)]);
+  const shoulder = transformPoint(shoulderMatrix, HUNTER_RIG_BIND_POINTS[producedArsenalCasterShoulderBone(visual, mountSide)]);
   const inCannon = transformPoint(invertAffine(cannonMatrix), shoulder);
   return { a: 1, b: 0, c: 0, d: 1,
     e: inCannon.x - visual.registration.rigPivot.x,
     f: inCannon.y - visual.registration.rigPivot.y };
+}
+
+/** A separated shoulder assembly has a torso-mounted base and a swivelling
+ * barrel. Drawing, charge and launch-point projection consume this same pair.
+ * Whole images retain their registered placement; no invisible joints are invented. */
+export function producedArsenalCasterAssemblyV1(
+  visual: ProducedArsenalAsset,
+  cannonMatrix: AffineMatrix,
+  shoulderMatrix: AffineMatrix,
+  torsoMatrix: AffineMatrix,
+  mountSide?: "left" | "right",
+  pose: ModularWeaponPose = {},
+): { matrix: AffineMatrix; pose: ModularWeaponPose } {
+  const kit = modularWeaponKit(visual.id);
+  if (!kit?.includesMount || kit.parts.filter(part => part.role === "barrel").length !== 1) {
+    return { matrix: multiplyAffine(cannonMatrix,
+      producedArsenalCasterRegistration(visual, cannonMatrix, shoulderMatrix, mountSide)), pose };
+  }
+  const shoulder = transformPoint(shoulderMatrix,
+    HUNTER_RIG_BIND_POINTS[producedArsenalCasterShoulderBone(visual, mountSide)]);
+  const pivot = visual.registration.rigPivot;
+  const matrix = { ...torsoMatrix,
+    e: shoulder.x - torsoMatrix.a * pivot.x - torsoMatrix.c * pivot.y,
+    f: shoulder.y - torsoMatrix.b * pivot.x - torsoMatrix.d * pivot.y };
+  const sourceToRig = producedArsenalRigPlacement(visual).sourceToRig;
+  const sourceToWorld = multiplyAffine(matrix, sourceToRig);
+  const localAim = transformVector(invertAffine(sourceToWorld), { x: cannonMatrix.a, y: cannonMatrix.b });
+  const sourceForward = transformVector(invertAffine(sourceToRig), { x: 1, y: 0 });
+  const radians = Math.atan2(localAim.y, localAim.x) - Math.atan2(sourceForward.y, sourceForward.x);
+  return { matrix, pose: { ...pose, barrelAimRadians: Math.atan2(Math.sin(radians), Math.cos(radians)) } };
+}
+
+function transformVector(matrix: AffineMatrix, vector: ProducedArsenalPoint): ProducedArsenalPoint {
+  return { x: matrix.a * vector.x + matrix.c * vector.y, y: matrix.b * vector.x + matrix.d * vector.y };
 }
 
 /**

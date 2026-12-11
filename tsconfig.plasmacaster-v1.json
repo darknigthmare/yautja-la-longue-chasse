@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "incremental": false, "plugins": [], "types": ["node", "react", "react-dom"] },
+  "include": [
+    "types/**/*.d.ts",
+    "app/game/HunterPlasmacasterWorkbenchV1.tsx",
+    "app/game/HunterAssembliesForgeV188.tsx",
+    "app/game/HunterLookBasics.tsx",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/hunterPlasmacasterWorkshopV1.ts",
+    "app/game/hunterCasterKinematicsV1.ts",
+    "app/game/hunterCasterColorsV188.ts",
+    "app/game/hunterEquipmentColors.ts",
+    "app/game/hunterRig.ts",
+    "app/game/modularWeapons.ts",
+    "app/game/producedArsenal.ts",
+    "app/game/userHunterVariants.ts",
+    "app/game/systems/huntCasterMotionV1.ts",
+    "tests/browser/plasmacaster-workbench-v1.fixture.tsx"
+  ]
+}

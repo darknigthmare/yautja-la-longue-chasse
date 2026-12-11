@@ -5,6 +5,8 @@
  * consume the affine matrices and anchors returned by `solveHunterRig`.
  */
 
+import { casterShoulderBoneV1, solveCasterLinkageV1, type CasterMountSideV1 } from "./hunterCasterKinematicsV1.ts";
+
 export const HUNTER_RIG_CANVAS = {
   width: 256,
   height: 384,
@@ -118,6 +120,10 @@ export interface HunterRigInput {
   wristAimAngle?: number;
   /** Normalized barrel recoil, from 0 to 1. */
   recoil?: number;
+  /** Native bracket deployment, 0 folded to 1 open. Omitted preserves the V3 bind. */
+  casterDeployment?: number;
+  /** Anatomical shoulder override. Omitted preserves the authored V3 mount. */
+  casterMountSide?: CasterMountSideV1;
   /** Normalized extraction animation progress, from 0 to 1. */
   extractionProgress?: number;
   /** Optional translation applied to the canonical rig. */
@@ -147,6 +153,12 @@ export interface HunterRigFrame {
   localMatrices: Record<HunterRigBoneId, AffineMatrix>;
   bones: Record<HunterRigBoneId, AffineMatrix>;
   anchors: HunterRigAnchors;
+  /** Shared current mechanism pose for renderers and native projectile anchors. */
+  casterDeployment?: number;
+  casterRecoil?: number;
+  casterMountSide?: CasterMountSideV1;
+  /** Matches the render path: false means the complete native image is used. */
+  casterModular?: boolean;
 }
 
 interface BoneDefinition {
@@ -589,11 +601,15 @@ export function solveHunterRig(input: HunterRigInput): HunterRigFrame {
     : 0;
 
   const casterMountRotation = 0;
-  // The two rigid support links stay locked to the backpack. The independently
-  // movable yoke owns the entire cannon head, so aiming cannot pull either arm
-  // away from its shoulder socket.
-  const casterUpperRotation = 0;
-  const casterLowerRotation = 0;
+  // Deployment moves both parallel links about their own fixed sockets. Their
+  // bearing follows the upper link's exact endpoint, without chaining rotations
+  // or stretching the source art. Aiming remains independent at that bearing.
+  const casterLinkage = solveCasterLinkageV1(input.casterDeployment,
+    BONE_DEFINITIONS.casterUpperArm, BONE_DEFINITIONS.casterYoke);
+  const casterUpperRotation = casterLinkage.supportAngle;
+  const casterLowerRotation = casterLinkage.supportAngle;
+  const casterMountSide = input.casterMountSide === "left" || input.casterMountSide === "right"
+    ? input.casterMountSide : undefined;
   const casterAncestorRotation =
     rootRotation +
     pose.pelvis +
@@ -646,11 +662,20 @@ export function solveHunterRig(input: HunterRigInput): HunterRigFrame {
       continue;
     }
 
-    let x = definition.x;
+    let x = definition.x, y = definition.y;
+    if (boneId === "casterShoulderMount" && casterMountSide) {
+      // Both shoulder origins are torso children. Reuse their position without
+      // inheriting the arm's swing or changing side when the facing is mirrored.
+      const shoulder = BONE_DEFINITIONS[casterShoulderBoneV1(casterMountSide)];
+      x = shoulder.x; y = shoulder.y;
+    }
+    if (boneId === "casterYoke") {
+      x += casterLinkage.bearingOffset.x; y += casterLinkage.bearingOffset.y;
+    }
     if (boneId === "casterBarrel") x -= recoil * 8;
     const local = matrixFromTransform(
       x,
-      definition.y,
+      y,
       (definition.rotation ?? 0) + (dynamicRotations[boneId] ?? 0) + jointOffset(boneId),
     );
     localMatrices[boneId] = local;
@@ -667,6 +692,9 @@ export function solveHunterRig(input: HunterRigInput): HunterRigFrame {
     facing,
     localMatrices,
     bones,
+    ...(input.casterDeployment !== undefined ? { casterDeployment: casterLinkage.deployment } : {}),
+    ...(input.recoil !== undefined ? { casterRecoil: recoil } : {}),
+    ...(casterMountSide ? { casterMountSide } : {}),
     anchors: {
       muzzle: transformPoint(bones.casterMuzzle, { x: 0, y: 0 }),
       handGrip: transformPoint(bones.handFront, { x: 6, y: 13 }),

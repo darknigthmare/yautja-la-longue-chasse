@@ -6,7 +6,7 @@
  * Les identifiants de pièces sont des emplacements génériques tant qu'aucun sprite
  * n'est validé (voir hunterPartViewsV187 : repli sur la pièce par défaut).
  */
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   BACKPACK_MODELS_V188, BELT_COMPAT_V188, BELT_ITEM_KINDS_V188, MASK_ATTACHMENTS_V188, MASK_ATTACHMENT_MAX_V188,
   TRI_LASER_DEFAULT_V188, isUnlockedV188, setBackpackModelV188, setCasterMountV188, setCasterPartCountV188,
@@ -22,6 +22,7 @@ interface Props {
   disabled?: boolean;
   /** Progression du joueur ; absente = accroches affichées sans contrôle de déblocage. */
   progress?: PlayerProgressV188;
+  casterEditor?: ReactNode;
 }
 
 const SOCKETS: { id: MaskSocketV188; label: string }[] = [
@@ -69,7 +70,7 @@ function clean(a: HunterAssembliesV188): HunterAssembliesV188 | undefined {
 }
 const range = (n: number, from = 1) => Array.from({ length: n - from + 1 }, (_, i) => i + from);
 
-export default function HunterAssembliesForgeV188({ assemblies, onChange, disabled = false, progress }: Props) {
+export default function HunterAssembliesForgeV188({ assemblies, onChange, disabled = false, progress, casterEditor }: Props) {
   const [section, setSection] = useState<"laser" | "caster" | "blades" | "pack" | "mask" | "belt" | "dreads">("laser");
   const a: HunterAssembliesV188 = assemblies ?? {};
   const set = (patch: Partial<HunterAssembliesV188>) => onChange(clean({ ...a, ...patch }));
@@ -116,11 +117,11 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
       </button>
     </fieldset>}
 
-    {section === "caster" && <fieldset className={styles.group} disabled={disabled}>
+    {section === "caster" && (casterEditor ?? <fieldset className={styles.group} disabled={disabled}>
       <legend>Plasmacaster en sous-pièces</legend>
       <label className={styles.control}>Montage <select value={caster ? caster.mountSide : ""}
-        onChange={e => onChange(setCasterMountV188(assemblies, e.target.value as "left" | "right" | ""))}>
-        <option value="">Canon par défaut</option><option value="left">Épaule gauche</option><option value="right">Épaule droite</option>
+        onChange={e => onChange(setCasterMountV188(assemblies, e.target.value as "left" | "right" | "reference" | ""))}>
+        <option value="">Canon par défaut</option><option value="reference">Fixation du modèle</option><option value="left">Épaule gauche</option><option value="right">Épaule droite</option>
       </select></label>
       {caster && <>
         <label className={styles.control}>Articulations <select value={caster.articulationIds.length}
@@ -134,7 +135,7 @@ export default function HunterAssembliesForgeV188({ assemblies, onChange, disabl
             onChange={e => set({ caster: { ...caster, colors: { ...caster.colors, [k]: e.target.value as HexColorV188 } } })} /></label>)}
         <AssemblyStudies parts={["caster-base", "caster-articulation", "caster-segment-barrel", "caster-segment-muzzle"]} />
       </>}
-    </fieldset>}
+    </fieldset>)}
 
     {section === "blades" && <fieldset className={styles.group} disabled={disabled}>
       <legend>Wristblades : boîtier et lames</legend>
