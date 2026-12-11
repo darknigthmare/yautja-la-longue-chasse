@@ -3,10 +3,10 @@ import { devSearchMatches } from "./search";
 
 export const DEV_WORKSTREAM_REVIEW = {
   "date": "2026-12-11",
-  "reviewedAt": "2026-12-11T00:55:40Z",
-  "timeLabel": "1 h 55 (Paris)",
+  "reviewedAt": "2026-12-11T04:44:56.000Z",
+  "timeLabel": "5 h 44 (Paris)",
   "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
-  "catalogueCommit": "534ca152eb6f1a067e9d03fe0c24c110b846577e"
+  "catalogueCommit": "36f57f053426b37d22a29c24d566822d1e07a097"
 } as const;
 
 export interface DevDevelopmentWorkstream {
@@ -46,7 +46,7 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
   {
     "id": "field-tool-service-v1",
     "title": "Forge · Service du Flaying Tool",
-    "summary": "Confier le même outil au poste, conserver les gestes commencés et reprendre le renfort après trois gestes confirmés.",
+    "summary": "Le service V1 garde son dépôt, ses trois gestes et sa remise ; la suite V2 lie ces étapes au poste physique et reprend les anciennes commandes sur place.",
     "keywords": [
       "Flaying",
       "Tool",
@@ -58,16 +58,24 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "suspension",
       "reprise",
       "remise",
-      "AUD-08"
+      "AUD-08",
+      "V2",
+      "poste",
+      "physique",
+      "Homeworld",
+      "coque",
+      "vaisseau personnel",
+      "ancienne commande",
+      "prise en charge"
     ],
     "commit": "a48e3ad1453c6bbf4b63c7c9b65d82f09d2e692d",
     "status": "composed",
-    "scope": "Ce lot est présent dans le candidat consulté. Le dépôt paie une fois deux matières, conserve trois gestes et attend la remise du même outil. Le vrai writer protège la commande, son propriétaire et les écritures rejouées. Les recettes, le renfort et ce service sont des règles originales du jeu ; AUD-08 reste ouvert."
+    "scope": "Ce lot est présent dans le candidat consulté. Le dépôt paie une fois deux matières, conserve trois gestes et attend la remise du même outil. Le vrai writer protège la commande, son propriétaire et les écritures rejouées. Les recettes, le renfort et ce service sont des règles originales du jeu ; AUD-08 reste ouvert. Le lien conserve le jalon V1. Le dossier de l’accès Forge décrit la suite V2 : Homeworld ou armurerie du vaisseau personnel acquis, commande liée au même poste et prise en charge explicite d’une ancienne commande sur place. Le vaisseau de clan reste indisponible. Les recettes sur composants et callbacks extraits ne constituent pas un GameClient monté ni une preuve universelle de lieu dans l’ancienne API pure."
   },
   {
     "id": "arsenal-reference-links-v264",
     "title": "Arsenal · Raccords exacts V264 et V265",
-    "summary": "Retrouver Anubis et Ahab, puis sept raccords supplémentaires : drone Witch, boucliers Lasershot et Kwei, gantelets Viper droit et gauche, disque Cleopatra et tentacule Clan Leader.",
+    "summary": "V264 et V265 gardent leurs références ; V266 propose le poignet droit Clan Leader, exclusif avec le gauche, avec un master entier en attente du décodage de ses sept pièces.",
     "keywords": [
       "V264",
       "Anubis",
@@ -94,11 +102,19 @@ export const DEV_DEVELOPMENT_WORKSTREAMS: readonly DevDevelopmentWorkstream[] = 
       "gauche",
       "disque",
       "Smart Disc",
-      "tentacule"
+      "tentacule",
+      "V266",
+      "poignet",
+      "exclusif",
+      "chargement",
+      "chaîne",
+      "complète",
+      "sept",
+      "occlusion"
     ],
     "commit": "81031fed1b67b2c51f25f69ed5bf0413f417c9ba",
     "status": "composed",
-    "scope": "Les deux lots sont présents dans le candidat consulté. V264 conserve Anubis Eye of Ra et Ahab à trois lames ; V265 ajoute sept références sans dupliquer les précédentes. La PR #325 a été fusionnée dans la branche de continuation le 11 décembre 2026. Les modèles, masters et montages gardent leur édition et leur côté. Exalted reste ouvert faute de preuve d’une paire complète. Aucun PNG, déblocage ou statut artistique n’est promu ; les recettes isolées ne qualifient pas la campagne ni les occlusions avec l’armure.",
+    "scope": "Les deux lots sont présents dans le candidat consulté. V264 conserve Anubis Eye of Ra et Ahab à trois lames ; V265 ajoute sept références sans dupliquer les précédentes. La PR #325 a été fusionnée dans la branche de continuation le 11 décembre 2026. Les modèles, masters et montages gardent leur édition et leur côté. Exalted reste ouvert faute de preuve d’une paire complète. Aucun PNG, déblocage ou statut artistique n’est promu ; les recettes isolées ne qualifient pas la campagne ni les occlusions avec l’armure. Le lien conserve le jalon V264/V265 et sa PR historique. Le dossier de l’accès Arsenal décrit V266 : même tentacule au poignet gauche ou droit, un seul côté à la fois, montage droit derrière le torse et master entier jusqu’au décodage des sept pièces. Les deux épaules restent sans adaptateur ; la persistance normalisée de la recette isolée ne qualifie pas le writer complet de GameClient.",
     "pullRequest": 325
   },
   {

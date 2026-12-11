@@ -23,8 +23,8 @@ export interface DevRecentAddition {
   action: { destinationId: string; label: string } | { href: string; label: string };
 }
 
-/** Navigation reviewed on candidate 534ca152eb6f1a067e9d03fe0c24c110b846577e, compared with main 47e43fe35612d761af98f25980b3b424db43290c.
- * Source documents are pinned to this exact candidate by the catalogue panel.
+/** All source documents use the distinct common document commit 36f57f053426b37d22a29c24d566822d1e07a097.
+ * Historical milestones keep their source links and the reviewed main reference.
  * Presence here describes an entry point, never a new production qualification. */
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
@@ -58,9 +58,9 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   },
   {
     "id": "field-tool-service-v1",
-    "title": "Forge · Déposer et reprendre le Flaying Tool",
+    "title": "Forge · Dépôt du Flaying Tool au poste physique",
     "access": "campaign",
-    "summary": "Confier le même outil au poste, conserver les gestes commencés et reprendre le renfort après trois gestes confirmés.",
+    "summary": "Déposer le même outil à un poste réel, reprendre la commande au même poste et recevoir le renfort après les trois gestes confirmés.",
     "keywords": [
       "Flaying",
       "Tool",
@@ -72,15 +72,23 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "suspension",
       "reprise",
       "remise",
-      "AUD-08"
+      "AUD-08",
+      "V2",
+      "poste",
+      "physique",
+      "Homeworld",
+      "coque",
+      "vaisseau personnel",
+      "ancienne commande",
+      "prise en charge"
     ],
     "steps": [
       "Acquiers le Flaying Tool et conserve deux os secondaires, ou deux matériaux obtenus auprès d’un clan admis.",
-      "Au poste de forge admissible, dépose l’outil avec les deux matières affichées ; il reste possédé pendant le travail.",
-      "Effectue les trois gestes, suspends puis reprends sans nouveau paiement, et récupère l’outil au poste pour installer le renfort."
+      "Rejoins physiquement l’Échoppe d’équipement du marché, l’Atelier des parures aux Forges du Homeworld ou l’armurerie murale du vaisseau personnel possédé et sélectionné, puis dépose l’outil au poste avec les deux matières affichées.",
+      "Effectue les trois gestes, suspends puis reprends et récupère le même outil à ce poste. Pour une commande ancienne sans poste, choisis « Reprendre cette commande ici » au lieu réel sans repayer les matières."
     ],
-    "scope": "Ce parcours utilise ta campagne et ses matières. L’outil déposé reste possédé et ne doit pas être racheté ; il est indisponible au prélèvement jusqu’à sa remise. Le travail ne progresse pas pendant ton absence et une chasse engagée ou suspendue bloque ce service. L’identité et la récupération universelles des armes d’AUD-08 restent ouvertes.",
-    "source": "docs/gameplay/field-tool-service-v1-20261210.md",
+    "scope": "Ce parcours utilise la campagne, son poste réel et ses matières. L’outil déposé reste possédé mais indisponible au prélèvement ; le travail et la remise refusent un autre poste ou un écran distant. Une chasse engagée ou suspendue bloque le service et le travail ne progresse pas en ton absence. Le vaisseau de clan ne propose pas ce poste. AUD-08 reste ouvert : ce raccord ne crée pas de transport universel des armes ou des matières.",
+    "source": "docs/gameplay/field-tool-post-v2.md",
     "action": {
       "href": "/",
       "label": "Rejoindre le poste de forge en campagne"
@@ -88,9 +96,9 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   },
   {
     "id": "arsenal-reference-links-v264",
-    "title": "Arsenal · Références Anubis, Ahab et V265",
+    "title": "Arsenal · Anubis, Ahab et Clan Leader droit",
     "access": "session",
-    "summary": "Retrouver Anubis et Ahab, puis sept raccords supplémentaires : drone Witch, boucliers Lasershot et Kwei, gantelets Viper droit et gauche, disque Cleopatra et tentacule Clan Leader.",
+    "summary": "Retrouver Anubis, Ahab et les sept références V265, puis choisir le poignet gauche ou droit du même tentacule Clan Leader.",
     "keywords": [
       "V264",
       "Anubis",
@@ -117,18 +125,26 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "gauche",
       "disque",
       "Smart Disc",
-      "tentacule"
+      "tentacule",
+      "V266",
+      "poignet",
+      "exclusif",
+      "chargement",
+      "chaîne",
+      "complète",
+      "sept",
+      "occlusion"
     ],
     "steps": [
-      "Dans la personnalisation, ouvre Forge puis Catalogue des pièces ; Anubis Eye of Ra et Ahab à trois lames restent disponibles.",
-      "Recherche Witch, Lasershot, Viper, Kwei, Cleopatra ou Clan Leader pour retrouver les sept références supplémentaires V265.",
-      "Compare la fiche, le modèle existant et la source de la même édition, puis essaie et confirme l’apparence. Les gantelets Viper droit et gauche restent deux choix alternatifs."
+      "Dans la personnalisation, ouvre Forge puis Catalogue des pièces ; Anubis Eye of Ra, Ahab à trois lames et les sept références V265 restent disponibles.",
+      "Recherche Witch, Lasershot, Viper, Kwei, Cleopatra ou Clan Leader. Pour le tentacule Clan Leader, applique le poignet droit ou gauche et confirme l’apparence : choisir un côté retire seulement l’autre montage de ce même objet.",
+      "Compare le côté et le passage derrière le torse pour le droit. Pendant le chargement, le tentacule entier reste affiché jusqu’au décodage des sept pièces ; les deux fixations d’épaule restent sans adaptateur."
     ],
-    "scope": "Cet essai conserve ses changements en mémoire et n’accorde aucune arme ni statistique. Les raccords V264 et V265 utilisent les masters existants ; ils ne constituent pas une validation artistique. Exalted reste une référence seule : le master disponible ne prouve pas sa paire complète. La campagne et les occlusions avec l’armure gardent leur qualification propre.",
-    "source": "docs/official-arsenal-reference-links-v265.md",
+    "scope": "Cet essai conserve ses changements en mémoire et n’accorde aucune arme ni statistique. Les raccords V264 à V266 réutilisent les masters existants ; Clan Leader garde le poignet gauche par défaut et un seul montage de poignet à la fois. Exalted reste une référence seule dans ce raccord V264 : le master disponible ne prouve pas sa paire complète. Les contrôles de Forge et de poses préparées ne valent ni parcours complet de campagne ni validation artistique humaine 1:1.",
+    "source": "docs/clan-leader-right-wrist-v266.md",
     "action": {
       "destinationId": "dev-hunter-appearance",
-      "label": "Comparer les références V264 et V265"
+      "label": "Comparer V264, V265 et le poignet droit V266"
     }
   },
   {

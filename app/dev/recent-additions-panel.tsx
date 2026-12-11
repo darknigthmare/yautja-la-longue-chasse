@@ -18,7 +18,7 @@ export default function RecentAdditionsPanel({ onSelect, disabled, filters, onFi
   const workstreams = filterDevDevelopmentWorkstreams(query, access);
   return <section className={styles.section} aria-labelledby={`${id}-title`} data-dev-recent-additions>
     <header className={styles.header}>
-      <div><p className={styles.eyebrow}>REVUE DU 10 DÉCEMBRE 2026</p><h2 id={`${id}-title`}>Retrouver les derniers ajouts.</h2>
+      <div><p className={styles.eyebrow}>REVUE DU 11 DÉCEMBRE 2026</p><h2 id={`${id}-title`}>Retrouver les derniers ajouts.</h2>
         <p>Retrouve les accès disponibles et les chantiers en cours avec leur suivi. Les parcours de campagne ouvrent le menu du jeu et utilisent ta partie.</p>
         <p className={styles.filterHint}>Les filtres restent en place lorsque tu reviens d’un essai.</p></div>
       <a href="#dev-destinations" className={styles.jump}>Voir tous les lieux ↓</a>
@@ -50,7 +50,7 @@ export default function RecentAdditionsPanel({ onSelect, disabled, filters, onFi
     {!!workstreams.length && <section className={styles.workstreams} aria-labelledby={`${id}-workstreams`} data-dev-workstreams>
       <h3 id={`${id}-workstreams`} className={styles.groupTitle}>Chantiers et lots composés</h3>
       <p className={styles.workstreamIntro}>Les lots marqués présents appartiennent au candidat consulté. Les autres fiches suivent leurs branches et précisent le jalon composé ; leurs suites ouvertes ne deviennent pas des accès jouables.</p>
-      <p className={styles.review}>État relevé le <time dateTime={DEV_WORKSTREAM_REVIEW.reviewedAt}>10 décembre 2026 à {DEV_WORKSTREAM_REVIEW.timeLabel}</time> et comparé à la <a href={`https://github.com/darknigthmare/yautja-la-longue-chasse/commit/${DEV_WORKSTREAM_REVIEW.baseCommit}`} target="_blank" rel="noreferrer">version de référence <span className={styles.srOnly}>(nouvel onglet)</span>↗</a>. Le catalogue est relu sur le <a href={`https://github.com/darknigthmare/yautja-la-longue-chasse/commit/${DEV_WORKSTREAM_REVIEW.catalogueCommit}`} target="_blank" rel="noreferrer">candidat consulté <span className={styles.srOnly}>(nouvel onglet)</span>↗</a>. Les liens de PR permettent de consulter les évolutions après ce relevé.</p>
+      <p className={styles.review}>État relevé le <time dateTime={DEV_WORKSTREAM_REVIEW.reviewedAt}>11 décembre 2026 à {DEV_WORKSTREAM_REVIEW.timeLabel}</time> et comparé à la <a href={`https://github.com/darknigthmare/yautja-la-longue-chasse/commit/${DEV_WORKSTREAM_REVIEW.baseCommit}`} target="_blank" rel="noreferrer">version de référence <span className={styles.srOnly}>(nouvel onglet)</span>↗</a>. Le catalogue est relu sur le <a href={`https://github.com/darknigthmare/yautja-la-longue-chasse/commit/${DEV_WORKSTREAM_REVIEW.catalogueCommit}`} target="_blank" rel="noreferrer">candidat consulté <span className={styles.srOnly}>(nouvel onglet)</span>↗</a>. Les liens de PR permettent de consulter les évolutions après ce relevé.</p>
       <div className={styles.grid}>{workstreams.map(item => <article key={item.id} className={styles.card} data-dev-workstream={item.id}>
         <span className={styles.badge} data-access="development">{item.status === "composed" ? "Présent dans ce candidat" : item.status === "draft" ? "PR en brouillon · branche dédiée" : "PR ouverte · branche dédiée"}</span>
         <h4>{item.title}</h4><p className={styles.summary}>{item.summary}</p>

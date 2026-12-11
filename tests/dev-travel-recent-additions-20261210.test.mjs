@@ -15,11 +15,18 @@ const deployment = qa.load("app/game/systems/reserveHuntDeploymentV1.ts");
 test("recent entries resolve existing destinations and source documents, with distinct access scopes", () => {
   // CI may omit documentation blobs. Check the current tree without fetching
   // their content; the browser recipe separately verifies the pinned common-source tree.
-  const sourcePaths = new Set(execFileSync("git", ["ls-tree", "--full-tree", "-r", "--name-only", "-z", "HEAD", "--",
-    ...new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.source))], { encoding: "utf8" }).split("\0"));
+  const documents = [...new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.source))];
+  assert.equal(documents.length, 34);
+  const rows = execFileSync("git", ["ls-tree", "--full-tree", "-r", "-z", "HEAD", "--", ...documents],
+    { encoding: "utf8" }).split("\0").filter(Boolean);
+  const sourcePaths = new Map(rows.map(row => {
+    const tab = row.indexOf("\t"), [mode, type] = row.slice(0, tab).split(" ");
+    return [row.slice(tab + 1), { mode, type }];
+  }));
   assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 34);
   for (const item of recent.DEV_RECENT_ADDITIONS) {
-    assert.ok(sourcePaths.has(item.source), item.source);
+    const document = sourcePaths.get(item.source);
+    assert.ok(document && document.type === "blob" && ["100644", "100755"].includes(document.mode), item.source);
     assert.ok(item.steps.length >= 2 && item.scope.length > 30, item.id);
     if ("destinationId" in item.action) {
       assert.equal(item.access, "session");
@@ -52,8 +59,8 @@ test("recent search combines terms, ignores French accents and preserves the acc
     assert.deepEqual(development.filterDevDevelopmentWorkstreams(query).map(item => item.id), ["arsenal-reference-links-v264"]);
   }
   const arsenal = recent.DEV_RECENT_ADDITIONS.find(item => item.id === "arsenal-reference-links-v264");
-  assert.equal(arsenal.source, "docs/official-arsenal-reference-links-v265.md");
-  assert.deepEqual(arsenal.action, { destinationId: "dev-hunter-appearance", label: "Comparer les références V264 et V265" });
+  assert.equal(arsenal.source, "docs/clan-leader-right-wrist-v266.md");
+  assert.deepEqual(arsenal.action, { destinationId: "dev-hunter-appearance", label: "Comparer V264, V265 et le poignet droit V266" });
   // Clan Leader now has a legitimate session reference beside its campaign preview.
   assert.deepEqual(recent.filterDevRecentAdditions("arsenal tentacule", "campaign").map(item => item.id), ["arsenal-articulated"]);
   assert.deepEqual(recent.filterDevRecentAdditions("arsenal tentacule", "session").map(item => item.id), ["arsenal-reference-links-v264"]);
@@ -62,6 +69,29 @@ test("recent search combines terms, ignores French accents and preserves the acc
     ["radio SYS17", "contact-radio-v1"], ["service Flaying", "field-tool-service-v1"]]) {
     assert.deepEqual(recent.filterDevRecentAdditions(query, "campaign").map(item => item.id), [id]);
     assert.deepEqual(recent.filterDevRecentAdditions(query, "session"), []);
+  }
+});
+
+
+test("physical posts V2 and the right Clan Leader wrist keep their existing access scopes and distinct source guides", () => {
+  const field = recent.DEV_RECENT_ADDITIONS.find(item => item.id === "field-tool-service-v1");
+  assert.equal(field.source, "docs/gameplay/field-tool-post-v2.md");
+  assert.equal(field.action.href, "/");
+  for (const query of ["Flaying poste V2", "Flaying vaisseau personnel", "ancienne commande poste"]) {
+    assert.deepEqual(recent.filterDevRecentAdditions(query, "campaign").map(item => item.id), ["field-tool-service-v1"]);
+    for (const access of ["session", "lab", "reference", "development"])
+      assert.deepEqual(recent.filterDevRecentAdditions(query, access), []);
+    assert.deepEqual(development.filterDevDevelopmentWorkstreams(query).map(item => item.id), ["field-tool-service-v1"]);
+  }
+  for (const query of ["V266 Clan Leader droit", "V266 chaine complete", "tentacule poignet droit"]) {
+    assert.deepEqual(recent.filterDevRecentAdditions(query, "session").map(item => item.id), ["arsenal-reference-links-v264"]);
+    for (const access of ["campaign", "lab", "reference", "development"])
+      assert.deepEqual(recent.filterDevRecentAdditions(query, access), []);
+    assert.deepEqual(development.filterDevDevelopmentWorkstreams(query).map(item => item.id), ["arsenal-reference-links-v264"]);
+  }
+  for (const query of ["Flaying V266", "V266 vaisseau personnel"]) {
+    assert.deepEqual(recent.filterDevRecentAdditions(query), []);
+    assert.deepEqual(development.filterDevDevelopmentWorkstreams(query), []);
   }
 });
 
@@ -111,7 +141,7 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
     assert.match(matches[0].scope, /n’appartient pas au candidat consulté/);
     assert.equal(recent.filterDevRecentAdditions(query).length, 0);
   }
-  assert.equal(development.DEV_WORKSTREAM_REVIEW.catalogueCommit, "534ca152eb6f1a067e9d03fe0c24c110b846577e");
+  assert.equal(development.DEV_WORKSTREAM_REVIEW.catalogueCommit, "36f57f053426b37d22a29c24d566822d1e07a097");
   const composedHeads = {
     "residence-forge-visible": "a5f44068a4dae3b0b67fb1707c5a3c7238d07260",
     "tribunal-adjournment": "d2aa181d942d9c59407919be922f9cf18cd42f96",

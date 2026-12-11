@@ -188,8 +188,8 @@ try {
   assert.equal(await continuedReferences.locator('[data-dev-recent-launch="dev-hunter-appearance"]').count(), 1);
   await continuedReferences.locator("summary").click();
   assert.match(await continuedReferences.locator("details").innerText(), /Exalted reste une référence seule/);
-  assert.equal(await continuedReferences.locator('a[href$="/docs/official-arsenal-reference-links-v265.md"]').getAttribute("href"),
-    `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${review.catalogueCommit}/docs/official-arsenal-reference-links-v265.md`);
+  assert.equal(await continuedReferences.locator('a[href$="/docs/clan-leader-right-wrist-v266.md"]').getAttribute("href"),
+    `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${review.catalogueCommit}/docs/clan-leader-right-wrist-v266.md`);
   const continuedCheckpoint = page.locator('[data-dev-workstream="arsenal-reference-links-v264"]');
   assert.equal(await continuedCheckpoint.locator("[data-dev-workstream-link]").getAttribute("href"),
     "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/81031fed1b67b2c51f25f69ed5bf0413f417c9ba");
@@ -202,8 +202,32 @@ try {
     assert.equal(await page.locator("[data-dev-workstream]").count(), 1);
     assert.equal(await continuedReferences.locator('[data-dev-recent-launch="dev-hunter-appearance"]').count(), 1);
   }
+  for (const [query, access, id, source] of [
+    ["Flaying poste V2", "campaign", "field-tool-service-v1", "docs/gameplay/field-tool-post-v2.md"],
+    ["V266 poignet droit", "session", "arsenal-reference-links-v264", "docs/clan-leader-right-wrist-v266.md"],
+  ]) {
+    await page.locator("[data-dev-recent-search]").fill(query);
+    await page.locator("[data-dev-recent-access]").selectOption(access);
+    const card = page.locator('[data-dev-recent-card="' + id + '"]');
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 1);
+    assert.equal(await page.locator("[data-dev-workstream]").count(), 0);
+    assert.equal(await card.locator('[data-access="' + access + '"]').count(), 1);
+    assert.equal(await card.locator('a[href$="/' + source + '"]').getAttribute("href"),
+      `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${review.catalogueCommit}/${source}`);
+    await page.locator("[data-dev-recent-access]").selectOption(access === "campaign" ? "session" : "campaign");
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 0);
+    assert.equal(await page.locator("[data-dev-workstream]").count(), 0);
+    await page.locator("[data-dev-recent-access]").selectOption("all");
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 1);
+    assert.equal(await page.locator("[data-dev-workstream]").count(), 1);
+  }
+  for (const query of ["Flaying V266", "V266 vaisseau personnel"]) {
+    await page.locator("[data-dev-recent-search]").fill(query);
+    assert.equal(await page.locator("[data-dev-recent-card]").count(), 0);
+    assert.equal(await page.locator("[data-dev-workstream]").count(), 0);
+  }
   await page.locator("[data-dev-recent-search]").fill("");
-  report.checks.push("Radio and deposited-tool routes keep campaign access; the existing appearance entry discovers all seven V265 references beside V264, with their pinned source and Exalted open");
+  report.checks.push("Radio and deposited-tool routes keep campaign access; V2 posts and the exclusive V266 right wrist retain their scopes, distinct pinned guides, and historical V264/V265 checkpoints");
 
 
   await page.locator("[data-dev-recent-additions] h2").scrollIntoViewIfNeeded();
