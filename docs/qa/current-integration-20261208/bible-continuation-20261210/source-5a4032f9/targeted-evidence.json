@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "kind": "exact-source-qualification-metadata",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+  "sourceTree": "f1b1024f7d4e6dc73785a98c68fe8fe6d3060a75",
+  "parentCommit": "1c3aba1c86959b0820d27523ab14ccc88dc830ac",
+  "scope": "Metadata transcribed from GitHub Actions run/job APIs and decoded job logs. No qualification result is inherited from an earlier commit.",
+  "sourceCorrection": {
+    "files": [
+      {
+        "path": "tests/dev-travel-recent-additions-20261210.test.mjs",
+        "additions": 4,
+        "deletions": 1
+      }
+    ],
+    "productFilesChanged": false,
+    "description": "Disambiguate campaign and session tentacle search results after V265."
+  },
+  "bible": {
+    "runId": 48691746996,
+    "runAttempt": 1,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48691746996",
+    "branch": "codex/bible-continuation-phase2-20261210",
+    "headSha": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-11T02:12:55Z",
+    "jobId": 149668625380,
+    "jobName": "Exact-source gameplay, native packaging and isolated browser recipes",
+    "jobUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48691746996/job/149668625380",
+    "nodeSetupMajor": 24,
+    "tests": {
+      "total": 361,
+      "passed": 361,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "groups": [
+        {
+          "scope": "Declared-input hydration safeguards",
+          "passed": 9
+        },
+        {
+          "scope": "Gameplay and catalogue regressions",
+          "passed": 129
+        },
+        {
+          "scope": "Packets, real decisions and both native checkpoint decoders",
+          "passed": 42
+        },
+        {
+          "scope": "Native gameplay and storage regressions",
+          "passed": 147
+        },
+        {
+          "scope": "V264 exact-edition references",
+          "passed": 6
+        },
+        {
+          "scope": "V265 exact-edition references and placement",
+          "passed": 10
+        },
+        {
+          "scope": "Deferred loading and modular ownership in native renderers",
+          "passed": 11
+        },
+        {
+          "scope": "Actual portable package and native PNG calibration",
+          "passed": 7
+        }
+      ]
+    },
+    "typecheck": {
+      "status": "success",
+      "scope": "complete source",
+      "commands": [
+        "node node_modules/next/dist/bin/next typegen",
+        "npm run typecheck"
+      ],
+      "standaloneRadioStrictCheck": "success"
+    },
+    "lint": {
+      "status": "success",
+      "maxWarnings": 0,
+      "steps": [
+        "Scoped lint",
+        "Lint phase-two sources, fixtures, exporters and qualification recipes"
+      ]
+    },
+    "excel": {
+      "status": "PASS_REPRODUCIBLE_BYTES",
+      "command": "node scripts/build-bible-continuation-20261210.mjs --check",
+      "bytes": 217383,
+      "lots": 8,
+      "sourcePRs": 13,
+      "bibleTasks": 246,
+      "sheets": 4,
+      "sha256": "526e0bc5126c7e598fcc01d630522a3cce93b9d8ef8b427c707b73133033dab0"
+    },
+    "browserRecipes": [
+      {
+        "script": "scripts/qa-tribunal-adjournment-v147.mjs",
+        "status": "success",
+        "passed": 8,
+        "captures": 8
+      },
+      {
+        "script": "scripts/qa-residence-forge-browser-20261210.mjs",
+        "status": "success",
+        "passed": 2,
+        "viewports": [
+          1280,
+          390
+        ],
+        "errors": 0
+      },
+      {
+        "script": "scripts/qa-dev-catalogue-browser-20261210.mjs",
+        "status": "success",
+        "checks": 13,
+        "sourceDocuments": 34,
+        "missingAssets": 0,
+        "sourceCommit": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+        "catalogueCommit": "534ca152eb6f1a067e9d03fe0c24c110b846577e"
+      },
+      {
+        "script": "scripts/qa-official-arsenal-v263.mjs",
+        "status": "success",
+        "scenarios": 6,
+        "captures": 6,
+        "assets": 58,
+        "errors": 0,
+        "missing": 0,
+        "changedSources": 0
+      },
+      {
+        "script": "scripts/qa-hunt-contact-radio-v1.mjs",
+        "status": "success",
+        "loggedPasses": [
+          "mounted native loop queues, receives, acknowledges and keeps the original report",
+          "native pause freezes the same radio clock",
+          "native checkpoint remount keeps receipts and does not replay a delivery"
+        ]
+      },
+      {
+        "script": "scripts/qa-field-tool-service-v1.mjs",
+        "status": "success",
+        "basis": "GitHub job step conclusion; no count inferred from absent stdout."
+      },
+      {
+        "script": "scripts/qa-official-arsenal-v264.mjs",
+        "status": "success",
+        "scenarios": 4,
+        "captures": 8,
+        "assets": 61,
+        "errors": 0,
+        "missing": 0,
+        "httpFailures": 0,
+        "changedSources": 0
+      },
+      {
+        "script": "scripts/qa-official-arsenal-v265.mjs",
+        "status": "success",
+        "scenarios": 14,
+        "captures": 28,
+        "assets": 90,
+        "errors": 0,
+        "missing": 0,
+        "httpFailures": 0,
+        "changedSources": 0
+      }
+    ],
+    "nativePortablePackage": {
+      "status": "success",
+      "command": "node scripts/export-modular-weapons.mjs",
+      "models": 62,
+      "kits": 63,
+      "views": 70,
+      "parts": 233,
+      "calibrationTestsPassed": 7
+    },
+    "trackedSourceDiff": {
+      "status": "success",
+      "command": "git diff --exit-code"
+    },
+    "artifact": {
+      "id": 16480055349,
+      "name": "bible-continuation-5a4032f98a243af54e027cfc46b95e7204f9c915",
+      "bytes": 7681231,
+      "apiDigest": "sha256:531528ee0c0b6d6b0570ed874c5fdf4cd6dec903fbd9211015d53330f56f2e80",
+      "expired": false,
+      "createdAt": "2026-12-11T02:12:51Z",
+      "expiresAt": "2027-01-10T02:12:49Z"
+    }
+  },
+  "officialProducer": {
+    "runId": 48691757118,
+    "runAttempt": 1,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48691757118",
+    "branch": "qualification/runtime-candidate-20261209-consolidation-25",
+    "headSha": "5a4032f98a243af54e027cfc46b95e7204f9c915",
+    "status": "completed",
+    "conclusion": "success",
+    "updatedAt": "2026-12-11T02:22:26Z",
+    "jobId": 149668665072,
+    "jobName": "Official current runtime candidate and required inventory check",
+    "jobUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48691757118/job/149668665072",
+    "nodeSetupMajor": 22,
+    "candidate": {
+      "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+      "admission": "pending-independent-review",
+      "generator": "scripts/snapshot-runtime-v113.mjs",
+      "exitCode": 0,
+      "runtimeFiles": 7507,
+      "runtimeBytes": 2976931932,
+      "jsonBytes": 1454379,
+      "sha256": "29b9d4951ef1af0bf22f31f815fd885bcb3109ca3e106f10f68500b0be26704a",
+      "gitBlob": "28036550379f787000772121f18248e99c2481fc",
+      "reproduction": "PASS",
+      "committedInventoryUnchanged": true
+    },
+    "deltaFromG": {
+      "baseFiles": 7033,
+      "baseSha256": "900f9458cada9f217649c92507bfb94d0b33acb5d75384b63408153e2e19cee9",
+      "unchanged": 7006,
+      "added": 474,
+      "changed": 27,
+      "removed": 0,
+      "rows": 501,
+      "reportBytes": 107195,
+      "reportSha256": "cd705a6128d7043e240eaa1df9e53c633a6ba68de5a3946ee0805e1eb5c1a733"
+    },
+    "skipped": [
+      "Require the committed current inventory to match the official generator",
+      "Equipment continuity, physical support bindings and native browser evidence"
+    ],
+    "artifact": {
+      "id": 16479757394,
+      "name": "asset-raccords-runtime-5a4032f98a243af54e027cfc46b95e7204f9c915",
+      "bytes": 1481996,
+      "apiDigest": "sha256:691a4369675f3c40da40657c4c748da2340ffeb61bd7ce67caad55dbe9a11a3a",
+      "expired": false,
+      "createdAt": "2026-12-11T02:22:22Z",
+      "expiresAt": "2027-01-10T02:22:20Z"
+    }
+  },
+  "limitations": {
+    "metadataOnly": true,
+    "targetedTests": true,
+    "isolatedBrowserRecipes": true,
+    "fullCampaignQualified": false,
+    "humanArtReview": false,
+    "artisticFidelityCertified": false,
+    "fullProductionNextBuildClaimed": false,
+    "globalPRQualificationClaimed": false,
+    "inventoryAdmitted": false,
+    "artifactInspection": {
+      "basis": "GitHub API metadata and job logs only",
+      "apiDigestsReported": true,
+      "archiveContentsInspected": false,
+      "zipCRCVerified": false
+    },
+    "refsOrAdmissionChanged": false
+  }
+}
