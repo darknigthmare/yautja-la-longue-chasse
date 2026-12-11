@@ -4,6 +4,16 @@ Date de reprise : **11 décembre 2026**. Base inspectée du premier lot : `47e43
 
 Les statuts ci-dessous portent sur les fichiers de ce lot. La fusion et le déploiement ne sont pas déduits d’un test local. La branche de récupération conserve séparément les sources sauvées pendant l’interruption de l’environnement.
 
+## Correctif après qualification distante V4
+
+Le [bilan de correction](CORRECTION_CI_V4_20261211.md) conserve les résultats du
+source d002 : 513 tests/28 suites et parcours 56/106/111 réussis, V4 interrompue par
+la garde du favicon 404, typage complet refusé et construction Next sautée.
+Le correctif limité à cinq fichiers affine les types sans cast permissif et répond
+204 à la seule route favicon du harnais. Ses 11 tests de domaine, lint et sonde HTTP
+passent ; la qualification complète de son propre SHA et son nouveau candidat
+officiel restent attendus. Le candidat d002 n'est pas admis pour l'app corrigée.
+
 ## Rencontres régionales V4 — gel source local du 11 décembre
 
 Base de ce complément : [`2678629878aa8983c9c9f3e447a47a278a08c7bf`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/2678629878aa8983c9c9f3e447a47a278a08c7bf),

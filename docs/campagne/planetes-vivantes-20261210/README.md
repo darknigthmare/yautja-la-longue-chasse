@@ -12,6 +12,9 @@ La suite permet la **recharge des outils Wolf au camp** : une dose déposée ren
 
 ## Lire le chantier
 
+Le [correctif de qualification V4](CORRECTION_CI_V4_20261211.md) traite les types
+refusés par la CI et le favicon du harnais, avec ses preuves ciblées et ses limites.
+
 Le complément en cours porte sur les [rencontres régionales V4](RENCONTRES_REGIONALES_V4.md) :
 conservation des animaux historiques, contacts supplémentaires situés sur des sites
 hostiles et reprise de leurs conséquences. Sa base est l'admission `26786298` ;

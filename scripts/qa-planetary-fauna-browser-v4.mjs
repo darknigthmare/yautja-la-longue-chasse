@@ -152,6 +152,7 @@ const mime = { '.js': 'application/javascript', '.css': 'text/css', '.json': 'ap
   '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ogg': 'audio/ogg', '.mp3': 'audio/mpeg' };
 const server = createServer((request, response) => {
   const url = new URL(request.url, 'http://127.0.0.1');
+  if (url.pathname === '/favicon.ico') { response.statusCode = 204; response.end(); return; }
   if (url.pathname === '/') { response.setHeader('content-type', 'text/html;charset=utf-8'); response.end(html); return; }
   const built = path.resolve(buildOut, '.' + url.pathname), source = path.resolve(root, 'public', '.' + url.pathname);
   const file = built.startsWith(buildOut + path.sep) && existsSync(built) ? built : source;

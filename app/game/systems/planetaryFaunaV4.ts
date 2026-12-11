@@ -135,13 +135,19 @@ export function readPlanetaryFaunaDepartureV4(raw: unknown, bodyId: string, regi
   return result;
 }
 export function readPlanetaryFaunaProgressV4(raw: unknown, bodyId: string, regionId: string): PlanetaryFaunaProgressV4[] | null {
-  if (!isBoundedJsonValue(raw) || !Array.isArray(raw) || raw.length < 1 || raw.length > 3 || raw.some(actor => !record(actor) ||
-    !keys(actor, ['actorId', 'rosterId', 'healthRatio', 'observed', 'firstObservedGameMs']) ||
-    actor.firstObservedGameMs !== null && !finite(actor.firstObservedGameMs, 0, MAX_TIME + 86_400_000))) return null;
-  const base = readPlanetaryFaunaDepartureV4(raw.map(actor => ({ actorId: actor.actorId, rosterId: actor.rosterId,
+  if (!isBoundedJsonValue(raw) || !Array.isArray(raw) || raw.length < 1 || raw.length > 3) return null;
+  const states: { actor: Record<string, unknown>; firstObservedGameMs: number | null }[] = [];
+  for (const value of raw) {
+    const actor: unknown = value;
+    if (!record(actor) || !keys(actor, ['actorId', 'rosterId', 'healthRatio', 'observed', 'firstObservedGameMs'])) return null;
+    const firstObservedGameMs = actor.firstObservedGameMs;
+    if (firstObservedGameMs !== null && !finite(firstObservedGameMs, 0, MAX_TIME + 86_400_000)) return null;
+    states.push({ actor, firstObservedGameMs });
+  }
+  const base = readPlanetaryFaunaDepartureV4(states.map(({ actor }) => ({ actorId: actor.actorId, rosterId: actor.rosterId,
     healthRatio: actor.healthRatio, observed: actor.observed })), bodyId, regionId);
-  if (!base || base.some((actor, index) => actor.observed !== (raw[index].firstObservedGameMs !== null))) return null;
-  return base.map((actor, index) => ({ ...actor, firstObservedGameMs: raw[index].firstObservedGameMs as number | null }));
+  if (!base || base.some((actor, index) => actor.observed !== (states[index].firstObservedGameMs !== null))) return null;
+  return base.map((actor, index) => ({ ...actor, firstObservedGameMs: states[index].firstObservedGameMs }));
 }
 
 export function planetaryFaunaActorsV4(bodyId: string, regionId: string, level: HuntCustomLevelV1,

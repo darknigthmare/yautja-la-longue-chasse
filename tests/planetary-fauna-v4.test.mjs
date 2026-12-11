@@ -179,6 +179,10 @@ test('ordered bounded contact readers refuse missing, duplicate, foreign, reorde
     list => { list[2].observed = true; }, list => { list[1].firstObservedGameMs = -1; }, list => { delete list[2].firstObservedGameMs; }]) {
     const raw = clone(progress); edit(raw); assert.equal(m.readPlanetaryFaunaProgressV4(raw, BODY, REGION), null);
   }
+  for (const invalidActor of [null, false, 2, 'actor', [], {}]) {
+    const raw = clone(progress); raw[1] = invalidActor;
+    assert.equal(m.readPlanetaryFaunaProgressV4(raw, BODY, REGION), null);
+  }
 });
 
 test('each of three contacts retains independent health, death and first observation across both approaches and difficulty changes', () => {
