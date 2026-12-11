@@ -5,10 +5,10 @@ Base : I2e `e3d1429aeec95a88b6065b14419d67d808d7ac2e`. Lot séparé du premier g
 ## Postes réellement raccordés
 
 - Homeworld : `market-armory/market-service` et `deep-forge/forge-service`. Le checkpoint du propriétaire est résolu par le moteur existant : niveau, porte extérieure, sol praticable et proximité du point natif.
-- Vaisseau personnel : `wall-armory`, observer biomask vivant relu sous l’overlay, sélection de flotte relue et reçu V161 de la coque effectivement acquise. Une coque seulement débloquée ne reçoit pas d’identité inventée.
+- Vaisseau personnel : `wall-armory`, observer biomask vivant relu sous l’overlay, sélection de flotte relue et comparée à la coque React réellement montée, puis reçu V161 de la coque effectivement acquise. Une coque seulement débloquée ne reçoit pas d’identité inventée.
 - Vaisseau de clan : indisponible dans ce lot. Une salle `armurerie` et un état `aboard` existent ; aucun observer de poste n’est exporté au client. Un nom de menu ne remplace pas cette preuve.
 
-Le dépôt nouveau enregistre le poste. Travail, pause, reprise et remise refusent un autre poste, un écran distant et la seule permission historique `atForge`. Le writer natif conserve le poste avec l’outil, les matières, l’avancement et les révisions. Pour le Homeworld il vérifie le lieu du prédécesseur durable, refusant déplacement et travail fabriqués dans la même écriture. La portée du poste du vaisseau reste vérifiée par l’observer du véritable appelant ; le writer revalide le reçu de coque, sans se déclarer moteur de scène.
+Le dépôt nouveau enregistre le poste. Travail, pause, reprise et remise refusent un autre poste, un écran distant et la seule permission historique `atForge`. Une sélection de flotte refusée ne peut pas faire attribuer le pont d’une autre coque à la coque par défaut. La forge Homeworld ne dépend pas de cette lecture de flotte. Le writer natif conserve le poste avec l’outil, les matières, l’avancement et les révisions. Pour le Homeworld il vérifie le lieu du prédécesseur durable, refusant déplacement et travail fabriqués dans la même écriture. La portée du poste du vaisseau reste vérifiée par l’observer du véritable appelant ; le writer revalide le reçu de coque, sans se déclarer moteur de scène.
 
 ## Anciennes commandes
 
@@ -16,7 +16,7 @@ L’absence de poste n’est pas une origine présumée. L’interface propose �
 
 ## Vérification prévue
 
-La suite conserve les 147 régressions du service et ajoute huit tests sur poste, stockage réel, import, ancienne commande, refus d’écriture, accusé perdu et reçu de coque obtenu par les gestes V89. La recette navigateur utilise les panneaux réels, callback extrait de GameClient et localStorage ; elle prépare une position dans la géométrie native et vérifie refus aux autres Forges, reload et retour au dépôt. Elle ne prétend pas jouer un voyage ni monter tout GameClient. Workflow dédié à la branche isolée, lint ciblé et typecheck global. Aucun résultat PASS annoncé avant exécution Actions.
+La suite conserve les 147 régressions du service et ajoute neuf tests sur poste, stockage réel, import, ancienne commande, refus d’écriture, accusé perdu et reçu de coque obtenu par les gestes V89. La recette navigateur utilise les panneaux réels, callback extrait de GameClient et localStorage ; elle prépare une position dans la géométrie native et vérifie refus aux autres Forges, reload et retour au dépôt. Elle ne prétend pas jouer un voyage ni monter tout GameClient. Workflow dédié à la branche isolée, lint ciblé et typecheck global. Aucun résultat PASS annoncé avant exécution Actions.
 
 ## Limites conservées
 

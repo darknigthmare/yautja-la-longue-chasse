@@ -1,3 +1,5 @@
+import {readFile} from "node:fs/promises";
+import ts from "typescript";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {build} from "esbuild";
@@ -147,4 +149,68 @@ test("personal post requires actual acquired hull, current fleet selection and a
   const r=api.forge.forgeReinforcedFieldToolV1(s,"CL7",{atForge:true,post});assert.equal(r.ok,true);
   const other={...post,instanceId:"foreign-instance"};
   assert.equal(act(r.save,"work",{atForge:true,post:other}).ok,false);
+});
+
+test("real client callback rejects a different mounted hull after sidecar refusal, without blocking Homeworld",async t=>{
+  const source=await readFile(new URL("../app/game/GameClient.tsx",import.meta.url),"utf8");
+  const ast=ts.createSourceFile("GameClient.tsx",source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+  const expressions=new Map();
+  function visit(node) {
+    if(ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&
+      ["readFieldToolPostV2","performConservationActionV112"].includes(node.name.text))
+      expressions.set(node.name.text,node.initializer.arguments[0].getText(ast));
+    ts.forEachChild(node,visit);
+  }
+  visit(ast);assert.equal(expressions.size,2);
+  const native=await build({stdin:{contents:[
+    'import type {SaveGame} from "./app/game/types";',
+    'import type {FieldToolPostV2} from "./app/game/systems/fieldToolPostV2";',
+    'import {loadShipProgression,SHIP_PROGRESSION_STORAGE_KEY} from "./app/game/systems/progression";',
+    'import {isShipId} from "./app/game/shipCatalogue";',
+    'import {fieldToolPostPresenceV2} from "./app/game/systems/fieldToolPostAccessV2";',
+    'import {loadActiveHuntSave} from "./app/game/systems/activeHuntSave";',
+    'import {startConservationV112,workConservationV112,pauseConservationV112,resumeConservationV112,repairFieldToolV112,archiveMountedSpecimenV112} from "./app/game/systems/harvestInventoryV112";',
+    'import {forgeReinforcedFieldToolV1} from "./app/game/systems/fieldToolForgeV1";',
+    'import {actFieldToolServiceV1} from "./app/game/systems/fieldToolServiceV1";',
+    'export {loadShipProgression,SHIP_PROGRESSION_STORAGE_KEY,isShipId};',
+    'export function callbacks(h){',
+    'const {sessionAliveRef,entry,newGamePhase,screen,hubLocation,stationReturnScreen,selectedShipId,biomaskWorkshopObserverRefV2,settingsOpen,archiveTransferBusy,archiveRecoveryIssue,campaignSaveBusy,saveRef,activeHuntSessionRef,persistSocialProgress}=h;',
+    'const readFieldToolPostV2='+expressions.get("readFieldToolPostV2")+';',
+    'const performConservationActionV112='+expressions.get("performConservationActionV112")+';',
+    'return {readFieldToolPostV2,performConservationActionV112};}',
+  ].join("\n"),resolveDir:process.cwd(),loader:"ts"},bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
+  const host=await import("data:text/javascript;base64,"+Buffer.from(native.outputFiles[0].text).toString("base64"));
+  const f=storage(),initial=write(ownedShip(),f);assert.equal(initial.persisted,true);
+  const s=initial.save,saveRef={current:s},before=f.bytes();
+  const receipt=api.receipt.shipReceiptV161(s).receipt;
+  const displayedShipId="lost-tribe-spaceship";
+  assert.equal(host.isShipId(displayedShipId),true);assert.notEqual(displayedShipId,receipt.shipId);
+  let sidecarReads=0,writes=0;
+  const blocked={...f.values,getItem(key){
+    if(key===host.SHIP_PROGRESSION_STORAGE_KEY){sidecarReads++;throw Error("sidecar read refused");}
+    return f.values.getItem(key);
+  }};
+  const previousWindow=Object.getOwnPropertyDescriptor(globalThis,"window");
+  Object.defineProperty(globalThis,"window",{configurable:true,value:{localStorage:blocked}});
+  t.after(()=>{if(previousWindow)Object.defineProperty(globalThis,"window",previousWindow);else delete globalThis.window;});
+  assert.equal(host.loadShipProgression(s).selectedShipId,receipt.shipId,"the refused read really falls back to the acquired classic hull");
+  const bindings={saveRef,entry:{ownerCreatedAt:s.createdAt},sessionAliveRef:{current:true},newGamePhase:false,
+    screen:"armory",hubLocation:"deck",stationReturnScreen:"deck",selectedShipId:displayedShipId,
+    biomaskWorkshopObserverRefV2:{current:()=>({roomId:"wall-armory",x:590,y:355})},
+    settingsOpen:false,archiveTransferBusy:false,archiveRecoveryIssue:null,campaignSaveBusy:false,
+    activeHuntSessionRef:{current:null},persistSocialProgress(update){
+      writes++;const result=write({...saveRef.current,...update},f);
+      if(result.persisted)saveRef.current=result.save;
+      return result.persisted;
+    }};
+  const personal=host.callbacks(bindings),denied=personal.performConservationActionV112("forge-tool","CL7");
+  assert.equal(denied.ok,false);assert.ok(sidecarReads>=2);assert.equal(writes,0);
+  assert.equal(f.bytes(),before);assert.equal(order(saveRef.current),undefined);
+  assert.deepEqual(saveRef.current.inventory.harvestV112.archive,s.inventory.harvestV112.archive);
+  const readsBeforeHomeworld=sidecarReads;
+  const homeworld=host.callbacks({...bindings,hubLocation:"homeworld",stationReturnScreen:"homeworld"});
+  const accepted=homeworld.performConservationActionV112("forge-tool","CL7");
+  assert.equal(accepted.ok,true,accepted.message);assert.equal(sidecarReads,readsBeforeHomeworld);
+  assert.equal(writes,1);assert.equal(order(saveRef.current).postV2.post.kind,"homeworld");
+  assert.equal(saveRef.current.inventory.harvestV112.archive[0].count,3);
 });

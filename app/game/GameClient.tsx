@@ -7027,13 +7027,16 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const readFieldToolPostV2=useCallback((current:SaveGame):FieldToolPostV2|null=>{
     if(!sessionAliveRef.current||current.createdAt!==entry.ownerCreatedAt||newGamePhase||
       !(screen==="armory"||screen==="customization"))return null;
+    const personal=hubLocation==="deck"&&stationReturnScreen==="deck";
+    const fleet=personal?loadShipProgression(current):null;
+    if(personal&&fleet?.selectedShipId!==selectedShipId)return null;
     return fieldToolPostPresenceV2(current,{
       site:hubLocation==="homeworld"&&stationReturnScreen==="homeworld"?"homeworld":
         hubLocation==="deck"&&stationReturnScreen==="deck"?"personal":"remote",
-      selectedShipId:loadShipProgression(current).selectedShipId,
+      selectedShipId:fleet?.selectedShipId??"",
       observation:biomaskWorkshopObserverRefV2.current?.()??null,
     });
-  },[entry.ownerCreatedAt,hubLocation,newGamePhase,screen,stationReturnScreen]);
+  },[entry.ownerCreatedAt,hubLocation,newGamePhase,screen,selectedShipId,stationReturnScreen]);
   const displayedFieldToolPostV2=fieldToolPostDisplayV2?.ownerCreatedAt===save.createdAt
     ?fieldToolPostDisplayV2.post:null;
 
