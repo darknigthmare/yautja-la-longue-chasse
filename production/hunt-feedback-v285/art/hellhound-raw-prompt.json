@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "intent": "precise-object-edit",
+  "transparentBackground": true,
+  "speciesId": "hell-hound-stalker",
+  "partId": "jaw",
+  "stage": "raw",
+  "output": "public/game/assets/v285/hunt-trophy-art/raw-hell-hound-lower-jaw.png",
+  "references": [
+    {
+      "role": "edit-target",
+      "path": "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+      "viewedWith": "view_image"
+    },
+    {
+      "role": "supporting-material-reference",
+      "path": "public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png",
+      "materializedAt": "tmp/hunt-trophy-art-v285/references/hell-hound-stalker-sheet.png",
+      "viewedWith": "view_image"
+    }
+  ],
+  "prompt": "Use case: precise-object-edit.\nAsset type: one detailed transparent 2D game trophy sprite for Yautja: La Longue Chasse.\nImage 1 is the exact EDIT TARGET: the cleaned lower jaw of the Hell-Hound stalker. Image 2 is a SUPPORTING REFERENCE for this creature's dark charcoal skin, leathery organic material and muted palette only.\nChange only the preparation state of Image 1 from cleaned to RAW. Preserve its exact open U-shaped lower-jaw geometry, two long canines in their existing locations, every smaller tooth and its spacing, rear joint shapes, whole-object orientation, three-quarter camera angle and proportions. Preserve the two open ends pointing upward and the anterior tooth-bearing arch below. Do not rotate, mirror, redesign, simplify or add teeth. Keep all teeth fully readable.\nAdd a thin anatomically plausible covering of fresh dark charcoal leathery skin and sinewy tissue on the OUTSIDE of the lower-jaw branches, consistent with the Hell-Hound source. Add restrained dark reddish-brown gum tissue around the existing tooth bases and small torn tendon connections at the two proximal joint ends. Show believable moist material highlights and a few exposed bone areas. It should read as the same freshly removed lower jaw before cleaning. Do not fill the central U-shaped opening with a tongue or mass.\nThe target stays a single isolated LOWER JAW. Do not add any upper skull, upper jaw, head, eyes, neck, face, paw, holder, rope or attachment device. Do not introduce detached droplets or surrounding splatter.\nMaintain the target's highly detailed hand-painted 2D raster game-art finish, mature material texture, crisp silhouette and lighting from the upper left. No simplified pixel art, no vector icon, no product-photo set.\nKeep the same complete centered composition as Image 1, all extremities and teeth inside the canvas, with generous clear margins. Preserve the same canvas proportions and position as closely as possible for a matched raw/cleaned pair.\nThe output must have GENUINE alpha transparency outside the jaw and throughout the open U-shaped gap. Preserve true transparency, no black background, no checkerboard painted into the image, no floor, external shadow, glow, frame, text, label, watermark, duplicate object or sprite sheet."
+}

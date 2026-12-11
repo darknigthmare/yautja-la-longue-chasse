@@ -1,4 +1,5 @@
 import type { HuntTrophySpriteRegistrationV284 } from './huntTrophySpriteArtV284.ts';
+import { HUNT_TROPHY_SPRITE_DATA_V285 } from './huntTrophySpriteDataV285.ts';
 
 const preparedStages = ['cleaned', 'treated', 'dried', 'mounted'] as const;
 
@@ -7,7 +8,7 @@ const preparedStages = ['cleaned', 'treated', 'dried', 'mounted'] as const;
  * project references, not source-cell cutouts or certified canon anatomy.
  * Heights follow the existing V282 procedural pieces at a 62-unit field size.
  * Provenance: production/hunt-feedback-v284/art/{raw,cleaned}-*.json. */
-export const HUNT_TROPHY_SPRITE_DATA_V284: readonly HuntTrophySpriteRegistrationV284[] = Object.freeze([
+export const HUNT_TROPHY_SPRITE_BASES_V284: readonly HuntTrophySpriteRegistrationV284[] = Object.freeze([
   {
     id: 'raw-badblood-left-mandible', speciesId: 'bad-blood-duelist', partId: 'mandible', stages: ['raw'],
     imageSrc: '/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png',
@@ -73,3 +74,8 @@ export const HUNT_TROPHY_SPRITE_DATA_V284: readonly HuntTrophySpriteRegistration
     artStatus: 'generated-review-draft',
   },
 ] satisfies readonly HuntTrophySpriteRegistrationV284[]);
+
+/** Cumulative data behind the existing V284 renderer API. */
+export const HUNT_TROPHY_SPRITE_DATA_V284: readonly HuntTrophySpriteRegistrationV284[] = Object.freeze([
+  ...HUNT_TROPHY_SPRITE_BASES_V284, ...HUNT_TROPHY_SPRITE_DATA_V285,
+]);

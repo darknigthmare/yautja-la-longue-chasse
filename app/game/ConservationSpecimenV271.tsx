@@ -19,12 +19,16 @@ export interface ConservationGestureV271 { serial: number; stage: SpecimenStageV
 
 /** Same measured head and vertebral source as the actual field extraction.
  * Preparation changes the display/support, never the identity of the specimen. */
-export function ConservationSpecimenV271({ item, reducedGore = true, reducedMotion = false, compact = false, gesture }: {
+export function ConservationSpecimenV271({ item, reducedGore = true, reducedMotion = false, compact = false, gesture,
+  anatomyUnrecordedV285 = false }: {
   item: Pick<FieldSpecimenV112, "speciesId" | "partId" | "stage"> & Partial<Pick<FieldSpecimenV112,"anatomyV282">>;
   reducedGore?: boolean;
   reducedMotion?: boolean;
   compact?: boolean;
   gesture?: ConservationGestureV271;
+  /** Old aggregated reserves did not record missing anatomy. Keep their
+   * quantity, but do not infer an intact detailed specimen from that absence. */
+  anatomyUnrecordedV285?: boolean;
 }) {
   const [failedSource, setFailedSource] = useState<string|null>(null);
   const sourceKey=`${item.speciesId}/${item.partId}/${item.stage}`;
@@ -32,8 +36,8 @@ export function ConservationSpecimenV271({ item, reducedGore = true, reducedMoti
   const clipId = useId();
   const human = ["skull","head","spine","limb"].includes(item.partId) && humans.has(item.speciesId);
   const excludedPartIds=item.anatomyV282?.excludedPartIds??[];
-  const anatomy=anatomyTrophyGeometryV282(item.speciesId,item.partId,{stage:item.stage,excludedPartIds,reducedGore});
-  const detailed = human && !reducedGore && !unavailable && excludedPartIds.length===0
+  const anatomy=anatomyUnrecordedV285?null:anatomyTrophyGeometryV282(item.speciesId,item.partId,{stage:item.stage,excludedPartIds,reducedGore});
+  const detailed = !anatomyUnrecordedV285 && human && !reducedGore && !unavailable && excludedPartIds.length===0
     &&(item.partId!=="limb"||item.stage==="raw");
   const hasSpine = item.partId === "skull" || item.partId === "spine";
   const hasSkull = item.partId === "skull" || item.partId === "head" && item.stage !== "raw";
@@ -52,7 +56,7 @@ export function ConservationSpecimenV271({ item, reducedGore = true, reducedMoti
     : item.partId.includes("hide") ? "M18 8 28 15 38 8 44 25 38 48 18 48 12 25Z"
     : item.partId.includes("tissue") ? "M28 9C4 13 12 48 28 48C45 46 52 14 28 9Z"
     : "M19 9C6 3 4 19 15 23L24 35C14 46 29 55 34 43L37 30C51 24 43 11 33 18Z";
-  return <div className={styles.specimenPreview} data-specimen-art={detailed ? "human-"+item.partId : reducedGore && human ? "reduced" : anatomy ? anatomy.family+'-'+item.partId : "symbol"}
+  return <div className={styles.specimenPreview} data-specimen-art={anatomyUnrecordedV285 ? "unrecorded" : detailed ? "human-"+item.partId : reducedGore && human ? "reduced" : anatomy ? anatomy.family+'-'+item.partId : "symbol"}
     data-specimen-stage={item.stage} data-compact={compact || undefined}>
     <svg viewBox="0 0 160 220" aria-hidden="true" focusable="false">
       <path className={styles.previewGuides} d="M18 28V12H37M123 12H142V28M18 190V207H37M123 207H142V190M22 110H34M126 110H138" />
@@ -93,7 +97,7 @@ export function ConservationSpecimenV271({ item, reducedGore = true, reducedMoti
           : <path d="M45 39V25H61M99 25H115V39M45 179V193H61M99 193H115V179" />}
       </g>}
     </svg>
-    {excludedPartIds.length>0&&<small data-specimen-missing-v282>Pièces déjà absentes : {anatomyMissingPartsLabelV282(excludedPartIds)}.</small>}
+    {excludedPartIds.length>0&&!compact&&<small data-specimen-missing-v282>Pièces déjà absentes : {anatomyMissingPartsLabelV282(excludedPartIds)}.</small>}
     {unavailable && !reducedGore && <span className={styles.previewUnavailable}>Illustration indisponible</span>}
   </div>;
 }

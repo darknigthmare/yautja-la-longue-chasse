@@ -26,13 +26,25 @@ export interface FieldToolForgeReceiptV1 {
   clanId: "CL7" | "CL15";
   materialUnits: 2;
 }
+export interface HarvestArchiveEntryV285 {
+  speciesId:string;partId:string;label:string;count:number;qualityTotal:number;
+  /** Absent on historical counted lots: their anatomy was not recorded. */
+  anatomyV282?:AnatomyClaimV282;
+}
+/** Counted lots share a key only when their recorded physical footprint agrees.
+ * Keep the exact two-field historical key for lots without anatomy metadata. */
+export function harvestArchiveKeyV285(entry:Pick<HarvestArchiveEntryV285,'speciesId'|'partId'|'anatomyV282'>):string {
+  const claim=entry.anatomyV282;
+  return JSON.stringify(claim?[entry.speciesId,entry.partId,claim.anatomyId,claim.regionId,claim.slotId,
+    [...claim.resourceIds].sort(),[...claim.excludedPartIds].sort()]:[entry.speciesId,entry.partId]);
+}
 export interface HarvestInventoryV112 {
   version: 1; specimens: FieldSpecimenV112[]; toolCondition: number;
   reinforcedTool?: true;
   forgedToolReceiptV1?: FieldToolForgeReceiptV1;
   toolUseIds: string[]; jobs: ConservationJobV112[];
   settledEncounterRuns: Partial<Record<MissionId,number>>;
-  archive: Array<{speciesId:string;partId:string;label:string;count:number;qualityTotal:number}>;
+  archive: HarvestArchiveEntryV285[];
 }
 export const SPECIMEN_STAGE_LABELS_V112: Readonly<Record<SpecimenStageV112,string>> = Object.freeze({
   raw: "Brut", cleaned: "Nettoyé", treated: "Traité", dried: "Séché", mounted: "Monté",
@@ -100,13 +112,17 @@ export function normalizeHarvestInventoryV112(raw:unknown): HarvestInventoryV112
   for(const entry of raw.archive) {
     if(!object(entry)||!id(entry.speciesId)||!id(entry.partId)||!id(entry.label)||
       !Number.isSafeInteger(entry.count)||!bounded(entry.count,1,Number.MAX_SAFE_INTEGER/100)||
-      !Number.isSafeInteger(entry.qualityTotal)||!bounded(entry.qualityTotal,0,entry.count*100)||
-      archive.some(a=>a.speciesId===entry.speciesId&&a.partId===entry.partId))return null;
-    if(isStrictAnatomyPartV281(entry.partId)) {
+      !Number.isSafeInteger(entry.qualityTotal)||!bounded(entry.qualityTotal,0,entry.count*100))return null;
+    const anatomyV282=entry.anatomyV282===undefined?undefined:normalizeAnatomyClaimV282(entry.speciesId,entry.partId,entry.anatomyV282);
+    if(entry.anatomyV282!==undefined&&!anatomyV282)return null;
+    if(isStrictAnatomyPartV281(entry.partId)||anatomyV282) {
       const part=anatomyPartsV112(entry.speciesId).find(p=>p.partId===entry.partId);
       if(!part||entry.label!==part.label)return null;
     }
-    archive.push({speciesId:entry.speciesId,partId:entry.partId,label:entry.label,count:entry.count,qualityTotal:entry.qualityTotal});
+    const normalized:HarvestArchiveEntryV285={speciesId:entry.speciesId,partId:entry.partId,label:entry.label,
+      count:entry.count,qualityTotal:entry.qualityTotal,...(anatomyV282?{anatomyV282}:{})};
+    if(archive.some(previous=>harvestArchiveKeyV285(previous)===harvestArchiveKeyV285(normalized)))return null;
+    archive.push(normalized);
   }
   const specimens = raw.specimens.map(normalizeFieldSpecimenV112);
   if(specimens.some(x=>!x) || new Set(specimens.map(x=>x!.id)).size!==specimens.length ||
@@ -306,11 +322,12 @@ export function repairFieldToolV112(save:SaveGame):ConservationActionResultV112 
 export function archiveMountedSpecimenV112(save:SaveGame,specimenId:string):ConservationActionResultV112 {
   const ledger=normalizeHarvestInventoryV112(save.inventory.harvestV112),item=ledger?.specimens.find(s=>s.id===specimenId);
   if(!ledger||!item||item.stage!=="mounted")return {ok:false,save,message:"Seule une prise entièrement montée peut rejoindre la réserve."};
-  const existing=ledger.archive.find(a=>a.speciesId===item.speciesId&&a.partId===item.partId);
+  const existing=ledger.archive.find(a=>harvestArchiveKeyV285(a)===harvestArchiveKeyV285(item));
   if(!existing&&ledger.archive.length>=512)return {ok:false,save,message:"Le catalogue de réserve est plein ; la prise reste exposée."};
   if(existing&&existing.count>=Math.floor(Number.MAX_SAFE_INTEGER/100))return {ok:false,save,message:"Comptage de réserve maximal ; la prise reste exposée."};
   const archive=existing?ledger.archive.map(a=>a===existing?{...a,count:a.count+1,qualityTotal:a.qualityTotal+item.quality}:a):
-    [...ledger.archive,{speciesId:item.speciesId,partId:item.partId,label:item.label,count:1,qualityTotal:item.quality}];
+    [...ledger.archive,{speciesId:item.speciesId,partId:item.partId,label:item.label,count:1,qualityTotal:item.quality,
+      ...(item.anatomyV282?{anatomyV282:item.anatomyV282}:{})}];
   return {ok:true,message:"Prise rangée dans la réserve permanente ; sa possession et sa qualité restent comptées.",
     save:{...save,inventory:{...save.inventory,harvestV112:{...ledger,archive,
       specimens:ledger.specimens.filter(s=>s.id!==item.id),jobs:ledger.jobs.filter(j=>j.specimenId!==item.id)}}}};

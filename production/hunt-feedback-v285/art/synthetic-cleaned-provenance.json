@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "5b7d112d05c21a0375431c5bbcd84f374ad9324c",
+  "generator": "built-in image_gen.imagegen",
+  "prompts": "production/hunt-feedback-v285/art/synthetic-cleaned-prompts.json",
+  "method": "Two image-generation edits of the corresponding V284 raw PNG; original generated PNGs copied unchanged. Python was used only for byte copying and read-only measurement.",
+  "status": "generated and visually inspected; runtime admission owned by parent task",
+  "limitations": [
+    "Generated game artwork does not change anatomical harvest permissions.",
+    "Measured attachment coordinates are proposed registration data, not a claim of browser integration verification."
+  ],
+  "assets": [
+    {
+      "speciesId": "weyland-synth",
+      "partId": "eye",
+      "stage": "cleaned",
+      "path": "public/game/assets/v285/hunt-trophy-art/cleaned-weyland-synth-optic.png",
+      "sha256": "11910d596051d1be48c64b126e60e6adfe802092f6889f8db41de85e80fed370",
+      "bytes": 904173,
+      "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-d572bd72-e100-4081-846c-84ec7dd74f7f.png",
+      "originalBytesMatch": true,
+      "artStatus": "generated-review-draft",
+      "source": {
+        "path": "public/game/assets/v284/hunt-trophy-art/raw-weyland-synth-optic.png",
+        "sha256": "45f1309c62302aee4ffea6ef08dcb391a396645478f9777b3222abef30ee2416",
+        "gitBlobSha": "2958756d3af9439e9cb1ed7ed0295e9def77a117",
+        "width": 1199,
+        "height": 1312,
+        "inspectedWith": "view_image"
+      },
+      "image": {
+        "width": 1199,
+        "height": 1312,
+        "mode": "RGBA",
+        "hasAlpha": true,
+        "fullyTransparentFraction": 0.77579385,
+        "fullyOpaqueFraction": 0.00021423,
+        "maxBorderAlpha": 0,
+        "alphaBounds": {
+          "left": 298,
+          "top": 131,
+          "width": 611,
+          "height": 979
+        },
+        "boundsMinimumAlpha": 24,
+        "dimensionsMatchRaw": true
+      },
+      "proposedRegistration": {
+        "imageSrc": "/game/assets/v285/hunt-trophy-art/cleaned-weyland-synth-optic.png",
+        "imageWidth": 1199,
+        "imageHeight": 1312,
+        "alphaBounds": {
+          "left": 298,
+          "top": 131,
+          "width": 611,
+          "height": 979
+        },
+        "pivot": {
+          "x": 575,
+          "y": 436
+        },
+        "tip": {
+          "x": 631,
+          "y": 989
+        },
+        "pivotAlpha": 253,
+        "tipAlpha": 253,
+        "referenceHeightAtSize62": 6.88045,
+        "correspondence": "Retain the V284 raw attachment and axis points in the unchanged canvas; normalized coordinate projection only if canvas dimensions differ."
+      },
+      "visualInspection": "Same object, viewing angle, casing, solid connectors and worn materials; visible pale fluid removed; dry surfaces; complete object with clear margins."
+    },
+    {
+      "speciesId": "weyland-synth",
+      "partId": "component",
+      "stage": "cleaned",
+      "path": "public/game/assets/v285/hunt-trophy-art/cleaned-weyland-synth-secondary-coupler.png",
+      "sha256": "8ca34fb4275c5e51769d84596bab332daa3a390d7799be7672f950160e75d91e",
+      "bytes": 908822,
+      "originalGenerationPath": "/workspace/scratch/d052a02814c0/generated_images/exec-8d48a26c-00e1-4cab-ba22-95a9fbcd4e17.png",
+      "originalBytesMatch": true,
+      "artStatus": "generated-review-draft",
+      "source": {
+        "path": "public/game/assets/v284/hunt-trophy-art/raw-weyland-synth-secondary-coupler.png",
+        "sha256": "59b29bba141d714f072542e749b4ce3b3067353a6510656bef5f0c0d3a763ec9",
+        "gitBlobSha": "e772eeedad179841f9f2998d081039af6f3120c6",
+        "width": 1312,
+        "height": 1199,
+        "inspectedWith": "view_image"
+      },
+      "image": {
+        "width": 1312,
+        "height": 1199,
+        "mode": "RGBA",
+        "hasAlpha": true,
+        "fullyTransparentFraction": 0.76371125,
+        "fullyOpaqueFraction": 0.00024156,
+        "maxBorderAlpha": 0,
+        "alphaBounds": {
+          "left": 307,
+          "top": 146,
+          "width": 666,
+          "height": 927
+        },
+        "boundsMinimumAlpha": 24,
+        "dimensionsMatchRaw": true
+      },
+      "proposedRegistration": {
+        "imageSrc": "/game/assets/v285/hunt-trophy-art/cleaned-weyland-synth-secondary-coupler.png",
+        "imageWidth": 1312,
+        "imageHeight": 1199,
+        "alphaBounds": {
+          "left": 307,
+          "top": 146,
+          "width": 666,
+          "height": 927
+        },
+        "pivot": {
+          "x": 626,
+          "y": 196
+        },
+        "tip": {
+          "x": 543,
+          "y": 1020
+        },
+        "pivotAlpha": 253,
+        "tipAlpha": 253,
+        "referenceHeightAtSize62": 18.110975,
+        "correspondence": "Retain the V284 raw attachment and axis points in the unchanged canvas; normalized coordinate projection only if canvas dimensions differ."
+      },
+      "visualInspection": "Same object, viewing angle, casing, solid connectors and worn materials; visible pale fluid removed; dry surfaces; complete object with clear margins."
+    }
+  ]
+}

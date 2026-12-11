@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "path": ".github/workflows/dev-travel.yml",
+      "sha256": "1489dba1410b1f507b3b3d14e646f25535f57424646c05acb3a3da7023931b5f",
+      "yamlValid": true,
+      "assetCoverage": {
+        "v284": {
+          "filter": true,
+          "sparse": true
+        },
+        "v285": {
+          "filter": true,
+          "sparse": true
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/gameplay-cloud-v94.yml",
+      "sha256": "df6f7746dac903a4bb5a2f779884757a78e7dc0db6a7180cb9bbb84e6179532c",
+      "yamlValid": true,
+      "assetCoverage": {
+        "v284": {
+          "filter": true,
+          "sparse": true
+        },
+        "v285": {
+          "filter": true,
+          "sparse": true
+        }
+      }
+    }
+  ],
+  "previousFailure": "V284 dev-travel 48786540252 job149988266189: four raw PNGs404 due omitted sparse paths; no HTTP ignore added."
+}

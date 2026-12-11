@@ -4,7 +4,9 @@ import type {PlayerInventory} from "./types";
 import {enemyV7ForId} from "./enemyRosterV7";
 import {ecologyV8EnemyForId} from "./ecologyV8";
 import {CONSERVATION_STEPS_V112,HARVEST_DEPOT_LIMIT_V112,SPECIMEN_STAGE_LABELS_V112,
-  harvestInventoryForV112,flayingToolWorkMultiplierV112,fieldToolWearPerUseV112} from "./systems/harvestInventoryV112";
+  harvestInventoryForV112,harvestArchiveKeyV285,flayingToolWorkMultiplierV112,fieldToolWearPerUseV112} from "./systems/harvestInventoryV112";
+import { anatomyPartDescriptorV282 } from "./systems/anatomyProfilesV282";
+import { anatomyMissingPartsLabelV282 } from "./AnatomyTrophyGlyphV282";
 import { FIELD_TOOL_FORGE_V1, fieldToolForgeQuoteV1 } from "./systems/fieldToolForgeV1";
 import { TROPHY_EXCHANGE_CLANS_V147 } from "./systems/trophyUsagesV147";
 import styles from "./ConservationPanelV112.module.css";
@@ -121,9 +123,17 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
             <p className={styles.mounted}>Prise montée et exposée dans cet atelier. La collection de trophées et les rangs restent distincts.<br/><button type="button" className="button" disabled={disabled} onClick={()=>act("archive",item.id)}>Ranger en réserve · {item.label}</button><small>Libère un emplacement. La prise reste possédée dans la réserve comptée ci-dessous.</small></p>}
         </article>;
       })}</div>}
-    {ledger.archive.length>0&&<div className={styles.reserve}><h3>Réserve permanente</h3><ul>{ledger.archive.map(a=><li key={a.speciesId+":"+a.partId}>
-      <ConservationSpecimenV271 item={{...a,stage:"mounted"}} reducedGore={reducedGore} reducedMotion={reducedMotion} compact/>
-      <span>{a.count} × {a.label} · {speciesLabelV112(a.speciesId)} · qualité moyenne {Math.round(a.qualityTotal/a.count)}/100</span>
-    </li>)}</ul></div>}
+    {ledger.archive.length>0&&<div className={styles.reserve}><h3>Réserve permanente</h3><ul>{ledger.archive.map(a=>{
+      const key=harvestArchiveKeyV285(a);
+      const unrecorded=!!anatomyPartDescriptorV282(a.speciesId,a.partId)&&!a.anatomyV282;
+      return <li key={key} data-conservation-reserve-key-v285={key}>
+        <ConservationSpecimenV271 item={{...a,stage:"mounted"}} reducedGore={reducedGore} reducedMotion={reducedMotion}
+          anatomyUnrecordedV285={unrecorded} compact/>
+        <span>{a.count} × {a.label} · {speciesLabelV112(a.speciesId)} · qualité moyenne {Math.round(a.qualityTotal/a.count)}/100
+          {!!a.anatomyV282?.excludedPartIds.length&&<small data-reserve-missing-v285> · Pièces déjà absentes : {anatomyMissingPartsLabelV282(a.anatomyV282.excludedPartIds)}.</small>}
+          {unrecorded&&<small> · Ancienne prise : détails anatomiques non consignés.</small>}
+        </span>
+      </li>;
+    })}</ul></div>}
   </section>;
 }
