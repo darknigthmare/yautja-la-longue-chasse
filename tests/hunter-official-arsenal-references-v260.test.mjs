@@ -134,10 +134,10 @@ test("the existing masters and modular pieces retain their exact bytes, dimensio
 test("current coverage removes nine missing references without inventing models or completing absent views", () => {
   const totals = api.hunterCustomizationCoverageTotalsV258();
   assert.equal(totals.referenceCount, 407);
-  assert.equal(totals.arsenalReferenceCount, 61);
-  assert.equal(totals.referenceOnlyCount, 235);
+  assert.equal(totals.arsenalReferenceCount, 68);
+  assert.equal(totals.referenceOnlyCount, 228);
   assert.equal(totals.producedStudyCount, 4);
-  assert.equal(totals.missingArtCount, 231);
+  assert.equal(totals.missingArtCount, 224);
   const v264Ids = ["arme-phganubis-anubis-eye-of-ra", "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames"];
   const v264Models = v264Ids.map(id => api.hunterOfficialArsenalLinksV251(id));
   assert.deepEqual(v264Models.map(choices => choices.length), [1, 1]);

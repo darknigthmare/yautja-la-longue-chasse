@@ -179,13 +179,13 @@ test("coverage counts exact and documented arsenal links once, separates mounted
   const rows = api.hunterCustomizationCoverageV249();
   const total = key => rows.reduce((sum, row) => sum + row[key], 0);
   assert.equal(total("referenceCount"), 407);
-  assert.equal(total("arsenalReferenceCount"), 61);
+  assert.equal(total("arsenalReferenceCount"), 68);
   assert.equal(total("modularReferenceCount"), 6);
   assert.equal(total("accessoryReferenceCount"), 5);
   assert.equal(total("runtimeModuleCount"), 72);
-  assert.equal(total("referenceOnlyCount"), 235);
+  assert.equal(total("referenceOnlyCount"), 228);
   assert.equal(total("producedStudyCount"), 4);
-  assert.equal(total("missingArtCount"), 231);
+  assert.equal(total("missingArtCount"), 224);
   const v264Ids = ["arme-phganubis-anubis-eye-of-ra", "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames"];
   const v264Models = v264Ids.map(id => api.hunterOfficialArsenalLinksV251(id));
   assert.deepEqual(v264Models.map(choices => choices.length), [1, 1]);
