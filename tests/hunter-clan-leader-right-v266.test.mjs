@@ -227,7 +227,8 @@ test("the actual far pass occludes the right wrist behind its torso while the hi
         const html = renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance: f.save.appearance,
           armorId: "scout", weaponIds: ["whip"], gearIds: [], pose, facing, rigFrame: f.frame, showGauntlet: true }));
         const depth = slot => {
-          const tag = html.match(new RegExp('<span\\b[^>]*data-rig-placement="' + slot + '"[^>]*>'))?.[0];
+          const tag = html.match(new RegExp('<span\\b[^>]*data-rig-placement="' + slot + '"[^>]*>'))?.[0]
+            ?? html.match(new RegExp('<img\\b[^>]*data-rig-slot="' + slot + '"[^>]*>'))?.[0];
           assert.ok(tag, slot); const value = tag.match(/z-index:([-\d.]+)/)?.[1];
           assert.ok(value); return Number(value);
         };

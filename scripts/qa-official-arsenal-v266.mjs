@@ -65,8 +65,14 @@ const capture = async name => {
 };
 const observe = () => page.locator("[data-rig-inspection]").evaluate(node => ({
   torsoDepth: (() => {
-    const torso = node.querySelector('[data-rig-placement="user-variant-torso"], [data-rig-placement="body-torso"]');
-    return torso ? Number(getComputedStyle(torso).zIndex) : null;
+    let torso = node.querySelector('[data-rig-placement="user-variant-torso"], [data-rig-placement="body-torso"]')
+      ?? node.querySelector('[data-rig-slot="user-variant-torso"], [data-rig-slot="body-torso"]');
+    while (torso && torso !== node) {
+      const depth = getComputedStyle(torso).zIndex;
+      if (depth !== "auto" && Number.isFinite(Number(depth))) return Number(depth);
+      torso = torso.parentElement;
+    }
+    return null;
   })(),
   masters: [...node.querySelectorAll('[data-rig-placement="produced-weapon-whip"] img')].map(image => ({
     src: image.getAttribute("src"), complete: image.complete, width: image.naturalWidth, height: image.naturalHeight })),
