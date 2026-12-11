@@ -117,8 +117,8 @@ test("the actual DOM sends equipped ready models and complete pending masters to
       assert.equal(renderer.hunterLasershotImagesReadyV258(lasershot, src => decoded.get(src)), true);
       renderer.records.length = 0;
       const pending = renderToStaticMarkup(createElement(renderer.HunterRigPreview, { ...props, optionalImageRecoveryV259: undefined }));
-      assert.match(pending, /data-rig-slot="body-hand-back"/);
-      assert.doesNotMatch(pending, /data-modular-model="lasershot-cyber-claw"/);
+      assert.equal(/data-rig-slot="body-hand-back"/.test(pending), true, "pending matches /data-rig-slot=\"body-hand-back\"/");
+      assert.equal(/data-modular-model="lasershot-cyber-claw"/.test(pending), false, "pending excludes /data-modular-model=\"lasershot-cyber-claw\"/");
       assert.equal(renderer.records.filter(record => sources.some(source => source.src === record.src)).length, 0);
     }
     renderer.records.length = 0;
@@ -154,7 +154,7 @@ test("the actual DOM sends equipped ready models and complete pending masters to
         assert.equal(records.length, 9, "one articulated claw, never two");
         assert.equal(new Set(records.map(record => record.src)).size, 9);
         assert.equal(renderer.records.filter(record => record.src === visual.src).length, 0, "no duplicate master");
-        assert.doesNotMatch(markup, /data-rig-slot="body-hand-back"/);
+        assert.equal(/data-rig-slot="body-hand-back"/.test(markup), false, "markup excludes /data-rig-slot=\"body-hand-back\"/");
         const registration = renderer.hunterLasershotRegistrationV258(visual, rigFrame);
         assert.ok(registration);
         const base = renderer.multiplyAffine(renderer.relativeBoneMatrix(rigFrame,
@@ -197,7 +197,7 @@ test("the actual hunting painter keeps native registration and opacity when repa
       const runtime = runInNewContext(`${compiled}\n({${functions.join(",")}})`, {
         ...api, HUNTER_BIND_FRAME: bind,
         nativeHunterColorCanvasSource(source, options) { paints.push({ source, options }); return coloredImage; },
-      });
+      }, { displayErrors: false });
       const frame = api.solveHunterRig({ pose: "run", phase: .3, facing, aimAngle: -.2 });
       const bone = family === "plasma-caster" ? "casterCannon" : family === "wristblades" ? "armBackLower" : family === "netgun" ? "pelvis" : "handFront";
       const runs = [];

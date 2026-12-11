@@ -52,7 +52,7 @@ const transpile = text => ts.transpileModule(text, { compilerOptions: { target: 
 // processors are inactive; matrices, selection, draw calls and queues are real.
 const runtime = runInNewContext(`${transpile(declarations.join("\n"))}\n({${names.join(",")}})`, {
   ...api, pieceZoneColorsV148: () => null,
-});
+}, { displayErrors: false });
 const preloadLoops = [];
 function findPreload(node) {
   if (ts.isForOfStatement(node) && node.statement.getText(ast).includes("assets.hunterWeapons.arrow")
@@ -233,7 +233,7 @@ test("LOT16 the actual HuntCanvas preload keeps the arrow when a native bow repl
       ...api, hunterRegisteredAssetPath: runtime.hunterRegisteredAssetPath,
       selectedHandWeapon: runtime.selectedHandWeapon, loadout: f.loadout, appearance: f.appearance, assets,
       queueImage(path, assign) { queued.push(path); assign({ source: path }); },
-    });
+    }, { displayErrors: false });
     const arrowPath = runtime.hunterRegisteredAssetPath("weapons", "arrow");
     const bowPath = runtime.hunterRegisteredAssetPath("weapons", "yautja-bow");
     assert.equal(queued.filter(path => path === arrowPath).length, 1, `${model ?? "legacy"} slot ${slot}`);

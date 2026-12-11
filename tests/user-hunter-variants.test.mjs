@@ -176,9 +176,9 @@ test("an independent mask survives the real campaign writer and removes only its
   assert.equal(m.userHunterVariantParts(loaded.appearance, false).some(part => part.slot === "mask"), false);
   assert.equal(m.userHunterVariantParts(loaded.appearance, false).filter(part => anatomy.some(([slot]) => slot === part.slot)).length, 15);
   const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance: loaded.appearance, onChange() {} }));
-  assert.match(markup, /Biomask autonome · Planche de biomasks/);
-  assert.match(markup, /data-user-accessory-references/);
-  assert.match(markup, /\/assets\/user-variants\/mask-sheet\/reference.webp/);
+  assert.equal(/Biomask autonome · Planche de biomasks/.test(markup), true, "markup matches /Biomask autonome · Planche de biomasks/");
+  assert.equal(/data-user-accessory-references/.test(markup), true, "markup matches /data-user-accessory-references/");
+  assert.equal(/\/assets\/user-variants\/mask-sheet\/reference.webp/.test(markup), true, "markup matches /\\/assets\\/user-variants\\/mask-sheet\\/reference.webp/");
   const invalidOverride = m.normalizeUserHunterVariant({ variantId: "ref-a", partOverrides: { torso: "sheet-mask" } });
   assert.deepEqual(invalidOverride.partOverrides, {});
 });
@@ -188,8 +188,8 @@ test("mount study metadata is available to inspect without entering the biped la
   assert.equal(variant.mountStudy.name, "Monture de référence");
   assert.ok(!m.userHunterVariantParts(chosen()).some(part => part.src === variant.mountStudy.src));
   const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance: chosen(), onChange() {} }));
-  assert.match(markup, /Étude de monture/);
-  assert.doesNotMatch(markup, /src="\/assets\/user-variants\/ref-a\/mount.png"/);
+  assert.equal(/Étude de monture/.test(markup), true, "markup matches /Étude de monture/");
+  assert.equal(/src="\/assets\/user-variants\/ref-a\/mount.png"/.test(markup), false, "markup excludes /src=\"\\/assets\\/user-variants\\/ref-a\\/mount.png\"/");
   const unsafe = clone(fixture);
   unsafe.variants[0].mountStudy.src = "/assets/user-variants/../../private.png";
   assert.deepEqual(m.compileUserHunterVariants(unsafe).variants.map(item => item.id), ["ref-b"]);
@@ -238,8 +238,8 @@ test("a head crown follows the head and detaches independently from the mask, dr
     assert.deepEqual(m.loadSave(storage, "head-crown").appearance.userVariant, appearance.userVariant);
   }
   const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance: selected, onChange() {} }));
-  assert.match(markup, /data-user-part-slot="head-crown"/);
-  assert.match(markup, /Couronne et coiffe/);
+  assert.equal(/data-user-part-slot="head-crown"/.test(markup), true, "markup matches /data-user-part-slot=\"head-crown\"/");
+  assert.equal(/Couronne et coiffe/.test(markup), true, "markup matches /Couronne et coiffe/");
 });
 
 test("a tail follows the pelvis, survives saves and detaches without reducing the fifteen base anatomy segments", () => {
@@ -260,7 +260,7 @@ test("a tail follows the pelvis, survives saves and detaches without reducing th
     assert.deepEqual(m.loadSave(storage, "tail").appearance.userVariant, appearance.userVariant);
   }
   const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance: selected, onChange() {} }));
-  assert.match(markup, /data-user-part-slot="tail"/); assert.match(markup, /Queue/);
+  assert.equal(/data-user-part-slot="tail"/.test(markup), true, "markup matches /data-user-part-slot=\"tail\"/"); assert.equal(/Queue/.test(markup), true, "markup matches /Queue/");
 });
 
 test("facial tendrils follow the head and save independently from the mask, crown, dreads and torso", () => {
@@ -282,7 +282,7 @@ test("facial tendrils follow the head and save independently from the mask, crow
     assert.deepEqual(m.loadSave(storage, "facial-tendrils").appearance.userVariant, appearance.userVariant);
   }
   const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance: selected, onChange() {} }));
-  assert.match(markup, /data-user-part-slot="facial-tendrils"/); assert.match(markup, /Appendices faciaux/);
+  assert.equal(/data-user-part-slot="facial-tendrils"/.test(markup), true, "markup matches /data-user-part-slot=\"facial-tendrils\"/"); assert.equal(/Appendices faciaux/.test(markup), true, "markup matches /Appendices faciaux/");
 });
 
 test("a visible shield and hand-held trophy follow their respective hands without changing the combat loadout", () => {
@@ -447,7 +447,7 @@ test("DOM and Canvas use identical parts, order, affine matrices and native plac
     }
     const markup = renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance, armorId: "hunter", weaponIds: [], gearIds: [],
       pose, facing, phase: .34, speed: 240, size: 256, maskWorn: true }));
-    assert.match(markup, /data-user-variant="ref-a"/);
+    assert.equal(/data-user-variant="ref-a"/.test(markup), true, "markup matches /data-user-variant=\"ref-a\"/");
     assert.equal([...markup.matchAll(/data-rig-slot="user-variant-/g)].length, layers.length);
     for (const layer of layers) {
       assert.ok(markup.includes(`src="${layer.part.src}"`), layer.part.id);
@@ -460,8 +460,8 @@ test("DOM and Canvas use identical parts, order, affine matrices and native plac
         assert.ok(Math.abs(actual - layer.matrix[key]) < .000003, `${pose}:${facing}:${layer.part.slot}.${key}`);
       }
     }
-    assert.doesNotMatch(markup, /data-rig-slot="(?:body-|armor-|dread-|gauntlet-|mask-jungle)/);
-    assert.doesNotMatch(markup, /(?:matrix|left|top|width|height)[^"<]*(?:NaN|Infinity)/);
+    assert.equal(/data-rig-slot="(?:body-|armor-|dread-|gauntlet-|mask-jungle)/.test(markup), false, "markup excludes /data-rig-slot=\"(?:body-|armor-|dread-|gauntlet-|mask-jungle)/");
+    assert.equal(/(?:matrix|left|top|width|height)[^"<]*(?:NaN|Infinity)/.test(markup), false, "markup excludes /(?:matrix|left|top|width|height)[^\"<]*(?:NaN|Infinity)/");
   }
 });
 
@@ -471,18 +471,18 @@ test("the real Homeworld actor keeps the selected parts, removable mask and equi
   const markup = renderToStaticMarkup(createElement(m.HomeworldModularHunter, { appearance,
     morphId: appearance.bodyMorphId, dreadStyleId: appearance.dreadStyleId, showArmor: true, armorId: "hunter",
     weaponIds: ["wristblades", "rifle"], gearIds: [], speed: 240, motionPhase: .34 }));
-  assert.match(markup, /data-modular-status="user-variant-rig"/);
-  assert.match(markup, /data-user-variant="ref-a"/);
-  assert.match(markup, /data-pose="run"/);
-  assert.match(markup, /src="\/assets\/user-variants\/ref-b\/chest.png"/);
-  assert.doesNotMatch(markup, /data-rig-slot="user-variant-mask"/);
-  assert.match(markup, /data-rig-slot="user-variant-head"/);
-  assert.match(markup, /data-rig-slot="produced-weapon-rifle"/);
-  assert.doesNotMatch(markup, /data-homeworld-body-part=/, "the historical Homeworld body is not drawn underneath");
+  assert.equal(/data-modular-status="user-variant-rig"/.test(markup), true, "markup matches /data-modular-status=\"user-variant-rig\"/");
+  assert.equal(/data-user-variant="ref-a"/.test(markup), true, "markup matches /data-user-variant=\"ref-a\"/");
+  assert.equal(/data-pose="run"/.test(markup), true, "markup matches /data-pose=\"run\"/");
+  assert.equal(/src="\/assets\/user-variants\/ref-b\/chest.png"/.test(markup), true, "markup matches /src=\"\\/assets\\/user-variants\\/ref-b\\/chest.png\"/");
+  assert.equal(/data-rig-slot="user-variant-mask"/.test(markup), false, "markup excludes /data-rig-slot=\"user-variant-mask\"/");
+  assert.equal(/data-rig-slot="user-variant-head"/.test(markup), true, "markup matches /data-rig-slot=\"user-variant-head\"/");
+  assert.equal(/data-rig-slot="produced-weapon-rifle"/.test(markup), true, "markup matches /data-rig-slot=\"produced-weapon-rifle\"/");
+  assert.equal(/data-homeworld-body-part=/.test(markup), false, "the historical Homeworld body is not drawn underneath");
   const legacyMarkup = renderToStaticMarkup(createElement(m.HomeworldModularHunter, { appearance: legacy().appearance,
     morphId: "classic", dreadStyleId: "classic", showArmor: true }));
-  assert.match(legacyMarkup, /data-modular-status="static-bitmap-composition"/);
-  assert.match(legacyMarkup, /data-homeworld-body-part="torso"/);
+  assert.equal(/data-modular-status="static-bitmap-composition"/.test(legacyMarkup), true, "legacyMarkup matches /data-modular-status=\"static-bitmap-composition\"/");
+  assert.equal(/data-homeworld-body-part="torso"/.test(legacyMarkup), true, "legacyMarkup matches /data-homeworld-body-part=\"torso\"/");
 });
 
 test("Homeworld ground placement uses the selected anatomy with one scale instead of the hidden legacy morph", () => {
@@ -503,10 +503,10 @@ test("the actual DOM retains a produced rifle and paired wristblades on a modula
   for (const facing of [-1, 1]) {
     const markup = renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance, armorId: "hunter",
       weaponIds: ["wristblades", "rifle"], gearIds: [], facing, aiming: true, bladesExtended: true }));
-    assert.match(markup, /data-rig-slot="produced-weapon-rifle"/);
-    assert.match(markup, /data-rig-slot="produced-wristblades-alpha-wrist-blade-long-r3"/);
-    assert.match(markup, /data-rig-slot="produced-wristblades-alpha-wrist-blade-short"/);
-    assert.doesNotMatch(markup, /data-rig-slot="blade-housing"/, "the modular bracer is not doubled by the legacy housing");
+    assert.equal(/data-rig-slot="produced-weapon-rifle"/.test(markup), true, "markup matches /data-rig-slot=\"produced-weapon-rifle\"/");
+    assert.equal(/data-rig-slot="produced-wristblades-alpha-wrist-blade-long-r3"/.test(markup), true, "markup matches /data-rig-slot=\"produced-wristblades-alpha-wrist-blade-long-r3\"/");
+    assert.equal(/data-rig-slot="produced-wristblades-alpha-wrist-blade-short"/.test(markup), true, "markup matches /data-rig-slot=\"produced-wristblades-alpha-wrist-blade-short\"/");
+    assert.equal(/data-rig-slot="blade-housing"/.test(markup), false, "the modular bracer is not doubled by the legacy housing");
     assert.equal([...markup.matchAll(/data-rig-slot="user-variant-/g)].length, fixture.variants[0].defaultPartIds.length);
   }
 });
@@ -517,16 +517,16 @@ test("mask inspection removes only the independent mask, and the original source
   assert.equal(visible.length, m.userHunterVariantParts(appearance, true).length - 1);
   assert.equal(visible.some(part => part.slot === "head"), true);
   const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance, onChange() {} }));
-  assert.match(markup, /Référence d’origine/);
-  assert.match(markup, /data-user-part-slot="chest"/);
-  assert.match(markup, /data-user-variant-reset/);
+  assert.equal(/Référence d’origine/.test(markup), true, "markup matches /Référence d’origine/");
+  assert.equal(/data-user-part-slot="chest"/.test(markup), true, "markup matches /data-user-part-slot=\"chest\"/");
+  assert.equal(/data-user-variant-reset/.test(markup), true, "markup matches /data-user-variant-reset/");
   const legacyUnmasked = { ...appearance, biomaskId: null };
   const defaults = renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance: legacyUnmasked,
     armorId: "hunter", weaponIds: [], gearIds: [] }));
-  assert.match(defaults, /data-rig-slot="user-variant-mask"/, "the complete preset wears its own mask despite a legacy unmasked setting");
+  assert.equal(/data-rig-slot="user-variant-mask"/.test(defaults), true, "the complete preset wears its own mask despite a legacy unmasked setting");
   const explicitOff = renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance: legacyUnmasked,
     armorId: "hunter", weaponIds: [], gearIds: [], maskWorn: false }));
-  assert.doesNotMatch(explicitOff, /data-rig-slot="user-variant-mask"/, "diegetic inspection still removes the new mask");
+  assert.equal(/data-rig-slot="user-variant-mask"/.test(explicitOff), false, "diegetic inspection still removes the new mask");
   assert.equal(legacyUnmasked.biomaskId, null, "the historical mask selection is not overwritten");
 });
 
@@ -537,7 +537,7 @@ function collectGameNodes(node) { gameNodes.push(node); ts.forEachChild(node, co
 collectGameNodes(gameAst);
 const evaluateGameExpression = (expression, scope) => runInNewContext(ts.transpileModule(`(${expression})`, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
-}).outputText, { hunterAppearanceHasMask: m.hunterAppearanceHasMask, ...scope });
+}).outputText, { hunterAppearanceHasMask: m.hunterAppearanceHasMask, ...scope }, { displayErrors: false });
 
 test("the actual GameClient previews, mask controls and restored inspection state use the selected native mask", () => {
   const controls = gameNodes.filter(node => (ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node))
@@ -638,7 +638,7 @@ const runtime = runInNewContext(`${nativeCode}\n({ ${names.join(",")} })`, { ...
   drawHunterWristCannon: () => calls.push("wrist-cannon"), drawProducedArsenalLayer: (_c, _a, v) => calls.push(v.id),
   drawHunterWeaponMechanisms() {}, // This anatomy fixture equips no independent mechanisms.
   drawRegisteredLayer: () => calls.push("legacy-functional-weapon"),
-});
+}, { displayErrors: false });
 
 test("a new hunt follows the selected mask even when the underlying historical hunter was unmasked", () => {
   const appearance = { ...chosen(), biomaskId: null };

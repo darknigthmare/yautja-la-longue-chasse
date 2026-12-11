@@ -151,7 +151,7 @@ function canvasRuntime() {
   const native = runInNewContext(`${nativeCode}\n({${names.join(",")}});`, {
     ...api, HTMLImageElement: NativeImage, HUNTER_BIND_FRAME: bindFrame,
     pieceCanvasSourceV148(image, colors) { colours.push({ src: image.src, colors }); return { painted: image.src }; },
-  });
+  }, { displayErrors: false });
   return { ...native, context, NativeImage, colours, draws, transforms };
 }
 
