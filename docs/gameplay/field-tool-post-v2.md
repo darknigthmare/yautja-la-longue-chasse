@@ -12,7 +12,7 @@ Le dépôt nouveau enregistre le poste. Travail, pause, reprise et remise refuse
 
 ## Anciennes commandes
 
-L’absence de poste n’est pas une origine présumée. L’interface propose « Reprendre cette commande ici » au poste réel ; avant ce choix, les commandes historiques sont inertes dans les routes de production. Le choix conserve identité, propriétaire, statut, matières déjà payées et travail. Une révision enregistre la prise en charge avec origine non consignée. Aucun remboursement ou transfert entre ateliers n’est créé. Les anciennes fonctions pures V1 restent compatibles pour lire et éprouver les anciennes archives ; les routes de jeu utilisent toutes le contexte situé.
+L’absence de poste n’est pas une origine présumée. L’interface propose « Reprendre cette commande ici » au poste réel ; avant ce choix, les commandes historiques sont inertes dans les routes de production. Le choix conserve identité, propriétaire, statut, matières déjà payées et travail. Une révision enregistre la prise en charge avec origine non consignée. Aucun remboursement ou transfert entre ateliers n’est créé. Les anciennes fonctions pures V1 restent compatibles pour lire et éprouver les anciennes archives ; les routes de jeu utilisent toutes le contexte situé. Le writer conserve aussi la compatibilité de création et progression d’une commande V1 sans poste via l’ancienne API pure : cette voie ne prouve aucun lieu. La garantie de lieu concerne les routes UI actuelles et toutes les commandes une fois liées à leur poste.
 
 ## Vérification prévue
 

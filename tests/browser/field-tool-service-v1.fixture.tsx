@@ -1,3 +1,5 @@
+import { forgeReinforcedFieldToolV1 } from "../../app/game/systems/fieldToolForgeV1";
+import { actFieldToolServiceV1,fieldToolServiceRequestV1 } from "../../app/game/systems/fieldToolServiceV1";
 import { prepareHomeworldFieldToolPostV2 } from "../helpers/field-tool-post-v2";
 import { fieldToolPostPresenceV2 } from "../../app/game/systems/fieldToolPostAccessV2";
 import React,{useRef,useState} from "react";
@@ -25,7 +27,20 @@ function initial(){
   save.inventory.fieldToolIds=["flaying-tool"];save.inventory.harvestV112!.toolCondition=60;
   save.inventory.harvestV112!.archive=[{speciesId:"echange-clan-v147",partId:"CL7",label:"Métal du clan",count:5,qualityTotal:377}];
   const written=writeSaveWithStatus(save,storage);if(!written.persisted)throw new Error(written.failure??"bootstrap");
-  return written.save;
+  let current=written.save;
+  // A historical unlocated command is prepared via its actual old API/writer.
+  if(new URLSearchParams(location.search).has("legacy")) {
+    const commit=(result:ReturnType<typeof forgeReinforcedFieldToolV1>)=>{
+      if(!result.ok)throw new Error(result.message);
+      const outcome=writeSaveWithStatus(result.save,storage);
+      if(!outcome.persisted)throw new Error(outcome.failure??"legacy preparation");
+      current=outcome.save;
+    };
+    commit(forgeReinforcedFieldToolV1(current,"CL7",{atForge:true}));
+    for(const action of ["tool-service-work","tool-service-pause"])
+      commit(actFieldToolServiceV1(current,action,fieldToolServiceRequestV1(current.inventory.harvestV112!.fieldToolServiceV1!),{atForge:true}));
+  }
+  return current;
 }
 function Fixture(){
   const [save,setSave]=useState(initial),saveRef=useRef(save),stale=useRef(save);

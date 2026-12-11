@@ -23,7 +23,7 @@ export function normalizeFieldToolPostV2(raw:unknown):FieldToolPostV2|null {
 }
 export function normalizeFieldToolPostReceiptV2(raw:unknown):FieldToolPostReceiptV2|null {
   if(!object(raw)||Object.keys(raw).length!==3||raw.version!==2||
-    !["deposit","unrecorded"].includes(String(raw.origin)))return null;
+    typeof raw.origin!=="string"||!["deposit","unrecorded"].includes(raw.origin))return null;
   const post=normalizeFieldToolPostV2(raw.post);
   return post?{version:2,post,origin:raw.origin as FieldToolPostReceiptV2["origin"]}:null;
 }

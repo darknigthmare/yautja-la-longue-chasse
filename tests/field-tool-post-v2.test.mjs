@@ -112,7 +112,7 @@ test("checkpoint owner, wrong floor, blocked actor and menu names do not establi
 test("invalid, future or extra post data fails import instead of dropping a paid location",()=>{
   const s=deposit();
   for(const mutate of [
-    p=>p.version=3,p=>p.origin="inferred",p=>p.extra=true,p=>p.post.pointId="forge-service",
+    p=>p.version=3,p=>p.origin="inferred",p=>p.origin=["deposit"],p=>p.origin=["unrecorded"],p=>p.extra=true,p=>p.post.pointId="forge-service",
     p=>p.post.buildingId="nonexistent",p=>p.post.kind="clan",p=>p.post.extra=true,
   ]) {
     const altered=structuredClone(s);mutate(order(altered).postV2);

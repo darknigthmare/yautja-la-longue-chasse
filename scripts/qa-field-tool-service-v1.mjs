@@ -98,6 +98,37 @@ try{
     await page.locator("[data-field-tool-service-v1]").screenshot({path:path.join(out,"received-"+viewport.width+".png")});
     report.cases.push({viewport,status:"passed",checks:["deposit","ownership","availability","deposited-tool-hud","received-tool-hud","write-refused","lost-ack-gesture","pause","stale-write-refused","reload","remote-post-refused","different-native-post-refused","different-post-reload-refused","return-to-deposit-post","resume","three-gestures","lost-ack-receive","native-reload"],horizontalOverflow:overflow});
     await context.close();
+    const legacyContext=await browser.newContext({viewport}),legacy=await legacyContext.newPage();
+    legacy.on("pageerror",error=>report.errors.push(error.message));
+    await legacy.goto("http://127.0.0.1:"+server.address().port+"/?legacy=1");
+    await legacy.locator('[data-field-tool-service-v1="paused"]').waitFor();
+    const takeover=legacy.getByRole("button",{name:"Reprendre cette commande ici",exact:true});
+    assert.equal(await legacy.getByRole("button",{name:"Reprendre le travail sans frais",exact:true}).isDisabled(),true);
+    await legacy.getByRole("button",{name:"Refuser la prochaine écriture",exact:true}).click();
+    await takeover.click();await legacy.getByText(/Travail non confirmé/).waitFor();
+    assert.equal(await takeover.isVisible(),true);
+    await legacy.getByRole("button",{name:"Perdre le prochain accusé",exact:true}).click();
+    await takeover.click();await legacy.locator("[data-field-tool-post-v2]").waitFor();
+    await legacy.getByText("Origine de la commande non consignée",{exact:false}).waitFor();
+    await legacy.reload();await legacy.locator('[data-field-tool-service-v1="paused"]').waitFor();
+    assert.equal(await takeover.count(),0);
+    await legacy.getByRole("button",{name:"Préparer la présence aux Forges",exact:true}).click();
+    assert.equal(await legacy.getByRole("button",{name:"Reprendre le travail sans frais",exact:true}).isDisabled(),true);
+    await legacy.getByRole("button",{name:"Préparer le retour chez l’artisan",exact:true}).click();
+    await legacy.getByRole("button",{name:"Reprendre le travail sans frais",exact:true}).click();
+    await legacy.getByRole("button",{name:"Effectuer un geste de forge",exact:true}).click();
+    await legacy.getByRole("button",{name:"Effectuer un geste de forge",exact:true}).click();
+    await legacy.getByRole("button",{name:"Reprendre l’outil et poser le renfort",exact:true}).click();
+    await legacy.reload();await legacy.locator('[data-field-tool-service-v1="received"]').waitFor();
+    const summaryLegacy=legacy.locator("[data-service-summary]");
+    assert.equal(await summaryLegacy.getAttribute("data-stock"),"3");
+    assert.equal(await summaryLegacy.getAttribute("data-work"),"3");
+    assert.equal(await summaryLegacy.getAttribute("data-condition"),"60");
+    assert.equal(await summaryLegacy.getAttribute("data-available"),"true");
+    await legacy.locator("[data-field-tool-service-v1]").screenshot({path:path.join(out,"legacy-received-"+viewport.width+".png")});
+    report.cases.push({viewport,status:"passed",journey:"unrecorded-origin-take-charge",
+      checks:["explicit-choice-required","take-charge-write-refused","take-charge-lost-ack","origin-not-invented","bound-post-reload","different-post-refused","one-payment","retained-work","receive"]});
+    await legacyContext.close();
   }
   assert.deepEqual(report.errors,[]);
 }catch(error){report.failure=error.stack??String(error);throw error;}
