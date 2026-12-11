@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "remote_verified": true,
+  "verified_at_utc": "2026-12-11T15:54:18.659221+00:00",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "branch": "archive/gpt-homeworld-v2-supplements-20261211",
+  "verified_payload_commit": "86671947f3220bb6db05cdb4c6c3c7ba99e883c3",
+  "verified_payload_tree": "559f85ad4151feae4e62158b053b2ae693c6b3a5",
+  "original_file_count": 2,
+  "original_file_bytes": 108871276,
+  "chunk_count": 14,
+  "zip_member_count": 23,
+  "files": [
+    {
+      "key": "sprites-v2-preview",
+      "name": "Yautja_Sprites_V2_Apercu.pdf",
+      "format": "pdf",
+      "bytes": 83604908,
+      "sha256": "a265940b182bb037d9d17498f0d488492c404ac4209cb65e6475fec4d9774d71",
+      "sha1": "49a064af44497e1d2befab6a070f3cbcd2dc1193",
+      "git_blob_sha1": "59f38a5712b8ec8f10668c09c3c7a39d4a83778f",
+      "crc32": "92f169bc",
+      "byte_for_byte_equal_to_original": true,
+      "chunk_count": 10,
+      "chunks": [
+        {
+          "path": "archives/sprites-v2-preview/part-0001.bin",
+          "bytes": 8388608,
+          "sha256": "78bf43265e2a1468532185e916bbe3f2f4563336a57bb9bf285d75d0f232eaee",
+          "git_blob_sha1": "bb5d358adb9d49c40b9504b1f07c35a583a3053c",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/sprites-v2-preview/part-0002.bin",
+          "bytes": 8388608,
+          "sha256": "b233ca1c18c77651bcebe7e794674ac99b8ac4c5cc07dabcdc3b5ce8c45a257d",
+          "git_blob_sha1": "1946edd32c6dfb38899fd39df82651b369a2398b",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/sprites-v2-preview/part-0003.bin",
+          "bytes": 8388608,
+          "sha256": "487fa9874a85789a5443c59e0e57b5aee9dd8b6e318296c93380643c205bcc1f",
+          "git_blob_sha1": "3bdc8ee9e2b89a531538f7520056fb9468941360",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/sprites-v2-preview/part-0004.bin",
+          "bytes": 8388608,
+          "sha256": "38e3970b01dd123d3f83f21c6e6767e597629b8127f53e7d986fe7c2ec45f67c",
+          "git_blob_sha1": "e77949ddced0caf60a3b427cfe59527d07fd6740",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/sprites-v2-preview/part-0005.bin",
+          "bytes": 8388608,
+          "sha256": "489614009297841e1ecc74adf1595cf647e927439c48ae241251bbbb3c405254",
+          "git_blob_sha1": "f667a312e03a7bbb9512a81ee6cf041493b95a5e",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/sprites-v2-preview/part-0006.bin",
+          "bytes": 8388608,
+          "sha256": "0358abb5cfe5586a60d6755e1522cd3ee34c66ac869e12c91aff25da7f9e2b00",
+          "git_blob_sha1": "dd1f5dce81f4ce98f4e3da397a8a963fb71f03f6",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/sprites-v2-preview/part-0007.bin",
+          "bytes": 8388608,
+          "sha256": "969537d4f3f46aeb331beda0111ea53ef706ef99df15e2519b8129c551d2934b",
+          "git_blob_sha1": "483ce5f5fc2cacb6c7f14945c5ef27ec92caedc4",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/sprites-v2-preview/part-0008.bin",
+          "bytes": 8388608,
+          "sha256": "5b5c5b83c5b5a19ed5c76976c3bc38b7b0774fc04e3037a6ce41170cc80cbbed",
+          "git_blob_sha1": "ff4a9da32b992599fb0b19d6c9d2bd7415c5876c",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/sprites-v2-preview/part-0009.bin",
+          "bytes": 8388608,
+          "sha256": "3e5fab2c99f7c6b5eaa59d057ae11cb1ccc1657974a8c39db4ad7d589e2c1ac0",
+          "git_blob_sha1": "820fe687f6c1aef403568f9fcc966dee103b946f",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/sprites-v2-preview/part-0010.bin",
+          "bytes": 8107436,
+          "sha256": "3e4745d04350b6cbe2fd48c81d08796685a7df4d17bc97602712116f95320020",
+          "git_blob_sha1": "1251fe612b16e5fbf126aa2439dea1088a912c3c",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        }
+      ],
+      "zip_member_count": 0,
+      "zip_members": [],
+      "pdf_page_count": 8,
+      "all_original_and_chunk_digests_verified": true
+    },
+    {
+      "key": "nurserie-squelette-13-v2",
+      "name": "Yautja_Nurserie_Squelette_13_Sprites_V2.zip",
+      "format": "zip",
+      "bytes": 25266368,
+      "sha256": "7aa4805d365a20ac53bfd7f09986f9b535c9c3ea2fe04de5b773a10b9ac20577",
+      "sha1": "167bdaa2ca572a5e6ed41d092e865772d67f4952",
+      "git_blob_sha1": "e50e292811185858d34e0822b537cf599daeb19d",
+      "crc32": "39df5540",
+      "byte_for_byte_equal_to_original": true,
+      "chunk_count": 4,
+      "chunks": [
+        {
+          "path": "archives/nurserie-squelette-13-v2/part-0001.bin",
+          "bytes": 8388608,
+          "sha256": "11906117a36fe57c133a95ada45797f178043b3a15640d9d5032a418085eb097",
+          "git_blob_sha1": "7cf52b3c1558b163a8f322fd50bc549394ca9c55",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/nurserie-squelette-13-v2/part-0002.bin",
+          "bytes": 8388608,
+          "sha256": "d41a079e13a523d9c2c66d8edd9dfca25fa6aed8bb7e2f4b7a41bb4ea45ce560",
+          "git_blob_sha1": "b0db9c48b6197650c621d0ce51771c05cd1377d0",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/nurserie-squelette-13-v2/part-0003.bin",
+          "bytes": 8388608,
+          "sha256": "d4c72940bfd11ce9409a2641ce10de2a3d3c361c7a1e84767bb72f29ebe0688d",
+          "git_blob_sha1": "17cd224386d27760cc114faf519d6480dba8bcaf",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        },
+        {
+          "path": "archives/nurserie-squelette-13-v2/part-0004.bin",
+          "bytes": 100544,
+          "sha256": "cbda49ea01c175cdf63fd465ec63c83f066206bccf77980845b4523b2254af43",
+          "git_blob_sha1": "b5d0a542c7e9482cbe5bcb23583fe0b7adc6d1ca",
+          "all_digests_verified": true,
+          "byte_for_byte_equal_to_source": true
+        }
+      ],
+      "zip_member_count": 23,
+      "zip_members": [
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/Galerie_Sprites.html",
+          "bytes": 49071,
+          "sha256": "dfc3fae9caeb1fef494bf6751b31bd31a0caa82550934e8425aea10b9b8dfc55",
+          "sha1": "bb6e1eb773cda6c1aaf2d4281d862ee10bc2bda6",
+          "git_blob_sha1": "d8b811bdada6252d17d384d17186e2523ba60c3b",
+          "crc32": "b9852fc3",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/LIRE_MOI.md",
+          "bytes": 2958,
+          "sha256": "fc40cf8e8392847733e13a6f23f136130e5178710cc41183752794d19add0197",
+          "sha1": "ca327e7d9919c22de04ec12ece401cc8ebda7752",
+          "git_blob_sha1": "7d60054a12eb96c7771bddb204a21c687b2225bd",
+          "crc32": "ae5bbbe4",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/NOTICE_Integration.md",
+          "bytes": 5147,
+          "sha256": "77094a5c5780e28854fd11bc28b1c4d42fbdee2ce1d7b630312373834ff9fc27",
+          "sha1": "d1b1a03296c632e0ffa75ae6f789d16a92bbb9b2",
+          "git_blob_sha1": "c32352094dc49d58c18131360d55293827cf3411",
+          "crc32": "02badbb7",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/Sprites_Loader.mjs",
+          "bytes": 2649,
+          "sha256": "be36410023784e5e4abefd3cae6658dc668fd8f8aadc96bc891d73901fed6c33",
+          "sha1": "8838408fa73a6216a03b9df1f89e728aafe09e20",
+          "git_blob_sha1": "2616398d8f9f4406681583da0b2b2eb478f55890",
+          "crc32": "6d81bf25",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/Sprites_Manifest.csv",
+          "bytes": 26016,
+          "sha256": "03259e56dec3c691557c654004cc3dc1f7003c47444d88184f411b3e517e5d4f",
+          "sha1": "dc8ddc563404c8ea5e2553d1ba80095c651187c2",
+          "git_blob_sha1": "be704e87ae9e506926409381e2541eca6b437f7d",
+          "crc32": "e5bedc65",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/Sprites_Manifest.json",
+          "bytes": 65226,
+          "sha256": "6a4c35c0ad92e36a49a5d1d1c6da80a0216313f8f1b601376a8f1391cee3cb3d",
+          "sha1": "6a60be9532222220de3c38365be60c03631bf397",
+          "git_blob_sha1": "bd4b285706af65c7b0d3fb533d081ae25b097c80",
+          "crc32": "36b8337c",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/Verification_Copies.json",
+          "bytes": 2797,
+          "sha256": "ad5389590940dc7a2a35a35a1513fc3136b02f6935e05a77643036062348f247",
+          "sha1": "fcd7e1499f3091014c109c8dbd7d9909072cd9da",
+          "git_blob_sha1": "776fe072bf9a77ad7539400fcc14ceafb7eba214",
+          "crc32": "0b818a4f",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/Verification_Sprites.json",
+          "bytes": 17802,
+          "sha256": "54070a8c43f2e9127602687b457a0fc10dd122d979b75d1a10260bac881ddb66",
+          "sha1": "8b5d8a924ccfb399ba15650cce009686724b3ec0",
+          "git_blob_sha1": "acbbf6881e80aa7f425b5f1bd8513a4b2b33861e",
+          "crc32": "9b764d22",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/corrections/01_Nurserie_Squelette_V2.png",
+          "bytes": 2543626,
+          "sha256": "5cc68893ce071baa48a5a445bcb301917d07ad41fa4f5bacf0edf1b26a1de22b",
+          "sha1": "94453e7b21102b3113871eefb65f95e9c6d91a89",
+          "git_blob_sha1": "ea8d3b8658756e43bce532c94f7f1e35f20caaa4",
+          "crc32": "c0b66b6f",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/manifest_nurserie_v2.json",
+          "bytes": 39510,
+          "sha256": "4f6c8ee442d2e881be5183a8935a20c8f00141287845a49e2cde6ae4bfc6825f",
+          "sha1": "9a89047cf3368d650e6e5f2b804baaa6c6758c01",
+          "git_blob_sha1": "bcffb6a9821824d41b4c2f4fcfdb1ec93fb27fdd",
+          "crc32": "159abdd8",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/40_Arche_Osseuse_Nurserie_V2.png",
+          "bytes": 2286834,
+          "sha256": "218c55b922a87f8e1700fe0fc7edb4eb83abca402acd52674b09d93256e45905",
+          "sha1": "354d50e7989b6f70e8c727d315d91f36fd360765",
+          "git_blob_sha1": "03cc9ff62b85ea681c23602130c0c49c764e14c6",
+          "crc32": "4f2c5f74",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/43_Squelette_Scolopendre_Complet.png",
+          "bytes": 1341879,
+          "sha256": "25cf5b4bbd320a25bceb5c42bf042a8e4fb29c68ef14949059997c3c672257b8",
+          "sha1": "27b21be1856fcead7a2f393e6a95d043542e4c77",
+          "git_blob_sha1": "dfd43eba73f9a5083ef6e4ec1a4b793172c3a02b",
+          "crc32": "14b464ec",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/44_Crane_Scolopendre_Evide.png",
+          "bytes": 2004010,
+          "sha256": "3256158fe3cae30d11720cc2da2174c1a5c9fbaa4379b2b797a0c89acffd30e3",
+          "sha1": "716ec355ebe230497c0ad4f1db2d8bef2402c6ca",
+          "git_blob_sha1": "447ee04c09870e88dccf2acc6e82cf3d85c1335e",
+          "crc32": "265bf8bf",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/45_Segment_Osseux_Scolopendre.png",
+          "bytes": 1088016,
+          "sha256": "499e3199afc9124d190d2c091b06fe26e74a21b6fd54005e44c8010bcab09b5e",
+          "sha1": "7a8db13980c423f7cf16e25abdddbe9deed21cd3",
+          "git_blob_sha1": "62c7b77f7d90d0e226a04792b97e70e6a13933f1",
+          "crc32": "8b0dd429",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/46_Patte_Osseuse_Scolopendre.png",
+          "bytes": 1424225,
+          "sha256": "31fd33ffa0de5b87dca682d90c48ac9485dab97660db46c832793380ffe2414e",
+          "sha1": "6fa8b5b07c7ca8525a09b47841af1a440becb40f",
+          "git_blob_sha1": "fa889d53d910f374ceefb43565ce23fe767769b7",
+          "crc32": "1c192bdc",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/47_Queue_Osseuse_Scolopendre.png",
+          "bytes": 2049067,
+          "sha256": "3ced2b3c1377fc55e06db6839b23adffe47b666ae9d7bbe0abba54e34f5aefdf",
+          "sha1": "a481f832a6e1b6b03a3c3f4888667cfa98454ca2",
+          "git_blob_sha1": "57c463fb4213195e0b14b9ed896c94aa800a7009",
+          "crc32": "83c947f2",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/48_Habitation_Nurserie.png",
+          "bytes": 2403495,
+          "sha256": "632c403119499b38c8657bea8260007a09fbb00a4215a7cd9c95bbb92a0aaaf8",
+          "sha1": "2d3e5ad2e2b8e9d443fca74660a46e905e913826",
+          "git_blob_sha1": "4b0fa14aedaf9c8365bbcbec4210458d5bfb518d",
+          "crc32": "e5cc104e",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/49_Passerelle_Nurserie.png",
+          "bytes": 1293397,
+          "sha256": "8c446e08e417eed8f228d3875b9043a8ad7ed16fdbf0983c17463c7784c0d079",
+          "sha1": "f1bd120feeae1f764ebdd6eee2957194ca688dea",
+          "git_blob_sha1": "b993afd4f2901d2d4ec789afe848524bf16478bb",
+          "crc32": "2c2dcad5",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/50_Barriere_Piques_Nurserie.png",
+          "bytes": 1841554,
+          "sha256": "452fe8e4cbd1e80326d93e1b207efa5b80145c33c29a1d900b23ef63282ad538",
+          "sha1": "129f86a83aadc8922dcd91b6e86ab4362a3f0a40",
+          "git_blob_sha1": "6004c35a6b4a9ae68dbe9efc78d493a69699e118",
+          "crc32": "ee3e8cd9",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/51_Lune_Rouge_Chasseur.png",
+          "bytes": 1916397,
+          "sha256": "4f3c590ae87e86405f57f8f2f11fc5b6b82fc52111bcd986054cb1b9691b41d8",
+          "sha1": "95678b164dcd31412b24332903a1763b9cc9a57a",
+          "git_blob_sha1": "dbf52649bc9d1aafa9986a988690fa3abd764e49",
+          "crc32": "dd487529",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/52_Mur_Fosse_Nurserie.png",
+          "bytes": 1468973,
+          "sha256": "1f07860c56fb4af3ff51a9867f8fc5656146322bda8417fad4bccc3722857492",
+          "sha1": "1abb51457a7497be9323ab65911a5a53a284d7dd",
+          "git_blob_sha1": "289566689823b204854638e4c834d887ed312624",
+          "crc32": "fa047bcc",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/53_Bracelet_Souvenir_Enfance.png",
+          "bytes": 909091,
+          "sha256": "4c5c8fc8ec66a326217b3dc126000452759a7367ddfbba804199abcafeba42d1",
+          "sha1": "e52238ea19740ef5540c8edd3abee097712bb419",
+          "git_blob_sha1": "e3299f7a623e93eeaedf5e4d047e25048e8f7c7d",
+          "crc32": "cf1f7eef",
+          "verified": true
+        },
+        {
+          "path": "Yautja_Nurserie_Squelette_V2/sprites/54_Batiment_Commun_Crane.png",
+          "bytes": 2847775,
+          "sha256": "fd0e86d246c8c84e4a09c80789c57047cab1072a26168650c96bdbfdfa8028a1",
+          "sha1": "2df9cccb2e6b2b55d8b97df44df32839740e885b",
+          "git_blob_sha1": "c8830d4fca12ee9463eb549fa385ebd42b3b8f31",
+          "crc32": "654b5fa6",
+          "verified": true
+        }
+      ],
+      "pdf_page_count": null,
+      "all_original_and_chunk_digests_verified": true
+    }
+  ],
+  "independent_network_fetch": true,
+  "fresh_repository_with_no_alternates": true,
+  "local_or_shared_git_objects_used": false,
+  "all_chunks_byte_equal_to_originals": true,
+  "all_original_and_chunk_sha256_sha1_git_crc_verified": true,
+  "all_zip_members_crc_and_digests_verified": true,
+  "public_restoration_code_verified_from_remote_bytes": true,
+  "originals_preserved_without_transformation": true,
+  "method": "A fresh bare repository fetched this isolated archive branch over the network at depth one. All 14 remote chunks were compared byte for byte with the current original PDF and ZIP, while verifying complete-file and chunk hashes. The remote restoration code then reread every ZIP member and checked size, SHA-256, SHA-1, Git identity and CRC32. No reconstructed large file or chunk copy was written.",
+  "private_source_identifiers_and_paths_omitted": true
+}

@@ -15,7 +15,7 @@ Les deux originaux sont découpés sans modification en 14 blocs binaires ordonn
 
 ## État de vérification
 
-Les originaux actuels et tous les membres du ZIP ont été contrôlés localement. La relecture réseau indépendante est en attente ; les indicateurs du manifeste restent `complete: false` et `remote_verified: false` jusqu'à sa réussite.
+Les deux originaux ont été relus intégralement depuis un dépôt réseau neuf, sans objets partagés : **108 871 276 octets et 14 blocs** correspondent aux sources octet pour octet. Les **23 membres du ZIP** ont aussi passé les contrôles de taille, SHA-256, SHA-1, identité Git et CRC32. Le manifeste indique `complete: true` et `remote_verified: true`. `VERIFICATION.json` documente cette relecture du commit de contenu `86671947f3220bb6db05cdb4c6c3c7ba99e883c3`. Les blocs et les originaux restent inchangés lors de l'ajout de cette preuve.
 
 ## Vérifier et restaurer
 

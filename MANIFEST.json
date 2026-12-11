@@ -4,8 +4,8 @@
   "repository": "darknigthmare/yautja-la-longue-chasse",
   "branch": "archive/gpt-homeworld-v2-supplements-20261211",
   "prepared_at_utc": "2026-12-11T15:47:33.302727+00:00",
-  "complete": false,
-  "remote_verified": false,
+  "complete": true,
+  "remote_verified": true,
   "original_file_count": 2,
   "total_original_bytes": 108871276,
   "files": [
@@ -173,5 +173,13 @@
   },
   "restore_script": "restore_archives.py",
   "originals_preserved_without_transformation": true,
-  "public_metadata_omits_private_source_identifiers": true
+  "public_metadata_omits_private_source_identifiers": true,
+  "verification": {
+    "path": "VERIFICATION.json",
+    "sha256": "765481007d80bdb1e072a836f929eadd763c2c1e0887158ba702f484ddee220b",
+    "verified_payload_commit": "86671947f3220bb6db05cdb4c6c3c7ba99e883c3",
+    "verified_payload_tree": "559f85ad4151feae4e62158b053b2ae693c6b3a5",
+    "verified_at_utc": "2026-12-11T15:54:18.659221+00:00",
+    "metadata_only_update_after_complete_byte_verification": true
+  }
 }
