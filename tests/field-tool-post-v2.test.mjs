@@ -37,7 +37,8 @@ const write=(s,f)=>api.saves.writeSaveWithStatus(s,f.values,"post-test");
 const load=f=>api.saves.loadSaveWithStatus(f.values,"post-test").save;
 
 test("new deposit records the existing artisan post, preserves exact quality and survives real save load",()=>{
-  const f=storage();let s=write(fresh(),f).save;s=write(deposit(s),f).save;
+  const f=storage(),s=write(fresh(),f).save;
+  assert.equal(write(deposit(s),f).persisted,true);
   const restored=load(f),o=order(restored);
   assert.deepEqual(o.postV2,{version:2,post:{kind:"homeworld",buildingId:"market-armory",pointId:"market-service"},origin:"deposit"});
   assert.equal(restored.inventory.harvestV112.archive[0].count,3);
