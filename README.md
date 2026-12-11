@@ -1,27 +1,26 @@
-# Yautja — original YAUTJA_CUSTOMISATION_SPRITES_20261204.zip
+# Sauvegarde exacte Yautja — lot04
 
-Sauvegarde exacte du ZIP d’origine, dont la publication publique a été approuvée le 10 décembre 2026.
+Cette branche conserve intégralement `YAUTJA_CUSTOMISATION_LOT04_20261204.zip` sous forme de 23 blocs binaires ordonnés d’au plus 8 Mio. Il s’agit d’une sauvegarde des originaux.
 
-Cette branche d’archives est indépendante du jeu et ne doit pas être fusionnée dans `main`.
-La sauvegarde conserve toutes les variantes et tous les documents de l’original ; elle ne vaut ni intégration ni validation artistique.
+## Identité
 
-- Octets du ZIP : 53992491
-- SHA-256 : `bddf3421483349b33038664fac773a58063240691ecb499b5161e75141f63066`
-- Membres : 32
-- Blocs : 7, chacun d’au plus 8 Mio
+- Taille : 190384306 octets.
+- SHA-256 : `de1d5a9569507b6ecc99a8f521ab3560b8f3aa9f66a0d1dd336d63cbb2d85cce`.
+- Blob Git du ZIP reconstitué : `08c363e2c4c598376d80012033a6c0e3cdd22a16`.
+- Membres : 165.
+- Taille décompressée : 229059606 octets.
 
-## Restaurer
+## Vérification et restauration
 
-Télécharger cette branche, puis exécuter :
+Le manifeste décrit l’état de publication et de relecture. Les documents historiques sous `provenance/` sont conservés sans modification et ne représentent pas l’état actuel de la sauvegarde.
+
+Après téléchargement de tous les fichiers de cette branche :
 
 ```bash
-python3 restore_archives.py --destination ./archives-restaurees
+python3 restore_archives.py --check-only
+python3 restore_archives.py --output /chemin/existant/YAUTJA_CUSTOMISATION_LOT04_20261204.zip
 ```
 
-Le script reconstitue le ZIP dans l’ordre du manifeste et vérifie chaque bloc, l’empreinte du ZIP final et tous ses CRC. Il refuse de remplacer un fichier existant.
-Le fichier `lot01-validation-public.json` énumère les membres avec leurs tailles et empreintes.
+La première commande relit tous les blocs sans créer de ZIP. La seconde reconstruit l’original seulement si chaque bloc, sa taille, son SHA-256, l’empreinte Git et l’identité complète du ZIP sont exacts. Aucun fichier existant n’est écrasé. Le script ne décompresse et n’exécute aucun contenu de l’archive.
 
-## Vérification
-
-Le ZIP original et tous ses membres ont été vérifiés avant publication. La relecture distante indépendante sera enregistrée dans `REMOTE-READBACK.json` ; tant que le manifeste ne porte pas `remote_verified: true`, cette relecture n’est pas déclarée terminée.
-Aucune suppression des fichiers du compte n’est effectuée par ce dépôt ou par le script de restauration.
+Le retrait des copies sources nécessite une relecture distante complète et la comparaison de leurs octets avec la sauvegarde publiée.
