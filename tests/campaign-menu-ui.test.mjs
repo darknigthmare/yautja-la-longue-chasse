@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -5,7 +6,9 @@ import test from 'node:test';
 import ts from 'typescript';
 const client=fs.readFileSync('app/game/GameClient.tsx','utf8');
 const front=fs.readFileSync('app/game/CampaignFrontEnd.tsx','utf8');
-function callback(source,name,environment){const ast=ts.createSourceFile('component.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let declaration;const visit=node=>{if(ts.isVariableDeclaration(node)&&node.name.getText(ast)===name)declaration=node;else ts.forEachChild(node,visit);};visit(ast);assert(declaration);const text=declaration.initializer.arguments[0].getText(ast);return vm.runInNewContext(ts.transpileModule(`(${text})`,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,environment);}
+function callback(source,name,environment){
+  attachGameClientPlanetaryWriteV1(environment);
+const ast=ts.createSourceFile('component.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);let declaration;const visit=node=>{if(ts.isVariableDeclaration(node)&&node.name.getText(ast)===name)declaration=node;else ts.forEachChild(node,visit);};visit(ast);assert(declaration);const text=declaration.initializer.arguments[0].getText(ast);return vm.runInNewContext(ts.transpileModule(`(${text})`,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText,environment);}
 test('manual overwrite confirmation pins the revision originally displayed',()=>{
  let state=null;const requested=[];
  const compiled=ts.transpileModule(fs.readFileSync('app/game/CampaignMainMenu.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;

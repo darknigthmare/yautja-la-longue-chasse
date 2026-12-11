@@ -8,6 +8,8 @@ import { retargetUserHunterRigFrame, USER_HUNTER_PARTS, type UserHunterPart, typ
 import { fitUserHunterForeignPartV251 } from "./userHunterPartFitV251";
 
 export type PlayerProstheticArmSlotV1 = "left-arm" | "right-arm";
+export type PlayerProstheticLegSlotV1 = "left-leg" | "right-leg";
+export type PlayerProstheticLimbSlotV1 = PlayerProstheticArmSlotV1 | PlayerProstheticLegSlotV1;
 
 /**
  * Anatomical sides in the authored V3 rig: left carries the wrist computer,
@@ -18,10 +20,19 @@ export const PLAYER_PROSTHETIC_ARM_BONES_V1 = Object.freeze({
   "left-arm": Object.freeze(["armFrontUpper", "armFrontLower", "handFront"] as const),
   "right-arm": Object.freeze(["armBackUpper", "armBackLower", "handBack"] as const),
 });
+export const PLAYER_PROSTHETIC_LEG_BONES_V1 = Object.freeze({
+  "left-leg": Object.freeze(["legFrontUpper", "legFrontLower", "footFront"] as const),
+  "right-leg": Object.freeze(["legBackUpper", "legBackLower", "footBack"] as const),
+});
 
 export interface PlayerProstheticArmVisualV1 {
   readonly slot: PlayerProstheticArmSlotV1;
   readonly modelId: "clan-arm";
+  readonly damaged: boolean;
+}
+export interface PlayerProstheticLegVisualV1 {
+  readonly slot: PlayerProstheticLegSlotV1;
+  readonly modelId: "clan-leg";
   readonly damaged: boolean;
 }
 
@@ -33,6 +44,9 @@ export interface PlayerProstheticsVisualV1 {
   readonly arms: readonly PlayerProstheticArmVisualV1[];
   /** Lost natural anatomy without a fitted reconstruction; disabled tissue stays visible. */
   readonly missingArms: readonly PlayerProstheticArmSlotV1[];
+  /** Optional additions preserve old presentation descriptors; these are never save fields. */
+  readonly legs?: readonly PlayerProstheticLegVisualV1[];
+  readonly missingLegs?: readonly PlayerProstheticLegSlotV1[];
 }
 
 /**
@@ -47,6 +61,8 @@ export function playerProstheticsVisualV1(value: unknown, ownerCreatedAt: string
   if (!state) return null;
   const arms: PlayerProstheticArmVisualV1[] = [];
   const missingArms: PlayerProstheticArmSlotV1[] = [];
+  const legs: PlayerProstheticLegVisualV1[] = [];
+  const missingLegs: PlayerProstheticLegSlotV1[] = [];
   for (const slot of ["left-arm", "right-arm"] as const) {
     const limb = state.limbs[slot], prosthesis = limb.prosthesis;
     if (prosthesis?.modelId === "clan-arm") arms.push(Object.freeze({
@@ -54,8 +70,19 @@ export function playerProstheticsVisualV1(value: unknown, ownerCreatedAt: string
     }));
     else if (limb.condition === "missing" && !prosthesis) missingArms.push(slot);
   }
-  return arms.length || missingArms.length || retainHealthyOwner ? Object.freeze({ version: 1, ownerCreatedAt: state.ownerCreatedAt,
-    revision: state.revision, arms: Object.freeze(arms), missingArms: Object.freeze(missingArms) }) : null;
+  for (const slot of ["left-leg", "right-leg"] as const) {
+    const limb = state.limbs[slot], prosthesis = limb.prosthesis;
+    if (prosthesis?.modelId === "clan-leg") legs.push(Object.freeze({
+      slot, modelId: "clan-leg", damaged: prosthesis.damaged,
+    }));
+    else if (limb.condition === "missing" && !prosthesis) missingLegs.push(slot);
+  }
+  return arms.length || missingArms.length || legs.length || missingLegs.length || retainHealthyOwner
+    ? Object.freeze({ version: 1, ownerCreatedAt: state.ownerCreatedAt,
+      revision: state.revision, arms: Object.freeze(arms), missingArms: Object.freeze(missingArms),
+      ...(legs.length ? { legs: Object.freeze(legs) } : {}),
+      ...(missingLegs.length ? { missingLegs: Object.freeze(missingLegs) } : {}),
+    }) : null;
 }
 
 /** The live/checkpoint event is presentation only until the ordinary return transaction commits it.
@@ -82,6 +109,19 @@ export function playerProstheticArmForBoneV1(visual: PlayerProstheticsVisualV1 |
     && (PLAYER_PROSTHETIC_ARM_BONES_V1[arm.slot] as readonly HunterRigBoneId[]).includes(bone)) ?? null;
 }
 
+export function playerMissingLimbForBoneV1(visual: PlayerProstheticsVisualV1 | null | undefined,
+  bone: HunterRigBoneId): PlayerProstheticLimbSlotV1 | null {
+  return playerMissingArmForBoneV1(visual, bone) ?? visual?.missingLegs?.find(slot =>
+    !visual.legs?.some(leg => leg.slot === slot)
+    && (PLAYER_PROSTHETIC_LEG_BONES_V1[slot] as readonly HunterRigBoneId[]).includes(bone)) ?? null;
+}
+
+export function playerProstheticLegForBoneV1(visual: PlayerProstheticsVisualV1 | null | undefined,
+  bone: HunterRigBoneId): PlayerProstheticLegVisualV1 | null {
+  return visual?.legs?.find(leg => leg.modelId === "clan-leg"
+    && (PLAYER_PROSTHETIC_LEG_BONES_V1[leg.slot] as readonly HunterRigBoneId[]).includes(bone)) ?? null;
+}
+
 /**
  * Existing user-reference metal anatomy, inspected before this reuse. The six
  * original PNGs and their source IDs are retained. This clan reconstruction is
@@ -96,6 +136,16 @@ export const PLAYER_PROSTHETIC_ARM_ART_V1 = Object.freeze({
   fidelity: "original-clan-adaptation",
   note: "Reconstruction originale du clan, composée des segments mécaniques de la référence utilisateur ref-12. Aucun modèle Bionic ou Jotun certifié 1:1.",
 } as const);
+export const PLAYER_PROSTHETIC_LEG_ART_V1 = Object.freeze({
+  ...PLAYER_PROSTHETIC_ARM_ART_V1,
+  id: "clan-leg-ref12-adaptation-v1",
+  note: "Reconstruction originale du clan, composée des six segments mécaniques de jambes ref-12. Aucun modèle Bionic ou Jotun certifié 1:1.",
+} as const);
+
+/** A subdued metal response signals repair need without inventing a second damage sprite. */
+export function playerProstheticDamageFilterV1(damaged: boolean): string | undefined {
+  return damaged ? "brightness(0.7) saturate(0.5)" : undefined;
+}
 
 const BIND = solveHunterRig({ pose: "idle", facing: 1, phase: 0 });
 export const PLAYER_PROSTHETIC_ARM_SOURCE_BIND_V1 = retargetUserHunterRigFrame({ userVariant: {
@@ -166,9 +216,73 @@ export function playerProstheticArmLocalMatrixV1(layer: PlayerProstheticArmLayer
   return multiplyAffine(invertAffine(relativeBoneMatrix(frame, BIND, layer.bone)), layer.matrix);
 }
 
-/** Fitted arms retain equipment; an absent arm has no surface or attachment to draw. Ownership is unchanged. */
+interface LegPartBinding {
+  readonly side: PlayerProstheticLegSlotV1;
+  readonly nativePart: HunterBodyPartId;
+  readonly slot: UserHunterSlot;
+  readonly nativeZ: number;
+}
+const LEG_BINDINGS: readonly LegPartBinding[] = [
+  { side: "right-leg", nativePart: "thigh-back", slot: "thigh-back", nativeZ: 20 },
+  { side: "right-leg", nativePart: "shin-back", slot: "shin-back", nativeZ: 22 },
+  { side: "right-leg", nativePart: "foot-back", slot: "foot-back", nativeZ: 24 },
+  { side: "left-leg", nativePart: "thigh-front", slot: "thigh-front", nativeZ: 38 },
+  { side: "left-leg", nativePart: "shin-front", slot: "shin-front", nativeZ: 40 },
+  { side: "left-leg", nativePart: "foot-front", slot: "foot-front", nativeZ: 42 },
+];
+export interface PlayerProstheticLegPartV1 extends LegPartBinding {
+  readonly part: UserHunterPart;
+  readonly damaged: boolean;
+}
+export interface PlayerProstheticLegLayerV1 extends PlayerProstheticLegPartV1 {
+  readonly id: string;
+  readonly src: string;
+  readonly bone: HunterRigBoneId;
+  readonly placement: UserHunterPart["placement"];
+  readonly matrix: AffineMatrix;
+}
+export type PlayerProstheticLimbPartV1 = PlayerProstheticArmPartV1 | PlayerProstheticLegPartV1;
+export type PlayerProstheticLimbLayerV1 = PlayerProstheticArmLayerV1 | PlayerProstheticLegLayerV1;
+const LEG_ART_BINDINGS = LEG_BINDINGS.flatMap(binding => {
+  const part = USER_HUNTER_PARTS.find(item => item.id === `${PLAYER_PROSTHETIC_LEG_ART_V1.sourceVariantId}-${binding.slot}`
+    && item.variantId === PLAYER_PROSTHETIC_LEG_ART_V1.sourceVariantId && item.slot === binding.slot);
+  return part ? [{ ...binding, part }] : [];
+});
+const limbFrameLayers = new WeakMap<PlayerProstheticsVisualV1, WeakMap<HunterRigFrame, readonly PlayerProstheticLimbLayerV1[]>>();
+
+/** Uses the same authored source bind for arms and legs, preserving every exact source identity. */
+export function playerProstheticLimbPartsV1(visual: PlayerProstheticsVisualV1 | null | undefined): readonly PlayerProstheticLimbPartV1[] {
+  if (!visual) return [];
+  return [...playerProstheticArmPartsV1(visual), ...LEG_ART_BINDINGS.flatMap(binding => {
+    const leg = visual.legs?.find(item => item.slot === binding.side && item.modelId === "clan-leg");
+    return leg ? [{ ...binding, damaged: leg.damaged }] : [];
+  })];
+}
+
+export function playerProstheticLimbLayersV1(visual: PlayerProstheticsVisualV1 | null | undefined,
+  frame: HunterRigFrame): readonly PlayerProstheticLimbLayerV1[] {
+  if (!visual) return [];
+  let family = limbFrameLayers.get(visual);
+  if (!family) { family = new WeakMap(); limbFrameLayers.set(visual, family); }
+  const cached = family.get(frame);
+  if (cached) return cached;
+  const result = playerProstheticLimbPartsV1(visual).map(binding => ({ ...binding,
+    id: `prosthesis-${binding.side}-${binding.slot}`, src: binding.part.src,
+    bone: binding.part.bone, placement: binding.part.placement,
+    matrix: fitUserHunterForeignPartV251(frame, PLAYER_PROSTHETIC_ARM_SOURCE_BIND_V1, binding.part.bone),
+  }));
+  family.set(frame, result);
+  return result;
+}
+
+export function playerProstheticLimbLocalMatrixV1(layer: PlayerProstheticLimbLayerV1, frame: HunterRigFrame): AffineMatrix {
+  return multiplyAffine(invertAffine(relativeBoneMatrix(frame, BIND, layer.bone)), layer.matrix);
+}
+
+/** Fitted limbs retain equipment; absent anatomy has no surface or attachment to draw. Ownership is unchanged. */
 export function playerProstheticReplacesSurfaceV1(visual: PlayerProstheticsVisualV1 | null | undefined,
   slot: string, bone: HunterRigBoneId): boolean {
-  return !!playerMissingArmForBoneV1(visual, bone) || !!playerProstheticArmForBoneV1(visual, bone)
-    && /^(?:upper-arm|lower-arm|forearm|hand|upper-arm-net)-(?:front|back)$/.test(slot);
+  return !!playerMissingLimbForBoneV1(visual, bone)
+    || !!playerProstheticArmForBoneV1(visual, bone) && /^(?:upper-arm|lower-arm|forearm|hand|upper-arm-net)-(?:front|back)$/.test(slot)
+    || !!playerProstheticLegForBoneV1(visual, bone) && /^(?:thigh|shin|foot|thigh-net|shin-net)-(?:front|back)$/.test(slot);
 }

@@ -1,0 +1,72 @@
+[
+  {
+    "file": "tests/biomask-specialized-hosts-v3.test.mjs",
+    "exitCode": 0,
+    "log": "/tmp/biomask-v4-related-biomask-specialized-hosts-v3.test.log",
+    "command": [
+      "node",
+      "--max-old-space-size=512",
+      "--experimental-strip-types",
+      "--test",
+      "--test-isolation=none",
+      "--test-concurrency=1",
+      "tests/biomask-specialized-hosts-v3.test.mjs"
+    ]
+  },
+  {
+    "file": "tests/game-client-reserve-capture-v2.test.mjs",
+    "exitCode": 0,
+    "log": "/tmp/biomask-v4-related-game-client-reserve-capture-v2.test.log",
+    "command": [
+      "node",
+      "--max-old-space-size=512",
+      "--experimental-strip-types",
+      "--test",
+      "--test-isolation=none",
+      "--test-concurrency=1",
+      "tests/game-client-reserve-capture-v2.test.mjs"
+    ]
+  },
+  {
+    "file": "tests/reserve-capture-expedition-v2.test.mjs",
+    "exitCode": 0,
+    "log": "/tmp/biomask-v4-related-reserve-capture-expedition-v2.test.log",
+    "command": [
+      "node",
+      "--max-old-space-size=512",
+      "--experimental-strip-types",
+      "--test",
+      "--test-isolation=none",
+      "--test-concurrency=1",
+      "tests/reserve-capture-expedition-v2.test.mjs"
+    ]
+  },
+  {
+    "file": "tests/biomask-capture-checkpoint-v1.test.mjs",
+    "exitCode": 0,
+    "log": "/tmp/biomask-v4-related-biomask-capture-checkpoint-v1.test.log",
+    "command": [
+      "node",
+      "--max-old-space-size=512",
+      "--experimental-strip-types",
+      "--test",
+      "--test-isolation=none",
+      "--test-concurrency=1",
+      "tests/biomask-capture-checkpoint-v1.test.mjs"
+    ]
+  },
+  {
+    "file": "tests/biomask-campaign-save-v2.test.mjs",
+    "exitCode": 0,
+    "log": "/tmp/biomask-v4-related-biomask-campaign-save-v2.test.log",
+    "command": [
+      "node",
+      "--max-old-space-size=512",
+      "--experimental-strip-types",
+      "--test",
+      "--test-isolation=none",
+      "--test-concurrency=1",
+      "tests/biomask-campaign-save-v2.test.mjs"
+    ]
+  }
+]

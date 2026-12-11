@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="the real campaign departure writes V3 before opening, with the exact active clock and orbital conditions" time="0.020834" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<testcase name="an unconfirmed V3 departure never opens the field or replaces the current campaign" time="0.000616" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<testcase name="a V3 source cannot use an empty checkpoint or a V2-shaped terminal report to erase its animal" time="0.004463" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<testcase name="the actual root still settles an active V1 through its original reducer" time="0.002138" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<testcase name="the actual root still settles an active V2 through its original reducer" time="0.003246" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<!-- tests 5 -->
+	<!-- suites 0 -->
+	<!-- pass 5 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 1896.25469 -->
+</testsuites>

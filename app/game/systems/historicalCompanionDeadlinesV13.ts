@@ -12,7 +12,7 @@ import { historicalFarewellScriptV1, historicalFarewellWindowV1 } from "./histor
  * The only real clock is the existing V159 completed-arrival chronology.
  */
 export type HistoricalCompanionDeadlineStateV13 =
-  "active" | "contact" | "suspended" | "pending-reconciliation" | "archived";
+  "active" | "contact" | "suspended" | "pending-reconciliation" | "archived" | "deceased";
 export interface HistoricalCompanionDeadlineV13 {
   id: string;
   name: string;
@@ -87,13 +87,14 @@ export function historicalCompanionDeadlinesV13(save: HistoryReadV13):
       (member.relation !== "suspended" || member.assignment || member.installation ||
        member.refit || member.deployment)) || contact?.stage === "accepted";
     const state: HistoricalCompanionDeadlineStateV13 =
+      partner?.availability === "dead" ? "deceased" :
       clock.year >= fate.fateYear ? pendingDeparture ? "pending-reconciliation" : "archived" :
       (member?.relation === "active" || !!partner) ? "active" :
       contact?.stage === "accepted" ? "contact" : "suspended";
     const threshold = GALACTIC_CHRONOLOGY_STAGES_V1.find(stage =>
       stage.year >= fate.fateYear);
     // The stage is authored in the same proposed chronology as the warning.
-    const arrivalsRemaining = state === "archived" || state === "pending-reconciliation" ? 0 :
+    const arrivalsRemaining = state === "deceased" || state === "archived" || state === "pending-reconciliation" ? 0 :
       Math.max(0, (threshold?.minArrivalSequence ?? clock.completedVoyageSequence) -
         clock.completedVoyageSequence);
     const story = residents.state?.loyalty?.find(arc => arc.id === fate.id);
@@ -105,15 +106,17 @@ export function historicalCompanionDeadlinesV13(save: HistoryReadV13):
     const farewell=residents.state?.historicalFarewellsV1?.find(item=>item.id===fate.id);
     const farewellCompleted=farewell?.choiceIds.length??0;
     const farewellTotal=farewellScript?.steps.length??0;
-    const farewellAvailable=!!farewellScript &&
+    const farewellAvailable=state!=="deceased" && !!farewellScript &&
       historicalFarewellWindowV1(save,farewellScript.id).available;
     const step = state === "active" && !ending ?
       contract?.chapters[complete] : undefined;
     const priority:HistoricalCompanionDeadlineV13["priority"]=
       state==="pending-reconciliation"?"past-due":
-      state==="archived"||state==="suspended"?"later":
+      state==="deceased"||state==="archived"||state==="suspended"?"later":
       arrivalsRemaining===1?"imminent":arrivalsRemaining<=3?"nearby":"later";
-    const nextAction=state==="pending-reconciliation"
+    const nextAction=state==="deceased"
+      ? "Mort consignée dans cette campagne. Ses rapports et ses engagements restent conservés ; aucun nouveau départ n'est attendu."
+      : state==="pending-reconciliation"
       ? "Dossier ancien à réconcilier : aucun nouveau chapitre n'est jouable."
       : state==="archived"
         ? "Rapports et serments conservés dans les archives."
@@ -136,7 +139,7 @@ export function historicalCompanionDeadlinesV13(save: HistoryReadV13):
       id: fate.id, name: fate.sourceCharacter, film: fate.film,
       fateYear: fate.fateYear, successorId: fate.successorId,
       state, arrivalsRemaining,priority, nextAction,
-      inFieldRoster:!!partner,
+      inFieldRoster:!!partner && state!=="deceased",
       paidBerth:!!(member?.installation||member?.refit?.stage==="funded"),
       nextArrivalCrossesThreshold:
         (state === "active" || state === "contact") && arrivalsRemaining === 1,

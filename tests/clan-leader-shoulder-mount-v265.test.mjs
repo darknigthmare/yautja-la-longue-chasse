@@ -4,7 +4,7 @@ import { build, stop } from "esbuild";
 
 const root = new URL("../", import.meta.url).pathname;
 const { outputFiles } = await build({ stdin: { resolveDir: root, loader: "ts", contents: [
-  'export * from "./app/game/hunterClanLeaderTentacleV264";',
+  'export * from "./app/game/hunterClanLeaderTentacleV266";',
   'export * from "./app/game/hunterClanLeaderTentacleV265";',
   'export * from "./app/game/hunterOfficialArsenalReferencesV265";',
   'export { hunterMountedBoneVisible } from "./app/game/hunterMountedPose";',
@@ -24,6 +24,9 @@ const { outputFiles } = await build({ stdin: { resolveDir: root, loader: "ts", c
 stop();
 const moduleUrl = "data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64");
 const api = await import(moduleUrl), c = api.CLAN_LEADER_TENTACLE_V265;
+const shoulderReferenceIds = [c.leftShoulderReference, c.rightShoulderReference];
+const shoulderSpecs = api.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V265.filter(spec => shoulderReferenceIds.includes(spec.referenceId));
+assert.deepEqual(shoulderSpecs.map(spec => spec.referenceId).sort(), [...shoulderReferenceIds].sort());
 const references = { left: c.leftReference, right: c.rightReference, "shoulder-left": c.leftShoulderReference, "shoulder-right": c.rightShoulderReference };
 const slots = { left: "bras-gauche", right: "bras-droit", "shoulder-left": "epaule-gauche", "shoulder-right": "epaule-droite" };
 const choose = (appearance, side) => api.applyHunterOfficialVariantV181(appearance, references[side], c.modelId);
@@ -31,7 +34,7 @@ const original = api.defaultSave("2026-12-11T00:00:00.000Z"), master = api.produ
 const bind = api.solveHunterRig({ pose: "idle", facing: 1, phase: 0 });
 
 test("V265 connects two exact shoulder references to the original item and seven parts", () => {
-  const links = api.hunterOfficialArsenalReferenceLinksV265(); assert.equal(links.length, 2);
+  const links = api.hunterOfficialArsenalReferenceLinksV265().filter(link => shoulderReferenceIds.includes(link.referenceId)); assert.equal(links.length, 2);
   const kit = api.modularWeaponKit(c.modelId);
   assert.equal(kit.parts.length, 7); assert.equal(kit.sourceScale, 1);
   assert.equal(kit.includesMount, false); assert.equal(kit.includesHousing, false);
@@ -45,8 +48,8 @@ test("V265 connects two exact shoulder references to the original item and seven
   }
   assert.equal(api.PRODUCED_ARSENAL.length, 236);
   const totals = api.hunterCustomizationCoverageTotalsV258();
-  assert.equal(totals.referenceCount, 408); assert.equal(totals.arsenalReferenceCount, 72);
-  assert.equal(totals.referenceOnlyCount, 225); assert.equal(totals.producedStudyCount, 5); assert.equal(totals.missingArtCount, 220);
+  assert.equal(totals.referenceCount, 408); assert.equal(totals.arsenalReferenceCount, 73);
+  assert.equal(totals.referenceOnlyCount, 224); assert.equal(totals.producedStudyCount, 4); assert.equal(totals.missingArtCount, 220);
 });
 
 test("V265 all sixteen transitions select one socket, preserve unrelated references and survive reload", () => {
@@ -86,7 +89,7 @@ test("V265 old desired shoulder references never migrate; invalid and conflictin
 
 test("V265 source edition, side, geometry and original registration are mandatory", () => {
   const appearance = choose(original.appearance, "shoulder-left"), entry = api.producedArsenalById(c.modelId);
-  for (const spec of api.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V265) {
+  for (const spec of shoulderSpecs) {
     for (const delta of [{ assetSha256: "0".repeat(64) }, { referenceSourceUrl: "https://example.invalid" },
       { assetSourceUrl: "https://example.invalid" }, { sourceReferenceId: "another-edition" }, { modelId: "oni-chain-whip-phg" },
       { slot: spec.slot === "epaule-gauche" ? "epaule-droite" : "epaule-gauche" }, { referenceId: c.leftReference },
@@ -115,7 +118,7 @@ test("V265 sockets follow the retargeted torso, ignore arm rotation, and preserv
         assert.equal(mount.renderBone, "torso"); assert.equal(mount.z, 35);
         const layers = api.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: ["whip"],
           inspectionHideEquipmentV260: true, inspectionKeepClanTentacleV265: true }, frame, true);
-        const chain = layers.filter(layer => layer.tentacleV264); assert.equal(chain.length, 1);
+        const chain = layers.filter(layer => layer.tentacleV266); assert.equal(chain.length, 1);
         const point = api.transformPoint(chain[0].matrix, master.pivot);
         assert.ok(Math.hypot(point.x - mount.socket.x, point.y - mount.socket.y) < 1e-9);
         const scale = master.registration.longSideRigPx / Math.max(master.bounds.width, master.bounds.height);
@@ -123,7 +126,7 @@ test("V265 sockets follow the retargeted torso, ignore arm rotation, and preserv
         assert.ok(Math.abs(mount.registration.a * mount.registration.d - mount.registration.b * mount.registration.c - 1) < 1e-12);
         assert.deepEqual(api.mountedHunterCarryLayers(appearance, ["whip", "whip"], target), []);
         assert.equal(["near", "far", "grip"].filter(pass => api.hunterMountedBoneVisible(mount.ownerBone, pass)).length, 1);
-        assert.ok(layers.every(layer => layer.tentacleV264 || layer.userPartSlot || layer.id.startsWith("body-") || layer.id.startsWith("dread-")));
+        assert.ok(layers.every(layer => layer.tentacleV266 || layer.userPartSlot || layer.id.startsWith("body-") || layer.id.startsWith("dread-")));
         const rotated = structuredClone(target);
         for (const bone of ["armFrontUpper", "armBackUpper", "armFrontLower", "armBackLower"]) {
           Object.assign(rotated.localMatrices[bone], { a: 0, b: 1, c: -1, d: 0 });
@@ -146,8 +149,8 @@ test("V265 shoulder selection grants no weapon, bypasses no capacity gate and is
     assert.equal(equipped.save.appearance.clanLeaderTentacleMountV265, side); assert.deepEqual(equipped.save.inventory, owned.inventory);
     const overloaded = { ...owned, inventory: { ...owned.inventory, armorUpgrades: { [owned.loadout.armorId]: -100 } } };
     assert.equal(api.equipProducedArsenal(overloaded, c.modelId).failure, "capacity-exceeded");
-    assert.equal(api.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: [] }, bind).some(layer => layer.tentacleV264), false);
-    assert.equal(api.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: ["whip"], inspectionHideEquipmentV260: true }, bind).some(layer => layer.tentacleV264), false);
+    assert.equal(api.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: [] }, bind).some(layer => layer.tentacleV266), false);
+    assert.equal(api.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: ["whip"], inspectionHideEquipmentV260: true }, bind).some(layer => layer.tentacleV266), false);
   }
 });
 

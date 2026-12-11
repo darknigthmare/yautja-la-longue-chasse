@@ -7,7 +7,7 @@ import { readPublicAssetV252 } from "../scripts/lib/read-public-asset-v252.mjs";
 
 const root = new URL("../", import.meta.url).pathname;
 const { outputFiles } = await build({ stdin: { resolveDir: root, loader: "ts", contents: [
-  'export * from "./app/game/hunterClanLeaderTentacleV264";',
+  'export * from "./app/game/hunterClanLeaderTentacleV266";',
   'export * from "./app/game/hunterOfficialArsenalReferencesV264";',
   'export * from "./app/game/hunterOfficialArsenalLinksV251";',
   'export * from "./app/game/producedArsenal";',
@@ -29,7 +29,7 @@ const original = api.defaultSave("2026-12-11T00:00:00.000Z"), master = api.produ
 const bind = api.solveHunterRig({ pose: "idle", facing: 1, phase: 0 });
 
 test("V264 connects one exact NECA wrist socket and adds no physical model or art asset", () => {
-  const links = api.hunterOfficialArsenalReferenceLinksV264(); assert.equal(links.length, 1);
+  const links = api.hunterOfficialArsenalReferenceLinksV264().filter(link => link.referenceId === c.rightReference); assert.equal(links.length, 1);
   assert.equal(links[0].referenceId, c.rightReference); assert.strictEqual(links[0].entry, api.producedArsenalById(c.modelId));
   assert.equal(links[0].visuals[0].registration.wristSide, "right");
   assert.equal(api.references.find(row => row.id === c.rightReference).sourceUrl, c.sourceUrl);
@@ -37,8 +37,8 @@ test("V264 connects one exact NECA wrist socket and adds no physical model or ar
   assert.equal(links[0].entry.artStatus, "generated-unvalidated"); assert.equal(links[0].entry.canonicalFidelity, "not-certified-1-to-1");
   assert.equal(api.PRODUCED_ARSENAL.length, 236);
   assert.deepEqual(api.hunterCustomizationCoverageTotalsV258(), { referenceCount: 408, runtimeModuleCount: 72,
-    modularReferenceCount: 6, arsenalReferenceCount: 72, accessoryReferenceCount: 5, tintStudyCount: 13,
-    materialStudyCount: 15, referenceOnlyCount: 225, producedStudyCount: 5, missingArtCount: 220 });
+    modularReferenceCount: 6, arsenalReferenceCount: 73, accessoryReferenceCount: 5, tintStudyCount: 13,
+    materialStudyCount: 15, referenceOnlyCount: 224, producedStudyCount: 4, missingArtCount: 220 });
   for (const id of ["v182-clan-epaule-gauche-clan-leader-tentacules-fixables-a-l-epaule-gauche",
     "v182-clan-epaule-droite-clan-leader-tentacules-fixables-a-l-epaule-droite"])
     assert.equal(links.some(link => link.referenceId === id), false, "the historical V264 wrist adapter itself does not provide shoulder attachments");
@@ -68,7 +68,7 @@ test("V264 left/right choices persist exclusively and preserve old saves, unrela
 });
 
 test("V264 invalid mounts, incorrect sources, foreign models and conflicting references fail closed", () => {
-  const right = choose(original.appearance, "right"), spec = api.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V264[0];
+  const right = choose(original.appearance, "right"), spec = api.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V264.find(row => row.referenceId === c.rightReference);
   for (const appearance of [
     { ...right, clanLeaderTentacleMountV264: "left" }, { ...right, clanLeaderTentacleMountV264: true },
     { ...right, clanLeaderTentacleMountV264: "RIGHT" }, { ...right, officialSelectionsV181: {} },
@@ -117,15 +117,15 @@ test("V264 rigid socket adaptation preserves scale, source handedness and old le
       assert.equal(visual.registration.flipX, undefined); assert.equal(visual.registration.longSideRigPx, master.registration.longSideRigPx);
       assert.equal(api.producedArsenalWristOwnerV264(visual), "armBackLower");
       const layers = api.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: ["whip"] }, frame, true);
-      const wrist = layers.filter(layer => layer.tentacleV264); assert.equal(wrist.length, 1); assert.equal(wrist[0].bone, "armBackLower");
+      const wrist = layers.filter(layer => layer.tentacleV266); assert.equal(wrist.length, 1); assert.equal(wrist[0].bone, "armBackLower");
       const root = api.transformPoint(wrist[0].matrix, visual.pivot);
       const socket = api.transformPoint(api.relativeBoneMatrix(target, bind, "armBackLower"), visual.registration.rigPivot);
       assert.ok(Math.hypot(root.x - socket.x, root.y - socket.y) < 1e-9);
       assert.deepEqual(api.mountedHunterCarryLayers(appearance, ["whip"], target), [], "right wrist does not duplicate its same item on the back");
       const left = choose(appearance, "left"); assert.strictEqual(api.producedArsenalVisualFor(left, "whip"), master);
       assert.equal(api.mountedHunterCarryLayers(left, ["whip"], target).length, 1, "historical V263 carry stays unchanged");
-      assert.equal(api.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: [] }, frame).some(layer => layer.tentacleV264), false);
-      assert.equal(api.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: ["whip"], inspectionHideEquipmentV260: true }, frame).some(layer => layer.tentacleV264), false);
+      assert.equal(api.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: [] }, frame).some(layer => layer.tentacleV266), false);
+      assert.equal(api.traversalAvatarLayersV246({ appearance, armorId: "scout", weaponIds: ["whip"], inspectionHideEquipmentV260: true }, frame).some(layer => layer.tentacleV266), false);
       cases++;
     }
   t.diagnostic(`${cases} actual traversal layer registrations, same source scale, no reflected master, no unequipped or dorsal duplicate`);

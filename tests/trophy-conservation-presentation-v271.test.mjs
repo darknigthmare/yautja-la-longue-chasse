@@ -53,3 +53,18 @@ test("default and explicit reduced violence omit anatomical resources for raw, p
     }
   }
 });
+
+test("preparing a human forearm retires its raw flesh crop and preserves the registered anatomy", () => {
+  for(const speciesId of api.HUMAN_SKULL_PREY_IDS_V270){
+    const raw=render(speciesId,{reducedGore:false,item:{partId:'limb',stage:'raw'}});
+    assert.match(raw,/data-conservation-raw-part="limb"/);
+    assert.match(raw,/flayed-human\.png/);
+    for(const stage of ['cleaned','treated','dried','mounted']){
+      const prepared=render(speciesId,{reducedGore:false,item:{partId:'limb',stage}});
+      assert.doesNotMatch(prepared,/flayed-human\.png|data-conservation-raw-part/);
+      assert.match(prepared,/data-anatomy-family-v282="human"/);
+      assert.match(prepared,/data-anatomy-part-v282="limb"/);
+      assert.equal(prepared.includes('data-conservation-mounted'),stage==='mounted');
+    }
+  }
+});

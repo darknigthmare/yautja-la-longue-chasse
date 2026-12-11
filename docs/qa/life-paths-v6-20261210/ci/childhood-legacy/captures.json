@@ -1,0 +1,40 @@
+{
+  "scope": "Seven unedited representative screenshots from the twelve-sortie V4 run. The report retains every scenario result; intermediate observe, signal and repeated return captures are not part of this committed selection.",
+  "captures": [
+    {
+      "file": "arid-trail-return.png",
+      "bytes": 809601,
+      "sha256": "92c97c3422c167692fe368ed8d26500f2cbd2caffb18d257f82b470bc9db2a25"
+    },
+    {
+      "file": "basalt-relay-return.png",
+      "bytes": 730003,
+      "sha256": "7a70c688a23edc0c8a69315a45a18b30bd1bd06cc968437c2ad335dfe39ea8a0"
+    },
+    {
+      "file": "canopy-trail-field.png",
+      "bytes": 891024,
+      "sha256": "ca12fcc225af16b9a0df7dcb48cf5f9f6894a20cffb1372e497c4fe2b038c0a5"
+    },
+    {
+      "file": "canopy-trail-return.png",
+      "bytes": 895928,
+      "sha256": "fad2037f1ac4b7afafd45ff271669210a6e279615e989dd62df060fa1e130ba3"
+    },
+    {
+      "file": "cavern-rubbing-return.png",
+      "bytes": 788098,
+      "sha256": "b4c8f7c80a3ee93a6694eef4f70b7bd6d1d86fa286eeb8d15661c7524e2b074b"
+    },
+    {
+      "file": "crags-relay-return.png",
+      "bytes": 831916,
+      "sha256": "1bb96ca1ae0478166afd2ad0428052455552007820d90b3aad7e6de2247e6adb"
+    },
+    {
+      "file": "marsh-float-field.png",
+      "bytes": 205825,
+      "sha256": "061d20ea38aee3c871518ac6e016a6f9b7285ae7094185117dcaa310d1b88c67"
+    }
+  ]
+}

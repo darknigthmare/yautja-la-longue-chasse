@@ -10,6 +10,8 @@ import {findPathV1, nearestWalkableV1} from "./islesPathV1";
 import {createIslesPeopleV1, damageIslesPeopleV1, stepIslesPeopleV1, type IslesPeopleRulesV1, type IslesPeopleStateV1, type IslesPeopleWorldV1,
   type IslesPersonV1} from "./islesPeopleV1";
 import {visibleIslesCompanionTargetV268, type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
+import { fireIslesEnemyShotV3, islesShotTargetV3, ISLES_DOWNED_MUZZLE_HEIGHT_V3, ISLES_HUMAN_MUZZLE_HEIGHT_V3,
+  type IslesShotContactV3 } from "./islesShotContactV3";
 
 export type ReverseRoleIdV1 = "tracker" | "marksman" | "demolition" | "medic" | "radio" | "warden";
 /** Id of a piece of the way out; each map names its own three (section 13.3, « Les pièces de la sortie »). */
@@ -167,7 +169,8 @@ export type ReverseOutcomeKindV1 = "fuite" | "tenir" | "abattu" | "autodestructi
 export interface ReverseOutcomeV1 { winner: "humans" | "yautja"; kind: ReverseOutcomeKindV1; humanScore: number; honor: number; escaped: number; alive: number }
 
 export interface ReverseHuntStateV1 {
-  mitigateDamageV268?: (amount:number,attackerId?:string)=>number;
+  /** Raw incoming damage; area damage and melee do not invent a shot contact. */
+  mitigateDamageV268?: (amount:number,attackerId?:string,contactV3?:IslesShotContactV3)=>number;
   supportTargetsV268?: readonly IslesCompanionTargetV268[];
   damageSupportV268?: (id:string,amount:number)=>void;
   thermalVisibilityV268?:number;
@@ -375,11 +378,13 @@ export function reverseHumanConcealedV1(state: ReverseHuntStateV1, map: IslesMap
 const alive = (h: ReverseHumanV1) => h.status === "active" || h.status === "downed";
 const armedActive = (h: ReverseHumanV1) => h.status === "active" && h.armed && h.disarmedFor <= 0;
 
-function damageYautja(state: ReverseHuntStateV1, amount: number, source: string, attackerId?:string) {
-  amount=state.mitigateDamageV268?.(amount,attackerId)??amount;
-  if(!(amount>0))return;
+function damageYautja(state: ReverseHuntStateV1, amount: number, source: string, attackerId?:string, contactV3?:IslesShotContactV3) {
   const y = state.yautja;
+  // Several shooters may already have fired in this simulation step. A dead
+  // hunter cannot consume a second defence window or take equipment wear.
   if (y.health <= 0 || state.outcome) return;
+  amount=state.mitigateDamageV268?.(amount,attackerId,contactV3)??amount;
+  if(!(amount>0))return;
   y.health = Math.max(0, y.health - amount);
   if (y.health <= 0) {
     y.selfDestruct = {phase: "offered", timer: 0};
@@ -473,6 +478,19 @@ function humanSpeed(map: IslesMapV1, rules: ReverseHuntRulesV1, human: ReverseHu
   return rules.roles[human.role].speed * (kindAtV1(map, tx, tz) === "ford" ? 0.6 : 1);
 }
 
+/** Standing rifles and the downed pistol emit from explicit world heights.
+ * Perception still decides when to fire; geometry decides what the shot hits. */
+function humanShotV3(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHuntRulesV1, human: ReverseHumanV1,
+  range: number, accuracy: number, roll: number) {
+  const actor = state.yautja.actor, cover = rules.cover, d = distance(human, actor);
+  const bare = !!cover && (d <= cover.closeRange || (cover.runningReveals && actor.running && cover.concealKinds.includes(kindAtV1(map, ...tileAtV1(map, actor.x, actor.z)))));
+  return fireIslesEnemyShotV3({ map, sourceId: human.id,
+    origin: { x: human.x, y: groundUnder(map, human.x, human.z) + (human.status === "downed" ? ISLES_DOWNED_MUZZLE_HEIGHT_V3 : ISLES_HUMAN_MUZZLE_HEIGHT_V3), z: human.z },
+    target: islesShotTargetV3(actor), range, accuracy, roll,
+    cover: { shrubHeight: rules.perception.bushCover, plantHeights: cover?.kinds, barePlants: bare },
+  });
+}
+
 /** One AI decision and movement step for every human. */
 function stepHumans(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHuntRulesV1, dt: number) {
   const a = state.yautja.actor, y = state.yautja;
@@ -501,9 +519,11 @@ function stepHumans(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHu
       if (human.bleed <= 0) { eliminate(state, rules, human, "dead", false); continue; }
       if (yautjaUp && distance(human, target) < rules.downed.pistolRange && human.fireTimer <= 0 && (companion||canSee(state, map, rules, human))) {
         human.fireTimer = rules.downed.pistolSeconds;
-        if (nextRandom(state) < 0.4) {
-          if(companion)state.damageSupportV268!(companion.id,rules.downed.pistolDamage);
-          else damageYautja(state, rules.downed.pistolDamage, human.name + " au pistolet",human.id);
+        const roll = nextRandom(state);
+        if (companion) { if (roll < .4) state.damageSupportV268!(companion.id,rules.downed.pistolDamage); }
+        else {
+          const shot = humanShotV3(state,map,rules,human,rules.downed.pistolRange,.4,roll);
+          if (shot.contact) damageYautja(state,rules.downed.pistolDamage,human.name + " au pistolet",human.id,shot.contact);
         }
       }
       continue;
@@ -568,9 +588,11 @@ function stepHumans(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHu
         if (human.fireTimer <= 0) {
           human.fireTimer = role.fireSeconds;
           const chance = role.accuracy * (target.cloaked ? rules.perception.cloakedHitFactor : 1) * (1 - 0.5 * d / role.range);
-          if (nextRandom(state) < chance) {
-            if(companion)state.damageSupportV268!(companion.id,role.damage);
-            else damageYautja(state, role.damage, human.name + " (" + role.weapon + ")",human.id);
+          const roll = nextRandom(state);
+          if (companion) { if (roll < chance) state.damageSupportV268!(companion.id,role.damage); }
+          else {
+            const shot = humanShotV3(state,map,rules,human,role.range,chance,roll);
+            if (shot.contact) damageYautja(state,role.damage,human.name + " (" + role.weapon + ")",human.id,shot.contact);
           }
         }
       } else if (human.health < 35 && d < 10) {
@@ -820,13 +842,13 @@ function stepCity(state: ReverseHuntStateV1, map: IslesMapV1, rules: ReverseHunt
   const weather = {humanSight: (state.fog && rules.fog ? rules.fog.rangeFactor : 1) * (state.night ? c.nightSight ?? 1 : 1), noiseCover: state.rain ? 0.3 : 0,
     cloakSight: state.rain ? rules.perception.rainCloakFactor : 1, thermalContrast: (state.night ? 1 : c.dayThermalContrast ?? 1)*(state.thermalVisibilityV268??1)};
   const player = {x: a.x, y: a.y, z: a.z, cloaked: a.cloaked, moving: Math.hypot(a.vx, a.vz) > 0.6, noise: Math.max(plasmaFired ? people.perception.hearPlasma : 0,state.weaponNoiseV268??0),
-    supportTargetsV268:state.supportTargetsV268,decoys:state.decoysV268?.map(d=>({...d,y:groundUnder(map,d.x,d.z)}))};
+    supportTargetsV268:state.supportTargetsV268,shotTargetV3:islesShotTargetV3(a),decoys:state.decoysV268?.map(d=>({...d,y:groundUnder(map,d.x,d.z)}))};
   const {state: next, events} = stepIslesPeopleV1(city.people, people, reverseCityWorldV1(map, c), player, {hour: state.night ? c.nightHour : c.dayHour}, weather, dt);
   city.people = next;
   for (const event of events) {
     if (event.type === "shot" && event.hit) {
       if(event.targetId)state.damageSupportV268?.(event.targetId,event.damage);
-      else damageYautja(state,event.damage,next.people.find(p=>p.id===event.by)?.label??"tir","person:"+event.by);
+      else damageYautja(state,event.damage,next.people.find(p=>p.id===event.by)?.label??"tir","person:"+event.by,event.contactV3);
     }
     else if (event.type === "report" && state.yautja.health > 0) state.known = {x: next.alert.x, z: next.alert.z, at: state.time, marked: state.time + c.reportRevealSeconds};
     else if (event.type === "reinforcements") say(state, "Renforts (" + event.service + ") : " + event.count + " arrivent sur la zone de recherche.");

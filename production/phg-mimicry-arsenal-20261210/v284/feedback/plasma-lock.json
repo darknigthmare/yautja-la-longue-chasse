@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-10T14:55:11.477451+00:00",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "tests/isles-plasma-lock-v284.test.mjs"
+  ],
+  "exitCode": 0,
+  "sourceHashes": {
+    "tests/isles-plasma-lock-v284.test.mjs": "daba1bf0ac105b0ea9768a6863c6a28c9fecff3b105be5a20577940a5c557ebc",
+    "app/game/isles/islesPlasmaLockV284.ts": "8aed538a3ed36c987b8ce0f7102eb83d4b6a24ea0c2d81015d520b6716b29798",
+    "app/game/systems/huntPlasmaTargeting.ts": "20f514391fe172d033b448e1a3eacc544cbb4bb879c353ee33dd184274026692"
+  }
+}

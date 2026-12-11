@@ -1,0 +1,85 @@
+{
+  "createdAt": "2026-12-11T10:41:01.699Z",
+  "status": "pass",
+  "scope": "V285 original synthetic click articulation on the existing four native anatomical registrations. Gameplay scene wiring already uses sampleHuntFace. No new sprites, assets, palettes, film recordings or 1:1 certification.",
+  "sourceSha256": {
+    "app/game/facialMixerV269.ts": "e5329dafa0fa4d3099561d344e987f9b2837dcf27669fe387a686d13a3e84934",
+    "app/game/huntFacePerformance.ts": "8ae80fc3bc5eb6cd8f0c694824267bb18c152a4487c0a89b2805b4a7ec8f916d",
+    "app/game/systems/yautjaVocalAudio.ts": "d030e28efc476700ecb2b23dd5ea14a661f6bd14662505fa90bbede49e4526ca",
+    "app/game/systems/yautjaVocalTimingV285.ts": "d4e42eecdfdbe98f5c6086d4c85e215ed10e40a6fefca96aed7580f312103cee",
+    "tests/yautja-click-articulation-v285.test.mjs": "f2c47d1c166bbef1a9b117fc9217c551e75494080d2c1fa5a11b4481adeaec2c",
+    "tests/browser/yautja-click-articulation-v285.fixture.ts": "54c991330f32f3603a981505f1ee4b0b47720c16840de36964db3e455f547319",
+    "scripts/qa-yautja-click-articulation-v285.mjs": "f9d5432f3edf9bed1f1f9a93756ac74dd0f77a8a839716693ca2386838e77e99"
+  },
+  "checks": {
+    "reproduction": {
+      "command": "node --experimental-strip-types --test --test-concurrency=1 tests/yautja-click-articulation-v285.test.mjs",
+      "passed": 3,
+      "failed": 6,
+      "evidence": "tests-before.log"
+    },
+    "targetedTests": {
+      "command": "node --experimental-strip-types --test --test-concurrency=1 tests/yautja-click-articulation-v285.test.mjs tests/yautja-face-mixer-v269.test.mjs tests/yautja-face-timeline-v282.test.mjs tests/yautja-face-lifecycle-v271.test.mjs tests/yautja-vocal-restoration.test.mjs",
+      "passed": 53,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "tests-after.log"
+    },
+    "lint": {
+      "command": "node node_modules/eslint/bin/eslint.js app/game/facialMixerV269.ts app/game/huntFacePerformance.ts app/game/systems/yautjaVocalAudio.ts app/game/systems/yautjaVocalTimingV285.ts tests/yautja-click-articulation-v285.test.mjs tests/browser/yautja-click-articulation-v285.fixture.ts scripts/qa-yautja-click-articulation-v285.mjs",
+      "exitCode": 0,
+      "evidence": "lint-final.log"
+    },
+    "browser": {
+      "command": "node scripts/qa-yautja-click-articulation-v285.mjs",
+      "passed": 3,
+      "failed": 0,
+      "evidence": "browser/verification.json",
+      "nativeAssets": [
+        {
+          "path": "public/game/sprites/v62/heads/classic-head.png",
+          "sha256": "10c91cfc7807fec0a5c50e612eb3e394e182d432515cb0195bf8c4e7fac4f9bd",
+          "gitBlob": "8ffac7b45321c4b7912fd3bfaa16dd76079de972"
+        },
+        {
+          "path": "public/game/sprites/v62/heads/elder-head.png",
+          "sha256": "f9aae9ef9723b7bf20002a66b75130c34c8898ba49ceab91fa9b4b870103d12a",
+          "gitBlob": "f4cd6a3db92c1a777126e6b9d5318881de83fcd9"
+        },
+        {
+          "path": "public/game/sprites/v62/heads/super-head.png",
+          "sha256": "8d6009d77cbd860a67b2adec2864c15b0ad998aa15cd9034284091b603f399d9",
+          "gitBlob": "cd4adfdaae857c8f50e70316aabd5e7fd0f19cec"
+        },
+        {
+          "path": "public/game/sprites/v62/heads/feral-head.png",
+          "sha256": "98e248ad3fce6d6157f8b0d79593dbe822dd9b09652eff84cb6ba3527852ec0c",
+          "gitBlob": "522b94378ec08531420429f8087f7406916b4b5a"
+        }
+      ]
+    }
+  },
+  "artisticReview": {
+    "kind": "assistant inspection of the saved native raster comparison, not human artistic validation",
+    "evidence": "browser/native-four-family-click-sync.png",
+    "observed": "Original colors, silhouettes and anatomical surfaces retained. Four asymmetric mandibles articulate at an audible accent and rest between accents. No disconnected cutout or fabricated landmark introduced."
+  },
+  "retainedDiagnostics": [
+    {
+      "path": "browser-attempt01",
+      "status": "fail",
+      "reason": "The offline harness first attached at t=0 but did not display onset before demanding a fully blended first sample at 16 ms. Final harness now renders the true onset and records it in the trace."
+    },
+    {
+      "path": "browser-attempt02",
+      "status": "fail",
+      "reason": "The 10 ms window centered on 130 ms still contains the original lowpass tail after the source stop at 125 ms: RMS 0.0000015836004097746852, two PCM16 samples at 1 unit. Final check keeps this measured tail with an explicit RMS < 0.00001 bound and additionally requires exact silence in the 145 ms window."
+    }
+  ],
+  "limits": [
+    "Full gameplay and aggregate project typecheck not run by this focused recipe.",
+    "Real recordings without authored timing retain the prior generic curve.",
+    "User-provided head variants still lack measured anatomical registrations; no native anchors are fabricated for them.",
+    "The timings are authored for the game synthesis and do not claim PHG or film shot accuracy."
+  ]
+}

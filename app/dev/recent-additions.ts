@@ -20,13 +20,57 @@ export interface DevRecentAddition {
   steps: readonly string[];
   scope: string;
   source: string;
+  sourceCommit?: string;
   action: { destinationId: string; label: string } | { href: string; label: string };
 }
 
 /** Navigation reviewed on candidate 534ca152eb6f1a067e9d03fe0c24c110b846577e, compared with main 47e43fe35612d761af98f25980b3b424db43290c.
- * Source documents are pinned to this exact candidate by the catalogue panel.
+ * Later composed entries retain their own exact source commit when their document is absent from that historical candidate.
  * Presence here describes an entry point, never a new production qualification. */
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
+  {
+    "id": "planetary-reconnaissance",
+    "title": "Planètes · Orbites et reconnaissances",
+    "access": "campaign",
+    "summary": "92 astres dans 18 systèmes : orbites lentes, 40 mondes de reconnaissance, recharges Wolf au camp et faune dont les blessures persistent.",
+    "keywords": [
+      "planète",
+      "lune",
+      "orbite",
+      "jour",
+      "nuit",
+      "surface",
+      "reconnaissance",
+      "camp",
+      "reprise",
+      "grotte",
+      "cache",
+      "région",
+      "faune",
+      "observation",
+      "blessures",
+      "dépôt",
+      "cargo",
+      "Wolf",
+      "recharge",
+      "entretien"
+    ],
+    "steps": [
+      "Reprends une campagne disposant d’un vaisseau acquis au chantier. Rejoins réellement le système par une route.",
+      "Approche une planète, effectue son balayage, puis choisis une région ouverte et sa voie basse ou haute. Chaque retour réussi ouvre la région suivante.",
+      "Rapporte une cache à la navette, réserve son kit lors d’un prochain départ et installe-le dans l’abri. Un camp établi devient un autre point d’arrivée.",
+      "Charge des doses possédées de traçage ou de dissolvant au départ. Rejoins l’abri, puis ouvre son dépôt depuis la pause. Les deux voies partagent six places ; la navette ramène les doses encore portées à bord.",
+      "Au camp, une dose déposée peut rendre une charge à l’outil Wolf équipé. Le panneau affiche ses réserves et la raison d’un refus ; la chasse reste en pause jusqu’à la confirmation.",
+      "Observe un animal vivant avec le scan à portée et en vue. Tu peux poursuivre le relevé sans le tuer ; les blessures et observations restent dans le carnet lors des revisites."
+    ],
+    "scope": "120 régions paramétrées dans 12 familles de terrain, dont 40 intérieurs avec seuil de retour, et 240 voies. Deux espèces voyageuses, un individu persistant par région partagé entre ses deux voies. Trois caches au maximum par monde ; huit chasses historiques conservées. Les nouveaux relais orbitaux restent sans intérieur ajouté.",
+    "source": "docs/campagne/planetes-vivantes-20261210/README.md",
+    "sourceCommit": "2678629878aa8983c9c9f3e447a47a278a08c7bf",
+    "action": {
+      "href": "/",
+      "label": "Reprendre la carte en campagne"
+    }
+  },
   {
     "id": "contact-radio-v1",
     "title": "Chasse · Radio locale et mémoire du contact",
@@ -250,7 +294,7 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
     "id": "reserve",
     "title": "Réserve · Préparer, larguer, chasser",
     "access": "session",
-    "summary": "Les six étapes de préparation, le marché de stase, la capture de faune et les terrains hybrides réunis dans un nouvel essai.",
+    "summary": "Prépare une chasse, transporte tes prises vivantes et retrouve huit espèces des Isles avec leurs proportions et leurs vues de profil ou de trois-quarts.",
     "keywords": [
       "parachutes",
       "cinématique",
@@ -258,15 +302,19 @@ export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
       "capture",
       "canopée",
       "habitat",
-      "28 secteurs"
+      "28 secteurs",
+      "Isles",
+      "jaguar",
+      "faune native"
     ],
     "steps": [
       "Choisis un monde, puis une capture de faune locale ou un caisson au marché. Le registre démarre vide.",
       "Règle les armes, l’avance des proies et l’insertion. Lis le manifeste avant de confirmer.",
       "Joue le largage, traverse les secteurs, capture ou chasse, puis reviens au point d’extraction. Recommencer remet le registre à zéro."
     ],
-    "scope": "Rang Élite, coque et 3 000 marques sont préparés pour l’essai. Les compagnons restent soumis à leur recrutement ; aucun captif ni retour n’est prérempli.",
-    "source": "docs/gameplay/reserve-hunt-habitat-v4.md",
+    "scope": "Rang Élite, coque et 3 000 marques sont préparés pour l’essai. Les compagnons restent soumis à leur recrutement ; aucun captif ni retour n’est prérempli. Les huit animaux des Isles disposent de vues fixes ; leurs cycles d’animation restent à compléter.",
+    "source": "docs/gameplay/RESERVE_CONTINUATION_V9_2026-12-11.md",
+    "sourceCommit": "3727c5731766a7e4d6f0da9663222e33427b782d",
     "action": {
       "destinationId": "dev-reserve-hunt",
       "label": "Ouvrir la Réserve de test"

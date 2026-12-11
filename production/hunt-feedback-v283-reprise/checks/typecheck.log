@@ -1,0 +1,28 @@
+Starting TypeScript worker remaining: 8 target(s), base f8e21b0206c604a9e4165e7f98dea7a1080e1186
+{"kind":"typescript-memory","worker":"remaining","stage":"beforeCreateProgram","seconds":0.490919795,"rss":105517056,"heapTotal":24420352,"heapUsed":17178688,"external":31625162,"arrayBuffers":9325011}
+{"kind":"typescript-memory","worker":"remaining","stage":"afterCreateProgram","seconds":4.113619211,"rss":906903552,"heapTotal":795881472,"heapUsed":700969096,"external":38755005,"arrayBuffers":1461614}
+Checked app/game/HuntCanvas.tsx
+Checked app/game/systems/huntCorpseSourceFallbackV283.ts
+Checked app/game/systems/huntCorpseSourceFragmentsV283.ts
+Checked app/game/systems/huntCorpseSourceMasksV282.ts
+Checked app/game/systems/huntFieldworkPresentationV281.ts
+Checked app/game/systems/huntRitualPresentationV270.ts
+Checked app/game/systems/huntSuspendedSourceV283.ts
+Checked app/game/systems/metroidvaniaPilot.ts
+{"kind":"typescript-memory","worker":"remaining","stage":"afterDiagnostics","seconds":10.74899195,"rss":1293565952,"heapTotal":1160441856,"heapUsed":1026478064,"external":39768749,"arrayBuffers":2475358}
+{
+  "status": "PASS",
+  "checkedFiles": 8,
+  "sourceFiles": 1121,
+  "diagnostics": [],
+  "changedDuringCheck": [],
+  "uncheckedTargets": [],
+  "workers": [
+    {
+      "id": "remaining",
+      "status": "PASS",
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

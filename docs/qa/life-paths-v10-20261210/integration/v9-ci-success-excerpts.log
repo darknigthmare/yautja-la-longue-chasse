@@ -1,0 +1,68 @@
+# Selected verbatim job log excerpts. Source: job 149278563045, run 48582156001.
+## Actual checkout (merge ref); Git commit API confirms the same tree as published V9
+2026-12-10T15:40:03.8042955Z HEAD is now at addc6a3 Merge 768d181085e2994785bda3c1940d8f994da8e996 into 47e43fe35612d761af98f25980b3b424db43290c
+2026-12-10T15:40:03.8099843Z ##[endgroup]
+2026-12-10T15:40:03.8152470Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T15:40:03.8183804Z addc6a3f4865b4abaa38b0defe31ef4d770af0a7
+## Complete TypeScript check (the first line of the following step is included as the boundary)
+2026-12-10T15:40:16.9895793Z ##[group]Run npx tsc --noEmit --incremental false
+2026-12-10T15:40:16.9896474Z [36;1mnpx tsc --noEmit --incremental false[0m
+2026-12-10T15:40:16.9936303Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T15:40:16.9936604Z env:
+2026-12-10T15:40:16.9936832Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-10T15:40:16.9937070Z ##[endgroup]
+2026-12-10T15:42:01.3474870Z ##[group]Run mkdir -p outputs/life-paths-v3
+## V9 behavioral suite summaries (order taken from the actual shell loop)
+2026-12-10T15:45:11.3771517Z [36;1mfor suite in chronology-deceased-v9 warp-prototype-lead-v9 warp-prototype-wiring-v9 warp-prototype-campaign-v9; do[0m
+2026-12-10T15:45:11.3772271Z [36;1m  node --test --test-reporter=tap --test-concurrency=1 "tests/${suite}.test.mjs" 2>&1 | tee "outputs/life-paths-v9/${suite}.log"[0m
+2026-12-10T15:45:19.4778864Z 1..7
+2026-12-10T15:45:19.4779188Z # tests 7
+2026-12-10T15:45:19.4779453Z # suites 0
+2026-12-10T15:45:19.4780024Z # pass 7
+2026-12-10T15:45:19.4780267Z # fail 0
+2026-12-10T15:45:19.4780532Z # cancelled 0
+2026-12-10T15:45:19.4781079Z # skipped 0
+2026-12-10T15:45:19.4781316Z # todo 0
+2026-12-10T15:45:19.4781529Z # duration_ms 8059.459701
+2026-12-10T15:45:19.9171627Z 1..13
+2026-12-10T15:45:19.9171976Z # tests 13
+2026-12-10T15:45:19.9172227Z # suites 0
+2026-12-10T15:45:19.9172468Z # pass 13
+2026-12-10T15:45:19.9172713Z # fail 0
+2026-12-10T15:45:19.9172976Z # cancelled 0
+2026-12-10T15:45:19.9173252Z # skipped 0
+2026-12-10T15:45:19.9173505Z # todo 0
+2026-12-10T15:45:19.9173782Z # duration_ms 401.259221
+2026-12-10T15:45:20.6310975Z 1..3
+2026-12-10T15:45:20.6312138Z # tests 3
+2026-12-10T15:45:20.6312487Z # suites 0
+2026-12-10T15:45:20.6312759Z # pass 3
+2026-12-10T15:45:20.6313416Z # fail 0
+2026-12-10T15:45:20.6313687Z # cancelled 0
+2026-12-10T15:45:20.6313987Z # skipped 0
+2026-12-10T15:45:20.6314271Z # todo 0
+2026-12-10T15:45:20.6314571Z # duration_ms 677.475902
+2026-12-10T15:45:40.6573490Z 1..19
+2026-12-10T15:45:40.6573847Z # tests 19
+2026-12-10T15:45:40.6574123Z # suites 0
+2026-12-10T15:45:40.6574409Z # pass 19
+2026-12-10T15:45:40.6574668Z # fail 0
+2026-12-10T15:45:40.6574931Z # cancelled 0
+2026-12-10T15:45:40.6575221Z # skipped 0
+2026-12-10T15:45:40.6575491Z # todo 0
+2026-12-10T15:45:40.6575797Z # duration_ms 19991.289176
+## Prototype browser
+2026-12-10T15:53:52.9278601Z ##[group]Run node scripts/qa-warp-prototype-v9.mjs
+2026-12-10T15:53:52.9278924Z [36;1mnode scripts/qa-warp-prototype-v9.mjs[0m
+2026-12-10T15:53:52.9316386Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T15:53:52.9316671Z env:
+2026-12-10T15:53:52.9316859Z   NODE_OPTIONS: --max-old-space-size=1536
+2026-12-10T15:53:52.9317165Z   WARP_PROTOTYPE_QA_OUTPUT: outputs/life-paths-v9/prototype-browser
+2026-12-10T15:53:52.9317451Z ##[endgroup]
+2026-12-10T15:54:07.3214892Z {"status":"passed","checks":45,"captures":4,"output":"/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/life-paths-v9/prototype-browser"}
+2026-12-10T15:54:07.4132936Z ##[group]Run node scripts/verify-life-paths-v3-assets.mjs
+## Artifact publication
+2026-12-10T15:54:10.9780144Z SHA256 digest of uploaded artifact zip is 67d4734fa6b81e2a3a9d58fd9871c81f0943cc933b6605886e3c23fdf13582a0
+2026-12-10T15:54:11.3214549Z Artifact life-paths-v9-qualification.zip successfully finalized. Artifact ID 16424245933
+2026-12-10T15:54:11.3215726Z Artifact life-paths-v9-qualification has been successfully uploaded! Final size is 83307518 bytes. Artifact ID is 16424245933
+

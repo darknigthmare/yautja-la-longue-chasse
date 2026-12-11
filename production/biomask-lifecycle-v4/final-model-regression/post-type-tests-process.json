@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "--test",
+    "--test-concurrency=1",
+    "tests/isles-biomask-sfx-v4.test.mjs",
+    "tests/biomask-reserve-reconciliation-v4.test.mjs"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB"
+  },
+  "exitCode": 0,
+  "seconds": 13.652,
+  "maxRssKiB": 552624,
+  "log": "production/biomask-lifecycle-v4/final-model-regression/post-type-tests.log"
+}

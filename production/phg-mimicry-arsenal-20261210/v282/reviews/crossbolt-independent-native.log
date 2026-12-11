@@ -1,0 +1,16 @@
+✔ the separate native PNG is pinned and adds no equipment identity or replacement of the V280 gun (7.698377ms)
+✔ the loaded tip stays on the unchanged native muzzle for both facings, walking and aimed hand matrices (3.152935ms)
+✔ only the equipped Crossbolt queues the native component and mismatched dimensions remain unavailable (15.237383ms)
+✔ the real native shot removes the loaded bolt, then the native cooldown restores it even while the old projectile lives (38.120784ms)
+✔ a dry native weapon stays empty after cooldown and compact carry never exposes the loaded layer (22.526646ms)
+✔ the same native sprite follows the paid projectile tip without changing its state or subsequent collision result (10.264031ms)
+✔ the native equipment preview is explicitly loaded by default and respects empty, recoil and folded presentation (56.435539ms)
+✔ the optional remote bit is bounded cosmetic state; stale and legacy peers cannot invent a loaded round (5.714644ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3502.32797

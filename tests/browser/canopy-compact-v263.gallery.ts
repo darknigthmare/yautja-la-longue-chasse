@@ -35,7 +35,7 @@ function render(id = state.id, failure = state.failure, baseline = state.baselin
     const result = baseline ? drawCanopyCarriedV262(g, visual, motion, carry, groundPoint, failure === 'master' ? null : image)
       : drawCanopyCarriedV263(g, visual, motion, carry, groundPoint, failure === 'master' ? null : image, failure === 'auxiliary' ? null : auxiliary);
     const pose = solveCanopyCarryPoseV262(visual, motion, carry, groundPoint), layers = traversalAvatarLayersV246(visual, pose.frame, pose.reach > .95);
-    rows.push({ id, direction, phase, failure, ...result, sourceScale: pose.sourceScale, matrix: pose.matrix, contacts: pose.contacts,
+    rows.push({ id, direction, requestedPhase: phase, failure, ...result, sourceScale: pose.sourceScale, matrix: pose.matrix, contacts: pose.contacts,
       layers: layers.map(layer => ({ id: layer.id, src: layer.src, slot: layer.userPartSlot ?? null })) });
     g.fillStyle = '#e6e9d8'; g.font = '14px sans-serif'; g.fillText((direction ? 'Droite' : 'Gauche') + ' · ' + Math.round(phase * 100) + ' %', column * 512 + 24, direction * 425 + 106);
   }

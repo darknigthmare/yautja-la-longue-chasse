@@ -1,0 +1,45 @@
+✔ projection and repeated snapshots never change trial, orders, health or clocks (237.938064ms)
+✔ a hidden opponent supplies no live damage, position or witness view (105.336347ms)
+✔ a witness must share the direct view, and changing cover does not invent a testimony (115.263459ms)
+✔ the first strike freezes an insufficient observation instead of offering a late repair (118.165098ms)
+✔ a new visible viable opponent replaces the incomplete old kill in the displayed progress (104.086597ms)
+✔ an unwitnessed lethal hit remains unattested when the witness later comes back (207.20753ms)
+✖ an opponent over-assisted by the mentor is explained without lowering the personal share (115.175918ms)
+✔ 49.9 percent personal damage is never rendered as an attained 50 percent (106.432942ms)
+✔ care guidance uses the real Medicomp range, charges and line of sight (84.349149ms)
+✔ lost companions, a foreign run and a different mission never promise an available recognition (83.792577ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3757.334545
+
+✖ failing tests:
+
+test at tests/apprentice-guidance-v7.test.mjs:115:1
+✖ an opponent over-assisted by the mentor is explained without lowering the personal share (115.175918ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 2.924999999999997
+  - 2.9250000000000003
+        ^
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/apprentice-guidance-v7.test.mjs:124:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2.924999999999997,
+    expected: 2.9250000000000003,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

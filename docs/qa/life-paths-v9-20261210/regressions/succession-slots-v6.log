@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: a living Elder seal remains visible but cannot create or prepare a descendant
+ok 1 - a living Elder seal remains visible but cannot create or prepare a descendant
+  ---
+  duration_ms: 275.935694
+  type: 'test'
+  ...
+# Subtest: the three real endings prepare read-only and preserve their sealed legend in one new hunter
+ok 2 - the three real endings prepare read-only and preserve their sealed legend in one new hunter
+  ---
+  duration_ms: 86.570504
+  type: 'test'
+  ...
+# Subtest: activation preserves the newest closed ancestor before starting the heir childhood
+ok 3 - activation preserves the newest closed ancestor before starting the heir childhood
+  ---
+  duration_ms: 68.062844
+  type: 'test'
+  ...
+# Subtest: copied, edited and foreign-storage previews cannot write
+ok 4 - copied, edited and foreign-storage previews cannot write
+  ---
+  duration_ms: 19.097602
+  type: 'test'
+  ...
+# Subtest: changed working progress, source slot, target, backup, or attachment invalidates the exact review
+ok 5 - changed working progress, source slot, target, backup, or attachment invalidates the exact review
+  ---
+  duration_ms: 63.802522
+  type: 'test'
+  ...
+# Subtest: source changes while waiting for the real lock and a lost menu generation both refuse before writing
+ok 6 - source changes while waiting for the real lock and a lost menu generation both refuse before writing
+  ---
+  duration_ms: 21.362086
+  type: 'test'
+  ...
+# Subtest: quota refusal leaves the same review retryable with the same proposed hunter
+ok 7 - quota refusal leaves the same review retryable with the same proposed hunter
+  ---
+  duration_ms: 23.132348
+  type: 'test'
+  ...
+# Subtest: a committed write with unreadable confirmation is reconciled as that exact descendant
+ok 8 - a committed write with unreadable confirmation is reconciled as that exact descendant
+  ---
+  duration_ms: 15.434995
+  type: 'test'
+  ...
+# Subtest: a claim only in working backup still reserves its testament and corrupt/future backup is protected
+ok 9 - a claim only in working backup still reserves its testament and corrupt/future backup is protected
+  ---
+  duration_ms: 26.690649
+  type: 'test'
+  ...
+# Subtest: multiple replacements preserve the consumed legacy even after its original heir leaves all checkpoints
+ok 10 - multiple replacements preserve the consumed legacy even after its original heir leaves all checkpoints
+  ---
+  duration_ms: 137.691426
+  type: 'test'
+  ...
+# Subtest: malformed per-slot receipts block creation and never get normalized away
+ok 11 - malformed per-slot receipts block creation and never get normalized away
+  ---
+  duration_ms: 6.210175
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3250.991388

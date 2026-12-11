@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "baseCommit": "d390d16e99d6abdd9d750ed6e2830df5ee2c6b22",
+  "sourceSha256": {
+    ".github/workflows/planetary-regressions-v2.yml": "007f0f4a345bff70fecee57288e73c2136f470806c63bfdfb44906abbf198412",
+    ".github/workflows/player-prosthetics-v1.yml": "f38c64f5efaf08cf35da949188d3dc6a78b92450b8a47829de67279a1bf8671a",
+    "app/dev/recent-additions.ts": "20bd3c791274ec5ef97fb6423610c80553342eff9d3e9816b698444abc6e212f",
+    "app/game/GameClient.tsx": "55f5106560d7d1d08b1f5f4001332b58ffe6d7b4cf4fc32e9fa7334242e7a0a6",
+    "app/game/HuntCanvas.tsx": "c54c4741ac189e08a231c5d8fcf32318bf62a1cee059196c00d4b25607e00f61",
+    "app/game/PlanetaryExpeditionV1.tsx": "bcfcda435bed4259ce498bbafcc6b8b7b04065210b6865641ede76d6fdd4ea8e",
+    "app/game/huntPlanetaryFaunaSpriteV3.ts": "dd363799cce722ddfee91b20837755bc1a0296f520022f4c1531155dfc96a640",
+    "app/game/save.ts": "06fb1a4d75ab4e81898dc9a8fd1e0b235765d93fc98e6e247dc60493e241a28f",
+    "app/game/systems/huntAuthoredObjectivesV1.ts": "3091c97783e4c5765fce9b6c39824855988e60b091914af6313708b5da1d9c02",
+    "app/game/systems/huntCaptureCheckpointCodecV2.ts": "fa352b3c8fc09d7560560bc41e22c1acf7ca54da607f5402186feacae2a6c7bc",
+    "app/game/systems/planetaryExpeditionV3.ts": "34429d40cfc7c5327ab6cb020295983499fdf485d89107ff8cf8ecf2454cfe5c",
+    "app/game/systems/planetaryFaunaV3.ts": "5c3eed1f06c15359d042febc2087ed0f6d91af8f5a450d27406d8d19fcfb1a11",
+    "app/game/systems/planetaryJournalV2.ts": "dd2ab1980341b53d455015a4afea000a10c64a9e38470a7b100b638ea8ce18d8",
+    "app/game/systems/planetaryPersistenceV1.ts": "b02e04af530a8e48d72db71f09b2db256e6be03ff7eae7e5b9cb4502ab1b63bf",
+    "app/game/systems/planetaryRegionsV2.ts": "0ee397069b839a434e2a815474946a8ed5a91dfd8c95395c22105c63043e1a6c",
+    "app/game/systems/planetarySceneCheckpointV3.ts": "76611a10ffbb17568f10dbb45d5031099dd05d6585dc3a2f17cd50d3376bb57d",
+    "app/game/types.ts": "3f4682367a1cca8a86b6707440b113e5e1b212b8b94c7994fc6d0e6aa7bd2dfd",
+    "scripts/qa-planetary-fauna-browser-v3.mjs": "ae115c913812de365ae461a8fdee8a57b020cd17e7b6c4b3221de243abf8060d",
+    "tests/browser/planetary-fauna-v3.fixture.tsx": "5c7afe2179ff95d54df945215565d5a9d296134cd2487ead2102a0526ed26ef6",
+    "tests/planetary-fauna-sprites-v3.test.mjs": "330e5e1ccb62c6724978c529f45b0e491d3e06b8797be1b1b8e3e263b27bc0e8",
+    "tests/planetary-fauna-v3.test.mjs": "24b03b2cbedc4af8ef810ccb529fb79afe18cafe7569719547a472f625b432e5",
+    "tests/planetary-journal-save-v2.test.mjs": "b3ed91a2f225a09b02f16d452755b7da149feac929a3ad2ee4ca57812b1a38e0",
+    "tests/planetary-native-fauna-v3.test.mjs": "2db3a5cb1cf7b799f3a49fb698d02d7a33b87ce54a127e2a5300989ba76a0383",
+    "tests/planetary-persistence-v1.test.mjs": "0cfe4295663f179dc3f10aea0c06e37911522cf1edadf2fa7bbd140c86573aa7",
+    "tests/planetary-root-dispatch-v3.test.mjs": "75d3aed09e54b0d498dfe6db7ce89befacfb38d3152d6f6bca4af65cc3a9666d"
+  },
+  "protectedSha256": {
+    "scripts/snapshot-runtime-v113.mjs": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a",
+    "scripts/snapshot-runtime-v112.mjs": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012",
+    "scripts/runtime-v113-inputs.json": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab",
+    "docs/v113-runtime-public-inputs.json": "85a66e6747218b5e6a28e3c1d325601d6213fcb25cb2e8125ad296ac5ed3a385",
+    ".github/workflows/assets-raccords-20261120.yml": "5d3b5b288a1c129fa71291d33c8ad78b092a671a6f7f7a4e0ae3d7749e4753c1",
+    "scripts/materialize-asset-raccords-20261120.mjs": "c850281024f4af7936b288ce1545fd8a48b064666ae96a171250308411f1ed9b",
+    "scripts/lib/runtime-candidate-receipt-20261208.mjs": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de",
+    ".github/workflows/ship-interior-25d.yml": "2a1bbd098a9ce06829593d2c1c5a2dff06e22b5fdae0f1f27c9a4f14e6afe6de",
+    "scripts/lib/exact-runtime-materialization-20261209.mjs": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb",
+    "tests/runtime-candidate-receipt-20261208.test.mjs": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e",
+    "tests/runtime-fingerprint-bounds-v113.test.mjs": "ef01534100c8899e5efd9c13b9c8aa2b7e7e6d3ac862c71025f4dbddc35eb55a",
+    "tests/production-evidence-v112.test.mjs": "27326e81936f55b58494dfda734c28eb2ee6fa4d805e34b8ba44a5c1c1e6225e",
+    "tests/production-evidence-v113.test.mjs": "fe74d77ff80cb142be25e1eae1ce1b67fb6959e5a13a59357664989f7433dc17"
+  },
+  "local": {
+    "targetedTests": {
+      "passed": 52,
+      "failed": 0,
+      "skipped": 0,
+      "report": "tests-summary.json"
+    },
+    "browser": {
+      "checks": 56,
+      "errors": 0,
+      "missingResources": 0,
+      "changedSourcesDuringRun": [],
+      "report": "../../art-verification/v3/fauna-ui-reprise-20261211/report.json",
+      "screenshotsInspected": 10,
+      "visualReview": "Both obstacle captures now show the hunter, complete wall and animal. Reopened pause captures establish host reopening; health restoration is established by the native report assertions."
+    },
+    "lint": {
+      "files": 13,
+      "exitCode": 0,
+      "report": "lint-summary.json"
+    },
+    "typecheck": {
+      "status": "unqualified",
+      "exitCode": -9,
+      "diagnostics": [],
+      "report": "typecheck-summary.json"
+    },
+    "productionBuild": "not-run"
+  },
+  "publication": {
+    "status": "prepared-for-existing-draft-pr-322",
+    "merged": false,
+    "deployed": false
+  },
+  "limits": [
+    "Two existing species and 120 stable regional individuals, not 120 distinct visual models.",
+    "Seven representative native fauna extractions; 240 layouts validated structurally.",
+    "Browser uses production components in a declared fixture, not the whole GameClient campaign.",
+    "Original 138-missing-assets report preserved; new browser run has zero missing requests.",
+    "Artwork not granted human or canonical 1:1 validation.",
+    "No global TypeScript or build success is inferred from focused tests."
+  ],
+  "postValidationFormatting": {
+    "files": 4,
+    "proof": "whitespace-equivalence.json",
+    "compiledJavaScriptIdentical": true
+  }
+}

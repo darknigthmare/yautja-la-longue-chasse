@@ -35,7 +35,7 @@ function render(id = state.id, kind = state.kind, missing = state.missing, reduc
     const result = drawCanopyCarriedV262(context, visual, motion, carry, groundPoint, missing ? null : source);
     const pose = solveCanopyCarryPoseV262(visual, motion, carry, groundPoint);
     const layers = traversalAvatarLayersV246(visual, pose.frame, pose.reach > .95);
-    results.push({ id, kind, heading, phase, reduced, missing, ...result,
+    results.push({ id, kind, heading, requestedPhase: phase, reduced, missing, ...result,
       layers: layers.map(layer => ({ id: layer.id, src: layer.src, slot: layer.userPartSlot ?? null })),
       matrix: pose.matrix, contacts: pose.contacts, sourceScale: pose.sourceScale });
     context.fillStyle = '#e6e9d8'; context.font = '14px sans-serif';

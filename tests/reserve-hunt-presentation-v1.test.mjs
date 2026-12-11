@@ -14,10 +14,39 @@ const deployment = source.load('app/game/systems/reserveHuntDeploymentV1.ts');
 const { expeditionMember, expeditionMemberAppearance } = source.load('app/game/systems/planetInsertion.ts');
 const { emptyCustomizationV146 } = source.load('app/game/systems/hunterCustomizationV146.ts');
 const { companionWardrobeAppearanceV21 } = source.load('app/game/systems/companionWardrobeV21.ts');
+const { createCompanionResidence } = source.load('app/game/systems/companionResidence.ts');
 const RULES = { ...RESERVE_INTAKE_RULES_V1, deploymentRules: 'airdrop-v1', presentationRules: 'loadout-v1' };
 const OWNER = '2026-12-10T09:00:00.000Z';
 const never = () => assert.fail('Read-only rendering may not dispatch a transaction.');
 const wardrobe = { dreadStyleId: 'veteran', dreadTintId: 'ashen', armorTintId: 'obsidian', laserColorId: 'violet' };
+
+test('preparation portraits use the future departure appearance while the completed departure remains frozen', () => {
+  const { save, field } = fixture(), before = JSON.stringify(save);
+  const preview = presentation.reserveHuntAcolytePreparationV7(save, 'cadet-sable');
+  assert.deepEqual(preview, field.presentationV1.acolytes[0]);
+  assert.equal(JSON.stringify(save), before);
+  save.companionResidence.wardrobesV21[0].style = { ...wardrobe, dreadTintId: 'umber' };
+  assert.equal(presentation.reserveHuntAcolytePreparationV7(save, 'cadet-sable').appearance.dreadTintId, 'umber');
+  assert.equal(presentation.reserveHuntAcolytePresentationV1(field, 'cadet-sable').appearance.dreadTintId, 'ashen');
+});
+
+test('hound portraits bind to the exact recruited individual without changing availability or inventing a substitute', () => {
+  const { save } = fixture();
+  const kennel = source.load('app/game/systems/huntingHoundsV147.ts');
+  const art = source.load('app/game/systems/reserveHuntSupportArtV7.ts').reserveHuntSupportArtV7;
+  const native = source.load('app/game/companionPilotArt.ts').COMPANION_PILOT_ART;
+  const recruited = kennel.recruitHoundV147(kennel.emptyHuntingHoundsV147(), { id: 'my-breche', name: 'Mon compagnon', catalogueId: 'breche' });
+  assert.equal(recruited.ok, true); save.houndsV147 = recruited.state;
+  const before = JSON.stringify(save), portrait = art({ id: 'my-breche', kind: 'hound' }, save);
+  assert.equal(portrait.src, native.breche.src);
+  assert.deepEqual(reserve.getReserveHuntView(save).hounds.find(row => row.id === 'my-breche').art, portrait);
+  assert.equal(JSON.stringify(save), before);
+  assert.equal(art({ id: 'not-this-individual', kind: 'hound' }, save), null);
+  assert.equal(art({ id: 'my-breche', kind: 'acolyte' }, save), null);
+  save.houndsV147.hounds[0].condition = 'dead';
+  const fallen = reserve.getReserveHuntView(save).hounds.find(row => row.id === 'my-breche');
+  assert.equal(fallen.available, false); assert.deepEqual(fallen.art, portrait);
+});
 
 /** These direct factories are appearance fixtures, not a claim that the ally's
  * acquisition or a cosmetic reward was played. Writer tests below use the
@@ -29,7 +58,7 @@ function fixture(equipment = 'standard', enabled = true) {
   save.loadout = { armorId: 'hunter', weaponIds: ['wristblades', 'plasma-caster'], gearIds: ['netgun', 'motion-sensor'] };
   save.customizationV146 = emptyCustomizationV146();
   save.customizationV146.heavyWear = { biomask: 2 };
-  save.companionResidence = { ...save.companionResidence, wardrobesV21: [{ id: 'cadet-sable', style: wardrobe }] };
+  save.companionResidence = { ...createCompanionResidence(OWNER), wardrobesV21: [{ id: 'cadet-sable', style: wardrobe }] };
   const draft = { ...state.draft, equipment, headStartSeconds: 0, preyIds: ['stasis:1:sere-voss'], allyIds: ['cadet-sable'] };
   let field = sim.createReserveHuntFieldV1({ runId: `reserve:${OWNER}:1`, shipId: 'game-preserve-ship', draft, loadout: save.loadout,
     paidCost: 124, launchRevision: 1, prey: [{ id: draft.preyIds[0], definitionId: 'sere-voss', source: 'stasis' }],

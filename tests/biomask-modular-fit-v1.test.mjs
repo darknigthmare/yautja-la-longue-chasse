@@ -41,7 +41,7 @@ test('a modular fit identifies the actually selected mask, head and body preset'
   assert.equal(m.userHunterBiomaskFitV1(selected('missing-body')), null);
 });
 
-test('uncalibrated modular kits preserve their historical bone registrations exactly', () => {
+test('source mask registration preserves all other anatomical and equipment bone registrations exactly', () => {
   for (const id of ['observations-spiked-tail', 'observations-hornhead']) {
     const appearance = selected(id);
     const source = m.retargetUserHunterRigFrame(appearance, frame);
@@ -49,6 +49,7 @@ test('uncalibrated modular kits preserve their historical bone registrations exa
       const input = m.solveHunterRig({ pose, facing, phase: .37, speed: 170, scale: .8 });
       const target = m.retargetUserHunterRigFrame(appearance, input);
       for (const layer of m.userHunterVariantLayers(appearance, input)) {
+        if (layer.part.slot === 'mask') continue; // V264 registers lenses/mouth against the installed face.
         assert.deepEqual(layer.matrix, m.relativeBoneMatrix(target, source, layer.part.bone), layer.part.id);
         assert.equal(layer.part, m.USER_HUNTER_PARTS.find(part => part.id === layer.part.id));
       }

@@ -1,0 +1,36 @@
+{
+  "version": 7,
+  "status": "PASS_WITH_DOCUMENTED_QA_ONLY_CHANGE",
+  "reports": {
+    "strict": {
+      "changedSinceRun": [],
+      "recordedSources": 26
+    },
+    "node": {
+      "changedSinceRun": [
+        "scripts/qa-reserve-original-fauna-browser-v7.mjs"
+      ],
+      "recordedSources": 43
+    },
+    "eslint": {
+      "changedSinceRun": [
+        "scripts/qa-reserve-original-fauna-browser-v7.mjs"
+      ],
+      "recordedSources": 43
+    },
+    "hunter": {
+      "changedSinceRun": [],
+      "recordedSources": 951
+    },
+    "fauna": {
+      "changedSinceRun": [],
+      "recordedSources": 767
+    }
+  },
+  "allowedQaOnlyChange": [
+    "scripts/qa-reserve-original-fauna-browser-v7.mjs"
+  ],
+  "explanation": "After the 139 passing Node cases and the 43-file lint pass, only the standalone fauna browser recipe was changed to account for a bounded subpixel raster phase. Runtime, Node tests, the 26 TypeScript targets and hunter recipe remained unchanged. The final fauna recipe passed 1,604 checks and was linted again with zero diagnostics. Original receipts are not rewritten.",
+  "finalFaunaScriptSha256": "a0f60542b1acd24066c5f55538e59269a19d8b65d0433d900b140f11c53a8f62",
+  "finalFaunaReportSha256": "6dd7d01a04c21be297314664262bb613fbec827b5c2f938f204830c309b6eacc"
+}

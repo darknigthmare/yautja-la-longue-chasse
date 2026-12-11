@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-10T15:08:37.379203+00:00",
+  "recordedAfterEnvironmentRecovery": true,
+  "command": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app/game/isles/islesCompanionTargetV268.ts",
+    "app/game/isles/islesPeopleV1.ts",
+    "tests/isles-recon-target-height-v284.test.mjs"
+  ],
+  "exitCode": null,
+  "status": "incomplete-receipt",
+  "note": "The command ran, but the Python receipt writer failed with ENOSPC before recording its exit status. The empty log does not establish success. This JSON fills only the previously empty failed receipt.",
+  "sourceSha256AtRecording": {
+    "app/game/isles/islesCompanionTargetV268.ts": "6cdfe0c458000e7bfdf7cef611a977515219f330fc3d3ec776e395c94a1c436e",
+    "app/game/isles/islesPeopleV1.ts": "965833e83c078702f521fdd35cbce8fb46d375a3847be6e31f7ac4df0ef4c358",
+    "tests/isles-recon-target-height-v284.test.mjs": "d6a9c4dfe159a55ff82f74beecf8e0e7cb1fd5f87092f0667ca747f3aea3e22e"
+  }
+}

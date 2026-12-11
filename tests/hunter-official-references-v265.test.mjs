@@ -19,10 +19,23 @@ const { outputFiles } = await build({ stdin: { resolveDir: root, loader: "ts", c
   'export { defaultSave, normalizeSave } from "./app/game/save";',
 ].join("\n") }, bundle: true, write: false, platform: "node", format: "esm", target: "es2022", logLevel: "silent" });
 const api = await import("data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64"));
-const specs = api.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V265;
+// Parallel branches shared a version number; retain this exact historical cohort.
+const historicalReferenceIds = [
+  "official-v181-arme-witch-drone",
+  "gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable",
+  "v182-viper-bras-droit-viper-gauntlet-lame-droit",
+  "v182-viper-bras-gauche-viper-gauntlet-lame-gauche",
+  "v182-kwei-bouclier-kwei-bouclier",
+  "v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc",
+  "v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche"
+];
+const specs = api.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V265
+  .filter(spec => historicalReferenceIds.includes(spec.referenceId));
+assert.deepEqual(specs.map(spec => spec.referenceId).sort(), [...historicalReferenceIds].sort(),
+  "every original reference remains registered exactly once");
 
 test("seven same-edition catalogue choices expose their installed models without replacing source identities", () => {
-  const links = api.hunterOfficialArsenalReferenceLinksV265();
+  const links = api.hunterOfficialArsenalReferenceLinksV265().filter(link => historicalReferenceIds.includes(link.referenceId));
   assert.equal(links.length, 7);
   assert.deepEqual(specs.map(spec => spec.referenceId).sort(), [
   "gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable",
@@ -101,7 +114,7 @@ test("stale fingerprints, other states and editions cannot pass the V265 source 
 });
 
 test("the seven original masters retain exact bytes, usable alpha and an unclipped visible silhouette", async () => {
-  for (const link of api.hunterOfficialArsenalReferenceLinksV265()) {
+  for (const link of api.hunterOfficialArsenalReferenceLinksV265().filter(link => historicalReferenceIds.includes(link.referenceId))) {
     const visual = link.visuals[0], bytes = readPublicAssetV252(root, visual.src);
     assert.equal(createHash("sha256").update(bytes).digest("hex"), visual.sha256);
     assert.equal(bytes.length, visual.bytes);
@@ -228,11 +241,11 @@ test("seven references are deduplicated from PR318 while V263, V264 and unresolv
   assert.equal(subsetTotals.arsenalReferenceCount, 7);
   assert.equal(subsetTotals.referenceOnlyCount, 0);
   const totals = api.hunterCustomizationCoverageTotalsV258();
-  assert.equal(totals.referenceCount, 407);
-  assert.equal(totals.arsenalReferenceCount, 69);
-  assert.equal(totals.referenceOnlyCount, 227);
+  assert.equal(totals.referenceCount, 408);
+  assert.equal(totals.arsenalReferenceCount, 73);
+  assert.equal(totals.referenceOnlyCount, 224);
   assert.equal(totals.producedStudyCount, 4);
-  assert.equal(totals.missingArtCount, 223);
+  assert.equal(totals.missingArtCount, 220);
   assert.equal(totals.referenceOnlyCount, totals.producedStudyCount + totals.missingArtCount);
   assert.equal(api.HUNTER_OFFICIAL_PART_ART_STUDIES_V215.length, 6);
   for (const study of api.HUNTER_OFFICIAL_PART_ART_STUDIES_V215) {

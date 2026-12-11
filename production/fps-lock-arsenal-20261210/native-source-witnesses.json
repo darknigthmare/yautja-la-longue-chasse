@@ -1,0 +1,280 @@
+{
+  "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp": {
+    "path": "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-extended.webp",
+    "bytes": 74820,
+    "sha256": "b35a6168927ecb896dee024ec6f53e8d7dcfc613f48ca2b71dedde238b03a064",
+    "gitBlobSha1": "09823d51ccd27cb0f7e48db8760f1b4b66450ba7",
+    "width": 357,
+    "height": 290,
+    "alphaBounds": {
+      "x": 8,
+      "y": 8,
+      "width": 341,
+      "height": 274
+    },
+    "pivot": {
+      "x": 180,
+      "y": 130
+    },
+    "pivotRgba": [
+      41,
+      31,
+      12,
+      255
+    ]
+  },
+  "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-retracted.webp": {
+    "path": "/game/assets/v2/actors/yautja/hunter/equipment/wristblades-retracted.webp",
+    "bytes": 54174,
+    "sha256": "ab2c0a416e36279e038e5034f49307e5067061763d1dab99db5232e6fb147812",
+    "gitBlobSha1": "46de86d8fc9ef2ac5509cac9314a312008c9031e",
+    "width": 250,
+    "height": 194,
+    "alphaBounds": {
+      "x": 8,
+      "y": 8,
+      "width": 234,
+      "height": 178
+    },
+    "pivot": {
+      "x": 180,
+      "y": 130
+    },
+    "pivotRgba": [
+      190,
+      181,
+      187,
+      255
+    ]
+  },
+  "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp": {
+    "path": "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+    "bytes": 5364,
+    "sha256": "ec02e3ad7cf7f8360283582825e7cea26d5ff83399c918ff95d595cb4551e297",
+    "gitBlobSha1": "60b011d2ff3a100405378a936a2169909228b767",
+    "width": 256,
+    "height": 384,
+    "alphaBounds": {
+      "x": 47,
+      "y": 220,
+      "width": 205,
+      "height": 19
+    },
+    "pivot": {
+      "x": 211,
+      "y": 229.5
+    },
+    "pivotRgba": [
+      111,
+      64,
+      54,
+      255
+    ]
+  },
+  "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp": {
+    "path": "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp",
+    "bytes": 4700,
+    "sha256": "0d98337262f5a5efb59dfefd213774b526636d8843548c4dd94aca29daf73b8e",
+    "gitBlobSha1": "7f6048766da0d059c0df5b52566eb6bb9d54fba6",
+    "width": 256,
+    "height": 384,
+    "alphaBounds": {
+      "x": 177,
+      "y": 215,
+      "width": 74,
+      "height": 28
+    },
+    "pivot": {
+      "x": 211,
+      "y": 229.5
+    },
+    "pivotRgba": [
+      46,
+      24,
+      14,
+      255
+    ]
+  },
+  "/game/assets/v2/actors/yautja/hunter/equipment/plasma-caster.webp": {
+    "path": "/game/assets/v2/actors/yautja/hunter/equipment/plasma-caster.webp",
+    "bytes": 86590,
+    "sha256": "bb68b4d536247be418ecc6e081005de1f67338202fca57003f69dd639b266cfd",
+    "gitBlobSha1": "8c999d05ba290a4e5fb9111dae296ba058585ee5",
+    "width": 263,
+    "height": 394,
+    "alphaBounds": {
+      "x": 8,
+      "y": 0,
+      "width": 247,
+      "height": 386
+    },
+    "pivot": {
+      "x": 126,
+      "y": 330
+    },
+    "pivotRgba": [
+      30,
+      26,
+      25,
+      255
+    ]
+  },
+  "/game/assets/v3/actors/yautja/hunter/weapons/registered/yautja-bow.webp": {
+    "path": "/game/assets/v3/actors/yautja/hunter/weapons/registered/yautja-bow.webp",
+    "bytes": 8194,
+    "sha256": "cec0eaa159704d196ed382c1dca811714954123af8b10aea5eaf7066d698d0a6",
+    "gitBlobSha1": "f0aecba41681dffeafd84e1146d9584eb33e1858",
+    "width": 256,
+    "height": 384,
+    "alphaBounds": {
+      "x": 184,
+      "y": 153,
+      "width": 58,
+      "height": 154
+    },
+    "pivot": {
+      "x": 220,
+      "y": 231
+    },
+    "pivotRgba": [
+      75,
+      43,
+      23,
+      255
+    ]
+  },
+  "/game/assets/v3/actors/yautja/hunter/weapons/registered/smart-disc.webp": {
+    "path": "/game/assets/v3/actors/yautja/hunter/weapons/registered/smart-disc.webp",
+    "bytes": 6022,
+    "sha256": "0eb9855f821e24bb589fa6d54d30caffbeb02605779442afd867a25f90359b4d",
+    "gitBlobSha1": "ebea9d931707e2174a2c004a9b16d3c5eec93157",
+    "width": 256,
+    "height": 384,
+    "alphaBounds": {
+      "x": 201,
+      "y": 192,
+      "width": 35,
+      "height": 76
+    },
+    "pivot": {
+      "x": 216,
+      "y": 247
+    },
+    "pivotRgba": [
+      69,
+      59,
+      53,
+      255
+    ]
+  },
+  "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp": {
+    "path": "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+    "bytes": 2598,
+    "sha256": "2239548f08e3e5b32f0b04493fb4b5b732105b1c46f57dc813e86b2c52b30c3d",
+    "gitBlobSha1": "f6edcbb0fe3596d60097781eef351457d3dd76a2",
+    "width": 256,
+    "height": 384,
+    "alphaBounds": {
+      "x": 113,
+      "y": 186,
+      "width": 36,
+      "height": 48
+    },
+    "pivot": {
+      "x": 130,
+      "y": 223
+    },
+    "pivotRgba": [
+      118,
+      110,
+      105,
+      255
+    ]
+  },
+  "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp": {
+    "path": "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+    "bytes": 3916,
+    "sha256": "b72fc4cd8ebe57b369f72d326eb030080ba130b02acf30424334698fa2d56b9d",
+    "gitBlobSha1": "8dedf0904a50a916b601cca3cf17f662bd963596",
+    "width": 256,
+    "height": 384,
+    "alphaBounds": {
+      "x": 109,
+      "y": 188,
+      "width": 46,
+      "height": 45
+    },
+    "pivot": {
+      "x": 128,
+      "y": 216
+    },
+    "pivotRgba": [
+      107,
+      106,
+      102,
+      255
+    ]
+  },
+  "/game/assets/v3/actors/yautja/hunter/gear/registered/netgun.webp": {
+    "path": "/game/assets/v3/actors/yautja/hunter/gear/registered/netgun.webp",
+    "bytes": 6826,
+    "sha256": "bfa774c3256b06a24def682a4bf9a85334288e7b06595960b0eec1a1e28b0bac",
+    "gitBlobSha1": "c06f2b4502a5c58a3b6cef798f814914052bfb0f",
+    "width": 256,
+    "height": 384,
+    "alphaBounds": {
+      "x": 93,
+      "y": 182,
+      "width": 78,
+      "height": 50
+    },
+    "pivot": {
+      "x": 103,
+      "y": 218
+    },
+    "pivotRgba": [
+      94,
+      59,
+      34,
+      255
+    ]
+  },
+  "/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp": {
+    "path": "/game/assets/v3/actors/yautja/hunter/gear/registered/snare.webp",
+    "bytes": 7760,
+    "sha256": "82e0f7aae6f5a0de5eed09899d2462196708def7e764f11a6680858cb788d452",
+    "gitBlobSha1": "9d04ce90298e09868a1ddf6fd8d2ee7c58c92ab3",
+    "width": 256,
+    "height": 384,
+    "alphaBounds": {
+      "x": 91,
+      "y": 181,
+      "width": 82,
+      "height": 63
+    },
+    "pivot": {
+      "x": 101,
+      "y": 218
+    },
+    "pivotRgba": [
+      38,
+      33,
+      30,
+      255
+    ]
+  },
+  "/game/assets/v3/actors/yautja/hunter/weapons/registered/arrow.webp": {
+    "path": "/game/assets/v3/actors/yautja/hunter/weapons/registered/arrow.webp",
+    "bytes": 3102,
+    "sha256": "6937c8dd8d5661506a3cbd8f65b281d096f3951828cfe24640b5c548dec5e16d",
+    "gitBlobSha1": "fe64b014eb304dd79f6de0431fd0a021f2d70924",
+    "width": 256,
+    "height": 384,
+    "alphaBounds": {
+      "x": 121,
+      "y": 219,
+      "width": 125,
+      "height": 20
+    }
+  }
+}

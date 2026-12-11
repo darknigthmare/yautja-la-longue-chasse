@@ -46,6 +46,7 @@ const bundle = await build({
     export * from "./app/game/hunterClanLeaderTentacleV265.ts";
     export * from "./app/game/modularWeapons.ts";
     export * from "./app/game/systems/modularWeaponMeleePose.ts";
+    export * from "./app/game/systems/phgCrossboltV282.ts";
     export { createHuntMeleeState } from "./app/game/systems/huntMeleeCombat.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/hunterFeralBackpackV253.ts";
@@ -109,7 +110,8 @@ function nativeEntriesFor(families, requiredIds) {
 const bind = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalHunterFrames", "clamp", "selectedHandWeapon", "equippedWeapon",
+const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalHunterFrames", "externalCrossboltLoadedV282", "clamp", "selectedHandWeapon", "equippedWeapon",
+  "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "drawPlayerProstheticArmV1", "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258", "currentFieldTrophyVictoryV282",
   "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterWeaponMechanisms",

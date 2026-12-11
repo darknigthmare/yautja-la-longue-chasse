@@ -124,7 +124,9 @@ test("V266 copies the raw V265 source pins before the exact PR318 rigid right ad
   void original;
   assert.deepEqual(clean(samePixels), clean(sourcePixels));
   assert.equal(m.hunterOfficialArsenalLinksV251("official-v181-arme-exalted-dual-swords").length, 0);
-  const retained = m.hunterOfficialArsenalReferenceLinksV264();
+  const editionReferences = ["arme-phganubis-anubis-eye-of-ra", "v183-ahab-arme-secondaire-ahab-gauntlet-a-3-lames"];
+  const retained = m.hunterOfficialArsenalReferenceLinksV264().filter(link => editionReferences.includes(link.referenceId));
+  assert.deepEqual(retained.map(link => link.referenceId).sort(), [...editionReferences].sort());
   assert.equal(retained.length, 2);
   assert.ok(retained.every(link => link.entry.id !== C.modelId && link.entry.id !== "exalted-dual-swords-phg"));
 });
@@ -151,7 +153,7 @@ test("real catalogue selection is exclusive, persists through normalizeSave and 
   assert.strictEqual(m.producedArsenalVisualFor(oldWish, "whip"), raw, "a historical catalogue wish never moves the old left wrist");
 });
 
-test("invalid fields, model/source changes, duplicate specs and both shoulder mounts fail closed", () => {
+test("invalid fields and duplicate specs fail closed; shoulder references cannot use the wrist adapter", () => {
   const base = pick(m.defaultSave().appearance);
   for (const value of [undefined, null, false, "left", "shoulder-right", "right ", 264, {}, []])
     assert.equal(right({ ...base, clanLeaderTentacleMountV264: value }), undefined);
@@ -168,8 +170,13 @@ test("invalid fields, model/source changes, duplicate specs and both shoulder mo
     assert.equal(m.hunterOfficialArsenalReferenceLinksV266([model], [{ ...spec, ...delta }]).length, 0);
   for (const side of ["gauche", "droite"]) {
     const id = "v182-clan-epaule-" + side + "-clan-leader-tentacules-fixables-a-l-epaule-" + side;
-    assert.equal(m.hunterOfficialArsenalLinksV251(id).length, 0);
-    assert.strictEqual(m.applyHunterOfficialVariantV181(base, id, C.modelId), base);
+    const slot = "epaule-" + side;
+    assert.equal(m.hunterOfficialArsenalReferenceLinksV266([model], [{ ...spec, referenceId: id, slot }]).length, 0,
+      "the wrist adapter cannot impersonate the independently measured shoulder socket");
+    assert.deepEqual(m.hunterOfficialArsenalLinksV251(id).map(link => link.entry.id), [C.modelId]);
+    const shoulder = m.applyHunterOfficialVariantV181(base, id, C.modelId);
+    assert.equal(shoulder.clanLeaderTentacleMountV264, undefined);
+    assert.equal(shoulder.clanLeaderTentacleMountV265, side === "gauche" ? "shoulder-left" : "shoulder-right");
   }
 });
 

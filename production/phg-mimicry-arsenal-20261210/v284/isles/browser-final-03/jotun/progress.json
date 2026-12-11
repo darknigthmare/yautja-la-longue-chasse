@@ -1,0 +1,111 @@
+{
+  "case": "jotun",
+  "phases": [
+    {
+      "label": "before-browser-launch",
+      "at": "2026-12-10T15:15:36.288Z",
+      "pid": 305,
+      "memory": {
+        "rss": 141242368,
+        "heapTotal": 75223040,
+        "heapUsed": 53865632,
+        "external": 4894486,
+        "arrayBuffers": 745632
+      },
+      "maxRssKiB": 137932,
+      "host": {
+        "freeBytes": 4522397696,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/dev/shm/yautja-v284-proof-final03-w5z52y9s",
+          "availableBytes": 5206122496,
+          "totalBytes": 5225701376
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-R2HiLo",
+          "availableBytes": 5206122496,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit."
+    },
+    {
+      "label": "document-loaded",
+      "at": "2026-12-10T15:15:37.760Z",
+      "pid": 305,
+      "memory": {
+        "rss": 143319040,
+        "heapTotal": 82595840,
+        "heapUsed": 50251344,
+        "external": 23251502,
+        "arrayBuffers": 19102608
+      },
+      "maxRssKiB": 140876,
+      "host": {
+        "freeBytes": 4381470720,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/dev/shm/yautja-v284-proof-final03-w5z52y9s",
+          "availableBytes": 5205970944,
+          "totalBytes": 5225701376
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-R2HiLo",
+          "availableBytes": 5205970944,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit.",
+      "browser": {
+        "Documents": 4,
+        "Nodes": 27,
+        "TaskDuration": 0.992125,
+        "JSHeapUsedSize": 27394396,
+        "JSHeapTotalSize": 39194624
+      }
+    },
+    {
+      "label": "native-hub-mounted",
+      "at": "2026-12-10T15:15:38.010Z",
+      "pid": 305,
+      "memory": {
+        "rss": 144891904,
+        "heapTotal": 84176896,
+        "heapUsed": 54351920,
+        "external": 23312125,
+        "arrayBuffers": 19163231
+      },
+      "maxRssKiB": 141496,
+      "host": {
+        "freeBytes": 4647395328,
+        "totalBytes": 10451402752
+      },
+      "disk": {
+        "reports": {
+          "path": "/dev/shm/yautja-v284-proof-final03-w5z52y9s",
+          "availableBytes": 5205970944,
+          "totalBytes": 5225701376
+        },
+        "temporary": {
+          "path": "/dev/shm/yautja-isles-v284-R2HiLo",
+          "availableBytes": 5205970944,
+          "totalBytes": 5225701376
+        }
+      },
+      "note": "Host memory is not a measured executor/cgroup limit.",
+      "browser": {
+        "Documents": 1,
+        "Nodes": 715,
+        "TaskDuration": 1.210314,
+        "JSHeapUsedSize": 23476876,
+        "JSHeapTotalSize": 40828928
+      }
+    }
+  ],
+  "checks": 0,
+  "errors": []
+}

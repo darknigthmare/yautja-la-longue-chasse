@@ -52,7 +52,8 @@ export function reserveRescueCampaignV1(source, { rescue = true, terrainRules = 
   }
   const offer = domain.getReserveHuntView(game.save, context).offers.find(offer => offer.definitionId === 'ilya-rhen');
   act({ type: 'buy', offerId: offer.id });
-  act({ type: 'configure', draft: { ...game.save.reserveHuntV1.draft, allyIds: ['karhek'],
+  // This historical rescue route uses V2 landing/extraction coordinates; V3 is exercised by its dedicated traversal tests.
+  act({ type: 'configure', draft: { ...game.save.reserveHuntV1.draft, worldId: 'vharuun', allyIds: ['karhek'],
     preyIds: game.save.reserveHuntV1.captives.map(c => c.id), doctrine: 'clan', dropZoneId: 'near', preyArmament: 'original', headStartSeconds: 0 } });
   act({ type: 'launch', layout: 'hybrid-v2', encounterRules: 'tactics-v1', terrainRules,
     ...(rescue ? { rescueRules: 'support-rescue-v1' } : {}), ...(presentationRules ? { presentationRules } : {}) });

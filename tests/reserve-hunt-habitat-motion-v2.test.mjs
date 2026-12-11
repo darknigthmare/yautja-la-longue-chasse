@@ -15,10 +15,11 @@ const sceneId = 'vharuun-floodplain';
 const cover = habitats.reserveHuntHabitatSceneV1(sceneId).covers.find(item => item.kind === 'fern');
 const center = { x: cover.x + cover.width / 2, y: cover.y + cover.height / 2 };
 
+// Fixed historical geometry: the current preparation default has a separate layout.
 function launch(definitionId = 'ilya-rhen', version) {
   const field = tactics.enableReserveHuntTacticsV1(hybrid.upgradeReserveHuntFieldV2(simulation.createReserveHuntFieldV1({
     runId: 'habitat:motion:2', shipId: 'classic-predator-spaceship',
-    draft: { ...domain.createReserveHuntV1('habitat-motion').draft, headStartSeconds: 0 },
+    draft: { ...domain.createReserveHuntV1('habitat-motion').draft, worldId: 'vharuun', headStartSeconds: 0 },
     loadout: saves.defaultSave().loadout, paidCost: 64, launchRevision: 1,
     prey: [{ id: 'prey:0', definitionId, source: 'stasis' }], supports: [],
   })));

@@ -1,0 +1,31 @@
+✔ the native passage uses longitudinal depth and real height in both directions (1.281356ms)
+✔ reticle selection unprojects to the real native body and never to an occluded silhouette (0.470852ms)
+✔ near native bodies own selection ahead of overlapping distant drawings (0.184425ms)
+✔ fixed-post admission excludes motion and climbing; displacement only requests a view exit (0.323857ms)
+✔ the actual native fixed-post input guard blocks voluntary movement but preserves physical displacement and archive shape (3405.286993ms)
+✔ native aiming consumes the real unprojected point and the classic path retains its existing auto aim (3.26257ms)
+✔ subjective admission keeps unrepresented doors, water, flight, transport and special volumes on the native classic view (0.19978ms)
+✔ the production native frame includes real authored props, enabled neutral people and available sites with completed state (5.748348ms)
+✔ real native laser endpoints clip at the eye plane in both facing directions (0.554045ms)
+✔ the production frame projects operational devices, dated scout reports, field stock and permitted tracking using native painters (25.248623ms)
+✔ the production pointer-primary helper routes real ranged/support definitions and melee model exceptions without changing the classic click (0.45132ms)
+✔ an FPS pointer-primary intent fires the real native plasma projectile and energy cost without an aim hold (10.200154ms)
+✔ a real native wristblade backup attack selects its own FPS hands while the equipped plasma remains the HUD weapon (3.424198ms)
+✔ the real V116 forge template is admitted only after its complete native objects are mapped; other complex missions remain gated (5.562604ms)
+✔ Cinder's actual interactions change the same projected gate, hazard, hatch and return chain without granting capability from the view (10.962804ms)
+✔ the real Cinder boss stage produces the projected sanctum pulse, weapon lock and three interactive purge consoles (6.270843ms)
+✔ optical 1/2/4 changes the real focal and angular aim while preserving native depth and the legacy default (0.627904ms)
+✔ identical nearby marker titles cluster with every exact native anchor and no invented category (0.953726ms)
+✔ dense marker layouts stay bounded and disjoint on portrait, desktop, zoom and small viewports without discarding sources (17.594977ms)
+✔ marker and platform drawing coordinates scale exactly with DPR while native coordinates and grouping stay fixed (2.153088ms)
+✔ platform faces preserve actual native depth, thickness and overhead undersides in both facing directions (2.267454ms)
+✔ near/far and viewport clipping never manufacture a platform end cap or mutate collision rectangles (2.711142ms)
+✔ the production painter shades each native material and orders the real near face ahead of a more distant actor (5.362665ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3522.435838

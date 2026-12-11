@@ -17,7 +17,10 @@ test("recent entries resolve existing destinations and source documents, with di
   // their content; the browser recipe separately verifies the pinned common-source tree.
   const sourcePaths = new Set(execFileSync("git", ["ls-tree", "--full-tree", "-r", "--name-only", "-z", "HEAD", "--",
     ...new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.source))], { encoding: "utf8" }).split("\0"));
-  assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 34);
+  assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 35);
+  const planetary = recent.DEV_RECENT_ADDITIONS.find(item => item.id === "planetary-reconnaissance");
+  assert.equal(planetary.sourceCommit, "2678629878aa8983c9c9f3e447a47a278a08c7bf");
+  assert.equal(planetary.source, "docs/campagne/planetes-vivantes-20261210/README.md");
   for (const item of recent.DEV_RECENT_ADDITIONS) {
     assert.ok(sourcePaths.has(item.source), item.source);
     assert.ok(item.steps.length >= 2 && item.scope.length > 30, item.id);
@@ -69,7 +72,8 @@ test("recent catalogue server render exposes real links and disables pre-hydrati
   const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true,
     filters: { query: "", access: "all" }, onFiltersChange: () => assert.fail("render must not change filters"),
     onSelect: () => assert.fail("render must not travel") });
-  assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 34);
+  assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 35);
+  assert.ok(html.includes('href="https://github.com/darknigthmare/yautja-la-longue-chasse/blob/2678629878aa8983c9c9f3e447a47a278a08c7bf/docs/campagne/planetes-vivantes-20261210/README.md"'));
   const actions = html.match(/<button\b[^>]*data-dev-recent-launch=[^>]*>/g) ?? [];
   assert.ok(actions.length >= 5);
   assert.ok(actions.every(button => /\bdisabled=""/.test(button)));
@@ -103,13 +107,14 @@ test("branch checkpoints only expose pinned GitHub changes and never create a pl
   }
   assert.deepEqual(development.filterDevDevelopmentWorkstreams("Trophées V282").map(item => item.id), ["trophies-v282"]);
   assert.deepEqual(development.filterDevDevelopmentWorkstreams("", "session"), []);
-  for (const [query, id, pr] of [["reconnaissance orbite", "planetary-v1", 322], ["FPS affût", "fps-native-v1", 323]]) {
+  for (const [query, id, pr, composedRecentIds] of [["reconnaissance orbite", "planetary-v1", 322, ["planetary-reconnaissance"]], ["FPS affût", "fps-native-v1", 323, []]]) {
     const matches = development.filterDevDevelopmentWorkstreams(query);
     assert.deepEqual(matches.map(item => item.id), [id]);
     assert.equal(matches[0].pullRequest, pr);
     assert.equal(matches[0].status, "draft");
     assert.match(matches[0].scope, /n’appartient pas au candidat consulté/);
-    assert.equal(recent.filterDevRecentAdditions(query).length, 0);
+    // The pinned checkpoint keeps its historical state; the composed catalogue now includes PR322.
+    assert.deepEqual(recent.filterDevRecentAdditions(query).map(item => item.id), composedRecentIds);
   }
   assert.equal(development.DEV_WORKSTREAM_REVIEW.catalogueCommit, "534ca152eb6f1a067e9d03fe0c24c110b846577e");
   const composedHeads = {

@@ -7,6 +7,8 @@ import { runInNewContext } from "node:vm";
 import { build } from "esbuild";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const visualRevisions = JSON.parse(await readFile(root +
+  "production/phg-mimicry-arsenal-20261210/v280/art/compiled-revisions.json", "utf8")).revisions;
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const bundle = await build({ stdin: { contents: source.replace("export default function HuntCanvas", "function HuntCanvas") + `
   export {makeGameState, playerMelee, updatePlayerMeleeCombat, playerWeapon, updateProjectiles, fireHostileProjectile,
@@ -71,12 +73,49 @@ function assertKitOwner(entry, kit, assets = assetsById) {
   assert.equal(current.revisionOf, master.id);
   assert.equal(master.revisionOf, null);
 }
-const deliveredModels = [...new Map(m.MODULAR_WEAPON_KITS.map(kit => {
-  const entry = m.PRODUCED_ARSENAL.find(candidate => candidate.id === kit.modelId);
+const plain = value => JSON.parse(JSON.stringify(value));
+function modelForDeliveredKit(kit, entries = m.PRODUCED_ARSENAL, assets = m.PRODUCED_ARSENAL_ASSETS) {
+  const entry = entries.find(candidate => candidate.id === kit.modelId);
   assert.ok(entry, `${kit.id}: every modular view must retain its actual catalogue model`);
-  assertKitOwner(entry, kit);
+  assertKitOwner(entry, kit, new Map(assets.map(asset => [asset.id, asset])));
+  if (!entry.visuals.some(visual => visual.id === kit.visualId)) {
+    // V280 keeps the delivered War Club model and original PNG, but selects a
+    // revised complete view. Admit only the exact existing revision receipt;
+    // every kit/model still enters all real collision scenarios below.
+    const revision = visualRevisions.find(row => row.modelId === entry.id && row.previousAssetId === kit.visualId);
+    assert.ok(revision, `${kit.id}: an inactive modular view requires its exact admitted revision`);
+    assert.ok(revision.baseEntry.visuals.some(visual => visual.assetId === kit.visualId), `${kit.id}: prior ownership`);
+    assert.ok(assets.some(asset => asset.id === kit.visualId), `${kit.id}: original native asset remains available`);
+    assert.deepEqual(plain(entry.binding), revision.baseEntry.binding, `${kit.id}: durable gameplay family`);
+    assert.equal(entry.defaultAssetId, revision.asset.id, `${kit.id}: admitted replacement is selected`);
+    const current = entry.visuals.find(visual => visual.id === revision.asset.id);
+    assert.ok(current, `${kit.id}: exact replacement view is owned`);
+    const { role, state, ...asset } = plain(current);
+    assert.equal(role, "main"); assert.equal(state, "default");
+    assert.equal(asset.revisionOf, kit.visualId, `${kit.id}: exact source lineage`);
+    assert.deepEqual(asset, revision.asset, `${kit.id}: all admitted source bytes and registration metadata`);
+  }
+  return entry;
+}
+const deliveredModels = [...new Map(m.MODULAR_WEAPON_KITS.map(kit => {
+  const entry = modelForDeliveredKit(kit);
   return [entry.id, entry];
 })).values()];
+
+test("revised modular models keep their collision coverage and reject missing ownership or a false source lineage", () => {
+  const kit = m.MODULAR_WEAPON_KITS.find(row => row.modelId === "war-club-phg");
+  assert.ok(kit); assert.ok(deliveredModels.some(entry => entry.id === kit.modelId));
+  for (const mutate of [entry => { entry.visuals = []; }, entry => { entry.defaultAssetId = kit.visualId; },
+    entry => { entry.binding.id = "rifle"; }, entry => { entry.visuals[0].revisionOf = "unrelated-source"; },
+    entry => { entry.visuals[0].sha256 = "0".repeat(64); },
+    entry => { entry.visuals[0].registration.longSideRigPx += 1; }]) {
+    const entry = plain(modelForDeliveredKit(kit)); mutate(entry);
+    assert.throws(() => modelForDeliveredKit(kit, [entry]), assert.AssertionError);
+  }
+  assert.throws(() => modelForDeliveredKit({ ...kit, visualId: "unadmitted-view" }), assert.AssertionError);
+  assert.throws(() => modelForDeliveredKit(kit, m.PRODUCED_ARSENAL,
+    m.PRODUCED_ARSENAL_ASSETS.filter(asset => asset.id !== kit.visualId)), assert.AssertionError);
+});
 
 function fixture(weaponId, modelId) {
   const save = m.defaultSave("2026-12-07T12:00:00.000Z"), mission = m.MISSION_BY_ID["jungle-vey"];

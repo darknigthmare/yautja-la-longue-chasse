@@ -1,0 +1,30 @@
+✔ Jotun's accepted grounded cone uses actual visible 3D contacts, native costs and frozen model metadata (5.382096ms)
+✔ Jotun refuses airborne, jammed and busy activations before paying or heating; a removed mask does not disable its physical wave (1.328138ms)
+✔ Jotun's heat and cooldown persist through a slot change, reject overheating and cool only during simulation (9.014569ms)
+✔ Feral targeting marks only its two nearest visible signatures and never fabricates damage or a projectile (6.726176ms)
+✔ targeting requires a worn working mask and keeps immutable observed positions until their bounded expiry (11.67503ms)
+✔ the shield pays activation once and absorbs only hits with a real frontal attacker direction (0.894606ms)
+✔ shield overload spends only the available energy and collapses; switching and expiry also end the real guard (2.779931ms)
+✔ the independent arm requires its shoulder cannon, pays its own cost and exports the native temporary assistance (10.773536ms)
+✔ Witch deployment creates one physical scout, pays once and refuses repeated F without restoring stock or spending again (1.837223ms)
+✔ a recon pulse has real visible frozen observations and cannot tag a target through a wall (8.034465ms)
+✔ electronic recon rejects initial mask loss or jamming, and an actual link loss stops pulses before finite deactivation (5.891331ms)
+✔ Witch recall consumes its deployed unit; pause, switching and another deployment never create a third unit (14.571498ms)
+✔ Falconer returns physically with the battery it actually has and never recharges at the hunter (14.490365ms)
+✔ recon launch and point commands obey real geometry, range and reserve before any resource changes (4.678237ms)
+✔ a moving scout cannot cross a newly introduced wall or recover remotely through it (5.660344ms)
+✔ death cancels assistance and leaves a finite physical scout without observing or refunding costs (1.86805ms)
+✔ unknown and mismatched visual identities cannot acquire a Jotun wave or an invented recon model (0.394223ms)
+✔ support equipment keeps its genuine wristblade melee fallback instead of inventing damaging shield, arm or drone attacks (9.3074ms)
+✔ patrol validates its complete lateral route and link envelope before accepting the order (1.759376ms)
+✔ overlapping targeting and drone marks never fall back to the hidden actor's current position (10.228786ms)
+✔ real thrown, ballistic and technique contacts keep their frozen model and category after selecting another weapon (9.081269ms)
+✔ more than 32 real targeting and recon observations evict their mirrored marks without revealing live hidden positions (17.779102ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 723.653605

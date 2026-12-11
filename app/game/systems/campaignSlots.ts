@@ -15,6 +15,7 @@ import { heritageClaimOfCampaignV152, heritageMaskLabelV152, heritageTestamentOf
 import { createHardcoreStateV155, hardcoreDeathRecordedV155, hardcoreStatusV155, type HardcoreStatusV155 } from "./hardcoreV155";
 import { blackGodSacrificedV162, blackGodStatusV162, type BlackGodStatusV162 } from "./blackGodV162";
 import { lifePathRetiredV1 } from "./lifePathsV1";
+import { successionSourceGateV6, successionReadoutV6, type SuccessionReadoutV6 } from "./successionV6";
 import type { EnforcerPursuitPersistenceV5, EnforcerPursuitRunV5 } from "./enforcerPursuitV5";
 import { ARCHIVE_TRANSFER_JOURNAL_KEY, archiveTransferPending } from "./archiveTransferGuard";
 import { applyArchiveTransaction, withArchiveTransferLock, type ArchiveStorage, type ArchiveReplacement } from "./archiveTransaction";
@@ -46,6 +47,8 @@ interface SlotDocument {
   format: "yautja-campaign-slot"; version: 1; id: CampaignSlotId; revision: number;
   ownerCreatedAt: string; label: string; nextAutoIndex: 1 | 2;
   lastCheckpointId: CampaignCheckpointId; checkpoints: Checkpoint[];
+  /** Receipts survive replacement of this slot's hunter. They grant no goods. */
+  inheritedTestamentsV6?: string[];
 }
 export interface CampaignSlotSummary {
   id: CampaignSlotId; status: "empty" | "ready" | "blocked"; revision: number;
@@ -73,7 +76,24 @@ export interface CampaignHeritageOfferV152 {
   slotId: CampaignSlotId; testamentId: string; hunterName: string; maskLabel: string; weaponLabel: string;
   /** Déjà reçu par une partie (emplacement connu, ou campagne de travail non attribuée). */
   claimed: boolean; claimedBySlotId: CampaignSlotId | null;
+  /** A seal alone does not close the living hunter's career. */
+  eligible: boolean; reason: string; sourceRevision: number; sourceOwnerCreatedAt: string; sourceUpdatedAt: string;
 }
+export interface CampaignSuccessionPreviewV6 {
+  readonly targetSlotId: CampaignSlotId; readonly sourceSlotId: CampaignSlotId;
+  readonly sourceOwnerCreatedAt: string; readonly sourceRevision: number; readonly sourceUpdatedAt: string;
+  readonly heirName: string; readonly originId: string | null;
+  readonly options: Readonly<CampaignCreationOptionsV155>; readonly readout: SuccessionReadoutV6;
+}
+export interface CampaignSuccessionPreparationV6 {
+  ok: boolean; failure: CampaignSlotFailure | null; message: string; preview: CampaignSuccessionPreviewV6 | null;
+}
+// Review is read-only. Only this object, in this storage session, can confirm
+// these exact source bytes and this exact new hunter. A copied JSON is no token.
+const successionPlansV6 = new WeakMap<CampaignSuccessionPreviewV6, {
+  storage: ArchiveStorage; preimage: Map<string, string | null>; previewJson: string;
+  document: SlotDocument; serialized: string; historicalKeys: string[];
+}>();
 export interface CampaignSlotResult {
   ok: boolean; failure: CampaignSlotFailure | null; message: string; catalog: CampaignSlotCatalog;
   save: SaveGame | null; slotId: CampaignSlotId | null; checkpoint: CampaignCheckpointSummary | null;
@@ -103,7 +123,7 @@ export interface CampaignSlotImportRuntime {
 // An import confirmation is ephemeral, bound to this storage object and exact
 // read-only preimages. JSON or a copied preview cannot grant a write capability.
 const campaignImportPlans = new WeakMap<CampaignSlotImportPreview, {
-  storage: ArchiveStorage; serialized: string; preimage: Map<string, string | null>;
+  storage: ArchiveStorage; serialized: string; preimage: Map<string, string | null>; historicalKeys?: string[];
 }>();
 const SLOT_PREFIX = "yautja-long-hunt.campaign-slot.";
 // A single setItem commits all 12 references and their full snapshots together.
@@ -144,6 +164,11 @@ function parseSlot(raw: string, id: CampaignSlotId): SlotDocument {
     typeof v.label !== "string" || v.label.length > 80 || ![1, 2].includes(v.nextAutoIndex as number) ||
     !Array.isArray(v.checkpoints) || !v.checkpoints.length || v.checkpoints.length > 12) fail("invalid-slot", "Le registre de cette partie est invalide.");
   const source = v as unknown as SlotDocument;
+  if (source.inheritedTestamentsV6 !== undefined && (!Array.isArray(source.inheritedTestamentsV6) ||
+      source.inheritedTestamentsV6.length > 4096 || new Set(source.inheritedTestamentsV6).size !== source.inheritedTestamentsV6.length ||
+      !source.inheritedTestamentsV6.every(claim => typeof claim === 'string' && claim.startsWith('testament:') &&
+        claim.length <= 160 && iso(claim.slice('testament:'.length)))))
+    fail("invalid-slot", "Le registre des legs reçus par cette partie est illisible. Il reste protégé.");
   const ids = new Set<string>();
   const checkpoints = source.checkpoints.map(c => {
     if (!record(c) || !["manual", "auto"].includes(c.kind) || !Number.isInteger(c.index) || c.index < 1 ||
@@ -255,15 +280,104 @@ function guardedSet(storage: ArchiveStorage, key: string, value: string, before:
   if (stored !== value) fail("save-conflict", "Une autre session a remplacé l’écriture. Aucune réussite n’est annoncée.");
 }
 function persistSlot(storage: ArchiveStorage, doc: SlotDocument, before: string | null): void {
-  const key = campaignSlotStorageKey(doc.id), serialized = JSON.stringify(doc);
+  const key = campaignSlotStorageKey(doc.id);
+  const previous = before === null ? null : parseSlot(before, doc.id);
+  const backup = before === null ? null : storage.getItem(key + ".backup");
+  const recovered = backup === null ? null : parseSlot(backup, doc.id);
+  const received = inheritedSlotTestamentsV6(doc, previous, recovered);
+  const serialized = JSON.stringify({ ...doc, ...(received.length ? { inheritedTestamentsV6: received } : {}) });
   parseSlot(serialized, doc.id);
-  if (before !== null) {
-    parseSlot(before, doc.id);
-    const backup = storage.getItem(key + ".backup");
-    if (backup !== null) parseSlot(backup, doc.id); // preserve malformed/future recovery bytes
-    guardedSet(storage, key + ".backup", before, backup);
+  if (previous !== null) {
+    // Both copies retain the monotone claim set, even if the primary later
+    // becomes unreadable and the player explicitly restores its backup.
+    const preserved = received.length ? JSON.stringify({ ...previous, inheritedTestamentsV6: received }) : before!;
+    guardedSet(storage, key + ".backup", preserved, backup);
   }
   guardedSet(storage, key, serialized, before);
+}
+function inheritedSlotTestamentsV6(...documents: (SlotDocument | null)[]): string[] {
+  const claims = new Set<string>();
+  for (const doc of documents) {
+    if (!doc) continue;
+    for (const id of doc.inheritedTestamentsV6 ?? []) claims.add(id);
+    for (const checkpoint of doc.checkpoints) {
+      const id = heritageClaimOfCampaignV152(checkpoint.archive.campaign);
+      if (id) claims.add(id);
+    }
+  }
+  if (claims.size > 4096) fail("protected-save", "Le registre de transmission est plein ; ses reçus restent conservés.");
+  return [...claims].sort();
+}
+/** LocalStorage can enumerate the immutable rescue archives produced by the
+ * existing replacement/recovery services. Older minimal storage adapters have
+ * no such namespace; current slot receipts still protect their replacements. */
+function historicalSuccessionKeysV6(storage: ArchiveStorage): string[] {
+  const indexed = storage as ArchiveStorage & { readonly length?: number; key?: (index: number) => string | null };
+  if (typeof indexed.key !== 'function' || typeof indexed.length !== 'number') return [];
+  if (!Number.isSafeInteger(indexed.length) || indexed.length < 0 || indexed.length > 10000)
+    fail("protected-save", "L’inventaire des archives de secours ne peut pas être vérifié.");
+  const keys: string[] = [];
+  for (let index = 0; index < indexed.length; index++) {
+    const key = indexed.key(index);
+    if (key && /^yautja-long-hunt\.campaign-slot\.(?:[1-5]\.replaced\.|workspace-recovery\.|legacy\.)/.test(key)) keys.push(key);
+  }
+  return [...new Set(keys)].sort();
+}
+function historicalSuccessionClaimsV6(storage: ArchiveStorage) {
+  const keys = historicalSuccessionKeysV6(storage), preimage = new Map<string, string | null>();
+  const claims = new Map<string, CampaignSlotId | null>();
+  const addClaim = (campaign: unknown, slot: CampaignSlotId | null) => {
+    const claim = heritageClaimOfCampaignV152(campaign);
+    if (claim) {
+      if (!claim.startsWith('testament:') || claim.length > 160 || !iso(claim.slice('testament:'.length)))
+        fail("protected-save", "Un reçu d’héritage conservé est illisible. Son archive reste protégée.");
+      claims.set(claim, slot);
+    }
+  };
+  for (const key of keys) {
+    const raw = storage.getItem(key); preimage.set(key, raw);
+    if (raw === null) fail("save-conflict", "Une archive de secours a disparu pendant sa lecture.");
+    let value: unknown; try { value = JSON.parse(raw); } catch { fail("protected-save", "Une archive de secours de lignée est illisible. Aucune nouvelle transmission autorisée."); }
+    if (record(value) && typeof value.version === 'number' && value.version > 1)
+      fail("future-version", "Une archive de secours plus récente peut réserver ce legs. Elle reste protégée.");
+    if (!record(value) || value.version !== 1) fail("protected-save", "Le registre d’une ancienne transmission est illisible.");
+    const replaced = key.match(/^yautja-long-hunt\.campaign-slot\.([1-5])\.replaced\.(.+)$/);
+    if (replaced) {
+      const slot = Number(replaced[1]) as CampaignSlotId;
+      if (value.format !== 'yautja-replaced-campaign' || !record(value.slot)) fail("protected-save", "L’ancienne partie remplacée ne peut pas être relue.");
+      const document = parseSlot(JSON.stringify(value.slot), slot);
+      if (encodeURIComponent(document.ownerCreatedAt) !== replaced[2]) fail("owner-conflict", "L’ancienne partie ne correspond pas à son archive de secours.");
+      for (const claim of inheritedSlotTestamentsV6(document)) claims.set(claim, slot);
+      const latest = checkArchive(JSON.stringify(value.latest));
+      if (latest.campaign.createdAt !== document.ownerCreatedAt) fail("owner-conflict", "La dernière chronique conservée a un autre propriétaire.");
+      addClaim(latest.campaign, slot);
+    } else {
+      const isLegacy = key.startsWith(SLOT_PREFIX + 'legacy.');
+      if (value.format !== (isLegacy ? 'yautja-legacy-slot-source' : 'yautja-protected-workspace') ||
+          !Array.isArray(value.original) || value.original.length > 24)
+        fail("protected-save", "Une copie de récupération ne peut pas confirmer ses anciens reçus.");
+      for (const entry of value.original) {
+        if (!record(entry) || typeof entry.key !== 'string' || (entry.raw !== null && typeof entry.raw !== 'string'))
+          fail("protected-save", "Une entrée du secours est illisible.");
+        if (typeof entry.raw !== 'string') continue;
+        // A recovery archive intentionally contains damaged bytes. A readable
+        // claim still reserves its legacy; no claim is invented from broken JSON.
+        let nested: unknown; try { nested = JSON.parse(entry.raw); } catch { continue; }
+        const sourceSlot = entry.key.match(/^yautja-long-hunt\.campaign-slot\.([1-5])(?:\.backup)?$/);
+        if (sourceSlot && record(nested)) {
+          if (typeof nested.version === 'number' && nested.version > CAMPAIGN_SLOT_VERSION) fail("future-version", "Une partie future est conservée dans ce secours.");
+          const document = parseSlot(entry.raw, Number(sourceSlot[1]) as CampaignSlotId);
+          for (const claim of inheritedSlotTestamentsV6(document)) claims.set(claim, document.id);
+        } else if (entry.key === SAVE_STORAGE_KEY || entry.key === SAVE_STORAGE_KEY + '.backup') {
+          if (record(nested) && typeof nested.version === 'number' && nested.version > SAVE_VERSION) fail("future-version", "Une campagne future est conservée dans ce secours.");
+          addClaim(nested, null);
+        }
+      }
+    }
+  }
+  if (JSON.stringify(historicalSuccessionKeysV6(storage)) !== JSON.stringify(keys) || [...preimage].some(([key, raw]) => storage.getItem(key) !== raw))
+    fail("save-conflict", "L’inventaire des secours a changé pendant sa lecture.");
+  return { keys, preimage, claims };
 }
 function snapshotWorking(storage: ArchiveStorage): { archive: CompleteArchive; rawCampaign: string | null; preimage: Map<string, string | null> } {
   const current = readWorkingCampaign(storage);
@@ -329,8 +443,10 @@ function checkpoint(archive: CompleteArchive, kind: "manual" | "auto", index: nu
 }
 function initialDocument(id: CampaignSlotId, archive: CompleteArchive, name: string, location: CampaignResumeLocation): SlotDocument {
   const first = checkpoint(archive, "auto", 1, location);
+  const claim = heritageClaimOfCampaignV152(archive.campaign);
   return { format: "yautja-campaign-slot", version: 1, id, revision: 1, ownerCreatedAt: archive.campaign.createdAt,
-    label: name.trim().slice(0, 80) || `Partie ${id}`, nextAutoIndex: 2, lastCheckpointId: first.id, checkpoints: [first] };
+    label: name.trim().slice(0, 80) || `Partie ${id}`, nextAutoIndex: 2, lastCheckpointId: first.id, checkpoints: [first],
+    ...(claim ? { inheritedTestamentsV6: [claim] } : {}) };
 }
 /** Export time/build labels describe the envelope, not a changed campaign. All game data stays in the comparison. */
 function archiveProgressJson(archive: CompleteArchive): string {
@@ -442,6 +558,21 @@ function inspectCampaignImport(data: ArchiveStorage, id: CampaignSlotId, seriali
   if (catalog.status !== "ready" || catalog.workspaceRecoveryAvailable)
     fail(catalog.failure ?? "recovery-required", "Les archives doivent être disponibles sans récupération en attente avant l’import.");
   if (catalog.legacy === "available") fail("migration-required", "Conservez d’abord la campagne non attribuée dans un emplacement.");
+  let historicalKeys: string[] | undefined;
+  const incomingClaim = heritageClaimOfCampaignV152(parsed.save);
+  if (incomingClaim) {
+    const working = readWorkingCampaign(data).save;
+    const claimed = heritageClaimsV152(slotCampaignsV152(data, catalog, working, true), working);
+    const history = historicalSuccessionClaimsV6(data); historicalKeys = history.keys;
+    history.preimage.forEach((value, key) => preimage.set(key, value));
+    history.claims.forEach((value, key) => claimed.set(key, value));
+    for (const key of [SAVE_STORAGE_KEY, SAVE_STORAGE_KEY + '.backup']) {
+      const raw = preimage.get(key); if (raw == null) continue;
+      const old = parseSaveImport(raw).save, claim = heritageClaimOfCampaignV152(old);
+      if (claim) claimed.set(claim, null);
+    }
+    if (claimed.has(incomingClaim)) fail("owner-conflict", "Ce legs a déjà été reçu sur cet appareil. L’import ne peut pas créer un second descendant de la même transmission.");
+  }
   const campaignRaw = JSON.stringify(parsed.save);
   const importWarnings: string[] = [];
   let shipForImport = preimage.get(SHIP_PROGRESSION_STORAGE_KEY) ?? null;
@@ -476,7 +607,7 @@ function inspectCampaignImport(data: ArchiveStorage, id: CampaignSlotId, seriali
   const document = initialDocument(id, archive, parsed.save.profile.hunterName, parsed.save.gameReserveV66 ? "game-reserve" : "deck");
   if ([...preimage].some(([key, raw]) => data.getItem(key) !== raw)) fail("save-conflict", "Les archives ont changé pendant la prévisualisation. Relisez le fichier.");
   requireAvailable(data);
-  return { parsed, document, preimage, warnings: [...importWarnings, ...captured.warnings] };
+  return { parsed, document, preimage, historicalKeys, warnings: [...importWarnings, ...captured.warnings] };
 }
 /** Read-only validation. No slot, active owner, story step or annex is written. */
 export function prepareCampaignSlotImport(id: CampaignSlotId, serialized: string, storage: ArchiveStorage | null = browserStorage()): CampaignSlotImportPreparation {
@@ -486,7 +617,7 @@ export function prepareCampaignSlotImport(id: CampaignSlotId, serialized: string
     const preview: CampaignSlotImportPreview = Object.freeze({ slotId: id, ownerCreatedAt: save.createdAt, hunterName: save.profile.hunterName,
       updatedAt: save.updatedAt, playTimeSeconds: save.profile.playTimeSeconds, resumeLocation: first.resumeLocation,
       sourceFormat: inspected.parsed.sourceFormat, hasActiveHunt: first.hasActiveHunt, warnings: Object.freeze([...inspected.warnings]) });
-    campaignImportPlans.set(preview, { storage, serialized, preimage: inspected.preimage });
+    campaignImportPlans.set(preview, { storage, serialized, preimage: inspected.preimage, historicalKeys: inspected.historicalKeys });
     return { ok: true, failure: null, message: "Fichier validé en lecture seule. Confirmez son archivage dans cet emplacement vide.", preview };
   } catch (error) { return { ok: false, failure: error instanceof Refusal ? error.failure : "read-failed", message: error instanceof Error ? error.message : "La lecture a échoué.", preview: null }; }
 }
@@ -520,6 +651,8 @@ export async function importCampaignSlot(preview: CampaignSlotImportPreview, sto
     if (runtime.isCurrent && !runtime.isCurrent()) fail("save-conflict", "Cette sélection de menu n’est plus active. Aucun import effectué.");
     const plan = campaignImportPlans.get(preview);
     if (!plan || plan.storage !== data) fail("save-conflict", "Cette prévisualisation n’appartient pas à cette session de stockage. Relisez le fichier.");
+    if (plan.historicalKeys && JSON.stringify(historicalSuccessionKeysV6(data)) !== JSON.stringify(plan.historicalKeys))
+      fail("save-conflict", "Les anciennes transmissions ont changé depuis l’aperçu. Relisez le fichier.");
     if ([...plan.preimage].some(([key, raw]) => data.getItem(key) !== raw)) fail("save-conflict", "Les archives ont changé depuis votre prévisualisation. Aucun import effectué ; relisez le fichier.");
     const inspected = inspectCampaignImport(data, preview.slotId, plan.serialized);
     if (inspected.document.ownerCreatedAt !== preview.ownerCreatedAt) fail("owner-conflict", "Le propriétaire du fichier a changé.");
@@ -559,11 +692,12 @@ export async function migrateLegacyCampaignSlot(storage: ArchiveStorage | null =
 }
 /** V152: the campaign that represents a slot now (working copy for the active slot, else its last checkpoint). */
 function slotCampaignsV152(storage: ArchiveStorage, catalog: CampaignSlotCatalog, working: SaveGame | null, includeBackups: boolean, reads?: ReadonlyMap<CampaignSlotId, SlotRead>) {
-  const result: { slotId: CampaignSlotId; latest: SaveGame | null; all: SaveGame[] }[] = [];
+  const result: { slotId: CampaignSlotId; latest: SaveGame | null; all: SaveGame[]; inheritedTestamentsV6: string[] }[] = [];
   for (const id of CAMPAIGN_SLOT_IDS) {
-    const all: SaveGame[] = []; let latest: SaveGame | null = null;
+    const all: SaveGame[] = []; const receiptDocuments: SlotDocument[] = []; let latest: SaveGame | null = null;
     const read = reads?.get(id) ?? readSlot(storage, id);
     if (read.document) {
+      receiptDocuments.push(read.document);
       all.push(...read.document.checkpoints.map(c => c.archive.campaign));
       latest = read.document.checkpoints.find(c => c.id === read.document!.lastCheckpointId)!.archive.campaign;
       if (catalog.activeSlotId === id && working && working.createdAt === read.document.ownerCreatedAt) { latest = working; all.push(working); }
@@ -573,16 +707,19 @@ function slotCampaignsV152(storage: ArchiveStorage, catalog: CampaignSlotCatalog
         fail("protected-save", "Une partie illisible peut contenir une réclamation de legs.");
       }
       const backup = storage.getItem(campaignSlotStorageKey(id) + ".backup");
-      if (backup !== null) all.push(...parseSlot(backup, id).checkpoints.map(c => c.archive.campaign));
-      if (read.recovery) all.push(...read.recovery.checkpoints.map(c => c.archive.campaign));
+      if (backup !== null) { const doc = parseSlot(backup, id); receiptDocuments.push(doc); all.push(...doc.checkpoints.map(c => c.archive.campaign)); }
+      if (read.recovery) { receiptDocuments.push(read.recovery); all.push(...read.recovery.checkpoints.map(c => c.archive.campaign)); }
     }
-    result.push({ slotId: id, latest, all });
+    result.push({ slotId: id, latest, all, inheritedTestamentsV6: inheritedSlotTestamentsV6(...receiptDocuments) });
   }
   return result;
 }
 function heritageClaimsV152(campaigns: ReturnType<typeof slotCampaignsV152>, working: SaveGame | null): Map<string, CampaignSlotId | null> {
   const claims = new Map<string, CampaignSlotId | null>();
-  for (const slot of campaigns) for (const campaign of slot.all) { const id = heritageClaimOfCampaignV152(campaign); if (id) claims.set(id, slot.slotId); }
+  for (const slot of campaigns) {
+    for (const id of slot.inheritedTestamentsV6) claims.set(id, slot.slotId);
+    for (const campaign of slot.all) { const id = heritageClaimOfCampaignV152(campaign); if (id) claims.set(id, slot.slotId); }
+  }
   const workingClaim = heritageClaimOfCampaignV152(working);
   if (workingClaim && !claims.has(workingClaim)) claims.set(workingClaim, null);
   return claims;
@@ -592,11 +729,24 @@ function heritageOffersV152(storage: ArchiveStorage, catalog: CampaignSlotCatalo
   try { campaigns = slotCampaignsV152(storage, catalog, working, true, reads); }
   catch { return []; }
   const claims = heritageClaimsV152(campaigns, working);
+  let historyRefusal = '';
+  try { historicalSuccessionClaimsV6(storage).claims.forEach((slotId, id) => claims.set(id, slotId)); }
+  catch (error) { historyRefusal = error instanceof Error ? error.message : 'Les anciennes transmissions ne peuvent pas être vérifiées.'; }
+  const workingBackup = storage.getItem(SAVE_STORAGE_KEY + ".backup");
+  if (workingBackup !== null) {
+    const parsed = parseSaveImport(workingBackup);
+    if (!parsed.save) return [];
+    const claim = heritageClaimOfCampaignV152(parsed.save); if (claim && !claims.has(claim)) claims.set(claim, null);
+  }
   return campaigns.flatMap(slot => {
     const testament = heritageTestamentOfCampaignV152(slot.latest);
+    const gate = slot.latest ? successionSourceGateV6(slot.latest) : null;
     return testament ? [{ slotId: slot.slotId, testamentId: testament.id, hunterName: testament.legend.hunterName,
       maskLabel: heritageMaskLabelV152(testament.maskId), weaponLabel: heritageWeaponLabelV152(testament.weaponId),
-      claimed: claims.has(testament.id), claimedBySlotId: claims.get(testament.id) ?? null }] : [];
+      claimed: claims.has(testament.id), claimedBySlotId: claims.get(testament.id) ?? null,
+      eligible: gate?.allowed === true && !historyRefusal, reason: historyRefusal || gate?.reason || "",
+      sourceRevision: catalog.slots[slot.slotId - 1].revision,
+      sourceOwnerCreatedAt: slot.latest!.createdAt, sourceUpdatedAt: slot.latest!.updatedAt }] : [];
   });
 }
 /** Accept the original Hardcore options argument and the later origin selection. */
@@ -610,14 +760,23 @@ function normalizeCampaignCreationV155(originOrOptions: unknown, options: Campai
   }
   return { originId: originOrOptions, options };
 }
-/** V152: create a new campaign in an empty slot that inherits the sealed legacy of another slot.
- * The legacy is read, never moved out of its source; a legacy already received anywhere is refused. */
-export async function createHeirCampaignSlot(id: CampaignSlotId, name: string, fromSlotId: CampaignSlotId, storage: ArchiveStorage | null = browserStorage(), originOrOptions: unknown = null, creationOptions: CampaignCreationOptionsV155 = {}): Promise<CampaignSlotResult> {
-  const { originId, options } = normalizeCampaignCreationV155(originOrOptions, creationOptions);
-  return mutation(storage, data => {
+/** Prepare a concrete successor without changing a slot or the working campaign. */
+export function prepareHeirCampaignSlotV6(id: CampaignSlotId, name: string, fromSlotId: CampaignSlotId,
+  storage: ArchiveStorage | null = browserStorage(), originOrOptions: unknown = null,
+  creationOptions: CampaignCreationOptionsV155 = {}): CampaignSuccessionPreparationV6 {
+  if (!storage) return { ok: false, failure: "storage-unavailable", message: "Le stockage local est indisponible.", preview: null };
+  try {
+    const data = storage;
+    requireAvailable(data);
     if (!slotIdValid(id) || !slotIdValid(fromSlotId) || id === fromSlotId) fail("invalid-slot", "Numéro de partie invalide.");
+    const keys = [...CAMPAIGN_SLOT_IDS.flatMap(slotId => [campaignSlotStorageKey(slotId), campaignSlotStorageKey(slotId) + ".backup"]),
+      ARCHIVE_TRANSFER_JOURNAL_KEY, SAVE_STORAGE_KEY, SAVE_STORAGE_KEY + ".backup", ACTIVE_HUNT_STORAGE_KEY,
+      SHIP_PROGRESSION_STORAGE_KEY, PIT_SAVE_STORAGE_KEY, PIT_REPLAY_STORAGE_KEY];
+    const preimage = new Map(keys.map(key => [key, data.getItem(key)]));
+    const history = historicalSuccessionClaimsV6(data);
+    history.preimage.forEach((value, key) => preimage.set(key, value));
     const catalog = loadCampaignSlots(data);
-    if (catalog.status !== "ready") fail(catalog.failure ?? "protected-save", "Le stockage courant est protégé.");
+    if (catalog.status !== "ready" || catalog.workspaceRecoveryAvailable) fail(catalog.failure ?? "recovery-required", "Le stockage courant doit être récupéré avant la transmission.");
     if (catalog.legacy === "available") fail("migration-required", "Conservez d’abord la partie existante dans un emplacement.");
     if (catalog.slots[id - 1].status !== "empty" || data.getItem(campaignSlotStorageKey(id)) !== null || data.getItem(campaignSlotStorageKey(id) + ".backup") !== null)
       fail("slot-occupied", "Cette partie est déjà occupée ; aucune donnée n’est remplacée.");
@@ -628,7 +787,23 @@ export async function createHeirCampaignSlot(id: CampaignSlotId, name: string, f
     const source = campaigns.find(slot => slot.slotId === fromSlotId)?.latest;
     const testament = heritageTestamentOfCampaignV152(source);
     if (!source || !testament) fail("empty-slot", "Cette partie n’a scellé aucun legs.");
+    const gate = successionSourceGateV6(source);
+    if (!gate.allowed) fail("protected-save", gate.reason);
+    for (const owner of new Set([source.createdAt, working?.createdAt].filter((value): value is string => !!value))) {
+      for (const key of [pitSaveStorageKey(owner), pitReplayStorageKey(owner)]) preimage.set(key, data.getItem(key));
+    }
     const claims = new Set(heritageClaimsV152(campaigns, working).keys());
+    for (const claim of history.claims.keys()) claims.add(claim);
+    // A readable primary cannot erase a claim or protection in its backup.
+    for (const key of [SAVE_STORAGE_KEY, SAVE_STORAGE_KEY + ".backup"]) {
+      const raw = preimage.get(key);
+      if (raw != null) {
+        const parsed = parseSaveImport(raw);
+        if (!parsed.save) fail(parsed.failure === "future-version" ? "future-version" : "protected-save", "Une copie de la campagne courante est protégée. Récupérez-la avant la transmission.");
+        const claim = heritageClaimOfCampaignV152(parsed.save); if (claim) claims.add(claim);
+      }
+    }
+    const { originId, options } = normalizeCampaignCreationV155(originOrOptions, creationOptions);
     let refusal = "";
     const doc = newCampaignDocument(id, name, catalog, originId, save => {
       const received = receiveHeritageV152(save, testament, claims, save.createdAt);
@@ -636,9 +811,59 @@ export async function createHeirCampaignSlot(id: CampaignSlotId, name: string, f
       return withCreationOptionsV155(received.save, options);
     });
     if (refusal) fail("owner-conflict", refusal);
-    persistSlot(data, doc, null);
-    return { slotId: id, checkpoint: doc.checkpoints[0] };
+    const preview: CampaignSuccessionPreviewV6 = {
+      targetSlotId: id, sourceSlotId: fromSlotId, sourceOwnerCreatedAt: source.createdAt,
+      sourceRevision: catalog.slots[fromSlotId - 1].revision, sourceUpdatedAt: source.updatedAt,
+      heirName: doc.checkpoints[0].archive.campaign.profile.hunterName,
+      originId: typeof originId === "string" ? originId : null,
+      options: { ...(options.hardcore === undefined ? {} : { hardcore: options.hardcore }),
+        ...(options.trainingBody === undefined ? {} : { trainingBody: options.trainingBody }) },
+      readout: successionReadoutV6(source),
+    };
+    if ([...preimage].some(([key, raw]) => data.getItem(key) !== raw))
+      fail("save-conflict", "Les archives ont changé pendant la préparation. Relisez le legs.");
+    const serialized = JSON.stringify(doc);
+    if (JSON.stringify(historicalSuccessionKeysV6(data)) !== JSON.stringify(history.keys))
+      fail("save-conflict", "Les archives de transmission ont changé pendant la préparation.");
+    successionPlansV6.set(preview, { storage, preimage, previewJson: JSON.stringify(preview), document: doc, serialized, historicalKeys: history.keys });
+    return { ok: true, failure: null, message: "Transmission préparée. La chronique source et la nouvelle identité restent à confirmer.", preview };
+  } catch (error) {
+    return { ok: false, failure: error instanceof Refusal ? error.failure : "read-failed",
+      message: error instanceof Error ? error.message : "La lecture du legs a échoué.", preview: null };
+  }
+}
+/** One confirmed slot write. On an uncertain readback, the same review can
+ * reconcile the exact document, never create a second heir or reapply honor. */
+export async function confirmHeirCampaignSlotV6(preview: CampaignSuccessionPreviewV6,
+  storage: ArchiveStorage | null = browserStorage(), runtime: { isCurrent?: () => boolean } = {}): Promise<CampaignSlotResult> {
+  const result = await mutation(storage, data => {
+    if (runtime.isCurrent && !runtime.isCurrent()) fail("save-conflict", "La session de menu a changé. Relisez le legs.");
+    const plan = successionPlansV6.get(preview);
+    if (!plan || plan.storage !== data || JSON.stringify(preview) !== plan.previewJson)
+      fail("save-conflict", "Cette revue ne correspond plus à la transmission préparée. Relisez le legs.");
+    if (JSON.stringify(historicalSuccessionKeysV6(data)) !== JSON.stringify(plan.historicalKeys))
+      fail("save-conflict", "Les anciennes transmissions ont changé depuis cette revue. Relisez le legs.");
+    const key = campaignSlotStorageKey(preview.targetSlotId);
+    const exactExisting = data.getItem(key) === plan.serialized;
+    if ([...plan.preimage].some(([entry, raw]) => data.getItem(entry) !== (entry === key && exactExisting ? plan.serialized : raw)))
+      fail("save-conflict", "Une campagne, un legs ou une annexe a changé depuis la revue. Aucun nouvel héritier créé ; relisez le legs.");
+    if (runtime.isCurrent && !runtime.isCurrent()) fail("save-conflict", "La confirmation n’appartient plus au menu courant.");
+    // The full preimage proves the same validated closure and claim set. Only
+    // the exact already-written target is accepted when reconciling a retry.
+    if (!exactExisting) persistSlot(data, plan.document, null);
+    return { slotId: preview.targetSlotId, checkpoint: plan.document.checkpoints[0] };
   });
+  return result.ok ? { ...result, message: `Héritier conservé dans la partie ${result.slotId}. La chronique du précédent chasseur demeure dans sa partie d’origine.` } : result;
+}
+/** Historic callers retain their signature and use the same closure and
+ * concurrency checks. The player-facing menu prepares and reviews separately. */
+export async function createHeirCampaignSlot(id: CampaignSlotId, name: string, fromSlotId: CampaignSlotId,
+  storage: ArchiveStorage | null = browserStorage(), originOrOptions: unknown = null,
+  creationOptions: CampaignCreationOptionsV155 = {}): Promise<CampaignSlotResult> {
+  const prepared = prepareHeirCampaignSlotV6(id, name, fromSlotId, storage, originOrOptions, creationOptions);
+  if (!prepared.ok || !prepared.preview) return { ok: false, failure: prepared.failure, message: prepared.message,
+    catalog: loadCampaignSlots(storage), save: null, slotId: null, checkpoint: null };
+  return confirmHeirCampaignSlotV6(prepared.preview, storage);
 }
 /** Creation never replaces an occupied slot and does not activate it implicitly. */
 export async function createCampaignSlot(id: CampaignSlotId, name = "", storage: ArchiveStorage | null = browserStorage(), originOrOptions: unknown = null, creationOptions: CampaignCreationOptionsV155 = {}): Promise<CampaignSlotResult> {
@@ -718,7 +943,10 @@ export async function replaceCampaignSlot(id: CampaignSlotId, name: string,
       const active=catalog.slots[catalog.activeSlotId-1];
       replaceCheckpoint(data,active.id,{kind:"auto",expectedRevision:active.revision},sourcePreimage);
     }
-    const next = {...newCampaignDocument(id,name,catalog,options.originId ?? null,save => withCreationOptionsV155(save,{trainingBody:options.trainingBody})),revision:old.revision+1};
+    const received = inheritedSlotTestamentsV6(preserved, backup === null ? null : parseSlot(backup, id));
+    if (received.length) preserved = { ...preserved, inheritedTestamentsV6: received };
+    const next = {...newCampaignDocument(id,name,catalog,options.originId ?? null,save => withCreationOptionsV155(save,{trainingBody:options.trainingBody})),revision:old.revision+1,
+      ...(received.length ? { inheritedTestamentsV6: received } : {})};
     const desired = next.checkpoints[0].archive;
     const plan = prepareCompleteArchiveImport(desired,data);
     rejectFutureTargets(plan.replacements,desired.campaign.createdAt);

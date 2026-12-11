@@ -10,7 +10,7 @@ import { mainMenuModeAccessV81, mainMenuBrowserShipContextV81, type MainMenuGame
 import type { ChronicleAccessContext } from './systems/clanChronicle';
 import {ARCHIVE_TRANSFER_JOURNAL_KEY} from './systems/archiveTransferGuard';
 import {withArchiveTransferLock} from './systems/archiveTransaction';
-import {activateCampaignCheckpoint,continueCampaignSlot,createCampaignSlot,createHeirCampaignSlot,replaceCampaignSlot,recoverCampaignWorkspace,recoverAsNewCampaignSlot,loadCampaignSlots,migrateLegacyCampaignSlot,recoverCampaignSlot,prepareCampaignSlotImport,importCampaignSlot,CAMPAIGN_SLOT_IDS,type CampaignSlotCatalog,type CampaignSlotId,type CampaignCheckpointId,type CampaignResumeLocation,type CampaignSlotResult} from './systems/campaignSlots';
+import {activateCampaignCheckpoint,continueCampaignSlot,createCampaignSlot,createHeirCampaignSlot,prepareHeirCampaignSlotV6,confirmHeirCampaignSlotV6,replaceCampaignSlot,recoverCampaignWorkspace,recoverAsNewCampaignSlot,loadCampaignSlots,migrateLegacyCampaignSlot,recoverCampaignSlot,prepareCampaignSlotImport,importCampaignSlot,CAMPAIGN_SLOT_IDS,type CampaignSlotCatalog,type CampaignSlotId,type CampaignCheckpointId,type CampaignResumeLocation,type CampaignSlotResult} from './systems/campaignSlots';
 const Mausoleum=lazy(()=>import("./Mausoleum"));
 const BonusModes=lazy(()=>import('./MainMenuBonusModesV81'));
 const ClanWarPanelV85=lazy(()=>import('./ClanWarPanelV85'));
@@ -79,6 +79,15 @@ export default function CampaignFrontEnd({SessionComponent}:{SessionComponent:Co
  if(entry)return <SessionComponent key={entry.token} entry={entry} onMainMenu={showMenu} />;
  const menuGeneration=generation.current;
  return <CampaignMainMenu catalog={catalog} busy={busy} message={message} onRefresh={refresh} initialEntry={menuEntry}
+  onPrepareSuccession={(id,name,fromSlotId,originId,options)=>{if(!validId(id)||!validId(fromSlotId)||operation.current||!alive.current||generation.current!==menuGeneration)return{ok:false,failure:'save-conflict',message:'Cette session de menu a changé. Relisez le legs.',preview:null};return prepareHeirCampaignSlotV6(id,name,fromSlotId,undefined,originId,options);}}
+  onConfirmSuccession={preview=>{if(operation.current||!alive.current||generation.current!==menuGeneration)return;setMenuEntry({section:'campaign',action:'new'});void run(async isCurrent=>{
+   const created=await confirmHeirCampaignSlotV6(preview,undefined,{isCurrent});
+   if(!created.ok||!created.checkpoint)return created;
+   if(!isCurrent())return{...created,ok:false,failure:'save-conflict',message:`L’héritier est conservé dans la partie ${created.slotId}. Revenez au menu pour le reprendre.`};
+   const slot=created.catalog.slots.find(item=>item.id===created.slotId)!;
+   const activated=await activateCampaignCheckpoint(slot.id,created.checkpoint.id,{expectedRevision:slot.revision});
+   return activated.ok?activated:{...activated,message:`L’héritier est déjà conservé dans la partie ${slot.id}, mais son ouverture n’est pas confirmée. Ouvrez « Charger une partie », choisissez la partie ${slot.id}, puis son premier point de reprise. ${activated.message}`};
+  },true);}}
   onPrepareImport={(id,serialized)=>{if(!validId(id)||operation.current||!alive.current||generation.current!==menuGeneration)return{ok:false,failure:'save-conflict',message:'Cette session de menu a changé. Revenez au menu et relisez le fichier.',preview:null};return prepareCampaignSlotImport(id,serialized);}}
   onImport={preview=>{if(operation.current||!alive.current||generation.current!==menuGeneration)return;void run(isCurrent=>importCampaignSlot(preview,undefined,{isCurrent,
    readEnforcerResume:async(persistence,active)=>(await import('./HuntCanvas')).isRestorableEnforcerPursuitV5(persistence,active)}),false);}}

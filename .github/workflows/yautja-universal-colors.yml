@@ -15,6 +15,8 @@ on:
       - 'scripts/qa-pit-personal-appearance.mjs'
       - 'scripts/audit-yautja-color-coverage.mjs'
       - 'production/yautja-colors-20261207/*.json'
+      - 'production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json'
+      - 'production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json'
       - 'production/yautja-colors-continuation-20261207/**'
       - 'public/**/*.json'
       - 'public/assets/user-variants/**'
@@ -47,6 +49,8 @@ on:
       - 'scripts/qa-pit-personal-appearance.mjs'
       - 'scripts/audit-yautja-color-coverage.mjs'
       - 'production/yautja-colors-20261207/*.json'
+      - 'production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json'
+      - 'production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json'
       - 'production/yautja-colors-continuation-20261207/**'
       - 'public/**/*.json'
       - 'public/assets/user-variants/**'
@@ -142,6 +146,8 @@ jobs:
             /public/game/customisation/biomasks/legacy/biomask-avp2010-serpent-alien-avp-2010-precommande/
             /public/game/customisation/biomasks/legacy/biomask-avp2010-stalker-demi-masque-avp-2010/
             /production/yautja-colors-20261207/*.json
+            /production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json
+            /production/phg-mimicry-arsenal-20261211/v285/pigments/coverage.json
             /production/yautja-colors-continuation-20261207/**/*.json
             /production/yautja-colors-continuation-20261207/expanded-universe/
             /production/yautja-colors-continuation-20261207/phg/
@@ -161,7 +167,9 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/yautja-color-sampler"
           "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m pip install --disable-pip-version-check Pillow==13.0.0 numpy==2.3.5
       - name: Verify that all arsenal pigments still match their native PNGs
-        run: '"$RUNNER_TEMP/yautja-color-sampler/bin/python" scripts/build-yautja-arsenal-colors.py --check'
+        run: |
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m unittest discover -s tests -p test_yautja_arsenal_colors.py -v
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" scripts/build-yautja-arsenal-colors.py --check
       - name: Verify small coloured details and every checked-out modular source
         run: |
           "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m unittest discover -s tests -p test_yautja_extended_pigments.py -v

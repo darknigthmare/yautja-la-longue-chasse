@@ -1,0 +1,9 @@
+
+/workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/tests/yautja-arsenal-colors.test.mjs
+  190:27  warning  '_chromatics' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  190:52  warning  '_pigments' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  190:73  warning  '_preset' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  191:23  warning  '_local' is assigned a value but never used       @typescript-eslint/no-unused-vars
+
+✖ 4 problems (0 errors, 4 warnings)
+

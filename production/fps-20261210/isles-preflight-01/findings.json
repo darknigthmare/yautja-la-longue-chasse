@@ -1,0 +1,36 @@
+{
+  "status": "BLOCKED_TERRAIN_AIM",
+  "scope": "Post-run inspection of the exploratory raw state; original report preserved unchanged.",
+  "evidence": {
+    "report": "isles-fps.json",
+    "camera": {
+      "x": 49,
+      "y": 1.9549999999999998,
+      "z": 55,
+      "yaw": 0,
+      "pitch": -0.6716666666666671
+    },
+    "aimPoint": {
+      "x": 49,
+      "y": -47.8283194715645,
+      "z": 117.62284808591946
+    },
+    "projection": {
+      "x": 550,
+      "y": 380.000000000001,
+      "visible": true
+    },
+    "livePlasma": [
+      {
+        "x": 49,
+        "y": -2.124139000348743,
+        "z": 59.42391039762967,
+        "vx": 0,
+        "vy": -13.896556001394973,
+        "vz": 17.695641590518647
+      }
+    ]
+  },
+  "finding": "The manual ray projects onto the reticle but continues below the level road; the observed plasma projectile also has negative ground-relative height. The original weak assertion established manual direction only, not terrain collision.",
+  "action": "Root informed; future harness requires actual ground intersection before qualification."
+}

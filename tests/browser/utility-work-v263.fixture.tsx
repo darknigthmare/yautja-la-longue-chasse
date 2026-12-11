@@ -8,9 +8,16 @@ import { TRAVERSAL_CHECKPOINT_KEY_V236, type TraversalCheckpointV236 } from '../
 import type { SaveGame } from '../../app/game/types';
 
 const prefix = 'qa-utility-work-v263.';
-const disk = { getItem: (key: string) => localStorage.getItem(prefix + key),
+const namespaceKeys = () => Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index))
+  .filter((key): key is string => key !== null && key.startsWith(prefix)).map(key => key.slice(prefix.length));
+const disk: Storage = {
+  get length() { return namespaceKeys().length; },
+  key: (index: number) => namespaceKeys()[index] ?? null,
+  clear: () => { for (const key of namespaceKeys()) localStorage.removeItem(prefix + key); },
+  getItem: (key: string) => localStorage.getItem(prefix + key),
   setItem: (key: string, value: string) => localStorage.setItem(prefix + key, value),
-  removeItem: (key: string) => localStorage.removeItem(prefix + key) };
+  removeItem: (key: string) => localStorage.removeItem(prefix + key),
+};
 type WriterMode = 'native' | 'refuse' | 'uncertain';
 interface Seed { save: SaveGame; checkpoint: TraversalCheckpointV236 }
 function Fixture({ seed }: { seed: Seed }) {

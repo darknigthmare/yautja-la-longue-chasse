@@ -40,7 +40,7 @@ export default function RecentAdditionsPanel({ onSelect, disabled, filters, onFi
         <span className={styles.badge} data-access={item.access}>{DEV_RECENT_ACCESS_LABELS[item.access]}</span>
         <h4>{item.title}</h4><p className={styles.summary}>{item.summary}</p>
         <details><summary>Parcours et limites de cet accès</summary><ol>{item.steps.map(step => <li key={step}>{step}</li>)}</ol><p className={styles.scope}>{item.scope}</p>
-          <a className={styles.source} href={`https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${DEV_WORKSTREAM_REVIEW.catalogueCommit}/${item.source}`} target="_blank" rel="noreferrer">Lire le suivi du chantier <span className={styles.srOnly}>(nouvel onglet)</span>↗</a>
+          <a className={styles.source} href={`https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${item.sourceCommit ?? DEV_WORKSTREAM_REVIEW.catalogueCommit}/${item.source}`} target="_blank" rel="noreferrer">Lire le suivi du chantier <span className={styles.srOnly}>(nouvel onglet)</span>↗</a>
         </details>
         {"destinationId" in item.action ? <button className={styles.action} type="button" disabled={disabled}
           data-dev-recent-launch={item.action.destinationId} onClick={() => "destinationId" in item.action && onSelect(item.action.destinationId)}>{item.action.label}<span aria-hidden="true">↗</span></button>

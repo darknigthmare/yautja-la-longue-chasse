@@ -1,0 +1,402 @@
+{
+  "recordedAtUtc": "2026-12-10T23:29:02.614770+00:00",
+  "baseCommit": "a7fc0084ca74bf8974ec9629da40019b8034bb28",
+  "scope": "Frozen changed game sources and atelier fixture/assets during the final browser recipe. This records bytes, not an artistic fidelity certification.",
+  "files": [
+    {
+      "path": "app/game/ChromaticSurfaceV113.tsx",
+      "bytes": 4259,
+      "sha256": "f2e6cdbd2eeab70e90a8556a270f27ba85a2d433020b8c486a068fd987749eeb"
+    },
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "bytes": 1138731,
+      "sha256": "8ff04b94c0171fafc0db934038689defdd27ef44660a86b42deb26c12fb7e373"
+    },
+    {
+      "path": "app/game/HunterDreadAdornmentV264.tsx",
+      "bytes": 1383,
+      "sha256": "b9f17b16ddea4a5efe575e5c2fa164764a8e69c64bad450d56058e5aa0b1c6e4"
+    },
+    {
+      "path": "app/game/HunterFaceLayer.tsx",
+      "bytes": 8148,
+      "sha256": "80a0bdf05af0bb4f496d7598dc5fd2a2a69466f9868056c51770a9c645891c88"
+    },
+    {
+      "path": "app/game/HunterLookBasics.module.css",
+      "bytes": 11613,
+      "sha256": "abd6aef9bbe39b227bd25fbe4361c031b6bba8b78b0b6d535539b39d02438a5c"
+    },
+    {
+      "path": "app/game/HunterLookBasics.tsx",
+      "bytes": 26759,
+      "sha256": "a0b409c67d6eb8ef567df003ed2123721f2b4c4d7bc873539b94bcd0f24484fd"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "bytes": 83953,
+      "sha256": "4d489a65cec092de921158448804ca84a942826e90fb7282c7dd583a4f0f7504"
+    },
+    {
+      "path": "app/game/HunterWorkshopHairV264.tsx",
+      "bytes": 2883,
+      "sha256": "413dcf11a5917f378f27ed118537a5f4b83ff28adaa17033ed9bff82c1a3f1a7"
+    },
+    {
+      "path": "app/game/HunterWorkshopInspectionV264.tsx",
+      "bytes": 7621,
+      "sha256": "c15dc61b1b63ec3e84dd238e1054bfb40af184daaa294672b09b8a9a14210f0c"
+    },
+    {
+      "path": "app/game/ReserveHuntCommandV1.module.css",
+      "bytes": 48793,
+      "sha256": "4b0531c4509d5ceb7ade3969e670c57605abcfc2a21a0c302d326428c8163a84"
+    },
+    {
+      "path": "app/game/ReserveHuntCommandV1.tsx",
+      "bytes": 53562,
+      "sha256": "d24e04f097c18fa059c67ec6e92345f0826649bdcc1c923f6b7097250f9be9fb"
+    },
+    {
+      "path": "app/game/ReserveHuntDeploymentSceneV1.module.css",
+      "bytes": 9193,
+      "sha256": "21409abc1d7752888f04d7c99fc9bf7eb77a031ca02f16fa9542c8df5c0a85a4"
+    },
+    {
+      "path": "app/game/ReserveHuntDeploymentSceneV1.tsx",
+      "bytes": 33819,
+      "sha256": "bb29b7fdcd8b58241836b89fd8f91dd181462a0f2f3626fc07bcf7b9b7fa2298"
+    },
+    {
+      "path": "app/game/ReserveHuntFieldV2.module.css",
+      "bytes": 40812,
+      "sha256": "00450983377ccd45ec1b5ec064da1d0915f311f2aa4617d7725a3d97221649d5"
+    },
+    {
+      "path": "app/game/ReserveHuntFieldV2.tsx",
+      "bytes": 111496,
+      "sha256": "546c3596cf630e5833da933a476140bc6f63909851c4bbd0546367000c80563a"
+    },
+    {
+      "path": "app/game/UserHunterPaintedSurfaceV251.tsx",
+      "bytes": 4195,
+      "sha256": "231d5b971d79fc24a24d59e9e87b582c1adb84cb088d2c0ab9241e9abeecb2f0"
+    },
+    {
+      "path": "app/game/data/producedBodyStudies.json",
+      "bytes": 52384,
+      "sha256": "5375e61b346032e9a82a31f1dbb0956d09a5158b733f6e2b84a47dbc879aa791"
+    },
+    {
+      "path": "app/game/data/userHunterVariants.json",
+      "bytes": 1496301,
+      "sha256": "aaf7c4756dfc21827b4f2c43cc0bb25f6949a005e5d4d87b13152d8cb6e5620e"
+    },
+    {
+      "path": "app/game/facialCanvasV267.ts",
+      "bytes": 5659,
+      "sha256": "2c1922465e72957c0be0f022be4f3e47ed336ecda28691f5ff2e2497ae62254c"
+    },
+    {
+      "path": "app/game/facialPerformanceV267.ts",
+      "bytes": 10221,
+      "sha256": "0d997739988f830863ec11a75505859c1788bff8be6c506a344bde66a976482e"
+    },
+    {
+      "path": "app/game/homeworldTraversalAvatarV246.ts",
+      "bytes": 35192,
+      "sha256": "2916a031205176b3e2195779121f8725be5f027baf93227c63a2a183642f8fe4"
+    },
+    {
+      "path": "app/game/hunterBiomaskAnatomyV264.ts",
+      "bytes": 3620,
+      "sha256": "b56b03e0cd29f80e2c0e9544c629261ed6c2dae3ba2ff574b4b336a663b6c093"
+    },
+    {
+      "path": "app/game/hunterBodyIdentityV253.ts",
+      "bytes": 1990,
+      "sha256": "3a7f95d7a364799515af623531e2231bb3c4ba852247a2b38ce443adea313208"
+    },
+    {
+      "path": "app/game/hunterChromaticCanvasV113.ts",
+      "bytes": 10343,
+      "sha256": "e10a03c740319b59f9af095b5dfa2161c7c7f466331e80b1bf15f2b7ee3f2408"
+    },
+    {
+      "path": "app/game/hunterCustomizationV180.ts",
+      "bytes": 8389,
+      "sha256": "7bded799f3098abdb33299d1b28609227527c38647258046b70f871e11721d9d"
+    },
+    {
+      "path": "app/game/hunterDreadAdornmentsV264.ts",
+      "bytes": 3542,
+      "sha256": "c434cb10d74dc595fa67867d318b585bd0f805bff80b1e8805cd7d180f73f297"
+    },
+    {
+      "path": "app/game/hunterDreadColorsV145.ts",
+      "bytes": 4464,
+      "sha256": "047eecf6310347c9d81126cd86f4ed655581334a3c936d9f5336bf3f21c13c82"
+    },
+    {
+      "path": "app/game/hunterDreadPigmentsV264.ts",
+      "bytes": 357,
+      "sha256": "e7d1b06cc0a5cc4e13772162fb9e0606913161af7b9420e32fb725ae4fc44646"
+    },
+    {
+      "path": "app/game/hunterDreadStylesV264.ts",
+      "bytes": 2845,
+      "sha256": "a79c5da30316ab64cfee009cf191d7b99fcf0da89452d470184681327acc6bd1"
+    },
+    {
+      "path": "app/game/hunterDreadsV63.ts",
+      "bytes": 11893,
+      "sha256": "4035f7f752a47c10c73bdab6368866889e0995a523fe1663084a51bde5e46bc7"
+    },
+    {
+      "path": "app/game/hunterFaceAnatomyV264.ts",
+      "bytes": 2744,
+      "sha256": "9529d45e865e3794ed574805dc062f2f7b13b954ecaaf0076ef326b076f482f3"
+    },
+    {
+      "path": "app/game/hunterFaceDecorations.ts",
+      "bytes": 4362,
+      "sha256": "0c1e20031d1f55a25973e7be81ebd7656c443bd6346a6ed6baf6afa877208cad"
+    },
+    {
+      "path": "app/game/hunterLookAppearance.ts",
+      "bytes": 2979,
+      "sha256": "d5db1413455b3bdd02e9a2aeba8e1edd314647b4f2dc980d18147f0542140f73"
+    },
+    {
+      "path": "app/game/hunterLookOptions.ts",
+      "bytes": 5420,
+      "sha256": "ea545abfee694040f48a2a45e61c96ee0d244407faa84ccffcf69969b1f1466a"
+    },
+    {
+      "path": "app/game/hunterMorphologyProfilesV249.ts",
+      "bytes": 3470,
+      "sha256": "82b27904746cc68d148a5ad69212ecb2cc3799e929038f5aa26bc87cd52ac31a"
+    },
+    {
+      "path": "app/game/hunterNativeColorCanvas.ts",
+      "bytes": 8215,
+      "sha256": "062ff5bbadca6ee1aef8debfa66dd53f0a2c07104f21533eee3a54784ef48f90"
+    },
+    {
+      "path": "app/game/hunterPieceZonesV148.ts",
+      "bytes": 11925,
+      "sha256": "e59b7097ec1b0419a531f1b0ee8b12d27da9249ef5eed637c28ce1f471becc61"
+    },
+    {
+      "path": "app/game/hunterSkinPigmentV264.ts",
+      "bytes": 1209,
+      "sha256": "810e3a96a0034e918f4fa6cfc62d8015ec12f22f86c26b2e569ac976bf5f9722"
+    },
+    {
+      "path": "app/game/hunterSkinTones.ts",
+      "bytes": 4200,
+      "sha256": "ce6af68185b0ac609340c9bfb685fcbb65aa5ea31a8bc357205f4d6c4e8e312d"
+    },
+    {
+      "path": "app/game/hunterVisuals.ts",
+      "bytes": 19816,
+      "sha256": "97321fa72b3841a803bc49ff33d1c9e48614a6ef72e4a3f9ac1eadc32d6c1491"
+    },
+    {
+      "path": "app/game/hunterWorkshopV264.ts",
+      "bytes": 3093,
+      "sha256": "59bd7065c68d115835118178977c81fd50e3514c151e30a8c702f7fd7d17db4b"
+    },
+    {
+      "path": "app/game/hunterWorldMorphologyV1.ts",
+      "bytes": 3871,
+      "sha256": "d026d749785796831b14210d4dbff33222a58d078333474954183ed28a4eabb3"
+    },
+    {
+      "path": "app/game/isles/islesHunterPresentationV269.ts",
+      "bytes": 21462,
+      "sha256": "0b9061ed186bb7b7dd1cf4c71ab14716f86114e1e4a4e77fc3d02563163220ed"
+    },
+    {
+      "path": "app/game/pitPersonalFighterArt.ts",
+      "bytes": 15934,
+      "sha256": "27538e50e3b5a8ad75ead3e448bd0f5024b4b66d62d847ee914ffbb3332d4913"
+    },
+    {
+      "path": "app/game/pitPersonalFighterRenderingV147.ts",
+      "bytes": 22389,
+      "sha256": "245feedcb3feb51ca92bb64f851080a9faaf1420268b601e140323a3105f92c6"
+    },
+    {
+      "path": "app/game/save.ts",
+      "bytes": 187331,
+      "sha256": "da368f3b5eccb806321ae07316a2cc9cdb15ab8970d16a0b291bf8ca2a433b48"
+    },
+    {
+      "path": "app/game/systems/companionWardrobeV21.ts",
+      "bytes": 7410,
+      "sha256": "67094095c007f91a6b153947a05c4b95ab6bcd65cd27bfcfe19e6fcc20dae893"
+    },
+    {
+      "path": "app/game/systems/reserveHuntCatalogueV1.ts",
+      "bytes": 11420,
+      "sha256": "e4e6d986df28947eb487c6dce901d165e11eeee07a11f651e4a8057a87d91dc9"
+    },
+    {
+      "path": "app/game/systems/reserveHuntDeploymentV1.ts",
+      "bytes": 11364,
+      "sha256": "d6de7bd0e6b476410ab0f917bc729d98d6e946151872be468f9962868918a10f"
+    },
+    {
+      "path": "app/game/systems/reserveHuntExpanseV3.ts",
+      "bytes": 12188,
+      "sha256": "eb05e64c4fa5e2d2e97c795327a54f854dae808a853714e115be253c939bcd4c"
+    },
+    {
+      "path": "app/game/systems/reserveHuntHabitatWorldsV2.ts",
+      "bytes": 11709,
+      "sha256": "4bc913b40e477ad1e6bc92c75004dba661b111b5a5578dba50f1fc512f524227"
+    },
+    {
+      "path": "app/game/systems/reserveHuntOrbitalShotV3.ts",
+      "bytes": 1683,
+      "sha256": "d96818ddf3134bcd009c1a32432069a8374b637bdb15f6b2345325efb87ae13a"
+    },
+    {
+      "path": "app/game/systems/reserveHuntSimulationV2.ts",
+      "bytes": 60818,
+      "sha256": "23e944218ee39a677b440404d4e65ad61e0051617dba10751f4a7f4a38846ab4"
+    },
+    {
+      "path": "app/game/systems/reserveHuntV1.ts",
+      "bytes": 48938,
+      "sha256": "372b2e756b88966a2b6584349dd2232c787242879ba96d6ee9eb6052db9f509c"
+    },
+    {
+      "path": "app/game/systems/reserveHuntVisualScaleV3.ts",
+      "bytes": 1077,
+      "sha256": "25cd1f7cec54cc92a247c277f60cd7472f913eca1c9955dc9bb56be914fc2b6e"
+    },
+    {
+      "path": "app/game/systems/reserveHuntWorldsV2.ts",
+      "bytes": 52537,
+      "sha256": "825f51e0000a264d4966993b65511eee2fb210bc882838c2fd9d00ab8da5410f"
+    },
+    {
+      "path": "app/game/types.ts",
+      "bytes": 43019,
+      "sha256": "57e9b66a6fd38cac526a21b28b890f11d5a22cd5321586cfe1513bdeddb133b8"
+    },
+    {
+      "path": "app/game/userHunterColors.ts",
+      "bytes": 7256,
+      "sha256": "7787bf15f6dcbb29caca5371d381230964dec10a86b65300653cf112ac785104"
+    },
+    {
+      "path": "app/game/userHunterFaceCanvasV264.ts",
+      "bytes": 1988,
+      "sha256": "253dc2c1b975448de79c562722cb842e6077a242ca9fa43f72459b1dabb1e07e"
+    },
+    {
+      "path": "app/game/userHunterPartCanvasV251.ts",
+      "bytes": 7033,
+      "sha256": "c43e29e63c5757de9328f80027a989070fe0201a645f06b901c372ce58915f0e"
+    },
+    {
+      "path": "app/game/userHunterVariants.ts",
+      "bytes": 34573,
+      "sha256": "dc482b5af807fd56e38bb43d0dc53c0e25f41a47ad770abb24e9760bd66a1acc"
+    },
+    {
+      "path": "public/assets/produced-bodies/classic-balanced-workshop-rear-v264.png",
+      "bytes": 2046774,
+      "sha256": "2693fb9c4899a6fa70c1a4df872ee6fff27421c506e2b00b69673e66a1532f9b"
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-balanced-workshop-rear-v264.png",
+      "bytes": 2119922,
+      "sha256": "dad0da7801f3d29ae9691b77dba6a369dc356e8582f0199ee1aa22c8a44b263b"
+    },
+    {
+      "path": "public/assets/produced-bodies/feral-balanced-workshop-rear-v264.png",
+      "bytes": 2128518,
+      "sha256": "ffa7d7502cb3e0405db30a316a1b662a57c4b7ce4df76b46059bde49fccd9aed"
+    },
+    {
+      "path": "public/assets/produced-bodies/hornhead-balanced-workshop-rear-v264.png",
+      "bytes": 1712364,
+      "sha256": "f46efd79ff7f4120006549c83aa44d4bbb0eb4ea1e3a604cc752ddc5a7c4c847"
+    },
+    {
+      "path": "public/assets/produced-bodies/huntress-balanced-workshop-rear-v264.png",
+      "bytes": 1865860,
+      "sha256": "f120e5d17e88dc5705e961a76913c39d2fa68a2535dfcedb38fbf62efc0ab24b"
+    },
+    {
+      "path": "public/assets/produced-bodies/spiked-balanced-workshop-rear-v264.png",
+      "bytes": 1936985,
+      "sha256": "b3a82924ef7a31d1c8613ece87353bcb483596d7bbef2f16d9cecd6f1c554d37"
+    },
+    {
+      "path": "public/assets/produced-bodies/super-balanced-workshop-rear-v264.png",
+      "bytes": 2096536,
+      "sha256": "6f4cc751b38a0576784a47a5e6cc0e50ddd966172fe14891eb78c77e2e2f215a"
+    },
+    {
+      "path": "public/assets/produced-bodies/upgraded-balanced-workshop-rear-v264.png",
+      "bytes": 2181565,
+      "sha256": "596a389ff694d2242d301093a6a237d564e302d6cc6644b05126814c3a49d569"
+    },
+    {
+      "path": "public/assets/produced-bodies/young-balanced-workshop-rear-v264.png",
+      "bytes": 1887296,
+      "sha256": "1412d5746c0c83ca054ff1e073ccfd17d586c8d281f8816b1cd9d4b2ad96c704"
+    },
+    {
+      "path": "public/assets/user-variants/observations-spiked-tail/head-front-v264.png",
+      "bytes": 2436984,
+      "sha256": "ff32adf61606fc5e543485d6ea9cc6b5de41437d72f9cd53d3401b6aaf7cb8dc"
+    },
+    {
+      "path": "public/assets/user-variants/observations-upgraded/head.png",
+      "bytes": 174666,
+      "sha256": "e8308db34a3e3d9230eeaa29cfe1fc7533a68f06cac3bae045564e5dba960602"
+    },
+    {
+      "path": "public/assets/workshop-v264/clan-wrap.png",
+      "bytes": 319157,
+      "sha256": "2941cf2243277a2319ae6b7417996433b28ebf6341c1acfdc4480e10c45275b6"
+    },
+    {
+      "path": "public/assets/workshop-v264/ring-bone.png",
+      "bytes": 280598,
+      "sha256": "fd8350645cb69d1fccf7ae4e8ad658797013c771e5b14d3c1bab8906de0f7204"
+    },
+    {
+      "path": "public/assets/workshop-v264/ring-bronze.png",
+      "bytes": 458661,
+      "sha256": "284832b42b9f249fd398335dc89dd055632bb6785dcfd8b5df0ed43f01bee5eb"
+    },
+    {
+      "path": "public/assets/workshop-v264/tooth-charm.png",
+      "bytes": 187632,
+      "sha256": "66e3e759c6a07c6983631b697ede4e942d6cf90b4f615c42f6abaa7e38018f76"
+    },
+    {
+      "path": "scripts/qa-hunter-workshop-v264.mjs",
+      "bytes": 13636,
+      "sha256": "37f5842ce64adb7b3041b1167fff1c70acf67012c3476280b387b5e44fe6f4f2"
+    },
+    {
+      "path": "tests/browser/hunter-workshop-v264.fixture.tsx",
+      "bytes": 1557,
+      "sha256": "446d4886c4bc69a49c679971eb86fbfbf379ef81a6501199e50718e695b00cc6"
+    },
+    {
+      "path": "tests/hunter-workshop-v264.test.mjs",
+      "bytes": 7632,
+      "sha256": "dfd02406f3d77ff9ac08786dcef3feb5c8c1c45cd3a37c263491443f3c5f03fb"
+    }
+  ]
+}

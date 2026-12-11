@@ -185,6 +185,8 @@ export type HunterMorphologyProfileIdV185 =
 export type HunterBodyBuildIdV180 = "lean" | "balanced" | "powerful" | "colossal";
 export type HunterDreadAdornmentIdV180 = "none" | "bronze-rings" | "bone-bands" | "trophy-ties" | "clan-wraps";
 export type HunterFaceMandiblesIdV180 = "natural" | "scarred" | "broken-tusk" | "asymmetric";
+/** Cosmetic tooth shapes deform the selected head's own pixels; they grant no combat stats. */
+export type HunterFaceTusksIdV264 = "natural" | "long" | "hooked" | "broken-left" | "broken-right";
 export type HunterFaceEyesIdV180 = "natural" | "clouded" | "scarred";
 export type HunterBackpackIdV180 = "none" | "field-pack" | "trophy-frame" | "caster-rack" | "survival-pack";
 export type HunterBackArmorIdV180 = "none" | "spine-plates" | "ceremonial" | "reinforced" | "bone";
@@ -306,14 +308,18 @@ export type DreadStyleId =
   | "elder"
   | "temple"
   | "feral"
-  | "huntress";
+  | "huntress"
+  | "thick"
+  | "thin"
+  | "swept"
+  | "crest";
 
-export type DreadTintId = "obsidian" | "umber" | "ashen";
+export type DreadTintId = "obsidian" | "umber" | "ashen" | "copper" | "bone" | "moss" | "blue-black";
 
 /** The preserved V3 head is an original clan design, not a named film likeness. */
 export type HunterHeadStyleId = "reference" | "legacy-clan";
 
-export type ArmorTintId = "gunmetal" | "bronze" | "obsidian";
+export type ArmorTintId = "gunmetal" | "bronze" | "obsidian" | "crimson" | "rust" | "bone" | "jade";
 
 export type LaserColorId = "crimson" | "electric" | "amber" | "violet" | "cyan";
 
@@ -366,6 +372,7 @@ export interface HunterAppearance {
   bodyBuildIdV180?: HunterBodyBuildIdV180;
   dreadAdornmentIdV180?: HunterDreadAdornmentIdV180;
   faceMandiblesIdV180?: HunterFaceMandiblesIdV180;
+  faceTusksIdV264?: HunterFaceTusksIdV264;
   faceEyesIdV180?: HunterFaceEyesIdV180;
   backpackIdV180?: HunterBackpackIdV180;
   backArmorIdV180?: HunterBackArmorIdV180;
@@ -691,6 +698,8 @@ export interface TrophyClaim {
 }
 
 export interface MissionResult {
+  /** Physical fauna observed in one regional expedition, including surviving wounds. */
+  planetaryEncounterReportV3?: import("./systems/planetaryFaunaV3").PlanetaryEncounterReportV3;
   /** Unique hostiles which really raised an alert on a custom ship boarding. Zero
    * means no raised alerts recorded, NOT a proof of an unseen or pacifist run. */
   boardingHostileAlertsV2?: number;
@@ -881,6 +890,12 @@ export interface GameSettings {
 }
 
 export interface SaveGame {
+  /** Active-play astronomy. Legacy campaigns begin at zero without offline catch-up. */
+  planetaryClockV1?: import("./systems/planetaryClockV1").PlanetaryClockV1;
+  /** Reconnaissance owns its own scene receipts, never campaign hunt rewards. */
+  planetaryExpeditionsV1?: import("./systems/planetaryJournalV2").PlanetaryExpeditionJournalV2;
+  /** Sealed, owned field supplies transported to regional camps; never native ammunition. */
+  planetaryCampCargoV1?: import("./systems/planetaryCampCargoV1").PlanetaryCampCargoV1;
   /** Life careers use existing justice, cadets and war proofs; absent on legacy saves. */
   lifePathsV1?: import("./systems/lifePathsV1").LifePathsStateV1 | null;
   /** Individual apprentices and replayed training, separate from a ship berth. */

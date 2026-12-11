@@ -1,0 +1,41 @@
+{
+  "baseCommit": "6b7c9e086bc4a9c1dd83f3aea992f59bb3eddf63",
+  "before": {
+    "files": 6769,
+    "bytes": 2761967211
+  },
+  "after": {
+    "files": 6781,
+    "bytes": 2762094978,
+    "sha256": "471e6f8b47d4777f6673d42c906c47256abb419f2f00787fc358ed768efb99e7"
+  },
+  "added": [
+    "app/game/WarpPrototypeLeadSceneV9.module.css",
+    "app/game/WarpPrototypeLeadSceneV9.tsx",
+    "app/game/systems/warpPrototypeLeadCampaignV9.ts",
+    "app/game/systems/warpPrototypeLeadV9.ts",
+    "scripts/qa-warp-prototype-v9.mjs",
+    "tests/browser/warp-prototype-v9.fixture.tsx",
+    "tests/chronology-deceased-v9.test.mjs",
+    "tests/helpers/warp-contract-admission-20261203.mjs",
+    "tests/helpers/warp-prototype-campaign-v9.mjs",
+    "tests/warp-prototype-campaign-v9.test.mjs",
+    "tests/warp-prototype-lead-v9.test.mjs",
+    "tests/warp-prototype-wiring-v9.test.mjs"
+  ],
+  "removed": [],
+  "changed": [
+    ".github/workflows/life-paths-v3.yml",
+    "app/game/CompanionResidencePanel.tsx",
+    "app/game/GalacticChronologyPanelV1.tsx",
+    "app/game/GameClient.tsx",
+    "app/game/WarpEpochsPanelV165.tsx",
+    "app/game/save.ts",
+    "app/game/systems/historicalCompanionDeadlinesV13.ts",
+    "app/game/systems/historicalDepartureV1.ts",
+    "app/game/systems/temporalDepartureWarningV1.ts",
+    "app/game/systems/warpEpochsV165.ts",
+    "scripts/runtime-v113-inputs.json"
+  ],
+  "nativeAssetChanges": []
+}

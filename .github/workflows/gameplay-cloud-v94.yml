@@ -3,7 +3,7 @@ name: V94 campaign routes and bounded cloud transport
 on:
   pull_request:
     branches: [main]
-    paths: ['app/**', 'tests/**', 'scripts/**', 'package*.json', '.github/workflows/gameplay-cloud-v94.yml']
+    paths: ['app/**', 'tests/**', 'scripts/**', 'public/game/assets/v284/hunt-trophy-art/**', 'package*.json', '.github/workflows/gameplay-cloud-v94.yml']
   workflow_dispatch:
 
 permissions:
@@ -41,10 +41,14 @@ jobs:
             /docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx
             /public/game/ui/v112/
             /public/game/assets/v112/discovery/
+            /public/game/assets/v284/hunt-trophy-art/
             /public/**/manifest.json
             /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
             /public/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png
             /public/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png
+            /public/game/sprites/v7/enemies/humanoid-badblood/bad-blood-duelist-sheet.png
+            /public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
@@ -126,6 +130,20 @@ jobs:
           tests/hunt-anatomy-native-v282.test.mjs
           tests/hunt-anatomy-ui-v282.test.mjs
           tests/trophy-conservation-presentation-v271.test.mjs
+      - name: Exercise V283 source fragments, suspended bodies and real jungle checkpoints
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/hunt-corpse-source-fragments-v283.test.mjs
+          tests/hunt-corpse-source-fallback-v283.test.mjs
+          tests/hunt-suspended-source-v283.test.mjs
+          tests/hunt-rite-checkpoint-v283.test.mjs
+      - name: Exercise V284 generated trophy art and registered work contacts
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/hunt-trophy-sprite-art-v284.test.mjs
+          tests/hunt-corpse-source-work-points-v284.test.mjs
       - name: Cloud account, archive, controller and response bounds (offline fixtures)
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test --test-reporter=spec tests/cloud*.test.mjs

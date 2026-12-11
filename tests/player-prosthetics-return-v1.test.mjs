@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -107,6 +108,8 @@ test("stabilization and actual free treatment update the same return without del
 const source = readFileSync(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
 const ast = ts.createSourceFile("GameClient.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 function nativeCallback(name, environment) {
+  attachGameClientPlanetaryWriteV1(environment);
+
   let declaration;
   function visit(node) {
     if ((ts.isVariableDeclaration(node) || ts.isFunctionDeclaration(node)) && node.name?.getText(ast) === name) declaration = node;

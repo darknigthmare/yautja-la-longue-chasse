@@ -1,0 +1,361 @@
+{
+  "receipt": {
+    "sourceCommit": "359cec2608c572e363d158f4eb7e42177fb87166",
+    "startedAt": "2026-12-11T11:56:56.875Z",
+    "finishedAt": "2026-12-11T11:57:03.393Z",
+    "command": [
+      "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+      "scripts/snapshot-runtime-v113.mjs",
+      "--write",
+      "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json"
+    ],
+    "officialGenerator": "scripts/snapshot-runtime-v113.mjs",
+    "exitCode": 0,
+    "path": "outputs/qa-asset-raccords-20261120/runtime-inputs.candidate.json",
+    "protectedInventories": [
+      {
+        "path": "docs/qa/current-integration-20261103/runtime-inputs.json",
+        "bytes": 630955,
+        "sha256": "82f1b95b3e074bb33006b52dc70ab615c3f8b9d536b586810bf04a2666cf6372"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "bytes": 1301654,
+        "sha256": "7c2f121ebdc19fc09a9d30dfc44be26194aad4e276c2e99772454b3fb1d33f32"
+      }
+    ],
+    "committedInventoryUnchanged": true,
+    "workflowRunId": "48769284473",
+    "workflowRunAttempt": "1",
+    "schemaVersion": 1,
+    "status": "CANDIDATE_GENERATED_NOT_ADMITTED",
+    "admission": "pending-independent-review",
+    "runtimeFiles": 6717,
+    "runtimeBytes": 2761302077,
+    "bytes": 1301654,
+    "sha256": "779c42cba2c86d9c86953841108795ae075d47d725ede61b4ba756c879b4166c",
+    "gitBlob": "6857a09036712e6fdcff28fc0310cce57bdb9c7d",
+    "completeInventoryInArtifact": true,
+    "admittedInventorySelfReference": false
+  },
+  "jobs": [
+    {
+      "id": 149929045845,
+      "name": "Equipment continuity, physical support bindings and native browser evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48769284473,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout the exact source head",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Materialize exact official current inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install the unchanged dependency lock without lifecycle scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Materialize only available V19 pairs and native adjacent-suite imagery",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Prepare exact GameClient resources without claiming a browser pass",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Prepare only the physical support images resolved by current production exports",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Fingerprint the current source before qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Generate Next types and check the whole application",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Strict lint of changed presentation, registry, test and QA sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Execute current parent rendering, real selectors and adjacent regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Materialize exact DLC inputs and every declared native PIT pack",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Build the actual Next production application",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Smoke the compiled Next HTTP server and required resources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Verify real Next delivery of the City and Jungle gauntlet sources",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Play the real GameClient equipment continuity journeys",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Render actual rigid support plans and record flexible binding metadata separately",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Replay the original 2026-11-20 regression recipe on its unchanged historical baseline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Fingerprint final source and reject tracked changes from verification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Preserve raw receipts, dated historical regression failures and original captures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Post Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41
+        },
+        {
+          "name": "Post Checkout the exact source head",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43
+        }
+      ]
+    },
+    {
+      "id": 149929046651,
+      "name": "Official current runtime candidate and required inventory check",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 48769284473,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout the exact source head and bounded current inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Node 22",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Materialize exact official paths and preserve historical public bytes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install the unchanged dependency lock without lifecycle scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check bounded candidate receipts and input scope before production",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check merged optics, voices, carcass transport and physical signatures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Hydrate the exact current V19 pairs and original batch before the official snapshot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Generate the candidate only through the official V113 program",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Reproduce the candidate and fingerprint the exact current source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "State the generation-only qualification boundary",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Preserve the official bytes, generator receipt and materialization pins",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Require the committed current inventory to match the official generator",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 13
+        },
+        {
+          "name": "Post Node 22",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 25
+        },
+        {
+          "name": "Post Checkout the exact source head and bounded current inputs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16519172776,
+      "name": "asset-raccords-native-359cec2608c572e363d158f4eb7e42177fb87166",
+      "size_in_bytes": 15402798,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16519172776",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16519172776/zip",
+      "expired": false,
+      "created_at": "2026-12-11T11:55:50Z",
+      "expires_at": "2027-01-10T11:55:48Z",
+      "updated_at": "2026-12-11T11:55:50Z",
+      "digest": "sha256:800b30654030d569a06d83cb1392a8534a15cf0453f4e2d2043d27448cf84b6c",
+      "workflow_run": {
+        "id": 48769284473,
+        "repository_id": 1305104232,
+        "head_repository_id": 1305104232,
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "head_sha": "359cec2608c572e363d158f4eb7e42177fb87166"
+      }
+    },
+    {
+      "id": 16517943608,
+      "name": "asset-raccords-runtime-359cec2608c572e363d158f4eb7e42177fb87166",
+      "size_in_bytes": 1312256,
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16517943608",
+      "archive_download_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/artifacts/16517943608/zip",
+      "expired": false,
+      "created_at": "2026-12-11T11:57:12Z",
+      "expires_at": "2027-01-10T11:57:11Z",
+      "updated_at": "2026-12-11T11:57:12Z",
+      "digest": "sha256:9917cb9a1729f6357514aa62b10fcc0d2adb5ea1a0d1cc7332708fe52f0c93ed",
+      "workflow_run": {
+        "id": 48769284473,
+        "repository_id": 1305104232,
+        "head_repository_id": 1305104232,
+        "head_branch": "feature/planetes-vivantes-suite-20261210",
+        "head_sha": "359cec2608c572e363d158f4eb7e42177fb87166"
+      }
+    }
+  ],
+  "observedAt": "2026-12-11T12:05:27.107Z",
+  "log": {
+    "path": "second-producer-job.log.gz",
+    "rawBytes": 56643,
+    "rawSHA256": "b11015b1dfd43cbe92e93801ccf15c081acced136d9b2a85b89f26e9903797fa",
+    "gzipBytes": 15811,
+    "gzipSHA256": "c1d246894c894e028edf7767f65d3437ec35b50c64a608ad2c9cd1cb96d99ef6"
+  },
+  "comparison": {
+    "kind": "OFFICIAL_LOG_REPORTED_CANDIDATE_HASH_AND_STANDALONE_CHECK",
+    "firstCandidateSHA256": "779c42cba2c86d9c86953841108795ae075d47d725ede61b4ba756c879b4166c",
+    "sameReportedHashAndGitBlob": true,
+    "standaloneCandidateCheck": "PASS",
+    "committedPreviousInventoryCheck": "FAIL_EXPECTED_OLD_HASH",
+    "archiveDownloaded": false,
+    "zipByteEqualityNotClaimed": true,
+    "firstProducerProvenanceUnchanged": true
+  }
+}

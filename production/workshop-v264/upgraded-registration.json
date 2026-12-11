@@ -1,0 +1,767 @@
+{
+  "schemaVersion": 1,
+  "sourceHash": "07665b557074b8ba48b2461e318a51827a8d31915b1062205498c15dea0aba12",
+  "sourceDimensions": {
+    "width": 1024,
+    "height": 1536
+  },
+  "coordinateScale": 0.22872340425531915,
+  "variant": {
+    "id": "observations-upgraded",
+    "name": "Assassin / Upgraded · The Predator (2018)",
+    "referenceId": "assassin-upgrade-neca-unarmored-2018",
+    "description": "Anatomie géante propre à l’Assassin : crâne allongé, épaules massives, peau olive à reliefs et quatre mandibules. État sans exopeau protectrice d’après la figurine NECA ; prédlocks détachables à bagues rouges.",
+    "fullBodySrc": "/assets/user-variants/observations-upgraded/full.png",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128,
+        "y": 173.87234
+      },
+      "torso": {
+        "x": 128,
+        "y": 173.87234
+      },
+      "head": {
+        "x": 128,
+        "y": 87.64362
+      },
+      "armBackUpper": {
+        "x": 87.9734,
+        "y": 98.85106
+      },
+      "armBackLower": {
+        "x": 72.87766,
+        "y": 138.19149
+      },
+      "handBack": {
+        "x": 55.03723,
+        "y": 189.88298
+      },
+      "armFrontUpper": {
+        "x": 168.0266,
+        "y": 98.85106
+      },
+      "armFrontLower": {
+        "x": 183.12234,
+        "y": 138.19149
+      },
+      "handFront": {
+        "x": 200.96277,
+        "y": 189.88298
+      },
+      "legBackUpper": {
+        "x": 107.18617,
+        "y": 195.14362
+      },
+      "legBackLower": {
+        "x": 101.92553,
+        "y": 259.87234
+      },
+      "footBack": {
+        "x": 87.9734,
+        "y": 339.46809
+      },
+      "legFrontUpper": {
+        "x": 148.81383,
+        "y": 195.14362
+      },
+      "legFrontLower": {
+        "x": 154.07447,
+        "y": 259.87234
+      },
+      "footFront": {
+        "x": 168.0266,
+        "y": 339.46809
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Sprite généré d’après NECA Assassin 2018, puis charnières de figurine retirées. Quinze fenêtres du même corps fournissent les calques articulés et conservent les pigments de la tête au corps. Surfaces cachées et dos reconstruits, angles opposés non certifiés, overlaps articulaires à contrôler en mouvement. La planche générative de segments a été refusée ; ces calques sont des extractions mesurées de l’image entière, pas de nouvelles anatomies peintes. Aucune fidélité franchise 1:1 approuvée.",
+    "defaultPartIds": [
+      "observations-upgraded-head",
+      "observations-upgraded-torso",
+      "observations-upgraded-pelvis",
+      "observations-upgraded-upper-arm-back",
+      "observations-upgraded-forearm-back",
+      "observations-upgraded-hand-back",
+      "observations-upgraded-upper-arm-front",
+      "observations-upgraded-forearm-front",
+      "observations-upgraded-hand-front",
+      "observations-upgraded-thigh-back",
+      "observations-upgraded-shin-back",
+      "observations-upgraded-foot-back",
+      "observations-upgraded-thigh-front",
+      "observations-upgraded-shin-front",
+      "observations-upgraded-foot-front",
+      "observations-upgraded-dreads"
+    ],
+    "weaponEntryIds": []
+  },
+  "parts": [
+    {
+      "slot": "head",
+      "sourceWindow": {
+        "left": 379,
+        "top": 0,
+        "width": 266,
+        "height": 331
+      },
+      "sourcePolygon": [
+        [
+          400,
+          0
+        ],
+        [
+          624,
+          0
+        ],
+        [
+          645,
+          180
+        ],
+        [
+          610,
+          279
+        ],
+        [
+          600,
+          331
+        ],
+        [
+          424,
+          331
+        ],
+        [
+          414,
+          279
+        ],
+        [
+          379,
+          180
+        ]
+      ],
+      "sha256": "e8308db34a3e3d9230eeaa29cfe1fc7533a68f06cac3bae045564e5dba960602"
+    },
+    {
+      "slot": "torso",
+      "sourceWindow": {
+        "left": 332,
+        "top": 277,
+        "width": 360,
+        "height": 420
+      },
+      "sourcePolygon": [
+        [
+          378,
+          277
+        ],
+        [
+          450,
+          280
+        ],
+        [
+          512,
+          294
+        ],
+        [
+          574,
+          280
+        ],
+        [
+          646,
+          277
+        ],
+        [
+          692,
+          335
+        ],
+        [
+          660,
+          430
+        ],
+        [
+          650,
+          595
+        ],
+        [
+          633,
+          697
+        ],
+        [
+          391,
+          697
+        ],
+        [
+          374,
+          595
+        ],
+        [
+          364,
+          430
+        ],
+        [
+          332,
+          335
+        ]
+      ],
+      "sha256": "96489e2d7f4faff7cf57d3d3b7ad685e4a8eab54e6da9df6a57a5a71fa4d806a"
+    },
+    {
+      "slot": "pelvis",
+      "sourceWindow": {
+        "left": 343,
+        "top": 607,
+        "width": 338,
+        "height": 259
+      },
+      "sourcePolygon": [
+        [
+          385,
+          607
+        ],
+        [
+          639,
+          607
+        ],
+        [
+          681,
+          771
+        ],
+        [
+          657,
+          866
+        ],
+        [
+          512,
+          846
+        ],
+        [
+          367,
+          866
+        ],
+        [
+          343,
+          771
+        ]
+      ],
+      "sha256": "b698a9a9cd7a06c69ccfd6702dc5cb9a9e3cc245888694917c9b589239a57668"
+    },
+    {
+      "slot": "upper-arm-back",
+      "sourceWindow": {
+        "left": 222,
+        "top": 265,
+        "width": 187,
+        "height": 300
+      },
+      "sourcePolygon": [
+        [
+          294,
+          265
+        ],
+        [
+          385,
+          295
+        ],
+        [
+          409,
+          365
+        ],
+        [
+          349,
+          514
+        ],
+        [
+          298,
+          565
+        ],
+        [
+          223,
+          531
+        ],
+        [
+          222,
+          470
+        ],
+        [
+          255,
+          353
+        ]
+      ],
+      "sha256": "53bc05671ff8b3f599602defdcb523bfa2dd177c264ec19dbdda6cf76d240c51"
+    },
+    {
+      "slot": "forearm-back",
+      "sourceWindow": {
+        "left": 149,
+        "top": 470,
+        "width": 173,
+        "height": 316
+      },
+      "sourcePolygon": [
+        [
+          246,
+          470
+        ],
+        [
+          322,
+          502
+        ],
+        [
+          304,
+          605
+        ],
+        [
+          249,
+          756
+        ],
+        [
+          170,
+          786
+        ],
+        [
+          149,
+          729
+        ],
+        [
+          183,
+          603
+        ],
+        [
+          209,
+          519
+        ]
+      ],
+      "sha256": "c7bfb8e6c554f50b537e9cd11a10f573fe7adbd936b102ff55b8830b4496a811"
+    },
+    {
+      "slot": "hand-back",
+      "sourceWindow": {
+        "left": 124,
+        "top": 706,
+        "width": 138,
+        "height": 227
+      },
+      "sourcePolygon": [
+        [
+          165,
+          706
+        ],
+        [
+          239,
+          724
+        ],
+        [
+          262,
+          795
+        ],
+        [
+          250,
+          908
+        ],
+        [
+          184,
+          933
+        ],
+        [
+          128,
+          901
+        ],
+        [
+          124,
+          822
+        ],
+        [
+          144,
+          754
+        ]
+      ],
+      "sha256": "92315cfd028530787fdffb51b294d6d0f8a2b682a5543fcc8d5d2f78344057ba"
+    },
+    {
+      "slot": "upper-arm-front",
+      "sourceWindow": {
+        "left": 615,
+        "top": 265,
+        "width": 187,
+        "height": 300
+      },
+      "sourcePolygon": [
+        [
+          730,
+          265
+        ],
+        [
+          639,
+          295
+        ],
+        [
+          615,
+          365
+        ],
+        [
+          675,
+          514
+        ],
+        [
+          726,
+          565
+        ],
+        [
+          801,
+          531
+        ],
+        [
+          802,
+          470
+        ],
+        [
+          769,
+          353
+        ]
+      ],
+      "sha256": "39e23262088763ad7324051a7a5313be8263a30f1d2d13d670b65ed84945dcdf"
+    },
+    {
+      "slot": "forearm-front",
+      "sourceWindow": {
+        "left": 702,
+        "top": 470,
+        "width": 173,
+        "height": 316
+      },
+      "sourcePolygon": [
+        [
+          778,
+          470
+        ],
+        [
+          702,
+          502
+        ],
+        [
+          720,
+          605
+        ],
+        [
+          775,
+          756
+        ],
+        [
+          854,
+          786
+        ],
+        [
+          875,
+          729
+        ],
+        [
+          841,
+          603
+        ],
+        [
+          815,
+          519
+        ]
+      ],
+      "sha256": "e7617d62ee69454dbc0537f398512ccfd9a707724da8934831cf33c76714680a"
+    },
+    {
+      "slot": "hand-front",
+      "sourceWindow": {
+        "left": 762,
+        "top": 706,
+        "width": 138,
+        "height": 227
+      },
+      "sourcePolygon": [
+        [
+          859,
+          706
+        ],
+        [
+          785,
+          724
+        ],
+        [
+          762,
+          795
+        ],
+        [
+          774,
+          908
+        ],
+        [
+          840,
+          933
+        ],
+        [
+          896,
+          901
+        ],
+        [
+          900,
+          822
+        ],
+        [
+          880,
+          754
+        ]
+      ],
+      "sha256": "b3221bfd834986862426519f05655700b371fe9a5e95904d5775d07cc77d141c"
+    },
+    {
+      "slot": "thigh-back",
+      "sourceWindow": {
+        "left": 303,
+        "top": 704,
+        "width": 206,
+        "height": 415
+      },
+      "sourcePolygon": [
+        [
+          354,
+          704
+        ],
+        [
+          502,
+          714
+        ],
+        [
+          509,
+          843
+        ],
+        [
+          485,
+          1004
+        ],
+        [
+          461,
+          1115
+        ],
+        [
+          356,
+          1119
+        ],
+        [
+          303,
+          1030
+        ],
+        [
+          313,
+          851
+        ]
+      ],
+      "sha256": "0e0393b54a6d11e6307b762ec7489d0002946f6ad4eb9cf9415bc94c5e0e46cc"
+    },
+    {
+      "slot": "shin-back",
+      "sourceWindow": {
+        "left": 273,
+        "top": 1005,
+        "width": 186,
+        "height": 444
+      },
+      "sourcePolygon": [
+        [
+          350,
+          1005
+        ],
+        [
+          459,
+          1042
+        ],
+        [
+          427,
+          1165
+        ],
+        [
+          397,
+          1389
+        ],
+        [
+          374,
+          1449
+        ],
+        [
+          273,
+          1420
+        ],
+        [
+          280,
+          1307
+        ],
+        [
+          301,
+          1148
+        ]
+      ],
+      "sha256": "dcc0e7fdff89dfd3a125a4a2f19ad464c29d3ecd7e851ae3f7dcfb394ccacece"
+    },
+    {
+      "slot": "foot-back",
+      "sourceWindow": {
+        "left": 244,
+        "top": 1366,
+        "width": 174,
+        "height": 159
+      },
+      "sourcePolygon": [
+        [
+          278,
+          1366
+        ],
+        [
+          397,
+          1376
+        ],
+        [
+          418,
+          1482
+        ],
+        [
+          413,
+          1525
+        ],
+        [
+          250,
+          1525
+        ],
+        [
+          244,
+          1470
+        ]
+      ],
+      "sha256": "ca099b93d9ac497972a811781394e2512bb5358dfb15b07d1f1ae8ed6a89da0f"
+    },
+    {
+      "slot": "thigh-front",
+      "sourceWindow": {
+        "left": 515,
+        "top": 704,
+        "width": 206,
+        "height": 415
+      },
+      "sourcePolygon": [
+        [
+          670,
+          704
+        ],
+        [
+          522,
+          714
+        ],
+        [
+          515,
+          843
+        ],
+        [
+          539,
+          1004
+        ],
+        [
+          563,
+          1115
+        ],
+        [
+          668,
+          1119
+        ],
+        [
+          721,
+          1030
+        ],
+        [
+          711,
+          851
+        ]
+      ],
+      "sha256": "97bb19205dd450bc3add23980b46772f340d81834d935230c70c3bf447a286ea"
+    },
+    {
+      "slot": "shin-front",
+      "sourceWindow": {
+        "left": 565,
+        "top": 1005,
+        "width": 186,
+        "height": 444
+      },
+      "sourcePolygon": [
+        [
+          674,
+          1005
+        ],
+        [
+          565,
+          1042
+        ],
+        [
+          597,
+          1165
+        ],
+        [
+          627,
+          1389
+        ],
+        [
+          650,
+          1449
+        ],
+        [
+          751,
+          1420
+        ],
+        [
+          744,
+          1307
+        ],
+        [
+          723,
+          1148
+        ]
+      ],
+      "sha256": "412b11450787bd41d1f651deed5317a77935b861bd4002d32806b099c795013b"
+    },
+    {
+      "slot": "foot-front",
+      "sourceWindow": {
+        "left": 606,
+        "top": 1366,
+        "width": 174,
+        "height": 159
+      },
+      "sourcePolygon": [
+        [
+          746,
+          1366
+        ],
+        [
+          627,
+          1376
+        ],
+        [
+          606,
+          1482
+        ],
+        [
+          611,
+          1525
+        ],
+        [
+          774,
+          1525
+        ],
+        [
+          780,
+          1470
+        ]
+      ],
+      "sha256": "cbcd7a6b9661317137b20303a0af76bf3bf627b28fad4d40c12d7fba19b980ca"
+    }
+  ],
+  "artStatus": "generated-unvalidated",
+  "validation": "technical-export-only"
+}

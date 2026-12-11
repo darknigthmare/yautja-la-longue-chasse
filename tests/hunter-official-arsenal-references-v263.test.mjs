@@ -161,7 +161,7 @@ test("coverage adds ten links and zero physical models; Cleopatra is explicitly 
   assert.deepEqual(api.HUNTER_OFFICIAL_ARSENAL_REFERENCES_V263.filter(s => s.identityKind === "existing-appearance")
     .map(s => s.modelId), ["cleopatra-ancient-disc-phg"]);
   const totals = api.hunterCustomizationCoverageTotalsV258();
-  assert.equal(totals.referenceCount, 408); assert.equal(totals.arsenalReferenceCount, 72);
-  assert.equal(totals.referenceOnlyCount, 225); assert.equal(totals.producedStudyCount, 5);
+  assert.equal(totals.referenceCount, 408); assert.equal(totals.arsenalReferenceCount, 73);
+  assert.equal(totals.referenceOnlyCount, 224); assert.equal(totals.producedStudyCount, 4);
   assert.equal(totals.missingArtCount, 220);
 });

@@ -1,0 +1,30 @@
+{
+  "scope": "Strict diagnostics for the six V3 model files with their real resolved dependencies; not a whole-program or host typecheck",
+  "typescriptVersion": "5.9.3",
+  "files": [
+    "app/game/isles/islesBiomaskCombatV3.ts",
+    "app/game/isles/islesBiomaskNetworkV3.ts",
+    "app/game/isles/islesShotContactV3.ts",
+    "app/game/systems/biomaskReserveCaptureV3.ts",
+    "app/game/systems/biomaskReserveEntryV3.ts",
+    "app/game/systems/biomaskBoardingV3.ts"
+  ],
+  "resolvedSourceFiles": 1124,
+  "diagnostics": 0,
+  "sourceSHA256": {
+    "app/game/isles/islesBiomaskCombatV3.ts": "1780ab1995fa1c03fe152d5558c59699048fba401f524617e36c3e689b31fca3",
+    "app/game/isles/islesBiomaskNetworkV3.ts": "ccdeb3d69e25db55a6aea499f595decf12e73b7980cfe3a7cd12a2b3421ac30f",
+    "app/game/isles/islesShotContactV3.ts": "52e00203e866a6b6e828e21c514874449c79c32f532483ef4ef9032359a90c9e",
+    "app/game/systems/biomaskReserveCaptureV3.ts": "c9fc11b6f02aa79612e9fa5dca789458b6bf3dc907fd2e44a2abb86f0b94f6df",
+    "app/game/systems/biomaskReserveEntryV3.ts": "1a62a4eefe12e83f2e0c18a770826d8e18fdc25a392f991d5e0566e97f718306",
+    "app/game/systems/biomaskBoardingV3.ts": "4e16283aa7ced4e8dcec3687aadcd6e1fba936580814afaa1ec6e84ced75cd05"
+  },
+  "changedDuringRun": [],
+  "memory": {
+    "rss": 1178988544,
+    "heapTotal": 1081290752,
+    "heapUsed": 965760576,
+    "external": 20448701,
+    "arrayBuffers": 1538398
+  }
+}

@@ -4,6 +4,8 @@ import type {IslesHunterPresentationViewV269} from "./islesHunterPresentationV26
 import type {IslesViewEntityV1} from "./islesSceneV1";
 import type {YautjaVocalReceipt} from "../systems/yautjaVocalAudio";
 import {YAUTJA_MASK_FLASH_DURATION_V267} from "../biomaskStealthEffectsV267";
+import {biomaskOnlineV1, biomaskWornV1} from "../systems/biomaskLifecycleV1";
+import {islesBiomaskEntryCanvasStateV1, ISLES_BIOMASK_PIXELS_PER_METRE_V1} from "./islesBiomaskV1";
 
 /** Observer-local presentation. Network cosmetics never grant damage, gear, vision,
  * movement or inventory; the existing transport remains owner of world position. */
@@ -14,6 +16,8 @@ export interface IslesRemoteHunterInputV269 {
   nowMs: number;
   seconds: number;
   yaw: number;
+  /** Observer's current terrain. A piece left elsewhere has no local billboard. */
+  world?: string;
   paused?:boolean;
   vocalReceipt?:YautjaVocalReceipt|null;
   /** V270 start/stop events own the voice; a stale V269 pose must not restart it. */
@@ -26,14 +30,17 @@ function renderRemote(input:IslesRemoteHunterInputV269,times:EventTimes|null):Is
     cloaked:state.cloaked,opacity:(state.health??1)>0?1:.3,alive:(state.health??1)>0,deadFor:times?.deadAtMs==null?0:Math.max(0,(input.nowMs-times.deadAtMs)/1000),color:"#8fb0a0"};
   if(!view)return entity;
   const frame=view.frame, fresh=view.fresh&&!!frame, facing=Math.sin(state.facing-yaw)>=0?1:-1;
-  const age=Math.max(0,Math.min(.25,view.ageMs/1000));
-  const active=!input.paused&&(state.health??1)>0;
-  const output:ModularHunterCanvasFrame={seconds,paused:input.paused,pose:fresh?frame!.pose:"idle",phase:fresh?frame!.phase+age*(frame!.pose==="run"?1.8:.25):0,
+  const mask=view.biomask?.snapshot, physical=mask?.item?.mask;
+  const age=mask?.paused?0:Math.max(0,Math.min(.25,view.ageMs/1000));
+  const active=!input.paused&&!mask?.paused&&(state.health??1)>0;
+  const output:ModularHunterCanvasFrame={seconds,paused:mask?.paused??input.paused,pose:fresh?frame!.pose:"idle",phase:fresh?frame!.phase+age*(frame!.pose==="run"?1.8:.25):0,
     speed:fresh?frame!.speed*40:0,verticalVelocity:fresh?frame!.verticalVelocity*40:0,facing,
-    maskWorn:frame?.maskWorn??!!view.profile.appearance.biomaskId,weaponSlot:frame?.weaponSlot??0,
+    maskWorn:mask?biomaskWornV1(physical):frame?.maskWorn??!!view.profile.appearance.biomaskId,weaponSlot:frame?.weaponSlot??0,
+    ...(mask?{biomaskV1:islesBiomaskEntryCanvasStateV1(mask.item,state,yaw),drawGroundBiomaskV1:false}:{}),
     weaponChargeSeconds:fresh?frame?.weaponChargeSeconds??0:0,weaponHeat:frame?.weaponHeat??0,plasmaHeat:frame?.plasmaHeat??0,
+    crossboltLoaded:fresh&&frame?.crossboltLoaded===true,
     aiming:fresh?frame!.aiming:false,aimAngle:frame?.aimAngle??0,bladeExtension:fresh?frame!.bladeExtension:0,
-    maskFlashAt:active&&fresh?times?.flashAt??-100:-100,
+    maskFlashAt:active&&fresh&&(!mask||biomaskOnlineV1(physical))?times?.flashAt??-100:-100,
     maskFlashNow:input.nowMs/1000,
     faceCue:active&&fresh&&!input.vocalManaged&&view.faceCue&&times?.faceAt!=null?{cue:view.faceCue.cue==="breath"?"idle":view.faceCue.cue,at:times.faceAt}:undefined,
     vocalReceipt:active&&fresh?input.vocalReceipt:undefined,
@@ -56,8 +63,7 @@ function renderRemote(input:IslesRemoteHunterInputV269,times:EventTimes|null):Is
  * event mapped to the observer's monotonic clock, independently of capped steps. */
 export function createIslesRemoteHuntersV269() {
   const events=new Map<string,EventTimes>();
-  return {
-    entity(input:IslesRemoteHunterInputV269) {
+  const entity=(input:IslesRemoteHunterInputV269):IslesViewEntityV1=>{
       const {presentation:view,id,seconds,nowMs}=input;
       let state=events.get(id)??null;
       if(view){
@@ -65,7 +71,8 @@ export function createIslesRemoteHuntersV269() {
           if(!state&&events.size>=7)return renderRemote({...input,presentation:null},null);
           state={session:view.session,revision:view.revision,flashToken:null,flashAt:-100,faceSeq:0,faceAt:null,deadAtMs:null};events.set(id,state);
         }
-        const opticsActive=!input.paused&&(input.state.health??1)>0&&view.fresh&&!!view.frame?.maskWorn;
+        const opticsActive=!input.paused&&!view.biomask?.snapshot.paused&&(input.state.health??1)>0&&view.fresh&&
+          (view.biomask?biomaskOnlineV1(view.biomask.snapshot.item?.mask):!!view.frame?.maskWorn);
         if(view.maskFlashAt!==null&&view.maskFlashAt!==state.flashToken){
           state.flashToken=view.maskFlashAt;state.flashAt=opticsActive?view.maskFlashAt:-100;
         }
@@ -85,6 +92,22 @@ export function createIslesRemoteHuntersV269() {
       else if(state)state.faceAt=null;
       if(state)state.deadAtMs=(input.state.health??1)>0?null:state.deadAtMs??nowMs;
       return renderRemote(input,state);
+  };
+  return {
+    entity,
+    /** Read-only scene objects. Recovery commands always stay in the local
+     * owner session; remote entities deliberately expose no interaction. */
+    entities(input:IslesRemoteHunterInputV269):IslesViewEntityV1[] {
+      const hunter=entity(input),view=input.presentation,mask=view?.biomask?.snapshot,item=mask?.item;
+      if(!hunter.hunterKit||!view||!mask||!item?.mask.ground||item.mask.location!=="ground"||
+        item.world!==(input.world??mask.world)||item.elevation===null)return [hunter];
+      const point={x:item.mask.ground.x/ISLES_BIOMASK_PIXELS_PER_METRE_V1,y:item.elevation,z:item.mask.ground.y/ISLES_BIOMASK_PIXELS_PER_METRE_V1};
+      const ground:IslesViewEntityV1={id:`remote-biomask:${input.id}`,kind:"biomask",...point,facing:0,
+        biomaskOwnerId:hunter.id,hunterKit:view.profile,hunterKitKey:hunter.hunterKitKey,
+        signature:{material:"metal",heat:.08,electrical:0,predtech:0},
+        hunterFrame:{seconds:input.seconds,paused:mask.paused,pose:"idle",facing:1,maskWorn:false,biomaskObjectOnlyV1:true,
+          biomaskV1:islesBiomaskEntryCanvasStateV1(item,point,input.yaw,true)}};
+      return [hunter,ground];
     },
     retain(ids:Iterable<string>){const keep=new Set(ids);for(const id of events.keys())if(!keep.has(id))events.delete(id);},
     clear(){events.clear();},

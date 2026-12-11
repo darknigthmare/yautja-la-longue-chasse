@@ -1,0 +1,110 @@
+✖ removing and replacing an opaque mask changes the same recorded voice without restarting its audio or face clock (7.226701ms)
+✖ putting on a mask during an unmasked synthesis adds one shared filter while preserving every delayed layer (10.142788ms)
+✖ mask filtering, wall obstruction and spatial gain remain independent for the same live voice (1.272615ms)
+✖ a live mask update never changes another hunter, the global mix, or a refused higher-priority voice (27.145273ms)
+✔ silent mask changes allocate no sources and cannot revive stopped, paused or disposed audio (10.16353ms)
+✖ the last scheduled layer releases the shared mask output and an ended receipt stays consumed (2.541473ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 475.907866
+
+✖ failing tests:
+
+test at tests/yautja-live-mask-v283.test.mjs:48:1
+✖ removing and replacing an opaque mask changes the same recorded voice without restarting its audio or face clock (7.226701ms)
+  AssertionError [ERR_ASSERTION]: taking off the mask must open its filter during the already playing take
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/yautja-live-mask-v283.test.mjs:58:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/yautja-live-mask-v283.test.mjs:69:1
+✖ putting on a mask during an unmasked synthesis adds one shared filter while preserving every delayed layer (10.142788ms)
+  AssertionError [ERR_ASSERTION]: the existing click must gain a live mask filter
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/yautja-live-mask-v283.test.mjs:75:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/yautja-live-mask-v283.test.mjs:85:1
+✖ mask filtering, wall obstruction and spatial gain remain independent for the same live voice (1.272615ms)
+  AssertionError [ERR_ASSERTION]: unmasking has its own bypass and cannot remove the world wall
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/yautja-live-mask-v283.test.mjs:94:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/yautja-live-mask-v283.test.mjs:102:1
+✖ a live mask update never changes another hunter, the global mix, or a refused higher-priority voice (27.145273ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(pathToOutput(f.sources[0], f.effects).some(n => n.kind === 'filter' && n.frequency.value === 1050))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/yautja-live-mask-v283.test.mjs:110:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/yautja-live-mask-v283.test.mjs:132:1
+✖ the last scheduled layer releases the shared mask output and an ended receipt stays consumed (2.541473ms)
+  AssertionError [ERR_ASSERTION]: later clicks still own the same mask output
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/yautja-live-mask-v283.test.mjs:136:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

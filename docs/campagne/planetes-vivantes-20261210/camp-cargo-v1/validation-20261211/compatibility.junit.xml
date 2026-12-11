@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="absent legacy ledgers remain absent through normalizing, writing and portable import" time="0.033322" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/field-supply-save-v3.test.mjs"/>
+	<testcase name="empty stocks and active leases roundtrip without refill or shared references" time="0.010476" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/field-supply-save-v3.test.mjs"/>
+	<testcase name="invalid, foreign and future ledgers are protected and never fall back to an older full reserve" time="0.035501" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/field-supply-save-v3.test.mjs"/>
+	<testcase name="ordinary campaign writes cannot delete, rewind or alter a ledger at the same revision" time="0.009340" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/field-supply-save-v3.test.mjs"/>
+	<testcase name="quota failure leaves stock and clan marks together in the previous durable save" time="0.005938" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/field-supply-save-v3.test.mjs"/>
+	<testcase name="real campaign writer imports, persists and reloads three regions without automatic cache awards" time="0.060679" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-journal-save-v2.test.mjs"/>
+	<testcase name="V1 active sorties round-trip unchanged and migrate only after their confirmed legacy return" time="0.008839" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-journal-save-v2.test.mjs"/>
+	<testcase name="failed readback keeps exactly the reserved kit and reconciles the same departure without a second debit" time="0.021472" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-journal-save-v2.test.mjs"/>
+	<testcase name="V2 corrupt or future primary remains protected against normalization, backup and ordinary writes" time="0.009040" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-journal-save-v2.test.mjs"/>
+	<testcase name="ordinary campaign writes cannot fabricate a region report or drop a V2 journal" time="0.009924" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-journal-save-v2.test.mjs"/>
+	<testcase name="the actual root retry confirms exactly the already-written departure without a second write or new access check" time="0.030233" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-pending-retry-v2.test.mjs"/>
+	<testcase name="an unreadable retry retains the identical candidate and keeps the scene closed until exact readback succeeds" time="0.004990" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-pending-retry-v2.test.mjs"/>
+	<testcase name="a clock retry outside any expedition confirms its retained active time without opening a scene" time="0.003040" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-pending-retry-v2.test.mjs"/>
+	<testcase name="native checkpoint and report keys keep their own retry owner and cannot pass through the generic callback" time="0.001010" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-pending-retry-v2.test.mjs"/>
+	<testcase name="an in-flight campaign operation prevents retry without releasing the retained departure" time="0.003469" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-pending-retry-v2.test.mjs"/>
+	<testcase name="a conflicting primary never opens a retained departure or rewrites the other session" time="0.002412" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-pending-retry-v2.test.mjs"/>
+	<testcase name="legacy saves migrate only the active clock and retain optional reconnaissance absence" time="0.024963" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="foreign, future or malformed planetary fields are refused and never repaired into empty progress" time="0.006107" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="invalid planetary journal preserves the primary and refuses an older automatic backup" time="0.003187" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="failed confirmation retains the exact departure and another action cannot overwrite it" time="0.009775" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="a concurrent campaign writer prevents the retained candidate from replacing foreign progress" time="0.003055" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="ordinary writers cannot rewind astronomy, delete a sortie or mint a completed visit" time="0.005761" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="a refused contract returning the previous save cannot be acknowledged as the requested action" time="0.000244" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-persistence-v1.test.mjs"/>
+	<testcase name="a pending planetary result blocks all replacement entry points before any storage or file access" time="0.002061" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-replacement-guards-v1.test.mjs"/>
+	<testcase name="failed import and reset confirmations preserve the old clock and never clear planetary runtime state" time="0.000787" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-replacement-guards-v1.test.mjs"/>
+	<testcase name="an integral import rechecks pending planetary writes after acquiring its asynchronous archive lock" time="0.000512" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-replacement-guards-v1.test.mjs"/>
+	<testcase name="clock confirmation only acknowledges the requested active time after an older write is reconciled" time="0.000240" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-replacement-guards-v1.test.mjs"/>
+	<testcase name="the real campaign departure writes V3 before opening, with the exact active clock and orbital conditions" time="0.041148" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<testcase name="the real root refuses unowned cargo before committing or opening the scene" time="0.001652" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<testcase name="the actual root rejects foreign departure fields instead of silently discarding them" time="0.000659" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<testcase name="the actual camp callback cannot transfer from an unverified landing position" time="0.006648" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<testcase name="an unconfirmed V3 departure never opens the field or replaces the current campaign" time="0.000947" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<testcase name="a V3 source cannot use an empty checkpoint or a V2-shaped terminal report to erase its animal" time="0.005272" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<testcase name="the actual root still settles an active V1 through its original reducer" time="0.002926" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<testcase name="the actual root still settles an active V2 through its original reducer" time="0.003550" classname="test" file="/workspace/scratch/24f872a9a2b1/yautja-planets/tests/planetary-root-dispatch-v3.test.mjs"/>
+	<!-- tests 35 -->
+	<!-- suites 0 -->
+	<!-- pass 35 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 21820.702692 -->
+</testsuites>

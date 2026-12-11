@@ -1,0 +1,24 @@
+✔ confirmed surviving contacts install the actual native profiles without immediate damage (2.478589ms)
+✔ throws, wrong model families, support attacks and unsupported contacts cannot install effects (0.348623ms)
+✔ zero, blocked, healed, nonfinite and fatal contacts cannot manufacture a status (0.245648ms)
+✔ coarse and fine steps preserve the native bounded damage, duration and launch attribution (8.488166ms)
+✔ pause, stopped sessions, inactive targets and invalid time do not accumulate pulses (0.885519ms)
+✔ Samurai stacks and refresh cadence come from the native wound helper (0.716646ms)
+✔ model changes preserve inflicted identity and native burn replacement preserves cadence (0.350116ms)
+✔ coexisting wounds and burns use the native order and their own clocks (0.204006ms)
+✔ the owner's applied status damage cannot refresh itself or add wound stacks (0.36022ms)
+✔ actual immersion extinguishes fire without healing a Samurai wound or reigniting on exit (0.529875ms)
+✔ death, target removal and ID reuse remove the old effects even without elapsed time (0.47357ms)
+✔ visual and thermal views are independent snapshots and do not advance simulation (0.482844ms)
+✔ native boss part-only hits and a real holdHealth block never install body effects (1.179099ms)
+✔ boss receipts preserve each actual hit index and separate part damage from body status installation (0.51324ms)
+✔ native boss damage accepts a real contact then owns pulse damage, death and its single defeat event (0.722704ms)
+✔ each expedition owns an independent transient table and leaving clears it (0.183495ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218.695973

@@ -1,0 +1,14 @@
+✔ real acquisition, travelled arrival, scanner receipt and current approach authorize reconnaissance together (1.482084ms)
+✔ a merely unlocked or selected hull, incomplete acquisition or foreign receipt cannot authorize landing (6.70559ms)
+✔ displaying a distant system and targeting an old orbital point cannot replace physical arrival and approach (0.756156ms)
+✔ a real pending journey and a real station docking block reconnaissance until their own return (3.60879ms)
+✔ native space hunts and active planetary expeditions preserve their exclusive departure ownership (4.980316ms)
+✔ invalid clocks, projected coordinates and non-reconnaissance bodies fail closed without throwing (0.800226ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2043.492742

@@ -1,0 +1,19 @@
+{
+  "capturedAt": "2026-12-10T14:03:20.481149+00:00",
+  "sourceHashes": {
+    "app/game/HuntCanvas.tsx": "f187251ad32c657174897abdc5a59d57e6b799fc3f87937e51d806efa7bdb41f",
+    "app/game/systems/phgCrossboltV282.ts": "9c4bce134d221a93613abab4f919b0ad11a87a2baed0dba1d42986057ef938ff",
+    "tests/phg-crossbolt-native-v282.test.mjs": "e68c64312198445b54d09be10c3c28a8211ae44756d0f4039313362977a38d5c"
+  },
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "tests/phg-crossbolt-native-v282.test.mjs",
+    "tests/phg-arsenal-v275.test.mjs",
+    "tests/phg-arsenal-native-v275.test.mjs",
+    "tests/weapon-model-gameplay.test.mjs"
+  ],
+  "exitCode": 1,
+  "sourcesStable": true
+}

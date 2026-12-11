@@ -1,4 +1,9 @@
 import { inspectMimicryProfileV276, normalizeMimicryProfileV276 } from "./systems/mimicryProfileV276";
+import { createPlanetaryClockV1, readPlanetaryClockV1 } from './systems/planetaryClockV1';
+import { normalizePlanetaryExpeditionJournalV2 } from './systems/planetaryJournalV2';
+import { keepsPlanetaryProgressV1 } from './systems/planetaryPersistenceV1';
+import { readPlanetaryCampCargoV1, validatePlanetaryCampCargoSaveV1,
+  keepsPlanetaryCampCargoV1 } from './systems/planetaryCampCargoV1';
 import { mimicryCapturedGoalsV276 } from "./systems/mimicryCapturedGoalsV276";
 import { availableMimicryClipsV275 } from "./systems/mimicryTrapsV275";
 import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
@@ -108,6 +113,7 @@ import { normalizeReserveCaptureExpeditionV2, reserveCaptureExpeditionSaveValidV
 import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159, spacePersonalShipV159 } from "./systems/spaceRoutesV159";
+import { chronologyArrivalClockSuccessorV8 } from "./systems/chronologyArrivalClockV8";
 import {activeSpaceRescuePresenceR1EF, currentSpaceRescueMissionR1EF} from "./systems/spaceRescuePresenceR1EF";
 import {spaceRescueContactBlockedV1} from "./systems/spaceTravelBoardingV1";
 import { spaceRescueClanVisitSuccessorR1E } from "./systems/spaceRescueContinuityR1E";
@@ -121,6 +127,9 @@ import { isHuntSupportFacilitiesV2, restoreHuntSupportFacilitiesV2 } from "./sys
 import { isFieldSupplyV3, restoreFieldSupplyV3 } from "./systems/fieldSupplyV3";
 import { isBiomaskCampaignV2, restoreBiomaskCampaignV2, isBiomaskCampaignSuccessorV2,
   biomaskNewWorkshopCostV2 } from "./systems/biomaskCampaignV2";
+import { reserveCaptureBiomaskSaveIssueV3 } from './systems/biomaskReserveCaptureV3';
+import { boardingBiomaskSaveIssueV3, boardingBiomaskSuccessorV3 } from './systems/biomaskBoardingV3';
+import { SAVE_MAX_SERIALIZED_BYTES } from './systems/campaignSaveLimitsV1';
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthPackInfraction, PACK_SITES } from "./systems/earthPackOuting";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
@@ -166,6 +175,8 @@ import { mainMenuShipContextV81 } from "./systems/mainMenuModesV81";
 import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpContractSuccessorV165, warpConditionsV165, warpAccessContextFromSaveV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
 import { legacyFinaleMatchesSaveR2, legacyFinaleSuccessorR2, normalizeLegacyFinaleR2 } from "./systems/legacyFinaleR2";
 import { isWarpCommonSuccessorR2, warpCommonViewR2 } from "./systems/warpCommonRouteR2";
+import { warpPrototypeLeadWriteAllowedV9 } from "./systems/warpPrototypeLeadCampaignV9";
+import { warpPrototypeSearchCampaignMatchesV10, warpPrototypeSearchWriteAllowedV10 } from "./systems/warpPrototypeSearchCampaignV10";
 import { inspectTantalusLedgerV164, normalizeTantalusLedgerV164 } from "./systems/tantalusV164";
 import {
   ARMORS,
@@ -247,7 +258,7 @@ import type {
 
 export const SAVE_VERSION = 13;
 export const SAVE_STORAGE_KEY = "yautja-long-hunt.save";
-export const SAVE_MAX_SERIALIZED_BYTES = 1024 * 1024;
+export { SAVE_MAX_SERIALIZED_BYTES } from './systems/campaignSaveLimitsV1';
 const SAVE_EXPORT_FORMAT = "yautja-long-hunt.save-export";
 const FINAL_STORY_MISSION_ID: MissionId = "ruins-ancient-guardian";
 
@@ -359,9 +370,13 @@ const DREAD_STYLE_IDS = [
   "temple",
   "feral",
   "huntress",
+  "thick",
+  "thin",
+  "swept",
+  "crest",
 ] as const;
-const DREAD_TINT_IDS = ["obsidian", "umber", "ashen"] as const;
-const ARMOR_TINT_IDS = ["gunmetal", "bronze", "obsidian"] as const;
+const DREAD_TINT_IDS = ["obsidian", "umber", "ashen", "copper", "bone", "moss", "blue-black"] as const;
+const ARMOR_TINT_IDS = ["gunmetal", "bronze", "obsidian", "crimson", "rust", "bone", "jade"] as const;
 const TROPHY_ADORNMENT_IDS = ["none", "skull-spine"] as const;
 const TROPHY_PART_IDS = [
   "skull",
@@ -479,6 +494,7 @@ export function defaultSave(now = new Date().toISOString()): SaveGame {
     gameReserveV66: null,
     gauntletV134: emptyGauntletCampaignV134(now),
     createdAt: now,
+    planetaryClockV1: createPlanetaryClockV1(now),
     updatedAt: now,
     profile: {
       hunterName: "Chasseur sans nom",
@@ -1414,9 +1430,21 @@ export function normalizeSave(value: unknown): SaveGame {
   }
 
   const trophies = normalizeTrophies(source.trophies);
-  return {
+  const planetaryOwnerV1 = validIsoDate(source.createdAt, fallback.createdAt);
+  const planetaryClockV1 = source.planetaryClockV1 === undefined ? createPlanetaryClockV1(planetaryOwnerV1)
+    : readPlanetaryClockV1(source.planetaryClockV1, planetaryOwnerV1);
+  const planetaryExpeditionsV1 = source.planetaryExpeditionsV1 === undefined ? undefined
+    : normalizePlanetaryExpeditionJournalV2(source.planetaryExpeditionsV1, planetaryOwnerV1);
+  const planetaryCampCargoV1 = source.planetaryCampCargoV1 === undefined ? undefined
+    : readPlanetaryCampCargoV1(source.planetaryCampCargoV1, planetaryOwnerV1);
+  if (!planetaryClockV1 || planetaryExpeditionsV1 === null || planetaryCampCargoV1 === null)
+    throw new Error("Invalid planetary campaign state");
+  const normalized: SaveGame = {
     version: SAVE_VERSION,
     createdAt: validIsoDate(source.createdAt, fallback.createdAt),
+    planetaryClockV1,
+    ...(planetaryExpeditionsV1 ? { planetaryExpeditionsV1 } : {}),
+    ...(planetaryCampCargoV1 ? { planetaryCampCargoV1 } : {}),
     updatedAt: validIsoDate(source.updatedAt, fallback.updatedAt),
     profile: {
       hunterName: stringValue(
@@ -1784,6 +1812,8 @@ export function normalizeSave(value: unknown): SaveGame {
       tantalusV164: normalizeTantalusLedgerV164(source.tantalusV164, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
   };
+  if (!validatePlanetaryCampCargoSaveV1(normalized)) throw new Error("Invalid planetary camp cargo");
+  return normalized;
 }
 
 function browserStorage(): Storage | null {
@@ -1816,6 +1846,8 @@ export interface SaveImportParseResult {
   protectedBiomaskCampaignV2?: true;
   /** Source capture consumption must not rewind to a pre-admission backup. */
   protectedReserveCaptureIntakeV1?: true;
+  /** An unreadable planetary checkpoint cannot silently become an older visit. */
+  protectedPlanetaryV1?: true;
 }
 
 export type SaveLoadFailure =
@@ -1914,15 +1946,39 @@ export function reconcileSaveWrite(
   return refused("save-conflict");
 }
 
-function inspectSavePayload(value: unknown): SaveImportParseResult {
-  const result = inspectSavePayloadContent(value);
-  if (result.save) return result;
-  return { ...result,
-    ...(reserveHuntIntakeHasProofV1(value) || reserveCaptureIntakeHasProofV2(value) ? { protectedReserveCaptureIntakeV1: true as const } : {}),
-    ...(isRecord(value) && value.biomaskCampaignV2 !== undefined ? { protectedBiomaskCampaignV2: true as const } : {}) };
+function inspectPlanetarySaveFieldsV1(value: unknown): SaveImportParseResult | null {
+  if (!isRecord(value)) return null;
+  for (const key of ['planetaryClockV1', 'planetaryExpeditionsV1', 'planetaryCampCargoV1'] as const) {
+    const raw = value[key];
+    if (raw === undefined) continue;
+    if (isRecord(raw) && Number.isInteger(raw.version) && Number(raw.version) > (key === 'planetaryExpeditionsV1' ? 3 : 1))
+      return { save: null, failure: 'future-version', protectedPlanetaryV1: true };
+    if (typeof value.createdAt !== 'string' || validIsoDate(value.createdAt, '') !== value.createdAt ||
+      !(key === 'planetaryClockV1' ? readPlanetaryClockV1(raw, value.createdAt)
+        : key === 'planetaryCampCargoV1' ? readPlanetaryCampCargoV1(raw, value.createdAt)
+          : normalizePlanetaryExpeditionJournalV2(raw, value.createdAt))) return { save: null, failure: 'invalid-save', protectedPlanetaryV1: true };
+  }
+  if (!validatePlanetaryCampCargoSaveV1(value)) return { save: null, failure: 'invalid-save', protectedPlanetaryV1: true };
+  return null;
 }
 
-function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
+function inspectSavePayload(value: unknown): SaveImportParseResult {
+  const planetaryFailure = inspectPlanetarySaveFieldsV1(value);
+  // Preserve future-format diagnostics and every protected extension when refusing a save.
+  const result = planetaryFailure?.failure === 'future-version'
+    ? planetaryFailure : inspectSavePayloadContent(value, planetaryFailure);
+  if (result.save) return result;
+  return { ...result,
+    ...(planetaryFailure ? { protectedPlanetaryV1: true as const } : {}),
+    ...(reserveHuntIntakeHasProofV1(value) || reserveCaptureIntakeHasProofV2(value) ? { protectedReserveCaptureIntakeV1: true as const } : {}),
+    ...(isRecord(value) && (value.biomaskCampaignV2 !== undefined ||
+      isRecord(value.reserveCaptureExpeditionV2) && (value.reserveCaptureExpeditionV2.biomaskV3 !== undefined ||
+        value.reserveCaptureExpeditionV2.biomaskReconciliationV4 !== undefined) ||
+      isRecord(value.spaceBoardingResumeV4) && isRecord(value.spaceBoardingResumeV4.configuration) &&
+        value.spaceBoardingResumeV4.configuration.biomaskFlightV2 !== undefined) ? { protectedBiomaskCampaignV2: true as const } : {}) };
+}
+
+function inspectSavePayloadContent(value: unknown, planetaryFailure: SaveImportParseResult | null): SaveImportParseResult {
   if (!isRecord(value)) return { save: null, failure: "invalid-save" };
   if (value.version !== undefined &&
       (!Number.isInteger(value.version) || Number(value.version) < 0)) {
@@ -1963,6 +2019,8 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
         !isBiomaskCampaignV2(raw, value.createdAt))
       return { save: null, failure: "invalid-save", protectedBiomaskCampaignV2: true };
   }
+  const hostedBiomaskIssueV3 = reserveCaptureBiomaskSaveIssueV3(value) ?? boardingBiomaskSaveIssueV3(value);
+  if (hostedBiomaskIssueV3) return { save: null, failure: hostedBiomaskIssueV3, protectedBiomaskCampaignV2: true };
   const medical = inspectPlayerProstheticsV1(value.prostheticsV1, typeof value.createdAt === "string" ? value.createdAt : "");
   if (medical.status === "future") return { save: null, failure: "future-version" };
   if (medical.status === "invalid" || medical.status === "foreign") return { save: null, failure: "invalid-save" };
@@ -2474,6 +2532,7 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   if (isRecord(selectedChildhood) && Number(selectedChildhood.version) > CHILDHOOD_LEDGER_VERSION_V175) return { save: null, failure: "future-version" };
   const selectedAdjutant = isRecord(value.homeworld) ? value.homeworld.adjutantM029 : undefined;
   if (isRecord(selectedAdjutant) && Number(selectedAdjutant.version) > 1) return { save: null, failure: "future-version" };
+  if (planetaryFailure) return planetaryFailure;
   const save = normalizeSave(value);
   if (!tribunalEvidenceMatchesCampaignV147(save)) {
     return { save: null, failure: "invalid-save" };
@@ -2506,6 +2565,10 @@ function inspectSavePayloadContent(value: unknown): SaveImportParseResult {
   }
   const adjutant = save.homeworld.adjutantM029;
   const playedWarp = save.warpEpochsV165?.commonRouteR2;
+  const prototypeLeadV9 = save.warpEpochsV165?.prototypeLeadV9;
+  if (prototypeLeadV9 && shipReceiptV161(save).receipt?.instanceId !== prototypeLeadV9.hullInstanceId)
+    return { save: null, failure: "invalid-save" };
+  if (!warpPrototypeSearchCampaignMatchesV10(save)) return { save: null, failure: "invalid-save" };
   const verifiedWarp = !!playedWarp && !!warpCommonViewR2(playedWarp).installed;
   const chronicleWarp = save.prologue?.chronicle.evidence.some(proof => proof.id === "warp-module-quest") === true;
   if (playedWarp && (shipReceiptV161(save).receipt?.instanceId !== playedWarp.hullInstanceId ||
@@ -2653,7 +2716,7 @@ export function loadSaveWithStatus(
   // back a valid future campaign. Keep both files untouched instead.
   if (primary?.failure === "future-version") return fresh("future-version");
   if (primary?.protectedHonorLedger || primary?.protectedSupportFacilitiesV2 || primary?.protectedFieldSupplyV3 || primary?.protectedBiomaskCampaignV2 ||
-      primary?.protectedReserveCaptureIntakeV1) return fresh("invalid-save");
+      primary?.protectedReserveCaptureIntakeV1 || primary?.protectedPlanetaryV1) return fresh("invalid-save");
   try {
     const backup = storage.getItem(saveBackupKey(key));
     const recovered = backup === null ? null : parseSaveImport(backup).save;
@@ -2692,7 +2755,7 @@ function persistCampaign(
     // Keep an invalid reserve reviewable in the refused result. Normalizing it
     // would either throw or erase stock before the caller can inspect the issue.
     ...(validated.save ?? (validated.protectedSupportFacilitiesV2 || validated.protectedFieldSupplyV3 || validated.protectedBiomaskCampaignV2 ||
-      validated.protectedReserveCaptureIntakeV1 ? save : normalizeSave(save))),
+      validated.protectedReserveCaptureIntakeV1 || validated.protectedPlanetaryV1 ? save : normalizeSave(save))),
     updatedAt: new Date().toISOString(),
   };
   const failed = (failure: SaveWriteFailure, retryable = requested): SaveWriteResult =>
@@ -2716,7 +2779,7 @@ function persistCampaign(
       previous = parsed.save;
       if (!replaceExisting && !previous) {
         if (parsed.failure === "future-version" || parsed.protectedHonorLedger || parsed.protectedSupportFacilitiesV2 ||
-            parsed.protectedFieldSupplyV3 || parsed.protectedBiomaskCampaignV2 || parsed.protectedReserveCaptureIntakeV1) return failed("protected-save");
+            parsed.protectedFieldSupplyV3 || parsed.protectedBiomaskCampaignV2 || parsed.protectedReserveCaptureIntakeV1 || parsed.protectedPlanetaryV1) return failed("protected-save");
         const recovered = loadSaveWithStatus(storage, key);
         if (recovered.source !== "backup" || recovered.save.createdAt !== requested.createdAt) {
           return failed("protected-save");
@@ -2728,7 +2791,15 @@ function persistCampaign(
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
       if (!preservesFieldToolServiceV1(previous, requested)) return failed("save-conflict", previous);
+      if (!warpPrototypeLeadWriteAllowedV9(previous, requested, mainMenuShipContextV81(previous, storage)))
+        return failed("save-conflict", previous);
+      if (!warpPrototypeSearchWriteAllowedV10(previous, requested, mainMenuShipContextV81(previous, storage)))
+        return failed("save-conflict", previous);
+      if (!chronologyArrivalClockSuccessorV8(previous.spaceRoutesV159, requested.spaceRoutesV159, previous.createdAt))
+        return failed("save-conflict", previous);
       if (!companionDeathWriteAllowedV4(previous, requested)) return failed("save-conflict", previous);
+      if (!keepsPlanetaryCampCargoV1(previous, requested)) return failed('save-conflict', previous);
+      if (!keepsPlanetaryProgressV1(previous, requested)) return failed('save-conflict', previous);
       if (!lifePathsSuccessorV1(previous, requested) || !retiredLifeWriteAllowedV1(previous, requested))
         return failed("save-conflict", previous);
       if (!apprenticeMentorshipSuccessorV2(previous, requested) || !badBloodPredationSuccessorV2(previous, requested) ||
@@ -2760,6 +2831,7 @@ function persistCampaign(
       }
       if (!isBiomaskCampaignSuccessorV2(previous.biomaskCampaignV2, requested.biomaskCampaignV2, previous.createdAt))
         return failed("save-conflict", previous);
+      if (!boardingBiomaskSuccessorV3(previous, requested)) return failed('save-conflict', previous);
       const biomaskCostV2 = biomaskNewWorkshopCostV2(previous.biomaskCampaignV2, requested.biomaskCampaignV2, previous.createdAt);
       if (biomaskCostV2 !== null && requested.profile.clanMarks !== previous.profile.clanMarks - biomaskCostV2)
         return failed("save-conflict", previous);

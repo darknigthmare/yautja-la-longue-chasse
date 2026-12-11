@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import sharp from 'sharp';
 
 const root = fileURLToPath(new URL('../', import.meta.url)), execFile = promisify(execFileCallback);
 const out = path.resolve(process.env.RESERVE_ART_QA_OUTPUT ?? path.join(root, 'outputs/reserve-art-v5'));
@@ -25,6 +26,7 @@ const preparation = JSON.parse((await execFile(process.execPath, ['scripts/qa-re
 assert.equal(preparation.kind, 'canonical-node-preparation');
 assert.equal(preparation.manifest.entries.length, 5);
 const endgameManifest = JSON.parse(await fs.readFile(path.join(root, 'app/game/data/reserveEndgameArtV5.json'), 'utf8'));
+const endgameMotionManifest = JSON.parse(await fs.readFile(path.join(root, 'app/game/data/reserveOriginalFaunaMotionV6.json'), 'utf8'));
 assert.equal(endgameManifest.entries.length, 6);
 console.log('READY: one canonically played and persisted Marine receipt; browser covers art and admission.');
 const bundle = await build({ absWorkingDir: root, entryPoints: ['tests/browser/reserve-art-v5.fixture.tsx'],
@@ -333,43 +335,142 @@ async function verifyEndgame(inspectAlpha = false) {
   await page.locator('[data-qa-endgame-section]').waitFor({ state: 'visible' });
   await page.waitForFunction(() => {
     const state = window.__reserveArtQaV5();
-    return state.endgame.length === 6 && state.endgame.every(item => state.loaded[item.art.src]?.width > 0);
+    return state.endgame.length === 6 && state.endgame.every(item => {
+      const actor = document.querySelector(`[data-qa-endgame-case="${item.id}"] [data-reserve-art-v5]`);
+      return state.loaded[item.art.src]?.width > 0 && actor?.dataset.reserveArtSrc === item.art.src
+        && !!actor.querySelector('[data-reserve-art-window-v5]');
+    }) && state.loaded[state.legacyEndgame.art.src]?.width > 0;
   });
   const measured = await page.evaluate(() => [...document.querySelectorAll('[data-qa-endgame-case]')].map(card => {
     const stage = card.querySelector('[data-earth-duel-v208] > svg'), target = card.querySelector('[data-earth-duel-native-target]');
-    const image = target?.querySelector('image'), style = target && getComputedStyle(target);
-    const matrix = image?.getScreenCTM(), stageMatrix = stage.getScreenCTM();
-    const box = stage.getBoundingClientRect();
+    const actor = target?.querySelector('[data-reserve-art-v5]'), sprite = actor?.querySelector('[data-reserve-art-window-v5]');
+    const style = sprite && getComputedStyle(sprite), actorStyle = actor && getComputedStyle(actor);
+    const actorMatrix = actorStyle && new DOMMatrixReadOnly(actorStyle.transform), targetMatrix = target?.getScreenCTM();
+    const stageMatrix = stage.getScreenCTM(), box = stage.getBoundingClientRect(), spriteBox = sprite?.getBoundingClientRect();
+    const foreign = target?.querySelector('foreignObject');
+    const backgroundUrl = style?.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
     return { id: card.dataset.qaEndgameCase, tag: target?.tagName.toLowerCase(), src: target?.getAttribute('data-earth-duel-native-target'),
       origin: target?.getAttribute('data-earth-duel-art-origin'), review: target?.getAttribute('data-earth-duel-art-review'),
-      viewBox: target?.getAttribute('viewBox'), preserveAspectRatio: target?.getAttribute('preserveAspectRatio'), overflow: style?.overflow,
-      width: Number(target?.getAttribute('width')), height: Number(target?.getAttribute('height')),
-      cssWidth: style?.width, cssHeight: style?.height,
-      nativeFlip: Number(target?.querySelector('[data-earth-duel-art-flip]')?.getAttribute('data-earth-duel-art-flip')),
-      imageCount: target?.querySelectorAll('image').length, imageSrc: image?.getAttribute('href'),
-      imageWidth: Number(image?.getAttribute('width')), imageHeight: Number(image?.getAttribute('height')),
-      imagePreserveAspectRatio: image?.getAttribute('preserveAspectRatio'),
-      matrix: matrix && { a: matrix.a, b: matrix.b, c: matrix.c, d: matrix.d, e: matrix.e, f: matrix.f },
-      stage: { width: box.width, height: box.height, a: stageMatrix.a, d: stageMatrix.d },
+      renderer: target?.getAttribute('data-earth-duel-fauna-renderer'), identity: target?.getAttribute('data-earth-duel-fauna-v7'),
+      fit: Number(target?.getAttribute('data-earth-duel-fauna-fit')), pose: target?.getAttribute('data-earth-duel-fauna-pose'),
+      foot: target?.getAttribute('data-earth-duel-fauna-foot'), actor: actor && { ...actor.dataset },
+      crop: sprite?.getAttribute('data-reserve-art-window-v5'), windowCount: actor?.querySelectorAll('[data-reserve-art-window-v5]').length,
+      backgroundSrc: backgroundUrl && new URL(backgroundUrl, location.href).pathname,
+      backgroundSize: style?.backgroundSize.split(' ').map(parseFloat), backgroundPosition: style?.backgroundPosition.split(' ').map(parseFloat),
+      backgroundRepeat: style?.backgroundRepeat, foreignOverflow: foreign && getComputedStyle(foreign).overflow,
+      sprite: spriteBox && { x: spriteBox.x, y: spriteBox.y, right: spriteBox.right, bottom: spriteBox.bottom, width: spriteBox.width, height: spriteBox.height },
+      matrix: actorMatrix && { a: actorMatrix.a, b: actorMatrix.b, c: actorMatrix.c, d: actorMatrix.d },
+      anchor: targetMatrix && { x: targetMatrix.e, y: targetMatrix.f },
+      stage: { x: box.x, y: box.y, right: box.right, bottom: box.bottom, width: box.width, height: box.height,
+        a: stageMatrix.a, d: stageMatrix.d, e: stageMatrix.e, f: stageMatrix.f },
     };
   }));
   geometry.push({ scenario, endgame: measured });
   const state = await observe();
   for (const entry of endgameManifest.entries) {
-    const row = measured.find(item => item.id === entry.id);
-    check(`${entry.id}: prepared EarthDuelScene loads its actual generated PNG`, row?.tag === 'svg' && row.src === entry.src
-      && row.imageSrc === entry.src && state.loaded[entry.src]?.width === entry.sourceWidth && state.loaded[entry.src]?.height === entry.sourceHeight);
-    check(`${entry.id}: EarthDuelScene clips the exact native rectangle`, row.viewBox === entry.rect.join(' ') && row.overflow === 'hidden'
-      && row.imageCount === 1 && row.imageWidth === entry.sourceWidth && row.imageHeight === entry.sourceHeight);
-    const expectedScale = row.stage.a * Math.min(232 / entry.rect[2], 128 / entry.rect[3]);
-    check(`${entry.id}: nested SVG retains its intended viewport and uniform image scale`, row.width === 232 && row.height === 128
-      && row.preserveAspectRatio === 'xMidYMax meet' && row.imagePreserveAspectRatio === 'xMidYMid meet'
-      && row.matrix && closeTo(Math.abs(row.matrix.a), expectedScale, 1e-8) && closeTo(row.matrix.d, expectedScale, 1e-8)
-      && closeTo(row.matrix.b, 0, 1e-8) && closeTo(row.matrix.c, 0, 1e-8));
+    const row = measured.find(item => item.id === entry.id), motion = endgameMotionManifest.entries.find(item => item.id === entry.id);
+    check(`${entry.id}: prepared EarthDuelScene loads its exact original through the shared renderer`,
+      row?.tag === 'g' && row.src === entry.src && row.renderer === 'ReserveHuntActorArtV5' && row.identity === entry.id
+      && row.actor?.reserveArtSrc === entry.src && row.backgroundSrc === entry.src
+      && state.loaded[entry.src]?.width === entry.sourceWidth && state.loaded[entry.src]?.height === entry.sourceHeight);
+    check(`${entry.id}: shared Endgame renderer selects the exact native rectangle`, row.crop === entry.rect.join(':')
+      && row.windowCount === 1 && row.pose === 'idle' && row.actor.reserveArtV5 === 'idle' && row.backgroundRepeat === 'no-repeat');
+    const localScale = row.fit * Math.min(232 / entry.rect[2], 128 / entry.rect[3]), expectedScale = row.stage.a * localScale;
+    check(`${entry.id}: shared Endgame renderer preserves its uniform fit and crop`, row.fit > 0 && row.fit <= 1
+      && row.sprite?.width > 0 && row.sprite.height > 0 && closeTo(row.stage.a, row.stage.d, 1e-8)
+      && closeTo(row.sprite.width / entry.rect[2], expectedScale, .0001) && closeTo(row.sprite.height / entry.rect[3], expectedScale, .0001)
+      && closeTo(row.backgroundSize[0] / entry.sourceWidth, localScale, .0001) && closeTo(row.backgroundSize[1] / entry.sourceHeight, localScale, .0001)
+      && closeTo(row.backgroundPosition[0], -entry.rect[0] * localScale, .01) && closeTo(row.backgroundPosition[1], -entry.rect[1] * localScale, .01));
     check(`${entry.id}: the native target faces the hunter without vertical mirroring`,
-      row.nativeFlip === (entry.nativeFacing === 1 ? -1 : 1) && Math.sign(row.matrix.a) === row.nativeFlip && row.matrix.d > 0);
+      Number(row.actor.reserveArtFlip) === -entry.nativeFacing && row.matrix?.a === -entry.nativeFacing && row.matrix.d === 1
+      && row.matrix.b === 0 && row.matrix.c === 0);
+    const screenPivotX = row.matrix.a < 0 ? row.sprite.right - motion.sourcePivot[0] * expectedScale
+      : row.sprite.x + motion.sourcePivot[0] * expectedScale;
+    check(`${entry.id}: the measured native foot remains anchored at the duel ground`, row.foot === '420:150'
+      && closeTo(row.anchor.x, row.stage.e + 420 * row.stage.a, .01) && closeTo(row.anchor.y, row.stage.f + 150 * row.stage.d, .01)
+      && closeTo(screenPivotX, row.anchor.x) && closeTo(row.sprite.y + motion.sourcePivot[1] * expectedScale, row.anchor.y));
+    check(`${entry.id}: the complete native crop remains inside the duel frame`, row.foreignOverflow === 'visible'
+      && row.sprite.x >= row.stage.x - 1 && row.sprite.right <= row.stage.right + 1
+      && row.sprite.y >= row.stage.y - 1 && row.sprite.bottom <= row.stage.bottom + 1);
     check(`${entry.id}: original-generation provenance and pending review stay explicit`, row.origin === 'generated-original' && row.review === 'human-review-pending');
   }
+  // A real source still using the historic sheet renderer retains every old
+  // SVG clipping/scale assertion. The six migrated originals are measured
+  // above in the DOM that the production component actually displays.
+  const legacy = await page.locator('[data-qa-endgame-legacy]').evaluate(card => {
+    const target = card.querySelector('[data-earth-duel-native-target]'), image = target?.querySelector('image');
+    const matrix = image?.getScreenCTM(), stage = card.querySelector('[data-earth-duel-v208] > svg').getScreenCTM();
+    const box = target?.getBoundingClientRect();
+    return { id: card.dataset.qaEndgameLegacy, tag: target?.tagName.toLowerCase(), src: target?.getAttribute('data-earth-duel-native-target'),
+      viewBox: target?.getAttribute('viewBox'), overflow: target && getComputedStyle(target).overflow,
+      width: Number(target?.getAttribute('width')), height: Number(target?.getAttribute('height')),
+      preserveAspectRatio: target?.getAttribute('preserveAspectRatio'), imageCount: target?.querySelectorAll('image').length,
+      imageSrc: image?.getAttribute('href'), imageWidth: Number(image?.getAttribute('width')), imageHeight: Number(image?.getAttribute('height')),
+      imagePreserveAspectRatio: image?.getAttribute('preserveAspectRatio'),
+      matrix: matrix && { a: matrix.a, b: matrix.b, c: matrix.c, d: matrix.d, e: matrix.e, f: matrix.f }, stageScale: stage.a,
+      viewport: box && { x: box.x, y: box.y, width: box.width, height: box.height } };
+  });
+  geometry.push({ scenario, legacyEndgame: legacy });
+  const legacyArt = state.legacyEndgame.art, legacyScale = legacy.stageScale * Math.min(232 / 256, 128 / 192);
+  check('reef-stalker: historical Endgame still decodes its exact native sheet', legacy.id === 'reef-stalker' && legacy.tag === 'svg'
+    && legacy.src === legacyArt.src && legacy.imageSrc === legacyArt.src && state.loaded[legacyArt.src]?.width === 1536
+    && state.loaded[legacyArt.src]?.height === 192);
+  check('reef-stalker: historical SVG clips one native cell without exposing adjacent frames', legacy.viewBox === '0 0 256 192'
+    && legacy.overflow === 'hidden' && legacy.imageCount === 1 && legacy.imageWidth === 1536 && legacy.imageHeight === 192);
+  check('reef-stalker: historical SVG retains its viewport, uniform scale and upright orientation', legacy.width === 232 && legacy.height === 128
+    && legacy.preserveAspectRatio === 'xMidYMax meet' && legacy.imagePreserveAspectRatio === 'xMidYMid meet'
+    && closeTo(legacy.matrix?.a, legacyScale, 1e-8) && closeTo(legacy.matrix?.d, legacyScale, 1e-8)
+    && closeTo(legacy.matrix?.b, 0, 1e-8) && closeTo(legacy.matrix?.c, 0, 1e-8));
+  // Compare actual rendered pixels with the background of this prepared scene.
+  // Merely seeing viewBox + overflow:hidden did not detect the historical
+  // bleed: preserveAspectRatio='meet' also admits viewport side margins.
+  const legacyTarget = page.locator('[data-qa-endgame-legacy] [data-earth-duel-native-target]');
+  await legacyTarget.scrollIntoViewIfNeeded();
+  const pixelGeometry = await legacyTarget.evaluate(target => {
+    const matrix = target.querySelector('image').getScreenCTM(), box = target.getBoundingClientRect();
+    return { x: box.x, y: box.y, left: matrix.e, top: matrix.f, right: matrix.e + 256 * matrix.a, bottom: matrix.f + 192 * matrix.d };
+  });
+  async function legacyPixels(name) {
+    const filename = scenario + '-' + name + '.png';
+    const bytes = await legacyTarget.screenshot({ path: path.join(out, filename) }); screenshots.push(filename);
+    return sharp(bytes).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  }
+  const rendered = await legacyPixels('legacy-sheet-clipped');
+  const legacyImage = legacyTarget.locator('image');
+  const savedVisibility = await legacyImage.evaluate(image => { const value = image.style.visibility; image.style.visibility = 'hidden'; return value; });
+  let background;
+  try { background = await legacyPixels('legacy-sheet-background'); }
+  finally { await legacyImage.evaluate((image, visibility) => { image.style.visibility = visibility; }, savedVisibility); }
+  const compareLegacy = actual => {
+    assert.equal(actual.info.width, background.info.width); assert.equal(actual.info.height, background.info.height);
+    let outsideChanged = 0, insideChanged = 0, outsideSamples = 0;
+    for (let y = 0; y < actual.info.height; y++) for (let x = 0; x < actual.info.width; x++) {
+      // Playwright encloses fractional CSS bounds in whole screenshot pixels.
+      // A one-pixel border excludes antialiasing at the exact source-cell edge.
+      const screenX = Math.floor(pixelGeometry.x) + x + .5, screenY = Math.floor(pixelGeometry.y) + y + .5;
+      const outside = screenX < pixelGeometry.left - 1 || screenX > pixelGeometry.right + 1
+        || screenY < pixelGeometry.top - 1 || screenY > pixelGeometry.bottom + 1;
+      const offset = (y * actual.info.width + x) * 4;
+      const changed = [0, 1, 2, 3].some(channel => Math.abs(actual.data[offset + channel] - background.data[offset + channel]) > 8);
+      if (outside) { outsideSamples++; if (changed) outsideChanged++; }
+      else if (changed) insideChanged++;
+    }
+    return { outsideChanged, insideChanged, outsideSamples };
+  };
+  const clipped = compareLegacy(rendered);
+  alpha.push({ scenario, family: 'legacy-endgame-cell-clip', geometry: pixelGeometry, ...clipped });
+  check('reef-stalker: rendered pixels remain within the source cell and preserve the visible animal',
+    clipped.outsideSamples > 100 && clipped.outsideChanged === 0 && clipped.insideChanged > 100);
+  // Remove only the presentation clip in this prepared, noninteractive scene
+  // to prove that the pixel check sees the original neighbouring-cell defect.
+  const clipGroup = legacyTarget.locator('g[clip-path]').first(), savedClip = await clipGroup.getAttribute('clip-path');
+  let unmasked;
+  try {
+    await clipGroup.evaluate(group => group.setAttribute('clip-path', 'none'));
+    unmasked = compareLegacy(await legacyPixels('legacy-sheet-unclipped-control'));
+  } finally { await clipGroup.evaluate((group, clip) => group.setAttribute('clip-path', clip), savedClip); }
+  alpha.push({ scenario, family: 'legacy-endgame-unclipped-control', ...unmasked });
+  check('reef-stalker: the pixel check detects neighbouring art when the source clip is removed', unmasked.outsideChanged > 0);
   check('Prepared Endgame scenes fit the viewport', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   if (inspectAlpha) {
     const pixels = await page.evaluate(async entries => {

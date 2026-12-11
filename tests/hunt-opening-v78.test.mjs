@@ -39,7 +39,7 @@ test('fresh insertion gate refuses legacy/retry/passage checkpoint and dismissed
   assert.equal(actual('openingActive',{...base}),true);
   for(const change of[{resumeSnapshot:{checkpoint:{elapsed:0}}},{resumeSnapshot:{checkpoint:{elapsed:127,worldScreenId:'passage'}}},
     {resumeRetryCheckpoint:{checkpoint:{elapsed:20}}},{invalidResume:true},{openingSeenRunRef:{current:'jungle-vey:3'}},
-    {game:{enforcerPursuitV5:{runId:'pursuit:3'}}}]){
+    {game:{enforcerPursuitV5:{runId:'pursuit:3'}}},{game:{enforcerPursuitV5:{runId:'capture-relay'}}}]){
     assert.equal(actual('openingActive',{...base,...change}),false);
   }
 });

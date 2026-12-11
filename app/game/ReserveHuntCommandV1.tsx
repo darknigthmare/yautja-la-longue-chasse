@@ -8,6 +8,8 @@ import ClanWarCommandOverlay from "./ClanWarCommandOverlay";
 import HunterRigPreview from "./HunterRigPreview";
 import { playerProstheticsVisualV1 } from "./playerProstheticsVisualV1";
 import ReserveHuntEquipmentManifestV1 from "./ReserveHuntEquipmentManifestV1";
+import ReserveHuntActorArtV5 from "./ReserveHuntActorArtV5";
+import { reserveIslesNativeArtFallbackV9 } from "./systems/reserveIslesNativeArtV9";
 import { useMenuGamepad } from "./useMenuGamepad";
 import { HUNT_GAMEPAD_LABELS_V112, normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import {
@@ -15,12 +17,15 @@ import {
   type ReserveHuntDraftV1,
 } from "./systems/reserveHuntV1";
 import {
-  RESERVE_HUNT_MAX_PREY_V1, RESERVE_TRANSPORT_LABELS_V1, reservePreyV1, reservePreyLabelV1, type ReserveArtV1, type ReserveSpeciesV1,
+  RESERVE_HUNT_MAX_PREY_V1, RESERVE_TRANSPORT_LABELS_V1, reserveWorldV1, reservePreyV1, reservePreyLabelV1, type ReserveArtV1, type ReserveSpeciesV1,
 } from "./systems/reserveHuntCatalogueV1";
 import ReserveHuntTerrainMapV2 from "./ReserveHuntTerrainMapV2";
 import ReserveHuntIntakePanelV1, { type ReserveHuntCommandResponseV1 } from "./ReserveHuntIntakePanelV1";
 import { reserveHuntWorldV2 } from "./systems/reserveHuntWorldsV2";
-import { reserveHuntPlayerPresentationV1, reserveHuntAcolytePresentationV1, reserveHuntEquipmentReadoutV1 } from "./systems/reserveHuntPresentationV1";
+import { reserveHuntPlayerPresentationV1, reserveHuntAcolytePresentationV1, reserveHuntAcolytePreparationV7, reserveHuntEquipmentReadoutV1 } from "./systems/reserveHuntPresentationV1";
+import { reserveHuntSupportArtV7 } from "./systems/reserveHuntSupportArtV7";
+import { reserveExpanseIdV3, reserveOriginalIdV3 } from "./systems/reserveHuntExpanseV3";
+import { shipProfileAssetPath, shipForId } from "./shipCatalogue";
 import { reserveHuntSupportReturnReadoutV1 } from "./systems/reserveHuntReturnReadoutV1";
 import type { ExpeditionMemberId } from "./systems/planetInsertion";
 import styles from "./ReserveHuntCommandV1.module.css";
@@ -72,9 +77,13 @@ function Icon({ kind, className }: { kind: string; className?: string }) {
   </svg>;
 }
 /** Atlas crops keep native frame proportions. Whole sheets are never shown as portraits. */
-function NativePortrait({ art, name }: { art?: ReserveArtV1; name: string }) {
+function NativePortrait({ art, name, pose = 'idle' }: { art?: ReserveArtV1; name: string; pose?: 'idle' | 'stasis' | 'dead' }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   if (!art || failedSrc === art.src) return <span className={styles.portrait} aria-hidden="true"><ConsoleSigil /></span>;
+  if (reserveIslesNativeArtFallbackV9(art)) return <span className={styles.portrait}>
+    <ReserveHuntActorArtV5 art={art} pose={pose} facing={1} tick={0} portrait view="quarter"
+      label={name} width={135} maxHeight={155} />
+  </span>;
   const nativeStyle = reserveArtNativeFrameStyleV1(art, 256, 192);
   if (nativeStyle) return <span className={styles.portrait}><span role="img" aria-label={name} style={{ ...nativeStyle, display: 'block', margin: 'auto' }} /></span>;
   const columns = Math.max(1, art.columns ?? 1), rows = Math.max(1, art.rows ?? 1), frame = art.frame ?? 0;
@@ -85,14 +94,35 @@ function NativePortrait({ art, name }: { art?: ReserveArtV1; name: string }) {
       loading="lazy" decoding="async" onError={() => setFailedSrc(art.src)} />
   </span>;
 }
-function CrewGroup({ label, rows, onToggle, disabled, empty, limit }: {
+/** Nearby cards alone mount the full modular rig and decode its textures. */
+function AcolytePreparationPortraitV7({ save, row }: { save: SaveGame; row: CrewRow }) {
+  const host = useRef<HTMLSpanElement>(null), [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!host.current) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const frame = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: "160px" });
+    observer.observe(host.current);
+    return () => observer.disconnect();
+  }, []);
+  const member = visible ? reserveHuntAcolytePreparationV7(save, row.id as ExpeditionMemberId, row.name) : null;
+  return <span ref={host} className={styles.portrait} data-reserve-preparation-acolyte-rig={row.id}>
+    {member && <HunterRigPreview appearance={member.appearance} armorId={member.loadout.armorId} weaponIds={member.loadout.weaponIds}
+      gearIds={member.loadout.gearIds} size={78} framing="contain" facing={1} pose="idle" phase={0} speed={0} bladesExtended={false} aiming={false}
+      label={`${row.name} · tenue de préparation`} />}
+  </span>;
+}
+function CrewGroup({ label, rows, onToggle, disabled, empty, limit, renderPortrait }: {
   label: string; rows: readonly CrewRow[]; onToggle: (id: string) => void; disabled: boolean; empty: string; limit?: number;
+  renderPortrait?: (row: CrewRow) => ReactNode;
 }) {
   return <section>
     <h3 className={styles.groupHeading}>{label}<span>{rows.filter(row => row.selected).length} engagé(s)</span></h3>
     {!rows.length ? <p className={styles.note}>{empty}</p> : <div className={styles.crewList}>
       {rows.map(row => <article key={row.id} className={styles.crew} data-selected={row.selected}>
-        <NativePortrait art={row.art} name={row.name} />
+        {renderPortrait ? renderPortrait(row) : <NativePortrait art={row.art} name={row.name} />}
         <div className={styles.crewDetails}><strong>{row.name}</strong><p>{row.role} · {RESERVE_TRANSPORT_LABELS_V1[row.transport]}</p>
           {row.reason && <p className={styles.warning}>{row.reason}</p>}
         </div>
@@ -139,12 +169,13 @@ function HuntDebrief({ save, view, onArchive, temporary }: { save: SaveGame; vie
           const definition = reservePreyV1(prey.definitionId);
           const name = reservePreyLabelV1(prey.definitionId, prey.id);
           const outcome = report.capturedIds.includes(prey.id) ? 'captured' : report.killedIds.includes(prey.id) ? 'dead' : report.escapedIds.includes(prey.id) ? 'escaped' : 'undeployed';
-          return <li key={prey.id} data-outcome={outcome}><NativePortrait art={definition?.art} name={name} /><div><strong>{name}</strong><small>{prey.source === 'wild' ? 'Faune locale' : 'Individu déployé depuis la stase'}{definition ? ` · ${SPECIES_LABELS[definition.species]}` : ''}</small></div><span>{outcome === 'captured' ? 'Capturé · en stase' : outcome === 'dead' ? 'Mort' : outcome === 'escaped' ? 'Évadé' : 'Caisson non déployé'}</span></li>;
+          return <li key={prey.id} data-outcome={outcome}><NativePortrait art={definition?.art} name={name} pose={outcome === 'captured' ? 'stasis' : outcome === 'dead' ? 'dead' : 'idle'} /><div><strong>{name}</strong><small>{prey.source === 'wild' ? 'Faune locale' : 'Individu déployé depuis la stase'}{definition ? ` · ${SPECIES_LABELS[definition.species]}` : ''}</small></div><span>{outcome === 'captured' ? 'Capturé · en stase' : outcome === 'dead' ? 'Mort' : outcome === 'escaped' ? 'Évadé' : 'Caisson non déployé'}</span></li>;
         })}
       </ul></section>
       <section><h3 className={styles.groupHeading}>Retour du groupe</h3>{field.supports.length ? <ul className={styles.resultList}>
         {field.supports.map(actor => {
-          const row = [...view.allies, ...view.hounds, ...view.mounts].find(entry => entry.id === actor.id);
+          const rows = actor.kind === "acolyte" ? view.allies : actor.kind === "hound" ? view.hounds : view.mounts;
+          const row = rows.find(entry => entry.id === actor.id);
           const result = reserveHuntSupportReturnReadoutV1(field, report, actor);
           const member = actor.kind === "acolyte" ? reserveHuntAcolytePresentationV1(field, actor.id as ExpeditionMemberId) : null;
           return <li key={actor.id} data-outcome={result.outcome === "missing" ? "escaped" : result.injured ? "injured" : result.outcome === "undeployed" ? "undeployed" : "returned"}
@@ -153,7 +184,7 @@ function HuntDebrief({ save, view, onArchive, temporary }: { save: SaveGame; vie
               <HunterRigPreview appearance={member.appearance} armorId={member.loadout.armorId} weaponIds={member.loadout.weaponIds}
                 gearIds={member.loadout.gearIds} size={78} facing={1} pose="idle" phase={0} speed={0} bladesExtended={false} aiming={false}
                 label={`${actor.name} · ${field.presentationV1 ? "tenue du départ" : "tenue de l’acolyte"}`} />
-            </span> : <NativePortrait art={row?.art} name={actor.name} />}
+            </span> : <NativePortrait art={row?.art ?? reserveHuntSupportArtV7(actor, save) ?? undefined} name={actor.name} />}
             <div><strong>{actor.name}</strong><small>{actor.kind === "acolyte" ? "Acolyte" : actor.kind === "hound" ? "Chien de chasse" : "Monture"}{result.injured && result.outcome === "missing" ? " · blessé" : ""}</small>
               {result.detail && <p className={styles.debriefSupportDetail}>{result.detail}</p>}</div><span>{result.label}</span>
           </li>;
@@ -201,7 +232,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
     retryButton.current?.scrollIntoView({ block: "nearest" });
   }, [pendingCommand]);
   const view = getReserveHuntView(save, context), draft = view.state.draft;
-  const world = view.worlds.find(candidate => candidate.id === draft.worldId) ?? view.worlds[0];
+  const world = reserveWorldV1(draft.worldId) ?? view.worlds[0];
   const territory = reserveHuntWorldV2(world.id)!;
   const drop = territory.dropZones.find(zone => zone.id === draft.dropZoneId) ?? territory.dropZones[0];
   const stage = STEPS.find(candidate => candidate.id === step)!;
@@ -253,7 +284,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
   const durable = Boolean(save.reserveHuntV1);
   const header = <>
     <div className={styles.topline}>
-      <div className={styles.identity}><ConsoleSigil className={styles.sigil} /><span>LA LONGUE CHASSE / INTENDANCE</span></div>
+      <div className={styles.identity}><ConsoleSigil className={styles.sigil} /><span>LA LONGUE CHASSE / PUPITRE DU CLAN</span></div>
       <div className={styles.network}><i className={styles.light} /><span>{active ? "Liaison de terrain" : "Liaison orbitale"}</span><button type="button" className={styles.back} onClick={close}><span aria-hidden="true">←</span> Retour</button></div>
     </div>
     <header className={styles.masthead}>
@@ -263,7 +294,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
     </header>
   </>;
 
-  return <section ref={root} className={styles.console} inert={blocked} aria-labelledby={titleId} data-reserve-command-v1={view.phase}
+  return <section ref={root} className={styles.console} inert={blocked} aria-labelledby={titleId} data-reserve-command-v1={view.phase} data-reserve-console-version="3"
     data-reserve-command-revision={view.state.revision} data-reserve-terrain-active={terrainActive} onKeyDown={handleKey}>
     <div className={styles.commandBody} inert={Boolean(pendingCommand)}>
     {terrainActive ? <h1 id={titleId} className={styles.srOnly}>Réserve · {world.name}</h1> : header}
@@ -289,15 +320,22 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
 
           {step === "world" && <div className={styles.worldLayout}>
             <div className={styles.worldList} role="group" aria-label="Réserves disponibles">
-              {view.worlds.map((entry, index) => <button key={entry.id} type="button" className={styles.worldCard} data-selected={draft.worldId === entry.id} aria-pressed={draft.worldId === entry.id}
+              {view.worlds.map((entry, index) => <button key={entry.id} type="button" className={styles.worldCard} data-selected={reserveOriginalIdV3(draft.worldId) === reserveOriginalIdV3(entry.id)} aria-pressed={reserveOriginalIdV3(draft.worldId) === reserveOriginalIdV3(entry.id)}
                 onClick={() => configure({ worldId: entry.id, dropZoneId: entry.dropZones[0].id })}>
                 <Image unoptimized className={styles.worldBackdrop} src={entry.background} alt="" width={800} height={450} />
-                <span className={styles.worldIndex}>RÉSERVE 0{index + 1}</span><strong>{entry.name}</strong><small>{BIOME_LABELS[entry.biome]}</small>
+                <span className={styles.worldIndex}>TERRITOIRE 0{index + 1}<span aria-hidden="true"> ⌬</span></span><strong>{entry.name}</strong><small>{BIOME_LABELS[entry.biome]}</small><span className={styles.worldExtent}>Sept grands secteurs · accès reliés</span>
               </button>)}
             </div>
             <article className={styles.planetPanel}><div className={styles.planetInfo}><div><strong>{world.name.toLocaleUpperCase("fr")}</strong><small>{BIOME_LABELS[world.biome]} · terrain de traque</small></div><span className={styles.planetBadge}>COORDONNÉES LIÉES</span></div>
-              <div className={styles.globeArea} aria-hidden="true"><div className={styles.globeCross} /><div className={styles.orbit} /><div className={styles.globe}><Image unoptimized src={world.background} width={400} height={400} alt="" className={styles.globeImage} /></div><span className={styles.orbitLabel}>Aperçu du biome<br />Sonde d’intendance</span></div>
+              <div className={styles.orbitalPreview}>
+                <Image unoptimized src={world.background} alt="" fill className={styles.worldBackdrop} />
+                <div className={styles.orbitalContours} aria-hidden="true" />
+                {view.context.shipId && <div className={styles.transportPreview}><Image unoptimized src={shipProfileAssetPath(view.context.shipId)} width={560} height={210} alt={shipForId(view.context.shipId).name} /><span>VAISSEAU D’INSERTION</span></div>}
+                <div className={styles.targetMark} aria-hidden="true"><i /><i /><i /></div>
+                <span className={styles.previewCaption}>Sonde du clan <strong>{territory.scenes.find(scene => scene.id === territory.entrySceneId)?.name}</strong></span>
+              </div>
               <p className={styles.worldDescription}>{territory.description}</p><dl className={styles.worldFacts}><div><dt>Territoire</dt><dd>{territory.scenes.length} secteurs reliés</dd></div><div><dt>Approches</dt><dd>3 formes de terrain</dd></div><div><dt>Charge du secteur</dt><dd>{world.capacity} unités</dd></div></dl>
+              {reserveExpanseIdV3(world.id) !== world.id && <div className={styles.legacyTerrain}><p>Cette préparation conserve son ancien terrain.</p><button type="button" onClick={() => configure({ worldId: reserveExpanseIdV3(world.id) })}>Choisir les grands secteurs</button></div>}
             </article>
           </div>}
 
@@ -340,7 +378,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
             </> : !view.captives.length ? <div className={styles.empty}><Icon kind="stasis" /><h3>La soute attend ses premières proies.</h3><p>{view.intake.pending ? "La prise vivante présentée ci-dessus attend son admission. " : ""}Acquiers un caisson au marché des convoyeurs ou ramène une nouvelle prise. Les individus recapturés au cours de tes sorties reviennent ici après l’extraction.</p><button type="button" className={styles.toolbarButton} onClick={() => setMarket(true)}>Ouvrir le marché des caissons →</button></div> : <>
               <div className={styles.cardGrid}>
                 {owned.map(prey => <article key={prey.id} className={styles.person} data-selected={prey.selected} data-disabled={!prey.available && !prey.selected || !prey.selected && draft.preyIds.length >= RESERVE_HUNT_MAX_PREY_V1}>
-                  <div className={styles.personArt}><NativePortrait art={prey.art} name={prey.name} /><span className={styles.badge} data-tone={prey.status === 'stasis' ? undefined : 'red'}>{STATUS_LABELS[prey.status]}</span><span className={styles.ordinal}>{SPECIES_LABELS[prey.species].toLocaleUpperCase("fr")}</span></div>
+                  <div className={styles.personArt}><NativePortrait art={prey.art} name={prey.name} pose={prey.status === 'stasis' ? 'stasis' : prey.status === 'dead' ? 'dead' : 'idle'} /><span className={styles.badge} data-tone={prey.status === 'stasis' ? undefined : 'red'}>{STATUS_LABELS[prey.status]}</span><span className={styles.ordinal}>{SPECIES_LABELS[prey.species].toLocaleUpperCase("fr")}</span></div>
                   <div className={styles.personInfo}><p className={styles.eyebrow}>{prey.sourceLabel}</p><h3>{prey.name}</h3><p>{prey.description}</p>
                     <dl className={styles.personStats}><div><dt>Danger</dt><dd>{prey.danger} / 5</dd></div><div><dt>Reprises vivantes</dt><dd>{prey.recaptures}</dd></div></dl>
                     {prey.reason && <p className={styles.warning}>{prey.reason}</p>}
@@ -356,6 +394,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
 
           {step === "squad" && <>
             <CrewGroup label="Acolytes et compagnons de terrain" rows={view.allies} disabled={locked} limit={2}
+              renderPortrait={row => <AcolytePreparationPortraitV7 save={save} row={row} />}
               empty="Aucun acolyte disponible au registre. Recrute et affecte tes compagnons à la coque de départ avant la préparation."
               onToggle={id => configure({ allyIds: draft.allyIds.includes(id as ReserveHuntDraftV1['allyIds'][number]) ? draft.allyIds.filter(value => value !== id) : [...draft.allyIds, id as ReserveHuntDraftV1['allyIds'][number]] })} />
             <CrewGroup label="Chiens de chasse" rows={view.hounds} disabled={locked}

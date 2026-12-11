@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact native art declared for the five Isles PHG V284 fixture models, plus the additional public resources observed in the real Tallgrass reverse-hunt scene. No generated or replacement assets.",
+  "sourceCommit": "38c42225bc5fe760c2e21642899b78b81ec6b9a5",
+  "sourceManifests": [
+    "app/game/data/producedArsenal.json",
+    "app/game/data/modularWeaponKits.json"
+  ],
+  "modelIds": [
+    "feral-crossbolt-gun-phg",
+    "jotun-shock-gauntlet-phg",
+    "feral-wrist-shield",
+    "witch-scout-drone-phg",
+    "city-wrist-launcher-phg"
+  ],
+  "assets": [
+    "/assets/modular-weapons/feral-wrist-shield/centre.png",
+    "/assets/modular-weapons/feral-wrist-shield/radial-body.png",
+    "/assets/modular-weapons/jotun-shock-gauntlet-phg/crank.png",
+    "/assets/modular-weapons/jotun-shock-gauntlet-phg/emitter-stem.png",
+    "/assets/modular-weapons/jotun-shock-gauntlet-phg/housing.png",
+    "/assets/modular-weapons/jotun-shock-gauntlet-phg/sonic-dish.png",
+    "/assets/modular-weapons/witch-scout-drone-phg/body.png",
+    "/assets/modular-weapons/witch-scout-drone-phg/lower-flat-spar.png",
+    "/assets/modular-weapons/witch-scout-drone-phg/lower-long-spar.png",
+    "/assets/modular-weapons/witch-scout-drone-phg/lower-short-spar.png",
+    "/assets/modular-weapons/witch-scout-drone-phg/upper-flat-spar.png",
+    "/assets/modular-weapons/witch-scout-drone-phg/upper-long-spar.png",
+    "/assets/modular-weapons/witch-scout-drone-phg/upper-short-spar.png",
+    "/assets/phg-crossbolt-v282/crossbolt.png",
+    "/assets/produced-arsenal/city-wrist-launcher-phg.png",
+    "/assets/produced-arsenal/feral-crossbolt-gun-phg-v280.png",
+    "/assets/produced-arsenal/feral-wrist-shield-folded.png",
+    "/assets/produced-arsenal/feral-wrist-shield.png",
+    "/assets/produced-arsenal/jotun-shock-gauntlet-phg.png",
+    "/assets/produced-arsenal/witch-scout-drone-phg.png",
+    "/game/hud/isles/exit-none.png",
+    "/game/hud/isles/hunt-human.png",
+    "/game/hud/isles/role-demolition.png",
+    "/game/hud/isles/role-marksman.png",
+    "/game/hud/isles/role-medic.png",
+    "/game/hud/isles/role-tracker.png",
+    "/game/hud/isles/role-warden.png",
+    "/game/isles/models/cerf.glb",
+    "/game/isles/models/lion.glb"
+  ],
+  "observedSourceReports": [
+    {
+      "path": "production/phg-mimicry-arsenal-20261210/v284/isles/browser-final-04/burn/verification.json",
+      "sha256": "ae9735e3ae5b82e1b9efc6fa4fe2adc8a05f36da543907d2455b9c50fc03fd02",
+      "status": "FAIL",
+      "checks": 5
+    }
+  ]
+}

@@ -1,0 +1,481 @@
+﻿2026-12-10T14:45:23.4216371Z Current runner version: '2.338.2'
+2026-12-10T14:45:23.4236375Z ##[group]Runner Image Provisioner
+2026-12-10T14:45:23.4237061Z Hosted Compute Agent
+2026-12-10T14:45:23.4237540Z Version: 20261111.635
+2026-12-10T14:45:23.4238021Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T14:45:23.4238537Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T14:45:23.4239049Z Worker ID: {1ec167d3-1375-4902-bc64-5cda32875163}
+2026-12-10T14:45:23.4239549Z Region: us-west-2
+2026-12-10T14:45:23.4239950Z Cloud: AWS
+2026-12-10T14:45:23.4240351Z ##[endgroup]
+2026-12-10T14:45:23.4241354Z ##[group]Operating System
+2026-12-10T14:45:23.4241824Z Ubuntu
+2026-12-10T14:45:23.4242189Z 24.04.5
+2026-12-10T14:45:23.4242547Z LTS
+2026-12-10T14:45:23.4242942Z ##[endgroup]
+2026-12-10T14:45:23.4243332Z ##[group]Runner Image
+2026-12-10T14:45:23.4243756Z Image: ubuntu-24.04
+2026-12-10T14:45:23.4244201Z Version: 20261129.29.1
+2026-12-10T14:45:23.4245177Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T14:45:23.4246562Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T14:45:23.4247259Z ##[endgroup]
+2026-12-10T14:45:23.4248070Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T14:45:23.4249895Z Contents: read
+2026-12-10T14:45:23.4250310Z Metadata: read
+2026-12-10T14:45:23.4250687Z ##[endgroup]
+2026-12-10T14:45:23.4252339Z Secret source: Actions
+2026-12-10T14:45:23.4252956Z Cache mode: write
+2026-12-10T14:45:23.4253621Z Prepare workflow directory
+2026-12-10T14:45:23.4664649Z Prepare all required actions
+2026-12-10T14:45:23.4720766Z Getting action download info
+2026-12-10T14:45:23.9002793Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T14:45:25.4038853Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T14:45:25.5340874Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T14:45:25.7512498Z Complete job name: interior
+2026-12-10T14:45:25.8133286Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-10T14:45:25.8134367Z with:
+2026-12-10T14:45:25.8134737Z   ref: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:45:25.8135178Z   persist-credentials: false
+2026-12-10T14:45:25.8135567Z   filter: blob:none
+2026-12-10T14:45:25.8136146Z   sparse-checkout-cone-mode: false
+2026-12-10T14:45:25.8139873Z   sparse-checkout: /*
+!/*/
+/app/
+/dlc/predator-badlands/runtime/new-backdrops.json
+/dlc/predator-badlands/runtime/tests/test_codex_player.py
+/dlc/predator-badlands/runtime/tests/test_player.py
+/docs/BADLANDS_PRODUCTION_20261209.json
+/docs/BADLANDS_REFERENCES_20261209.md
+/public/game/badlands-codex-20261209/amber-cave.png
+/scripts/
+/tests/
+/desktop/
+/build/
+/.github/workflows/ship-interior-25d.yml
+/.openai/hosting.json
+/docs/qa/current-integration-20261103/runtime-inputs.json
+/docs/qa/current-integration-20261208/runtime-inputs.json
+/public/**/manifest.json
+/public/audio/
+/public/game/ship-interior/
+/public/game/the-pit/campaign-rivals/
+/public/game/backgrounds/ship-hub-v4.webp
+/public/game/sprites/hunter.webp
+/public/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp
+/public/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp
+/public/game/ships/v12/classic-predator-spaceship.webp
+/public/game/ships/v13/classic-predator-spaceship-top.webp
+/content/the-pit/les-masques-brises/poses.v209.json
+/public/game/ships/
+/public/game/hud/
+/public/game/vfx/
+/public/game/interface/
+/public/game/customisation/biomasks/rig-heads/
+
+2026-12-10T14:45:25.8143922Z   repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:45:25.8146497Z   token: ***
+2026-12-10T14:45:25.8146917Z   ssh-strict: true
+2026-12-10T14:45:25.8147279Z   ssh-user: git
+2026-12-10T14:45:25.8147614Z   clean: true
+2026-12-10T14:45:25.8148246Z   fetch-depth: 1
+2026-12-10T14:45:25.8148601Z   fetch-tags: false
+2026-12-10T14:45:25.8148971Z   show-progress: true
+2026-12-10T14:45:25.8149302Z   lfs: false
+2026-12-10T14:45:25.8149628Z   submodules: false
+2026-12-10T14:45:25.8150022Z   set-safe-directory: true
+2026-12-10T14:45:25.8150424Z   allow-unsafe-pr-checkout: false
+2026-12-10T14:45:25.8151192Z env:
+2026-12-10T14:45:25.8151576Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:45:25.8151970Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:45:25.8152487Z   SHIP_INTERIOR_QA_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:45:25.8152969Z   SHIP_INTERIOR_QA_START_SERVER: 1
+2026-12-10T14:45:25.8153352Z   SHIP_INTERIOR_QA_HEADED: 1
+2026-12-10T14:45:25.8153708Z ##[endgroup]
+2026-12-10T14:45:29.2547626Z Syncing repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:45:29.2548871Z ##[group]Getting Git version info
+2026-12-10T14:45:29.2549397Z Working directory is '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:45:29.2550081Z [command]/usr/bin/git version
+2026-12-10T14:45:29.3060103Z git version 2.56.1
+2026-12-10T14:45:29.3074729Z ##[endgroup]
+2026-12-10T14:45:29.3104759Z Temporarily overriding HOME='/home/runner/work/_temp/4e159348-db38-498f-971f-1999a488b3f7' before making global git config changes
+2026-12-10T14:45:29.3106718Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:45:29.3107733Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:45:29.3460347Z Deleting the contents of '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:45:29.3464371Z ##[group]Initializing the repository
+2026-12-10T14:45:29.3468470Z [command]/usr/bin/git init /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:45:29.4376586Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T14:45:29.4391080Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T14:45:29.4392225Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T14:45:29.4392716Z hint: call:
+2026-12-10T14:45:29.4392935Z hint:
+2026-12-10T14:45:29.4393335Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T14:45:29.4393704Z hint:
+2026-12-10T14:45:29.4394123Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T14:45:29.4394802Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T14:45:29.4395176Z hint:
+2026-12-10T14:45:29.4395463Z hint: 	git branch -m <name>
+2026-12-10T14:45:29.4395985Z hint:
+2026-12-10T14:45:29.4396411Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T14:45:29.4397175Z Initialized empty Git repository in /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/.git/
+2026-12-10T14:45:29.4401656Z [command]/usr/bin/git remote add origin https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:45:29.4463925Z ##[endgroup]
+2026-12-10T14:45:29.4464443Z ##[group]Disabling automatic garbage collection
+2026-12-10T14:45:29.4467754Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T14:45:29.4495836Z ##[endgroup]
+2026-12-10T14:45:29.4496437Z ##[group]Setting up auth
+2026-12-10T14:45:29.4501125Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:45:29.4531492Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:45:29.5744841Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:45:29.5770590Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:45:29.5930329Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:45:29.5956935Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:45:29.6114951Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T14:45:29.6151554Z ##[endgroup]
+2026-12-10T14:45:29.6152033Z ##[group]Fetching the repository
+2026-12-10T14:45:29.6163122Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:45:30.3337496Z From https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:45:30.3338169Z  * branch            8c5957a4c5715af5f26e43a6c998057f0d9fb5e4 -> FETCH_HEAD
+2026-12-10T14:45:30.3339878Z ##[endgroup]
+2026-12-10T14:45:30.3340368Z ##[group]Determining the checkout info
+2026-12-10T14:45:30.3349441Z ##[endgroup]
+2026-12-10T14:45:30.3350107Z ##[group]Setting up sparse checkout
+2026-12-10T14:45:30.3350556Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-10T14:45:30.3375742Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-10T14:45:30.3394923Z .git/info/sparse-checkout
+2026-12-10T14:45:30.3399752Z ##[endgroup]
+2026-12-10T14:45:30.3400261Z ##[group]Checking out the ref
+2026-12-10T14:45:30.3403422Z [command]/usr/bin/git checkout --progress --force 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:45:40.0257630Z Updating files:   0% (1/7502)
+2026-12-10T14:45:40.0300948Z Updating files:   1% (76/7502)
+2026-12-10T14:45:40.0348538Z Updating files:   2% (151/7502)
+2026-12-10T14:45:40.0386402Z Updating files:   3% (226/7502)
+2026-12-10T14:45:40.0439025Z Updating files:   4% (301/7502)
+2026-12-10T14:45:40.0478429Z Updating files:   5% (376/7502)
+2026-12-10T14:45:40.0544398Z Updating files:   6% (451/7502)
+2026-12-10T14:45:40.0582232Z Updating files:   7% (526/7502)
+2026-12-10T14:45:40.0618930Z Updating files:   8% (601/7502)
+2026-12-10T14:45:40.0669933Z Updating files:   9% (676/7502)
+2026-12-10T14:45:40.0712855Z Updating files:  10% (751/7502)
+2026-12-10T14:45:40.0749716Z Updating files:  11% (826/7502)
+2026-12-10T14:45:40.0859866Z Updating files:  12% (901/7502)
+2026-12-10T14:45:40.1008638Z Updating files:  13% (976/7502)
+2026-12-10T14:45:40.1096448Z Updating files:  14% (1051/7502)
+2026-12-10T14:45:40.1168991Z Updating files:  15% (1126/7502)
+2026-12-10T14:45:40.1432560Z Updating files:  16% (1201/7502)
+2026-12-10T14:45:40.1574321Z Updating files:  17% (1276/7502)
+2026-12-10T14:45:40.1610401Z Updating files:  18% (1351/7502)
+2026-12-10T14:45:40.1672767Z Updating files:  19% (1426/7502)
+2026-12-10T14:45:40.1734632Z Updating files:  20% (1501/7502)
+2026-12-10T14:45:40.1787870Z Updating files:  21% (1576/7502)
+2026-12-10T14:45:40.1851258Z Updating files:  22% (1651/7502)
+2026-12-10T14:45:40.1914392Z Updating files:  23% (1726/7502)
+2026-12-10T14:45:40.1980153Z Updating files:  24% (1801/7502)
+2026-12-10T14:45:40.2029910Z Updating files:  25% (1876/7502)
+2026-12-10T14:45:40.2073705Z Updating files:  26% (1951/7502)
+2026-12-10T14:45:40.2109460Z Updating files:  27% (2026/7502)
+2026-12-10T14:45:40.2148060Z Updating files:  28% (2101/7502)
+2026-12-10T14:45:40.2184826Z Updating files:  29% (2176/7502)
+2026-12-10T14:45:40.2233342Z Updating files:  30% (2251/7502)
+2026-12-10T14:45:40.2275483Z Updating files:  31% (2326/7502)
+2026-12-10T14:45:40.2331207Z Updating files:  32% (2401/7502)
+2026-12-10T14:45:40.2368647Z Updating files:  33% (2476/7502)
+2026-12-10T14:45:40.2425475Z Updating files:  34% (2551/7502)
+2026-12-10T14:45:40.2464084Z Updating files:  35% (2626/7502)
+2026-12-10T14:45:40.2509528Z Updating files:  36% (2701/7502)
+2026-12-10T14:45:40.5424247Z Updating files:  37% (2776/7502)
+2026-12-10T14:45:40.5727941Z Updating files:  38% (2851/7502)
+2026-12-10T14:45:40.6107443Z Updating files:  39% (2926/7502)
+2026-12-10T14:45:40.6128910Z Updating files:  40% (3001/7502)
+2026-12-10T14:45:40.6151889Z Updating files:  41% (3076/7502)
+2026-12-10T14:45:40.6175981Z Updating files:  42% (3151/7502)
+2026-12-10T14:45:40.6199966Z Updating files:  43% (3226/7502)
+2026-12-10T14:45:40.6235999Z Updating files:  44% (3301/7502)
+2026-12-10T14:45:40.6251554Z Updating files:  45% (3376/7502)
+2026-12-10T14:45:40.6282402Z Updating files:  46% (3451/7502)
+2026-12-10T14:45:40.6335304Z Updating files:  47% (3526/7502)
+2026-12-10T14:45:40.7017134Z Updating files:  48% (3601/7502)
+2026-12-10T14:45:40.7152747Z Updating files:  48% (3660/7502)
+2026-12-10T14:45:40.7370535Z Updating files:  49% (3676/7502)
+2026-12-10T14:45:40.8368305Z Updating files:  50% (3751/7502)
+2026-12-10T14:45:40.8512957Z Updating files:  51% (3827/7502)
+2026-12-10T14:45:40.8557992Z Updating files:  52% (3902/7502)
+2026-12-10T14:45:40.8595451Z Updating files:  53% (3977/7502)
+2026-12-10T14:45:40.8642783Z Updating files:  54% (4052/7502)
+2026-12-10T14:45:40.8678836Z Updating files:  55% (4127/7502)
+2026-12-10T14:45:40.8716628Z Updating files:  56% (4202/7502)
+2026-12-10T14:45:40.8750842Z Updating files:  57% (4277/7502)
+2026-12-10T14:45:40.8779049Z Updating files:  58% (4352/7502)
+2026-12-10T14:45:40.8811125Z Updating files:  59% (4427/7502)
+2026-12-10T14:45:40.8871944Z Updating files:  60% (4502/7502)
+2026-12-10T14:45:40.8920912Z Updating files:  61% (4577/7502)
+2026-12-10T14:45:40.8976759Z Updating files:  62% (4652/7502)
+2026-12-10T14:45:40.9029516Z Updating files:  63% (4727/7502)
+2026-12-10T14:45:40.9089379Z Updating files:  64% (4802/7502)
+2026-12-10T14:45:40.9149146Z Updating files:  65% (4877/7502)
+2026-12-10T14:45:40.9187883Z Updating files:  66% (4952/7502)
+2026-12-10T14:45:40.9230555Z Updating files:  67% (5027/7502)
+2026-12-10T14:45:40.9269975Z Updating files:  68% (5102/7502)
+2026-12-10T14:45:40.9313153Z Updating files:  69% (5177/7502)
+2026-12-10T14:45:40.9344961Z Updating files:  70% (5252/7502)
+2026-12-10T14:45:40.9374347Z Updating files:  71% (5327/7502)
+2026-12-10T14:45:40.9407128Z Updating files:  72% (5402/7502)
+2026-12-10T14:45:40.9437249Z Updating files:  73% (5477/7502)
+2026-12-10T14:45:40.9479106Z Updating files:  74% (5552/7502)
+2026-12-10T14:45:40.9516938Z Updating files:  75% (5627/7502)
+2026-12-10T14:45:40.9550095Z Updating files:  76% (5702/7502)
+2026-12-10T14:45:40.9590032Z Updating files:  77% (5777/7502)
+2026-12-10T14:45:40.9620277Z Updating files:  78% (5852/7502)
+2026-12-10T14:45:41.2480955Z Updating files:  79% (5927/7502)
+2026-12-10T14:45:41.2520503Z Updating files:  80% (6002/7502)
+2026-12-10T14:45:41.2557349Z Updating files:  81% (6077/7502)
+2026-12-10T14:45:41.2582383Z Updating files:  82% (6152/7502)
+2026-12-10T14:45:41.2619122Z Updating files:  83% (6227/7502)
+2026-12-10T14:45:41.2657551Z Updating files:  84% (6302/7502)
+2026-12-10T14:45:41.2695722Z Updating files:  85% (6377/7502)
+2026-12-10T14:45:41.2735290Z Updating files:  86% (6452/7502)
+2026-12-10T14:45:41.2777742Z Updating files:  87% (6527/7502)
+2026-12-10T14:45:41.2815978Z Updating files:  88% (6602/7502)
+2026-12-10T14:45:41.2860544Z Updating files:  89% (6677/7502)
+2026-12-10T14:45:41.2895176Z Updating files:  90% (6752/7502)
+2026-12-10T14:45:41.2926760Z Updating files:  91% (6827/7502)
+2026-12-10T14:45:41.2964082Z Updating files:  92% (6902/7502)
+2026-12-10T14:45:41.3001770Z Updating files:  93% (6977/7502)
+2026-12-10T14:45:41.3033583Z Updating files:  94% (7052/7502)
+2026-12-10T14:45:41.3078461Z Updating files:  95% (7127/7502)
+2026-12-10T14:45:41.3121178Z Updating files:  96% (7202/7502)
+2026-12-10T14:45:41.3155210Z Updating files:  97% (7277/7502)
+2026-12-10T14:45:41.3191787Z Updating files:  98% (7352/7502)
+2026-12-10T14:45:41.3216223Z Updating files:  99% (7427/7502)
+2026-12-10T14:45:41.3216550Z Updating files: 100% (7502/7502)
+2026-12-10T14:45:41.3216880Z Updating files: 100% (7502/7502), done.
+2026-12-10T14:45:41.3664997Z Note: switching to '8c5957a4c5715af5f26e43a6c998057f0d9fb5e4'.
+2026-12-10T14:45:41.3665293Z 
+2026-12-10T14:45:41.3665542Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T14:45:41.3666634Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T14:45:41.3667106Z state without impacting any branches by switching back to a branch.
+2026-12-10T14:45:41.3667391Z 
+2026-12-10T14:45:41.3667541Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T14:45:41.3667961Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T14:45:41.3668156Z 
+2026-12-10T14:45:41.3668292Z   git switch -c <new-branch-name>
+2026-12-10T14:45:41.3668437Z 
+2026-12-10T14:45:41.3668559Z Or undo this operation with:
+2026-12-10T14:45:41.3668730Z 
+2026-12-10T14:45:41.3668831Z   git switch -
+2026-12-10T14:45:41.3668965Z 
+2026-12-10T14:45:41.3669135Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T14:45:41.3669388Z 
+2026-12-10T14:45:41.3669581Z HEAD is now at 8c5957a fix: continue live biomask vocals and PHG Isles mechanics (V283)
+2026-12-10T14:45:41.3715242Z ##[endgroup]
+2026-12-10T14:45:41.3759355Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T14:45:41.3781238Z 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:45:41.3793275Z ##[group]Removing auth
+2026-12-10T14:45:41.3793726Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:45:41.3819645Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:45:41.4067648Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:45:41.4092823Z http.https://github.com/.extraheader
+2026-12-10T14:45:41.4099784Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T14:45:41.4124925Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:45:41.4365984Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:45:41.4391616Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:45:41.4627289Z ##[endgroup]
+2026-12-10T14:45:41.4804107Z ##[group]Run node --input-type=module <<'NODE'
+2026-12-10T14:45:41.4804587Z [36;1mnode --input-type=module <<'NODE'[0m
+2026-12-10T14:45:41.4804982Z [36;1mimport assert from 'node:assert/strict';[0m
+2026-12-10T14:45:41.4805334Z [36;1mimport { existsSync, readFileSync } from 'node:fs';[0m
+2026-12-10T14:45:41.4806055Z [36;1mimport { execFileSync } from 'node:child_process';[0m
+2026-12-10T14:45:41.4806575Z [36;1mconst { paths } = JSON.parse(readFileSync('tests/fixtures/clan-ship-browser-assets.json', 'utf8'));[0m
+2026-12-10T14:45:41.4807148Z [36;1massert.equal(new Set(paths).size, paths.length, 'The established rig/service fixture must remain unique');[0m
+2026-12-10T14:45:41.4807642Z [36;1mfor (const file of paths) {[0m
+2026-12-10T14:45:41.4807966Z [36;1m  assert.match(file, /^public\/game\/[A-Za-z0-9._/-]+$/);[0m
+2026-12-10T14:45:41.4808384Z [36;1m  assert.ok(file.split('/').every(part => part && part !== '.' && part !== '..'));[0m
+2026-12-10T14:45:41.4808845Z [36;1m}[0m
+2026-12-10T14:45:41.4809326Z [36;1mconst { entries, files: canonicalCount } = JSON.parse(readFileSync('docs/qa/current-integration-20261208/runtime-inputs.json', 'utf8'));[0m
+2026-12-10T14:45:41.4809982Z [36;1massert.ok(Array.isArray(entries), 'The canonical snapshot must expose its exact runtime inputs');[0m
+2026-12-10T14:45:41.4810464Z [36;1mconst canonicalPaths = entries.map(entry => entry.path);[0m
+2026-12-10T14:45:41.4810992Z [36;1massert.equal(canonicalPaths.length, canonicalCount, 'The canonical runtime count must match its native entries');[0m
+2026-12-10T14:45:41.4811612Z [36;1massert.equal(new Set(canonicalPaths).size, canonicalPaths.length, 'Canonical runtime inputs must be unique');[0m
+2026-12-10T14:45:41.4812265Z [36;1mfor (const file of canonicalPaths) {[0m
+2026-12-10T14:45:41.4812573Z [36;1m  assert.match(file, /^[A-Za-z0-9._/-]+$/);[0m
+2026-12-10T14:45:41.4812946Z [36;1m  assert.ok(file.split('/').every(part => part && part !== '.' && part !== '..'));[0m
+2026-12-10T14:45:41.4813325Z [36;1m}[0m
+2026-12-10T14:45:41.4813613Z [36;1mconst requiredPaths = [...new Set([...paths, ...canonicalPaths])];[0m
+2026-12-10T14:45:41.4814147Z [36;1mexecFileSync('git', ['sparse-checkout', 'add', '--stdin'], {[0m
+2026-12-10T14:45:41.4814615Z [36;1m  input: requiredPaths.map(file => '/' + file).join('\n') + '\n', stdio: ['pipe', 'inherit', 'inherit'],[0m
+2026-12-10T14:45:41.4814997Z [36;1m});[0m
+2026-12-10T14:45:41.4815467Z [36;1massert.deepEqual(requiredPaths.filter(file => !existsSync(file)), [], 'Every fixture and canonical runtime input must exist in this exact commit');[0m
+2026-12-10T14:45:41.4816184Z [36;1mNODE[0m
+2026-12-10T14:45:41.9404956Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:45:41.9405782Z env:
+2026-12-10T14:45:41.9406049Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:45:41.9406320Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:45:41.9406679Z   SHIP_INTERIOR_QA_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:45:41.9407066Z   SHIP_INTERIOR_QA_START_SERVER: 1
+2026-12-10T14:45:41.9407392Z   SHIP_INTERIOR_QA_HEADED: 1
+2026-12-10T14:45:41.9407629Z ##[endgroup]
+2026-12-10T14:47:02.3464901Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-10T14:47:02.3465315Z with:
+2026-12-10T14:47:02.3465784Z   node-version: 22
+2026-12-10T14:47:02.3466024Z   cache: npm
+2026-12-10T14:47:02.3466221Z   always-auth: false
+2026-12-10T14:47:02.3466502Z   check-latest: false
+2026-12-10T14:47:02.3468414Z   token: ***
+2026-12-10T14:47:02.3468627Z env:
+2026-12-10T14:47:02.3468851Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:47:02.3469128Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:47:02.3469490Z   SHIP_INTERIOR_QA_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:47:02.3469821Z   SHIP_INTERIOR_QA_START_SERVER: 1
+2026-12-10T14:47:02.3470072Z   SHIP_INTERIOR_QA_HEADED: 1
+2026-12-10T14:47:02.3470314Z ##[endgroup]
+2026-12-10T14:47:02.5200092Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-10T14:47:02.5204289Z (node:2305) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:47:02.5205375Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:47:02.5206558Z ##[group]Environment details
+2026-12-10T14:47:05.0873878Z node: v22.23.5
+2026-12-10T14:47:05.0874210Z npm: 10.9.9
+2026-12-10T14:47:05.0874430Z yarn: 1.22.22
+2026-12-10T14:47:05.0875139Z ##[endgroup]
+2026-12-10T14:47:05.0889068Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+2026-12-10T14:47:05.3243418Z /home/runner/.npm
+2026-12-10T14:47:05.5908015Z Cache hit for: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T14:47:05.6029111Z (node:2305) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T14:47:06.9284331Z Received 0 of 213540764 (0.0%), 0.0 MBs/sec
+2026-12-10T14:47:07.9289304Z Received 62914560 of 213540764 (29.5%), 30.0 MBs/sec
+2026-12-10T14:47:08.9293822Z Received 155189248 of 213540764 (72.7%), 49.3 MBs/sec
+2026-12-10T14:47:09.6126530Z Received 213540764 of 213540764 (100.0%), 55.3 MBs/sec
+2026-12-10T14:47:09.6128748Z Cache Size: ~204 MB (213540764 B)
+2026-12-10T14:47:09.6241937Z [command]/usr/bin/tar -xf /home/runner/work/_temp/d9bf851a-534b-4d9b-b0c7-abf3b3448719/cache.tzst -P -C /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse --use-compress-program unzstd
+2026-12-10T14:47:09.8106454Z Cache restored successfully
+2026-12-10T14:47:09.8183567Z Cache restored from key: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T14:47:09.8334636Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-10T14:47:09.8335047Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-10T14:47:09.8385154Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:47:09.8385729Z env:
+2026-12-10T14:47:09.8385981Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:47:09.8386271Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:47:09.8386672Z   SHIP_INTERIOR_QA_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:47:09.8387011Z   SHIP_INTERIOR_QA_START_SERVER: 1
+2026-12-10T14:47:09.8387298Z   SHIP_INTERIOR_QA_HEADED: 1
+2026-12-10T14:47:09.8387535Z ##[endgroup]
+2026-12-10T14:47:11.3053021Z npm warn EBADENGINE Unsupported engine {
+2026-12-10T14:47:11.3053625Z npm warn EBADENGINE   package: 'yautja-la-longue-chasse@1.0.0',
+2026-12-10T14:47:11.3054080Z npm warn EBADENGINE   required: { node: '24.x' },
+2026-12-10T14:47:11.3054682Z npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '10.9.9' }
+2026-12-10T14:47:11.3055274Z npm warn EBADENGINE }
+2026-12-10T14:47:14.4981479Z npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+2026-12-10T14:47:14.6178641Z npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+2026-12-10T14:47:19.1337612Z 
+2026-12-10T14:47:19.1338638Z added 557 packages in 9s
+2026-12-10T14:47:19.1856473Z ##[group]Run mkdir -p outputs/qa-ship-interior-25d
+2026-12-10T14:47:19.1856924Z [36;1mmkdir -p outputs/qa-ship-interior-25d[0m
+2026-12-10T14:47:19.1857495Z [36;1mnode scripts/materialize-current-source-inputs-v281.mjs outputs/qa-ship-interior-25d/declared-source-materialization.json[0m
+2026-12-10T14:47:19.1858080Z [36;1mnode --test tests/runtime-declared-source-ci-v281.test.mjs[0m
+2026-12-10T14:47:19.1858485Z [36;1mnode scripts/materialize-current-prop-catalogue-20261203.mjs[0m
+2026-12-10T14:47:19.1859049Z [36;1mnode scripts/snapshot-runtime-v113.mjs --write outputs/qa-ship-interior-25d/runtime-inputs.json[0m
+2026-12-10T14:47:19.1859659Z [36;1mnode scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json[0m
+2026-12-10T14:47:19.1891710Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:47:19.1892214Z env:
+2026-12-10T14:47:19.1892459Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:47:19.1892722Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:47:19.1893197Z   SHIP_INTERIOR_QA_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:47:19.1893583Z   SHIP_INTERIOR_QA_START_SERVER: 1
+2026-12-10T14:47:19.1893868Z   SHIP_INTERIOR_QA_HEADED: 1
+2026-12-10T14:47:19.1894112Z ##[endgroup]
+2026-12-10T14:47:30.1026622Z {"sourceCommit":"8c5957a4c5715af5f26e43a6c998057f0d9fb5e4","files":3082,"bytes":1635181363,"report":"outputs/qa-ship-interior-25d/declared-source-materialization.json","inventoryWritten":false,"admitted":false}
+2026-12-10T14:47:30.1942123Z TAP version 13
+2026-12-10T14:47:30.3242158Z # Subtest: the CI command hydrates newly declared files and native bytes while preserving both admitted inventories
+2026-12-10T14:47:30.3247991Z ok 1 - the CI command hydrates newly declared files and native bytes while preserving both admitted inventories
+2026-12-10T14:47:30.3248792Z   ---
+2026-12-10T14:47:30.3249153Z   duration_ms: 99.252182
+2026-12-10T14:47:30.3249538Z   type: 'test'
+2026-12-10T14:47:30.3249826Z   ...
+2026-12-10T14:47:30.4012610Z # Subtest: a tampered working declaration cannot extend checkout scope or receive a successful receipt
+2026-12-10T14:47:30.4013573Z ok 2 - a tampered working declaration cannot extend checkout scope or receive a successful receipt
+2026-12-10T14:47:30.4014134Z   ---
+2026-12-10T14:47:30.4014418Z   duration_ms: 77.190537
+2026-12-10T14:47:30.4014801Z   type: 'test'
+2026-12-10T14:47:30.4015061Z   ...
+2026-12-10T14:47:30.5702136Z # Subtest: changed native bytes and attempts to write an admission path are rejected
+2026-12-10T14:47:30.5703028Z ok 3 - changed native bytes and attempts to write an admission path are rejected
+2026-12-10T14:47:30.5704047Z   ---
+2026-12-10T14:47:30.5704283Z   duration_ms: 168.881075
+2026-12-10T14:47:30.5704706Z   type: 'test'
+2026-12-10T14:47:30.5705023Z   ...
+2026-12-10T14:47:30.5726902Z # Subtest: every affected snapshot workflow hydrates current declarations and keeps the required inventory comparison
+2026-12-10T14:47:30.5728178Z ok 4 - every affected snapshot workflow hydrates current declarations and keeps the required inventory comparison
+2026-12-10T14:47:30.5728688Z   ---
+2026-12-10T14:47:30.5729084Z   duration_ms: 2.869131
+2026-12-10T14:47:30.5729399Z   type: 'test'
+2026-12-10T14:47:30.5729716Z   ...
+2026-12-10T14:47:30.5807778Z 1..4
+2026-12-10T14:47:30.5808284Z # tests 4
+2026-12-10T14:47:30.5808595Z # suites 0
+2026-12-10T14:47:30.5808894Z # pass 4
+2026-12-10T14:47:30.5822731Z # fail 0
+2026-12-10T14:47:30.5826799Z # cancelled 0
+2026-12-10T14:47:30.5827172Z # skipped 0
+2026-12-10T14:47:30.5827400Z # todo 0
+2026-12-10T14:47:30.5827635Z # duration_ms 439.509569
+2026-12-10T14:47:49.7954028Z {"status":"PASS","sourceCommit":"8c5957a4c5715af5f26e43a6c998057f0d9fb5e4","sourceAppTree":"03a1e9221ab133e4a96801d1f1cacda5b38e9ef0","declaredPairs":800,"declaredPairFiles":1600,"currentCatalogueInputs":1859,"originalPngFiles":258,"files":2502,"bytes":2097536071,"sourceInputsUnchanged":true,"substituteAssets":false}
+2026-12-10T14:47:58.7821709Z {"status":"SNAPSHOT_WRITTEN","path":"outputs/qa-ship-interior-25d/runtime-inputs.json","bytes":1305587,"sha256":"e6a3db38d644f9f0843f3fe67f6576d67760df97cda7da48777b9c936355090c"}
+2026-12-10T14:48:07.2266141Z node:internal/modules/run_main:123
+2026-12-10T14:48:07.2267128Z     triggerUncaughtException(
+2026-12-10T14:48:07.2267765Z     ^
+2026-12-10T14:48:07.2268202Z 
+2026-12-10T14:48:07.2269595Z AssertionError [ERR_ASSERTION]: Runtime changed since V113 freeze; expected 1296281 bytes sha256=bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88; current 1305587 bytes sha256=e6a3db38d644f9f0843f3fe67f6576d67760df97cda7da48777b9c936355090c
+2026-12-10T14:48:07.2271139Z     at assertSnapshotBytesV112 (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/snapshot-runtime-v112.mjs:29:12)
+2026-12-10T14:48:07.2271933Z     at file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/snapshot-runtime-v113.mjs:130:27 {
+2026-12-10T14:48:07.2272554Z   generatedMessage: false,
+2026-12-10T14:48:07.2272838Z   code: 'ERR_ASSERTION',
+2026-12-10T14:48:07.2273105Z   actual: undefined,
+2026-12-10T14:48:07.2273407Z   expected: undefined,
+2026-12-10T14:48:07.2273668Z   operator: 'fail',
+2026-12-10T14:48:07.2273940Z   diff: 'simple'
+2026-12-10T14:48:07.2274306Z }
+2026-12-10T14:48:07.2274419Z 
+2026-12-10T14:48:07.2274574Z Node.js v22.23.5
+2026-12-10T14:48:07.2389907Z ##[error]Process completed with exit code 1.
+2026-12-10T14:48:07.2498940Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-10T14:48:07.2499361Z with:
+2026-12-10T14:48:07.2499695Z   name: ship-interior-25d-8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:48:07.2500089Z   path: outputs/qa-ship-interior-25d/
+2026-12-10T14:48:07.2500366Z   if-no-files-found: warn
+2026-12-10T14:48:07.2500654Z   retention-days: 14
+2026-12-10T14:48:07.2500875Z   compression-level: 6
+2026-12-10T14:48:07.2501128Z   overwrite: false
+2026-12-10T14:48:07.2501380Z   include-hidden-files: false
+2026-12-10T14:48:07.2501666Z env:
+2026-12-10T14:48:07.2501927Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:48:07.2502180Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:48:07.2502577Z   SHIP_INTERIOR_QA_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:48:07.2502957Z   SHIP_INTERIOR_QA_START_SERVER: 1
+2026-12-10T14:48:07.2503222Z   SHIP_INTERIOR_QA_HEADED: 1
+2026-12-10T14:48:07.2503452Z ##[endgroup]
+2026-12-10T14:48:07.3854251Z (node:2599) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:48:07.3855147Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:48:07.3927345Z With the provided path, there will be 2 files uploaded
+2026-12-10T14:48:07.3928049Z Artifact name is valid!
+2026-12-10T14:48:07.3928476Z Root directory input is valid!
+2026-12-10T14:48:07.9019957Z Beginning upload of artifact content to blob storage
+2026-12-10T14:48:07.9523504Z (node:2599) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T14:48:08.6755356Z Uploaded bytes 592733
+2026-12-10T14:48:08.7651971Z Finished uploading artifact content to blob storage!
+2026-12-10T14:48:08.7652800Z SHA256 digest of uploaded artifact zip is 804ac793597ff49a8286ed2da28ba4ad7a8f9d15f822bb3f606a6c65b8e231d5
+2026-12-10T14:48:08.7653489Z Finalizing artifact upload
+2026-12-10T14:48:09.1846989Z Artifact ship-interior-25d-8c5957a4c5715af5f26e43a6c998057f0d9fb5e4.zip successfully finalized. Artifact ID 16417417442
+2026-12-10T14:48:09.1848015Z Artifact ship-interior-25d-8c5957a4c5715af5f26e43a6c998057f0d9fb5e4 has been successfully uploaded! Final size is 592733 bytes. Artifact ID is 16417417442
+2026-12-10T14:48:09.1851097Z Artifact download URL: https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48568529345/artifacts/16417417442
+2026-12-10T14:48:09.2261573Z Post job cleanup.
+2026-12-10T14:48:09.2951440Z [command]/usr/bin/git version
+2026-12-10T14:48:09.2984337Z git version 2.56.1
+2026-12-10T14:48:09.3009712Z Temporarily overriding HOME='/home/runner/work/_temp/c804b9d0-c152-4447-88f1-e78fe6d3b248' before making global git config changes
+2026-12-10T14:48:09.3010713Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:48:09.3013400Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:48:09.3047023Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:48:09.3074489Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:48:09.3386809Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:48:09.3411021Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:48:09.3697127Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:48:09.3750809Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:48:09.4175935Z Cleaning up orphan processes
+2026-12-10T14:48:09.4420586Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

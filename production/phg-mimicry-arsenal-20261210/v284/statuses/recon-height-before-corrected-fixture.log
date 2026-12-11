@@ -1,0 +1,69 @@
+✖ an explicit zero aim height uses the scout centre while existing companions keep their one-metre aim (4.767444ms)
+✖ native terrain hides the true centre even when a phantom point one metre higher would clear it (1.643827ms)
+✔ reverse: a real native bite cannot reach a scout at 3.15 m, and a reachable target still takes the native damage (5.467034ms)
+✔ reverse: the existing firearm can still hit an airborne scout at its true centre (0.583476ms)
+✔ free: a real native bite cannot reach a scout at 3.15 m, and a reachable target still takes the native damage (2.061093ms)
+✔ free: the existing firearm can still hit an airborne scout at its true centre (1.382194ms)
+✔ the actual world predator keeps its native vertical bite limit with the scout's true y (2.233371ms)
+✔ the actual world guard dog cannot turn an elevated scout into a ground-level melee target (3.792731ms)
+✔ the old y-minus-one bridge demonstrably lets the native jaguar bite the 3.15 m scout (1.147782ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 275.156392
+
+✖ failing tests:
+
+test at tests/isles-recon-target-height-v284.test.mjs:59:1
+✖ an explicit zero aim height uses the scout centre while existing companions keep their one-metre aim (4.767444ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(seen.every(ray=>ray.to.y===expected))
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-recon-target-height-v284.test.mjs:64:37)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/isles-recon-target-height-v284.test.mjs:69:1
+✖ native terrain hides the true centre even when a phantom point one metre higher would clear it (1.643827ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   aimHeight: 0,
+  +   cloaked: false,
+  +   health: 100,
+  +   id: 'recon:clan-wing-scout-original',
+  +   x: 20,
+  +   y: 3.15,
+  +   z: 20
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v283/tests/isles-recon-target-height-v284.test.mjs:75:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'recon:clan-wing-scout-original', x: 20, y: 3.15, z: 20, aimHeight: 0, health: 100, cloaked: false },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -130,8 +130,7 @@ try {
       assert.equal(await canvas.getAttribute('data-nursery-art-scope'), 'foyer');
       assert.equal(await canvas.getAttribute('data-nursery-loaded-images'), '5');
     };
-    await openPage(); await page.locator(`canvas[data-birth-clan="${clan}"][data-nursery-phase="prompt"]`).waitFor();
-    await page.locator('canvas[data-nursery-art-scope="foyer"][data-nursery-loaded-images="5"]').waitFor();
+    await openPage(); await page.locator(`canvas[data-birth-clan="${clan}"][data-nursery-phase="prompt"][data-nursery-art-scope="foyer"][data-nursery-loaded-images="5"]`).waitFor();
     assert.equal(await canvas.getAttribute('data-nursery-art-scope'), 'foyer'); assert.equal(await canvas.getAttribute('data-nursery-loaded-images'), '5');
     await page.locator('[data-birth-choice="0"]').click();
     const oldMove = async target => { for (let limit = 0; limit < 80; limit++) {

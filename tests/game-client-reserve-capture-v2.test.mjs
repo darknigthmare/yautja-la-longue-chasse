@@ -126,7 +126,7 @@ function client(stage = 'ready') {
     reserveCaptureCheckpointCommandV2: campaign.api.reserveCaptureCheckpointCommandV2,
     reserveCaptureFinishCommandV2: campaign.api.reserveCaptureFinishCommandV2,
   });
-  for (const name of ['activeLifeActivityV2', 'retainUnchangedSaveReferencesV276', 'confirmedMainlineYearV1', 'tribunalBlocksChroniclePromotionV147', 'getChronicleRank',
+  for (const name of ['activeLifeActivityV2', 'activeWarpPrototypeSearchV10', 'retainUnchangedSaveReferencesV276', 'confirmedMainlineYearV1', 'tribunalBlocksChroniclePromotionV147', 'getChronicleRank',
     'createMimicryProfileV276', 'availableMimicryClipsV275', 'mimicryCapturedGoalsV276',
     'temporalHistoricalSaveIntegrityV1', 'temporalDepartureWarningV1', 'temporalConsentMatchesV1', 'temporalWarningFingerprintV1',
     'temporalDeparturePreflightBlockV1', 'inspectSpaceRoutesV159', 'historicalDepartureOnArrivalV1', 'shipReceiptV161',
@@ -312,6 +312,8 @@ function captureWrapperRenderer(c) {
     React: { createElement: (type, props) => ({ type, props }) }, HuntCanvas: Canvas,
     shipReceiptV161: c.environment.shipReceiptV161,
     reserveCaptureExpeditionSceneV2: c.fixture.campaign.api.reserveCaptureExpeditionSceneV2,
+    reserveCaptureBiomaskEntryIssueV3: c.fixture.source.load('app/game/systems/biomaskReserveEntryV3.ts').reserveCaptureBiomaskEntryIssueV3,
+    previewReserveCaptureBiomaskReconciliationV4: c.fixture.source.load('app/game/systems/biomaskReserveReconciliationV4.ts').previewReserveCaptureBiomaskReconciliationV4,
     mimicryCapturedGoalsV276: c.environment.mimicryCapturedGoalsV276,
   };
   const wrapper = new Function(...Object.keys(bindings), compiled)(...Object.values(bindings));

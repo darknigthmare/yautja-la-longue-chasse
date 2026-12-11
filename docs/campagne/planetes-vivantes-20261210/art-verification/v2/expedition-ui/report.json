@@ -1,0 +1,3870 @@
+{
+  "date": "2026-12-10",
+  "scope": "real-dossier-regional-host-native-checkpoint-and-writer-in-isolated-campaign",
+  "reactBuild": "production-minified",
+  "fixturePreparation": "Blooded fixture; ship acquisition and orbital scan use their real reducers. Earlier regional returns are explicit reducer fixtures, not browser-played extractions.",
+  "checks": [
+    "The real dossier accepts the acquired ship and scanned current approach",
+    "The dossier displays three distinct regional choices",
+    "Selecting region two reveals its lock and disables both departures",
+    "No camp insertion or kit is offered before the resource exists",
+    "A confirmed reducer fixture return unlocks region two and one actual kit balance",
+    "Region three stays locked until the second region is reported",
+    "The real departure preserves selected region, route and reserved kit",
+    "The real eight-second native hold and checkpoint establish the reserved camp",
+    "The native retreat report is accepted without a false rewind rejection",
+    "A confirmed retreat preserves the installed camp and consumes its kit once",
+    "The dossier now offers the established camp and prevents a second kit allocation",
+    "The next departure explicitly selects the same persistent camp",
+    "Camp insertion places the native actor at the established outdoor arrival",
+    "The established camp reuses the original crate as installed equipment",
+    "Camp: suspension keeps the confirmed regional checkpoint before unmount",
+    "Camp: a complete reload preserves the exact active scene and checkpoint",
+    "Camp: the native actor restores its region, position, health and observations",
+    "Camp: no recovery error replaces the native scene",
+    "Two confirmed prerequisite returns open the named interior in the same dossier",
+    "The interior threshold is crossed by the real interaction at the outdoor support",
+    "The native actor reaches the closed region with a physical solid roof",
+    "Both insertion and extraction are outside the closed cave span",
+    "A refused V2 checkpoint blocks native controls and preserves the previous durable bytes",
+    "Escape cannot resume the interior while its exact checkpoint is pending",
+    "The regional retry is visible above the blocked controls",
+    "The confirmed retry retains the interior identity and actor position",
+    "Interior: suspension keeps the confirmed regional checkpoint before unmount",
+    "Interior: a complete reload preserves the exact active scene and checkpoint",
+    "Interior: the native actor restores its region, position, health and observations",
+    "Interior: no recovery error replaces the native scene",
+    "The required planetary props load successfully throughout both native scenarios",
+    "No own planetary asset is missing",
+    "Dossier, real camp, cave, refused write and both resumes raise no JavaScript error"
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "scenario": "camp",
+      "path": "/game/planetary-v1/expedition-props-atlas.png",
+      "status": 200
+    },
+    {
+      "scenario": "camp",
+      "path": "/game/planetary-v1/expedition-props-atlas.png",
+      "status": 200
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/planetary-v1/expedition-props-atlas.png",
+      "status": 200
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/planetary-v1/expedition-props-atlas.png",
+      "status": 200
+    }
+  ],
+  "missingAssets": [
+    {
+      "scenario": "interior",
+      "path": "/game/interface/v213/biomasks/jungle.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/vfx/v209/oseris-iv/ambiance.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/vfx/v209/oseris-iv/annonce-attaque.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/vfx/v209/oseris-iv/impact.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/vfx/v209/oseris-iv/mort-boss.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/vfx/v209/oseris-iv/extraction.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/rituals/v270/flayed-human.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/rituals/v270/human-skull.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/backgrounds/jungle-multiscreen-v6.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v2/environments/jungle/layers/far-lake.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/customisation/biomasks/rig-heads/classic-reference.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/full.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v62/masks/jungle.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/planet-arrival/v1/pod-ground.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/planet-arrival/v2/pod-hatch-interior.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/planet-arrival/v3/pod-destruction-core.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/planet-arrival/v3/pod-destruction-pressure-ring.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/planet-arrival/v3/pod-destruction-scorch.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/planet-arrival/v3/pod-destruction-metal-shard.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/planet-arrival/v3/pod-destruction-smoke.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/chest-classic.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shoulder-classic.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/belt.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/bracer.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/knee.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-front.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-front.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/thigh-lower-back.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/outfits-fitted/classic/shin-back.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-mount.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-upperArm.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-lowerArm.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-yoke.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-cannon.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-barrel.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/caster-muzzle.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-base.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-factory-lid.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blade-housing.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/blades.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick-folded.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/props/v4/tree-trunk.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v2/environments/jungle/climbables/vine-ladder.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/props/v4/root-platform.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/props/v4/ruin-platform.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/props/v4/crown-platform.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/props/v4/expedition-platform.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/props/v4/foreground-ferns.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/mercenary.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/cryostalker.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/bad-blood.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v6/ships-atlas.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v6/prey-atlas.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v6/masks-trophies-atlas.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v6/ranks-lasers-atlas.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v4/scout.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v4/rifle-soldier.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v4/heavy.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v4/cryostalker-runner.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v4/cryostalker-brute.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v4/bad-blood-initiate.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v4/commandante-vey.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v7/enemies/fauna/canopy-razorwing-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-serre-membraneuse.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v7/enemies/flora-other/carnivore-vine-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-n-ud-sensoriel.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v7/enemies/flora-other/spore-bloom-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-sac-pollinique-intact.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/colonial-marine-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-viseur-anti-camouflage.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-plaque-d-unite.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/owlf-commando-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/colonial-sniper-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-optique-balistique.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/frontier-raider-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-masque-de-raid.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v7/enemies/humanoid-badblood/corporate-heavy-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-de-servomoteur.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-noyau-mnesique.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/hud/field/integrity.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/hud/field/endurance.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/hud/field/energy.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/hud/field/cloak-off.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/hud/field/chronometer.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/hud/v202/objective-traquer.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-base.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/accessories-fitted/classic/gauntlet-native-lid.png",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/gauntlet-base.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/assets/v3/actors/yautja/hunter/equipment/registered/gauntlet-lid.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/hud/v202/objective-scanner.webp",
+      "status": 404
+    },
+    {
+      "scenario": "interior",
+      "path": "/game/hud/v202/objective-recuperer.webp",
+      "status": 404
+    }
+  ],
+  "screenshots": [
+    "01-region-verrouillee.png",
+    "02-installation-native.png",
+    "03-camp-retrouve-dossier.png",
+    "04-camp-retrouve-terrain.png",
+    "05-camp-repris.png",
+    "06-interieur-natif.png",
+    "07-interieur-repris.png"
+  ],
+  "sourceHashes": {
+    "app/game/PlanetaryExpeditionV1.tsx": "3d332361b459b16405cb59cccba3ba66015a24d9131c20776cba3201e88d478d",
+    "app/game/HuntCanvas.tsx": "99d4e43e3bf92882a97f191d62fd207146cae7ae9114a6bcb1987f8bdae949b1",
+    "app/game/systems/planetaryRegionsV2.ts": "92642591388e6b38626728a2ebcc61c9764739d2c0195ae23fa32669f5285870",
+    "app/game/systems/planetaryExpeditionV2.ts": "bcf2db48d13759c14fbc2cdcdf14cabae37a19e37390ac4a3a45e29bd2b569fa",
+    "app/game/systems/planetarySceneCheckpointV1.ts": "8cf72abfe1177f9a7fc233ae64e91bcc911c93dee2310a5b781f62a295e1843e",
+    "app/game/systems/planetaryJournalV2.ts": "8e81b21fb70af2935bdf90d81a93ce25f72c9b62edbc4832f96c5092e3faaade",
+    "app/game/systems/planetaryPersistenceV1.ts": "e8820fe15ad9986c72303af4c3307a14607bc99cd99d17b27aa93ce4346cafbf",
+    "app/game/systems/huntCustomLevelV1.ts": "6e4553919823031164089868c3371b53b8da23811a9f61ec61d1eefbb52afbf1",
+    "app/game/systems/huntAuthoredObjectivesV1.ts": "32cd28f84415010f20d3f24372c8d3d0542da0f17325a7480c71473252af5550",
+    "app/game/huntCustomBackdropV1.ts": "a9484fdbd851b05cc82d41a7cb80ddfd463cda935a50651b00c87f49880c9630",
+    "app/game/save.ts": "48c7de5241776ab89b57e4228d9eee29774b381ea087c75956fa51e2a9585490",
+    "tests/browser/planetary-expedition-v2.fixture.tsx": "c2e34455205f346a1f925d9c96142d3ab98fd79c7c21caca7398c33fea63d5b3"
+  },
+  "steps": [
+    "native camp checkpoint confirmed",
+    "retreat report visible",
+    "report confirmation clicked"
+  ],
+  "heapSamples": [
+    {
+      "scenario": "camp",
+      "at": 1796940468382,
+      "used": 28907448,
+      "total": 45592576,
+      "nodeRss": 120205312,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 93364
+        },
+        {
+          "type": "renderer",
+          "pid": 86,
+          "rssKiB": 214792
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 79792
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 69368
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940469891,
+      "used": 38205400,
+      "total": 61243392,
+      "nodeRss": 129474560,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 93704
+        },
+        {
+          "type": "renderer",
+          "pid": 86,
+          "rssKiB": 285056
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 122988
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 73712
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940471396,
+      "used": 37657084,
+      "total": 66486272,
+      "nodeRss": 131440640,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 93704
+        },
+        {
+          "type": "renderer",
+          "pid": 86,
+          "rssKiB": 293448
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 122988
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 73712
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940472893,
+      "used": 36101556,
+      "total": 66486272,
+      "nodeRss": 131571712,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 94008
+        },
+        {
+          "type": "renderer",
+          "pid": 86,
+          "rssKiB": 296708
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 122988
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 73712
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940474428,
+      "used": 47198880,
+      "total": 66748416,
+      "nodeRss": 131702784,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 94008
+        },
+        {
+          "type": "renderer",
+          "pid": 86,
+          "rssKiB": 286596
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 107008
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 73252
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940475893,
+      "used": 44701248,
+      "total": 66748416,
+      "nodeRss": 131833856,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 94008
+        },
+        {
+          "type": "renderer",
+          "pid": 86,
+          "rssKiB": 290032
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 113332
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 73252
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940477392,
+      "used": 42408540,
+      "total": 66748416,
+      "nodeRss": 131964928,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 94008
+        },
+        {
+          "type": "renderer",
+          "pid": 86,
+          "rssKiB": 292452
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 112856
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 73252
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940478907,
+      "used": 39985776,
+      "total": 67534848,
+      "nodeRss": 132096000,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 94008
+        },
+        {
+          "type": "renderer",
+          "pid": 86,
+          "rssKiB": 295868
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 112856
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 73252
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940480394,
+      "used": 43545508,
+      "total": 71991296,
+      "nodeRss": 132784128,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 94304
+        },
+        {
+          "type": "renderer",
+          "pid": 86,
+          "rssKiB": 357172
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 180188
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 73492
+        }
+      ]
+    },
+    {
+      "scenario": "camp",
+      "at": 1796940481893,
+      "used": 35339740,
+      "total": 119500800,
+      "nodeRss": 133640192,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 94476
+        },
+        {
+          "type": "renderer",
+          "pid": 86,
+          "rssKiB": 376956
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 103612
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 73764
+        }
+      ]
+    },
+    {
+      "scenario": "interior",
+      "at": 1796940484554,
+      "used": 31135204,
+      "total": 49262592,
+      "nodeRss": 142090240,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 96036
+        },
+        {
+          "type": "renderer",
+          "pid": 108,
+          "rssKiB": 262956
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 154208
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 74848
+        }
+      ]
+    },
+    {
+      "scenario": "interior",
+      "at": 1796940486059,
+      "used": 39925600,
+      "total": 57311232,
+      "nodeRss": 142090240,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 96216
+        },
+        {
+          "type": "renderer",
+          "pid": 108,
+          "rssKiB": 278500
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 123664
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 74848
+        }
+      ]
+    },
+    {
+      "scenario": "interior",
+      "at": 1796940487558,
+      "used": 40810404,
+      "total": 62554112,
+      "nodeRss": 142090240,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 96216
+        },
+        {
+          "type": "renderer",
+          "pid": 108,
+          "rssKiB": 287820
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 123664
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 74848
+        }
+      ]
+    },
+    {
+      "scenario": "interior",
+      "at": 1796940489065,
+      "used": 40550856,
+      "total": 63078400,
+      "nodeRss": 142090240,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 96364
+        },
+        {
+          "type": "renderer",
+          "pid": 108,
+          "rssKiB": 291668
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 123664
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 74848
+        }
+      ]
+    },
+    {
+      "scenario": "interior",
+      "at": 1796940490572,
+      "used": 39445684,
+      "total": 63078400,
+      "nodeRss": 142090240,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 96364
+        },
+        {
+          "type": "renderer",
+          "pid": 108,
+          "rssKiB": 282252
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 111508
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 74848
+        }
+      ]
+    },
+    {
+      "scenario": "interior",
+      "at": 1796940492060,
+      "used": 36083060,
+      "total": 66748416,
+      "nodeRss": 142090240,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 96588
+        },
+        {
+          "type": "renderer",
+          "pid": 108,
+          "rssKiB": 291520
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 111544
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 74848
+        }
+      ]
+    },
+    {
+      "scenario": "interior",
+      "at": 1796940493560,
+      "used": 35820056,
+      "total": 68321280,
+      "nodeRss": 142090240,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 96588
+        },
+        {
+          "type": "renderer",
+          "pid": 108,
+          "rssKiB": 297788
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 111544
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 74848
+        }
+      ]
+    },
+    {
+      "scenario": "interior",
+      "at": 1796940495062,
+      "used": 48349524,
+      "total": 68321280,
+      "nodeRss": 142090240,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 96588
+        },
+        {
+          "type": "renderer",
+          "pid": 108,
+          "rssKiB": 302884
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 111544
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 74848
+        }
+      ]
+    },
+    {
+      "scenario": "interior",
+      "at": 1796940496561,
+      "used": 47425320,
+      "total": 68321280,
+      "nodeRss": 142090240,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 96588
+        },
+        {
+          "type": "renderer",
+          "pid": 108,
+          "rssKiB": 309388
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 111544
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 74848
+        }
+      ]
+    },
+    {
+      "scenario": "interior",
+      "at": 1796940498062,
+      "used": 54065644,
+      "total": 83537920,
+      "nodeRss": 142434304,
+      "processes": [
+        {
+          "type": "browser",
+          "pid": 30,
+          "rssKiB": 96616
+        },
+        {
+          "type": "renderer",
+          "pid": 108,
+          "rssKiB": 359624
+        },
+        {
+          "type": "GPU",
+          "pid": 50,
+          "rssKiB": 108696
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 52,
+          "rssKiB": 74612
+        }
+      ]
+    }
+  ],
+  "canvasBackend": "software-2d (--disable-gpu --disable-accelerated-2d-canvas)",
+  "lastBriefing": {
+    "phase": "briefing",
+    "text": "Reconnaissance planétaireOseris-VIOseris-VI — Galerie sous les racinesBanquettes sèches sous les racines. Entrée et retour par le même seuil extérieur. Relever, récupérer la cache si elle est encore présente, puis revenir à la navette.Nuit locale · Galerie abritée des rafales ; retour par le même porche.Boue et racines humides dans le passage bas ; les appuis hauts évitent le ralentissement.Insertion dans la zone d’atterrissage. Aucun kit réservé pour cette sortie.Porche extérieur de galerie sous les racinesReconnaître l’abri existantEntrer par le seuil de Oseris-VI — Galerie sous les racinesRelevé intérieur — banquettes sèches sous les racinesBanquettes sèches sous les racinesRécupérer la cache de matériel du relevéRevenir au même seuil extérieurActiver la balise de retourEmbarquer à bord de la navette après avoir activé la balise de retour.Commencer la descenteConserver et revenir à la carte",
+    "errors": [],
+    "checkpoint": false
+  },
+  "campTraceBeforeRetreat": [
+    {
+      "kind": "fixture-campaign",
+      "bloodedStartingFixture": true,
+      "realShipReducer": true,
+      "realOrbitalSurvey": true
+    },
+    {
+      "kind": "fixture-begin",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-1-planet-oseris-vi-r1-low",
+      "regionId": "planet-oseris-vi-region-1"
+    },
+    {
+      "kind": "fixture-return",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-1-planet-oseris-vi-r1-low"
+    },
+    {
+      "kind": "begin",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 0,
+      "checksum": "42j9s5"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 0.5333333333333333,
+      "checksum": "16xq0v2"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 9.966666666666741,
+      "checksum": "sw8eun"
+    },
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 10.266666666666756,
+      "checksum": "yq2uqk"
+    }
+  ],
+  "campAfterReportClick": {
+    "trace": [
+      {
+        "kind": "fixture-campaign",
+        "bloodedStartingFixture": true,
+        "realShipReducer": true,
+        "realOrbitalSurvey": true
+      },
+      {
+        "kind": "fixture-begin",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-1-planet-oseris-vi-r1-low",
+        "regionId": "planet-oseris-vi-region-1"
+      },
+      {
+        "kind": "fixture-return",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-1-planet-oseris-vi-r1-low"
+      },
+      {
+        "kind": "begin",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "regionId": "planet-oseris-vi-region-2"
+      },
+      {
+        "kind": "checkpoint",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "regionId": "planet-oseris-vi-region-2",
+        "elapsed": 0,
+        "checksum": "42j9s5"
+      },
+      {
+        "kind": "checkpoint",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "regionId": "planet-oseris-vi-region-2",
+        "elapsed": 0.5333333333333333,
+        "checksum": "16xq0v2"
+      },
+      {
+        "kind": "checkpoint",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "regionId": "planet-oseris-vi-region-2",
+        "elapsed": 9.966666666666741,
+        "checksum": "sw8eun"
+      },
+      {
+        "kind": "checkpoint",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "regionId": "planet-oseris-vi-region-2",
+        "elapsed": 10.266666666666756,
+        "checksum": "yq2uqk"
+      },
+      {
+        "kind": "native-report",
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low",
+        "outcome": "abandoned",
+        "elapsed": 10.266666666666756,
+        "checkpointElapsed": 10.266666666666756,
+        "completed": [
+          "exp2-planet-oseris-vi-region-2-low-insertion",
+          "exp2-planet-oseris-vi-region-2-low-camp"
+        ]
+      },
+      {
+        "kind": "report",
+        "confirmed": true,
+        "failure": null,
+        "runId": "px2-66euu7-2-planet-oseris-vi-r2-low"
+      }
+    ],
+    "activeRunId": null
+  },
+  "camp": {
+    "active": {
+      "runId": "px2-66euu7-3-planet-oseris-vi-r2-low",
+      "bodyId": "planet-oseris-vi",
+      "regionId": "planet-oseris-vi-region-2",
+      "routeId": "low",
+      "sequence": 3,
+      "insertionSiteId": "camp",
+      "allocatedCampKit": false,
+      "campEstablishedAtDeparture": true,
+      "cacheAvailableAtDeparture": true,
+      "environmentSecondsAtDeparture": 10.266666666666756,
+      "elapsedGameMsAtDeparture": 0,
+      "surfaceConditionsAtDeparture": {
+        "localSolarPhase": 0.9555555555555557,
+        "seasonPhase": 0.7472222222222222,
+        "solarDeclinationDegrees": -3.999390780625565,
+        "solarAltitudeDegrees": -73.52040539987331,
+        "daylightFraction": 0.5,
+        "illumination": 0,
+        "period": "night",
+        "exposureFactor": 0.25
+      },
+      "checkpoint": {
+        "snapshot": {
+          "version": 1,
+          "nextCheckpointIndex": 0,
+          "checksum": "98qekm",
+          "checkpoint": {
+            "insertion": {
+              "version": 1,
+              "runId": "jungle-vey:3",
+              "plan": {
+                "version": 1,
+                "method": "pod",
+                "team": "solo"
+              },
+              "origin": {
+                "x": 756,
+                "y": 624
+              },
+              "searchUntil": 0,
+              "patrolIds": [],
+              "alertedIds": [],
+              "companions": [],
+              "podRecovery": {
+                "version": 1,
+                "phase": "ready",
+                "remainingSeconds": 0,
+                "destroyedAt": null,
+                "alertedIds": []
+              }
+            },
+            "ecosystem": {
+              "version": 1,
+              "runId": "jungle-vey:3",
+              "elapsed": 0.39999999999999997,
+              "nextScanAt": 0.41666666666666663,
+              "cursor": 0,
+              "receipts": [],
+              "events": [],
+              "reactions": [],
+              "zones": [],
+              "pendingRadios": []
+            },
+            "huntRites": {
+              "version": 1,
+              "runId": "jungle-vey:3",
+              "missionId": "jungle-vey",
+              "elapsed": 0.39999999999999997,
+              "corpses": [],
+              "operation": null,
+              "honorDelta": 0,
+              "awareness": 0,
+              "fear": 0,
+              "completedEventIds": [],
+              "carryingCorpseId": null,
+              "specimensV112": [],
+              "stashedSpecimensV112": []
+            },
+            "riteOperationDamageStart": null,
+            "exploration": {
+              "abilityIds": [],
+              "openedGateIds": [],
+              "secretIds": [],
+              "discoveredRoomIds": []
+            },
+            "visitedScreenIds": [
+              "jungle-lisiere"
+            ],
+            "phase": "target",
+            "elapsed": 0.39999999999999997,
+            "player": {
+              "x": 720,
+              "y": 508,
+              "previousY": 508,
+              "width": 72,
+              "height": 116,
+              "velocityX": 0,
+              "velocityY": 0,
+              "facing": 1,
+              "grounded": true,
+              "aerialBoostUsed": false,
+              "health": 160,
+              "maxHealth": 160,
+              "stamina": 100,
+              "maxStamina": 100,
+              "energy": 100,
+              "maxEnergy": 100,
+              "medicomps": 3,
+              "activeWeaponSlot": 1,
+              "weaponAmmo": [
+                1,
+                -1
+              ],
+              "weaponAmmoLimitsV275": [
+                1,
+                -1
+              ],
+              "cloaked": false,
+              "maskOn": true,
+              "aiming": false,
+              "aimAngle": 0,
+              "aimPoint": {
+                "x": 1569.742525385465,
+                "y": 523.6890803345613
+              },
+              "climbing": false,
+              "climbZoneId": null,
+              "climbReattachSeconds": 0,
+              "climbGripExhausted": false,
+              "gauntletOpen": 0,
+              "bladeExtension": 0,
+              "dreadAngles": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "dreadVelocities": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "attackFlash": 0,
+              "melee": {
+                "phase": "idle",
+                "phaseRemainingSeconds": 0,
+                "comboIndex": 0,
+                "actionSequence": 0,
+                "facing": 1,
+                "buffered": false,
+                "queuedFacing": 1,
+                "hitTargetIds": [],
+                "profile": null,
+                "queuedProfile": null,
+                "actionKind": "light",
+                "lockedTargetId": null,
+                "defensePhase": "neutral",
+                "defenseRemainingSeconds": 0,
+                "defenseCooldownSeconds": 0,
+                "dodgeDirection": 1,
+                "parryConsumed": false,
+                "riposte": null
+              },
+              "invulnerability": 0,
+              "meleeCooldown": 0,
+              "weaponCooldown": 0,
+              "weaponChargeSeconds": 0,
+              "scanCooldown": 0,
+              "healCooldown": 0,
+              "weaponMechanics": {
+                "version": 1,
+                "activeModelId": "base-plasma-caster",
+                "models": {
+                  "base-plasma-caster": {
+                    "weaponId": "plasma-caster",
+                    "modelId": "base-plasma-caster",
+                    "heat": 0,
+                    "overheated": false,
+                    "magazineRemaining": 0,
+                    "reloadRemainingSeconds": 0,
+                    "deployment": 1
+                  }
+                },
+                "shieldModelId": null,
+                "shieldRemainingSeconds": 0,
+                "stabilizerModelId": null,
+                "stabilizerRemainingSeconds": 0,
+                "droneModelId": null,
+                "droneRemainingSeconds": 0,
+                "dronePulseRemainingSeconds": 0
+              },
+              "canopySwing": null
+            },
+            "projectiles": [],
+            "scentNodes": [
+              {
+                "id": "scent-1",
+                "sourceId": "hunter",
+                "x": 692.835738136814,
+                "y": 571.8,
+                "strength": 0.5565840783393247,
+                "radius": 95.19553273289819,
+                "ageSeconds": 0.3833333333333333,
+                "lifetimeSeconds": 13.5
+              }
+            ],
+            "noiseEvents": [],
+            "tracks": [],
+            "enemies": [],
+            "aiBrains": {},
+            "scanNodes": [],
+            "customLevelV1": {
+              "id": "exp2-planet-oseris-vi-region-2-low",
+              "fingerprint": "6ed96da62ec6ff1d"
+            },
+            "recoveryNodes": [],
+            "purgeConsoleNodes": [
+              {
+                "id": "purge-a",
+                "x": 3708,
+                "y": 578,
+                "recovered": false
+              },
+              {
+                "id": "purge-b",
+                "x": 3936,
+                "y": 578,
+                "recovered": false
+              },
+              {
+                "id": "purge-c",
+                "x": 4164,
+                "y": 578,
+                "recovered": false
+              }
+            ],
+            "regularTrophyDrops": [],
+            "regularTrophyDropId": null,
+            "spawnedWaves": [],
+            "ecologySpawnIndex": 0,
+            "completedObjectives": [
+              "exp2-planet-oseris-vi-region-2-low-insertion"
+            ],
+            "honorEvents": [
+              {
+                "id": "objective-exp2-planet-oseris-vi-region-2-low-insertion",
+                "label": "Arrivée au camp établi",
+                "value": 0,
+                "kind": "objective"
+              }
+            ],
+            "honor": 0,
+            "kills": 0,
+            "scans": 0,
+            "supportKills": 0,
+            "damageTaken": 0,
+            "secondWindUsed": false,
+            "boss": {
+              "id": "mission-boss",
+              "archetype": "boss-jungle-vey",
+              "kind": "human",
+              "factionId": "coordination:human",
+              "x": 3920.8,
+              "y": 470,
+              "width": 106,
+              "height": 154,
+              "velocityX": 0,
+              "facing": -1,
+              "health": 0,
+              "maxHealth": 600,
+              "damage": 0,
+              "moveSpeed": 145,
+              "patrolLeft": 3586,
+              "patrolRight": 4180,
+              "attackCooldown": 1.5,
+              "telegraph": 0,
+              "pendingAttackId": null,
+              "restrainedUntil": 0,
+              "hitFlash": 0,
+              "hitStunSeconds": 0,
+              "knockbackVelocityX": 0,
+              "knockbackVelocityY": 0,
+              "knockbackRestY": 470,
+              "scanned": false,
+              "alive": false,
+              "deathAnimation": 0,
+              "boss": true,
+              "active": false,
+              "waveActivationAt": null,
+              "lastTrackX": 3920.8,
+              "lastTrackAt": 0
+            },
+            "bossMechanics": {
+              "missionId": "jungle-vey",
+              "elapsedSeconds": 0,
+              "phaseId": "vey-hunt",
+              "phaseElapsedSeconds": 0,
+              "attackCooldownSeconds": 1.2,
+              "sequence": 0,
+              "flareCharges": 4,
+              "mudCamouflage": 0,
+              "lostLineOfSightSeconds": 0,
+              "reinforcementsCalled": false,
+              "duelExposureSeconds": 0
+            },
+            "bossVulnerabilityMultiplier": 1,
+            "bossThermalVisibility": 1,
+            "energyWeaponsLocked": false,
+            "brokenPillarIds": [],
+            "mud": {
+              "coating": 0,
+              "wetness": 0,
+              "thermalVisibility": 1,
+              "cloakShimmer": 0.08,
+              "footprintMultiplier": 0.15,
+              "scentMultiplier": 1
+            },
+            "bossHitPillar": false,
+            "disabledConsoleId": null,
+            "playerUsedRangedWeapon": false,
+            "playerUsedEnergyWeapon": false,
+            "bossDefeatedAt": null,
+            "trophyClaimedAt": null,
+            "trophyQuality": null,
+            "trophyClaim": null,
+            "trophyExtracting": false,
+            "trophyExtraction": 0,
+            "trophyCarried": false,
+            "retreatRequestedV1": false,
+            "preyFlightV1": null,
+            "preyEscapeCountV1": 0,
+            "preyReengagedV1": false,
+            "trophyRitual": null,
+            "trophyVictory": null,
+            "dropShip": null,
+            "rangedBossViolation": false,
+            "nextProjectileId": 1,
+            "nextSignalId": 2,
+            "arsenal": {
+              "schemaVersion": 1,
+              "difficultyId": "hunter",
+              "elapsedSeconds": 0.400008,
+              "sequence": 0,
+              "slots": [
+                {
+                  "slotIndex": 0,
+                  "gearId": "motion-sensor",
+                  "upgradeLevel": 0,
+                  "charges": 3,
+                  "maxCharges": 3,
+                  "cooldownRemainingSeconds": 0
+                },
+                {
+                  "slotIndex": 1,
+                  "gearId": "audio-decoy",
+                  "upgradeLevel": 0,
+                  "charges": 3,
+                  "maxCharges": 3,
+                  "cooldownRemainingSeconds": 0
+                }
+              ],
+              "activeEffects": []
+            },
+            "traps": [],
+            "mimicryProgramV275": {
+              "version": 1,
+              "audio-decoy": {
+                "clipId": "yautja-click",
+                "trigger": "proximity",
+                "placement": "throw"
+              },
+              "snare": {
+                "clipId": "yautja-click",
+                "trigger": "proximity",
+                "placement": "throw"
+              }
+            },
+            "motionSensorsV275": [],
+            "planetarySceneV1": {
+              "version": 2,
+              "runId": "px2-66euu7-3-planet-oseris-vi-r2-low",
+              "bodyId": "planet-oseris-vi",
+              "routeId": "low",
+              "regionId": "planet-oseris-vi-region-2",
+              "authoredRuntime": {
+                "completedSiteIds": [
+                  "planet-oseris-vi-region-2-insertion"
+                ],
+                "heldSeconds": {
+                  "planet-oseris-vi-region-2-camp": 0.3833333333333333
+                },
+                "lastMessage": null
+              }
+            }
+          }
+        },
+        "retryCheckpoint": null,
+        "elapsed": 0.39999999999999997
+      }
+    },
+    "restored": {
+      "x": 720,
+      "y": 508,
+      "width": 72,
+      "height": 116,
+      "health": 160,
+      "elapsed": 0.39999999999999997,
+      "paused": true,
+      "blocked": false,
+      "runId": "px2-66euu7-3-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "completed": [
+        "exp2-planet-oseris-vi-region-2-low-insertion"
+      ]
+    }
+  },
+  "campTrace": [
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-3-planet-oseris-vi-r2-low",
+      "regionId": "planet-oseris-vi-region-2",
+      "elapsed": 0.39999999999999997,
+      "checksum": "rf4np2"
+    }
+  ],
+  "interior": {
+    "active": {
+      "runId": "px2-66euu7-3-planet-oseris-vi-r3-low",
+      "bodyId": "planet-oseris-vi",
+      "regionId": "planet-oseris-vi-region-3",
+      "routeId": "low",
+      "sequence": 3,
+      "insertionSiteId": "landing",
+      "allocatedCampKit": false,
+      "campEstablishedAtDeparture": false,
+      "cacheAvailableAtDeparture": true,
+      "environmentSecondsAtDeparture": 0,
+      "elapsedGameMsAtDeparture": 0,
+      "surfaceConditionsAtDeparture": {
+        "localSolarPhase": 0.9555555555555557,
+        "seasonPhase": 0.7472222222222222,
+        "solarDeclinationDegrees": -3.999390780625565,
+        "solarAltitudeDegrees": -73.52040539987331,
+        "daylightFraction": 0.5,
+        "illumination": 0,
+        "period": "night",
+        "exposureFactor": 0.25
+      },
+      "checkpoint": {
+        "snapshot": {
+          "version": 1,
+          "nextCheckpointIndex": 0,
+          "checksum": "1ew1bwj",
+          "checkpoint": {
+            "insertion": {
+              "version": 1,
+              "runId": "jungle-vey:3",
+              "plan": {
+                "version": 1,
+                "method": "pod",
+                "team": "solo"
+              },
+              "origin": {
+                "x": 196,
+                "y": 624
+              },
+              "searchUntil": 0,
+              "patrolIds": [],
+              "alertedIds": [],
+              "companions": [],
+              "podRecovery": {
+                "version": 1,
+                "phase": "ready",
+                "remainingSeconds": 0,
+                "destroyedAt": null,
+                "alertedIds": []
+              }
+            },
+            "ecosystem": {
+              "version": 1,
+              "runId": "jungle-vey:3",
+              "elapsed": 12.30000000000019,
+              "nextScanAt": 12.316666666666853,
+              "cursor": 0,
+              "receipts": [],
+              "events": [],
+              "reactions": [],
+              "zones": [],
+              "pendingRadios": []
+            },
+            "huntRites": {
+              "version": 1,
+              "runId": "jungle-vey:3",
+              "missionId": "jungle-vey",
+              "elapsed": 12.30000000000019,
+              "corpses": [],
+              "operation": null,
+              "honorDelta": 0,
+              "awareness": 0,
+              "fear": 0,
+              "completedEventIds": [],
+              "carryingCorpseId": null,
+              "specimensV112": [],
+              "stashedSpecimensV112": []
+            },
+            "riteOperationDamageStart": null,
+            "exploration": {
+              "abilityIds": [],
+              "openedGateIds": [],
+              "secretIds": [],
+              "discoveredRoomIds": []
+            },
+            "visitedScreenIds": [
+              "jungle-lisiere",
+              "jungle-canopy"
+            ],
+            "phase": "target",
+            "elapsed": 12.30000000000019,
+            "player": {
+              "x": 2535.721774274947,
+              "y": 508,
+              "previousY": 508,
+              "width": 72,
+              "height": 116,
+              "velocityX": 1.86106449610421,
+              "velocityY": 0,
+              "facing": 1,
+              "grounded": true,
+              "aerialBoostUsed": false,
+              "health": 160,
+              "maxHealth": 160,
+              "stamina": 100,
+              "maxStamina": 100,
+              "energy": 100,
+              "maxEnergy": 100,
+              "medicomps": 3,
+              "activeWeaponSlot": 1,
+              "weaponAmmo": [
+                1,
+                -1
+              ],
+              "weaponAmmoLimitsV275": [
+                1,
+                -1
+              ],
+              "cloaked": false,
+              "maskOn": true,
+              "aiming": false,
+              "aimAngle": 0,
+              "aimPoint": {
+                "x": 3384.6497128741735,
+                "y": 522.7999816194789
+              },
+              "climbing": false,
+              "climbZoneId": null,
+              "climbReattachSeconds": 0,
+              "climbGripExhausted": false,
+              "gauntletOpen": 0,
+              "bladeExtension": 0,
+              "dreadAngles": [
+                0.10370325226638205,
+                0.11374791026202952,
+                0.12412812973075836,
+                0.13513165592528187,
+                0.14719985716937664,
+                0.16064612736619696,
+                0.17390224588471284
+              ],
+              "dreadVelocities": [
+                -0.42725094669310654,
+                -0.44127748763406605,
+                -0.453200310977726,
+                -0.462825114235254,
+                -0.4697773012821477,
+                -0.473615396545621,
+                -0.47513291894004095
+              ],
+              "attackFlash": 0,
+              "melee": {
+                "phase": "idle",
+                "phaseRemainingSeconds": 0,
+                "comboIndex": 0,
+                "actionSequence": 0,
+                "facing": 1,
+                "buffered": false,
+                "queuedFacing": 1,
+                "hitTargetIds": [],
+                "profile": null,
+                "queuedProfile": null,
+                "actionKind": "light",
+                "lockedTargetId": null,
+                "defensePhase": "neutral",
+                "defenseRemainingSeconds": 0,
+                "defenseCooldownSeconds": 0,
+                "dodgeDirection": 1,
+                "parryConsumed": false,
+                "riposte": null
+              },
+              "invulnerability": 0,
+              "meleeCooldown": 0,
+              "weaponCooldown": 0,
+              "weaponChargeSeconds": 0,
+              "scanCooldown": 0,
+              "healCooldown": 0,
+              "weaponMechanics": {
+                "version": 1,
+                "activeModelId": "base-plasma-caster",
+                "models": {
+                  "base-plasma-caster": {
+                    "weaponId": "plasma-caster",
+                    "modelId": "base-plasma-caster",
+                    "heat": 0,
+                    "overheated": false,
+                    "magazineRemaining": 0,
+                    "reloadRemainingSeconds": 0,
+                    "deployment": 1
+                  }
+                },
+                "shieldModelId": null,
+                "shieldRemainingSeconds": 0,
+                "stabilizerModelId": null,
+                "stabilizerRemainingSeconds": 0,
+                "droneModelId": null,
+                "droneRemainingSeconds": 0,
+                "dronePulseRemainingSeconds": 0
+              },
+              "canopySwing": null
+            },
+            "projectiles": [],
+            "scentNodes": [
+              {
+                "id": "scent-50",
+                "sourceId": "hunter",
+                "x": 804.3464011794592,
+                "y": 571.8,
+                "strength": 0.09537987727627308,
+                "radius": 124.89999999999773,
+                "ageSeconds": 6.649999999999982,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-53",
+                "sourceId": "hunter",
+                "x": 809.9583687720518,
+                "y": 571.8,
+                "strength": 0.10775314697579588,
+                "radius": 122.29999999999788,
+                "ageSeconds": 6.21666666666665,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-60",
+                "sourceId": "hunter",
+                "x": 931.284668744543,
+                "y": 571.8,
+                "strength": 0.12173155402115188,
+                "radius": 119.69999999999803,
+                "ageSeconds": 5.783333333333318,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-69",
+                "sourceId": "hunter",
+                "x": 1061.2695046600807,
+                "y": 571.8,
+                "strength": 0.13752332679186846,
+                "radius": 117.09999999999818,
+                "ageSeconds": 5.349999999999986,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-76",
+                "sourceId": "hunter",
+                "x": 1156.2249553682425,
+                "y": 571.8,
+                "strength": 0.15536370634533112,
+                "radius": 114.49999999999832,
+                "ageSeconds": 4.9166666666666545,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-85",
+                "sourceId": "hunter",
+                "x": 1285.3708107576429,
+                "y": 571.8,
+                "strength": 0.17551845066902147,
+                "radius": 111.89999999999847,
+                "ageSeconds": 4.483333333333323,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-92",
+                "sourceId": "hunter",
+                "x": 1415.369317470928,
+                "y": 571.8,
+                "strength": 0.1982877935261069,
+                "radius": 109.29999999999862,
+                "ageSeconds": 4.049999999999991,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-101",
+                "sourceId": "hunter",
+                "x": 1545.3693148602401,
+                "y": 571.8,
+                "strength": 0.22401091686705238,
+                "radius": 106.69999999999877,
+                "ageSeconds": 3.6166666666666587,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-110",
+                "sourceId": "hunter",
+                "x": 1675.3693148556754,
+                "y": 571.8,
+                "strength": 0.2530710034302265,
+                "radius": 104.09999999999891,
+                "ageSeconds": 3.183333333333327,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-119",
+                "sourceId": "hunter",
+                "x": 1805.3693148556674,
+                "y": 571.8,
+                "strength": 0.28590094479721995,
+                "radius": 101.49999999999906,
+                "ageSeconds": 2.749999999999995,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-128",
+                "sourceId": "hunter",
+                "x": 1935.3693148556674,
+                "y": 571.8,
+                "strength": 0.322989789932528,
+                "radius": 98.89999999999921,
+                "ageSeconds": 2.3166666666666633,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-139",
+                "sourceId": "hunter",
+                "x": 2065.3693148556677,
+                "y": 571.8,
+                "strength": 0.36489003026782946,
+                "radius": 96.29999999999936,
+                "ageSeconds": 1.8833333333333315,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-148",
+                "sourceId": "hunter",
+                "x": 2195.369314855667,
+                "y": 571.8,
+                "strength": 0.4122258298526129,
+                "radius": 93.6999999999995,
+                "ageSeconds": 1.4499999999999997,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-157",
+                "sourceId": "hunter",
+                "x": 2325.369314855667,
+                "y": 571.8,
+                "strength": 0.46570232317102933,
+                "radius": 91.09999999999965,
+                "ageSeconds": 1.016666666666668,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-166",
+                "sourceId": "hunter",
+                "x": 2455.369314855667,
+                "y": 571.8,
+                "strength": 0.5261161191292563,
+                "radius": 88.4999999999998,
+                "ageSeconds": 0.5833333333333335,
+                "lifetimeSeconds": 13.5
+              },
+              {
+                "id": "scent-175",
+                "sourceId": "hunter",
+                "x": 2569.9329101796266,
+                "y": 571.8,
+                "strength": 0.5943671676853016,
+                "radius": 85.89999999999995,
+                "ageSeconds": 0.15,
+                "lifetimeSeconds": 13.5
+              }
+            ],
+            "noiseEvents": [
+              {
+                "id": "noise-163",
+                "sourceId": "hunter",
+                "kind": "footstep",
+                "x": 2400.369314855667,
+                "y": 624,
+                "loudness": 1,
+                "radius": 3050,
+                "createdAtSeconds": 11.533333333333486,
+                "durationSeconds": 0.8,
+                "highFrequency": 0.5
+              },
+              {
+                "id": "noise-165",
+                "sourceId": "hunter",
+                "kind": "footstep",
+                "x": 2430.369314855667,
+                "y": 624,
+                "loudness": 1,
+                "radius": 3050,
+                "createdAtSeconds": 11.633333333333491,
+                "durationSeconds": 0.8,
+                "highFrequency": 0.5
+              },
+              {
+                "id": "noise-168",
+                "sourceId": "hunter",
+                "kind": "footstep",
+                "x": 2460.369314855667,
+                "y": 624,
+                "loudness": 1,
+                "radius": 3050,
+                "createdAtSeconds": 11.733333333333496,
+                "durationSeconds": 0.8,
+                "highFrequency": 0.5
+              },
+              {
+                "id": "noise-170",
+                "sourceId": "hunter",
+                "kind": "footstep",
+                "x": 2490.369314855667,
+                "y": 624,
+                "loudness": 1,
+                "radius": 3050,
+                "createdAtSeconds": 11.833333333333501,
+                "durationSeconds": 0.8,
+                "highFrequency": 0.5
+              },
+              {
+                "id": "noise-172",
+                "sourceId": "hunter",
+                "kind": "footstep",
+                "x": 2520.369314855667,
+                "y": 624,
+                "loudness": 1,
+                "radius": 3050,
+                "createdAtSeconds": 11.933333333333506,
+                "durationSeconds": 0.8,
+                "highFrequency": 0.5
+              },
+              {
+                "id": "noise-174",
+                "sourceId": "hunter",
+                "kind": "footstep",
+                "x": 2550.369314855667,
+                "y": 624,
+                "loudness": 1,
+                "radius": 3050,
+                "createdAtSeconds": 12.03333333333351,
+                "durationSeconds": 0.8,
+                "highFrequency": 0.5
+              }
+            ],
+            "tracks": [
+              {
+                "id": "track-2",
+                "sourceId": "hunter",
+                "x": 197.08333333333334,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 0.19999999999999998,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.21666666666666667,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 2
+              },
+              {
+                "id": "track-4",
+                "sourceId": "hunter",
+                "x": 229.49557667457438,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 0.35,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9130106520448226,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 4
+              },
+              {
+                "id": "track-7",
+                "sourceId": "hunter",
+                "x": 263.2076650900262,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 0.4666666666666666,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9842568248070654,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 7
+              },
+              {
+                "id": "track-9",
+                "sourceId": "hunter",
+                "x": 297.9745811759014,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 0.5833333333333335,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9971508285671583,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 9
+              },
+              {
+                "id": "track-11",
+                "sourceId": "hunter",
+                "x": 332.93239806979733,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 0.7000000000000005,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9994843620963217,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 11
+              },
+              {
+                "id": "track-13",
+                "sourceId": "hunter",
+                "x": 367.92476384738757,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 0.8166666666666675,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999066807828253,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 13
+              },
+              {
+                "id": "track-16",
+                "sourceId": "hunter",
+                "x": 402.9233822195942,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 0.9333333333333346,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999831112565001,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 16
+              },
+              {
+                "id": "track-18",
+                "sourceId": "hunter",
+                "x": 437.92313217508973,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 1.0500000000000012,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999969435056826,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 18
+              },
+              {
+                "id": "track-20",
+                "sourceId": "hunter",
+                "x": 472.92308692248656,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 1.1666666666666674,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999994468411749,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 20
+              },
+              {
+                "id": "track-22",
+                "sourceId": "hunter",
+                "x": 507.9230787327522,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 1.2833333333333337,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999998998903142,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 22
+              },
+              {
+                "id": "track-25",
+                "sourceId": "hunter",
+                "x": 542.9230772505889,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 1.4,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999818823297,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 25
+              },
+              {
+                "id": "track-27",
+                "sourceId": "hunter",
+                "x": 577.9230769823495,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 1.5166666666666662,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999967210969,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 27
+              },
+              {
+                "id": "track-29",
+                "sourceId": "hunter",
+                "x": 612.923076933804,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 1.6333333333333324,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999994065899,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 29
+              },
+              {
+                "id": "track-31",
+                "sourceId": "hunter",
+                "x": 647.9230769250183,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 1.7499999999999987,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999998926057,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 31
+              },
+              {
+                "id": "track-34",
+                "sourceId": "hunter",
+                "x": 682.9230769234284,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 1.866666666666665,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999805639,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 34
+              },
+              {
+                "id": "track-36",
+                "sourceId": "hunter",
+                "x": 717.9230769231406,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 1.9833333333333312,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999964825,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 36
+              },
+              {
+                "id": "track-38",
+                "sourceId": "hunter",
+                "x": 752.9230769230885,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 2.0999999999999974,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999993634,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 38
+              },
+              {
+                "id": "track-41",
+                "sourceId": "hunter",
+                "x": 787.9230769230792,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 2.2166666666666637,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999998848,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 41
+              },
+              {
+                "id": "track-51",
+                "sourceId": "hunter",
+                "x": 805.4297345127926,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 6.049999999999984,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.21666666666666667,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 51
+              },
+              {
+                "id": "track-54",
+                "sourceId": "hunter",
+                "x": 837.8419778540335,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 6.199999999999983,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9130106520448226,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 54
+              },
+              {
+                "id": "track-56",
+                "sourceId": "hunter",
+                "x": 871.5540662694854,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 6.3166666666666496,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9842568248070654,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 56
+              },
+              {
+                "id": "track-58",
+                "sourceId": "hunter",
+                "x": 906.3209823553606,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 6.433333333333316,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9971508285671583,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 58
+              },
+              {
+                "id": "track-61",
+                "sourceId": "hunter",
+                "x": 941.2787992492564,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 6.549999999999982,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9994843620963217,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 61
+              },
+              {
+                "id": "track-63",
+                "sourceId": "hunter",
+                "x": 976.2711650268465,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 6.666666666666648,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999066807828253,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 63
+              },
+              {
+                "id": "track-65",
+                "sourceId": "hunter",
+                "x": 1011.269783399053,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 6.783333333333315,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999831112565001,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 65
+              },
+              {
+                "id": "track-67",
+                "sourceId": "hunter",
+                "x": 1046.2695333545485,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 6.899999999999981,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999969435056826,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 67
+              },
+              {
+                "id": "track-70",
+                "sourceId": "hunter",
+                "x": 1081.2694881019454,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 7.016666666666647,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999994468411749,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 70
+              },
+              {
+                "id": "track-72",
+                "sourceId": "hunter",
+                "x": 1111.3992604584182,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 7.183333333333313,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.11323705176272651,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 72
+              },
+              {
+                "id": "track-74",
+                "sourceId": "hunter",
+                "x": 1142.1494440246975,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 7.333333333333313,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9015247693728026,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 74
+              },
+              {
+                "id": "track-77",
+                "sourceId": "hunter",
+                "x": 1175.6914794198683,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 7.449999999999979,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9821781304910178,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 77
+              },
+              {
+                "id": "track-79",
+                "sourceId": "hunter",
+                "x": 1210.4276196170479,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 7.566666666666645,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9967746302215058,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 79
+              },
+              {
+                "id": "track-81",
+                "sourceId": "hunter",
+                "x": 1245.3798667461529,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 7.683333333333311,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9994162783986953,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 81
+              },
+              {
+                "id": "track-83",
+                "sourceId": "hunter",
+                "x": 1280.3712245177635,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 7.799999999999978,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9998943591181076,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 83
+              },
+              {
+                "id": "track-86",
+                "sourceId": "hunter",
+                "x": 1315.3696604628674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 7.916666666666644,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999808813038578,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 86
+              },
+              {
+                "id": "track-88",
+                "sourceId": "hunter",
+                "x": 1350.3693774030353,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 8.033333333333312,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999965399328778,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 88
+              },
+              {
+                "id": "track-90",
+                "sourceId": "hunter",
+                "x": 1385.3693261753774,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 8.149999999999984,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.999999373803297,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 90
+              },
+              {
+                "id": "track-93",
+                "sourceId": "hunter",
+                "x": 1420.3693169042883,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 8.266666666666657,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999998866720508,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 93
+              },
+              {
+                "id": "track-95",
+                "sourceId": "hunter",
+                "x": 1455.3693152264234,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 8.38333333333333,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999794901123,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 95
+              },
+              {
+                "id": "track-97",
+                "sourceId": "hunter",
+                "x": 1490.3693149227665,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 8.500000000000002,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999962881575,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 97
+              },
+              {
+                "id": "track-99",
+                "sourceId": "hunter",
+                "x": 1525.3693148678112,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 8.616666666666674,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999993282376,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 99
+              },
+              {
+                "id": "track-102",
+                "sourceId": "hunter",
+                "x": 1560.3693148578657,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 8.733333333333347,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999998784256,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 102
+              },
+              {
+                "id": "track-104",
+                "sourceId": "hunter",
+                "x": 1595.3693148560656,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 8.85000000000002,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999779976,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 104
+              },
+              {
+                "id": "track-106",
+                "sourceId": "hunter",
+                "x": 1630.3693148557395,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 8.966666666666692,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999960181,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 106
+              },
+              {
+                "id": "track-108",
+                "sourceId": "hunter",
+                "x": 1665.3693148556804,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 9.083333333333364,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999992795,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 108
+              },
+              {
+                "id": "track-111",
+                "sourceId": "hunter",
+                "x": 1700.3693148556695,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 9.200000000000037,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999998694,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 111
+              },
+              {
+                "id": "track-113",
+                "sourceId": "hunter",
+                "x": 1735.3693148556674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 9.316666666666709,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999764,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 113
+              },
+              {
+                "id": "track-115",
+                "sourceId": "hunter",
+                "x": 1765.3693148556674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 9.416666666666714,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999946,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 115
+              },
+              {
+                "id": "track-117",
+                "sourceId": "hunter",
+                "x": 1795.3693148556674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 9.516666666666719,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999987,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 117
+              },
+              {
+                "id": "track-120",
+                "sourceId": "hunter",
+                "x": 1825.3693148556674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 9.616666666666724,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 120
+              },
+              {
+                "id": "track-122",
+                "sourceId": "hunter",
+                "x": 1855.3693148556674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 9.716666666666729,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 122
+              },
+              {
+                "id": "track-124",
+                "sourceId": "hunter",
+                "x": 1885.3693148556674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 9.816666666666734,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 124
+              },
+              {
+                "id": "track-126",
+                "sourceId": "hunter",
+                "x": 1915.3693148556674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 9.916666666666739,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 126
+              },
+              {
+                "id": "track-129",
+                "sourceId": "hunter",
+                "x": 1945.3693148556674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 10.016666666666744,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 129
+              },
+              {
+                "id": "track-131",
+                "sourceId": "hunter",
+                "x": 1975.3693148556674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 10.116666666666749,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 131
+              },
+              {
+                "id": "track-133",
+                "sourceId": "hunter",
+                "x": 2005.3693148556674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 10.216666666666754,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 133
+              },
+              {
+                "id": "track-135",
+                "sourceId": "hunter",
+                "x": 2035.3693148556674,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 10.316666666666759,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 135
+              },
+              {
+                "id": "track-137",
+                "sourceId": "hunter",
+                "x": 2065.3693148556677,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 10.416666666666764,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 137
+              },
+              {
+                "id": "track-140",
+                "sourceId": "hunter",
+                "x": 2100.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 10.533333333333436,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 140
+              },
+              {
+                "id": "track-142",
+                "sourceId": "hunter",
+                "x": 2130.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 10.633333333333441,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 142
+              },
+              {
+                "id": "track-144",
+                "sourceId": "hunter",
+                "x": 2160.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 10.733333333333446,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 144
+              },
+              {
+                "id": "track-146",
+                "sourceId": "hunter",
+                "x": 2190.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 10.833333333333451,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 146
+              },
+              {
+                "id": "track-149",
+                "sourceId": "hunter",
+                "x": 2220.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 10.933333333333456,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 149
+              },
+              {
+                "id": "track-151",
+                "sourceId": "hunter",
+                "x": 2250.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 11.033333333333461,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 151
+              },
+              {
+                "id": "track-153",
+                "sourceId": "hunter",
+                "x": 2280.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 11.133333333333466,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 153
+              },
+              {
+                "id": "track-155",
+                "sourceId": "hunter",
+                "x": 2310.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 11.233333333333471,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 155
+              },
+              {
+                "id": "track-158",
+                "sourceId": "hunter",
+                "x": 2340.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 11.333333333333476,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 158
+              },
+              {
+                "id": "track-160",
+                "sourceId": "hunter",
+                "x": 2370.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 11.433333333333481,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 160
+              },
+              {
+                "id": "track-162",
+                "sourceId": "hunter",
+                "x": 2400.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 11.533333333333486,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 162
+              },
+              {
+                "id": "track-164",
+                "sourceId": "hunter",
+                "x": 2430.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 11.633333333333491,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 164
+              },
+              {
+                "id": "track-167",
+                "sourceId": "hunter",
+                "x": 2460.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 11.733333333333496,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 167
+              },
+              {
+                "id": "track-169",
+                "sourceId": "hunter",
+                "x": 2490.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 11.833333333333501,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 169
+              },
+              {
+                "id": "track-171",
+                "sourceId": "hunter",
+                "x": 2520.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 11.933333333333506,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 171
+              },
+              {
+                "id": "track-173",
+                "sourceId": "hunter",
+                "x": 2550.369314855667,
+                "y": 624,
+                "facing": 1,
+                "createdAtSeconds": 12.03333333333351,
+                "lifetimeSeconds": 35,
+                "intensity": 0.3025,
+                "material": "root",
+                "directionX": 0.9999999999999997,
+                "mudTransfer": 0,
+                "ownerId": "hunter",
+                "ownerLabel": "Chasseur",
+                "ownerSpecies": "hunter",
+                "strideIndex": 173
+              }
+            ],
+            "enemies": [],
+            "aiBrains": {},
+            "scanNodes": [],
+            "customLevelV1": {
+              "id": "exp2-planet-oseris-vi-region-3-low",
+              "fingerprint": "03b697fc41a56c57"
+            },
+            "recoveryNodes": [],
+            "purgeConsoleNodes": [
+              {
+                "id": "purge-a",
+                "x": 3932,
+                "y": 578,
+                "recovered": false
+              },
+              {
+                "id": "purge-b",
+                "x": 4160,
+                "y": 578,
+                "recovered": false
+              },
+              {
+                "id": "purge-c",
+                "x": 4388,
+                "y": 578,
+                "recovered": false
+              }
+            ],
+            "regularTrophyDrops": [],
+            "regularTrophyDropId": null,
+            "spawnedWaves": [],
+            "ecologySpawnIndex": 0,
+            "completedObjectives": [
+              "exp2-planet-oseris-vi-region-3-low-insertion",
+              "exp2-planet-oseris-vi-region-3-low-camp",
+              "exp2-planet-oseris-vi-region-3-low-entry"
+            ],
+            "honorEvents": [
+              {
+                "id": "objective-exp2-planet-oseris-vi-region-3-low-insertion",
+                "label": "Porche extérieur de galerie sous les racines",
+                "value": 0,
+                "kind": "objective"
+              },
+              {
+                "id": "objective-exp2-planet-oseris-vi-region-3-low-camp",
+                "label": "Reconnaître l’abri existant",
+                "value": 0,
+                "kind": "objective"
+              },
+              {
+                "id": "objective-exp2-planet-oseris-vi-region-3-low-entry",
+                "label": "Entrer par le seuil de Oseris-VI — Galerie sous les racines",
+                "value": 0,
+                "kind": "objective"
+              }
+            ],
+            "honor": 0,
+            "kills": 0,
+            "scans": 0,
+            "supportKills": 0,
+            "damageTaken": 0,
+            "secondWindUsed": false,
+            "boss": {
+              "id": "mission-boss",
+              "archetype": "boss-jungle-vey",
+              "kind": "human",
+              "factionId": "coordination:human",
+              "x": 4144.8,
+              "y": 470,
+              "width": 106,
+              "height": 154,
+              "velocityX": 0,
+              "facing": -1,
+              "health": 0,
+              "maxHealth": 600,
+              "damage": 0,
+              "moveSpeed": 145,
+              "patrolLeft": 3810,
+              "patrolRight": 4404,
+              "attackCooldown": 1.5,
+              "telegraph": 0,
+              "pendingAttackId": null,
+              "restrainedUntil": 0,
+              "hitFlash": 0,
+              "hitStunSeconds": 0,
+              "knockbackVelocityX": 0,
+              "knockbackVelocityY": 0,
+              "knockbackRestY": 470,
+              "scanned": false,
+              "alive": false,
+              "deathAnimation": 0,
+              "boss": true,
+              "active": false,
+              "waveActivationAt": null,
+              "lastTrackX": 4144.8,
+              "lastTrackAt": 0
+            },
+            "bossMechanics": {
+              "missionId": "jungle-vey",
+              "elapsedSeconds": 0,
+              "phaseId": "vey-hunt",
+              "phaseElapsedSeconds": 0,
+              "attackCooldownSeconds": 1.2,
+              "sequence": 0,
+              "flareCharges": 4,
+              "mudCamouflage": 0,
+              "lostLineOfSightSeconds": 0,
+              "reinforcementsCalled": false,
+              "duelExposureSeconds": 0
+            },
+            "bossVulnerabilityMultiplier": 1,
+            "bossThermalVisibility": 1,
+            "energyWeaponsLocked": false,
+            "brokenPillarIds": [],
+            "mud": {
+              "coating": 0,
+              "wetness": 0,
+              "thermalVisibility": 1,
+              "cloakShimmer": 0.08,
+              "footprintMultiplier": 0.15,
+              "scentMultiplier": 1
+            },
+            "bossHitPillar": false,
+            "disabledConsoleId": null,
+            "playerUsedRangedWeapon": false,
+            "playerUsedEnergyWeapon": false,
+            "bossDefeatedAt": null,
+            "trophyClaimedAt": null,
+            "trophyQuality": null,
+            "trophyClaim": null,
+            "trophyExtracting": false,
+            "trophyExtraction": 0,
+            "trophyCarried": false,
+            "retreatRequestedV1": false,
+            "preyFlightV1": null,
+            "preyEscapeCountV1": 0,
+            "preyReengagedV1": false,
+            "trophyRitual": null,
+            "trophyVictory": null,
+            "dropShip": null,
+            "rangedBossViolation": false,
+            "nextProjectileId": 1,
+            "nextSignalId": 176,
+            "arsenal": {
+              "schemaVersion": 1,
+              "difficultyId": "hunter",
+              "elapsedSeconds": 12.300246,
+              "sequence": 0,
+              "slots": [
+                {
+                  "slotIndex": 0,
+                  "gearId": "motion-sensor",
+                  "upgradeLevel": 0,
+                  "charges": 3,
+                  "maxCharges": 3,
+                  "cooldownRemainingSeconds": 0
+                },
+                {
+                  "slotIndex": 1,
+                  "gearId": "audio-decoy",
+                  "upgradeLevel": 0,
+                  "charges": 3,
+                  "maxCharges": 3,
+                  "cooldownRemainingSeconds": 0
+                }
+              ],
+              "activeEffects": []
+            },
+            "traps": [],
+            "mimicryProgramV275": {
+              "version": 1,
+              "audio-decoy": {
+                "clipId": "yautja-click",
+                "trigger": "proximity",
+                "placement": "throw"
+              },
+              "snare": {
+                "clipId": "yautja-click",
+                "trigger": "proximity",
+                "placement": "throw"
+              }
+            },
+            "motionSensorsV275": [],
+            "planetarySceneV1": {
+              "version": 2,
+              "runId": "px2-66euu7-3-planet-oseris-vi-r3-low",
+              "bodyId": "planet-oseris-vi",
+              "routeId": "low",
+              "regionId": "planet-oseris-vi-region-3",
+              "authoredRuntime": {
+                "completedSiteIds": [
+                  "planet-oseris-vi-region-3-insertion",
+                  "planet-oseris-vi-region-3-camp",
+                  "planet-oseris-vi-region-3-entry"
+                ],
+                "heldSeconds": {
+                  "planet-oseris-vi-region-3-camp": 4
+                },
+                "lastMessage": null
+              }
+            }
+          }
+        },
+        "retryCheckpoint": null,
+        "elapsed": 12.30000000000019
+      }
+    },
+    "restored": {
+      "x": 2535.721774274947,
+      "y": 508,
+      "width": 72,
+      "height": 116,
+      "health": 160,
+      "elapsed": 12.30000000000019,
+      "paused": true,
+      "blocked": false,
+      "runId": "px2-66euu7-3-planet-oseris-vi-r3-low",
+      "regionId": "planet-oseris-vi-region-3",
+      "completed": [
+        "exp2-planet-oseris-vi-region-3-low-insertion",
+        "exp2-planet-oseris-vi-region-3-low-camp",
+        "exp2-planet-oseris-vi-region-3-low-entry"
+      ]
+    }
+  },
+  "interiorTrace": [
+    {
+      "kind": "checkpoint",
+      "confirmed": true,
+      "failure": null,
+      "runId": "px2-66euu7-3-planet-oseris-vi-r3-low",
+      "regionId": "planet-oseris-vi-region-3",
+      "elapsed": 12.30000000000019,
+      "checksum": "1ulu48r"
+    }
+  ],
+  "status": "passed",
+  "browser": "158.0.8127.0",
+  "assetScope": "Planetary props and cave renderer are checked. Historical resources missing from this local overlay are listed, not certified."
+}

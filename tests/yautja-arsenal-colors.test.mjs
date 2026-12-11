@@ -12,13 +12,14 @@ const read = path => readFileSync(root + path);
 const json = path => JSON.parse(read(path));
 const sha = data => createHash("sha256").update(data).digest("hex");
 const catalogue = json("app/game/data/producedArsenal.json");
-const sampled = json("app/game/data/yautjaArsenalColorPalettes.json");
-const receipt = json("production/yautja-colors-20261207/arsenal-sampling-receipt.json");
+const sampled = json("app/game/data/yautjaArsenalColorPalettesV285.json");
+const receipt = json("production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json");
 const archiveLabels = json("app/game/data/archiveRecoveredSprites20261204.json").assets;
 const byAsset = new Map(catalogue.assets.map(asset => [asset.id, asset]));
 const palettes = sampled.palettes;
 const modelPalettes = palettes.filter(palette => palette.producedArsenalEntryId);
 const accessoryPalettes = palettes.filter(palette => palette.accessoryGroupId);
+const historicalSamples = modelPalettes.flatMap(palette => palette.samples.filter(sample => sample.sourceStatus === "historical"));
 const bundled = await build({ stdin: { contents: `
   export * from "./app/game/hunterColorCatalog.ts";
   export { DEFAULT_HUNTER_APPEARANCE, normalizeHunterAppearanceV146 } from "./app/game/save.ts";
@@ -50,17 +51,23 @@ test("every produced model has exactly one searchable palette with its existing 
 });
 
 test("all visual states and companion equipment retain distinct samples covering every produced sprite", () => {
-  const owned = new Set(modelPalettes.flatMap(palette => palette.samples.map(sample => sample.id)));
+  const owned = new Set(catalogue.entries.flatMap(entry => entry.visuals.map(visual => visual.assetId)));
   for (const entry of catalogue.entries) {
     const palette = modelPalettes.find(candidate => candidate.producedArsenalEntryId === entry.id);
-    const retained = receipt.samples.filter(proof => proof.paletteId === palette.id && proof.role === "retained-revision");
+    assert.deepEqual(palette.samples.filter(sample => sample.sourceStatus !== "historical").map(sample => sample.id).sort(),
+      entry.visuals.map(visual => visual.assetId).sort(), entry.id);
+    const retained = receipt.samples.filter(proof => proof.paletteId === palette.id && proof.sourceStatus === "historical");
     assert.deepEqual(palette.samples.map(sample => sample.id).sort(),
       [...entry.visuals.map(visual => visual.assetId), ...retained.map(proof => proof.assetId)].sort(), entry.id);
     for (const proof of retained) {
       assert.equal(proof.modelId, entry.id);
+      assert.equal(proof.role, "historical-source");
       assert.equal(proof.state, "superseded");
-      assert.ok(palette.samples.some(sample => sample.id === proof.retainedForAssetId), "the successor belongs to this same palette");
-      assert.equal(byAsset.get(proof.retainedForAssetId).revisionOf, proof.assetId, "the catalogue proves the source relationship");
+      assert.ok(proof.supersededByAssetIds.length > 0);
+      for (const successorId of proof.supersededByAssetIds) {
+        assert.ok(palette.samples.some(sample => sample.id === successorId), "the successor belongs to this same palette");
+        assert.equal(byAsset.get(successorId).revisionOf, proof.assetId, "the catalogue proves every source relationship");
+      }
     }
     for (const visual of entry.visuals) {
       const proof = receipt.samples.find(sample => sample.paletteId === palette.id && sample.assetId === visual.assetId);
@@ -69,14 +76,14 @@ test("all visual states and companion equipment retain distinct samples covering
       assert.equal(proof.state, visual.state);
     }
   }
-  const unowned = catalogue.assets.filter(asset => !owned.has(asset.id));
+  const historicalIds = new Set(historicalSamples.map(sample => sample.id));
+  const unowned = catalogue.assets.filter(asset => !owned.has(asset.id) && !historicalIds.has(asset.id));
   assert.equal(accessoryPalettes.length, 7);
   assert.deepEqual(accessoryPalettes.flatMap(palette => palette.samples.map(sample => sample.id)).sort(), unowned.map(asset => asset.id).sort());
   const sampleIds = palettes.flatMap(palette => palette.samples.map(sample => sample.id));
   const sampleKeys = palettes.flatMap(palette => palette.samples.map(sample => `${palette.id}/${sample.id}`));
-  const modelSamples = catalogue.entries.reduce((total, entry) => total + entry.visuals.length, 0)
-    + receipt.samples.filter(proof => proof.role === "retained-revision").length;
-  assert.equal(sampleIds.length, modelSamples + unowned.length);
+  const modelSamples = catalogue.entries.reduce((total, entry) => total + entry.visuals.length, 0);
+  assert.equal(sampleIds.length, modelSamples + historicalSamples.length + unowned.length);
   assert.equal(new Set(sampleKeys).size, sampleKeys.length, "a shared source keeps a separate identity in each owning model");
   assert.equal(new Set(sampleIds).size, catalogue.assets.length);
   assert.deepEqual([...new Set(sampleIds)].sort(), catalogue.assets.map(asset => asset.id).sort());
@@ -100,16 +107,38 @@ test("all visual states and companion equipment retain distinct samples covering
   }
 });
 
-test("V280 keeps each previous PNG in its existing model palette after the active revision", () => {
-  for (const id of ["elder-sword-phg", "feral-crossbolt-gun-phg", "war-club-phg"]) {
-    const palette = modelPalettes.find(candidate => candidate.id === "arsenal-" + id);
-    assert.deepEqual(palette.samples.map(sample => sample.id), [id + "-v280", id]);
-    assert.equal(palette.producedArsenalEntryId, id);
-    assert.equal(palette.sourceAssetId, id + "-v280");
-    const previous = receipt.samples.find(proof => proof.paletteId === palette.id && proof.assetId === id);
-    assert.equal(previous.role, "retained-revision");
-    assert.equal(previous.retainedForAssetId, id + "-v280");
-    assert.equal(previous.sha256, byAsset.get(id).sha256);
+test("the three preserved PHG sources remain historical pigments of their original models after V280", () => {
+  const modelIds = ["elder-sword-phg", "feral-crossbolt-gun-phg", "war-club-phg"];
+  assert.deepEqual(historicalSamples.map(sample => sample.id).sort(), modelIds);
+  assert.equal(receipt.historicalSampleCount, modelIds.length);
+  for (const modelId of modelIds) {
+    const palette = modelPalettes.find(candidate => candidate.producedArsenalEntryId === modelId);
+    const entry = catalogue.entries.find(candidate => candidate.id === modelId);
+    const previous = palette.samples.find(sample => sample.id === modelId);
+    const current = palette.samples[0];
+    assert.equal(current.id, modelId + "-v280");
+    assert.equal(current.id, entry.defaultAssetId);
+    assert.equal(current.id, palette.sourceAssetId);
+    assert.deepEqual(palette.samples.map(sample => sample.id), [modelId + "-v280", modelId]);
+    assert.equal(current.sourceStatus, undefined);
+    assert.equal(previous.sourceStatus, "historical");
+    assert.equal(previous.label, "Pigments de l’illustration antérieure");
+    assert.deepEqual(previous.supersededByAssetIds, [current.id]);
+    assert.equal(byAsset.get(current.id).revisionOf, previous.id);
+    assert.ok(!entry.visuals.some(visual => visual.assetId === previous.id), "an old pigment source never reinstalls a superseded weapon image");
+    assert.notDeepEqual(previous.colors, current.colors, "the revised sprite is sampled from its own actual pixels");
+    assert.ok(api.searchHunterColorPalettes(previous.id, "produced-arsenal").some(found => found.id === palette.id));
+    for (const assetId of [previous.id, current.id]) {
+      for (const url of byAsset.get(assetId).sourceUrls) assert.ok(palette.sourceUrls.includes(url));
+      for (const reference of byAsset.get(assetId).referenceIds) assert.ok(palette.sourceReferenceIds.includes(reference));
+    }
+    const proof = receipt.samples.find(sample => sample.paletteId === palette.id && sample.assetId === previous.id);
+    assert.equal(proof.modelId, modelId);
+    assert.equal(proof.sha256, byAsset.get(modelId).sha256);
+    assert.equal(proof.role, "historical-source");
+    assert.equal(proof.state, "superseded");
+    assert.equal(proof.sourceStatus, "historical");
+    assert.deepEqual(proof.supersededByAssetIds, previous.supersededByAssetIds);
   }
 });
 
@@ -125,11 +154,14 @@ test("all source PNG bytes, dimensions and provenance match the immutable arsena
   assert.equal(receipt.sourceLabelCatalogueSha256, sha(read("app/game/data/archiveRecoveredSprites20261204.json")));
   assert.equal(receipt.sampler.path, "scripts/build-yautja-color-library.py");
   assert.equal(receipt.sampler.sha256, sha(read(receipt.sampler.path)));
+  assert.equal(receipt.generator.path, "scripts/build-yautja-arsenal-colors.py");
+  assert.equal(receipt.generator.sha256, sha(read(receipt.generator.path)));
   assert.equal(receipt.palettes, palettes.length);
   assert.equal(receipt.modelPaletteCount, catalogue.entries.length);
   assert.equal(receipt.accessoryPaletteCount, accessoryPalettes.length);
   assert.equal(receipt.sourceAssetCount, catalogue.assets.length);
   assert.equal(receipt.sampleCount, receipt.samples.length);
+  assert.equal(receipt.historicalSampleCount, historicalSamples.length);
   assert.equal(receipt.samples.length, palettes.reduce((total, palette) => total + palette.samples.length, 0));
   assert.equal(new Set(receipt.samples.map(proof => `${proof.paletteId}/${proof.sampleId}`)).size, receipt.samples.length);
   for (const proof of receipt.samples) {

@@ -187,6 +187,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
    const names=['isJsonObject','legacyHuntBiomaskIdentityV2','reconcileMimicryAttemptV276','writeCampaignAfterMimicryV276','reserveIntakeStateChangedV1','trackReserveCaptureWriteV1','persistSocialProgress','performConservationActionV112','completeMission'];
    const declarations=names.map(name=>'const '+name+'='+extractCallback(callbackAst,name)+';').join('\n');
    return{loader:'tsx',resolveDir,contents:
+    'import {attachGameClientPlanetaryWriteV1} from "../../tests/helpers/game-client-planetary-write-v1.mjs";\n'+
     'import {applyMissionResult,writeSaveWithStatus,reconcileSaveWrite,normalizeHunterAppearanceV146} from "./save";\n'+
     'import {retainUnchangedSaveReferencesV276} from "./systems/mimicrySaveReferencesV276";\n'+
     'import {huntCargoWasExtractedV1} from "./systems/huntRetreatV1";\n'+
@@ -212,10 +213,12 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'import {settleTribunalReparationHuntV147} from "./systems/tribunalReparationHuntV147";\n'+
     'import {getChronicleRank} from "./systems/clanChronicle";\n'+
     'import {settleCompanionResidenceMission} from "./systems/companionResidence";\n'+
+    'import {settleApprenticeTrialV5} from "./systems/apprenticeTrialV5";\n'+
     'import {deliverHarvestV112,startConservationV112,workConservationV112,repairFieldToolV112,pauseConservationV112,resumeConservationV112,archiveMountedSpecimenV112} from "./systems/harvestInventoryV112";\n'+
     'export function makeGameClientCallbacksV112(h){\n'+
     'const {saveRef,sessionAliveRef,activeHuntSessionRef,setSave,setScreen,setToast,setSaveFailure,setLastResult,setLastMedicalReturnRunIdV1,clearHuntSession}=h;\n'+
     'const {reserveCapturePendingUpdateRefV1,setReserveCaptureWritePendingV1}=h;\n'+
+    'const {planetaryWriteStateRefV1,planetaryWriterOwnsRefV1,planetaryClockRefV1,readPlanetaryClockV1}=attachGameClientPlanetaryWriteV1(h);\n'+
     'const entry={ownerCreatedAt:saveRef.current.createdAt},mimicryWriteAttemptRefV276={current:null};\n'+
     'const screen="trophies",settingsOpen=false,archiveTransferBusy=false,archiveRecoveryIssue=null,campaignSaveBusy=false;\n'+
     'const readFieldToolPostV2=current=>fieldToolPostPresenceV2(current,{site:"remote",selectedShipId:"",observation:null});\n'+

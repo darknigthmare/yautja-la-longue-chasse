@@ -1,0 +1,23 @@
+{
+  "command": "NODE_OPTIONS=--max-old-space-size=512 node node_modules/eslint/bin/eslint.js app/game/WarpPrototypeSearchSceneV10.tsx tests/browser/warp-prototype-search-v10.fixture.tsx scripts/qa-warp-prototype-search-v10.mjs",
+  "startedAt": "2026-12-10T21:56:59.288172+00:00",
+  "finishedAt": "2026-12-10T21:57:02.960289+00:00",
+  "elapsedSeconds": 3.672,
+  "exitCode": 0,
+  "sourceHashesBefore": {
+    "app/game/WarpPrototypeSearchSceneV10.tsx": "8aa98c4042cad71f754c2a6944241ccdeeee1994c92e08b38d586137fd91007c",
+    "app/game/WarpPrototypeSearchSceneV10.module.css": "94e2aa4e83e47b2c59ba73bcfa6856361670c8d4ba8184d030e65156cd1e674f",
+    "tests/browser/warp-prototype-search-v10.fixture.tsx": "46571e3d03f128c7f1d141c09e86cc5cfbe48695f101964d3267f2a49fba10e5",
+    "scripts/qa-warp-prototype-search-v10.mjs": "d66dfbeae41992697ee52e71f895cd3882ec1c6c4ac0db982bf29c77d0a23112"
+  },
+  "sourceHashesAfter": {
+    "app/game/WarpPrototypeSearchSceneV10.tsx": "8aa98c4042cad71f754c2a6944241ccdeeee1994c92e08b38d586137fd91007c",
+    "app/game/WarpPrototypeSearchSceneV10.module.css": "94e2aa4e83e47b2c59ba73bcfa6856361670c8d4ba8184d030e65156cd1e674f",
+    "tests/browser/warp-prototype-search-v10.fixture.tsx": "46571e3d03f128c7f1d141c09e86cc5cfbe48695f101964d3267f2a49fba10e5",
+    "scripts/qa-warp-prototype-search-v10.mjs": "d66dfbeae41992697ee52e71f895cd3882ec1c6c4ac0db982bf29c77d0a23112"
+  },
+  "sourceUnchanged": true,
+  "passed": true,
+  "log": "/tmp/yautja-v10-search-scene-eslint-qualified.log",
+  "scope": "Targeted ESLint; no global TypeScript check or application build."
+}

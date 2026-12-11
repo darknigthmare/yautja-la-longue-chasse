@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "outputs": [
+    {
+      "file": "raw-badblood-left-mandible.png",
+      "generatedFile": "/workspace/scratch/d052a02814c0/generated_images/exec-ffd78ba8-9276-46ed-91c8-95a8a16c8094.png",
+      "path": "public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png",
+      "transparentBackgroundRequested": true,
+      "transformations": []
+    },
+    {
+      "file": "raw-xeno-drone-inner-jaw.png",
+      "generatedFile": "/workspace/scratch/d052a02814c0/generated_images/exec-730f617e-706e-4dfc-bfcc-44591dc60d1d.png",
+      "path": "public/game/assets/v284/hunt-trophy-art/raw-xeno-drone-inner-jaw.png",
+      "transparentBackgroundRequested": true,
+      "transformations": []
+    },
+    {
+      "file": "raw-weyland-synth-optic.png",
+      "generatedFile": "/workspace/scratch/d052a02814c0/generated_images/exec-256ff533-f0f0-4962-a20a-fda842cc9ab2.png",
+      "path": "public/game/assets/v284/hunt-trophy-art/raw-weyland-synth-optic.png",
+      "transparentBackgroundRequested": true,
+      "transformations": []
+    },
+    {
+      "file": "raw-weyland-synth-secondary-coupler.png",
+      "generatedFile": "/workspace/scratch/d052a02814c0/generated_images/exec-c2106ffd-615c-4744-b479-066fe52114f2.png",
+      "path": "public/game/assets/v284/hunt-trophy-art/raw-weyland-synth-secondary-coupler.png",
+      "transparentBackgroundRequested": true,
+      "transformations": []
+    }
+  ]
+}

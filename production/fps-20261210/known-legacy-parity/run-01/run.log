@@ -1,0 +1,9 @@
+historical47: ORIGINAL FAIL wrist-gauntlet; observed hit identities=wristblades:22; energy=100→100.
+historical47: ORIGINAL FAIL wrist-shield; observed hit identities=wristblades:22; energy=100→100.
+historical47: ORIGINAL FAIL articulated-arm; observed hit identities=wristblades:22; energy=100→100.
+historical47: ORIGINAL FAIL recon-drone; observed hit identities=wristblades:22; energy=100→100.
+current: ORIGINAL FAIL wrist-gauntlet; observed hit identities=wristblades:22; energy=100→100.
+current: ORIGINAL FAIL wrist-shield; observed hit identities=wristblades:22; energy=100→100.
+current: ORIGINAL FAIL articulated-arm; observed hit identities=wristblades:22; energy=100→100.
+current: ORIGINAL FAIL recon-drone; observed hit identities=wristblades:22; energy=100→100.
+REPRODUCED: 4 historical and 4 current original assertion failures; 364 identical native state/event frames. No runtime regression reproduced.

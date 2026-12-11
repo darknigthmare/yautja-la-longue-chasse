@@ -102,8 +102,10 @@ export function drawExpansionRegionDevices(
   progress: ExplorationProgress,
   textures: ExpansionDeviceTextures,
   player: WorldRect,
+  onlyDeviceId?: string,
 ): void {
   for (const device of expansionDeviceVisuals(missionId, progress)) {
+    if (onlyDeviceId !== undefined && device.id !== onlyDeviceId) continue;
     const { bounds } = device;
     const near = Math.hypot(
       player.x + player.width / 2 - bounds.x - bounds.width / 2,

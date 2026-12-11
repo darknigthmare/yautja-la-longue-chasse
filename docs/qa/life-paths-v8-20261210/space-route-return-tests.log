@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: SYS-02 : annulation avant le premier mouvement, une seule trace et jamais une arrivée
+ok 1 - SYS-02 : annulation avant le premier mouvement, une seule trace et jamais une arrivée
+  ---
+  duration_ms: 6.254908
+  type: 'test'
+  ...
+# Subtest: SYS-02 : repli piloté — alignement, vitesse, recul de sécurité, freinage final, retour confirmé
+ok 2 - SYS-02 : repli piloté — alignement, vitesse, recul de sécurité, freinage final, retour confirmé
+  ---
+  duration_ms: 2.28382
+  type: 'test'
+  ...
+# Subtest: SYS-02 : 2 segments retour sans départ gratuit, avec le choix d’incident déjà consigné
+ok 3 - SYS-02 : 2 segments retour sans départ gratuit, avec le choix d’incident déjà consigné
+  ---
+  duration_ms: 1.719966
+  type: 'test'
+  ...
+# Subtest: SYS-02 : rechargement et export/import au milieu du pilotage sans avantage ni duplication
+ok 4 - SYS-02 : rechargement et export/import au milieu du pilotage sans avantage ni duplication
+  ---
+  duration_ms: 33.436788
+  type: 'test'
+  ...
+# Subtest: SYS-02 : refus des checkpoints trafiqués, futurs ou liés à une autre campagne
+ok 5 - SYS-02 : refus des checkpoints trafiqués, futurs ou liés à une autre campagne
+  ---
+  duration_ms: 1.544534
+  type: 'test'
+  ...
+# Subtest: SYS-02 : un abordage hostile ne peut pas être effacé par demi-tour et aucun contact de l’aller ne réapparaît
+ok 6 - SYS-02 : un abordage hostile ne peut pas être effacé par demi-tour et aucun contact de l’aller ne réapparaît
+  ---
+  duration_ms: 1.028641
+  type: 'test'
+  ...
+# Subtest: SYS-02 : rendu SSR du retour et de l’annulation sans prix ni fausse arrivée
+ok 7 - SYS-02 : rendu SSR du retour et de l’annulation sans prix ni fausse arrivée
+  ---
+  duration_ms: 648.036314
+  type: 'test'
+  ...
+# Subtest: SYS-02 : SPACE-E24 « route de retour » reste un choix puis exige la manœuvre réelle
+ok 8 - SYS-02 : SPACE-E24 « route de retour » reste un choix puis exige la manœuvre réelle
+  ---
+  duration_ms: 1.432766
+  type: 'test'
+  ...
+# Subtest: SYS-02 : un navire passant peut être évité sans combat mais un résultat déjà joué doit être consigné
+ok 9 - SYS-02 : un navire passant peut être évité sans combat mais un résultat déjà joué doit être consigné
+  ---
+  duration_ms: 3.873101
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8013.274101

@@ -139,6 +139,7 @@ function apply(session: IslesBiomaskSessionV1, result: BiomaskResultV1, input: I
     ? "Biomask récupéré et rangé. Remets-le pour rétablir les capteurs." : "Biomask cassé récupéré ; son état est conservé.";
   else if (result.events.some(event => event.type === "boot")) session.message = "Biomask verrouillé · capteurs synchronisés.";
   else if (result.events.some(event => event.type === "ground-impact")) session.message = "Biomask au sol, récupérable à proximité.";
+  else if (result.events.some(event => event.type === "impact")) session.message = `Impact sur le biomask · intégrité ${Math.ceil(item.mask.condition)} %.`;
   return { accepted: result.accepted, changed, events: result.events,
     sounds: result.events.flatMap(event => { const sound = biomaskLifecycleSfxV1(event); return sound ? [sound] : []; }),
     ...(result.reason ? { reason: result.reason } : {}) };
@@ -195,7 +196,14 @@ export function islesBiomaskVisionV1(session: IslesBiomaskSessionV1, selected: V
  * This copy is presentation only; the object's stored terrain point is intact. */
 export function islesBiomaskCanvasStateV1(session: IslesBiomaskSessionV1, actor: IslesBiomaskPointV1, yaw: number,
   objectOnly = false): BiomaskLifecycleV1 | null {
-  const mask = session.item?.mask;
+  return islesBiomaskEntryCanvasStateV1(session.item, actor, yaw, objectOnly);
+}
+
+/** Local and remote objects share the same source-space transform. The caller
+ * owns the entry; this function returns a rendering copy and never mutates it. */
+export function islesBiomaskEntryCanvasStateV1(item: IslesBiomaskEntryV1 | null, actor: IslesBiomaskPointV1, yaw: number,
+  objectOnly = false): BiomaskLifecycleV1 | null {
+  const mask = item?.mask;
   if (!mask) return null;
   const copy = normalizeBiomaskLifecycleV1(mask)!;
   const source = copy.ground ?? copy.operation?.ground;
@@ -203,7 +211,7 @@ export function islesBiomaskCanvasStateV1(session: IslesBiomaskSessionV1, actor:
     const dx = source.x / scale - actor.x, dz = source.y / scale - actor.z;
     const point = objectOnly ? { x: 192, y: 436 } : {
       x: 192 + (dx * Math.cos(yaw) - dz * Math.sin(yaw)) * scale,
-      y: 436 - ((session.item!.elevation ?? actor.y) - actor.y) * scale,
+      y: 436 - ((item!.elevation ?? actor.y) - actor.y) * scale,
     };
     if (copy.ground) copy.ground = { ...point };
     if (copy.operation?.ground) copy.operation.ground = { ...point };

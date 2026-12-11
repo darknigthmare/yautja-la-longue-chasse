@@ -101,13 +101,18 @@ export default function ProstheticsWorkshopPanelV1({ state: raw, ownerCreatedAt,
               label="Votre chasseur et son état clinique" />
           </div>
           <figcaption>{[...reconstructionVisual.missingArms.map(slot => `${PLAYER_BODY_LABELS_V1[slot]} · membre absent`),
-            ...reconstructionVisual.arms.map(arm => `${PLAYER_BODY_LABELS_V1[arm.slot]} · ${arm.damaged ? "prothèse à réparer" : "prothèse fonctionnelle"}`)].join(" — ")}</figcaption>
+            ...reconstructionVisual.arms.map(arm => `${PLAYER_BODY_LABELS_V1[arm.slot]} · ${arm.damaged ? "prothèse à réparer" : "prothèse fonctionnelle"}`),
+            ...(reconstructionVisual.missingLegs ?? []).map(slot => `${PLAYER_BODY_LABELS_V1[slot]} · membre absent`),
+            ...(reconstructionVisual.legs ?? []).map(leg => `${PLAYER_BODY_LABELS_V1[leg.slot]} · ${leg.damaged ? "prothèse à réparer" : "prothèse fonctionnelle"}`)].join(" — ")}</figcaption>
           <button type="button" onClick={() => setPreviewFacing(value => value === 1 ? -1 : 1)}>
             Tourner le chasseur
           </button>
         </figure>}
         <div className={styles.diagnosisTitle}><div><p className={styles.eyebrow}>Diagnostic</p><h3>{PLAYER_BODY_LABELS_V1[selected]}</h3></div>
           <span className={needsCare ? styles.careBadge : styles.readyBadge}>{playerLimbStatusV1(limb)}</span></div>
+        {selected.endsWith("eye") && <p className={styles.notice} data-prosthesis-ocular-appearance="unrepresented">
+          Le diagnostic et les soins de cet œil sont conservés. Ce modèle ne modifie pas encore l’apparence du visage.
+        </p>}
         {limb.prosthesis && <p>{playerProsthesisModelV1(limb.prosthesis.modelId)?.label} · {limb.prosthesis.reason === "elective" ? "choix volontaire" : "reconstruction"}</p>}
         {needsCare ? <>
           <p>La marche et les actions essentielles restent possibles. Le soigneur peut rétablir vos fonctions sans perte d’honneur ni paiement.</p>

@@ -20,8 +20,11 @@ const bundle = await build({
     export * from "./app/game/systems/weaponModelGameplay.ts";
     export * from "./app/game/modularWeapons.ts";
     export { modularWeaponMeleePose } from "./app/game/systems/modularWeaponMeleePose.ts";
+    export * from "./app/game/systems/phgCrossboltV282.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/hunterFeralBackpackV253.ts";
+    export * from "./app/game/hunterClanLeaderTentacleV266.ts";
+    export * from "./app/game/hunterClanLeaderTentacleV265.ts";
     export * from "./app/game/feralMedicompV258.ts";
     export * from "./app/game/hunterMuzzleFlashV258.ts";
     export * from "./app/game/hunterOfficialEquipmentV258.ts";
@@ -77,12 +80,10 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 // path. An inactive carry still calls its native selector; admitted flaying
 // uses the V281 source anchors and solver rather than a legacy stand-in.
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS",
-  "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112",
-  "currentHuntFieldGadgetWorkV1", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "huntFieldWorkSourceV281", "drawHarvestedSkullInHandV270",
-  "currentFieldTrophyVictoryV282",
+  "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112", "currentHuntFieldGadgetWorkV1", "currentHuntSuspensionV271", "currentHuntCarcassCarryV278", "huntFieldWorkSourceV281", "drawHarvestedSkullInHandV270", "currentFieldTrophyVictoryV282", "externalCrossboltLoadedV282", "externalWeaponRecoilSecondsV285", "hunterWeaponRecoilSecondsV285", "hunterWeaponRecoilV285",
   "clamp", "selectedHandWeapon", "equippedWeapon", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer",
   "drawProducedArsenalLayer", "drawProducedHunterArsenal", "drawHunterHandWeapon", "drawHunterWristCannon",
-  "drawHunterWeaponMechanisms", "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275",
+  "drawHunterWeaponMechanisms", "hunterBackWristTentacleV266", "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterModelUsesWristAimV275",
   "solvePlayerRigFrame", "producedArsenalRuntimeVisuals", "queueUserHunterVariantRuntime", "hunterAppearanceForLoadedVariant",
   "requiredUserHunterPartsV258", "readyHuntOfficialEquipmentV258", "huntLasershotHandReadyV258"];
 const declarations = names.map(name => {

@@ -89,23 +89,54 @@ test("Canvas inspection draws fitted source pixels once and never paints a missi
   const previous = { Image: globalThis.Image, document: globalThis.document };
   class TestImage {
     naturalWidth = 256;
+    naturalHeight = 384;
     set src(value) { this.source = value; this.onload?.(); }
   }
   globalThis.Image = TestImage;
-  globalThis.document = { createElement() { throw new Error("Bare inspection cannot allocate a cosmetic paint canvas"); } };
+  // PR324 retains selected skin pigments and facial articulation in inspection.
+  // Track the actual source through those offscreen compositions without
+  // inventing a renderer. Clinical segments must still use the raw image.
+  const paintedSources = new Set();
+  globalThis.document = { createElement(tag) {
+    assert.equal(tag, "canvas");
+    const sources = new Set();
+    const surface = { width: 0, height: 0,
+      get source() { assert.equal(sources.size, 1, "a body surface keeps one anatomical source"); return [...sources][0]; },
+      getContext(kind) { assert.equal(kind, "2d"); return context; } };
+    const context = {
+      canvas: surface, globalAlpha: 1,
+      save() {}, restore() {}, transform() {}, setTransform() {},
+      beginPath() {}, closePath() {}, moveTo() {}, lineTo() {}, rect() {}, clip() {},
+      fill() {}, stroke() {}, fillRect() {}, ellipse() {},
+      clearRect() { sources.clear(); },
+      drawImage(image) { sources.add(image.source); paintedSources.add(image.source); },
+      getImageData(_x, _y, width, height) {
+        const data = new Uint8ClampedArray(width * height * 4);
+        for (let i = 0; i < data.length; i += 4) data.set([127, 127, 127, 255], i);
+        return { width, height, data, source: surface.source };
+      },
+      putImageData(pixels) { sources.add(pixels.source); },
+    };
+    return surface;
+  } };
   try {
     for (const states of Object.values(clinical)) for (const visual of Object.values(states)) for (const appearance of appearances) {
       const frame = m.solveHunterRig({ pose: "run", facing: -1, phase: .37 });
       const props = inspect(appearance, visual), layers = m.traversalAvatarLayersV246(props, frame);
       const calls = [];
       const canvas = { save() {}, restore() {}, transform(...values) { calls.push(["matrix", values]); },
-        beginPath() {}, rect() {}, clip() {}, drawImage(image, ...bounds) { calls.push(["image", image.source, bounds]); } };
+        beginPath() {}, rect() {}, clip() {}, drawImage(image, ...bounds) { calls.push(["image", image.source, bounds, image]); } };
       const result = m.drawTraversalAvatarV246(canvas, props, frame);
       assert.deepEqual(result, { selected: layers.length, ready: layers.length, failed: 0 });
       assert.deepEqual(calls.filter(call => call[0] === "image").map(call => call[1]), layers.map(layer => layer.src));
       assert.deepEqual(calls.filter(call => call[0] === "matrix").map(call => call[1]), layers.map(layer => Object.values(layer.matrix)));
       const fitted = layers.filter(layer => layer.prosthesisSide);
-      for (const layer of fitted) assert.equal(calls.filter(call => call[0] === "image" && call[1] === layer.src).length, 1);
+      for (const layer of fitted) {
+        const drawn = calls.filter(call => call[0] === "image" && call[1] === layer.src);
+        assert.equal(drawn.length, 1);
+        assert.ok(drawn[0][3] instanceof TestImage, "clinical pixels reach the final canvas without a painted substitute");
+        assert.equal(paintedSources.has(layer.src), false, "skin and facial processing never paint a fitted clinical segment");
+      }
     }
   } finally {
     for (const [key, value] of Object.entries(previous)) {

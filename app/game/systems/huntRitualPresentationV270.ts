@@ -87,7 +87,8 @@ export function describeSuspendedCorpseV270(input: SuspendedCorpseInputV270): Su
 
 /** Conservative world-space bounds include the whole cable curve, crimp and
  * articulated body. Used only for subtractive clipping, never collision. */
-export function suspendedCorpseVisualBoundsV277(pose: SuspendedCorpseV270): RitualOccluderV277 {
+export function suspendedCorpseVisualBoundsV277(pose: SuspendedCorpseV270,
+  registeredBodyBounds?:RitualOccluderV277): RitualOccluderV277 {
   const extentX = Math.max(pose.bodyWidth, pose.bodyHeight * .35) + 4;
   const local = [
     { x: -extentX, y: -4 }, { x: extentX, y: -4 },
@@ -97,14 +98,23 @@ export function suspendedCorpseVisualBoundsV277(pose: SuspendedCorpseV270): Ritu
   const points = [pose.anchor, pose.ankles,
     { x: (pose.anchor.x + pose.ankles.x) / 2 + pose.cableSlack, y: (pose.anchor.y + pose.ankles.y) / 2 },
     ...local.map(p => ({ x: pose.ankles.x + p.x * cosine - p.y * sine, y: pose.ankles.y + p.x * sine + p.y * cosine }))];
+  // An inspected, curled source can be wider than the old neutral silhouette.
+  // Its real corners participate in visual clipping, never collision or range.
+  if(registeredBodyBounds&&[registeredBodyBounds.x,registeredBodyBounds.y,registeredBodyBounds.width,
+    registeredBodyBounds.height,registeredBodyBounds.x+registeredBodyBounds.width,
+    registeredBodyBounds.y+registeredBodyBounds.height].every(Number.isFinite)
+    &&registeredBodyBounds.width>0&&registeredBodyBounds.height>0){
+    points.push({x:registeredBodyBounds.x,y:registeredBodyBounds.y},
+      {x:registeredBodyBounds.x+registeredBodyBounds.width,y:registeredBodyBounds.y+registeredBodyBounds.height});
+  }
   const x = Math.min(...points.map(p => p.x)) - 4, y = Math.min(...points.map(p => p.y)) - 4;
   return { x, y, width: Math.max(...points.map(p => p.x)) + 4 - x, height: Math.max(...points.map(p => p.y)) + 4 - y };
 }
 
 function clipSuspendedCorpseOccludersV277(context: CanvasRenderingContext2D, pose: SuspendedCorpseV270,
-  occluders?: readonly RitualOccluderV277[]): void {
+  occluders?: readonly RitualOccluderV277[],registeredBodyBounds?:RitualOccluderV277): void {
   if (!occluders?.length) return;
-  const bounds = suspendedCorpseVisualBoundsV277(pose);
+  const bounds = suspendedCorpseVisualBoundsV277(pose,registeredBodyBounds);
   for (const obstacle of occluders) {
     if (![obstacle.x, obstacle.y, obstacle.width, obstacle.height, obstacle.x + obstacle.width,
       obstacle.y + obstacle.height].every(Number.isFinite) || obstacle.width <= 0 || obstacle.height <= 0) continue;
@@ -130,12 +140,15 @@ export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose:
     profile?: HuntBloodProfileV270;
     /** Real solid platforms/covers only. Do not mask the mounting support's art. */
     occluders?: readonly RitualOccluderV277[];
+    /** Exact source-cell world bounds, when a native raw body is supplied. */
+    bodyBounds?: RitualOccluderV277;
     /** Reviewed alpha sprite, human only; never substituted for alien fauna. */
     humanImage?: CanvasImageSource | null;
     drawBody?: (context: CanvasRenderingContext2D, bounds: { x: number; y: number; width: number; height: number }) => void }): void {
   const { anchor, ankles } = pose;
   context.save();
-  clipSuspendedCorpseOccludersV277(context, pose, options.occluders);
+  try {
+  clipSuspendedCorpseOccludersV277(context, pose, options.occluders,options.bodyBounds);
   context.lineCap = 'round'; context.lineJoin = 'round';
   context.strokeStyle = '#141a1a'; context.lineWidth = 3.3;
   context.beginPath(); context.moveTo(anchor.x, anchor.y);
@@ -219,7 +232,7 @@ export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose:
     context.strokeStyle = '#a3a99b'; context.lineWidth = 1.8;
     for (const y of [2, 5]) { context.beginPath(); context.moveTo(-w * .18, y); context.lineTo(w * .18, y + 1); context.stroke(); }
   }
-  context.restore();
+  }finally{context.restore();}
 }
 
 export interface FlayedHumanForearmV273 {

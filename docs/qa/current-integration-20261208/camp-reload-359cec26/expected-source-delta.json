@@ -1,0 +1,43 @@
+{
+  "kind": "EXPECTATION_FROM_FIVE_IMMUTABLE_SOURCE_BLOBS_NOT_AN_INVENTORY",
+  "source": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "expectedRuntimeFiles": 6717,
+  "expectedRuntimeBytes": 2761302077,
+  "changes": [
+    {
+      "path": "app/dev/recent-additions.ts",
+      "previousBytes": 16023,
+      "bytes": 16256,
+      "sha256": "62da0b413ae23d5390d573ab04b31bf47646fbb249340c3be8c12cd01b05531f",
+      "gitBlob": "9ae6cb4ebdc7fbe0cdba3998f63354acde85e771"
+    },
+    {
+      "path": "app/game/PlanetaryCampCargoPanelV1.module.css",
+      "previousBytes": 4915,
+      "bytes": 5314,
+      "sha256": "a31d4a4837e38fd50fa0d2ba5e9db2628ae4132797ff69d4dfcb74d81d96101b",
+      "gitBlob": "a3455be6fc92213bd7954aae8e41845c78c96aa0"
+    },
+    {
+      "path": "app/game/PlanetaryCampCargoPanelV1.tsx",
+      "previousBytes": 12639,
+      "bytes": 14777,
+      "sha256": "f407c8b167c0c001a8981350ce21e398fb98ff030e8b1fa6a5c4bff1e327c437",
+      "gitBlob": "199cfaf79d8068fba528ed40d325c8e6e82d8c6e"
+    },
+    {
+      "path": "app/game/PlanetaryExpeditionV1.tsx",
+      "previousBytes": 24507,
+      "bytes": 25573,
+      "sha256": "2b4887f20f8a69a137837d70e4fd480b0ba882396cdbb8722d4e2057f277f282",
+      "gitBlob": "908e37f6b33a8f44f988ae1622d4990046b28b90"
+    },
+    {
+      "path": "app/game/systems/planetaryCampCargoV1.ts",
+      "previousBytes": 26154,
+      "bytes": 34103,
+      "sha256": "75cbf3e418caa35c31a1d69f350908407e1e71f151e8fb4b9ed2aa9e76c3602a",
+      "gitBlob": "20388cab69ae3d3b092512e32566d8bf425af52d"
+    }
+  ]
+}

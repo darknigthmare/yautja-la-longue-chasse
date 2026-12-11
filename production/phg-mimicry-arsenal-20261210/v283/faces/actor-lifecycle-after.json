@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "tests/hunt-face-actor-lifecycle-v283.test.mjs"
+  ],
+  "huntCanvasSha256": "f187251ad32c657174897abdc5a59d57e6b799fc3f87937e51d806efa7bdb41f",
+  "scope": "Native actor facade and exact native facial sample expression; drawing replaced only at the raster boundary; no pixel validation"
+}

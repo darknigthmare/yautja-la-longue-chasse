@@ -1,0 +1,81 @@
+✔ an already finished silent facial action cannot replay after scene time rewinds (4.086687ms)
+✔ rewinding before a still-active silent onset consumes it instead of scheduling a replay (0.345718ms)
+✔ scene rewinds consume old deliberate blinks and observation gestures (0.318848ms)
+✔ an independent live audio receipt continues through a scene rewind without restarting its clock (0.396885ms)
+✔ a refused pending request cannot restore a previous silent action from the old timeline (0.399469ms)
+✔ a pending request retains its still-audible predecessor across the scene discontinuity (0.23336ms)
+✔ fresh gestures and genuine new receipts remain admissible in the new scene timeline (0.292499ms)
+✔ new silent gestures delivered before the first rewound render remain visible (0.289905ms)
+✖ a living rewound render admits new gestures delivered after the former death watermark (1.091566ms)
+✖ a dead rewound render consumes deferred gestures and their received voice without reviving them (0.974091ms)
+✔ without a real clock rewind the inactive watermark still rejects old gestures permanently (0.250926ms)
+✔ idle, explicit release and refused requests cancel a deferred silent voice before rewinding (0.298077ms)
+✔ the death rewind cannot re-admit a consumed receipt, while a newly received voice keeps its own age (0.352828ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.554411
+
+✖ failing tests:
+
+test at tests/yautja-face-timeline-v282.test.mjs:128:1
+✖ a living rewound render admits new gestures delivered after the former death watermark (1.091566ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'idle' !== 'growl'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/yautja-face-timeline-v282.test.mjs:135:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'idle',
+    expected: 'growl',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/yautja-face-timeline-v282.test.mjs:141:1
+✖ a dead rewound render consumes deferred gestures and their received voice without reviving them (0.974091ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   jawOpen: 1,
+  -   jawOpen: 0,
+      mandibles: {
+  +     lowerLeft: 0.27857096767607287,
+  +     lowerRight: -0.28928612909153445,
+  +     upperLeft: -0.22500032262674902,
+  +     upperRight: 0.1764282795281795
+  -     lowerLeft: 0,
+  -     lowerRight: 0,
+  -     upperLeft: 0,
+  -     upperRight: 0
+      },
+  +   throatCompression: 0.52
+  -   throatCompression: 0
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/yautja-face-timeline-v282.test.mjs:155:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { jawOpen: 1, throatCompression: 0.52, mandibles: { upperLeft: -0.22500032262674902, upperRight: 0.1764282795281795, lowerLeft: 0.27857096767607287, lowerRight: -0.28928612909153445 } },
+    expected: { jawOpen: 0, throatCompression: 0, mandibles: { upperLeft: 0, upperRight: 0, lowerLeft: 0, lowerRight: 0 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

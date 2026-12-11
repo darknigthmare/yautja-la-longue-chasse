@@ -57,6 +57,12 @@ function sees(body: WorldRect, enemy: WorldRect, world: WorldBlueprint, covers: 
     .map(rect => ({ ...rect, protection: 1 }));
   return calculateLineOfSightOcclusion(centre(body), centre(enemy), occluders) < .7;
 }
+/** Read-only projection for field guidance. Use the same eligibility, distance
+ * and occlusion as the personal trial; an enemy list is not a perception. */
+export function apprenticeTrialCanObserveV5(body: WorldRect, enemy: ApprenticeTrialEnemyV5,
+  world: WorldBlueprint, covers?: readonly WorldRect[]): boolean {
+  return eligible(enemy) && sees(body, enemy, world, covers);
+}
 function actors(state: ApprenticeTrialNativeV5, insertion: Insertion) {
   if (state.nativeRunId !== insertion.runId || insertion.plan.team !== 'triad') return null;
   const ids = expeditionMemberIds(insertion.plan);

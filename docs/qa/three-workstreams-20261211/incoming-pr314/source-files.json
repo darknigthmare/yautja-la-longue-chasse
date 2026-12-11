@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "3727c5731766a7e4d6f0da9663222e33427b782d",
+  "files": [
+    {
+      "path": "docs/qa/current-integration-20261208/README.md",
+      "archivedAs": "docs/qa/three-workstreams-20261211/incoming-pr314/README.md",
+      "sourceBlob": "bce2cb3ac7e39a94651207b8a5128af9337ed63c"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/admission.json",
+      "archivedAs": "docs/qa/three-workstreams-20261211/incoming-pr314/admission.json",
+      "sourceBlob": "7f8cfa6fc1f9e6eaaa561faeec8087540faa074e"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/previous-admission-archive.json",
+      "archivedAs": "docs/qa/three-workstreams-20261211/incoming-pr314/previous-admission-archive.json",
+      "sourceBlob": "002bb3ed59fff68ca84c2774b39078912f73e14f"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+      "archivedAs": "docs/qa/three-workstreams-20261211/incoming-pr314/runtime-generator-receipt.json",
+      "sourceBlob": "7b223a8b9120dbc2881f637e50081fe4bfc3f248"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-generator.log",
+      "archivedAs": "docs/qa/three-workstreams-20261211/incoming-pr314/runtime-generator.log",
+      "sourceBlob": "d408a2f3c31efb1d6259a540282a64064f60a9e6"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "archivedAs": "docs/qa/three-workstreams-20261211/incoming-pr314/runtime-inputs.json",
+      "sourceBlob": "0ab0597ae974f16a50b118127c1ceb5d672a4157"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-reproduction.log",
+      "archivedAs": "docs/qa/three-workstreams-20261211/incoming-pr314/runtime-reproduction.log",
+      "sourceBlob": "5d71db0931ef3ee615015815053427b6e85a19ef"
+    }
+  ]
+}

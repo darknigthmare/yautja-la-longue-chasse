@@ -27,6 +27,12 @@ export interface HuntAuthoredActorV1 {
   facing: -1 | 1;
   sprite: HuntAuthoredSpriteV1;
   attackSprites?: { telegraph: HuntAuthoredSpriteV1; impact: HuntAuthoredSpriteV1 };
+  /** Immutable departure state for an explicitly versioned planetary individual. */
+  planetaryFaunaV3?: Readonly<{
+    rosterId: import('./planetaryFaunaV3').PlanetaryFaunaRosterIdV3;
+    healthRatio: number;
+    observed: boolean;
+  }>;
   /** Reuses an existing tactical controller, never declares this actor's species. */
   combatArchetype?: EnemyArchetype;
   health?: number;
@@ -83,6 +89,8 @@ export interface HuntAuthoredSceneV1 {
   extractionObjectiveId: string;
   /** Memories close at a grounded exit, without a present-day dropship. */
   extractionMode?: 'ship' | 'memory';
+  /** A declared round trip may return to an extraction west of its insertion. */
+  allowReturnExtraction?: true;
   escortStartsAfter?: string;
 }
 export interface HuntCustomRestrictionsV1 {
@@ -250,6 +258,8 @@ export function validateHuntAuthoredSceneV1(value: unknown, world: WorldBlueprin
   const objectives = value.objectives;
   if (value.extractionMode !== undefined && !['ship', 'memory'].includes(value.extractionMode as string))
     errors.push('authored extractionMode must be ship or memory');
+  if (value.allowReturnExtraction !== undefined && value.allowReturnExtraction !== true)
+    errors.push('authored allowReturnExtraction must be true when declared');
   const support = (x: number, y: number) => y === world.floorY && !(world.pits ?? []).some(p => x > p.x && x < p.x + p.width) ||
     world.platforms.some(p => Math.abs(p.y - y) < 2 && x >= p.x + 30 && x <= p.x + p.width - 30);
   for (const raw of value.actors) {
@@ -261,6 +271,13 @@ export function validateHuntAuthoredSceneV1(value: unknown, world: WorldBlueprin
     }
     if (actorIds.has(raw.id)) errors.push(`authored actor ${raw.id} is duplicated`);
     actorIds.add(raw.id);
+    if (raw.planetaryFaunaV3 !== undefined && (!record(raw.planetaryFaunaV3) ||
+      Object.keys(raw.planetaryFaunaV3).length !== 3 ||
+      !['common--interplanetary-scavenger', 'common--spore-tick'].includes(raw.planetaryFaunaV3.rosterId as string) ||
+      raw.rosterId !== raw.planetaryFaunaV3.rosterId ||
+      !finite(raw.planetaryFaunaV3.healthRatio, 0, 1) || typeof raw.planetaryFaunaV3.observed !== 'boolean' ||
+      raw.disposition !== 'hostile' || raw.boss === true || !String(value.missionKey).startsWith('exp3-')))
+      errors.push(`actor ${raw.id} planetary fauna contract is invalid`);
     if (!support(raw.x, raw.y)) errors.push(`authored actor ${raw.id} has no support`);
     if (raw.disposition === 'neutral' && (raw.boss || raw.combatArchetype || raw.damage !== undefined))
       errors.push(`neutral actor ${raw.id} must not have combat configuration`);

@@ -1,0 +1,132 @@
+✖ an already finished silent facial action cannot replay after scene time rewinds (3.211151ms)
+✖ rewinding before a still-active silent onset consumes it instead of scheduling a replay (1.344444ms)
+✖ scene rewinds consume old deliberate blinks and observation gestures (0.355914ms)
+✔ an independent live audio receipt continues through a scene rewind without restarting its clock (0.452588ms)
+✖ a refused pending request cannot restore a previous silent action from the old timeline (0.458186ms)
+✔ a pending request retains its still-audible predecessor across the scene discontinuity (0.222543ms)
+✔ fresh gestures and genuine new receipts remain admissible in the new scene timeline (0.30757ms)
+✔ new silent gestures delivered before the first rewound render remain visible (0.296525ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 4
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.873684
+
+✖ failing tests:
+
+test at tests/yautja-face-timeline-v282.test.mjs:15:1
+✖ an already finished silent facial action cannot replay after scene time rewinds (3.211151ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'pain' !== 'idle'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/yautja-face-timeline-v282.test.mjs:22:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pain',
+    expected: 'idle',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/yautja-face-timeline-v282.test.mjs:27:1
+✖ rewinding before a still-active silent onset consumes it instead of scheduling a replay (1.344444ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   jawOpen: 1,
+  -   jawOpen: 0,
+      mandibles: {
+  +     lowerLeft: 0.2866589395192575,
+  +     lowerRight: -0.2820069544326682,
+  +     upperLeft: -0.21933874233651968,
+  +     upperRight: 0.18155066169552977
+  -     lowerLeft: 0,
+  -     lowerRight: 0,
+  -     upperLeft: 0,
+  -     upperRight: 0
+      },
+  +   throatCompression: 0.52
+  -   throatCompression: 0
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/yautja-face-timeline-v282.test.mjs:34:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { jawOpen: 1, throatCompression: 0.52, mandibles: { upperLeft: -0.21933874233651968, upperRight: 0.18155066169552977, lowerLeft: 0.2866589395192575, lowerRight: -0.2820069544326682 } },
+    expected: { jawOpen: 0, throatCompression: 0, mandibles: { upperLeft: 0, upperRight: 0, lowerLeft: 0, lowerRight: 0 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/yautja-face-timeline-v282.test.mjs:37:1
+✖ scene rewinds consume old deliberate blinks and observation gestures (0.355914ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/yautja-face-timeline-v282.test.mjs:47:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/yautja-face-timeline-v282.test.mjs:73:1
+✖ a refused pending request cannot restore a previous silent action from the old timeline (0.458186ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   jawOpen: 0.68,
+  -   jawOpen: 0,
+      mandibles: {
+  +     lowerLeft: 0.2121246753388935,
+  +     lowerRight: -0.17628779219499588,
+  +     upperLeft: -0.13711272726277457,
+  +     upperRight: 0.13434562771463254
+  -     lowerLeft: 0,
+  -     lowerRight: 0,
+  -     upperLeft: 0,
+  -     upperRight: 0
+      },
+  +   throatCompression: 0.3536
+  -   throatCompression: 0
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5909d0da3cca/yautja-vocalisations-v282/tests/yautja-face-timeline-v282.test.mjs:82:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { jawOpen: 0.68, throatCompression: 0.3536, mandibles: { upperLeft: -0.13711272726277457, upperRight: 0.13434562771463254, lowerLeft: 0.2121246753388935, lowerRight: -0.17628779219499588 } },
+    expected: { jawOpen: 0, throatCompression: 0, mandibles: { upperLeft: 0, upperRight: 0, lowerLeft: 0, lowerRight: 0 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

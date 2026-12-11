@@ -1,0 +1,542 @@
+﻿2026-12-10T14:48:26.0918412Z Current runner version: '2.338.2'
+2026-12-10T14:48:26.0935948Z ##[group]Runner Image Provisioner
+2026-12-10T14:48:26.0936679Z Hosted Compute Agent
+2026-12-10T14:48:26.0937115Z Version: 20261111.635
+2026-12-10T14:48:26.0937571Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T14:48:26.0938098Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T14:48:26.0938855Z Worker ID: {ab31d44d-eb03-4e76-9bd1-78997971581a}
+2026-12-10T14:48:26.0939391Z Region: us-west-2
+2026-12-10T14:48:26.0939795Z Cloud: AWS
+2026-12-10T14:48:26.0940150Z ##[endgroup]
+2026-12-10T14:48:26.0941357Z ##[group]Operating System
+2026-12-10T14:48:26.0941803Z Ubuntu
+2026-12-10T14:48:26.0942205Z 24.04.5
+2026-12-10T14:48:26.0942573Z LTS
+2026-12-10T14:48:26.0942909Z ##[endgroup]
+2026-12-10T14:48:26.0943307Z ##[group]Runner Image
+2026-12-10T14:48:26.0943712Z Image: ubuntu-24.04
+2026-12-10T14:48:26.0944107Z Version: 20261129.29.1
+2026-12-10T14:48:26.0945052Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T14:48:26.0946170Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T14:48:26.0946850Z ##[endgroup]
+2026-12-10T14:48:26.0947660Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T14:48:26.0949436Z Contents: read
+2026-12-10T14:48:26.0949855Z Metadata: read
+2026-12-10T14:48:26.0950244Z ##[endgroup]
+2026-12-10T14:48:26.0951782Z Secret source: Actions
+2026-12-10T14:48:26.0952468Z Cache mode: write
+2026-12-10T14:48:26.0953087Z Prepare workflow directory
+2026-12-10T14:48:26.1304488Z Prepare all required actions
+2026-12-10T14:48:26.1356832Z Getting action download info
+2026-12-10T14:48:26.6173006Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T14:48:28.2864249Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T14:48:28.4553193Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T14:48:28.7002165Z Complete job name: pod-systems
+2026-12-10T14:48:28.7600104Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-10T14:48:28.7600626Z with:
+2026-12-10T14:48:28.7600965Z   ref: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:48:28.7601323Z   persist-credentials: false
+2026-12-10T14:48:28.7601636Z   filter: blob:none
+2026-12-10T14:48:28.7601912Z   sparse-checkout-cone-mode: false
+2026-12-10T14:48:28.7604255Z   sparse-checkout: /*
+!/*/
+/app/
+/dlc/predator-badlands/runtime/new-backdrops.json
+/dlc/predator-badlands/runtime/tests/test_codex_player.py
+/dlc/predator-badlands/runtime/tests/test_player.py
+/docs/BADLANDS_PRODUCTION_20261209.json
+/docs/BADLANDS_REFERENCES_20261209.md
+/public/game/badlands-codex-20261209/amber-cave.png
+/scripts/
+/tests/
+/docs/
+/desktop/
+/build/
+/.openai/hosting.json
+/.github/workflows/pod-systems.yml
+/public/**/manifest.json
+/public/audio/
+/public/game/ship-interior/
+/public/game/planet-arrival/
+/public/game/cinematics/batch-01-20261105/
+/content/the-pit/les-masques-brises/poses.v209.json
+/public/game/the-pit/campaign-rivals/
+/public/game/dlc/the-pit/
+/public/game/interface/
+/public/game/customisation/biomasks/rig-heads/
+/public/game/ships/
+/public/game/hud/
+/public/game/vfx/
+
+2026-12-10T14:48:28.7606465Z   repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:48:28.7608841Z   token: ***
+2026-12-10T14:48:28.7609116Z   ssh-strict: true
+2026-12-10T14:48:28.7609371Z   ssh-user: git
+2026-12-10T14:48:28.7609634Z   clean: true
+2026-12-10T14:48:28.7609875Z   fetch-depth: 1
+2026-12-10T14:48:28.7610161Z   fetch-tags: false
+2026-12-10T14:48:28.7610419Z   show-progress: true
+2026-12-10T14:48:28.7610668Z   lfs: false
+2026-12-10T14:48:28.7610913Z   submodules: false
+2026-12-10T14:48:28.7611177Z   set-safe-directory: true
+2026-12-10T14:48:28.7611471Z   allow-unsafe-pr-checkout: false
+2026-12-10T14:48:28.7612108Z env:
+2026-12-10T14:48:28.7612356Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:48:28.7612646Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:48:28.7612942Z   POD_SYSTEMS_START_SERVER: 1
+2026-12-10T14:48:28.7613292Z   POD_SYSTEMS_URL: http://127.0.0.1:4199/dev
+2026-12-10T14:48:28.7613689Z   POD_SYSTEMS_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:48:28.7614054Z   POD_SYSTEMS_HEADED: 1
+2026-12-10T14:48:28.7614348Z   POD_SYSTEMS_REQUIRE_CLEAN: 1
+2026-12-10T14:48:28.7614631Z ##[endgroup]
+2026-12-10T14:48:31.9005320Z Syncing repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:48:31.9006462Z ##[group]Getting Git version info
+2026-12-10T14:48:31.9006907Z Working directory is '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:48:31.9007500Z [command]/usr/bin/git version
+2026-12-10T14:48:32.2679237Z git version 2.56.1
+2026-12-10T14:48:32.2696868Z ##[endgroup]
+2026-12-10T14:48:32.2705877Z Temporarily overriding HOME='/home/runner/work/_temp/741cd1e9-bde2-43c8-994c-0a4f027ceae8' before making global git config changes
+2026-12-10T14:48:32.2706698Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:48:32.2711370Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:48:32.3110614Z Deleting the contents of '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:48:32.3113384Z ##[group]Initializing the repository
+2026-12-10T14:48:32.3116929Z [command]/usr/bin/git init /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:48:32.4245619Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T14:48:32.4246160Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T14:48:32.4246804Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T14:48:32.4247180Z hint: call:
+2026-12-10T14:48:32.4247442Z hint:
+2026-12-10T14:48:32.4247744Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T14:48:32.4248024Z hint:
+2026-12-10T14:48:32.4248710Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T14:48:32.4249214Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T14:48:32.4249619Z hint:
+2026-12-10T14:48:32.4249846Z hint: 	git branch -m <name>
+2026-12-10T14:48:32.4250095Z hint:
+2026-12-10T14:48:32.4250429Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T14:48:32.4255133Z Initialized empty Git repository in /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/.git/
+2026-12-10T14:48:32.4266037Z [command]/usr/bin/git remote add origin https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:48:32.4322128Z ##[endgroup]
+2026-12-10T14:48:32.4322710Z ##[group]Disabling automatic garbage collection
+2026-12-10T14:48:32.4325818Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T14:48:32.4349540Z ##[endgroup]
+2026-12-10T14:48:32.4350130Z ##[group]Setting up auth
+2026-12-10T14:48:32.4355806Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:48:32.4383365Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:48:32.8454773Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:48:32.8480144Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:48:32.8633259Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:48:32.8661305Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:48:32.8812630Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T14:48:32.8846799Z ##[endgroup]
+2026-12-10T14:48:32.8847353Z ##[group]Fetching the repository
+2026-12-10T14:48:32.8860111Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:48:33.7480016Z From https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:48:33.7481096Z  * branch            8c5957a4c5715af5f26e43a6c998057f0d9fb5e4 -> FETCH_HEAD
+2026-12-10T14:48:33.7490022Z ##[endgroup]
+2026-12-10T14:48:33.7490556Z ##[group]Determining the checkout info
+2026-12-10T14:48:33.7491065Z ##[endgroup]
+2026-12-10T14:48:33.7491473Z ##[group]Setting up sparse checkout
+2026-12-10T14:48:33.7498992Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-10T14:48:33.7520920Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-10T14:48:33.7537709Z .git/info/sparse-checkout
+2026-12-10T14:48:33.7542984Z ##[endgroup]
+2026-12-10T14:48:33.7543554Z ##[group]Checking out the ref
+2026-12-10T14:48:33.7545741Z [command]/usr/bin/git checkout --progress --force 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:49:57.6417231Z Updating files:   0% (1/15963)
+2026-12-10T14:49:57.6504062Z Updating files:   1% (160/15963)
+2026-12-10T14:49:57.6606954Z Updating files:   2% (320/15963)
+2026-12-10T14:49:57.6718498Z Updating files:   3% (479/15963)
+2026-12-10T14:49:57.6817771Z Updating files:   4% (639/15963)
+2026-12-10T14:49:57.6949671Z Updating files:   5% (799/15963)
+2026-12-10T14:49:57.7295448Z Updating files:   6% (958/15963)
+2026-12-10T14:49:57.7641307Z Updating files:   7% (1118/15963)
+2026-12-10T14:49:57.7826672Z Updating files:   8% (1278/15963)
+2026-12-10T14:49:57.7941058Z Updating files:   9% (1437/15963)
+2026-12-10T14:49:57.8058192Z Updating files:  10% (1597/15963)
+2026-12-10T14:49:57.8204220Z Updating files:  11% (1756/15963)
+2026-12-10T14:49:57.8289801Z Updating files:  12% (1916/15963)
+2026-12-10T14:49:57.8373753Z Updating files:  13% (2076/15963)
+2026-12-10T14:49:57.8468723Z Updating files:  14% (2235/15963)
+2026-12-10T14:49:57.8578815Z Updating files:  15% (2395/15963)
+2026-12-10T14:49:57.8679516Z Updating files:  16% (2555/15963)
+2026-12-10T14:49:58.1897789Z Updating files:  17% (2714/15963)
+2026-12-10T14:49:58.1927424Z Updating files:  17% (2845/15963)
+2026-12-10T14:49:58.3740254Z Updating files:  18% (2874/15963)
+2026-12-10T14:49:58.4075026Z Updating files:  19% (3033/15963)
+2026-12-10T14:49:58.4289558Z Updating files:  20% (3193/15963)
+2026-12-10T14:49:58.6745811Z Updating files:  21% (3353/15963)
+2026-12-10T14:49:58.7343600Z Updating files:  22% (3512/15963)
+2026-12-10T14:49:58.7774338Z Updating files:  23% (3672/15963)
+2026-12-10T14:49:58.8539579Z Updating files:  24% (3832/15963)
+2026-12-10T14:49:58.8754579Z Updating files:  25% (3991/15963)
+2026-12-10T14:49:58.9041078Z Updating files:  26% (4151/15963)
+2026-12-10T14:49:58.9811137Z Updating files:  27% (4311/15963)
+2026-12-10T14:49:59.0059624Z Updating files:  28% (4470/15963)
+2026-12-10T14:49:59.0292590Z Updating files:  29% (4630/15963)
+2026-12-10T14:49:59.1190015Z Updating files:  30% (4789/15963)
+2026-12-10T14:49:59.1612453Z Updating files:  31% (4949/15963)
+2026-12-10T14:49:59.1870967Z Updating files:  32% (5109/15963)
+2026-12-10T14:49:59.2140847Z Updating files:  32% (5182/15963)
+2026-12-10T14:49:59.2803846Z Updating files:  33% (5268/15963)
+2026-12-10T14:49:59.3306030Z Updating files:  34% (5428/15963)
+2026-12-10T14:49:59.3844863Z Updating files:  35% (5588/15963)
+2026-12-10T14:49:59.4195116Z Updating files:  36% (5747/15963)
+2026-12-10T14:49:59.4432382Z Updating files:  37% (5907/15963)
+2026-12-10T14:49:59.6091111Z Updating files:  38% (6066/15963)
+2026-12-10T14:49:59.7848752Z Updating files:  39% (6226/15963)
+2026-12-10T14:49:59.8337441Z Updating files:  40% (6386/15963)
+2026-12-10T14:49:59.8680293Z Updating files:  41% (6545/15963)
+2026-12-10T14:49:59.9041590Z Updating files:  42% (6705/15963)
+2026-12-10T14:49:59.9959920Z Updating files:  43% (6865/15963)
+2026-12-10T14:50:00.0956976Z Updating files:  44% (7024/15963)
+2026-12-10T14:50:00.1261798Z Updating files:  45% (7184/15963)
+2026-12-10T14:50:00.1870873Z Updating files:  46% (7343/15963)
+2026-12-10T14:50:00.2775719Z Updating files:  46% (7404/15963)
+2026-12-10T14:50:00.3695000Z Updating files:  47% (7503/15963)
+2026-12-10T14:50:00.4176616Z Updating files:  48% (7663/15963)
+2026-12-10T14:50:00.5855530Z Updating files:  49% (7822/15963)
+2026-12-10T14:50:00.6321873Z Updating files:  50% (7982/15963)
+2026-12-10T14:50:00.7479706Z Updating files:  51% (8142/15963)
+2026-12-10T14:50:00.8276803Z Updating files:  52% (8301/15963)
+2026-12-10T14:50:00.9086160Z Updating files:  53% (8461/15963)
+2026-12-10T14:50:01.0631253Z Updating files:  54% (8621/15963)
+2026-12-10T14:50:01.0771437Z Updating files:  55% (8780/15963)
+2026-12-10T14:50:01.1534158Z Updating files:  56% (8940/15963)
+2026-12-10T14:50:01.1870504Z Updating files:  57% (9099/15963)
+2026-12-10T14:50:01.2284468Z Updating files:  57% (9158/15963)
+2026-12-10T14:50:01.2719753Z Updating files:  58% (9259/15963)
+2026-12-10T14:50:01.2868915Z Updating files:  59% (9419/15963)
+2026-12-10T14:50:01.2929452Z Updating files:  60% (9578/15963)
+2026-12-10T14:50:01.3029121Z Updating files:  61% (9738/15963)
+2026-12-10T14:50:01.3173774Z Updating files:  62% (9898/15963)
+2026-12-10T14:50:01.3250889Z Updating files:  63% (10057/15963)
+2026-12-10T14:50:01.3372161Z Updating files:  64% (10217/15963)
+2026-12-10T14:50:01.3524334Z Updating files:  65% (10376/15963)
+2026-12-10T14:50:01.4861416Z Updating files:  66% (10536/15963)
+2026-12-10T14:50:02.0083512Z Updating files:  67% (10696/15963)
+2026-12-10T14:50:02.1978982Z Updating files:  68% (10855/15963)
+2026-12-10T14:50:02.4556260Z Updating files:  68% (10903/15963)
+2026-12-10T14:50:02.4606586Z Updating files:  69% (11015/15963)
+2026-12-10T14:50:02.4653036Z Updating files:  70% (11175/15963)
+2026-12-10T14:50:02.4695257Z Updating files:  71% (11334/15963)
+2026-12-10T14:50:02.5946665Z Updating files:  72% (11494/15963)
+2026-12-10T14:50:02.5999078Z Updating files:  73% (11653/15963)
+2026-12-10T14:50:02.6118098Z Updating files:  74% (11813/15963)
+2026-12-10T14:50:02.8481149Z Updating files:  75% (11973/15963)
+2026-12-10T14:50:02.9728414Z Updating files:  76% (12132/15963)
+2026-12-10T14:50:02.9909451Z Updating files:  77% (12292/15963)
+2026-12-10T14:50:03.0001596Z Updating files:  78% (12452/15963)
+2026-12-10T14:50:03.0079461Z Updating files:  79% (12611/15963)
+2026-12-10T14:50:03.0149079Z Updating files:  80% (12771/15963)
+2026-12-10T14:50:03.0255253Z Updating files:  81% (12931/15963)
+2026-12-10T14:50:03.0369675Z Updating files:  82% (13090/15963)
+2026-12-10T14:50:03.0500048Z Updating files:  83% (13250/15963)
+2026-12-10T14:50:03.0590054Z Updating files:  84% (13409/15963)
+2026-12-10T14:50:03.0673467Z Updating files:  85% (13569/15963)
+2026-12-10T14:50:03.0739887Z Updating files:  86% (13729/15963)
+2026-12-10T14:50:03.0814265Z Updating files:  87% (13888/15963)
+2026-12-10T14:50:03.0890598Z Updating files:  88% (14048/15963)
+2026-12-10T14:50:03.0967970Z Updating files:  89% (14208/15963)
+2026-12-10T14:50:03.1961222Z Updating files:  90% (14367/15963)
+2026-12-10T14:50:03.3408473Z Updating files:  90% (14449/15963)
+2026-12-10T14:50:03.3474899Z Updating files:  91% (14527/15963)
+2026-12-10T14:50:03.3557309Z Updating files:  92% (14686/15963)
+2026-12-10T14:50:03.3643493Z Updating files:  93% (14846/15963)
+2026-12-10T14:50:03.3729445Z Updating files:  94% (15006/15963)
+2026-12-10T14:50:03.3806122Z Updating files:  95% (15165/15963)
+2026-12-10T14:50:03.3883673Z Updating files:  96% (15325/15963)
+2026-12-10T14:50:03.3963480Z Updating files:  97% (15485/15963)
+2026-12-10T14:50:03.4052129Z Updating files:  98% (15644/15963)
+2026-12-10T14:50:03.4123444Z Updating files:  99% (15804/15963)
+2026-12-10T14:50:03.4123916Z Updating files: 100% (15963/15963)
+2026-12-10T14:50:03.4124218Z Updating files: 100% (15963/15963), done.
+2026-12-10T14:50:03.4634436Z Note: switching to '8c5957a4c5715af5f26e43a6c998057f0d9fb5e4'.
+2026-12-10T14:50:03.4635093Z 
+2026-12-10T14:50:03.4635380Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T14:50:03.4635971Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T14:50:03.4636583Z state without impacting any branches by switching back to a branch.
+2026-12-10T14:50:03.4636857Z 
+2026-12-10T14:50:03.4637129Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T14:50:03.4637630Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T14:50:03.4637972Z 
+2026-12-10T14:50:03.4638102Z   git switch -c <new-branch-name>
+2026-12-10T14:50:03.4638331Z 
+2026-12-10T14:50:03.4638454Z Or undo this operation with:
+2026-12-10T14:50:03.4638839Z 
+2026-12-10T14:50:03.4638971Z   git switch -
+2026-12-10T14:50:03.4639164Z 
+2026-12-10T14:50:03.4639469Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T14:50:03.4639832Z 
+2026-12-10T14:50:03.4640123Z HEAD is now at 8c5957a4 fix: continue live biomask vocals and PHG Isles mechanics (V283)
+2026-12-10T14:50:03.4843572Z ##[endgroup]
+2026-12-10T14:50:03.4882795Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T14:50:03.4906107Z 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:50:03.4912375Z ##[group]Removing auth
+2026-12-10T14:50:03.4916217Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:50:03.4939881Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:50:03.5176149Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:50:03.5194272Z http.https://github.com/.extraheader
+2026-12-10T14:50:03.5200634Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T14:50:03.5246395Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:50:03.5469032Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:50:03.5490889Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:50:03.5709176Z ##[endgroup]
+2026-12-10T14:50:03.5908077Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-10T14:50:03.5908421Z with:
+2026-12-10T14:50:03.5908853Z   node-version: 22
+2026-12-10T14:50:03.5909081Z   cache: npm
+2026-12-10T14:50:03.5909305Z   always-auth: false
+2026-12-10T14:50:03.5909513Z   check-latest: false
+2026-12-10T14:50:03.5911473Z   token: ***
+2026-12-10T14:50:03.5911676Z env:
+2026-12-10T14:50:03.5911888Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:50:03.5912179Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:50:03.5912414Z   POD_SYSTEMS_START_SERVER: 1
+2026-12-10T14:50:03.5912696Z   POD_SYSTEMS_URL: http://127.0.0.1:4199/dev
+2026-12-10T14:50:03.5913032Z   POD_SYSTEMS_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:50:03.5913459Z   POD_SYSTEMS_HEADED: 1
+2026-12-10T14:50:03.5913719Z   POD_SYSTEMS_REQUIRE_CLEAN: 1
+2026-12-10T14:50:03.5913963Z ##[endgroup]
+2026-12-10T14:50:03.9266703Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-10T14:50:03.9269829Z (node:2264) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:50:03.9270413Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:50:03.9272289Z ##[group]Environment details
+2026-12-10T14:50:07.2658086Z node: v22.23.5
+2026-12-10T14:50:07.2658723Z npm: 10.9.9
+2026-12-10T14:50:07.2658950Z yarn: 1.22.22
+2026-12-10T14:50:07.2659851Z ##[endgroup]
+2026-12-10T14:50:07.2672542Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npm config get cache
+2026-12-10T14:50:07.5423878Z /home/runner/.npm
+2026-12-10T14:50:07.8978271Z Cache hit for: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T14:50:07.9060104Z (node:2264) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T14:50:09.2345937Z Received 0 of 213540764 (0.0%), 0.0 MBs/sec
+2026-12-10T14:50:10.2346928Z Received 46137344 of 213540764 (21.6%), 22.0 MBs/sec
+2026-12-10T14:50:11.2346968Z Received 146800640 of 213540764 (68.7%), 46.7 MBs/sec
+2026-12-10T14:50:11.6319815Z Received 213540764 of 213540764 (100.0%), 59.9 MBs/sec
+2026-12-10T14:50:11.6320276Z Cache Size: ~204 MB (213540764 B)
+2026-12-10T14:50:11.6345307Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ae2222d1-1421-4237-957b-93eb145e3319/cache.tzst -P -C /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse --use-compress-program unzstd
+2026-12-10T14:50:11.8036674Z Cache restored successfully
+2026-12-10T14:50:11.8131514Z Cache restored from key: node-cache-Linux-x64-npm-60921f1de2a54ca4255d2f4428ee1cae20db80feb1a82d46942cdfabe50fd336
+2026-12-10T14:50:11.8336167Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-10T14:50:11.8336711Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-10T14:50:12.5941938Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:50:12.5942311Z env:
+2026-12-10T14:50:12.5942618Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:50:12.5942937Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:50:12.5943188Z   POD_SYSTEMS_START_SERVER: 1
+2026-12-10T14:50:12.5943508Z   POD_SYSTEMS_URL: http://127.0.0.1:4199/dev
+2026-12-10T14:50:12.5943883Z   POD_SYSTEMS_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:50:12.5944276Z   POD_SYSTEMS_HEADED: 1
+2026-12-10T14:50:12.5944545Z   POD_SYSTEMS_REQUIRE_CLEAN: 1
+2026-12-10T14:50:12.5944798Z ##[endgroup]
+2026-12-10T14:50:14.0957491Z npm warn EBADENGINE Unsupported engine {
+2026-12-10T14:50:14.0958014Z npm warn EBADENGINE   package: 'yautja-la-longue-chasse@1.0.0',
+2026-12-10T14:50:14.0958801Z npm warn EBADENGINE   required: { node: '24.x' },
+2026-12-10T14:50:14.0959527Z npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '10.9.9' }
+2026-12-10T14:50:14.0960096Z npm warn EBADENGINE }
+2026-12-10T14:50:17.2370112Z npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+2026-12-10T14:50:17.3372882Z npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+2026-12-10T14:50:21.3227097Z 
+2026-12-10T14:50:21.3228068Z added 557 packages in 9s
+2026-12-10T14:50:21.3732390Z ##[group]Run node --input-type=module <<'NODE'
+2026-12-10T14:50:21.3732885Z [36;1mnode --input-type=module <<'NODE'[0m
+2026-12-10T14:50:21.3733232Z [36;1mimport assert from 'node:assert/strict';[0m
+2026-12-10T14:50:21.3733609Z [36;1mimport { existsSync, readFileSync } from 'node:fs';[0m
+2026-12-10T14:50:21.3733959Z [36;1mimport { execFileSync } from 'node:child_process';[0m
+2026-12-10T14:50:21.3734260Z [36;1mimport { build } from 'esbuild';[0m
+2026-12-10T14:50:21.3734599Z [36;1mconst compiled = await build({[0m
+2026-12-10T14:50:21.3734937Z [36;1m  stdin: { contents: `export { MISSIONS } from './app/game/data';[0m
+2026-12-10T14:50:21.3735493Z [36;1m    export { createPlanetArrival, planetArrivalAssets, planetArrivalLanding } from './app/game/systems/planetArrival';[0m
+2026-12-10T14:50:21.3736159Z [36;1m    export { createDevArrival, createDevSave, resolveDevDestination } from './app/dev/destinations';[0m
+2026-12-10T14:50:21.3736832Z [36;1m    export { environmentPropRuntimeUrlsForSector } from './app/game/environmentPropRegistry';[0m
+2026-12-10T14:50:21.3737368Z [36;1m    export { getWorldScreenAtX, worldScreensFor } from './app/game/worldScreens';[0m
+2026-12-10T14:50:21.3737835Z [36;1m    export { GAME_RESERVE_V66_ART } from './app/game/gameReserveV66Rendering';[0m
+2026-12-10T14:50:21.3738411Z [36;1m    export { defaultSave } from './app/game/save';[0m
+2026-12-10T14:50:21.3739006Z [36;1m    export { DEFAULT_SHIP_ID, shipProfileAssetPath } from './app/game/shipCatalogue';`,[0m
+2026-12-10T14:50:21.3739708Z [36;1m    resolveDir: process.cwd(), loader: 'ts' },[0m
+2026-12-10T14:50:21.3740117Z [36;1m  bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent',[0m
+2026-12-10T14:50:21.3740482Z [36;1m});[0m
+2026-12-10T14:50:21.3740903Z [36;1mconst api = await import('data:text/javascript;base64,' + Buffer.from(compiled.outputFiles[0].text).toString('base64'));[0m
+2026-12-10T14:50:21.3741558Z [36;1mconst inventory = JSON.parse(readFileSync('docs/qa/current-integration-20261208/runtime-inputs.json', 'utf8'));[0m
+2026-12-10T14:50:21.3742134Z [36;1mconst save = api.defaultSave('2026-11-05T00:00:00.000Z');[0m
+2026-12-10T14:50:21.3742651Z [36;1mconst cinematic = api.MISSIONS.flatMap(mission => Object.values(api.planetArrivalAssets(api.createPlanetArrival({[0m
+2026-12-10T14:50:21.3743254Z [36;1m  ownerCreatedAt: save.createdAt, runId: 'pod-qa:' + mission.id, missionId: mission.id,[0m
+2026-12-10T14:50:21.3743821Z [36;1m  encounterRun: 1, personalShipId: api.DEFAULT_SHIP_ID, hunterPresetId: save.appearance.presetId,[0m
+2026-12-10T14:50:21.3744271Z [36;1m}))).map(asset => 'public' + asset));[0m
+2026-12-10T14:50:21.3744650Z [36;1mconst destination = api.resolveDevDestination('arrival-jungle-vey');[0m
+2026-12-10T14:50:21.3745152Z [36;1mconst arrival = api.createDevArrival(destination, api.createDevSave(destination)).state;[0m
+2026-12-10T14:50:21.3745657Z [36;1m// Include every real sector of this playable level: the operator must[0m
+2026-12-10T14:50:21.3746079Z [36;1m// walk away from all pods, not stay in the first streamed screen.[0m
+2026-12-10T14:50:21.3746582Z [36;1mconst level = api.worldScreensFor(arrival.missionId).screens.flatMap(screen =>[0m
+2026-12-10T14:50:21.3747194Z [36;1m  api.environmentPropRuntimeUrlsForSector(arrival.missionId, screen.id, arrival.encounterRun).map(asset => 'public' + asset));[0m
+2026-12-10T14:50:21.3747837Z [36;1mconst fixtures = ['wolf-arrival-browser-assets.json', 'clan-ship-browser-assets.json'].flatMap(file =>[0m
+2026-12-10T14:50:21.3748412Z [36;1m  JSON.parse(readFileSync('tests/fixtures/' + file, 'utf8')).paths);[0m
+2026-12-10T14:50:21.3749174Z [36;1mconst ships = ['wolf-ship', 'avp-predator-mothership', 'avpr-scout-ship', 'fugitive-spaceship', 'upgrade-spaceship', 'feral-spaceship'][0m
+2026-12-10T14:50:21.3749771Z [36;1m  .map(id => 'public' + api.shipProfileAssetPath(id));[0m
+2026-12-10T14:50:21.3750310Z [36;1mconst paths = [...new Set([...inventory.entries.map(row => row.path), ...cinematic, ...level,[0m
+2026-12-10T14:50:21.3750830Z [36;1m  ...fixtures, ...ships, 'public' + api.GAME_RESERVE_V66_ART.hunter])].sort();[0m
+2026-12-10T14:50:21.3751193Z [36;1mfor (const file of paths) {[0m
+2026-12-10T14:50:21.3751504Z [36;1m  assert.match(file, /^[A-Za-z0-9._/-]+$/);[0m
+2026-12-10T14:50:21.3751923Z [36;1m  assert.ok(file.split('/').every(part => part && part !== '.' && part !== '..'));[0m
+2026-12-10T14:50:21.3752309Z [36;1m}[0m
+2026-12-10T14:50:21.3752594Z [36;1mexecFileSync('git', ['sparse-checkout', 'add', '--stdin'], {[0m
+2026-12-10T14:50:21.3753084Z [36;1m  input: paths.map(file => '/' + file).join('\n') + '\n', stdio: ['pipe', 'inherit', 'inherit'],[0m
+2026-12-10T14:50:21.3753607Z [36;1m});[0m
+2026-12-10T14:50:21.3754059Z [36;1massert.deepEqual(paths.filter(file => !existsSync(file)), [], 'Original runtime sources must be present');[0m
+2026-12-10T14:50:21.3754557Z [36;1mconsole.log('Materialized sources and assets:', paths.length);[0m
+2026-12-10T14:50:21.3754960Z [36;1mNODE[0m
+2026-12-10T14:50:21.3785656Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:50:21.3785954Z env:
+2026-12-10T14:50:21.3786189Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:50:21.3786522Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:50:21.3786876Z   POD_SYSTEMS_START_SERVER: 1
+2026-12-10T14:50:21.3787176Z   POD_SYSTEMS_URL: http://127.0.0.1:4199/dev
+2026-12-10T14:50:21.3787568Z   POD_SYSTEMS_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:50:21.3787887Z   POD_SYSTEMS_HEADED: 1
+2026-12-10T14:50:21.3788169Z   POD_SYSTEMS_REQUIRE_CLEAN: 1
+2026-12-10T14:50:21.3788406Z ##[endgroup]
+2026-12-10T14:51:38.1866904Z Materialized sources and assets: 7014
+2026-12-10T14:51:38.2245334Z ##[group]Run mkdir -p outputs/qa-pod-systems
+2026-12-10T14:51:38.2245708Z [36;1mmkdir -p outputs/qa-pod-systems[0m
+2026-12-10T14:51:38.2246271Z [36;1mnode scripts/materialize-current-source-inputs-v281.mjs outputs/qa-pod-systems/declared-source-materialization.json[0m
+2026-12-10T14:51:38.2246839Z [36;1mnode --test tests/runtime-declared-source-ci-v281.test.mjs[0m
+2026-12-10T14:51:38.2247253Z [36;1mnode scripts/materialize-current-prop-catalogue-20261203.mjs[0m
+2026-12-10T14:51:38.2247812Z [36;1mnode scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json[0m
+2026-12-10T14:51:38.2248413Z [36;1mnode scripts/snapshot-runtime-v113.mjs --write outputs/qa-pod-systems/runtime-inputs.candidate.json[0m
+2026-12-10T14:51:38.2249234Z [36;1mgit diff --exit-code -- docs/qa/current-integration-20261103/runtime-inputs.json[0m
+2026-12-10T14:51:38.2278960Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:51:38.2279260Z env:
+2026-12-10T14:51:38.2279935Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:51:38.2280202Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:51:38.2280452Z   POD_SYSTEMS_START_SERVER: 1
+2026-12-10T14:51:38.2280785Z   POD_SYSTEMS_URL: http://127.0.0.1:4199/dev
+2026-12-10T14:51:38.2281118Z   POD_SYSTEMS_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:51:38.2281467Z   POD_SYSTEMS_HEADED: 1
+2026-12-10T14:51:38.2281704Z   POD_SYSTEMS_REQUIRE_CLEAN: 1
+2026-12-10T14:51:38.2281979Z ##[endgroup]
+2026-12-10T14:51:48.7661891Z {"sourceCommit":"8c5957a4c5715af5f26e43a6c998057f0d9fb5e4","files":3082,"bytes":1635181363,"report":"outputs/qa-pod-systems/declared-source-materialization.json","inventoryWritten":false,"admitted":false}
+2026-12-10T14:51:48.8083591Z TAP version 13
+2026-12-10T14:51:49.1362234Z # Subtest: the CI command hydrates newly declared files and native bytes while preserving both admitted inventories
+2026-12-10T14:51:49.1368094Z ok 1 - the CI command hydrates newly declared files and native bytes while preserving both admitted inventories
+2026-12-10T14:51:49.1369495Z   ---
+2026-12-10T14:51:49.1369957Z   duration_ms: 298.748752
+2026-12-10T14:51:49.1370361Z   type: 'test'
+2026-12-10T14:51:49.1370699Z   ...
+2026-12-10T14:51:49.4144739Z # Subtest: a tampered working declaration cannot extend checkout scope or receive a successful receipt
+2026-12-10T14:51:49.4145921Z ok 2 - a tampered working declaration cannot extend checkout scope or receive a successful receipt
+2026-12-10T14:51:49.4146626Z   ---
+2026-12-10T14:51:49.4146900Z   duration_ms: 278.633815
+2026-12-10T14:51:49.4147277Z   type: 'test'
+2026-12-10T14:51:49.4147600Z   ...
+2026-12-10T14:51:49.7772540Z # Subtest: changed native bytes and attempts to write an admission path are rejected
+2026-12-10T14:51:49.7773435Z ok 3 - changed native bytes and attempts to write an admission path are rejected
+2026-12-10T14:51:49.7773946Z   ---
+2026-12-10T14:51:49.7774623Z   duration_ms: 362.678692
+2026-12-10T14:51:49.7774935Z   type: 'test'
+2026-12-10T14:51:49.7775206Z   ...
+2026-12-10T14:51:49.7792480Z # Subtest: every affected snapshot workflow hydrates current declarations and keeps the required inventory comparison
+2026-12-10T14:51:49.7796383Z ok 4 - every affected snapshot workflow hydrates current declarations and keeps the required inventory comparison
+2026-12-10T14:51:49.7797040Z   ---
+2026-12-10T14:51:49.7797396Z   duration_ms: 2.186687
+2026-12-10T14:51:49.7797675Z   type: 'test'
+2026-12-10T14:51:49.7798038Z   ...
+2026-12-10T14:51:49.7863290Z 1..4
+2026-12-10T14:51:49.7863693Z # tests 4
+2026-12-10T14:51:49.7864103Z # suites 0
+2026-12-10T14:51:49.7864762Z # pass 4
+2026-12-10T14:51:49.7865083Z # fail 0
+2026-12-10T14:51:49.7865424Z # cancelled 0
+2026-12-10T14:51:49.7865725Z # skipped 0
+2026-12-10T14:51:49.7866023Z # todo 0
+2026-12-10T14:51:49.7866382Z # duration_ms 986.370121
+2026-12-10T14:52:08.7285249Z {"status":"PASS","sourceCommit":"8c5957a4c5715af5f26e43a6c998057f0d9fb5e4","sourceAppTree":"03a1e9221ab133e4a96801d1f1cacda5b38e9ef0","declaredPairs":800,"declaredPairFiles":1600,"currentCatalogueInputs":1859,"originalPngFiles":258,"files":2502,"bytes":2097536071,"sourceInputsUnchanged":true,"substituteAssets":false}
+2026-12-10T14:52:17.3138771Z node:internal/modules/run_main:123
+2026-12-10T14:52:17.3139766Z     triggerUncaughtException(
+2026-12-10T14:52:17.3140258Z     ^
+2026-12-10T14:52:17.3140545Z 
+2026-12-10T14:52:17.3141524Z AssertionError [ERR_ASSERTION]: Runtime changed since V113 freeze; expected 1296281 bytes sha256=bcff72b31e1635e2fc471cc42f436b3e31f6e6c318f2d301a7ed08c09682cf88; current 1305587 bytes sha256=e6a3db38d644f9f0843f3fe67f6576d67760df97cda7da48777b9c936355090c
+2026-12-10T14:52:17.3142887Z     at assertSnapshotBytesV112 (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/snapshot-runtime-v112.mjs:29:12)
+2026-12-10T14:52:17.3143816Z     at file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/scripts/snapshot-runtime-v113.mjs:130:27 {
+2026-12-10T14:52:17.3144451Z   generatedMessage: false,
+2026-12-10T14:52:17.3144862Z   code: 'ERR_ASSERTION',
+2026-12-10T14:52:17.3145363Z   actual: undefined,
+2026-12-10T14:52:17.3145674Z   expected: undefined,
+2026-12-10T14:52:17.3145938Z   operator: 'fail',
+2026-12-10T14:52:17.3146232Z   diff: 'simple'
+2026-12-10T14:52:17.3146454Z }
+2026-12-10T14:52:17.3146580Z 
+2026-12-10T14:52:17.3148154Z Node.js v22.23.5
+2026-12-10T14:52:17.3262224Z ##[error]Process completed with exit code 1.
+2026-12-10T14:52:17.3326480Z ##[group]Run python3 - <<'PY'
+2026-12-10T14:52:17.3326795Z [36;1mpython3 - <<'PY'[0m
+2026-12-10T14:52:17.3327090Z [36;1mimport json[0m
+2026-12-10T14:52:17.3327388Z [36;1mfrom pathlib import Path[0m
+2026-12-10T14:52:17.3327817Z [36;1mpaths = [Path('outputs/qa-pod-systems/report.json'), Path('outputs/qa-pod-systems/report.partial.json')][0m
+2026-12-10T14:52:17.3328411Z [36;1mpath = next((candidate for candidate in paths if candidate.is_file()), None)[0m
+2026-12-10T14:52:17.3329231Z [36;1mif path:[0m
+2026-12-10T14:52:17.3329577Z [36;1m  report = json.loads(path.read_text())[0m
+2026-12-10T14:52:17.3330094Z [36;1m  failure = report.get('failure') or report.get('latestProgress') or report.get('errors') or 'Inspect the preserved report for the failed assertion.'[0m
+2026-12-10T14:52:17.3330756Z [36;1m  message = json.dumps(failure, ensure_ascii=False) if not isinstance(failure, str) else failure[0m
+2026-12-10T14:52:17.3331148Z [36;1melse:[0m
+2026-12-10T14:52:17.3331613Z [36;1m  message = 'No native pod report was produced; inspect the preceding setup or build step.'[0m
+2026-12-10T14:52:17.3332115Z [36;1mmessage = message[:16000].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')[0m
+2026-12-10T14:52:17.3332545Z [36;1mprint('::error title=Native pod diagnostic::' + message)[0m
+2026-12-10T14:52:17.3332885Z [36;1mPY[0m
+2026-12-10T14:52:17.3361362Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:52:17.3361650Z env:
+2026-12-10T14:52:17.3361876Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:52:17.3362175Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:52:17.3362429Z   POD_SYSTEMS_START_SERVER: 1
+2026-12-10T14:52:17.3362761Z   POD_SYSTEMS_URL: http://127.0.0.1:4199/dev
+2026-12-10T14:52:17.3363108Z   POD_SYSTEMS_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:52:17.3363446Z   POD_SYSTEMS_HEADED: 1
+2026-12-10T14:52:17.3363712Z   POD_SYSTEMS_REQUIRE_CLEAN: 1
+2026-12-10T14:52:17.3363963Z ##[endgroup]
+2026-12-10T14:52:17.3595820Z ##[error]No native pod report was produced; inspect the preceding setup or build step.
+2026-12-10T14:52:17.3687853Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-10T14:52:17.3688310Z with:
+2026-12-10T14:52:17.3688863Z   name: pod-systems-8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:52:17.3689208Z   path: outputs/qa-pod-systems/
+2026-12-10T14:52:17.3689492Z   include-hidden-files: false
+2026-12-10T14:52:17.3689743Z   if-no-files-found: warn
+2026-12-10T14:52:17.3689970Z   retention-days: 14
+2026-12-10T14:52:17.3690216Z   compression-level: 6
+2026-12-10T14:52:17.3690457Z   overwrite: false
+2026-12-10T14:52:17.3690656Z env:
+2026-12-10T14:52:17.3690868Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:52:17.3691121Z   NEXT_TELEMETRY_DISABLED: 1
+2026-12-10T14:52:17.3691405Z   POD_SYSTEMS_START_SERVER: 1
+2026-12-10T14:52:17.3691670Z   POD_SYSTEMS_URL: http://127.0.0.1:4199/dev
+2026-12-10T14:52:17.3692002Z   POD_SYSTEMS_SOURCE_COMMIT: 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4
+2026-12-10T14:52:17.3692326Z   POD_SYSTEMS_HEADED: 1
+2026-12-10T14:52:17.3692668Z   POD_SYSTEMS_REQUIRE_CLEAN: 1
+2026-12-10T14:52:17.3692887Z ##[endgroup]
+2026-12-10T14:52:17.4989578Z (node:2591) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:52:17.4990340Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:52:17.5010603Z With the provided path, there will be 1 file uploaded
+2026-12-10T14:52:17.5013876Z Artifact name is valid!
+2026-12-10T14:52:17.5014540Z Root directory input is valid!
+2026-12-10T14:52:18.1369294Z Beginning upload of artifact content to blob storage
+2026-12-10T14:52:18.1631553Z (node:2591) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T14:52:18.7996675Z Uploaded bytes 238526
+2026-12-10T14:52:18.8883040Z Finished uploading artifact content to blob storage!
+2026-12-10T14:52:18.8883854Z SHA256 digest of uploaded artifact zip is b9e73bd1c29b54fddeb41908c2936c3031a7bf7eed4b6e49d0a0d50856a85922
+2026-12-10T14:52:18.8884435Z Finalizing artifact upload
+2026-12-10T14:52:19.3152862Z Artifact pod-systems-8c5957a4c5715af5f26e43a6c998057f0d9fb5e4.zip successfully finalized. Artifact ID 16416848907
+2026-12-10T14:52:19.3153825Z Artifact pod-systems-8c5957a4c5715af5f26e43a6c998057f0d9fb5e4 has been successfully uploaded! Final size is 238526 bytes. Artifact ID is 16416848907
+2026-12-10T14:52:19.3158739Z Artifact download URL: https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48568529038/artifacts/16416848907
+2026-12-10T14:52:19.3313544Z Post job cleanup.
+2026-12-10T14:52:19.3970281Z [command]/usr/bin/git version
+2026-12-10T14:52:19.4004799Z git version 2.56.1
+2026-12-10T14:52:19.4035543Z Temporarily overriding HOME='/home/runner/work/_temp/7e4980de-9fea-4a1d-af82-990240cf5c74' before making global git config changes
+2026-12-10T14:52:19.4036459Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:52:19.4040835Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:52:19.4076114Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:52:19.4102219Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:52:19.4375603Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:52:19.4400431Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:52:19.4636456Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:52:19.4661429Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:52:19.5007542Z Cleaning up orphan processes
+2026-12-10T14:52:19.5262840Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

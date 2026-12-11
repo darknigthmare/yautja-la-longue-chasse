@@ -1,4 +1,5 @@
 import { findBiomaskEdition } from "./biomaskEditions.ts";
+import { hunterDreadTextureV264 } from "./hunterDreadStylesV264";
 /**
  * Stable public paths for the layered Yautja hunter artwork.
  *
@@ -205,7 +206,7 @@ export function hunterMaskMatrixV1(appearance: NativeBiomaskAppearanceV1, headMa
 }
 
 export function hunterDreadPath(dreadId: DreadStyleId): string {
-  return `${HUNTER_ASSET_ROOT_V3}/dreads/registered/${dreadId}.webp`;
+  return `${HUNTER_ASSET_ROOT_V3}/dreads/registered/${hunterDreadTextureV264(dreadId)}.webp`;
 }
 
 export function hunterArmorPath(moduleId: string): string {

@@ -1,0 +1,2213 @@
+{
+  "schemaVersion": 1,
+  "status": "TECHNICAL_REVIEW_COMPLETE_HUMAN_REVIEW_PENDING",
+  "reviewedAtUtc": "2026-12-10T14:41:10.609874+00:00",
+  "reviewer": "assistant technical visual review; not a human art approval",
+  "artisticStatus": "human-review-pending",
+  "scope": "Visual inspection of the 12 initial candidate 1536×1024 atlases, the original Spore V5 source, the final replacement Canopy action atlas and the final Dune action transparency correction. Alpha32 boundary checks cover the 102 retained V7 metadata windows. This does not certify canonical 1:1 fidelity, final browser playback, all possible pixels or human approval.",
+  "retainedPlan": {
+    "actionAtlases": 6,
+    "motionAtlases": 5,
+    "drawings": 102,
+    "duneMotion": "V6 retained; V7 candidate rejected"
+  },
+  "rejectedCandidates": [
+    {
+      "id": "dune-burrower",
+      "kind": "motion",
+      "reason": "V7 candidate increased normalized walk silhouette to approximately +6.9–13.5% above idle, versus approximately +5.2–7.6% for retained V6. No cut limb was observed, but continuity regressed.",
+      "retainedInRuntime": false
+    },
+    {
+      "id": "canopy-prowler",
+      "kind": "actions",
+      "sha256": "26888b0d4b7b066ea48ed2401ef75c189443fcad22083fe8f1eb267ba2c748ad",
+      "reason": "Initial action poses were approximately 96–97 px high while corrected walk was approximately 71–74 px in the 180 px measurement. Replaced with a lower crouch/lunge atlas.",
+      "retainedInRuntime": false
+    },
+    {
+      "id": "dune-burrower",
+      "kind": "actions",
+      "sha256": "1557098a6763f2f8ffa522eb720db1b1d225055aa05f2925970b4e73b78172e2",
+      "reason": "Replaced with a generated transparency correction. Zero-alpha pixels increased from 865 to 1114083; the twelve poses were re-inspected and remain coherent.",
+      "retainedInRuntime": false
+    }
+  ],
+  "manifestSha256": "7125f130010d9161df0e9205e4a8a582b92acc54e2ca2ed684eac5f581a897ac",
+  "continuitySource": {
+    "path": "outputs/reserve-continuation-v7/art/continuity.json",
+    "sha256": "a967a67a9ceecb142d418be044ab9047d3b51826105b39f8c3ae3628a1afe6dc",
+    "records": [
+      {
+        "id": "dune-burrower",
+        "width": 180,
+        "maxHeight": 160,
+        "alphaThreshold": 32,
+        "sourceIdleHeight": 79.220411,
+        "previousWalkHeights": [
+          84.836066,
+          84.836066,
+          85.204918,
+          83.360656
+        ],
+        "currentWalkHeights": [
+          84.836066,
+          84.836066,
+          85.204918,
+          83.360656
+        ],
+        "currentWalkRelativeHeightPercent": [
+          7.0886,
+          7.0886,
+          7.5542,
+          5.2262
+        ],
+        "actionHeights": [
+          93.050847,
+          91.525424,
+          86.949153,
+          92.542373,
+          101.186441,
+          89.491525,
+          87.457627,
+          76.779661,
+          73.220339,
+          66.101695,
+          63.050847,
+          63.559322
+        ],
+        "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+      },
+      {
+        "id": "canopy-prowler",
+        "width": 180,
+        "maxHeight": 160,
+        "alphaThreshold": 32,
+        "sourceIdleHeight": 71.078167,
+        "previousWalkHeights": [
+          91.764706,
+          91.411765,
+          90.0,
+          90.0
+        ],
+        "currentWalkHeights": [
+          73.536585,
+          71.707317,
+          71.707317,
+          71.341463
+        ],
+        "currentWalkRelativeHeightPercent": [
+          3.4588,
+          0.8852,
+          0.8852,
+          0.3704
+        ],
+        "actionHeights": [
+          62.542373,
+          60.508475,
+          55.932203,
+          60.0,
+          64.576271,
+          61.525424,
+          58.474576,
+          54.915254,
+          51.864407,
+          46.779661,
+          44.745763,
+          43.728814
+        ],
+        "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+      },
+      {
+        "id": "ash-salamander",
+        "width": 180,
+        "maxHeight": 160,
+        "alphaThreshold": 32,
+        "sourceIdleHeight": 50.478796,
+        "previousWalkHeights": [
+          61.084337,
+          59.277108,
+          60.722892,
+          60.722892
+        ],
+        "currentWalkHeights": [
+          58.002148,
+          56.068743,
+          56.842105,
+          56.455424
+        ],
+        "currentWalkRelativeHeightPercent": [
+          14.904,
+          11.0739,
+          12.6059,
+          11.8399
+        ],
+        "actionHeights": [
+          63.529412,
+          68.067227,
+          68.571429,
+          64.537815,
+          86.722689,
+          72.10084,
+          73.109244,
+          64.537815,
+          59.495798,
+          51.932773,
+          50.420168,
+          49.915966
+        ],
+        "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+      },
+      {
+        "id": "mire-hydra-young",
+        "width": 180,
+        "maxHeight": 160,
+        "alphaThreshold": 32,
+        "sourceIdleHeight": 88.807947,
+        "previousWalkHeights": [
+          117.176471,
+          116.470588,
+          113.647059,
+          115.058824
+        ],
+        "currentWalkHeights": [
+          91.891892,
+          91.171171,
+          90.09009,
+          85.045045
+        ],
+        "currentWalkRelativeHeightPercent": [
+          3.4726,
+          2.6611,
+          1.4437,
+          -4.2371
+        ],
+        "actionHeights": [
+          102.422535,
+          103.43662,
+          93.802817,
+          102.929577,
+          120.676056,
+          106.985915,
+          93.802817,
+          77.577465,
+          70.478873,
+          53.746479,
+          46.647887,
+          46.140845
+        ],
+        "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+      },
+      {
+        "id": "spore-bearer",
+        "width": 180,
+        "maxHeight": 160,
+        "alphaThreshold": 32,
+        "sourceIdleHeight": 119.331476,
+        "previousWalkHeights": [
+          129.241706,
+          129.668246,
+          129.668246,
+          127.109005
+        ],
+        "currentWalkHeights": [
+          130.324022,
+          129.921788,
+          130.726257,
+          125.899441
+        ],
+        "currentWalkRelativeHeightPercent": [
+          9.2118,
+          8.8747,
+          9.5488,
+          5.504
+        ],
+        "actionHeights": [
+          125.033557,
+          125.637584,
+          118.389262,
+          125.637584,
+          135.302013,
+          126.241611,
+          120.201342,
+          106.912752,
+          102.080537,
+          96.644295,
+          93.624161,
+          93.624161
+        ],
+        "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+      },
+      {
+        "id": "obsidian-sentry",
+        "width": 180,
+        "maxHeight": 160,
+        "alphaThreshold": 32,
+        "sourceIdleHeight": 78.166311,
+        "previousWalkHeights": [
+          87.636364,
+          87.636364,
+          87.636364,
+          86.545455
+        ],
+        "currentWalkHeights": [
+          82.285714,
+          84.190476,
+          83.047619,
+          78.47619
+        ],
+        "currentWalkRelativeHeightPercent": [
+          5.27,
+          7.7069,
+          6.2448,
+          0.3964
+        ],
+        "actionHeights": [
+          91.542857,
+          91.028571,
+          83.828571,
+          90.514286,
+          103.371429,
+          94.114286,
+          85.885714,
+          78.685714,
+          69.942857,
+          62.228571,
+          58.628571,
+          58.628571
+        ],
+        "measurementLimit": "Alpha silhouette only, not anatomical or canonical fidelity approval."
+      }
+    ]
+  },
+  "visualObservations": {
+    "dune-burrower": {
+      "anatomy": "Armored quadruped; shell plates, tail and both broad foreclaws remain coherent in the 12 action drawings. No severed solid extremity observed. Final transparency-corrected atlas a4f3685d… was re-inspected: all twelve poses, four limbs, shell, tail and foreclaws are preserved, with minor contour/color differences.",
+      "limit": "Candidate V7 motion reviewed but rejected by integration for a taller silhouette. V6 motion is retained at approximately 5.2–7.6% above idle height. New attack/recoil poses still change visible height."
+    },
+    "canopy-prowler": {
+      "anatomy": "Replacement action atlas independently re-inspected. Four limbs, curled tail, leaf-like dorsal crest and extended foreclaws remain complete. Lowered torso, bent limbs and a more horizontal tail give the attack a coherent crouching/lunging posture.",
+      "limit": "The earlier approximately 96–97 px attack-height jump was removed. The replacement attack poses are approximately 55.9–62.5 px high versus 71.3–73.5 px walking in the supplied 180 px measurement, so attacks visibly crouch. No claim that all poses have identical silhouettes."
+    },
+    "ash-salamander": {
+      "anatomy": "Four legs, curled tail, stone-like plates and glowing throat remain coherent across walking, capture and actions.",
+      "limit": "V7 walking height remains approximately 11.1–14.9% above the original idle silhouette. Hurt/recoil lifts the chest further; box and pivot stability do not make these silhouettes equal."
+    },
+    "mire-hydra-young": {
+      "anatomy": "Three separate heads and necks are visible in every reviewed action and motion/capture cell, including collapsed and stasis poses. Legs and tail remain continuous.",
+      "limit": "Walk improves toward idle height (approximately -4.2% to +3.5%), while attack/recoil visibly raises the necks. Distinct states still change the silhouette."
+    },
+    "spore-bearer": {
+      "anatomy": "Six legs/three pairs match the inspected V5 source. Apparent missing limbs in a few side views are occlusions, with no abrupt severed stump observed. Fungal crest and cranial shell remain coherent.",
+      "limit": "Walk remains approximately 5.5–9.5% taller than original idle. Fungal clusters show small drawing-to-drawing differences; this is generated original art awaiting human review."
+    },
+    "obsidian-sentry": {
+      "anatomy": "Four-limbed armored body with paired forearm blades and a tapered tail stays coherent. The blade swipe is a limb motion; no detached blade or amputated foot observed.",
+      "limit": "Walk is closer to the original idle but remains roughly 0.4–7.7% taller across phases. Attack and recoil are higher postures."
+    }
+  },
+  "assets": [
+    {
+      "id": "dune-burrower",
+      "kind": "actions",
+      "path": "public/game/reserve-v7/endgame/dune-burrower-actions.png",
+      "sha256": "a4f3685dd1da28dbf743a61ec19b21ad9ce9ef319fb8106c745e5142664ecf52",
+      "manifestSha256Matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "cropChecks": [
+        {
+          "action": "attack",
+          "frame": 0,
+          "rect": [
+            8,
+            92,
+            352,
+            195
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            346,
+            189
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 1,
+          "rect": [
+            395,
+            92,
+            364,
+            192
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            358,
+            186
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 2,
+          "rect": [
+            775,
+            100,
+            374,
+            183
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            368,
+            177
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 3,
+          "rect": [
+            1159,
+            93,
+            357,
+            194
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            351,
+            188
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 0,
+          "rect": [
+            10,
+            399,
+            351,
+            211
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            345,
+            205
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 1,
+          "rect": [
+            394,
+            423,
+            354,
+            188
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            348,
+            182
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 0,
+          "rect": [
+            776,
+            429,
+            344,
+            184
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            338,
+            178
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 1,
+          "rect": [
+            1159,
+            450,
+            361,
+            163
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            355,
+            157
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 2,
+          "rect": [
+            7,
+            799,
+            367,
+            156
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            361,
+            150
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 3,
+          "rect": [
+            390,
+            809,
+            365,
+            142
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            359,
+            136
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 0,
+          "rect": [
+            774,
+            814,
+            367,
+            136
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            361,
+            130
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 1,
+          "rect": [
+            1158,
+            813,
+            367,
+            137
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            361,
+            131
+          ],
+          "solidBoundaryPixelCount": 0
+        }
+      ],
+      "alpha0Pixels": 1114083
+    },
+    {
+      "id": "canopy-prowler",
+      "kind": "actions",
+      "path": "public/game/reserve-v7/endgame/canopy-prowler-actions.png",
+      "sha256": "57d4b5f731164dda1eaf54abf3d410c56c22d35c3a0a394235a10859b93419a3",
+      "manifestSha256Matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "cropChecks": [
+        {
+          "action": "attack",
+          "frame": 0,
+          "rect": [
+            13,
+            125,
+            362,
+            135
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            356,
+            129
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 1,
+          "rect": [
+            392,
+            129,
+            363,
+            131
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            357,
+            125
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 2,
+          "rect": [
+            772,
+            136,
+            380,
+            122
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            376,
+            116
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 3,
+          "rect": [
+            1153,
+            130,
+            354,
+            130
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            348,
+            124
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 0,
+          "rect": [
+            15,
+            461,
+            327,
+            139
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            321,
+            133
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 1,
+          "rect": [
+            396,
+            469,
+            352,
+            133
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            346,
+            127
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 0,
+          "rect": [
+            772,
+            477,
+            359,
+            127
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            353,
+            121
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 1,
+          "rect": [
+            1152,
+            483,
+            367,
+            120
+          ],
+          "alpha32BoundsInCrop": [
+            5,
+            6,
+            361,
+            114
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 2,
+          "rect": [
+            10,
+            815,
+            363,
+            114
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            357,
+            108
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 3,
+          "rect": [
+            392,
+            825,
+            368,
+            104
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            362,
+            98
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 0,
+          "rect": [
+            772,
+            830,
+            370,
+            100
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            364,
+            94
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 1,
+          "rect": [
+            1153,
+            832,
+            372,
+            98
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            366,
+            92
+          ],
+          "solidBoundaryPixelCount": 0
+        }
+      ]
+    },
+    {
+      "id": "canopy-prowler",
+      "kind": "motion",
+      "path": "public/game/reserve-v7/endgame/canopy-prowler-motion-capture.png",
+      "sha256": "9c9c3cf255dd13c0453177a13d09bd880bad7b08b595c7bbd6bb46118367d649",
+      "manifestSha256Matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "cropChecks": [
+        {
+          "action": "walk",
+          "frame": 0,
+          "rect": [
+            10,
+            186,
+            502,
+            213
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            496,
+            207
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 1,
+          "rect": [
+            522,
+            186,
+            492,
+            208
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            486,
+            202
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 2,
+          "rect": [
+            1034,
+            186,
+            492,
+            208
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            486,
+            202
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 3,
+          "rect": [
+            11,
+            698,
+            491,
+            207
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            485,
+            201
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "restrained",
+          "frame": 0,
+          "rect": [
+            522,
+            711,
+            478,
+            176
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            472,
+            170
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "stasis",
+          "frame": 0,
+          "rect": [
+            1034,
+            713,
+            474,
+            166
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            468,
+            160
+          ],
+          "solidBoundaryPixelCount": 0
+        }
+      ]
+    },
+    {
+      "id": "ash-salamander",
+      "kind": "actions",
+      "path": "public/game/reserve-v7/endgame/ash-salamander-actions.png",
+      "sha256": "77794964af0fb792c2c80c8b6f58723a834bb860510b992db67689897119a56a",
+      "manifestSha256Matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "cropChecks": [
+        {
+          "action": "attack",
+          "frame": 0,
+          "rect": [
+            13,
+            132,
+            357,
+            138
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            351,
+            132
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 1,
+          "rect": [
+            399,
+            123,
+            354,
+            147
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            348,
+            141
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 2,
+          "rect": [
+            780,
+            117,
+            361,
+            148
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            355,
+            142
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 3,
+          "rect": [
+            1165,
+            125,
+            357,
+            140
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            351,
+            134
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 0,
+          "rect": [
+            13,
+            426,
+            351,
+            184
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            345,
+            178
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 1,
+          "rect": [
+            399,
+            457,
+            356,
+            155
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            350,
+            149
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 0,
+          "rect": [
+            781,
+            462,
+            359,
+            157
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            353,
+            151
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 1,
+          "rect": [
+            1166,
+            473,
+            356,
+            140
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            350,
+            134
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 2,
+          "rect": [
+            13,
+            828,
+            359,
+            130
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            353,
+            124
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 3,
+          "rect": [
+            397,
+            843,
+            361,
+            115
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            355,
+            109
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 0,
+          "rect": [
+            780,
+            846,
+            362,
+            112
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            356,
+            106
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 1,
+          "rect": [
+            1164,
+            847,
+            362,
+            111
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            356,
+            105
+          ],
+          "solidBoundaryPixelCount": 0
+        }
+      ]
+    },
+    {
+      "id": "ash-salamander",
+      "kind": "motion",
+      "path": "public/game/reserve-v7/endgame/ash-salamander-motion-capture.png",
+      "sha256": "3967a7b3a207a85a6e6bd9a017996da7b692826a24e697828975ee201f2ae481",
+      "manifestSha256Matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "cropChecks": [
+        {
+          "action": "walk",
+          "frame": 0,
+          "rect": [
+            26,
+            203,
+            469,
+            162
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            463,
+            156
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 1,
+          "rect": [
+            538,
+            206,
+            454,
+            157
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            448,
+            151
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 2,
+          "rect": [
+            1044,
+            206,
+            465,
+            159
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            459,
+            153
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 3,
+          "rect": [
+            27,
+            699,
+            466,
+            158
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            460,
+            152
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "restrained",
+          "frame": 0,
+          "rect": [
+            538,
+            716,
+            457,
+            139
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            451,
+            133
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "stasis",
+          "frame": 0,
+          "rect": [
+            1044,
+            729,
+            467,
+            123
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            461,
+            117
+          ],
+          "solidBoundaryPixelCount": 0
+        }
+      ]
+    },
+    {
+      "id": "mire-hydra-young",
+      "kind": "actions",
+      "path": "public/game/reserve-v7/endgame/mire-hydra-young-actions.png",
+      "sha256": "0790970066cff5474a72ff161604ae3ed3a361e01f7827f5d292b1751cf70d96",
+      "manifestSha256Matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "cropChecks": [
+        {
+          "action": "attack",
+          "frame": 0,
+          "rect": [
+            14,
+            75,
+            346,
+            214
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            340,
+            208
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 1,
+          "rect": [
+            397,
+            73,
+            361,
+            216
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            355,
+            210
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 2,
+          "rect": [
+            769,
+            92,
+            380,
+            197
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            374,
+            191
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 3,
+          "rect": [
+            1159,
+            74,
+            355,
+            215
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            349,
+            209
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 0,
+          "rect": [
+            12,
+            369,
+            352,
+            250
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            346,
+            244
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 1,
+          "rect": [
+            392,
+            396,
+            361,
+            223
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            355,
+            217
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 0,
+          "rect": [
+            773,
+            423,
+            361,
+            197
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            355,
+            191
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 1,
+          "rect": [
+            1157,
+            455,
+            370,
+            165
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            364,
+            159
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 2,
+          "rect": [
+            9,
+            806,
+            366,
+            151
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            360,
+            145
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 3,
+          "rect": [
+            391,
+            840,
+            369,
+            118
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            363,
+            112
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 0,
+          "rect": [
+            778,
+            854,
+            366,
+            104
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            360,
+            98
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 1,
+          "rect": [
+            1162,
+            856,
+            365,
+            103
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            359,
+            97
+          ],
+          "solidBoundaryPixelCount": 0
+        }
+      ]
+    },
+    {
+      "id": "mire-hydra-young",
+      "kind": "motion",
+      "path": "public/game/reserve-v7/endgame/mire-hydra-young-motion-capture.png",
+      "sha256": "c59cf803eaad84ef72685bc6af7ee1cc6cefabd1395cd539063b295cdcce2acb",
+      "manifestSha256Matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "cropChecks": [
+        {
+          "action": "walk",
+          "frame": 0,
+          "rect": [
+            11,
+            145,
+            500,
+            267
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            494,
+            261
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 1,
+          "rect": [
+            525,
+            147,
+            477,
+            265
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            471,
+            259
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 2,
+          "rect": [
+            1024,
+            152,
+            496,
+            262
+          ],
+          "alpha32BoundsInCrop": [
+            1,
+            6,
+            490,
+            256
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 3,
+          "rect": [
+            11,
+            664,
+            499,
+            248
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            493,
+            242
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "restrained",
+          "frame": 0,
+          "rect": [
+            519,
+            678,
+            486,
+            231
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            480,
+            225
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "stasis",
+          "frame": 0,
+          "rect": [
+            1027,
+            702,
+            490,
+            201
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            484,
+            195
+          ],
+          "solidBoundaryPixelCount": 0
+        }
+      ]
+    },
+    {
+      "id": "spore-bearer",
+      "kind": "actions",
+      "path": "public/game/reserve-v7/endgame/spore-bearer-actions.png",
+      "sha256": "beeff14d58e39357d56fd7666fac8081212f25738225440e3bff940e757070f5",
+      "manifestSha256Matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "cropChecks": [
+        {
+          "action": "attack",
+          "frame": 0,
+          "rect": [
+            42,
+            60,
+            300,
+            219
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            294,
+            213
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 1,
+          "rect": [
+            423,
+            58,
+            303,
+            220
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            297,
+            214
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 2,
+          "rect": [
+            796,
+            70,
+            330,
+            208
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            324,
+            202
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 3,
+          "rect": [
+            1195,
+            57,
+            298,
+            220
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            292,
+            214
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 0,
+          "rect": [
+            41,
+            379,
+            292,
+            236
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            286,
+            230
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 1,
+          "rect": [
+            422,
+            391,
+            296,
+            221
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            290,
+            215
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 0,
+          "rect": [
+            796,
+            402,
+            314,
+            211
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            308,
+            205
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 1,
+          "rect": [
+            1191,
+            423,
+            312,
+            189
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            306,
+            183
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 2,
+          "rect": [
+            36,
+            770,
+            313,
+            181
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            307,
+            175
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 3,
+          "rect": [
+            418,
+            779,
+            321,
+            172
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            315,
+            166
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 0,
+          "rect": [
+            797,
+            786,
+            324,
+            167
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            318,
+            161
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 1,
+          "rect": [
+            1182,
+            788,
+            321,
+            167
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            315,
+            161
+          ],
+          "solidBoundaryPixelCount": 0
+        }
+      ]
+    },
+    {
+      "id": "spore-bearer",
+      "kind": "motion",
+      "path": "public/game/reserve-v7/endgame/spore-bearer-motion-capture.png",
+      "sha256": "c9949889c96708993c09dde64eecf30c3ce96f9a7c7a1014dd2c74c8e64e1195",
+      "manifestSha256Matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "cropChecks": [
+        {
+          "action": "walk",
+          "frame": 0,
+          "rect": [
+            33,
+            87,
+            447,
+            336
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            441,
+            330
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 1,
+          "rect": [
+            544,
+            87,
+            448,
+            335
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            442,
+            329
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 2,
+          "rect": [
+            1057,
+            86,
+            447,
+            337
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            441,
+            331
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 3,
+          "rect": [
+            33,
+            600,
+            448,
+            325
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            442,
+            319
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "restrained",
+          "frame": 0,
+          "rect": [
+            547,
+            639,
+            446,
+            271
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            440,
+            265
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "stasis",
+          "frame": 0,
+          "rect": [
+            1058,
+            656,
+            447,
+            252
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            441,
+            246
+          ],
+          "solidBoundaryPixelCount": 0
+        }
+      ]
+    },
+    {
+      "id": "obsidian-sentry",
+      "kind": "actions",
+      "path": "public/game/reserve-v7/endgame/obsidian-sentry-actions.png",
+      "sha256": "d61e1d4bbfba75c1d3cc01013c72c5044c38d599e0b827ea5b58ef4fa8ed0bf2",
+      "manifestSha256Matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "cropChecks": [
+        {
+          "action": "attack",
+          "frame": 0,
+          "rect": [
+            8,
+            86,
+            350,
+            190
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            344,
+            184
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 1,
+          "rect": [
+            390,
+            84,
+            370,
+            189
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            364,
+            183
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 2,
+          "rect": [
+            775,
+            96,
+            377,
+            175
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            376,
+            169
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "attack",
+          "frame": 3,
+          "rect": [
+            1163,
+            84,
+            349,
+            188
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            343,
+            182
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 0,
+          "rect": [
+            12,
+            397,
+            352,
+            213
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            346,
+            207
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "hurt",
+          "frame": 1,
+          "rect": [
+            393,
+            412,
+            354,
+            195
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            348,
+            189
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 0,
+          "rect": [
+            776,
+            427,
+            355,
+            179
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            349,
+            173
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 1,
+          "rect": [
+            1159,
+            442,
+            352,
+            165
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            346,
+            159
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 2,
+          "rect": [
+            10,
+            795,
+            356,
+            148
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            350,
+            142
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "fall",
+          "frame": 3,
+          "rect": [
+            391,
+            806,
+            362,
+            133
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            356,
+            127
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 0,
+          "rect": [
+            776,
+            813,
+            363,
+            126
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            357,
+            120
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "dead",
+          "frame": 1,
+          "rect": [
+            1160,
+            813,
+            362,
+            126
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            356,
+            120
+          ],
+          "solidBoundaryPixelCount": 0
+        }
+      ]
+    },
+    {
+      "id": "obsidian-sentry",
+      "kind": "motion",
+      "path": "public/game/reserve-v7/endgame/obsidian-sentry-motion-capture.png",
+      "sha256": "611ece2b0b582fe9543dcea03a4a7a4c505cd4e7723c193c492e99abc63af699",
+      "manifestSha256Matches": true,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "cropChecks": [
+        {
+          "action": "walk",
+          "frame": 0,
+          "rect": [
+            17,
+            169,
+            479,
+            228
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            473,
+            222
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 1,
+          "rect": [
+            529,
+            169,
+            472,
+            233
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            466,
+            227
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 2,
+          "rect": [
+            1042,
+            169,
+            471,
+            230
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            465,
+            224
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "walk",
+          "frame": 3,
+          "rect": [
+            17,
+            681,
+            473,
+            218
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            467,
+            212
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "restrained",
+          "frame": 0,
+          "rect": [
+            529,
+            699,
+            470,
+            195
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            464,
+            189
+          ],
+          "solidBoundaryPixelCount": 0
+        },
+        {
+          "action": "stasis",
+          "frame": 0,
+          "rect": [
+            1042,
+            703,
+            470,
+            177
+          ],
+          "alpha32BoundsInCrop": [
+            6,
+            6,
+            464,
+            171
+          ],
+          "solidBoundaryPixelCount": 0
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "retainedAssets": 11,
+    "checkedCropWindows": 102,
+    "solidBoundaryPixelCount": 0,
+    "manifestHashesMatch": true,
+    "sourcesUnchangedDuringMeasurement": true,
+    "changedAssetsSinceInitialVisualReview": [
+      {
+        "id": "canopy-prowler",
+        "kind": "actions",
+        "reinspected": true
+      },
+      {
+        "id": "dune-burrower",
+        "kind": "actions",
+        "reinspected": true
+      }
+    ]
+  },
+  "remainingLimits": [
+    "Generated original art remains human-review-pending; there is no human or canonical 1:1 certification.",
+    "Visible height and silhouette vary by locomotion, attack, recoil, capture and collapse pose; fixed outer framing does not remove these differences.",
+    "Real DOM/Canvas loading, timing and gameplay synchronization belong to the separate browser QA report."
+  ]
+}

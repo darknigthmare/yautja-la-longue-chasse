@@ -60,31 +60,45 @@ for (const name of ["app/dev/client.tsx", "app/dev/recent-additions.ts", "app/de
 }
 
 try {
-  // A shallow CI checkout may omit this ancestor. Fetch only its Git objects;
-  // ls-tree checks the pinned documents without reading or materializing them.
-  let metadataFetched = false;
-  try { execFileSync("git", ["cat-file", "-e", review.catalogueCommit + "^{commit}"], { cwd: root, stdio: "ignore" }); }
-  catch {
-    execFileSync("git", ["fetch", "--no-tags", "--filter=blob:none", "--depth=1", "origin", review.catalogueCommit],
-      { cwd: root, stdio: "pipe", maxBuffer: 16 * 1024 * 1024, timeout: 60_000 });
-    metadataFetched = true;
-  }
+  // Each added access retains the exact commit where its own document exists.
+  // Fetch only missing commit/tree metadata; never materialize document bodies.
   const documents = [...new Set(expectedEntries.map(item => item.source))].sort();
-  assert.equal(expectedEntries.length, 34);
-  assert.equal(documents.length, 34, "Every access keeps its distinct production document");
-  const raw = execFileSync("git", ["ls-tree", "--full-tree", "-r", "-z", review.catalogueCommit, "--", ...documents],
-    { cwd: root, encoding: "utf8", maxBuffer: 1024 * 1024 });
-  const tree = new Map(raw.split("\0").filter(Boolean).map(line => {
-    const tab = line.indexOf("\t"), [mode, type, blob] = line.slice(0, tab).split(" ");
-    return [line.slice(tab + 1), { mode, type, blob }];
-  }));
-  for (const file of documents) {
-    const row = tree.get(file);
-    assert.ok(row && row.type === "blob" && ["100644", "100755"].includes(row.mode),
-      "Pinned source document missing or not regular: " + file);
+  assert.equal(expectedEntries.length, 35);
+  assert.equal(documents.length, 35, "Every access keeps its distinct production document");
+  const byCommit = new Map();
+  for (const item of expectedEntries) {
+    const commit = item.sourceCommit ?? review.catalogueCommit;
+    assert.match(commit, /^[a-f0-9]{40}$/);
+    if (!byCommit.has(commit)) byCommit.set(commit, []);
+    byCommit.get(commit).push(item.source);
   }
-  report.sourceDocuments = { commit: review.catalogueCommit, files: documents.length, metadataFetched,
-    contentsRead: false, entries: documents.map(file => ({ path: file, gitBlob: tree.get(file).blob })) };
+  const commits = [], entries = [];
+  for (const [commit, sourcePaths] of byCommit) {
+    let metadataFetched = false;
+    try { execFileSync("git", ["cat-file", "-e", commit + "^{commit}"],
+      { cwd: root, stdio: "ignore", env: { ...process.env, GIT_NO_LAZY_FETCH: "1" } }); }
+    catch {
+      execFileSync("git", ["fetch", "--no-tags", "--filter=blob:none", "--depth=1", "origin", commit],
+        { cwd: root, stdio: "pipe", maxBuffer: 16 * 1024 * 1024, timeout: 60_000 });
+      metadataFetched = true;
+    }
+    const pinned = [...sourcePaths].sort();
+    const raw = execFileSync("git", ["ls-tree", "--full-tree", "-r", "-z", commit, "--", ...pinned],
+      { cwd: root, encoding: "utf8", maxBuffer: 1024 * 1024 });
+    const tree = new Map(raw.split("\0").filter(Boolean).map(line => {
+      const tab = line.indexOf("\t"), [mode, type, blob] = line.slice(0, tab).split(" ");
+      return [line.slice(tab + 1), { mode, type, blob }];
+    }));
+    for (const file of pinned) {
+      const row = tree.get(file);
+      assert.ok(row && row.type === "blob" && ["100644", "100755"].includes(row.mode),
+        "Pinned source document missing or not regular: " + commit + ":" + file);
+      entries.push({ path: file, commit, gitBlob: row.blob });
+    }
+    commits.push({ commit, files: pinned.length, metadataFetched });
+  }
+  report.sourceDocuments = { files: documents.length, commits,
+    contentsRead: false, entries: entries.sort((a, b) => a.path.localeCompare(b.path)) };
 } catch (error) {
   report.passed = false; report.failure = error.stack || String(error);
   await fs.writeFile(path.join(output, "report.json"), JSON.stringify(report, null, 2) + "\n");
@@ -140,16 +154,16 @@ try {
   await page.evaluate(() => { localStorage.setItem("catalogue-proof", "campaign-kept"); sessionStorage.setItem("catalogue-proof", "session-kept"); });
   await page.goto(baseUrl + "/dev");
   await page.locator('[data-dev-travel][data-dev-interactive="true"]').waitFor();
-  assert.equal(await page.locator("[data-dev-recent-card]").count(), 34);
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 35);
   assert.equal(await page.locator("[data-dev-workstream]").count(), 16);
-  report.checks.push("34 available entries and 16 dated source or composed checkpoints");
-  for (const id of ["amengi-campaigns", "arsenal-articulated", "hunt-support-facilities", "companion-departure", "predator-1987"]) {
+  report.checks.push("35 available entries and 16 dated source or composed checkpoints");
+  for (const id of ["amengi-campaigns", "arsenal-articulated", "hunt-support-facilities", "companion-departure", "predator-1987", "planetary-reconnaissance"]) {
     const card = page.locator(`[data-dev-recent-card="${id}"]`);
     assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
     assert.equal(await card.locator('a[href="/"]').count(), 1);
     assert.equal(await card.locator("[data-dev-recent-launch]").count(), 0);
   }
-  report.checks.push("Five restored campaign guides keep their real menu access and never launch a temporary fixture");
+  report.checks.push("Six composed campaign guides keep their real menu access and never launch a temporary fixture");
 
   const cycleLab = page.locator('[data-dev-recent-card="biomask-cycle-lab"]');
   assert.equal(await cycleLab.locator('[data-access="lab"]').count(), 1);
@@ -173,8 +187,8 @@ try {
   const sourceLinks = await page.locator('[data-dev-recent-card] a[href^="https://github.com/darknigthmare/yautja-la-longue-chasse/blob/"]')
     .evaluateAll(elements => elements.map(element => element.getAttribute("href")).sort());
   assert.deepEqual(sourceLinks, expectedEntries.map(item =>
-    `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${review.catalogueCommit}/${item.source}`).sort());
-  report.checks.push("All 34 rendered source links resolve at the distinct pinned catalogue commit");
+    `https://github.com/darknigthmare/yautja-la-longue-chasse/blob/${item.sourceCommit ?? review.catalogueCommit}/${item.source}`).sort());
+  report.checks.push("All 35 rendered source links resolve at their exact source commit");
   for (const id of ["contact-radio-v1", "field-tool-service-v1"]) {
     const card = page.locator('[data-dev-recent-card="' + id + '"]');
     assert.equal(await card.locator('[data-access="campaign"]').count(), 1);
@@ -262,7 +276,7 @@ try {
   await page.locator("[data-dev-recent-search]").fill("");
   await page.locator("[data-dev-recent-access]").selectOption("all");
   await page.locator("[data-dev-search]").fill("");
-  assert.equal(await page.locator("[data-dev-recent-card]").count(), 34);
+  assert.equal(await page.locator("[data-dev-recent-card]").count(), 35);
   assert.equal(await page.locator("[data-dev-workstream]").count(), 16);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("[data-dev-recent-additions] h2").scrollIntoViewIfNeeded();
@@ -271,7 +285,7 @@ try {
   await page.locator('[data-dev-recent-card="contact-radio-v1"]').evaluate(element => element.scrollIntoView({ block: "start" }));
   await page.screenshot({ path: path.join(output, "catalogue-mobile.png") });
   report.captures.push("catalogue-mobile.png");
-  report.checks.push("390px full catalogue (34 entries and 16 checkpoints) has no horizontal overflow");
+  report.checks.push("390px full catalogue (35 entries and 16 checkpoints) has no horizontal overflow");
 
   const storage = await page.evaluate(() => ({ local: localStorage.getItem("catalogue-proof"), session: sessionStorage.getItem("catalogue-proof") }));
   assert.deepEqual(storage, { local: "campaign-kept", session: "session-kept" });

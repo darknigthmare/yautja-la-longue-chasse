@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_PRIMARY_OFFICIAL_CANDIDATE_REVIEW",
+  "reviewedAtUtc": "2026-12-11T11:54:14.736866+00:00",
+  "reviewer": "planet_pr_audit",
+  "sourceCommit": "359cec2608c572e363d158f4eb7e42177fb87166",
+  "sourceTree": "573c232f6075cb2fe12ad6651afbdddae23a7c33",
+  "sourceAppTree": "17a5e08f0600498f49af30dc5dcc16878ad19d5b",
+  "sourceDirectParent": "b281d31fac0823dd44636b9988153128db9fb7dd",
+  "comparisonGenerationSource": "323774a60313772dfe65fc0eaafb34eeff3630ad",
+  "previousAdmissionCommit": "b281d31fac0823dd44636b9988153128db9fb7dd",
+  "officialRunId": 48769284754,
+  "officialRunAttempt": 1,
+  "officialJobId": 149928950765,
+  "officialArtifactId": 16519706915,
+  "officialJobConclusion": "failure",
+  "archive": {
+    "bytes": 353066,
+    "sha256": "355659ac242d5ca3222c7c796dc845e2668e2c076a055cbde065ce5df3d032a0",
+    "gitBlob": "5edb4fd883298d0a9b165460c5229452a376f89d"
+  },
+  "archiveDigestAndSizeMatchGithub": true,
+  "archiveCrcChecked": true,
+  "archiveMembers": [
+    "runtime-inputs.json"
+  ],
+  "candidateZipMember": "runtime-inputs.json",
+  "receiptZipMember": null,
+  "candidate": {
+    "bytes": 1301654,
+    "sha256": "779c42cba2c86d9c86953841108795ae075d47d725ede61b4ba756c879b4166c",
+    "gitBlob": "6857a09036712e6fdcff28fc0310cce57bdb9c7d"
+  },
+  "candidateIsExactZipMember": true,
+  "candidateReserialized": false,
+  "runtimeFiles": 6717,
+  "runtimeBytes": 2761302077,
+  "added": [],
+  "modified": [
+    "app/dev/recent-additions.ts",
+    "app/game/PlanetaryCampCargoPanelV1.module.css",
+    "app/game/PlanetaryCampCargoPanelV1.tsx",
+    "app/game/PlanetaryExpeditionV1.tsx",
+    "app/game/systems/planetaryCampCargoV1.ts"
+  ],
+  "removed": [],
+  "unchangedInventoryRowsAndSourceGitObjects": 6712,
+  "unchangedPublicEntries": 1796,
+  "changedSourceBytes": [
+    {
+      "path": "app/dev/recent-additions.ts",
+      "bytes": 16256,
+      "sha256": "62da0b413ae23d5390d573ab04b31bf47646fbb249340c3be8c12cd01b05531f",
+      "gitBlob": "9ae6cb4ebdc7fbe0cdba3998f63354acde85e771"
+    },
+    {
+      "path": "app/game/PlanetaryCampCargoPanelV1.module.css",
+      "bytes": 5314,
+      "sha256": "a31d4a4837e38fd50fa0d2ba5e9db2628ae4132797ff69d4dfcb74d81d96101b",
+      "gitBlob": "a3455be6fc92213bd7954aae8e41845c78c96aa0"
+    },
+    {
+      "path": "app/game/PlanetaryCampCargoPanelV1.tsx",
+      "bytes": 14777,
+      "sha256": "f407c8b167c0c001a8981350ce21e398fb98ff030e8b1fa6a5c4bff1e327c437",
+      "gitBlob": "199cfaf79d8068fba528ed40d325c8e6e82d8c6e"
+    },
+    {
+      "path": "app/game/PlanetaryExpeditionV1.tsx",
+      "bytes": 25573,
+      "sha256": "2b4887f20f8a69a137837d70e4fd480b0ba882396cdbb8722d4e2057f277f282",
+      "gitBlob": "908e37f6b33a8f44f988ae1622d4990046b28b90"
+    },
+    {
+      "path": "app/game/systems/planetaryCampCargoV1.ts",
+      "bytes": 34103,
+      "sha256": "75cbf3e418caa35c31a1d69f350908407e1e71f151e8fb4b9ed2aa9e76c3602a",
+      "gitBlob": "20388cab69ae3d3b092512e32566d8bf425af52d"
+    }
+  ],
+  "allApplicationFilesIncluded": true,
+  "applicationFiles": 2843,
+  "scopeAndBaselineIdentical": true,
+  "protectedFiles": [
+    {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "bytes": 7690,
+      "sha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a",
+      "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7"
+    },
+    {
+      "path": "scripts/snapshot-runtime-v112.mjs",
+      "bytes": 10110,
+      "sha256": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012",
+      "gitBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 249086,
+      "sha256": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab",
+      "gitBlob": "954518fb03cc893c66d929c1272ef23b58f51bcf"
+    },
+    {
+      "path": "docs/v113-runtime-public-inputs.json",
+      "bytes": 209076,
+      "sha256": "85a66e6747218b5e6a28e3c1d325601d6213fcb25cb2e8125ad296ac5ed3a385",
+      "gitBlob": "1cceabe1fa9977b0b7191044331d0a43c710c9aa"
+    },
+    {
+      "path": ".github/workflows/assets-raccords-20261120.yml",
+      "bytes": 17377,
+      "sha256": "5d3b5b288a1c129fa71291d33c8ad78b092a671a6f7f7a4e0ae3d7749e4753c1",
+      "gitBlob": "a023f7eade7bdcf4722270c36e5aa063b3ea6cf1"
+    },
+    {
+      "path": "scripts/materialize-asset-raccords-20261120.mjs",
+      "bytes": 26013,
+      "sha256": "c850281024f4af7936b288ce1545fd8a48b064666ae96a171250308411f1ed9b",
+      "gitBlob": "12a63b4132dbf065f907cc47e71b03e0b3557f71"
+    },
+    {
+      "path": "scripts/lib/runtime-candidate-receipt-20261208.mjs",
+      "bytes": 2934,
+      "sha256": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de",
+      "gitBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a"
+    },
+    {
+      "path": ".github/workflows/ship-interior-25d.yml",
+      "bytes": 8570,
+      "sha256": "2a1bbd098a9ce06829593d2c1c5a2dff06e22b5fdae0f1f27c9a4f14e6afe6de",
+      "gitBlob": "9e5b7055bcfbeb7ea6f88f5a976788ff0699cd8f"
+    },
+    {
+      "path": "scripts/lib/exact-runtime-materialization-20261209.mjs",
+      "bytes": 4680,
+      "sha256": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb",
+      "gitBlob": "2a64f38313cbfe9eaeabd62e72cfd5f14da871b7"
+    },
+    {
+      "path": "tests/runtime-candidate-receipt-20261208.test.mjs",
+      "bytes": 14550,
+      "sha256": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e",
+      "gitBlob": "3c8d588c3a07bb24c611e3a1b4f7e0d9514255ec"
+    },
+    {
+      "path": "tests/runtime-fingerprint-bounds-v113.test.mjs",
+      "bytes": 7258,
+      "sha256": "ef01534100c8899e5efd9c13b9c8aa2b7e7e6d3ac862c71025f4dbddc35eb55a",
+      "gitBlob": "267caaa994110cbc15e68399cf9fde7657e7f491"
+    },
+    {
+      "path": "tests/production-evidence-v112.test.mjs",
+      "bytes": 7997,
+      "sha256": "27326e81936f55b58494dfda734c28eb2ee6fa4d805e34b8ba44a5c1c1e6225e",
+      "gitBlob": "ac38e57811b163d7afb62857632609897c4bd3db"
+    },
+    {
+      "path": "tests/production-evidence-v113.test.mjs",
+      "bytes": 5788,
+      "sha256": "fe74d77ff80cb142be25e1eae1ce1b67fb6959e5a13a59357664989f7433dc17",
+      "gitBlob": "5ef4704e733e2501dbb3a628f50e82d234bfde54"
+    }
+  ],
+  "receipt": {
+    "bytes": 2031,
+    "sha256": "9e4a780260f34b3cd361637af6dd10cab0e59c465d7860b1148446c6ae601c24",
+    "gitBlob": "f08fd313c05c6aafda1ef364f7722cc7124bd6d1"
+  },
+  "rawReceiptInArtifact": false,
+  "producerKind": "interior",
+  "generatorZipMember": null,
+  "receiptReproducedWithUnchangedBoundedFunction": true,
+  "receiptPriorStatusPreserved": true,
+  "producerWritePassed": true,
+  "followingCheckRejectedOnlyPreviousInventory": true,
+  "runtimeGeneratorExecutedByReview": false,
+  "runtimeGameplayExecutedByReview": false,
+  "humanArtReview": "NOT_GRANTED_BY_THIS_REVIEW",
+  "decision": "Candidate may be admitted in a documentation-only direct child of the source after independent review and preservation of the preceding admission.",
+  "unchangedBytesMethod": "Inventory row and Git mode/type/blob identity against the previous admitted generation source; unchanged large contents are not downloaded again."
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "report": "art/native-render/report.json",
+    "passed": true,
+    "sourceHashCount": 852,
+    "mismatches": []
+  },
+  {
+    "report": "qualification/native-ui/report.json",
+    "passed": true,
+    "sourceHashCount": 21,
+    "mismatches": []
+  }
+]

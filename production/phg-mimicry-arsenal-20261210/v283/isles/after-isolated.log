@@ -1,0 +1,45 @@
+✔ an empty campaign never receives catalogue companions or a free hound (2.536888ms)
+✔ the actual selected, ready hound is admitted; wounds, death and absent resident habitat refuse it (3.021265ms)
+✔ only recruited partners ready on the proven hull enter, with at most two explicit identities (1.287252ms)
+✔ field crew cannot bypass their clan agreement and installed cabin with a roster row alone (0.497447ms)
+✔ snapshots and live orders never mutate campaign possessions, bond or rewards (2.2649ms)
+✔ hound bond gates the established orders and real tracking marks expire on simulation time (2.029887ms)
+✔ a guard signature produces one native 20-point bite; ordinary attack retains its cadence (1.63943ms)
+✔ hound attack refuses bosses, aerial prey, cover and out-of-range designations (1.351368ms)
+✔ real ground/obstruction adapters block support motion without snapping it to the player (3.172662ms)
+✔ rabattage emits a real displacement toward the hunter and refuses an obstructed destination (0.741192ms)
+✔ retaliation uses the post-hit prey state; wounded hounds recall and a dead hound stays inert (0.710456ms)
+✔ partners follow and hold physically, preserving stealth until an observed threat exists (1.537387ms)
+✔ companion damage keeps native invulnerability and aid spends one real medicomp near the player (0.428493ms)
+✔ pause and action locks freeze support clocks and refuse new orders (0.577166ms)
+✔ existing heavy technique runs through the actual shared equipment controller (3.372081ms)
+✔ existing aerial technique runs through the actual shared equipment controller (0.748774ms)
+✔ existing guard-break technique runs through the actual shared equipment controller (0.638288ms)
+✔ existing throw technique runs through the actual shared equipment controller (0.788023ms)
+✔ existing execution technique runs through the actual shared equipment controller (1.050717ms)
+✔ advanced techniques reject unavailable possessions, endurance, wrong footing and protected/obscured targets (0.414533ms)
+✔ the real equipment impact rechecks cover after an accepted technique startup (0.917707ms)
+✔ the native throw impulse moves a real metric target, lifts it and returns exactly to its ground (1.21936ms)
+✔ the projection collision adapter prevents crossing a wall, an invalid surface or a ceiling (0.970377ms)
+✔ reaction pause freezes impulses, boss reactions keep their native scale and dead targets disappear (0.190726ms)
+✔ reaction callbacks reject non-finite impulses and invalid time without moving an actor (0.118468ms)
+✔ the copied model map supplies actual PHG reserves without granting extra family weapons (3.765502ms)
+✔ Crossbolt has three live magazine shots, a finite reserve and an actual reload (9.600509ms)
+✔ switching and suspension cancel a magazine swap without refilling it (7.447989ms)
+✔ Crossbolt turns in three dimensions only toward an observable point and keeps its launch identity (0.975864ms)
+✔ Crossbolt pierces the allowed number of targets and is stopped by real cover (3.997039ms)
+✔ the thrown Trident has one copy, wristblade fallback and unobstructed single recovery (8.170823ms)
+✔ Oni fires a real tether, pulls only the contacted target, and respects cover (4.003829ms)
+✔ handheld-plasma-caster-phg shoots immediately, arcs downward and rearms a finite energy magazine (8.675812ms)
+✔ anubis-eye-of-ra-phg shoots immediately, arcs downward and rearms a finite energy magazine (5.550751ms)
+✔ City wrist launcher consumes exactly its eight projectiles with no held charge or global heat (7.671754ms)
+✔ named melee combos and support techniques use the same frozen profile (1.056846ms)
+✔ the support Trident technique uses wristblades after its only copy is thrown (0.261693ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2731.621383

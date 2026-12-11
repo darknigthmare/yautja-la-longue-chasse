@@ -1,0 +1,17 @@
+✔ bounded biomask envelopes retain exact condition, operation and fixed terrain point without shared references (3.03545ms)
+✔ closed network shapes reject owner commands, sources, impossible phases and unbounded numbers (1.253349ms)
+✔ membership, exact appearance, revision and monotonic source clocks reject stale or cross-owner mask packets (3.021519ms)
+✔ gesture interpolation stays between received samples inside one phase and never crosses a disconnect latch alone (2.271385ms)
+✔ pause holds the received simulation phase; a baseline restores ground condition without replaying a gesture (1.595742ms)
+✔ remote native frames carry exact physical state and one owner-bound fixed ground object (2.044615ms)
+✔ old presentation parsers still accept unchanged frames and ignore the additive mask message (671.932332ms)
+✔ two actual WebSocket clients relay the cycle, late join baseline and reconnect without sharing ownership (2049.593518ms)
+✔ two production realtime clients preserve confirmed phases, late replay and same-id reconnect session boundaries (141.216946ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3673.315266

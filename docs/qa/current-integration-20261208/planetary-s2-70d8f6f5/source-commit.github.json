@@ -1,0 +1,35 @@
+{
+  "sha": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "node_id": "C_kwDOTcpPaNoAKDcwZDhmNmY1OGQ5NjRiODg1Yjg1OGJkNjFiYzZhODMwYjlhZTc5MDQ",
+  "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "author": {
+    "name": "darknigthmare",
+    "email": "chuckykill@hotmail.fr",
+    "date": "2026-12-10T22:09:32Z"
+  },
+  "committer": {
+    "name": "darknigthmare",
+    "email": "chuckykill@hotmail.fr",
+    "date": "2026-12-10T22:09:32Z"
+  },
+  "tree": {
+    "sha": "45bb4a74646d21cb58617f093d4083ee68c41ad9",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/trees/45bb4a74646d21cb58617f093d4083ee68c41ad9"
+  },
+  "message": "fix(planets): preserve region contracts under strict TypeScript and recertify native flows",
+  "parents": [
+    {
+      "sha": "ea096803dab2b37b32d1e30ba968820dd75714da",
+      "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/ea096803dab2b37b32d1e30ba968820dd75714da",
+      "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/ea096803dab2b37b32d1e30ba968820dd75714da"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

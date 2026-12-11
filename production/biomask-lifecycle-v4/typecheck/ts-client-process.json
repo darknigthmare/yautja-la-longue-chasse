@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=1300",
+    "scripts/typecheck-biomask-targets-v4.mjs",
+    "--report",
+    "production/biomask-lifecycle-v4/typecheck/ts-client.json",
+    "app/game/GameClient.tsx"
+  ],
+  "environment": {
+    "NODE_DISABLE_COMPILE_CACHE": "1",
+    "GOMAXPROCS": "1",
+    "GOMEMLIMIT": "96MiB"
+  },
+  "exitCode": -6,
+  "seconds": 8.481,
+  "maxRssKiB": 1507836,
+  "log": "production/biomask-lifecycle-v4/typecheck/ts-client.log"
+}

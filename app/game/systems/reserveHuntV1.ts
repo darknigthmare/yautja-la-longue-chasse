@@ -9,7 +9,8 @@ import { EXPEDITION_MEMBERS, EXPEDITION_MEMBER_HEALTH, inspectExpeditionRoster, 
 import { canHoundJoinHuntV147, type HuntingHoundsV147 } from './huntingHoundsV147';
 import { inspectMountsV153, mountProfileV153, type MountsV153 } from './mobility/mountsV153';
 import { mobilityDefinition } from './mobility/catalogue';
-import { RESERVE_HUNT_WORLDS_V1, RESERVE_HUNT_OFFERS_V1, RESERVE_STASIS_CAPACITY_V1,
+import { reserveHuntSupportArtV7 } from './reserveHuntSupportArtV7';
+import { RESERVE_HUNT_CURRENT_WORLDS_V3, RESERVE_HUNT_OFFERS_V1, RESERVE_STASIS_CAPACITY_V1,
   reserveWorldV1, reservePreyV1, reserveMarketPreyV1, reservePreyLabelV1, reserveNativePreyV1, type ReserveArtV1, type ReserveTransportV1 } from './reserveHuntCatalogueV1';
 import { createReserveHuntFieldV1, stepReserveHuntField, reserveHuntFieldValidV1, reserveHuntInputValidV1,
   type ReserveHuntInputV1, type ReserveHuntFieldV1 } from './reserveHuntSimulationV1';
@@ -83,7 +84,7 @@ const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b
 const uniqueStrings = (v: unknown, limit: number): v is string[] => Array.isArray(v) && v.length <= limit &&
   v.every(id => typeof id === 'string' && id.length > 0 && id.length <= 180) && new Set(v).size === v.length;
 const commandIdValid = (v: unknown): v is string => typeof v === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9:_.-]{2,119}$/.test(v);
-const defaultDraft = (): ReserveHuntDraftV1 => ({ worldId: 'vharuun', source: 'stasis', preyIds: [], allyIds: [], houndId: null, mountId: null,
+const defaultDraft = (): ReserveHuntDraftV1 => ({ worldId: 'vharuun-expanse-v3', source: 'stasis', preyIds: [], allyIds: [], houndId: null, mountId: null,
   equipment: 'standard', preyArmament: 'original', doctrine: 'clan', headStartSeconds: 15, dropZoneId: 'near' });
 export function createReserveHuntV1(ownerCreatedAt: string): ReserveHuntStateV1 {
   return { version: 1, ownerCreatedAt, revision: 0, lastCommand: null, lastContext: null,
@@ -245,11 +246,12 @@ function supportRows(save: SaveGame, draft: ReserveHuntDraftV1, context: Reserve
       reason, selected: draft.allyIds.includes(member.id), transport: 'parachute', cargo: 1 };
   });
   const hounds: ReserveHuntSupportRowV1[] = (save.houndsV147?.hounds ?? []).map(hound => {
+    const art = reserveHuntSupportArtV7({ id: hound.id, kind: 'hound' }, save);
     const issue = canHoundJoinHuntV147(save.houndsV147!, hound.id);
     const resident = save.companionResidence?.members.find(member => member.id === hound.catalogueId);
     const reason = issue ? issue === 'dead' ? 'Cet individu est mort.' : 'Des soins au chenil sont requis.' : resident?.deployment ? 'Déjà déployé sur une autre sortie.' : null;
     return { id: hound.id, name: hound.name, role: `Chien de chasse · lien ${hound.bond}`, available: reason === null, reason,
-      selected: hound.id === draft.houndId, transport: 'pod', cargo: 2 };
+      ...(art ? { art } : {}), selected: hound.id === draft.houndId, transport: 'pod', cargo: 2 };
   });
   const mountsState = inspectMountsV153(save.mountsV153, save.createdAt).state;
   const mounts: ReserveHuntSupportRowV1[] = (mountsState?.mounts ?? []).map(mount => {
@@ -316,7 +318,7 @@ export function getReserveHuntView(save: SaveGame, provided?: ReserveHuntContext
   const restockReason = accessReason ?? (phase !== 'planning' ? 'Archive d’abord la chasse engagée.' :
     !resolvedAfterConvoi && state.purchasedOfferIds.length < RESERVE_HUNT_OFFERS_V1.length ? 'Le prochain convoi arrive après ton retour de chasse ou le transfert de ce stock.' :
       state.marketShipment >= 999999 ? 'Ce registre a atteint sa limite de convois.' : null);
-  return { state, context, accessReason, phase, worlds: RESERVE_HUNT_WORLDS_V1, offers, captives, allies, hounds, mounts, launchIssues, quote,
+  return { state, context, accessReason, phase, worlds: RESERVE_HUNT_CURRENT_WORLDS_V3, offers, captives, allies, hounds, mounts, launchIssues, quote,
     intake: reserveHuntIntakeViewV1(save, accessReason ?? (shipReceiptV161(save).receipt ? null : 'Un vaisseau personnel acquis est requis pour l’admission en stase.'), phase, stasisUsed),
     medical: reserveHuntMedicalViewV1(save),
     nativePrey, restock: { available: restockReason === null, reason: restockReason, shipment: state.marketShipment } };

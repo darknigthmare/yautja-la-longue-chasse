@@ -1,0 +1,61 @@
+STEP charognard: real dossier
+PASS charognard: real acquired-ship approach opens the V3 dossier
+PASS charognard: the dossier describes living visible observation as optional
+PASS charognard: departure freezes exactly one existing local individual
+PASS charognard: the real enemy is alive but dormant before its actual camp prerequisite
+PASS charognard: a real scan cannot record the dormant distant animal
+PASS charognard: walking and the real camp hold activate that same individual
+PASS charognard: temporary physical obstacle blocks LOS while the living animal is in scan range
+PASS charognard: the actual V key scan refuses observation through the obstacle
+PASS charognard: removing only the fixture obstacle restores a nearby native line of sight
+PASS charognard: V records the live native individual and consumes real scan energy
+PASS charognard: the real Canvas draws the correct loaded species sheet visibly
+PASS charognard: native facing selects both source-right and mirrored-left display
+PASS charognard: native locomotion uses both existing movement poses
+PASS charognard: visible feet use the fixed source pivot on the real ground support
+PASS charognard: a real J melee attack wounds without replacing or killing the animal
+PASS charognard: the native hit state draws the existing hurt pose
+PASS charognard: real suspension confirms the checkpoint before unmounting the native Canvas
+PASS charognard: page reload preserves the exact V3 active run and native checkpoint
+PASS charognard: native restore keeps individual, species, wounds and live observation
+PASS charognard: the real scene reports no checkpoint recovery error
+PASS charognard: the real return report identifies the observed animal
+PASS charognard: confirmed native withdrawal preserves the same living wound and observation in the journal
+PASS charognard: an animal encounter does not fabricate a successful extraction or a cache
+PASS charognard: the real dossier displays the stored species and persistent injury
+PASS charognard: the high route revisits the same individual with its confirmed departure state
+PASS charognard: the next real native body starts with the retained species, wound and observation
+STEP charognard: completed native scan/combat/resume/return/revisit
+STEP tique: real dossier
+PASS tique: real acquired-ship approach opens the V3 dossier
+PASS tique: the dossier describes living visible observation as optional
+PASS tique: departure freezes exactly one existing local individual
+PASS tique: the real enemy is alive but dormant before its actual camp prerequisite
+PASS tique: a real scan cannot record the dormant distant animal
+PASS tique: walking and the real camp hold activate that same individual
+PASS tique: temporary physical obstacle blocks LOS while the living animal is in scan range
+PASS tique: the actual V key scan refuses observation through the obstacle
+PASS tique: removing only the fixture obstacle restores a nearby native line of sight
+PASS tique: V records the live native individual and consumes real scan energy
+PASS tique: the real Canvas draws the correct loaded species sheet visibly
+PASS tique: native facing selects both source-right and mirrored-left display
+PASS tique: native locomotion uses both existing movement poses
+PASS tique: visible feet use the fixed source pivot on the real ground support
+PASS tique: a real J melee attack wounds without replacing or killing the animal
+PASS tique: the native hit state draws the existing hurt pose
+PASS tique: real suspension confirms the checkpoint before unmounting the native Canvas
+PASS tique: page reload preserves the exact V3 active run and native checkpoint
+PASS tique: native restore keeps individual, species, wounds and live observation
+PASS tique: the real scene reports no checkpoint recovery error
+PASS tique: the real return report identifies the observed animal
+PASS tique: confirmed native withdrawal preserves the same living wound and observation in the journal
+PASS tique: an animal encounter does not fabricate a successful extraction or a cache
+PASS tique: the real dossier displays the stored species and persistent injury
+PASS tique: the high route revisits the same individual with its confirmed departure state
+PASS tique: the next real native body starts with the retained species, wound and observation
+STEP tique: completed native scan/combat/resume/return/revisit
+PASS Both existing fauna PNGs and the required planetary props load successfully
+PASS No resource belonging to the regional props or the two chosen fauna is missing
+PASS Real dossier, scans, combat, save reloads and revisits raise no JavaScript error
+PASS The compiled production source set remains unchanged throughout the proof
+Report: /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/outputs/planetary-regressions-v2/fauna-ui-v3/report.json

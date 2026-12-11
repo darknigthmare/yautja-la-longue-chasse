@@ -1,0 +1,46 @@
+{
+  "status": "EXACT_CANDIDATE_BYTES_MATCH_SOURCE_PROVENANCE_REVIEW_STILL_REQUIRED",
+  "sourceCommit": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+  "sourceTree": "be12fa37c88776d20d58ab24a5e74fc5b40a36da",
+  "candidateBytes": 1301124,
+  "candidateSha256": "cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d",
+  "candidateGitBlob": "cc44e4a183ed6c354832aae5a792620034b7c845",
+  "files": 6714,
+  "inputBytes": 2761235683,
+  "added": [
+    "app/game/huntPlanetaryFaunaSpriteV3.ts",
+    "app/game/systems/planetaryExpeditionV3.ts",
+    "app/game/systems/planetaryFaunaV3.ts",
+    "app/game/systems/planetarySceneCheckpointV3.ts"
+  ],
+  "modified": [
+    ".github/workflows/player-prosthetics-v1.yml",
+    "app/dev/recent-additions.ts",
+    "app/game/GameClient.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/PlanetaryExpeditionV1.tsx",
+    "app/game/save.ts",
+    "app/game/systems/huntAuthoredObjectivesV1.ts",
+    "app/game/systems/huntCaptureCheckpointCodecV2.ts",
+    "app/game/systems/planetaryJournalV2.ts",
+    "app/game/systems/planetaryPersistenceV1.ts",
+    "app/game/systems/planetaryRegionsV2.ts",
+    "app/game/types.ts"
+  ],
+  "removed": [],
+  "unchangedRows": 6698,
+  "unchangedPublicRows": 1796,
+  "scopeAndBaselineIdentical": true,
+  "allRegularApplicationFilesIncluded": true,
+  "officialProvenanceVerifiedByThisScript": false,
+  "admissionPerformed": false,
+  "generatorExecuted": false,
+  "candidateModifiedOrReserialized": false,
+  "requiredSeparateChecks": [
+    "Official run, job and artifact metadata bind the archive to this exact source.",
+    "Downloaded ZIP size/digest and CRC match official metadata; exact member bytes match this candidate.",
+    "Official write success and following check failure retain their historical statuses.",
+    "Guard precheck and previous admission archives remain byte-exact.",
+    "Root review, independent provenance review and separately authorized admission remain distinct."
+  ]
+}

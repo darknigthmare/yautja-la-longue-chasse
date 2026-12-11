@@ -7,6 +7,7 @@ import { getChromaticMaterialV113, normalizeHunterChromaticsV113,
   type ChromaticChannelV113, type ChromaticMaterialV113 } from "./hunterChromaticsV113.ts";
 import { type PieceColorsV146 } from "./hunterPiecesV146.ts";
 import { hasZoneColorsV148, recolorPlateAutoV148 } from "./hunterPieceZonesV148.ts";
+import { HUNTER_SKIN_ZONE_STATS_V264 } from "./hunterSkinPigmentV264";
 
 export interface NativeHunterColorOptions {
   readonly colors?: PieceColorsV146 | null;
@@ -135,7 +136,8 @@ export function nativeHunterColorCanvasSource(original: HTMLImageElement | HTMLC
       composed = blendNativeHunterMaterialPixels(pixels.data, materialPixels.data, MATERIAL_STRENGTH[options.channel]);
     }
     // Applying pigment last keeps both a selected material and custom colour visible.
-    pixels.data.set(recolorPlateAutoV148(composed, resolved.colors));
+    pixels.data.set(recolorPlateAutoV148(composed, resolved.colors,
+      options.channel === "skin" ? HUNTER_SKIN_ZONE_STATS_V264 : undefined));
     context.putImageData(pixels, 0, 0);
   } catch { return null; }
   const pixels = width * height;

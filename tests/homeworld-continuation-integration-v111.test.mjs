@@ -249,6 +249,7 @@ test('V111 Save11 to13 preserves the genuine V110 campaign and B document while 
   const previous=old.parseSaveImport(JSON.stringify(legacy)).save;assert(previous);
   const migrated=saves.parseSaveImport(JSON.stringify(previous)).save;assert(migrated);
   assert.deepEqual(migrated,{...previous,version:13,
+    planetaryClockV1:{version:1,ownerCreatedAt:owner,elapsedGameMs:0},
     profile:{...previous.profile,acquiredRankIdV166:'young-blood'},
     appearance:{...previous.appearance,chromaticsV113:{...DEFAULT_CHROMATICS_V113}},
     inventory:migratedInventory(previous.inventory),
@@ -272,6 +273,7 @@ test('V111 genuine Save12 carried continuation migrates to13 without changing ei
   const previous=old.parseSaveImport(JSON.stringify(legacy)).save;assert(previous);
   const exact=JSON.stringify(previous),migrated=saves.parseSaveImport(exact);assert.equal(migrated.failure,null);
   assert.deepEqual(migrated.save,{...previous,version:13,
+    planetaryClockV1:{version:1,ownerCreatedAt:owner,elapsedGameMs:0},
     profile:{...previous.profile,acquiredRankIdV166:'young-blood'},
     appearance:{...previous.appearance,chromaticsV113:{...DEFAULT_CHROMATICS_V113}},
     inventory:migratedInventory(previous.inventory),

@@ -1,0 +1,306 @@
+{
+  "checkedDate": "2026-12-10",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "run": {
+    "id": 48582156001,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48582156001",
+    "name": "Life paths V9 — historical memory, prototype investigation and succession",
+    "event": "pull_request",
+    "headBranch": "feature/life-paths-v4-20261210",
+    "headSha": "768d181085e2994785bda3c1940d8f994da8e996",
+    "headTree": "c647b13760979d0723d170a2b45a3eeaa6761084",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "createdAt": "2026-12-10T15:35:03Z",
+    "updatedAt": "2026-12-10T15:54:20Z"
+  },
+  "job": {
+    "id": 149278563045,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48582156001/job/149278563045",
+    "name": "Native bodies, save transactions and chapter assets",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "steps": [
+    {
+      "number": 1,
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 2,
+      "name": "Checkout the source graph and only the required runtime assets",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 3,
+      "name": "Use Node 24 as declared by package.json",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 4,
+      "name": "Install the locked dependency tree without package scripts",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 5,
+      "name": "Check the complete TypeScript source graph",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 6,
+      "name": "Run V3 native bodies, journals and chapter regressions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 7,
+      "name": "Run save ownership, controls and older companion paths",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 8,
+      "name": "Run V4 loyalty, gestures and native death transactions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 9,
+      "name": "Run V5 physical routes, personal trials, interceptions and campaign transactions",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 10,
+      "name": "Run V6 closure, successor slots and preserved inheritance boundaries",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 11,
+      "name": "Verify all twenty apprentices and field guidance boundaries",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 12,
+      "name": "Verify completed-arrival calendar, durable warnings and apprentice memory",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 13,
+      "name": "Verify native historical casualties and the prototype investigation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 14,
+      "name": "Install Chromium from the locked Playwright version",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 15,
+      "name": "Play the twelve childhood sorties in Chromium",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 16,
+      "name": "Exercise the apprentice loyalty dossier in Chromium",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 17,
+      "name": "Play both V5 routes in all twelve childhood sorties",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 18,
+      "name": "Play the native Enforcer interception on desktop and touch",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 19,
+      "name": "Exercise the personal trial archive ceremony in Chromium",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 20,
+      "name": "Verify the twenty apprentice rigs in three poses and both mask states",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 21,
+      "name": "Review and confirm an heir through the actual campaign menu",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 22,
+      "name": "Verify field guidance on desktop and touch",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 23,
+      "name": "Inspect the native life dossier and memorial on desktop and touch",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 24,
+      "name": "Play the prototype investigation with keyboard, touch and interrupted writes",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 25,
+      "name": "Verify and fully decode the six original clan grounds",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 26,
+      "name": "Preserve qualification results",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 51,
+      "name": "Post Use Node 24 as declared by package.json",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 52,
+      "name": "Post Checkout the source graph and only the required runtime assets",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "number": 53,
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "summary": {
+    "steps": 29,
+    "successfulSteps": 29,
+    "failedSteps": 0,
+    "skippedSteps": 0
+  },
+  "typeScript": {
+    "stepNumber": 5,
+    "status": "success",
+    "command": "npx tsc --noEmit --incremental false",
+    "nodeOptions": "--max-old-space-size=4096",
+    "logStartsAt": "2026-12-10T15:40:16.9895793Z",
+    "nextStepLogStartsAt": "2026-12-10T15:42:01.3474870Z",
+    "diagnosticLines": 0
+  },
+  "v9Suites": [
+    {
+      "path": "tests/chronology-deceased-v9.test.mjs",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 8059.459701
+    },
+    {
+      "path": "tests/warp-prototype-lead-v9.test.mjs",
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 401.259221
+    },
+    {
+      "path": "tests/warp-prototype-wiring-v9.test.mjs",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 677.475902
+    },
+    {
+      "path": "tests/warp-prototype-campaign-v9.test.mjs",
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 19991.289176
+    }
+  ],
+  "prototypeBrowser": {
+    "stepNumber": 24,
+    "status": "success",
+    "command": "node scripts/qa-warp-prototype-v9.mjs",
+    "reportedResult": {
+      "status": "passed",
+      "checks": 45,
+      "captures": 4
+    }
+  },
+  "artifacts": [
+    {
+      "id": 16424245933,
+      "name": "life-paths-v9-qualification",
+      "sizeInBytes": 83307518,
+      "digest": "sha256:67d4734fa6b81e2a3a9d58fd9871c81f0943cc933b6605886e3c23fdf13582a0",
+      "expiredAtRead": false,
+      "createdAt": "2026-12-10T15:54:11Z",
+      "expiresAt": "2026-12-24T15:54:07Z",
+      "downloaded": false
+    }
+  ],
+  "sources": {
+    "runMetadata": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48582156001",
+    "jobs": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/actions/runs/48582156001/jobs",
+    "jobSteps": "GitHub connector fetch_workflow_job_steps job_id=149278563045",
+    "jobLogs": "GitHub connector fetch_workflow_job_logs job_id=149278563045",
+    "jobLogCharacters": 404034,
+    "jobLogLines": 5491,
+    "rawJobLogTemporaryPath": "/tmp/v10-integration/v9-job-149278563045.log",
+    "selectedExcerpts": "v9-ci-success-excerpts.log",
+    "decodedJobLogUtf8Bytes": 407137,
+    "decodedJobLogSha256": "933ad2983a88e55938e25aa6f50f1e7d5645f67a0e5f02f8252228d9c4b53e17",
+    "selectedExcerptsSha256": "ec3721266f2427e38c6e5c797847c81a6e5642705bff683648cd65a5afb42185"
+  },
+  "limits": [
+    "Evidence applies to V9 head 768d181085e2994785bda3c1940d8f994da8e996, not to future V10 code.",
+    "The 83 MB artifact was listed but not downloaded or visually reviewed here.",
+    "V9 campaign tests include one explicitly limited Reserve projection, not a complete native Elite-plus-Adjutant Reserve playthrough.",
+    "TypeScript timing boundaries come from job log timestamps, not an exposed per-step duration."
+  ],
+  "localBaseline": {
+    "commit": "768d181085e2994785bda3c1940d8f994da8e996",
+    "tree": "c647b13760979d0723d170a2b45a3eeaa6761084"
+  },
+  "testedCheckout": {
+    "ref": "refs/remotes/pull/315/merge",
+    "commit": "addc6a3f4865b4abaa38b0defe31ef4d770af0a7",
+    "tree": "c647b13760979d0723d170a2b45a3eeaa6761084",
+    "parents": [
+      "47e43fe35612d761af98f25980b3b424db43290c",
+      "768d181085e2994785bda3c1940d8f994da8e996"
+    ],
+    "treeEqualsPublishedV9Head": true,
+    "source": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/git/commits/addc6a3f4865b4abaa38b0defe31ef4d770af0a7"
+  }
+}

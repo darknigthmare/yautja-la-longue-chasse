@@ -1,3 +1,4 @@
+import { attachGameClientPlanetaryWriteV1 } from './helpers/game-client-planetary-write-v1.mjs';
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFile} from "node:fs/promises";
@@ -22,6 +23,8 @@ const api=await import("data:text/javascript;base64,"+Buffer.from(compiled.outpu
 const source=await readFile(new URL("../app/game/GameClient.tsx",import.meta.url),"utf8");
 const ast=ts.createSourceFile("GameClient.tsx",source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
 function callback(name,bindings) {
+  attachGameClientPlanetaryWriteV1(bindings);
+
   let declaration;
   function visit(node){if((ts.isVariableDeclaration(node)&&ts.isIdentifier(node.name)&&node.name.text===name)||
     (ts.isFunctionDeclaration(node)&&node.name?.text===name))declaration=node;ts.forEachChild(node,visit);}

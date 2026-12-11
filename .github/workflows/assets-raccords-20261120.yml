@@ -245,6 +245,7 @@ jobs:
             /public/game/interface/v200/actions/partir.webp
             /production/CUSTOMISATION_INTEGRATION_20261203.inputs.json
             /production/RUNTIME_REPLACEMENTS_20261203.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

@@ -1,0 +1,34 @@
+{
+  "baseRef": "HEAD",
+  "base": "7f7c6b76bdf4554be04779d9360c9ca4f11fd86d",
+  "head": "7f7c6b76bdf4554be04779d9360c9ca4f11fd86d",
+  "targets": [
+    "app/game/AnatomyTrophyGlyphV282.tsx",
+    "app/game/ConservationSpecimenV271.tsx",
+    "app/game/HuntCanvas.tsx",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+    "app/game/systems/huntTrophySpriteArtV284.ts",
+    "app/game/systems/huntTrophySpriteDataV284.ts"
+  ],
+  "sourceSha256": {
+    "app/game/AnatomyTrophyGlyphV282.tsx": "9e1ef2625fdb3be78c938f6061eb6772cd9e6c33f925f4f8e54eac77f9b78924",
+    "app/game/ConservationSpecimenV271.tsx": "d543cb633070452dabc3feacf6f5e81a0d4a18cef96f92c781ed88b9968a3962",
+    "app/game/HuntCanvas.tsx": "ffd342daf44a32db88edfa8e9fd9155ccee9f971211bcc381723e6053b164206",
+    "app/game/systems/huntCorpseSourceWorkPointsV284.ts": "430342c47bd8ac850cc9feb7b17ac8db524e14354711c7fda2264dda5ebc7357",
+    "app/game/systems/huntTrophySpriteArtV284.ts": "5a5ca3be32c79b1551d8678e0010c56173412fb810fbce5a0529ff1ac1ad7b46",
+    "app/game/systems/huntTrophySpriteDataV284.ts": "031381842900d7f04fe63e7aaeb9ef2fe168387ba426530d8db213434e0edcd6"
+  },
+  "workers": [
+    {
+      "id": "remaining",
+      "targets": [
+        "app/game/AnatomyTrophyGlyphV282.tsx",
+        "app/game/ConservationSpecimenV271.tsx",
+        "app/game/HuntCanvas.tsx",
+        "app/game/systems/huntCorpseSourceWorkPointsV284.ts",
+        "app/game/systems/huntTrophySpriteArtV284.ts",
+        "app/game/systems/huntTrophySpriteDataV284.ts"
+      ]
+    }
+  ]
+}

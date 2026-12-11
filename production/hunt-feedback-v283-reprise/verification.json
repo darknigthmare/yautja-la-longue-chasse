@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "dateParis": "2026-12-11",
+  "status": "PASS",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "pullRequest": 317,
+  "baseCommit": "f8e21b0206c604a9e4165e7f98dea7a1080e1186",
+  "branch": "feat/hunt-anatomy-victory-v282-20261210",
+  "scope": "V283 reprise: source continuity, articulated suspended carcasses, measured missing-image fallback and real jungle checkpoints. Executed locally before this increment commit; source hashes identify the tested code.",
+  "versions": {
+    "node": "v24.24.0",
+    "typescript": "5.9.3",
+    "esbuild": "0.28.1",
+    "eslint": "9.39.4"
+  },
+  "commands": {
+    "tests": "GOMAXPROCS=2 node --test --test-reporter=tap --test-concurrency=1 tests/hunt-corpse-source-masks-v282.test.mjs tests/hunt-corpse-source-fragments-v283.test.mjs tests/hunt-corpse-source-fallback-v283.test.mjs tests/hunt-suspended-source-v283.test.mjs tests/hunt-rite-checkpoint-v283.test.mjs tests/hunt-fieldwork-presentation-v281.test.mjs tests/hunt-fieldwork-presentation-v282.test.mjs tests/hunt-anatomy-native-v282.test.mjs tests/hunt-shared-anatomy-stock-v282.test.mjs tests/hunt-trophy-floor-v282.test.mjs tests/hunt-ritual-visibility-v277.test.mjs tests/hunt-suspension-presentation-v271.test.mjs tests/hunt-suspension-motion-v273.test.mjs tests/hunt-suspension-timing-v279.test.mjs tests/hunt-carcass-carry-native-v278.test.mjs tests/hunt-carcass-carry-presentation-v278.test.mjs tests/hunt-trophy-cue-v279.test.mjs tests/hunt-rite-methods-v281.test.mjs tests/metroidvania-pilot.test.mjs tests/metroidvania-pilot-physics.test.mjs",
+    "typecheck": "YAUTJA_FEEDBACK_BASE_REF=HEAD YAUTJA_FEEDBACK_CHECKS_OUTPUT=production/hunt-feedback-v283-reprise/typecheck node --max-old-space-size=3072 scripts/check-hunt-feedback-v270.mjs",
+    "lintRuntime": "node node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/HuntCanvas.tsx app/game/systems/huntCorpseSourceMasksV282.ts app/game/systems/huntCorpseSourceFallbackV283.ts app/game/systems/huntCorpseSourceFragmentsV283.ts app/game/systems/huntSuspendedSourceV283.ts app/game/systems/huntFieldworkPresentationV281.ts app/game/systems/huntRitualPresentationV270.ts app/game/systems/metroidvaniaPilot.ts tests/hunt-corpse-source-fragments-v283.test.mjs tests/hunt-corpse-source-fallback-v283.test.mjs tests/hunt-suspended-source-v283.test.mjs tests/hunt-rite-checkpoint-v283.test.mjs scripts/qa-hunt-source-raster-v283.mjs scripts/qa-hunt-suspended-source-v283.mjs",
+    "lintBrowser": "node node_modules/eslint/bin/eslint.js --max-warnings=0 scripts/qa-hunt-source-continuity-v283.mjs tests/browser/hunt-source-continuity-v283.fixture.jsx",
+    "sourceRaster": "node scripts/qa-hunt-source-raster-v283.mjs production/hunt-feedback-v283-reprise/source-raster.json",
+    "suspensionNative": "node --experimental-strip-types scripts/qa-hunt-suspended-source-v283.mjs",
+    "browser": "HUNT_SOURCE_QA_OUTPUT=production/hunt-feedback-v283-reprise/browser node scripts/qa-hunt-source-continuity-v283.mjs",
+    "diffWhitespace": "git diff --check"
+  },
+  "exitCodes": {
+    "tests": 0,
+    "typecheck": 0,
+    "lintRuntime": 0,
+    "lintBrowser": 0,
+    "sourceRaster": 0,
+    "suspensionNative": 0,
+    "browser": 0,
+    "diffWhitespace": 0
+  },
+  "tests": {
+    "files": [
+      "tests/hunt-corpse-source-masks-v282.test.mjs",
+      "tests/hunt-corpse-source-fragments-v283.test.mjs",
+      "tests/hunt-corpse-source-fallback-v283.test.mjs",
+      "tests/hunt-suspended-source-v283.test.mjs",
+      "tests/hunt-rite-checkpoint-v283.test.mjs",
+      "tests/hunt-fieldwork-presentation-v281.test.mjs",
+      "tests/hunt-fieldwork-presentation-v282.test.mjs",
+      "tests/hunt-anatomy-native-v282.test.mjs",
+      "tests/hunt-shared-anatomy-stock-v282.test.mjs",
+      "tests/hunt-trophy-floor-v282.test.mjs",
+      "tests/hunt-ritual-visibility-v277.test.mjs",
+      "tests/hunt-suspension-presentation-v271.test.mjs",
+      "tests/hunt-suspension-motion-v273.test.mjs",
+      "tests/hunt-suspension-timing-v279.test.mjs",
+      "tests/hunt-carcass-carry-native-v278.test.mjs",
+      "tests/hunt-carcass-carry-presentation-v278.test.mjs",
+      "tests/hunt-trophy-cue-v279.test.mjs",
+      "tests/hunt-rite-methods-v281.test.mjs",
+      "tests/metroidvania-pilot.test.mjs",
+      "tests/metroidvania-pilot-physics.test.mjs"
+    ],
+    "counts": {
+      "tests": 154,
+      "pass": 154,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "log": "checks/tests.tap"
+  },
+  "typecheck": {
+    "targets": [
+      "app/game/HuntCanvas.tsx",
+      "app/game/systems/huntCorpseSourceFallbackV283.ts",
+      "app/game/systems/huntCorpseSourceFragmentsV283.ts",
+      "app/game/systems/huntCorpseSourceMasksV282.ts",
+      "app/game/systems/huntFieldworkPresentationV281.ts",
+      "app/game/systems/huntRitualPresentationV270.ts",
+      "app/game/systems/huntSuspendedSourceV283.ts",
+      "app/game/systems/metroidvaniaPilot.ts"
+    ],
+    "loadedSources": 1121,
+    "diagnostics": [],
+    "changedDuringCheck": [],
+    "uncheckedTargets": [],
+    "report": "typecheck/typescript-details.json"
+  },
+  "eslint": {
+    "runtimeAndTests": [
+      "app/game/HuntCanvas.tsx",
+      "app/game/systems/huntCorpseSourceMasksV282.ts",
+      "app/game/systems/huntCorpseSourceFallbackV283.ts",
+      "app/game/systems/huntCorpseSourceFragmentsV283.ts",
+      "app/game/systems/huntSuspendedSourceV283.ts",
+      "app/game/systems/huntFieldworkPresentationV281.ts",
+      "app/game/systems/huntRitualPresentationV270.ts",
+      "app/game/systems/metroidvaniaPilot.ts",
+      "tests/hunt-corpse-source-fragments-v283.test.mjs",
+      "tests/hunt-corpse-source-fallback-v283.test.mjs",
+      "tests/hunt-suspended-source-v283.test.mjs",
+      "tests/hunt-rite-checkpoint-v283.test.mjs",
+      "scripts/qa-hunt-source-raster-v283.mjs",
+      "scripts/qa-hunt-suspended-source-v283.mjs"
+    ],
+    "browserDriver": [
+      "scripts/qa-hunt-source-continuity-v283.mjs",
+      "tests/browser/hunt-source-continuity-v283.fixture.jsx"
+    ],
+    "fileCount": 16,
+    "exitCodes": [
+      0,
+      0
+    ]
+  },
+  "sourceRaster": {
+    "passed": 8,
+    "exactInteriorPixels": 4172,
+    "report": "source-raster.json"
+  },
+  "sourceFallback": {
+    "species": 5,
+    "alphaThreshold": 24,
+    "disjointRectangles": 704,
+    "exactCoveredPixels": 40316,
+    "test": "tests/hunt-corpse-source-fallback-v283.test.mjs"
+  },
+  "nativeSuspension": {
+    "poses": 15,
+    "assets": 5,
+    "report": "suspension-native/report.json"
+  },
+  "browser": {
+    "status": "pass",
+    "chromium": "158.0.8127.0",
+    "png": 9,
+    "views": 54,
+    "checks": 21,
+    "sourceFiles": 875,
+    "verifiedTextures": 58,
+    "sourcesUnchangedDuringRun": true,
+    "errors": [],
+    "report": "browser/report.json"
+  },
+  "changedProductionSourceSha256": {
+    "app/game/HuntCanvas.tsx": "53880eff7801fe3e201b059203667f2145b1ff010252a934f22320a57321d62d",
+    "app/game/systems/huntCorpseSourceFallbackV283.ts": "681d2612f01c3b241ff2b6e71e237a5fb9f01532d97dc105d12f41f57673e3df",
+    "app/game/systems/huntCorpseSourceFragmentsV283.ts": "a2095d0ae873d6e4120ad200a6f5af56bb36af64a39d1429e4a3d824714f9fd1",
+    "app/game/systems/huntCorpseSourceMasksV282.ts": "08acf1bc4fbefc468c6725a599bc8d937e4802d828688644589c6004c11640df",
+    "app/game/systems/huntFieldworkPresentationV281.ts": "02596be590cc36d9eedad2f994a3fbe54d34638c2c91e02706993e84c3751c44",
+    "app/game/systems/huntRitualPresentationV270.ts": "2546939ce56934f4cf0fd1f5f058f17ff8b2dbda58859fe96417b4e430f1eea1",
+    "app/game/systems/huntSuspendedSourceV283.ts": "635afdcd97d71948fe1a86a99b36bd55e49757958817a946e4acbb8075866895",
+    "app/game/systems/metroidvaniaPilot.ts": "a6c8d1157217d254e1b8bfeaf4de791d03eb33117605f6ddb9413ba6ab92ee8a"
+  },
+  "testAndDriverSha256": {
+    "tests/hunt-corpse-source-masks-v282.test.mjs": "43d5c6b635a7e1cf6909e2c02de5262551db4c30673014f3479ca5235df0da41",
+    "tests/hunt-corpse-source-fragments-v283.test.mjs": "0a6feb3f0af82d695344d98d16808777bba11e813921a2a23010da1df73f9605",
+    "tests/hunt-corpse-source-fallback-v283.test.mjs": "69630088be4a19b98d677db12ef918479e3bd0341185e364611752d1a3e06444",
+    "tests/hunt-suspended-source-v283.test.mjs": "1a82fbf1b8a2146cf44cc72a2e9ef1f1b482f2379196999f40c66f1e7a2f056f",
+    "tests/hunt-rite-checkpoint-v283.test.mjs": "14b847a1081cfd395dfaa70d6ae1d373fc597f1b3b828abec736c9993076c023",
+    "tests/hunt-fieldwork-presentation-v281.test.mjs": "b7c6859f544bf8a3847d26cc2f163cf6b4e4c5bd92d27d253a4c199ce100691d",
+    "tests/hunt-fieldwork-presentation-v282.test.mjs": "c14db072e279c70816c646bf49d0b41b3e0a90a2798b88c1dcaab93a5b264c51",
+    "tests/hunt-anatomy-native-v282.test.mjs": "b27196b1a51e51b9fb49b8ee62bd6f5a7f9d9ae17c4082218ac6d826afcdd0fa",
+    "tests/hunt-shared-anatomy-stock-v282.test.mjs": "4add8c78536ab713674bc6b75373bb634579b24ae77f041787e5f98f9f891f1c",
+    "tests/hunt-trophy-floor-v282.test.mjs": "55b516b02538ee51d82815a35e96102b3451ddac30128bb925a73f84397502cd",
+    "tests/hunt-ritual-visibility-v277.test.mjs": "af4bfb23d48e0c87eb23c34a1111ae35ce7fca7fd9ba180c3a494c8e22335973",
+    "tests/hunt-suspension-presentation-v271.test.mjs": "8cf372af5b78a18d4dbe7baf36cb8e9ed1d31cf72e04b6dc28d237cdacb9bb2e",
+    "tests/hunt-suspension-motion-v273.test.mjs": "25e3169e48119a853c3a485787c701ab590f813ccb4d71cd4e33f014a530ac6e",
+    "tests/hunt-suspension-timing-v279.test.mjs": "ee5a33f0e3c8771e469006836181e476671b9d222bba305ed063e78aa74149ba",
+    "tests/hunt-carcass-carry-native-v278.test.mjs": "3efaa53987290c05ef2cb76d219198c9a1c24b541e6f713014bab5982cbb2c71",
+    "tests/hunt-carcass-carry-presentation-v278.test.mjs": "b870d4fd30d2462291b7c8278f3e2ef8e9c9022dd4b88991e37a5ce1507cc89f",
+    "tests/hunt-trophy-cue-v279.test.mjs": "6f98fd5600c27856483ca1d4aae1d987bdf81293bb3a7c041de17e168b3f008b",
+    "tests/hunt-rite-methods-v281.test.mjs": "e8917273a61a86bafa7337137dc7bc36ed936c9591dc69765a2fa3618ecd3fa6",
+    "tests/metroidvania-pilot.test.mjs": "7f217f7b69c9afc7b3709f1e9524897e064f8750360f59367f8feb02bc696993",
+    "tests/metroidvania-pilot-physics.test.mjs": "634f885661a1929b0b84d036275e293a7ceba00bc290401ece27c44178279ae4",
+    "scripts/qa-hunt-source-continuity-v283.mjs": "1b67bdafa038cc5c0598483a4986273e1e3893c44cc278bda552d78027364d14",
+    "tests/browser/hunt-source-continuity-v283.fixture.jsx": "be1780dbfe02c63d91dfccb2f20b46d7cf45be0e16120bff4f3cbd4584036e9b",
+    "scripts/qa-hunt-source-raster-v283.mjs": "9cb0f8367a7c434d6ed7064a98ddc1c520d31f8cfeb39902bc93347acfbd125c",
+    "scripts/qa-hunt-suspended-source-v283.mjs": "fc884e67fbd48df2672cfea144641f182ea67c32e2ec6dbeba5b804af87579dd"
+  },
+  "artifactIndex": {
+    "README.md": {
+      "bytes": 9045,
+      "sha256": "764fd55ca5eceaca5ef665827394a6bc1a4b4c1f7839ea47a72062f96a40e72b"
+    },
+    "browser/01-marine-cut-held-victory.png": {
+      "bytes": 254614,
+      "sha256": "7313ab3be0fe09a5f7ae95d794d53d936b6fe610ddcec66ee15431d9dd337d0c"
+    },
+    "browser/02-synthetic-cut-held-victory.png": {
+      "bytes": 277437,
+      "sha256": "7c7edb19b0e622169d6ab5f9d9b400d9682d2efbf56bd0fa988410c63fefb47d"
+    },
+    "browser/03-drone-cut-held-victory.png": {
+      "bytes": 250426,
+      "sha256": "698b6b277d735b80c50e83e3a9ae66bc92f2a9d425c130c4a5c25f2c31d31fe1"
+    },
+    "browser/04-badblood-cut-held-victory.png": {
+      "bytes": 247573,
+      "sha256": "4d2f179bb0d26e5a027da7a5e82f76a781399e5c0db07d90110b6a1ad4309447"
+    },
+    "browser/05-marine-raw-flayed-suspension.png": {
+      "bytes": 279956,
+      "sha256": "378a6df5db4562219486280e2381c58745834eccf4a8105eac75232abf730a4a"
+    },
+    "browser/06-synthetic-hellhound-suspension.png": {
+      "bytes": 337968,
+      "sha256": "662be8c003d91d8e0e3a0a556b2d648a5e73bf6400bf5a8359187d345e76dd86"
+    },
+    "browser/07-reduced-motion-native.png": {
+      "bytes": 140239,
+      "sha256": "5e4eac2ffde983994d37731cf4b2ad7d6705da9c03dd9a41067285dea1702453"
+    },
+    "browser/08-pause-native-loop-stability.png": {
+      "bytes": 176870,
+      "sha256": "01197cd552c67abd0b0d3b2c9a13e1221172998e640d8ab0828dd4b8e0d47223"
+    },
+    "browser/09-missing-rejected-source-fallback.png": {
+      "bytes": 235155,
+      "sha256": "c898c7eb881bd820ffdd3ef87ef8cee75108efee74b3d6577f4a3db8ad080366"
+    },
+    "browser/report.json": {
+      "bytes": 375930,
+      "sha256": "b355b7d1ece531589b22b19b36cda8c3ea345a5d0df76475e39c60bee6374633"
+    },
+    "checks/eslint.log": {
+      "bytes": 164,
+      "sha256": "feed2b3d06c48152fa51f2aa1973acd099a0406756969b665d046476189386ba"
+    },
+    "checks/source-raster.log": {
+      "bytes": 2556,
+      "sha256": "01ae170d5f7f0f1b48c87d4c520a584cb691aa4cc253bce396bcb13cda51d65c"
+    },
+    "checks/suspension-native.log": {
+      "bytes": 216,
+      "sha256": "015d1805cf45bb0434f3832b07bdbe2a3d7eb523a385008a658d033998ec0b3a"
+    },
+    "checks/tests.tap": {
+      "bytes": 39819,
+      "sha256": "acebbbf6c8a4fa7efd5892bcc4e29149ebde93398bda4aa73711708bb228e56d"
+    },
+    "checks/typecheck.log": {
+      "bytes": 1383,
+      "sha256": "5264024f8540bc04c7adbc539d982a7a4d0384ece59cda45508c587e39dc1786"
+    },
+    "source-raster.json": {
+      "bytes": 2556,
+      "sha256": "01ae170d5f7f0f1b48c87d4c520a584cb691aa4cc253bce396bcb13cda51d65c"
+    },
+    "suspension-native/report.json": {
+      "bytes": 16010,
+      "sha256": "813b40382c006733cee2edcd1be5dff4b3c03f631f5bc56ba6765d0d825a4cde"
+    },
+    "suspension-native/source-carcasses.png": {
+      "bytes": 272609,
+      "sha256": "402b8778c4ccffdd15e6b4342904a3a8c17d543457cc8f0bfdb2c4b5b2dd5f92"
+    },
+    "typecheck/typescript-details.json": {
+      "bytes": 5361,
+      "sha256": "488caf4ea1de4c1fcad458a4b1b6ea3c91414b1881bb419e0b32e562d7856b15"
+    },
+    "typecheck/typescript-targets.json": {
+      "bytes": 2046,
+      "sha256": "c430986cfcbb37d713df7ce630b8635f7519a7601f5fbfc0b3f8a083be7e0807"
+    },
+    "typecheck/typescript-worker-remaining.json": {
+      "bytes": 63080,
+      "sha256": "a76c3738b68fbe0d005213ad2072b46e37f5859ac04b5ee8a3bcbe2a484a8e56"
+    }
+  },
+  "limits": [
+    "No full Next production build or global TypeScript success claimed.",
+    "Remote CI not included in local PASS.",
+    "Controlled native gameplay scenes, not a fully played campaign or an audible review.",
+    "Existing flattened source art; no new sprite pack or complete 1:1 artistic approval.",
+    "Unregistered species, hidden pixels and unmeasured tiny removals require additional art."
+  ],
+  "diagnosticNotes": [
+    "An initial visual-driver assertion used nominal IK equality before separation; corrected to the native blade reach contract.",
+    "A driver draw-count assumption was corrected for native facial composition replacing the separate head draw without removing the bank image.",
+    "Old V283 local commit IDs and historical test counts are not used as evidence for this increment."
+  ]
+}

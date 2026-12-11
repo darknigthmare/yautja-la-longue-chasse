@@ -1,0 +1,214 @@
+{
+  "repository_full_name": "darknigthmare/yautja-la-longue-chasse",
+  "base": "ea096803dab2b37b32d1e30ba968820dd75714da",
+  "head": "70d8f6f58d964b885b858bd61bc6a830b9ae7904",
+  "status": "ahead",
+  "ahead_by": 1,
+  "behind_by": 0,
+  "total_commits": 1,
+  "too_large": null,
+  "base_commit": {
+    "sha": "ea096803dab2b37b32d1e30ba968820dd75714da",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/commits/ea096803dab2b37b32d1e30ba968820dd75714da",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/ea096803dab2b37b32d1e30ba968820dd75714da"
+  },
+  "merge_base_commit": {
+    "sha": "ea096803dab2b37b32d1e30ba968820dd75714da",
+    "url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/commits/ea096803dab2b37b32d1e30ba968820dd75714da",
+    "html_url": "https://github.com/darknigthmare/yautja-la-longue-chasse/commit/ea096803dab2b37b32d1e30ba968820dd75714da"
+  },
+  "files": [
+    {
+      "filename": "app/game/systems/planetaryExpeditionV2.ts",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 10,
+      "changes": 23,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/ART_REGIONS_V2.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/README.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/SUIVI_IMPLEMENTATION.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/art-verification/v2/expedition-ui/02-installation-native.png",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/art-verification/v2/expedition-ui/04-camp-retrouve-terrain.png",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/art-verification/v2/expedition-ui/05-camp-repris.png",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/art-verification/v2/expedition-ui/06-interieur-natif.png",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/art-verification/v2/expedition-ui/07-interieur-repris.png",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/art-verification/v2/expedition-ui/report.json",
+      "status": "modified",
+      "additions": 608,
+      "deletions": 726,
+      "changes": 1334,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/art-verification/v2/expedition-ui/ui-s2-browser-interrupted.json",
+      "status": "added",
+      "additions": 1154,
+      "deletions": 0,
+      "changes": 1154,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/catalogue-regions-v2.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/native-scene-validation-v2.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/v2/ci/source-ea096803-diagnostics.json",
+      "status": "added",
+      "additions": 28,
+      "deletions": 0,
+      "changes": 28,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/v2/ci/source-ea096803-typecheck.log.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/v2/ci/type-fix/domain-equivalence-480.json",
+      "status": "added",
+      "additions": 16,
+      "deletions": 0,
+      "changes": 16,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/v2/ci/type-fix/planetary-domain-ci-type-fix-lint.log.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/v2/ci/type-fix/planetary-domain-ci-type-fix.log.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/v2/ci/type-fix/planetary-native-regions-v2-ci-type-fix-tap.log.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/v2/ci/type-fix/planetary-native-regions-v2-ci-type-fix.log.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/v2/ci/type-fix/planetary-native-v1-ci-type-fix.log.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/v2/ci/type-fix/planetary-type-fix-equivalence.log.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/campagne/planetes-vivantes-20261210/validation-v2.json",
+      "status": "modified",
+      "additions": 61,
+      "deletions": 4,
+      "changes": 65,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/qa-planetary-expedition-browser-v2.mjs",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 2,
+      "changes": 5,
+      "previous_filename": null
+    }
+  ]
+}

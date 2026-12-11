@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="40 worlds expose 120 distinct regions and 240 validated physical approaches, with exterior return from 40 roofed interiors" time="0.514721" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<testcase name="historical hunts, orbital bodies and unknown regions cannot become regional expeditions" time="0.000350" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<testcase name="an active V1 keeps its exact scene and checkpoint contract; only a closed V1 journal migrates, without retroactive kits" time="0.001320" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<testcase name="regions unlock only after an extracted predecessor, and caches are credited once per region across both approaches" time="0.005877" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<testcase name="a duplicate departure retains exactly one kit reservation, immutable lighting and scene fingerprint" time="0.007945" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<testcase name="an unused reserved kit returns on failure; an observed installation survives failure and serves a later insertion" time="0.010165" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<testcase name="three region caches can establish exactly three camps, without producing a fourth kit on repeat visits" time="0.015276" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<testcase name="regional native envelopes reject missing, foreign and cross-region ownership while preserving partial hold observations" time="0.005379" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<testcase name="save successor guard reproduces actual begin, checkpoint and settle operations and rejects forged idle grants or regressions" time="0.009174" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<testcase name="success requires all observations, paired interior return and actual extraction; no honor, money, trophy or legacy hunt is granted" time="0.007097" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<testcase name="malformed, future, foreign, cyclic, accessor and overdrawn journals are refused without mutating the caller" time="0.000798" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<testcase name="bounded receipts remain replay-safe and fractional elapsed time remains acceptable to the exact writer" time="0.180696" classname="test" file="/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/planetary-regions-v2.test.mjs"/>
+	<!-- tests 12 -->
+	<!-- suites 0 -->
+	<!-- pass 12 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 873.865622 -->
+</testsuites>

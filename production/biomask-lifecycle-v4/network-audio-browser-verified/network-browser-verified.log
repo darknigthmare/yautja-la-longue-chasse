@@ -1,0 +1,21 @@
+Compiled actual client (10877065 bytes, 983 source hashes)
+Loaded hub b
+Opening actual test island
+Native resources served: 41
+Native local client b ready
+Native resources served: 85
+PASS Two actual production clients exchange exact physical identity
+PASS Confirmed source pause preserves the disconnected gesture and extinguishes remote electronics
+PASS Remote disconnection starts real native WebAudio through GameAudio; source pause releases the voices
+PASS Browser O completes the other player’s native gesture while the owner remains paused
+PASS One fixed native ground object reuses one remote painter without a duplicate in the body
+PASS A declared bounded position trace over the real client leaves the ground contact and pixels fixed
+Opening actual test island
+PASS A newly joined browser receives the retained ground mask baseline
+PASS Owner departure disposes the private ground texture and remote native painter
+PASS A new owner session retains, recovers and equips its own saved piece with real Isles transitions
+PASS Declared head contacts replicate breakage; the observer’s real recovery command cannot take the owner’s piece
+PASS Pause/resume replays no old physical audio and the emitted stream excludes private HUD boot/failure
+PASS The remote ground pixels exactly match the owner painter; pure copies preserve body, live optics and later face/clock output
+PASS The browser campaign fixture stays unchanged throughout this read-only remote replication
+{"status":"PASS","checks":13,"captures":7,"output":"/workspace/scratch/7aeaad1ce35c/yautja-mask-lifecycle/production/biomask-lifecycle-v4/network-audio-browser-verified"}

@@ -1,0 +1,114 @@
+{
+  "reviewedAtUTC": "2026-12-11T01:36:16.884564+00:00",
+  "sourceCommit": "71c55f15722b0b7cad3264535c14950b07da59b7",
+  "sourceTree": "45f00106207b23f384ea1de4e2d4bd805da64ca5",
+  "runId": 48688656435,
+  "jobId": 149658046979,
+  "jobConclusion": "success",
+  "jobUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48688656435/job/149658046979",
+  "typecheck": "success",
+  "strictLint": "success",
+  "pngAlphaWebpAudit": "success",
+  "regressions": {
+    "tests": [
+      522
+    ],
+    "pass": [
+      522
+    ],
+    "fail": [
+      0
+    ],
+    "cancelled": [
+      0
+    ],
+    "skipped": [
+      0
+    ],
+    "todo": [
+      0
+    ]
+  },
+  "browser": {
+    "runtime": "actual desktop GameClient via Vite",
+    "headed": true,
+    "sourceCommit": "71c55f15722b0b7cad3264535c14950b07da59b7",
+    "checkoutCommit": "71c55f15722b0b7cad3264535c14950b07da59b7",
+    "workingTreeDirty": false,
+    "assetGateRequired": true,
+    "passed": true,
+    "checks": 32,
+    "failedChecks": [],
+    "errors": [],
+    "missingAssets": [],
+    "observedAssetCount": 238,
+    "screenshots": 29,
+    "startedAt": "2026-12-11T01:26:40.199Z",
+    "finishedAt": "2026-12-11T01:32:41.955Z"
+  },
+  "fixtureChange": {
+    "path": "tests/fixtures/wolf-arrival-browser-assets.json",
+    "beforeCount": 390,
+    "afterCount": 391,
+    "uniqueCount": 391,
+    "added": [
+      "public/game/planetary-v1/planetary-new-worlds-a-v1.png"
+    ],
+    "removed": [],
+    "addedAssetsObserved": [
+      "public/game/planetary-v1/planetary-new-worlds-a-v1.png"
+    ]
+  },
+  "unchangedObjectsComparedWithE50": {
+    "app": {
+      "before": "12ddd4dc0f8e8982f97bebbc3c972cbd31496f21",
+      "after": "12ddd4dc0f8e8982f97bebbc3c972cbd31496f21"
+    },
+    "docs/qa/current-integration-20261208/runtime-inputs.json": {
+      "before": "cc44e4a183ed6c354832aae5a792620034b7c845",
+      "after": "cc44e4a183ed6c354832aae5a792620034b7c845"
+    },
+    "scripts/qa-wolf-arrival-browser.mjs": {
+      "before": "46b31564d1f72f5c4868dcbf97a487acc10b85b4",
+      "after": "46b31564d1f72f5c4868dcbf97a487acc10b85b4"
+    },
+    ".github/workflows/wolf-castle-arrival.yml": {
+      "before": "061fdbfeea73f2a2f4ad63b00d4da911c2b25c93",
+      "after": "061fdbfeea73f2a2f4ad63b00d4da911c2b25c93"
+    },
+    "public/game/planetary-v1/planetary-new-worlds-a-v1.png": {
+      "before": "6a9a7a4585352972c7f540f200715084ae389f11",
+      "after": "6a9a7a4585352972c7f540f200715084ae389f11"
+    }
+  },
+  "artifact": {
+    "id": 16476651003,
+    "name": "wolf-arrival-browser-c78471608e573e262942cd754d01067768e2d5dd",
+    "bytes": 17731368,
+    "sha256": "014cd30cbd3114bfc88070b1a894c49e1e4701334bcb27a05c1458e480d1f891",
+    "matchesGitHubDigest": true,
+    "zipCrcFailure": null,
+    "members": 31,
+    "selectedTextMembers": [
+      {
+        "path": "observed-assets.json",
+        "bytes": 17217,
+        "sha256": "c7fb33119a73f5842adf454d2652a2c529913b893036f1f060610133616e0d82"
+      },
+      {
+        "path": "report.json",
+        "bytes": 115754,
+        "sha256": "ec63b289c8fa2ebeaf01fd50ddaafcc1a6c63a64650445016dd76db321f7449f"
+      }
+    ],
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48688656435/artifacts/16476651003"
+  },
+  "compactLogReviewMatchesFinalReport": true,
+  "limits": [
+    "This workflow exercises the real desktop GameClient through Vite, not a Next production build. The separate Next build/browser proof remains attached to e50e7439.",
+    "391 files were selected for checkout; 238 game assets were observed by this browser route. These counts are not interchangeable.",
+    "522 regression tests and 32 browser checks are reported separately, without adding overlapping previous runs.",
+    "No human artistic 1:1 or performance approval is claimed.",
+    "The failed local attempt before its first browser check remains a separate unsuccessful record; this success is the remote run on the public source."
+  ]
+}

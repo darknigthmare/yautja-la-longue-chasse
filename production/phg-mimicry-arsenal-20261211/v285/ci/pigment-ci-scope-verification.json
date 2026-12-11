@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-11T10:37:30.807Z",
+  "sourceCommit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+  "workflow": ".github/workflows/yautja-universal-colors.yml",
+  "parsedWorkflowCount": 136,
+  "directGeneratorAndTestReferences": [
+    {
+      "path": ".github/workflows/yautja-universal-colors.yml",
+      "job": "verify",
+      "steps": [
+        "Verify that all arsenal pigments still match their native PNGs",
+        "Verify colours, saves, local overrides and existing renderers"
+      ]
+    }
+  ],
+  "reviewedBroadSelectors": {
+    "path": ".github/workflows/audit-v94.yml",
+    "selectors": [
+      "endsWith(-v112.test.mjs)",
+      "endsWith(-v113.test.mjs)"
+    ],
+    "includesArsenalColorTest": false
+  },
+  "sparseCheckout": {
+    "command": "git sparse-checkout check-rules --no-cone --rules-file <actual workflow patterns>",
+    "input": "all tracked V284 paths plus the new receipt and Python test",
+    "selectedBefore": 11395,
+    "selectedAfter": 11396,
+    "addedPaths": [
+      "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json"
+    ],
+    "removedPaths": [],
+    "pythonTestSelectedBeforeAndAfter": true
+  },
+  "triggerChanges": {
+    "pull_request": {
+      "addedPaths": [
+        "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json"
+      ],
+      "removedPaths": []
+    },
+    "push": {
+      "addedPaths": [
+        "production/phg-mimicry-arsenal-20261211/v285/pigments/arsenal-sampling-receipt.json"
+      ],
+      "removedPaths": []
+    }
+  },
+  "pythonRegressionCommand": "\"$RUNNER_TEMP/yautja-color-sampler/bin/python\" -m unittest discover -s tests -p test_yautja_arsenal_colors.py -v",
+  "originalGeneratorCheckPreserved": true,
+  "allOtherWorkflowConfigurationUnchanged": true,
+  "beforeSha256": "e3f2e099322296ee41541089171ae39fc39498e4558755e2e2b0561a5cfcece3",
+  "afterSha256": "4e7913d9943ff5427d9bf82d1b9504bcfec3327500164ab21044604e48d4ef18",
+  "workflowExecuted": false,
+  "globalGenerationExecuted": false,
+  "officialInventoryAdmitted": false
+}

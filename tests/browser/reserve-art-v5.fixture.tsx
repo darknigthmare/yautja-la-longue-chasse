@@ -20,6 +20,9 @@ const KEY = 'reserve-art-qa-v5';
 const STAGE = { width: 164, height: 210, foot: 184 };
 const endgame = ['dune-burrower', 'canopy-prowler', 'ash-salamander', 'mire-hydra-young', 'spore-bearer', 'obsidian-sentry']
   .map(id => ({ id, art: endgameCaptureArtV2(id) }));
+// This real legacy target keeps the nested SVG sheet path under review after
+// the six original species move to their shared Field/Endgame renderer.
+const legacyEndgame = { id: 'reef-stalker', art: endgameCaptureArtV2('reef-stalker') };
 type Case = { id: string; family: string; title: string; input: ReserveHuntArtPresentationInputV5 };
 type Pixels = { visible: number; faint: number; transparent: number; digest: string;
   bounds: [number, number, number, number] | null; borderMaxAlpha: number; corners: number[] };
@@ -30,7 +33,7 @@ type Trace = { command: ReserveHuntCommandV1; persisted: boolean; message: strin
 type Snapshot = { tick: number; paused: boolean; reducedMotion: boolean; direction: string; mode: string;
   cases: Case[]; canvas: Record<string, CanvasReport>; loaded: Record<string, { width: number; height: number }>;
   imageErrors: string[]; save: SaveGame; view: ReturnType<typeof getReserveHuntView>; commands: Trace[];
-  parser: { loaded: boolean; source: string | null }; manifest: typeof manifest; endgame: typeof endgame };
+  parser: { loaded: boolean; source: string | null }; manifest: typeof manifest; endgame: typeof endgame; legacyEndgame: typeof legacyEndgame };
 declare global { interface Window { __reserveArtQaV5(): Snapshot } }
 
 const directions = { e: { x: 1, y: 0 }, ne: { x: 1, y: -1 }, n: { x: 0, y: -1 }, nw: { x: -1, y: -1 },
@@ -118,7 +121,7 @@ function Fixture() {
   useEffect(() => {
     let active = true;
     const images: HTMLImageElement[] = [];
-    for (const src of new Set([...cases.flatMap(item => reserveHuntArtPresentationSourcesV5(item.input)), ...endgame.map(item => item.art.src)])) {
+    for (const src of new Set([...cases.flatMap(item => reserveHuntArtPresentationSourcesV5(item.input)), ...endgame.map(item => item.art.src), legacyEndgame.art.src])) {
       const image = new Image(); images.push(image);
       image.onload = () => { if (active) setImageBank(previous => ({ ...previous, [src]: image })); };
       image.onerror = () => { if (active) imageErrors.current.push(src); };
@@ -134,7 +137,7 @@ function Fixture() {
         loaded: Object.fromEntries(Object.entries(imageBank).filter(([, image]) => image.complete && image.naturalWidth > 0)
           .map(([src, image]) => [src, { width: image.naturalWidth, height: image.naturalHeight }])),
         imageErrors: imageErrors.current, save: latest.current, view: getReserveHuntView(latest.current), commands: commands.current,
-        parser: { loaded: parsed.loaded, source: parsed.source }, manifest, endgame });
+        parser: { loaded: parsed.loaded, source: parsed.source }, manifest, endgame, legacyEndgame });
     };
     Object.defineProperty(window, '__reserveArtQaV5', { configurable: true, value: observe });
     return () => { if (window.__reserveArtQaV5 === observe) Reflect.deleteProperty(window, '__reserveArtQaV5'); };
@@ -196,6 +199,12 @@ function Fixture() {
         <EarthDuelSceneV208 phase="duel" target={item.id} cue={null} opening={false} actions={[]} blocked onAction={() => {}}
           captureMethod="net" targetArt={{ ...item.art, width: 232, height: 128, groundY: 128 }} />
       </article>)}</div>
+      <h2>Source historique sur planche</h2>
+      <article className="qa-endgame-card" data-qa-endgame-legacy={legacyEndgame.id}>
+        <h3>{legacyEndgame.id}</h3>
+        <EarthDuelSceneV208 phase="duel" target={legacyEndgame.id} cue={null} opening={false} actions={[]} blocked onAction={() => {}}
+          captureMethod="net" targetArt={{ ...legacyEndgame.art, width: 232, height: 128, groundY: 128 }} />
+      </article>
     </section>
     <section className="qa-intake" hidden={mode !== 'intake'} data-qa-intake-section>
       <h2>Admission de la prise revenue à bord</h2>

@@ -1,0 +1,634 @@
+TAP version 13
+# Subtest: apprentice-kaira: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 1 - apprentice-kaira: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 436.254558
+  type: 'test'
+  ...
+# Subtest: apprentice-drauk: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 2 - apprentice-drauk: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 269.924968
+  type: 'test'
+  ...
+# Subtest: apprentice-selka: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 3 - apprentice-selka: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 236.798987
+  type: 'test'
+  ...
+# Subtest: apprentice-torek: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 4 - apprentice-torek: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 227.432998
+  type: 'test'
+  ...
+# Subtest: apprentice-yhara: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 5 - apprentice-yhara: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 344.160768
+  type: 'test'
+  ...
+# Subtest: apprentice-keshri: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 6 - apprentice-keshri: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 179.96585
+  type: 'test'
+  ...
+# Subtest: apprentice-vorr: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 7 - apprentice-vorr: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 162.860164
+  type: 'test'
+  ...
+# Subtest: apprentice-mahka: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 8 - apprentice-mahka: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 160.534762
+  type: 'test'
+  ...
+# Subtest: apprentice-narek: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 9 - apprentice-narek: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 220.419526
+  type: 'test'
+  ...
+# Subtest: apprentice-tseya: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 10 - apprentice-tseya: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 164.87595
+  type: 'test'
+  ...
+# Subtest: apprentice-rekhan: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 11 - apprentice-rekhan: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 143.654334
+  type: 'test'
+  ...
+# Subtest: apprentice-veyra: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 12 - apprentice-veyra: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 153.785432
+  type: 'test'
+  ...
+# Subtest: apprentice-orrak: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 13 - apprentice-orrak: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 121.024392
+  type: 'test'
+  ...
+# Subtest: apprentice-syra: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 14 - apprentice-syra: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 135.618637
+  type: 'test'
+  ...
+# Subtest: apprentice-korr: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 15 - apprentice-korr: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 124.707133
+  type: 'test'
+  ...
+# Subtest: apprentice-azhra: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 16 - apprentice-azhra: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 116.658636
+  type: 'test'
+  ...
+# Subtest: apprentice-rhaak: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 17 - apprentice-rhaak: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 119.678091
+  type: 'test'
+  ...
+# Subtest: apprentice-velka: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+ok 18 - apprentice-velka: real HuntCanvas AI, own strike, wound, boarding and persistent field receipt
+  ---
+  duration_ms: 204.631483
+  type: 'test'
+  ...
+# Subtest: a native downed pupil remains missing after an explicit departure without it, with no mastery or resurrection claim
+ok 19 - a native downed pupil remains missing after an explicit departure without it, with no mastery or resurrection claim
+  ---
+  duration_ms: 240.585307
+  type: 'test'
+  ...
+# Subtest: apprentice-narek: native family gesture, own majority, witness, paired extraction and explicit rank
+ok 20 - apprentice-narek: native family gesture, own majority, witness, paired extraction and explicit rank
+  ---
+  duration_ms: 634.364486
+  type: 'test'
+  ...
+# Subtest: apprentice-kaira: native family gesture, own majority, witness, paired extraction and explicit rank
+ok 21 - apprentice-kaira: native family gesture, own majority, witness, paired extraction and explicit rank
+  ---
+  duration_ms: 448.381397
+  type: 'test'
+  ...
+# Subtest: apprentice-velka: native family gesture, own majority, witness, paired extraction and explicit rank
+ok 22 - apprentice-velka: native family gesture, own majority, witness, paired extraction and explicit rank
+  ---
+  duration_ms: 315.211877
+  type: 'test'
+  ...
+# Subtest: apprentice-orrak: native family gesture, own majority, witness, paired extraction and explicit rank
+ok 23 - apprentice-orrak: native family gesture, own majority, witness, paired extraction and explicit rank
+  ---
+  duration_ms: 381.02697
+  type: 'test'
+  ...
+# Subtest: apprentice-mahka: native family gesture, own majority, witness, paired extraction and explicit rank
+ok 24 - apprentice-mahka: native family gesture, own majority, witness, paired extraction and explicit rank
+  ---
+  duration_ms: 508.521126
+  type: 'test'
+  ...
+# Subtest: apprentice-selka: native family gesture, own majority, witness, paired extraction and explicit rank
+ok 25 - apprentice-selka: native family gesture, own majority, witness, paired extraction and explicit rank
+  ---
+  duration_ms: 307.729352
+  type: 'test'
+  ...
+# Subtest: cadet-sable: native family gesture, own majority, witness, paired extraction and explicit rank
+ok 26 - cadet-sable: native family gesture, own majority, witness, paired extraction and explicit rank
+  ---
+  duration_ms: 1002.031916
+  type: 'test'
+  ...
+# Subtest: cadet-cendre: native family gesture, own majority, witness, paired extraction and explicit rank
+ok 27 - cadet-cendre: native family gesture, own majority, witness, paired extraction and explicit rank
+  ---
+  duration_ms: 2443.086776
+  type: 'test'
+  ...
+# Subtest: a displaced body, suspended interval and duplicate time cannot supply approach credit
+ok 28 - a displaced body, suspended interval and duplicate time cannot supply approach credit
+  ---
+  duration_ms: 246.556178
+  type: 'test'
+  ...
+# Subtest: looking through a solid wall supplies no observation credit
+ok 29 - looking through a solid wall supplies no observation credit
+  ---
+  duration_ms: 190.545796
+  type: 'test'
+  ...
+# Subtest: twenty independent authored purposes map to four native families and retain individual missions
+ok 30 - twenty independent authored purposes map to four native families and retain individual missions
+  ---
+  duration_ms: 2.254778
+  type: 'test'
+  ...
+# Subtest: all twenty actual formation paths prepare their own fresh native departure, including both V23 cadets
+ok 31 - all twenty actual formation paths prepare their own fresh native departure, including both V23 cadets
+  ---
+  duration_ms: 3172.746521
+  type: 'test'
+  ...
+# Subtest: native own engagement and paired extraction produce a pending proof without assigning Blooded
+ok 32 - native own engagement and paired extraction produce a pending proof without assigning Blooded
+  ---
+  duration_ms: 733.535968
+  type: 'test'
+  ...
+# Subtest: intent binds the accepted record, unique actor, mission, attempt, ship and immutable departure
+ok 33 - intent binds the accepted record, unique actor, mission, attempt, ship and immutable departure
+  ---
+  duration_ms: 2.845456
+  type: 'test'
+  ...
+# Subtest: mission failure, absent witness, different attempt and duplicate settlement grant no pending proof
+ok 34 - mission failure, absent witness, different attempt and duplicate settlement grant no pending proof
+  ---
+  duration_ms: 1.206444
+  type: 'test'
+  ...
+# Subtest: the actual two residence rigs assemble at archives and never remain duplicated in quarters
+ok 35 - the actual two residence rigs assemble at archives and never remain duplicated in quarters
+  ---
+  duration_ms: 34.302238
+  type: 'test'
+  ...
+# Subtest: explicit ceremony changes only the individual rank, frees mentorship and survives reload
+ok 36 - explicit ceremony changes only the individual rank, frees mentorship and survives reload
+  ---
+  duration_ms: 17.208556
+  type: 'test'
+  ...
+# Subtest: deferring preserves the own proof and returns both guests to their quarters
+ok 37 - deferring preserves the own proof and returns both guests to their quarters
+  ---
+  duration_ms: 11.366829
+  type: 'test'
+  ...
+# Subtest: a later unavailable witness cannot trap the assembly or erase the personal proof
+ok 38 - a later unavailable witness cannot trap the assembly or erase the personal proof
+  ---
+  duration_ms: 11.82169
+  type: 'test'
+  ...
+# Subtest: wrong station, unavailable witness, missing installation and active sortie prevent ceremony
+ok 39 - wrong station, unavailable witness, missing installation and active sortie prevent ceremony
+  ---
+  duration_ms: 10.789426
+  type: 'test'
+  ...
+# Subtest: imports cross-check personal proof, expedition and frozen intention while preserving older states
+ok 40 - imports cross-check personal proof, expedition and frozen intention while preserving older states
+  ---
+  duration_ms: 237.917208
+  type: 'test'
+  ...
+# Subtest: native proof rejects group damage, missing own finish, changed claimant and displaced checkpoint identities
+ok 41 - native proof rejects group damage, missing own finish, changed claimant and displaced checkpoint identities
+  ---
+  duration_ms: 1.019622
+  type: 'test'
+  ...
+# Subtest: same accepted actor can pursue its own capable quarry without granting an escort-wide permission
+ok 42 - same accepted actor can pursue its own capable quarry without granting an escort-wide permission
+  ---
+  duration_ms: 0.536907
+  type: 'test'
+  ...
+# Subtest: the permanent rite survives real rolling-run eviction and V22 saturation
+ok 43 - the permanent rite survives real rolling-run eviction and V22 saturation
+  ---
+  duration_ms: 721.510663
+  type: 'test'
+  ...
+# Subtest: V27 rig projection uses every companion’s equipped melee slot in both directions
+ok 44 - V27 rig projection uses every companion’s equipped melee slot in both directions
+  ---
+  duration_ms: 22.043721
+  type: 'test'
+  ...
+# Subtest: V27 wristblade feedback returns to the resting extension after the strike
+ok 45 - V27 wristblade feedback returns to the resting extension after the strike
+  ---
+  duration_ms: 2.824102
+  type: 'test'
+  ...
+# Subtest: V27 residence readout renders each individual’s stats and every tactical stance
+ok 46 - V27 residence readout renders each individual’s stats and every tactical stance
+  ---
+  duration_ms: 29.949916
+  type: 'test'
+  ...
+# Subtest: V27 native snapshot and rendered HUD identify the player or partner screening the strike
+ok 47 - V27 native snapshot and rendered HUD identify the player or partner screening the strike
+  ---
+  duration_ms: 14.100169
+  type: 'test'
+  ...
+# Subtest: V27 HUD keeps a safe alternate target ready instead of reporting the blocked nearest enemy
+ok 48 - V27 HUD keeps a safe alternate target ready instead of reporting the blocked nearest enemy
+  ---
+  duration_ms: 4.916305
+  type: 'test'
+  ...
+# Subtest: V27 HUD follows native inactive, perception, recovery and range priorities
+ok 49 - V27 HUD follows native inactive, perception, recovery and range priorities
+  ---
+  duration_ms: 4.790145
+  type: 'test'
+  ...
+# Subtest: V27 snapshot uses live surviving covers and never persists or advances its derived status
+ok 50 - V27 snapshot uses live surviving covers and never persists or advances its derived status
+  ---
+  duration_ms: 15.109616
+  type: 'test'
+  ...
+# Subtest: all eight authored worlds have the same safe cinematic-to-hunt centers and distinct companion bodies
+ok 51 - all eight authored worlds have the same safe cinematic-to-hunt centers and distinct companion bodies
+  ---
+  duration_ms: 34.975294
+  type: 'test'
+  ...
+# Subtest: a landed ship hands off the exact final actor facing, and resuming keeps saved facing
+ok 52 - a landed ship hands off the exact final actor facing, and resuming keeps saved facing
+  ---
+  duration_ms: 9.290686
+  type: 'test'
+  ...
+# Subtest: ship patrols are deterministic, bounded, away from spawn, and applied exactly once
+ok 53 - ship patrols are deterministic, bounded, away from spawn, and applied exactly once
+  ---
+  duration_ms: 45.650975
+  type: 'test'
+  ...
+# Subtest: camouflaged approaches reduce real patrol bodies and awareness across the authored worlds without hiding the hunter
+ok 54 - camouflaged approaches reduce real patrol bodies and awareness across the authored worlds without hiding the hunter
+  ---
+  duration_ms: 70.951138
+  type: 'test'
+  ...
+# Subtest: on Acheron, the landing flash alerts nearby sentinels without carrying sound
+ok 55 - on Acheron, the landing flash alerts nearby sentinels without carrying sound
+  ---
+  duration_ms: 5.733537
+  type: 'test'
+  ...
+# Subtest: normal and camouflaged arrivals search the landing site and cannot reveal the moved hidden player
+ok 56 - normal and camouflaged arrivals search the landing site and cannot reveal the moved hidden player
+  ---
+  duration_ms: 25.753142
+  type: 'test'
+  ...
+# Subtest: save, retry, and resume preserve the cloaked choice, expired investigation, orders, wounds and live session runId
+ok 57 - save, retry, and resume preserve the cloaked choice, expired investigation, orders, wounds and live session runId
+  ---
+  duration_ms: 35.177407
+  type: 'test'
+  ...
+# Subtest: a valid hunt archive cannot add or remove camouflage from the frozen departure plan
+ok 58 - a valid hunt archive cannot add or remove camouflage from the frozen departure plan
+  ---
+  duration_ms: 25.781084
+  type: 'test'
+  ...
+# Subtest: a checkpoint cannot substitute the frozen departure plan or foreign companion identities
+ok 59 - a checkpoint cannot substitute the frozen departure plan or foreign companion identities
+  ---
+  duration_ms: 4.765237
+  type: 'test'
+  ...
+# Subtest: active archives reject invented boarding, prior evacuation and abandonment outside extraction
+ok 60 - active archives reject invented boarding, prior evacuation and abandonment outside extraction
+  ---
+  duration_ms: 32.28153
+  type: 'test'
+  ...
+# Subtest: legacy insertion decoding remains solo without inventing reinforcements or actors
+ok 61 - legacy insertion decoding remains solo without inventing reinforcements or actors
+  ---
+  duration_ms: 3.242887
+  type: 'test'
+  ...
+# Subtest: follow and hold are independent physical orders; pause freezes the escort
+ok 62 - follow and hold are independent physical orders; pause freezes the escort
+  ---
+  duration_ms: 12.13814
+  type: 'test'
+  ...
+# Subtest: a structural wall stops an escort and produces a blocked status instead of a teleport
+ok 63 - a structural wall stops an escort and produces a blocked status instead of a teleport
+  ---
+  duration_ms: 29.225183
+  type: 'test'
+  ...
+# Subtest: real jungle underpass and timed flora route retain living physical escorts without crossing the cave ceiling
+ok 64 - real jungle underpass and timed flora route retain living physical escorts without crossing the cave ceiling
+  ---
+  duration_ms: 346.295574
+  type: 'test'
+  ...
+# Subtest: a safe short hazard leap follows a continuous ballistic arc and lands without damage or snapping
+ok 65 - a safe short hazard leap follows a continuous ballistic arc and lands without damage or snapping
+  ---
+  duration_ms: 16.523168
+  type: 'test'
+  ...
+# Subtest: the actual ice rift is crossed via its authored starter and cave platforms
+ok 66 - the actual ice rift is crossed via its authored starter and cave platforms
+  ---
+  duration_ms: 531.456245
+  type: 'test'
+  ...
+# Subtest: an escort takes actual mild ash damage on the volcanic route instead of gaining hazard immunity
+ok 67 - an escort takes actual mild ash damage on the volcanic route instead of gaining hazard immunity
+  ---
+  duration_ms: 84.908834
+  type: 'test'
+  ...
+# Subtest: the final live volcano lava is crossed from its intermediate platform to the extraction beacon
+ok 68 - the final live volcano lava is crossed from its intermediate platform to the extraction beacon
+  ---
+  duration_ms: 128.858379
+  type: 'test'
+  ...
+# Subtest: a companion already exposed in lava can escape while taking real damage instead of freezing inside it
+ok 69 - a companion already exposed in lava can escape while taking real damage instead of freezing inside it
+  ---
+  duration_ms: 32.255436
+  type: 'test'
+  ...
+# Subtest: QA-C21 follow and hold remain quiet around unengaged enemies, even with an injured escort and cloaked leader
+ok 70 - QA-C21 follow and hold remain quiet around unengaged enemies, even with an injured escort and cloaked leader
+  ---
+  duration_ms: 34.350428
+  type: 'test'
+  ...
+# Subtest: QA-C21 a fleeting contact stops escort attacks until the enemy really reacquires the group
+ok 71 - QA-C21 a fleeting contact stops escort attacks until the enemy really reacquires the group
+  ---
+  duration_ms: 4.625608
+  type: 'test'
+  ...
+# Subtest: QA-C21 explicit hostile telegraphs defend a live group member without waking nearby uninvolved enemies
+ok 72 - QA-C21 explicit hostile telegraphs defend a live group member without waking nearby uninvolved enemies
+  ---
+  duration_ms: 2.27
+  type: 'test'
+  ...
+# Subtest: QA-C21 support selects an engaged attacker instead of a nearer patrol and stops against a retreat
+ok 73 - QA-C21 support selects an engaged attacker instead of a nearer patrol and stops against a retreat
+  ---
+  duration_ms: 2.427807
+  type: 'test'
+  ...
+# Subtest: bounded escort combat supports a detected hostile, damages only reachable regular opponents, never an Apex at range
+ok 74 - bounded escort combat supports a detected hostile, damages only reachable regular opponents, never an Apex at range
+  ---
+  duration_ms: 4.810104
+  type: 'test'
+  ...
+# Subtest: V27.2 native companion damage and noise wait until the player clears the strike lane
+ok 75 - V27.2 native companion damage and noise wait until the player clears the strike lane
+  ---
+  duration_ms: 1.630151
+  type: 'test'
+  ...
+# Subtest: V27.3 native support reaches its screened target physically before spending a strike
+ok 76 - V27.3 native support reaches its screened target physically before spending a strike
+  ---
+  duration_ms: 61.810968
+  type: 'test'
+  ...
+# Subtest: pledged companion alone receives a bounded real +2 defensive strike, not a global outfit buff
+ok 77 - pledged companion alone receives a bounded real +2 defensive strike, not a global outfit buff
+  ---
+  duration_ms: 4.988501
+  type: 'test'
+  ...
+# Subtest: walls prevent escort strikes, hostile acquisition and hostile projectiles
+ok 78 - walls prevent escort strikes, hostile acquisition and hostile projectiles
+  ---
+  duration_ms: 2.955046
+  type: 'test'
+  ...
+# Subtest: opaque covers block escort strikes, hostile acquisition and aid; destruction and soft foliage are respected
+ok 79 - opaque covers block escort strikes, hostile acquisition and aid; destruction and soft foliage are respected
+  ---
+  duration_ms: 2.15665
+  type: 'test'
+  ...
+# Subtest: the first actual escort body intercepts a hostile projectile before the player
+ok 80 - the first actual escort body intercepts a hostile projectile before the player
+  ---
+  duration_ms: 1.638895
+  type: 'test'
+  ...
+# Subtest: nearby visible escorts can receive a real telegraphed hostile melee strike
+ok 81 - nearby visible escorts can receive a real telegraphed hostile melee strike
+  ---
+  duration_ms: 6.943209
+  type: 'test'
+  ...
+# Subtest: a hostile telegraph retains its companion target and cancels if that target is downed or occluded
+ok 82 - a hostile telegraph retains its companion target and cancels if that target is downed or occluded
+  ---
+  duration_ms: 18.445828
+  type: 'test'
+  ...
+# Subtest: a downed hunter cannot move or attack; aid requires proximity and spends exactly one real medicomp
+ok 83 - a downed hunter cannot move or attack; aid requires proximity and spends exactly one real medicomp
+  ---
+  duration_ms: 4.365318
+  type: 'test'
+  ...
+# Subtest: aid preserves the agreed position or follow order, including a downed partner and a real archive resume
+ok 84 - aid preserves the agreed position or follow order, including a downed partner and a real archive resume
+  ---
+  duration_ms: 66.287884
+  type: 'test'
+  ...
+# Subtest: extraction never marks a remote companion evacuated; explicit leaving has a distinct persistent consequence
+ok 85 - extraction never marks a remote companion evacuated; explicit leaving has a distinct persistent consequence
+  ---
+  duration_ms: 1.780457
+  type: 'test'
+  ...
+# Subtest: native extraction interaction refuses remote members, then starts their boarding only with the actual ship
+ok 86 - native extraction interaction refuses remote members, then starts their boarding only with the actual ship
+  ---
+  duration_ms: 277.96451
+  type: 'test'
+  ...
+# Subtest: V22 earned companion mastery is a bounded real strike and cadence modifier, never a global boost
+ok 87 - V22 earned companion mastery is a bounded real strike and cadence modifier, never a global boost
+  ---
+  duration_ms: 9.268131
+  type: 'test'
+  ...
+# Subtest: V23 training makes Saar-Kesh a modestly faster follower without creating extra crew
+ok 88 - V23 training makes Saar-Kesh a modestly faster follower without creating extra crew
+  ---
+  duration_ms: 6.198033
+  type: 'test'
+  ...
+# Subtest: V23 rear-guard doctrine extends Vrakh-Sen defensive selection without granting blind fire
+ok 89 - V23 rear-guard doctrine extends Vrakh-Sen defensive selection without granting blind fire
+  ---
+  duration_ms: 4.131498
+  type: 'test'
+  ...
+# Subtest: V25 five real tactical orders are distinct, bounded and do not invent early extraction
+ok 90 - V25 five real tactical orders are distinct, bounded and do not invent early extraction
+  ---
+  duration_ms: 0.330575
+  type: 'test'
+  ...
+# Subtest: V25 guard and regroup travel using the native physical sweep, holding teammate stays still
+ok 91 - V25 guard and regroup travel using the native physical sweep, holding teammate stays still
+  ---
+  duration_ms: 27.098587
+  type: 'test'
+  ...
+# Subtest: V25 extract command requires the actual extraction phase and still needs the true boarding checks
+ok 92 - V25 extract command requires the actual extraction phase and still needs the true boarding checks
+  ---
+  duration_ms: 23.363864
+  type: 'test'
+  ...
+# Subtest: V25 physical tactical order survives an active checkpoint, forged orders are invalid
+ok 93 - V25 physical tactical order survives an active checkpoint, forged orders are invalid
+  ---
+  duration_ms: 13.334522
+  type: 'test'
+  ...
+# Subtest: V25 regroup suppresses opportunistic strikes; guard responds only to visible local threats
+ok 94 - V25 regroup suppresses opportunistic strikes; guard responds only to visible local threats
+  ---
+  duration_ms: 1.503972
+  type: 'test'
+  ...
+# Subtest: V25.1 learned field and confirmed loyalty damage use one earned cap, pledge stays separate
+ok 95 - V25.1 learned field and confirmed loyalty damage use one earned cap, pledge stays separate
+  ---
+  duration_ms: 0.276794
+  type: 'test'
+  ...
+# Subtest: V25.1 an actual living escort strike never adds separate V22+V23 raw damage together
+ok 96 - V25.1 an actual living escort strike never adds separate V22+V23 raw damage together
+  ---
+  duration_ms: 1.627317
+  type: 'test'
+  ...
+# Subtest: the actual departure callback publishes no scene or stale temporal consent until both warrant and interception are durable
+ok 97 - the actual departure callback publishes no scene or stale temporal consent until both warrant and interception are durable
+  ---
+  duration_ms: 392.757296
+  type: 'test'
+  ...
+# Subtest: focus, owner, overlay and active hunt guards prevent a new interception and preserve its previous destination
+ok 98 - focus, owner, overlay and active hunt guards prevent a new interception and preserve its previous destination
+  ---
+  duration_ms: 1671.51845
+  type: 'test'
+  ...
+# Subtest: the actual mission launch is intercepted before it can create an arrival or deploy a companion
+ok 99 - the actual mission launch is intercepted before it can create an arrival or deploy a companion
+  ---
+  duration_ms: 200.614157
+  type: 'test'
+  ...
+# Subtest: the actual field callback refuses portable start/clearance and settles surrender only after confirmed storage
+ok 100 - the actual field callback refuses portable start/clearance and settles surrender only after confirmed storage
+  ---
+  duration_ms: 159.619012
+  type: 'test'
+  ...
+# Subtest: a tampered incident, foreign owner or missing warrant cannot turn the persistent interception into a cleared departure
+ok 101 - a tampered incident, foreign owner or missing warrant cannot turn the persistent interception into a cleared departure
+  ---
+  duration_ms: 155.294561
+  type: 'test'
+  ...
+# Subtest: the portable mentor callback cannot assemble witnesses, mark Blooded or fabricate a return
+ok 102 - the portable mentor callback cannot assemble witnesses, mark Blooded or fabricate a return
+  ---
+  duration_ms: 133.447622
+  type: 'test'
+  ...
+# Subtest: actual archive commands assemble both returned bodies and confirm Blooded only after a durable ceremony
+ok 103 - actual archive commands assemble both returned bodies and confirm Blooded only after a durable ceremony
+  ---
+  duration_ms: 1677.103347
+  type: 'test'
+  ...
+# Subtest: the actual archive callback requires the owned present hull, real archive location and unobstructed campaign
+ok 104 - the actual archive callback requires the owned present hull, real archive location and unobstructed campaign
+  ---
+  duration_ms: 1579.188221
+  type: 'test'
+  ...
+1..104
+# tests 104
+# suites 0
+# pass 104
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38125.186173

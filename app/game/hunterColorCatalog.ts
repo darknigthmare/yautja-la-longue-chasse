@@ -1,6 +1,6 @@
 /** Portable pigments: source character and paint destination are independent. */
 import measured from "./data/yautjaColorLibrary.json" with { type: "json" };
-import arsenal from "./data/yautjaArsenalColorPalettes.json" with { type: "json" };
+import arsenal from "./data/yautjaArsenalColorPalettesV285.json" with { type: "json" };
 import historical from "./data/yautjaArchiveColorPalettes.json" with { type: "json" };
 import extended from "./data/yautjaExtendedPigments.json" with { type: "json" };
 import phgContinuation from "./data/yautjaPhgColorContinuation.json" with { type: "json" };

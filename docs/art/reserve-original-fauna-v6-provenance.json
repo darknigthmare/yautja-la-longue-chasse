@@ -1,0 +1,2157 @@
+{
+  "version": 6,
+  "createdAt": "2026-12-10",
+  "generator": "image_gen.imagegen",
+  "mode": "built-in",
+  "reviewStatus": "pending-human-art-review",
+  "canonicalFidelity": "original-species-no-film-replica-claim",
+  "pixelProcessing": "Unchanged generated PNG bytes; only render metadata windows and foot pivots are added. No image pixel editing, no synthetic in-between frames.",
+  "entries": [
+    {
+      "id": "dune-burrower",
+      "reserveDefinitionId": "serekh-dune-burrower",
+      "sourceSprite": "/game/reserve-v5/endgame/dune-burrower.png",
+      "src": "/game/reserve-v6/endgame/dune-burrower-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 488,
+      "referenceBodyHeight": 223.42168675,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              7,
+              139,
+              495,
+              242
+            ],
+            "pivot": [
+              249,
+              236
+            ]
+          },
+          {
+            "rect": [
+              523,
+              137,
+              488,
+              242
+            ],
+            "pivot": [
+              245,
+              236
+            ]
+          },
+          {
+            "rect": [
+              1036,
+              137,
+              487,
+              243
+            ],
+            "pivot": [
+              244,
+              237
+            ]
+          },
+          {
+            "rect": [
+              14,
+              650,
+              486,
+              238
+            ],
+            "pivot": [
+              242,
+              232
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            521,
+            681,
+            493,
+            212
+          ],
+          "pivot": [
+            247,
+            206
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1085,
+            694,
+            439,
+            195
+          ],
+          "pivot": [
+            195,
+            189
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "61a387137fc14a333f1edaca28163af25568580d92dff27d57084f8fe920fa92",
+      "path": "public/game/reserve-v6/endgame/dune-burrower-motion-capture.png",
+      "bytes": 2034764,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "measurements": [
+        {
+          "cell": 0,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              20,
+              512,
+              512
+            ],
+            "7": [
+              13,
+              144,
+              496,
+              375
+            ],
+            "32": [
+              13,
+              145,
+              496,
+              375
+            ],
+            "128": [
+              14,
+              145,
+              495,
+              375
+            ]
+          },
+          "sourceCell": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 375
+        },
+        {
+          "cell": 1,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              19,
+              512,
+              512
+            ],
+            "7": [
+              17,
+              143,
+              493,
+              373
+            ],
+            "32": [
+              17,
+              143,
+              493,
+              373
+            ],
+            "128": [
+              18,
+              143,
+              492,
+              372
+            ]
+          },
+          "sourceCell": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 373
+        },
+        {
+          "cell": 2,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              9,
+              511,
+              512
+            ],
+            "7": [
+              18,
+              143,
+              493,
+              374
+            ],
+            "32": [
+              18,
+              143,
+              493,
+              374
+            ],
+            "128": [
+              18,
+              143,
+              492,
+              373
+            ]
+          },
+          "sourceCell": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 374
+        },
+        {
+          "cell": 3,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              20,
+              143,
+              495,
+              370
+            ],
+            "32": [
+              20,
+              144,
+              494,
+              370
+            ],
+            "128": [
+              21,
+              144,
+              494,
+              369
+            ]
+          },
+          "sourceCell": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 370
+        },
+        {
+          "cell": 4,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              15,
+              174,
+              497,
+              376
+            ],
+            "32": [
+              15,
+              175,
+              496,
+              375
+            ],
+            "128": [
+              16,
+              175,
+              496,
+              375
+            ]
+          },
+          "sourceCell": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 375
+        },
+        {
+          "cell": 5,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              508,
+              512
+            ],
+            "7": [
+              66,
+              188,
+              494,
+              371
+            ],
+            "32": [
+              67,
+              188,
+              494,
+              371
+            ],
+            "128": [
+              67,
+              189,
+              493,
+              370
+            ]
+          },
+          "sourceCell": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 371
+        }
+      ],
+      "reference": {
+        "path": "public/game/reserve-v5/endgame/dune-burrower.png",
+        "sha256": "9f6aba75830f57bf0ed1358390e83c125a492d04b2aa26e5c916852b9f9719cb",
+        "commit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "alphaBounds32": [
+          30,
+          202,
+          1415,
+          823
+        ],
+        "displayRect": [
+          17,
+          190,
+          1411,
+          646
+        ],
+        "footPivot": [
+          705.5,
+          633
+        ]
+      },
+      "prompt": "Use case: identity-preserve. Asset type: transparent 2D game animation atlas for the ORIGINAL Serekh dune burrower in Yautja — La Longue Chasse. Image 1 is the strict character identity reference, not a background to reproduce. Preserve its exact sandy ochre overlapping armor plates, bulky low quadrupedal body, four legs, broad shovel digging foreclaws, tiny recessed eye, plated tapering tail, same painted texture and lighting. Make exactly SIX complete, isolated full-body poses of this ONE creature, all facing RIGHT in the same side-view camera, arranged in a precise 3-column by 2-row atlas on a 1536 by 1024 transparent canvas. Equal 512 by 512 cells; each cell has generous empty margins, feet at local y=430, body center around x=256. Constant body proportions and scale in every cell, whole tail and claws inside each cell. Reading order: top-left walk contact A (near foreleg forward, near hindleg back); top-middle walk passing A (near foreleg pulled under chest, near hindleg passing forward); top-right walk contact B (near foreleg back, near hindleg forward); bottom-left walk passing B (near foreleg lifting forward, near hindleg passing back); bottom-middle alive restrained pose crouched low, legs braced, head awake, NO physical net because the game adds it; bottom-right alive sedated stasis pose curled low with limbs tucked and eyes calmly closed, clearly alive resting, intact and no wounds. The first FOUR cells are a physically plausible continuous four-phase walk cycle: change limb positions, keep torso mass and armor arrangement consistent; do not make six identical drawings. For the last two cells keep anatomy and scale, only pose changes. Genuine alpha transparency outside bodies, crisp sprite edges, absolutely no scenery, ground shadow, colored aura, black rectangle, grid lines, captions, labels, cell borders, extra animals, blood, corpse, cage or net. This is the project's own original species, no new film-lore claim.",
+      "knownLimitations": [
+        "Four generated walk poses only: this is not a full fighting-game animation set.",
+        "Restrained and stasis are distinct static living poses, not complete captivity cycles.",
+        "Source identity and silhouette were visually inspected by the agent, but anatomical continuity, limb occlusion, plates and gait require human art review.",
+        "No attack, hit, knockdown or death clip added; no gameplay ability inferred from drawings.",
+        "Low-alpha edge noise below 32 is bounded by the render window, not removed from the original PNG."
+      ],
+      "sourceRect": [
+        17,
+        190,
+        1411,
+        646
+      ],
+      "sourcePivot": [
+        705.5,
+        633
+      ]
+    },
+    {
+      "id": "canopy-prowler",
+      "reserveDefinitionId": "oseris-canopy-prowler",
+      "sourceSprite": "/game/reserve-v5/endgame/canopy-prowler.png",
+      "src": "/game/reserve-v6/endgame/canopy-prowler-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 510,
+      "referenceBodyHeight": 209.97978437,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              0,
+              128,
+              511,
+              272
+            ],
+            "pivot": [
+              256,
+              266
+            ]
+          },
+          {
+            "rect": [
+              513,
+              128,
+              509,
+              271
+            ],
+            "pivot": [
+              255,
+              265
+            ]
+          },
+          {
+            "rect": [
+              1025,
+              130,
+              510,
+              267
+            ],
+            "pivot": [
+              255,
+              261
+            ]
+          },
+          {
+            "rect": [
+              1,
+              643,
+              510,
+              266
+            ],
+            "pivot": [
+              255,
+              260
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            513,
+            658,
+            509,
+            255
+          ],
+          "pivot": [
+            255,
+            249
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1025,
+            660,
+            505,
+            239
+          ],
+          "pivot": [
+            255,
+            233
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "ee34433f9b6a57da9d3a66986201c925e1aa9297677ed3e28f57c4be7f16c2fc",
+      "path": "public/game/reserve-v6/endgame/canopy-prowler-motion-capture.png",
+      "bytes": 2091428,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "measurements": [
+        {
+          "cell": 0,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              7,
+              512,
+              512
+            ],
+            "7": [
+              0,
+              132,
+              505,
+              395
+            ],
+            "32": [
+              6,
+              134,
+              505,
+              394
+            ],
+            "128": [
+              7,
+              135,
+              504,
+              394
+            ]
+          },
+          "sourceCell": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 394
+        },
+        {
+          "cell": 1,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              9,
+              512,
+              512
+            ],
+            "7": [
+              7,
+              132,
+              505,
+              393
+            ],
+            "32": [
+              7,
+              134,
+              504,
+              393
+            ],
+            "128": [
+              8,
+              135,
+              504,
+              392
+            ]
+          },
+          "sourceCell": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 393
+        },
+        {
+          "cell": 2,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              9,
+              512,
+              512
+            ],
+            "7": [
+              6,
+              135,
+              507,
+              391
+            ],
+            "32": [
+              7,
+              136,
+              505,
+              391
+            ],
+            "128": [
+              8,
+              137,
+              505,
+              390
+            ]
+          },
+          "sourceCell": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 391
+        },
+        {
+          "cell": 3,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              6,
+              136,
+              505,
+              391
+            ],
+            "32": [
+              7,
+              137,
+              505,
+              391
+            ],
+            "128": [
+              8,
+              137,
+              504,
+              390
+            ]
+          },
+          "sourceCell": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 391
+        },
+        {
+          "cell": 4,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              6,
+              152,
+              504,
+              395
+            ],
+            "32": [
+              7,
+              152,
+              504,
+              395
+            ],
+            "128": [
+              7,
+              153,
+              503,
+              394
+            ]
+          },
+          "sourceCell": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 395
+        },
+        {
+          "cell": 5,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              5,
+              153,
+              501,
+              381
+            ],
+            "32": [
+              7,
+              154,
+              500,
+              381
+            ],
+            "128": [
+              7,
+              155,
+              500,
+              380
+            ]
+          },
+          "sourceCell": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 381
+        }
+      ],
+      "reference": {
+        "path": "public/game/reserve-v5/endgame/canopy-prowler.png",
+        "sha256": "351915af7f1aac2861cca7b1a9459e3612c4f0ac6ae87aefed59a8e0dd1b1e48",
+        "commit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "alphaBounds32": [
+          23,
+          277,
+          1482,
+          863
+        ],
+        "displayRect": [
+          10,
+          264,
+          1484,
+          611
+        ],
+        "footPivot": [
+          742.0,
+          599
+        ]
+      },
+      "prompt": "Use case: identity-preserve. Asset type: transparent 2D game animation atlas for the ORIGINAL fauna in Yautja — La Longue Chasse. Image 1 is the strict character identity reference, not a background to reproduce. Preserve the exact Oseris canopy prowler: lean low reptilian climbing quadruped, four long strongly muscled digitigrade legs with hooked claws, flat long head with sharp teeth, green leaf-shaped dorsal plates, grey-olive mottled reptilian skin, very long curved prehensile tail. The tail MUST fit within every cell without reducing the torso scale between poses; curl it as in the reference. Keep original proportions, plate shapes, palette, sharp claw arrangement and painted surface texture. It must remain this specific original climbing predator. Make exactly SIX complete, isolated full-body poses of this ONE creature, all facing RIGHT in the same side-view camera, arranged in a precise 3-column by 2-row atlas on a 1536 by 1024 transparent canvas. Equal 512 by 512 cells; each cell has generous empty margins, feet at local y=430, body center around x=256. Constant body proportions and scale in every cell, whole tail and appendages inside each cell. Reading order: top-left walk contact A (near foreleg forward, near hindleg back); top-middle walk passing A (near foreleg pulled under chest, near hindleg passing forward); top-right walk contact B (near foreleg back, near hindleg forward); bottom-left walk passing B (near foreleg lifting forward, near hindleg passing back); bottom-middle alive restrained pose crouched low, legs braced, head awake, NO physical net because the game adds it; bottom-right alive sedated stasis pose resting low with limbs tucked and eyes calmly closed, clearly alive resting, intact and no wounds. The first FOUR cells are a physically plausible continuous four-phase walk cycle: change limb positions, keep torso mass and anatomy consistent; do not make six identical drawings. For the last two cells keep anatomy and scale, only pose changes. Genuine alpha transparency outside bodies, crisp sprite edges, absolutely no scenery, ground shadow, colored aura, black rectangle, grid lines, captions, labels, cell borders, extra animals, blood, corpse, cage or net. This is the project's own original species, no new film-lore claim.",
+      "knownLimitations": [
+        "Four generated walk poses only: this is not a full fighting-game animation set.",
+        "Restrained and stasis are distinct static living poses, not complete captivity cycles.",
+        "Source identity and silhouette were visually inspected by the agent, but anatomical continuity, limb occlusion, plates and gait require human art review.",
+        "No attack, hit, knockdown or death clip added; no gameplay ability inferred from drawings.",
+        "Low-alpha edge noise below 32 is bounded by the render window, not removed from the original PNG.",
+        "At identical external footprint width, the new walk silhouette is approximately 23–31% taller than the original idle (raised limbs/necks). Foot registration and uniform scale are stable; unchanged visible body height or anatomical continuity is not certified."
+      ],
+      "sourceRect": [
+        10,
+        264,
+        1484,
+        611
+      ],
+      "sourcePivot": [
+        742.0,
+        599
+      ]
+    },
+    {
+      "id": "ash-salamander",
+      "reserveDefinitionId": "cinder-ash-salamander",
+      "sourceSprite": "/game/reserve-v5/endgame/ash-salamander.png",
+      "src": "/game/reserve-v6/endgame/ash-salamander-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 498,
+      "referenceBodyHeight": 148.17373461,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              11,
+              178,
+              498,
+              181
+            ],
+            "pivot": [
+              245,
+              175
+            ]
+          },
+          {
+            "rect": [
+              523,
+              178,
+              496,
+              176
+            ],
+            "pivot": [
+              245,
+              170
+            ]
+          },
+          {
+            "rect": [
+              1033,
+              178,
+              497,
+              180
+            ],
+            "pivot": [
+              247,
+              174
+            ]
+          },
+          {
+            "rect": [
+              11,
+              689,
+              498,
+              180
+            ],
+            "pivot": [
+              245,
+              174
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            520,
+            704,
+            500,
+            166
+          ],
+          "pivot": [
+            248,
+            160
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1031,
+            730,
+            498,
+            132
+          ],
+          "pivot": [
+            249,
+            126
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "8cb3010d9be9ff15bbd81b65012732dd780fbc44b9da40ce3806bbae589d5c04",
+      "path": "public/game/reserve-v6/endgame/ash-salamander-motion-capture.png",
+      "bytes": 1707052,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "measurements": [
+        {
+          "cell": 0,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              8,
+              512,
+              512
+            ],
+            "7": [
+              17,
+              184,
+              504,
+              353
+            ],
+            "32": [
+              17,
+              184,
+              503,
+              353
+            ],
+            "128": [
+              18,
+              185,
+              503,
+              352
+            ]
+          },
+          "sourceCell": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 353
+        },
+        {
+          "cell": 1,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              16,
+              183,
+              502,
+              348
+            ],
+            "32": [
+              17,
+              184,
+              501,
+              348
+            ],
+            "128": [
+              17,
+              184,
+              501,
+              347
+            ]
+          },
+          "sourceCell": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 348
+        },
+        {
+          "cell": 2,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              15,
+              183,
+              500,
+              352
+            ],
+            "32": [
+              15,
+              184,
+              500,
+              352
+            ],
+            "128": [
+              16,
+              184,
+              499,
+              352
+            ]
+          },
+          "sourceCell": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 352
+        },
+        {
+          "cell": 3,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              16,
+              183,
+              503,
+              351
+            ],
+            "32": [
+              17,
+              183,
+              503,
+              351
+            ],
+            "128": [
+              18,
+              183,
+              502,
+              351
+            ]
+          },
+          "sourceCell": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 351
+        },
+        {
+          "cell": 4,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              13,
+              198,
+              502,
+              352
+            ],
+            "32": [
+              14,
+              198,
+              502,
+              352
+            ],
+            "128": [
+              14,
+              199,
+              501,
+              351
+            ]
+          },
+          "sourceCell": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 352
+        },
+        {
+          "cell": 5,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              12,
+              224,
+              499,
+              344
+            ],
+            "32": [
+              13,
+              224,
+              499,
+              344
+            ],
+            "128": [
+              13,
+              224,
+              498,
+              343
+            ]
+          },
+          "sourceCell": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 344
+        }
+      ],
+      "reference": {
+        "path": "public/game/reserve-v5/endgame/ash-salamander.png",
+        "sha256": "4259b44c940212ad257f0d1fb5e9a3af04160d76063fb7877fc4aede26e565c5",
+        "commit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "alphaBounds32": [
+          47,
+          310,
+          1485,
+          720
+        ],
+        "displayRect": [
+          35,
+          297,
+          1462,
+          435
+        ],
+        "footPivot": [
+          731.0,
+          423
+        ]
+      },
+      "prompt": "Use case: identity-preserve. Asset type: transparent 2D game animation atlas for the ORIGINAL fauna in Yautja — La Longue Chasse. Image 1 is the strict character identity reference, not a background to reproduce. Preserve the exact Cinder ash salamander: squat low, broad friendly-looking but predatory amphibian head, warm orange eyes, four short clawed legs, long curved tapered tail, charcoal grey granular skin, black overlapping volcanic dorsal plates with fine orange ember fissures and muted glowing orange throat sac. Keep exact face, color distribution, body proportions and orange fissure pattern. No added fire or glow halo. Keep the low crawl and tail trailing naturally. Make exactly SIX complete, isolated full-body poses of this ONE creature, all facing RIGHT in the same side-view camera, arranged in a precise 3-column by 2-row atlas on a 1536 by 1024 transparent canvas. Equal 512 by 512 cells; each cell has generous empty margins, feet at local y=430, body center around x=256. Constant body proportions and scale in every cell, whole tail and appendages inside each cell. Reading order: top-left walk contact A (near foreleg forward, near hindleg back); top-middle walk passing A (near foreleg pulled under chest, near hindleg passing forward); top-right walk contact B (near foreleg back, near hindleg forward); bottom-left walk passing B (near foreleg lifting forward, near hindleg passing back); bottom-middle alive restrained pose crouched low, legs braced, head awake, NO physical net because the game adds it; bottom-right alive sedated stasis pose resting low with limbs tucked and eyes calmly closed, clearly alive resting, intact and no wounds. The first FOUR cells are a physically plausible continuous four-phase walk cycle: change limb positions, keep torso mass and anatomy consistent; do not make six identical drawings. For the last two cells keep anatomy and scale, only pose changes. Genuine alpha transparency outside bodies, crisp sprite edges, absolutely no scenery, ground shadow, colored aura, black rectangle, grid lines, captions, labels, cell borders, extra animals, blood, corpse, cage or net. This is the project's own original species, no new film-lore claim.",
+      "knownLimitations": [
+        "Four generated walk poses only: this is not a full fighting-game animation set.",
+        "Restrained and stasis are distinct static living poses, not complete captivity cycles.",
+        "Source identity and silhouette were visually inspected by the agent, but anatomical continuity, limb occlusion, plates and gait require human art review.",
+        "No attack, hit, knockdown or death clip added; no gameplay ability inferred from drawings.",
+        "Low-alpha edge noise below 32 is bounded by the render window, not removed from the original PNG."
+      ],
+      "sourceRect": [
+        35,
+        297,
+        1462,
+        435
+      ],
+      "sourcePivot": [
+        731.0,
+        423
+      ]
+    },
+    {
+      "id": "mire-hydra-young",
+      "reserveDefinitionId": "naraka-mire-hydra-young",
+      "sourceSprite": "/game/reserve-v5/endgame/mire-hydra-young.png",
+      "src": "/game/reserve-v6/endgame/mire-hydra-young-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 510,
+      "referenceBodyHeight": 259.72847682,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              0,
+              78,
+              509,
+              344
+            ],
+            "pivot": [
+              256,
+              338
+            ]
+          },
+          {
+            "rect": [
+              514,
+              77,
+              500,
+              342
+            ],
+            "pivot": [
+              254,
+              336
+            ]
+          },
+          {
+            "rect": [
+              1024,
+              88,
+              509,
+              334
+            ],
+            "pivot": [
+              256,
+              328
+            ]
+          },
+          {
+            "rect": [
+              5,
+              591,
+              507,
+              338
+            ],
+            "pivot": [
+              251,
+              332
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            513,
+            667,
+            501,
+            250
+          ],
+          "pivot": [
+            255,
+            244
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1024,
+            731,
+            496,
+            174
+          ],
+          "pivot": [
+            256,
+            168
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "c85edb0a25d6446c9079893d23dbbef5077ed8e0edcced2446a4ba18b1afee87",
+      "path": "public/game/reserve-v6/endgame/mire-hydra-young-motion-capture.png",
+      "bytes": 2017687,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "measurements": [
+        {
+          "cell": 0,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              15,
+              512,
+              512
+            ],
+            "7": [
+              5,
+              84,
+              504,
+              416
+            ],
+            "32": [
+              6,
+              84,
+              503,
+              416
+            ],
+            "128": [
+              7,
+              85,
+              499,
+              415
+            ]
+          },
+          "sourceCell": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 416
+        },
+        {
+          "cell": 1,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              9,
+              512,
+              512
+            ],
+            "7": [
+              7,
+              83,
+              497,
+              414
+            ],
+            "32": [
+              8,
+              83,
+              496,
+              413
+            ],
+            "128": [
+              9,
+              84,
+              493,
+              413
+            ]
+          },
+          "sourceCell": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 413
+        },
+        {
+          "cell": 2,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              9,
+              512,
+              512
+            ],
+            "7": [
+              3,
+              93,
+              503,
+              416
+            ],
+            "32": [
+              4,
+              94,
+              503,
+              416
+            ],
+            "128": [
+              5,
+              94,
+              500,
+              415
+            ]
+          },
+          "sourceCell": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 416
+        },
+        {
+          "cell": 3,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              10,
+              84,
+              510,
+              412
+            ],
+            "32": [
+              11,
+              85,
+              509,
+              411
+            ],
+            "128": [
+              12,
+              86,
+              507,
+              410
+            ]
+          },
+          "sourceCell": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 411
+        },
+        {
+          "cell": 4,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              7,
+              160,
+              496,
+              399
+            ],
+            "32": [
+              7,
+              161,
+              496,
+              399
+            ],
+            "128": [
+              8,
+              161,
+              494,
+              398
+            ]
+          },
+          "sourceCell": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 399
+        },
+        {
+          "cell": 5,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              511,
+              512
+            ],
+            "7": [
+              1,
+              224,
+              490,
+              388
+            ],
+            "32": [
+              1,
+              225,
+              490,
+              387
+            ],
+            "128": [
+              1,
+              225,
+              489,
+              387
+            ]
+          },
+          "sourceCell": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 387
+        }
+      ],
+      "reference": {
+        "path": "public/game/reserve-v5/endgame/mire-hydra-young.png",
+        "sha256": "7c5dbc0f76889220c16b783ec7f91bfbc08f50019ab3a73d635aec36f079ce58",
+        "commit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "alphaBounds32": [
+          21,
+          117,
+          1507,
+          862
+        ],
+        "displayRect": [
+          9,
+          105,
+          1510,
+          769
+        ],
+        "footPivot": [
+          755.0,
+          757
+        ]
+      },
+      "prompt": "Use case: identity-preserve. Asset type: transparent 2D game animation atlas for the ORIGINAL fauna in Yautja — La Longue Chasse. Image 1 is the strict character identity reference, not a background to reproduce. Preserve the exact juvenile Naraka mire hydra: precisely THREE long serpentine necks with THREE distinct small reptilian heads, all rooted in ONE low four-legged swamp reptile torso; dark wet olive-bronze scales, subtle turquoise dorsal and neck fins, tapered finned tail, small amber eyes. Keep all three heads separate and readable in every single cell, including captivity, with the same neck lengths and fins, never two or four heads and never disconnected heads. In the first four walking poses the necks sway subtly with footfall and stay raised, while the two living captivity poses lower and fold all three necks around the torso without truncation. Preserve the reference anatomy and painted wet surface texture. Make exactly SIX complete, isolated full-body poses of this ONE creature, all facing RIGHT in the same side-view camera, arranged in a precise 3-column by 2-row atlas on a 1536 by 1024 transparent canvas. Equal 512 by 512 cells; each cell has generous empty margins, feet at local y=430, body center around x=256. Constant body proportions and scale in every cell, whole tail and appendages inside each cell. Reading order: top-left walk contact A (near foreleg forward, near hindleg back); top-middle walk passing A (near foreleg pulled under chest, near hindleg passing forward); top-right walk contact B (near foreleg back, near hindleg forward); bottom-left walk passing B (near foreleg lifting forward, near hindleg passing back); bottom-middle alive restrained pose crouched low, legs braced, head awake, NO physical net because the game adds it; bottom-right alive sedated stasis pose resting low with limbs tucked and eyes calmly closed, clearly alive resting, intact and no wounds. The first FOUR cells are a physically plausible continuous four-phase walk cycle: change limb positions, keep torso mass and anatomy consistent; do not make six identical drawings. For the last two cells keep anatomy and scale, only pose changes. Genuine alpha transparency outside bodies, crisp sprite edges, absolutely no scenery, ground shadow, colored aura, black rectangle, grid lines, captions, labels, cell borders, extra animals, blood, corpse, cage or net. This is the project's own original species, no new film-lore claim.",
+      "knownLimitations": [
+        "Four generated walk poses only: this is not a full fighting-game animation set.",
+        "Restrained and stasis are distinct static living poses, not complete captivity cycles.",
+        "Source identity and silhouette were visually inspected by the agent, but anatomical continuity, limb occlusion, plates and gait require human art review.",
+        "No attack, hit, knockdown or death clip added; no gameplay ability inferred from drawings.",
+        "Low-alpha edge noise below 32 is bounded by the render window, not removed from the original PNG.",
+        "At identical external footprint width, the new walk silhouette is approximately 23–31% taller than the original idle (raised limbs/necks). Foot registration and uniform scale are stable; unchanged visible body height or anatomical continuity is not certified."
+      ],
+      "sourceRect": [
+        9,
+        105,
+        1510,
+        769
+      ],
+      "sourcePivot": [
+        755.0,
+        757
+      ]
+    },
+    {
+      "id": "spore-bearer",
+      "reserveDefinitionId": "mycora-spore-bearer",
+      "sourceSprite": "/game/reserve-v5/endgame/spore-bearer.png",
+      "src": "/game/reserve-v6/endgame/spore-bearer-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 422,
+      "referenceBodyHeight": 286.8189415,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              45,
+              96,
+              422,
+              315
+            ],
+            "pivot": [
+              211,
+              309
+            ]
+          },
+          {
+            "rect": [
+              557,
+              94,
+              422,
+              316
+            ],
+            "pivot": [
+              211,
+              310
+            ]
+          },
+          {
+            "rect": [
+              1068,
+              94,
+              422,
+              316
+            ],
+            "pivot": [
+              212,
+              310
+            ]
+          },
+          {
+            "rect": [
+              48,
+              611,
+              422,
+              310
+            ],
+            "pivot": [
+              208,
+              304
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            558,
+            647,
+            428,
+            263
+          ],
+          "pivot": [
+            210,
+            257
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1071,
+            680,
+            419,
+            228
+          ],
+          "pivot": [
+            209,
+            222
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "31c420691bcdebdb90799c937c3a6e5d00a97af40a7c7a20e0738794981e0ed9",
+      "path": "public/game/reserve-v6/endgame/spore-bearer-motion-capture.png",
+      "bytes": 2070771,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "measurements": [
+        {
+          "cell": 0,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              19,
+              512,
+              512
+            ],
+            "7": [
+              51,
+              101,
+              462,
+              406
+            ],
+            "32": [
+              51,
+              102,
+              461,
+              405
+            ],
+            "128": [
+              52,
+              102,
+              461,
+              405
+            ]
+          },
+          "sourceCell": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 405
+        },
+        {
+          "cell": 1,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              8,
+              512,
+              512
+            ],
+            "7": [
+              51,
+              99,
+              461,
+              405
+            ],
+            "32": [
+              51,
+              100,
+              461,
+              404
+            ],
+            "128": [
+              52,
+              101,
+              460,
+              404
+            ]
+          },
+          "sourceCell": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 404
+        },
+        {
+          "cell": 2,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              9,
+              506,
+              512
+            ],
+            "7": [
+              50,
+              99,
+              460,
+              405
+            ],
+            "32": [
+              50,
+              100,
+              460,
+              404
+            ],
+            "128": [
+              51,
+              100,
+              459,
+              404
+            ]
+          },
+          "sourceCell": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 404
+        },
+        {
+          "cell": 3,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              54,
+              105,
+              464,
+              403
+            ],
+            "32": [
+              54,
+              105,
+              464,
+              403
+            ],
+            "128": [
+              54,
+              106,
+              463,
+              402
+            ]
+          },
+          "sourceCell": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 403
+        },
+        {
+          "cell": 4,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              52,
+              141,
+              469,
+              393
+            ],
+            "32": [
+              52,
+              141,
+              468,
+              392
+            ],
+            "128": [
+              53,
+              142,
+              468,
+              391
+            ]
+          },
+          "sourceCell": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 392
+        },
+        {
+          "cell": 5,
+          "alphaBoundsLocal": {
+            "0": [
+              1,
+              0,
+              494,
+              492
+            ],
+            "7": [
+              53,
+              173,
+              460,
+              391
+            ],
+            "32": [
+              53,
+              174,
+              460,
+              390
+            ],
+            "128": [
+              54,
+              174,
+              459,
+              390
+            ]
+          },
+          "sourceCell": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 390
+        }
+      ],
+      "reference": {
+        "path": "public/game/reserve-v5/endgame/spore-bearer.png",
+        "sha256": "aa386dbcec3572657706b829cf14bcde1727f3f90521121190aa38e0d4da89de",
+        "commit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "alphaBounds32": [
+          55,
+          12,
+          1466,
+          964
+        ],
+        "displayRect": [
+          42,
+          0,
+          1436,
+          976
+        ],
+        "footPivot": [
+          718.0,
+          964
+        ]
+      },
+      "prompt": "Use case: identity-preserve. Asset type: transparent 2D game animation atlas for the ORIGINAL fauna in Yautja — La Longue Chasse. Image 1 is the strict character identity reference, not a background to reproduce. Preserve the exact Mycora spore bearer: precisely SIX thick root-textured walking legs (three per side) on one stocky animal torso, cluster of asymmetrical mauve and dusty rose mushroom-shaped spore pods on the arched back, tawny belly, pale bony brow over the small broad animal head, four dangling sensory feelers under the jaw, short thick tail. Keep the exact silhouette and pod arrangement, palette and texture; it is a walking animal, not a planted mushroom. Adapt the specified walk phases to a physically plausible alternating tripod gait, maintaining six legs in all cells. Captivity poses fold all six legs naturally. No spore cloud, no particles. Make exactly SIX complete, isolated full-body poses of this ONE creature, all facing RIGHT in the same side-view camera, arranged in a precise 3-column by 2-row atlas on a 1536 by 1024 transparent canvas. Equal 512 by 512 cells; each cell has generous empty margins, feet at local y=430, body center around x=256. Constant body proportions and scale in every cell, whole tail and appendages inside each cell. Reading order: top-left walk contact A (near foreleg forward, near hindleg back); top-middle walk passing A (near foreleg pulled under chest, near hindleg passing forward); top-right walk contact B (near foreleg back, near hindleg forward); bottom-left walk passing B (near foreleg lifting forward, near hindleg passing back); bottom-middle alive restrained pose crouched low, legs braced, head awake, NO physical net because the game adds it; bottom-right alive sedated stasis pose resting low with limbs tucked and eyes calmly closed, clearly alive resting, intact and no wounds. The first FOUR cells are a physically plausible continuous four-phase walk cycle: change limb positions, keep torso mass and anatomy consistent; do not make six identical drawings. For the last two cells keep anatomy and scale, only pose changes. Genuine alpha transparency outside bodies, crisp sprite edges, absolutely no scenery, ground shadow, colored aura, black rectangle, grid lines, captions, labels, cell borders, extra animals, blood, corpse, cage or net. This is the project's own original species, no new film-lore claim. MANDATORY ATLAS GUTTERS: render each entire creature SMALLER, occupying at most 380 pixels of width in each 512-pixel cell. Every single solid pixel of tail, feet, jaw feelers, spore cap or body must be strictly inside cell-local x=64 through x=448 and y=80 through y=432. There must be a broad completely transparent gap between all six bodies. Keep each full body inside its own cell with minimum 64-pixel horizontal clear margins; leave the unused space empty. Do not zoom the creatures up to fill the canvas. All six share this reduced consistent scale. No colored haze between cells; background is genuinely clear transparency.",
+      "knownLimitations": [
+        "Four generated walk poses only: this is not a full fighting-game animation set.",
+        "Restrained and stasis are distinct static living poses, not complete captivity cycles.",
+        "Source identity and silhouette were visually inspected by the agent, but anatomical continuity, limb occlusion, plates and gait require human art review.",
+        "No attack, hit, knockdown or death clip added; no gameplay ability inferred from drawings.",
+        "Low-alpha edge noise below 32 is bounded by the render window, not removed from the original PNG."
+      ],
+      "sourceRect": [
+        42,
+        0,
+        1436,
+        976
+      ],
+      "sourcePivot": [
+        718.0,
+        964
+      ]
+    },
+    {
+      "id": "obsidian-sentry",
+      "reserveDefinitionId": "acheron-obsidian-sentry",
+      "sourceSprite": "/game/reserve-v5/endgame/obsidian-sentry.png",
+      "src": "/game/reserve-v6/endgame/obsidian-sentry-motion-capture.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "nativeFacing": 1,
+      "fps": 6,
+      "referenceBodyWidth": 495,
+      "referenceBodyHeight": 223.75266525,
+      "frames": {
+        "walk": [
+          {
+            "rect": [
+              4,
+              140,
+              500,
+              253
+            ],
+            "pivot": [
+              252,
+              247
+            ]
+          },
+          {
+            "rect": [
+              516,
+              139,
+              495,
+              253
+            ],
+            "pivot": [
+              252,
+              247
+            ]
+          },
+          {
+            "rect": [
+              1028,
+              139,
+              495,
+              253
+            ],
+            "pivot": [
+              252,
+              247
+            ]
+          },
+          {
+            "rect": [
+              4,
+              651,
+              495,
+              250
+            ],
+            "pivot": [
+              252,
+              244
+            ]
+          }
+        ],
+        "restrained": {
+          "rect": [
+            517,
+            688,
+            496,
+            210
+          ],
+          "pivot": [
+            251,
+            204
+          ]
+        },
+        "stasis": {
+          "rect": [
+            1033,
+            716,
+            493,
+            181
+          ],
+          "pivot": [
+            247,
+            175
+          ]
+        }
+      },
+      "origin": "generated-original",
+      "artisticStatus": "human-review-pending",
+      "sha256": "3b00f750f117ed1430596b02dff7a728adcfc761e23255ce9cacdedd0336ae6c",
+      "path": "public/game/reserve-v6/endgame/obsidian-sentry-motion-capture.png",
+      "bytes": 1839551,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "measurements": [
+        {
+          "cell": 0,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              9,
+              512,
+              512
+            ],
+            "7": [
+              10,
+              145,
+              498,
+              387
+            ],
+            "32": [
+              10,
+              146,
+              498,
+              387
+            ],
+            "128": [
+              11,
+              146,
+              497,
+              386
+            ]
+          },
+          "sourceCell": [
+            0,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 387
+        },
+        {
+          "cell": 1,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              21,
+              512,
+              512
+            ],
+            "7": [
+              10,
+              145,
+              493,
+              387
+            ],
+            "32": [
+              10,
+              145,
+              493,
+              386
+            ],
+            "128": [
+              11,
+              145,
+              492,
+              385
+            ]
+          },
+          "sourceCell": [
+            512,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 386
+        },
+        {
+          "cell": 2,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              9,
+              511,
+              512
+            ],
+            "7": [
+              10,
+              145,
+              493,
+              387
+            ],
+            "32": [
+              10,
+              145,
+              493,
+              386
+            ],
+            "128": [
+              11,
+              146,
+              492,
+              385
+            ]
+          },
+          "sourceCell": [
+            1024,
+            0,
+            512,
+            512
+          ],
+          "groundYLocal": 386
+        },
+        {
+          "cell": 3,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              10,
+              144,
+              494,
+              384
+            ],
+            "32": [
+              10,
+              145,
+              493,
+              383
+            ],
+            "128": [
+              11,
+              145,
+              493,
+              383
+            ]
+          },
+          "sourceCell": [
+            0,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 383
+        },
+        {
+          "cell": 4,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              512,
+              512
+            ],
+            "7": [
+              10,
+              182,
+              495,
+              381
+            ],
+            "32": [
+              11,
+              182,
+              495,
+              380
+            ],
+            "128": [
+              11,
+              182,
+              494,
+              379
+            ]
+          },
+          "sourceCell": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 380
+        },
+        {
+          "cell": 5,
+          "alphaBoundsLocal": {
+            "0": [
+              0,
+              0,
+              499,
+              512
+            ],
+            "7": [
+              14,
+              209,
+              496,
+              379
+            ],
+            "32": [
+              15,
+              210,
+              496,
+              379
+            ],
+            "128": [
+              15,
+              210,
+              496,
+              378
+            ]
+          },
+          "sourceCell": [
+            1024,
+            512,
+            512,
+            512
+          ],
+          "groundYLocal": 379
+        }
+      ],
+      "reference": {
+        "path": "public/game/reserve-v5/endgame/obsidian-sentry.png",
+        "sha256": "27a63650ed7580376f1811b640eda412428fffa1f40f4c9ca017d16e7f75540c",
+        "commit": "08ac600fe0c50058381ec134e019a19f912e2fc9",
+        "alphaBounds32": [
+          30,
+          208,
+          1412,
+          819
+        ],
+        "displayRect": [
+          17,
+          196,
+          1407,
+          636
+        ],
+        "footPivot": [
+          703.5,
+          623
+        ]
+      },
+      "prompt": "Use case: identity-preserve. Asset type: transparent 2D game animation atlas for the ORIGINAL fauna in Yautja — La Longue Chasse. Image 1 is the strict character identity reference, not a background to reproduce. Preserve the exact Acheron obsidian sentry: low muscular reptilian quadruped, FOUR legs, jet-black faceted naturally grown volcanic glass armor along the back, two long paired bladed FORELIMBS with clawed feet, powerful jointed hindlegs, plated tapered tail, narrow angular reptilian head and small warm amber eye. Preserve its violet-grey glass reflections, subtle grey flesh, exact silhouette, anatomy, foreblade shapes and painted material details. Do not turn it into a robot or humanoid. The foreblades articulate with the forelegs while walking and fold down in living captivity poses, keeping the paired forelimbs intact. Make exactly SIX complete, isolated full-body poses of this ONE creature, all facing RIGHT in the same side-view camera, arranged in a precise 3-column by 2-row atlas on a 1536 by 1024 transparent canvas. Equal 512 by 512 cells; each cell has generous empty margins, feet at local y=430, body center around x=256. Constant body proportions and scale in every cell, whole tail and appendages inside each cell. Reading order: top-left walk contact A (near foreleg forward, near hindleg back); top-middle walk passing A (near foreleg pulled under chest, near hindleg passing forward); top-right walk contact B (near foreleg back, near hindleg forward); bottom-left walk passing B (near foreleg lifting forward, near hindleg passing back); bottom-middle alive restrained pose crouched low, legs braced, head awake, NO physical net because the game adds it; bottom-right alive sedated stasis pose resting low with limbs tucked and eyes calmly closed, clearly alive resting, intact and no wounds. The first FOUR cells are a physically plausible continuous four-phase walk cycle: change limb positions, keep torso mass and anatomy consistent; do not make six identical drawings. For the last two cells keep anatomy and scale, only pose changes. Genuine alpha transparency outside bodies, crisp sprite edges, absolutely no scenery, ground shadow, colored aura, black rectangle, grid lines, captions, labels, cell borders, extra animals, blood, corpse, cage or net. This is the project's own original species, no new film-lore claim.",
+      "knownLimitations": [
+        "Four generated walk poses only: this is not a full fighting-game animation set.",
+        "Restrained and stasis are distinct static living poses, not complete captivity cycles.",
+        "Source identity and silhouette were visually inspected by the agent, but anatomical continuity, limb occlusion, plates and gait require human art review.",
+        "No attack, hit, knockdown or death clip added; no gameplay ability inferred from drawings.",
+        "Low-alpha edge noise below 32 is bounded by the render window, not removed from the original PNG."
+      ],
+      "sourceRect": [
+        17,
+        196,
+        1407,
+        636
+      ],
+      "sourcePivot": [
+        703.5,
+        623
+      ]
+    }
+  ],
+  "independentAgentReview": {
+    "status": "no-certain-blocking-defect-detected-human-review-still-pending",
+    "reviewer": "reserve_render_validation",
+    "date": "2026-12-10",
+    "scope": "Visual comparison of all six V5/V6 pairs, exact hashes, source identity, 36 crops and original fauna anatomy; no runtime/image editing.",
+    "observations": [
+      "No solid head or limb cut by render crops at alpha>=32; all three hydra heads remain readable in six poses.",
+      "Plates, claws and joints redraw slightly between phases; these four generated drawings are not certified hand-authored fluid animation.",
+      "Canopy and Hydra walk silhouettes are higher than their original idle; external footprint stability must not be described as unchanged visible height.",
+      "The six Spore legs overlap in side view; four original jaw feelers are not all individually readable in the atlas. Solid lateral margins are approximately44–54px, less than64 requested but sufficient to preserve the measured body.",
+      "Five low-alpha pixels touch the first Canopy cell boundary; they are retained by the crop, without certifying the image generation margins."
+    ],
+    "followup": "The approximately1.2px idle-to-walk foot gap identified by review is corrected with sourceRect/sourcePivot metadata on these six exact V5 images. The renderer uses the same measured source pivot during idle and loading fallback; image bytes and uniform scale are unchanged. Final recipes are rerun after this correction."
+  }
+}

@@ -39,8 +39,8 @@ const accepted = (raw, a, ctx = context()) => {
   return result.state;
 };
 
-test("12 registered systems produce deterministic Yautja patrols, not an invented galaxy", () => {
-  assert.equal(registry.GALAXY_SYSTEM_REGISTRY.length, 12);
+test("18 registered systems produce deterministic Yautja patrols from the shared registry", () => {
+  assert.equal(registry.GALAXY_SYSTEM_REGISTRY.length, 18);
   for (const system of registry.GALAXY_SYSTEM_REGISTRY) {
     const contacts = view(null, system.id);
     assert(contacts.length >= 1, system.id);

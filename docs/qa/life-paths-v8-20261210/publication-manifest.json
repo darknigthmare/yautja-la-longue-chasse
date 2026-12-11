@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "scope": "Every V8 payload file relative to the V6/V7 local checkpoint; this manifest itself is excluded to avoid a self-hash.",
+  "localBase": "f102ded1fb6d12bf8876bc1e2f7ac9c40b0af78a",
+  "publishedBase": "c807c8a64dd3016e3e596387ca2c6bc56ce880c9",
+  "baseTree": "3578c17ab61d681883a436a43546c0d3cc894e71",
+  "target": {
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "branch": "feature/life-paths-v4-20261210",
+    "pr": 315,
+    "draft": true
+  },
+  "files": 93,
+  "bytes": 5896047,
+  "pngs": 16,
+  "logs": 28,
+  "entries": [
+    {
+      "path": ".github/workflows/life-paths-v3.yml",
+      "bytes": 42632,
+      "sha256": "65b79c170f20430cd4f2f3c22076dc602885895c5a019e5800454ebf102b05cb",
+      "gitBlob": "4718b0b130880bb545c7a3654b0b7aaa981b05a6"
+    },
+    {
+      "path": "app/game/GalacticChronologyPanelV1.tsx",
+      "bytes": 6900,
+      "sha256": "624b9f56df8875470e7d4ebe59e1f81f3ae071d330487360f21c361c0e18a8bf",
+      "gitBlob": "952128a4993644cbf62236099b6e8aea72b9d624"
+    },
+    {
+      "path": "app/game/GameClient.tsx",
+      "bytes": 732872,
+      "sha256": "9a7a460553f2c1387e1e72ee2a6c91895ee02df6f31379ba515a647279d45e92",
+      "gitBlob": "39c20c32dde8578e40a41922ec5311859c09390d"
+    },
+    {
+      "path": "app/game/LifePathsPanelV1.tsx",
+      "bytes": 27303,
+      "sha256": "97e04fdbc8cd87f91d3e58a4b5b9d1908c7f1401af78780bfbef66bc75ee4e79",
+      "gitBlob": "45668b1238c6a8476f167a7545f20f5d897bcf81"
+    },
+    {
+      "path": "app/game/save.ts",
+      "bytes": 185223,
+      "sha256": "496323a472401781ea0cc507f7404aaef4f715a4cacb9c32d1ecba9013437663",
+      "gitBlob": "40e7ac64c9b8694e9edba4c4cc3d680bd232e8b1"
+    },
+    {
+      "path": "app/game/systems/apprenticeLifeReadoutV8.ts",
+      "bytes": 3516,
+      "sha256": "a759a59957c529832787d70d9a1c28a0128c064ce56e12d674d6be419096282f",
+      "gitBlob": "862302ee2354524051496c48440f50a7a3b1df2f"
+    },
+    {
+      "path": "app/game/systems/chronologyArrivalClockV8.ts",
+      "bytes": 11331,
+      "sha256": "0c9d5aaf697b3bf78ebe2695d2425f2f3517822f640ad8e6c26befac5f810fe5",
+      "gitBlob": "9673c2f1c68cfb9e8f506058d9ce53565ddcdfea"
+    },
+    {
+      "path": "app/game/systems/galacticChronologyV1.ts",
+      "bytes": 6398,
+      "sha256": "7b0b5d91116a6124dbae0661428a3b67c478d0c2027f0890c16ab63383156649",
+      "gitBlob": "e962316737f98306967c91afa9a9d916e1aede09"
+    },
+    {
+      "path": "app/game/systems/lifePathsV1.ts",
+      "bytes": 27864,
+      "sha256": "34301c0462a93e25911b508b9910684b6897d6843384d99435c39b73437b8f5b",
+      "gitBlob": "1ac0dcf362cba083c2778ef040b67ace684dde08"
+    },
+    {
+      "path": "app/game/systems/spaceRoutesV159.ts",
+      "bytes": 99464,
+      "sha256": "e6783b486a5ab0449920b1411b82e06cce65518d404bdd0ec245b21b0bce283c",
+      "gitBlob": "933b2bbea91374ba1ac224308cc43d977f73bfdd"
+    },
+    {
+      "path": "app/game/systems/successionV6.ts",
+      "bytes": 7662,
+      "sha256": "c398f31721c8abc35f45baf176c07420b5ddbe0bf18802fb67170ff9f54c908f",
+      "gitBlob": "6d97fdd9b31eb06d966760de4047ac12fb239b61"
+    },
+    {
+      "path": "docs/gameplay/life-paths-v8-20261210.md",
+      "bytes": 11545,
+      "sha256": "b2ef141226c4ee3ae80c502c79c97f0ae37545780f25a3edab4657d672b49ea5",
+      "gitBlob": "afa52bdd56e5e1b3631581e5d29722835ef88891"
+    },
+    {
+      "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+      "bytes": 1309817,
+      "sha256": "c6667051d26368c87fa2e3667e5e2612afce40b8e74ef954d137c533e06803b0",
+      "gitBlob": "4d4cba75f1b160a092297698a03f9c32a3baa9c5"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/bad-blood-e2-scope.md",
+      "bytes": 6642,
+      "sha256": "dd4eeb8720b639faadeade97f36506286ffe41b8cdbaa1b0e960f98eb7873584",
+      "gitBlob": "4b8f5b94b6de97ffb35f1c7cb87df81eb06b7a47"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/desktop-deceased-dossier.png",
+      "bytes": 19889,
+      "sha256": "1cc6492ccf6afe682a6383fa8ded4944a7c77b4e177ef3ad0716861202f81b5d",
+      "gitBlob": "57c69d0eac312f7c281e844fda96fec204bdc106"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/desktop-deceased-memorial.png",
+      "bytes": 47223,
+      "sha256": "e6fce333059afa69f288ffc3d8ea47c0afce4277a24b7fc47a2fc39e6ea7d078",
+      "gitBlob": "a58bf3d204eaf4a30efa4a2866839a7d1c50bc64"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/desktop-future-roster-dossier.png",
+      "bytes": 20548,
+      "sha256": "64fff2fdd67d7ff810b13d960a2fe7f264d413f41dc5b8409bbb996eaa7be96b",
+      "gitBlob": "98aba602173efbff645f4e5d92173ab613a6aaf2"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/desktop-future-roster-memorial.png",
+      "bytes": 59409,
+      "sha256": "30daec0f1e9faf87e83d338a9370e2b342fde608e693d7326a283e837fe26a26",
+      "gitBlob": "f8b43236d178a61786863717affa6395dab557cf"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/desktop-legacy-cadet-dossier.png",
+      "bytes": 15111,
+      "sha256": "58af351243b0dce4a0d0862533d983e137930475f08f546a2b39a6c10a437822",
+      "gitBlob": "afbd691557f780d41b4c6446e10e23f19ef21b36"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/desktop-legacy-cadet-memorial.png",
+      "bytes": 39135,
+      "sha256": "4640b14d6a801df8a9f10210880b64f305d8965c08a39cfd4bf96bf537cd9920",
+      "gitBlob": "1ac678cc29b44223283874c19f0d37cb7c476eb2"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/desktop-returned-dossier.png",
+      "bytes": 23368,
+      "sha256": "bf2b762f35216fa78ea27cc528d5fcf049158ee3dd9932b88246b8e41c3461e9",
+      "gitBlob": "7ab1b6ff62ee10b9def3ecc42478fc3491ffcb1b"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/desktop-returned-memorial.png",
+      "bytes": 46285,
+      "sha256": "334c1d16d51f4126d3b8128cbd9e4bbbbca4ffd204334aee43f90a747c39af8c",
+      "gitBlob": "42c1c7d4300894c9f5ddbb304afb82cfe5c3d09d"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/mobile-deceased-dossier.png",
+      "bytes": 17991,
+      "sha256": "d8b510c6cec2a5ea8e5e583ae93b698c7680ab3da21b6b5ec85aeb3489015fe5",
+      "gitBlob": "3752b334498ddbfc63fffc89f340a2cff3a05119"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/mobile-deceased-memorial.png",
+      "bytes": 36537,
+      "sha256": "41430920a9cae1fc4d5aaafeba8a865564d893948d735014f8747f3a25e98d6a",
+      "gitBlob": "559056b00a4ad649b206d8514cd6c42dd822adc6"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/mobile-future-roster-dossier.png",
+      "bytes": 18777,
+      "sha256": "1a1cfe44be15c5c5aec46707952f91aa2da79d1437e1cdc778289cf168c37d90",
+      "gitBlob": "302edd30ce18bbc71fd1954e7fd4f5322a14720d"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/mobile-future-roster-memorial.png",
+      "bytes": 49281,
+      "sha256": "9ed16c6fd27e6a41ee57641f3dcc1529d48e8ddee24e6b33bf12c99b02f44b80",
+      "gitBlob": "ffe45f1ed5e0d33431910047b8047b34c7bdf8b3"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/mobile-legacy-cadet-dossier.png",
+      "bytes": 13817,
+      "sha256": "f4675ddc81d1443371c689fee8204865b8ee6ec2bc76be6957de0cc1ede8ec2c",
+      "gitBlob": "5b4d6497a0c68e15f57ad20bcaa503f55707dc36"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/mobile-legacy-cadet-memorial.png",
+      "bytes": 26546,
+      "sha256": "4666dcdd066eb2971e1ff864a3b7d2c49564214502d97e2a798fe5277cf25ca6",
+      "gitBlob": "127968b8a35aac5405757e6a59739621a0edac9c"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/mobile-returned-dossier.png",
+      "bytes": 21313,
+      "sha256": "d1e72fcbf5c341992561803f48332bc2fd1aee9047476169c37156cb3af362ff",
+      "gitBlob": "9ad0268c7201d6ba32729dd6b5fac4af8ddbdd38"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/mobile-returned-memorial.png",
+      "bytes": 36106,
+      "sha256": "104f3af912e611f0f9a504c91b2fa67ff99db4225fead1d9087671d6ff042aea",
+      "gitBlob": "4160915da5c501d7e5dca109b6bf720caae28e70"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/native-snapshots.json",
+      "bytes": 279014,
+      "sha256": "fb4432e1ba104b9fb0cb631f47a378f6f6f143067b348da6697eb203e59a80ef",
+      "gitBlob": "79bcc974b3f2825cb38ed2478685d052b090f0ea"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/browser/report.json",
+      "bytes": 22610,
+      "sha256": "ec9ab578bd029594985e54e389b2f65f7bdf642b5b1b5329bf6675c3bdcd5e32",
+      "gitBlob": "f67690d01e1ec7db56ada40157828d9cf440d8bd"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/campaign/README.md",
+      "bytes": 4723,
+      "sha256": "d2c2f02fd73637fce4ec99448e6292ba8a49c7aa4c8f9209009e38ba652406bb",
+      "gitBlob": "534a9a3d8a6bd73bb398983bb4c71fe4fdba97d6"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/chronology-arrivals-lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/chronology-arrivals-source-sha256.txt",
+      "bytes": 523,
+      "sha256": "ec091f176c6e52953d18ea43f3746bc70ca79a09ed64a38c028cd2f8b8d90631",
+      "gitBlob": "3c129a34f0b84601b1c3efea06321ceade021f26"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/chronology-arrivals-tests.log",
+      "bytes": 4452,
+      "sha256": "741adc84a08d2ed48e5a7fb0fd4edcc54d2662d250a1f2f7e940ac60ff5c68a5",
+      "gitBlob": "192958c20b57e25b3e52ca6396c58b7c69ee0fb8"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/chronology-arrivals-v8.md",
+      "bytes": 10029,
+      "sha256": "8e6c2ab742a1e928826b795064059c94ba622e7510c9f46b9fd772cb2dcf3254",
+      "gitBlob": "bc5087c3b0fc9e108386feb0259cb728e8f66d11"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/chronology-initial-diagnostics.md",
+      "bytes": 2312,
+      "sha256": "cca01850c662b14d4760e4509ab4ca9498918e035624e57919a9f3f638e23c03",
+      "gitBlob": "745ed4697cb8a43ffba16c4a832d35e733c67450"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/browser-final.log",
+      "bytes": 153,
+      "sha256": "f6fb36e24519cff91e056abfcdd0ae4d560712736d01bf91ef5abb676c9f6ab3",
+      "gitBlob": "15d78e7f61085ecddd6f9fdab77398ca4887f413"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/browser-initial-report.json",
+      "bytes": 19607,
+      "sha256": "8ee25250a20565b84aa19eabf7f599501957f4b7cc096979ced0a24391465690",
+      "gitBlob": "c477d41b77e8797ed2e394c5a5fe381895c8fbb6"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/browser-initial.log",
+      "bytes": 152,
+      "sha256": "148e6641f80e004ca1c51630e823d557dbbb1c9caa972a4858d8abbbdbca1715",
+      "gitBlob": "a8805d0220544a0158990f099a3d235ea7c49e4c"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/browser-review.json",
+      "bytes": 716,
+      "sha256": "ec61d6e0c9c4ae2b0db0bc843016a4206e4a9d40d12c57434bc188dad74955ed",
+      "gitBlob": "5635b4a2ce46f1ef17549c6e373b0ff971394796"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/browser.log",
+      "bytes": 152,
+      "sha256": "148e6641f80e004ca1c51630e823d557dbbb1c9caa972a4858d8abbbdbca1715",
+      "gitBlob": "a8805d0220544a0158990f099a3d235ea7c49e4c"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/chronology-campaign-isolated.log",
+      "bytes": 2756,
+      "sha256": "245cca3558a1bd67183eb20b57bf7ae156445d281ebc3c17dd3b84f79f9eb809",
+      "gitBlob": "7084b15b093a2f75214b0102beed795cccabeefe"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/chronology-campaign-tests.log",
+      "bytes": 322,
+      "sha256": "23acd45a97a35053b67158bb80b780ff619357a291ddcd4d2ac6fe35dbda07cd",
+      "gitBlob": "6a8108f4fecba81670da2c456bfaaa4a8eb07c1c"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/inventory-check.log",
+      "bytes": 176,
+      "sha256": "b0dc8610cb8a41a5e817cfdd40db339cf9eb776b490de9aee2edf1cf2db22a63",
+      "gitBlob": "ff60d96101ff7d6726b8fd2c9aa18d9fa1d9f4f9"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/inventory-review.json",
+      "bytes": 1603,
+      "sha256": "2179dbf7acd9a239d1faebee7235b7699065af9b58b9ce6cc530a21ed8c672c8",
+      "gitBlob": "ce7bb390fad4b981490c497ded70a80e383bffd4"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/inventory-write-head.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/inventory-write-isolated.log",
+      "bytes": 188,
+      "sha256": "c5c819de76191e1d3722771004cf431cc0ca864f1f48890e9c69317f31261693",
+      "gitBlob": "9b7f2e3781fd06b18971affc73f04d07b7be7bcc"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/inventory-write.log",
+      "bytes": 755,
+      "sha256": "d877bf6bfe92397537d99f0db7e80e8c71c84e3628387a6cf7de059e81f76dd9",
+      "gitBlob": "544c325593e04d18bf26eebe63079ce33211eca2"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/lint-game-client-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/lint-isolated-result.json",
+      "bytes": 138,
+      "sha256": "9030e8c7236773231177afacde0c07d2743d77bb73dd2302566927a87e5e002f",
+      "gitBlob": "a7ec1e0c6777c273200fe05f5579b59aa2d32ebe"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/lint-isolated.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/lint-remaining-final.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/lint-result.json",
+      "bytes": 120,
+      "sha256": "349720deb3b50196ff66105aa0d2798bd29ce56a44e677ce130b96effee03ad8",
+      "gitBlob": "09e3659c8ecbab477ce7e81351da4a148a2d7aa2"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/lint-separated-results.json",
+      "bytes": 1224,
+      "sha256": "d891931a7642a34a2663114dbe01c8cff0e6a082f51fc1d0da161b2084a25e73",
+      "gitBlob": "8cf364d00dc9f8c8014dbaec91d6f90f1ae0cea4"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/lint-targets.json",
+      "bytes": 775,
+      "sha256": "e1d75afa3a805983154157b96440654eb48e4a208e8518af256506fd94885320",
+      "gitBlob": "97deb5dece639969e5fd087bc5d4d54e7445943f"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/lint.log",
+      "bytes": 860,
+      "sha256": "ae1e11c6b52939c71aec98065c664221e19bc86b1c22158f337df6ad6a35b3ea",
+      "gitBlob": "bf8933bc64e14b4950b28f26091bdc3ff6278b3e"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/runtime-git-read.json",
+      "bytes": 863644,
+      "sha256": "2e4e0dbab336a5707872d6a34daf26e539864b4c595caf8c0da15366a75f9b0b",
+      "gitBlob": "4c21bc8ba45de47866374abcd403ee99eb8f0dad"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/runtime-inputs-before-v8.json",
+      "bytes": 1307374,
+      "sha256": "a995c518dd0dd02cfcf5e5edcd74cacc8214908e4035e2b74e1eadcdc2160cc9",
+      "gitBlob": "1a7cc59db816cd769ad010ab7c4ec4c44c1129ec"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/source-manifest-sha256.json",
+      "bytes": 3735,
+      "sha256": "4a29b8159895f143b571be87359392584fd1b113a79740b7a32dc512530bf572",
+      "gitBlob": "574a1fc73d1d53a08e814a71af6c96e5c0e1ee0d"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/source-proof-check.json",
+      "bytes": 469,
+      "sha256": "b11d85ea02bf45ff7f1aa38a90eb4702b8363269d3a136cbb9a9302d0f8a9393",
+      "gitBlob": "3381296d323df6376c5c8c3e3f880d73c3abfea4"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/type-results.json",
+      "bytes": 1744,
+      "sha256": "5b421b0ce750557ae9dca1b2c9cab86a54f79979271c8b174606b5360b491890",
+      "gitBlob": "83d1c35735884e7ee89bad2b732aa853194b4809"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/typescript-v8-domain.log",
+      "bytes": 644,
+      "sha256": "0195b580f7a44fd2bf81b1223cb779b383d25148219111dd5fd1b7a32a77990e",
+      "gitBlob": "b6efc09ce515df4436c9c0bfc9eb5c4e975e4a72"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/typescript-v8-interruption.json",
+      "bytes": 449,
+      "sha256": "3ac371213c6b0ea79e672b62beb93fb8f073d3784eae50cdeb8104c5442d1467",
+      "gitBlob": "00f3a155469596318be7dedc95f1d26a50e1ba0b"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/typescript-v8-isolated.log",
+      "bytes": 864,
+      "sha256": "3a22d258abfa33010f9502a7c1b7df23a69d507f841984a96df2d6fa40de6a78",
+      "gitBlob": "3739bd13446594ad01b7ca6d824904dc1c7371fa"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/typescript-v8-last-two.log",
+      "bytes": 248,
+      "sha256": "a13eac16e5e2ead17fcf08d806584995af085de040eb34f0cb3e73cc3eeb8e0b",
+      "gitBlob": "e78d02a22818046270b6892a48de1832f1a28aa4"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/typescript-v8.log",
+      "bytes": 187,
+      "sha256": "39677d1f90dc9afd27c921f8b81874a23d978a322b4dbc4f954c6d5853960c81",
+      "gitBlob": "7ff49cfb567f864508c1ad7f77c0c5edf89a66b9"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/v6-v7-publication-receipt.json",
+      "bytes": 1228,
+      "sha256": "e590cac775699f6a7172e1828d1096c0cd33839a08797c5445316611d5a4031d",
+      "gitBlob": "7a6e05dd04376329c6ffcd158dc30da33808931f"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/verification-summary.json",
+      "bytes": 2339,
+      "sha256": "a443f5f71e894a1c12715ce2d1cbe3d560ad46a3fb74e386031425caf25a85be",
+      "gitBlob": "b220153acf3a0cb7220ec3b88c34a93644194205"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/integration/workflow-check.json",
+      "bytes": 267,
+      "sha256": "bd26d6543b3364d4675272c924a523c01d2b576dac0e5be0fa04906e1d9d7311",
+      "gitBlob": "24b46f3f52b85e177a1eac34c08f1370060f661b"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/life-memory/README.md",
+      "bytes": 5935,
+      "sha256": "b90ca4acd2e3d1419a5ca9948c674eec6cd7f5fb684f4e4c3170d9e5a06ac15b",
+      "gitBlob": "cbc709dde2ba4210c5fb846ff20e3c89cdeb69f1"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/life-memory/lint.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/life-memory/source-manifest.json",
+      "bytes": 657,
+      "sha256": "69e1c6a4d64c60f1d1b21b2670a8067ef0bcaa59bff548e90f58448d677589b8",
+      "gitBlob": "d40ba0278c768b83df6d9641cb0409768a973db3"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/life-memory/tests-before-shared-memory.log",
+      "bytes": 2021,
+      "sha256": "7ea80cb21e6d12801196e1d1512c6398f43660e3042d2675d9502f3fbdd48001",
+      "gitBlob": "9027b61b5cf216beed2b03d4b7b93ea381b3a906"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/life-memory/tests-initial.log",
+      "bytes": 2968,
+      "sha256": "adec7d5f74d56a2073254eadef59cfeaa9458b0beb6a9bfca0be3bb63ff51184",
+      "gitBlob": "eaf636415dd8dc62d3a604124b0fde821e77f0a4"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/life-memory/tests-shared-fixture-initial.log",
+      "bytes": 5864,
+      "sha256": "39e039ec87e2047c1a5a91945763501c1b0d81993d7f1df87b95c32c659743c0",
+      "gitBlob": "6ed0a48ff0536a97a2be49a9c89082b00941316c"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/life-memory/tests.log",
+      "bytes": 4856,
+      "sha256": "35bc8f4ba1b4b2d11d9a4731c63f9228a932606a0ccbd1ac03b436d6575138fc",
+      "gitBlob": "40e92f01285de7d972e947af73ac5dca75c3c055"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/qualification.md",
+      "bytes": 12557,
+      "sha256": "1be5e61998eb00ef28a66c5e4e424d137ee40a7e99866a4ba66d6217bd94ef3c",
+      "gitBlob": "430e62cc3a76da0e26c055accba5d0105da996ac"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/space-route-return-tests.log",
+      "bytes": 2433,
+      "sha256": "306d594c27b4aeccfd86d73de3b4c1a633ac03bcd822f2218f287dd559e20958",
+      "gitBlob": "68d241cccd6662aab5d9bafedb0dccd5dc559b3e"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/space-routes-initial-sigkill.log",
+      "bytes": 486,
+      "sha256": "c2814306a6e3abaac1a2de72ddb0b3c7e9ef3dbd76c305f3378c32599f39ccb4",
+      "gitBlob": "a085b75d0be8d77b03055160451acfb8fd2f6112"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/space-routes-tests.log",
+      "bytes": 2320,
+      "sha256": "e9c21b266c5b590a8cd6d2788fcc54b1b553a597823aca1756fde7c8d520dd34",
+      "gitBlob": "0c3478dad2cdb9b648b9c63b8acf5ce9ccda52d8"
+    },
+    {
+      "path": "docs/qa/life-paths-v8-20261210/temporal-departure-tests.log",
+      "bytes": 3782,
+      "sha256": "b5dc1981207e213a8fb3497a92fc33d1abdea1ea12daa6291ff2dd8be6289242",
+      "gitBlob": "5162ad28ee9e2b467e611872f94456a5da57c1d1"
+    },
+    {
+      "path": "scripts/check-life-paths-v5-types.mjs",
+      "bytes": 5330,
+      "sha256": "386ba378321c71b3bd82efc8f0eb8f2b6be7f5c002b233706161d0ab584ffd5f",
+      "gitBlob": "a5c1ffcf03aaa43053c710659937c17aa6655796"
+    },
+    {
+      "path": "scripts/qa-life-memory-v8.mjs",
+      "bytes": 11733,
+      "sha256": "185d687236e05bad3f49654c67c0f9561c54338ed61feca672ed2c32bad06106",
+      "gitBlob": "5a07739c2f65874b9eb9f550f134316698ad1708"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 251545,
+      "sha256": "773e4de88f1638e815b68614853cafb2a55aea2373718103c07b3bbfb4eb8332",
+      "gitBlob": "2a0fb06dd51c4e96b6fd7fcf17a435426988c939"
+    },
+    {
+      "path": "tests/browser/life-memory-v8.fixture.tsx",
+      "bytes": 2342,
+      "sha256": "630e1dff2a7da2e5bff69efcb4f1e20fcae665f51f5d0b8fb0fac1746221d68c",
+      "gitBlob": "dd8a10bb9d8a070768446a44b85de0b4f15a4e60"
+    },
+    {
+      "path": "tests/chronology-arrivals-v8.test.mjs",
+      "bytes": 15240,
+      "sha256": "1f89b7fa23a5cdd26c34161e068e30a4434b029efeabd04973f440615066a228",
+      "gitBlob": "95667ec277f889bb42e25f9eee2646ac60713f43"
+    },
+    {
+      "path": "tests/chronology-campaign-v8.test.mjs",
+      "bytes": 15501,
+      "sha256": "cab2d8f8b71052b5b4e00d50206c155573f3540739d09968f6b59bfddc15cebc",
+      "gitBlob": "78d9fdde3d3eabd48e9244a2a9c7700c0808beae"
+    },
+    {
+      "path": "tests/helpers/chronology-campaign-v8.mjs",
+      "bytes": 8039,
+      "sha256": "51c1838fe00c3f5c814a07a6505a46158ddc1c91e4fc8414946e07925e4865c5",
+      "gitBlob": "7d1c959a4d75e64f645d28a25f1583219a1624f3"
+    },
+    {
+      "path": "tests/helpers/life-memory-v8-fixtures.mjs",
+      "bytes": 7755,
+      "sha256": "5a8fb80ebc8cc1cf1682a7aac920ee221e9540c996accd0ffc0466bed64b8e33",
+      "gitBlob": "631f76985f37cde051fa08b229577041b0191530"
+    },
+    {
+      "path": "tests/life-path-memory-v8.test.mjs",
+      "bytes": 9935,
+      "sha256": "2f6d629128d53192cc9ac4e6fc1facb780cbc5cfb96dc2467d87e34df8f9ad22",
+      "gitBlob": "e2520de6592b1209c5929e34a0c61c740c1ad866"
+    },
+    {
+      "path": "tests/space-routes-v159.test.mjs",
+      "bytes": 17691,
+      "sha256": "4436d9e3494003b06fbe4d82ab9309add274b978e948b66b6c6835a16bede0d1",
+      "gitBlob": "f0527f29c55c1054ac8405e7f120452b5c5e8200"
+    }
+  ]
+}

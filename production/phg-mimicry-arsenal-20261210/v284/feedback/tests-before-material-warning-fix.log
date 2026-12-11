@@ -1,0 +1,17 @@
+THREE.Material: parameter 'map' has value of undefined.
+THREE.Material: parameter 'map' has value of undefined.
+THREE.Material: parameter 'map' has value of undefined.
+✔ accepted action feedback is isolated from mutable combat targets (2.20805ms)
+✔ cancelled guards and scout return events cannot manufacture ongoing activation effects (0.242694ms)
+✔ feedback history remains bounded and nonfinite events cannot reach GPU transforms (0.502743ms)
+✔ reduced motion keeps the readable range while intensity expires on simulation time (0.263615ms)
+✔ the native Three sonic arc agrees with the combat cone and the guard only covers the front (3.796971ms)
+✔ render updates allocate no new GPU resources and removing the effect releases each resource once (0.748722ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1954.207126

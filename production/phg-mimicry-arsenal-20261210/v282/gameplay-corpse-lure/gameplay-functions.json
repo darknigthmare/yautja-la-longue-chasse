@@ -1,0 +1,41 @@
+{
+  "sourcePath": "app/game/HuntCanvas.tsx",
+  "baseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "functions": [
+    {
+      "name": "huntMimicryAnchorsV275",
+      "before": {
+        "bytes": 302,
+        "sha256": "25ed59671a470a47bb891a27233360abfa71aba51fb938698d26cb92f8cefa7c",
+        "source": "function huntMimicryAnchorsV275(state: GameState): MimicryAnchorV275[] {\n  return state.huntRites.corpses.map(corpse => ({ id: corpse.id, x: corpse.x, y: corpse.y,\n    available: !corpse.erased && !corpse.claimedBy && !corpse.protectedPrey &&\n      corpse.id !== state.huntRites.carryingCorpseId }));\n}"
+      },
+      "after": {
+        "bytes": 328,
+        "sha256": "d32ea4ed3b173d917711c35a768e3ae84a6e91ea89ce40444c5b4df23e93e430",
+        "source": "function huntMimicryAnchorsV275(state: GameState): MimicryAnchorV275[] {\n  // Occupied hands block placement and management, not an already fixed speaker.\n  return state.huntRites.corpses.map(corpse => ({ id: corpse.id, x: corpse.x, y: corpse.y,\n    available: !corpse.erased && !corpse.claimedBy && !corpse.protectedPrey }));\n}"
+      }
+    },
+    {
+      "name": "syncHuntMimicryAnchorsV282",
+      "before": null,
+      "after": {
+        "bytes": 799,
+        "sha256": "cad22883157eecba1a9f262c6bc9978f0bcb6c677ecebd7faba57776a93ffa43",
+        "source": "function syncHuntMimicryAnchorsV282(state: GameState): void {\n  const attached = state.traps.filter(isMimicryTrapV275)\n    .filter(trap => mimicryTrapActiveV275(trap) && trap.mimicryV275.anchor);\n  if (!attached.length) return;\n  const anchors = new Map(huntMimicryAnchorsV275(state).filter(anchor => anchor.available)\n    .map(anchor => [anchor.id, anchor]));\n  let changed = false;\n  for (const trap of attached) {\n    const binding = trap.mimicryV275.anchor!, anchor = anchors.get(binding.corpseId);\n    if (!anchor) continue;\n    const x = anchor.x + binding.offsetX, y = anchor.y + binding.offsetY;\n    if (trap.x === x && trap.y === y) continue;\n    trap.x = x; trap.y = y; trap.mimicryV275.destination = { x, y };\n    changed = true;\n  }\n  if (changed) reconcileHuntMimicryNoiseV281(state);\n}"
+      }
+    },
+    {
+      "name": "syncCarcassTransportV112",
+      "before": {
+        "bytes": 2297,
+        "sha256": "4497126910aca21a1b38d362fcd7b0abf8d777a4c91a7986024c8168fab271df",
+        "source": "function syncCarcassTransportV112(state:GameState,delta=0):void {\n  const carriedId=state.huntRites.carryingCorpseId;\n  if(carriedId&&(state.player.health<=0||!state.player.grounded||state.player.climbing)){\n    state.huntRites={...state.huntRites,carryingCorpseId:null};\n  }\n  const supports=carcassSupportsForWorldV112(state.world);\n  for(const corpse of state.huntRites.corpses){\n    const enemy=state.enemies.find(e=>e.id===corpse.id&&!e.alive&&e.active&&e.health===0&&e.archetype===corpse.sourceEnemyId);\n    if(!enemy)continue;\n    if(corpse.supportId){\n      const support=supports.find(s=>s.id===corpse.supportId&&s.suitable&&s.maximumMass>=(corpse.massKg??70));\n      if(!support||!carcassFitsSocketV112(enemy,support,state.world)){corpse.supportId=null;corpse.hangingAt=null;enemy.riteFallVelocity=0;continue;}\n      enemy.x=support.x-enemy.width/2;enemy.y=support.y+CARCASS_HANG_DROP_V112-enemy.height;enemy.riteFallVelocity=0;\n      corpse.x=support.x;corpse.y=support.y+CARCASS_HANG_DROP_V112;\n      // Geometry owns the current socket. Keep the cable, corpse and drip\n      // emitter together when that structure moves or is restored elsewhere.\n      if(corpse.hangingAt?.x!==support.x||corpse.hangingAt?.y!==support.y)corpse.hangingAt={x:support.x,y:support.y};\n    }else if(state.huntRites.carryingCorpseId===corpse.id){\n      const desired={...enemy,x:state.player.x+state.player.width/2+state.player.facing*38-enemy.width/2,y:state.player.y+state.player.height-enemy.height};\n      const target={...enemy,...stepCarcassTransportV277(enemy,desired,delta)};\n      // The wanted grip must remain reachable even during a zero-time sync;\n      // the bounded intermediate body also needs clear space for its width.\n      if(overlapsSolidPlatform(desired,state.world.platforms)||overlapsSolidPlatform(target,state.world.platforms)||huntStructuralBarrierV94({x:enemy.x+enemy.width/2,y:enemy.y+enemy.height/2},{x:desired.x+desired.width/2,y:desired.y+desired.height/2},state.world.platforms)){\n        state.huntRites={...state.huntRites,carryingCorpseId:null};\n        announce(state,'Carcasse déposée : espace de portage obstrué.',2);\n      }else {enemy.x=target.x;enemy.y=target.y;enemy.riteFallVelocity=0;corpse.x=enemy.x+enemy.width/2;corpse.y=enemy.y+enemy.height;}\n    }\n  }\n}"
+      },
+      "after": {
+        "bytes": 2334,
+        "sha256": "4f0432c3684a6c9cab582c43bf21c53aef04ec12bf710cfdb040d52cb0e2dd30",
+        "source": "function syncCarcassTransportV112(state:GameState,delta=0):void {\n  const carriedId=state.huntRites.carryingCorpseId;\n  if(carriedId&&(state.player.health<=0||!state.player.grounded||state.player.climbing)){\n    state.huntRites={...state.huntRites,carryingCorpseId:null};\n  }\n  const supports=carcassSupportsForWorldV112(state.world);\n  for(const corpse of state.huntRites.corpses){\n    const enemy=state.enemies.find(e=>e.id===corpse.id&&!e.alive&&e.active&&e.health===0&&e.archetype===corpse.sourceEnemyId);\n    if(!enemy)continue;\n    if(corpse.supportId){\n      const support=supports.find(s=>s.id===corpse.supportId&&s.suitable&&s.maximumMass>=(corpse.massKg??70));\n      if(!support||!carcassFitsSocketV112(enemy,support,state.world)){corpse.supportId=null;corpse.hangingAt=null;enemy.riteFallVelocity=0;continue;}\n      enemy.x=support.x-enemy.width/2;enemy.y=support.y+CARCASS_HANG_DROP_V112-enemy.height;enemy.riteFallVelocity=0;\n      corpse.x=support.x;corpse.y=support.y+CARCASS_HANG_DROP_V112;\n      // Geometry owns the current socket. Keep the cable, corpse and drip\n      // emitter together when that structure moves or is restored elsewhere.\n      if(corpse.hangingAt?.x!==support.x||corpse.hangingAt?.y!==support.y)corpse.hangingAt={x:support.x,y:support.y};\n    }else if(state.huntRites.carryingCorpseId===corpse.id){\n      const desired={...enemy,x:state.player.x+state.player.width/2+state.player.facing*38-enemy.width/2,y:state.player.y+state.player.height-enemy.height};\n      const target={...enemy,...stepCarcassTransportV277(enemy,desired,delta)};\n      // The wanted grip must remain reachable even during a zero-time sync;\n      // the bounded intermediate body also needs clear space for its width.\n      if(overlapsSolidPlatform(desired,state.world.platforms)||overlapsSolidPlatform(target,state.world.platforms)||huntStructuralBarrierV94({x:enemy.x+enemy.width/2,y:enemy.y+enemy.height/2},{x:desired.x+desired.width/2,y:desired.y+desired.height/2},state.world.platforms)){\n        state.huntRites={...state.huntRites,carryingCorpseId:null};\n        announce(state,'Carcasse déposée : espace de portage obstrué.',2);\n      }else {enemy.x=target.x;enemy.y=target.y;enemy.riteFallVelocity=0;corpse.x=enemy.x+enemy.width/2;corpse.y=enemy.y+enemy.height;}\n    }\n  }\n  syncHuntMimicryAnchorsV282(state);\n}"
+      }
+    }
+  ]
+}

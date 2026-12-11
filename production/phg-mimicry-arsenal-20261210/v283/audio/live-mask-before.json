@@ -1,0 +1,6 @@
+{
+  "base": "2d498d0",
+  "exitCode": 1,
+  "test": "tests/yautja-live-mask-v283.test.mjs",
+  "scope": "recorded/synthetic mask change mid-voice; production unchanged"
+}

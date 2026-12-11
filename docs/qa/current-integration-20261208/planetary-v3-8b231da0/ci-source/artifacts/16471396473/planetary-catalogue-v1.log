@@ -1,0 +1,16 @@
+✔ assembled catalogue contains the complete 92 bodies, 18 systems and seven sectors (1.669592ms)
+✔ all 44 historical identities and their ordering survive the additive extension (0.489529ms)
+✔ only the eight historical worlds expose campaign mission bridges (0.792465ms)
+✔ every destination has one physical body and every system has exactly one authored sector (0.674303ms)
+✔ all twenty moons orbit a real planet or giant in their own system (0.235162ms)
+✔ extension is idempotent and does not mutate supplied registry or sector collections (1.564911ms)
+✔ validation catches identity drift, duplicate IDs, foreign parents and missing sector membership (4.691203ms)
+✔ unknown and non-string identifiers cannot resolve or manufacture a destination (0.15454ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.04483

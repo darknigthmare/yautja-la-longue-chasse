@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "startedAt": "2026-12-11T10:40:43.006Z",
+  "sourceCommit": "e181d65f8fd5efa44cdf32b3717c72c3d12a31da",
+  "status": "FAIL",
+  "stages": [
+    {
+      "stage": "compile",
+      "startedAt": "2026-12-11T10:40:43.013Z",
+      "finishedAt": "2026-12-11T10:40:44.117Z",
+      "code": 0,
+      "signal": null,
+      "samples": 11,
+      "sampleIntervalMs": 100,
+      "sampledPeakTreeRssBytes": 588611584,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    },
+    {
+      "stage": "crossbolt",
+      "startedAt": "2026-12-11T10:40:44.122Z",
+      "finishedAt": "2026-12-11T10:43:35.145Z",
+      "code": 1,
+      "signal": null,
+      "samples": 171,
+      "sampleIntervalMs": 1000,
+      "sampledPeakTreeRssBytes": 1385590784,
+      "limitation": "Sampled process-tree RSS can miss a shorter peak. Child-reported VmHWM/resourceUsage are recorded separately."
+    }
+  ],
+  "temporaryDirectory": "/dev/shm/yautja-isles-v284-nMwQHU",
+  "scope": "Native scene proof with isolated compilation/browser processes. A completed compilation is not a gameplay success.",
+  "cases": [
+    "crossbolt"
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: Native scene failed: crossbolt (see its report and memory samples)\n\n1 !== 0\n\n    at orchestrate (file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/scripts/qa-isles-phg-v284.mjs:461:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///workspace/scratch/bcf76b5070c4/yautja-vocalisations-v285/scripts/qa-isles-phg-v284.mjs:474:6",
+  "finishedAt": "2026-12-11T10:43:35.147Z",
+  "reproducibleBundleRetained": false
+}

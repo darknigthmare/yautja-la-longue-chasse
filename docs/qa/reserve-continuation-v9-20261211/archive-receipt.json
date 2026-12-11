@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-11T11:01:45.875805Z",
+  "status": "PASS",
+  "method": "ZIP reopened; testzip recomputed CRC for every member; every extracted byte string independently checked against its size and SHA-256. No report payload was parsed and reserialised for inclusion.",
+  "file": "reserve-v9-proofs.zip",
+  "bytes": 9510306,
+  "sha256": "d9014ab9b3481aac199cc487fb534e11bff1d0fd7ab6fd2258a99ed3d311ab31",
+  "archiveCrc32": "31957f1b",
+  "members": 70,
+  "uncompressedBytes": 13609499,
+  "allMemberCrcChecked": true,
+  "allMemberSha256Checked": true,
+  "badMember": null
+}

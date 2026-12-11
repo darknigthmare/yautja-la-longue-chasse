@@ -1,0 +1,72 @@
+[
+  {
+    "path": ".github/workflows/hunt-closure-v112.yml",
+    "bytes": 26077,
+    "sha256": "46d2240e5f39df02f24ce1a1317d61a51655d64157e55160ed44884ec048ea74",
+    "gitBlob": "f481cb8751f5e6d0ca41fe3b37a63d82d1b4e407",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/IslesModeV1.tsx",
+    "bytes": 203829,
+    "sha256": "f7bf41cf1a3cfcf950a41bad7fd58ee6b2dbea62e947045035c1442648d7e8c7",
+    "gitBlob": "a5cdac26aec1a3b62141924e7b00035c6180585e",
+    "status": "MATCH"
+  },
+  {
+    "path": "app/game/isles/islesFrameSchedulerV277.ts",
+    "bytes": 3848,
+    "sha256": "590b030ce403a4d14568d50607b6b672b76f207750f413f15ea6b0dcddb88427",
+    "gitBlob": "8c6ff3f331e712d74dce0a0519fe6313071bec56",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/build-audio-manifest.mjs",
+    "bytes": 7503,
+    "sha256": "689aa97aeaa33a3271aaba8f371df99f35be88373d25f87549d7e9e51b5a2fb5",
+    "gitBlob": "ba0725f9cb3e93fa6a8893c756202f7ba5f87fbe",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/lib/runtime-audio-mimicry-20261209.mjs",
+    "bytes": 12835,
+    "sha256": "ac98775e0c80fdad1cb11caa09d946bb3246747481e62f529d79c1818aa90395",
+    "gitBlob": "6545a98d4d34e69783cff47dd806b8bed67b2271",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/materialize-bible-runtime-20261203.mjs",
+    "bytes": 20877,
+    "sha256": "c13cc99e32a170e28309015e96428716758763085c7e54e04067e86112aabae5",
+    "gitBlob": "f968e3f46d495395c90838e0533380d663b888fc",
+    "status": "MATCH"
+  },
+  {
+    "path": "scripts/qa-isles-multiclient-v272.mjs",
+    "bytes": 38215,
+    "sha256": "618af1fd5431216c862473ae9225c943121001383422f7821f2f3f7ed2146579",
+    "gitBlob": "189c27bf4fbe2070a38e6eb9373b5c7dda739490",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/audio-manifest.test.mjs",
+    "bytes": 9533,
+    "sha256": "e14faef39954089302fc82238f3652e30cdb84e474581dfcff33494d89665095",
+    "gitBlob": "836b46f93c0f5528153509bdd9ceace148ada68a",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/isles-frame-scheduler-v277.test.mjs",
+    "bytes": 11277,
+    "sha256": "c524ec8607de54f9ed49d14f311ec57fa1b94c91f3da43589d2b16d265689a1a",
+    "gitBlob": "7191edeba79c0a60cef2163065d2423cf2097c98",
+    "status": "MATCH"
+  },
+  {
+    "path": "tests/runtime-audio-mimicry-20261209.test.mjs",
+    "bytes": 14345,
+    "sha256": "c99057589212340db6b540e52e3591991252bd52ce7f8a33f847c4d9e2543f6a",
+    "gitBlob": "dd07fb85d8954af78f18814df3522284fcd1f541",
+    "status": "MATCH"
+  }
+]

@@ -48,14 +48,37 @@ test("every modular piece now has a separately identified source sample in its o
 });
 
 test("extensions preserve every historical ID, representative triplet and anatomical mapping", () => {
+  const revisedModelPalettes = new Set(["arsenal-elder-sword-phg", "arsenal-feral-crossbolt-gun-phg", "arsenal-war-club-phg"]);
   for (const before of previous) {
     const after = api.hunterColorPalette(before.id);
     assert.ok(after, before.id);
     assert.deepEqual(after.channels, before.channels);
     for (const sample of before.samples) {
-      assert.deepEqual(after.samples.find(current => current.id === sample.id), sample, before.id + "/" + sample.id);
+      const current = after.samples.find(candidate => candidate.id === sample.id);
+      assert.ok(current, before.id + "/" + sample.id);
+      if (revisedModelPalettes.has(before.id)) {
+        const { label, sourceStatus, supersededByAssetIds, ...pigmentSource } = current;
+        const historicalSource = { ...sample };
+        delete historicalSource.label;
+        assert.deepEqual(pigmentSource, historicalSource, "every historical ID, channel and sampled colour is unchanged");
+        assert.equal(label, "Pigments de l’illustration antérieure");
+        assert.equal(sourceStatus, "historical");
+        assert.deepEqual(supersededByAssetIds, [after.sourceAssetId]);
+        assert.equal(after.samples[0].id, after.sourceAssetId);
+        assert.notEqual(after.sourceAssetId, sample.id, "the old source remains available without becoming the equipped revision");
+      } else {
+        assert.deepEqual(current, sample, before.id + "/" + sample.id);
+      }
     }
-    if (!before.id.startsWith("user-")) assert.deepEqual(after, before);
+    if (before.id === "arsenal-exalted-dual-swords-phg") {
+      const { sourceUrls, ...currentPalette } = after;
+      const { sourceUrls: priorUrls, ...priorPalette } = before;
+      assert.deepEqual(currentPalette, priorPalette, "Exalted only adds the primary V280 source URLs already in its model catalogue");
+      assert.deepEqual(sourceUrls.slice(0, priorUrls.length), priorUrls);
+      assert.equal(sourceUrls.length, priorUrls.length + 3);
+    } else if (!before.id.startsWith("user-") && !revisedModelPalettes.has(before.id)) {
+      assert.deepEqual(after, before);
+    }
   }
 });
 

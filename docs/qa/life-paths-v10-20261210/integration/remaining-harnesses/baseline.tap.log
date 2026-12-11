@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: actual GameClient V70 callbacks refuse quota, confirm an uncertain exact retry once and protect a replaced owner
+ok 1 - actual GameClient V70 callbacks refuse quota, confirm an uncertain exact retry once and protect a replaced owner
+  ---
+  duration_ms: 5922.423418
+  type: 'test'
+  ...
+# Subtest: actual GameClient completed return navigates only after ownership and durable same-payload readback
+ok 2 - actual GameClient completed return navigates only after ownership and durable same-payload readback
+  ---
+  duration_ms: 181.236855
+  type: 'test'
+  ...
+# Subtest: hydration keeps a valid active Temple ahead of a terminal at-city region retained by an older archive
+not ok 3 - hydration keeps a valid active Temple ahead of a terminal at-city region retained by an older archive
+  ---
+  duration_ms: 605.529545
+  type: 'test'
+  location: '/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/game-client-solo-v70-integration.test.mjs:38:1'
+  failureType: 'testCodeFailure'
+  error: 'activeWarpPrototypeSearchV10 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    handler (evalmachine.<anonymous>:186:10)
+    TestContext.<anonymous> (file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/game-client-solo-v70-integration.test.mjs:42:43)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: the real world-resume helper preserves live region/passage screens and sends terminal reducer arrivals to the city
+ok 4 - the real world-resume helper preserves live region/passage screens and sends terminal reducer arrivals to the city
+  ---
+  duration_ms: 489.627878
+  type: 'test'
+  ...
+# Subtest: actual V70 progression preserves a pending trophy receipt and resumes only after resolution
+ok 5 - actual V70 progression preserves a pending trophy receipt and resumes only after resolution
+  ---
+  duration_ms: 82.288821
+  type: 'test'
+  ...
+# Subtest: M017 orders new campaigns by the played V90 posts and resumes the same V90 checkpoint after V70
+ok 6 - M017 orders new campaigns by the played V90 posts and resumes the same V90 checkpoint after V70
+  ---
+  duration_ms: 5698.854141
+  type: 'test'
+  ...
+# Subtest: actual GameClient V90 callbacks refuse quota, confirm an uncertain exact retry once and protect a replaced owner
+ok 7 - actual GameClient V90 callbacks refuse quota, confirm an uncertain exact retry once and protect a replaced owner
+  ---
+  duration_ms: 5669.136483
+  type: 'test'
+  ...
+# Subtest: actual GameClient completed return navigates only after ownership and durable same-payload readback
+ok 8 - actual GameClient completed return navigates only after ownership and durable same-payload readback
+  ---
+  duration_ms: 147.642992
+  type: 'test'
+  ...
+# Subtest: hydration keeps a valid active triad preparation ahead of a terminal at-city region retained by an older archive
+not ok 9 - hydration keeps a valid active triad preparation ahead of a terminal at-city region retained by an older archive
+  ---
+  duration_ms: 675.48829
+  type: 'test'
+  location: '/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/game-client-solo-v90-integration.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: 'activeWarpPrototypeSearchV10 is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    handler (evalmachine.<anonymous>:186:10)
+    TestContext.<anonymous> (file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/game-client-solo-v90-integration.test.mjs:40:43)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: actual V90 progression preserves a pending trophy receipt and resumes only after resolution
+ok 10 - actual V90 progression preserves a pending trophy receipt and resumes only after resolution
+  ---
+  duration_ms: 87.362183
+  type: 'test'
+  ...
+# node:internal/modules/run_main:107
+#     triggerUncaughtException(
+#     ^
+# AssertionError [ERR_ASSERTION]: native callback is still identifiable:     const invalidResume =
+#     at nativeSlice (file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/hunt-support-native-v4.test.mjs:17:10)
+#     at file:///workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/hunt-support-native-v4.test.mjs:34:21 {
+#   generatedMessage: false,
+#   code: 'ERR_ASSERTION',
+#   actual: false,
+#   expected: true,
+#   operator: '==',
+#   diff: 'simple'
+# }
+# Node.js v24.22.3
+# Subtest: tests/hunt-support-native-v4.test.mjs
+not ok 3 - tests/hunt-support-native-v4.test.mjs
+  ---
+  duration_ms: 805.418389
+  type: 'test'
+  location: '/workspace/scratch/9a95cd89e836/yautja-la-longue-chasse/tests/hunt-support-native-v4.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 8
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31548.956981

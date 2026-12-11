@@ -1,0 +1,38 @@
+{
+  "schema": "yautja.independent-v282-preservation-audit",
+  "sourceBaseCommit": "e719cf69027e59c325f28a698e73173767bb84b3",
+  "reviewedAtUtc": "2026-12-10T13:21:34.561Z",
+  "script": {
+    "path": "scripts/qa-hunt-mimicry-management-v276.mjs",
+    "bytes": 35240,
+    "sha256": "ceca4a243bc79bbc7314a3061369d1cd85a7d1080e3fa31027a5ee2095ce2d1f"
+  },
+  "originalScriptSha256": "9ebacc8abc427631c07f865cfb82352f9010aa0925d251a9de76f391a585f026",
+  "originalMarkCallsPreserved": 18,
+  "originalAssertCallsPreserved": 72,
+  "exactOriginalCallTextAndOrder": true,
+  "markCallsSha256": "732b22196dd7e289850ac6ef89eb6c152b9317c9366029db14c1da069a2d98f7",
+  "assertCallsSha256": "13e2bc24898ac49bbcff7c3de6d772c091a3a4dbc4266bbeecf5b615b9f9533d",
+  "chromiumLaunchExpressionPreserved": "chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? \"/tmp/chromium\",\n    headless: true, ignoreDefaultArgs: [\"--disable-dev-shm-usage\"],\n    args: [\"--no-sandbox\", \"--disable-accelerated-2d-canvas\"] })",
+  "pageCreationExpressionPreserved": "browser.newPage({ viewport: { width: 1280, height: 960 }, deviceScaleFactor: 1, hasTouch: true })",
+  "gameplayFunctions": [
+    {
+      "name": "huntMimicryAnchorsV275",
+      "bytes": 328,
+      "sha256": "d32ea4ed3b173d917711c35a768e3ae84a6e91ea89ce40444c5b4df23e93e430",
+      "matchesAuthorReceipt": true
+    },
+    {
+      "name": "syncHuntMimicryAnchorsV282",
+      "bytes": 799,
+      "sha256": "cad22883157eecba1a9f262c6bc9978f0bcb6c677ecebd7faba57776a93ffa43",
+      "matchesAuthorReceipt": true
+    },
+    {
+      "name": "syncCarcassTransportV112",
+      "bytes": 2334,
+      "sha256": "4f0432c3684a6c9cab582c43bf21c53aef04ec12bf710cfdb040d52cb0e2dd30",
+      "matchesAuthorReceipt": true
+    }
+  ]
+}

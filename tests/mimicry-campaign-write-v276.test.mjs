@@ -29,6 +29,7 @@ function implementation(name, named = false) {
   return found[0];
 }
 const built = await build({ stdin: { contents: `
+import {attachGameClientPlanetaryWriteV1} from "../../tests/helpers/game-client-planetary-write-v1.mjs";
 import {defaultSave,writeSaveWithStatus as nativeWrite,reconcileSaveWrite as nativeReconcile,
   loadSaveWithStatus,applyMissionResult as nativeApply,normalizeHunterAppearanceV146} from './save';
 import {MISSION_BY_ID} from './data';
@@ -69,6 +70,7 @@ export function createCampaignHarness(host) {
   const {saveRef,sessionAliveRef,activeHuntSessionRef,activeHuntWriteFailureRef,
     mimicryWriteAttemptRefV276,campaignOperationRef,pendingTrophyCommitRef,nurseryWriteAttemptRef,
     pendingSocialWriteRef,reserveCapturePendingUpdateRefV1,pendingTerminalRunRef,pendingTerminalWriteAttemptRef,missionSettlementRef}=refs;
+  const {planetaryWriteStateRefV1,planetaryWriterOwnsRefV1,planetaryClockRefV1,readPlanetaryClockV1}=attachGameClientPlanetaryWriteV1(refs);
   const setSave=next=>{ui.save=next;},setSaveFailure=next=>{ui.failure=next;};
   const setToast=message=>ui.toasts.push(message),setPendingHuntResult=next=>{ui.pendingHuntResult=next;};
   const setNurseryPersistenceError=next=>{ui.nurseryError=next;};

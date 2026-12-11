@@ -1,0 +1,1200 @@
+﻿2026-12-10T14:44:00.2934217Z Current runner version: '2.338.2'
+2026-12-10T14:44:00.2959351Z ##[group]Runner Image Provisioner
+2026-12-10T14:44:00.2960316Z Hosted Compute Agent
+2026-12-10T14:44:00.2960876Z Version: 20261111.635
+2026-12-10T14:44:00.2961452Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T14:44:00.2962196Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T14:44:00.2962895Z Worker ID: {09c3ba42-223c-4973-8b2c-31c2b50b0072}
+2026-12-10T14:44:00.2963582Z Region: westus3
+2026-12-10T14:44:00.2964086Z Cloud: Azure
+2026-12-10T14:44:00.2964561Z ##[endgroup]
+2026-12-10T14:44:00.2966497Z ##[group]Operating System
+2026-12-10T14:44:00.2967117Z Ubuntu
+2026-12-10T14:44:00.2967717Z 24.04.5
+2026-12-10T14:44:00.2968202Z LTS
+2026-12-10T14:44:00.2968683Z ##[endgroup]
+2026-12-10T14:44:00.2969228Z ##[group]Runner Image
+2026-12-10T14:44:00.2969829Z Image: ubuntu-24.04
+2026-12-10T14:44:00.2970375Z Version: 20261129.29.1
+2026-12-10T14:44:00.2971570Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T14:44:00.2973003Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T14:44:00.2973896Z ##[endgroup]
+2026-12-10T14:44:00.2975000Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T14:44:00.2977568Z Contents: read
+2026-12-10T14:44:00.2978197Z Metadata: read
+2026-12-10T14:44:00.2978730Z ##[endgroup]
+2026-12-10T14:44:00.2980893Z Secret source: Actions
+2026-12-10T14:44:00.2981860Z Cache mode: write
+2026-12-10T14:44:00.2982811Z Prepare workflow directory
+2026-12-10T14:44:00.3372435Z Prepare all required actions
+2026-12-10T14:44:00.3443313Z Getting action download info
+2026-12-10T14:44:00.7453540Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T14:44:00.8727455Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-10T14:44:01.0361510Z Complete job name: gameplay-cloud
+2026-12-10T14:44:01.1292034Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-10T14:44:01.1292993Z with:
+2026-12-10T14:44:01.1293411Z   persist-credentials: false
+2026-12-10T14:44:01.1293899Z   sparse-checkout-cone-mode: false
+2026-12-10T14:44:01.1297080Z   sparse-checkout: /*
+!/*/
+/app/
+/tests/
+/scripts/
+/build/
+/.openai/hosting.json
+/docs/hunt-mechanics-v111.json
+/docs/YAUTJA_V111_MECANIQUES_CHASSE.xlsx
+/docs/hunt-mechanics-v112.json
+/content/the-pit/les-masques-brises/art-index.v1.json
+/content/the-pit/les-masques-brises/extension.v1.json
+/content/the-pit/les-masques-brises/poses.v209.json
+/docs/YAUTJA_V112_MECANIQUES_CHASSE.xlsx
+/public/game/ui/v112/
+/public/game/assets/v112/discovery/
+/public/**/manifest.json
+/public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
+
+2026-12-10T14:44:01.1300183Z   repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:44:01.1304053Z   token: ***
+2026-12-10T14:44:01.1304442Z   ssh-strict: true
+2026-12-10T14:44:01.1304897Z   ssh-user: git
+2026-12-10T14:44:01.1305284Z   clean: true
+2026-12-10T14:44:01.1305663Z   fetch-depth: 1
+2026-12-10T14:44:01.1306137Z   fetch-tags: false
+2026-12-10T14:44:01.1306543Z   show-progress: true
+2026-12-10T14:44:01.1306944Z   lfs: false
+2026-12-10T14:44:01.1307313Z   submodules: false
+2026-12-10T14:44:01.1307714Z   set-safe-directory: true
+2026-12-10T14:44:01.1308168Z   allow-unsafe-pr-checkout: false
+2026-12-10T14:44:01.1308930Z env:
+2026-12-10T14:44:01.1309319Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:44:01.1309780Z ##[endgroup]
+2026-12-10T14:44:01.3903811Z Syncing repository: darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:44:01.3907761Z ##[group]Getting Git version info
+2026-12-10T14:44:01.3909429Z Working directory is '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:44:01.3911503Z [command]/usr/bin/git version
+2026-12-10T14:44:01.4000044Z git version 2.56.1
+2026-12-10T14:44:01.4026119Z ##[endgroup]
+2026-12-10T14:44:01.4048443Z Temporarily overriding HOME='/home/runner/work/_temp/8c50b7f2-f1da-42cb-b8f2-5ccdc8112a3d' before making global git config changes
+2026-12-10T14:44:01.4052237Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:44:01.4055143Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:44:01.4106436Z Deleting the contents of '/home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse'
+2026-12-10T14:44:01.4110020Z ##[group]Initializing the repository
+2026-12-10T14:44:01.4114951Z [command]/usr/bin/git init /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:44:01.4207927Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T14:44:01.4209783Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T14:44:01.4211419Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T14:44:01.4212828Z hint: call:
+2026-12-10T14:44:01.4213548Z hint:
+2026-12-10T14:44:01.4214421Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T14:44:01.4215491Z hint:
+2026-12-10T14:44:01.4216695Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T14:44:01.4218349Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T14:44:01.4219678Z hint:
+2026-12-10T14:44:01.4220410Z hint: 	git branch -m <name>
+2026-12-10T14:44:01.4221244Z hint:
+2026-12-10T14:44:01.4222347Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T14:44:01.4224491Z Initialized empty Git repository in /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/.git/
+2026-12-10T14:44:01.4228240Z [command]/usr/bin/git remote add origin https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:44:01.4289246Z ##[endgroup]
+2026-12-10T14:44:01.4291274Z ##[group]Disabling automatic garbage collection
+2026-12-10T14:44:01.4293834Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T14:44:01.4324908Z ##[endgroup]
+2026-12-10T14:44:01.4326361Z ##[group]Setting up auth
+2026-12-10T14:44:01.4335186Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:44:01.4387899Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:44:01.4763997Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:44:01.4798678Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:44:01.5029827Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:44:01.5075244Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:44:01.5266368Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T14:44:01.5311889Z ##[endgroup]
+2026-12-10T14:44:01.5312692Z ##[group]Fetching the repository
+2026-12-10T14:44:01.5324398Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +e656714feaca732eb80a93ee01239ce380f39e9b:refs/remotes/pull/312/merge
+2026-12-10T14:44:02.3965154Z From https://github.com/darknigthmare/yautja-la-longue-chasse
+2026-12-10T14:44:02.3966358Z  * [new ref]         e656714feaca732eb80a93ee01239ce380f39e9b -> pull/312/merge
+2026-12-10T14:44:02.3973072Z ##[endgroup]
+2026-12-10T14:44:02.3973911Z ##[group]Determining the checkout info
+2026-12-10T14:44:02.3975460Z ##[endgroup]
+2026-12-10T14:44:02.3976459Z ##[group]Setting up sparse checkout
+2026-12-10T14:44:02.3981254Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-10T14:44:02.4012944Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-10T14:44:02.4034515Z .git/info/sparse-checkout
+2026-12-10T14:44:02.4042257Z ##[endgroup]
+2026-12-10T14:44:02.4043596Z ##[group]Checking out the ref
+2026-12-10T14:44:02.4046860Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/312/merge
+2026-12-10T14:44:09.6604438Z Updating files:   0% (1/6662)
+2026-12-10T14:44:09.6606955Z Updating files:   0% (62/6662)
+2026-12-10T14:44:09.6655211Z Updating files:   1% (67/6662)
+2026-12-10T14:44:09.6711698Z Updating files:   2% (134/6662)
+2026-12-10T14:44:09.6755214Z Updating files:   3% (200/6662)
+2026-12-10T14:44:09.6786106Z Updating files:   4% (267/6662)
+2026-12-10T14:44:09.6844778Z Updating files:   5% (334/6662)
+2026-12-10T14:44:09.6892044Z Updating files:   6% (400/6662)
+2026-12-10T14:44:09.6962192Z Updating files:   7% (467/6662)
+2026-12-10T14:44:09.7004484Z Updating files:   8% (533/6662)
+2026-12-10T14:44:09.7044128Z Updating files:   9% (600/6662)
+2026-12-10T14:44:09.7098873Z Updating files:  10% (667/6662)
+2026-12-10T14:44:09.7147713Z Updating files:  11% (733/6662)
+2026-12-10T14:44:09.7184411Z Updating files:  12% (800/6662)
+2026-12-10T14:44:09.7219276Z Updating files:  13% (867/6662)
+2026-12-10T14:44:09.7359483Z Updating files:  14% (933/6662)
+2026-12-10T14:44:09.7534523Z Updating files:  15% (1000/6662)
+2026-12-10T14:44:09.7633616Z Updating files:  16% (1066/6662)
+2026-12-10T14:44:09.7700010Z Updating files:  17% (1133/6662)
+2026-12-10T14:44:09.7983169Z Updating files:  18% (1200/6662)
+2026-12-10T14:44:09.8150082Z Updating files:  19% (1266/6662)
+2026-12-10T14:44:09.8191167Z Updating files:  20% (1333/6662)
+2026-12-10T14:44:09.8238742Z Updating files:  21% (1400/6662)
+2026-12-10T14:44:09.8285318Z Updating files:  22% (1466/6662)
+2026-12-10T14:44:09.8352481Z Updating files:  23% (1533/6662)
+2026-12-10T14:44:09.8416530Z Updating files:  24% (1599/6662)
+2026-12-10T14:44:09.8470945Z Updating files:  25% (1666/6662)
+2026-12-10T14:44:09.8517756Z Updating files:  26% (1733/6662)
+2026-12-10T14:44:09.8583535Z Updating files:  27% (1799/6662)
+2026-12-10T14:44:09.8636879Z Updating files:  28% (1866/6662)
+2026-12-10T14:44:09.8685705Z Updating files:  29% (1932/6662)
+2026-12-10T14:44:09.8723188Z Updating files:  30% (1999/6662)
+2026-12-10T14:44:09.8763956Z Updating files:  31% (2066/6662)
+2026-12-10T14:44:09.8808225Z Updating files:  32% (2132/6662)
+2026-12-10T14:44:09.8850786Z Updating files:  33% (2199/6662)
+2026-12-10T14:44:09.8901422Z Updating files:  34% (2266/6662)
+2026-12-10T14:44:09.8945229Z Updating files:  35% (2332/6662)
+2026-12-10T14:44:09.9004927Z Updating files:  36% (2399/6662)
+2026-12-10T14:44:09.9048169Z Updating files:  37% (2465/6662)
+2026-12-10T14:44:09.9105603Z Updating files:  38% (2532/6662)
+2026-12-10T14:44:09.9156537Z Updating files:  39% (2599/6662)
+2026-12-10T14:44:09.9204077Z Updating files:  40% (2665/6662)
+2026-12-10T14:44:09.9249864Z Updating files:  41% (2732/6662)
+2026-12-10T14:44:09.9371578Z Updating files:  42% (2799/6662)
+2026-12-10T14:44:09.9548688Z Updating files:  43% (2865/6662)
+2026-12-10T14:44:09.9578116Z Updating files:  44% (2932/6662)
+2026-12-10T14:44:09.9607561Z Updating files:  45% (2998/6662)
+2026-12-10T14:44:09.9671408Z Updating files:  46% (3065/6662)
+2026-12-10T14:44:09.9710778Z Updating files:  47% (3132/6662)
+2026-12-10T14:44:09.9761506Z Updating files:  48% (3198/6662)
+2026-12-10T14:44:09.9808877Z Updating files:  49% (3265/6662)
+2026-12-10T14:44:09.9845601Z Updating files:  50% (3331/6662)
+2026-12-10T14:44:09.9886576Z Updating files:  51% (3398/6662)
+2026-12-10T14:44:09.9920653Z Updating files:  52% (3465/6662)
+2026-12-10T14:44:09.9953908Z Updating files:  53% (3531/6662)
+2026-12-10T14:44:09.9991206Z Updating files:  54% (3598/6662)
+2026-12-10T14:44:10.0054034Z Updating files:  55% (3665/6662)
+2026-12-10T14:44:10.0107092Z Updating files:  56% (3731/6662)
+2026-12-10T14:44:10.0164874Z Updating files:  57% (3798/6662)
+2026-12-10T14:44:10.0226895Z Updating files:  58% (3864/6662)
+2026-12-10T14:44:10.0275713Z Updating files:  59% (3931/6662)
+2026-12-10T14:44:10.0351027Z Updating files:  60% (3998/6662)
+2026-12-10T14:44:10.0413872Z Updating files:  61% (4064/6662)
+2026-12-10T14:44:10.0461415Z Updating files:  62% (4131/6662)
+2026-12-10T14:44:10.0520604Z Updating files:  63% (4198/6662)
+2026-12-10T14:44:10.0583251Z Updating files:  64% (4264/6662)
+2026-12-10T14:44:10.0646016Z Updating files:  65% (4331/6662)
+2026-12-10T14:44:10.0684533Z Updating files:  66% (4397/6662)
+2026-12-10T14:44:10.0722490Z Updating files:  67% (4464/6662)
+2026-12-10T14:44:10.0751986Z Updating files:  68% (4531/6662)
+2026-12-10T14:44:10.0788286Z Updating files:  69% (4597/6662)
+2026-12-10T14:44:10.0824944Z Updating files:  70% (4664/6662)
+2026-12-10T14:44:10.0872492Z Updating files:  71% (4731/6662)
+2026-12-10T14:44:10.0914048Z Updating files:  72% (4797/6662)
+2026-12-10T14:44:10.0951516Z Updating files:  73% (4864/6662)
+2026-12-10T14:44:10.0999313Z Updating files:  74% (4930/6662)
+2026-12-10T14:44:10.1032535Z Updating files:  75% (4997/6662)
+2026-12-10T14:44:10.1067391Z Updating files:  76% (5064/6662)
+2026-12-10T14:44:10.3713193Z Updating files:  77% (5130/6662)
+2026-12-10T14:44:10.3766177Z Updating files:  78% (5197/6662)
+2026-12-10T14:44:10.3798097Z Updating files:  79% (5263/6662)
+2026-12-10T14:44:10.3828744Z Updating files:  80% (5330/6662)
+2026-12-10T14:44:10.3867131Z Updating files:  81% (5397/6662)
+2026-12-10T14:44:10.3913140Z Updating files:  82% (5463/6662)
+2026-12-10T14:44:10.3952567Z Updating files:  83% (5530/6662)
+2026-12-10T14:44:10.3993381Z Updating files:  84% (5597/6662)
+2026-12-10T14:44:10.4044972Z Updating files:  85% (5663/6662)
+2026-12-10T14:44:10.4080765Z Updating files:  86% (5730/6662)
+2026-12-10T14:44:10.4130581Z Updating files:  87% (5796/6662)
+2026-12-10T14:44:10.4173561Z Updating files:  88% (5863/6662)
+2026-12-10T14:44:10.4211393Z Updating files:  89% (5930/6662)
+2026-12-10T14:44:10.4247501Z Updating files:  90% (5996/6662)
+2026-12-10T14:44:10.4288415Z Updating files:  91% (6063/6662)
+2026-12-10T14:44:10.4331040Z Updating files:  92% (6130/6662)
+2026-12-10T14:44:10.4369157Z Updating files:  93% (6196/6662)
+2026-12-10T14:44:10.4411252Z Updating files:  94% (6263/6662)
+2026-12-10T14:44:10.4457520Z Updating files:  95% (6329/6662)
+2026-12-10T14:44:10.4501930Z Updating files:  96% (6396/6662)
+2026-12-10T14:44:10.4542380Z Updating files:  97% (6463/6662)
+2026-12-10T14:44:10.4586435Z Updating files:  98% (6529/6662)
+2026-12-10T14:44:10.4609909Z Updating files:  99% (6596/6662)
+2026-12-10T14:44:10.4610633Z Updating files: 100% (6662/6662)
+2026-12-10T14:44:10.4611046Z Updating files: 100% (6662/6662), done.
+2026-12-10T14:44:10.5250054Z Note: switching to 'refs/remotes/pull/312/merge'.
+2026-12-10T14:44:10.5250413Z 
+2026-12-10T14:44:10.5250659Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T14:44:10.5251464Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T14:44:10.5252457Z state without impacting any branches by switching back to a branch.
+2026-12-10T14:44:10.5253029Z 
+2026-12-10T14:44:10.5253363Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T14:44:10.5254189Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T14:44:10.5254712Z 
+2026-12-10T14:44:10.5254929Z   git switch -c <new-branch-name>
+2026-12-10T14:44:10.5255273Z 
+2026-12-10T14:44:10.5255476Z Or undo this operation with:
+2026-12-10T14:44:10.5255799Z 
+2026-12-10T14:44:10.5256187Z   git switch -
+2026-12-10T14:44:10.5256428Z 
+2026-12-10T14:44:10.5256861Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T14:44:10.5257274Z 
+2026-12-10T14:44:10.5257680Z HEAD is now at e656714 Merge 8c5957a4c5715af5f26e43a6c998057f0d9fb5e4 into 47e43fe35612d761af98f25980b3b424db43290c
+2026-12-10T14:44:10.5283390Z ##[endgroup]
+2026-12-10T14:44:10.5330031Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T14:44:10.5355515Z e656714feaca732eb80a93ee01239ce380f39e9b
+2026-12-10T14:44:10.5365372Z ##[group]Removing auth
+2026-12-10T14:44:10.5371447Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:44:10.5406436Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:44:10.5689733Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:44:10.5718656Z http.https://github.com/.extraheader
+2026-12-10T14:44:10.5727170Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T14:44:10.5764193Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:44:10.6045423Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:44:10.6077280Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:44:10.6346266Z ##[endgroup]
+2026-12-10T14:44:10.6587556Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-10T14:44:10.6587940Z with:
+2026-12-10T14:44:10.6588145Z   node-version: 22
+2026-12-10T14:44:10.6588369Z   always-auth: false
+2026-12-10T14:44:10.6588581Z   check-latest: false
+2026-12-10T14:44:10.6591493Z   token: ***
+2026-12-10T14:44:10.6591691Z env:
+2026-12-10T14:44:10.6591896Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:44:10.6592150Z ##[endgroup]
+2026-12-10T14:44:10.8218545Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-10T14:44:10.8222338Z (node:2362) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T14:44:10.8225236Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T14:44:10.8226047Z ##[group]Environment details
+2026-12-10T14:44:11.2091760Z node: v22.23.5
+2026-12-10T14:44:11.2092146Z npm: 10.9.9
+2026-12-10T14:44:11.2092453Z yarn: 1.22.22
+2026-12-10T14:44:11.2093528Z ##[endgroup]
+2026-12-10T14:44:11.2221827Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-10T14:44:11.2222381Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-10T14:44:11.2263476Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:44:11.2263776Z env:
+2026-12-10T14:44:11.2263998Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:44:11.2264252Z ##[endgroup]
+2026-12-10T14:44:11.9698581Z npm warn EBADENGINE Unsupported engine {
+2026-12-10T14:44:11.9699706Z npm warn EBADENGINE   package: 'yautja-la-longue-chasse@1.0.0',
+2026-12-10T14:44:11.9700673Z npm warn EBADENGINE   required: { node: '24.x' },
+2026-12-10T14:44:11.9701621Z npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '10.9.9' }
+2026-12-10T14:44:11.9702259Z npm warn EBADENGINE }
+2026-12-10T14:44:14.9717716Z npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+2026-12-10T14:44:15.0153212Z npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+2026-12-10T14:44:25.2130895Z 
+2026-12-10T14:44:25.2131854Z added 557 packages in 14s
+2026-12-10T14:44:25.2578022Z ##[group]Run node node_modules/next/dist/bin/next typegen
+2026-12-10T14:44:25.2578443Z [36;1mnode node_modules/next/dist/bin/next typegen[0m
+2026-12-10T14:44:25.2578765Z [36;1mnpm run typecheck[0m
+2026-12-10T14:44:25.2622331Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:44:25.2622843Z env:
+2026-12-10T14:44:25.2623157Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:44:25.2623484Z ##[endgroup]
+2026-12-10T14:44:25.5562119Z Generating route types...
+2026-12-10T14:44:25.6028750Z ✓ Types generated successfully
+2026-12-10T14:44:25.7144415Z 
+2026-12-10T14:44:25.7145757Z > yautja-la-longue-chasse@1.0.0 typecheck
+2026-12-10T14:44:25.7146938Z > tsc --noEmit
+2026-12-10T14:44:25.7147454Z 
+2026-12-10T14:46:45.7645401Z ##[group]Run node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 tests/canopy-traversal-v112.test.mjs tests/carcass-anatomy-v112.test.mjs tests/conservation-persistence-ui-v112.test.mjs tests/corpse-discovery-v112.test.mjs tests/excel-history-preservation-v112.test.mjs tests/field-stash-v112.test.mjs tests/harvest-inventory-v112.test.mjs tests/hunt-accessibility-v112.test.mjs tests/hunt-canopy-runtime-v112.test.mjs tests/hunt-carcass-runtime-v112.test.mjs tests/hunt-field-load-v112.test.mjs tests/hunt-field-stash-runtime-v112.test.mjs tests/hunt-mechanics-workbook-v112.test.mjs
+2026-12-10T14:46:45.7650167Z [36;1mnode --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 tests/canopy-traversal-v112.test.mjs tests/carcass-anatomy-v112.test.mjs tests/conservation-persistence-ui-v112.test.mjs tests/corpse-discovery-v112.test.mjs tests/excel-history-preservation-v112.test.mjs tests/field-stash-v112.test.mjs tests/harvest-inventory-v112.test.mjs tests/hunt-accessibility-v112.test.mjs tests/hunt-canopy-runtime-v112.test.mjs tests/hunt-carcass-runtime-v112.test.mjs tests/hunt-field-load-v112.test.mjs tests/hunt-field-stash-runtime-v112.test.mjs tests/hunt-mechanics-workbook-v112.test.mjs[0m
+2026-12-10T14:46:45.7682097Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:46:45.7682373Z env:
+2026-12-10T14:46:45.7682594Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:46:45.7682849Z ##[endgroup]
+2026-12-10T14:46:46.1471670Z ✔ grasp initializes from the actual hand without changing position; rigid and short supports refuse (1.542457ms)
+2026-12-10T14:46:46.1473959Z ✔ unpowered pendulum uses rope length and gravity, with damping rather than energy growth (89.193795ms)
+2026-12-10T14:46:46.1476280Z ✔ pumping and length adjustment remain finite, bounded and charge stamina only for simulated time (146.336699ms)
+2026-12-10T14:46:46.1477236Z ✔ cargo slows reeling and the minimum and maximum stops charge only for holding (1.708922ms)
+2026-12-10T14:46:46.1478430Z ✔ cargo reduces pumping and raises effort while preserving passive momentum (1.230848ms)
+2026-12-10T14:46:46.1479321Z ✔ release exports tangent velocity, including downward motion, without adding a boost (0.221041ms)
+2026-12-10T14:46:46.1480595Z ✔ swept swing stops at a thin solid wall and releases rather than crossing or snapping to the rope (0.707492ms)
+2026-12-10T14:46:46.1481666Z ✔ grab and swing use the rope path as well as the actor's collision box (0.409562ms)
+2026-12-10T14:46:46.1482871Z ✔ swing physics and stamina share the same bounded axes (0.50119ms)
+2026-12-10T14:46:46.1483963Z ✔ support reach checks reject remote or wall-separated grips and malformed suspended state (0.489858ms)
+2026-12-10T14:46:46.1758355Z ✔ each authored hunt has reachable resting sequences, real end supports and an optional fallback (3.99388ms)
+2026-12-10T14:46:46.1759903Z ✔ authoring is idempotent and excludes solid exploration rooms after replacements (1.309507ms)
+2026-12-10T14:46:46.1849801Z ✔ actual Oseris vine lengths above 720 share the attach, simulation and snapshot domain (10.72739ms)
+2026-12-10T14:46:46.1852392Z ✔ the shared maximum refuses an overlong grasp gracefully and caps reeling without invalid state (0.635992ms)
+2026-12-10T14:46:46.4450426Z ✔ anatomical tables are species-specific and never invent universal human or synthetic meat (1.456317ms)
+2026-12-10T14:46:46.4452745Z ✔ the explicit human skull stock admits only the allowlisted worthy combatant and rejects protected or mismatched proof (9.577196ms)
+2026-12-10T14:46:46.4458177Z ✔ human skull extraction uses the same finite quality, pack and interruption contract and validates saved receipts (3.671926ms)
+2026-12-10T14:46:46.4460423Z ✔ all real hits contribute deterministic damage and excessive finishing damage costs integrity (0.199903ms)
+2026-12-10T14:46:46.4462555Z ✔ analysis must precede the irreversible finite extraction and improves its previewed quality (1.490673ms)
+2026-12-10T14:46:46.4487928Z ✔ skin requires preparation; a full or changed pack never consumes a part (1.863853ms)
+2026-12-10T14:46:46.4489432Z ✔ the analysis preview shares the command prerequisite before and after irreversible extraction or deposit (1.11837ms)
+2026-12-10T14:46:46.4596000Z ✔ completed analysis remains unavailable without blocking analysis of another corpse (0.633803ms)
+2026-12-10T14:46:46.4597350Z ✔ damage, lost tool, source or footing interrupt anatomy without a specimen (0.623815ms)
+2026-12-10T14:46:46.4598697Z ✔ transport and attachment are separate, require real capacity and cannot occupy one hook twice (1.252548ms)
+2026-12-10T14:46:46.4600123Z ✔ drop preserves the single original source and an unfinished hang preserves no attachment (0.622332ms)
+2026-12-10T14:46:46.4601466Z ✔ restoration cross-checks attachment and anatomy against the real source, tool and geometry (2.088101ms)
+2026-12-10T14:46:46.4602965Z ✔ socket authoring uses real structural geometry and excludes decoration, narrow supports and blocked space (0.28496ms)
+2026-12-10T14:46:46.4604364Z ✔ legacy corpse anatomy is derived from its real actor rather than a universal fallback mass (0.400224ms)
+2026-12-10T14:46:52.2182735Z ✔ the lifecycle browser harness binds its real callbacks and persists extraction before admitting workshop work (2467.284629ms)
+2026-12-10T14:46:52.2187609Z ✔ the actual station callback reports no success and changes no campaign after refused storage acknowledgement (23.07418ms)
+2026-12-10T14:46:52.2189407Z ✔ the same pre-render callback uses the updated authoritative ref and cannot pay twice (17.92429ms)
+2026-12-10T14:46:52.2191541Z ✔ hidden, suspended or busy stations refuse every action before persistence (135.261187ms)
+2026-12-10T14:46:52.2197757Z ✔ tool repair is acknowledged with the same inventory write and preserves its immutable usage watermark (13.146993ms)
+2026-12-10T14:46:52.2199882Z ✔ terminal delivery preflight retains an incompatible result without retiring the active hunt or writing campaign rewards (44.177383ms)
+2026-12-10T14:46:52.2201984Z ✔ a failed conservation start reconciles its exact paid job on the same gesture and never writes or debits twice (84.44869ms)
+2026-12-10T14:46:52.2203698Z ✔ recovery of one paid work order cannot overwrite it with a stale different order (79.046024ms)
+2026-12-10T14:46:52.2205545Z ✔ suspending and resuming the real station callback preserve paid marks, source, quality and every recorded gesture (13.438352ms)
+2026-12-10T14:46:52.2209748Z ✔ suspended work frees one of sixteen slots; a full bench refuses resumption without losing progress or charging (2.450892ms)
+2026-12-10T14:46:52.2213863Z ✔ a suspended receipt survives save import and cannot masquerade as completed or duplicate active work (27.936682ms)
+2026-12-10T14:46:52.2215364Z ✔ failed suspension acknowledgement reconciles the same receipt once before allowing a different action (75.535826ms)
+2026-12-10T14:46:55.0396977Z ✔ a body is visual evidence once, with local fear and no hunter position (1.586926ms)
+2026-12-10T14:46:55.0398501Z ✔ a prior sighting of a bare body allows one real staging sighting and no repeat radio (1.748149ms)
+2026-12-10T14:46:55.0403159Z ✔ occlusion, inactive actors and boss never create discoveries or radios (0.316938ms)
+2026-12-10T14:46:55.0404599Z ✔ radio waits for transmission, stays in faction and range, and stops after one hop (0.477901ms)
+2026-12-10T14:46:55.0406734Z ✔ killed or erased radio source cancels the untransmitted report (0.229785ms)
+2026-12-10T14:46:55.0411990Z ✔ radio receipt followed by real sight is a distinct event, never a duplicate visual (0.349628ms)
+2026-12-10T14:46:55.0412754Z ✔ legacy V111 witnesses are seeded silently and do not replay morale or alert (0.139844ms)
+2026-12-10T14:46:55.0414437Z ✔ beasts use local scent and ecological behavior instead of human fear (0.450737ms)
+2026-12-10T14:46:55.0417033Z ✔ scent does not cross a solid occluder and is limited to 140 pixels (0.344194ms)
+2026-12-10T14:46:55.0421976Z ✔ fear decays locally, follows moved corpse, and never affects wildlife or rival factions (0.483007ms)
+2026-12-10T14:46:55.0426344Z ✔ line-of-sight workload and radio fanout are strictly bounded under a dense encounter (1.189061ms)
+2026-12-10T14:46:55.0429522Z ✔ full receipt capacity preserves histories without deleting them to create duplicate rewards (0.485575ms)
+2026-12-10T14:46:55.0433017Z ✔ persistence restores detached data and rejects foreign identities, invented radio and altered timing (0.741292ms)
+2026-12-10T14:46:55.0436930Z ✔ native HuntCanvas discovery records the actual body and no last-known hunter position (12.161509ms)
+2026-12-10T14:46:55.0440925Z ✔ the real staged rite registers a living witness who previously saw the bare body (8.040914ms)
+2026-12-10T14:46:55.0444007Z ✔ native structural wall prevents body discovery, local fear and radio (2.91751ms)
+2026-12-10T14:46:55.0448275Z ✔ native allied report investigates the body without revealing hunter behind terrain (2.935302ms)
+2026-12-10T14:46:55.0457594Z ✔ native animal avoidance changes real movement and suppresses a corpse-directed attack (5.54781ms)
+2026-12-10T14:46:55.0459049Z ✔ native predator examines a body instead of inheriting herbivore avoidance (3.319492ms)
+2026-12-10T14:46:55.0491960Z ✔ native territorial wildlife gives space to the body and keeps a guard radius (3.451143ms)
+2026-12-10T14:46:55.0493477Z ✔ native discovery archive round-trips without replaying evidence or source coordinates (19.255529ms)
+2026-12-10T14:46:55.0494264Z ✔ signal text and shape are independent of color and asset loading (0.415906ms)
+2026-12-10T14:46:55.1316313Z ✔ historical preparation restores a newly changed frozen source and leaves current source/immutable evidence alone (10.243246ms)
+2026-12-10T14:46:55.1353713Z ✔ historical restoration refuses wrong pinned bytes before changing any source (3.83013ms)
+2026-12-10T14:46:55.1390683Z ✔ historical restoration rejects escaping paths and symlink parents (3.295528ms)
+2026-12-10T14:46:55.2367034Z ✔ deposit creates one physical position without freeing or copying the harvested anatomy (2.679447ms)
+2026-12-10T14:46:55.2370095Z ✔ a stable branch-edge deposit stays on the same ledge and can be retrieved (0.824393ms)
+2026-12-10T14:46:55.2375458Z ✔ a stale grounded flag cannot authorize an unsupported deposit (0.221532ms)
+2026-12-10T14:46:55.2379872Z ✔ pick up returns the same item once without changing source or completion receipt (0.28599ms)
+2026-12-10T14:46:55.2384533Z ✔ drop and take refuse airborne without altering the unique item (0.270642ms)
+2026-12-10T14:46:55.2387909Z ✔ drop and take refuse climbing without altering the unique item (0.1252ms)
+2026-12-10T14:46:55.2392043Z ✔ drop and take refuse dead without altering the unique item (0.185049ms)
+2026-12-10T14:46:55.2396220Z ✔ drop and take refuse invalidhealth without altering the unique item (0.155765ms)
+2026-12-10T14:46:55.2407845Z ✔ drop and take refuse nonfinite without altering the unique item (0.296629ms)
+2026-12-10T14:46:55.2408887Z ✔ drop and take refuse invalidbody without altering the unique item (0.36274ms)
+2026-12-10T14:46:55.2410014Z ✔ suspended or busy manipulation does no work: {"suspended":true} (0.161015ms)
+2026-12-10T14:46:55.2419577Z ✔ suspended or busy manipulation does no work: {"operationActive":true} (0.058586ms)
+2026-12-10T14:46:55.2421096Z ✔ a stash cannot manufacture an item absent from the finite source registry (0.165136ms)
+2026-12-10T14:46:55.2431379Z ✔ pickup uses true two dimensional distance and requires a settled source (0.125222ms)
+2026-12-10T14:46:55.2432404Z ✔ solid occlusion blocks retrieval while a one-way ledge remains traversable (0.17192ms)
+2026-12-10T14:46:55.2436871Z ✔ mass volume and free depot slots all gate retrieval without losing the world item (0.439585ms)
+2026-12-10T14:46:55.2438578Z ✔ paused serialization retains the same stash and rejects duplicate nonfinite or foreign positions (0.355793ms)
+2026-12-10T14:46:55.2442846Z ✔ a deposited item stays on its authored ledge and falls when that support disappears (0.351731ms)
+2026-12-10T14:46:55.2444589Z ✔ swept contact catches a thin ledge at high fall speed without tunneling (0.139945ms)
+2026-12-10T14:46:55.2455057Z ✔ deposit reduces carried load without changing ownership, and retrieval restores that exact load (0.206155ms)
+2026-12-10T14:46:57.4653120Z ✔ old inventory migrates empty without granting a field tool (10.674049ms)
+2026-12-10T14:46:57.4655389Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.version=2 (7.455556ms)
+2026-12-10T14:46:57.4659769Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.toolCondition=NaN (0.582576ms)
+2026-12-10T14:46:57.4664464Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.toolCondition=101 (0.556349ms)
+2026-12-10T14:46:57.4668119Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.toolCondition=4.5 (0.572484ms)
+2026-12-10T14:46:57.4671759Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.reinforcedTool=false (0.568182ms)
+2026-12-10T14:46:57.4675665Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.specimens=[{...item(),massKg:Infinity}] (0.707613ms)
+2026-12-10T14:46:57.4679752Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.specimens=[{...item(),stage:"invented"}] (0.523267ms)
+2026-12-10T14:46:57.4683258Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.specimens=[item(),item()] (0.939893ms)
+2026-12-10T14:46:57.4686756Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.jobs=[{id:"invented"}] (1.449004ms)
+2026-12-10T14:46:57.4692563Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.toolUseIds=["x","x"] (0.531627ms)
+2026-12-10T14:46:57.4696177Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.settledEncounterRuns={"unknown":0} (0.392242ms)
+2026-12-10T14:46:57.4699750Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.archive=[{speciesId:"x",partId:"bone",label:"Bone",count:0,qualityTotal:0}] (0.338946ms)
+2026-12-10T14:46:57.4703026Z ✔ present invalid or future preservation data is refused by actual save import: x=>x.specimens=[{...item(),stage:"mounted"}] (0.580323ms)
+2026-12-10T14:46:57.4715133Z ✔ capacity is explicit for all armor classes and rejected pickup leaves source inventory untouched (0.652504ms)
+2026-12-10T14:46:57.4717373Z ✔ volume can fill a pack before mass, and repeated anatomical part has no second slot (0.160795ms)
+2026-12-10T14:46:57.4719267Z ✔ load changes movement jump climb effort and noise continuously; body mass adds load (0.177097ms)
+2026-12-10T14:46:57.4721394Z ✔ a successful extraction deposits finite specimens and records actual tool wear atomically (1.233552ms)
+2026-12-10T14:46:57.4723502Z ✔ failed and abandoned extraction only records completed work wear, without bringing specimens home (0.183404ms)
+2026-12-10T14:46:57.4725450Z ✔ same completed encounter cannot charge wear or restore a specimen after repair (0.281994ms)
+2026-12-10T14:46:57.4727301Z ✔ per-mission watermark compacts usage receipts safely across later encounters (0.269185ms)
+2026-12-10T14:46:57.4738442Z ✔ forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"other:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["jungle-vey:0:flay:prey"],0] (0.486511ms)
+2026-12-10T14:46:57.4750588Z ✔ forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["other:0:flay:prey"],0] (0.432533ms)
+2026-12-10T14:46:57.4764353Z ✔ forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["jungle-vey:0:flay:prey"],1] (0.433502ms)
+2026-12-10T14:46:57.4777327Z ✔ forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],["jungle-vey:0:flay:prey","jungle-vey:0:flay:prey"],0] (0.469414ms)
+2026-12-10T14:46:57.4786390Z ✔ forged, duplicated, malformed or stale mission payload is refused: ["invalid",[],0] (0.339414ms)
+2026-12-10T14:46:57.4795281Z ✔ forged, duplicated, malformed or stale mission payload is refused: [[],{},0] (0.348003ms)
+2026-12-10T14:46:57.4804141Z ✔ forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":-1,"volumeUnits":2,"stage":"raw"}],[],0] (0.339729ms)
+2026-12-10T14:46:57.4810231Z ✔ forged, duplicated, malformed or stale mission payload is refused: [[{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"},{"id":"jungle-vey:0:prey:hide","sourceId":"jungle-vey:0:prey","speciesId":"rifle-soldier","partId":"hide","label":"Peau préparée","quality":84,"massKg":3,"volumeUnits":2,"stage":"raw"}],[],0] (0.389007ms)
+2026-12-10T14:46:57.4813866Z ✔ tool-free campaign cannot claim wear or completed tool operations (0.170605ms)
+2026-12-10T14:46:57.4815102Z ✔ missing encounter proof cannot grant a new specimen; legacy empty results stay compatible (0.13715ms)
+2026-12-10T14:46:57.4816623Z ✔ start pays once, each work unit survives save roundtrip, completed step cannot repeat (5.254101ms)
+2026-12-10T14:46:57.4817642Z ✔ all four conservation stages require paid work, preserve quality, and mount a separate physical specimen (5.938409ms)
+2026-12-10T14:46:57.4818876Z ✔ archiving raw work is refused and insufficient marks never creates a job (0.207329ms)
+2026-12-10T14:46:57.4819612Z ✔ queue has 16 work stations and does not charge a seventeenth item (1.526208ms)
+2026-12-10T14:46:57.4820855Z ✔ full workbench refuses delivery as a whole, preserving every item and the terminal operation (2.870332ms)
+2026-12-10T14:46:57.4822037Z ✔ wear is deterministic at successful completion and worn tools remain recoverable free of charge (0.314821ms)
+2026-12-10T14:46:57.4823071Z ✔ real campaign reducer keeps specimens and tool wear through content unlocks in one result (4.328289ms)
+2026-12-10T14:46:57.4824026Z ✔ actual failed/abandoned campaign results retain wear and no raw specimens (1.301191ms)
+2026-12-10T14:46:57.4825208Z ✔ a worn owned field tool can be sharpened with zero clan marks without blocking the campaign (1.132769ms)
+2026-12-10T14:46:57.4826913Z ✔ manual preservation keeps its paid partial work across a much later real save normalization (1.861265ms)
+2026-12-10T14:46:57.4828803Z ✔ the successful return of two real V77 parts credits one prey and the exact encounter once (8.862372ms)
+2026-12-10T14:46:57.4830512Z ✔ the return bonus caps at 20 and requires the exact part receipt from the same body (7.086527ms)
+2026-12-10T14:46:57.4832166Z ✔ an unsuccessful hunt keeps wear and the encounter receipt without a return bonus (2.380065ms)
+2026-12-10T14:47:00.7295215Z ✔ old and future profiles receive safe defaults without input latches or grants (11.280048ms)
+2026-12-10T14:47:00.7297601Z ✔ accessibility settings survive ordinary save export/import (10.48326ms)
+2026-12-10T14:47:00.7301551Z ✔ malformed flags and duplicate/out-of-range gamepad buttons normalize safely (0.503238ms)
+2026-12-10T14:47:00.7305077Z ✔ every controller rebind is a permutation retaining all twelve actions (1.992208ms)
+2026-12-10T14:47:00.7309201Z ✔ hold latches use rising edges, release cleanly and reset while a physical button remains held (0.226956ms)
+2026-12-10T14:47:00.7313648Z ✔ standard timing is unchanged, generous timing accepts later, unlimited timing still requires correct glyph (0.538156ms)
+2026-12-10T14:47:00.7317197Z ✔ press confirmation is one explicit event, never an automatic stream (0.255194ms)
+2026-12-10T14:47:00.7321085Z ✔ hold confirmation needs sustained input and never carries into next glyph (0.336431ms)
+2026-12-10T14:47:00.7325736Z ✔ toggle confirmation can disarm and requires a fresh arm on every glyph (0.3921ms)
+2026-12-10T14:47:00.7329566Z ✔ ready phase never advances a confirmation, even when armed (0.395601ms)
+2026-12-10T14:47:00.7333360Z ✔ production controller polling uses remapped actions and held jump/aim (0.726425ms)
+2026-12-10T14:47:00.7337371Z ✔ real fixed-step input keeps vertical axes physical while grip and aim can latch (23.352261ms)
+2026-12-10T14:47:00.7341043Z ✔ pause and focus loss disarm production hold toggles and pending confirmations (8.732395ms)
+2026-12-10T14:47:00.7344847Z ✔ production snapshot uses the selected timing scale and unlimited meter stays static (5.506464ms)
+2026-12-10T14:47:00.7348795Z ✔ real cue meter distinguishes finite progress from an explicitly unlimited static band (7.064301ms)
+2026-12-10T14:47:02.5074412Z ✔ real settings callback preserves freshly confirmed inventory and successive preference patches before React rerenders (350.063261ms)
+2026-12-10T14:47:02.5076511Z ✔ flaying keeps legacy timing and matches quick/careful previews for sharp, worn and blunt tools (66.399719ms)
+2026-12-10T14:47:02.5078039Z ✔ the native score formula has no direct accessibility modifier and still counts elapsed hunt time (53.862806ms)
+2026-12-10T14:47:02.5080303Z ✔ native down+remapped interact opens a real corpse without dropping a carried body or starting its trophy (1117.769698ms)
+2026-12-10T14:47:02.5084954Z ✔ corpse pad navigation is edge-triggered while the real rite, clock and enemy keep advancing (38.51859ms)
+2026-12-10T14:47:02.5089268Z ✔ corpse menu close cancels safely, requires controller release and preserves ordinary trophy interaction (23.97322ms)
+2026-12-10T14:47:02.5091101Z ✔ resuming the pause menu waits for both sticks and the pause button to return to neutral (16.274875ms)
+2026-12-10T14:47:02.5092458Z ✔ closing the corpse menu discards a simultaneous right-stick hound order (14.577858ms)
+2026-12-10T14:47:02.5094028Z ✔ corpse pad suppression keeps simultaneous keyboard and touch actions, including overlapping fresh edges (88.664667ms)
+2026-12-10T14:47:02.5097943Z ✔ opening requires a real nearby corpse and focus loss still pauses before any corpse UI action (13.898982ms)
+2026-12-10T14:47:22.8384408Z ✔ shared keyboard, touch and gamepad actions activate, pump and release the real pendulum (78.000057ms)
+2026-12-10T14:47:22.8390802Z ✔ the HUD and a real Up input choose the same support when two entries overlap (3.821747ms)
+2026-12-10T14:47:22.8407705Z ✔ real checkpoint cloning restores the same swing without replaying an impulse and rejects phantom anchors (11.274857ms)
+2026-12-10T14:47:22.8409617Z ✔ remote active supports cannot attract the real player through a wall or across the world (4.021397ms)
+2026-12-10T14:47:22.8411171Z ✔ a real solid landing clears the rigid grip and restores the resting state (7.191811ms)
+2026-12-10T14:47:22.8412749Z ✔ the actual world ceiling releases a reeled swing instead of leaving a phantom grip (3.905864ms)
+2026-12-10T14:47:22.8414356Z ✔ stamina exhaustion releases the swing and requires a real landing before reacquisition (5.477859ms)
+2026-12-10T14:47:22.8415811Z ✔ complete authored canopy rests: jungle-vey, scout, keyboardHeld (288.265735ms)
+2026-12-10T14:47:22.8417372Z ✔ complete authored canopy rests: jungle-vey, scout, touchHeld (267.138037ms)
+2026-12-10T14:47:22.8418648Z ✔ complete authored canopy rests: jungle-vey, scout, gamepadHeld (246.76437ms)
+2026-12-10T14:47:22.8419868Z ✔ complete authored canopy rests: jungle-vey, hunter, keyboardHeld (249.114909ms)
+2026-12-10T14:47:22.8421169Z ✔ complete authored canopy rests: jungle-vey, hunter, touchHeld (225.039453ms)
+2026-12-10T14:47:22.8422889Z ✔ complete authored canopy rests: jungle-vey, hunter, gamepadHeld (220.235094ms)
+2026-12-10T14:47:22.8423974Z ✔ complete authored canopy rests: jungle-vey, berserker, keyboardHeld (237.237687ms)
+2026-12-10T14:47:22.8425141Z ✔ complete authored canopy rests: jungle-vey, berserker, touchHeld (230.82547ms)
+2026-12-10T14:47:22.8426285Z ✔ complete authored canopy rests: jungle-vey, berserker, gamepadHeld (229.670687ms)
+2026-12-10T14:47:22.8427283Z ✔ complete authored canopy rests: ice-cryostalker, scout, keyboardHeld (272.35062ms)
+2026-12-10T14:47:22.8428232Z ✔ complete authored canopy rests: ice-cryostalker, scout, touchHeld (219.466156ms)
+2026-12-10T14:47:22.8429400Z ✔ complete authored canopy rests: ice-cryostalker, scout, gamepadHeld (218.530632ms)
+2026-12-10T14:47:22.8430666Z ✔ complete authored canopy rests: ice-cryostalker, hunter, keyboardHeld (225.313918ms)
+2026-12-10T14:47:22.8431486Z ✔ complete authored canopy rests: ice-cryostalker, hunter, touchHeld (224.942382ms)
+2026-12-10T14:47:22.8432157Z ✔ complete authored canopy rests: ice-cryostalker, hunter, gamepadHeld (228.297268ms)
+2026-12-10T14:47:22.8432828Z ✔ complete authored canopy rests: ice-cryostalker, berserker, keyboardHeld (243.717041ms)
+2026-12-10T14:47:22.8433518Z ✔ complete authored canopy rests: ice-cryostalker, berserker, touchHeld (241.022703ms)
+2026-12-10T14:47:22.8434201Z ✔ complete authored canopy rests: ice-cryostalker, berserker, gamepadHeld (238.606224ms)
+2026-12-10T14:47:22.8434880Z ✔ complete authored canopy rests: volcano-bad-blood, scout, keyboardHeld (229.798802ms)
+2026-12-10T14:47:22.8435539Z ✔ complete authored canopy rests: volcano-bad-blood, scout, touchHeld (213.07221ms)
+2026-12-10T14:47:22.8436715Z ✔ complete authored canopy rests: volcano-bad-blood, scout, gamepadHeld (213.961134ms)
+2026-12-10T14:47:22.8437405Z ✔ complete authored canopy rests: volcano-bad-blood, hunter, keyboardHeld (223.822962ms)
+2026-12-10T14:47:22.8438066Z ✔ complete authored canopy rests: volcano-bad-blood, hunter, touchHeld (222.26469ms)
+2026-12-10T14:47:22.8438741Z ✔ complete authored canopy rests: volcano-bad-blood, hunter, gamepadHeld (222.410505ms)
+2026-12-10T14:47:22.8439465Z ✔ complete authored canopy rests: volcano-bad-blood, berserker, keyboardHeld (237.814759ms)
+2026-12-10T14:47:22.8450143Z ✔ complete authored canopy rests: volcano-bad-blood, berserker, touchHeld (239.850216ms)
+2026-12-10T14:47:22.8457551Z ✔ complete authored canopy rests: volcano-bad-blood, berserker, gamepadHeld (238.018779ms)
+2026-12-10T14:47:22.8458913Z ✔ complete authored canopy rests: swamp-hydra, scout, keyboardHeld (234.692273ms)
+2026-12-10T14:47:22.8460062Z ✔ complete authored canopy rests: swamp-hydra, scout, touchHeld (230.268956ms)
+2026-12-10T14:47:22.8460897Z ✔ complete authored canopy rests: swamp-hydra, scout, gamepadHeld (226.897595ms)
+2026-12-10T14:47:22.8461987Z ✔ complete authored canopy rests: swamp-hydra, hunter, keyboardHeld (260.470181ms)
+2026-12-10T14:47:22.8462784Z ✔ complete authored canopy rests: swamp-hydra, hunter, touchHeld (228.668762ms)
+2026-12-10T14:47:22.8463862Z ✔ complete authored canopy rests: swamp-hydra, hunter, gamepadHeld (227.366106ms)
+2026-12-10T14:47:22.8465311Z ✔ complete authored canopy rests: swamp-hydra, berserker, keyboardHeld (244.483422ms)
+2026-12-10T14:47:22.8466716Z ✔ complete authored canopy rests: swamp-hydra, berserker, touchHeld (242.643869ms)
+2026-12-10T14:47:22.8467575Z ✔ complete authored canopy rests: swamp-hydra, berserker, gamepadHeld (242.973668ms)
+2026-12-10T14:47:22.8468638Z ✔ complete authored canopy rests: desert-sandmaw, scout, keyboardHeld (216.800981ms)
+2026-12-10T14:47:22.8474068Z ✔ complete authored canopy rests: desert-sandmaw, scout, touchHeld (217.11297ms)
+2026-12-10T14:47:22.8475378Z ✔ complete authored canopy rests: desert-sandmaw, scout, gamepadHeld (217.763843ms)
+2026-12-10T14:47:22.8477204Z ✔ complete authored canopy rests: desert-sandmaw, hunter, keyboardHeld (225.544997ms)
+2026-12-10T14:47:22.8479563Z ✔ complete authored canopy rests: desert-sandmaw, hunter, touchHeld (217.71249ms)
+2026-12-10T14:47:22.8484566Z ✔ complete authored canopy rests: desert-sandmaw, hunter, gamepadHeld (220.457372ms)
+2026-12-10T14:47:22.8486315Z ✔ complete authored canopy rests: desert-sandmaw, berserker, keyboardHeld (234.669579ms)
+2026-12-10T14:47:22.8487336Z ✔ complete authored canopy rests: desert-sandmaw, berserker, touchHeld (231.305755ms)
+2026-12-10T14:47:22.8490330Z ✔ complete authored canopy rests: desert-sandmaw, berserker, gamepadHeld (230.461832ms)
+2026-12-10T14:47:22.8503201Z ✔ complete authored canopy rests: ocean-leviathan, scout, keyboardHeld (209.110005ms)
+2026-12-10T14:47:22.8506194Z ✔ complete authored canopy rests: ocean-leviathan, scout, touchHeld (210.495234ms)
+2026-12-10T14:47:22.8509263Z ✔ complete authored canopy rests: ocean-leviathan, scout, gamepadHeld (207.654682ms)
+2026-12-10T14:47:22.8510857Z ✔ complete authored canopy rests: ocean-leviathan, hunter, keyboardHeld (217.204579ms)
+2026-12-10T14:47:22.8512147Z ✔ complete authored canopy rests: ocean-leviathan, hunter, touchHeld (219.093248ms)
+2026-12-10T14:47:22.8513029Z ✔ complete authored canopy rests: ocean-leviathan, hunter, gamepadHeld (216.898143ms)
+2026-12-10T14:47:22.8513726Z ✔ complete authored canopy rests: ocean-leviathan, berserker, keyboardHeld (238.062244ms)
+2026-12-10T14:47:22.8514406Z ✔ complete authored canopy rests: ocean-leviathan, berserker, touchHeld (231.908257ms)
+2026-12-10T14:47:22.8519849Z ✔ complete authored canopy rests: ocean-leviathan, berserker, gamepadHeld (231.924193ms)
+2026-12-10T14:47:22.8521182Z ✔ complete authored canopy rests: fungal-hivemind, scout, keyboardHeld (217.259525ms)
+2026-12-10T14:47:22.8522007Z ✔ complete authored canopy rests: fungal-hivemind, scout, touchHeld (232.839427ms)
+2026-12-10T14:47:22.8522655Z ✔ complete authored canopy rests: fungal-hivemind, scout, gamepadHeld (213.006901ms)
+2026-12-10T14:47:22.8528674Z ✔ complete authored canopy rests: fungal-hivemind, hunter, keyboardHeld (223.072465ms)
+2026-12-10T14:47:22.8529999Z ✔ complete authored canopy rests: fungal-hivemind, hunter, touchHeld (223.043042ms)
+2026-12-10T14:47:22.8531286Z ✔ complete authored canopy rests: fungal-hivemind, hunter, gamepadHeld (223.161648ms)
+2026-12-10T14:47:22.8532562Z ✔ complete authored canopy rests: fungal-hivemind, berserker, keyboardHeld (237.935323ms)
+2026-12-10T14:47:22.8533825Z ✔ complete authored canopy rests: fungal-hivemind, berserker, touchHeld (238.012534ms)
+2026-12-10T14:47:22.8541353Z ✔ complete authored canopy rests: fungal-hivemind, berserker, gamepadHeld (237.760063ms)
+2026-12-10T14:47:22.8547560Z ✔ complete authored canopy rests: ruins-ancient-guardian, scout, keyboardHeld (219.812694ms)
+2026-12-10T14:47:22.8577567Z ✔ complete authored canopy rests: ruins-ancient-guardian, scout, touchHeld (220.199341ms)
+2026-12-10T14:47:22.8595183Z ✔ complete authored canopy rests: ruins-ancient-guardian, scout, gamepadHeld (219.151684ms)
+2026-12-10T14:47:22.8597060Z ✔ complete authored canopy rests: ruins-ancient-guardian, hunter, keyboardHeld (226.684907ms)
+2026-12-10T14:47:22.8598593Z ✔ complete authored canopy rests: ruins-ancient-guardian, hunter, touchHeld (220.296869ms)
+2026-12-10T14:47:22.8600086Z ✔ complete authored canopy rests: ruins-ancient-guardian, hunter, gamepadHeld (220.87213ms)
+2026-12-10T14:47:22.8601072Z ✔ complete authored canopy rests: ruins-ancient-guardian, berserker, keyboardHeld (236.438829ms)
+2026-12-10T14:47:22.8601898Z ✔ complete authored canopy rests: ruins-ancient-guardian, berserker, touchHeld (235.573094ms)
+2026-12-10T14:47:22.8602726Z ✔ complete authored canopy rests: ruins-ancient-guardian, berserker, gamepadHeld (240.939512ms)
+2026-12-10T14:47:22.8603536Z ✔ canopy and airborne controls do not inherit mud from a distant ground surface (23.328032ms)
+2026-12-10T14:47:22.8604922Z ✔ a pumped native pendulum releases and catches the next authored vine without a boost (114.806245ms)
+2026-12-10T14:47:22.8606549Z ✔ a full-volume scout bag earned through native flaying stays aboard through authored canopy transfers (611.253563ms)
+2026-12-10T14:47:22.8608087Z ✔ real unlocked Oseris long vine jungle-vertical-vine-heart starts, resumes and releases above 720 px (19.025204ms)
+2026-12-10T14:47:22.8609732Z ✔ real unlocked Oseris long vine jungle-vertical-vine-east starts, resumes and releases above 720 px (16.734196ms)
+2026-12-10T14:47:22.8610886Z ✔ an Up tap during a real tree jump catches the next in-range support without returning to the original (26.974427ms)
+2026-12-10T14:47:22.8611814Z ✔ holding Up during a directional jump reaches the next physical support and preserves cargo (34.038917ms)
+2026-12-10T14:47:22.8612700Z ✔ releasing Up cancels only the held approach and leaves the next deliberate grip available (8.785978ms)
+2026-12-10T14:47:22.8613617Z ✔ an abandoned or obstructed transfer never restores an input or snaps back to the departed support (19.139615ms)
+2026-12-10T14:47:22.8614550Z ✔ native boarding refuses flight, a grip and an upper platform before accepting the beacon footing (3.202329ms)
+2026-12-10T14:47:26.9253914Z ✔ native damage, flay, carry, attachment and falling preserve one real collision actor (72.868838ms)
+2026-12-10T14:47:26.9257789Z ✔ native anatomy preview, finite harvest and mission extraction produce the same source and quality (88.557154ms)
+2026-12-10T14:47:26.9259254Z ✔ native interrupted anatomy and a full depot never consume or invent specimen stock (40.782031ms)
+2026-12-10T14:47:26.9263988Z ✔ scout: native harvest preview and acceptance agree on the actual limiting bag dimension (constructed stock) (10.655746ms)
+2026-12-10T14:47:26.9267268Z ✔ scout: native harvest preview and acceptance agree on the actual limiting bag dimension (constructed stock) (8.73208ms)
+2026-12-10T14:47:26.9270669Z ✔ hunter: native harvest preview and acceptance agree on the actual limiting bag dimension (constructed stock) (7.694933ms)
+2026-12-10T14:47:26.9274073Z ✔ hunter: native harvest preview and acceptance agree on the actual limiting bag dimension (constructed stock) (8.621663ms)
+2026-12-10T14:47:26.9277886Z ✔ berserker: native harvest preview and acceptance agree on the actual limiting bag dimension (constructed stock) (8.090095ms)
+2026-12-10T14:47:26.9282062Z ✔ berserker: native harvest preview and acceptance agree on the actual limiting bag dimension (constructed stock) (10.627232ms)
+2026-12-10T14:47:26.9285458Z ✔ native previews distinguish a full campaign depot from a full 64-part field registry (9.564763ms)
+2026-12-10T14:47:26.9290981Z ✔ native pickup admission and preview re-read stock and depot changes after their options were created (12.890289ms)
+2026-12-10T14:47:26.9293637Z ✔ the native final tick still refuses a depot filled after an admissible harvest started (29.96554ms)
+2026-12-10T14:47:26.9297421Z ✔ live source teleport across a solid obstruction cannot complete a harvest (37.771378ms)
+2026-12-10T14:47:26.9302252Z ✔ carrying into blocked space drops the same corpse without moving it through the wall (39.569435ms)
+2026-12-10T14:47:26.9304614Z ✔ a clear final transport point cannot teleport its source across an intervening solid wall (39.493948ms)
+2026-12-10T14:47:26.9308487Z ✔ an authored hook cannot attach an actual wide body through a wall outside its preview icon (45.245847ms)
+2026-12-10T14:47:26.9312425Z ✔ native suspended corpse restore admits the real source and refuses the same ledger when that actor is removed (43.150449ms)
+2026-12-10T14:47:26.9316039Z ✔ resume admits the genuine bag at its armor limit and excludes ground stock (822.605448ms)
+2026-12-10T14:47:30.0204015Z ✔ field stock slows native movement for every armor and the HUD exposes the same actual load (177.761694ms)
+2026-12-10T14:47:30.0206198Z ✔ native jumps preserve assistance and pay the explicit load penalty without consuming a boost (19.867418ms)
+2026-12-10T14:47:30.0213961Z ✔ native climbing charges the weight effort and reduces ascent speed for all armors (95.318036ms)
+2026-12-10T14:47:30.0215067Z ✔ pack noise changes footsteps and landings while hostile or weapon signals retain their meaning (3.035555ms)
+2026-12-10T14:47:30.0216161Z ✔ carcass is dropped before jumping and never charges the jump as if still carried (3.252502ms)
+2026-12-10T14:47:34.2021895Z ✔ native anatomy, paused deposit, resume and retrieval retain exactly one consumed body part (135.279975ms)
+2026-12-10T14:47:34.2024443Z ✔ the actual result only delivers specimens carried to extraction and never a distant world stash (71.770887ms)
+2026-12-10T14:47:34.2027838Z ✔ paused capture/deserialize/restore keeps canonical proof and the exact ledge deposit (90.638113ms)
+2026-12-10T14:47:34.2033599Z ✔ forged duplicate or foreign stash identity is refused before restoring a saved hunt (92.516282ms)
+2026-12-10T14:47:34.2035001Z ✔ native pause pack rejects not in pause without losing a specimen (62.082872ms)
+2026-12-10T14:47:34.2036718Z ✔ native pause pack rejects dead without losing a specimen (58.305524ms)
+2026-12-10T14:47:34.2039018Z ✔ native pause pack rejects no footing without losing a specimen (61.253097ms)
+2026-12-10T14:47:34.2041181Z ✔ native pause pack rejects climbing without losing a specimen (65.046397ms)
+2026-12-10T14:47:34.2043425Z ✔ native pause pack rejects active rite without losing a specimen (74.869347ms)
+2026-12-10T14:47:34.2045591Z ✔ native pickup cannot reach through a new solid wall or succeed when capacity was filled (60.972096ms)
+2026-12-10T14:47:35.0599474Z ✔ V112 workbook reproduces its delivered bytes and keeps every future requirement individually visible (183.241684ms)
+2026-12-10T14:47:35.0601350Z ✔ V112 OOXML package uses unique relationships, frozen headers and text rather than executable formulas (127.348791ms)
+2026-12-10T14:47:35.0603115Z ✔ invalid workbook schema, duplicate identities, unknown cells and nonfinite numbers are refused (17.552423ms)
+2026-12-10T14:47:35.0604725Z ✔ closure cannot discard an original item, invent evidence or hide an unresolved human check (120.253983ms)
+2026-12-10T14:47:35.0606497Z ✔ all 362 original cell contracts and archived open criteria retain independent SHA256 identities (62.706825ms)
+2026-12-10T14:47:35.0637842Z ✔ schema 2 compacts inline XML without losing edge or interior whitespace (123.14479ms)
+2026-12-10T14:47:35.0639910Z ✔ schema 2 activates print scaling only by explicit option while retaining all 569 historical destinations (91.143343ms)
+2026-12-10T14:47:35.8681457Z ✔ the frozen e4 source retains its exact 21-sheet bytes before and after opting into print scaling (126.527261ms)
+2026-12-10T14:47:35.9169871Z ✔ JavaScript and Python preserve only repository source URLs pinned to a full SHA (731.549471ms)
+2026-12-10T14:47:35.9290672Z ℹ tests 285
+2026-12-10T14:47:35.9291140Z ℹ suites 0
+2026-12-10T14:47:35.9291514Z ℹ pass 285
+2026-12-10T14:47:35.9291847Z ℹ fail 0
+2026-12-10T14:47:35.9292208Z ℹ cancelled 0
+2026-12-10T14:47:35.9292586Z ℹ skipped 0
+2026-12-10T14:47:35.9292925Z ℹ todo 0
+2026-12-10T14:47:35.9293349Z ℹ duration_ms 50117.918473
+2026-12-10T14:47:35.9380487Z ##[group]Run node scripts/build-hunt-mechanics-workbook-v112.mjs --check
+2026-12-10T14:47:35.9381043Z [36;1mnode scripts/build-hunt-mechanics-workbook-v112.mjs --check[0m
+2026-12-10T14:47:35.9381494Z [36;1mpython3 scripts/verify-hunt-mechanics-workbook-v112.py[0m
+2026-12-10T14:47:35.9381911Z [36;1mnode scripts/build-discovery-signals-v112.mjs --check[0m
+2026-12-10T14:47:35.9408906Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:47:35.9409168Z env:
+2026-12-10T14:47:35.9409379Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:47:35.9409631Z ##[endgroup]
+2026-12-10T14:47:36.1167195Z {"result":"PASS_REPRODUCIBLE_BYTES","sheets":22,"rows":613,"bytes":740369,"nativeExcelExecuted":false,"historicalClosureResults":{"DOCUMENTE":9,"NON_QUALIFIE":2,"VALIDE_AUTOMATISE":201,"PARTIELLEMENT_QUALIFIE":7},"effectiveClosureResults":{"DOCUMENTE":9,"NON_QUALIFIE":2,"VALIDE_AUTOMATISE":205,"PARTIELLEMENT_QUALIFIE":3}}
+2026-12-10T14:47:36.2219895Z {"result": "PASS_STRUCTURE_AND_SOURCE_DATA", "sheets": 22, "rows": 613, "cellsChecked": 4664, "sourceLinksChecked": 576, "scenarioResults": {"A_EXECUTER": 0, "VALIDE_AUTOMATISE": 52}, "nativeExcelExecuted": false, "historicalClosureResults": {"DOCUMENTE": 9, "NON_QUALIFIE": 2, "VALIDE_AUTOMATISE": 201, "PARTIELLEMENT_QUALIFIE": 7}, "effectiveClosureResults": {"DOCUMENTE": 9, "NON_QUALIFIE": 2, "VALIDE_AUTOMATISE": 205, "PARTIELLEMENT_QUALIFIE": 3}}
+2026-12-10T14:47:36.2576479Z V112 discovery signals: 4 original deterministic SVGs verified.
+2026-12-10T14:47:36.2719132Z ##[group]Run node --experimental-strip-types --test --test-reporter=spec --test-concurrency=4 tests/campaign-solo-v*.test.mjs tests/first-hunt-solo-v*.test.mjs tests/nursery-campaign.test.mjs tests/youth-campaign.test.mjs tests/metroidvania-pilot*.test.mjs tests/campaign-training-v90.test.mjs tests/hunt-campaign-runtime.test.mjs tests/hunt-exploration-save-runtime.test.mjs tests/hunt-jump-assist-runtime.test.mjs
+2026-12-10T14:47:36.2721882Z [36;1mnode --experimental-strip-types --test --test-reporter=spec --test-concurrency=4 tests/campaign-solo-v*.test.mjs tests/first-hunt-solo-v*.test.mjs tests/nursery-campaign.test.mjs tests/youth-campaign.test.mjs tests/metroidvania-pilot*.test.mjs tests/campaign-training-v90.test.mjs tests/hunt-campaign-runtime.test.mjs tests/hunt-exploration-save-runtime.test.mjs tests/hunt-jump-assist-runtime.test.mjs[0m
+2026-12-10T14:47:36.2748469Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:47:36.2748741Z env:
+2026-12-10T14:47:36.2749003Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:47:36.2749261Z ##[endgroup]
+2026-12-10T14:47:50.2055632Z ✔ a whole played nursery/training/desert/patrol/cage campaign is required; no old campaign starts automatically (9.063095ms)
+2026-12-10T14:47:50.2128252Z ✔ only the final real mentor report grants first-tracks, preserving all prior equipment, owner, rites, rank and adult statistics (1.19717ms)
+2026-12-10T14:47:50.2158021Z ✔ routine checkpoints cannot mint any milestone, and forged later phases cannot skip a durable receipt (16.00664ms)
+2026-12-10T14:47:50.2208072Z ✔ duplicate acknowledgement is idempotent; rollback, invalid dates, altered old receipt and future version are refused (14.018702ms)
+2026-12-10T14:47:50.2268152Z ✔ cross-field validation refuses an orphan chapter proof, missing proof, wrong rank or premature completed status (8.361299ms)
+2026-12-10T14:47:50.2297651Z ✔ a real failed approach and its physical retreat persist without fabricating an observation (246.690382ms)
+2026-12-10T14:47:53.0088258Z ✔ the played previous assessment is required; legacy or merely forged evidence never opens the continuation (23.912553ms)
+2026-12-10T14:47:53.0158021Z ✔ only played return plus distinct final report grants unguided-hunt, never a rite, rank, kill, equipment or ship (1.529738ms)
+2026-12-10T14:47:53.0203824Z ✔ checkpoints cannot create receipts; skipping or altering an ordered receipt is rejected (36.241777ms)
+2026-12-10T14:47:53.0248095Z ✔ duplicate acknowledgement is idempotent, old/future states and coercible enums are refused (24.509758ms)
+2026-12-10T14:47:53.0287992Z ✔ cross-save proof needs its complete chapter, and all later recognition rites remain forbidden (119.696992ms)
+2026-12-10T14:48:07.3798183Z ✔ a complete played V67 chain is required; a legacy rank and isolated evidence cannot start this cohort (14.245433ms)
+2026-12-10T14:48:07.3800465Z ✔ the distinct final physical recognition grants exactly Young Blood and preserves adult inventory and statistics (2.01214ms)
+2026-12-10T14:48:07.3828110Z ✔ new proofs require their exact acknowledgement; combined, changed, stale and reordered transitions are rejected (50.384956ms)
+2026-12-10T14:48:07.3857882Z ✔ recognition is cross-owned by the full cohort and never accepted as a standalone imported rite (3.947452ms)
+2026-12-10T14:48:07.3859913Z ✔ the real save parser preserves the completed cohort and refuses missing or future ownership (46.257456ms)
+2026-12-10T14:48:07.3887713Z ✔ Bible order (5 December 2026): the completed cohort is recognized without any rank or rite (7636.321959ms)
+2026-12-10T14:49:08.5570801Z ✔ twelve actual scene receipts certify preparation without changing rites, rank, weapons, old branches or kill statistics (17661.426107ms)
+2026-12-10T14:49:08.5574002Z ✔ a loose Young Blood rite or incomplete V68 cannot start the preparation (15077.035071ms)
+2026-12-10T14:49:08.5577846Z ✔ only one physical journey can be active; a certified preparation does not erase a later region (18231.245484ms)
+2026-12-10T14:49:08.5581765Z ✔ changed receipt source/order and progress without its exact receipt are rejected; exact retry is idempotent (9835.412426ms)
+2026-12-10T14:49:08.5585120Z ✔ a stale scene cannot rewind a certified sas, waiting/scout proof, previous shadow route or returned chapter (5415.009055ms)
+2026-12-10T14:49:08.5590473Z ✔ proofs with fabricated physical endpoints cannot be committed even if their phase/milestone structure is valid (5352.087965ms)
+2026-12-10T14:49:08.5593611Z ✔ new observation checkpoints cannot exchange their rule or claim an unobserved patrol turn (3327.599556ms)
+2026-12-10T14:49:08.5598045Z ✔ the real 120-tick UI cadence commits physical subobjectives immediately and freezes exact retry arguments on refusal (2798.465956ms)
+2026-12-10T14:49:08.6230362Z ✔ fifteen ordered opening receipts preserve Young Blood, all prior chapters, armament, rank and global kill evidence (16926.516923ms)
+2026-12-10T14:49:08.6232320Z ✔ incomplete prior chapters, fabricated rank and concurrent physical journeys cannot start the temple (1632.52571ms)
+2026-12-10T14:49:08.6234226Z ✔ fresh progress requires its exact local receipt; replay is idempotent and older rooms cannot rewind a certified run (109.543726ms)
+2026-12-10T14:49:08.6236279Z ✔ fabricated endpoints and door teleportation cannot certify receipts despite superficially ordered milestones (23.544705ms)
+2026-12-10T14:49:08.6238013Z ✔ new admission receipts are immutable and cannot be inserted into or removed from an acknowledged run (11.0982ms)
+2026-12-10T14:49:08.6239866Z ✔ 120-tick writes persist physical subobjectives immediately and exact refused arguments remain valid while all simulation freezes (365.811883ms)
+2026-12-10T14:49:08.6241638Z ✔ a genuinely defeated chamber cannot be healed through an early retry or fabricated extra combat hits (75.589615ms)
+2026-12-10T14:49:08.6243266Z ✔ the lower Belvedere route requires both companions, opens a physical portal and preserves the other rooms (891.580242ms)
+2026-12-10T14:49:08.6244689Z ✔ M017 announces, unfolds and resumes physical Nef supports while preserving legacy geometry (1094.655855ms)
+2026-12-10T14:49:08.6246676Z ✔ played triad training walks out and back, records eight contributions of every participant and preserves every global rite (19328.854855ms)
+2026-12-10T14:49:08.6248231Z ✔ withdrawal is played separately from victory and the triad must return physically (297.612397ms)
+2026-12-10T14:49:08.6249896Z ✔ actual incapacitation preserves zero vitality and produces a slower assisted extraction without reviving (511.900617ms)
+2026-12-10T14:49:08.6251547Z ✔ exact bounded command replay rejects invented kills, healing, teleports and contributions (116.684718ms)
+2026-12-10T14:49:08.6253118Z ✔ foreign owner, future versions, unfinished prior chapter and concurrent journeys are rejected (8.204726ms)
+2026-12-10T14:49:08.6254926Z ✔ every command window is durable, reloadable and idempotent while a refused write leaves the exact trace unchanged (1790.33357ms)
+2026-12-10T14:49:08.6257068Z ✔ missing partners at their posts cannot create an opening and bounded replay stops at 120 until the owner commits (2.580211ms)
+2026-12-10T14:49:08.6259208Z ﹣ V6 source extraction pins actual cells and does not claim that training implements the rite (0.603146ms) # Private V6 source is not distributed in Git
+2026-12-10T14:49:08.6261368Z ✔ runtime component uses native orientations, release gating and durable trace clearing without cosmetic fake movement (3.727836ms)
+2026-12-10T14:49:08.6263203Z ✔ portrait demonstration follows the full native drone cell throughout its course without teleporting the observer (527.377998ms)
+2026-12-10T14:49:08.6264694Z ✔ moving while a distant cycle ends cannot credit an observation with a hidden target (0.444206ms)
+2026-12-10T14:49:08.6266125Z ✔ played ridge route: physical preparation, solid jumps, two traces, nonlethal mastery and nine ordered receipts (55.941195ms)
+2026-12-10T14:49:08.6267895Z ✔ played ravine route: physical preparation, solid jumps, two traces, nonlethal mastery and nine ordered receipts (55.509421ms)
+2026-12-10T14:49:08.6269956Z ✔ frequent cold restoration preserves chosen path and disarms held actions (53.438468ms)
+2026-12-10T14:49:08.6271386Z ✔ pause, hidden page and missing artwork freeze charges, health, movement and all milestone clocks (14.007154ms)
+2026-12-10T14:49:08.6272928Z ✔ taking four real charges forces a physical retreat; retry preserves trails but resets mastery (83.47524ms)
+2026-12-10T14:49:08.6274320Z ✔ solid terrain blocks walking, and attack or distant interact cannot substitute for trace reading (9.61052ms)
+2026-12-10T14:49:08.6275749Z ✔ the living retreat must finish before recording, and return/report require separate input edges (60.187522ms)
+2026-12-10T14:49:08.6277356Z ✔ charges announce within the narrowest portrait camera, with a full readable warning before movement (34.425427ms)
+2026-12-10T14:49:08.6278950Z ✔ ordinary 50ms input sampling completes the encounter without perfect one-frame automation (21.742977ms)
+2026-12-10T14:49:08.6280568Z ✔ both real routes bring a triad through the relay, charges, medical rescue and physical return (2.277977ms)
+2026-12-10T14:49:08.6282200Z ✔ no movement or proofs accrue during hidden, unloaded or paused scenes; held controls must be released (0.482101ms)
+2026-12-10T14:49:08.6283585Z ✔ an absent or waiting companion prevents the relay and final regrouping (9.576633ms)
+2026-12-10T14:49:08.6285116Z ✔ a nearby companion responds once to a fresh follow/wait command, and actually waits while the player moves (0.439205ms)
+2026-12-10T14:49:08.6287037Z ✔ a refused confrontation can be retried at the physical regrouping marker without losing earned trail receipts (12.575876ms)
+2026-12-10T14:49:08.6288637Z ✔ future, coercible, contradictory and physically embedded checkpoints are refused (0.78958ms)
+2026-12-10T14:49:08.6289979Z ✔ a late novice observes future turns instead of inheriting the patrol history (57.105259ms)
+2026-12-10T14:49:08.6291340Z ✔ turns seen with the back to the patrol are not credited, including after cold restoration (64.512187ms)
+2026-12-10T14:49:08.6292772Z ✔ old observation checkpoints retain their own rule and no new observation is invented on import (10.681639ms)
+2026-12-10T14:49:08.6294359Z ✔ a physically played preparation uses sensing, three timed sas, real signal/return escort and twelve ordered proofs (282.750785ms)
+2026-12-10T14:49:08.6296349Z ✔ cold restoration clears held controls while preserving every branchless physical preparation proof (298.416536ms)
+2026-12-10T14:49:08.6298158Z ✔ asset failure, hidden page and pauses freeze patrol, gate expiry, observation and movement; release is mandatory (113.12435ms)
+2026-12-10T14:49:08.6299662Z ✔ a real affleurement cuts the patrol sight line only at cover stance; the red alarm interrupts a post scan (66.673197ms)
+2026-12-10T14:49:08.6300597Z ✔ portrait observation camera keeps the actual veteran in view while the player watches from the post (57.804822ms)
+2026-12-10T14:49:08.6301600Z ✔ a closed sas cannot be jumped, expiration preserves previous sas, and the far-side control prevents trapping (201.520718ms)
+2026-12-10T14:49:08.6303318Z ✔ an escort cannot be credited before waiting, scouting the calm side and actually retrieving the novice (92.410005ms)
+2026-12-10T14:49:08.6304433Z ✔ malformed future, anatomy, proof, timer and falsely completed preparation checkpoints are refused (197.762125ms)
+2026-12-10T14:49:08.6305385Z ✔ nine physical rooms, reversible doors, three configurations and five real combat hits complete the opening only (453.822366ms)
+2026-12-10T14:49:08.6306560Z ✔ fresh triad seals three emitters and confirms physical presence at the changing quarantine threshold (1.942669ms)
+2026-12-10T14:49:08.6307330Z ✔ legacy V70 runs never receive the new admission proof retroactively (415.865587ms)
+2026-12-10T14:49:08.6308245Z ✔ cold restoration every 83 ticks clears held inputs and still traverses galleries, moving lift and native drone challenge (529.706532ms)
+2026-12-10T14:49:08.6309543Z ✔ pause, absent bitmaps or a hidden page freeze every clock, companion and hazard rather than banking elapsed time (12.98338ms)
+2026-12-10T14:49:08.6310703Z ✔ standing in a charge without attacking causes a real defeat; retry waits, restores the chamber and keeps earlier receipts (348.18665ms)
+2026-12-10T14:49:08.6311745Z ✔ invalid future versions, disconnected visits, fabricated milestone time and nonboolean held controls cannot restore (0.666394ms)
+2026-12-10T14:49:08.6312578Z ✔ playerScan detects present prey but never delayed spawns or dead prey (78.30244ms)
+2026-12-10T14:49:08.6313318Z ✔ revealWithinEffect detects present prey but never delayed spawns or dead prey (10.430607ms)
+2026-12-10T14:49:08.6314118Z ✔ claiming insignia preserves its identity and only anatomical claims produce harvest gore (59.866421ms)
+2026-12-10T14:49:08.6314929Z ✔ claiming mask preserves its identity and only anatomical claims produce harvest gore (65.599245ms)
+2026-12-10T14:49:08.6315717Z ✔ claiming skull preserves its identity and only anatomical claims produce harvest gore (35.712832ms)
+2026-12-10T14:49:08.6316827Z ✔ claiming skull-and-spine preserves its identity and only anatomical claims produce harvest gore (25.760339ms)
+2026-12-10T14:49:08.6317633Z ✔ campaign harvest refuses unfinished rite before producing a claim or gore (66.587392ms)
+2026-12-10T14:49:08.6318327Z ✔ campaign harvest refuses lost footing before producing a claim or gore (32.457ms)
+2026-12-10T14:49:08.6318974Z ✔ campaign harvest refuses climbing before producing a claim or gore (25.797016ms)
+2026-12-10T14:49:08.6319637Z ✔ campaign harvest refuses living target before producing a claim or gore (33.775994ms)
+2026-12-10T14:49:08.6320322Z ✔ campaign harvest refuses inactive target before producing a claim or gore (40.108855ms)
+2026-12-10T14:49:08.6321044Z ✔ campaign harvest refuses target out of reach before producing a claim or gore (22.685252ms)
+2026-12-10T14:49:08.6321748Z ✔ campaign harvest refuses solid separation before producing a claim or gore (26.734286ms)
+2026-12-10T14:49:08.6322564Z ✔ the exact campaign image takes priority over a generic skull or V6 symbol during harvest and carry (6.935224ms)
+2026-12-10T14:49:08.6323432Z ✖ checkpoint captures detached discovery and saves/restores it through the real checksum schema (18.642388ms)
+2026-12-10T14:49:08.6324187Z ✖ vertical camera position is derived from the hunter and never serialized (3.223645ms)
+2026-12-10T14:49:08.6324939Z ✖ legacy checkpoints reveal only their actual room and foreign ids never enter the map (7.295208ms)
+2026-12-10T14:49:08.6325722Z ✖ retry preserves knowledge found after the checkpoint without revealing skipped rooms (2.549854ms)
+2026-12-10T14:49:08.6326703Z ✔ a newly entered sector is discovered before the checkpoint on the same simulation frame (48.589555ms)
+2026-12-10T14:49:08.6327459Z ✔ checksum-valid but malformed combat snapshots are rejected before restoration (69.230371ms)
+2026-12-10T14:49:08.6328244Z ✖ pilot acquisitions survive retry and resume without stacking the permanent energy bonus (7.205992ms)
+2026-12-10T14:49:08.6329056Z ✖ legacy hunter embedded in a new floor returns safely to insertion with objectives intact (5.094214ms)
+2026-12-10T14:49:08.6329835Z ✔ real jump handler grants one aerial pulse only and requires neutral after action locks (60.949824ms)
+2026-12-10T14:49:08.6330593Z ✖ ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions (3.088533ms)
+2026-12-10T14:49:08.6331260Z ✖ jump buffers and coyote timers never survive checkpoint roundtrip (5.494804ms)
+2026-12-10T14:49:08.6331996Z ✔ real keyboard handlers keep jump held, create only fresh edges and release the upward jump (531.244149ms)
+2026-12-10T14:49:08.6332846Z ✔ real movement and swept floor collision produce a higher held jump and no repeated jump on landing (965.312362ms)
+2026-12-10T14:49:08.6333659Z ✔ real gamepad A supplies held jump separately from the edge and release cuts ascent (474.833194ms)
+2026-12-10T14:49:08.6334409Z ✔ walking off a real ledge grants coyote time without spending boost, then expires (801.071509ms)
+2026-12-10T14:49:08.6335464Z ✔ buffered landing launches on the collision frame without consuming the optional boost (589.962659ms)
+2026-12-10T14:49:08.6336754Z ✔ ground and coyote assistance cannot invent the persistent ability or allow repeated airborne boosts (540.760755ms)
+2026-12-10T14:49:08.6337673Z ✔ stepGame clears pending jump on pause and requires release before accepting another press (222.043153ms)
+2026-12-10T14:49:08.6338438Z ✔ focus loss clears all input devices and ignores held A until neutral on return (430.926388ms)
+2026-12-10T14:49:08.6339193Z ✔ real retry handler clears buffered and held inputs while preserving acquired traversal (277.98244ms)
+2026-12-10T14:49:08.6340025Z ✔ real retry without checkpoint resets the guide from the new hunt and keeps it disabled outside Vey (411.914096ms)
+2026-12-10T14:49:08.6340836Z ✔ direction plus jump launches from each support without spending an aerial boost (1409.633991ms)
+2026-12-10T14:49:08.6341631Z ✔ a real support leap preserves momentum and catches the next vine with up and direction held (193.895303ms)
+2026-12-10T14:49:08.6342342Z ✔ an active support wins over an earlier overlapping climbable (173.486075ms)
+2026-12-10T14:49:08.6343007Z ✔ exhaustion cannot be bypassed by airborne regeneration or checkpoint resume (184.502801ms)
+2026-12-10T14:49:08.6343762Z ✔ climb snapshot fields accept legacy checkpoints and reject malformed optional values (232.502272ms)
+2026-12-10T14:49:08.6344452Z ✔ physics trials stay tied to the live gravity and jump impulse (1052.78062ms)
+2026-12-10T14:49:08.6345186Z ✔ single-jump approaches cannot reach the upper gallery after replacing legacy stepping stones (151.35724ms)
+2026-12-10T14:49:08.6346079Z ✔ the acquired mid-air boost reaches and lands on the upper gallery (34.964208ms)
+2026-12-10T14:49:08.6346781Z ✔ a closed seal blocks the body and an opened seal permits a continuous walk (31.75061ms)
+2026-12-10T14:49:08.6347523Z ✔ the lower corridor is traversable but jumping through its solid ceiling is impossible (117.533972ms)
+2026-12-10T14:49:08.6348304Z ✔ the outer right wall cannot be bypassed by the highest nearby climb jump and a boost (26.110267ms)
+2026-12-10T14:49:08.6348998Z ✔ closed hatch supports the hunter while opening it produces a real fall (12.499114ms)
+2026-12-10T14:49:08.6349717Z ✔ the opened return rope climbs through the hatch and permits walking onto the gallery (12.002017ms)
+2026-12-10T14:49:08.6350493Z ✔ physical pilot loop reaches module, backtracks, opens seal, claims cache and descends (241.249995ms)
+2026-12-10T14:49:08.6351230Z ✔ the optional loop targets the actual jungle mission and uses solid barriers (2.813535ms)
+2026-12-10T14:49:08.6351931Z ✔ the ability is acquired only near the physical module and cannot be paid twice (1.062079ms)
+2026-12-10T14:49:08.6352634Z ✔ the seal requires the ability and cannot be activated from the corridor below (0.721381ms)
+2026-12-10T14:49:08.6353384Z ✔ the clan cache grants one permanent +15 energy bonus, including after revisits and merges (1.003361ms)
+2026-12-10T14:49:08.6354107Z ✔ the hatch opens from above only and creates a reversible free rope route (0.984264ms)
+2026-12-10T14:49:08.6354894Z ✔ world application replaces bypass geometry without mutating the authored world and is idempotent (3.776587ms)
+2026-12-10T14:49:08.6355710Z ✔ room discovery distinguishes vertically overlapping routes and retains backtracking (0.667422ms)
+2026-12-10T14:49:08.6356661Z ✔ vertical camera remains presentation-only and clamps to the authored Oseris extent (0.232645ms)
+2026-12-10T14:49:08.6357376Z ✔ interaction hints respect the floor and never hard-code a remappable key (1.468405ms)
+2026-12-10T14:49:08.6358077Z ✔ SSR map masks all unknown names and connections, including accessible content (17.39843ms)
+2026-12-10T14:49:08.6358794Z ✔ SSR map reveals the current room at the right level, preserving unknown branches (7.292473ms)
+2026-12-10T14:49:08.6359526Z ✔ SSR map displays unlocked gates and a return rope without creating map interactions (4.441353ms)
+2026-12-10T14:49:08.6360762Z ✔ V7 adult saves preserve progression without retroactively starting or completing youth (30.123808ms)
+2026-12-10T14:49:08.6361528Z ✔ checkpoint clears held inputs and carries no nursery completion or adult rewards (3.077199ms)
+2026-12-10T14:49:08.6362292Z ✔ real final transition atomically includes completion and recognition and is idempotent (4.290969ms)
+2026-12-10T14:49:08.6363113Z ✔ prologue play time counts only new simulation seconds across repeated checkpoints and pause (0.586639ms)
+2026-12-10T14:49:08.6363884Z ✔ quota refusal leaves the title checkpoint and no proof; exact retry commits once (21.046769ms)
+2026-12-10T14:49:08.6364729Z ✔ a write completed before throwing is reconciled without replay or duplicate rewards (14.449202ms)
+2026-12-10T14:49:08.6365480Z ✔ foreign owner or changed primary refuses prologue writes and preserves newer bytes (4.085525ms)
+2026-12-10T14:49:08.6366938Z ✔ malformed or future explicit youth records are protected rather than converted into adult access (2.556997ms)
+2026-12-10T14:49:08.6368010Z ✔ new slots enter prologue, checkpoint resume retains it, and real completion resolves to Homeworld (132.880604ms)
+2026-12-10T14:49:08.6368790Z ✔ V8 adult and completed nursery migrate without inventing youth exercise proof (35.772183ms)
+2026-12-10T14:49:08.6369504Z ✔ the dojo requires the nursery, chief and mentor and awards no equipment on entry (4.913979ms)
+2026-12-10T14:49:08.6370313Z ✔ six real scene transitions commit proof and equipment without XP, adult loadout or premature rank (19.549216ms)
+2026-12-10T14:49:08.6371125Z ✔ routine checkpoints cannot mint a milestone or accept a foreign or mistimed receipt (1.950843ms)
+2026-12-10T14:49:08.6371884Z ✔ pause, repeated checkpoints and completion retry count only new simulation seconds (3.31101ms)
+2026-12-10T14:49:08.6372585Z ✔ quota refusal cannot grant the first blade; exact retry commits it once (18.550839ms)
+2026-12-10T14:49:08.6373303Z ✔ write completed before throwing reconciles its exact checkpoint and idempotent retry (8.773554ms)
+2026-12-10T14:49:08.6374109Z ✔ same-owner and foreign newer campaign bytes cannot be overwritten by a stale youth stage (6.586092ms)
+2026-12-10T14:49:08.6374842Z ✔ malformed, excess, future and cross-campaign youth proofs stay protected (17.24465ms)
+2026-12-10T14:49:08.6375590Z ✔ unsupported future hunt or rite receipts cannot unlock a youth campaign through import (6.237022ms)
+2026-12-10T14:49:08.6376649Z ✔ acknowledged milestone dates cannot be rewritten by a later otherwise plausible checkpoint (1.048572ms)
+2026-12-10T14:49:08.6377557Z ✔ later checkpoints cannot regress practice, return to earlier phases or change an awarded mask (4.299834ms)
+2026-12-10T14:49:08.6378345Z ✔ real course timeout and real defeated-duel retry preserve acknowledged progress (31.968913ms)
+2026-12-10T14:49:08.6379136Z ✔ active training forces its own checkpoint resume while a real morning returns to Homeworld (142.845017ms)
+2026-12-10T14:49:08.6379989Z ✔ V48 morning does not depart without a fresh explicit choice and accepts missing optional desert field (3.647867ms)
+2026-12-10T14:49:08.6380962Z ✔ guided desert route requires real observation, solid crossings, mentor report and return for five separate proofs (287.480756ms)
+2026-12-10T14:49:08.6381739Z ✔ remote, brief, moving and paused observation never records a clue (34.287594ms)
+2026-12-10T14:49:08.6382527Z ✔ desert obstacles stop walking and physical jump earns crossing only after landing beyond both rocks (100.489259ms)
+2026-12-10T14:49:08.6383365Z ✔ desert checkpoint restores during a held observation and airborne crossing remain playable (220.339024ms)
+2026-12-10T14:49:08.6384178Z ✔ desert proofs cannot enter through routine checkpoint or be relabelled as combat training (4.997779ms)
+2026-12-10T14:49:08.6385039Z ✔ corrupt desert checkpoints cannot skip observations, revert to morning or erase acknowledged readings (92.163342ms)
+2026-12-10T14:49:08.6385969Z ✔ quota and concurrent saves refuse desert proof while preserving the last durable campaign (39.12215ms)
+2026-12-10T14:49:08.6387022Z ✔ the legacy nursery receipt is indexed and the real training chapter is credited once (22.846415ms)
+2026-12-10T14:49:08.6387913Z ✔ the workshop hand-in atomically records calibrated youth equipment and accepts a prior-format barracks save (38.152678ms)
+2026-12-10T14:49:08.6388466Z ℹ tests 172
+2026-12-10T14:49:08.6388679Z ℹ suites 0
+2026-12-10T14:49:08.6388884Z ℹ pass 163
+2026-12-10T14:49:08.6389094Z ℹ fail 8
+2026-12-10T14:49:08.6389300Z ℹ cancelled 0
+2026-12-10T14:49:08.6389521Z ℹ skipped 1
+2026-12-10T14:49:08.6389715Z ℹ todo 0
+2026-12-10T14:49:08.6389955Z ℹ duration_ms 92309.176582
+2026-12-10T14:49:08.6390110Z 
+2026-12-10T14:49:08.6390217Z ✖ failing tests:
+2026-12-10T14:49:08.6390346Z 
+2026-12-10T14:49:08.6390586Z test at tests/hunt-exploration-save-runtime.test.mjs:95:1
+2026-12-10T14:49:08.6391307Z ✖ checkpoint captures detached discovery and saves/restores it through the real checksum schema (18.642388ms)
+2026-12-10T14:49:08.6391908Z   ReferenceError: reconcileHuntMimicryNoiseV281 is not defined
+2026-12-10T14:49:08.6392384Z       at Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+2026-12-10T14:49:08.6393187Z       at TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:104:24)
+2026-12-10T14:49:08.6393921Z       at Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:49:08.6394294Z       at Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:49:08.6394675Z       at Test.start (node:internal/test_runner/test:944:17)
+2026-12-10T14:49:08.6395129Z       at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+2026-12-10T14:49:08.6395683Z       at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:49:08.6396229Z 
+2026-12-10T14:49:08.6396463Z test at tests/hunt-exploration-save-runtime.test.mjs:110:1
+2026-12-10T14:49:08.6397084Z ✖ vertical camera position is derived from the hunter and never serialized (3.223645ms)
+2026-12-10T14:49:08.6397616Z   ReferenceError: reconcileHuntMimicryNoiseV281 is not defined
+2026-12-10T14:49:08.6398065Z       at Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+2026-12-10T14:49:08.6398864Z       at TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:119:24)
+2026-12-10T14:49:08.6399583Z       at Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:49:08.6399950Z       at Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:49:08.6400391Z       at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:49:08.6400876Z       at Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:49:08.6401269Z       at Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:49:08.6401747Z       at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:49:08.6402316Z       at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+2026-12-10T14:49:08.6402625Z 
+2026-12-10T14:49:08.6402848Z test at tests/hunt-exploration-save-runtime.test.mjs:128:1
+2026-12-10T14:49:08.6403514Z ✖ legacy checkpoints reveal only their actual room and foreign ids never enter the map (7.295208ms)
+2026-12-10T14:49:08.6404075Z   ReferenceError: reconcileHuntMimicryNoiseV281 is not defined
+2026-12-10T14:49:08.6404516Z       at Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+2026-12-10T14:49:08.6405302Z       at TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:133:22)
+2026-12-10T14:49:08.6406107Z       at Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:49:08.6406488Z       at Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:49:08.6406929Z       at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:49:08.6407380Z       at Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:49:08.6407903Z       at Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:49:08.6408447Z       at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:49:08.6409022Z       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:49:08.6409311Z 
+2026-12-10T14:49:08.6409537Z test at tests/hunt-exploration-save-runtime.test.mjs:139:1
+2026-12-10T14:49:08.6410203Z ✖ retry preserves knowledge found after the checkpoint without revealing skipped rooms (2.549854ms)
+2026-12-10T14:49:08.6410759Z   ReferenceError: reconcileHuntMimicryNoiseV281 is not defined
+2026-12-10T14:49:08.6411196Z       at Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+2026-12-10T14:49:08.6411990Z       at TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:143:24)
+2026-12-10T14:49:08.6412699Z       at Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:49:08.6413067Z       at Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:49:08.6413512Z       at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:49:08.6413963Z       at Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:49:08.6414343Z       at Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:49:08.6414809Z       at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:49:08.6415365Z       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:49:08.6415665Z 
+2026-12-10T14:49:08.6415954Z test at tests/hunt-exploration-save-runtime.test.mjs:192:1
+2026-12-10T14:49:08.6416640Z ✖ pilot acquisitions survive retry and resume without stacking the permanent energy bonus (7.205992ms)
+2026-12-10T14:49:08.6417204Z   ReferenceError: reconcileHuntMimicryNoiseV281 is not defined
+2026-12-10T14:49:08.6417646Z       at Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+2026-12-10T14:49:08.6418437Z       at TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:211:23)
+2026-12-10T14:49:08.6419156Z       at Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:49:08.6419522Z       at Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:49:08.6419961Z       at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:49:08.6420416Z       at Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:49:08.6420798Z       at Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:49:08.6421278Z       at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:49:08.6421836Z       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:49:08.6422125Z 
+2026-12-10T14:49:08.6422352Z test at tests/hunt-exploration-save-runtime.test.mjs:224:1
+2026-12-10T14:49:08.6423028Z ✖ legacy hunter embedded in a new floor returns safely to insertion with objectives intact (5.094214ms)
+2026-12-10T14:49:08.6423583Z   ReferenceError: reconcileHuntMimicryNoiseV281 is not defined
+2026-12-10T14:49:08.6424028Z       at Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+2026-12-10T14:49:08.6424809Z       at TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:231:22)
+2026-12-10T14:49:08.6425517Z       at Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:49:08.6425959Z       at Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:49:08.6426402Z       at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:49:08.6426859Z       at Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:49:08.6427240Z       at Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:49:08.6427715Z       at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:49:08.6428453Z       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:49:08.6428759Z 
+2026-12-10T14:49:08.6428990Z test at tests/hunt-exploration-save-runtime.test.mjs:270:1
+2026-12-10T14:49:08.6429634Z ✖ ice checkpoints keep campaign discoveries but cannot forge jungle acquisitions (3.088533ms)
+2026-12-10T14:49:08.6430173Z   ReferenceError: reconcileHuntMimicryNoiseV281 is not defined
+2026-12-10T14:49:08.6430611Z       at Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+2026-12-10T14:49:08.6431384Z       at TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:275:24)
+2026-12-10T14:49:08.6432093Z       at Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:49:08.6432458Z       at Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:49:08.6432894Z       at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:49:08.6433349Z       at Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:49:08.6433727Z       at Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:49:08.6434203Z       at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:49:08.6434759Z       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:49:08.6435054Z 
+2026-12-10T14:49:08.6435271Z test at tests/hunt-exploration-save-runtime.test.mjs:289:1
+2026-12-10T14:49:08.6436003Z ✖ jump buffers and coyote timers never survive checkpoint roundtrip (5.494804ms)
+2026-12-10T14:49:08.6436498Z   ReferenceError: reconcileHuntMimicryNoiseV281 is not defined
+2026-12-10T14:49:08.6436939Z       at Object.restoreCheckpoint (evalmachine.<anonymous>:967:5)
+2026-12-10T14:49:08.6437714Z       at TestContext.<anonymous> (file:///home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse/tests/hunt-exploration-save-runtime.test.mjs:296:24)
+2026-12-10T14:49:08.6438427Z       at Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-10T14:49:08.6438802Z       at Test.run (node:internal/test_runner/test:1047:25)
+2026-12-10T14:49:08.6439244Z       at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-10T14:49:08.6439692Z       at Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-10T14:49:08.6440075Z       at Test.run (node:internal/test_runner/test:1101:12)
+2026-12-10T14:49:08.6440548Z       at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-10T14:49:08.6441102Z       at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-10T14:49:08.6452414Z ##[error]Process completed with exit code 1.
+2026-12-10T14:49:08.6505626Z ##[group]Run node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 tests/field-tools-rites-v111.test.mjs tests/field-tool-purchase-ui-v111.test.mjs tests/trophy-harvest-v111.test.mjs tests/hunt-harvest-runtime-v111.test.mjs
+2026-12-10T14:49:08.6507492Z [36;1mnode --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 tests/field-tools-rites-v111.test.mjs tests/field-tool-purchase-ui-v111.test.mjs tests/trophy-harvest-v111.test.mjs tests/hunt-harvest-runtime-v111.test.mjs[0m
+2026-12-10T14:49:08.6533033Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:49:08.6533284Z env:
+2026-12-10T14:49:08.6533493Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:49:08.6533747Z ##[endgroup]
+2026-12-10T14:49:11.3877723Z ✔ a refused purchase acknowledgement never announces acquisition or grants a tool (22.062465ms)
+2026-12-10T14:49:11.3881600Z ✔ the same pre-render purchase closure reads the updated ref and debits exactly once (15.571658ms)
+2026-12-10T14:49:11.3882942Z ✔ the UI refuses unknown tools or insufficient funds before persistence (37.709536ms)
+2026-12-10T14:49:11.3884302Z ✔ a pending purchase reconciles the exact inventory and profile without a second primary write (86.110854ms)
+2026-12-10T14:49:11.3886697Z ✔ pending updates with identical balances but different inventory cannot be mistaken for the same purchase (71.150203ms)
+2026-12-10T14:49:11.3888321Z ✔ an unresolved pending write or another campaign transaction cannot falsely confirm acquisition (369.766843ms)
+2026-12-10T14:49:13.5379671Z ✔ a field tool is purchased once with clan marks and does not use either charged gear slot (2.832676ms)
+2026-12-10T14:49:13.5399196Z ✔ unknown tools, invalid balances and insufficient funds never grant or debit anything (0.817596ms)
+2026-12-10T14:49:13.5402960Z ✔ save normalization preserves a purchased tool, deduplicates it, and grants none to older campaigns (20.566703ms)
+2026-12-10T14:49:13.5404848Z ✔ the real runtime only unlocks flaying with a purchased tool and keeps suspension locked (2.499367ms)
+2026-12-10T14:49:13.5408035Z ✔ damage or departure cancels flaying; pause preserves its exact unfinished progress (0.375991ms)
+2026-12-10T14:49:13.5413196Z ✔ marked and flayed discoveries retain their actual different fear through checkpoint restore (2.090938ms)
+2026-12-10T14:49:13.5416740Z ✔ legacy marks restore without a tool or invented historic corpses (0.559979ms)
+2026-12-10T14:49:13.5418776Z ✔ an unfinished flaying gesture only resumes under the same real owner with the tool (0.426487ms)
+2026-12-10T14:49:19.0607047Z ✔ a genuine canopy kill, input rite and collection keep one source and one claim (134.927639ms)
+2026-12-10T14:49:19.0608484Z ✔ an old floor anchor is refreshed from its real source before selection (3.708194ms)
+2026-12-10T14:49:19.0611259Z ✔ native harvest interrupts without collection when player leaves the corpse (3.798643ms)
+2026-12-10T14:49:19.0613234Z ✔ native harvest interrupts without collection when player loses footing (3.164932ms)
+2026-12-10T14:49:19.0617109Z ✔ native harvest interrupts without collection when player catches a climbing support (3.375723ms)
+2026-12-10T14:49:19.0618825Z ✔ native harvest interrupts without collection when a solid wall separates the source (3.111244ms)
+2026-12-10T14:49:19.0621510Z ✔ native harvest interrupts without collection when source moves to another level (4.168549ms)
+2026-12-10T14:49:19.0623419Z ✔ native harvest interrupts without collection when source is no longer defeated (3.091138ms)
+2026-12-10T14:49:19.0647520Z ✔ native harvest interrupts without collection when source becomes inactive (4.284642ms)
+2026-12-10T14:49:19.0649121Z ✔ native harvest interrupts without collection when claim no longer matches its source (3.230829ms)
+2026-12-10T14:49:19.0657683Z ✔ real damage interrupts the active collection and preserves the uncollected source (3.529761ms)
+2026-12-10T14:49:19.0659332Z ✔ the final production collection rechecks its target after the last domain gesture (2.461136ms)
+2026-12-10T14:49:19.0661450Z ✔ a real Apex death in the air falls onto its actual ledge and remains collectible there (151.649136ms)
+2026-12-10T14:49:19.0663081Z ✔ the actual corpse menu requires ownership and completes one native flay without granting a trophy (468.987547ms)
+2026-12-10T14:49:19.0664838Z ✔ the actual corpse menu forwards the chosen method and keeps its gesture through native flaying (160.040845ms)
+2026-12-10T14:49:19.0666410Z ✔ native flay interrupts after departure without a completed event (39.65882ms)
+2026-12-10T14:49:19.0667599Z ✔ native flay interrupts after fall without a completed event (28.780404ms)
+2026-12-10T14:49:19.0668761Z ✔ native flay interrupts after solid obstacle without a completed event (34.566268ms)
+2026-12-10T14:49:19.0669897Z ✔ native flay interrupts after loss of tool without a completed event (33.265463ms)
+2026-12-10T14:49:19.0671098Z ✔ native flay interrupts after source removed without a completed event (41.894752ms)
+2026-12-10T14:49:19.0680378Z ✔ native flay interrupts after damage followed by healing without a completed event (31.249104ms)
+2026-12-10T14:49:19.0685695Z ✔ a flayed native checkpoint passes structural preflight but final restore still requires actual ownership (379.551502ms)
+2026-12-10T14:49:19.0690312Z ✔ real player melee cancels flaying before executing with its ordinary costs exactly once (32.814884ms)
+2026-12-10T14:49:19.0695504Z ✔ real player weapon trigger cancels flaying before executing with its ordinary costs exactly once (32.320571ms)
+2026-12-10T14:49:19.0697675Z ✔ real player held weapon charge cancels flaying before executing with its ordinary costs exactly once (32.022049ms)
+2026-12-10T14:49:19.0700252Z ✔ real player heal cancels flaying before executing with its ordinary costs exactly once (29.805474ms)
+2026-12-10T14:49:19.0702364Z ✔ real player gear cancels flaying before executing with its ordinary costs exactly once (29.958226ms)
+2026-12-10T14:49:19.0704933Z ✔ real player cloak cancels flaying before executing with its ordinary costs exactly once (31.629006ms)
+2026-12-10T14:49:19.0707815Z ✔ real player mask cancels flaying before executing with its ordinary costs exactly once (36.858479ms)
+2026-12-10T14:49:19.0710489Z ✔ real player scan cancels flaying before executing with its ordinary costs exactly once (32.209109ms)
+2026-12-10T14:49:19.0723785Z ✔ real player interact cancels flaying before executing with its ordinary costs exactly once (29.317405ms)
+2026-12-10T14:49:19.0725563Z ✔ real player jump cancels flaying before executing with its ordinary costs exactly once (28.716222ms)
+2026-12-10T14:49:19.0727900Z ✔ real player movement cancels flaying before executing with its ordinary costs exactly once (31.664876ms)
+2026-12-10T14:49:19.0730072Z ✔ a quiet production player frame preserves flaying and its following simulation tick advances the gesture (26.359894ms)
+2026-12-10T14:49:19.0732188Z ✔ an accepted flay reveals the hunter while analysis and marking preserve their earlier cloak rules (101.777542ms)
+2026-12-10T14:49:19.0734023Z ✔ the native corpse menu can advance through overlapping prey without interrupting work (59.164503ms)
+2026-12-10T14:49:19.1773087Z ✔ a canopy trophy stays on the actual corpse rather than the world floor (1.390809ms)
+2026-12-10T14:49:19.1774960Z ✔ secondary provenance requires the same defeated active non-boss actor and claim (0.30887ms)
+2026-12-10T14:49:19.1778893Z ✔ stable footing is required throughout a field rite, including after a fall or climb (0.137585ms)
+2026-12-10T14:49:19.1780729Z ✔ a close corpse behind a solid wall cannot be harvested; a one-way ledge is not a wall (0.290889ms)
+2026-12-10T14:49:19.1782878Z ✔ vertical separation and drift must still satisfy the reach at the final gesture (0.243821ms)
+2026-12-10T14:49:19.1793252Z ✔ malformed body, target or reach never grants access (0.184869ms)
+2026-12-10T14:49:19.1863739Z ℹ tests 56
+2026-12-10T14:49:19.1864142Z ℹ suites 0
+2026-12-10T14:49:19.1864492Z ℹ pass 56
+2026-12-10T14:49:19.1864824Z ℹ fail 0
+2026-12-10T14:49:19.1865168Z ℹ cancelled 0
+2026-12-10T14:49:19.1865530Z ℹ skipped 0
+2026-12-10T14:49:19.1866646Z ℹ todo 0
+2026-12-10T14:49:19.1867167Z ℹ duration_ms 10501.090761
+2026-12-10T14:49:19.1942754Z ##[group]Run node scripts/build-hunt-mechanics-workbook.mjs --check
+2026-12-10T14:49:19.1943238Z [36;1mnode scripts/build-hunt-mechanics-workbook.mjs --check[0m
+2026-12-10T14:49:19.1943795Z [36;1mpython3 scripts/verify-hunt-mechanics-workbook-v111.py[0m
+2026-12-10T14:49:19.1968879Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:49:19.1969131Z env:
+2026-12-10T14:49:19.1969343Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:49:19.1969596Z ##[endgroup]
+2026-12-10T14:49:19.2550745Z {"result":"PASS_REPRODUCIBLE_BYTES","sheets":8,"rows":138,"bytes":156564,"nativeExcelExecuted":false}
+2026-12-10T14:49:19.3000141Z {"result": "PASS_STRUCTURE_AND_SOURCE_DATA", "sheets": 8, "rows": 138, "cellsChecked": 852, "sourceLinksChecked": 82, "scenarioResults": "A_EXECUTER", "nativeExcelExecuted": false}
+2026-12-10T14:49:19.3089673Z ##[group]Run node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 tests/hunt-rite-methods-v281.test.mjs tests/hunt-fieldwork-presentation-v281.test.mjs tests/hunt-fieldwork-presentation-v272.test.mjs tests/hunt-trophy-methods-native-v281.test.mjs tests/hunt-trophy-parts-v281.test.mjs tests/hunt-carcass-carry-native-v278.test.mjs tests/hunt-carcass-carry-presentation-v278.test.mjs tests/hunt-suspension-timing-v279.test.mjs tests/hunt-trophy-cue-v278.test.mjs tests/hunt-trophy-cue-v279.test.mjs tests/isles-fieldcraft-v268.test.mjs
+2026-12-10T14:49:19.3093773Z [36;1mnode --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 tests/hunt-rite-methods-v281.test.mjs tests/hunt-fieldwork-presentation-v281.test.mjs tests/hunt-fieldwork-presentation-v272.test.mjs tests/hunt-trophy-methods-native-v281.test.mjs tests/hunt-trophy-parts-v281.test.mjs tests/hunt-carcass-carry-native-v278.test.mjs tests/hunt-carcass-carry-presentation-v278.test.mjs tests/hunt-suspension-timing-v279.test.mjs tests/hunt-trophy-cue-v278.test.mjs tests/hunt-trophy-cue-v279.test.mjs tests/isles-fieldcraft-v268.test.mjs[0m
+2026-12-10T14:49:19.3121348Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:49:19.3121603Z env:
+2026-12-10T14:49:19.3121816Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:49:19.3122070Z ##[endgroup]
+2026-12-10T14:49:23.6401020Z ✔ native admission, walk, direction reversal and pause keep one pure carry descriptor on the moving actor (147.09185ms)
+2026-12-10T14:49:23.6406945Z ✔ native melee, jump and medicomp inputs release the carry before their own action without another harvest (306.894819ms)
+2026-12-10T14:49:23.6411769Z ✔ switching gore mode follows the actual native sprite origin or reduced body without changing the transported actor (99.602832ms)
+2026-12-10T14:49:23.6413772Z ✔ the native companion render facades cannot inherit the player’s carried body or change its registry (94.731507ms)
+2026-12-10T14:49:23.6415721Z ✔ V279 moves the secondary cue away from native carrying hands and body through a real reversal and pause (88.971522ms)
+2026-12-10T14:49:23.6419983Z ✔ V279 protects both gore modes and missing human artwork, then restores the native cue on drop (96.422605ms)
+2026-12-10T14:49:23.6421413Z ✔ V279 protects a native-size admitted hoist through pulls, pause, interruption and reattachment (621.669939ms)
+2026-12-10T14:49:26.5089138Z ✔ only the current eligible carried corpse exposes a strap, and its anchor is copied without moving it (1.584583ms)
+2026-12-10T14:49:26.5091998Z ✔ native plus 76 retargeted anatomies retain exact locomotion and segment lengths with the load on either side (317.569715ms)
+2026-12-10T14:49:26.5094734Z ✔ both hands hold a reachable near strap instead of stretching toward remote loads (20.524214ms)
+2026-12-10T14:49:26.5097773Z ✔ native carry and load line mirror around the player while retaining the authored walking phase (0.968919ms)
+2026-12-10T14:49:26.5101200Z ✔ pause/reload and reduced motion reconstruct the same grasp without a second clock or inherited hand weapon aim (2.033332ms)
+2026-12-10T14:49:26.5106180Z ✔ the drawn strap uses both real palms and the load anchor, preserving parent alpha and canvas state (0.915143ms)
+2026-12-10T14:49:30.8527517Z ✔ new field gesture preserves V112 validity, progress, duration and the stationary incision site (2.772465ms)
+2026-12-10T14:49:30.8531589Z ✔ authored cuts pull toward the hunter, recover between strokes and scale with actual tool-work duration (0.885427ms)
+2026-12-10T14:49:30.8534663Z ✔ reduced motion keeps settled cutting hands and body still while operation progression remains visible (24.669673ms)
+2026-12-10T14:49:30.8541117Z ✔ all registered anatomies preserve planted soles and all segment lengths through brace, lift and release (852.13582ms)
+2026-12-10T14:49:30.8543848Z ✔ rear palm braces the actual body rim and front blade keeps its existing contact for every nearby anatomy (506.789176ms)
+2026-12-10T14:49:30.8547945Z ✔ skull lifting releases the brace before full extension and never makes the rear hand chase the skull (110.581592ms)
+2026-12-10T14:49:30.8554611Z ✔ new support contact preserves existing admitted reach at small/large scales and body widths (294.866552ms)
+2026-12-10T14:49:30.8558213Z ✔ simulation crossings emit one accent per cut plus one skull release, independently of repaint or step size (4.380799ms)
+2026-12-10T14:49:30.8560890Z ✔ bare-hand fallback covers a distant narrow body, an elevated body inside minimum arm radius and a folded short leg (7.019679ms)
+2026-12-10T14:49:30.8562983Z ✔ pause/reload and inherited weapon aim reconstruct the same frame without mutating operation inputs (1.980032ms)
+2026-12-10T14:49:41.7560039Z ✔ all 32 persisted techniques have distinct stance, contact path and actual timing; legacy output stays identical (55.299849ms)
+2026-12-10T14:49:41.7570247Z ✔ each anatomy keeps its original soles and limb lengths for every new variant, lift and hold (5249.765538ms)
+2026-12-10T14:49:41.7571968Z ✔ visible cuts use the real blade; the support palm contacts the body or remains naturally free (376.416634ms)
+2026-12-10T14:49:41.7573567Z ✔ new trophies detach once after tool withdrawal and have anatomically separate held categories (8.952928ms)
+2026-12-10T14:49:41.7581263Z ✔ admitted small and large bodies retain real blade contact near the reach boundary (1269.049548ms)
+2026-12-10T14:49:41.7582920Z ✔ reduced motion holds each cutting stance still and pause/reload preserves its exact registered frame (304.578952ms)
+2026-12-10T14:49:41.7584984Z ✔ new cut and sound markers do not depend on frame count or repeat across interruption or restored techniques (214.426347ms)
+2026-12-10T14:49:41.7588672Z ✔ suspended source points stay explicit and raise the working posture without changing soles (0.662877ms)
+2026-12-10T14:49:41.7589562Z ✔ admission checks the selected suspended source contact and rejects an old near-rim false positive (274.16436ms)
+2026-12-10T14:49:41.7590461Z ✔ suspended torso and native elbow use the same selected-technique reach check as head and spine (559.630847ms)
+2026-12-10T14:49:41.7591283Z ✔ high suspended bodies remain workable from the real floor with a stable upright stance (94.080308ms)
+2026-12-10T14:49:43.9334205Z ✔ historical calls and checkpoints preserve their exact base time, shape, raw stage and quality (4.996291ms)
+2026-12-10T14:49:43.9336793Z ✔ all work families expose two stable alternatives for each of the two admitted methods (7.008492ms)
+2026-12-10T14:49:43.9341324Z ✔ quick and careful admission, preview and live worn-tool clock agree without changing elapsed units (3.96885ms)
+2026-12-10T14:49:43.9346489Z ✔ all harvest families complete either method as one finite specimen with one matching receipt (16.099438ms)
+2026-12-10T14:49:43.9350149Z ✔ care preserves more of the available quality, never repairs battle damage and never grants workshop stages (1.15545ms)
+2026-12-10T14:49:43.9353347Z ✔ new anatomical actions require explicit species and the same worthy, unprotected live human proof (1.436818ms)
+2026-12-10T14:49:43.9357361Z ✔ head plus separate spine and one forearm stay finite, while combined skull consumes both head and spine (4.479425ms)
+2026-12-10T14:49:43.9361299Z ✔ depositing and recovering a raw head preserves its quality, gesture and consumed stock (1.225279ms)
+2026-12-10T14:49:43.9364703Z ✔ pause/reload freezes a chosen gesture; injury interrupts it without stock or wear and retry is stable (2.991469ms)
+2026-12-10T14:49:43.9368912Z ✔ changed capacity, ownership, anatomy or physical contact cancels both methods without completion (2.466977ms)
+2026-12-10T14:49:43.9373832Z ✔ invalid methods and cross-action or missing technique metadata are refused without migrating legacy gestures (1.892887ms)
+2026-12-10T14:49:43.9377830Z ✔ quick flaying records its skin damage ceiling and later careful extraction cannot reverse it (4.616273ms)
+2026-12-10T14:49:43.9381524Z ✔ returning several real parts of one prey earns one existing return bonus and consumes only completed tool uses (2.994336ms)
+2026-12-10T14:49:43.9385327Z ✔ a new raw take uses every existing paid conservation step, preserves its method and quality, then archives once (68.097242ms)
+2026-12-10T14:49:43.9389301Z ✔ invented anatomy, incompatible claims and missing receipt cannot be imported, carried, returned or conserved (1.052908ms)
+2026-12-10T14:49:43.9392579Z ✔ method-specific reach owns preview, admission and every live tick instead of the legacy contact point (0.989411ms)
+2026-12-10T14:49:43.9397100Z ✔ a method reach callback cannot bypass walls, footing or occupied hands and never changes absent-method legacy work (0.726068ms)
+2026-12-10T14:49:43.9400805Z ✔ an intact corpse can be carried, suspended and then carefully flayed once through valid save round trips (1.920937ms)
+2026-12-10T14:49:43.9404443Z ✔ raw transport preserves mass and ownership restrictions, and raw suspension still needs explicit dishonor confirmation (0.854842ms)
+2026-12-10T14:49:44.0636230Z ✔ the body waits at its existing starting anchor while the hunter takes the line (2.758377ms)
+2026-12-10T14:49:44.0638645Z ✔ both native downward pulls lift the body and both returning hand strokes hold it (0.696296ms)
+2026-12-10T14:49:44.0641700Z ✔ locking and releasing the hands cannot continue raising the body in either motion mode (1.490638ms)
+2026-12-10T14:49:44.0645341Z ✔ the final lifted pose exactly meets the confirmed attachment, including the neck and head emitters (0.285759ms)
+2026-12-10T14:49:44.0649350Z ✔ every progress boundary is continuous and the lift never reverses or overshoots (6.12595ms)
+2026-12-10T14:49:44.0654088Z ✔ motion preferences preserve the primary lift, visibility and cable while pause/restoration retain an exact pose (3.343845ms)
+2026-12-10T14:49:44.0657889Z ✔ an existing or legacy attachment ignores every unfinished hoist clock (0.560581ms)
+2026-12-10T14:49:44.0662206Z ✔ one complete native hang has exactly two quiet accents during lifting and one confirmed latch (2.482453ms)
+2026-12-10T14:49:44.0667598Z ✔ returning grips, pause, restored or interrupted work never replay a hauling stroke (0.477325ms)
+2026-12-10T14:49:44.1661203Z ✔ a suspended body keeps the whole secondary label, icon and leader outside its silhouette (1.690072ms)
+2026-12-10T14:49:44.1663447Z ✔ at the right edge the readable cue uses the left flank without covering the cable (0.166517ms)
+2026-12-10T14:49:44.1665143Z ✔ a narrow viewport limits the actual label width instead of putting the cue off screen (0.208006ms)
+2026-12-10T14:49:44.1667012Z ✔ a retained flank avoids the 242-unit jump at the exact fit threshold (0.206682ms)
+2026-12-10T14:49:44.1670492Z ✔ without room for a flank the full cue and leader move above the protected cable and body (0.233413ms)
+2026-12-10T14:49:44.1673502Z ✔ a protected body at the upper edge sends a narrow-viewport cue below it (0.142181ms)
+2026-12-10T14:49:44.1676770Z ✔ compact side cues keep their label and ring within vertical viewport edges (0.206552ms)
+2026-12-10T14:49:44.1689097Z ✔ ordinary drops and already clear cues preserve their exact original position and size (0.25324ms)
+2026-12-10T14:49:44.1690792Z ✔ a suspended body fully outside any camera edge cannot pull its trophy annotation back on screen (0.473172ms)
+2026-12-10T14:49:44.1692594Z ✔ a body still partially visible keeps its annotation outside the visible silhouette (0.440999ms)
+2026-12-10T14:49:44.2611077Z ✔ the carried envelope covers ground artwork, the whole curved strap and its carrier without changing inputs (1.8149ms)
+2026-12-10T14:49:44.2627650Z ✔ adapted palms beyond the physics rectangle remain protected on both sides (0.290611ms)
+2026-12-10T14:49:44.2628916Z ✔ invalid or overflowing presentation geometry leaves the existing cue unchanged (0.556251ms)
+2026-12-10T14:49:47.3383845Z ✔ native quick/careful clocks, preview quality and settled specimen agree without changing the existing main trophy (84.125211ms)
+2026-12-10T14:49:47.3386528Z ✔ each native held piece and corpse mask switch together at the admitted method’s release boundary (46.927916ms)
+2026-12-10T14:49:47.3392880Z ✔ interrupting a careful native take cancels its hand attachment without an inventory reward or anatomical receipt (10.607223ms)
+2026-12-10T14:49:47.3396715Z ✔ a saved native careful operation resumes the same method, duration, choreography and progress (10.898212ms)
+2026-12-10T14:49:47.3403869Z ✔ suspended careful work uses the actual neck, mirrored support side and existing world attachment (86.435399ms)
+2026-12-10T14:49:47.3405194Z ✔ one raw native body can be carried, hung and carefully flayed in place without creating a duplicate body (96.787967ms)
+2026-12-10T14:49:47.4422370Z ✔ removing the human forearm masks only its measured source and never redraws it during sway (2.046164ms)
+2026-12-10T14:49:47.4429112Z ✔ native human exposure is local to normal vision and includes both articulated forearms (1.727017ms)
+2026-12-10T14:49:47.4433721Z ✔ four held anatomy choices use distinct native sources and leave inherited Canvas state unchanged (1.501432ms)
+2026-12-10T14:49:47.4437813Z ✔ reduced gore and missing images keep a nontextured part marker, without inventing anatomical textures (0.316055ms)
+2026-12-10T14:49:49.4184158Z ✔ the fieldcraft kit copies real tool ownership and improved capacity without changing campaign storage (7.901279ms)
+2026-12-10T14:49:49.4186544Z ✔ armor upgrades add trophy slots while preserving the established separate kilogram and volume limits (4.247646ms)
+2026-12-10T14:49:49.4190739Z ✔ Wristcomp uses established scan costs, blocks lost masks and cover, and pins an observed fixed position (1.390469ms)
+2026-12-10T14:49:49.4193918Z ✔ tracks come from actual movement on a supporting material, age out and respect height and cover (0.752953ms)
+2026-12-10T14:49:49.4201788Z ✔ boue follows the shared pickup and washing reducer; pause preserves every live state (3.224417ms)
+2026-12-10T14:49:49.4203189Z ✔ only an active real defeat creates a worksite; revival removes its visual override (0.931851ms)
+2026-12-10T14:49:49.4207111Z ✔ anatomy remains species-specific and real accumulated damage reduces harvested quality (2.038874ms)
+2026-12-10T14:49:49.4210311Z ✔ all human trophy choices require catalogued worthy human anatomy in the Isles menu and commands (3.831255ms)
+2026-12-10T14:49:49.4213894Z ✔ work has real duration, pauses exactly, and damage interrupts without item or tool wear (1.608457ms)
+2026-12-10T14:49:49.4217790Z ✔ anatomical work refuses blocked or high bodies and interrupts on another committed action (0.635026ms)
+2026-12-10T14:49:49.4222641Z ✔ dropping and retrieving a specimen keeps its identity, honors 3D reach and never repeats extraction (1.428051ms)
+2026-12-10T14:49:49.4226498Z ✔ shared mass and volume capacity leave an unavailable part on its body without charging wear (13.556427ms)
+2026-12-10T14:49:49.4230220Z ✔ hanging requires an actual elevated anchor and a carried prepared body, never northern z (3.359206ms)
+2026-12-10T14:49:49.4233956Z ✔ a support that ceases to be elevated interrupts hanging without duplicate body or completion (1.271103ms)
+2026-12-10T14:49:49.4237769Z ✔ protected prey requires explicit dishonor and witnesses add fear once on real sight (1.585465ms)
+2026-12-10T14:49:49.4241617Z ✔ witness receipts require facing the actual worksite beyond immediate proximity (0.52785ms)
+2026-12-10T14:49:49.4245679Z ✔ death deposits only carried field items once; reaching the lair delivers once and persists only durable stock (1.756075ms)
+2026-12-10T14:49:49.4249441Z ✔ tool sharpening is an explicit safe-lair action and cannot grant ownership (0.916835ms)
+2026-12-10T14:49:49.4253207Z ✔ local profile migration keeps valid delivered stock, rejects forged anatomy and leaves old profiles unchanged (1.938373ms)
+2026-12-10T14:49:49.4531422Z ℹ tests 104
+2026-12-10T14:49:49.4531753Z ℹ suites 0
+2026-12-10T14:49:49.4531965Z ℹ pass 104
+2026-12-10T14:49:49.4532166Z ℹ fail 0
+2026-12-10T14:49:49.4532380Z ℹ cancelled 0
+2026-12-10T14:49:49.4532636Z ℹ skipped 0
+2026-12-10T14:49:49.4557874Z ℹ todo 0
+2026-12-10T14:49:49.4558269Z ℹ duration_ms 30107.563551
+2026-12-10T14:49:49.4607566Z ##[group]Run node --test --test-reporter=spec tests/cloud*.test.mjs
+2026-12-10T14:49:49.4608021Z [36;1mnode --test --test-reporter=spec tests/cloud*.test.mjs[0m
+2026-12-10T14:49:49.4634047Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:49:49.4634302Z env:
+2026-12-10T14:49:49.4634512Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:49:49.4634768Z ##[endgroup]
+2026-12-10T14:50:05.4838295Z ✔ account snapshot includes all five campaigns, all sixty checkpoints, working progress and owned PIT/replays (11379.097944ms)
+2026-12-10T14:50:05.4840390Z ✔ exact bytes survive capture, parse, cloud restore and a local rescue; unrelated app keys are never overwritten (150.986257ms)
+2026-12-10T14:50:05.4842143Z ✔ future, corrupt or foreign checkpoint annexes refuse sync without changing any local bytes (128.934611ms)
+2026-12-10T14:50:05.4843863Z ✔ incoming secrets, duplicates, future archive versions and invalid sidecars are rejected before any write (39.931877ms)
+2026-12-10T14:50:05.4845635Z ✔ capture detects both overwritten raw bytes and keys added during its read without exporting a torn archive (57.930573ms)
+2026-12-10T14:50:05.4847499Z ✔ cloud restore preflight rejects a stale confirmation and protects future local documents (111.379584ms)
+2026-12-10T14:50:05.4849021Z ✔ quota at journal, rescue, first slot or commit rolls back all five-campaign changes (549.080919ms)
+2026-12-10T14:50:05.4850610Z ✔ commit marker persisted before an exception is reconciled as durable, never reported rolled back (151.160496ms)
+2026-12-10T14:50:05.4852138Z ✔ a third session divergent write is never overwritten by failed-transfer rollback (136.408887ms)
+2026-12-10T14:50:05.5505655Z ✔ newer device clocks never select a divergent local or remote campaign automatically (72.535427ms)
+2026-12-10T14:50:05.6181352Z ✔ three-way baseline downloads a remote change, uploads a local-only change, and preserves simultaneous changes (99.377235ms)
+2026-12-10T14:50:05.6500825Z ✔ switching accounts always asks before uploading another account workspace, even when target cloud is empty (33.375143ms)
+2026-12-10T14:50:05.7855345Z ✔ empty browser fetches mobile archive, while an empty account accepts local traces and exact snapshots are noop (34.043855ms)
+2026-12-10T14:50:05.7860604Z ✔ offline queue persists exact snapshot and account ownership without storing auth tokens (54.079872ms)
+2026-12-10T14:50:05.8639625Z ✔ network failures retain outbox and existing local saves; a later confirmed retry closes only that account queue (77.394531ms)
+2026-12-10T14:50:05.9675697Z ✔ remote CAS divergence is retained for explicit user choice and never receives a blind update (117.453192ms)
+2026-12-10T14:50:06.7417326Z ✔ lost response after a cloud commit retries idempotently by exact snapshot instead of duplicating the revision (65.255026ms)
+2026-12-10T14:50:06.7419482Z ✔ a newer local outbox queued during network I/O is never removed by an older acknowledgement (120.358085ms)
+2026-12-10T14:50:06.7421235Z ✔ logout or account switch during pull prevents upload and retains queue (59.884041ms)
+2026-12-10T14:50:06.7433440Z ✔ malformed or foreign remote acknowledgement never clears queue or advances the trusted base (59.179815ms)
+2026-12-10T14:50:06.7434726Z ✔ corrupt and future offline queues remain protected; stale queue previews do not replace pending data (30.775673ms)
+2026-12-10T14:50:06.7436110Z ✔ an interrupted prepared import recovers the full previous workspace only after its lease, retaining the rescue (177.315448ms)
+2026-12-10T14:50:06.7437874Z ✔ a durable commit with failed journal cleanup recovers as committed without rolling the account back (173.548314ms)
+2026-12-10T14:50:06.7439601Z ✔ future cloud transfer journals are frozen without interpreting them as legacy or touching game data (20.789564ms)
+2026-12-10T14:50:06.7440730Z ✔ explicit keep-local stores a validated remote branch before overwrite and refuses existing rescue collisions (70.436977ms)
+2026-12-10T14:50:06.7441982Z ✔ remote rescue quota failure never authorizes an overwrite or changes local game saves (60.352178ms)
+2026-12-10T14:50:06.7971681Z ✔ real sync callback never queues local bytes after account replacement during archive capture (148.379127ms)
+2026-12-10T14:50:06.7972616Z ✔ real sync callback cancels ownership writes after account replacement during digest computation (82.783508ms)
+2026-12-10T14:50:06.7973483Z ✔ real sync callback aborts a stale refresh response instead of reviving a replaced session (43.075431ms)
+2026-12-10T14:50:06.7974307Z ✔ real restore callback refuses a changed local preview before preparing any import (20.055989ms)
+2026-12-10T14:50:06.7975106Z ✔ real restore callback reloads after durable commit even when remembering its baseline fails (18.930033ms)
+2026-12-10T14:50:06.7976118Z ✔ real manual keep-local callback refuses a remote revision changed since its displayed preview (35.612407ms)
+2026-12-10T14:50:06.7976919Z ✔ real manual keep-local callback rechecks account after asynchronous remote digest (34.59311ms)
+2026-12-10T14:50:06.7977759Z ✔ real manual keep-local callback refuses a local preview changed before the shared browser lock (12.056455ms)
+2026-12-10T14:50:06.7978545Z ✔ real manual use-remote callback refuses a cloud revision changed before restore (31.098871ms)
+2026-12-10T14:50:06.7979348Z ✔ real controller preserves a newer pending outbox without claiming all saves are synchronized (28.911807ms)
+2026-12-10T14:50:06.7980206Z ✔ real refresh still presents the current cloud branch when a pending outbox meets a remote conflict (23.887921ms)
+2026-12-10T14:50:06.7981184Z ✔ real empty-account sync binds a verified unowned empty workspace without creating a cloud save (23.623849ms)
+2026-12-10T14:50:06.7982145Z ✔ real empty-account sync refuses an association when local progress appears before its lock (15.508984ms)
+2026-12-10T14:50:06.7983152Z ✔ real empty-account sync refuses an association when the authenticated account is replaced before its lock (15.135264ms)
+2026-12-10T14:50:06.7984270Z ✔ real empty-account sync preserves an existing different workspace owner instead of automatically rebinding it (10.041115ms)
+2026-12-10T14:50:06.7985240Z ✔ real empty-account sync does not bind when a pending outbox appears before its lock (9.758026ms)
+2026-12-10T14:50:06.7986911Z ✔ actual menu gamepad does not close the game settings behind an inert account modal (1.779639ms)
+2026-12-10T14:50:06.7987664Z ✔ actual active account menu still accepts controller back exactly once (0.880347ms)
+2026-12-10T14:50:06.7988433Z ✔ password sign-in sends credentials only to Auth and verifies response ownership shape (68.35562ms)
+2026-12-10T14:50:06.7989452Z ✔ confirmation-required sign-up never invents a logged-in account (0.740737ms)
+2026-12-10T14:50:06.7990438Z ✔ malformed Auth expiry/token never becomes a usable session (1.280844ms)
+2026-12-10T14:50:06.7991084Z ✔ refresh cannot change the account owner (3.900506ms)
+2026-12-10T14:50:06.7991691Z ✔ provider errors do not expose credentials or raw service messages (0.866923ms)
+2026-12-10T14:50:06.7992346Z ✔ update sends owner and previous revision filters, never a blind upsert (0.843555ms)
+2026-12-10T14:50:06.7992986Z ✔ stale update and duplicate creation report a conflict, not success (3.736834ms)
+2026-12-10T14:50:06.7993562Z ✔ an invalid revision never issues any network request (0.275521ms)
+2026-12-10T14:50:06.7994231Z ✔ streamed UTF-8 across byte boundaries keeps the exact JSON value at its byte limit (50.665721ms)
+2026-12-10T14:50:06.7994905Z ✔ oversized streams are cancelled without trusting content-length (1.539452ms)
+2026-12-10T14:50:06.7996035Z ✔ an oversized advertised body is refused before consuming its chunks (1.158679ms)
+2026-12-10T14:50:06.7996764Z ✔ a stalled custom fetch is bounded even when it ignores AbortSignal (20.600918ms)
+2026-12-10T14:50:06.7997348Z ✔ a stalled native response body is bounded and cancelled (22.151924ms)
+2026-12-10T14:50:06.7997902Z ✔ a late fetch rejection remains handled after the deadline (22.585174ms)
+2026-12-10T14:50:06.7998468Z ✔ a late successful response is discarded without parsing it (22.711346ms)
+2026-12-10T14:50:06.7999260Z ✔ invalid JSON and invalid UTF-8 are rejected without embedding provider content (2.361604ms)
+2026-12-10T14:50:06.7999951Z ✔ successful empty logout bodies and ordinary error JSON remain readable (1.969678ms)
+2026-12-10T14:50:06.8000628Z ✔ invalid resource budgets are rejected before sending any network request (0.854832ms)
+2026-12-10T14:50:06.8001408Z ✔ malformed mutation acknowledgement never claims no remote archive was replaced and never retries (1.622263ms)
+2026-12-10T14:50:06.8002142Z ✔ authentication response quota is enforced before session parsing (0.851079ms)
+2026-12-10T14:50:06.8002541Z ℹ tests 64
+2026-12-10T14:50:06.8002744Z ℹ suites 0
+2026-12-10T14:50:06.8002955Z ℹ pass 64
+2026-12-10T14:50:06.8003154Z ℹ fail 0
+2026-12-10T14:50:06.8003360Z ℹ cancelled 0
+2026-12-10T14:50:06.8003572Z ℹ skipped 0
+2026-12-10T14:50:06.8003773Z ℹ todo 0
+2026-12-10T14:50:06.8004085Z ℹ duration_ms 17299.114039
+2026-12-10T14:50:06.8044545Z ##[group]Run node node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/systems/cloudAccountRestV71.ts app/game/systems/cloudResponseV94.ts
+2026-12-10T14:50:06.8045519Z [36;1mnode node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/systems/cloudAccountRestV71.ts app/game/systems/cloudResponseV94.ts[0m
+2026-12-10T14:50:06.8070965Z shell: /usr/bin/bash -e {0}
+2026-12-10T14:50:06.8071220Z env:
+2026-12-10T14:50:06.8071433Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-10T14:50:06.8071690Z ##[endgroup]
+2026-12-10T14:50:08.6283882Z Post job cleanup.
+2026-12-10T14:50:08.7255252Z [command]/usr/bin/git version
+2026-12-10T14:50:08.7297522Z git version 2.56.1
+2026-12-10T14:50:08.7336090Z Temporarily overriding HOME='/home/runner/work/_temp/8e246ec7-336f-413c-a1ec-33f2706a2646' before making global git config changes
+2026-12-10T14:50:08.7338033Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T14:50:08.7341342Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/yautja-la-longue-chasse/yautja-la-longue-chasse
+2026-12-10T14:50:08.7396539Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T14:50:08.7433423Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T14:50:08.7818375Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T14:50:08.7859666Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T14:50:08.8177437Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T14:50:08.8217897Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T14:50:08.8664206Z Cleaning up orphan processes
+2026-12-10T14:50:08.8975169Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

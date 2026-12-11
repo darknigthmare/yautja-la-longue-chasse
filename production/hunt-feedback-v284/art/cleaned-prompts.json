@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "generator": "built-in image_gen.imagegen",
+  "stage": "cleaned",
+  "transparentBackground": true,
+  "generationPolicy": "One generation call per asset. Copied selected PNG outputs byte-for-byte; no image retouching.",
+  "assets": [
+    {
+      "key": "weyland-synth/head/cleaned",
+      "file": "public/game/assets/v284/hunt-trophy-art/cleaned-weyland-synth-head.png",
+      "prompt": "Use case: precise-object-edit.\nAsset type: one transparent 2D game inventory / trophy sprite for Yautja The Long Hunt, exact key weyland-synth / head / cleaned.\nInput image 1 is the exact repository Weyland synthetic character sheet: use it only as identity, facial design, palette and painted sprite style reference. Make one isolated prepared head from THIS synthetic. Keep the same pale grey male face, short close-cropped light hair, brow, nose, ears and synthetic construction; no alternate movie character or generic android redesign.\nShow the complete head and a short disconnected cervical assembly with several short cleaned rubber conduits, connector roots and metal couplings extending downward. The face is intact, inert, with closed or inactive eyes. This is a cleaned technological specimen: washed surfaces, restrained wear, no fresh fluid, no biological bone skull, no human spine. Retain the identity and material character visible in the reference.\nComposition: square asset canvas, one entire object centered with ample transparent padding on every side, crown and gripping end at the top, neck connectors below; three-quarter side view facing right, matching the game's readable side-view sprite vocabulary. No shoulders or torso, no hand holding it, no stand or mounting plaque. Strong readable silhouette with crisp painted edges and detailed warm-grey shading, restrained highlights, compatible with the supplied 2D game sprites rather than photographic lighting.\nTrue transparent RGBA background, not a drawn checkerboard. No text, labels, captions, logos, borders, extra objects, shadow cast onto a background, glow, or cropped extremities.",
+      "references": [
+        "public/game/sprites/v7/enemies/flora-other/weyland-synth-sheet.png"
+      ]
+    },
+    {
+      "key": "hell-hound-stalker/jaw/cleaned",
+      "file": "public/game/assets/v284/hunt-trophy-art/cleaned-hell-hound-lower-jaw.png",
+      "prompt": "Use case: precise-object-edit.\nAsset type: one transparent 2D game inventory / trophy sprite for Yautja The Long Hunt, exact key hell-hound-stalker / jaw / cleaned.\nInput image 1 is the exact Hell-Hound Stalker character sheet, the identity and material reference. Input image 2 is the repository's crested canine skull trophy, a supporting shape and bone-rendering reference ONLY. Create one separate CLEANED LOWER JAW belonging to this Hell-Hound. Extract and redraw the mandible only; the full skull reference must not turn into a complete head.\nThe object is one connected nonhuman lower mandible: two elongated tapering rear jaw arms and their hinge ends, joining a sturdy angular forward chin, with the lower canine fangs and smaller sharp lower teeth retained in their correct sockets. Preserve the creature's long predatory lower jaw, compact irregular bony ridges and dark grey / muted ivory bone palette. All tooth roots are seated in this lower jaw, no floating loose teeth. No upper jaw, eye sockets, cranial dome, dorsal crest or horns, neck, flesh, blood or skin. The cleaned stage exposes dry washed bone and worn tooth enamel with convincing fine texture.\nComposition: square transparent asset canvas, one whole isolated object with ample clear margins, three-quarter view from slightly above so both arms and the empty U-shaped opening remain readable. Arrange the rear hinge/grip ends toward the top and the forward biting/chin end toward the bottom; no hand, holder, pedestal or mounting plaque. Detailed painted 2D game sprite, crisp controlled outline, readable at inventory size, consistent with the supplied source art.\nTrue transparent RGBA background, not a checkerboard image. No text, labels, symbols, UI, border, extra object, floor shadow, glow, or cropped tip.",
+      "references": [
+        "public/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png",
+        "public/game/assets/v18/enemy-trophy-gameplay/enemy-trophy-crane-canin-a-crete.webp"
+      ]
+    },
+    {
+      "key": "bad-blood-duelist/mandible/cleaned",
+      "file": "public/game/assets/v284/hunt-trophy-art/cleaned-badblood-left-mandible.png",
+      "prompt": "Use case: precise-object-edit.\nAsset type: transparent prepared trophy sprite for Yautja The Long Hunt, exact key bad-blood-duelist / mandible / cleaned.\nEdit the supplied RAW left-mandible sprite into the CLEANED stage of the SAME object. Preserve its identity, portrait canvas, one-object count, three-quarter angle, vertical orientation, the long curved silhouette, the upper attachment footprint, the ridged asymmetric central form, and the single long ivory tusk pointing downward and curling to the lower left. Keep the same proportions and clear padding; do not mirror, rotate, crop, enlarge the tusk, invent extra teeth, add a second mandible, or turn it into a whole skull or face.\nOnly change preparation state and finish: completely remove the green liquid drops and strings, all wet blood-like fluid, moist exposed red tissue at the upper attachment, and loose remnants. Make that attachment a clean dry natural bone/cartilage socket in the same position, without expanding it. The outer hard material remains recognizably mottled warm ochre / brown with muted ivory dry edges, weathering and the same structural ridges. Preserve the intact ivory tusk and its worn enamel. Dry washed surfaces with restrained game-art highlights, no glossy fluid. No new anatomy, ornament, stand, holder, string or hardware.\nMaintain the detailed painted 2D game sprite style and controlled crisp outline of the reference. True transparent RGBA background, preserving transparency and portrait framing. Remove any ambient colored halo; no glow, floor shadow, opaque background, drawn checkerboard, border, text, label, logo or additional object. The object must remain entirely visible with transparent margin around every extremity.",
+      "references": [
+        "public/game/assets/v284/hunt-trophy-art/raw-badblood-left-mandible.png"
+      ]
+    },
+    {
+      "key": "xeno-drone/jaw/cleaned",
+      "file": "public/game/assets/v284/hunt-trophy-art/cleaned-xeno-drone-inner-jaw.png",
+      "prompt": "Use case: precise-object-edit.\nAsset type: transparent prepared trophy sprite for Yautja The Long Hunt, exact key xeno-drone / jaw / cleaned.\nEdit the supplied RAW Xenomorph drone INNER JAW sprite into the CLEANED stage of that exact object. Preserve the portrait canvas, one-object count, the same full silhouette and proportions, the large hollow attachment collar at the TOP, the long vertically oriented ribbed piston / tendon stalk, and the small open toothed pharyngeal jaw at the BOTTOM. Keep every major ring, conduit, jaw outline, tooth count and tooth placement, current viewing angle and position. Do not mirror, rotate, shorten, crop or thicken the stalk, add eyes or a dome, replace the tiny jaw with a large head, or add components.\nOnly change the preparation state: remove every yellow-green acid bead, liquid string, wet residue and moist soft-tissue remnant at the upper attachment. That attachment stays the same hollow dark biomechanical socket, now clean and dry. Preserve the black-charcoal / gunmetal biomechanical resin and chitin material with restrained violet-grey tones, fine ridges and pale metallic-ivory teeth. Washed dry surfaces with controlled muted highlights, not bleached biological bone, no fresh fluid. No additional damage or missing teeth.\nMaintain the detailed painted 2D game sprite style and crisp readable edges of the reference. True transparent RGBA background, preserving portrait framing and clear margins on all sides. Remove any ambient halo or glow. No opaque background, checkerboard picture, floor shadow, border, labels, text, logo, hand, stand, mount or extra objects. Show the complete attachment collar, stalk and jaw with no cropped extremities.",
+      "references": [
+        "public/game/assets/v284/hunt-trophy-art/raw-xeno-drone-inner-jaw.png"
+      ]
+    }
+  ]
+}

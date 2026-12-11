@@ -9,6 +9,14 @@ on:
       - 'desktop/LocalLink.tsx'
       - 'scripts/qa-player-prosthetics-v1.mjs'
       - 'scripts/qa-player-prosthetics-hunt-return-v1.mjs'
+      - 'scripts/qa-player-prosthetics-legs-v1.mjs'
+      - 'docs/campagne/atelier-reconstruction-jambes-v1-20261211.md'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/thigh-back.png'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/shin-back.png'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/foot-back.png'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/thigh-front.png'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/shin-front.png'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/foot-front.png'
       - 'scripts/helpers/player-prosthetics-*.mjs'
       - 'scripts/lib/read-public-asset-v252.mjs'
       - 'tests/player-prosthetics*.test.mjs'
@@ -19,6 +27,8 @@ on:
       - 'tests/helpers/enforcer-pursuit-v5-fixture.mjs'
       - 'tests/helpers/game-client-life-v5.mjs'
       - 'tests/fixtures/apprentice-native-v3/campaign.mjs'
+      - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
+      - 'tests/helpers/game-client-planetary-write-v1.mjs'
       - 'tests/campaign-checkpoint-navigation-v1.test.mjs'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'public/game/homeworld/v74/**'
@@ -35,6 +45,14 @@ on:
       - 'desktop/LocalLink.tsx'
       - 'scripts/qa-player-prosthetics-v1.mjs'
       - 'scripts/qa-player-prosthetics-hunt-return-v1.mjs'
+      - 'scripts/qa-player-prosthetics-legs-v1.mjs'
+      - 'docs/campagne/atelier-reconstruction-jambes-v1-20261211.md'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/thigh-back.png'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/shin-back.png'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/foot-back.png'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/thigh-front.png'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/shin-front.png'
+      - 'public/assets/user-variants/ref12-crowned-cyber-hunter/foot-front.png'
       - 'scripts/helpers/player-prosthetics-*.mjs'
       - 'scripts/lib/read-public-asset-v252.mjs'
       - 'tests/player-prosthetics*.test.mjs'
@@ -45,6 +63,8 @@ on:
       - 'tests/helpers/enforcer-pursuit-v5-fixture.mjs'
       - 'tests/helpers/game-client-life-v5.mjs'
       - 'tests/fixtures/apprentice-native-v3/campaign.mjs'
+      - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
+      - 'tests/helpers/game-client-planetary-write-v1.mjs'
       - 'tests/campaign-checkpoint-navigation-v1.test.mjs'
       - 'content/the-pit/les-masques-brises/*.json'
       - 'public/game/homeworld/v74/**'
@@ -145,6 +165,8 @@ jobs:
             /tests/helpers/enforcer-pursuit-v5-fixture.mjs
             /tests/helpers/game-client-life-v5.mjs
             /tests/fixtures/apprentice-native-v3/campaign.mjs
+            /tests/helpers/homeworld-scene-ssr-v78.mjs
+            /tests/helpers/game-client-planetary-write-v1.mjs
             /tests/campaign-checkpoint-navigation-v1.test.mjs
             /content/the-pit/les-masques-brises/art-index.v1.json
             /content/the-pit/les-masques-brises/poses.v209.json
@@ -192,6 +214,8 @@ jobs:
               'tests/helpers/enforcer-pursuit-v5-fixture.mjs',
               'tests/helpers/game-client-life-v5.mjs',
               'tests/fixtures/apprentice-native-v3/campaign.mjs',
+              'tests/helpers/homeworld-scene-ssr-v78.mjs',
+              'tests/helpers/game-client-planetary-write-v1.mjs',
               'tests/campaign-checkpoint-navigation-v1.test.mjs',
               'scripts/lib/read-public-asset-v252.mjs', 'desktop/LocalLink.tsx']
           sources += ['public/assets/user-variants/ref12-crowned-cyber-hunter/' + part + '.png'
@@ -411,4 +435,238 @@ jobs:
             ${{ runner.temp }}/player-prosthetics-hunt-return-v1/*.png
             ${{ runner.temp }}/player-prosthetics-hunt-return-v1/recipe-exit-code.txt
           if-no-files-found: warn
+          retention-days: 14
+
+  medical-legs:
+    name: Clinical legs in the three production compositors
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CI: '1'
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=3072'
+      GOMEMLIMIT: '1GiB'
+      QA_MEDICAL_LEGS_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Initialize unsuccessful leg evidence before setup
+        run: |
+          printf 'YAUTJA_PROSTHETICS_LEGS_QA_OUTPUT=%s/player-prosthetics-legs-v1\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ['RUNNER_TEMP']) / 'player-prosthetics-legs-v1'
+          out.mkdir(parents=True, exist_ok=True)
+          (out / 'PLAYER_PROSTHETIC_LEGS_RECEIPT.json').write_text(json.dumps({
+              'passed': False, 'error': 'The browser recipe has not completed.',
+              'source': None, 'tests': [], 'captures': [], 'assets': [], 'workingSources': [],
+              'runtimeErrors': [], 'failedRequests': [], 'unavailableAssets': [],
+          }, indent=2) + '\n')
+          (out / 'ci-context.json').write_text(json.dumps({
+              'expectedHead': os.environ['QA_MEDICAL_LEGS_SOURCE_SHA'],
+              'runId': os.environ['GITHUB_RUN_ID'], 'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'scope': 'Declared clinical fixture using the real panel, writer, DOM rig, traversal Canvas and hunt compositor.',
+              'limitations': ['No native leg-amputation event or played mount is certified.',
+                  'The ref-12 source art remains generated-unvalidated; no franchise 1:1 approval is claimed.'],
+          }, indent=2) + '\n')
+          PY
+
+      - name: Check out the exact requested source and leg inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/player-prosthetics-v1.yml
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /app/
+            /desktop/LocalLink.tsx
+            /scripts/qa-player-prosthetics-legs-v1.mjs
+            /scripts/lib/read-public-asset-v252.mjs
+            /tests/player-prosthetics-legs-v1.test.mjs
+            /docs/campagne/atelier-reconstruction-jambes-v1-20261211.md
+            /content/the-pit/les-masques-brises/art-index.v1.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/amengi-v1/runtime/manifest.json
+            /public/game/amengi-v1/production-v2/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/assets/user-variants/ref12-crowned-cyber-hunter/thigh-back.png
+            /public/assets/user-variants/ref12-crowned-cyber-hunter/shin-back.png
+            /public/assets/user-variants/ref12-crowned-cyber-hunter/foot-back.png
+            /public/assets/user-variants/ref12-crowned-cyber-hunter/thigh-front.png
+            /public/assets/user-variants/ref12-crowned-cyber-hunter/shin-front.png
+            /public/assets/user-variants/ref12-crowned-cyber-hunter/foot-front.png
+
+      - name: Bind code, recipe, projection note and six source images
+        run: |
+          test "$(git rev-parse HEAD)" = "$QA_MEDICAL_LEGS_SOURCE_SHA"
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          out = Path(os.environ['YAUTJA_PROSTHETICS_LEGS_QA_OUTPUT'])
+          record = json.loads((out / 'ci-context.json').read_text())
+          record['checkedOutHead'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          paths = {str(p) for p in Path('app').rglob('*') if p.is_file()}
+          paths.update(str(p) for p in Path('public').rglob('manifest.json'))
+          paths.update(str(p) for p in Path('content/the-pit/les-masques-brises').glob('*.json'))
+          paths.update(['package.json', 'package-lock.json', 'tsconfig.json', 'desktop/LocalLink.tsx',
+              '.github/workflows/player-prosthetics-v1.yml', 'scripts/qa-player-prosthetics-legs-v1.mjs',
+              'scripts/lib/read-public-asset-v252.mjs', 'tests/player-prosthetics-legs-v1.test.mjs',
+              'docs/campagne/atelier-reconstruction-jambes-v1-20261211.md'])
+          paths.update('public/assets/user-variants/ref12-crowned-cyber-hunter/' + part + '.png'
+              for part in ['thigh-back', 'shin-back', 'foot-back', 'thigh-front', 'shin-front', 'foot-front'])
+          record['recipeInputSha256'] = {name: hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in sorted(paths)}
+          (out / 'ci-context.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+
+      - name: Use the repository Node version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install locked dependencies without desktop downloads
+        timeout-minutes: 8
+        run: npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee "$YAUTJA_PROSTHETICS_LEGS_QA_OUTPUT/dependencies.log"
+
+      - name: Verify the nine anatomical, projection and durable-write checks
+        id: legs_unit
+        timeout-minutes: 3
+        run: |
+          set +e
+          node --experimental-strip-types --test --test-reporter=tap tests/player-prosthetics-legs-v1.test.mjs \
+            2>&1 | tee "$YAUTJA_PROSTHETICS_LEGS_QA_OUTPUT/unit-tests.log"
+          legs_status=("${PIPESTATUS[@]}")
+          printf '%s\n' "${legs_status[0]}" > "$YAUTJA_PROSTHETICS_LEGS_QA_OUTPUT/unit-exit-code.txt"
+          if [ "${legs_status[0]}" -ne 0 ]; then exit "${legs_status[0]}"; fi
+          exit "${legs_status[1]}"
+
+      - name: Install and select Playwright's pinned Chromium
+        timeout-minutes: 10
+        run: |
+          node node_modules/playwright-core/cli.js install --with-deps chromium 2>&1 | tee "$YAUTJA_PROSTHETICS_LEGS_QA_OUTPUT/chromium-install.log"
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { appendFileSync, existsSync, writeFileSync } from 'node:fs';
+          import { createRequire } from 'node:module';
+          import path from 'node:path';
+          import { chromium } from 'playwright-core';
+          const executable = chromium.executablePath();
+          assert.ok(existsSync(executable), 'The locked Playwright Chromium must be installed');
+          appendFileSync(process.env.GITHUB_ENV, `CHROMIUM_PATH=${executable}\nCHROMIUM_EXECUTABLE=${executable}\n`);
+          const require = createRequire(import.meta.url);
+          writeFileSync(path.join(process.env.YAUTJA_PROSTHETICS_LEGS_QA_OUTPUT, 'browser-runtime.json'), JSON.stringify({
+            node: process.version, playwright: require('playwright-core/package.json').version,
+            executablePath: executable, headless: true,
+          }, null, 2) + '\n');
+          NODE
+
+      - name: Observe the actual medical panel and all three leg compositors
+        id: legs_browser
+        timeout-minutes: 14
+        env:
+          QA_MEDICAL_LEGS_GIT_READ_TOKEN: ${{ github.token }}
+        run: |
+          # Additional native sprites are fetched only from this exact Git head.
+          legs_git_auth="$(printf 'x-access-token:%s' "$QA_MEDICAL_LEGS_GIT_READ_TOKEN" | base64 -w 0)"
+          printf '::add-mask::%s\n' "$legs_git_auth"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $legs_git_auth"
+          export GIT_TERMINAL_PROMPT=0
+          unset QA_MEDICAL_LEGS_GIT_READ_TOKEN legs_git_auth
+          set +e
+          timeout --signal=TERM --kill-after=30s 12m node scripts/qa-player-prosthetics-legs-v1.mjs \
+            2>&1 | tee "$YAUTJA_PROSTHETICS_LEGS_QA_OUTPUT/browser.log"
+          legs_status=("${PIPESTATUS[@]}")
+          printf '%s\n' "${legs_status[0]}" > "$YAUTJA_PROSTHETICS_LEGS_QA_OUTPUT/recipe-exit-code.txt"
+          if [ "${legs_status[0]}" -ne 0 ]; then exit "${legs_status[0]}"; fi
+          exit "${legs_status[1]}"
+
+      - name: Require complete source-bound observations and four real captures
+        if: always()
+        env:
+          QA_LEGS_UNIT_OUTCOME: ${{ steps.legs_unit.outcome }}
+          QA_LEGS_BROWSER_OUTCOME: ${{ steps.legs_browser.outcome }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+          out = Path(os.environ['YAUTJA_PROSTHETICS_LEGS_QA_OUTPUT'])
+          result = {'passed': False, 'expectedHead': os.environ['QA_MEDICAL_LEGS_SOURCE_SHA']}
+          try:
+              report = json.loads((out / 'PLAYER_PROSTHETIC_LEGS_RECEIPT.json').read_text())
+              context = json.loads((out / 'ci-context.json').read_text())
+              expected = os.environ['QA_MEDICAL_LEGS_SOURCE_SHA']
+              assert os.environ['QA_LEGS_UNIT_OUTCOME'] == 'success', 'Unit step must succeed'
+              assert os.environ['QA_LEGS_BROWSER_OUTCOME'] == 'success', 'Browser step must succeed'
+              assert (out / 'unit-exit-code.txt').read_text().strip() == '0'
+              assert (out / 'recipe-exit-code.txt').read_text().strip() == '0'
+              unit = (out / 'unit-tests.log').read_text()
+              for name, count in [('tests', 9), ('pass', 9), ('fail', 0), ('cancelled', 0), ('skipped', 0), ('todo', 0)]:
+                  assert re.search(r'^# ' + name + r' ' + str(count) + r'\s*$', unit, re.M), 'Incomplete unit summary: ' + name
+              assert report['passed'] is True and not report.get('error'), 'Browser receipt must pass'
+              assert report['source'] == context['checkedOutHead'] == context['expectedHead'] == expected
+              assert report['runtimeErrors'] == report['unavailableAssets'] == report['failedRequests'] == []
+              assert context['recipeInputSha256'], 'Source input hashes must be present'
+              for name, digest in context['recipeInputSha256'].items():
+                  assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == digest, 'Changed input: ' + name
+              assert len(report['workingSources']) == 9, 'All renderer and recipe hashes must be bound'
+              for source in report['workingSources']:
+                  assert source['sha256'] == context['recipeInputSha256'][source['path']], source['path']
+              checks = [
+                  'Declared severe loss: the right natural leg and attached equipment are absent in the three production compositors; the neighbouring actor stays intact.',
+                  'The real medical panel disables intervention while locked. The real durable writer refuses a quota-failed repair without changing the saved missing leg, balance, or live presentation.',
+                  'The actual panel commits a free therapeutic reconstruction; reloading the campaign writer retains its owner, original missing anatomy, three mechanical leg parts and 80 marks.',
+                  'The live run animation advances, pauses and mirrors while keeping the same anatomical right leg.',
+                  'A damaged fitted leg remains present with subdued metal feedback; its real free repair clears damage without regrowing anatomy.',
+                  'The mounted contact fixture retains the left reconstruction across all three renderers; this is not a played mount mechanic.',
+                  'The actual eye diagnosis explicitly announces absent facial representation before elective consent; the existing 30-mark offer remains consent-gated.',
+              ]
+              checks += [morph + ': ' + side + ' uses three decoded mechanical segments in DOM, traversal and hunt Canvas.'
+                  for side in ['left-leg', 'right-leg'] for morph in ['classic', 'elder', 'super', 'feral', 'huntress', 'young']]
+              assert len(report['tests']) == len(checks) == 19 and set(report['tests']) == set(checks)
+              captures = ['right-leg-missing.png', 'right-leg-restored.png', 'right-leg-damaged.png', 'young-left-mounted-contact-fixture.png']
+              assert len(report['captures']) == 4 and {c['file'] for c in report['captures']} == set(captures)
+              for capture in report['captures']:
+                  data = (out / capture['file']).read_bytes()
+                  assert data.startswith(b'\x89PNG\r\n\x1a\n') and hashlib.sha256(data).hexdigest() == capture['sha256'], capture['file']
+              assert report['assets'], 'The native renderers must load actual assets'
+              assets = {asset['path']: asset for asset in report['assets']}
+              for part in ['thigh-back', 'shin-back', 'foot-back', 'thigh-front', 'shin-front', 'foot-front']:
+                  name = 'public/assets/user-variants/ref12-crowned-cyber-hunter/' + part + '.png'
+                  assert assets[name]['sha256'] == context['recipeInputSha256'][name], name
+              for asset in assets.values():
+                  data = subprocess.check_output(['git', 'show', expected + ':' + asset['path']])
+                  assert len(data) == asset['bytes'] and hashlib.sha256(data).hexdigest() == asset['sha256'], asset['path']
+              result.update(passed=True, unitChecks=9, browserChecks=19, captures=4, source=expected)
+          except Exception as error:
+              result['error'] = str(error)
+          (out / 'ci-verdict.json').write_text(json.dumps(result, indent=2) + '\n')
+          print(json.dumps(result, indent=2))
+          raise SystemExit(0 if result['passed'] else 1)
+          PY
+
+      - name: Preserve the leg checks, images and exact source evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: player-prosthetics-legs-v1-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/player-prosthetics-legs-v1/*.json
+            ${{ runner.temp }}/player-prosthetics-legs-v1/*.log
+            ${{ runner.temp }}/player-prosthetics-legs-v1/*.txt
+            ${{ runner.temp }}/player-prosthetics-legs-v1/*.png
+          if-no-files-found: error
           retention-days: 14

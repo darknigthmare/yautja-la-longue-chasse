@@ -31,7 +31,7 @@ export {restoredHoundFieldV147,updateHoundV147};
 export {restoreHoundMarkV147} from "./systems/huntingHoundsV147";
 export {cloneHuntInsertion,restoreHuntInsertion,samePlanetInsertion,insertionCheckpointConsistent,updateHuntInsertionCompanions,updateHuntPodRecovery};
 export {fieldSupplyCheckpointMatchesV3,huntSupportCheckpointMatchesV2,nativePredationCheckpointMatchesV3};
-export {enforcerCheckpointMatchesV5,biomaskCheckpointMatchesV1,biomaskForRetryV1};
+export {enforcerCheckpointMatchesV5,apprenticeTrialCheckpointMatchesV5,biomaskCheckpointMatchesV1,biomaskForRetryV1};
 export {restoreFieldTrophyVictoryV282,reconcileHuntMimicryNoiseV281};
 export {createHuntContactRadioV1,cloneHuntContactRadioV1,restoreHuntContactRadioV1,contactRadioActorsV1};
 export {validEnforcerMarkerV5,ENFORCER_PURSUIT_LEVEL_ID_V5,ENFORCER_CONTACT_LOSS_SECONDS_V5};

@@ -61,6 +61,7 @@ jobs:
             /.openai/hosting.json
             /public/**/manifest.json
             /content/the-pit/les-masques-brises/poses.v209.json
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - name: Restore original declared assets without modifying their contents
         run: |
           python3 - <<'PY'

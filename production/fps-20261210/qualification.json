@@ -1,0 +1,461 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-10T17:55:11.544Z",
+  "status": "PASS_SCOPED_UI_WITNESSES_VISUAL_REVIEW_LIMITED",
+  "baseCommit": "47e43fe35612d761af98f25980b3b424db43290c",
+  "totals": {
+    "runs": 3,
+    "passedChecks": 41,
+    "failedChecks": 0,
+    "captureRecords": 24,
+    "rawPngs": 36,
+    "selectedPngs": 9
+  },
+  "runs": [
+    {
+      "id": "isles",
+      "dir": "isles-final",
+      "report": "isles-fps.json",
+      "expected": 25,
+      "command": "ISLES_FPS_OUTPUT=production/fps-20261210/isles-final node scripts/qa-isles-fps-20261210.mjs",
+      "viewport": [
+        {
+          "width": 1100,
+          "height": 760
+        },
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "reportPath": "production/fps-20261210/isles-final/isles-fps.json",
+      "status": "PASS_UI_WITNESSES_VISUAL_REVIEW_SEPARATE",
+      "technicalPass": true,
+      "startedAt": "2026-12-10T17:49:11.667Z",
+      "finishedAt": "2026-12-10T17:50:23.840Z",
+      "browser": "154.0.8037.57",
+      "scope": "Actual IslesModeV1, native initial spawn and defaultSave loadout, unmodified Three/WebGL2 via software SwiftShader. No GameClient, campaign reward, placement, time acceleration or outcome injection.",
+      "checks": [
+        {
+          "name": "desktop actual WebGL2 native scene",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop keyboard look buttons and Tab release preserve focus",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop manual downward aim stops on native test-island ground",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop-mobile native plasma shot",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop native mobile movement",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop pause blocks simulation and fire",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop fixed camera anchor with independent aim",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop-fixed native plasma shot",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop native mask and vision",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop native dodge physically releases the fixed post",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop return to native isometric presentation",
+          "status": "PASS"
+        },
+        {
+          "name": "desktop exit and campaign bytes unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait actual WebGL2 native scene",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait keyboard look buttons and Tab release preserve focus",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait manual downward aim stops on native test-island ground",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait-mobile native plasma shot",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait native mobile movement",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait pause blocks simulation and fire",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait fixed camera anchor with independent aim",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait-fixed native plasma shot",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait native mask and vision",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait native touch-held look control",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait native dodge physically releases the fixed post",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait return to native isometric presentation",
+          "status": "PASS"
+        },
+        {
+          "name": "portrait exit and campaign bytes unchanged",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 14,
+      "rawPngCount": 14,
+      "sourceInputCount": 988,
+      "servedAssetCount": 95,
+      "bundles": {
+        "/isles-fps-20261210.fixture.js": "6fea157335e17c39b9c3230b7ea0eb99d314b0aa42e71b010b2387176af48792",
+        "/isles-fps-20261210.fixture.css": "6e231a6df7131ee9c62687e8851f0d5cc8252b10ee22cfbd867a961ca78dd55c"
+      }
+    },
+    {
+      "id": "campaign",
+      "dir": "native-campaign-final",
+      "report": "native-fps.json",
+      "expected": 8,
+      "command": "NATIVE_FPS_CONTEXT=campaign NATIVE_FPS_OUTPUT=production/fps-20261210/native-campaign-final node scripts/qa-native-hunt-fps-20261210.mjs",
+      "viewport": [
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "reportPath": "production/fps-20261210/native-campaign-final/native-fps.json",
+      "status": "PASS_UI_WITNESSES_VISUAL_REVIEW_SEPARATE",
+      "technicalPass": true,
+      "startedAt": "2026-12-10T17:50:38.044Z",
+      "finishedAt": "2026-12-10T17:51:11.940Z",
+      "browser": "154.0.8037.57",
+      "scope": "Actual AmengiCampaignV1 + HuntCanvas + serializer, existing explicitly synthetic owner fixture. Query memory is absent; no seeded success report is executed. Not the full GameClient.",
+      "checks": [
+        {
+          "name": "real campaign host starts native HuntCanvas",
+          "status": "PASS"
+        },
+        {
+          "name": "actual native projectile and energy cost",
+          "status": "PASS"
+        },
+        {
+          "name": "real native wristblades active frame captured",
+          "status": "PASS"
+        },
+        {
+          "name": "native longitudinal mobile movement",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed post suppresses locomotion and turn",
+          "status": "PASS"
+        },
+        {
+          "name": "manual return to mobile and actual native turn",
+          "status": "PASS"
+        },
+        {
+          "name": "return to existing classic presentation",
+          "status": "PASS"
+        },
+        {
+          "name": "native abandonment/report return without seeded success",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 5,
+      "rawPngCount": 11,
+      "sourceInputCount": 1100,
+      "servedAssetCount": 118,
+      "bundles": {
+        "/native-fps.js": "ebe5ae9a3353fb2a660debc476e237948c01557a87d5a2dd0a20c16e21452737",
+        "/native-fps.css": "49a086a8d23acb9e11e0392c886689d1d402d002fbd33935a417737a29f40592"
+      }
+    },
+    {
+      "id": "clan",
+      "dir": "native-clan-final",
+      "report": "native-fps.json",
+      "expected": 8,
+      "command": "NATIVE_FPS_CONTEXT=clan NATIVE_FPS_OUTPUT=production/fps-20261210/native-clan-final node scripts/qa-native-hunt-fps-20261210.mjs",
+      "viewport": [
+        {
+          "width": 1280,
+          "height": 900
+        }
+      ],
+      "reportPath": "production/fps-20261210/native-clan-final/native-fps.json",
+      "status": "PASS_UI_WITNESSES_VISUAL_REVIEW_SEPARATE",
+      "technicalPass": true,
+      "startedAt": "2026-12-10T17:51:27.665Z",
+      "finishedAt": "2026-12-10T17:52:13.162Z",
+      "browser": "154.0.8037.57",
+      "scope": "Actual ClanWarOperationsV115 + HuntCanvas + fenced IDB/native checkpoint, existing explicitly synthetic read-only campaign fixture. Not a full GameClient or multiplayer service.",
+      "checks": [
+        {
+          "name": "real clan host starts native HuntCanvas",
+          "status": "PASS"
+        },
+        {
+          "name": "actual native projectile and energy cost",
+          "status": "PASS"
+        },
+        {
+          "name": "real native wristblades active frame captured",
+          "status": "PASS"
+        },
+        {
+          "name": "native longitudinal mobile movement",
+          "status": "PASS"
+        },
+        {
+          "name": "fixed post suppresses locomotion and turn",
+          "status": "PASS"
+        },
+        {
+          "name": "manual return to mobile and actual native turn",
+          "status": "PASS"
+        },
+        {
+          "name": "return to existing classic presentation",
+          "status": "PASS"
+        },
+        {
+          "name": "real fenced checkpoint reload; native position/stock restored; view stays transient; campaign bytes unchanged",
+          "status": "PASS"
+        }
+      ],
+      "captureRecords": 5,
+      "rawPngCount": 11,
+      "sourceInputCount": 1078,
+      "servedAssetCount": 168,
+      "bundles": {
+        "/native-fps.js": "0bbf90829c585bc37e1b2ba105c079549ab5030b4c89406886d0a06860c77b6f",
+        "/native-fps.css": "6764a5240d88fa35db508214afb856be39b006b181ced890de76d0d66fe967b4"
+      }
+    }
+  ],
+  "execution": {
+    "browser": "Headless Chromium /usr/bin/chromium, actual components, no browser concurrent with these three sequential runs.",
+    "deviceScaleFactor": 1,
+    "network": "Ephemeral local HTTP servers; real public assets. Missing main assets materialized only after pinned Git blob identity verification.",
+    "islesWebGL": "Real Three WebGL2 renderer through software SwiftShader; no renderer stub and no physical-GPU/performance claim.",
+    "nativeRenderer": "Actual existing X/Y native simulation in Canvas2D passage perspective, with no additional strafe axis.",
+    "qaFlag": "The Isles QA flag exposes its pre-existing mutable helpers. The fixture and runner never call them to arrange placement, time, resources, target results or outcomes; only the declared initial defaultSave fixture is supplied.",
+    "nextImage": "Native harness uses the documented plain img adapter for next/image; original asset pixels are served unchanged and their hashes recorded.",
+    "materializedAssets": 230
+  },
+  "framing": [
+    {
+      "host": "campaign",
+      "frames": [
+        {
+          "file": "production/fps-20261210/native-campaign-final/mobile-viewport.png",
+          "left": 1,
+          "top": 103,
+          "right": 389,
+          "bottom": 710.671875,
+          "width": 388,
+          "height": 607.671875,
+          "backingWidth": 388,
+          "backingHeight": 608,
+          "viewportWidth": 390,
+          "viewportHeight": 844,
+          "relativeAspectError": 0.0005396792763158187
+        },
+        {
+          "file": "production/fps-20261210/native-campaign-final/actual-shot-viewport.png",
+          "left": 1,
+          "top": 103,
+          "right": 389,
+          "bottom": 710.671875,
+          "width": 388,
+          "height": 607.671875,
+          "backingWidth": 388,
+          "backingHeight": 608,
+          "viewportWidth": 390,
+          "viewportHeight": 844,
+          "relativeAspectError": 0.0005396792763158187
+        },
+        {
+          "file": "production/fps-20261210/native-campaign-final/fixed-viewport.png",
+          "left": 1,
+          "top": 103,
+          "right": 389,
+          "bottom": 710.671875,
+          "width": 388,
+          "height": 607.671875,
+          "backingWidth": 388,
+          "backingHeight": 608,
+          "viewportWidth": 390,
+          "viewportHeight": 844,
+          "relativeAspectError": 0.0005396792763158187
+        }
+      ]
+    },
+    {
+      "host": "clan",
+      "frames": [
+        {
+          "file": "production/fps-20261210/native-clan-final/mobile-viewport.png",
+          "left": 63,
+          "top": 102.53125,
+          "right": 1217,
+          "bottom": 750.53125,
+          "width": 1154,
+          "height": 648,
+          "backingWidth": 1154,
+          "backingHeight": 648,
+          "viewportWidth": 1280,
+          "viewportHeight": 900,
+          "relativeAspectError": 0
+        },
+        {
+          "file": "production/fps-20261210/native-clan-final/actual-shot-viewport.png",
+          "left": 63,
+          "top": 102.53125,
+          "right": 1217,
+          "bottom": 750.53125,
+          "width": 1154,
+          "height": 648,
+          "backingWidth": 1154,
+          "backingHeight": 648,
+          "viewportWidth": 1280,
+          "viewportHeight": 900,
+          "relativeAspectError": 0
+        },
+        {
+          "file": "production/fps-20261210/native-clan-final/fixed-viewport.png",
+          "left": 63,
+          "top": 102.53125,
+          "right": 1217,
+          "bottom": 750.53125,
+          "width": 1154,
+          "height": 648,
+          "backingWidth": 1154,
+          "backingHeight": 648,
+          "viewportWidth": 1280,
+          "viewportHeight": 900,
+          "relativeAspectError": 0
+        }
+      ]
+    }
+  ],
+  "evidenceSeparation": {
+    "stateAndUI": "41 real component-host checks pass; no encounter victory, delivered cargo, campaign reward or kill is injected or claimed.",
+    "nativeBladePhases": [
+      {
+        "host": "campaign",
+        "file": "production/fps-20261210/native-campaign-final/blades-active-canvas.png",
+        "elapsed": 2.166666666666664,
+        "phase": "active",
+        "actionSequence": 1,
+        "weaponId": "wristblades",
+        "viewportFile": "production/fps-20261210/native-campaign-final/blades-later-viewport.png",
+        "viewportActiveInterval": false,
+        "componentFile": "production/fps-20261210/native-campaign-final/blades-later-component.png",
+        "componentActiveInterval": false,
+        "scope": "Only the raw canvas is the active strike witness. Later screenshots are not called active when either surrounding state sample is outside that interval."
+      },
+      {
+        "host": "clan",
+        "file": "production/fps-20261210/native-clan-final/blades-active-canvas.png",
+        "elapsed": 3.3333333333333264,
+        "phase": "active",
+        "actionSequence": 1,
+        "weaponId": "wristblades",
+        "viewportFile": "production/fps-20261210/native-clan-final/blades-later-viewport.png",
+        "viewportActiveInterval": false,
+        "componentFile": "production/fps-20261210/native-clan-final/blades-later-component.png",
+        "componentActiveInterval": false,
+        "scope": "Only the raw canvas is the active strike witness. Later screenshots are not called active when either surrounding state sample is outside that interval."
+      }
+    ],
+    "manualGroundAim": "The native Isles test island provides a real ground/reticle ray witness. No nearby enemy was arranged, so this is not an enemy-nearby auto-snap test.",
+    "fixedRelease": "Isles browser physically triggers native AltLeft dodge and observes release to mobile. Native external-impulse release is covered by engine tests, not fabricated by this browser recipe.",
+    "touch": "Chromium emulated touch is exercised on portrait Isles look controls; no physical touch device or gamepad is claimed.",
+    "hosts": "Actual IslesModeV1, AmengiCampaignV1 and ClanWarOperationsV115 component hosts. The initial owner/campaign fixtures are explicitly synthetic. This does not constitute a complete GameClient journey or a multiplayer-service test.",
+    "art": "See visual-review.json; UI/state success is separate from limited image review."
+  },
+  "history": [
+    {
+      "path": "production/fps-20261210/isles-preflight-01",
+      "scope": "Historical exploratory or superseded evidence preserved unchanged; not a current final pass."
+    },
+    {
+      "path": "production/fps-20261210/isles-caster-calibration-02",
+      "scope": "Historical exploratory or superseded evidence preserved unchanged; not a current final pass."
+    },
+    {
+      "path": "production/fps-20261210/isles-caster-calibration-03",
+      "scope": "Historical exploratory or superseded evidence preserved unchanged; not a current final pass."
+    },
+    {
+      "path": "production/fps-20261210/isles-caster-calibration-03-retry",
+      "scope": "Historical exploratory or superseded evidence preserved unchanged; not a current final pass."
+    },
+    {
+      "path": "production/fps-20261210/isles-caster-calibration-04",
+      "scope": "Historical exploratory or superseded evidence preserved unchanged; not a current final pass."
+    },
+    {
+      "path": "production/fps-20261210/isles-pre-look-a11y",
+      "scope": "Historical exploratory or superseded evidence preserved unchanged; not a current final pass."
+    },
+    {
+      "path": "production/fps-20261210/isles-pre-wrist-scale-final",
+      "scope": "Historical exploratory or superseded evidence preserved unchanged; not a current final pass."
+    },
+    {
+      "path": "production/fps-20261210/native-campaign-before-primary-fix",
+      "scope": "Historical exploratory or superseded evidence preserved unchanged; not a current final pass."
+    },
+    {
+      "path": "production/fps-20261210/native-campaign-pre-wrist-scale-Cinder-final",
+      "scope": "Historical exploratory or superseded evidence preserved unchanged; not a current final pass."
+    },
+    {
+      "path": "production/fps-20261210/native-clan-rejected-unsupported-Cinder",
+      "scope": "Historical exploratory or superseded evidence preserved unchanged; not a current final pass."
+    }
+  ],
+  "sourceAttestation": "production/fps-20261210/source-attestation.json",
+  "visualReview": "production/fps-20261210/visual-review.json",
+  "rootChecks": "Build/types/lint and engine tests are reported separately by the parent; their counts are not merged into these browser witnesses."
+}

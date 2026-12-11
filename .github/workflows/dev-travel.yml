@@ -130,6 +130,7 @@ jobs:
             /public/game/ships/
             /public/game/hud/
             /public/game/vfx/
+            /production/fps-lock-arsenal-20261210/source-requests.json
       - name: Include the verified Clan Ship, Wolf castle and arrival asset paths
         run: |
           node --input-type=module <<'NODE'

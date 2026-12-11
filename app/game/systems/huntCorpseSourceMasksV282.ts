@@ -54,6 +54,32 @@ const registrations:readonly HuntCorpseSourceRegistrationV282[] = [
     headCutPoint:{x:169.5,y:146},
     observation:'Prone, tail to the left. The round bright region at 162,136 is the shoulder and stays intact. The head bends below it; the nearer forearm occludes the lower head and is retained.',
   },
+  {
+    speciesId:'bad-blood-duelist',
+    imageSrc:'/game/sprites/v7/enemies/humanoid-badblood/bad-blood-duelist-sheet.png',
+    imageWidth:1536,imageHeight:192,
+    sha256:'0a5c0bd72b7ac615ffc46c72ed137c6bc932b9b73f9f68138982f549a0820d4b',
+    deathCell:{index:5,width:256,height:192},
+    alphaBounds:{left:23,top:115,width:209,height:72},pivot:{x:127.5,y:187},
+    headPolygon:[[158,123],[170,128],[182,132],[193,142],[198,151],[204,146],
+      [205,155],[200,162],[193,168],[192,176],[183,181],[169,178],[160,176],
+      [151,172],[147,166],[150,157],[158,154],[166,157],[179,157],[185,151],
+      [181,139],[172,132],[159,128]],
+    headCutPoint:{x:153,y:158},
+    observation:'Exact duelist death cell, prone with visible mask/face and exposed dreadlocks to the right. The round shoulder at 154,141, foreground wrist device, fingers and both wrist blades stay on the body. Upper dreadlocks overlap the flattened torso; this registration cannot reconstruct hidden scalp or shoulder pixels and does not apply to other Bad Blood variants.',
+  },
+  {
+    speciesId:'hell-hound-stalker',
+    imageSrc:'/game/sprites/v7/enemies/fauna/hell-hound-stalker-sheet.png',
+    imageWidth:1536,imageHeight:192,
+    sha256:'fb86911af183500053142280869a7a8676b077d83e512d501539475564e02204',
+    deathCell:{index:5,width:256,height:192},
+    alphaBounds:{left:24,top:62,width:207,height:68},pivot:{x:127.5,y:130},
+    headPolygon:[[170,96],[181,98],[197,103],[208,109],[223,119],[232,123],
+      [228,129],[210,131],[193,129],[177,125],[168,118],[164,108]],
+    headCutPoint:{x:166,y:108},
+    observation:'Exact stalker death cell with a low skull to the right, spines on the back, curled tail to the left and foreground paw below the shoulder. This art registration adds no head-harvest permission: the existing fauna catalogue remains authoritative.',
+  },
 ];
 
 export function huntCorpseSourceRegistrationV282(speciesId:string):HuntCorpseSourceRegistrationV282|null {

@@ -5,11 +5,25 @@ import { createMimicryProfileV276 } from "./systems/mimicryProfileV276";
 import type { MimicryProgramV275 } from "./systems/mimicryProgramV275";
 import { availableMimicryClipsV275 } from "./systems/mimicryTrapsV275";
 import { HuntFieldAudioProviderV275 } from "./HuntFieldAudioContextV275";
+import { PlanetaryClockContextV1 } from './PlanetaryClockContextV1';
+import { usePlanetaryClockV1 } from './usePlanetaryClockV1';
+import { readPlanetaryClockV1, type PlanetaryClockV1 } from './systems/planetaryClockV1';
+import { checkpointPlanetaryExpeditionV1, settlePlanetaryExpeditionV1,
+  type PlanetaryExpeditionRouteIdV1 } from './systems/planetaryExpeditionV1';
+import { checkpointPlanetaryExpeditionV2, settlePlanetaryExpeditionV2 } from './systems/planetaryExpeditionV2';
+import { beginPlanetaryExpeditionV3, checkpointPlanetaryExpeditionV3, settlePlanetaryExpeditionV3 } from './systems/planetaryExpeditionV3';
+import type { PlanetaryDepartureOptionsV2 } from './PlanetaryExpeditionV1';
+import { planetaryExpeditionAccessV1, planetaryDepartureConditionsV1,
+  type PlanetaryExpeditionApproachV1 } from './systems/planetaryCampaignV1';
+import { commitPlanetaryWriteV1, type PlanetaryWriteStateV1 } from './systems/planetaryPersistenceV1';
+import { preparePlanetaryCampCargoDepartureV1, settlePlanetaryCampCargoV1, transferPlanetaryCampCargoV1,
+  type PlanetaryCampCargoCommandV1 } from './systems/planetaryCampCargoV1';
 import { inspectPlayerProstheticsV1, playerProstheticsEffectsV1, playerProstheticsSavePatchV1, settlePlayerProstheticsHuntV1, transactPlayerProstheticsV1, type PlayerProstheticsCommandV1, type PlayerWorkshopPresenceV1 } from "./systems/playerProstheticsV1";
 import { playerHomeworldWorkshopPresenceV1, playerShipWorkshopPresenceV1, type PlayerMedicalStationObserverV1 } from "./systems/playerProstheticsAccessV1";
 import PlayerMedicalReturnNoticeV1 from "./PlayerMedicalReturnNoticeV1";
 import { playerProstheticsVisualV1 } from "./playerProstheticsVisualV1";
 import { hunterBiomaskIdentityV2 } from "./systems/biomaskIdentityV2";
+import type { ReserveCaptureBiomaskReconcileCommandV4 } from './systems/biomaskReserveReconciliationV4';
 import { homeworldBiomaskWorkshopPresenceV2, shipBiomaskWorkshopPresenceV2,
   type BiomaskWorkshopObserverV2, type BiomaskWorkshopPresenceV2 } from "./systems/biomaskWorkshopAccessV2";
 import { applyBiomaskWorkshopV2, initializeBiomaskCampaignV2, registerBiomaskPieceV2,
@@ -193,6 +207,7 @@ import { settleQueenDescentActionV1, type QueenDescentActionResultV1 } from './s
 import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparationFleetV88, type ShipPreparationObservationV88, type ShipPreparationResultV88 } from './systems/shipPreparationV88';
 import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159, spaceHullForPersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { confirmedMainlineYearV1 } from './systems/galacticChronologyV1';
+import { nextArrivalSequenceV8 } from './systems/chronologyArrivalClockV8';
 import { historicalDepartureOnArrivalV1 } from './systems/historicalDepartureV1';
 import { galacticYearAfterArrivalsV1, temporalDepartureWarningV1, temporalDeparturePreflightBlockV1,
   temporalHistoricalSaveIntegrityV1, temporalConsentForTripV1, temporalConsentMatchesV1, temporalWarningFingerprintV1,
@@ -219,6 +234,8 @@ import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4, boardingResu
   type ShipBoardingResumeV4 } from './systems/shipBoardingResumeV4';
 import { captureShipBoardingNativeResumeV13, boardingNativeResumeCanAdvanceV13 } from './systems/shipBoardingNativeResumeV13';
 import { prepareShipBoardingNativeCheckpointV14 } from './systems/shipBoardingCampaignCheckpointV14';
+import { prepareBoardingBiomaskDepartureV3, commitBoardingBiomaskCheckpointV3, settleBoardingBiomaskV3, abandonLegacyBoardingBiomaskV3,
+  type BoardingBiomaskPatchV3 } from './systems/biomaskBoardingV3';
 import { prepareSpaceTravelContactSettlementV15 } from './systems/shipBoardingCampaignSettlementV15';
 import type { BoardingNativeConfigurationV14 } from './systems/shipBoardingNativeResumeV14';
 import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingApproachV2, type BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
@@ -526,6 +543,7 @@ import { advanceJusticeTime, applyJusticeAction, getJusticeStatus, getJusticeRou
 import { getHunterSocialStandingV1 } from "./systems/hunterSocialStandingV1";
 import { actLifePathV1, lifePathRetiredV1, type LifePathCommandV1 } from "./systems/lifePathsV1";
 import { activeLifeActivityV2 } from "./systems/lifeActivitiesV2";
+import { activeWarpPrototypeSearchV10 } from "./systems/warpPrototypeSearchCampaignV10";
 import { actApprenticeMentorshipV2, type ApprenticeMentorshipCommandV2 } from "./systems/apprenticeMentorshipV2";
 import { apprenticeTrialIntentForHuntV5, apprenticeTrialIntentForResumeV5, settleApprenticeTrialV5,
   type ApprenticeTrialCommandV5 } from "./systems/apprenticeTrialV5";
@@ -619,6 +637,9 @@ const WolfCastleScene = React.lazy(() => import("./WolfCastleScene"));
 const PlanetArrivalCinematic = React.lazy(() => import("./PlanetArrivalCinematic"));
 const PitHonorsPanel = React.lazy(() => import("./PitHonorsPanel"));
 const GalaxyMapPanel = React.lazy(() => import("./GalaxyMapPanel"));
+const PlanetaryExpeditionV1 = React.lazy(() => import('./PlanetaryExpeditionV1'));
+const PlanetaryDestinationDossierV1 = React.lazy(() => import('./PlanetaryExpeditionV1')
+  .then(module => ({ default: module.PlanetaryDestinationDossierV1 })));
 const QueenHuntPanelV163 = React.lazy(() => import("./QueenHuntPanelV163"));
 const ShipInterior25D = React.lazy(() => import("./ShipInterior25D"));
 const ShipAcquisitionV89 = React.lazy(() => import("./ShipAcquisitionV89"));
@@ -1406,6 +1427,31 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // Update this ref alongside every local save so their unions never use stale state.
   const trainingKey = trainingArchetypeV214(save.appearance).key;
   const saveRef = useRef(save);
+  const planetaryClockRefV1 = useRef<PlanetaryClockV1 | null>(null);
+  const [planetaryClockResetKeyV1, setPlanetaryClockResetKeyV1] = useState(0);
+  const planetaryWriteStateRefV1 = useRef<PlanetaryWriteStateV1>({ pending: null });
+  const [planetaryPendingWriteKeyV1, setPlanetaryPendingWriteKeyV1] = useState<string | null>(null);
+  const planetaryWriterOwnsRefV1 = useRef(false);
+  const [planetarySceneOpenV1, setPlanetarySceneOpenV1] = useState(false);
+  const planetaryScenesRefV1 = useRef(new Map<symbol, boolean>());
+  const [planetaryScenePausedV1, setPlanetaryScenePausedV1] = useState(false);
+  const reportPlanetarySceneV1 = useCallback((owner: symbol, active: boolean | null) => {
+    if (active === null) planetaryScenesRefV1.current.delete(owner);
+    else planetaryScenesRefV1.current.set(owner, active);
+    setPlanetaryScenePausedV1([...planetaryScenesRefV1.current.values()].some(active => !active));
+  }, []);
+  /** Called only after an explicit replacement has been confirmed. A failed
+   * import/reset keeps every pending result and the current scene intact. */
+  const resetPlanetaryRuntimeV1 = useCallback((replacement: SaveGame) => {
+    planetaryClockRefV1.current = readPlanetaryClockV1(replacement.planetaryClockV1, replacement.createdAt);
+    planetaryWriteStateRefV1.current.pending = null;
+    setPlanetaryPendingWriteKeyV1(null);
+    planetaryWriterOwnsRefV1.current = false;
+    planetaryScenesRefV1.current.clear();
+    setPlanetaryScenePausedV1(false);
+    setPlanetarySceneOpenV1(false);
+    setPlanetaryClockResetKeyV1(key => key + 1);
+  }, []);
   const hunterGauntlet = useHunterGauntletV133(save.createdAt,save.profile.rankId,save.gauntletV134);
   const expeditionOwnerRef = useRef<string | null>(null);
   const [homeworldArrivalV67, setHomeworldArrivalV67] = useState<{ pointId: string; requestId: string } | null>(null);
@@ -1759,6 +1805,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       } else if (activeLifeActivityV2(loadedSave)) {
         setLifePathsOpen(true); setNewGamePhase(null); setScreen("clan-chronicle");
         setChronicleReturnScreen(entry.location === "homeworld" ? "homeworld" : "deck");
+      } else if (activeWarpPrototypeSearchV10(loadedSave)) {
+        setNewGamePhase(null); setScreen("warp-epochs");
+        setWarpReturnScreen("clan-chronicle");
       } else if (loadedSave.amengiCampaignV1?.activeRun && !restoredStandardHunt && !activeSpaceRescuePresenceR1EF(loadedSave)?.interventionActive) {
         const departure = loadedSave.amengiCampaignV1.activeRun.departureContext;
         setAmengiCampaignOriginV1(departure.origin);
@@ -2121,16 +2170,58 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // A failed readback cannot strand a terminal result or authorize a later
   // discovery to replace the exact unconfirmed bytes of the earlier attempt.
   const writeCampaignAfterMimicryV276 = useCallback((next: SaveGame): SaveWriteResult => {
+    if (!planetaryWriterOwnsRefV1.current && (planetaryWriteStateRefV1.current.pending ||
+      saveRef.current.planetaryExpeditionsV1?.active))
+      return { save: saveRef.current, persisted: false, failure: 'protected-save' };
     const failure = reconcileMimicryAttemptV276();
     if (failure) return { save: next, persisted: false, failure };
     const current = saveRef.current;
-    const requested = current.createdAt === next.createdAt && current.mimicryProfileV276
+    let requested = current.createdAt === next.createdAt && current.mimicryProfileV276
       ? { ...next, mimicryProfileV276: current.mimicryProfileV276 } : next;
+    if (!planetaryWriterOwnsRefV1.current && current.createdAt === requested.createdAt && current.planetaryExpeditionsV1)
+      requested = { ...requested, planetaryExpeditionsV1: current.planetaryExpeditionsV1 };
+    const clock = readPlanetaryClockV1(planetaryClockRefV1.current, next.createdAt);
+    if (clock && clock.elapsedGameMs >= (requested.planetaryClockV1?.elapsedGameMs ?? 0))
+      requested = { ...requested, planetaryClockV1: clock };
     return writeSaveWithStatus(requested);
   }, [reconcileMimicryAttemptV276]);
 
+  const commitPlanetaryCampaignV1 = useCallback((key: string, candidate: SaveGame): boolean => {
+    if (!sessionAliveRef.current || candidate.createdAt !== entry.ownerCreatedAt || campaignOperationRef.current ||
+      pendingTrophyCommitRef.current || nurseryWriteAttemptRef.current || pendingSocialWriteRef.current ||
+      reserveCapturePendingUpdateRefV1.current !== null || pendingTerminalRunRef.current) return false;
+    planetaryWriterOwnsRefV1.current = true;
+    try {
+      const result = commitPlanetaryWriteV1(planetaryWriteStateRefV1.current, key, candidate, {
+        ownerCreatedAt: entry.ownerCreatedAt, write: writeCampaignAfterMimicryV276, reconcile: reconcileSaveWrite,
+      });
+      if (!result.confirmed) { setSaveFailure(result.failure); return false; }
+      const confirmed = retainUnchangedSaveReferencesV276(saveRef.current, result.save);
+      saveRef.current = confirmed; setSave(confirmed); setSaveFailure(null);
+      return true;
+    } finally {
+      planetaryWriterOwnsRefV1.current = false;
+      setPlanetaryPendingWriteKeyV1(planetaryWriteStateRefV1.current.pending?.key ?? null);
+    }
+  }, [entry.ownerCreatedAt, writeCampaignAfterMimicryV276]);
+
+  const retryPlanetaryPendingWriteV1 = useCallback((): boolean => {
+    const pending = planetaryWriteStateRefV1.current.pending;
+    if (!pending || pending.key !== 'clock' && !pending.key.startsWith('begin:')) return false;
+    if (!commitPlanetaryCampaignV1(pending.key, pending.candidate)) return false;
+    if (pending.key.startsWith('begin:') && saveRef.current.planetaryExpeditionsV1?.active?.runId ===
+      pending.candidate.planetaryExpeditionsV1?.active?.runId) {
+      setScreen('map'); setPlanetarySceneOpenV1(true);
+    }
+    return true;
+  }, [commitPlanetaryCampaignV1]);
+
   const persist = useCallback((next: SaveGame) => {
     if (!sessionAliveRef.current) return saveRef.current;
+    if (planetaryWriteStateRefV1.current.pending || saveRef.current.planetaryExpeditionsV1?.active) {
+      setToast('Reprends la reconnaissance et confirme son retour avant de modifier la campagne.');
+      return saveRef.current;
+    }
     if (reconcileMimicryAttemptV276()) return saveRef.current;
     if (pendingTrophyCommitRef.current) {
       setToast("Un résultat d’atelier attend sa confirmation. Réessayez sa sauvegarde ou exportez le résultat avant de modifier la campagne.");
@@ -2777,6 +2868,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "biomaskCampaignV2" | "lifePathsV1" | "apprenticeMentorshipV2" | "badBloodPredationV2" | "badBloodNativeV3" | "enforcerPursuitV5" | "codex" | "badlandsNativeV1" | "amengiCampaignV1" | "supportFacilitiesV2" | "fieldSupplyV3" | "loadout" | "appearance" | "customizationV146" | "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "reserveCaptureExpeditionV2" | "reserveCaptureIntakeV2" | "lastLooks" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "homeworldHuntsV242" | "homeworldHuntContentV243" | "homeworldQuestsV244" | "homeworldQuestsV245" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "spaceBoardingJournalV2" | "spaceBoardingResumeV4" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "prostheticsV1" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>, reviewedTemporal?:TemporalConsentV1): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
+    if (current.planetaryExpeditionsV1?.active || planetaryWriteStateRefV1.current.pending) return false;
     if (current.amengiCampaignV1?.activeRun && update.amengiCampaignV1 === undefined) {
       setToast("Termine le parcours Amengi engagé avant de modifier les activités de ta campagne."); return false;
     }
@@ -3999,6 +4091,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     reviewed?:NonNullable<typeof pendingTemporalRouteV1>): SpaceRoutesResultV159 => {
     const current = saveRef.current;
     const refused = (message: string): SpaceRoutesResultV159 => ({ accepted: false, changed: false, state: current.spaceRoutesV159 ?? null, message });
+    if (current.planetaryExpeditionsV1?.active || planetaryWriteStateRefV1.current.pending)
+      return refused('La reconnaissance engagée conserve le vaisseau : reprends-la et confirme son retour.');
     const fingerprint=temporalWarningFingerprintV1(current);
     // A previous confirmation belongs to one precise owner, roster, mission
     // history and journey. A new save/reload/rank invalidates it.
@@ -4088,6 +4182,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const result = actSpaceRoutesV159(current.spaceRoutesV159, action,
       {
         ownerCreatedAt: current.createdAt,
+        elapsedGameMs: planetaryClockRefV1.current?.elapsedGameMs ?? current.planetaryClockV1?.elapsedGameMs ?? 0,
         ship: spacePersonalShipV159(current),
         rescueCrewProof: (action.kind === 'rescue-homing' && action.command === 'request-clan') ||
           (action.kind === 'rescue-sortie' && action.command === 'reserve') ||
@@ -4118,10 +4213,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return refused("Le relais interrompt ce départ. Reprends son contrôle avant d’engager la route.");
     let preparedArrivalReview:TemporalConsentV1|undefined;
     if(journeyStart&&newTrip) {
-      // Warn at MISSION LAUNCH, not after the last leg. The predicted year
-      // comes from the NEXT completed trip ID; intermediate legs do not
-      // themselves advance the mainline.
-      const futureYear=galacticYearAfterArrivalsV1(result.state.tripSequence);
+      // Warn at launch using the next confirmed arrival. Cancelled or
+      // returning departures keep their trip IDs without ageing the crew.
+      const nextArrival=nextArrivalSequenceV8(result.state,current.createdAt);
+      if(nextArrival===null)return refused("Le calendrier des arrivées n'est pas lisible. Aucun départ n'a été enregistré.");
+      const futureYear=galacticYearAfterArrivalsV1(nextArrival);
       const integrity=temporalHistoricalSaveIntegrityV1(current,futureYear);
       if(integrity)return refused(integrity);
       const warning=temporalDepartureWarningV1(current,futureYear);
@@ -4237,14 +4333,20 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const prepared = prepareSpaceTravelContactSettlementV15(current, resolution, expectedContact);
     if (!prepared.accepted) { setToast(prepared.message); return false; }
     let boardingSupportPatch: BoardingSupportPatchV14 = {};
+    let boardingBiomaskPatch: BoardingBiomaskPatchV3 = {};
     if (resolution.kind === "boarding" && current.spaceBoardingResumeV4?.version === 3) {
       const support = settleBoardingSupportV14(current, expectedContact,
         current.spaceBoardingResumeV4.configuration, resolution.result, supportReports);
       if (!support.ok) { setToast(support.message); return false; }
       boardingSupportPatch = support.patch;
     }
+    if (resolution.kind === "boarding" && current.spaceBoardingResumeV4) {
+      const biomask = settleBoardingBiomaskV3(current, expectedContact, resolution.result, supportReports);
+      if (!biomask.ok) { setToast(biomask.message); return false; }
+      boardingBiomaskPatch = biomask.patch;
+    }
     // Route, passengers, journal and real support stock share one durable write.
-    if (!persistSocialProgress({ ...prepared.patch, ...boardingSupportPatch })) {
+    if (!persistSocialProgress({ ...prepared.patch, ...boardingSupportPatch, ...boardingBiomaskPatch })) {
       setToast('Contact non confirmé dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
       return false;
     }
@@ -4413,7 +4515,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     const support = commitBoardingSupportCheckpointV14(current, contact, configuration, checkpoint);
     if (!support.ok) { setToast(support.message); return false; }
-    if (!persistSocialProgress({ ...support.patch, spaceBoardingResumeV4: checkpoint })) {
+    const biomask = commitBoardingBiomaskCheckpointV3(current, contact, configuration, checkpoint);
+    if (!biomask.ok) { setToast(biomask.message); return false; }
+    if (!persistSocialProgress({ ...support.patch, ...biomask.patch, spaceBoardingResumeV4: checkpoint })) {
       setToast("L’abordage attend la confirmation de sa sauvegarde. Réessaie depuis le dialogue de pause.");
       return false;
     }
@@ -4427,6 +4531,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (contact.direction === "attack") {
       const support = prepareBoardingSupportDepartureV14(saveRef.current, contact);
       if (!support.ok) { setToast(support.message); return; }
+      const biomask = prepareBoardingBiomaskDepartureV3(saveRef.current, contact);
+      if (!biomask.ok) { setToast(biomask.message); return; }
     }
     setSpaceTravelBoardingV1({ contact, fighting: true, result: null });
   };
@@ -4450,6 +4556,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // departure transaction; merely opening or cancelling the briefing spends nothing.
   const spaceBoardingSupportDepartureV14 = spaceTravelBoardingV1?.fighting && spaceTravelBoardingV1.contact.direction === "attack"
     ? prepareBoardingSupportDepartureV14(save, spaceTravelBoardingV1.contact) : null;
+  const spaceBoardingBiomaskDepartureV3 = spaceTravelBoardingV1?.fighting && spaceTravelBoardingV1.contact.direction === "attack"
+    ? prepareBoardingBiomaskDepartureV3(save, spaceTravelBoardingV1.contact) : null;
   const spaceTravelContactPromptV1 = spaceTravelContactV1 ? <SpaceTravelContactV1 contact={spaceTravelContactV1}
     disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || spaceTravelFightingV1}
     unsettled={!!spaceTravelUnsettledV1} resumeAvailable={!!resumeSpaceBoardingV4}
@@ -4471,7 +4579,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setToast("Cet abordage est engagé. Reprends la rencontre puis regagne physiquement le sas pour te replier.");
         return;
       }
-      if (persistSocialProgress({ spaceBoardingResumeV4: null })) {
+      const biomask = abandonLegacyBoardingBiomaskV3(current, stillPending);
+      if (!biomask.ok) { setToast(biomask.message); return; }
+      if (persistSocialProgress({ ...biomask.patch, spaceBoardingResumeV4: null })) {
         setToast("Point de reprise abandonné. Aucun trophée, navire ou crédit n'a été attribué.");
       }
     }}
@@ -4646,6 +4756,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const go = useCallback(
     (next: Screen, arrivalMessage?: string) => {
+      if (planetaryWriteStateRefV1.current.pending) { setToast('Confirme la sauvegarde planétaire avant de changer de lieu.'); return; }
+      if (activeWarpPrototypeSearchV10(saveRef.current) && next !== "warp-epochs") {
+        setScreen("warp-epochs");
+        setToast("Rejoins le point de retour de Saal et enregistre le relevé ou le repli avant de changer de lieu."); return;
+      }
+      if (saveRef.current.planetaryExpeditionsV1?.active && next !== 'map') {
+        setScreen('map'); setToast('Reprends la reconnaissance engagée puis rapporte ses observations avant un autre départ.'); return;
+      }
       if (reserveCapturePendingUpdateRefV1.current !== null) {
         setToast("Confirme l’enregistrement de la capture avant de changer de lieu.");
         return;
@@ -5874,6 +5992,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const chooseMission = useCallback(
     (mission: MissionDefinition) => {
       if (saveRef.current.enforcerPursuitV5?.active) { setScreen("enforcer-pursuit"); return; }
+      if (saveRef.current.planetaryExpeditionsV1?.active || planetaryWriteStateRefV1.current.pending) {
+        setToast('Confirme le retour de la reconnaissance avant de préparer une chasse.'); return;
+      }
       if (activeLifeActivityV2(saveRef.current)) {
         setLifePathsOpen(true); setScreen("clan-chronicle");
         setToast("Termine l’exercice ou la traque en cours avant de préparer une autre chasse."); return;
@@ -7444,6 +7565,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [trophyWorkshop, retryTrophyWorkshopSave, trophyRecovery]);
 
   const resetProgress = useCallback(() => {
+    if (planetaryWriteStateRefV1.current.pending) { setToast('Confirme la sauvegarde planétaire en attente avant de réinitialiser la campagne.'); return; }
     if (saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") { setToast("Clôture le retour de l’expédition de capture avant de remplacer la campagne."); return; }
     if (reserveCapturePendingUpdateRefV1.current !== null) { setToast("Confirme l’enregistrement de la capture avant de remplacer la campagne."); return; }
     if (pendingTrophyCommitRef.current) { setToast("La réinitialisation est bloquée tant que le rite attend sa sauvegarde. Confirmez-le ou exportez le résultat avant de quitter."); return; }
@@ -7456,11 +7578,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const fresh = defaultSave();
     const written = replaceSaveWithStatus(fresh);
     setSaveFailure(written.failure);
-    if (!written.persisted) {
+    if (!written.persisted || written.failure) {
       setToast("Réinitialisation non confirmée. Gardez cette session ouverte et exportez la campagne avant de réessayer.");
       return;
     }
     mimicryWriteAttemptRefV276.current = null;
+    resetPlanetaryRuntimeV1(written.save);
     const shipReset = resetShipProgressionWithStatus(written.save);
     arrivalStartupRef.current = false;
     arrivalMountedRunRef.current = null;
@@ -7490,7 +7613,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setToast(shipReset.persisted && huntReset.cleared && pitReset.cleared && pitReplayReset.cleared
       ? "Archives de chasse et du PIT réinitialisées."
       : "Campagne réinitialisée. Le nettoyage des archives annexes n’est pas confirmé ; les données d’un autre profil sont ignorées.");
-  }, [clearHuntSession, resetArmed]);
+  }, [clearHuntSession, resetArmed, resetPlanetaryRuntimeV1]);
 
   const toggleFullscreen = useCallback(async () => {
     try {
@@ -7547,6 +7670,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [archiveTransferBusy, downloadArchiveFile]);
 
   const readArchiveFile = useCallback(async (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (planetaryWriteStateRefV1.current.pending) { setSaveTransferMessage('Confirme la sauvegarde planétaire en attente avant de préparer un import.'); return; }
     if (saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") { setSaveTransferMessage("L’expédition de capture conserve son point de reprise. Clôture son retour avant un import."); return; }
     if (reserveCapturePendingUpdateRefV1.current !== null) { setSaveTransferMessage("Confirme l’enregistrement de la capture avant de préparer un import."); return; }
     if (pendingTrophyCommitRef.current) { setSaveTransferMessage("Rite en attente : confirmez sa sauvegarde avant de préparer un import."); return; }
@@ -7594,13 +7718,18 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [archiveTransferBusy, screen]);
 
   const confirmCompleteImport = useCallback(async () => {
+    if (planetaryWriteStateRefV1.current.pending) { setSaveTransferMessage('Confirme la sauvegarde planétaire en attente avant de remplacer les archives.'); return; }
     if (saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") { setSaveTransferMessage("Clôture le retour de l’expédition de capture avant de remplacer les archives."); return; }
     if (reserveCapturePendingUpdateRefV1.current !== null) { setSaveTransferMessage("Confirme l’enregistrement de la capture avant de remplacer les archives."); return; }
     if (pendingTrophyCommitRef.current) { setSaveTransferMessage("Confirmez le rite en attente avant de remplacer les archives."); return; }
     if (!sessionAliveRef.current || !completeImportPlan || screen !== "title" || archiveTransferBusy) return;
     setArchiveTransferBusy(true);
     try {
-      const result = await withArchiveTransferLock(() => { if (!sessionAliveRef.current) throw new Error("Session terminée : import annulé."); return importCompleteArchive(completeImportPlan, window.localStorage); });
+      const result = await withArchiveTransferLock(() => {
+        if (!sessionAliveRef.current) throw new Error("Session terminée : import annulé.");
+        if (planetaryWriteStateRefV1.current.pending) throw new Error('Un résultat planétaire attend sa confirmation : import annulé.');
+        return importCompleteArchive(completeImportPlan, window.localStorage);
+      });
       if (!result.acquired) { setSaveTransferMessage(result.reason); return; }
       if (result.value.persisted) {
         // Reload every mounted service and its ownership observations from the
@@ -7640,6 +7769,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [downloadArchiveFile]);
 
   const confirmImport = useCallback(() => {
+    if (planetaryWriteStateRefV1.current.pending) { setSaveTransferMessage('Confirme la sauvegarde planétaire en attente avant de remplacer la campagne.'); return; }
     if (saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled") { setSaveTransferMessage("Clôture le retour de l’expédition de capture avant de remplacer la campagne."); return; }
     if (reserveCapturePendingUpdateRefV1.current !== null) { setSaveTransferMessage("Confirme l’enregistrement de la capture avant de remplacer la campagne."); return; }
     if (pendingTrophyCommitRef.current) { setSaveTransferMessage("Confirmez le rite en attente avant de remplacer la campagne."); return; }
@@ -7653,11 +7783,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     let result: ReturnType<typeof importSaveWithStatus>;
     try { result = importSaveWithStatus(exportSave(importCandidate)); }
     catch { setSaveTransferMessage("Import impossible à préparer. Aucune donnée remplacée par cet import."); return; }
-    if (!result.persisted || !result.save) {
+    if (!result.persisted || result.failure || !result.save) {
       setSaveTransferMessage(`Import non confirmé (${result.failure ?? "erreur"}). Gardez cette session ouverte et exportez la campagne avant de réessayer.`);
       return;
     }
     mimicryWriteAttemptRefV276.current = null;
+    resetPlanetaryRuntimeV1(result.save);
     const huntReset = clearActiveHuntSave();
     const importedPit = loadPitSave({
       key: pitSaveStorageKey(result.save.createdAt),
@@ -7699,7 +7830,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           ? "Campagne importée. Les archives THE PIT locales ont été préservées, mais leur reprise automatique n’est pas confirmée."
           : "Campagne importée. Le nettoyage de la chasse suspendue ou la reprise du vaisseau n’est pas confirmé ; vérifiez l’état avant de jouer.",
     );
-  }, [clearHuntSession, importCandidate, screen, archiveTransferBusy]);
+  }, [clearHuntSession, importCandidate, screen, archiveTransferBusy, resetPlanetaryRuntimeV1]);
 
   const campaignLocation: CampaignResumeLocation = rescueRecoveryActiveR1EH || rescueTransportActiveR1EG ? 'rescue-transport' : screen === "game-reserve" ? "game-reserve" : screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90" || soloV90NeedsScene(save.soloV90) || soloV70NeedsScene(save.soloV70) || soloV69NeedsScene(save.soloV69) || soloV68NeedsScene(save.soloV68) || soloV67NeedsScene(save.soloV67) || soloV66NeedsScene(save.soloV66) || youthCampaignNeedsScene(save.youthTraining) ? "youth-training" : screen === "prologue" || save.prologue?.status === "active" ? "prologue" : screen === "mission" || resumableHunt ? "mission"
     : newGamePhase ? "new-game" : save.planetArrival ? "planet-arrival"
@@ -7755,6 +7886,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return () => window.clearTimeout(timer);
   }, [campaignLocation, hydrated]);
   const returnToMainMenu = useCallback(async (captureCheckpoint?: ReserveCaptureCheckpointHandoffV2) => {
+    if (planetaryWriteStateRefV1.current.pending || planetarySceneOpenV1) {
+      setToast('Suspends la reconnaissance depuis sa pause et confirme sa sauvegarde avant de quitter.'); return;
+    }
     if (reserveCapturePendingUpdateRefV1.current !== null) { setCampaignSaveMessage("Confirme l’enregistrement de la capture avant de quitter son dossier."); return; }
     const capture = saveRef.current.reserveCaptureExpeditionV2;
     if (capture && capture.status !== "settled" && (capture.status !== "active" || !captureCheckpoint || captureCheckpoint.runId !== capture.config.sourceRunId ||
@@ -7771,7 +7905,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     // Invalidate synchronous and delayed child callbacks BEFORE removing the tree.
     sessionAliveRef.current = false; activeHuntSessionRef.current = null; ++archiveSelectionRef.current;
     onMainMenu();
-  }, [checkpointBlockedReason, onMainMenu, saveManagedCheckpoint, screen, badlandsNativePlayingV1]);
+  }, [checkpointBlockedReason, onMainMenu, saveManagedCheckpoint, screen, badlandsNativePlayingV1, planetarySceneOpenV1]);
 
   const commitCaptureExpeditionV2 = useCallback((command: ReserveCaptureExpeditionCommandV2): boolean => {
     const current = saveRef.current;
@@ -7782,6 +7916,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!candidate) {
       const result = runReserveCaptureExpeditionCommandV2(current, command);
       if (!result.ok) { setCaptureExpeditionFailureV2(result.message); return false; }
+      if (result.repeated) {
+        setCaptureExpeditionFailureV2(""); setCaptureExpeditionMessageV2(result.message); return true;
+      }
       candidate = { commandKey, command, update: result.update, message: result.message };
       captureExpeditionCandidateRefV2.current = candidate;
     }
@@ -7813,6 +7950,26 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (session.snapshot?.checksum === payload.snapshot.checksum && session.elapsed === payload.elapsed) return true;
     return commitCaptureExpeditionV2(reserveCaptureCheckpointCommandV2(session, payload));
   }, [commitCaptureExpeditionV2]);
+  const returnFromUnavailableCaptureV3 = useCallback((runId: string) => {
+    const current = saveRef.current, session = current.reserveCaptureExpeditionV2;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || !session || session.status !== 'active' ||
+        session.config.sourceRunId !== runId || session.biomaskV3 !== undefined || captureExpeditionCandidateRefV2.current ||
+        reserveCapturePendingUpdateRefV1.current !== null || pendingSocialWriteRef.current || pendingTrophyCommitRef.current ||
+        pendingTerminalRunRef.current || campaignOperationRef.current || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy) return;
+    // The wrapper has mounted no simulation and changed no archive. Returning
+    // to the menu must preserve this conflicting historical save byte for byte.
+    sessionAliveRef.current = false; activeHuntSessionRef.current = null; ++archiveSelectionRef.current;
+    onMainMenu();
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, onMainMenu]);
+  const reconcileCaptureBiomaskV4 = useCallback((command: ReserveCaptureBiomaskReconcileCommandV4): boolean => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || settingsOpen || !gameFocusedV89 ||
+        archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || campaignOperationRef.current ||
+        captureExpeditionCandidateRefV2.current || reserveCapturePendingUpdateRefV1.current !== null || pendingSocialWriteRef.current ||
+        pendingTrophyCommitRef.current || pendingTerminalRunRef.current || captureExpeditionFinishRefV2.current ||
+        captureExpeditionSuspendRefV2.current) return false;
+    return commitCaptureExpeditionV2(command);
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, commitCaptureExpeditionV2, entry.ownerCreatedAt, gameFocusedV89, settingsOpen]);
   const finishCaptureExpeditionV2 = useCallback((result: HuntCaptureResultV2) => {
     const session = saveRef.current.reserveCaptureExpeditionV2;
     if (!session || session.status !== "active") { captureExpeditionFinishRefV2.current = null; return; }
@@ -7867,11 +8024,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   useEffect(() => {
     if (!hydrated || !sessionAliveRef.current) return;
     const timer = window.setInterval(() => {
-      // Driving already confirms its canonical inputs every 30 frames. A slot
-      // rotation here would suspend the yard while its pending frames flush,
-      // turning an ordinary autosave into a refused drive command. Continue
-      // captures this newer workspace; manual saves and menu exit stay intact.
+      // Driving and the Saal sortie already confirm their canonical inputs.
+      // Rotating a slot here would suspend those controllers and interrupt
+      // their next command. Continue keeps the current campaign; manual saves
+      // and menu exit still use the normal checkpoint boundary.
       if (!document.hidden && !(screen === "mobility" && saveRef.current.mobilityV1?.active) && !(screen === "reserve-command" && saveRef.current.reserveHuntV1?.active) &&
+          !activeWarpPrototypeSearchV10(saveRef.current) &&
           !(saveRef.current.reserveCaptureExpeditionV2 && saveRef.current.reserveCaptureExpeditionV2.status !== "settled")) {
         void saveManagedCheckpoint("auto");
       }
@@ -7888,7 +8046,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (settingsOpen) { setSettingsOpen(false); setResetArmed(false); setImportCandidate(null); setCompleteImportPlan(null); ++archiveSelectionRef.current; setArchiveTransferBusy(false); }
     else if (trophyTutorialOpen) closeTrophyTutorial();
     else if (pendingHuntResult) setToast("Le résultat attend sa vérification. Réessayez avant de quitter cette chasse.");
-    else if (screen === "enforcer-pursuit" || screen === "clan-chronicle" && activeLifeActivityV2(saveRef.current)) setSettingsOpen(true);
+    else if (screen === "enforcer-pursuit" || screen === "clan-chronicle" && activeLifeActivityV2(saveRef.current) ||
+        screen === "warp-epochs" && activeWarpPrototypeSearchV10(saveRef.current)) setSettingsOpen(true);
     else if (screen === "amengi-campaign") go(amengiCampaignOriginV1);
     else if (screen === "badlands-native") go(badlandsNativeReturnV1);
     else if (screen === "clan-chronicle") go(chronicleReturnScreen);
@@ -7913,6 +8072,87 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return () => document.removeEventListener("keydown", onBack);
   }, [screen, settingsOpen, menuBack, warHeroOwnsInput, spaceTravelFightingV1]);
   const temporalDecisionOpen = Boolean(pendingTemporalRouteV1 || pendingTemporalProgressionV1);
+  const planetaryElapsedGameMsV1 = usePlanetaryClockV1({
+    ownerCreatedAt: save.createdAt, savedClock: save.planetaryClockV1, clockRef: planetaryClockRefV1,
+    resetKey: planetaryClockResetKeyV1,
+    enabled: hydrated && !newGamePhase,
+    paused: settingsOpen || temporalDecisionOpen || ceremonyPaused || planetaryScenePausedV1 ||
+      trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || !!saveFailure ||
+      (!!save.planetaryExpeditionsV1?.active && !planetarySceneOpenV1),
+    onCheckpoint: () => {
+      if (!sessionAliveRef.current || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
+        planetaryWriteStateRefV1.current.pending && planetaryWriteStateRefV1.current.pending.key !== 'clock') return false;
+      const requestedGameMs = planetaryClockRefV1.current?.elapsedGameMs ?? saveRef.current.planetaryClockV1?.elapsedGameMs ?? 0;
+      return commitPlanetaryCampaignV1('clock', saveRef.current) &&
+        (saveRef.current.planetaryClockV1?.elapsedGameMs ?? 0) >= requestedGameMs;
+    },
+  });
+  const beginPlanetarySceneV1 = (bodyId: string, routeId: PlanetaryExpeditionRouteIdV1,
+    approach: PlanetaryExpeditionApproachV1, options: PlanetaryDepartureOptionsV2): boolean => {
+    const current = saveRef.current;
+    if (screen !== 'map' || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
+      activeHuntSessionRef.current || resumableHunt || spaceTravelFightingV1 || temporalDecisionOpen) return false;
+    if (!options || typeof options !== 'object' || Array.isArray(options) ||
+      Object.keys(options).some(key => !['regionId', 'insertionSiteId', 'allocateCampKit', 'campCargo'].includes(key))) {
+      setToast('Les options de cette reconnaissance ne sont pas reconnues.'); return false;
+    }
+    const elapsedGameMs = planetaryClockRefV1.current?.elapsedGameMs ?? current.planetaryClockV1?.elapsedGameMs ?? 0;
+    const access = planetaryExpeditionAccessV1(current, bodyId, approach, elapsedGameMs);
+    if (!access.allowed) { setToast(access.reason); return false; }
+    const change = beginPlanetaryExpeditionV3(current.planetaryExpeditionsV1, current.createdAt,
+      { bodyId, routeId, regionId: options.regionId,
+        ...(options.insertionSiteId === undefined ? {} : { insertionSiteId: options.insertionSiteId }),
+        ...(options.allocateCampKit === undefined ? {} : { allocateCampKit: options.allocateCampKit }) },
+      { elapsedGameMsAtDeparture: elapsedGameMs, surfaceConditionsAtDeparture: planetaryDepartureConditionsV1(bodyId, elapsedGameMs) });
+    if (!change.accepted || !change.state) { setToast(change.message); return false; }
+    const cargo = preparePlanetaryCampCargoDepartureV1(current, change.state, options.campCargo);
+    if (!cargo.accepted) { setToast(cargo.message); return false; }
+    const key = `begin:${bodyId}:${options.regionId}:${routeId}:${options.insertionSiteId ?? 'landing'}:${options.allocateCampKit === true}:${JSON.stringify(options.campCargo ?? {})}`;
+    if (!commitPlanetaryCampaignV1(key, cargo.save)) return false;
+    setPlanetarySceneOpenV1(true); return true;
+  };
+  const checkpointPlanetarySceneV1 = (runId: string, payload: import('./HuntCanvas').HuntPersistencePayload): boolean => {
+    const current = saveRef.current;
+    const change = current.planetaryExpeditionsV1?.version === 3
+      ? checkpointPlanetaryExpeditionV3(current.planetaryExpeditionsV1, current.createdAt, runId, payload)
+      : current.planetaryExpeditionsV1?.version === 2
+      ? checkpointPlanetaryExpeditionV2(current.planetaryExpeditionsV1, current.createdAt, runId, payload)
+      : checkpointPlanetaryExpeditionV1(current.planetaryExpeditionsV1, current.createdAt, runId, payload);
+    if (!change.accepted || !change.state) { setToast(change.message); return false; }
+    return commitPlanetaryCampaignV1(`checkpoint:${runId}`, { ...current, planetaryExpeditionsV1: change.state });
+  };
+  const suspendPlanetarySceneV1 = (runId: string, payload?: import('./HuntCanvas').HuntPersistencePayload): boolean => {
+    if (saveRef.current.planetaryExpeditionsV1?.active?.runId !== runId) return false;
+    if (payload && !checkpointPlanetarySceneV1(runId, payload) || planetaryWriteStateRefV1.current.pending) return false;
+    setPlanetarySceneOpenV1(false); setScreen('map'); return true;
+  };
+  const reportPlanetaryReturnV1 = (runId: string, result: MissionResult): boolean => {
+    const current = saveRef.current;
+    const change = current.planetaryExpeditionsV1?.version === 3
+      ? settlePlanetaryExpeditionV3(current.planetaryExpeditionsV1, current.createdAt, runId, result)
+      : current.planetaryExpeditionsV1?.version === 2
+      ? settlePlanetaryExpeditionV2(current.planetaryExpeditionsV1, current.createdAt, runId, result)
+      : settlePlanetaryExpeditionV1(current.planetaryExpeditionsV1, current.createdAt, runId, result);
+    if (!change.accepted || !change.state) { setToast(change.message); return false; }
+    const cargo = change.state.version === 3
+      ? settlePlanetaryCampCargoV1(current, change.state, result)
+      : { accepted: true, save: { ...current, planetaryExpeditionsV1: change.state }, message: change.message };
+    if (!cargo.accepted) { setToast(cargo.message); return false; }
+    if (!commitPlanetaryCampaignV1(`report:${runId}`, cargo.save)) return false;
+    setPlanetarySceneOpenV1(false); setScreen('map'); setToast(change.message); return true;
+  };
+  const transferPlanetaryCampV1 = (command: PlanetaryCampCargoCommandV1): boolean => {
+    if (!planetarySceneOpenV1 || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || temporalDecisionOpen)
+      return false;
+    const current = saveRef.current;
+    const key = `camp:${command.runId}:${command.expectedRevision}:${command.direction}:${command.gearId}:${command.quantity}`;
+    const pending = planetaryWriteStateRefV1.current.pending;
+    if (pending) return pending.key === key && commitPlanetaryCampaignV1(key, pending.candidate);
+    const change = transferPlanetaryCampCargoV1(current, command);
+    if (!change.accepted) { setToast(change.message); return false; }
+    return commitPlanetaryCampaignV1(key, change.save);
+  };
+
   const rankChronologyAlertV1 = screen==="clan-chronicle"
     ? historicalCompanionDeadlinesV13(save).entries.filter(entry=>
         (entry.state==="active"||entry.state==="contact"||entry.state==="pending-reconciliation") &&
@@ -8288,6 +8528,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   if (rescueInterventionActiveR1EF && screen !== 'map') return <DeferredGameScreen />;
 
   return (
+    <PlanetaryClockContextV1.Provider value={reportPlanetarySceneV1}>
     <HuntFieldAudioProviderV275 createSceneAudio={createSceneAudio} createYautjaVocalAudio={createYautjaVocalAudio}
       mimicryCompletedV275={mimicryCompletedV276} mimicryProfileV276={save.mimicryProfileV276}
       commitMimicryProgramV276={commitMimicryProgramV276}>
@@ -8356,10 +8597,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             if (reserveCapturePendingUpdateRefV1.current !== null || captureExpeditionCandidateRefV2.current || session && session.status !== "settled") return;
             setCaptureExpeditionOpenV2(false); setCaptureExpeditionFailureV2(""); setCaptureExpeditionMessageV2("");
           }}
-          scene={captureExpeditionSessionV2?.status === "active" ? <ReserveCaptureExpeditionRunV2 key={captureExpeditionSessionV2.config.sourceRunId}
+          scene={captureExpeditionSessionV2?.status === "active" ? <ReserveCaptureExpeditionRunV2 key={`${captureExpeditionSessionV2.config.sourceRunId}:${captureExpeditionSessionV2.biomaskReconciliationV4?.appliedRevision ?? 0}`}
             save={save} appearance={campaignAppearanceV146(save)} session={captureExpeditionSessionV2}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy || !gameFocusedV89 || captureExpeditionWritePendingV2 || !!captureExpeditionFailureV2}
             onCheckpoint={checkpointCaptureExpeditionV2} onSuspend={suspendCaptureExpeditionV2} onFinish={finishCaptureExpeditionV2}
+            onUnavailableReturn={returnFromUnavailableCaptureV3}
+            onReconcileBiomaskV4={reconcileCaptureBiomaskV4}
             onPersistMimicryProgramV276={commitCaptureMimicryProgramV2}
             onResumeFailure={() => setCaptureExpeditionFailureV2("Le point de reprise de cette capture n’a pas pu être rétabli. Il reste conservé ; aucune nouvelle rencontre n’a remplacé cette expédition.")}
             createYautjaVocalAudio={createYautjaVocalAudio} onSound={playGameplaySound} onMusicContext={setHuntMusicContext} /> : undefined} /> :
@@ -8653,6 +8896,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 clanLeaderPanel={<ClanLeaderPanelV212 state={save.clanLeaderV212} ctx={clanLeaderContextV212(save)} onCommand={onClanLeaderCommandV212}
                   disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || reserveCaptureWritePendingV1} />}
                 endgamePanel={<EndgamePanelV213 state={save.endgameV213} ctx={endgameContextV213(save)} onCommand={onEndgameCommandV213}
+                  playerPresentation={{ name: save.profile.hunterName, appearance: campaignAppearanceV146(save), loadout: save.loadout,
+                    gauntletVariantId: hunterGauntlet.equippedId, heavyWear: save.customizationV146?.heavyWear }} reducedMotion={reducedMotionV90}
                   intake={getReserveHuntView(save, { shipId: selectedShipId, personalShipAvailable: mainMenuBrowserShipContextV81(save).personalShipAvailable === true }).intake}
                   intakeRevision={save.reserveHuntV1?.revision ?? 0} onIntakeCommand={onReserveCaptureIntakeV1}
                   disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !gameFocusedV89} />}
@@ -8678,8 +8923,17 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           <div className="screen-safe">
             <Suspense fallback={<DeferredGameScreen />}>
               <WarpEpochsPanelV165 save={save} createYautjaVocalAudio={createYautjaVocalAudio} onSound={playGameplaySound} shipContext={mainMenuBrowserShipContextV81(save)}
+                suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy ||
+                  !!resumableHunt || !!pendingHuntResult}
                 onPersist={(state, clearLegacyTantalus) => {
                   const current = saveRef.current;
+                  const prototypeChangedV9 = JSON.stringify(current.warpEpochsV165?.prototypeLeadV9) !== JSON.stringify(state.prototypeLeadV9);
+                  const prototypeChangedV10 = JSON.stringify(current.warpEpochsV165?.prototypeSearchV10) !== JSON.stringify(state.prototypeSearchV10);
+                  if ((prototypeChangedV9 || prototypeChangedV10) && (settingsOpen || archiveTransferBusy || archiveRecoveryIssue ||
+                      campaignSaveBusy || resumableHunt || pendingHuntResult || activeHuntSessionRef.current)) {
+                    setToast("Le relevé attend la fin de la chasse ou de l’opération de sauvegarde en cours.");
+                    return false;
+                  }
                   const update: Partial<Pick<SaveGame, "warpEpochsV165" | "tantalusV164" | "prologue">> = {
                     warpEpochsV165: state, ...(clearLegacyTantalus ? { tantalusV164: null } : {}),
                   };
@@ -8691,7 +8945,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   }
                   return persistSocialProgress(update);
                 }}
-                onClose={() => go(warpReturnScreen)} />
+                onClose={() => go(warpReturnScreen)} onOpenNavigation={() => go("map")} />
             </Suspense>
           </div>
         </section>
@@ -9406,8 +9660,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "map" && !rescueTransportActiveR1EG && (
         <Suspense fallback={<DeferredGameScreen />}>
           <GalaxyMapPanel
+            planetaryElapsedGameMs={planetaryElapsedGameMsV1}
+            renderPlanetaryDossier={(body, approach) => <Suspense fallback={<p>Lecture du relevé…</p>}>
+              <PlanetaryDestinationDossierV1 key={body.id} body={body} save={save} approach={approach}
+                elapsedGameMs={planetaryElapsedGameMsV1} suspended={settingsOpen || archiveTransferBusy ||
+                  !!archiveRecoveryIssue || campaignSaveBusy || planetarySceneOpenV1 || planetaryPendingWriteKeyV1 !== null}
+                onBegin={beginPlanetarySceneV1} /></Suspense>}
             suspended={settingsOpen || temporalDecisionOpen || trophyWorkshop !== null || spaceTravelFightingV1 ||
-              !!save.spaceRoutesV159?.spaceHuntsV4?.active}
+              !!save.spaceRoutesV159?.spaceHuntsV4?.active || !!save.planetaryExpeditionsV1?.active || planetarySceneOpenV1 ||
+              planetaryPendingWriteKeyV1 !== null}
             missionProgress={save.missionProgress}
             selectedShipId={selectedShipId}
             shipHullPaint={shipPaintForHullV15(save.shipAppearance, selectedShipId,
@@ -11299,6 +11560,20 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         </Suspense>
       )}
 
+      {save.planetaryExpeditionsV1?.active && !planetarySceneOpenV1 && <aside className="save-recovery-note" data-planetary-resume-v1>
+        <strong>Reconnaissance engagée</strong>
+        <p>Le site, la position sauvegardée et les observations restent liés à cette sortie.</p>
+        <button type="button" className="alien-button" disabled={settingsOpen || archiveTransferBusy || campaignSaveBusy || !!archiveRecoveryIssue}
+          onClick={() => { setScreen('map'); setPlanetarySceneOpenV1(true); }}>Reprendre la reconnaissance</button>
+      </aside>}
+      {save.planetaryExpeditionsV1?.active && planetarySceneOpenV1 && <Suspense fallback={<DeferredGameScreen />}>
+        <PlanetaryExpeditionV1 key={save.planetaryExpeditionsV1.active.runId} save={save}
+          active={save.planetaryExpeditionsV1.active} onSound={playGameplaySound}
+          suspended={settingsOpen || archiveTransferBusy || campaignSaveBusy || !!archiveRecoveryIssue ||
+            (!!saveFailure && planetaryPendingWriteKeyV1 === 'clock')}
+          onCheckpoint={checkpointPlanetarySceneV1} onSuspend={suspendPlanetarySceneV1} onReport={reportPlanetaryReturnV1}
+          onCampTransfer={transferPlanetaryCampV1} />
+      </Suspense>}
       {settingsDialogR1EE}
 
       {screen === "amengi-campaign" && <Suspense fallback={<DeferredGameScreen />}>
@@ -11408,7 +11683,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               personalShipId: spacePersonalShipV159(save).owned ? spacePersonalShipV159(save).shipId : null,
               playerShipId: spacePersonalShipV159(save).shipId ?? undefined,
               boardingCrewCandidatesV6: eligibleShipBoardingCrewV6(save, spacePersonalShipV159(save).shipId),
-              ...(spaceBoardingSupportDepartureV14?.ok ? spaceBoardingSupportDepartureV14.configuration : {}) }}
+              ...(spaceBoardingSupportDepartureV14?.ok ? spaceBoardingSupportDepartureV14.configuration : {}),
+              ...(spaceBoardingBiomaskDepartureV3?.ok ? spaceBoardingBiomaskDepartureV3.configuration : {}) }}
             onComplete={result => concludeSpaceTravelBoardingV1(spaceTravelBoardingV1.contact, result)}
             onExit={() => setSpaceTravelBoardingV1(null)} />
         </Suspense>
@@ -11466,7 +11742,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       </div>}
       {saveFailure && !pendingHuntResult && (
         <div className="save-warning" role="alert">
-          {pendingTrophyCommit
+          {planetaryPendingWriteKeyV1 === 'clock'
+            ? 'Le temps de campagne attend sa sauvegarde. Réessaie pour confirmer la progression conservée.'
+            : planetaryPendingWriteKeyV1?.startsWith('begin:')
+            ? 'Le départ attend sa sauvegarde. Réessaie pour confirmer ce même trajet et son matériel réservé.'
+            : planetaryPendingWriteKeyV1 !== null
+            ? 'La sauvegarde planétaire attend sa confirmation. Reprends le bouton de sauvegarde ou de rapport dans la reconnaissance ; cette écriture conserve la priorité.'
+            : save.planetaryExpeditionsV1?.active
+            ? 'La reconnaissance conserve sa progression et son équipement. Confirme son retour avant une autre modification de campagne.'
+            : pendingTrophyCommit
             ? "Rite accompli, sauvegarde non confirmée. Le résultat reste disponible même après fermeture de l’atelier. Réessayez sans rejouer, ou exportez la campagne avec ce résultat avant de quitter."
             : nurseryPersistenceError
             ? "La dernière action de jeunesse attend sa confirmation. Gardez cet écran ouvert et utilisez Reprendre dans la scène de campagne. Cet export contient uniquement la dernière progression confirmée."
@@ -11475,7 +11759,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             : saveFailure === "protected-save"
               ? "Les archives existantes sont illisibles ou plus récentes et restent protégées. Importez une archive valide ou confirmez une réinitialisation."
               : "Progression conservée en mémoire seulement. Libérez le stockage puis réessayez, ou exportez la campagne avant de quitter."}
-          <button type="button" disabled={Boolean(nurseryPersistenceError)} onClick={() => pendingTrophyCommitRef.current ? retryTrophyWorkshopSave()
+          <button type="button" disabled={Boolean(nurseryPersistenceError) || planetaryPendingWriteKeyV1 !== null &&
+            planetaryPendingWriteKeyV1 !== 'clock' && !planetaryPendingWriteKeyV1.startsWith('begin:')}
+            onClick={() => planetaryPendingWriteKeyV1 !== null ? retryPlanetaryPendingWriteV1() : pendingTrophyCommitRef.current ? retryTrophyWorkshopSave()
             : supportServiceDraftRef.current?.blocked ? flushHuntSupportServiceV2() : persist(save)}>Réessayer</button>
           <button type="button" onClick={exportCampaign}>{nurseryPersistenceError ? "Exporter la progression confirmée" : "Exporter"}</button>
         </div>
@@ -11483,6 +11769,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     </main>
     </LastLooksContext.Provider>
     </HuntFieldAudioProviderV275>
+    </PlanetaryClockContextV1.Provider>
   );
 }
 

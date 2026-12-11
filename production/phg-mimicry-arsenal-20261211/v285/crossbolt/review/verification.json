@@ -1,0 +1,55 @@
+{
+  "status": "pass",
+  "scope": "Independent recoil ownership review followed by the authorized restoration of real declarations in five AST harnesses and one additive bow regression. No browser executed by this review.",
+  "sourceSha256": {
+    "app/game/HuntCanvas.tsx": "365398954698d73113acfc9ff84dddeaee01ec160aeae9aa8728758d6015453c",
+    "tests/produced-bow-nocking-lot16.test.mjs": "73ab517855af60c2b89ed3360bc24fa4e53c92066c71d2ad648f4f3d51cb1fa1",
+    "tests/modular-weapon-melee-render.test.mjs": "b8d02af32ea77ea107781e917b6803184ecac61cdf4f9e902b10703f3a3b78fb",
+    "tests/produced-arsenal-aim.test.mjs": "06ff09e704f5ce8f0145a380d8bfd89b8392f720392bcd9b9b13192240544911",
+    "tests/golden-angel-scabbard-render-v252.test.mjs": "1d2f76183048fe90b099ee8e262ba2c4505f4ce1be9e8b98f2fc822fd8f98f54",
+    "tests/produced-arsenal-hunt-runtime.test.mjs": "379c46b4300462b8ed2f483df9bff6619fd164a4715af57796de4d4888e9b5c9"
+  },
+  "huntCanvasUnchangedDuringCpuQualification": true,
+  "reproduction": [
+    {
+      "evidence": "tests-before.log",
+      "reportedTests": 43,
+      "pass": 9,
+      "fail": 34,
+      "notes": "42 individual cases in four suites: 33 failures from missing real recoil declarations. The fifth suite could not load its existing spec.json because it was absent in the sparse working tree."
+    },
+    {
+      "evidence": "runtime-before.log",
+      "reportedTests": 29,
+      "pass": 26,
+      "fail": 3,
+      "notes": "After materializing the exact HEAD spec.json blob, the unchanged fifth suite has exactly three failures from the missing real recoil declaration."
+    }
+  ],
+  "qualification": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/produced-bow-nocking-lot16.test.mjs tests/modular-weapon-melee-render.test.mjs tests/produced-arsenal-aim.test.mjs tests/golden-angel-scabbard-render-v252.test.mjs tests/produced-arsenal-hunt-runtime.test.mjs",
+    "evidence": "tests-after.log",
+    "tests": 72,
+    "pass": 72,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 30997.332445,
+    "lintExitCode": 0,
+    "lintEvidence": "lint.log",
+    "originalTestFilesReconstructedExactly": true,
+    "preservationEvidence": "assertion-preservation.json"
+  },
+  "review": {
+    "originalIssue": "The external recoil snapshot was written to player.weaponCooldown. The corrected private WeakMap separates visual recoil from the simulation timer.",
+    "foundAndResolved": "Two produced/legacy bow visibility guards still consumed the native timer directly. Root added hunterWeaponRecoilSecondsV285 and routed these purely visual guards through it, preserving the existing > .08 behavior.",
+    "ownership": "The map is keyed by the unique private player object. An absent/invalid frame deletes its override; disposal deletes it and later render calls are no-ops. Explicit 0 overrides a nonzero native timer. No save mutation is introduced.",
+    "rigAndIsles": "Normal Hunt callers without a presentation snapshot retain the exact native cooldown fallback. Modular parts retain the same normalized recoil. The external rigFrame priority is unchanged. Isles already supplies its independent scene-owned recoil snapshot.",
+    "crossbolt": "The loaded-bolt decision still reads the native timer. The reviewed earlier native browser report contains 41 updates at 1/60 s and .68 s unchanged in both the 0 and .12 presentation guards, with two loaded magazine rounds and no rearm block.",
+    "assertions": "The fixture still calls the real playerWeapon/updatePlayer methods, compares ammo/projectiles/mechanisms/cooldown before and after rendering, and keeps all previous gates. No fallback stub, fake draw, cooldown reset or skipped assertion was added.",
+    "otherHarnesses": "user-hunter-part-paint-v251 extracts the hand painter but intentionally uses empty weapon slots, returning before recoil reads. Other PHG/rig/browser fixtures bundle the full module or inspect source only, so they already include these declarations."
+  },
+  "limits": [
+    "This focused review does not replace the root-owned final Crossbolt compositor or Isles browser qualification.",
+    "No browser, global typecheck, performance benchmark or new artistic validation was performed in this review."
+  ]
+}

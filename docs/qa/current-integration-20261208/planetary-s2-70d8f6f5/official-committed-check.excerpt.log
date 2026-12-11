@@ -1,0 +1,3 @@
+2026-12-10T22:46:41.9152607Z [36;1mnode scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261208/runtime-inputs.json[0m
+2026-12-10T22:47:14.6001814Z AssertionError [ERR_ASSERTION]: Runtime changed since V113 freeze; expected 1297106 bytes sha256=2d10352a02539aeb35fea216161bb529939f769fc4877fce98263724987748de; current 1300420 bytes sha256=078087e36b5f8daf4cf2bd18388b9003809275dfd73d008e313a8d797d037242
+2026-12-10T22:47:14.6107395Z ##[error]Process completed with exit code 1.

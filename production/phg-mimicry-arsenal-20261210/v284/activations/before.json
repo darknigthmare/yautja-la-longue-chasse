@@ -1,0 +1,15 @@
+{
+  "recordedAtUtc": "2026-12-10T14:44:57.021746+00:00",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "--test-concurrency=1",
+    "tests/isles-weapon-activations-v284.test.mjs"
+  ],
+  "exitCode": 1,
+  "sourceSha256": {
+    "app/game/isles/islesEquipmentV268.ts": "4dd98e2e54a551e17aab2f8d66998b63659f335ace988fe8eb18ef0f6ff6fa2e",
+    "tests/isles-weapon-activations-v284.test.mjs": "12d97a411f24d2bd124591e11678e4268d311b63a1fb6e3ac9418a3bc204249f"
+  }
+}

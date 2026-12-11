@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "status": "PREPUBLICATION_HANDOFF_WAITING_FOR_PARENT_PUBLIC_SHA",
+  "recordedAtUtc": "2026-12-11T08:48:59.525819+00:00",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "scope": "Read-only inspection and one scratch handoff. No runtime snapshot generation, admission, GitHub mutation, source edit, commit or push.",
+  "base": {
+    "checkoutCommit": "2f00adf86d07e29bdcf4a50a9ffb60a9202c4ec2",
+    "checkoutTree": "f767cc503ca77a1d62f38a2c55dcdb8eeb7049dd",
+    "admittedSourceCommit": "8b231da0f4eb6768df0185f0a6de7b266b076617",
+    "admittedSourceTree": "be12fa37c88776d20d58ab24a5e74fc5b40a36da",
+    "admittedAppTree": "12ddd4dc0f8e8982f97bebbc3c972cbd31496f21",
+    "checkoutAppTreeMatchesAdmission": true,
+    "documentaryAdmissionCommit": "e50e74396db848d02850e6fceccf8decec92fc01",
+    "laterWolfSource": "71c55f15722b0b7cad3264535c14950b07da59b7",
+    "runtimeFiles": 6714,
+    "runtimeBytes": 2761235683,
+    "publicEntries": 1796,
+    "files": [
+      {
+        "path": "docs/qa/current-integration-20261208/admission.json",
+        "bytes": 36153,
+        "sha256": "e4dc7779d7589a67c1054b6870b6f4cd752857287e6669c5a35aa16fce02acc1",
+        "gitBlob": "3aaad52572efab725d43f75922e66ce07d993367"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/runtime-inputs.json",
+        "bytes": 1301124,
+        "sha256": "cb66dfb4a797a90f34fcd1776b7b94ed7c49eb76b24716ec7d20ef1a9d87398d",
+        "gitBlob": "cc44e4a183ed6c354832aae5a792620034b7c845"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/runtime-generator-receipt.json",
+        "bytes": 1868,
+        "sha256": "d297133e5c6af4480de9229447f3b79b893954addda14cf7cf8ee2dc53af76ca",
+        "gitBlob": "2eb43e5efe66bdd5b1846ef8389e97fa12a4b628"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/root-review.json",
+        "bytes": 3078,
+        "sha256": "856a2f48fd407c548887a1451927a0324d937f96a37718e99e0c9df646cb80be",
+        "gitBlob": "d4295354a47b475a5d22e09876970a2956e0b2a4"
+      },
+      {
+        "path": "docs/qa/current-integration-20261208/planetary-v3-8b231da0/independent-candidate-review.json",
+        "bytes": 17136,
+        "sha256": "1624dd3af612bdd692b5a577e6e8851adc10be47a40d664a70acaa2eefcbe37c",
+        "gitBlob": "590e913065bc337e73ceeec6eb2382eced9df03d"
+      }
+    ],
+    "originalProducer": {
+      "workflow": ".github/workflows/ship-interior-25d.yml",
+      "runId": 48676331208,
+      "jobId": 149615224289,
+      "artifactId": 16470599353,
+      "producerExitCode": 0,
+      "followingCommittedInventoryCheckExitCode": 1,
+      "archiveBytes": 352910,
+      "archiveSha256": "393c0c9440b0678acff412259aa15371fa0c509214dba84c173cb37c1e70b2ef",
+      "rawReceiptInArtifact": false,
+      "receiptKind": "DERIVED_FROM_OFFICIAL_CI_LOG_AND_DOWNLOADED_ARTIFACT"
+    },
+    "laterRecordedChecks": {
+      "pod": {
+        "source": "e50e74396db848d02850e6fceccf8decec92fc01",
+        "runId": 48685204524,
+        "jobId": 149646022690,
+        "artifactId": 16474704680,
+        "inventoryCheck": "pass",
+        "nextProductionBuild": "pass",
+        "report": "docs/qa/current-integration-20261208/planetary-v3-8b231da0/ci-admission-e50e7439/pod-review-summary.json"
+      },
+      "wolf": {
+        "source": "71c55f15722b0b7cad3264535c14950b07da59b7",
+        "runId": 48688656435,
+        "jobId": 149658046979,
+        "artifactId": 16476651003,
+        "report": "docs/qa/current-integration-20261208/planetary-v3-8b231da0/ci-wolf-71c55f15/review-summary.json"
+      }
+    },
+    "qualificationLimit": "Historical checks bind their own source/app tree; they do not qualify the new cargo source."
+  },
+  "protectedGuards": {
+    "scripts/snapshot-runtime-v113.mjs": {
+      "gitBlob": "4650faf9454874622ee96af1dbd7f60165a5fbf7",
+      "sha256": "ad56ef0d45314462a1d8ca42b664d2a6afba68d4c83dbe0c02c09d71c797498a"
+    },
+    "scripts/snapshot-runtime-v112.mjs": {
+      "gitBlob": "64c4c41362a126cb1d5b630bb06791dae8fab27d",
+      "sha256": "475da5eebee139d5ef75a193f72334b4f932e60e012562b6b02fcc457b83c012"
+    },
+    "scripts/runtime-v113-inputs.json": {
+      "gitBlob": "954518fb03cc893c66d929c1272ef23b58f51bcf",
+      "sha256": "19235e944c224c08cd4f12c318e2976705c1a69fdacc48eb409ba7de95b4ceab"
+    },
+    "docs/v113-runtime-public-inputs.json": {
+      "gitBlob": "1cceabe1fa9977b0b7191044331d0a43c710c9aa",
+      "sha256": "85a66e6747218b5e6a28e3c1d325601d6213fcb25cb2e8125ad296ac5ed3a385"
+    },
+    ".github/workflows/assets-raccords-20261120.yml": {
+      "gitBlob": "a023f7eade7bdcf4722270c36e5aa063b3ea6cf1",
+      "sha256": "5d3b5b288a1c129fa71291d33c8ad78b092a671a6f7f7a4e0ae3d7749e4753c1"
+    },
+    "scripts/materialize-asset-raccords-20261120.mjs": {
+      "gitBlob": "12a63b4132dbf065f907cc47e71b03e0b3557f71",
+      "sha256": "c850281024f4af7936b288ce1545fd8a48b064666ae96a171250308411f1ed9b"
+    },
+    "scripts/lib/runtime-candidate-receipt-20261208.mjs": {
+      "gitBlob": "afc56b5eccbabd3ef847e09f37e412fa9ec0909a",
+      "sha256": "2b9b375e092b66ef9d0b825418f9dd52db158f742f72e7ca177c267d850c12de"
+    },
+    ".github/workflows/ship-interior-25d.yml": {
+      "gitBlob": "9e5b7055bcfbeb7ea6f88f5a976788ff0699cd8f",
+      "sha256": "2a1bbd098a9ce06829593d2c1c5a2dff06e22b5fdae0f1f27c9a4f14e6afe6de"
+    },
+    "scripts/lib/exact-runtime-materialization-20261209.mjs": {
+      "gitBlob": "2a64f38313cbfe9eaeabd62e72cfd5f14da871b7",
+      "sha256": "f8baa75f29873ac4c4a2b2e102e26488b46fad5a55cd3958de34f376a020adfb"
+    },
+    "tests/runtime-candidate-receipt-20261208.test.mjs": {
+      "gitBlob": "3c8d588c3a07bb24c611e3a1b4f7e0d9514255ec",
+      "sha256": "bd3e6d666757d6de3950182582de75e187cbaed4ad5838499b6e228687a81d1e"
+    },
+    "tests/runtime-fingerprint-bounds-v113.test.mjs": {
+      "gitBlob": "267caaa994110cbc15e68399cf9fde7657e7f491",
+      "sha256": "ef01534100c8899e5efd9c13b9c8aa2b7e7e6d3ac862c71025f4dbddc35eb55a"
+    },
+    "tests/production-evidence-v112.test.mjs": {
+      "gitBlob": "ac38e57811b163d7afb62857632609897c4bd3db",
+      "sha256": "27326e81936f55b58494dfda734c28eb2ee6fa4d805e34b8ba44a5c1c1e6225e"
+    },
+    "tests/production-evidence-v113.test.mjs": {
+      "gitBlob": "5ef4704e733e2501dbb3a628f50e82d234bfde54",
+      "sha256": "fe74d77ff80cb142be25e1eae1ce1b67fb6959e5a13a59357664989f7433dc17"
+    }
+  },
+  "runtimeDeltaForecast": {
+    "basis": "Current git diff/untracked paths plus the unchanged official source scope; only changed file bytes hashed, no snapshot producer invoked.",
+    "publishedSourceSha": null,
+    "provisionalUntilPublicSourceChecked": true,
+    "added": [
+      "app/game/PlanetaryCampCargoPanelV1.module.css",
+      "app/game/PlanetaryCampCargoPanelV1.tsx",
+      "app/game/systems/planetaryCampCargoV1.ts"
+    ],
+    "modified": [
+      "app/dev/recent-additions.ts",
+      "app/game/GameClient.tsx",
+      "app/game/HuntCanvas.tsx",
+      "app/game/PlanetaryExpeditionV1.module.css",
+      "app/game/PlanetaryExpeditionV1.tsx",
+      "app/game/save.ts",
+      "app/game/types.ts"
+    ],
+    "removed": [],
+    "expectedFiles": 6717,
+    "expectedBytesAtObservation": 2761290292,
+    "expectedUnchangedRows": 6707,
+    "unchangedPublicEntriesExpected": 1796,
+    "allNewApplicationFilesAutomaticallyIncluded": true,
+    "noScopeDeclarationChangeNeeded": true,
+    "changedPathsOutsideCurrentRuntimeScope": [
+      ".github/workflows/planetary-regressions-v2.yml",
+      "docs/campagne/planetes-vivantes-20261210/BIBLE_PLANETES_VIVANTES.md",
+      "docs/campagne/planetes-vivantes-20261210/DEPOTS_REGIONAUX_V1.md",
+      "docs/campagne/planetes-vivantes-20261210/README.md",
+      "docs/campagne/planetes-vivantes-20261210/RECETTES.md",
+      "docs/campagne/planetes-vivantes-20261210/REGIONS_ET_CAMPS_V2.md",
+      "scripts/qa-planetary-camp-cargo-browser-v1.mjs",
+      "tests/browser/planetary-camp-cargo-v1.fixture.tsx",
+      "tests/planetary-camp-cargo-v1.test.mjs",
+      "tests/planetary-root-dispatch-v3.test.mjs"
+    ],
+    "postAdmissionSourceDifferenceOutsideScope": "tests/fixtures/wolf-arrival-browser-assets.json is the sole source-side difference between admitted 8b231da0 and HEAD among app/scripts/tests/workflows/config; it is absent from the admitted inventory.",
+    "sourceHashes": "Intentionally deferred to the public source SHA; working bytes can still change before publication."
+  },
+  "remoteJobs": [
+    {
+      "workflow": ".github/workflows/assets-raccords-20261120.yml",
+      "job": "runtime-candidate",
+      "name": "Official current runtime candidate and required inventory check",
+      "exactHeadCheckout": true,
+      "artifact": "asset-raccords-runtime-<sourceSha>",
+      "retain": [
+        "runtime-inputs.candidate.json",
+        "runtime-generator-receipt.json",
+        "runtime-generator.log",
+        "runtime-reproduction.log",
+        "current-source-check.log",
+        "materialization-candidate.json",
+        "runtime-materialization.json"
+      ],
+      "boundary": "Candidate upload precedes unchanged committed-inventory check. A source change can produce a valid candidate and still fail that check against the old admission. Record each step; do not relabel the overall job as passed."
+    },
+    {
+      "workflow": ".github/workflows/ship-interior-25d.yml",
+      "job": "interior",
+      "exactHeadCheckout": true,
+      "artifact": "ship-interior-25d-<sourceSha>",
+      "retain": [
+        "runtime-inputs.json",
+        "job log",
+        "build.log",
+        "browser report and captures"
+      ],
+      "boundary": "Official --write runs before --check of committed admission. This is a second official candidate path; do not invent a raw generator receipt if the artifact lacks one."
+    },
+    {
+      "workflow": ".github/workflows/planetary-regressions-v2.yml",
+      "job": "planetary-regressions",
+      "name": "Planetary clock, travel, saves and native regions",
+      "exactHeadCheckout": true,
+      "artifact": "planetary-regressions-v2-<sourceSha>-<attempt>",
+      "retain": [
+        "source-commit.txt",
+        "test-files.txt",
+        "results.tsv",
+        "*.log",
+        "*.junit.xml",
+        "*.native.json",
+        "fauna-ui-v3/report.json",
+        "camp-cargo-v1/report.json",
+        "camp-cargo-v1 screenshots"
+      ],
+      "boundary": "The new cargo suite is discovered by tests/planetary-*.test.mjs. The changed workflow explicitly runs the cargo browser recipe after fauna. Preserve individual suite totals and failures."
+    },
+    {
+      "workflow": ".github/workflows/planet-v114.yml",
+      "jobs": [
+        "types",
+        "domain",
+        "browser-modules"
+      ],
+      "typeJobName": "Full application TypeScript (planet PR)",
+      "artifact": "planet-v124-browser-<runId>",
+      "boundary": "The types job generates Next types and runs full tsc with 6 GiB. Checkout defaults to PR merge rather than explicitly head: verify actual checkout and relevant source/app tree before claiming exact-head coverage."
+    },
+    {
+      "workflow": ".github/workflows/assets-raccords-20261120.yml",
+      "job": "verify",
+      "name": "Equipment continuity, physical support bindings and native browser evidence",
+      "artifact": "asset-raccords-native-<sourceSha>",
+      "boundary": "After admission, require unchanged source fingerprint, full typecheck, actual Next build, HTTP and native browser evidence. Candidate-only mode explicitly skips this qualification."
+    },
+    {
+      "workflow": ".github/workflows/pod-systems.yml",
+      "job": "pod-systems",
+      "exactHeadCheckout": true,
+      "artifact": "pod-systems-<sourceSha>",
+      "boundary": "Its committed-inventory --check precedes candidate --write and production build. It is a post-admission qualification path, not a way to bypass stale admission."
+    },
+    {
+      "workflow": ".github/workflows/wolf-castle-arrival.yml",
+      "job": "castle-arrival",
+      "artifact": "wolf-arrival-browser-<github.sha>",
+      "boundary": "Requalifies full types, campaign regressions and actual desktop GameClient journeys. Artifact name can use PR merge SHA: use report.sourceCommit, checkoutCommit and clean-tree observation for source binding. This is Vite, not a Next production build."
+    }
+  ],
+  "nextActionsAfterParentPublicSha": [
+    "Read existing PR/run/job/artifact metadata for that exact public source; do not dispatch or change GitHub in this subtask.",
+    "Verify checkout commit, source/app tree, all 13 guard blobs, candidate producer exit and subsequent check outcome.",
+    "Download official archive; verify metadata digest/size and ZIP CRC. Preserve exact candidate member bytes and original receipts/logs without reserializing the inventory.",
+    "Compare candidate rows with base inventory and public source Git blobs: safe unique sorted paths, totals, all app files, predicted 3 additions/7 modifications, no removals, unchanged public pins and scope/baseline. Recheck forecast against published source.",
+    "Require independent candidate review before a separate documentary admission that preserves the previous admission and excludes its own folder from runtime scope.",
+    "Require the unchanged official --check on the admission commit, plus fresh full typecheck, actual production build, planetary native/browser and relevant current integration jobs. Distinguish all totals, build systems, source SHAs and limitations."
+  ],
+  "commandsNotExecuted": [
+    "node scripts/snapshot-runtime-v113.mjs --write ...",
+    "node scripts/snapshot-runtime-v113.mjs --check ...",
+    "workflow dispatch",
+    "GitHub mutations"
+  ],
+  "waitingFor": "Parent public source SHA",
+  "allThirteenGuardsVerifiedUnchanged": true
+}
