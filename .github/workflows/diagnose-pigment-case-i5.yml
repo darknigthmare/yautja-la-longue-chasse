@@ -1,4 +1,4 @@
-name: I5 pigment named-case diagnosis
+name: I5 pigment assertion and remaining-file diagnosis
 on:
   push:
     branches:
@@ -15,9 +15,9 @@ env:
   NEXT_TELEMETRY_DISABLED: '1'
 jobs:
   diagnose:
-    name: DIAGNOSTIC_ONLY one named pigment case
+    name: DIAGNOSTIC_ONLY full file and remaining files
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     defaults:
       run:
         shell: bash
@@ -103,41 +103,48 @@ jobs:
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/yautja-color-sampler"
           "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m pip install --disable-pip-version-check Pillow==13.0.0 numpy==2.3.5
-      - name: DIAGNOSTIC_ONLY run one exact named case once
+      - name: DIAGNOSTIC_ONLY full file, conditional interaction, then remaining17
         run: |
           set -euo pipefail
           node <<'NODE'
           const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
-          const source="821a91f9801583955348a1dfeef1d238adf35dc6";
-          const file='tests/user-hunter-variants.test.mjs';
-          const testName="the actual GameClient previews, mask controls and restored inspection state use the selected native mask";
-          const out='outputs/qa-pigment-case-diagnostic'; fs.mkdirSync(out,{recursive:true});
-          const checkoutHead=cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-          if(checkoutHead!==source) throw Error('Wrong checkout source');
-          const logfile=path.join(process.env.RUNNER_TEMP,'pigment-single-case.txt'); const fd=fs.openSync(logfile,'w');
-          const started=Date.now();
-          const result=cp.spawnSync('timeout',['--signal=TERM','--kill-after=5s','90s','node','--experimental-strip-types','--test','--test-concurrency=1','--test-reporter=tap','--test-name-pattern=^'+testName+'$',file],{stdio:['ignore',fd,fd],env:process.env});
-          fs.closeSync(fd);
-          const byteCount=fs.statSync(logfile).size,cap=65536,readfd=fs.openSync(logfile,'r');
-          let captured;
-          if(byteCount<=cap){ captured=Buffer.alloc(byteCount); fs.readSync(readfd,captured,0,byteCount,0); }
-          else{ const marker=Buffer.from('\n[DIAGNOSTIC_STDOUT_TRUNCATED_TO_64KIB]\n');const head=Buffer.alloc(49152),tail=Buffer.alloc(cap-head.length-marker.length);fs.readSync(readfd,head,0,head.length,0);fs.readSync(readfd,tail,0,tail.length,byteCount-tail.length);captured=Buffer.concat([head,marker,tail]); }
-          fs.closeSync(readfd); fs.writeFileSync(out+'/stdout.txt',captured);
-          const text=captured.toString('utf8'),pass=Number(text.match(/^# pass (\d+)/m)?.[1]??0),fail=Number(text.match(/^# fail (\d+)/m)?.[1]??0);
-          const selectedCount=pass+fail;
-          const status=selectedCount!==1?'DIAGNOSTIC_INCONCLUSIVE_SELECTED_COUNT':(result.status===124||result.status===137)?'DIAGNOSTIC_TIMEOUT':result.status===0?'DIAGNOSTIC_SINGLE_CASE_COMPLETED_NOT_QUALIFICATION':'DIAGNOSTIC_SINGLE_CASE_FAILURE';
-          const report={schemaVersion:1,classification:'DIAGNOSTIC_ONLY',status,sourceRef:source,checkoutHead,helperHead:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,runAttempt:process.env.GITHUB_RUN_ATTEMPT,nodeVersion:process.version,file,testName,selectedCount,pass,fail,exitCode:result.status,signal:result.signal,error:result.error?String(result.error):null,durationMs:Date.now()-started,timeoutSeconds:90,killAfterSeconds:5,stdoutBytes:byteCount,capturedStdoutBytes:captured.length,stdoutTruncated:byteCount>cap,limitations:['One anchored named case only; no full file or combined qualification','No Chromium or Python prechecks; original pinned sampler dependencies installed','No global PASS, admission or visual validation']};
-          fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');
-          console.log(JSON.stringify(report)); console.log('DIAGNOSTIC_ONLY bounded test stdout follows');process.stdout.write(captured);
-          process.exit(selectedCount===1&&result.status===0?0:1);
+          const source='821a91f9801583955348a1dfeef1d238adf35dc6',target='tests/user-hunter-variants.test.mjs';
+          const prefix=["tests/hunter-color-library.test.mjs","tests/yautja-archive-colors.test.mjs","tests/yautja-arsenal-colors.test.mjs","tests/yautja-extended-pigments.test.mjs","tests/yautja-expanded-universe-colors.test.mjs","tests/user-hunter-colors.test.mjs"],remaining=["tests/hunter-equipment-colors.test.mjs","tests/hunter-chromatic-canvas-v113.test.mjs","tests/hunter-chromatic-blend-v117.test.mjs","tests/hunter-chromatics-v113.test.mjs","tests/hunter-chromatic-grade-v114.test.mjs","tests/hunter-customization-v146.test.mjs","tests/hunter-caster-colors-lot14.test.mjs","tests/produced-arsenal-render.test.mjs","tests/produced-bow-nocking-lot16.test.mjs","tests/produced-arsenal-save.test.mjs","tests/hunter-armor-chromatic-clipping.test.mjs","tests/pit-personal-fighter-v147.test.mjs","tests/pit-personal-appearance.test.mjs","tests/pit-fighter-animation.test.mjs","tests/pit-fighter-rendering.test.mjs","tests/pit-finishers-v80.test.mjs","tests/pit-finishers-rendering-v80.test.mjs"];
+          const out='outputs/qa-pigment-complete-diagnostic';fs.mkdirSync(out,{recursive:true});
+          const checkoutHead=cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();if(checkoutHead!==source)throw Error('Wrong checkout source');
+          const started=Date.now(),stdoutCap=65536;let aggregate=Buffer.alloc(0);
+          function diff(){return cp.execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);}
+          const report={schemaVersion:1,classification:'DIAGNOSTIC_ONLY',status:'IN_PROGRESS',sourceRef:source,checkoutHead,helperHead:process.env.GITHUB_SHA,runId:process.env.GITHUB_RUN_ID,nodeVersion:process.version,timeoutSeconds:90,killAfterSeconds:5,globalStdoutCapBytes:stdoutCap,initialGitDiff:diff(),results:[],limitations:['Full30 plus conditional6-prefix/retest and17 previously unexecuted files only','Assertions do not stop remaining17; first timeout stops the diagnosis','No combined24-file/release campaign, Chromium, globalPASS, admission or visual validation']};
+          function save(){report.capturedStdoutBytes=aggregate.length;fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');fs.writeFileSync(out+'/stdout.txt',aggregate);}
+          function bounded(filename,cap=65536){const size=fs.statSync(filename).size,fd=fs.openSync(filename,'r');let data;if(size<=cap){data=Buffer.alloc(size);fs.readSync(fd,data,0,size,0);}else{const marker=Buffer.from('\n[DIAGNOSTIC_STDOUT_TRUNCATED]\n'),head=Buffer.alloc(Math.floor((cap-marker.length)*.75)),tail=Buffer.alloc(cap-marker.length-head.length);fs.readSync(fd,head,0,head.length,0);fs.readSync(fd,tail,0,tail.length,size-tail.length);data=Buffer.concat([head,marker,tail]);}fs.closeSync(fd);return{data,size};}
+          function append(label,data){const before=aggregate.length,header=Buffer.from('\nDIAGNOSTIC_ONLY '+label+'\n'),room=stdoutCap-before;const segment=Buffer.concat([header,data]);aggregate=Buffer.concat([aggregate,segment.subarray(0,Math.max(0,room))]);return{stdoutOffset:before,stdoutCapturedBytes:aggregate.length-before,stdoutGlobalTruncated:segment.length>room};}
+          function finish(status,exit){report.status=status;report.durationMs=Date.now()-started;save();console.log(JSON.stringify({classification:'DIAGNOSTIC_ONLY',status,completedExecutions:report.results.length,capturedStdoutBytes:aggregate.length,durationMs:report.durationMs}));process.stdout.write(aggregate);process.exit(exit);}
+          function run(label,file,preserve){
+           if(Date.now()-started>480000)finish('DIAGNOSTIC_BUDGET_STOP',2);
+           const logfile=path.join(process.env.RUNNER_TEMP,'pigment-'+label+'.txt'),fd=fs.openSync(logfile,'w'),before=Date.now();console.log(JSON.stringify({classification:'DIAGNOSTIC_ONLY',event:'FILE_START',label,file}));
+           const result=cp.spawnSync('timeout',['--signal=TERM','--kill-after=5s','90s','node','--experimental-strip-types','--test','--test-concurrency=1','--test-reporter=tap',file],{stdio:['ignore',fd,fd],env:process.env});fs.closeSync(fd);
+           const{data,size}=bounded(logfile),text=data.toString('utf8'),pass=Number(text.match(/^# pass (\d+)/m)?.[1]??0),fail=Number(text.match(/^# fail (\d+)/m)?.[1]??0);
+           const row={label,file,durationMs:Date.now()-before,exitCode:result.status,signal:result.signal,timedOut:result.status===124||result.status===137,error:result.error?String(result.error):null,pass,fail,testCount:pass+fail,stdoutBytes:size,gitDiff:diff()};
+           if(preserve)Object.assign(row,append(label,data));
+           else if(result.status!==0){const lines=text.split('\n');const first=lines.findIndex(l=>/^not ok |^# Error|^#.*Error/.test(l));const errorText=first>=0?lines.slice(Math.max(0,first-1),first+100).join('\n'):lines.slice(-35).join('\n');Object.assign(row,append(label,Buffer.from(errorText).subarray(0,8192)));}
+           report.results.push(row);save();console.log(JSON.stringify({classification:'DIAGNOSTIC_ONLY',...row}));
+           if(row.timedOut){report.firstTimeout={label,file};finish('DIAGNOSTIC_FIRST_TIMEOUT',1);}
+           return row;
+          }
+          save();const fresh=run('fresh-full',target,true);
+          if(fresh.exitCode===0&&fresh.pass===30&&fresh.fail===0){let prefixOK=true;for(let i=0;i<prefix.length;i++){const r=run('prefix-'+(i+1),prefix[i],false);if(r.exitCode!==0||r.testCount===0){prefixOK=false;break;}}if(prefixOK)run('after-prefix',target,true);}
+          else report.prefixSkippedReason='Fresh full file did not pass exactly30 cases';
+          for(let i=0;i<remaining.length;i++)run('remaining-'+(i+8),remaining[i],false);
+          const anyFailure=report.results.some(r=>r.exitCode!==0),badCount=report.results.some(r=>r.testCount===0||(r.file===target&&r.testCount!==30));
+          finish(anyFailure?'DIAGNOSTIC_ASSERTIONS_FOUND':badCount?'DIAGNOSTIC_INCONCLUSIVE_COUNTS':'DIAGNOSTIC_COMPLETED_NOT_QUALIFICATION',anyFailure||badCount?1:0);
           NODE
       - name: Upload bounded diagnostic stdout and metadata only
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: pigment-case-i5-diagnostic-only
+          name: pigment-complete-i5-diagnostic-only
           path: |
-            outputs/qa-pigment-case-diagnostic/stdout.txt
-            outputs/qa-pigment-case-diagnostic/report.json
+            outputs/qa-pigment-complete-diagnostic/report.json
+            outputs/qa-pigment-complete-diagnostic/stdout.txt
           if-no-files-found: warn
           retention-days: 30
