@@ -1,8 +1,21 @@
+import { canopyAirborneV262, canopyGroundClearanceV262 } from './systems/homeworldCanopyFlightModelV262';
+import { canopyLaunchSitesV262 } from './systems/homeworldCanopyFlightV262';
 /** Canvas presentation only. Geography/collisions remain owned by the versioned simulation. */
 import { hunterWorldMorphologyV1 } from './hunterWorldMorphologyV1';
-import { drawTraversalAvatarV246, drawTraversalFootHunterV246, type TraversalPlayerVisualV246 } from './homeworldTraversalAvatarV246';
+import { drawTraversalAvatarV246, drawTraversalFootHunterV246, traversalInspectionAppearanceV260, type TraversalPlayerVisualV246 } from './homeworldTraversalAvatarV246';
+import { CANOPY_GLIDER_ART_V260,
+  stepCanopyGliderPresentationV260, type CanopyGliderPresentationV260 } from './homeworldCanopyGliderV260';
+import { CANOPY_WING_RIG_V261, canopyWingSourceReadyV261 } from './canopyWingRigV261';
+import { canopyWingImageV262 } from './canopyWingRasterV262';
+import { drawCanopyCarriedV262 } from './homeworldCanopyCarryPresentationV262';
+import { drawCanopyCarriedV263, CANOPY_COMPACT_RIG_V263 } from './homeworldCanopyCarryPresentationV263';
+import { drawCanopyCarriedV264 } from './homeworldCanopyCarryPresentationV264';
+import { canopyIsCarriedV262, canopyPickupPointV262 } from './systems/homeworldCanopyCarryModelV262';
 import { traversalTransportPilotVisibilityV252 } from './homeworldTraversalProfilesV252';
 import { traversalOccupantLayersV253 } from './homeworldTraversalOccupantV253';
+import { traversalUtilityImageReadyV261, traversalUtilityStationV261 } from './homeworldUtilityStationsV261';
+import { UTILITY_ACTUATOR_V262, drawUtilityFootplateBaseV262, drawUtilityFootplatePassV262,
+  traversalUtilityFootplatesV262, utilityFootplatePoseV262, utilityFootplateSourcesReadyV262 } from './homeworldUtilityFootplatesV262';
 import { traversalTransportArtV246, traversalTransportGeometryV246, traversalMountedPoseV246 } from './homeworldTraversalRiderV246';
 import {
   capitalPlacesForV231, enemyDefV227, hazardActiveV225,
@@ -54,7 +67,7 @@ import { paintQuestWorldMarkersV245, paintQuestMapMarkersV245 } from './homeworl
 import { enqueueHuntsV242, type HuntRenderStatsV242 } from './homeworldHuntRendererV242';
 export { traversalInstanceWaypointAtMapV241, type TraversalInstanceViewV241, type TraversalInstanceWaypointV241 } from './homeworldInstanceRendererV241';
 
-export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string; transportId?: string }
+export interface TraversalWaypointV231 extends Vec { label: string; siteId?: string; transportId?: string; canopyPickupV265?: true }
 export interface TraversalTransferV239 extends Vec { label: string; footRoute: readonly Vec[] }
 export interface TraversalExplorationViewV240 {
   knowledge: ExplorationKnowledgeV240;
@@ -97,6 +110,7 @@ const WAYSTATION_WIDTHS: Readonly<Record<HomeworldRegionIdV68, number>> = {
 };
 const images = new Map<string, HTMLImageElement>();
 const failed = new Set<string>();
+const canopyPresentationsV260 = new WeakMap<HTMLCanvasElement, CanopyGliderPresentationV260>();
 /** Image loads are initiated by visible objects only, with bounded decoded-image retention. */
 function sprite(src: string): HTMLImageElement | null {
   if (src.startsWith(INSTANCE_ART_ROOT_V241)) return instanceAssetImageV241(src);
@@ -666,21 +680,49 @@ function drawHunter(g: CanvasRenderingContext2D, p: Vec, heading: number, distan
   else { g.strokeStyle = '#ded6b5'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y - 14 * zoom, 12 * zoom, 0, Math.PI * 2); g.stroke(); }
 }
 
-/** The same held native pose serves a ridden and a parked transport. Parking never invents another model or an animation. */
+/** Transport identities remain stable. The recovered Canopy harness has a separate
+ * presentation-only deploy/fold cycle driven by the existing mount state. */
 function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehicle' | 'mount', modelId: string, heading: number, zoom: number,
   rider?: { visual: TraversalPlayerVisualV246; speed: number; distance: number; reducedMotion?: boolean;
-    report?: (selected: number, ready: number, error: number, calibration: string) => void }) {
-  const art = traversalTransportArtV246(modelId, mode);
-  const transport = art ? sprite(art.src) : null;
+    report?: (selected: number, ready: number, error: number, calibration: string) => void },
+  canopyPresentation?: CanopyGliderPresentationV260, flightPresentation?: { airborne: boolean }) {
+  const isCanopy = mode === 'vehicle' && modelId === 'canopy_glider';
+  const canopyImage = isCanopy ? sprite(CANOPY_WING_RIG_V261.source) : null;
+  const harnessReady = isCanopy && canopyWingSourceReadyV261(canopyImage);
+  const utilityStation = traversalUtilityStationV261(modelId, mode);
+  const utilityImage = utilityStation ? sprite(utilityStation.art.src) : null;
+  const utilityReady = traversalUtilityImageReadyV261(utilityStation, utilityImage);
+  const utilityFootplates = utilityReady ? traversalUtilityFootplatesV262(modelId, mode) : null;
+  const utilityFloor = utilityFootplates ? sprite(utilityFootplates.floor) : null;
+  const utilityActuator = utilityFootplates ? sprite(UTILITY_ACTUATOR_V262.src) : null;
+  const utilityFootplatesReady = utilityFootplateSourcesReadyV262(utilityFootplates, utilityImage, utilityFloor, utilityActuator);
+  const art = harnessReady ? CANOPY_GLIDER_ART_V260
+    : utilityReady ? utilityStation!.art : traversalTransportArtV246(modelId, mode);
+  const nativeTransport = utilityReady ? utilityImage : art ? sprite(art.src) : null;
+  const parentTransform = harnessReady && typeof g.getTransform === 'function' ? g.getTransform() : null;
+  const canvasScale = parentTransform ? Math.max(Math.hypot(parentTransform.a, parentTransform.b), Math.hypot(parentTransform.c, parentTransform.d)) : 1;
+  const transport = harnessReady ? canopyWingImageV262(g.canvas, canopyImage!,
+    canopyPresentation?.progress ?? (rider ? 1 : 0), CANOPY_GLIDER_ART_V260.width * Math.abs(zoom) * canvasScale) : nativeTransport;
+  if (isCanopy && g.canvas?.dataset) g.canvas.dataset.canopyGliderArtV260 = harnessReady ? 'suspended-harness' : 'legacy-gondola';
+  if (isCanopy && g.canvas?.dataset) g.canvas.dataset.canopyWingModeV261 = harnessReady ? 'single-source-mesh' : 'legacy-gondola';
+  if (g.canvas?.dataset) g.canvas.dataset.utilityStationV261 = utilityStation
+    ? utilityReady ? 'illustrated-station' : 'legacy-unresolved-station' : '';
+  if (g.canvas?.dataset) g.canvas.dataset.utilityFootplatesV262 = utilityFootplates
+    ? utilityFootplatesReady ? 'source-rest' : 'static-v261-missing-floor-or-actuator' : '';
   if (transport && art) {
-    const geometry = traversalTransportGeometryV246(art, transport.naturalWidth, transport.naturalHeight, heading, zoom, p);
-    const occupantLayers = traversalOccupantLayersV253(modelId, mode);
-    const pilotVisibility = traversalTransportPilotVisibilityV252(modelId, mode);
+    const geometry = traversalTransportGeometryV246(art, harnessReady ? 1536 : nativeTransport!.naturalWidth,
+      harnessReady ? 1024 : nativeTransport!.naturalHeight, heading, zoom, p);
+    const occupantLayers = utilityReady ? utilityStation!.occupantLayers : traversalOccupantLayersV253(modelId, mode);
+    const pilotVisibility = utilityReady ? 'visible' : traversalTransportPilotVisibilityV252(modelId, mode);
     const visibleRider = pilotVisibility === 'visible' ? rider : undefined;
-    const morphology = visibleRider ? hunterWorldMorphologyV1(visibleRider.visual.appearance) : null;
-    const pose = visibleRider ? traversalMountedPoseV246(visibleRider.visual.appearance, art, geometry, visibleRider.speed, visibleRider.distance,
+    const appearance = visibleRider ? visibleRider.visual.inspectionHideEquipmentV260
+      ? traversalInspectionAppearanceV260(visibleRider.visual.appearance) : visibleRider.visual.appearance : null;
+    const morphology = appearance ? hunterWorldMorphologyV1(appearance) : null;
+    const pose = visibleRider ? traversalMountedPoseV246(appearance!, art, geometry, visibleRider.speed, visibleRider.distance,
       visibleRider.reducedMotion, morphology!.heightScale, morphology!.widthScale) : null;
-    drawGroundShadow(g, p, 36 * zoom);
+    const footplatesPose = utilityFootplatesReady && pose ? utilityFootplatePoseV262(utilityFootplates!, geometry, pose.contacts) : null;
+    if (footplatesPose?.moved && g.canvas?.dataset) g.canvas.dataset.utilityFootplatesV262 = 'articulated-source-pieces';
+    if (!flightPresentation?.airborne) drawGroundShadow(g, p, 36 * zoom);
     let selected = 0, ready = 0;
     const tracePolygon = (polygon: readonly Vec[]) => polygon.forEach((point, index) => {
       const world = geometry.point(point);
@@ -700,6 +742,7 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
     };
     if (occupantLayers?.farPass !== 'after-transport') drawRider('far');
     const drawTransport = () => {
+      if (footplatesPose?.moved) { drawUtilityFootplateBaseV262(g, nativeTransport!, utilityFloor!, footplatesPose); return; }
       g.save(); g.translate(p.x, p.y);
       if (art.mode === 'overhead') { g.scale(geometry.zoom, geometry.zoom * .8); g.rotate(geometry.rotation);
         g.drawImage(transport, -geometry.width / 2, -geometry.height / 2, geometry.width, geometry.height); }
@@ -707,16 +750,25 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
         g.drawImage(transport, -geometry.width / 2, -geometry.height * (1 - (art.footY ?? 0)), geometry.width, geometry.height); }
       g.restore();
     };
+    const drawFootplates = (pass: 'far' | 'far-rim' | 'near' | 'near-rim') => {
+      if (footplatesPose?.moved) drawUtilityFootplatePassV262(g, nativeTransport!, utilityActuator!, footplatesPose, pass);
+    };
     drawTransport();
+    drawFootplates('far');
     if (occupantLayers?.farPass === 'after-transport') drawRider('far');
+    drawFootplates('far-rim');
+    drawFootplates('near');
     drawRider('near');
     if (pose && art.foreground?.length) {
       // Reuse the exact source pixels for the near saddle rim, foot straps or
       // control pedestal. These surfaces occlude the pilot before the hands.
       g.save(); g.beginPath();
-      for (const polygon of art.foreground) tracePolygon(polygon);
+      art.foreground.forEach((polygon, index) => {
+        if (!footplatesPose?.moved || utilityFootplates!.retainedForegroundIndices.includes(index)) tracePolygon(polygon);
+      });
       g.clip(); drawTransport(); g.restore();
     }
+    drawFootplates('near-rim');
     if (pose && (art.mode === 'overhead' || art.calibration === 'profile-sockets')) {
       // The sprite is projected on the ground; these short links connect its
       // authored supports to the rider's elevated grip and fitted stirrups.
@@ -724,6 +776,7 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
       g.save(); g.strokeStyle = mode === 'mount' ? '#725542' : '#a9aaa0'; g.lineWidth = Math.max(.8, 1.25 * zoom);
       clipInterior();
       for (const [sockets, contacts] of [[art.hands, ['handFront', 'handBack']], [art.feet, ['footFront', 'footBack']]] as const) {
+        if (footplatesPose?.moved && contacts[0] === 'footFront') continue;
         sockets?.forEach((socket, index) => {
           const anchor = geometry.point(socket), contact = pose.contacts[contacts[index]];
           g.beginPath(); g.moveTo(anchor.x, anchor.y); g.lineTo(contact.x, contact.y); g.stroke();
@@ -1031,9 +1084,33 @@ function paintMap(g: CanvasRenderingContext2D, b: Bounds, s: OpenWorldStateV225,
 
 export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: OpenWorldStateV225, options: TraversalViewV231 = {}) {
   const g = canvas?.getContext('2d'); if (!canvas || !g) return;
+  const canopyPresentation = s.modelId === 'canopy_glider' ? stepCanopyGliderPresentationV260(canopyPresentationsV260.get(canvas),
+    { modelId: s.modelId, mounted: s.mode === 'vehicle', tick: s.tick, reducedMotion: options.reducedMotion }) : undefined;
+  if (canopyPresentation) canopyPresentationsV260.set(canvas, canopyPresentation);
+  else canopyPresentationsV260.delete(canvas);
+  canvas.dataset.canopyGliderProgressV260 = canopyPresentation ? String(canopyPresentation.progress) : '';
+  canvas.dataset.canopyGliderStateV260 = canopyPresentation
+    ? canopyPresentation.progress === 1 ? 'deployed' : canopyPresentation.progress === 0 ? 'folded'
+      : canopyPresentation.mounted ? 'deploying' : 'folding' : '';
   const visual = options.playerVisualV246;
+  const carriedCanopy = canopyIsCarriedV262(s);
+  canvas.dataset.canopyPossessionV262 = s.canopyCarryVersion === 262
+    ? carriedCanopy ? 'carried' : s.mobilityV238?.parked ? 'parked' : 'ridden' : '';
+  canvas.dataset.canopyCarryGestureV262 = s.canopyCarryV262?.gesture?.kind ?? '';
+  canvas.dataset.canopyFlightV262 = s.canopyFlightV262?.phase ?? '';
+  canvas.dataset.canopyFlightHeightV262 = canopyGroundClearanceV262(s).toFixed(3);
+  canvas.dataset.canopyCarrySourceV262 = '';
+  canvas.dataset.canopyCarryContactErrorV262 = '';
+  canvas.dataset.canopyCompactSourceV263 = '';
+  canvas.dataset.canopyCompactProgressV263 = '';
+  canvas.dataset.canopyCarryPresentationV264 = '';
+  canvas.dataset.canopyDorsalLiftV264 = '';
+  canvas.dataset.canopyCompactGroundClearanceV264 = '';
   canvas.dataset.modularPlayerV246 = visual ? visual.appearance.userVariant?.variantId ?? visual.appearance.bodyMorphId : 'legacy';
-  const pilotVisibility = s.mode === 'foot' ? 'on-foot' : traversalTransportPilotVisibilityV252(s.modelId, s.mode);
+  const utilityStation = s.mode === 'vehicle' ? traversalUtilityStationV261(s.modelId, s.mode) : null;
+  const utilityReady = traversalUtilityImageReadyV261(utilityStation, utilityStation ? sprite(utilityStation.art.src) : null);
+  canvas.dataset.utilityStationV261 = '';
+  const pilotVisibility = s.mode === 'foot' ? 'on-foot' : utilityReady ? 'visible' : traversalTransportPilotVisibilityV252(s.modelId, s.mode);
   canvas.dataset.riderVisibilityV252 = pilotVisibility;
   canvas.dataset.mountedRiderV246 = String(!!visual && s.mode !== 'foot' && pilotVisibility === 'visible');
   const report = (selected: number, ready: number, error = 0, calibration = 'ground') => {
@@ -1042,10 +1119,49 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   };
   report(0, 0, 0, 'loading');
   const drawPlayer = (context: CanvasRenderingContext2D, p: Vec, zoom: number) => {
-    if (s.mode !== 'foot') return drawTransportPoseV238(context, p, s.mode, s.modelId, s.heading, zoom,
-      visual ? { visual, speed: s.speed, distance: s.distance, reducedMotion: options.reducedMotion, report } : undefined);
-    if (!visual) return drawHunter(context, p, s.heading, s.distance, s.speed, s.tick, zoom);
+    if (s.mode !== 'foot') {
+      const airborne = canopyAirborneV262(s);
+      context.save();
+      if (airborne) { context.translate(p.x, p.y); context.rotate((s.canopyFlightV262?.bank ?? 0) * .35); context.translate(-p.x, -p.y); }
+      const result = drawTransportPoseV238(context, p, s.mode, s.modelId, s.heading, zoom,
+        visual ? { visual, speed: s.speed, distance: s.distance, reducedMotion: options.reducedMotion, report } : undefined, canopyPresentation, { airborne });
+      context.restore(); return result;
+    }
+    if (!visual) {
+      drawHunter(context, p, s.heading, s.distance, s.speed, s.tick, zoom);
+      if (carriedCanopy) { label(context, 'Canopy porté · anatomie indisponible', { x: p.x, y: p.y - 85 * zoom }, 11 * zoom, '#ead7ab');
+        canvas.dataset.canopyCarrySourceV262 = 'missing-anatomy'; }
+      return;
+    }
     drawGroundShadow(context, p, 16 * zoom);
+    if (carriedCanopy && s.canopyCarryV262) {
+      const ground = s.canopyCarryV262.gesture?.ground;
+      const groundPoint = ground ? { x: p.x + (ground.x - s.x) * zoom,
+        y: p.y + (ground.y - s.y) * zoom * .8 - (sampleRoadTerrainV237(ground).elevation - sampleRoadTerrainV237(s).elevation) * zoom * .6 } : p;
+      const motion = { ...p, heading: s.heading, speed: s.speed,
+        distance: s.distance, tick: s.tick, zoom, reducedMotion: options.reducedMotion };
+      const result: ReturnType<typeof drawCanopyCarriedV262> & { compact?: boolean; compactProgress?: number;
+        carryPresentationVersion?: number; dorsalLift?: number; compactGroundClearance?: number | null } = s.canopyFlightVersion === 264
+        ? drawCanopyCarriedV264(context, visual, motion, s.canopyCarryV262, groundPoint,
+          sprite(CANOPY_WING_RIG_V261.source), sprite(CANOPY_COMPACT_RIG_V263.auxiliary))
+        : s.canopyFlightVersion === 263 ? drawCanopyCarriedV263(context, visual, motion, s.canopyCarryV262, groundPoint,
+          sprite(CANOPY_WING_RIG_V261.source), sprite(CANOPY_COMPACT_RIG_V263.auxiliary))
+        : drawCanopyCarriedV262(context, visual, motion, s.canopyCarryV262, groundPoint, sprite(CANOPY_WING_RIG_V261.source));
+      canvas.dataset.canopyCarrySourceV262 = result.sourceReady ? 'original-harness' : 'missing-source';
+      canvas.dataset.canopyCarryContactErrorV262 = result.contactError.toFixed(4);
+      if ('compact' in result) {
+        canvas.dataset.canopyCompactSourceV263 = result.compact ? 'native-articulated-pack' : 'legacy-complete-fallback';
+        canvas.dataset.canopyCompactProgressV263 = String(result.compactProgress);
+      }
+      if (s.canopyFlightVersion === 264) {
+        canvas.dataset.canopyCarryPresentationV264 = String(result.carryPresentationVersion);
+        canvas.dataset.canopyDorsalLiftV264 = String(result.dorsalLift);
+        canvas.dataset.canopyCompactGroundClearanceV264 = result.compactGroundClearance?.toFixed(4) ?? '';
+      }
+      const carryCalibration = s.canopyFlightVersion === 264 ? `canopy-carry-v${result.carryPresentationVersion}`
+        : s.canopyFlightVersion === 263 ? 'canopy-carry-v263' : 'canopy-carry-v262';
+      report(result.selected, result.ready, result.contactError, carryCalibration); return;
+    }
     const result = drawTraversalFootHunterV246(context, visual, { ...p, heading: s.heading, speed: s.speed,
       distance: s.distance, tick: s.tick, zoom, reducedMotion: options.reducedMotion }); report(result.selected, result.ready);
   };
@@ -1064,7 +1180,7 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
             const p = project(parked), approach = project(parked.approach), nearby = Math.hypot(s.x - parked.approach.x, s.y - parked.approach.y) < 280;
             context.save(); context.strokeStyle = '#86ddd0aa'; context.lineWidth = 1.5 * zoom;
             context.beginPath(); context.ellipse(p.x, p.y, 52 * zoom, 25 * zoom, 0, 0, Math.PI * 2); context.stroke();
-            parkedArt = drawTransportPoseV238(context, p, s.isMount ? 'mount' : 'vehicle', s.modelId, parked.heading, zoom);
+            parkedArt = drawTransportPoseV238(context, p, s.isMount ? 'mount' : 'vehicle', s.modelId, parked.heading, zoom, undefined, canopyPresentation);
             if (nearby) {
               context.strokeStyle = mobilityAction?.available ? '#a7ead1' : '#d8b27f'; context.setLineDash([4 * zoom, 5 * zoom]);
               context.beginPath(); context.ellipse(approach.x, approach.y, 22 * zoom, 10 * zoom, 0, 0, Math.PI * 2); context.stroke(); context.setLineDash([]);
@@ -1392,7 +1508,14 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     g.strokeStyle = '#86ddd0aa'; g.lineWidth = 1.5 * zoom; g.beginPath();
     g.ellipse(p.x, p.y, 52 * zoom, 25 * zoom, 0, 0, Math.PI * 2); g.stroke();
     // Both the position and heading come from the parked snapshot, never the walking actor.
-    parkedArt = drawTransportPoseV238(g, p, s.isMount ? 'mount' : 'vehicle', s.modelId, parked.heading, zoom);
+    parkedArt = drawTransportPoseV238(g, p, s.isMount ? 'mount' : 'vehicle', s.modelId, parked.heading, zoom, undefined, canopyPresentation);
+    if (s.canopyCarryVersion === 262 && nearby) {
+      const pickup = canopyPickupPointV262(parked), handPoint = project(pickup, z(pickup));
+      g.strokeStyle = '#e5c494'; g.lineWidth = 1.8 * zoom; g.beginPath();
+      g.ellipse(handPoint.x, handPoint.y, 12 * zoom, 6 * zoom, 0, 0, Math.PI * 2); g.stroke();
+      label(g, Math.cos(parked.heading) >= 0 ? 'Portage →' : '← Portage',
+        { x: handPoint.x, y: handPoint.y + 21 * zoom }, 11 * zoom, '#e5c494');
+    }
     if (nearby || recoveringTransport) {
       const boarding = project(approach, z(approach));
       g.strokeStyle = mobilityAction?.available ? '#a7ead1' : '#d8b27f'; g.lineWidth = 1.5 * zoom;
@@ -1405,9 +1528,27 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     }
     g.restore();
   });
+  if (s.canopyFlightVersion === 262 || s.canopyFlightVersion === 263 || s.canopyFlightVersion === 264) for (const site of canopyLaunchSitesV262()) {
+    if (!inBounds(site, bounds, 160)) continue;
+    const p = project(site, site.elevation), end = project({ x: site.x + Math.cos(site.heading) * 55, y: site.y + Math.sin(site.heading) * 55 }, site.elevation);
+    g.save(); g.strokeStyle = '#b7eee0'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 22 * zoom, 11 * zoom, 0, 0, Math.PI * 2); g.moveTo(p.x, p.y); g.lineTo(end.x, end.y); g.stroke();
+    const arrowAngle = Math.atan2(end.y - p.y, end.x - p.x); g.beginPath(); g.moveTo(end.x - Math.cos(arrowAngle - .5) * 12 * zoom, end.y - Math.sin(arrowAngle - .5) * 12 * zoom); g.lineTo(end.x, end.y); g.lineTo(end.x - Math.cos(arrowAngle + .5) * 12 * zoom, end.y - Math.sin(arrowAngle + .5) * 12 * zoom); g.stroke();
+    label(g, 'Lancement · oriente le harnais vers la flèche', { x: p.x, y: p.y - 28 * zoom }, 11 * zoom, '#d9fff0');
+    const wind = project(site.current, z(site.current));
+    g.strokeStyle = '#b7eee077'; g.setLineDash([6 * zoom, 9 * zoom]); g.beginPath();
+    g.ellipse(wind.x, wind.y, site.current.radius * zoom, site.current.radius * zoom * .8, 0, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+    for (let lane = -1; lane <= 1; lane++) {
+      const rise = options.reducedMotion ? 18 : (s.tick * .4 + (lane + 1) * 13) % 40;
+      const x = wind.x + lane * 24 * zoom, y = wind.y - rise * zoom;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 18 * zoom); g.lineTo(x - 5 * zoom, y - 12 * zoom); g.moveTo(x, y - 18 * zoom); g.lineTo(x + 5 * zoom, y - 12 * zoom); g.stroke();
+    }
+    label(g, 'Courant ascendant', { x: wind.x, y: wind.y - 65 * zoom }, 11 * zoom, '#b7eee0'); g.restore();
+  }
   enqueue(s, () => {
-    const p = project(s, altitude);
-    g.strokeStyle = '#f0deb477'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(p.x, p.y, 25 * zoom, 12 * zoom, 0, 0, Math.PI * 2); g.stroke();
+    const airborne = canopyAirborneV262(s), groundPoint = project(s, altitude);
+    const p = project(s, airborne ? s.canopyFlightV262!.altitude : altitude);
+    if (airborne) { g.save(); g.globalAlpha *= Math.max(.18, .7 - canopyGroundClearanceV262(s) / 600); drawGroundShadow(g, groundPoint, 38 * zoom); g.restore(); }
+    g.strokeStyle = '#f0deb477'; g.lineWidth = 2 * zoom; g.beginPath(); g.ellipse(groundPoint.x, groundPoint.y, 25 * zoom, 12 * zoom, 0, 0, Math.PI * 2); g.stroke();
     drawPlayer(g, p, zoom);
   });
   actors.sort((a, b) => a.depth - b.depth); for (const actor of actors) actor.draw();

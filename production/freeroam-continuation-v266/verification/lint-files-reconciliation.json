@@ -1,0 +1,27 @@
+{
+  "version": 266,
+  "recordedAtUtc": "2026-12-11T08:46:41.874197+00:00",
+  "status": "PASS",
+  "previous": {
+    "path": "production/freeroam-continuation-v266/verification/lint-files-before-consolidation.json",
+    "sha256": "cb0ef4fe575acac1a78cdae9a0c56739ec8eae38adb43244d92d9b27a51a3129",
+    "bytes": 715,
+    "files": 15
+  },
+  "current": {
+    "path": "production/freeroam-continuation-v266/verification/lint-files.json",
+    "sha256": "aa99b93e550fd0f46ddf22e358544b398872fd0741e18419da1868e10a5264e3",
+    "bytes": 807,
+    "files": 17
+  },
+  "addedPaths": [
+    "scripts/qa-canopy-navigation-v266.mjs",
+    "tests/hunter-native-hand-clip-v259.test.mjs"
+  ],
+  "removedPaths": [],
+  "authoritativeCoverage": {
+    "path": "production/freeroam-continuation-v266/verification/eslint/consolidated-report.json",
+    "sha256": "ee3175c69c1be4239142a217ad1e5ebc4e87a528669cad79d806598b7563ca46",
+    "bytes": 9682
+  }
+}

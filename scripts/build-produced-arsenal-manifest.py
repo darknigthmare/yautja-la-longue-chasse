@@ -865,8 +865,25 @@ def include_phg_arsenal_v275(result, root=ROOT):
 def build_runtime_catalogue(inventory, assets, root=ROOT):
     variants = include_user_variant_arsenal(build(inventory, assets), root)
     models = include_explicit_view_models_v251(variants, root)
-    return include_phg_arsenal_v275(include_hunt_support_arsenal(
-        include_modular_weapon_arsenal(models, root), root), root)
+    return include_muzzle_calibration_v258(include_phg_arsenal_v275(include_hunt_support_arsenal(
+        include_modular_weapon_arsenal(models, root), root), root), root)
+
+
+def include_muzzle_calibration_v258(result, root=ROOT):
+    """One measured mouth, without replacing an image or its historical mount."""
+    spec = json.loads((root / "app/game/data/hunterMuzzleFlashV258.json").read_text())
+    records = [item for item in result["assets"] if item["id"] == spec["barrel"]["assetId"]]
+    if len(records) != 1 or records[0]["sha256"] != spec["barrel"]["sha256"]:
+        raise ValueError("Missing or substituted Jungle muzzle source V258")
+    image = records[0]
+    muzzle = spec["barrel"]["muzzle"]
+    if any(not isinstance(muzzle.get(k), (int, float)) or not math.isfinite(muzzle[k]) or
+           not 0 <= muzzle[k] < image[dimension] for k, dimension in (("x", "width"), ("y", "height"))):
+        raise ValueError("Invalid Jungle muzzle point V258")
+    if image.get("muzzle") not in (None, muzzle):
+        raise ValueError("Conflicting Jungle muzzle point V258")
+    return {**result, "assets": [{**item, "muzzle": muzzle} if item["id"] == image["id"] else item
+                                for item in result["assets"]]}
 
 
 def hunt_support_receipt(result):

@@ -1,0 +1,3 @@
+✔ native utility surfaces retain their master identity while new floor and mechanism sources remain explicit (178.648924ms)
+✔ all auxiliary pieces must be complete before a native footprint can change (0.585798ms)
+{"matrix":"starting-utility","model":"trophy_thief_sled","completedConfigurations":0}

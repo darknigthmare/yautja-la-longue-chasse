@@ -1,0 +1,14 @@
+Command: node --experimental-strip-types --test --test-concurrency=1 --test-name-pattern="renderer|previous stations|missing stations" tests/homeworld-traversal-profiles-v253.test.mjs tests/homeworld-traversal-supports-v258.test.mjs
+
+✔ actual renderer clips all occupant passes, restores state and puts glass patches after hands (7.335ms)
+✔ previous stations preserve their pass order and closed cabins still have no exterior rider (0.483995ms)
+✔ real renderer draws the passenger before restraints and links each adjusted foot to its unchanged source socket (4.432461ms)
+✔ missing stations do not paint a fictitious driver in the cargo cage or workshop (0.478417ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3603.992804

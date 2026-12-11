@@ -1,0 +1,18 @@
+{
+  "version": 266,
+  "status": "PASS",
+  "checks": [
+    "V266 one native payment repairs and recharges only the selected owned chassis",
+    "V266 charges only missing work, preserves separate services and never maintains a mount",
+    "V266 refuses stale cost components, serials, revisions, owners and unaffordable work without any partial result",
+    "V266 handles the existing restored V23 serial without repairing the historical bike or its carrier",
+    "V266 paid gestures accept only the complete native receipt and never change their accepted quote",
+    "V266 save/load preserves one paid complete service and legacy saves require no new field",
+    "V266 a storage failure keeps the original resources, then retries one complete service",
+    "V266 an uncertain acknowledgement reconciles the already written full service without another debit",
+    "V266 a newer stored campaign is retained when an old maintenance quote reaches the writer"
+  ],
+  "fixtureScope": "Native purchases plus explicitly seeded pre-existing damage; the V23 terminal course fixture does not establish a newly played haul.",
+  "receipt": "production/freeroam-continuation-v266/utility/attempts/2026-12-11T08-28-12+00-00-unit/report.json",
+  "command": "node --experimental-strip-types --test tests/homeworld-utility-maintenance-v266.test.mjs"
+}

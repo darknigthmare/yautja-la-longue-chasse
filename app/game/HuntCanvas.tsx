@@ -1,4 +1,6 @@
 "use client";
+import { producedArsenalWristOwnerV264 } from "./hunterClanLeaderTentacleV264";
+import { clanLeaderShoulderMountV265 } from "./hunterClanLeaderTentacleV265";
 import { createBadBloodNativeHuntV3, nativePredationAppearanceV3, nativePredationTargetV3,
   type NativePredationTargetIdV3, type NativePredationStrikeV3, type NativePredationPersistenceV3,
   type NativePredationResultV3 } from "./systems/badBloodNativeV3";
@@ -32,6 +34,15 @@ import { modularWeaponKit, solveModularWeapon, type ModularWeaponPose } from "./
 import { modularWeaponMeleePose } from "./systems/modularWeaponMeleePose";
 import { feralBackpackAssetsV253, feralBackpackSelectedV253, feralBackpackV253,
   drawFeralBackpackLayerV253 } from "./hunterFeralBackpackV253";
+import { feralMedicompAssetsV258, FERAL_MEDICOMP_V258, drawFeralMedicompV258 } from "./feralMedicompV258";
+import { hunterOfficialEquipmentAssetsV258, hunterOfficialEquipmentLayersV258,
+  drawHunterOfficialEquipmentLayerV258, type OfficialEquipmentImageV258 } from "./hunterOfficialEquipmentV258";
+import { hunterLasershotHandV258, hunterLasershotVisualV258, hunterLasershotRegistrationV258,
+  hunterLasershotImagesReadyV258 } from "./hunterOfficialEquipmentArsenalV258";
+import { readyOfficialEquipmentLayersV258, hunterWristComputerBlockedV258 } from "./hunterEquipmentReadinessV258";
+import { hunterKneeGuardAssetsV259, hunterKneeGuardLayersV259 } from "./hunterKneeGuardsV259";
+import { recordHunterMuzzleFlashV258, hunterMuzzleFlashSampleV258, hunterEffectIsMuzzleV258,
+  drawHunterMuzzleFlashV258 } from "./hunterMuzzleFlashV258";
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
   userHunterVariantParts } from "./userHunterVariants";
 import { producedArsenalColorPiece, producedArsenalZoneColors } from "./hunterEquipmentColors";
@@ -1110,8 +1121,8 @@ function selectedHandWeapon(
 function producedArsenalRuntimeVisuals(
   appearance: HunterAppearance,
   loadout: Loadout,
-): readonly ProducedArsenalAsset[] {
-  const visuals = new Map<string, ProducedArsenalAsset>();
+): readonly (ProducedArsenalAsset | OfficialEquipmentImageV258)[] {
+  const visuals = new Map<string, ProducedArsenalAsset | OfficialEquipmentImageV258>();
   for (const equipmentId of [...loadout.weaponIds, ...loadout.gearIds]) {
     const entry = selectedProducedArsenal(appearance, equipmentId);
     for (const visual of entry?.visuals ?? []) {
@@ -1124,6 +1135,9 @@ function producedArsenalRuntimeVisuals(
   }
   for (const visual of goldenAngelScabbardAssetsV252(appearance, loadout.weaponIds)) visuals.set(visual.id, visual);
   for (const visual of feralBackpackAssetsV253(appearance)) visuals.set(visual.id, visual);
+  for (const visual of feralMedicompAssetsV258(appearance)) visuals.set(visual.id, visual);
+  for (const visual of hunterOfficialEquipmentAssetsV258(appearance)) visuals.set(visual.id, visual);
+  for (const visual of hunterKneeGuardAssetsV259(appearance)) visuals.set(visual.id, visual);
   return [...visuals.values()];
 }
 
@@ -1162,10 +1176,23 @@ function queueUserHunterVariantRuntime(
   }
 }
 
-/** Use one appearance for rendering and shot anchors when a source fails to load. The saved choice stays untouched. */
-function hunterAppearanceForLoadedVariant(appearance: HunterAppearance, bank: AssetBank): HunterAppearance {
+/** Fallback requires the pieces actually displayed. A successfully replaced plate
+ * or hand is not an extra dependency on an invisible source from the old outfit. */
+function requiredUserHunterPartsV258(appearance: HunterAppearance, bank: AssetBank, loadout?: Loadout) {
   const replacesBackpack = feralBackpackSelectedV253(appearance);
   const parts = userHunterVariantParts(appearance).filter(part => !replacesBackpack || part.slot !== "backpack");
+  if (!loadout) return parts;
+  const frame = retargetUserHunterRigFrame(appearance, HUNTER_BIND_FRAME);
+  const equipment = readyHuntOfficialEquipmentV258(appearance, frame, { player: { gauntletOpen: 0 } }, loadout, bank, true);
+  const replaced = new Set(equipment.flatMap(layer => layer.replacesUserSlots));
+  if (huntLasershotHandReadyV258(appearance, loadout, bank))
+    for (const slot of ["hand-back", "glove-back", "gauntlet-back"]) replaced.add(slot);
+  return parts.filter(part => !replaced.has(part.slot));
+}
+
+/** Use one appearance for rendering and shot anchors when a source fails to load. The saved choice stays untouched. */
+function hunterAppearanceForLoadedVariant(appearance: HunterAppearance, bank: AssetBank, loadout?: Loadout): HunterAppearance {
+  const parts = requiredUserHunterPartsV258(appearance, bank, loadout);
   if (!parts.length || parts.every(part => bank.hunterUserVariants[part.id])) return appearance;
   const fallback = { ...appearance };
   delete fallback.userVariant;
@@ -1228,6 +1255,7 @@ interface AssetBank {
   hunterGauntlet: Record<HunterGauntletAssetId, HTMLImageElement | null>;
   hunterWristblades: Record<HunterWristbladeAssetId, HTMLImageElement | null>;
   hunterWeapons: Record<HunterWeaponVisualId, HTMLImageElement | null>;
+  hunterGauntletVariantId?: string;
   hunterProducedArsenal: Partial<Record<string, HTMLImageElement | null>>;
   hunterUserVariants: Partial<Record<string, HTMLImageElement | null>>;
   hunterGear: Record<GearId, HTMLImageElement | null>;
@@ -5969,6 +5997,13 @@ function drawProducedHunterArsenal(
 ): boolean {
   const image = assets.hunterProducedArsenal[visual.id] ?? null;
   if (!image) return false;
+  if (hunterLasershotVisualV258(visual)) {
+    if (!hunterLasershotImagesReadyV258(visual, src => src === visual.src ? image : assets.hunterProducedArsenal[src])) return false;
+    const registration = hunterLasershotRegistrationV258(visual, frame);
+    if (!registration) return false;
+    boneId = "handBack";
+    options = { ...options, registration, alpha: 1 };
+  }
   const painted = options.appearance && producedArsenalColorPiece(visual)
     ? nativeHunterColorCanvasSource(image, { channel: "armor", chromatics: options.appearance.chromaticsV113,
         colors: producedArsenalZoneColors(options.appearance, visual) }) : null;
@@ -6091,7 +6126,7 @@ function drawHunterProjectilePayloadV276(
     context.lineTo(projectile.x, projectile.y); context.stroke();
     context.globalAlpha = 1;
   }
-  const effect = entry?.visuals.find(visual => visual.role === "effect");
+  const effect = entry?.visuals.find(visual => visual.role === "effect" && !hunterEffectIsMuzzleV258(visual.id));
   const thrown = weaponId === "combistick" || weaponId === "smart-disc" ||
     weaponId === "shuriken" || weaponId === "grappling-hook" || projectile.weaponModelId === "gladiator-trident-phg";
   const visual = effect ?? entry?.visuals.find(v=>v.role==='projectile') ?? (weaponId && thrown ? producedArsenalVisualFor(appearance, weaponId) : null);
@@ -6345,21 +6380,22 @@ function drawHunterHandWeapon(
   const produced = appearance ? producedArsenalVisualFor(appearance, weaponId,
     compact ? weaponId === "whip" ? "coiled" : "folded" : "default") : null;
   if (produced) {
+    const shoulderTentacle = clanLeaderShoulderMountV265(appearance ?? {}, produced, frame);
     const shoulder=produced.registration.anchor==='shoulder-cannon';
     const wrist=produced.registration.anchor==='wrist-gauntlet';
-    const bone=shoulder?'casterCannon':wrist?'armFrontLower':'handFront';
+    const bone=shoulderTentacle?.renderBone ?? (shoulder?'casterCannon':wrist?producedArsenalWristOwnerV264(produced):'handFront');
     const thrownOut = weaponProjectileInFlight && weaponId === "smart-disc" || handAmmo === 0 &&
       (weaponId === "combistick" || weaponId === "shuriken" || weaponId === "grappling-hook" ||
         handProfile.thrownAmmoCapacity !== null);
     if (!thrownOut || shoulder) {
-      const registration = wrist && produced.muzzle
-        ? producedArsenalWristCannonRegistration(produced, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontLower"),
+      const registration = shoulderTentacle?.registration ?? (wrist && produced.muzzle
+        ? producedArsenalWristCannonRegistration(produced, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, bone),
           appearance?.userVariant && normalizeUserHunterVariant(appearance.userVariant) ? "classic" : appearance?.bodyMorphId ?? "classic",
           loadout.weaponIds[state.player.activeWeaponSlot] === weaponId ? wristCannonAimAngle(state) : undefined)
         : !shoulder&&!wrist&&(hunterWeaponUsesHandAim(weaponId) || handProfile.rangedPrimary) && state.player.aiming
         ? producedArsenalAimRegistration(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "handFront"),
             state.player.aimAngle, produced.registration.rigPivot)
-        : undefined;
+        : undefined);
       const meleeProfile = state.player.melee.profile;
       const attacksThisModel = meleeProfile?.weaponId === weaponId &&
         (!meleeProfile.modelId || meleeProfile.modelId === modularWeaponKit(produced.id)?.modelId);
@@ -6775,6 +6811,23 @@ function drawNativePredationTargetV3(context: CanvasRenderingContext2D, state: G
   context.restore();
 }
 
+/** Equipment is visible only once its complete source assembly has decoded. */
+function readyHuntOfficialEquipmentV258(appearance: HunterAppearance, frame: HunterRigFrame, state: { player: Pick<PlayerState, "gauntletOpen"> },
+  loadout: Loadout, assets: AssetBank, modularBody: boolean) {
+  return readyOfficialEquipmentLayersV258([...hunterOfficialEquipmentLayersV258(appearance, frame, {
+    gauntletVariantId: assets.hunterGauntletVariantId ?? "jungle-hunter", gauntletOpen: state.player.gauntletOpen,
+    blockGauntlet: hunterWristComputerBlockedV258(appearance, loadout.weaponIds),
+    modularBody,
+  }), ...hunterKneeGuardLayersV259(appearance, frame, { modularBody })], source => assets.hunterProducedArsenal[source.id]);
+}
+
+function huntLasershotHandReadyV258(appearance: HunterAppearance, loadout: Loadout, assets: AssetBank): boolean {
+  if (!loadout.weaponIds.includes("wristblades") || !hunterLasershotHandV258(selectedProducedArsenal(appearance, "wristblades"))) return false;
+  const visual = producedArsenalVisualFor(appearance, "wristblades");
+  return hunterLasershotImagesReadyV258(visual, src => visual?.src === src
+    ? assets.hunterProducedArsenal[visual.id] : assets.hunterProducedArsenal[src]);
+}
+
 /** Complete modular replacement, keeping the real equipped weapons and their existing combat transforms. */
 function drawUserHunterInHunt(
   context: CanvasRenderingContext2D,
@@ -6787,9 +6840,14 @@ function drawUserHunterInHunt(
   reducedMotion: boolean,
 ): boolean {
   const replacesBackpack = feralBackpackSelectedV253(appearance);
+  const equipmentFrame = retargetUserHunterRigFrame(appearance, frame);
+  const officialEquipment = readyHuntOfficialEquipmentV258(appearance, equipmentFrame, state, loadout, assets, true);
+  const replacedUserSlots = new Set(officialEquipment.flatMap(layer => layer.replacesUserSlots));
+  const replacesBackHand = huntLasershotHandReadyV258(appearance, loadout, assets);
   const producedCaster = loadout.weaponIds.includes("plasma-caster") ? producedArsenalVisualFor(appearance, "plasma-caster") : null;
   const renderedCasterEntry = producedCaster ? selectedProducedArsenal(appearance, "plasma-caster") : null;
-  const blades = loadout.weaponIds.includes("wristblades") ? producedArsenalVisualsFor(appearance, "wristblades") : [];
+  const blades = (loadout.weaponIds.includes("wristblades") ? producedArsenalVisualsFor(appearance, "wristblades") : [])
+    .filter(visual => !hunterLasershotVisualV258(visual) || replacesBackHand);
   const medicomp = sampleMedicompV270(state.player.medicompTreatment, { reducedMotion });
   const fieldWork = currentHuntFieldWorkV112(state, state.player, reducedMotion);
   const suspension = currentHuntSuspensionV271(state, state.player);
@@ -6799,9 +6857,11 @@ function drawUserHunterInHunt(
     .filter(layer => !blades.some(visual => modularWeaponKit(visual.id)?.includesHousing
       && layer.part.slot === (producedArsenalWristbladeBone(visual) === "armFrontLower" ? "gauntlet-front" : "gauntlet-back")))
     .filter(layer => !replacesBackpack || layer.part.slot !== "backpack")
+    .filter(layer => !replacedUserSlots.has(layer.part.slot))
+    .filter(layer => !replacesBackHand || layer.part.slot !== "hand-back" && layer.part.slot !== "glove-back")
     .filter(layer => !handsBusy || layer.part.slot !== "shield" && layer.part.slot !== "held-trophy");
   if (!layers.length || layers.some(layer => !assets.hunterUserVariants[layer.part.id])) return false;
-  frame = retargetUserHunterRigFrame(appearance, frame);
+  frame = equipmentFrame;
   const drawLayer = (layer: typeof layers[number]) => {
     const image = assets.hunterUserVariants[layer.part.id]!;
     markVisionImageImmutable(image);
@@ -6811,6 +6871,20 @@ function drawUserHunterInHunt(
   const events: { z: number; draw: () => void }[] = layers.map(layer => ({ z: layer.part.z,
     draw: () => drawLayer(layer) }));
   const add = (z: number, draw: () => void) => events.push({ z, draw });
+  const drawBackHand = () => {
+    if (replacesBackHand) for (const visual of blades.filter(visual => hunterLasershotVisualV258(visual)))
+      drawProducedArsenalLayer(context, assets, visual, frame, "handBack", { appearance,
+        modularPose: { deployment: clamp(state.player.bladeExtension, 0, 1) } });
+    else {
+      const hand = layers.find(layer => layer.part.slot === "hand-back");
+      if (hand) drawLayer(hand);
+    }
+  };
+  for (const layer of officialEquipment) add(layer.z, () => {
+    withHunterVisionPartV269(context, userHunterSlotVisionV269(layer.role === "chest" ? "chest"
+      : layer.role === "knee" ? layer.ownerBone === "legBackLower" ? "knee-back" : "knee-front" : "gauntlet-front"), () =>
+      drawHunterOfficialEquipmentLayerV258(context, layer, assets.hunterProducedArsenal[layer.visual.id]));
+  });
   const backpack = feralBackpackV253(appearance, frame);
   if (backpack) add(backpack.z,
     () => { withHunterVisionPartV269(context, userHunterSlotVisionV269("backpack"), () =>
@@ -6821,7 +6895,11 @@ function drawUserHunterInHunt(
   for (const layer of scabbard?.layers ?? []) add(layer.z,
     () => { drawGoldenAngelScabbardLayerV252(context, layer, assets.hunterProducedArsenal[layer.visual.id]); });
   if (!handsBusy && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
-    add(49, () => drawHunterHandWeapon(context, state, loadout, assets, frame, appearance));
+    add((selectedHandWeapon(loadout, player.activeWeaponSlot) === "whip"
+      ? clanLeaderShoulderMountV265(appearance, producedArsenalVisualFor(appearance, "whip"), frame)?.z : undefined)
+      ?? (selectedHandWeapon(loadout, player.activeWeaponSlot) === "whip"
+        && producedArsenalVisualFor(appearance, "whip")?.registration.wristSide === "right" ? 31 : 49),
+    () => drawHunterHandWeapon(context, state, loadout, assets, frame, appearance));
   add(53, () => drawHunterBeltLoadout(context, assets, frame, loadout, appearance));
   add(48, () => drawHunterWristCannon(context, state, loadout, assets, frame, appearance));
   add(48, () => drawHunterWeaponMechanisms(context, state, loadout, assets, frame, appearance));
@@ -6874,13 +6952,14 @@ function drawUserHunterInHunt(
   }
   if (!handsBusy && state.trophyCarried && state.trophyClaim) add(74, () => drawClaimedTrophyLayers(context, assets, frame, state.trophyClaim!, state));
   if (fieldWork) add(90, () => drawHuntFieldWorkV281(context, fieldWork, frame, { reducedMotion }));
-  if (medicomp) add(91, () => drawMedicompV270(context, medicomp, frame, { blood: !state.reducedGore, reducedMotion }));
+  if (medicomp) add(91, () => drawMedicompV270(context, medicomp, frame, { blood: !state.reducedGore, reducedMotion,
+    drawTool: (ctx, treatment, rig) => drawFeralMedicompV258(ctx, appearance, treatment, rig,
+      assets.hunterProducedArsenal[FERAL_MEDICOMP_V258.source.assetId]) }));
   context.save();
   context.globalAlpha = alpha;
   for (const event of events.sort((a, b) => a.z - b.z)) event.draw();
   if (medicomp && medicomp.settle > 0) {
-    const backHand = layers.find(layer => layer.part.slot === "hand-back");
-    if (backHand) drawLayer(backHand);
+    drawBackHand();
     if (medicomp.toolVisibility > 0) {
       const frontHand = layers.find(layer => layer.part.slot === "hand-front");
       if (frontHand) drawLayer(frontHand);
@@ -6897,16 +6976,22 @@ function drawUserHunterInHunt(
     withVisionSignature(context, { material: "metal", heat: .08, electrical: 0, predtech: 0 }, () =>
       drawHuntSuspensionV271(context, suspension, frame));
     for (const slot of ["hand-back", "hand-front"] as const) {
-      const hand = layers.find(layer => layer.part.slot === slot);
-      if (hand) drawLayer(hand);
+      if (slot === "hand-back") drawBackHand();
+      else {
+        const hand = layers.find(layer => layer.part.slot === slot);
+        if (hand) drawLayer(hand);
+      }
     }
   }
   if (carry) {
     withVisionSignature(context, { material: "metal", heat: .08, electrical: 0, predtech: 0 }, () =>
       drawHuntCarcassCarryV278(context, carry, frame));
     for (const slot of ["hand-back", "hand-front"] as const) {
-      const hand = layers.find(layer => layer.part.slot === slot);
-      if (hand) drawLayer(hand);
+      if (slot === "hand-back") drawBackHand();
+      else {
+        const hand = layers.find(layer => layer.part.slot === slot);
+        if (hand) drawLayer(hand);
+      }
     }
   }
   context.restore();
@@ -6945,7 +7030,23 @@ function drawHunterLayered(
     charge: weaponModelChargeRatio(activeWeaponId, state.player.weaponChargeSeconds,
       selectedProducedArsenal(appearance, activeWeaponId)?.id),
     energyLocked: state.energyWeaponsLocked, ...visionSignals,
-  }, () => drawHunterLayeredParts(context, state, loadout, appearance, assets, alpha, reducedMotion, heavyWearV146, performanceOwner));
+  }, () => {
+    drawHunterLayeredParts(context, state, loadout, appearance, assets, alpha, reducedMotion, heavyWearV146, performanceOwner);
+    const flash = hunterMuzzleFlashSampleV258(performanceOwner, state.elapsed, appearance, loadout.weaponIds,
+      state.phase !== "dead" && state.phase !== "finished");
+    if (flash) {
+      const rig = solvePlayerRigFrame(state, state.player, undefined, undefined, appearance, reducedMotion);
+      const muzzle = hunterWeaponProjectileOrigin(rig, "plasma-caster", state.player.aimAngle, appearance);
+      if (muzzle) {
+        context.save(); context.globalAlpha *= alpha;
+        const muzzleFrame = retargetUserHunterRigFrame(appearance, rig);
+        const cannon = relativeBoneMatrix(muzzleFrame, HUNTER_BIND_FRAME, "casterCannon");
+        drawHunterMuzzleFlashV258(context, flash, assets.hunterProducedArsenal[flash.visual.id], muzzle,
+          Math.atan2(cannon.b, cannon.a), Math.hypot(muzzleFrame.bones.root.a, muzzleFrame.bones.root.b), reducedMotion);
+        context.restore();
+      }
+    }
+  });
 }
 
 function hunterFaceIntentForPlayer(player: PlayerState): YautjaFaceIntentV269 {
@@ -6969,10 +7070,12 @@ function drawHunterLayeredParts(
   performanceOwner: object = state,
 ): void {
   const player = state.player;
+  const replacesBackHand = huntLasershotHandReadyV258(appearance, loadout, assets);
   const hasPlasmaCaster = loadout.weaponIds.includes("plasma-caster");
   const hasWristblades = loadout.weaponIds.includes("wristblades");
   const producedCaster = producedArsenalVisualFor(appearance, "plasma-caster");
-  const producedBlades = hasWristblades ? producedArsenalVisualsFor(appearance, "wristblades") : [];
+  const producedBlades = (hasWristblades ? producedArsenalVisualsFor(appearance, "wristblades") : [])
+    .filter(visual => !hunterLasershotVisualV258(visual) || replacesBackHand);
   const frontBlades = producedBlades.filter(visual => producedArsenalWristbladeBone(visual) === "armFrontLower");
   const backBlades = producedBlades.filter(visual => producedArsenalWristbladeBone(visual) === "armBackLower");
   const frontBladeHousing = frontBlades.some(visual => modularWeaponKit(visual.id)?.includesHousing);
@@ -6995,6 +7098,17 @@ function drawHunterLayeredParts(
     !!assets.flayedHumanV270,
   );
   if (drawUserHunterInHunt(context, state, loadout, appearance, assets, frame, alpha, reducedMotion)) return;
+  const officialEquipment = readyHuntOfficialEquipmentV258(appearance, frame, state, loadout, assets, false);
+  const replacedNativeSlots = new Set(officialEquipment.flatMap(layer => layer.replacesNativeSlots));
+  const drawOfficialEquipment = (section: "chest" | "gauntlet" | "knee-back" | "knee-front") => {
+    for (const layer of officialEquipment) {
+      const owner = layer.role === "knee" ? layer.ownerBone === "legBackLower" ? "knee-back" : "knee-front"
+        : layer.role === "chest" ? "chest" : "gauntlet";
+      if (owner !== section) continue;
+      withHunterVisionPartV269(context, userHunterSlotVisionV269(owner === "gauntlet" ? "gauntlet-front" : owner), () =>
+        drawHunterOfficialEquipmentLayerV258(context, layer, assets.hunterProducedArsenal[layer.visual.id]));
+    }
+  };
   const backpack = feralBackpackV253(appearance, frame);
   const fieldWork = currentHuntFieldWorkV112(state, player, reducedMotion);
   const medicomp = sampleMedicompV270(player.medicompTreatment, { reducedMotion });
@@ -7002,9 +7116,19 @@ function drawHunterLayeredParts(
   const carry = currentHuntCarcassCarryV278(state, player, !!assets.flayedHumanV270);
   const scabbard = goldenAngelScabbardV252(appearance, loadout.weaponIds, frame,
     { activeWeaponId: loadout.weaponIds[player.activeWeaponSlot], handsOccupied: !!(fieldWork || medicomp || suspension || carry) });
+  const shoulderTentacleV265 = selectedHandWeapon(loadout, player.activeWeaponSlot) === "whip"
+    ? clanLeaderShoulderMountV265(appearance, producedArsenalVisualFor(appearance, "whip"), frame) : null;
+  const handWeaponBehindV264 = selectedHandWeapon(loadout, player.activeWeaponSlot) === "whip"
+    && producedArsenalVisualFor(appearance, "whip")?.registration.wristSide === "right";
   const atomicBodyReady = HUNTER_BODY_PART_IDS.every(
-    (partId) => assets.hunterBodyParts[partId],
+    (partId) => replacesBackHand && partId === "hand-back" || assets.hunterBodyParts[partId],
   );
+  const drawBackHand = () => {
+    if (replacesBackHand) for (const visual of backBlades.filter(visual => hunterLasershotVisualV258(visual)))
+      drawProducedArsenalLayer(context, assets, visual, frame, "handBack", { appearance,
+        modularPose: { deployment: clamp(player.bladeExtension, 0, 1) } });
+    else if (atomicBodyReady) drawAtomicBodyPart(context, assets, frame, appearance, "hand-back");
+  };
   const missionWear = missionWearV146(state.damageTaken, player.maxHealth);
   const armorTint = [armorFilter(appearance), wearFilterV146(missionWear)]
     .filter(part => part && part !== "none").join(" ") || "none";
@@ -7093,21 +7217,25 @@ function drawHunterLayeredParts(
   }
 
   if (atomicBodyReady) {
-    for (const partId of HUNTER_BACK_PARTS) {
-      drawAtomicBodyPart(context, assets, frame, appearance, partId);
-    }
     // V145 far-side greave on the back shin (behind and around it), and the
     // wristblades on the BACK forearm: both stay behind the body core.
-    if (loadout.armorId !== "scout") {
-      for (const part of ["thigh-lower", "shin"] as const) {
-        const greave: RegisteredLayerOptions = {
-          filter: armorTint === "none" ? "brightness(.72)" : `${armorTint} brightness(.72)`, chromatics: { appearance, channel: "armor", piece: hunterFarGreaveColorPieceV178(appearance) },
-          wear: wearFor("shin"),
-          placement: platePlacement(part, "back"),
-        };
-        drawRegisteredLayer(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack, frame, "legBackLower", greave);
-        drawWrappedLayerV145(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack,
-          assets.hunterBodyParts["shin-back"], frame, "legBackLower", greave);
+    for (const partId of HUNTER_BACK_PARTS) {
+      if (replacesBackHand && partId === "hand-back") continue;
+      drawAtomicBodyPart(context, assets, frame, appearance, partId);
+      if (partId === "thigh-back") {
+        if (loadout.armorId !== "scout") {
+          for (const part of ["thigh-lower", "shin"] as const) {
+            const greave: RegisteredLayerOptions = {
+              filter: armorTint === "none" ? "brightness(.72)" : `${armorTint} brightness(.72)`, chromatics: { appearance, channel: "armor", piece: hunterFarGreaveColorPieceV178(appearance) },
+              wear: wearFor("shin"),
+              placement: platePlacement(part, "back"),
+            };
+            drawRegisteredLayer(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack, frame, "legBackLower", greave);
+            drawWrappedLayerV145(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack,
+              assets.hunterBodyParts["shin-back"], frame, "legBackLower", greave);
+          }
+        }
+        drawOfficialEquipment("knee-back");
       }
     }
     if (hasWristblades) {
@@ -7134,6 +7262,8 @@ function drawHunterLayeredParts(
           { registration: bladeFit, pieceTint: { appearance, piece: "wristblades" } });
       }
     }
+    if (handWeaponBehindV264 && !fieldWork && !medicomp && !suspension && !carry)
+      drawHunterHandWeapon(context, state, loadout, assets, frame, appearance);
     for (const partId of HUNTER_CORE_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
     }
@@ -7156,6 +7286,7 @@ function drawHunterLayeredParts(
       player.facing,
     );
   }
+  if (!atomicBodyReady) drawOfficialEquipment("knee-back");
 
   // Armure centrale attachée au bassin et au torse.
   drawRegisteredLayer(
@@ -7166,7 +7297,7 @@ function drawHunterLayeredParts(
     { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "belt" }, wear: wearFor("belt"),
       placement: platePlacement("belt") },
   );
-  drawRegisteredLayer(
+  if (!replacedNativeSlots.has("chest")) drawRegisteredLayer(
     context,
     assets.hunterArmor.chest,
     frame,
@@ -7174,6 +7305,7 @@ function drawHunterLayeredParts(
     { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "chest" }, decalZone:"armor", wear: wearFor("chest"),
       placement: platePlacement(hunterArmorPlate(appearance, "chest")) },
   );
+  drawOfficialEquipment("chest");
   drawHunterBeltLoadout(context, assets, frame, loadout, appearance);
 
   // V145 wrap, first pass: plates behind their limb (and behind the head for
@@ -7191,9 +7323,22 @@ function drawHunterLayeredParts(
     { image: assets.hunterArmor.shin, bone: "legFrontLower" as const, limb: "shin-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "shin" as const }, wear: wearFor("shin"),
       placement: platePlacement("shin") } },
   ];
+  const drawFrontLegEquipment = () => {
+    for (const plate of frontLegPlates)
+      drawWrappedLayerV145(context, plate.image, assets.hunterBodyParts[plate.limb], frame, plate.bone, plate.options);
+    if (loadout.armorId !== "scout" && !replacedNativeSlots.has("knee")) drawRegisteredLayer(
+      context, assets.hunterArmor.knee, frame, "legFrontLower",
+      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "knee" }, wear: wearFor("knee"),
+        placement: platePlacement("knee") },
+    );
+    drawOfficialEquipment("knee-front");
+  };
   drawRegisteredLayer(context, assets.hunterArmor.shoulder, frame, "armFrontUpper", shoulderPlate);
   for (const plate of frontLegPlates) drawRegisteredLayer(context, plate.image, frame, plate.bone, plate.options);
 
+  // The collar connector sits over the chest, below head/front limbs; one draw only.
+  if (shoulderTentacleV265 && !fieldWork && !medicomp && !suspension && !carry)
+    drawHunterHandWeapon(context, state, loadout, assets, frame, appearance);
   if (atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "head",
       player.maskOn && assets.hunterMask ? assets.hunterCoveredHead : null,
@@ -7201,12 +7346,14 @@ function drawHunterLayeredParts(
         now: state.elapsed, reduceMotion: reducedMotion, paused: state.paused, alive: state.phase !== "dead" }) : undefined);
     for (const partId of HUNTER_FRONT_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
+      if (partId === "shin-front") drawFrontLegEquipment();
     }
   }
+  if (!atomicBodyReady) drawFrontLegEquipment();
 
   // L'arme secondaire suit la main avant. La main est redessinée ensuite
   // pour que la poignée reste réellement prise dans les doigts.
-  if (!fieldWork && !medicomp && !suspension && !carry && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
+  if (!shoulderTentacleV265 && (!handWeaponBehindV264 || !atomicBodyReady) && !fieldWork && !medicomp && !suspension && !carry && !(loadout.weaponIds[player.activeWeaponSlot] === "sword" && scabbard?.suppressHandWeapon))
     drawHunterHandWeapon(context, state, loadout, assets, frame, appearance);
   if (atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "hand-front");
@@ -7242,17 +7389,6 @@ function drawHunterLayeredParts(
       { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "bracer" }, wear: wearFor("bracer"),
         placement: platePlacement("bracer") },
     );
-    for (const plate of frontLegPlates) {
-      drawWrappedLayerV145(context, plate.image, assets.hunterBodyParts[plate.limb], frame, plate.bone, plate.options);
-    }
-    drawRegisteredLayer(
-      context,
-      assets.hunterArmor.knee,
-      frame,
-      "legFrontLower",
-      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "knee" }, wear: wearFor("knee"),
-        placement: platePlacement("knee") },
-    );
   }
 
   // Gantelet (V145) : l'ordinateur passe sur l'avant-bras AVANT, les lames
@@ -7266,7 +7402,7 @@ function drawHunterLayeredParts(
       pieceTint: registered ? undefined : { appearance, piece: "gauntlet" },
     };
   };
-  if (!loadout.weaponIds.includes("wrist-gauntlet") && !loadout.weaponIds.includes("wrist-shield") && !frontBladeHousing) {
+  if (!replacedNativeSlots.has("gauntlet-base") && !loadout.weaponIds.includes("wrist-gauntlet") && !loadout.weaponIds.includes("wrist-shield") && !frontBladeHousing) {
   drawRegisteredLayer(
     context,
     assets.hunterGauntlet.base,
@@ -7286,6 +7422,7 @@ function drawHunterLayeredParts(
     },
   );
   }
+  drawOfficialEquipment("gauntlet");
   drawHunterWristCannon(context, state, loadout, assets, frame, appearance);
   drawHunterWeaponMechanisms(context, state, loadout, assets, frame, appearance);
   for (const visual of frontBlades) {
@@ -7377,12 +7514,18 @@ function drawHunterLayeredParts(
   if (suspension) {
     withVisionSignature(context, { material: "metal", heat: .08, electrical: 0, predtech: 0 }, () =>
       drawHuntSuspensionV271(context, suspension, frame));
-    if (atomicBodyReady) for (const part of ["hand-back", "hand-front"] as const) drawAtomicBodyPart(context, assets, frame, appearance, part);
+    if (atomicBodyReady) for (const part of ["hand-back", "hand-front"] as const) {
+      if (part === "hand-back") drawBackHand();
+      else drawAtomicBodyPart(context, assets, frame, appearance, part);
+    }
   }
   if (carry) {
     withVisionSignature(context, { material: "metal", heat: .08, electrical: 0, predtech: 0 }, () =>
       drawHuntCarcassCarryV278(context, carry, frame));
-    if (atomicBodyReady) for (const part of ["hand-back", "hand-front"] as const) drawAtomicBodyPart(context, assets, frame, appearance, part);
+    if (atomicBodyReady) for (const part of ["hand-back", "hand-front"] as const) {
+      if (part === "hand-back") drawBackHand();
+      else drawAtomicBodyPart(context, assets, frame, appearance, part);
+    }
   }
   if (fieldWork) {
     drawHuntFieldWorkV281(context, fieldWork, frame, { reducedMotion });
@@ -7391,11 +7534,13 @@ function drawHunterLayeredParts(
     }
   }
   if (medicomp) {
-    drawMedicompV270(context, medicomp, frame, { blood: !state.reducedGore, reducedMotion });
+    drawMedicompV270(context, medicomp, frame, { blood: !state.reducedGore, reducedMotion,
+      drawTool: (ctx, treatment, rig) => drawFeralMedicompV258(ctx, appearance, treatment, rig,
+        assets.hunterProducedArsenal[FERAL_MEDICOMP_V258.source.assetId]) });
     if (atomicBodyReady && medicomp.settle > 0) {
       // The kit rests in the rear palm, and the clamp handle sits under the
       // front fingers. Redraw only the hands, using their selected skin/vision.
-      drawAtomicBodyPart(context, assets, frame, appearance, "hand-back");
+      drawBackHand();
       if (medicomp.toolVisibility > 0) drawAtomicBodyPart(context, assets, frame, appearance, "hand-front");
     }
   }
@@ -12094,6 +12239,7 @@ function playerWeapon(
   );
   const projectileOrigin = hunterWeaponProjectileOrigin(rigFrame, weapon.id,
     player.aiming || hunterModelUsesWristAimV275(weapon.id, appearance) ? player.aimAngle : undefined, appearance)!;
+  recordHunterMuzzleFlashV258(state, state.elapsed, weapon.id, modelId);
   const plasmaLock = weapon.id === "plasma-caster" && player.aiming && player.maskOn
     ? state.plasmaLock
     : null;
@@ -17788,6 +17934,7 @@ export async function createModularHunterCanvasRenderer(options: {
 }) {
   const appearance = structuredClone(options.appearance), loadout = structuredClone(options.loadout);
   const bank = createEmptyHunterAssetBank();
+  bank.hunterGauntletVariantId = options.gauntletVariantId ?? "jungle-hunter";
   const tasks: Promise<void>[] = [];
   const missingAssets: string[] = [];
   let disposed = false;
@@ -17846,7 +17993,7 @@ export async function createModularHunterCanvasRenderer(options: {
   let maskOpticsIntensity = 0;
   const defaults = defaultSave("2026-12-08T00:00:00.000Z");
   const game = makeGameState(MISSIONS[0], loadout, defaults.inventory, "hunter", appearance, true, false, "visual-compositor");
-  const visualAppearance = hunterAppearanceForLoadedVariant(appearance, bank);
+  const visualAppearance = hunterAppearanceForLoadedVariant(appearance, bank, loadout);
   const player = game.player;
   Object.assign(player, { x: 64, y: 70, width: 256, height: 384, gauntletOpen: 0 });
   let lastTime = 0;
@@ -18630,6 +18777,7 @@ export default function HuntCanvas({
     let lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
     let lastPersistedCheckpointIndex = game.nextCheckpointIndex;
     const assets = createEmptyHunterAssetBank();
+    assets.hunterGauntletVariantId = gauntletVisualId;
     const input = inputRef.current;
     input.accessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     input.holdTogglesV112=stepHoldTogglesV112(undefined,{up:false,aim:false},true);
@@ -18860,7 +19008,7 @@ export default function HuntCanvas({
         gearIds: ["motion-sensor", "audio-decoy"] };
       const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterCoveredHead: null, hunterMask: null, hunterDreads: null,
         hunterBodyParts: { ...assets.hunterBodyParts }, hunterNetParts: { ...assets.hunterNetParts },
-        hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null },
+        hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null }, hunterGauntletVariantId: "jungle-hunter",
         hunterPlasma: { ...assets.hunterPlasma }, hunterWristblades: { ...assets.hunterWristblades },
         hunterProducedArsenal: {}, hunterUserVariants: {}, hunterWeapons: { ...assets.hunterWeapons }, hunterGear: { ...assets.hunterGear } };
       if (member) assets.insertionCompanions[member.id] = { appearance: look, loadout: kit, assets: bank };
@@ -19206,7 +19354,7 @@ export default function HuntCanvas({
           setUi(snapshot(game, mission));
           return;
         }
-        runtimeAppearance = hunterAppearanceForLoadedVariant(appearance, assets);
+        runtimeAppearance = hunterAppearanceForLoadedVariant(appearance, assets, loadout);
         game.fieldWorkAppearanceV270 = runtimeAppearance;
         // A restored checkpoint cannot wear a mask absent from the loaded appearance.
         if (!hunterAppearanceHasMask(runtimeAppearance)) game.player.maskOn = false;
@@ -19217,8 +19365,7 @@ export default function HuntCanvas({
         lastTime = performance.now();
         accumulator = 0;
         setAssetsReady(true);
-        const replacesBackpack = feralBackpackSelectedV253(appearance);
-        const selectedUserParts = userHunterVariantParts(appearance).filter(part => !replacesBackpack || part.slot !== "backpack");
+        const selectedUserParts = requiredUserHunterPartsV258(appearance, assets, loadout);
         setUserVariantStatus(selectedUserParts.length ? selectedUserParts.every(part => assets.hunterUserVariants[part.id])
           ? "modular" : "asset-error-legacy-fallback" : "legacy");
         setSurfaceShipReady(Boolean(assets.insertionShip));

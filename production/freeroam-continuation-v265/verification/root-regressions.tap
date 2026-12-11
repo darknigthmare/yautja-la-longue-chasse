@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: only an explicit V265 departure removes the false blocker from an unproduced dorsal reference
+ok 1 - only an explicit V265 departure removes the false blocker from an unproduced dorsal reference
+  ---
+  duration_ms: 3.415999
+  type: 'test'
+  ...
+# Subtest: explicit backpack selection remains blocking in the recorded departure
+ok 2 - explicit backpack selection remains blocking in the recorded departure
+  ---
+  duration_ms: 1032.848687
+  type: 'test'
+  ...
+# Subtest: the setup codec accepts only supported policy with an existing recorded carry decision
+ok 3 - the setup codec accepts only supported policy with an existing recorded carry decision
+  ---
+  duration_ms: 0.655394
+  type: 'test'
+  ...
+# Subtest: recorded policy survives a real checkpoint serialization and leaves the physical state schema unchanged
+ok 4 - recorded policy survives a real checkpoint serialization and leaves the physical state schema unchanged
+  ---
+  duration_ms: 70.360903
+  type: 'test'
+  ...
+# Subtest: an old record keeps its historical blocker after reload and is never silently upgraded
+ok 5 - an old record keeps its historical blocker after reload and is never silently upgraded
+  ---
+  duration_ms: 18.922619
+  type: 'test'
+  ...
+# Subtest: a newly occupied back invalidates continuation against the campaign, but never rewrites the saved replay
+ok 6 - a newly occupied back invalidates continuation against the campaign, but never rewrites the saved replay
+  ---
+  duration_ms: 17.447614
+  type: 'test'
+  ...
+# Subtest: an unrelated remembered reference remains compatible while forged recorded eligibility is rejected against the campaign
+ok 7 - an unrelated remembered reference remains compatible while forged recorded eligibility is rejected against the campaign
+  ---
+  duration_ms: 0.502394
+  type: 'test'
+  ...
+# Subtest: the explicit pickup intent survives cloning, serialization and resume without becoming an interaction command
+ok 8 - the explicit pickup intent survives cloning, serialization and resume without becoming an interaction command
+  ---
+  duration_ms: 16.603788
+  type: 'test'
+  ...
+# Subtest: pickup guidance rejects unknown values, mixed targets and incompatible departure policies
+ok 9 - pickup guidance rejects unknown values, mixed targets and incompatible departure policies
+  ---
+  duration_ms: 0.788804
+  type: 'test'
+  ...
+# Subtest: four fixed V262 / V238 simulations retain the complete pre-edit state hash, including resources and ownership
+ok 10 - four fixed V262 / V238 simulations retain the complete pre-edit state hash, including resources and ownership
+  ---
+  duration_ms: 2485.058307
+  type: 'test'
+  ...
+# Subtest: V263 throttle and boost cannot drive a grounded Canopy, spend energy, create heat or increment distance
+ok 11 - V263 throttle and boost cannot drive a grounded Canopy, spend energy, create heat or increment distance
+  ---
+  duration_ms: 107.501066
+  type: 'test'
+  ...
+# Subtest: a pilot can orient without battery; full-wing pivot sweep refuses an obstruction without moving or causing artificial wear
+ok 12 - a pilot can orient without battery; full-wing pivot sweep refuses an obstruction without moving or causing artificial wear
+  ---
+  duration_ms: 17.498324
+  type: 'test'
+  ...
+# Subtest: dismounting restores real pedestrian motion while the parked glider retains its resources
+ok 13 - dismounting restores real pedestrian motion while the parked glider retains its resources
+  ---
+  duration_ms: 27.893606
+  type: 'test'
+  ...
+# Subtest: the same real terrace launches and lands V263 at zero energy; post-landing boost cannot turn it into a ground vehicle
+ok 14 - the same real terrace launches and lands V263 at zero energy; post-landing boost cannot turn it into a ground vehicle
+  ---
+  duration_ms: 1093.364263
+  type: 'test'
+  ...
+# Subtest: V263 is explicit in compressed recording and replay; unsupported versions and old launch-bit injection remain rejected
+ok 15 - V263 is explicit in compressed recording and replay; unsupported versions and old launch-bit injection remain rejected
+  ---
+  duration_ms: 68.878607
+  type: 'test'
+  ...
+# Subtest: real departure, checkpoint and ledger accept an empty reserve only for the opted-in passive Canopy
+ok 16 - real departure, checkpoint and ledger accept an empty reserve only for the opted-in passive Canopy
+  ---
+  duration_ms: 52.782606
+  type: 'test'
+  ...
+# Subtest: guidance is immediately available on selection and cached until destination, mode, eligibility or off-road threshold changes
+ok 17 - guidance is immediately available on selection and cached until destination, mode, eligibility or off-road threshold changes
+  ---
+  duration_ms: 78.269242
+  type: 'test'
+  ...
+# Subtest: mounted V263 guidance explains carrying or flight instead of drawing a fictitious driving route
+ok 18 - mounted V263 guidance explains carrying or flight instead of drawing a fictitious driving route
+  ---
+  duration_ms: 27.599355
+  type: 'test'
+  ...
+# Subtest: four complete V263 states still match the hashes captured before V264 edits
+ok 19 - four complete V263 states still match the hashes captured before V264 edits
+  ---
+  duration_ms: 2340.578432
+  type: 'test'
+  ...
+# Subtest: V264 changes presentation selection only: ground, flight, ownership and interrupted carrying retain V263 physics
+ok 20 - V264 changes presentation selection only: ground, flight, ownership and interrupted carrying retain V263 physics
+  ---
+  duration_ms: 1378.900121
+  type: 'test'
+  ...
+# Subtest: only the explicit supported Canopy revisions enable flight input; future and incompatible contexts remain invalid
+ok 21 - only the explicit supported Canopy revisions enable flight input; future and incompatible contexts remain invalid
+  ---
+  duration_ms: 29.662262
+  type: 'test'
+  ...
+# Subtest: the V264 departure and checkpoint preserve an exhausted owned glider, its carry stream and a fresh lease
+ok 22 - the V264 departure and checkpoint preserve an exhausted owned glider, its carry stream and a fresh lease
+  ---
+  duration_ms: 164.73636
+  type: 'test'
+  ...
+# Subtest: returning the replayed V264 trip updates the same owned hull without adding an item, charge or reward
+ok 23 - returning the replayed V264 trip updates the same owned hull without adding an item, charge or reward
+  ---
+  duration_ms: 160.055915
+  type: 'test'
+  ...
+# Subtest: an old V263 checkpoint is not upgraded and a forged V264 checkpoint on another model is refused
+ok 24 - an old V263 checkpoint is not upgraded and a forged V264 checkpoint on another model is refused
+  ---
+  duration_ms: 23.928435
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: interruption and replay preserve the exact state and continued inputs
+ok 25 - V236 checkpoint: interruption and replay preserve the exact state and continued inputs
+  ---
+  duration_ms: 1269.289888
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: resume changes the lease, keeps reward identity and rejects the old tab
+ok 26 - V236 checkpoint: resume changes the lease, keeps reward identity and rejects the old tab
+  ---
+  duration_ms: 1.097738
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: failed storage retains the previous confirmed record and a retry is safe
+ok 27 - V236 checkpoint: failed storage retains the previous confirmed record and a retry is safe
+  ---
+  duration_ms: 0.493391
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: successful write with failed readback reconciles the exact attempt without overwriting a newer lease
+ok 28 - V236 checkpoint: successful write with failed readback reconciles the exact attempt without overwriting a newer lease
+  ---
+  duration_ms: 0.682234
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: corrupt, future, foreign and occupied records are never silently replaced
+ok 29 - V236 checkpoint: corrupt, future, foreign and occupied records are never silently replaced
+  ---
+  duration_ms: 0.471127
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: malformed commands, excessive duration, altered history and transfer writes are refused
+ok 30 - V236 checkpoint: malformed commands, excessive duration, altered history and transfer writes are refused
+  ---
+  duration_ms: 0.406991
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: changed vehicle, campaign owner or expedition inputs cannot resume against a new baseline
+ok 31 - V236 checkpoint: changed vehicle, campaign owner or expedition inputs cannot resume against a new baseline
+  ---
+  duration_ms: 2.139832
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: reward and vehicle wear form one pure save update, accepted only once
+ok 32 - V236 checkpoint: reward and vehicle wear form one pure save update, accepted only once
+  ---
+  duration_ms: 140.168023
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: no-tick departure awards nothing, legacy setup and arbitrary snapshots are rejected
+ok 33 - V236 checkpoint: no-tick departure awards nothing, legacy setup and arbitrary snapshots are rejected
+  ---
+  duration_ms: 0.549424
+  type: 'test'
+  ...
+# Subtest: V239 validation: only bounded coherent guidance is accepted, without cached routes or gameplay snapshots
+ok 34 - V239 validation: only bounded coherent guidance is accepted, without cached routes or gameplay snapshots
+  ---
+  duration_ms: 2.215055
+  type: 'test'
+  ...
+# Subtest: V239 cloning: live marker metadata is projected to persisted fields and resumed targets never alias the stored record
+ok 35 - V239 cloning: live marker metadata is projected to persisted fields and resumed targets never alias the stored record
+  ---
+  duration_ms: 1229.6384
+  type: 'test'
+  ...
+# Subtest: V239 Garage: choosing and clearing a destination during pause persists without recording any simulation tick
+ok 36 - V239 Garage: choosing and clearing a destination during pause persists without recording any simulation tick
+  ---
+  duration_ms: 25.755884
+  type: 'test'
+  ...
+# Subtest: V239 Garage: an older caller preserves guidance, and unchanged navigation performs no redundant write
+ok 37 - V239 Garage: an older caller preserves guidance, and unchanged navigation performs no redundant write
+  ---
+  duration_ms: 7.033226
+  type: 'test'
+  ...
+# Subtest: V239 Garage: quota failure retains the exact cloned navigation attempt and retry does not regenerate its timestamp
+ok 38 - V239 Garage: quota failure retains the exact cloned navigation attempt and retry does not regenerate its timestamp
+  ---
+  duration_ms: 5.3642
+  type: 'test'
+  ...
+# Subtest: V239 Garage: ambiguous successful write is reconciled byte-for-byte before accepting the next paused selection
+ok 39 - V239 Garage: ambiguous successful write is reconciled byte-for-byte before accepting the next paused selection
+  ---
+  duration_ms: 6.82984
+  type: 'test'
+  ...
+# Subtest: V239 ownership: a stale tab cannot replace another lease navigation and claiming cannot change its intent in the same write
+ok 40 - V239 ownership: a stale tab cannot replace another lease navigation and claiming cannot change its intent in the same write
+  ---
+  duration_ms: 5.915138
+  type: 'test'
+  ...
+# Subtest: V239 compatibility: historical absent metadata stays absent; malformed or future guidance never overwrites a checkpoint
+ok 41 - V239 compatibility: historical absent metadata stays absent; malformed or future guidance never overwrites a checkpoint
+  ---
+  duration_ms: 17.569829
+  type: 'test'
+  ...
+# Subtest: V239 authority: navigation never changes a replayed pose, discovery, transport wear or settlement reward
+ok 42 - V239 authority: navigation never changes a replayed pose, discovery, transport wear or settlement reward
+  ---
+  duration_ms: 414.635686
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28709.453274

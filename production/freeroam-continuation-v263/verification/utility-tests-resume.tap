@@ -1,0 +1,42 @@
+✔ Forge V263 uses real price, exact chassis and native receipt once; repair does not recharge (12.530547ms)
+✔ Forge V263 recharge and a single upgrade use distinct native costs and effects (0.882443ms)
+✔ Forge V263 rejects stale quotes, unavailable resources, fake acknowledgements and incompatible campaigns (1.339258ms)
+✔ V263 owned work clocks pause independently and never charge, unlock, or create cargo (0.404697ms)
+✔ Four actual modular workers preserve every bone and both planted feet throughout their two-handed gestures (45.718306ms)
+✔ V263 reuses exact V261 machinery, opaque contact points and honest missing-source behavior (67.825883ms)
+{
+  "version": 263,
+  "status": "PASS",
+  "checks": [
+    "native-paid-repair-and-secondary-chassis",
+    "recharge-and-one-native-module",
+    "native-refusals-and-uncertain-receipts",
+    "owner-clocks-pause-reduced-motion-no-rewards",
+    "native-modular-anatomy-fixed-feet-measured-hands",
+    "source-identity-contact-alpha-failure"
+  ],
+  "poses": 808,
+  "maximumContactErrorSourcePixels": 4.687428401686771e-13,
+  "maximumFootMotionSourcePixels": 4.099037227506403e-13,
+  "maximumBoneLengthChange": 0,
+  "sources": [
+    {
+      "id": "mobile_forge",
+      "sha256": "4ca1b378d0e992c4fdea17838f02a573c12aeba2282a5856a6a82ef900635dc3",
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "grand_trophy_hauler",
+      "sha256": "49f4d4e872127688f05ebf44c35704dc37bfc8e3cce632ea50eee466f92991f5",
+      "artStatus": "generated-unvalidated"
+    }
+  ]
+}
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 145.891829

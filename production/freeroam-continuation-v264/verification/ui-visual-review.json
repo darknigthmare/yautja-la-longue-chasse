@@ -1,0 +1,32 @@
+{
+  "status": "TECHNICALLY_INSPECTED",
+  "reviewer": "assistant",
+  "captures": [
+    {
+      "path": "production/freeroam-continuation-v264/canopy-carry/ui/2026-12-10T23-52-17.762Z/01-young-carried.jpg",
+      "bytes": 149715,
+      "sha256": "804348bc643106b76324da3f50b1042904dd901261309286c7a2f606b1fbf377"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/canopy-carry/ui/2026-12-10T23-52-17.762Z/02-young-after-walking.jpg",
+      "bytes": 150282,
+      "sha256": "334bd79becb8b800c8d908110a91d4071c7c5bcc874452c72813b68ffa34b9d7"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/canopy-carry/ui/2026-12-10T23-52-17.762Z/03-young-after-reload.jpg",
+      "bytes": 144648,
+      "sha256": "cc5d877c2b865d6920201fbcd47fe2d5171dabaa154b516b2d2e434906500322"
+    },
+    {
+      "path": "production/freeroam-continuation-v264/canopy-carry/ui/2026-12-10T23-52-17.762Z/04-remounted.jpg",
+      "bytes": 150324,
+      "sha256": "14f248eb39edf8ab45db7e822483558ec91973919e28661f8e256dd3e44c7e4c"
+    }
+  ],
+  "findings": [
+    "Native-size Canopy remains attached to the unarmoured Young in the actual production scene.",
+    "Reload retains the visibly carried assembly and the exact replayed position.",
+    "Remount shows the same opening glider, state88 and energy0; no carried duplicate remains."
+  ],
+  "humanArtisticCertification": false
+}

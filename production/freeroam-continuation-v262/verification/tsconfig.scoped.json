@@ -1,0 +1,17 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": []
+  },
+  "include": [],
+  "files": [
+    "../../../node_modules/next/types/global.d.ts",
+    "../../../types/clan-war-v120-css.d.ts",
+    "../../../app/game/homeworldTraversalRendererV231.ts",
+    "../../../app/game/HomeworldOpenWorldV225.tsx",
+    "../../../app/game/CanopyFlightSchoolV262.tsx",
+    "../../../app/game/MobilityGarage.tsx",
+    "../../../app/game/hunterOfficialCityReferenceV262.ts"
+  ]
+}

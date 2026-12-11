@@ -1,0 +1,146 @@
+{
+  "baseline": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+  "scope": "transport presentation recovery V258",
+  "unit": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-traversal-supports-v258.test.mjs tests/homeworld-traversal-profiles-v252.test.mjs tests/homeworld-traversal-profiles-v253.test.mjs",
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "matrices": {
+      "v252": {
+        "configurations": 7878,
+        "appearances": 101,
+        "worstFootError": 5.684341886080802e-14,
+        "worstHandError": 5.946160873610396
+      },
+      "v253": {
+        "configurations": 1818,
+        "appearances": 101,
+        "worstFootError": 4.0194366942304644e-14,
+        "worstHandError": 5.6871505617685205
+      },
+      "v258": {
+        "configurations": 1926,
+        "appearanceBuildRequests": 107,
+        "worstContactError": 5.753312400962914e-14,
+        "worstSupportDisplacementAtZoom1": 17.096335175920185
+      }
+    },
+    "stationAtInitialRun": [
+      944,
+      523
+    ]
+  },
+  "typescript": {
+    "result": "passed",
+    "scope": "four transport production modules and transitive imports; project compiler options; temporary config outside repository"
+  },
+  "eslint": {
+    "result": "passed",
+    "errors": 0,
+    "warnings": 0,
+    "scope": "four transport production modules, new test and Canvas recipe"
+  },
+  "browser": {
+    "status": "passed",
+    "command": "CHROMIUM_PATH=/tmp/chromium node scripts/qa-traversal-supports-v258.mjs",
+    "productionCompositions": 30,
+    "missingStationComparisons": 3,
+    "assetCount": 188,
+    "assetErrors": 0,
+    "pageErrors": 0,
+    "report": "browser-report.json",
+    "captures": [
+      "skiff-five-bodies-both-headings.png",
+      "skiff-super-colossal-seat523-before.png"
+    ],
+    "visualReview": "visual-review.json"
+  },
+  "sourceSha256": {
+    "app/game/homeworldTraversalProfilesV252.ts": "54df517b8762d044b0663997ce297b9efd6f53478971530d7274b0c77933df67",
+    "app/game/homeworldTraversalOccupantV253.ts": "459e4ee676a37549c95a52b3ded92b036479d40f0c039133af116f169be837a3",
+    "app/game/homeworldTraversalRiderV246.ts": "579b4b9279d6062f3379e9563e2bd5956441b9cee4285552cda0f50e28918f4d",
+    "app/game/homeworldTraversalSupportFitV258.ts": "906766b2c862e67a3528d8ff216e56e59f5a62e2c235df21e82a54cb4d177ebb",
+    "app/game/data/homeworldTraversalProfilesV258.json": "09f213d87bebe251f2fdf27764eced9a4c966b90f7bc9cc944255ede81cafd34",
+    "tests/homeworld-traversal-supports-v258.test.mjs": "ce2134ea96e9d3f535d699834242d830bdc5755cd034c6c4139e1085d2869a3a",
+    "tests/homeworld-traversal-profiles-v252.test.mjs": "e38c27b43fe84c8793610b32cbdf50cb7d0f871e0d0eddd4ce9bd9444ac7e730",
+    "tests/homeworld-traversal-profiles-v253.test.mjs": "bca40ff038cb9f07e7a4347814d0dbc20d37f9c0f1863585471416620858ec6d"
+  },
+  "limitations": [
+    "V254-V257 unpublished source was not recovered; results belong to this reconstructed code.",
+    "Passenger seat does not supply a separate pilot or a new transport AI.",
+    "Three utility driving station drawings remain unavailable.",
+    "No new Canopy flight, hanging harness or backpack fold animation was produced.",
+    "No human 1:1 art certification."
+  ],
+  "seatSurfaceRevision": {
+    "from": [
+      944,
+      523
+    ],
+    "to": [
+      944,
+      513
+    ],
+    "sourceDelta": {
+      "x": 0,
+      "y": -10
+    },
+    "deltaAtZoom1": 2.734375,
+    "reason": "Move the contact from the visible front cushion seam to its upper sitting surface; no anatomy, hand targets, deck markers or occlusion pixels changed.",
+    "unit": {
+      "command": "node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-traversal-supports-v258.test.mjs",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "configurations": 1926,
+      "appearanceBuildRequests": 107,
+      "worstHandError": 0.000009662939684484987,
+      "worstFootAndSeatError": 5.818755025955795e-14,
+      "worstSupportDisplacementAtZoom1": 17.557753149705867,
+      "armTolerance": 0.00001,
+      "armToleranceReason": "Unchanged solveMountedHunterPose bounded torso-lean search convergence; only the test separates arm convergence from strict feet/seat contacts."
+    },
+    "browser": {
+      "command": "CHROMIUM_PATH=/tmp/chromium node scripts/qa-traversal-supports-v258.mjs --detail-only",
+      "status": "passed",
+      "compositions": 1,
+      "assetCount": 44,
+      "assetErrors": [],
+      "pageErrors": [],
+      "report": "seat-review-report.json"
+    },
+    "sourceSha256": {
+      "app/game/data/homeworldTraversalProfilesV258.json": "52db5596e4487eed9b3a6bc2f02101636bc506a52ae92ecff6a9d2b34d458b36",
+      "tests/homeworld-traversal-supports-v258.test.mjs": "d0bf6acb03f0f70fd3392e17e986f8e892c9ce76e128a6991ebbf4c1ca3b7df2",
+      "scripts/qa-traversal-supports-v258.mjs": "a35fe14d69ed36c226f71e19dd42e154ffca66a0a138f139ca2ac265d46e8aec"
+    },
+    "captures": [
+      "skiff-seat-source-audit-v258.png",
+      "skiff-super-colossal-detail.png"
+    ],
+    "finalAvatarRecheck": {
+      "status": "passed",
+      "compositions": 1,
+      "assetCount": 44,
+      "assetErrors": [],
+      "pageErrors": [],
+      "report": "seat-review-report.json",
+      "previousReport": "seat-review-report-before-avatar-final.json",
+      "previousCapture": "skiff-super-colossal-seat513-before-avatar-final.png",
+      "currentCapture": "skiff-super-colossal-detail.png",
+      "captureUnchanged": true,
+      "allTrackedCodeHashesMatchCurrent": true,
+      "trackedCodeSources": 8
+    }
+  },
+  "historicalV251AssertionReview": {
+    "report": "v251-baseline-comparison.json",
+    "baseline": "c8345f74a01ef491f1145fd20d71f72c0cf04766",
+    "allPoseDataIdentical": true,
+    "maximumHistoricalHandError": 10.145988586998618,
+    "passed": 3,
+    "failed": 0,
+    "testSha256": "e22665846697e1bbeb41e2f4f3023d149c00b85816904f360b3fd72c43722497"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "version": 262,
+  "reviewedAt": "2026-12-10T14:29:34.653170+00:00",
+  "status": "REVIEWED-NATIVE-ONLY",
+  "method": "Direct image view of the final native screenshot plus its recorded DOM visibility evidence; no image edit or new browser session.",
+  "capture": {
+    "name": "native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher",
+    "path": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-19-40-020Z/native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher.jpg",
+    "sha256": "5429e6a07bc1d506786a67a51dd8ca23c15c6484aa47511ebab2ad503c385016"
+  },
+  "browserReport": "production/freeroam-continuation-v262/city-assassin/browser/attempts/2026-12-10T14-19-40-020Z/report.json",
+  "observations": [
+    "The native Classic portrait is visibly clear of armor, fishnet and accessory gauntlet; the existing Wrist Launcher remains on its forearm.",
+    "The catalogue shows the exact PHG reference and selected City Hunter PHG Wrist Launcher, with the single-view and uncertified-fidelity note.",
+    "No generic shoulder caster or articulated kit is visible. This visual reading does not certify canonical proportions or 1:1 fidelity."
+  ],
+  "recordedVisibility": {
+    "visibleRigSlots": [
+      "dread-0",
+      "dread-1",
+      "dread-2",
+      "dread-3",
+      "dread-4",
+      "dread-5",
+      "dread-6",
+      "body-thigh-back",
+      "body-shin-back",
+      "body-foot-back",
+      "body-upper-arm-back",
+      "body-lower-arm-back",
+      "body-hand-back",
+      "body-pelvis",
+      "body-torso",
+      "body-thigh-front",
+      "body-shin-front",
+      "body-foot-front",
+      "body-upper-arm-front",
+      "body-lower-arm-front",
+      "body-hand-front",
+      "dread-side-0",
+      "dread-side-1",
+      "dread-side-2",
+      "produced-wrist-cannon"
+    ],
+    "hiddenNativeNetNodes": 12,
+    "hiddenNodesRetainedInDom": true,
+    "allHiddenNetNodesDisplayNoneAndZeroBounds": true,
+    "visibleWristCannonLayers": 1,
+    "kits": [],
+    "forbiddenVisibleLayers": [],
+    "accessoryArmorOrGauntletRigNodes": []
+  },
+  "scopeLimit": "One native screenshot only. Super and Hornhead UI paths and all twelve run/climb inspection views were not completed by the final browser run. No full campaign or human artistic 1:1 validation."
+}

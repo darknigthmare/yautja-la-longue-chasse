@@ -1,0 +1,959 @@
+[
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/HuntCanvas.tsx",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/GameClient.tsx",
+    "messages": [],
+    "suppressedMessages": [
+      {
+        "ruleId": "react-hooks/exhaustive-deps",
+        "severity": 1,
+        "message": "The ref value 'archiveSelectionRef.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'archiveSelectionRef.current' to a variable inside the effect, and use that variable in the cleanup function.",
+        "line": 1697,
+        "column": 29,
+        "nodeType": "Identifier",
+        "endLine": 1697,
+        "endColumn": 36,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 8590,
+        "column": 73,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 8592,
+        "endColumn": 83,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 9028,
+        "column": 17,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 9028,
+        "endColumn": 72,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 9034,
+        "column": 19,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 9037,
+        "endColumn": 21,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 9249,
+        "column": 15,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 9253,
+        "endColumn": 17,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 9282,
+        "column": 25,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 9286,
+        "endColumn": 27,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 9313,
+        "column": 62,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 9313,
+        "endColumn": 114,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 9316,
+        "column": 61,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 9316,
+        "endColumn": 129,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 9808,
+        "column": 27,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 9823,
+        "endColumn": 29,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 10211,
+        "column": 27,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 10216,
+        "endColumn": 29,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 10324,
+        "column": 27,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 10329,
+        "endColumn": 29,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 11117,
+        "column": 9,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 11118,
+        "endColumn": 106,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 11203,
+        "column": 9,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 11215,
+        "endColumn": 11,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 11286,
+        "column": 11,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 11286,
+        "endColumn": 69,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      }
+    ],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/HunterLookBasics.tsx",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/HunterOfficialEquipmentChoiceV258.tsx",
+    "messages": [],
+    "suppressedMessages": [
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 27,
+        "column": 19,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 29,
+        "endColumn": 90,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      }
+    ],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/HunterOfficialVariantArchiveV181.tsx",
+    "messages": [
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 358,
+        "column": 15,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 359,
+        "endColumn": 119
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 1,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "\"use client\";\n\nimport { useMemo, useRef, useState } from \"react\";\nimport type { HunterAppearance, HunterOfficialSlotV181 } from \"./types\";\nimport { hunterMorphologyProfileV185, hunterPartMatchesMorphologyV185 } from \"./hunterMorphologyProfilesV185\";\nimport {\n  HUNTER_OFFICIAL_SLOTS_V181, HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181 as HUNTER_OFFICIAL_VARIANTS_V181, officialMaterialAvailableV181,\n  hunterOfficialContinuityV184, type HunterOfficialContinuityV184,\n  type HunterOfficialIntegrationV181, type HunterOfficialMediaV181,\n} from \"./hunterOfficialVariantsV181\";\nimport styles from \"./HunterOfficialVariantArchiveV181.module.css\";\nimport HunterOfficialPartArtPreviewV215 from \"./HunterOfficialPartArtPreviewV215\";\nimport { hunterOfficialPartArtStudyV215 } from \"./hunterOfficialPartArtV215\";\nimport { hunterOfficialModularPartV250, hunterOfficialModularPartAppliedV250 } from \"./hunterOfficialModularPartsV250\";\nimport { hunterOfficialArsenalLinksV251 } from \"./hunterOfficialArsenalLinksV251\";\nimport HunterOfficialArsenalChoicesV251 from \"./HunterOfficialArsenalChoicesV251\";\nimport { hunterOfficialNativeBodyTargetV251, hunterOfficialNativePartAppliedV251 } from \"./hunterOfficialNativeSelectionV251\";\nimport { feralBackpackReferenceV253, feralBackpackSourceV253 } from \"./hunterFeralBackpackV253\";\nimport { hunterOfficialEquipmentV258 } from \"./hunterOfficialEquipmentV258\";\nimport { feralMedicompReferenceV258, feralMedicompSourceV258 } from \"./feralMedicompV258\";\nimport HunterOfficialEquipmentChoiceV258 from \"./HunterOfficialEquipmentChoiceV258\";\n\nexport const OFFICIAL_SLOT_LABELS_V181: Readonly<Record<HunterOfficialSlotV181, string>> = {\n  biomask: \"Biomasks\",\n  \"masque-teinte\": \"Teintes de masque\",\n  predlocks: \"Dreadlocks\",\n  \"dreads-teinte\": \"Teintes de dreadlocks\",\n  \"peau-motif\": \"Motifs de peau\",\n  \"peau-teinte\": \"Teintes de peau\",\n  \"armure-teinte\": \"Teintes d'armure\",\n  \"armure-piece\": \"Pièces d'armure\",\n  visage: \"Têtes et visages\",\n  peinture: \"Peintures et cicatrices\",\n  prosthetique: \"Prothèses\",\n  gauntlet: \"Brassards\",\n  plasmacaster: \"Canons d'épaule\",\n  dos: \"Dos et backpacks\",\n  trophee: \"Trophées\",\n  arme: \"Armes et accessoires\",\n  faceplates: \"Plaques d’expression faciale\",\n  \"masque-accessoire\": \"Masques et plaques amovibles\",\n  \"main-alternative\": \"Mains interchangeables\",\n  \"arme-secondaire\": \"Armes et formes secondaires\",\n  gadget: \"Gadgets et compagnons portés\",\n  bouclier: \"Boucliers\",\n  mandibules: \"Mandibules et crocs\",\n  \"tete-alternative\": \"Têtes complètes alternatives\",\n  plastron: \"Plastrons et zones lumineuses\",\n  \"armure-dos\": \"Armure dorsale\",\n  \"lames-poignet\": \"Lames de poignet\",\n  anatomie: \"Variantes anatomiques\",\n  \"bras-gauche\": \"Avant-bras gauche\",\n  \"bras-droit\": \"Avant-bras droit\",\n  \"epaule-gauche\": \"Épaule gauche\",\n  \"epaule-droite\": \"Épaule droite\",\n  \"dos-ornement\": \"Fourreaux et accessoires dorsaux\",\n  projectile: \"Projectiles et munitions indépendantes\",\n};\n\n/** 33 slots remain manageable on mobile without hiding any part from the player. */\nexport const HUNTER_OFFICIAL_SLOT_GROUPS_V182: ReadonlyArray<{\n  label: string; ids: readonly HunterOfficialSlotV181[];\n}> = [\n  { label: \"Tête, visage et dreadlocks\", ids: [\n    \"biomask\", \"masque-teinte\", \"visage\", \"faceplates\", \"tete-alternative\",\n    \"mandibules\", \"masque-accessoire\", \"predlocks\", \"dreads-teinte\", \"peinture\",\n  ] },\n  { label: \"Anatomie, peau et prothèses\", ids: [\n    \"peau-motif\", \"peau-teinte\", \"anatomie\", \"prosthetique\", \"main-alternative\",\n  ] },\n  { label: \"Armures et protection des membres\", ids: [\n    \"armure-piece\", \"armure-teinte\", \"plastron\", \"armure-dos\",\n    \"epaule-gauche\", \"epaule-droite\", \"bras-gauche\", \"bras-droit\", \"lames-poignet\",\n  ] },\n  { label: \"Armes et équipements\", ids: [\n    \"gauntlet\", \"plasmacaster\", \"arme\", \"arme-secondaire\", \"bouclier\", \"gadget\", \"projectile\",\n  ] },\n  { label: \"Dos et trophées\", ids: [\"dos\", \"dos-ornement\", \"trophee\"] },\n];\n\nconst INTEGRATION_LABELS: Readonly<Record<HunterOfficialIntegrationV181, string>> = {\n  \"reuse-module\": \"Module local disponible\",\n  \"teinte-interpretee\": \"Étude de teinte applicable\",\n  \"etude-materiau-local\": \"Étude de matière locale déjà installée (V127/V129/V131/V132)\",\n  \"reference-a-illustrer\": \"Sprite spécifique manquant\",\n};\n\nconst APPLY_LABELS: Readonly<Record<HunterOfficialIntegrationV181, string>> = {\n  \"reuse-module\": \"Appliquer la pièce\",\n  \"teinte-interpretee\": \"Appliquer la teinte\",\n  \"etude-materiau-local\": \"Appliquer l’étude locale\",\n  \"reference-a-illustrer\": \"Conserver comme référence\",\n};\n\nconst CONTINUITY_LABELS_V184: Readonly<Record<HunterOfficialContinuityV184, string>> = {\n  \"screen-film\": \"Œuvre cinématographique\",\n  \"screen-deleted\": \"Scènes supprimées (hors montage cinéma)\",\n  \"comic-expanded\": \"Comics et univers étendu\",\n  \"crossover\": \"Crossover (hors films)\",\n  \"licensed-game\": \"Jeu vidéo sous licence\",\n  \"licensed-figure\": \"Figurine officielle sous licence — détails non attestés à l’écran\",\n};\n\nexport interface HunterOfficialVariantArchivePropsV181 {\n  appearance: HunterAppearance;\n  onApply: (id: string, arsenalModelId?: string) => void;\n  onRemove?: (referenceId: string) => void;\n  disabled?: boolean;\n}\n\nconst PAGE_SIZE_V252 = 12;\n\n/**\n * Named official variants are not silently passed off as finished 1:1 sprites:\n * every choice displays provenance, actual visual readiness and an action that\n * saves the selection through the caller's existing atomic save mechanism.\n */\nexport default function HunterOfficialVariantArchiveV181({\n  appearance, onApply, onRemove, disabled = false,\n}: HunterOfficialVariantArchivePropsV181) {\n  const [slot, setSlot] = useState<\"all\" | HunterOfficialSlotV181>(\"all\");\n  const [medium, setMedium] = useState<\"all\" | HunterOfficialMediaV181>(\"all\");\n  const [readiness, setReadiness] = useState<\"all\" | HunterOfficialIntegrationV181 | \"modular-part-v250\" | \"arsenal-model-v251\" | \"accessory-v253\" | \"equipment-v258\" | \"medical-v258\">(\"all\");\n  const [lot, setLot] = useState<\"all\" | \"v186\" | \"v185\" | \"v184\" | \"v183\" | \"v182\" | \"v181\">(\"all\");\n  const [continuity, setContinuity] = useState<\"all\" | HunterOfficialContinuityV184>(\"all\");\n  const [search, setSearch] = useState(\"\");\n  const [onlyMorphologyV185, setOnlyMorphologyV185] = useState(false);\n  const selectedProfileV185 = hunterMorphologyProfileV185(appearance.morphologyProfileIdV185);\n  const availableProfilePartsV185 = selectedProfileV185\n    ? HUNTER_OFFICIAL_VARIANTS_V181.filter(item =>\n      hunterPartMatchesMorphologyV185(item, selectedProfileV185.id)).length\n    : 0;\n  const [page, setPage] = useState(0);\n  const effectiveProfileV252 = onlyMorphologyV185 ? selectedProfileV185?.id ?? null : null;\n  const [previousEffectiveProfileV252, setPreviousEffectiveProfileV252] = useState(effectiveProfileV252);\n  if (previousEffectiveProfileV252 !== effectiveProfileV252) {\n    // Reset the stored page too: clamping alone can revive an old page on return.\n    setPreviousEffectiveProfileV252(effectiveProfileV252);\n    setPage(0);\n  }\n  const resultsHeading = useRef<HTMLParagraphElement>(null);\n\n  const filtered = useMemo(() => {\n    const query = search.toLocaleLowerCase(\"fr\").normalize(\"NFD\").replace(/[\\u0300-\\u036f]/g, \"\").trim();\n    const matches = (value: string) =>\n      value.toLocaleLowerCase(\"fr\").normalize(\"NFD\").replace(/[\\u0300-\\u036f]/g, \"\").includes(query);\n    return HUNTER_OFFICIAL_VARIANTS_V181.filter(item =>\n      (slot === \"all\" || item.slot === slot) &&\n      (medium === \"all\" || item.media === medium) &&\n      (readiness === \"all\" || (readiness === \"modular-part-v250\"\n        ? !!hunterOfficialModularPartV250(item.id)\n        : readiness === \"arsenal-model-v251\" ? !!hunterOfficialArsenalLinksV251(item.id).length\n        : readiness === \"accessory-v253\" ? feralBackpackReferenceV253(item.id)\n        : readiness === \"equipment-v258\" ? !!hunterOfficialEquipmentV258(item.id)\n        : readiness === \"medical-v258\" ? feralMedicompReferenceV258(item.id)\n        : item.integration === readiness && !hunterOfficialModularPartV250(item.id) && !hunterOfficialArsenalLinksV251(item.id).length\n          && !feralBackpackReferenceV253(item.id) && !hunterOfficialEquipmentV258(item.id) && !feralMedicompReferenceV258(item.id))) &&\n      (lot === \"all\" ||\n        (lot === \"v186\" ? item.id.startsWith(\"v186-\") :\n        lot === \"v185\" ? item.id.startsWith(\"v185-\") :\n        lot === \"v184\" ? item.id.startsWith(\"v184-\") :\n          lot === \"v183\" ? item.id.startsWith(\"v183-\") :\n          lot === \"v182\" ? item.id.startsWith(\"v182-\") :\n          !/^(v182-|v183-|v184-|v185-|v186-)/.test(item.id))) &&\n      (continuity === \"all\" || hunterOfficialContinuityV184(item) === continuity) &&\n      (!onlyMorphologyV185 || (selectedProfileV185 && hunterPartMatchesMorphologyV185(item, selectedProfileV185.id))) &&\n      (!query || [item.label, item.sourceTitle, item.note, OFFICIAL_SLOT_LABELS_V181[item.slot]]\n        .some(matches)));\n  }, [slot, medium, readiness, search, lot, continuity, onlyMorphologyV185, selectedProfileV185]);\n\n  const count = (kind: HunterOfficialIntegrationV181) =>\n    HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => entry.integration === kind && !hunterOfficialModularPartV250(entry.id)\n      && !hunterOfficialArsenalLinksV251(entry.id).length && !feralBackpackReferenceV253(entry.id)\n      && !hunterOfficialEquipmentV258(entry.id) && !feralMedicompReferenceV258(entry.id)).length;\n  const modularCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => hunterOfficialModularPartV250(entry.id)).length;\n  const arsenalCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => !hunterOfficialModularPartV250(entry.id)\n    && hunterOfficialArsenalLinksV251(entry.id).length).length;\n  const accessoryCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => feralBackpackReferenceV253(entry.id)).length;\n  const equipmentCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => hunterOfficialEquipmentV258(entry.id)).length;\n  const medicalCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => feralMedicompReferenceV258(entry.id)).length;\n  const resetPage = () => setPage(0);\n  const pages = Math.ceil(filtered.length / PAGE_SIZE_V252);\n  const currentPage = Math.min(page, Math.max(0, pages - 1));\n  const start = currentPage * PAGE_SIZE_V252;\n  const shown = filtered.slice(start, start + PAGE_SIZE_V252);\n  const changePage = (next: number) => {\n    setPage(next);\n    resultsHeading.current?.focus({ preventScroll: true });\n    resultsHeading.current?.scrollIntoView({ block: \"start\" });\n  };\n  const pagination = (position: \"top\" | \"bottom\") => pages > 1 && <nav className={styles.pagination}\n    aria-label={`Pages des références officielles${position === \"bottom\" ? \" — bas de liste\" : \"\"}`}>\n    <button type=\"button\" disabled={currentPage === 0} onClick={() => changePage(currentPage - 1)}>Page précédente</button>\n    <span>Page {currentPage + 1} sur {pages}</span>\n    <button type=\"button\" disabled={currentPage + 1 >= pages} onClick={() => changePage(currentPage + 1)}>Page suivante</button>\n  </nav>;\n\n  return <section className={styles.archive} aria-label=\"Archives officielles des pièces Yautja\"\n    data-hunter-official-parts-v181 data-gallery-page={currentPage + 1} data-gallery-page-size={PAGE_SIZE_V252}>\n    <h2>Archives officielles de personnalisation</h2>\n    <p className={styles.intro}>\n      Films, jeux et figurines : les références documentées sont regroupées par partie du corps.\n      Les formes non dessinées sont enregistrables comme choix de référence, mais ne changent\n      pas artificiellement le sprite actuellement visible. Les pièces modulaires raccordées,\n      les modèles d’arsenal, les accessoires raccordés au corps, les modules locaux et les études de teintes et de matières déjà présentes sont applicables.\n      Chaque pièce modulaire indique son corps source et conserve une adaptation à valider.\n    </p>\n    <p className={styles.counts} role=\"status\">\n      <strong>{HUNTER_OFFICIAL_VARIANTS_V181.length}</strong> variantes recensées ·\n      {\" \"}{count(\"reuse-module\")} modules réutilisables ·\n      {\" \"}{modularCount} références avec pièces modulaires ·\n      {\" \"}{arsenalCount} références avec modèles d’arsenal ·\n      {\" \"}{accessoryCount} accessoire dorsal raccordé ·\n      {\" \"}{equipmentCount} équipements portés raccordés ·\n      {\" \"}{medicalCount} apparence d’outil de soin ·\n      {\" \"}{count(\"teinte-interpretee\")} palettes simulées ·\n      {\" \"}{count(\"etude-materiau-local\")} études de matières déjà intégrées ·\n      {\" \"}{count(\"reference-a-illustrer\")} références à illustrer ou à relier\n    </p>\n    <div className={styles.filters}>\n      <label>\n        <span>Rechercher une pièce ou un personnage</span>\n        <input type=\"search\" value={search} placeholder=\"Tank, Jotun, NECA, Wolf, AVP…\"\n          onChange={event => { setSearch(event.target.value); resetPage(); }} />\n      </label>\n      <label>\n        <span>Partie du Yautja</span>\n        <select value={slot} onChange={event => { setSlot(event.target.value as typeof slot); resetPage(); }}>\n          <option value=\"all\">Toutes les parties</option>\n          {HUNTER_OFFICIAL_SLOT_GROUPS_V182.map(group =>\n            <optgroup key={group.label} label={group.label}>\n              {HUNTER_OFFICIAL_SLOTS_V181.filter(id => group.ids.includes(id)).map(id =>\n                <option key={id} value={id}>{OFFICIAL_SLOT_LABELS_V181[id]}</option>)}\n            </optgroup>)}\n        </select>\n      </label>\n      <label>\n        <span>Lot de références</span>\n        <select value={lot} onChange={event => { setLot(event.target.value as typeof lot); resetPage(); }}>\n          <option value=\"all\">Toutes les références</option>\n          <option value=\"v186\">Variantes NECA V186 (7)</option>\n          <option value=\"v185\">Morphologies NECA V185 (37)</option>\n          <option value=\"v184\">Manquants confirmés V184 (12)</option>\n          <option value=\"v183\">Nouveautés V183 (48)</option>\n          <option value=\"v182\">Nouveautés V182 (67)</option>\n          <option value=\"v181\">V181 historiques (235)</option>\n        </select>\n      </label>\n      <label>\n        <span>Continuité (V183)</span>\n        <select value={continuity} onChange={event => { setContinuity(event.target.value as typeof continuity); resetPage(); }}>\n          <option value=\"all\">Toutes les continuités</option>\n          <option value=\"screen-film\">Films</option>\n          <option value=\"screen-deleted\">Scènes supprimées</option>\n          <option value=\"comic-expanded\">Comics et univers étendu</option>\n          <option value=\"crossover\">Crossovers</option>\n          <option value=\"licensed-game\">Jeux vidéo sous licence</option>\n          <option value=\"licensed-figure\">Figurines sous licence</option>\n        </select>\n      </label>\n      <label>\n        <span>Type de source</span>\n        <select value={medium} onChange={event => { setMedium(event.target.value as typeof medium); resetPage(); }}>\n          <option value=\"all\">Films, jeux et figurines</option>\n          <option value=\"jeu\">Jeux vidéo</option>\n          <option value=\"figurine\">Figurines</option>\n          <option value=\"film\">Films</option>\n        </select>\n      </label>\n      <label>\n        <span>État graphique</span>\n        <select value={readiness} onChange={event => { setReadiness(event.target.value as typeof readiness); resetPage(); }}>\n          <option value=\"all\">Tous les états</option>\n          <option value=\"reuse-module\">Module local disponible</option>\n          <option value=\"modular-part-v250\">Pièce modulaire disponible, adaptation à valider</option>\n          <option value=\"arsenal-model-v251\">Modèle d’arsenal disponible</option>\n          <option value=\"accessory-v253\">Accessoire dorsal disponible</option>\n          <option value=\"equipment-v258\">Équipement porté disponible</option>\n          <option value=\"medical-v258\">Apparence d’outil de soin disponible</option>\n          <option value=\"teinte-interpretee\">Étude de teinte applicable</option>\n          <option value=\"etude-materiau-local\">Matière locale existante</option>\n          <option value=\"reference-a-illustrer\">Sprite spécifique manquant</option>\n        </select>\n      </label>\n    </div>\n    <label className={styles.morphFilter}>\n      <input type=\"checkbox\" checked={onlyMorphologyV185}\n        disabled={!selectedProfileV185 || availableProfilePartsV185 === 0}\n        onChange={event => { setOnlyMorphologyV185(event.target.checked); resetPage(); }} />\n      <span>{selectedProfileV185\n        ? \"Pièces du profil : \" + selectedProfileV185.label + \" (\" + availableProfilePartsV185 + \" fiches source)\"\n        : \"Sélectionner d’abord un profil morphologique dans l’atelier\"}</span>\n    </label>\n    <p ref={resultsHeading} tabIndex={-1} className={styles.counter} aria-live=\"polite\" data-gallery-range-v252>\n      {filtered.length ? `Références ${start + 1} à ${start + shown.length} sur ${filtered.length}` : \"Aucune référence à afficher\"}\n    </p>\n    {pagination(\"top\")}\n    {filtered.length === 0 && <p>Aucune pièce pour ces filtres. Essaie une autre source ou une autre partie.</p>}\n    <div className={styles.items}>\n      {shown.map(item => {\n        const selected = appearance.officialSelectionsV181?.[item.slot] === item.id;\n        const modular = hunterOfficialModularPartV250(item.id);\n        const arsenal = hunterOfficialArsenalLinksV251(item.id);\n        const accessory = feralBackpackReferenceV253(item.id) ? feralBackpackSourceV253() : null;\n        const equipment = hunterOfficialEquipmentV258(item.id);\n        const medicomp = feralMedicompReferenceV258(item.id) ? feralMedicompSourceV258() : null;\n        const sameModularBody = !!modular && appearance.userVariant?.variantId === modular.variantId;\n        const modularApplied = !!modular && hunterOfficialModularPartAppliedV250(appearance, item.id);\n        const nativeTarget = hunterOfficialNativeBodyTargetV251(appearance, item);\n        const nativeApplied = selected && hunterOfficialNativePartAppliedV251(appearance, item);\n        const canUseMaterial = item.integration !== \"etude-materiau-local\" || officialMaterialAvailableV181(appearance, item);\n        return <article key={item.id} className={styles.item} data-official-part-slot={item.slot}\n          data-official-reference-v251={item.id}\n          data-visual-integration={item.integration} data-modular-part-v250={modular?.referenceId}\n          data-official-arsenal-reference-v251={arsenal.length ? item.id : undefined}\n          data-official-accessory-v253={accessory ? item.id : undefined}\n          data-official-equipment-reference-v258={equipment ? item.id : undefined}\n          data-official-medical-reference-v258={medicomp ? item.id : undefined}>\n          <div className={styles.itemHead}>\n            <strong>{item.label}</strong>\n            <span className={styles.slotLabel}>{OFFICIAL_SLOT_LABELS_V181[item.slot]}</span>\n          </div>\n          <p className={styles.integration}>\n            Origine de référence : {CONTINUITY_LABELS_V184[hunterOfficialContinuityV184(item)]}\n          </p>\n          <p>{item.sourceTitle} · {item.media} · {item.sourceLevel === \"catalogue-secondaire\" ?\n            \"catalogue secondaire\" : \"source éditeur/fabricant\"}</p>\n          <p className={styles.integration}>{modular\n            ? \"Pièce modulaire disponible, adaptation à valider\"\n            : arsenal.length ? \"Modèle d’arsenal disponible, adaptation à valider\"\n            : accessory ? \"Accessoire dorsal disponible, adaptation à valider\"\n            : equipment ? \"Équipement porté disponible, adaptation à valider\"\n            : medicomp ? \"Apparence d’outil de soin disponible, adaptation à valider\"\n            : item.integration === \"reference-a-illustrer\" && hunterOfficialPartArtStudyV215(item.id)\n            ? \"Étude visuelle disponible · sprite équipable à terminer\" : INTEGRATION_LABELS[item.integration]}{canUseMaterial ? \"\" : \" · Cette matière de biomask est incompatible avec la classe actuelle ; référence seule\"}</p>\n          <p>{item.note}</p>\n          {modular && <p>\n            Corps source : {modular.variant.name}. {modular.parts.length} pièce{modular.parts.length > 1 ? \"s\" : \"\"} liée{modular.parts.length > 1 ? \"s\" : \"\"}.\n            {sameModularBody ? \" L’action restaure uniquement ces pièces sur le corps actuel.\"\n              : \" L’action charge ce corps et son équipement de base avec les pièces indiquées. Les autres réglages d’apparence sont conservés.\"}\n            {\" \"}Fidélité 1:1 non certifiée.\n          </p>}\n          {nativeTarget && <p data-official-native-body-switch-v251>\n            Cette pièce utilise le gabarit natif {nativeTarget.label}. L’action remplace le corps modulaire actuel\n            par ce gabarit et y applique {item.native?.field === \"biomaskId\" ? \"le masque\" : \"la pièce\"}.\n            Les couleurs, les modèles d’arsenal et l’emport sont conservés.\n          </p>}\n          {!arsenal.length && !accessory && !equipment && !medicomp && <HunterOfficialPartArtPreviewV215 referenceId={item.id} />}\n          {equipment && <HunterOfficialEquipmentChoiceV258 referenceId={item.id} visual={equipment.source}\n            label={equipment.label} note={equipment.note} applyLabel={equipment.applyLabel} removeLabel={equipment.removeLabel}\n            selected={selected} disabled={disabled} onApply={onApply} onRemove={onRemove} />}\n          {medicomp && <HunterOfficialEquipmentChoiceV258 referenceId={item.id} visual={medicomp}\n            label=\"Dispositif médical Feral\" note=\"Il apparaît pendant le soin effectif et remplace l’outil de soin standard. Le traitement, ses charges et son efficacité restent identiques.\"\n            applyLabel=\"Utiliser le dispositif médical Feral\" removeLabel=\"Rétablir l’outil de soin standard\"\n            selected={selected} disabled={disabled} onApply={onApply} onRemove={onRemove} />}\n          {accessory && <div className={styles.arsenalChoices}>\n            <div className={styles.arsenalArt}>\n              <img src={accessory.src} width={accessory.width} height={accessory.height} loading=\"lazy\" decoding=\"async\"\n                alt=\"Backpack magnétique Feral, source conservée\" data-official-accessory-image-v253={accessory.id} />\n            </div>\n            <p>Porté derrière le torse, avec les mouvements du corps et son camouflage.\n              Le choix remplace visuellement la pièce backpack modulaire, qui revient au retrait.\n              Il ne change ni les armes ni les capacités. Fidélité 1:1 non certifiée.</p>\n            <div className={styles.actions}>\n              <button type=\"button\" disabled={disabled || selected} onClick={() => onApply(item.id)}\n                aria-pressed={selected}>{selected ? \"Backpack Feral déjà porté\" : \"Porter le backpack Feral\"}</button>\n              {selected && onRemove && <button type=\"button\" disabled={disabled}\n                onClick={() => onRemove(item.id)}>Retirer le backpack Feral</button>}\n            </div>\n          </div>}\n          <HunterOfficialArsenalChoicesV251 appearance={appearance} referenceId={item.id}\n            disabled={disabled} onApply={onApply} />\n          <div className={styles.actions}>\n            {!arsenal.length && !accessory && !equipment && !medicomp && <button type=\"button\" disabled={disabled || (modular ? modularApplied : item.native ? nativeApplied : selected)} onClick={() => onApply(item.id)}>\n              {modular ? modularApplied ? \"Pièce modulaire déjà en place\"\n                : sameModularBody ? modular.parts.length > 1 ? \"Restaurer les pièces correspondantes\" : \"Restaurer cette pièce\"\n                  : \"Charger le corps \" + modular.variant.name + \" avec \" + (modular.parts.length > 1 ? \"ces pièces\" : \"cette pièce\")\n                : nativeTarget ? \"Appliquer \" + (item.native?.field === \"biomaskId\" ? \"ce masque\" : \"cette pièce\") + \" au corps natif « \" + nativeTarget.label + \" »\"\n                : item.native ? nativeApplied ? \"Pièce native déjà en place\" : APPLY_LABELS[item.integration]\n                : selected ? \"Sélection enregistrée\" : canUseMaterial ? APPLY_LABELS[item.integration] : \"Conserver comme référence\"}\n            </button>}\n            <a href={item.sourceUrl} target=\"_blank\" rel=\"noopener noreferrer\"\n              aria-label={\"Ouvrir la référence de \" + item.label}>Voir la référence</a>\n          </div>\n        </article>;\n      })}\n    </div>\n    {pagination(\"bottom\")}\n  </section>;\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/HunterPieceForgeV146.tsx",
+    "messages": [
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 680,
+        "column": 11,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 682,
+        "endColumn": 98
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 692,
+        "column": 11,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 694,
+        "endColumn": 130
+      }
+    ],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 2,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "source": "\"use client\";\n/**\n * V146 customisation workshop (campaign bible, \"Personnalisation\"):\n * per-piece colours in three zones plus light, glowing effects, skin pattern,\n * earned marks, saved outfits, one outfit per mode, share codes, clan palette\n * and forge repair of heavy wear. Draft-only until the player confirms.\n */\nimport { useEffect, useMemo, useState } from \"react\";\nimport type { HunterAppearance, HunterCyberneticsV180, SaveGame } from \"./types\";\nimport {\n  HUNTER_LIGHT_IDS_V146, HUNTER_LIGHT_LABELS_V146, HUNTER_PIECES_V146,\n  PIECE_FINISH_IDS_V148, PIECE_FINISHES_V148, normalizeHexV146, type HunterLightIdV146, type HunterPieceIdV146, type PieceFinishIdV148,\n  type PieceColorsV146, type PieceZoneV146,\n} from \"./hunterPiecesV146\";\nimport { CHROMATIC_PALETTE_PRESETS_V115 } from \"./hunterChromaticsV113\";\nimport { HUNTER_ARMOR_PLATE_OPTIONS, normalizeHunterArmorPlateStyles, type HunterArmorPlateSlot } from \"./hunterArmorAppearance\";\nimport { HUNTER_ARMOR_MODULES } from \"./hunterVisuals\";\nimport { ecologyV8EnemyForId } from \"./ecologyV8\";\nimport { ARMOR_BY_ID, WEAPON_BY_ID } from \"./data\";\nimport { effectiveArmorStats, effectiveWeaponStats } from \"./systems/arsenal\";\nimport {\n  CUSTOMIZATION_MODES_V146, HUNTER_MARKS_V146, OUTFIT_SLOTS_V146, SKIN_PATTERN_IDS_V146,\n  allowedMarksV146, allowedPiecesV148, allowedSkinPatternV146, assignModeOutfitV146, clanColorsForNpcV146, decodeOutfitShareCodeV146, deleteOutfitV146,\n  earnedCosmeticsV146, effectivePrimaryV146, emptyCustomizationV146, encodeOutfitShareCodeV146,\n  repairCostV146, saveOutfitV146,\n  type CustomizationModeV146, type CustomizationV146, type HunterMarkIdV146, type SkinPatternIdV146,\n} from \"./systems/hunterCustomizationV146\";\nimport { normalizeHunterAppearanceV146 } from \"./save\";\nimport { fieldToolWearPerUseV112, harvestInventoryForV112 } from \"./systems/harvestInventoryV112\";\nimport {\n  applyHunterForgeArmorUpgradeV146, applyHunterForgeRepairV146, forgeArmorRecipeV146,\n  applyHunterForgeToolReinforcementV146, FORGE_COMBINED_LOTS_V146, FORGE_FIELD_TOOL_BONE_COST_V146, forgeMaterialKeyV146,\n  planForgeArmorMaterialsV146, planForgeRepairMaterialsV146, planForgeToolReinforcementV146,\n  applyHunterForgeWeaponUpgradeV146, equippedForgeWeaponsV146, forgeWeaponRecipeV146, planForgeWeaponMaterialsV146,\n  type ForgeRepairQuoteV146, type ForgeWeaponIdV146,\n} from \"./systems/hunterCustomizationPersistenceV146\";\nimport { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from \"./hunterLaserOptics\";\nimport { applyHunterLookChoice, type HunterLookField } from \"./hunterLookAppearance\";\nimport { MASK_OPTIONS, DREAD_OPTIONS, DREAD_TINT_OPTIONS, ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS } from \"./hunterLookOptions\";\nimport { HUNTER_SKIN_TONES } from \"./hunterSkinTones\";\nimport { HUNTER_BODY_OPTIONS_V178, HUNTER_HEAD_OPTIONS_V178, selectHunterBodyV178, selectHunterHeadV178 } from \"./hunterAppearanceControlsV178\";\nimport { PHG_BODY_REFERENCES_V177, PHG_COSMETIC_GAPS_V177, PHG_NAMED_REFERENCES_V177, applyPhgBodyReferenceV177, phgBodyReferenceV177, type PhgNamedCosmeticV177 } from \"./phgCustomizationReferencesV177\";\nimport HunterColorLibrary, { HunterPigmentPicker } from \"./HunterColorLibrary\";\nimport { applyHunterPigmentToPiece, applyHunterPigmentsToPiece } from \"./hunterColorCatalog.ts\";\nimport { normalizeYautjaEffectsPreferences, YAUTJA_CLOAK_PROFILES_V267 } from \"./biomaskStealthEffectsV267\";\n\nimport {\n  HUNTER_BODY_BUILD_OPTIONS_V180, hunterBuildAllowedV180, HUNTER_DREAD_ADORNMENTS_V180,\n  HUNTER_FACE_MANDIBLES_V180, HUNTER_FACE_EYES_V180, HUNTER_BACKPACKS_V180,\n  HUNTER_BACK_ARMORS_V180, HUNTER_CYBER_LIMBS_V180, HUNTER_CYBER_EYES_V180,\n} from \"./hunterCustomizationV180\";\nimport { HUNTER_MORPHOLOGY_PROFILES_V185, HUNTER_MORPH_PROFILE_KIND_LABELS_V186, hunterMorphologyProfileV185 } from \"./hunterMorphologyProfilesV185\";\nimport { hunterMorphologyVariantV250 } from \"./hunterMorphologyAssetsV250\";\nimport { progressFromSaveV196 } from \"./hunterAssembliesV188\";\nimport HunterAssembliesForgeV188 from \"./HunterAssembliesForgeV188\";\nimport UserHunterVariantEditor from \"./UserHunterVariantEditor\";\nimport { hunterAppearanceHasMask } from \"./userHunterVariants\";\nimport BiomaskFitEditorV1 from \"./BiomaskFitEditorV1\";\nimport { preserveBiomaskFitsV1 } from \"./biomaskFitProfilesV1\";\nimport ProducedBodyStudy from \"./ProducedBodyStudy\";\nimport HunterOfficialVariantArchiveV181, { OFFICIAL_SLOT_LABELS_V181 } from \"./HunterOfficialVariantArchiveV181\";\nimport { applyHunterOfficialVariantV181 } from \"./hunterOfficialVariantsV181\";\nimport { clearFeralBackpackV253, feralBackpackReferenceV253 } from \"./hunterFeralBackpackV253\";\nimport { clearHunterOfficialEquipmentV258, hunterOfficialEquipmentV258 } from \"./hunterOfficialEquipmentV258\";\nimport { clearFeralMedicompV258, feralMedicompReferenceV258 } from \"./feralMedicompV258\";\nimport { hunterCustomizationCoverageV249 } from \"./hunterCustomizationCoverageV249\";\nimport styles from \"./HunterPieceForgeV146.module.css\";\n\ntype Tab = \"anatomy\" | \"extensions\" | \"collection\" | \"assemblies\" | \"catalogue\" | \"palettes\" | \"pieces\" | \"lights\" | \"body\" | \"phg\" | \"outfits\" | \"clan\" | \"forge\";\nconst TABS: readonly [Tab, string][] = [\n  [\"anatomy\", \"Corps et tête\"], [\"extensions\", \"Visage, dos et prothèses\"],\n  [\"collection\", \"Variantes modulaires\"], [\"assemblies\", \"Équipements composés\"], [\"catalogue\", \"Catalogue des pièces\"],\n  [\"palettes\", \"Pigments et palettes\"], [\"pieces\", \"Pièces\"], [\"lights\", \"Lumières\"], [\"body\", \"Motifs et marques\"], [\"phg\", \"Corpulences PHG\"],\n  [\"outfits\", \"Tenues\"], [\"clan\", \"Couleurs du clan\"], [\"forge\", \"Réparations\"],\n];\nconst MODE_LABELS: Record<CustomizationModeV146, string> = { campaign: \"Campagne\", multiplayer: \"Multijoueur\", pit: \"Pit\" };\nconst PHG_REFERENCE_CATEGORIES: readonly [PhgNamedCosmeticV177[\"category\"], string][] = [\n  [\"mask-shape\",\"Formes de biomasks\"],[\"mask-tint\",\"Teintes de masques\"],\n  [\"armor-tint\",\"Teintes d'armures\"],[\"skin-pattern\",\"Motifs de peau\"],\n  [\"predlocks\",\"Predlocks\"],[\"warpaint\",\"Peintures de guerre\"],[\"weapon\",\"Armes\"],[\"gear\",\"Équipement\"],\n];\nconst ZONES: readonly PieceZoneV146[] = [\"primary\", \"secondary\", \"accent\"];\nconst ZONE_LABELS: Record<PieceZoneV146, string> = { primary: \"Principale\", secondary: \"Secondaire\", accent: \"Accent\" };\nconst PATTERN_LABELS: Record<SkinPatternIdV146, string> = {\n  spots: \"Taches\", stripes: \"Rayures\", marbled: \"Marbrures\", scales: \"Écailles\", bands: \"Bandes\",\n};\nconst EMPTY: PieceColorsV146 = { primary: null, secondary: null, accent: null, light: null };\n/** These native overlays have no independent surface on a supplied modular body. */\nconst NATIVE_ONLY_PIECES_V250 = new Set<HunterPieceIdV146>([\"eyes\", \"mandibles\", \"scars\", \"warpaint\", \"jewelry\"]);\n\nfunction earnedForSave(save: SaveGame) {\n  return earnedCosmeticsV146({ honor: save.profile.honor, rankId: save.profile.rankId, trophies: save.trophies,\n    justiceDeclaration: save.justice?.declaration }, save.customizationV146?.earned);\n}\n\nexport type CustomizationApplyV146 = (save: SaveGame) => SaveGame | null;\n\nexport default function HunterPieceForgeV146({\n  save, disabled = false, allowEquipmentUpgrades = false, onPreview, onInspectMask, onCommit, onToolUpgrade, onOpenGauntletLocker,\n}: {\n  save: SaveGame;\n  disabled?: boolean;\n  allowEquipmentUpgrades?: boolean;\n  /** Draft appearance for the preview; null restores the saved one. */\n  onPreview?: (appearance: HunterAppearance | null) => void;\n  /** Show the equipped draft mask when opening or changing its fit controls. */\n  onInspectMask?: (appearance: HunterAppearance) => void;\n  /** Durable change; returns true once the campaign write is confirmed. */\n  onCommit: (apply: CustomizationApplyV146, confirmation: string) => boolean;\n  onToolUpgrade?: (apply: CustomizationApplyV146, confirmation: string) => boolean;\n  /** Uses the already owner-bound V134 gauntlet locker; never bypasses its unlock checks. */\n  onOpenGauntletLocker?: () => void;\n}) {\n  const savedAppearance = useMemo(() => normalizeHunterAppearanceV146(save.appearance), [save.appearance]);\n  const [tab, setTab] = useState<Tab>(\"anatomy\");\n  const [draft, setDraft] = useState(savedAppearance);\n  const [previousAppearance, setPreviousAppearance] = useState(savedAppearance);\n  const [pieceId, setPieceId] = useState<HunterPieceIdV146>(\"chest\");\n  const [paletteZone, setPaletteZone] = useState<PieceZoneV146>(\"primary\");\n  const [message, setMessage] = useState(\"\");\n  const [outfitName, setOutfitName] = useState(\"\");\n  const [phgRefFilter, setPhgRefFilter] = useState<\"all\" | PhgNamedCosmeticV177[\"category\"]>(\"all\");\n  const [shareInput, setShareInput] = useState(\"\");\n  const customization: CustomizationV146 = save.customizationV146 ?? emptyCustomizationV146();\n  const [repairMaterial, setRepairMaterial] = useState(\"\");\n  const repairArchive = tab === \"forge\" ? harvestInventoryForV112(save.inventory).archive : [];\n  const repairStock = repairArchive.reduce((total, entry) => total + entry.count, 0);\n  const selectedMaterialMissing = Boolean(repairMaterial) && !repairArchive.some(entry => forgeMaterialKeyV146(entry) === repairMaterial);\n  const earned = useMemo(() => earnedForSave(save), [save]);\n\n  // A mask, pigment or preset can be confirmed in a neighbouring editor.\n  // Adopt those fields while retaining draft edits on the remaining fields.\n  if (previousAppearance !== savedAppearance) {\n    setPreviousAppearance(savedAppearance);\n    const fields = new Set([...Object.keys(previousAppearance), ...Object.keys(savedAppearance)] as (keyof HunterAppearance)[]);\n    const changed = [...fields].filter(field =>\n      JSON.stringify(previousAppearance[field]) !== JSON.stringify(savedAppearance[field]));\n    if (changed.length > 0) {\n      const confirmed = Object.fromEntries(changed.map(field => [field, savedAppearance[field]]));\n      setDraft(current => ({ ...current, ...confirmed }));\n    }\n  }\n\n  useEffect(() => { onPreview?.(draft); }, [draft, onPreview]);\n  useEffect(() => () => onPreview?.(null), [onPreview]);\n\n  const dirty = JSON.stringify(normalizeHunterAppearanceV146(draft)) !== JSON.stringify(savedAppearance);\n  const plateSlot = pieceId === \"chest\" || pieceId === \"shoulder\" ? pieceId : null;\n  const plateChanged = JSON.stringify(draft.armorPlateStyles) !== JSON.stringify(savedAppearance.armorPlateStyles);\n  const piece = HUNTER_PIECES_V146.find(item => item.id === pieceId)!;\n  const colors = draft.piecesV146?.[pieceId] ?? EMPTY;\n  const laserSpectrum = hunterLaserSpectrum(draft);\n  const laserCustom = customHunterLaserHex(draft);\n  const morphologyProfile = hunterMorphologyProfileV185(draft.morphologyProfileIdV185);\n  const morphologyVariantV250 = hunterMorphologyVariantV250(draft.morphologyProfileIdV185);\n  const activeMorphologyVariantV250 = morphologyVariantV250?.id === draft.userVariant?.variantId\n    ? morphologyVariantV250 : null;\n  const coverage = useMemo(() => hunterCustomizationCoverageV249(), []);\n  const inspectMask = (appearance: HunterAppearance = draft) => {\n    if (!disabled && hunterAppearanceHasMask(appearance)) onInspectMask?.(appearance);\n  };\n\n  const setPieceColor = (zone: keyof PieceColorsV146, value: string | null) => setDraft(current => {\n    if (zone !== \"light\" && zone !== \"finish\" && value) return applyHunterPigmentToPiece(current, pieceId, zone, value);\n    const pieces = { ...(current.piecesV146 ?? {}) };\n    const next = { ...(pieces[pieceId] ?? EMPTY), [zone]: value };\n    if (!next.primary && !next.secondary && !next.accent && !next.light && !next.finish) delete pieces[pieceId];\n    else pieces[pieceId] = next;\n    return { ...current, presetId: \"custom\", piecesV146: pieces };\n  });\n  const setBaseLook = <Key extends HunterLookField,>(field: Key, value: HunterAppearance[Key]) =>\n    setDraft(current => applyHunterLookChoice(current, field, value));\n  const setCybernetic = <Key extends keyof HunterCyberneticsV180,>(slot: Key, value: HunterCyberneticsV180[Key]) =>\n    setDraft(current => applyHunterLookChoice(current, \"cyberneticsV180\", { ...current.cyberneticsV180, [slot]: value }));\n  const setArmorFamily = (styleId: HunterAppearance[\"armorStyleId\"]) => setDraft(current => ({\n    ...applyHunterLookChoice(current, \"armorStyleId\", styleId),\n    // Choosing a full family returns chest/shoulder to that family's geometry.\n    armorPlateStyles: undefined,\n  }));\n  const setArmorPlate = (slot: HunterArmorPlateSlot, style: string) => setDraft(current => ({\n    ...current,\n    presetId: \"custom\",\n    armorPlateStyles: normalizeHunterArmorPlateStyles({ ...current.armorPlateStyles, [slot]: style }),\n  }));\n  const setLight = (id: HunterLightIdV146, value: string | null) => setDraft(current => {\n    const lights = { ...(current.lightsV146 ?? {}) };\n    if (value) lights[id] = value; else delete lights[id];\n    return { ...current, presetId: \"custom\", lightsV146: lights };\n  });\n  const setMark = (id: HunterMarkIdV146, shown: boolean, color: string | null = null) => setDraft(current => {\n    const marks = { ...(current.marksV146 ?? {}) };\n    if (shown) marks[id] = { color }; else delete marks[id];\n    return { ...current, presetId: \"custom\", marksV146: marks };\n  });\n\n  const commit = (apply: CustomizationApplyV146, confirmation: string) => {\n    if (disabled) return;\n    setMessage(onCommit(apply, confirmation) ? confirmation : \"Changement non enregistré : la sauvegarde n'a pas confirmé l'écriture.\");\n  };\n  const commitAppearance = () => commit(current => {\n    const confirmedEarned = earnedForSave(current);\n    return {\n      ...current, appearance: normalizeHunterAppearanceV146({\n        ...draft, marksV146: allowedMarksV146(draft.marksV146 ?? {}, confirmedEarned),\n        piecesV146: allowedPiecesV148(draft.piecesV146 ?? {}, confirmedEarned).pieces,\n        skinPatternIdV146: allowedSkinPatternV146(draft.skinPatternIdV146, confirmedEarned, current.appearance.skinPatternIdV146),\n      }),\n      customizationV146: { ...(current.customizationV146 ?? emptyCustomizationV146()), earned: confirmedEarned },\n    };\n  }, plateChanged ? \"Plaques et apparence enregistrées dans la campagne.\" : \"Apparence enregistrée dans la campagne.\");\n  const withCustomization = (change: (state: CustomizationV146) => CustomizationV146): CustomizationApplyV146 =>\n    current => ({ ...current, customizationV146: change({ ...(current.customizationV146 ?? emptyCustomizationV146()),\n      earned: earnedForSave(current) }) });\n\n  const zoneInput = (zone: keyof PieceColorsV146, label: string) => {\n    const fallback = zone === \"primary\" ? effectivePrimaryV146(draft, pieceId)\n      : zone === \"light\" && pieceId === \"gauntlet\" ? draft.lightsV146?.display : null;\n    const value = colors[zone] ?? fallback ?? \"#808080\";\n    return <label key={zone} className={styles.zone}>\n      <span>{label}</span>\n      <input type=\"color\" value={value} disabled={disabled}\n        onChange={event => setPieceColor(zone, normalizeHexV146(event.target.value))} />\n      <button type=\"button\" className={styles.link} disabled={disabled || !colors[zone]}\n        onClick={() => setPieceColor(zone, null)}>Par défaut</button>\n    </label>;\n  };\n\n  return <section className={styles.forge} aria-label=\"Atelier de personnalisation par pièce\" data-hunter-pieces-v146>\n    <header className={styles.heading}>\n      <h2>Atelier des pièces</h2>\n      <p>Corps, pièces et équipements partagent le même brouillon. Essaie les choix puis enregistre la tenue ; motifs, matières et marques se gagnent en chasse.</p>\n    </header>\n    <div className={styles.tabs} role=\"tablist\">\n      {TABS.map(([id, label]) => <button key={id} type=\"button\" role=\"tab\" aria-selected={tab === id}\n        className={tab === id ? styles.active : undefined} onClick={() => {\n          setTab(id);\n          if (id === \"pieces\" && pieceId === \"biomask\") inspectMask();\n        }}>{label}</button>)}\n    </div>\n\n    {tab === \"anatomy\" && <div className={styles.panel} data-hunter-anatomy-v178>\n      <fieldset className={styles.group}>\n        <legend>Corps, tête et références</legend>\n        <p className={styles.note}>Choisissez l’un des six gabarits anatomiques ou un corps dans « Variantes modulaires ». Les profils associés à un corps produit chargent ses pièces. « Corpulences PHG » permet aussi de consulter les études équipées disponibles.</p>\n        {draft.userVariant && <p className={styles.note} data-modular-controls-v250>\n          La tête, le masque, la coiffure et les formes d’armure de ce corps utilisent les pièces de sa collection.\n          {\" \"}<button type=\"button\" className={styles.link} data-edit-modular-parts-v250 disabled={disabled}\n            onClick={() => setTab(\"collection\")}>Modifier les pièces de ce corps</button>\n        </p>}\n        <label className={styles.zone}><span>Gabarit anatomique</span>\n          <select data-anatomy-morph disabled={disabled} value={draft.userVariant ? \"__modular-current\" : draft.bodyMorphId}\n            onChange={event => setDraft(current => selectHunterBodyV178(current, event.target.value))}>\n            {draft.userVariant && <option value=\"__modular-current\" disabled>Corps modulaire actuel</option>}\n            {HUNTER_BODY_OPTIONS_V178.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <p className={styles.note}>{draft.userVariant\n          ? \"Le corps modulaire garde son anatomie et ses pièces. Choisir un gabarit anatomique remplace ce corps.\"\n          : HUNTER_BODY_OPTIONS_V178.find(item => item.id === draft.bodyMorphId)?.detail}</p>\n        <label className={styles.zone}><span>Corpulence</span>\n          <select data-anatomy-build disabled={disabled} value={draft.bodyBuildIdV180 ?? \"balanced\"}\n            onChange={event => {\n              const build = HUNTER_BODY_BUILD_OPTIONS_V180.find(item => item.id === event.target.value);\n              if (build && hunterBuildAllowedV180(draft.bodyMorphId, build.id)) setBaseLook(\"bodyBuildIdV180\", build.id);\n            }}>\n            {HUNTER_BODY_BUILD_OPTIONS_V180.filter(item => hunterBuildAllowedV180(draft.bodyMorphId, item.id))\n              .map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <label className={styles.zone}><span>Archétype ou personnage de référence</span>\n          <select data-anatomy-profile disabled={disabled} value={draft.morphologyProfileIdV185 ?? \"\"}\n            onChange={event => {\n              const profile = hunterMorphologyProfileV185(event.target.value);\n              if (!event.target.value || profile) setBaseLook(\"morphologyProfileIdV185\", profile?.id);\n            }}>\n            <option value=\"\">Libre — garder le gabarit actuel</option>\n            {HUNTER_MORPHOLOGY_PROFILES_V185.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        {morphologyProfile && <details className={styles.note} data-anatomy-profile-details>\n          <summary>{HUNTER_MORPH_PROFILE_KIND_LABELS_V186[morphologyProfile.classType]} · détails de la référence</summary>\n          <p>{morphologyProfile.notes}</p>\n          {activeMorphologyVariantV250 ? <p data-active-morphology-body-v250>\n            Corps modulaire chargé : <strong>{activeMorphologyVariantV250.name}</strong>. Les pièces sont séparées ;\n            la fidélité artistique, les surfaces cachées et les autres angles restent à valider.\n          </p> : <p>Gabarit source provisoire : {morphologyProfile.bodyMorphId}. Les pièces spécifiques et leurs vues articulées restent à compléter pour reproduire exactement cette référence.</p>}\n          <ul>{morphologyProfile.sourceUrls.map((url, index) => <li key={url}>\n            <a href={url} target=\"_blank\" rel=\"noopener noreferrer\">Source {index + 1}</a>\n          </li>)}</ul>\n        </details>}\n        <ProducedBodyStudy appearance={draft} />\n        <label className={styles.zone}><span>Visage / géométrie de tête</span>\n          <select data-anatomy-head disabled={disabled || Boolean(draft.userVariant)} value={draft.headStyleId ?? \"reference\"}\n            onChange={event => setDraft(current => selectHunterHeadV178(current, event.target.value))}>\n            {HUNTER_HEAD_OPTIONS_V178.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <p className={styles.note}>{draft.userVariant\n          ? \"Le visage et le masque de ce corps se choisissent dans Variantes modulaires. Le retrait temporaire du masque reste disponible dans l’aperçu.\"\n          : \"Pour voir les mandibules sans masque, utilise « Visage découvert » ci-dessous puis le bouton « Retirer masque » de l’aperçu.\"}</p>\n        <label className={styles.zone}><span>Biomask / visage découvert</span>\n          <select data-anatomy-mask disabled={disabled || Boolean(draft.userVariant)} value={draft.biomaskId ?? \"\"}\n            onChange={event => {\n              const mask = MASK_OPTIONS.find(item => (item.id ?? \"\") === event.target.value);\n              if (mask) setBaseLook(\"biomaskId\", mask.id);\n            }}>\n            {MASK_OPTIONS.map(item => <option key={item.id ?? \"no-mask\"} value={item.id ?? \"\"}>{item.label}</option>)}\n          </select>\n        </label>\n        {draft.biomaskId !== null && <p className={styles.note}>{MASK_OPTIONS.find(item => item.id === draft.biomaskId)?.detail ?? \"Masque de référence existant\"}</p>}\n        <button type=\"button\" className={styles.link} disabled={disabled}\n          onClick={() => { setPieceId(\"biomask\"); setTab(\"pieces\"); inspectMask(); }}>Ajuster le biomask sur cette tête</button>\n      </fieldset>\n      <fieldset className={styles.group}>\n        <legend>Peau et predlocks</legend>\n        <label className={styles.zone}><span>Peau / pigmentation de base</span>\n          <select data-anatomy-skin disabled={disabled || Boolean(draft.userVariant)} value={draft.skinId}\n            onChange={event => {\n              const tone = HUNTER_SKIN_TONES.find(item => item.id === event.target.value);\n              if (tone) setBaseLook(\"skinId\", tone.id);\n            }}>\n            {HUNTER_SKIN_TONES.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <label className={styles.zone}><span>Géométrie des dreadlocks</span>\n          <select data-anatomy-dreads disabled={disabled || Boolean(draft.userVariant)} value={draft.dreadStyleId}\n            onChange={event => {\n              const dread = DREAD_OPTIONS.find(item => item.id === event.target.value);\n              if (dread) setBaseLook(\"dreadStyleId\", dread.id);\n            }}>\n            {DREAD_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <label className={styles.zone}><span>Teinte des dreadlocks</span>\n          <select data-anatomy-dread-tint disabled={disabled || Boolean(draft.userVariant)} value={draft.dreadTintId}\n            onChange={event => {\n              const color = DREAD_TINT_OPTIONS.find(item => item.id === event.target.value);\n              if (color) setBaseLook(\"dreadTintId\", color.id);\n            }}>\n            {DREAD_TINT_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <p className={styles.note}>{draft.userVariant\n          ? \"Les pigments natifs ne modifient pas ce corps. Ses couleurs et matières se règlent dans « Pièces ». Les motifs et marques natifs ne disposent pas encore de calques pour ces pièces.\"\n          : \"Les motifs supplémentaires, l’intensité et les couleurs locales se règlent dans les onglets « Motifs et marques » et « Pièces ».\"}</p>\n        {draft.userVariant && <button type=\"button\" className={styles.link} disabled={disabled}\n          onClick={() => { setPieceId(\"skin\"); setTab(\"pieces\"); }}>Régler les couleurs par pièce</button>}\n      </fieldset>\n      <fieldset className={styles.group}>\n        <legend>Famille générale d&apos;armure</legend>\n        <label className={styles.zone}><span>Armure</span>\n          <select data-anatomy-armor disabled={disabled || Boolean(draft.userVariant)} value={draft.armorStyleId}\n            onChange={event => {\n              const armor = ARMOR_STYLE_OPTIONS.find(item => item.id === event.target.value);\n              if (armor) setArmorFamily(armor.id);\n            }}>\n            {ARMOR_STYLE_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <label className={styles.zone}><span>Métal / finition de base</span>\n          <select data-anatomy-armor-tint disabled={disabled || Boolean(draft.userVariant)} value={draft.armorTintId}\n            onChange={event => {\n              const color = ARMOR_TINT_OPTIONS.find(item => item.id === event.target.value);\n              if (color) setBaseLook(\"armorTintId\", color.id);\n            }}>\n            {ARMOR_TINT_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <p className={styles.note}>{draft.userVariant\n          ? \"Les plaques et vêtements de ce corps se remplacent dans « Variantes modulaires ». Leurs couleurs et matières restent réglables dans « Pièces ».\"\n          : \"La famille remplace les plaques de poitrine et d’épaule précédemment forcées. Dans « Pièces », les silhouettes de plastron et d’épaulette sont réglables séparément.\"}</p>\n      </fieldset>\n      <fieldset className={styles.group}>\n        <legend>Ordinateur de poignet et wristblades</legend>\n        <p className={styles.note}>Le gauntlet et ses modèles à débloquer restent gérés par l&apos;armurerie et les preuves de chasse V134. Dans « Pièces », tu peux personnaliser sa couleur, son affichage et les lames indépendamment.</p>\n        {onOpenGauntletLocker && <button type=\"button\" className={styles.link} disabled={disabled || dirty}\n          onClick={onOpenGauntletLocker}>Ouvrir les modèles de gauntlets dans l&apos;armurerie</button>}\n        {onOpenGauntletLocker && dirty && <p className={styles.note}>Enregistre ou annule d&apos;abord ton apparence en cours.</p>}\n      </fieldset>\n    </div>}\n\n    {tab === \"palettes\" && <HunterColorLibrary appearance={draft} onChange={setDraft} disabled={disabled} />}\n    {tab === \"extensions\" && <div className={styles.panel} data-anatomy-extensions-v249>\n      <p className={styles.note}>Ces choix préparent les détails de ta tenue. Les variantes de visage, les prothèses et les pièces dorsales ci-dessous attendent encore leurs calques adaptés ; leur sélection conserve la configuration sans attribuer de bonus.</p>\n      <fieldset className={styles.group} disabled={disabled}>\n        <legend>Visage et parures</legend>\n        <label className={styles.zone}><span>Mandibules et crocs</span>\n          <select data-anatomy-mandibles value={draft.faceMandiblesIdV180 ?? \"natural\"}\n            onChange={event => { const item = HUNTER_FACE_MANDIBLES_V180.find(option => option.id === event.target.value); if (item) setBaseLook(\"faceMandiblesIdV180\", item.id); }}>\n            {HUNTER_FACE_MANDIBLES_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <label className={styles.zone}><span>Yeux et cicatrices</span>\n          <select data-anatomy-eyes value={draft.faceEyesIdV180 ?? \"natural\"}\n            onChange={event => { const item = HUNTER_FACE_EYES_V180.find(option => option.id === event.target.value); if (item) setBaseLook(\"faceEyesIdV180\", item.id); }}>\n            {HUNTER_FACE_EYES_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <label className={styles.zone}><span>Parures des dreadlocks</span>\n          <select data-anatomy-adornments value={draft.dreadAdornmentIdV180 ?? \"none\"}\n            onChange={event => { const item = HUNTER_DREAD_ADORNMENTS_V180.find(option => option.id === event.target.value); if (item) setBaseLook(\"dreadAdornmentIdV180\", item.id); }}>\n            {HUNTER_DREAD_ADORNMENTS_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n      </fieldset>\n      <fieldset className={styles.group} disabled={disabled}>\n        <legend>Dos et paquetage</legend>\n        <label className={styles.zone}><span>Protection dorsale</span>\n          <select data-anatomy-back-armor value={draft.backArmorIdV180 ?? \"none\"}\n            onChange={event => { const item = HUNTER_BACK_ARMORS_V180.find(option => option.id === event.target.value); if (item) setBaseLook(\"backArmorIdV180\", item.id); }}>\n            {HUNTER_BACK_ARMORS_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <label className={styles.zone}><span>Backpack et râtelier</span>\n          <select data-anatomy-backpack value={draft.backpackIdV180 ?? \"none\"}\n            onChange={event => { const item = HUNTER_BACKPACKS_V180.find(option => option.id === event.target.value); if (item) setBaseLook(\"backpackIdV180\", item.id); }}>\n            {HUNTER_BACKPACKS_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n          </select>\n        </label>\n        <button type=\"button\" className={styles.link} onClick={() => setTab(\"assemblies\")}>Régler les compartiments et équipements composés</button>\n      </fieldset>\n      <fieldset className={styles.group} disabled={disabled}>\n        <legend>Reconstruction cybernétique — six emplacements</legend>\n        {([[\"leftArm\", \"Bras gauche\"], [\"rightArm\", \"Bras droit\"], [\"leftLeg\", \"Jambe gauche\"], [\"rightLeg\", \"Jambe droite\"]] as const).map(([slot, label]) =>\n          <label key={slot} className={styles.zone}><span>{label}</span>\n            <select data-anatomy-cyber={slot} value={draft.cyberneticsV180?.[slot] ?? \"none\"}\n              onChange={event => { const item = HUNTER_CYBER_LIMBS_V180.find(option => option.id === event.target.value); if (item) setCybernetic(slot, item.id); }}>\n              {HUNTER_CYBER_LIMBS_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n            </select>\n          </label>)}\n        {([[\"leftEye\", \"Œil gauche\"], [\"rightEye\", \"Œil droit\"]] as const).map(([slot, label]) =>\n          <label key={slot} className={styles.zone}><span>{label}</span>\n            <select data-anatomy-cyber={slot} value={draft.cyberneticsV180?.[slot] ?? \"none\"}\n              onChange={event => { const item = HUNTER_CYBER_EYES_V180.find(option => option.id === event.target.value); if (item) setCybernetic(slot, item.id); }}>\n              {HUNTER_CYBER_EYES_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}\n            </select>\n          </label>)}\n      </fieldset>\n    </div>}\n\n    {tab === \"collection\" && <div className={styles.panel} data-workshop-collection-v249>\n      <UserHunterVariantEditor appearance={draft} loadout={save.loadout} gauntletVariantId={save.gauntletV134?.equippedId} disabled={disabled}\n        onChange={next => { if (!disabled) setDraft(next); }} />\n    </div>}\n\n    {tab === \"assemblies\" && <div className={styles.panel} data-workshop-assemblies-v249>\n      <HunterAssembliesForgeV188 assemblies={draft.assembliesV188} disabled={disabled} progress={progressFromSaveV196(save)}\n        onChange={next => setBaseLook(\"assembliesV188\", next)} />\n    </div>}\n\n    {tab === \"catalogue\" && <div className={styles.panel} data-workshop-catalogue-v249>\n      <details className={styles.group}>\n        <summary>Couverture de toutes les catégories</summary>\n        <p className={styles.note}>Les pièces modulaires, les modèles d’arsenal et les accessoires raccordés sont comptés séparément des modules natifs et des études fixes restantes. Plusieurs pièces ou modèles liés à une même référence comptent une seule fois ; leur adaptation reste à valider.</p>\n        <div className={styles.coverageScroll}><table className={styles.coverageTable}>\n          <caption>Références de la bible et disponibilité actuelle</caption>\n          <thead><tr><th>Catégorie</th><th>Modules natifs</th><th>Références modulaires</th><th>Modèles d’arsenal</th><th>Accessoires raccordés</th><th>Teintes / matières</th><th>Études fixes restantes</th><th>À illustrer / relier</th></tr></thead>\n          <tbody>{coverage.map(row => <tr key={row.slot} data-workshop-coverage-slot={row.slot}>\n            <th scope=\"row\">{OFFICIAL_SLOT_LABELS_V181[row.slot]}</th><td>{row.runtimeModuleCount}</td>\n            <td data-workshop-modular-coverage-v250={row.slot}>{row.modularReferenceCount}</td>\n            <td data-workshop-arsenal-coverage-v251={row.slot}>{row.arsenalReferenceCount}</td>\n            <td data-workshop-accessory-coverage-v253={row.slot}>{row.accessoryReferenceCount}</td>\n            <td>{row.tintStudyCount + row.materialStudyCount}</td><td>{row.producedStudyCount}</td><td>{row.missingArtCount}</td>\n          </tr>)}</tbody>\n        </table></div>\n      </details>\n      <HunterOfficialVariantArchiveV181 appearance={draft} disabled={disabled}\n        onApply={(id, modelId) => { if (!disabled) setDraft(current => applyHunterOfficialVariantV181(current, id, modelId)); }}\n        onRemove={id => { if (!disabled) setDraft(current => feralBackpackReferenceV253(id)\n          ? clearFeralBackpackV253(current) : feralMedicompReferenceV258(id) ? clearFeralMedicompV258(current)\n          : hunterOfficialEquipmentV258(id) ? clearHunterOfficialEquipmentV258(current, id) : current); }} />\n    </div>}\n\n    {tab === \"pieces\" && <div className={styles.panel}>\n      <ul className={styles.pieceList}>\n        {HUNTER_PIECES_V146.map(item => <li key={item.id}>\n          <button type=\"button\" aria-pressed={item.id === pieceId} onClick={() => {\n            setPieceId(item.id);\n            if (item.id === \"biomask\") inspectMask();\n          }}\n            className={item.id === pieceId ? styles.active : undefined}>\n            <span className={styles.swatch} style={{ background: draft.piecesV146?.[item.id]?.primary ?? effectivePrimaryV146(draft, item.id) ?? \"transparent\" }} />\n            {item.label}\n          </button>\n        </li>)}\n      </ul>\n      <fieldset className={styles.editor} disabled={disabled || (Boolean(draft.userVariant) && NATIVE_ONLY_PIECES_V250.has(pieceId))}\n        style={{ border: 0, minWidth: 0, margin: 0 }}>\n        <h3>{piece.label}</h3>\n        {pieceId === \"biomask\" && <BiomaskFitEditorV1 appearance={draft} disabled={disabled}\n          onChange={next => { if (!disabled) { setDraft(next); inspectMask(next); } }} />}\n        {draft.userVariant && NATIVE_ONLY_PIECES_V250.has(pieceId) && <p className={styles.note}>\n          Ce réglage utilise les calques des gabarits natifs. Cette pièce du corps modulaire n’a pas encore de calque indépendant ; ses couleurs se modifient avec la peau ou les dreadlocks.\n        </p>}\n        {plateSlot && <label className={styles.zone}>\n          <span>Silhouette</span>\n          <select data-armor-plate={plateSlot} disabled={disabled || Boolean(draft.userVariant)} value={draft.armorPlateStyles?.[plateSlot] ?? \"\"}\n            onChange={event => setArmorPlate(plateSlot, event.target.value)}>\n            <option value=\"\">\n              Famille d’armure ({HUNTER_ARMOR_PLATE_OPTIONS[plateSlot].find(\n                option => option.id === HUNTER_ARMOR_MODULES[draft.armorStyleId][plateSlot],\n              )?.label})\n            </option>\n            {HUNTER_ARMOR_PLATE_OPTIONS[plateSlot].map(option => <option key={option.id} value={option.id}>{option.label}</option>)}\n          </select><span />\n        </label>}\n        {draft.userVariant && plateSlot && <p className={styles.note}>La forme de cette pièce se choisit dans « Variantes modulaires ». Les couleurs et finitions ci-dessous s’appliquent aux pièces présentes.</p>}\n        {save.loadout.armorId === \"scout\" && (pieceId === \"thigh\" || pieceId === \"knee\" || pieceId === \"shin\" || pieceId === \"bracer\") &&\n          <p className={styles.note}>Cette pièce sera visible avec une armure équipée qui la porte.</p>}\n        {ZONES.map(zone => piece.zones[zone] ? zoneInput(zone, `${ZONE_LABELS[zone]} : ${piece.zones[zone]}`) : null)}\n        {piece.light && zoneInput(\"light\", `Lumière : ${piece.light}`)}\n        {pieceId !== \"skin-pattern\" && <label className={styles.zone}><span>Finition</span>\n          <select disabled={disabled} value={colors.finish ?? \"\"} onChange={event => setDraft(current => {\n            const pieces = { ...(current.piecesV146 ?? {}) };\n            const next: PieceColorsV146 = { ...(pieces[pieceId] ?? EMPTY) };\n            if (event.target.value) next.finish = event.target.value as PieceFinishIdV148; else delete next.finish;\n            if (!next.primary && !next.secondary && !next.accent && !next.light && !next.finish) delete pieces[pieceId];\n            else pieces[pieceId] = next;\n            return { ...current, presetId: \"custom\", piecesV146: pieces };\n          })}>\n            <option value=\"\">Standard</option>\n            {PIECE_FINISH_IDS_V148.map(id => {\n              const finish = PIECE_FINISHES_V148[id];\n              const locked = !!finish.unlock && !earned.includes(finish.unlock);\n              return <option key={id} value={id} disabled={locked}>{finish.label}{locked ? \" (à gagner)\" : \"\"}</option>;\n            })}\n          </select><span /></label>}\n        {piece.channel && <div className={styles.presets} aria-label=\"Teintes du clan\">\n          {CHROMATIC_PALETTE_PRESETS_V115.filter(item => item.channel === piece.channel).map(item =>\n            <button key={item.hex} type=\"button\" title={item.label} disabled={disabled}\n              style={{ background: item.hex }} onClick={() => setPieceColor(\"primary\", item.hex)}>\n              <span className={styles.visuallyHidden}>{item.label}</span></button>)}\n        </div>}\n        <label className={styles.zone}><span>Zone du pigment choisi</span>\n          <select value={piece.zones[paletteZone] ? paletteZone : \"primary\"} disabled={disabled}\n            onChange={event => setPaletteZone(event.target.value as PieceZoneV146)}>\n            {ZONES.filter(zone => piece.zones[zone]).map(zone => <option key={zone} value={zone}>{ZONE_LABELS[zone]}</option>)}\n          </select><span />\n        </label>\n        <HunterPigmentPicker label=\"Choisir dans toutes les palettes Yautja\" disabled={disabled}\n          initialChannel={piece.channel ?? \"armor\"} currentHex={colors[piece.zones[paletteZone] ? paletteZone : \"primary\"]}\n          onPick={hex => setDraft(current => applyHunterPigmentToPiece(current, pieceId,\n            piece.zones[paletteZone] ? paletteZone : \"primary\", hex))}\n          onPickColors={pigments => setDraft(current => applyHunterPigmentsToPiece(current, pieceId, pigments))} />\n        <p className={styles.note}>{pieceId === \"skin-pattern\"\n          ? \"Ces deux teintes colorent le motif choisi dans « Peau ». Choisis « Aucun » pour retrouver le dessin de peau d’origine.\"\n          : draft.userVariant\n          ? \"Les couleurs et finitions s’appliquent aux modules présents. Les zones suivent les ombres et reflets du dessin ; leur séparation artistique reste à valider. Les pigments des armes se règlent depuis leur famille d’équipement.\"\n          : pieceId === \"gauntlet\"\n          ? \"L’aperçu et le brassard porté reprennent le boîtier, le couvercle, les rivets et les éléments lumineux de ce modèle. Sans teinte de lumière locale, le brassard reprend la couleur d’écran réglée dans Lumières.\"\n          : piece.light\n          ? \"Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées. La couleur de lumière s'affichera avec ces planches.\"\n          : \"Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées.\"}</p>\n      </fieldset>\n    </div>}\n\n    {tab === \"lights\" && <div className={styles.panel}>\n      <fieldset className={styles.group}>\n        <legend>Laser du biomasque</legend>\n        <p>{draft.userVariant\n          ? \"En visant au Plasmacaster, les trois points et le réticule reprennent cette couleur. Le masque modulaire conserve ses détails lumineux dessinés.\"\n          : \"Cherche les trois témoins sur le biomasque porté. En visant au Plasmacaster, les trois points et le réticule reprennent cette couleur.\"}</p>\n        <div className={styles.presets} role=\"group\" aria-label=\"Spectres du laser\">\n          {HUNTER_LASER_SPECTRA.map(spectrum => <button key={spectrum.id} type=\"button\"\n            title={spectrum.label} aria-label={spectrum.label} data-hunter-laser-preset={spectrum.id}\n            aria-pressed={!laserCustom && laserSpectrum.id === spectrum.id} disabled={disabled}\n            style={{ background: spectrum.swatch }}\n            onClick={() => setDraft(current => setHunterLaserAppearance(current, spectrum.id, null))} />)}\n        </div>\n        <label className={styles.zone}>\n          <span>Couleur personnalisée du laser</span>\n          <input type=\"color\" data-hunter-laser-color value={hunterLaserHex(draft)} disabled={disabled}\n            onChange={event => setDraft(current => setHunterLaserAppearance(current, hunterLaserSpectrum(current).id, event.target.value))} />\n          <button type=\"button\" className={styles.link} data-hunter-laser-reset disabled={disabled || !laserCustom}\n            onClick={() => setDraft(current => setHunterLaserAppearance(current, hunterLaserSpectrum(current).id, null))}>\n            Reprendre le spectre\n          </button>\n        </label>\n        <HunterPigmentPicker label=\"Choisir le laser dans les palettes Yautja\" disabled={disabled}\n          currentHex={hunterLaserHex(draft)} onPick={hex => setDraft(current =>\n            setHunterLaserAppearance(current, hunterLaserSpectrum(current).id, hex))} />\n        <p className={styles.note} aria-live=\"polite\" data-hunter-laser-selection>\n          {laserCustom ? `Teinte personnalisée ${laserCustom}` : laserSpectrum.label}\n        </p>\n      </fieldset>\n      {HUNTER_LIGHT_IDS_V146.filter(id => id !== \"laser\").map(id => <div key={id}><label className={styles.zone}>\n        <span>{HUNTER_LIGHT_LABELS_V146[id]}</span>\n        <input type=\"color\" value={draft.lightsV146?.[id] ?? \"#ff302a\"} disabled={disabled || (Boolean(draft.userVariant) && (id === \"eyes\" || id === \"lenses\"))}\n          onChange={event => setLight(id, normalizeHexV146(event.target.value))} />\n        <button type=\"button\" className={styles.link} disabled={disabled || !draft.lightsV146?.[id] || (Boolean(draft.userVariant) && (id === \"eyes\" || id === \"lenses\"))}\n          onClick={() => setLight(id, null)}>Par défaut</button>\n      </label><HunterPigmentPicker label={`Nuancier · ${HUNTER_LIGHT_LABELS_V146[id]}`} disabled={disabled}\n        currentHex={draft.lightsV146?.[id]} onPick={hex => setLight(id, hex)} /></div>)}\n      <fieldset className={styles.group}>\n        <legend>Lentilles et camouflage</legend>\n        <label>Profil de camouflage\n          <select data-cloak-profile-v267 disabled={disabled}\n            value={normalizeYautjaEffectsPreferences(draft.effectsV267).cloakProfile}\n            onChange={event => setDraft(current => ({...current,presetId:\"custom\",effectsV267:normalizeYautjaEffectsPreferences({...current.effectsV267,cloakProfile:event.target.value})}))}>\n            <option value=\"auto\">Selon le biomask</option>\n            {Object.entries(YAUTJA_CLOAK_PROFILES_V267).map(([id,profile])=><option key={id} value={id}>{profile.label}</option>)}\n          </select>\n        </label>\n        <label><input type=\"checkbox\" disabled={disabled} checked={normalizeYautjaEffectsPreferences(draft.effectsV267).automaticEyeFlash}\n          onChange={event=>setDraft(current=>({...current,presetId:\"custom\",effectsV267:normalizeYautjaEffectsPreferences({...current.effectsV267,automaticEyeFlash:event.target.checked})}))}/>\n          Flashes des lentilles à l’activation, au scan et à la visée</label>\n        <label>Intensité des lentilles\n          <input type=\"range\" min=\"0\" max=\"1\" step=\".05\" disabled={disabled} value={normalizeYautjaEffectsPreferences(draft.effectsV267).eyeFlashIntensity}\n            onChange={event=>setDraft(current=>({...current,presetId:\"custom\",effectsV267:normalizeYautjaEffectsPreferences({...current.effectsV267,eyeFlashIntensity:Number(event.target.value)})}))}/>\n        </label>\n        <p className={styles.note}>Le flash manuel reste disponible en chasse. Feral conserve son masque osseux ouvert. Ces réglages suivent la tenue enregistrée.</p>\n      </fieldset>\n      <p className={styles.note}>{draft.userVariant\n        ? \"Les yeux et verres de ce corps n’ont pas de calque lumineux indépendant. Les couleurs d’écran et d’hologramme concernent les interfaces ; le brassard illustré se colore dans « Pièces ». Le sang reste vert.\"\n        : \"L’écran du brassard reprend aussi sa teinte en jeu et dans l’aperçu. Le sang reste vert.\"}</p>\n    </div>}\n\n    {tab === \"body\" && <div className={styles.panel}>\n      {draft.userVariant && <p className={styles.note} data-modular-native-overlays-v250>\n        Le motif choisi se superpose à la peau de chaque segment, sous les équipements, et suit ses mouvements.\n        « Aucun » conserve les motifs de l’image d’origine. Les marques gagnées ci-dessous restent réservées aux gabarits natifs.\n      </p>}\n      <fieldset className={styles.group} disabled={disabled} data-user-skin-pattern-v251={draft.userVariant ? \"supported\" : undefined}>\n        <legend>Motif de peau</legend>\n        <label><input type=\"radio\" name=\"pattern-v146\" checked={!draft.skinPatternIdV146}\n          onChange={() => setDraft(current => ({ ...current, skinPatternIdV146: null }))} /> Aucun</label>\n        {SKIN_PATTERN_IDS_V146.map(id => {\n          const unlocked = earned.includes(\"pattern:\" + id);\n          return <label key={id} data-locked={!unlocked}>\n            <input type=\"radio\" name=\"pattern-v146\" disabled={disabled || !unlocked}\n              checked={draft.skinPatternIdV146 === id}\n              onChange={() => setDraft(current => ({ ...current, presetId: \"custom\", skinPatternIdV146: id }))} />\n            {PATTERN_LABELS[id]}{unlocked ? \"\" : \" (à gagner)\"}\n          </label>;\n        })}\n      </fieldset>\n      <fieldset className={styles.group} disabled={disabled || Boolean(draft.userVariant)}>\n        <legend>Marques gagnées</legend>\n        {HUNTER_MARKS_V146.map(mark => {\n          const unlocked = earned.includes(\"mark:\" + mark.id);\n          const shown = !!draft.marksV146?.[mark.id];\n          return <div key={mark.id} className={styles.mark} data-locked={!unlocked}>\n            <label><input type=\"checkbox\" checked={shown} disabled={disabled || !unlocked}\n              onChange={event => setMark(mark.id, event.target.checked, draft.marksV146?.[mark.id]?.color ?? null)} />\n              {mark.label}</label>\n            {unlocked\n              ? <input type=\"color\" aria-label={`Couleur : ${mark.label}`} disabled={disabled || !shown}\n                value={draft.marksV146?.[mark.id]?.color ?? mark.defaultColor}\n                onChange={event => setMark(mark.id, true, normalizeHexV146(event.target.value))} />\n              : <small>{mark.how}</small>}\n          </div>;\n        })}\n      </fieldset>\n    </div>}\n\n\n    {tab === \"phg\" && <div className={styles.panel} data-phg-reference-v177>\n      <fieldset className={styles.group}>\n        <legend>Corpulence : catalogue de références Hunting Grounds</legend>\n        <p className={styles.note}>Choisissez le personnage à étudier. L&apos;aperçu du chasseur conserve le gabarit jouable existant ; les études équipées disponibles sont affichées séparément. Ces vues fixes ne remplacent pas le corps animé et leur fidélité 1:1 reste à vérifier. Ce choix conserve vos statistiques de combat et votre classe de chasse.</p>\n        <label className={styles.zone}>\n          <span>Classe ou personnage de référence</span>\n          <select data-phg-body-reference disabled={disabled} value={draft.phgBodyReferenceIdV177 ?? \"\"}\n            onChange={event => setDraft(current => applyPhgBodyReferenceV177(current, event.target.value))}>\n            <option value=\"\">Libre — conserver le corps actuel</option>\n            {PHG_BODY_REFERENCES_V177.map(item => <option key={item.id} value={item.id}>\n              {item.label} — gabarit {item.closestRuntimeMorph}\n            </option>)}\n          </select>\n        </label>\n        {draft.phgBodyReferenceIdV177 && <p className={styles.note} data-phg-approximation>\n          {phgBodyReferenceV177(draft.phgBodyReferenceIdV177)?.productionNote}\n          {\" · Statut : silhouette provisoire issue du moteur existant, art à vérifier.\"}\n        </p>}\n      </fieldset>\n      <fieldset className={styles.group} data-phg-v181-candidate>\n        <legend>Berserker féminin — étude graphique V181 (non validée)</legend>\n        <p className={styles.note}>Un aperçu indépendant haute définition a été produit. Il ne remplace pas la Huntress actuellement affichée par le rig et ne prouve pas une correspondance visuelle 1:1 avec la classe PHG. La vue de dos, les pièces articulées et les animations sont encore manquantes.</p>\n        <figure className={styles.draftFigure}>\n          <img src=\"/game/assets/v181/draft/berserker-f-3q-unmasked.png\"\n            width={256} height={384} loading=\"lazy\"\n            alt=\"Concept Berserker féminin en trois quarts, sans masque, non certifié PHG 1:1\" />\n          <figcaption>Concept isolé V181 · trois quarts · non sélectionnable · sprite draft</figcaption>\n        </figure>\n        <p className={styles.note}><a href=\"https://drive.google.com/file/d/1Qn3ylzDkb6pf5liW_vFZay5AYwDjMgSN/view?usp=drivesdk\"\n          target=\"_blank\" rel=\"noopener noreferrer\">Consulter les 15 PNG du lot V181</a> — haute définition et études détachées, réservées à la production artistique.</p>\n      </fieldset>\n      <fieldset className={styles.group} data-phg-v182-shock-gauntlet-candidate>\n        <legend>Jotun — Shock Gauntlet V182 (concept non validé)</legend>\n        <p className={styles.note}>Le dessin individuel est une proposition artistique produite pour cette bible, et non une capture extraite de Hunting Grounds. La coque, les manivelles et le cône émetteur devront être reconstruits en pièces animables après comparaison aux vues officielles. Aucun changement d&apos;arme ou de gameplay n&apos;est appliqué ici.</p>\n        <figure className={styles.draftFigure}>\n          <img src=\"/game/assets/v182/draft/jotun-shock-gauntlet-3q.png\"\n            width={384} height={256} loading=\"lazy\"\n            alt=\"Étude Jotun Shock Gauntlet en trois quarts ; carcasse avec deux leviers et émetteur rouge, non certifiée 1:1\" />\n          <figcaption>V182 · étude d&apos;arme seule · non équipable · non certifiée PHG 1:1</figcaption>\n        </figure>\n        <p className={styles.note}><a href=\"https://drive.google.com/file/d/1TERQNhhIvuJfabIj5ug3CJvf9fDxA67U/view?usp=drivesdk\"\n          target=\"_blank\" rel=\"noopener noreferrer\">Voir les 10 PNG V182 sur Drive</a> — une illustration source, des découpes de travail et des masques d&apos;émission, pas dix armes finies.</p>\n      </fieldset>\n      <fieldset className={styles.group}>\n        <legend>Couverture des autres personnalisations</legend>\n        <p className={styles.note}>Les couleurs et certaines pièces fonctionnent déjà dans l&apos;onglet Pièces. Les variantes listées ci-dessous restent des travaux graphiques ou des systèmes à créer. « Extension du jeu » désigne une séparation plus fine que les menus PHG officiels.</p>\n        <ul data-phg-gap-list>\n          {PHG_COSMETIC_GAPS_V177.map(item => <li key={item.id} data-gap-status={item.status}>\n            <strong>{item.label}</strong> — {item.status === \"existing-partial\" ? \"Partiel\" : \"À produire\"}\n            {\" · \"}{item.missing}\n            {\" (\"}{item.origin === \"project-expansion\" ? \"extension du jeu\" : \"catégorie PHG\"}{\")\"}\n          </li>)}\n        </ul>\n      </fieldset>\n      <fieldset className={styles.group} data-phg-named-references-v178>\n        <legend>Pièces officielles PHG à documenter</legend>\n        <p className={styles.note}>Ces noms sont attestés dans les patches ou fiches PHG. Leurs nouveaux sprites et matériaux ne sont pas intégrés 1:1. « Nova » sur une armure est différent de « Nova » sur un masque ; « Mottle/Dread » est un motif de peau.</p>\n        <label className={styles.zone}><span>Type de pièce</span>\n          <select data-phg-reference-filter value={phgRefFilter}\n            onChange={event => setPhgRefFilter(event.target.value as \"all\" | PhgNamedCosmeticV177[\"category\"])}>\n            <option value=\"all\">Toutes les catégories</option>\n            {PHG_REFERENCE_CATEGORIES.map(([id,label]) => <option key={id} value={id}>{label}</option>)}\n          </select>\n        </label>\n        <ul data-phg-reference-list>\n          {PHG_NAMED_REFERENCES_V177.filter(item => phgRefFilter === \"all\" || item.category === phgRefFilter)\n            .map(item => <li key={item.id}>\n              <strong>{item.label}</strong> — {PHG_REFERENCE_CATEGORIES.find(([id]) => id === item.category)?.[1] ?? item.category}\n              {\" · étude à produire · \"}<a href={item.sourceUrl} target=\"_blank\" rel=\"noopener noreferrer\">Source PHG</a>\n            </li>)}\n        </ul>\n      </fieldset>\n    </div>}\n\n    {tab === \"outfits\" && <div className={styles.panel}>\n      <label className={styles.zone}><span>Nom de la tenue</span>\n        <input type=\"text\" maxLength={40} value={outfitName} onChange={event => setOutfitName(event.target.value)} /></label>\n      <ol className={styles.slots}>\n        {Array.from({ length: OUTFIT_SLOTS_V146 }, (_, slot) => {\n          const outfit = customization.outfits[slot];\n          return <li key={slot}>\n            <strong>{outfit ? outfit.name : `Emplacement ${slot + 1} (vide)`}</strong>\n            <button type=\"button\" disabled={disabled} onClick={() => commit(\n              withCustomization(state => {\n                const saved = state.outfits[slot];\n                const previous = normalizeHunterAppearanceV146(saved?.appearance).skinPatternIdV146;\n                const skinPatternIdV146 = allowedSkinPatternV146(draft.skinPatternIdV146, state.earned, previous);\n                return saveOutfitV146(state, slot, outfitName || saved?.name || \"\", normalizeHunterAppearanceV146({ ...draft, skinPatternIdV146 }));\n              }),\n              \"Tenue enregistrée.\")}>Enregistrer ici</button>\n            {outfit && <button type=\"button\" disabled={disabled}\n              onClick={() => setDraft(current => preserveBiomaskFitsV1(current,\n                normalizeHunterAppearanceV146(outfit.appearance)))}>Essayer</button>}\n            {outfit && <button type=\"button\" disabled={disabled} onClick={() => commit(\n              withCustomization(state => deleteOutfitV146(state, slot)), \"Tenue supprimée.\")}>Supprimer</button>}\n          </li>;\n        })}\n      </ol>\n      <fieldset className={styles.group}>\n        <legend>Tenue par mode</legend>\n        {CUSTOMIZATION_MODES_V146.map(mode => <label key={mode} className={styles.zone}>\n          <span>{MODE_LABELS[mode]}</span>\n          <select disabled={disabled} value={customization.modeOutfits[mode] ?? \"\"}\n            onChange={event => commit(withCustomization(state => assignModeOutfitV146(state, mode,\n              event.target.value === \"\" ? null : Number(event.target.value))), \"Tenue du mode enregistrée.\")}>\n            <option value=\"\">Apparence actuelle</option>\n            {customization.outfits.map((outfit, slot) => outfit &&\n              <option key={slot} value={slot}>{outfit.name}</option>)}\n          </select>\n        </label>)}\n      </fieldset>\n      <fieldset className={styles.group}>\n        <legend>Code de partage</legend>\n        <textarea readOnly rows={3} value={encodeOutfitShareCodeV146(normalizeHunterAppearanceV146(draft))} />\n        <textarea rows={3} placeholder=\"Coller un code YLC1...\" value={shareInput}\n          onChange={event => setShareInput(event.target.value)} />\n        <button type=\"button\" disabled={disabled || !shareInput.trim()} onClick={() => {\n          const decoded = decodeOutfitShareCodeV146(shareInput, raw =>\n            normalizeHunterAppearanceV146(raw), earned);\n          if (!decoded.ok) { setMessage(decoded.reason === \"version\" ? \"Code d'une version plus récente.\" : \"Code illisible.\"); return; }\n          setDraft(current => preserveBiomaskFitsV1(current, normalizeHunterAppearanceV146(decoded.appearance)));\n          setMessage(decoded.replaced.length\n            ? `Tenue chargée. Éléments indisponibles remplacés ou retirés : ${decoded.replaced.join(\", \")}.`\n            : \"Tenue chargée dans l'aperçu. Confirme pour l'enregistrer.\");\n        }}>Charger le code</button>\n      </fieldset>\n    </div>}\n\n    {tab === \"clan\" && <ClanPaletteEditor customization={customization} disabled={disabled}\n      onSave={palette => commit(withCustomization(state => ({ ...state, clanPalette: palette })), \"Couleurs du clan enregistrées.\")} />}\n\n    {tab === \"forge\" && <div className={styles.panel}>\n      <p data-forge-repair-stock={repairStock}>{repairStock} unité(s) de matière disponibles dans l&apos;archive des prélèvements.</p>\n      {Object.keys(customization.heavyWear).length === 0\n        ? <p>Aucune pièce fissurée. Les éraflures de mission disparaissent au retour au navire.</p>\n        : <>\n          {repairStock > 0 && <label className={styles.repairSources}>\n            Matière à employer\n            <select data-forge-repair-material value={repairMaterial} disabled={disabled} onChange={event => setRepairMaterial(event.target.value)}>\n              <option value=\"\">Sélection automatique dans la réserve</option>\n              {selectedMaterialMissing && <option value={repairMaterial} disabled>Lot épuisé</option>}\n              {repairArchive.map(entry => <option key={forgeMaterialKeyV146(entry)} value={forgeMaterialKeyV146(entry)}>\n                {forgeMaterialLabelV146(entry)}\n              </option>)}\n            </select>\n          </label>}\n          <ul className={styles.slots}>\n            {(Object.entries(customization.heavyWear) as [HunterPieceIdV146, number][]).map(([id, level]) => {\n              const cost = repairCostV146(customization, id);\n              const payment = planForgeRepairMaterialsV146(repairArchive, cost, repairMaterial || null);\n              return <li key={id}>\n                <strong>{HUNTER_PIECES_V146.find(p => p.id === id)?.label} : usure {level}/3</strong>\n                <button type=\"button\" data-forge-repair-piece={id} disabled={disabled || !payment}\n                  onClick={() => payment && commit(current => applyHunterForgeRepairV146(current, id, level, payment.quote), \"Pièce réparée à la forge.\")}>\n                  Réparer ({cost} matériaux)\n                </button>\n                <small className={styles.note} data-forge-repair-quote={id}>\n                  {payment ? payment.quote.units.map(entry => entry.consumed + \" × \" + entry.label).join(\" · \")\n                    : repairMaterial ? \"Lot trop petit ou épuisé. Choisis une autre matière.\" : \"Matières insuffisantes pour cette pièce.\"}\n                </small>\n              </li>;\n            })}\n          </ul>\n        </>}\n      {allowEquipmentUpgrades && <>\n        <ArmorForgeMaterialsV146 save={save} disabled={disabled} onCommit={commit} />\n        <WeaponForgeMaterialsV146 save={save} disabled={disabled} huntBlocksUpgrade={!onToolUpgrade}\n          onUpgrade={(apply, confirmation) => {\n            setMessage(onToolUpgrade?.(apply, confirmation) ? confirmation\n              : \"Amélioration d’arme non enregistrée. Vérifie la réserve et la chasse en cours.\");\n          }} />\n      </>}\n      {onToolUpgrade && <FieldToolForgeV112 save={save} disabled={disabled} onUpgrade={(apply, confirmation) => {\n        setMessage(onToolUpgrade(apply, confirmation) ? confirmation : \"Renfort non enregistré. Vérifie la réserve et la chasse en cours.\");\n      }} />}\n      <p className={styles.note}>Prépare puis archive les prises de chasse pour remplir la réserve de la forge.\n        Pour une recette, la répartition automatique puise dans les lots les plus fournis de la matière demandée.</p>\n    </div>}\n\n    <footer className={styles.footer}>\n      <button type=\"button\" className=\"alien-button\" disabled={disabled || !dirty} onClick={commitAppearance}>{plateChanged ? \"Confirmer les plaques et les couleurs\" : \"Confirmer les couleurs\"}</button>\n      <button type=\"button\" className=\"ghost-button\" disabled={disabled || !dirty}\n        onClick={() => setDraft(normalizeHunterAppearanceV146(save.appearance))}>Annuler</button>\n      <p role=\"status\" aria-live=\"polite\">{message}</p>\n    </footer>\n  </section>;\n}\n\ntype ArchiveMaterialV146 = ReturnType<typeof harvestInventoryForV112>[\"archive\"][number];\n\nfunction forgeMaterialSpeciesV146(entry: ArchiveMaterialV146): string {\n  return ecologyV8EnemyForId(entry.speciesId)?.name ?? entry.speciesId;\n}\n\nfunction forgeMaterialLabelV146(entry: ArchiveMaterialV146): string {\n  return `${entry.label} · ${forgeMaterialSpeciesV146(entry)} · ${entry.count} · qualité ${Math.round(entry.qualityTotal / entry.count)}`;\n}\n\nfunction ForgeCombinedLotsOptionV146({ lots, cost }: { lots: readonly ArchiveMaterialV146[]; cost: number }) {\n  const available = lots.reduce((total, lot) => total + lot.count, 0);\n  return <option value={FORGE_COMBINED_LOTS_V146} disabled={available < cost}>\n    Répartition automatique · {available} en réserve\n  </option>;\n}\n\nfunction forgeMaterialDebitV146(quote: { units: ForgeRepairQuoteV146[\"units\"] }, combined: boolean): string {\n  return quote.units.map(entry =>\n    `${entry.consumed} × ${entry.label}${combined ? ` (${forgeMaterialSpeciesV146(entry)})` : \"\"}`,\n  ).join(\" · \");\n}\n\nfunction ArmorForgeMaterialsV146({ save, disabled, onCommit }: {\n  save: SaveGame;\n  disabled: boolean;\n  onCommit: (apply: CustomizationApplyV146, confirmation: string) => void;\n}) {\n  const [bone, setBone] = useState(\"\");\n  const [hide, setHide] = useState(\"\");\n  const recipe = forgeArmorRecipeV146(save);\n  const armorId = save.loadout.armorId;\n  const level = save.inventory.armorUpgrades[armorId] ?? 0;\n  const name = ARMOR_BY_ID[armorId].name;\n  if (!recipe) return <p data-forge-armor-level={level}>{name} · niveau {level}/2.</p>;\n\n  const archive = harvestInventoryForV112(save.inventory).archive;\n  const payment = planForgeArmorMaterialsV146(save, { bone, hide });\n  const from = effectiveArmorStats(armorId, recipe.currentLevel);\n  const to = effectiveArmorStats(armorId, recipe.nextLevel);\n  const sources = [\n    { partId: \"bone\", label: \"Os\", amount: recipe.requirements.bone, value: bone, change: setBone },\n    { partId: \"hide\", label: \"Cuir\", amount: recipe.requirements.hide, value: hide, change: setHide },\n  ] as const;\n\n  return <fieldset className={styles.group} data-forge-armor-level={level}>\n    <legend>Améliorer l’armure équipée</legend>\n    <strong>{name} · niveau {level} → {recipe.nextLevel}</strong>\n    <p className={styles.note} data-forge-armor-stats>\n      PV {Math.round(from.maxHealth)} → {Math.round(to.maxHealth)} · Énergie {Math.round(from.maxEnergy)} → {Math.round(to.maxEnergy)} · Capacité {from.carryingCapacity} → {to.carryingCapacity}\n    </p>\n    {sources.map(source => {\n      const options = archive.filter(entry => entry.partId === source.partId);\n      return <label key={source.partId} className={styles.repairSources}>\n        {source.label} · {source.amount} unité(s)\n        <select data-forge-armor-material={source.partId} value={source.value} disabled={disabled || !options.length}\n          onChange={event => source.change(event.target.value)}>\n          <option value=\"\">Choisir les lots</option>\n          <ForgeCombinedLotsOptionV146 lots={options} cost={source.amount} />\n          {source.value && source.value !== FORGE_COMBINED_LOTS_V146 &&\n            !options.some(entry => forgeMaterialKeyV146(entry) === source.value) &&\n            <option value={source.value} disabled>Lot épuisé</option>}\n          {options.map(entry => <option key={forgeMaterialKeyV146(entry)} value={forgeMaterialKeyV146(entry)}\n            disabled={entry.count < source.amount}>\n            {forgeMaterialLabelV146(entry)}\n          </option>)}\n        </select>\n      </label>;\n    })}\n    <small className={styles.note} aria-live=\"polite\" data-forge-armor-quote>\n      {payment ? forgeMaterialDebitV146(payment.quote, bone === FORGE_COMBINED_LOTS_V146 || hide === FORGE_COMBINED_LOTS_V146)\n        : \"Choisis la répartition ou un lot suffisant pour chaque matière.\"}\n    </small>\n    <button type=\"button\" data-forge-armor-apply disabled={disabled || !payment}\n      onClick={() => payment && onCommit(current => applyHunterForgeArmorUpgradeV146(current, payment.quote),\n        `${name} améliorée au niveau ${recipe.nextLevel}.`)}>\n      Forger le niveau {recipe.nextLevel}\n    </button>\n  </fieldset>;\n}\n\n\nfunction WeaponForgeMaterialsV146({ save, disabled, huntBlocksUpgrade, onUpgrade }: {\n  save: SaveGame;\n  disabled: boolean;\n  huntBlocksUpgrade: boolean;\n  onUpgrade: (apply: CustomizationApplyV146, confirmation: string) => void;\n}) {\n  const [selection, setSelection] = useState<ForgeWeaponIdV146 | \"\">(\"\");\n  const [bone, setBone] = useState(\"\");\n  const [tissue, setTissue] = useState(\"\");\n  const weapons = equippedForgeWeaponsV146(save);\n  const weapon = weapons.find(id => id === selection) ?? weapons[0];\n  const level = weapon ? save.inventory.weaponUpgrades[weapon] ?? 0 : 0;\n  const recipe = weapon ? forgeWeaponRecipeV146(save, weapon) : null;\n  const payment = recipe ? planForgeWeaponMaterialsV146(save, recipe.weaponId, { bone, tissue }) : null;\n  const currentStats = recipe && effectiveWeaponStats(recipe.weaponId, recipe.currentLevel);\n  const nextStats = recipe && effectiveWeaponStats(recipe.weaponId, recipe.nextLevel);\n  const archive = harvestInventoryForV112(save.inventory).archive;\n\n  return <fieldset className={styles.group} data-forge-weapon-level={level} data-forge-weapon-id={weapon}>\n    <legend>Améliorer une arme équipée</legend>\n    {weapon ? <>\n      <label className={styles.repairSources}>\n        Arme\n        <select data-forge-weapon-select value={weapon} disabled={disabled} onChange={event => {\n          setSelection(weapons.find(id => id === event.target.value) ?? \"\");\n          setBone(\"\");\n          setTissue(\"\");\n        }}>\n          {weapons.map(id => <option key={id} value={id}>{WEAPON_BY_ID[id].name}</option>)}\n        </select>\n      </label>\n      {recipe && currentStats && nextStats ? <>\n        <strong>Niveau {level} → {recipe.nextLevel}</strong>\n        <p className={styles.note} data-forge-weapon-stats>\n          Dégâts {currentStats.damage} → {nextStats.damage}\n          {\" · \"}Délai {currentStats.cooldownSeconds} s → {nextStats.cooldownSeconds} s\n          {weapon === \"plasma-caster\" && <>\n            {\" · \"}Dégâts à pleine charge {currentStats.heavyDamage} → {nextStats.heavyDamage}\n            {\" · \"}Énergie sans charge {currentStats.energyCost} → {nextStats.energyCost}\n          </>}\n          {weapon === \"smart-disc\" && <>\n            {\" · \"}Énergie par lancer {currentStats.energyCost} → {nextStats.energyCost}\n            {\" · \"}Disques {currentStats.ammo} → {nextStats.ammo}\n          </>}\n          {(weapon === \"yautja-bow\" || weapon === \"plasma-caster\" || weapon === \"smart-disc\") && <>\n            {\" · \"}Portée {currentStats.rangePx} → {nextStats.rangePx}\n          </>}\n          {weapon === \"yautja-bow\" && <>\n            {\" · \"}Flèches {currentStats.ammo} → {nextStats.ammo}\n          </>}\n        </p>\n        {([\n          { partId: \"bone\", label: \"Os secondaire\", value: bone, change: setBone },\n          { partId: \"tissue\", label: \"Tissu préparé\", value: tissue, change: setTissue },\n        ] as const).map(source => {\n          const amount = recipe.requirements[source.partId];\n          const options = archive.filter(entry => entry.partId === source.partId);\n          return <label key={source.partId} className={styles.repairSources}>\n            {source.label} · {amount} unité(s)\n            <select data-forge-weapon-material={source.partId} value={source.value} disabled={disabled || !options.length}\n              onChange={event => source.change(event.target.value)}>\n              <option value=\"\">Choisir les lots</option>\n              <ForgeCombinedLotsOptionV146 lots={options} cost={amount} />\n              {source.value && source.value !== FORGE_COMBINED_LOTS_V146 &&\n                !options.some(entry => forgeMaterialKeyV146(entry) === source.value) &&\n                <option value={source.value} disabled>Lot épuisé</option>}\n              {options.map(entry => <option key={forgeMaterialKeyV146(entry)} value={forgeMaterialKeyV146(entry)}\n                disabled={entry.count < amount}>{forgeMaterialLabelV146(entry)}</option>)}\n            </select>\n          </label>;\n        })}\n        <small className={styles.note} aria-live=\"polite\" data-forge-weapon-quote>\n          {huntBlocksUpgrade ? \"Termine la chasse en cours pour forger une arme.\"\n            : payment ? forgeMaterialDebitV146(payment.quote, bone === FORGE_COMBINED_LOTS_V146 || tissue === FORGE_COMBINED_LOTS_V146)\n              : \"Choisis la répartition ou un lot suffisant pour chaque matière.\"}\n        </small>\n        <button type=\"button\" data-forge-weapon-apply disabled={disabled || huntBlocksUpgrade || !payment}\n          onClick={() => payment && onUpgrade(current => applyHunterForgeWeaponUpgradeV146(current, payment.quote),\n            `${WEAPON_BY_ID[weapon].name} · niveau ${recipe.nextLevel} forgé.`)}>\n          Forger le niveau {recipe.nextLevel}\n        </button>\n      </> : <p>Niveau {level}/2 atteint.</p>}\n    </> : <p>Équipe une arme débloquée pour l’améliorer ici.</p>}\n  </fieldset>;\n}\n\nfunction FieldToolForgeV112({ save, disabled, onUpgrade }: {\n  save: SaveGame;\n  disabled: boolean;\n  onUpgrade: (apply: CustomizationApplyV146, confirmation: string) => void;\n}) {\n  const [material, setMaterial] = useState(\"\");\n  const harvest = harvestInventoryForV112(save.inventory);\n  if (!save.inventory.fieldToolIds.includes(\"flaying-tool\")) return null;\n  if (harvest.reinforcedTool) return <p data-forge-tool-reinforced=\"true\">\n    Outil de dépeçage renforcé · {fieldToolWearPerUseV112(true)} points d’usure par geste achevé.\n  </p>;\n  const stock = harvest.archive.filter(entry => entry.partId === \"bone\");\n  const payment = material ? planForgeToolReinforcementV146(save, material) : null;\n  return <fieldset className={styles.group}>\n    <legend>Renforcer l’outil de dépeçage</legend>\n    <p className={styles.note}>Usure par geste achevé {fieldToolWearPerUseV112()} → {fieldToolWearPerUseV112(true)} points.</p>\n    <label className={styles.repairSources}>\n      Os secondaire · {FORGE_FIELD_TOOL_BONE_COST_V146} unités\n      <select data-forge-tool-material value={material} disabled={disabled || !stock.length}\n        onChange={event => setMaterial(event.target.value)}>\n        <option value=\"\">Choisir les lots</option>\n        <ForgeCombinedLotsOptionV146 lots={stock} cost={FORGE_FIELD_TOOL_BONE_COST_V146} />\n        {material && material !== FORGE_COMBINED_LOTS_V146 &&\n          !stock.some(entry => forgeMaterialKeyV146(entry) === material) &&\n          <option value={material} disabled>Lot épuisé</option>}\n        {stock.map(entry => <option key={forgeMaterialKeyV146(entry)} value={forgeMaterialKeyV146(entry)}\n          disabled={entry.count < FORGE_FIELD_TOOL_BONE_COST_V146}>\n          {forgeMaterialLabelV146(entry)}\n        </option>)}\n      </select>\n    </label>\n    <small className={styles.note} aria-live=\"polite\" data-forge-tool-quote>\n      {payment ? forgeMaterialDebitV146(payment.quote, material === FORGE_COMBINED_LOTS_V146)\n        : \"Choisis la répartition ou un lot contenant assez d’os.\"}\n    </small>\n    <button type=\"button\" data-forge-tool-apply disabled={disabled || !payment}\n      onClick={() => payment && onUpgrade(current => applyHunterForgeToolReinforcementV146(current, payment.quote), \"Outil de dépeçage renforcé.\")}>\n      Poser le renfort\n    </button>\n  </fieldset>;\n}\n\nfunction ClanPaletteEditor({ customization, disabled, onSave }: {\n  customization: CustomizationV146; disabled: boolean;\n  onSave: (palette: CustomizationV146[\"clanPalette\"]) => void;\n}) {\n  const [palette, setPalette] = useState(customization.clanPalette ?? { primary: \"#98704b\", secondary: \"#3b2f27\", accent: \"#c9a24a\" });\n  return <div className={styles.panel}>\n    {([\"primary\", \"secondary\", \"accent\"] as const).map(zone => <label key={zone} className={styles.zone}>\n      <span>{ZONE_LABELS[zone]}</span>\n      <input type=\"color\" value={palette[zone]} disabled={disabled}\n        onChange={event => setPalette(current => ({ ...current, [zone]: normalizeHexV146(event.target.value) ?? current[zone] }))} />\n    </label>)}\n    <p>Membres du clan (petites variations individuelles) :</p>\n    <div className={styles.presets}>\n      {[\"gardien\", \"pisteuse\", \"forgeron\", \"ancien\"].map(npc => {\n        const colors = clanColorsForNpcV146(palette, npc);\n        return <span key={npc} title={npc} className={styles.npc}>\n          <i style={{ background: colors.primary }} /><i style={{ background: colors.secondary }} /><i style={{ background: colors.accent }} />\n        </span>;\n      })}\n    </div>\n    <button type=\"button\" disabled={disabled} onClick={() => onSave(palette)}>Enregistrer les couleurs du clan</button>\n    {customization.clanPalette && <button type=\"button\" disabled={disabled} onClick={() => onSave(null)}>Retirer</button>}\n  </div>;\n}\n",
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/HunterRigPreview.tsx",
+    "messages": [],
+    "suppressedMessages": [
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 371,
+        "column": 5,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 375,
+        "endColumn": 10,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 378,
+        "column": 5,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 395,
+        "endColumn": 7,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 918,
+        "column": 21,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 919,
+        "endColumn": 109,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 1044,
+        "column": 19,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 1045,
+        "endColumn": 107,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      }
+    ],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/MobilityGarage.tsx",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/MountRidingYardV156.tsx",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/MountedHunterPreview.tsx",
+    "messages": [],
+    "suppressedMessages": [
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 105,
+        "column": 7,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 105,
+        "endColumn": 126,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 111,
+        "column": 38,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 112,
+        "endColumn": 81,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      }
+    ],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/OfficialEquipmentLayersV258.tsx",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/UserHunterVariantEditor.tsx",
+    "messages": [],
+    "suppressedMessages": [
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 112,
+        "column": 46,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 114,
+        "endColumn": 52,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      },
+      {
+        "ruleId": "@next/next/no-img-element",
+        "severity": 1,
+        "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+        "line": 158,
+        "column": 24,
+        "nodeType": "JSXOpeningElement",
+        "endLine": 158,
+        "endColumn": 71,
+        "suppressions": [
+          {
+            "kind": "directive",
+            "justification": ""
+          }
+        ]
+      }
+    ],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/UserMountedAnimationWorkbench.tsx",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/feralMedicompV258.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/homeworldTraversalAvatarV246.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/homeworldTraversalOccupantV253.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/homeworldTraversalProfilesV252.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/homeworldTraversalRiderV246.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/homeworldTraversalSupportFitV258.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/hunterCustomizationCoverageV249.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/hunterEquipmentReadinessV258.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/hunterMuzzleFlashV258.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/hunterOfficialArsenalLinksV251.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/hunterOfficialEquipmentArsenalV258.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/hunterOfficialEquipmentV258.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/hunterOfficialVariantsV181.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/systems/medicompPresentationV270.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/app/game/useHunterImageRecoveryV258.ts",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/scripts/qa-feral-medicomp-v258.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/scripts/qa-hunter-image-recovery-v258.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/scripts/qa-official-equipment-v258.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/scripts/qa-traversal-supports-v258.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/browser/feral-medicomp-v258.fixture.tsx",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/browser/hunter-image-recovery-v258.fixture.tsx",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/browser/official-equipment-v258.fixture.tsx",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/feral-medicomp-v258.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/golden-angel-mounted-preload-v252.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/golden-angel-scabbard-render-v252.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/golden-angel-scabbard-v252.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/homeworld-traversal-profiles-v251.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/homeworld-traversal-profiles-v252.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/homeworld-traversal-profiles-v253.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/homeworld-traversal-supports-v258.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/hunter-equipment-hunt-integration-v258.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/hunter-equipment-traversal-v258.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/hunter-image-recovery-v258.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/hunter-muzzle-flash-v258.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/hunter-official-arsenal-v251.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/tests/official-equipment-v258.test.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  },
+  {
+    "filePath": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/scripts/audit-modular-recovery-v258.mjs",
+    "messages": [],
+    "suppressedMessages": [],
+    "errorCount": 0,
+    "fatalErrorCount": 0,
+    "warningCount": 0,
+    "fixableErrorCount": 0,
+    "fixableWarningCount": 0,
+    "usedDeprecatedRules": []
+  }
+]

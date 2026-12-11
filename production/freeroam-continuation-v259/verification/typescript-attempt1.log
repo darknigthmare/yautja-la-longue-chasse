@@ -1,0 +1,3 @@
+error TS6053: File '/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse/types/clan-war-v120-css.d.ts' not found.
+  The file is in the program because:
+    Part of 'files' list in tsconfig.json

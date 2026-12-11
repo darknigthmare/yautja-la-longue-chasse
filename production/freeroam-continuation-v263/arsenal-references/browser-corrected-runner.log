@@ -1,0 +1,8 @@
+{"scenario":"native-arme-phganubis-anubis-eye-of-ra","stage":"start"}
+{"scenario":"native-arme-phganubis-anubis-eye-of-ra","status":"PASS"}
+{"scenario":"native-official-v181-arme-witch-drone","stage":"start"}
+{"scenario":"native-official-v181-arme-witch-drone","status":"PASS"}
+{"scenario":"native-arme-necadek-neca-dek-fouet-de-razor-grass","stage":"start"}
+{"scenario":"native-arme-necadek-neca-dek-fouet-de-razor-grass","status":"PASS"}
+{"scenario":"native-gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable","stage":"start"}
+{"status":"FAIL","scenarios":3,"views":0,"captures":3,"assets":57,"errors":[],"missing":[],"changedSources":[],"failure":"Error: page.reload: Page crashed\nCall log:\n\u001b[2m  - waiting for navigation until \"domcontentloaded\"\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:44777/?body=native&reference=gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable\"\u001b[22m\n"}

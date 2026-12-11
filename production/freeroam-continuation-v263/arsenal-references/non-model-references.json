@@ -1,0 +1,88 @@
+{
+  "version": 263,
+  "checkedAt": "2026-12-10T21:48:44.543Z",
+  "scope": "Interpretation of the remaining catalogue-reference counter, not a runtime schema migration or completion claim.",
+  "rawMissingReferenceCountBefore": 233,
+  "rawMissingReferenceCountAfterLinks": 223,
+  "identifiedNonModelReferenceCount": 4,
+  "remainingUnclassifiedOrPhysicalReferenceCount": 219,
+  "remainingCountIsNotUniqueModelCount": true,
+  "newPhysicalModels": 0,
+  "newAssets": 0,
+  "records": [
+    {
+      "referenceId": "v183-city-plasmacaster-city-hunter-effet-d-explosion-du-canon",
+      "slot": "plasmacaster",
+      "label": "City Hunter — effet d'explosion du canon",
+      "sourceTitle": "NECA · Ultimate City Hunter (Predator 2)",
+      "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+      "media": "figurine",
+      "sourceLevel": "editeur-ou-fabricant",
+      "originalIntegration": "reference-a-illustrer",
+      "classification": "visual-effect",
+      "reason": "La référence fabricant désigne un blast de bouche fourni avec la figurine ; cet effet ne constitue pas un nouveau canon physique.",
+      "requiresNewPhysicalModel": false,
+      "linkedByV263": false,
+      "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+    },
+    {
+      "referenceId": "plasmacaster-phg39-emissary-teinte-de-plasmacaster",
+      "slot": "plasmacaster",
+      "label": "Emissary — teinte de plasmacaster",
+      "sourceTitle": "IllFonic · Patch 2.39",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-39/27316",
+      "media": "jeu",
+      "sourceLevel": "editeur-ou-fabricant",
+      "originalIntegration": "reference-a-illustrer",
+      "classification": "color-appearance",
+      "reason": "Une teinte ne crée pas une géométrie ou une identité d’équipement. La page citée ne démontre pas un master distinct de canon Emissary.",
+      "requiresNewPhysicalModel": false,
+      "linkedByV263": false,
+      "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+    },
+    {
+      "referenceId": "gauntlet-phgoni-oni-systeme-de-furtivite",
+      "slot": "gauntlet",
+      "label": "Oni — système de furtivité",
+      "sourceTitle": "IllFonic · Oni Predator",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+      "media": "jeu",
+      "sourceLevel": "editeur-ou-fabricant",
+      "originalIntegration": "reference-a-illustrer",
+      "classification": "gameplay-effect",
+      "reason": "La source décrit des modifications de camouflage ; elle ne démontre pas un gauntlet physique autonome.",
+      "requiresNewPhysicalModel": false,
+      "linkedByV263": false,
+      "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+    },
+    {
+      "referenceId": "plasmacaster-phgjotun-jotun-kit-sans-plasma-avance",
+      "slot": "plasmacaster",
+      "label": "Jotun — kit sans plasma avancé",
+      "sourceTitle": "IllFonic · Jotun Predator",
+      "sourceUrl": "https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412",
+      "media": "jeu",
+      "sourceLevel": "editeur-ou-fabricant",
+      "originalIntegration": "reference-a-illustrer",
+      "classification": "equipment-absence",
+      "reason": "Le refus de plasma avancé décrit une pratique ou une absence d’équipement, sans objet physique supplémentaire à illustrer.",
+      "requiresNewPhysicalModel": false,
+      "linkedByV263": false,
+      "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+    }
+  ],
+  "linkedNonModelAppearance": {
+    "referenceId": "v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc",
+    "modelId": "cleopatra-ancient-disc-phg",
+    "classification": "existing-smart-disc-appearance",
+    "sourceUrl": "https://blog.playstation.com/2021/08/31/become-the-fearsome-cleopatra-with-this-months-new-additions-to-predator-hunting-grounds/",
+    "requiresNewPhysicalModel": false
+  },
+  "otherEffectsNotCountedAsNewModels": [
+    "Feral Camo Reveal translucent finish",
+    "Witch drone cloaking",
+    "Lasershot shield field color",
+    "Dek whip coiled/extended states",
+    "Viper left/right placement adaptations"
+  ]
+}

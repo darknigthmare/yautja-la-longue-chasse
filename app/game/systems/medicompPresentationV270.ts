@@ -171,7 +171,11 @@ export function solveMedicompRigV270(input: HunterRigInput, treatment: MedicompP
  * this vector art is not a screen-extracted or artist-certified 1:1 asset. */
 export function drawMedicompV270(
   context: CanvasRenderingContext2D, treatment: MedicompPresentationV270, frame: HunterRigFrame,
-  options: { blood?: boolean; reducedMotion?: boolean } = {},
+  options: { blood?: boolean; reducedMotion?: boolean;
+    /** A cosmetic instrument may replace the default clamp only once decoded.
+     * The existing treatment owns its timing and the original tool is fallback. */
+    drawTool?: (context: CanvasRenderingContext2D, treatment: MedicompPresentationV270, frame: HunterRigFrame) => boolean;
+  } = {},
 ): void {
   if (treatment.settle <= 0) return;
   const kit = medicompKitAnchorV270(frame), wound = medicompWoundAnchorV270(frame);
@@ -198,6 +202,7 @@ export function drawMedicompV270(
   const hand = frame.anchors.handGrip, direction = Math.atan2(wound.y - hand.y, wound.x - hand.x);
   // Tool follows the actual grip. It never stretches to disguise a distant hand.
   withHunterVisionPartV269(context, 'blade', () => {
+    if (options.drawTool?.(context, treatment, frame)) return;
     context.save(); context.globalAlpha *= treatment.settle * treatment.toolVisibility;
     context.translate(hand.x, hand.y); context.rotate(direction); context.scale(scale, scale);
     context.strokeStyle = '#d1d1b5'; context.fillStyle = '#555b47'; context.lineWidth = 2.4;

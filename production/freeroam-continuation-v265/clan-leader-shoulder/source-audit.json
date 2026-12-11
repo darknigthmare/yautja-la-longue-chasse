@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "version": "V265",
+  "baseLocalCommit": "f3f7a7cf7d554cc02b07d36b3c4dc004b64c0cf3",
+  "primaryEvidence": {
+    "url": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-deluxe-clan-leader",
+    "title": "Closer Look: Predator Deluxe Clan Leader",
+    "published": "2016-10-26",
+    "textObserved": "NECA explicitly describes flexible tentacles attachable to shoulders or wrists.",
+    "photographs": [
+      {
+        "url": "https://necaonline.com/wp-content/uploads/2016/10/1200x-Clan-Leader2-.jpg",
+        "path": "production/freeroam-continuation-v265/clan-leader-shoulder/references/neca-clan-leader-2.jpg",
+        "bytes": 305767,
+        "sha256": "a1f6bc57a295521243d56e28180318b58abd498e924cc5517c4ceabe95c02ca9",
+        "observed": "Tentacles attached to the upper chest/collar, following the torso."
+      },
+      {
+        "url": "https://necaonline.com/wp-content/uploads/2016/10/1200x-Clan-Leader6-.jpg",
+        "path": "production/freeroam-continuation-v265/clan-leader-shoulder/references/neca-clan-leader-6.jpg",
+        "bytes": 218450,
+        "sha256": "b3c03dbc165b80e3dc36f81acbc62d119f399165c66c3c796ff0c81aa0865733",
+        "observed": "Empty circular receivers on the collar/upper chest; these armor receivers are absent from our tentacle kit."
+      }
+    ],
+    "cacheProvenance": [
+      {
+        "path": "/workspace/scratch/0d90a8b5f627/research_v5/expanded/image_manifest.json",
+        "sha256": "2aa28cf41c0ea6f8c769a168d810da5ad6008320867a851f0e12f0d9031f52bc"
+      },
+      {
+        "path": "/workspace/scratch/0d90a8b5f627/research_v5/expanded/clan_gallery_parsed.json",
+        "sha256": "69b20cbe58b55aa84b2a851fca7d1f4f86c1149585e03f455d5b7e351ad14874"
+      }
+    ],
+    "availabilityLimit": "Historical master references 12 and 19 could not be reopened through the web retrieval service today. Newly inspected evidence is the preserved primary gallery photos 2 and 6; no claim that photos 12/19 were reinspected."
+  },
+  "sourceAssetsVerified": [
+    {
+      "id": "clan-leader-tentacle-neca",
+      "path": "public/assets/produced-arsenal/clan-leader-tentacle-neca.png",
+      "bytes": 548637,
+      "sha256": "f0439f8f5891f038dddb8f77846816858c795936dd75df7174415fe6526fb2ae"
+    },
+    {
+      "id": "connector",
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/connector.png",
+      "bytes": 17013,
+      "sha256": "31b60212aeec395cfb7eab6c60cd81eb1593765cfd4ff0903ae25212b28250fd"
+    },
+    {
+      "id": "chain-root",
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-root.png",
+      "bytes": 117237,
+      "sha256": "7d4c0dbb1d52796426ca9d4f9ab7d7fe7bac3aaf31ae16f5b1d19fca311dd118"
+    },
+    {
+      "id": "chain-upper",
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-upper.png",
+      "bytes": 104338,
+      "sha256": "e81834c2d0bbe87afd2fe15a60a248b39cc72e37a7dbab9388cb1f1f3887af97"
+    },
+    {
+      "id": "chain-middle",
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-middle.png",
+      "bytes": 117180,
+      "sha256": "53794233cc001e5c11f8bbb4c4716165658a7564bdea109c02cb33f260b36599"
+    },
+    {
+      "id": "chain-lower",
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-lower.png",
+      "bytes": 83400,
+      "sha256": "3d8d43931333413322408c8f8c5aba70f01a2bc46d7d21f964cd3cf0dfa7a633"
+    },
+    {
+      "id": "chain-distal",
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/chain-distal.png",
+      "bytes": 63042,
+      "sha256": "0ca1e984208f31be87ba06cee1628dbfc4ccdd5733aacc885d872929fddb4af8"
+    },
+    {
+      "id": "tip",
+      "path": "public/assets/modular-weapons/clan-leader-tentacle-neca/tip.png",
+      "bytes": 34983,
+      "sha256": "0874677ce4636e1a9eb30001a8177b4a020cbc51c77158b39a1492ac4e258aea"
+    }
+  ],
+  "unchangedKit": {
+    "sourceScale": 1,
+    "includesMount": false,
+    "includesHousing": false,
+    "sourceView": "side-orthographic-candidate",
+    "hiddenSurfaceStatus": "not-visible-in-master",
+    "maxAlphaError": 0,
+    "maxVisibleChannelError": 0
+  },
+  "adapter": {
+    "sourcePivot": {
+      "x": 82,
+      "y": 580
+    },
+    "rotationDegrees": 35,
+    "socketRule": "In the retargeted torso coordinate system: 0.75 * selected shoulder origin + 0.15 * opposite shoulder origin + 0.10 * torso origin. Shoulder rotations and aiming do not affect the collar.",
+    "renderBone": "torso",
+    "visibilityOwners": {
+      "shoulder-left": "armFrontUpper",
+      "shoulder-right": "armBackUpper"
+    },
+    "z": 35,
+    "sourceScale": "Unchanged 225/1678 rig pixels per source pixel; no reflection added.",
+    "classification": "working-placement 2D adaptation; not a measured physical receiver or an opposite-view reconstruction."
+  },
+  "catalogueDelta": {
+    "referenceCount": 408,
+    "arsenalReferencesBefore": 70,
+    "arsenalReferencesAfter": 72,
+    "missingArtBefore": 222,
+    "missingArtAfter": 220,
+    "producedCatalogueEntriesBefore": 236,
+    "producedCatalogueEntriesAfter": 236,
+    "newGameplayMasters": 0,
+    "newPhysicalItemIdentities": 0,
+    "newSockets": 2
+  },
+  "limits": [
+    "The circular armor receivers visible on NECA photo 6 are not in the master and are not drawn.",
+    "One existing equipment item has exactly one selected socket. The toy photographs do not authorize duplicating the equipped item.",
+    "Native source scale, pixels and seven-part ordering remain unchanged. Global facing mirrors the whole character; no new source mirror is used.",
+    "Generated art remains generated-unvalidated and not-certified-1-to-1.",
+    "The 35-degree orientation and socket interpolation are authored game placements, not dimensions measured from the NECA photographs."
+  ]
+}

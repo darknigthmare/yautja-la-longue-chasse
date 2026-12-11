@@ -1,0 +1,228 @@
+{
+  "version": 261,
+  "baseCommit": "bfda06a7f64ef5518bfb5ce6614fc2cb85b076d2",
+  "status": "PASS",
+  "runtimeFrozen": true,
+  "scope": "Separate generated City short-mount study; existing acquisition, aim, body and HCG identity preserved.",
+  "sourceStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "pixelReconstruction": {
+    "pixels": 1572864,
+    "channels": 4,
+    "maxError": 0,
+    "nativeDisjointRectangles": 3
+  },
+  "tests": {
+    "dedicated": 4,
+    "catalogueSuite": 24,
+    "aimSuite": 26,
+    "actualDomCanvasConfigurations": 108,
+    "pureShoulderConfigurations": 30,
+    "nativeCannonModels": 42,
+    "failures": 0,
+    "skipped": 0
+  },
+  "initialCatalogueFailure": {
+    "path": "production/freeroam-continuation-v261/city-support/catalogue-tests.tap",
+    "reason": "Three stale cardinality expectations after one explicit new reference and model; initial log preserved."
+  },
+  "coverage": {
+    "before": {
+      "referenceCount": 407,
+      "arsenalReferenceCount": 57
+    },
+    "after": {
+      "referenceCount": 408,
+      "arsenalReferenceCount": 58
+    },
+    "referenceOnlyCount": 239,
+    "producedStudyCount": 5,
+    "missingArtCount": 234,
+    "note": "A new generated study does not certify or clear a missing canonical reference."
+  },
+  "browser": {
+    "report": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-32-31-389Z/report.json",
+    "status": "PASS",
+    "saveReloadCases": 6,
+    "poseViews": 12,
+    "actualPoseNames": [
+      "climb",
+      "run"
+    ],
+    "captures": 18,
+    "assets": 92,
+    "sourceHashes": 833,
+    "errors": [],
+    "missing": [],
+    "changedSources": [],
+    "currentDependencyMismatches": [],
+    "poseHarnessCorrection": "production/freeroam-continuation-v261/city-support/pose-harness-correction.json",
+    "inspectionPresentation": {
+      "previewOnly": true,
+      "appearanceHelper": "traversalInspectionAppearanceV260",
+      "showArmor": false,
+      "showNativeArmor": false,
+      "showGauntlet": false,
+      "nativeNet": "DOM nodes retained; portrait-only display:none; effective visibility and zero bounds asserted",
+      "savedAppearanceModified": false,
+      "inspectedCannonRetained": true
+    },
+    "visibilityEvidence": {
+      "cases": 18,
+      "bodyObservations": [
+        {
+          "body": "native",
+          "cases": 6,
+          "visibleRigLayerCounts": [
+            27,
+            30
+          ],
+          "hiddenRigLayerCounts": [
+            12
+          ],
+          "nativeNetNodeCounts": [
+            12
+          ],
+          "forbiddenVisibleLayerCount": 0
+        },
+        {
+          "body": "super",
+          "cases": 6,
+          "visibleRigLayerCounts": [
+            27,
+            30
+          ],
+          "hiddenRigLayerCounts": [
+            12
+          ],
+          "nativeNetNodeCounts": [
+            12
+          ],
+          "forbiddenVisibleLayerCount": 0
+        },
+        {
+          "body": "modular",
+          "cases": 6,
+          "visibleRigLayerCounts": [
+            19,
+            22
+          ],
+          "hiddenRigLayerCounts": [
+            0
+          ],
+          "nativeNetNodeCounts": [
+            0
+          ],
+          "forbiddenVisibleLayerCount": 0
+        }
+      ],
+      "armorAndGauntletRigNodesAbsent": true,
+      "forbiddenVisibleLayerCount": 0,
+      "nativeNetDomNodesObserved": 144,
+      "nativeNetNodesRetained": true,
+      "allNativeNetNodesDisplayNoneAndZeroBounds": true,
+      "selectedCannonVisibleInEveryCase": true
+    },
+    "presentationCorrection": "production/freeroam-continuation-v261/city-support/inspection-presentation-correction.json",
+    "supersedesForUnobstructedReview": "production/freeroam-continuation-v261/city-support/browser/attempts/2026-12-10T13-21-08-187Z/report.json"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "historical": {
+    "app/game/data/producedArsenal.json": {
+      "unchangedRecords": 490,
+      "addedIdentity": "city-neca-short-mount-study-v261"
+    },
+    "app/game/data/modularWeaponKits.json": {
+      "unchangedRecords": 63,
+      "addedIdentity": "city-neca-short-mount-study-v261"
+    }
+  },
+  "codeSha256": {
+    "app/game/hunterOfficialCitySupportV261.ts": "513b8d27d448c94887f94cbafa037ac91cff4d6f3e8450ba3a5f9396fe352337",
+    "app/game/hunterOfficialVariantsV181.ts": "189841810ce29eb01a5ddd7057d06d6863c6ae120580f285b34ef619c19a6ebd",
+    "app/game/data/producedArsenal.json": "08b99ea398801bbe191943a142da7977e7b1715530ab900d14013325ee29028e",
+    "app/game/data/modularWeaponKits.json": "c0ae01a6ba47cb7c1683378421b8b2eb212c803374a9c54ec965f86767925137",
+    "scripts/build-city-short-mount-v261.mjs": "1c7170bc9d31210069258f8e1eb0b3621f8b605587b7001fce23cc4a2bc6bd36",
+    "scripts/qa-city-support-v261.mjs": "9e184070119538cd54bc94a183a8ea3d6ed11ca921fb1e91324a09907ee952f8",
+    "tests/hunter-city-support-v261.test.mjs": "cc1718ec42eca52bba6ce94faaa7305c7863aaf95e228bb6c4823853e1c4e4af",
+    "tests/produced-arsenal-aim.test.mjs": "2e2a21470050cfdf0cf0fe211dbf4d6c6626ca9c8307b823de713584ab270f00",
+    "tests/hunter-official-arsenal-v251.test.mjs": "a8cc218ec709d5dbc3033f3ba3462913a6b2256953b52de06df5190394fbb553",
+    "tests/hunter-official-arsenal-references-v260.test.mjs": "51c9f1044fa87575ed5f176439b4f54cd925452c49dc9582365019ad437966df",
+    "tests/browser/city-support-v261.fixture.tsx": "719afd889258593e305e44008373e6d77562bcc8303b51bf99e6618489d746f9"
+  },
+  "logs": {
+    "city-tests.tap": {
+      "bytes": 618,
+      "sha256": "737aa31aae34b5d52956b9d4f64f61da8ed00fa72334f095738691f8bf980d5e"
+    },
+    "aim-tests.tap": {
+      "bytes": 4059,
+      "sha256": "68329545f849552c5c2cb2ca924be18698f297d2d6b21c70b2291387f7d22f39"
+    },
+    "catalogue-tests.tap": {
+      "bytes": 5785,
+      "sha256": "77d68edb802b0696dc95e43dd1d58b2978244d445dd588a60d71218e2fc25408"
+    },
+    "catalogue-tests-final.tap": {
+      "bytes": 2946,
+      "sha256": "15ec1dbfb80488093ba5a820a2a80fffde1cc23dd12be1a5c86da8fec51ef37b"
+    },
+    "lint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-lint-final.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "catalogue-tests-valid-poses.tap": {
+      "bytes": 2943,
+      "sha256": "128efa2dc66f48e950cc63e0512d192793b8a6e26833b1e44ef485c5ec72796d"
+    },
+    "pose-harness-lint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "browser-bare-inspection.log": {
+      "bytes": 1002,
+      "sha256": "ec3f95010f5f185cd24a8b31fbdd0614dfd3f086839d0766630fe0a68a9e7cdb"
+    },
+    "inspection-presentation-lint.log": {
+      "bytes": 150,
+      "sha256": "9aac3da9a7039a99c345545c32f286aa65c358d571bfce7e00d94625d095c829"
+    }
+  },
+  "limitations": [
+    "Three-quarter generated adaptation, not certified 1:1.",
+    "Fixed native parts; no hidden surfaces or mechanical travel supplied.",
+    "Component/browser and actual renderer tests, not a full campaign traversal.",
+    "Side-view generation request was rejected and not retried."
+  ],
+  "commitCreated": false,
+  "published": false,
+  "independentReview": {
+    "agent": "/root/review_v259",
+    "scope": "Independent source hashes, crop dimensions, full RGBA reconstruction, separate identity and existing shoulder registration; modular selection capture inspected.",
+    "blockers": 0,
+    "limitations": "Review does not certify canonical 1:1 art. Initial crouch-labelled recipe views were excluded after fixture correction; final run/climb attempt replaces that evidence."
+  },
+  "inspectionPresentationFollowup": {
+    "gameRuntimeChanged": false,
+    "assetsChanged": false,
+    "unitSuitesRerun": false,
+    "browserCasesRerun": 18,
+    "lintTargets": [
+      "tests/browser/city-support-v261.fixture.tsx",
+      "scripts/qa-city-support-v261.mjs"
+    ],
+    "oldReceiptPreserved": true,
+    "saveAndLogicalForgePreviewPreserved": true
+  },
+  "logFormatting": {
+    "receipt": "../verification/log-formatting.json",
+    "note": "Whitespace normalization for git diff --check; exact original bytes are preserved in the named gzip archive."
+  }
+}

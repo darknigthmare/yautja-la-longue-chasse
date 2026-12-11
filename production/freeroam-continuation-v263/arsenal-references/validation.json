@@ -1,0 +1,346 @@
+{
+  "version": 263,
+  "checkedAt": "2026-12-10T22:10:16.470073+00:00",
+  "baseCommit": "062d30f021debca899d7c9244111a1809ca74f0f",
+  "status": "PASS_SCOPED_CHECKS_WITH_AUXILIARY_RECONCILIATION",
+  "scope": "Ten explicit catalogue links to already produced equipment. No new model, asset, edition substitution, anchor, renderer, acquisition rule or combat parameter. This evidence does not claim a complete campaign run, complete project build, whole historical aim test file or human artistic 1:1 approval.",
+  "referencesAdded": 10,
+  "newPhysicalModels": 0,
+  "newAssets": 0,
+  "technicalModelRecordsBefore": 236,
+  "technicalModelRecordsAfter": 236,
+  "artStatus": "generated-unvalidated",
+  "fidelity": "not-certified-1-to-1",
+  "referenceTests": {
+    "status": "PASS",
+    "pass": 7,
+    "fail": 0,
+    "command": "GOMAXPROCS=1 node --max-old-space-size=512 --test --test-reporter=tap --test-concurrency=1 tests/hunter-official-arsenal-references-v263.test.mjs",
+    "receipt": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/node-reference-tests-final.tap",
+      "sha256": "462c5c4cc4dfb0490028925569af774a6f63802846457c8d562892ed0a22687b",
+      "bytes": 1821
+    },
+    "initialReceipt": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/node-reference-tests-initial.tap",
+      "sha256": "a05f997cd49fd523978588c6b8f645edf3c30f70f8af6bba3706a08ff68f4449",
+      "bytes": 877
+    },
+    "selectedSaveNormalizations": 30,
+    "nativeAssetsVerified": 44,
+    "placementGuardsInclude": [
+      "dimensions",
+      "nativePivot",
+      "muzzle",
+      "anchor",
+      "rigPivot",
+      "longSideRigPx",
+      "rotationDegrees",
+      "status",
+      "wristSide",
+      "flipX",
+      "shoulderBone"
+    ],
+    "acquisitionScope": "Real equipProducedArsenal rejects locked families. An isolated already-owned-family fixture permits eight ordinary models; existing Badlands era gates still reject Dek and Kwei. No real campaign grant is claimed."
+  },
+  "aimAndAttachmentTests": {
+    "status": "PASS",
+    "pass": 2,
+    "fail": 0,
+    "command": "GOMAXPROCS=1 node --max-old-space-size=512 --test --test-reporter=tap --test-concurrency=1 --test-name-pattern='V263 ' tests/produced-arsenal-aim.test.mjs",
+    "receipt": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/node-aim-final.tap",
+      "sha256": "e19e227272d4eafe03e0231beaf17a66cb59a7c831e4e5115fede1c0088343bc",
+      "bytes": 801
+    },
+    "initialReceipt": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/node-aim-initial.tap",
+      "sha256": "a48780bf404fde9c620510cfa494b1161e8ef7b13845a133bb7031745e25e7cb",
+      "bytes": 1551
+    },
+    "realAnubisCatalogueReloadDomCanvasProjectileCases": 36,
+    "realModularHuntViperClanAssemblies": 12,
+    "wholeHistoricalFileRun": false,
+    "initialHarnessIssue": "Real hunterWristbladeRegistrationMatrix import was missing from the AST harness. Fixed by importing the actual implementation, without runtime stubs or game changes."
+  },
+  "coverage": {
+    "status": "PASS",
+    "before": {
+      "referenceCount": 408,
+      "runtimeModuleCount": 72,
+      "modularReferenceCount": 6,
+      "arsenalReferenceCount": 59,
+      "accessoryReferenceCount": 5,
+      "tintStudyCount": 13,
+      "materialStudyCount": 15,
+      "referenceOnlyCount": 238,
+      "producedStudyCount": 5,
+      "missingArtCount": 233
+    },
+    "after": {
+      "referenceCount": 408,
+      "runtimeModuleCount": 72,
+      "modularReferenceCount": 6,
+      "arsenalReferenceCount": 69,
+      "accessoryReferenceCount": 5,
+      "tintStudyCount": 13,
+      "materialStudyCount": 15,
+      "referenceOnlyCount": 228,
+      "producedStudyCount": 5,
+      "missingArtCount": 223
+    },
+    "recoveredReferenceIds": [
+      "gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable",
+      "arme-phganubis-anubis-eye-of-ra",
+      "arme-necadek-neca-dek-fouet-de-razor-grass",
+      "official-v181-arme-witch-drone",
+      "v182-kwei-bouclier-kwei-bouclier",
+      "v182-viper-bras-gauche-viper-gauntlet-lame-gauche",
+      "v182-viper-bras-droit-viper-gauntlet-lame-droit",
+      "v182-clan-bras-gauche-clan-leader-tentacules-au-poignet-gauche",
+      "v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc",
+      "v185-feral-prey-screen-gauntlet-feral-camo-reveal-gauntlet-a-attaches"
+    ],
+    "receipt": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/audit-after.json",
+      "sha256": "8490dbcfc06aa9eae0aa42739f8cfa7601bd4464363c7bb5e374fceec6bb0218",
+      "bytes": 188233
+    },
+    "baseline": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/audit-before.json",
+      "sha256": "eff7c52ad433021eccaccfa791186b6199e4115160730ba17b3e0f167ec2eea1",
+      "bytes": 436393
+    },
+    "csv": {
+      "path": "docs/customisation-yautja-v249-coverage.csv",
+      "sha256": "6ad8ae2d7f772dd1251e5016a964703f8d00cb3c354a4d9e317d291115d3c5de",
+      "bytes": 1305
+    },
+    "csvHistoricalLag": "The prior HEAD CSV predates several V258–V262 updates. The runtime-before/runtime-after receipts establish exactly ten recovered references in this lot."
+  },
+  "counterInterpretation": {
+    "rawMissingReferenceCount": 223,
+    "identifiedNonModelReferenceCount": 4,
+    "remainingUnclassifiedOrPhysicalReferenceCount": 219,
+    "uniquePhysicalModelCount": null,
+    "note": "Remaining catalogue references include anatomy, accessories, equipment and effects. Neither the raw count nor the unclassified remainder is a count of unique models or sprites to produce.",
+    "nonModelReferences": [
+      {
+        "referenceId": "v183-city-plasmacaster-city-hunter-effet-d-explosion-du-canon",
+        "slot": "plasmacaster",
+        "label": "City Hunter — effet d'explosion du canon",
+        "sourceTitle": "NECA · Ultimate City Hunter (Predator 2)",
+        "sourceUrl": "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+        "media": "figurine",
+        "sourceLevel": "editeur-ou-fabricant",
+        "originalIntegration": "reference-a-illustrer",
+        "classification": "visual-effect",
+        "reason": "La référence fabricant désigne un blast de bouche fourni avec la figurine ; cet effet ne constitue pas un nouveau canon physique.",
+        "requiresNewPhysicalModel": false,
+        "linkedByV263": false,
+        "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+      },
+      {
+        "referenceId": "plasmacaster-phg39-emissary-teinte-de-plasmacaster",
+        "slot": "plasmacaster",
+        "label": "Emissary — teinte de plasmacaster",
+        "sourceTitle": "IllFonic · Patch 2.39",
+        "sourceUrl": "https://forum.predator.illfonic.com/t/patch-notes-2-39/27316",
+        "media": "jeu",
+        "sourceLevel": "editeur-ou-fabricant",
+        "originalIntegration": "reference-a-illustrer",
+        "classification": "color-appearance",
+        "reason": "Une teinte ne crée pas une géométrie ou une identité d’équipement. La page citée ne démontre pas un master distinct de canon Emissary.",
+        "requiresNewPhysicalModel": false,
+        "linkedByV263": false,
+        "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+      },
+      {
+        "referenceId": "gauntlet-phgoni-oni-systeme-de-furtivite",
+        "slot": "gauntlet",
+        "label": "Oni — système de furtivité",
+        "sourceTitle": "IllFonic · Oni Predator",
+        "sourceUrl": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+        "media": "jeu",
+        "sourceLevel": "editeur-ou-fabricant",
+        "originalIntegration": "reference-a-illustrer",
+        "classification": "gameplay-effect",
+        "reason": "La source décrit des modifications de camouflage ; elle ne démontre pas un gauntlet physique autonome.",
+        "requiresNewPhysicalModel": false,
+        "linkedByV263": false,
+        "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+      },
+      {
+        "referenceId": "plasmacaster-phgjotun-jotun-kit-sans-plasma-avance",
+        "slot": "plasmacaster",
+        "label": "Jotun — kit sans plasma avancé",
+        "sourceTitle": "IllFonic · Jotun Predator",
+        "sourceUrl": "https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412",
+        "media": "jeu",
+        "sourceLevel": "editeur-ou-fabricant",
+        "originalIntegration": "reference-a-illustrer",
+        "classification": "equipment-absence",
+        "reason": "Le refus de plasma avancé décrit une pratique ou une absence d’équipement, sans objet physique supplémentaire à illustrer.",
+        "requiresNewPhysicalModel": false,
+        "linkedByV263": false,
+        "disposition": "retain-reference-with-explicit-non-model-status-in-audit"
+      }
+    ],
+    "linkedAppearance": {
+      "referenceId": "v182-illfonic-arme-secondaire-cleopatra-skin-de-smart-disc",
+      "modelId": "cleopatra-ancient-disc-phg",
+      "classification": "existing-smart-disc-appearance",
+      "sourceUrl": "https://blog.playstation.com/2021/08/31/become-the-fearsome-cleopatra-with-this-months-new-additions-to-predator-hunting-grounds/",
+      "requiresNewPhysicalModel": false
+    }
+  },
+  "browser": {
+    "completeFunctionalRun": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/report.json",
+      "sha256": "4e0d687e206ff4b08ae237d22190fb471518f6cdf78157423e10cec17e41202f",
+      "bytes": 560735,
+      "status": "FAIL",
+      "successfulSelectionsAndReloads": 30,
+      "successfulAdditionalViews": 12,
+      "pageErrors": 0,
+      "missingRequests": 5,
+      "distinctMissingAssets": 1,
+      "dependencySources": 845,
+      "servedAssets": 135,
+      "plannedCaptures": 28,
+      "failureCapture": 1,
+      "preserved": true
+    },
+    "targetedReconciliation": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-auxiliary/attempts/2026-12-10T22-08-05-281Z/report.json",
+      "sha256": "5dbcdaf87439b2f156aefd13af181b35e475b7e313d0f1aa8ee719d848e048c2",
+      "bytes": 120538,
+      "status": "PASS",
+      "selectionAndReloads": 1,
+      "additionalViews": 0,
+      "referenceId": "v182-viper-bras-droit-viper-gauntlet-lame-droit",
+      "body": "native",
+      "auxiliaryChecks": [
+        {
+          "path": "/game/customisation/parts/v215/ahab-equipment-study-native.png",
+          "status": 200,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "servedAssets": 35,
+      "pageErrors": 0,
+      "missingAssets": 0,
+      "inventoryAndLoadoutUnchanged": true
+    },
+    "reconciliation": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/browser-reconciliation.json",
+      "sha256": "45cd2520cd768ce2d7a529da7d1031e992c1c6b1e2753832e346b235ff9c80f0",
+      "bytes": 4327
+    },
+    "storageStateTransfersVerified": 42,
+    "allPartialAttemptsPreserved": [
+      {
+        "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-42-04-592Z/report.json",
+        "sha256": "efb3d85d2c724bddbf4fc8cde46ef265f34923a49f45fd29f5fd717fe7881ab2",
+        "bytes": 108635,
+        "startedAt": "2026-12-10T21:42:04.592Z",
+        "status": "FAIL",
+        "successfulSelections": 0,
+        "successfulAdditionalViews": 0,
+        "failure": "Error: locator.fill: Target crashed \nCall log:\n\u001b[2m  - waiting for locator('[data-hunter-official-parts-v181]').getByRole('searchbox')\u001b[22m\n\u001b[2m    - locator resolved to <input value=\"\" type=\"search\" placeholder=\"Tank, Jotun, NECA, Wolf, AVP…\"/>\u001b[22m\n\u001b[2m    - fill(\"Anubis\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and editable\u001b[22m\n",
+        "isCompleteFunctionalRun": false
+      },
+      {
+        "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-47-35-998Z/report.json",
+        "sha256": "bf353efc7a68720b304d4f205f976affb2d9ae38cefa1e25e328205ced496d4f",
+        "bytes": 133816,
+        "startedAt": "2026-12-10T21:47:35.998Z",
+        "status": "FAIL",
+        "successfulSelections": 1,
+        "successfulAdditionalViews": 0,
+        "failure": "TypeError: Cannot read properties of undefined (reading 'recon-drone')",
+        "isCompleteFunctionalRun": false
+      },
+      {
+        "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-49-01-780Z/report.json",
+        "sha256": "d4c3fbb3c0f9ef3aaa149f30f7d4ed37038022a31df721101b843c6240a45052",
+        "bytes": 150792,
+        "startedAt": "2026-12-10T21:49:01.780Z",
+        "status": "FAIL",
+        "successfulSelections": 3,
+        "successfulAdditionalViews": 0,
+        "failure": "Error: page.reload: Page crashed\nCall log:\n\u001b[2m  - waiting for navigation until \"domcontentloaded\"\u001b[22m\n\u001b[2m    - navigated to \"http://127.0.0.1:44777/?body=native&reference=gauntlet-necalaser-lasershot-bouclier-de-poignet-detachable\"\u001b[22m\n",
+        "isCompleteFunctionalRun": false
+      },
+      {
+        "path": "production/freeroam-continuation-v263/arsenal-references/browser/attempts/2026-12-10T21-53-46-012Z/report.json",
+        "sha256": "4e0d687e206ff4b08ae237d22190fb471518f6cdf78157423e10cec17e41202f",
+        "bytes": 560735,
+        "startedAt": "2026-12-10T21:53:46.012Z",
+        "status": "FAIL",
+        "successfulSelections": 30,
+        "successfulAdditionalViews": 12,
+        "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   {\n+     path: '/game/customisation/parts/v215/ahab-equipment-study-native.png',\n+     scenario: 'native-v182-viper-bras-droit-viper-gauntlet-lame-droit'\n+   },\n+   {\n+     path: '/game/customisation/parts/v215/ahab-equipment-study-native.png',\n+     scenario: 'super-v182-viper-bras-droit-viper-gauntlet-lame-droit'\n+   },\n+   {\n+     path: '/game/customisation/parts/v215/ahab-equipment-study-native.png',\n+     scenario: 'super-v182-viper-bras-droit-viper-gauntlet-lame-droit'\n+   },\n+   {\n+     path: '/game/customisation/parts/v215/ahab-equipment-study-native.png',\n+     scenario: 'modular-v182-viper-bras-droit-viper-gauntlet-lame-droit'\n+   },\n+   {\n+     path: '/game/customisation/parts/v215/ahab-equipment-study-native.png',\n+     scenario: 'modular-v182-viper-bras-droit-viper-gauntlet-lame-droit'\n+   }\n+ ]\n- []\n",
+        "isCompleteFunctionalRun": true
+      }
+    ],
+    "noPartialAttemptCountsAddedToCompleteRun": true,
+    "inspectionPresentation": {
+      "previewOnly": true,
+      "appearanceHelper": "traversalInspectionAppearanceV260",
+      "showArmor": false,
+      "showNativeArmor": false,
+      "showGauntlet": "only when the studied source uses wrist-gauntlet",
+      "nativeNet": "DOM nodes retained; portrait-only display:none; effective visibility and zero bounds asserted",
+      "savedAppearanceModifiedByInspection": false,
+      "inspectedEquipmentRetained": true
+    }
+  },
+  "visualInspection": {
+    "receipt": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/visual-inspection.json",
+      "sha256": "bb293d25eb823b671740caf212149d849bb2c405989c25adaecb51d840b4177b",
+      "bytes": 9401
+    },
+    "actuallyOpenedCaptures": 14,
+    "allPlannedCapturesArtisticallyCertified": false
+  },
+  "sourceVerification": {
+    "historicalAssets": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/asset-object-verification.json",
+      "sha256": "4bb0ad0e95d9cb81b5851e7bbb76abeff130f32b7f2d6c6f70537b774da3b265",
+      "bytes": 13333
+    },
+    "inspectedMastersAndReferences": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/inspection-source-bytes.json",
+      "sha256": "37dbf03f4abab2b77848e535e52d4e7edecb0dae1eb6dd01667da4d52e4f68a7",
+      "bytes": 5794
+    },
+    "restoredAuxiliaryAsset": {
+      "path": "production/freeroam-continuation-v263/arsenal-references/auxiliary-asset-restoration.json",
+      "sha256": "693fdf9d19f8cea31f509a0b42e926a6094fb65b14143d32c48fa5500cec6d6a",
+      "bytes": 495
+    },
+    "dependencySourceCount": 845,
+    "dependencySourcesStillMatchDisk": true,
+    "sourceImagesModified": false
+  },
+  "lightweightChecks": {
+    "runnerSyntax": "PASS: node --check scripts/qa-official-arsenal-v263.mjs",
+    "auditSyntax": "PASS: node --check scripts/audit-official-arsenal-v263.mjs",
+    "ownedTrackedDiffWhitespace": "PASS",
+    "evidenceTextTrailingWhitespace": "none"
+  },
+  "externalIntegrationGates": {
+    "owner": "root",
+    "scope": "Final TypeScript, ESLint and historical regression results are consolidated separately in production/freeroam-continuation-v263/verification and docs/freeroam-modular-suite-v263.md. This scoped receipt does not claim those full gates or a full project build."
+  },
+  "limits": [
+    "The 223 raw missing entries are references, not 223 unique physical models or sprites. Four explicit non-model entries are documented; the remaining 219 are unclassified or physical references, not a deduplicated model count.",
+    "Cleopatra is an existing appearance; camouflage, tints, transparency, shield field and state/mount variations do not add physical models.",
+    "Existing reconstructed profiles, joints and proportions remain generated-unvalidated. Unsupported editions, incomplete pairs and missing anatomical adapters remain unlinked.",
+    "Inspection is a preview-only presentation. Native net nodes remain in the DOM and are hidden by CSS; the saved and logical catalogue appearance, inventory and loadout remain unchanged apart from the explicit cosmetic selection.",
+    "No new City/Assassin generation, no Super anatomy relabeled as Assassin, and no new gameplay or campaign unlock was performed."
+  ]
+}

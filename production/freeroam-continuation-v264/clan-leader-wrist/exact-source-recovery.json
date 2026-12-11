@@ -1,0 +1,221 @@
+{
+  "reason": "Sparse Git trees referenced absent local objects. Recover exact matching historical blobs only: two sources encountered by browser inspection and22 sources required by V260 regression. No artwork modification or repository commit.",
+  "sources": [
+    {
+      "path": "public/game/assets/v3/actors/yautja/hunter/body/young/net/parts/hand-back.webp",
+      "gitBlobSha1": "0260affa56b9b1dbfecd87080706c42dca3b10be",
+      "bytes": 184,
+      "sha256": "9cc2bffa6d9813d001e5302c88f33976a947fa63bfb585e06dd23697fa38be37",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/produced-bodies/elder-balanced-greyback-reference-body-lot08.png",
+      "gitBlobSha1": "604423dd31065a1e7659a5e750f8773ed2a2b8e0",
+      "bytes": 2327667,
+      "sha256": "f0a5497143581b11d954fe500848b942de2996fe86330bcdb6949a1ff0852870",
+      "exactSourceRepository": "/workspace/scratch/4cdf1ea1a5b5/yautja-la-longue-chasse",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/produced-arsenal/father-yautja-sword-phg.png",
+      "gitBlobSha1": "bfdb0c97f9bbb4a514d7ff258b7b72548be6b54a",
+      "bytes": 623147,
+      "sha256": "a111c46a1220b1140a205ae91f2f7a9c5208faae3b98ed2c389e0f13409e7281",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/produced-arsenal/jotun-shock-gauntlet-phg.png",
+      "gitBlobSha1": "5a3e64e6d1d979d4ae347e477a969033d5fcfbb5",
+      "bytes": 1628713,
+      "sha256": "cef77865300a5151c6701a7bf3de334f57ff1bdd098448214235965835bdd67b",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/produced-arsenal/lasershot-assault-cannon-neca.png",
+      "gitBlobSha1": "a48465bd1c857818a4440510a6fb711d3ab1f39b",
+      "bytes": 1931918,
+      "sha256": "24e35e307a77e1ca560af95670503e7a4351ee75f04a2ee7635f948704bd3a6f",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/produced-arsenal/samurai-katana-phg.png",
+      "gitBlobSha1": "d0d9acfa35fb3f75b966762a6408fdbbfc1a0f4f",
+      "bytes": 398348,
+      "sha256": "164382343102c70272dc19f30c2f796c0451eb7f662a9902a1b028e2c24ed629",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/produced-arsenal/golden-angel-smart-disc-neca.png",
+      "gitBlobSha1": "ab53cd2b48c2406b5f42fe3e00847fca443ee870",
+      "bytes": 2263205,
+      "sha256": "3609e4b36967244208a5ba5f020df8761735885f3645bbe7610e73dea7b18ef2",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/produced-arsenal/oni-chain-whip-phg.png",
+      "gitBlobSha1": "9a4007f6afdf7fdd4961535df832a61b518685d9",
+      "bytes": 1467672,
+      "sha256": "ae9f7910084fe926cd04f937c1525526b81d308f6e709750245e07bbfdc5a323",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/produced-arsenal/feral-crossbolt-gun-phg.png",
+      "gitBlobSha1": "3fcae1545396bc9b1f6b3a46e6c71969946ee163",
+      "bytes": 1059562,
+      "sha256": "21cbe057d9c577abb1e4a713f8a8862eb5b7c50990b418463a3ddca09fdf28f0",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/father-yautja-sword-phg/hilt.png",
+      "gitBlobSha1": "23c1241482d48ddeca4822f3807aaefe4459db40",
+      "bytes": 192942,
+      "sha256": "d2e5d0f6c026e5ab5f511da6000a9575c90ca71530cb3d68d45803969145795f",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/father-yautja-sword-phg/blade.png",
+      "gitBlobSha1": "38bb058c8349d92e2b5d1e4cda31fd56a35f7275",
+      "bytes": 466432,
+      "sha256": "3648a2b8c0e0d30744dcdc4dd1efa12b066d1f1c02324fddc940de0b7523320c",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/housing.png",
+      "gitBlobSha1": "e921fbbada0361a17b21605da4219dd5ca461b0b",
+      "bytes": 1388545,
+      "sha256": "f3b705fe4e7bd3790652fae6ee1a53beeb7a593e44abc6a0fe6c8e294ba49f65",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/crank.png",
+      "gitBlobSha1": "2ebbfbdd5313101322f74956cbea859d95d097d7",
+      "bytes": 35818,
+      "sha256": "f72695733a959111468bcd177248c04f67b79ee0f75b3c661641913f4f3358b1",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/emitter-stem.png",
+      "gitBlobSha1": "f3fedc3c506b55c955a3e093158abe7dc753f0a5",
+      "bytes": 81837,
+      "sha256": "35b8ccab7f5bed243669999a86671112b7bce76249e86c943205b5dd24584b67",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/jotun-shock-gauntlet-phg/sonic-dish.png",
+      "gitBlobSha1": "c014a7b413daf271ed1f43a02b70bb7e5e063047",
+      "bytes": 268426,
+      "sha256": "120917b72c8d726fcc8a12e97fe0a583096d1480864c803d629a31fc13bb5362",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/mount-base.png",
+      "gitBlobSha1": "56b8d7cf4b96b6cd402340be1b7557f0559376c5",
+      "bytes": 34514,
+      "sha256": "f4ea66c9e8cfb3efb41465336e076ff3c53ab9dbcb572c0042ce779b0e22219b",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/swivel.png",
+      "gitBlobSha1": "003eac6fc8f34d6e5e48f7544d05411bd40998b2",
+      "bytes": 90878,
+      "sha256": "6e76aa67c65ca23760dbd7dd125c33634ebfbca436686612eca8e25854830365",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/lasershot-assault-cannon-neca/cannon.png",
+      "gitBlobSha1": "004d5a53886dc3eab8eaf6ef82db718c972c3c80",
+      "bytes": 1496607,
+      "sha256": "59be7ad99050292852ae8e79b0a533e5e4281d25662c7a240d0357435a3a5abe",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/grip.png",
+      "gitBlobSha1": "9ae42b3bec20ad0f126f9cb0a123c2bca9fcd5cb",
+      "bytes": 92354,
+      "sha256": "6721a8979b47802162dbbb072e6a599360316f168908153d7b2fd5c259c80f87",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/housing.png",
+      "gitBlobSha1": "8b3999c1582d9778be2061598436333af276e31e",
+      "bytes": 78134,
+      "sha256": "a812f7360994eb930b0c6309e23a57a481720dea7f5f4e58888259a4538af43a",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/samurai-katana-phg/blade.png",
+      "gitBlobSha1": "b23f4fd607063cd21948bbde6ca6f0a2ffbe4405",
+      "bytes": 237757,
+      "sha256": "a108746f365c9a380452bcdb3d2a79c30031913a1958d6d53778bd230fb70143",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-smart-disc-neca/hub.png",
+      "gitBlobSha1": "be15396941ae5cb36eeda2bb65ae0a10434d2c31",
+      "bytes": 289404,
+      "sha256": "db029a3179559f73c0d479483b2a63d696b44adfd032f93a1a22aa5f3199dd94",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-smart-disc-neca/left-half-ring.png",
+      "gitBlobSha1": "be6a5828ad4d089ccd7f1873c6b4a1b584136c64",
+      "bytes": 770063,
+      "sha256": "be06e41f02f0d9db8b59f25b0beb440fbe9bcd6b854bd30ba458d961754affb0",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    },
+    {
+      "path": "public/assets/modular-weapons/golden-angel-smart-disc-neca/right-half-ring.png",
+      "gitBlobSha1": "00b5ee2397c8fa1d8546b36d6c411f949acddb65",
+      "bytes": 823487,
+      "sha256": "56b205dccc86741038f66b485b636c9f6bf24f2814ec5eb0f87175bbc5189ca2",
+      "exactSourceRepository": "/workspace/scratch/fc986ffe88ca/yautja-suite",
+      "status": "EXACT_BLOB_RESTORED",
+      "newAsset": false
+    }
+  ]
+}

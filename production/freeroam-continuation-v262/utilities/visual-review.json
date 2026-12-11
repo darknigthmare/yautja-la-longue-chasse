@@ -1,0 +1,65 @@
+{
+  "version": 262,
+  "status": "reviewed-no-obvious-contact-or-coverage-defect-observed",
+  "reviewer": "/root/transport_audit",
+  "reviewedAt": "2026-12-10T15:23:46.643230+00:00",
+  "receipt": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/report.json",
+  "cases": 18,
+  "models": [
+    "trophy_thief_sled",
+    "mobile_forge",
+    "grand_trophy_hauler"
+  ],
+  "bodies": [
+    "young (lean)",
+    "series03-bone-crown-lineart",
+    "observations-spiked-tail"
+  ],
+  "conditions": {
+    "equipmentHidden": true,
+    "headings": 2,
+    "speed": 0,
+    "closeupZoom": 4
+  },
+  "images": [
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/trophy_thief_sled-native-footplate-detail.png",
+      "sha256": "9485792f695d9684ca928958862bec5d29bce2f0bd00710f9255decc9dc1389e"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/trophy_thief_sled-modular-footplate-detail.png",
+      "sha256": "60f8f12aab2ce869e64c2a461d36c047df7a431490fd928c3652ecf27cd4e13b"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-native-footplate-detail.png",
+      "sha256": "3c4512e5dc0f5454e5ab0a50f57f8e8e8bbdc1fffb0ff6bd93bca71d7a9fb55f"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/mobile_forge-modular-footplate-detail.png",
+      "sha256": "5b347a2a400bd11d2fda576342d65ac4318ae8a64ff56ac862bf38238248bc36"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-native-footplate-detail.png",
+      "sha256": "fb0c14640054ae572106330a4d06567c370b53535578b274c6aacfb588c95b45"
+    },
+    {
+      "path": "production/freeroam-continuation-v262/utilities/browser/attempts/2026-12-10T15-19-40.437Z/grand_trophy_hauler-modular-footplate-detail.png",
+      "sha256": "f64709075c24a48a4e92d3271767a95260821a39c672d7dd3e0e4a66a5056dfa"
+    }
+  ],
+  "observations": [
+    "The physical native plates are visibly under the feet in both headings.",
+    "Forge Young lean is the anatomy of the maximum numerical displacement. The source-pixel proof at zoom 1 measures 18.777985 world units; the normalized matrix maximum is 18.779247 at zoom 0.6.",
+    "No obvious duplicate platform or uncovered hole was observed in the vacated regions.",
+    "The new actuator eyes and rods are separate from the hand-control stalks.",
+    "The selected bare anatomies, heads, dreadlocks and anatomical tail remain visible."
+  ],
+  "limits": [
+    "Assistant visual review of these six boards, not a human art approval.",
+    "Only the three listed bodies are covered by this focused visual pass.",
+    "Both headings reflect one authored source view.",
+    "New local floors and mechanisms remain generated-unvalidated.",
+    "The historical filename *-classic-detail.png in this focused receipt contains Young; the native-footplate-detail images above and case metadata identify the actual body."
+  ],
+  "humanArtApproval": false
+}

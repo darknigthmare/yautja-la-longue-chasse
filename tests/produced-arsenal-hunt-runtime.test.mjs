@@ -28,6 +28,11 @@ const bundle = await build({
     export { normalizeYautjaEffectsPreferences } from "./app/game/biomaskStealthEffectsV267.ts";
     export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/hunterFeralBackpackV253.ts";
+    export * from "./app/game/feralMedicompV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentV258.ts";
+    export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
+    export * from "./app/game/hunterMuzzleFlashV258.ts";
+    export * from "./app/game/hunterKneeGuardsV259.ts";
     export { effectiveWeaponStats, effectiveArmorStats, effectiveGearStats, createArsenalRuntime,
       useGearSlot as activateArsenalGearSlot, tickArsenalRuntime, removeGearEffect,
       stepArsenalFieldGadgetsV1 } from "./app/game/systems/arsenal.ts";
@@ -589,7 +594,7 @@ test("charged energy-rifle splash uses the real cover-aware collision path", () 
   }
 });
 
-test("native thrown sprites and selected caster effects render without borrowing rifle art", () => {
+test("native thrown sprites and plasma payloads render without borrowing rifle or muzzle art", () => {
   const runtime = nativeRuntime(), f = fixture("shuriken");
   const commands = [];
   const context = Object.fromEntries(["save", "restore", "translate", "rotate", "scale", "transform", "beginPath", "moveTo", "lineTo", "stroke", "arc", "fill", "drawImage"]
@@ -598,8 +603,12 @@ test("native thrown sprites and selected caster effects render without borrowing
   runtime.drawHunterProjectile(context, f.state, {}, bank, projectile("shuriken"));
   assert.equal(commands.find(command => command[0] === "drawImage")[1].id, "alpha-bone-shuriken");
   commands.length = 0;
-  runtime.drawHunterProjectile(context, f.state, { producedArsenalSelections: { "plasma-caster": "jungle-plasmacaster" } }, bank, projectile("plasma-caster"));
-  assert.equal(commands.find(command => command[0] === "drawImage")[1].id, "jungle-plasmacaster-blast");
+  const plasma = projectile("plasma-caster");
+  runtime.drawHunterProjectile(context, f.state, { producedArsenalSelections: { "plasma-caster": "jungle-plasmacaster" } }, bank, plasma);
+  assert.equal(commands.filter(command => command[0] === "drawImage").length, 0,
+    "the V258 muzzle flash remains at the cannon and never follows the airborne payload");
+  assert.ok(commands.some(command => command[0] === "arc" && command[1] === plasma.x && command[2] === plasma.y
+    && command[3] === plasma.radius), "the actual plasma payload still renders at its projectile position");
   commands.length = 0;
   runtime.drawHunterProjectile(context, f.state, {}, bank, projectile("rifle"));
   assert.equal(commands.filter(command => command[0] === "drawImage").length, 0);

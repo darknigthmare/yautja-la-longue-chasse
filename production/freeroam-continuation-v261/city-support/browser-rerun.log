@@ -1,0 +1,13 @@
+{"scenario":"native-city-neca-short-mount-study-v261-reference","stage":"start"}
+{"scenario":"native-city-neca-short-mount-study-v261-reference","status":"PASS"}
+{"scenario":"native-city-plasma-caster-reference","stage":"start"}
+{"scenario":"native-city-plasma-caster-reference","status":"PASS"}
+{"scenario":"super-city-neca-short-mount-study-v261-reference","stage":"start"}
+{"scenario":"super-city-neca-short-mount-study-v261-reference","status":"PASS"}
+{"scenario":"super-city-plasma-caster-reference","stage":"start"}
+{"scenario":"super-city-plasma-caster-reference","status":"PASS"}
+{"scenario":"modular-city-neca-short-mount-study-v261-reference","stage":"start"}
+{"scenario":"modular-city-neca-short-mount-study-v261-reference","status":"PASS"}
+{"scenario":"modular-city-plasma-caster-reference","stage":"start"}
+{"scenario":"modular-city-plasma-caster-reference","status":"PASS"}
+{"status":"PASS","scenarios":6,"views":12,"captures":18,"assets":98,"errors":[],"missing":[],"changedSources":[]}

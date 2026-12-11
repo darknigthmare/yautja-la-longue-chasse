@@ -1,0 +1,4 @@
+{"scenario":"native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher","stage":"start"}
+{"scenario":"native-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher","status":"PASS"}
+{"scenario":"super-v182-illfonic-gauntlet-city-hunter-97-wrist-launcher","stage":"start"}
+{"status":"FAIL","scenarios":1,"views":0,"captures":1,"assets":34,"errors":[],"missing":[],"changedSources":[],"failure":"Error: page.goto: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:41849/?body=super&reference=v182-illfonic-gauntlet-city-hunter-97-wrist-launcher\", waiting until \"domcontentloaded\"\u001b[22m\n"}

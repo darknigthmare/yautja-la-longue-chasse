@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: V263 Anubis catalogue choice fires from its visible native aperture after save reload
+ok 1 - V263 Anubis catalogue choice fires from its visible native aperture after save reload
+  ---
+  duration_ms: 281.669175
+  type: 'test'
+  ...
+# 36 actual catalogue/reload/DOM/Canvas/projectile cases across three anatomies, two poses and both facings
+# Subtest: V263 selected Viper sides and Clan Leader wrist retain their actual modular Hunt attachment
+not ok 2 - V263 selected Viper sides and Clan Leader wrist retain their actual modular Hunt attachment
+  ---
+  duration_ms: 5.856544
+  type: 'test'
+  location: '/workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-aim.test.mjs:1137:1'
+  failureType: 'testCodeFailure'
+  error: 'hunterWristbladeRegistrationMatrix is not defined'
+  code: 'ERR_TEST_FAILURE'
+  name: 'ReferenceError'
+  stack: |-
+    Object.drawUserHunterInHunt (evalmachine.<anonymous>:457:21)
+    TestContext.<anonymous> (file:///workspace/scratch/56aaaa6e9a3c/yautja-modular/tests/produced-arsenal-aim.test.mjs:1156:28)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3857.985974

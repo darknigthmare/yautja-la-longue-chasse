@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: a retained Jungle Hunter dorsal reference has no active pack and no longer blocks V265
+ok 1 - a retained Jungle Hunter dorsal reference has no active pack and no longer blocks V265
+  ---
+  duration_ms: 2.693167
+  type: 'test'
+  ...
+# Subtest: isolated dorsal references never become invented equipment; the connected Feral selection is the exception
+ok 2 - isolated dorsal references never become invented equipment; the connected Feral selection is the exception
+  ---
+  duration_ms: 0.78035
+  type: 'test'
+  ...
+# 14 retained references plus the connected Feral backpack
+# Subtest: all four explicitly selected V180 packs remain reserved with their real catalogue names
+ok 3 - all four explicitly selected V180 packs remain reserved with their real catalogue names
+  ---
+  duration_ms: 0.171728
+  type: 'test'
+  ...
+# Subtest: malformed V180 pack ids are discarded by the real appearance normalizer before either departure policy
+ok 4 - malformed V180 pack ids are discarded by the real appearance normalizer before either departure policy
+  ---
+  duration_ms: 0.942282
+  type: 'test'
+  ...
+# Subtest: selected modular backpacks block; actual removal releases only that module without deleting its reference
+ok 5 - selected modular backpacks block; actual removal releases only that module without deleting its reference
+  ---
+  duration_ms: 207.507549
+  type: 'test'
+  ...
+# 19 actual modular backpacks
+# Subtest: the connected Feral source replaces the displayed modular pack without double counting or mutation
+ok 6 - the connected Feral source replaces the displayed modular pack without double counting or mutation
+  ---
+  duration_ms: 0.887079
+  type: 'test'
+  ...
+# Subtest: a remembered sword does not equip its sheath; the equipped Golden Angel assembly blocks exactly once
+ok 7 - a remembered sword does not equip its sheath; the equipped Golden Angel assembly blocks exactly once
+  ---
+  duration_ms: 0.539548
+  type: 'test'
+  ...
+# Subtest: real dorsal bows block, compact hip weapons stay available, and duplicate loadout entries add no duplicate reason
+ok 8 - real dorsal bows block, compact hip weapons stay available, and duplicate loadout entries add no duplicate reason
+  ---
+  duration_ms: 0.522312
+  type: 'test'
+  ...
+# Subtest: both explicit Clan Leader shoulder sockets keep their one attachment without inventing a second dorsal weapon
+ok 9 - both explicit Clan Leader shoulder sockets keep their one attachment without inventing a second dorsal weapon
+  ---
+  duration_ms: 0.602753
+  type: 'test'
+  ...
+# Subtest: a dorsal blocker and unrelated archive references coexist without modifying saved appearance or weapons
+ok 10 - a dorsal blocker and unrelated archive references coexist without modifying saved appearance or weapons
+  ---
+  duration_ms: 0.349904
+  type: 'test'
+  ...
+# Subtest: only opted-in V265 guidance reports the carried footprint restriction
+ok 11 - only opted-in V265 guidance reports the carried footprint restriction
+  ---
+  duration_ms: 1228.8047
+  type: 'test'
+  ...
+# Subtest: V265 pickup and placement invalidate advisory guidance; all historical four-argument cache behavior stays unchanged
+ok 12 - V265 pickup and placement invalidate advisory guidance; all historical four-argument cache behavior stays unchanged
+  ---
+  duration_ms: 163.814154
+  type: 'test'
+  ...
+# Subtest: recorded walking reaches a real threshold, refuses the carried pack, then places, enters, exits and retrieves the same resource
+ok 13 - recorded walking reaches a real threshold, refuses the carried pack, then places, enters, exits and retrieves the same resource
+  ---
+  duration_ms: 1920.385614
+  type: 'test'
+  ...
+# {"entranceId":"capital-clan-heart","ticksFromDeparture":1387,"observedTicks":1029,"compressedSegments":485,"exteriorDistance":1002.3484543883299,"interiorDistance":288.03333333333546,"largestLocalStep":2.1666666666684087,"transitions":[{"tick":1087,"from":null,"to":"capital-clan-heart-hall"},{"tick":1312,"from":"capital-clan-heart-hall","to":null}],"replayBeforeEntry":true,"replayAfterRetrieval":true,"physicalStateMatchesHistorical":true}
+# Subtest: the six frozen V262/V263/V264 carry, flight and presentation sources remain byte-identical
+ok 14 - the six frozen V262/V263/V264 carry, flight and presentation sources remain byte-identical
+  ---
+  duration_ms: 1.824159
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4852.304643
