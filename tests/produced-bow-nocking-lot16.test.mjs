@@ -17,6 +17,8 @@ const { outputFiles } = await build({
     'export { defaultSave } from "./app/game/save.ts";',
     'export * from "./app/game/playerProstheticsVisualV1.ts";',
     'export * from "./app/game/producedArsenal.ts";',
+    'export { hunterLasershotVisualV258, hunterLasershotImagesReadyV258, hunterLasershotRegistrationV258 } from "./app/game/hunterOfficialEquipmentArsenalV258.ts";',
+    'export { CLAN_LEADER_TENTACLE_V264, producedArsenalWristOwnerV264 } from "./app/game/hunterClanLeaderTentacleV266.ts";',
     'export * from "./app/game/hunterEquipmentColors.ts";',
     'export * from "./app/game/hunterNativeColorCanvas.ts";',
     'export * from "./app/game/hunterRig.ts";',
@@ -38,7 +40,7 @@ const api = loaded.exports;
 const source = readFileSync(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "HUNTER_LOADOUT_ASSET_ROOT", "hunterRegisteredAssetPath", "selectedHandWeapon",
-  "clamp", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal", "drawHunterHandWeapon"];
+  "clamp", "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal", "hunterBackWristTentacleV266", "drawHunterHandWeapon"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));

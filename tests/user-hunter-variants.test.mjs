@@ -63,6 +63,7 @@ const bundle = await build({
     export * from "./app/game/hunterOfficialEquipmentV258.ts";
     export * from "./app/game/hunterOfficialEquipmentArsenalV258.ts";
     export * from "./app/game/hunterEquipmentReadinessV258.ts";
+    export { hunterKneeGuardLayersV259 } from "./app/game/hunterKneeGuardsV259.ts";
     export * from "./app/game/feralMedicompV258.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/producedArsenal.ts";
