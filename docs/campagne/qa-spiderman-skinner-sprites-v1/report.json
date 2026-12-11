@@ -1,0 +1,33 @@
+{
+  "rigs": 12,
+  "failedRigs": 0,
+  "atlasWindows": 353,
+  "brokenImages": [],
+  "sources": [
+    "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+    "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+    "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+    "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+    "/assets/comics/spiderman-skinner/hunter-03-mask.png",
+    "/assets/comics/spiderman-skinner/skinner-single-braid.png",
+    "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+    "/assets/comics/spiderman-skinner/skinner-equipment.png",
+    "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+    "/assets/comics/spiderman-skinner/skinner-mask.png",
+    "/assets/comics/spiderman-skinner/skinner-rat-cape.png",
+    "/assets/comics/spiderman-skinner/skinner-face-pelt-torso.png",
+    "/assets/comics/spiderman-skinner/skinner-rat-hood.png",
+    "/assets/comics/spiderman-skinner/skinner-rat-hood-front.png",
+    "/assets/produced-arsenal/spiderman-hunter-01-wristblades.png",
+    "/assets/produced-arsenal/spiderman-hunter-02-multiblade.png",
+    "/assets/produced-arsenal/spiderman-hunter-03-polearm.png",
+    "/assets/produced-arsenal/spiderman-skinner-wristblade.png",
+    "/assets/produced-arsenal/spiderman-skinner-sword.png",
+    "/assets/comics/spiderman-skinner/human-face-biomask.png",
+    "/assets/comics/spiderman-skinner/human-face-mask.png"
+  ],
+  "errors": [],
+  "missing": [],
+  "artStatus": "generated-unvalidated",
+  "registrationStatus": "working-placement"
+}

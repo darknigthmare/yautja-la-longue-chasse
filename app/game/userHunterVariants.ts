@@ -1,4 +1,5 @@
 import manifest from "./data/userHunterVariants.json";
+import spidermanSkinnerManifestV1 from "./data/spidermanSkinnerVariantsV1.json";
 import feralBackpackSpecV253 from "./data/feralBackpackV253.json";
 import { HUNTER_RIG_BIND_POINTS, HUNTER_RIG_BONE_ORDER, multiplyAffine, transformPoint, relativeBoneMatrix, solveHunterRig,
   type AffineMatrix, type HunterRigBoneId, type HunterRigFrame } from "./hunterRig";
@@ -7,12 +8,13 @@ import { normalizeHexV146 } from "./hunterPiecesV146.ts";
 import { reconcileHunterBodyIdentityV253 } from "./hunterBodyIdentityV253";
 import { fitUserHunterForeignPartV251 } from "./userHunterPartFitV251";
 import { modularBiomaskFitKeyV1, resolveBiomaskFitV1 } from "./biomaskFitProfilesV1";
+import { validUserHunterSourceRectV1, userHunterSourceRectMatchesImageV1, type UserHunterSourceRectV1 } from "./userHunterSourceRectV1";
 
 /** Each anatomy segment stays present. Equipment can be replaced or removed independently. */
 export const USER_HUNTER_BODY_SLOTS = ["head", "torso", "pelvis", "upper-arm-back", "upper-arm-front",
   "forearm-back", "forearm-front", "hand-back", "hand-front", "thigh-back", "thigh-front",
   "shin-back", "shin-front", "foot-back", "foot-front"] as const;
-export const USER_HUNTER_EQUIPMENT_SLOTS = ["mask", "dreads", "head-crown", "facial-tendrils", "torso-net", "chest", "shoulder-back", "shoulder-front",
+export const USER_HUNTER_EQUIPMENT_SLOTS = ["mask", "dreads", "head-crown", "head-mark", "face-cover", "facial-tendrils", "torso-net", "chest", "shoulder-back", "shoulder-front",
   "upper-arm-net-back", "upper-arm-net-front", "upper-arm-armor-back", "upper-arm-armor-front",
   "gauntlet-back", "gauntlet-front", "glove-back", "glove-front", "belt", "loincloth", "hip-clothing", "thigh-clothing-back", "thigh-clothing-front", "shin-clothing-back", "shin-clothing-front", "thigh-net-back", "thigh-net-front", "thigh-armor-back", "thigh-armor-front", "knee-back", "knee-front", "greave-back",
   "greave-front", "foot-armor-back", "foot-armor-front", "backpack", "cape", "neck-wrap", "chest-accent", "cables", "trophies", "tail", "shield", "held-trophy"] as const;
@@ -37,10 +39,18 @@ export interface UserHunterPart {
   readonly slot: UserHunterSlot;
   readonly name: string;
   readonly src: string;
+  /** Original atlas viewport; placement stays in the shared 256×384 rig coordinates. */
+  readonly sourceRect?: UserHunterSourceRectV1;
+  /** Working registration for an atlas piece drawn upright instead of in the bind pose. */
+  readonly sourceRotation?: { readonly degrees: number; readonly pivot: { readonly x: number; readonly y: number } };
+  /** Mirror a source around its placement centre before the bone transform; no pixels are rewritten. */
+  readonly sourceMirrorX?: boolean;
   readonly bone: HunterRigBoneId;
   readonly z: number;
   readonly placement: { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
   readonly removable: boolean;
+  /** Existing reduced-gore presentation can omit explicit removable trophies. */
+  readonly goreLevel?: "explicit";
   /** Cosmetic carried assembly; its exact active arsenal model replaces it only while rendered. */
   readonly carriedWeaponEntryId?: string;
 }
@@ -89,6 +99,7 @@ export const USER_HUNTER_SLOT_LABELS: Readonly<Record<UserHunterSlot, string>> =
   "hand-back": "Main arrière", "hand-front": "Main avant", "thigh-back": "Cuisse arrière",
   "thigh-front": "Cuisse avant", "shin-back": "Jambe arrière", "shin-front": "Jambe avant",
   "foot-back": "Pied arrière", "foot-front": "Pied avant", mask: "Biomask", dreads: "Dreadlocks", "head-crown": "Couronne et coiffe",
+  "head-mark": "Marque du visage", "face-cover": "Revêtement du visage",
   "facial-tendrils": "Appendices faciaux", chest: "Plastron", "shoulder-back": "Épaulière arrière", "shoulder-front": "Épaulière avant",
   "torso-net": "Filet du torse", "upper-arm-net-back": "Filet du bras arrière", "upper-arm-net-front": "Filet du bras avant",
   "thigh-net-back": "Filet de cuisse arrière", "thigh-net-front": "Filet de cuisse avant",
@@ -109,7 +120,7 @@ const SLOT_BONES: Readonly<Record<UserHunterSlot, HunterRigBoneId>> = {
   head: "head", torso: "torso", pelvis: "pelvis", "upper-arm-back": "armBackUpper", "upper-arm-front": "armFrontUpper",
   "forearm-back": "armBackLower", "forearm-front": "armFrontLower", "hand-back": "handBack", "hand-front": "handFront",
   "thigh-back": "legBackUpper", "thigh-front": "legFrontUpper", "shin-back": "legBackLower", "shin-front": "legFrontLower",
-  "foot-back": "footBack", "foot-front": "footFront", mask: "head", dreads: "head", "head-crown": "head", "facial-tendrils": "head", chest: "torso",
+  "foot-back": "footBack", "foot-front": "footFront", mask: "head", dreads: "head", "head-crown": "head", "head-mark": "head", "face-cover": "head", "facial-tendrils": "head", chest: "torso",
   "torso-net": "torso", "upper-arm-net-back": "armBackUpper", "upper-arm-net-front": "armFrontUpper",
   "thigh-net-back": "legBackUpper", "thigh-net-front": "legFrontUpper",
   "shoulder-back": "armBackUpper", "shoulder-front": "armFrontUpper", "gauntlet-back": "armBackLower",
@@ -127,7 +138,7 @@ const object = (value: unknown): value is Record<string, unknown> => !!value && 
 const id = (value: unknown): value is string => typeof value === "string" && /^[a-z0-9][a-z0-9-]*$/.test(value);
 const text = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
-const asset = (value: unknown): value is string => typeof value === "string" && /^\/assets\/user-variants\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:png|webp|jpg|jpeg)$/.test(value);
+const asset = (value: unknown): value is string => typeof value === "string" && /^\/assets\/(?:user-variants|comics\/spiderman-skinner)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:png|webp|jpg|jpeg)$/.test(value);
 const slot = (value: unknown): value is UserHunterSlot => typeof value === "string" && USER_HUNTER_SLOTS.includes(value as UserHunterSlot);
 const bodySlot = (value: UserHunterSlot): boolean => (USER_HUNTER_BODY_SLOTS as readonly string[]).includes(value);
 const uniqueIds = (values: readonly unknown[]): Set<string> => {
@@ -152,12 +163,21 @@ export function compileUserHunterVariants(raw: unknown): UserHunterCatalogue {
       || !text(value.name) || !asset(value.src) || value.bone !== SLOT_BONES[value.slot]
       || typeof value.bone !== "string" || !Object.hasOwn(HUNTER_RIG_BIND_POINTS, value.bone) || !finite(value.z) || value.z < 0 || value.z > 100
       || typeof value.removable !== "boolean" || (bodySlot(value.slot) && value.removable)) continue;
+    if (value.goreLevel !== undefined && (value.goreLevel !== "explicit" || !value.removable || bodySlot(value.slot))) continue;
     if (value.carriedWeaponEntryId !== undefined && (!id(value.carriedWeaponEntryId) || bodySlot(value.slot)
       || !value.removable || !ownerWeaponIds.get(value.variantId)?.includes(value.carriedWeaponEntryId))) continue;
     const p = value.placement;
     if (!object(p) || !finite(p.x) || !finite(p.y) || !finite(p.width) || !finite(p.height)
       || p.width <= 0 || p.height <= 0 || p.x < -256 || p.y < -384 || p.x + p.width > 512 || p.y + p.height > 768) continue;
-    parts.push(Object.freeze({ ...value, placement: Object.freeze({ ...p }) }) as unknown as UserHunterPart);
+    if (value.sourceRect !== undefined && !validUserHunterSourceRectV1(value.sourceRect)) continue;
+    if (value.sourceMirrorX !== undefined && typeof value.sourceMirrorX !== "boolean") continue;
+    const rotation = value.sourceRotation;
+    if (rotation !== undefined && (!object(rotation) || !finite(rotation.degrees) || Math.abs(rotation.degrees) > 180
+      || !object(rotation.pivot) || !finite(rotation.pivot.x) || !finite(rotation.pivot.y)
+      || rotation.pivot.x < -256 || rotation.pivot.x > 512 || rotation.pivot.y < -384 || rotation.pivot.y > 768)) continue;
+    parts.push(Object.freeze({ ...value, placement: Object.freeze({ ...p }),
+      ...(value.sourceRect ? { sourceRect: Object.freeze({ ...value.sourceRect }) } : {}),
+      ...(object(rotation) ? { sourceRotation: Object.freeze({ ...rotation, pivot: Object.freeze({ ...rotation.pivot as object }) }) } : {}) }) as unknown as UserHunterPart);
   }
   const partById = new Map(parts.map(part => [part.id, part]));
   const accessoryCollections: UserHunterAccessoryCollection[] = [];
@@ -229,7 +249,11 @@ export function compileUserHunterVariants(raw: unknown): UserHunterCatalogue {
       || accessories.has(part.variantId) && !bodySlot(part.slot) && part.removable)) });
 }
 
-export const USER_HUNTER_CATALOGUE = compileUserHunterVariants(manifest);
+export const USER_HUNTER_CATALOGUE = compileUserHunterVariants({ ...manifest,
+  variants: [...manifest.variants, ...spidermanSkinnerManifestV1.variants],
+  parts: [...manifest.parts, ...spidermanSkinnerManifestV1.parts],
+  accessoryCollections: [...(manifest.accessoryCollections ?? []), ...spidermanSkinnerManifestV1.accessoryCollections],
+});
 export const USER_HUNTER_VARIANTS = USER_HUNTER_CATALOGUE.variants;
 export const USER_HUNTER_PARTS = USER_HUNTER_CATALOGUE.parts;
 export const USER_HUNTER_ACCESSORY_COLLECTIONS = USER_HUNTER_CATALOGUE.accessoryCollections;
@@ -434,12 +458,13 @@ function variantBindFrame(variantId: string): HunterRigFrame {
 }
 export interface UserHunterLayer { readonly part: UserHunterPart; readonly matrix: AffineMatrix }
 export function userHunterVariantLayers(appearance: UserHunterBiomaskAppearanceV1, frame: HunterRigFrame,
-  maskWorn = true, renderedWeaponEntryIds: readonly string[] = []): readonly UserHunterLayer[] {
+  maskWorn = true, renderedWeaponEntryIds: readonly string[] = [], reducedGore = false): readonly UserHunterLayer[] {
   const targetFrame = retargetUserHunterRigFrame(appearance, frame);
   const variant = userHunterVariantById(appearance.userVariant?.variantId);
   const parts = userHunterVariantParts(appearance, maskWorn);
   const maskFit = variant ? resolveUserHunterBiomaskFitV1(appearance, parts, variant.id) : null;
   return parts
+    .filter(part => !reducedGore || part.goreLevel !== "explicit")
     .filter(part => !part.carriedWeaponEntryId || !renderedWeaponEntryIds.includes(part.carriedWeaponEntryId))
     .map(part => {
       const sourceFrame = variantBindFrame(part.variantId);
@@ -453,6 +478,14 @@ export function userHunterVariantLayers(appearance: UserHunterBiomaskAppearanceV
         const carried = transformPoint(matrix, source);
         matrix = { ...matrix, e: matrix.e + shoulder.x - carried.x, f: matrix.f + shoulder.y - carried.y };
       }
+      if (part.sourceRotation) {
+        const { degrees, pivot } = part.sourceRotation, radians = degrees * Math.PI / 180;
+        const cosine = Math.cos(radians), sine = Math.sin(radians);
+        matrix = multiplyAffine(matrix, { a: cosine, b: sine, c: -sine, d: cosine,
+          e: pivot.x - cosine * pivot.x + sine * pivot.y, f: pivot.y - sine * pivot.x - cosine * pivot.y });
+      }
+      if (part.sourceMirrorX) matrix = multiplyAffine(matrix,
+        { a: -1, b: 0, c: 0, d: 1, e: part.placement.x * 2 + part.placement.width, f: 0 });
       // The correction belongs to the source mask before its animated head
       // transform. Canvas and DOM then share the same reflection and pivot.
       if (part.slot === "mask" && maskFit && maskFit.status !== "inherited") {
@@ -469,10 +502,13 @@ export function userHunterVariantLayers(appearance: UserHunterBiomaskAppearanceV
 export function drawUserHunterVariantLayer(context: CanvasRenderingContext2D, image: CanvasImageSource | null | undefined,
   layer: UserHunterLayer): boolean {
   if (!image) return false;
+  const source = layer.part.sourceRect;
+  if (source && !userHunterSourceRectMatchesImageV1(source, image)) return false;
   const { a, b, c, d, e, f } = layer.matrix, { x, y, width, height } = layer.part.placement;
   context.save();
   context.transform(a, b, c, d, e, f);
-  context.drawImage(image, x, y, width, height);
+  if (source) context.drawImage(image, source.x, source.y, source.width, source.height, x, y, width, height);
+  else context.drawImage(image, x, y, width, height);
   context.restore();
   return true;
 }

@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "productionDate": "2026-12-11",
+  "sourcePixelsEdited": false,
+  "assets": [
+    {
+      "id": "spiderman-hunter-01-wristblades",
+      "src": "/assets/produced-arsenal/spiderman-hunter-01-wristblades.png",
+      "width": 1536,
+      "height": 1024,
+      "sourceRect": {
+        "x": 62,
+        "y": 168,
+        "width": 1419,
+        "height": 402,
+        "imageWidth": 1536,
+        "imageHeight": 1024
+      },
+      "bounds": {
+        "x": 64,
+        "y": 170,
+        "width": 1415,
+        "height": 398
+      },
+      "pivot": {
+        "x": 550,
+        "y": 374
+      },
+      "pivotStatus": "source-inspected-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 198,
+          "y": 211
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "eaa7eec8a4b145aa29ef8eacf70a8851cbc32e0e84ea9502a1078d3dd24cd4e7",
+      "bytes": 1797876,
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "includesHousing": true
+    },
+    {
+      "id": "spiderman-hunter-01-wristblades-blade-a",
+      "src": "/assets/produced-arsenal/spiderman-hunter-01-wristblades-blade-a.png",
+      "width": 1536,
+      "height": 1024,
+      "sourceRect": {
+        "x": 207,
+        "y": 687,
+        "width": 1145,
+        "height": 102,
+        "imageWidth": 1536,
+        "imageHeight": 1024
+      },
+      "bounds": {
+        "x": 209,
+        "y": 689,
+        "width": 1141,
+        "height": 98
+      },
+      "pivot": {
+        "x": 300,
+        "y": 739
+      },
+      "pivotStatus": "source-inspected-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 198,
+          "y": 211
+        },
+        "longSideRigPx": 92,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "eaa7eec8a4b145aa29ef8eacf70a8851cbc32e0e84ea9502a1078d3dd24cd4e7",
+      "bytes": 1797876,
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "spiderman-hunter-01-wristblades-blade-b",
+      "src": "/assets/produced-arsenal/spiderman-hunter-01-wristblades-blade-b.png",
+      "width": 1536,
+      "height": 1024,
+      "sourceRect": {
+        "x": 208,
+        "y": 797,
+        "width": 1144,
+        "height": 98,
+        "imageWidth": 1536,
+        "imageHeight": 1024
+      },
+      "bounds": {
+        "x": 210,
+        "y": 799,
+        "width": 1140,
+        "height": 94
+      },
+      "pivot": {
+        "x": 300,
+        "y": 845
+      },
+      "pivotStatus": "source-inspected-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 198,
+          "y": 211
+        },
+        "longSideRigPx": 92,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "eaa7eec8a4b145aa29ef8eacf70a8851cbc32e0e84ea9502a1078d3dd24cd4e7",
+      "bytes": 1797876,
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "spiderman-hunter-02-multiblade",
+      "src": "/assets/produced-arsenal/spiderman-hunter-02-multiblade.png",
+      "width": 2172,
+      "height": 724,
+      "sourceRect": {
+        "x": 107,
+        "y": 82,
+        "width": 1976,
+        "height": 515,
+        "imageWidth": 2172,
+        "imageHeight": 724
+      },
+      "bounds": {
+        "x": 109,
+        "y": 84,
+        "width": 1972,
+        "height": 511
+      },
+      "pivot": {
+        "x": 347,
+        "y": 360
+      },
+      "pivotStatus": "source-inspected-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 70,
+        "status": "working-placement"
+      },
+      "sha256": "5f541fa8d8ca81a05fa09bbc9ac4e403a991830f401bf9c83a82ac9ca512ce5f",
+      "bytes": 902986,
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "spiderman-hunter-03-polearm",
+      "src": "/assets/produced-arsenal/spiderman-hunter-03-polearm.png",
+      "width": 1024,
+      "height": 1536,
+      "sourceRect": {
+        "x": 27,
+        "y": 20,
+        "width": 977,
+        "height": 1495,
+        "imageWidth": 1024,
+        "imageHeight": 1536
+      },
+      "bounds": {
+        "x": 29,
+        "y": 22,
+        "width": 973,
+        "height": 1491
+      },
+      "pivot": {
+        "x": 490,
+        "y": 816
+      },
+      "pivotStatus": "source-inspected-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 202,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "ea92bde92370a1fcfb3445c7cda8bbcfa9490cd1d7924a5037526b9347b28175",
+      "bytes": 1125401,
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "spiderman-skinner-sword",
+      "src": "/assets/produced-arsenal/spiderman-skinner-sword.png",
+      "width": 1024,
+      "height": 1536,
+      "sourceRect": {
+        "x": 339,
+        "y": 97,
+        "width": 367,
+        "height": 1379,
+        "imageWidth": 1024,
+        "imageHeight": 1536
+      },
+      "bounds": {
+        "x": 341,
+        "y": 99,
+        "width": 363,
+        "height": 1375
+      },
+      "pivot": {
+        "x": 607,
+        "y": 265
+      },
+      "pivotStatus": "source-inspected-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 132,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "36d66993e17996396853b61196e7eb0d5a4c61db425c7bf1550b01f96e04d393",
+      "bytes": 1210742,
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "spiderman-skinner-wristblade",
+      "src": "/assets/produced-arsenal/spiderman-skinner-wristblade.png",
+      "width": 2172,
+      "height": 724,
+      "sourceRect": {
+        "x": 53,
+        "y": 37,
+        "width": 2064,
+        "height": 363,
+        "imageWidth": 2172,
+        "imageHeight": 724
+      },
+      "bounds": {
+        "x": 55,
+        "y": 39,
+        "width": 2060,
+        "height": 359
+      },
+      "pivot": {
+        "x": 735,
+        "y": 238
+      },
+      "pivotStatus": "source-inspected-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 198,
+          "y": 211
+        },
+        "longSideRigPx": 135,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "b940e9ba7aade9aed8c804be19901ad345d5ed7161f8cab509fabde81a57c738",
+      "bytes": 1188195,
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "includesHousing": true
+    },
+    {
+      "id": "spiderman-skinner-wristblade-blade",
+      "src": "/assets/produced-arsenal/spiderman-skinner-wristblade-blade.png",
+      "width": 2172,
+      "height": 724,
+      "sourceRect": {
+        "x": 696,
+        "y": 472,
+        "width": 1386,
+        "height": 204,
+        "imageWidth": 2172,
+        "imageHeight": 724
+      },
+      "bounds": {
+        "x": 698,
+        "y": 474,
+        "width": 1382,
+        "height": 200
+      },
+      "pivot": {
+        "x": 860,
+        "y": 574
+      },
+      "pivotStatus": "source-inspected-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 198,
+          "y": 211
+        },
+        "longSideRigPx": 95,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "b940e9ba7aade9aed8c804be19901ad345d5ed7161f8cab509fabde81a57c738",
+      "bytes": 1188195,
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "entries": [
+    {
+      "id": "spiderman-hunter-01-wristblades",
+      "label": "Doubles lames — Chasseur 01",
+      "family": "wristblades",
+      "character": "Chasseur 01",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "spiderman-hunter-01-wristblades",
+      "visuals": [
+        {
+          "assetId": "spiderman-hunter-01-wristblades",
+          "role": "main",
+          "state": "default"
+        },
+        {
+          "assetId": "spiderman-hunter-01-wristblades-blade-a",
+          "role": "component",
+          "state": "default"
+        },
+        {
+          "assetId": "spiderman-hunter-01-wristblades-blade-b",
+          "role": "component",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-model-with-source-components",
+      "note": "Ensemble gantelet et doubles lames ; deux lames isolées examinables. Le boîtier complet est une vue fixe ; aucune rétraction interne séparée n’est attestée par ce PNG. Source PNG intacte ; cadrage et poignée de travail, fidélité 1:1 non certifiée. Les statistiques et déverrouillages sont ceux de la famille existante. Le boîtier complet remplace le gantelet porté pendant la sortie des lames, puis le gantelet revient à la rétraction. La vue complète apparaît en fondu : son boîtier ne coulisse pas avec les lames ; aucune animation interne séparée n’est revendiquée.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "spiderman-hunter-02-multiblade",
+      "label": "Lame multiple — Chasseur 02",
+      "family": "heavy-melee",
+      "character": "Chasseur 02",
+      "binding": {
+        "kind": "weapon",
+        "id": "heavy-melee"
+      },
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "spiderman-hunter-02-multiblade",
+      "visuals": [
+        {
+          "assetId": "spiderman-hunter-02-multiblade",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-model",
+      "note": "Arme à pointes multiples et poignée ; adaptation fonctionnelle à la famille de mêlée lourde du jeu, sans mécanique canonique inventée. Source PNG intacte ; cadrage et poignée de travail, fidélité 1:1 non certifiée. Les statistiques et déverrouillages sont ceux de la famille existante.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "spiderman-hunter-03-polearm",
+      "label": "Lance à roue de lames — Chasseur 03",
+      "family": "polearm",
+      "character": "Chasseur 03",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "spiderman-hunter-03-polearm",
+      "visuals": [
+        {
+          "assetId": "spiderman-hunter-03-polearm",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-model",
+      "note": "Hampe longue, couronne de lames et pointe. Vue unique ; aucun pliage ou assemblage caché reconstitué. Source PNG intacte ; cadrage et poignée de travail, fidélité 1:1 non certifiée. Les statistiques et déverrouillages sont ceux de la famille existante.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "spiderman-skinner-sword",
+      "label": "Épée droite — Skinner",
+      "family": "sword",
+      "character": "Skinner",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "spiderman-skinner-sword",
+      "visuals": [
+        {
+          "assetId": "spiderman-skinner-sword",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-model",
+      "note": "Épée à garde droite distincte de la lame de poignet. Absence de fourreau ou de revers attesté dans cette vue. Source PNG intacte ; cadrage et poignée de travail, fidélité 1:1 non certifiée. Les statistiques et déverrouillages sont ceux de la famille existante.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "spiderman-skinner-wristblade",
+      "label": "Lame de gantelet — Skinner",
+      "family": "wristblades",
+      "character": "Skinner",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "predator-vs-spider-man-2025-user-photos"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "spiderman-skinner-wristblade",
+      "visuals": [
+        {
+          "assetId": "spiderman-skinner-wristblade",
+          "role": "main",
+          "state": "default"
+        },
+        {
+          "assetId": "spiderman-skinner-wristblade-blade",
+          "role": "component",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-model-with-source-components",
+      "note": "Gantelet segmenté à ergot et longue lame ; lame isolée examinable. Le boîtier complet est une vue fixe ; sa rétraction interne n’est pas animée séparément. Source PNG intacte ; cadrage et poignée de travail, fidélité 1:1 non certifiée. Les statistiques et déverrouillages sont ceux de la famille existante. Le boîtier complet remplace le gantelet porté pendant la sortie des lames, puis le gantelet revient à la rétraction. La vue complète apparaît en fondu : son boîtier ne coulisse pas avec les lames ; aucune animation interne séparée n’est revendiquée.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ]
+}

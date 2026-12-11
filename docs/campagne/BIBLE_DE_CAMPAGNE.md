@@ -3612,3 +3612,34 @@ La [bible Amengi](amengi/BIBLE_AMENGI.md) détaille **Sous les idoles** et **La 
 Les [données de production](amengi/campaigns.json) distinguent explicitement ces vingt missions **spécifiées, pas encore jouables**, de l'avancement des ressources graphiques. Les personnages vivants sont des adaptations originales des statues du projet ; les sources filmiques, NECA et les inventions sont attribuées séparément. La [relecture culturelle d'Alpha](culture-yautja/ALPHA_ET_AMENGI.md) demeure la référence pour les contributions collectives, les limites d'une attribution de relique et le réemploi des techniques.
 
 Le [raccord Badlands au jeu de base](../BADLANDS_BASE_INTEGRATION_20261209.md) décrit les accès effectivement testés : seuil du Désert de Verre, chasse du Littoral des Strates, armurerie, patrouille en skiff, bestiaire et personnages déjà présents. Le [PDF illustré](amengi/BIBLE_AMENGI.pdf) et le [pack des vingt sprites](amengi/AMENGI_20_SPRITES.zip) accompagnent la bible.
+
+## Predator vs. Spider-Man — Skinner et New York · 11 décembre 2026
+
+Le [bilan d'intégration](SPIDERMAN_SKINNER_INTEGRATION_V1.md) relie le lot de
+39 PNG aux trois chasseurs, à Skinner et à sa tenue de rats : cinq configurations,
+170 entrées modulaires, quatre biomasks et cinq armes. La longue tresse, les
+revêtements de visage et la marque visible sur Kraven sont des personnalisations
+séparées. Les surfaces cachées et les visages non montrés restent des
+reconstructions, avec une fidélité artistique à qualifier.
+
+Le contrat terrestre **T-NY-SKINNER · Tanière de Skinner**, accessible au rang
+Blooded, utilise le terrain natif. Le poste principal et ses relais commandent
+les lampes, caméras, alarmes et portes reliées. Une panne réduit l'observation
+optique sans effacer la mémoire des gardes. Les passages manuels et le secours
+préservent la traversée. Le checkpoint garde les coupures et les ouvertures,
+avec protection contre les règlements concurrents depuis plusieurs onglets.
+La ville, le vaisseau camouflé autonome et les éléments de tanière possèdent leurs
+sources graphiques ; le camouflage reste un état du vaisseau.
+
+Les présentations de peaux sont attribuées à Skinner et réemploient les actions
+et reçus déjà admis. Le [dossier des trophées](SPIDERMAN_SKINNER_TROPHEES_V1.md)
+précise leurs états, les préférences d'affichage et les limites. Trois nouvelles
+images ont été refusées par la génération ; le corps/tête Yautja du premier lot
+est fourni comme accessoire statique sans raccord actif. Le lot conserve ces
+manques dans son manifeste au lieu de déclarer une livraison 1:1 complète.
+
+La vérification comprend 53 tests ciblés et les interactions navigateur de
+coupure, porte manuelle, rechargement et reprise. Les captures de décor sont des
+placements de test ; le parcours complet à pied et l'équilibrage restent à
+qualifier. [Raccord terrestre](SPIDERMAN_SKINNER_TERRE_V1.md) ·
+[Raccord des sprites](SPIDERMAN_SKINNER_SPRITES_V1.md)

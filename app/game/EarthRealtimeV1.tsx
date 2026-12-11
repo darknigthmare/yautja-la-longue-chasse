@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./EarthRealtimeV1.module.css";
 import type { ControlBindings } from "./systems/controlBindings";
 import type { HuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
@@ -11,6 +11,10 @@ import {
 } from "./systems/earthRealtimeV1";
 import type { GameMusicContext, GameSfxId } from "./sound";
 import type { DifficultyId, HunterAppearance, Loadout, MissionResult, PlayerInventory } from "./types";
+import { huntCustomLevelBindingV1 } from "./systems/huntCustomLevelV1";
+import { EarthRealtimeSessionV1, type EarthRealtimeResumeReadV1 } from "./systems/earthRealtimeResumeV1";
+import type { ActiveHuntSaveV1, JsonObject } from "./systems/activeHuntSave";
+import type { HuntPersistencePayload } from "./HuntCanvas";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
 
@@ -33,6 +37,8 @@ export interface EarthRealtimeV1Props {
   inventory: PlayerInventory;
   appearance: HunterAppearance;
   difficulty: DifficultyId;
+  /** Campaign identity supplied by its owner, never guessed from the local browser. */
+  ownerSaveCreatedAt?: string;
   controlBindings?: ControlBindings;
   huntAccessibility?: HuntAccessibilityV112;
   reducedGore?: boolean;
@@ -58,15 +64,55 @@ export function EarthRealtimeV1(props: EarthRealtimeV1Props) {
   const [receipt, setReceipt] = useState<EarthRealtimeResultV1 | null>(null);
   const settled = useRef(false);
   const reported = useRef(false);
+  const [resume, setResume] = useState<EarthRealtimeResumeReadV1>({ save: null, compatible: false, issue: null });
+  const [resumeNotice, setResumeNotice] = useState<string | null>(null);
+  const configurationJson = JSON.stringify({ level: built ? huntCustomLevelBindingV1(built.level) : null, loadout: props.loadout,
+    inventory: props.inventory, appearance: props.appearance, choices });
+  const session = useMemo(() => built?.level.powerGridV1 && props.ownerSaveCreatedAt
+    ? new EarthRealtimeSessionV1({ ownerSaveCreatedAt: props.ownerSaveCreatedAt, levelId: built.level.id,
+      missionId: built.mission.id, difficultyId: props.difficulty, encounterRun: built.encounterRun,
+      configuration: JSON.parse(configurationJson) as JsonObject }) : null,
+  [built, props.ownerSaveCreatedAt, props.difficulty, configurationJson]);
+  const resumeSnapshot = useRef<JsonObject | null>(null);
+  const resumeRetryCheckpoint = useRef<JsonObject | null>(null);
+  useEffect(() => {
+    if (!session) return;
+    // The effect only reads this campaign's authored-level sidecar. No launch or claim occurs here.
+    const read = session.inspect();
+    setResume(read);
+  }, [session]);
+  const begin = (saved: ActiveHuntSaveV1 | null = null, restart = false) => {
+    const result = session ? restart && saved ? session.restart(saved) : session.start(saved) : { ok: true, message: null };
+    setResumeNotice(result.message);
+    if (!result.ok) { if (session) setResume(session.inspect()); return; }
+    resumeSnapshot.current = session?.resumeSnapshot ?? null;
+    resumeRetryCheckpoint.current = session?.resumeRetryCheckpoint ?? null;
+    setPhase("hunt");
+  };
+  const persist = useCallback((payload: HuntPersistencePayload) => {
+    if (!session) return true;
+    const result = session.persist(payload);
+    if (!result.ok) setResumeNotice(result.message);
+    return result.ok;
+  }, [session]);
 
   const settle = useCallback((missionResult: MissionResult) => {
     if (settled.current) return;
+    const terminal = session?.finish();
+    if (terminal && !terminal.ok) {
+      setResumeNotice(terminal.message);
+      if (session) setResume(session.inspect());
+      // The Canvas has already emitted its terminal callback. Leave that
+      // terminal view without issuing a receipt or overwriting the owned save.
+      setPhase("plan");
+      return;
+    }
     settled.current = true;
     setReceipt(request.mission === "okavango" ? earthOkavangoActionOutcomeV1(missionResult, request.zone)
       : request.mission === "argos" ? earthArgosActionOutcomeV1(missionResult, request.priorSeconds)
         : earthContractActionOutcomeV1(missionResult, request.contractId, choices));
     setPhase("receipt");
-  }, [request, choices]);
+  }, [request, choices, session]);
 
   if (!built || built.errors.length > 0) {
     return <section className={styles.shell} data-earth-realtime-v1="invalid">
@@ -82,6 +128,7 @@ export function EarthRealtimeV1(props: EarthRealtimeV1Props) {
 
   if (phase === "hunt") {
     return <section className={styles.shell} data-earth-realtime-v1="hunt" data-earth-realtime-mission={request.mission} data-level-id={level.id}>
+      {resumeNotice && <p className={styles.note} role="status">{resumeNotice}</p>}
       <div className={styles.field}>
         <Suspense fallback={<p className={styles.loading} role="status">Insertion en cours…</p>}>
           <HuntCanvas key={level.id} mission={mission} customLevel={level} encounterRun={built.encounterRun}
@@ -89,6 +136,16 @@ export function EarthRealtimeV1(props: EarthRealtimeV1Props) {
             controlBindings={props.controlBindings} huntAccessibility={props.huntAccessibility}
             reducedGore={props.reducedGore ?? false} screenShake={props.screenShake ?? true}
             highContrastVision={props.highContrastVision ?? false}
+            resumeSnapshot={resumeSnapshot.current} resumeRetryCheckpoint={resumeRetryCheckpoint.current}
+            onPersistHunt={session ? persist : undefined}
+            onSuspendHunt={session ? (payload) => {
+              if (!persist(payload)) return;
+              setResume(session.inspect()); setPhase("plan");
+            } : undefined}
+            onResumeFailure={() => {
+              setResumeNotice("Ce point de reprise ne correspond plus au terrain. Il est conservé ; tu peux recommencer cette sortie depuis le briefing.");
+              if (session) setResume(session.inspect()); setPhase("plan");
+            }}
             onSound={props.onSound} onMusicContext={props.onMusicContext} onFinish={settle} onAbort={settle} />
         </Suspense>
       </div>
@@ -122,6 +179,10 @@ export function EarthRealtimeV1(props: EarthRealtimeV1Props) {
         <p className={styles.subtitle}>{briefing.subtitle}</p>
       </header>
       <p className={styles.lead}>{briefing.text}</p>
+      {resumeNotice && <p className={styles.note} role="status">{resumeNotice}</p>}
+      {resume.save && <p className={styles.note}>{resume.compatible
+        ? "Un point de reprise conserve ta position, les circuits coupés et les portes ouvertes manuellement de cette sortie."
+        : "Une sortie est enregistrée avec un autre équipement ou terrain. Elle est conservée jusqu’à ce que tu choisisses de recommencer."}</p>}
       {request.mission === "argos" && <p className={styles.note}>Plan de la base, d’ouest en est · {earthArgosActionRoomsV1().join(" → ")}</p>}
       <div className={styles.columns}>
         <section>
@@ -147,7 +208,10 @@ export function EarthRealtimeV1(props: EarthRealtimeV1Props) {
       </div>
       <div className={styles.actions}>
         {onExit && <button type="button" className={styles.secondary} data-earth-realtime-exit onClick={onExit}>Revenir au registre</button>}
-        <button type="button" className={styles.primary} data-earth-realtime-start autoFocus onClick={() => setPhase("hunt")}>Descendre sur le terrain</button>
+        {resume.save && resume.compatible && <button type="button" className={styles.primary} data-earth-realtime-resume
+          onClick={() => begin(resume.save)}>Reprendre la sortie</button>}
+        <button type="button" className={resume.save ? styles.secondary : styles.primary} data-earth-realtime-start autoFocus
+          onClick={() => begin(resume.save, !!resume.save)}>{resume.save ? "Recommencer cette sortie" : "Descendre sur le terrain"}</button>
       </div>
     </div>
   </section>;

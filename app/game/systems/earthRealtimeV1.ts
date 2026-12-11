@@ -1,4 +1,6 @@
 import rawData from "../data/earthRealtimeV1.json";
+import { createEarthCityPowerGridV1 } from './earthPowerGridV1';
+import { EARTH_NEW_YORK_SKINNER_CONTRACT_ID_V1, EARTH_NEW_YORK_SKINNER_LEVEL_ID_V1 } from './earthNewYorkSkinnerV1';
 import { MISSION_BY_ID } from "../data";
 import type { EnemyArchetype, MissionDefinition, MissionId, MissionResult, ObjectiveKind } from "../types";
 import { validateHuntCustomLevelV1, type HuntCustomBackdropV1, type HuntCustomLevelHostV1, type HuntCustomLevelV1 } from "./huntCustomLevelV1";
@@ -339,7 +341,13 @@ export function createEarthContractActionV1(contractId: string, argosDuel = fals
   const contract = earthFieldContract(contractId, argosDuel || contractId === EARTH_ARGOS_CONTRACT_ID);
   if (!contract) return null;
   return cached(`contract|${contract.id}|${contract.argosDuel ? 1 : 0}`, () => {
-    const spec = D.contracts;
+    const newYork = contract.id === EARTH_NEW_YORK_SKINNER_CONTRACT_ID_V1;
+    const spec = newYork ? {
+      ...D.contracts, hostMissionId: 'volcano-bad-blood',
+      terrain: { ...D.contracts.terrain, material: 'metal', platformMaterial: 'metal', climbable: 'ladder',
+        deck: { ...D.contracts.terrain.deck, mudDepth: 0 } },
+      palette: { sky: '#101721', haze: '#34404a', ground: '#24262a', platform: '#555b62', accent: '#a5dcbd', danger: '#c86659' },
+    } : D.contracts;
     const width = Math.max(...contract.tiles.map((row) => row.length));
     const kinds = spec.hazardKinds;
     const columns: Column[] = Array.from({ length: Math.max(4, width) }, (_, x) => ({
@@ -360,7 +368,7 @@ export function createEarthContractActionV1(contractId: string, argosDuel = fals
     };
     const mission = buildMission(spec, text, { bossName: target, scanCount: contract.goals.length,
       values: { target, goals: contract.goals.map((goal) => goal.label).join(" · ") } });
-    const id = `${spec.levelPrefix}-${levelSlug(contract.id)}`.slice(0, 64).replace(/-$/, "");
+    const id = newYork ? EARTH_NEW_YORK_SKINNER_LEVEL_ID_V1 : `${spec.levelPrefix}-${levelSlug(contract.id)}`.slice(0, 64).replace(/-$/, "");
     const species = Object.fromEntries(spec.waves.map((wave) => [wave.id, argos ? spec.argosSpecies[wave.id] ?? wave.species : wave.species]));
     const labels = argos ? spec.argosLabels : spec.speciesLabels;
     const beast = spec.beasts[contract.id];
@@ -369,6 +377,26 @@ export function createEarthContractActionV1(contractId: string, argosDuel = fals
       roster: rosterFor(spec, species, beast ? { ...labels, [beast.species]: beast.label } : labels, beast?.species),
       backdrop: spec.backdrops.byRegion[contract.region] ?? spec.backdrops.default,
     };
+    if (newYork) {
+      // These zones are optical cameras. Electrical power gates their alarm;
+      // standing in the field never inflicts the old host's electrical damage.
+      level.world.hazards = level.world.hazards.map((hazard, index) => ({ ...hazard,
+        ...(index === 0 ? { y: level.world.floorY - 180, height: 180 } : {}), damagePerSecond: 0,
+        movementMultiplier: 1, noisePerSecond: 0, revealsCloak: false }));
+      // The anatomical combat fallback is a Yautja, never the human host used by other Earth contracts.
+      const skin = 'cinder-12--bad-blood-trophy-butcher';
+      level.roster = { ...level.roster, bossSpecies: skin, speciesLabels: { ...labels, [skin]: 'Skinner' } };
+      level.materials = { ledge: 'reserve-metal', cover: 'reserve-metal', ground: 'carved-stone', hazard: 'reserve-metal' };
+      level.backdrop = { variant: 'ship-hull', image: '/assets/comics/spiderman-skinner/city-background.png', imageParallax: .18,
+        palette: { bulkhead: '#111820', rib: '#29333b', conduit: '#3e474c', emergency: '#a47a41' } };
+      const doorId = `${id}-service-door`, doorX = level.world.width * .58;
+      level.terrain = { primitives: [
+        { id: `${doorId}-plate`, kind: 'pressure-plate', x: doorX - 240, width: 90 },
+        { id: doorId, kind: 'sealed-door', x: doorX, width: 36, height: 180, plateId: `${doorId}-plate` },
+      ] };
+      level.powerGridV1 = createEarthCityPowerGridV1(id, level.world,
+        { doorPrimitiveId: doorId, substationSprite: '/assets/comics/spiderman-skinner/substation.png' });
+    }
     return finishLevel(spec, mission, level, Object.values(labels));
   });
 }

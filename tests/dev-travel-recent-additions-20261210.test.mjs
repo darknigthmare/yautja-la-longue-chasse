@@ -15,7 +15,7 @@ test("recent entries resolve existing destinations and source documents, with di
   // every exact document path in Git's tree without fetching any file content.
   const sourcePaths = new Set(execFileSync("git", ["ls-tree", "--full-tree", "-r", "--name-only", "-z", "HEAD", "--",
     ...new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.source))], { encoding: "utf8" }).split("\0"));
-  assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 14);
+  assert.equal(new Set(recent.DEV_RECENT_ADDITIONS.map(item => item.id)).size, 16);
   for (const item of recent.DEV_RECENT_ADDITIONS) {
     assert.ok(sourcePaths.has(item.source), item.source);
     assert.ok(item.steps.length >= 2 && item.scope.length > 30, item.id);
@@ -39,7 +39,7 @@ test("recent search combines terms, ignores French accents and preserves the acc
 
 test("recent catalogue server render exposes real links and disables pre-hydration actions", () => {
   const html = qa.render("app/dev/recent-additions-panel.tsx", { disabled: true, onSelect: () => assert.fail("render must not travel") });
-  assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 14);
+  assert.equal((html.match(/data-dev-recent-card=/g) ?? []).length, 16);
   const actions = html.match(/<button\b[^>]*data-dev-recent-launch=[^>]*>/g) ?? [];
   assert.ok(actions.length >= 5);
   assert.ok(actions.every(button => /\bdisabled=""/.test(button)));

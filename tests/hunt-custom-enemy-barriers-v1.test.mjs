@@ -39,6 +39,21 @@ test("an opened sealed door lets hostiles through, like the hunter", () => {
   assert.deepEqual(m.huntTerrainHoldBodyV1(foe(700), 670, barriers([PLATE, DOOR], opened, 2)), { x: 700, heldBy: null });
 });
 
+test("an unpowered door ignores its plate, opens when power returns, and never recloses an acquired opening", () => {
+  const input = { body: { x: 604, y: FLOOR - 116, width: 72, height: 116, grounded: true, velocityX: 0 },
+    floorY: FLOOR, elapsed: 2, deltaSeconds: 1 / 60 };
+  const offline = m.stepHuntTerrainV1(m.createHuntTerrainStateV1(), [PLATE, DOOR],
+    { ...input, unpoweredDoorIds: [DOOR.id] });
+  assert.ok(offline.state.pressedPlateIds.includes(PLATE.id), "the physical plate is still pressed");
+  assert.equal(offline.state.openedAt[DOOR.id], undefined, "its unpowered motor does not open");
+  assert.deepEqual(barriers([PLATE, DOOR], offline.state, 2).map(barrier => barrier.id), [DOOR.id]);
+  const restored = m.stepHuntTerrainV1(offline.state, [PLATE, DOOR], { ...input, elapsed: 3 });
+  assert.equal(restored.state.openedAt[DOOR.id], 3);
+  const cutAgain = m.stepHuntTerrainV1(restored.state, [PLATE, DOOR], { ...input, elapsed: 4, unpoweredDoorIds: [DOOR.id] });
+  assert.equal(cutAgain.state.openedAt[DOOR.id], 3);
+  assert.deepEqual(barriers([PLATE, DOOR], cutAgain.state, 4), []);
+});
+
 test("an enclosure gate holds hostiles until fully lifted", () => {
   const state = { ...m.createHuntTerrainStateV1(), openedAt: { "b-gate": 1 } };
   assert.deepEqual(barriers([GATE], m.createHuntTerrainStateV1(), 0).map((b) => b.id), ["b-gate"]);

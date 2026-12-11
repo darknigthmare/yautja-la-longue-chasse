@@ -207,7 +207,7 @@ export default function MobilityGarage({openWorld,save,suspended=false,onCommand
   {ledger.recoveryDebt>0&&<section className={styles.notice} aria-label="Dû de remorquage"><strong>Récupération à régler · {ledger.recoveryDebt} marques</strong><p>Le retour de sécurité conserve les dommages et la réserve. Les sorties personnelles et l’atelier sont suspendus jusqu’au règlement ; les chasses à pied restent accessibles.</p><button disabled={!allowed||save.profile.clanMarks<ledger.recoveryDebt} onClick={()=>order({type:'settle-recovery',expectedCost:ledger.recoveryDebt})}>Régler le remorquage · {ledger.recoveryDebt} marques</button></section>}
   {travel&&openWorld ? <HomeworldOpenWorldV225 key={travel.resume?.runId??travel.modelId} modelId={travel.modelId} isMount={travel.isMount} convoy={travel.convoy}
      companionArtV251={save.houndsV147?.hounds}
-     playerVisualV246={{appearance:save.appearance,armorId:save.loadout.armorId,weaponIds:save.loadout.weaponIds,gearIds:save.loadout.gearIds,gauntletVariantId:save.gauntletV134?.equippedId}}
+     playerVisualV246={{appearance:save.appearance,armorId:save.loadout.armorId,weaponIds:save.loadout.weaponIds,gearIds:save.loadout.gearIds,gauntletVariantId:save.gauntletV134?.equippedId,reducedGore:save.settings.reducedGore}}
      immersive knownDiscoveries={openWorld.wilds?.discovered} runId={travel.runId} resume={travel.resume}
      huntsSetupV242={huntsSetupFromSaveV242(save)}
      huntContentSetupV243={huntContentSetupFromSaveV243(save)}

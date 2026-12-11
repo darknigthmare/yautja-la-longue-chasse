@@ -23,6 +23,28 @@ export interface DevRecentAddition {
  * Presence here describes an entry point, never a new production qualification. */
 export const DEV_RECENT_ADDITIONS: readonly DevRecentAddition[] = [
   {
+    id: "spiderman-skinner-sprites", title: "Predator vs Spider-Man · Chasseurs et Skinner", access: "session",
+    summary: "Les trois chasseurs et Skinner disposent de pièces modulaires, de masques et d’armes. La tenue de rats et les revêtements de visage sont sélectionnables.",
+    keywords: ["Skinner", "Bad Blood", "Spider-Man", "rats", "cape", "tresse", "marque", "biomask"],
+    steps: ["Dans la personnalisation, choisis Chasseur 01, 02, 03 ou Skinner. Compare les pièces puis la tenue de rats.",
+      "Essaie la longue tresse, les marques et les revêtements de visage. Choisis ensuite l’une des cinq armes du lot dans l’arsenal.",
+      "Compare les gestes et le réglage Gore réduit. La sélection des pièces reste enregistrée lorsque ce réglage les masque."],
+    scope: "Quatre identités, cinq configurations et 170 entrées modulaires. Les surfaces cachées et les visages non montrés sont reconstruits. Les limites des images et des animations sont détaillées dans le suivi.",
+    source: "docs/campagne/SPIDERMAN_SKINNER_INTEGRATION_V1.md",
+    action: { destinationId: "dev-hunter-appearance", label: "Ouvrir les personnages modulaires" },
+  },
+  {
+    id: "skinner-new-york", title: "New York · Tanière et coupures de courant", access: "campaign",
+    summary: "Un contrat terrestre mène à la tanière de Skinner. Les commandes du quartier agissent sur les lampes, la surveillance et les portes reliées.",
+    keywords: ["New York", "Terre", "Skinner", "générateur", "électricité", "trône", "vaisseau", "camouflage"],
+    steps: ["Dans le journal terrestre de ta campagne, choisis T-NY-SKINNER · Tanière de Skinner. Le contrat demande le rang Blooded.",
+      "Approche une commande électrique et utilise la touche d’interaction affichée pour couper puis rétablir les appareils reliés.",
+      "Essaie le passage manuel d’une porte hors tension. La reprise conserve les circuits coupés et les portes ouvertes manuellement."],
+    scope: "Adaptation jouable originale du comic. La ville, le vaisseau camouflé et les éléments de tanière ont leurs sprites ; les trois nouvelles images refusées et l’accessoire Yautja statique restent signalés dans le bilan.",
+    source: "docs/campagne/SPIDERMAN_SKINNER_TERRE_V1.md",
+    action: { href: "/", label: "Ouvrir la campagne" },
+  },
+  {
     id: "reserve", title: "Réserve · Préparer, larguer, chasser", access: "session",
     summary: "Les six étapes de préparation, le marché de stase, la capture de faune et les terrains hybrides réunis dans un nouvel essai.",
     keywords: ["parachutes", "cinématique", "caissons", "capture", "canopée", "habitat", "28 secteurs"],

@@ -1,0 +1,1043 @@
+{
+  "schemaVersion": 1,
+  "productionDate": "2026-12-11",
+  "pack": "Predator vs. Spider-Man — Yautja / Skinner",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "sourcePixelsEdited": false,
+  "identityCount": 4,
+  "outfitPresetCount": 5,
+  "assets": [
+    {
+      "id": "hunter-01-full-v3",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-full-v3.png",
+      "label": "Chasseur 01 — épaulière segmentée, vue complète",
+      "category": "personnages",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 180,
+        "y": 105,
+        "width": 648,
+        "height": 1353
+      },
+      "sha256": "6f0db34554baad8507257963fdffde5e10a05f625e71ad773f4c481dc4d5fc19",
+      "bytes": 2024302,
+      "references": [
+        "IMG_5657.jpeg"
+      ],
+      "observedFeatures": [
+        "Chasseur en bas à gauche sur la photo : biomask avec zone frontale sombre, épaule à bandes, filet, poche de ceinture."
+      ],
+      "notes": [
+        "Pose complète reconstruite depuis un personnage partiellement visible dans une scène d’action."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "hunter-02-full-v2",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-full-v2.png",
+      "label": "Chasseur 02 — trois trophées au torse, vue complète",
+      "category": "personnages",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 169,
+        "y": 68,
+        "width": 685,
+        "height": 1422
+      },
+      "sha256": "4d7cfc2c66d353e841b2a43e7c73199e954692e92650eab8977d1ce28f96816c",
+      "bytes": 2202800,
+      "references": [
+        "IMG_5657.jpeg"
+      ],
+      "observedFeatures": [
+        "Chasseur en haut au centre : crâne de biomask lisse, face inférieure effilée, trois crânes sur le harnais."
+      ],
+      "notes": [
+        "Les trois trophées ont été remontés au torse dans la version retenue."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "hunter-03-full-v2",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-full-v2.png",
+      "label": "Chasseur 03 — masque à museau rectangulaire, vue complète",
+      "category": "personnages",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 142,
+        "y": 14,
+        "width": 739,
+        "height": 1504
+      },
+      "sha256": "269be4de17528fde02d44209fd70431851ce8bbee90ff5437ec2c10aad92be7a",
+      "bytes": 2403664,
+      "references": [
+        "IMG_5657.jpeg"
+      ],
+      "observedFeatures": [
+        "Chasseur à droite : biomask à long museau rectangulaire, armure d’épaule, deux crânes à la ceinture."
+      ],
+      "notes": [],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "skinner-full-v2",
+      "src": "/assets/comics/spiderman-skinner/skinner-full-v2.png",
+      "label": "Skinner — Bad Blood sans masque, vue complète",
+      "category": "personnages",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 135,
+        "y": 7,
+        "width": 721,
+        "height": 1518
+      },
+      "sha256": "e0f87474020c9afc1caa832aa08bf31344d9c2e2c33b67be6ffef0c286fcb755",
+      "bytes": 2508760,
+      "references": [
+        "IMG_5665.jpeg",
+        "IMG_5666.jpeg",
+        "IMG_5660.jpeg"
+      ],
+      "observedFeatures": [
+        "Peau ocre tachetée, mandibules alien, longues dreads regroupées en tresses, épaulière à pointes, lame de poignet unique."
+      ],
+      "notes": [
+        "Gantelet à lame à gauche de l’image, épaulière à pointes à droite."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "skinner-rat-outfit-full",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-outfit-full.png",
+      "label": "Skinner — tenue complète en peaux de rats et de visages",
+      "category": "personnages",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 33,
+        "y": 8,
+        "width": 955,
+        "height": 1517
+      },
+      "sha256": "2ac5e66a65b2e6b46571cd7724e49c47a21239ac49ed741f660d5486081f4c40",
+      "bytes": 3377518,
+      "references": [
+        "IMG_5658.jpeg",
+        "IMG_5659.jpeg",
+        "IMG_5660.jpeg"
+      ],
+      "observedFeatures": [
+        "Cape patchwork de rats, capuche en peau de rats, pièces de visages cousues au torse."
+      ],
+      "notes": [
+        "Tenue alternative du même personnage ; ce n’est pas un cinquième Yautja."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "hunters-shared-anatomy-clean",
+      "src": "/assets/comics/spiderman-skinner/hunters-shared-anatomy-clean.png",
+      "label": "Trois chasseurs — base anatomique commune, 15 pièces",
+      "category": "anatomie",
+      "width": 1265,
+      "height": 1243,
+      "bounds": {
+        "x": 84,
+        "y": 25,
+        "width": 1102,
+        "height": 1175
+      },
+      "sha256": "7de18d74bc926983643a60dea7c49507eeb7886f92e2a14931276aa90cba7647",
+      "bytes": 1174116,
+      "references": [
+        "IMG_5657.jpeg"
+      ],
+      "observedFeatures": [
+        "Morphologie générale et coloration ocre inspirées des trois chasseurs masqués."
+      ],
+      "notes": [
+        "15 éléments anatomiques dans une planche 4 × 4 ; dernière cellule vide.",
+        "Les cellules ne sont pas des PNG séparés et leurs pivots ne sont pas calibrés."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "skinner-anatomy-clean-v2",
+      "src": "/assets/comics/spiderman-skinner/skinner-anatomy-clean-v2.png",
+      "label": "Skinner — base anatomique, 15 pièces",
+      "category": "anatomie",
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 78,
+        "y": 15,
+        "width": 1117,
+        "height": 1220
+      },
+      "sha256": "7685846b969d40c956f9b8151cca2bdebf44a438198f85c4662a81ba3d0f4551",
+      "bytes": 1444877,
+      "references": [
+        "IMG_5665.jpeg",
+        "IMG_5666.jpeg"
+      ],
+      "observedFeatures": [
+        "Tête sans masque, mandibules, peau jaune ocre et pigmentation sombre."
+      ],
+      "notes": [
+        "15 éléments sur une grille 4 × 4 ; dernière cellule vide.",
+        "Le fond a été corrigé dans cette version. Des traces de texture régulière en losanges restent visibles sur le torse et certaines zones des jambes : retouche artistique recommandée avant montage final.",
+        "Articulations fermées pour montage modulaire, bassin couvert."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "hunter-01-equipment-v2",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-equipment-v2.png",
+      "label": "Chasseur 01 — atlas modulaire d’équipement",
+      "category": "equipements",
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 20,
+        "y": 18,
+        "width": 1191,
+        "height": 1222
+      },
+      "sha256": "c217c315313eea17d667776e5daea57e02ad50197586bc2e405ab9cd6c4d7879",
+      "bytes": 1833052,
+      "references": [
+        "IMG_5657.jpeg"
+      ],
+      "observedFeatures": [],
+      "notes": [
+        "Biomask du chasseur 01 livré dans la cellule 1 de cet atlas.",
+        "16 éléments d’équipement ; pièces non extraites et non ajustées au rig."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "hunter-02-equipment-v2",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-equipment-v2.png",
+      "label": "Chasseur 02 — atlas modulaire d’équipement",
+      "category": "equipements",
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 12,
+        "y": 16,
+        "width": 1204,
+        "height": 1228
+      },
+      "sha256": "8978505589ee594c157db62f7638daf40f14b77550e1d64419c6434e7513ff24",
+      "bytes": 1836532,
+      "references": [
+        "IMG_5657.jpeg"
+      ],
+      "observedFeatures": [],
+      "notes": [
+        "Biomask du chasseur 02 livré dans la cellule 1 de cet atlas.",
+        "Trois crânes de trophées placés en courbe peu profonde.",
+        "L’arme multiple du chasseur 02 n’a pas été générée avec succès."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "hunter-03-equipment",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-equipment.png",
+      "label": "Chasseur 03 — atlas modulaire d’équipement",
+      "category": "equipements",
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 13,
+        "y": 14,
+        "width": 1213,
+        "height": 1226
+      },
+      "sha256": "52e4e78aadda00707f9842b76897bf2488ac24df4856b1073ec0f5dd86f2450e",
+      "bytes": 1738803,
+      "references": [
+        "IMG_5657.jpeg"
+      ],
+      "observedFeatures": [],
+      "notes": [
+        "Deux crânes de ceinture ; biomask également fourni en PNG indépendant."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "skinner-equipment",
+      "src": "/assets/comics/spiderman-skinner/skinner-equipment.png",
+      "label": "Skinner — atlas modulaire d’équipement",
+      "category": "equipements",
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 24,
+        "y": 7,
+        "width": 1201,
+        "height": 1237
+      },
+      "sha256": "9f4a3ed0ed5f147f489a148604d6674d4b42cd4a8220150aef778a3aad992888",
+      "bytes": 1939040,
+      "references": [
+        "IMG_5660.jpeg",
+        "IMG_5665.jpeg",
+        "IMG_5666.jpeg"
+      ],
+      "observedFeatures": [],
+      "notes": [
+        "ATTENTION : cellule 1 (biomask) écartée pour le montage, car elle contient des dreads fusionnées et diffère de la référence. Utiliser skinner_mask à sa place.",
+        "La coiffure spéciale est fournie dans l’atlas séparé skinner_dreads_atlas.",
+        "Les autres pièces comprennent épaulière, gantelets, filet, harnais, ceinture, pagne et protections des jambes."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "skinner-mask",
+      "src": "/assets/comics/spiderman-skinner/skinner-mask.png",
+      "label": "Skinner — biomask métallique à bec",
+      "category": "masques",
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 270,
+        "y": 7,
+        "width": 713,
+        "height": 1227
+      },
+      "sha256": "21e70e27d57eb2ecc44be254cbefc5b0639199a6297aa55755c8a2889fe53656",
+      "bytes": 1026568,
+      "references": [
+        "IMG_5663.jpeg",
+        "IMG_5660.jpeg"
+      ],
+      "observedFeatures": [
+        "Calotte sombre, long bec rainuré, prolongements métalliques courbés."
+      ],
+      "notes": [
+        "Masque à employer à la place de la cellule 1 de l’atlas Skinner."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "hunter-03-mask",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-mask.png",
+      "label": "Chasseur 03 — biomask métallique indépendant",
+      "category": "masques",
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 244,
+        "y": 103,
+        "width": 766,
+        "height": 1027
+      },
+      "sha256": "2cd4020bfd092814fa9f48d74d539f2295931ec87341a594d8741fd52dad429f",
+      "bytes": 1572448,
+      "references": [
+        "IMG_5657.jpeg"
+      ],
+      "observedFeatures": [
+        "Dôme arrondi et long museau rectangulaire."
+      ],
+      "notes": [],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "skinner-rat-hood",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood.png",
+      "label": "Skinner — masque en peau de rats et tour de cou",
+      "category": "vetements",
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 70,
+        "y": 42,
+        "width": 1433,
+        "height": 956
+      },
+      "sha256": "7824c1566586bcca874a6861d7838c6d09e56fe252a248afe6f5e32ce538aaea",
+      "bytes": 2598275,
+      "references": [
+        "IMG_5658.jpeg",
+        "IMG_5660.jpeg"
+      ],
+      "observedFeatures": [],
+      "notes": [
+        "Vue de face à gauche, profil à droite, tour de cou séparé sous les vues.",
+        "Distinct du biomask métallique."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "skinner-rat-cape",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-cape.png",
+      "label": "Skinner — cape en peaux de rats, dos et face",
+      "category": "vetements",
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 90,
+        "y": 37,
+        "width": 1353,
+        "height": 963
+      },
+      "sha256": "ba2b7ce11f210a30f5f6ad34fb1ef13eed8fea6c1be5f2c754c39cb6f9178009",
+      "bytes": 2540940,
+      "references": [
+        "IMG_5659.jpeg",
+        "IMG_5660.jpeg"
+      ],
+      "observedFeatures": [],
+      "notes": [
+        "Dos à gauche, face à droite ; couture et placement des peaux interprétés depuis les photos."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "skinner-dreads-atlas",
+      "src": "/assets/comics/spiderman-skinner/skinner-dreads-atlas.png",
+      "label": "Skinner — dreads tressées modulaires, six éléments",
+      "category": "coiffures",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 136,
+        "y": 8,
+        "width": 796,
+        "height": 1516
+      },
+      "sha256": "fd8939cae5e6ce256bc0c657a847dfade2a7b5a50c7275f6340291fc34dee40c",
+      "bytes": 1634529,
+      "references": [
+        "IMG_5665.jpeg",
+        "IMG_5666.jpeg"
+      ],
+      "observedFeatures": [
+        "Très longues tresses noires formées de mèches regroupées, liens clairs et extrémités divisées."
+      ],
+      "notes": [
+        "Vue avant, implantation arrière, tresse gauche, tresse droite, segment intermédiaire et extrémité divisée.",
+        "Aucune simulation physique ou animation incluse."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "skinner-face-pelt-torso",
+      "src": "/assets/comics/spiderman-skinner/skinner-face-pelt-torso.png",
+      "label": "Skinner — vêtement de torse en peaux de visages",
+      "category": "vetements",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 102,
+        "y": 68,
+        "width": 803,
+        "height": 1413
+      },
+      "sha256": "5e5e67adba86d4746f4d40979c4eabee7bff7bafb9ad2ff65dc4343893f9dcfe",
+      "bytes": 2692652,
+      "references": [
+        "IMG_5658.jpeg"
+      ],
+      "observedFeatures": [
+        "Deux formes de visages évidées et panneaux irréguliers reliés par des coutures."
+      ],
+      "notes": [
+        "Rendu de cuir sec ; disposition et sutures interprétées pour le sprite."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "skinner-sword",
+      "src": "/assets/comics/spiderman-skinner/skinner-sword.png",
+      "label": "Skinner — épée droite",
+      "category": "armes",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 341,
+        "y": 99,
+        "width": 363,
+        "height": 1375
+      },
+      "sha256": "36d66993e17996396853b61196e7eb0d5a4c61db425c7bf1550b01f96e04d393",
+      "bytes": 1210742,
+      "references": [
+        "IMG_5659.jpeg"
+      ],
+      "observedFeatures": [
+        "Lame droite large, garde simple, poignée sombre."
+      ],
+      "notes": [
+        "Arme statique indépendante."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "kraven-skinner-mark",
+      "src": "/assets/comics/spiderman-skinner/kraven-skinner-mark.png",
+      "label": "Marque vue sur le front de Kraven — personnalisation",
+      "category": "marques",
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 252,
+        "y": 185,
+        "width": 715,
+        "height": 913
+      },
+      "sha256": "ff002bf1f49cf671945ff998eb20894589745405a4430e237384e8a66076bffc",
+      "bytes": 356541,
+      "references": [
+        "IMG_5664.jpeg"
+      ],
+      "observedFeatures": [
+        "Boucle anguleuse recourbée, petites dents intérieures et prolongement inférieur."
+      ],
+      "notes": [
+        "Désignation de travail : symbole de Skinner / marque vue sur Kraven.",
+        "Ne pas cataloguer comme emblème d’un clan canonique : la présentation officielle décrit Skinner comme sans clan.",
+        "Calque de personnalisation à adapter à la géométrie de chaque tête."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "skinner-wristblade",
+      "src": "/assets/comics/spiderman-skinner/skinner-wristblade.png",
+      "label": "Skinner — gantelet et lame unique détachable",
+      "category": "armes",
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 55,
+        "y": 39,
+        "width": 2060,
+        "height": 635
+      },
+      "sha256": "b940e9ba7aade9aed8c804be19901ad345d5ed7161f8cab509fabde81a57c738",
+      "bytes": 1188195,
+      "references": [
+        "IMG_5665.jpeg",
+        "IMG_5666.jpeg"
+      ],
+      "observedFeatures": [],
+      "notes": [
+        "Deux rangées : gantelet et lame assemblés en haut, lame seule en bas."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "hunter-01-wristblades",
+      "src": "/assets/comics/spiderman-skinner/hunter-01-wristblades.png",
+      "label": "Chasseur 01 — doubles lames de poignet",
+      "category": "armes",
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 64,
+        "y": 170,
+        "width": 1415,
+        "height": 723
+      },
+      "sha256": "eaa7eec8a4b145aa29ef8eacf70a8851cbc32e0e84ea9502a1078d3dd24cd4e7",
+      "bytes": 1797876,
+      "references": [
+        "IMG_5657.jpeg"
+      ],
+      "observedFeatures": [],
+      "notes": [
+        "Gantelet équipé en haut, deux lames séparées en bas."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "hunter-03-polearm",
+      "src": "/assets/comics/spiderman-skinner/hunter-03-polearm.png",
+      "label": "Chasseur 03 — arme d’hast à tête multi-crochets",
+      "category": "armes",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 29,
+        "y": 22,
+        "width": 973,
+        "height": 1491
+      },
+      "sha256": "ea92bde92370a1fcfb3445c7cda8bbcfa9490cd1d7924a5037526b9347b28175",
+      "bytes": 1125401,
+      "references": [
+        "IMG_5657.jpeg"
+      ],
+      "observedFeatures": [
+        "Long manche, moyeu circulaire et lames/crochets rayonnants."
+      ],
+      "notes": [
+        "Arme d’hast reconstituée entière depuis la vue oblique de la photo."
+      ],
+      "artStatus": "generated-unvalidated"
+    },
+    {
+      "id": "yautja-flayed-body-head-v2",
+      "src": "/assets/comics/spiderman-skinner/yautja-flayed-body-head-v2.png",
+      "label": "Yautja écorché — corps et tête séparés",
+      "category": "trophees",
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 53,
+        "y": 45,
+        "width": 1432,
+        "height": 967
+      },
+      "sha256": "6a5942c02bcb3cac95c5031d8e212ea65c95c2f13f4f946f6a8379ba66204130",
+      "bytes": 2236827,
+      "references": [
+        "IMG_5661.jpeg",
+        "IMG_5662.jpeg"
+      ],
+      "observedFeatures": [],
+      "notes": [
+        "Accessoires statiques : corps sans tête à gauche, tête séparée à droite ; sang alien vert.",
+        "Pose du corps et parties hors champ reconstituées.",
+        "Ce fichier ne contient pas une animation de dépeçage."
+      ],
+      "artStatus": "generated-unvalidated",
+      "runtimeStatus": "static-accessory-only-not-wired",
+      "integrationLimit": "Le corps déjà sans tête conserve peau, filet et armure. Il ne correspond pas à un état générique flayed et ne fournit pas de raccord de cou ou de poses au sol/suspendu.",
+      "staticSourceRects": {
+        "body": {
+          "x": 53,
+          "y": 45,
+          "width": 863,
+          "height": 967
+        },
+        "head": {
+          "x": 1061,
+          "y": 57,
+          "width": 424,
+          "height": 472
+        }
+      }
+    },
+    {
+      "id": "human-face-biomask",
+      "src": "/assets/comics/spiderman-skinner/human-face-biomask.png",
+      "width": 1302,
+      "height": 1208,
+      "bounds": {
+        "x": 280,
+        "y": 35,
+        "width": 963,
+        "height": 1149
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "50738c1af80d85a73c4fdad2f774eb7fb1399fd7fe7147289363ebf14a87d11b",
+      "bytes": 1461662,
+      "references": [
+        "IMG_5644.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.6698
+    },
+    {
+      "id": "hunter-02-multiblade-v2",
+      "src": "/assets/comics/spiderman-skinner/hunter-02-multiblade-v2.png",
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 109,
+        "y": 84,
+        "width": 1972,
+        "height": 511
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "5f541fa8d8ca81a05fa09bbc9ac4e403a991830f401bf9c83a82ac9ca512ce5f",
+      "bytes": 902986,
+      "references": [
+        "IMG_5657.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.7917
+    },
+    {
+      "id": "human-face-mask",
+      "src": "/assets/comics/spiderman-skinner/human-face-mask.png",
+      "width": 1199,
+      "height": 1312,
+      "bounds": {
+        "x": 81,
+        "y": 38,
+        "width": 1037,
+        "height": 1221
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "8561780e0f810203da1b2c5ec23252d3b578d8bea299a57f9bdda489c6f823ae",
+      "bytes": 1854636,
+      "references": [
+        "IMG_5641.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.5635
+    },
+    {
+      "id": "skinner-head-corrected",
+      "src": "/assets/comics/spiderman-skinner/skinner-head-corrected.png",
+      "width": 1199,
+      "height": 1312,
+      "bounds": {
+        "x": 227,
+        "y": 101,
+        "width": 729,
+        "height": 1053
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "2eb48a557fd295809a81d79673e355bde0193fce0e609b03341d1eb6a755573f",
+      "bytes": 1450589,
+      "references": [
+        "IMG_5645.jpeg",
+        "IMG_5653.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.6524
+    },
+    {
+      "id": "bone-throne",
+      "src": "/assets/comics/spiderman-skinner/bone-throne.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 64,
+        "y": 48,
+        "width": 901,
+        "height": 1446
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "f9f2936dd81e3d08add68f02382c3ca4ec4181e56c9408902073c4c986400030",
+      "bytes": 3061374,
+      "references": [
+        "IMG_5648.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixelRatio": 0.399
+    },
+    {
+      "id": "bone-wall",
+      "src": "/assets/comics/spiderman-skinner/bone-wall.png",
+      "width": 1312,
+      "height": 1199,
+      "bounds": {
+        "x": 14,
+        "y": 15,
+        "width": 1284,
+        "height": 1169
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "0fb552112187e189cc1ce7c9bb1a42e5b3d3d0e26d5132ce3ed10e9a5ac3aa06",
+      "bytes": 2402874,
+      "references": [
+        "IMG_5649.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.4872
+    },
+    {
+      "id": "skinner-full-v3",
+      "src": "/assets/comics/spiderman-skinner/skinner-full-v3.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 127,
+        "y": 4,
+        "width": 737,
+        "height": 1525
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "47ace72be23284d0c74a9146c887d98e91248cad73f591d568d554bd853e7e6d",
+      "bytes": 2503103,
+      "references": [
+        "IMG_5645.jpeg",
+        "IMG_5653.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixelRatio": 0.6182
+    },
+    {
+      "id": "ship-cloaked",
+      "src": "/assets/comics/spiderman-skinner/ship-cloaked.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 66,
+        "y": 13,
+        "width": 1401,
+        "height": 1000
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "57754ed8ed31a8a579240e76fecb118245405ba96a0051f82edac61a4f8285be",
+      "bytes": 2244814,
+      "references": [
+        "IMG_5647.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        253
+      ],
+      "transparentPixelRatio": 0.2806
+    },
+    {
+      "id": "substation",
+      "src": "/assets/comics/spiderman-skinner/substation.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 90,
+        "y": 76,
+        "width": 1383,
+        "height": 878
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "2ef2c31ef57e9dba54b350dfba2a676017cfed3ce4ba535b0fb37582fedb095d",
+      "bytes": 2442287,
+      "references": [
+        "IMG_5646.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixelRatio": 0.5017
+    },
+    {
+      "id": "hide-canopy",
+      "src": "/assets/comics/spiderman-skinner/hide-canopy.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 10,
+        "y": 0,
+        "width": 1517,
+        "height": 1013
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "613c506bbc8008efbd07b7ab9aeb383f9fcf11b0c23c6171b928af4e0a04c203",
+      "bytes": 2121627,
+      "references": [
+        "IMG_5648.jpeg",
+        "IMG_5649.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixelRatio": 0.6865
+    },
+    {
+      "id": "lair-background",
+      "src": "/assets/comics/spiderman-skinner/lair-background.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1774,
+        "height": 887
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "6df42004b4465db83d747e6a8bf11b66a003b82ba40e5555408ea985c85b6242",
+      "bytes": 3100122,
+      "references": [
+        "IMG_5643.jpeg",
+        "IMG_5648.jpeg"
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "transparentPixelRatio": 0.0
+    },
+    {
+      "id": "bone-props",
+      "src": "/assets/comics/spiderman-skinner/bone-props.png",
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 120,
+        "y": 193,
+        "width": 1930,
+        "height": 445
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "ccc0e0b37ec66d87522b45a4f69cfb78aa3b8f5b419c3850bf763b38dfa53098",
+      "bytes": 1370228,
+      "references": [
+        "IMG_5648.jpeg",
+        "IMG_5649.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.703
+    },
+    {
+      "id": "skinner-rat-hood-front",
+      "src": "/assets/comics/spiderman-skinner/skinner-rat-hood-front.png",
+      "width": 1312,
+      "height": 1199,
+      "bounds": {
+        "x": 189,
+        "y": 30,
+        "width": 930,
+        "height": 1138
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "252636e7078af72dcd7e6315c250ba793e4f0958b98abf5242d7223d4e0c8ae1",
+      "bytes": 2027916,
+      "references": [
+        "IMG_5658.jpeg",
+        "IMG_5660.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.5909
+    },
+    {
+      "id": "skinner-single-braid",
+      "src": "/assets/comics/spiderman-skinner/skinner-single-braid.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 290,
+        "y": 21,
+        "width": 491,
+        "height": 1496
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "9834efd1ec59691dcc3188dc2a6bb87a4e75d80158f757e396ce7decc8441aa9",
+      "bytes": 1207078,
+      "references": [
+        "IMG_5653.jpeg",
+        "IMG_5665.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "transparentPixelRatio": 0.8968
+    },
+    {
+      "id": "city-background",
+      "src": "/assets/comics/spiderman-skinner/city-background.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1774,
+        "height": 887
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "4d06132ae20feef839501fa96e2ba2a492e9157215c3fea46360b1c57ca39912",
+      "bytes": 3223885,
+      "references": [
+        "IMG_5647.jpeg"
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "transparentPixelRatio": 0.0
+    },
+    {
+      "id": "trophy-rack",
+      "src": "/assets/comics/spiderman-skinner/trophy-rack.png",
+      "width": 1199,
+      "height": 1312,
+      "bounds": {
+        "x": 85,
+        "y": 56,
+        "width": 1030,
+        "height": 1236
+      },
+      "artStatus": "generated-unvalidated",
+      "sha256": "77791ed71935274fe809aa23d08dbd5661df364e3e727b1fe14ccea81a9645c2",
+      "bytes": 941191,
+      "references": [
+        "IMG_5643.jpeg"
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "transparentPixelRatio": 0.7489
+    }
+  ],
+  "rejectedOrUnavailable": [
+    {
+      "id": "skinner-curved-hand-blade",
+      "status": "generation-refused-again",
+      "supplied": false
+    },
+    {
+      "id": "human-flayed-head",
+      "status": "generation-refused",
+      "supplied": false,
+      "runtimeFallback": "existing V270 renderer"
+    },
+    {
+      "id": "hanging-human-trophies",
+      "status": "generation-refused-after-identity-correction",
+      "supplied": false,
+      "notes": "The first generated group incorrectly depicted Yautja; excluded. Only an empty support, chains and trough are delivered."
+    }
+  ],
+  "reconstructionNotes": [
+    "Les visages démasqués des trois chasseurs et les parties cachées sont reconstruits.",
+    "Le motif visible sur Kraven est une personnalisation; son attribution à un clan n’est pas établie.",
+    "Le panorama urbain et la mise en scène jouable sont une adaptation originale, pas une reproduction métrique des cases.",
+    "Le vaisseau camouflé est un état visuel, pas une variante distincte.",
+    "Les boîtiers de poignet et le boss complet sont des vues fixes, pas des animations dessinées image par image."
+  ],
+  "integrationNotes": {
+    "activePresetCatalogue": "app/game/data/spidermanSkinnerVariantsV1.json",
+    "modularCatalogueEntryCount": 170,
+    "activeWeaponModelCount": 5,
+    "weaponViewCount": 8,
+    "sourceImageCount": 39,
+    "sourceImageBytes": 74780830,
+    "levelId": "earth-field-t-ny-skinner",
+    "documentation": "docs/campagne/SPIDERMAN_SKINNER_INTEGRATION_V1.md",
+    "notes": "Les entrées modulaires comprennent des cadrages et des réemplois; elles ne correspondent pas à 170 illustrations distinctes. Les premiers sprites remplacés sont conservés comme références."
+  }
+}

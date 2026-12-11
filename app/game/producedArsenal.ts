@@ -1,4 +1,6 @@
 import manifest from "./data/producedArsenal.json";
+import spidermanSkinnerArsenalV1 from "./data/spidermanSkinnerArsenalV1.json";
+import { validUserHunterSourceRectV1, type UserHunterSourceRectV1 } from "./userHunterSourceRectV1";
 import { ARMOR_BY_ID, GEAR_BY_ID, PRODUCED_WEAPON_FAMILY_IDS, WEAPON_BY_ID } from "./data";
 import type { GearId, HunterAppearance, HunterBodyMorphId, Loadout, SaveGame, WeaponId } from "./types";
 import { HUNTER_RIG_BIND_POINTS, invertAffine, multiplyAffine, transformPoint, type AffineMatrix, type HunterRigPose } from "./hunterRig";
@@ -32,6 +34,10 @@ export interface ProducedArsenalAsset {
   readonly src: string;
   readonly width: number;
   readonly height: number;
+  /** Source atlas viewport. Original file and source-space pivot remain unchanged. */
+  readonly sourceRect?: UserHunterSourceRectV1;
+  /** Complete static wristblade view: its housing replaces the worn gauntlet while visible. */
+  readonly includesHousing?: boolean;
   readonly bounds: ProducedArsenalBounds;
   /** Source-pixel grip, never a physical measurement or canonical dimension. */
   readonly pivot: ProducedArsenalPoint;
@@ -85,6 +91,8 @@ const anchors = new Set(["hand-grip", "wrist-blades", "wrist-cannon", "shoulder-
 function validAsset(value: unknown): value is ProducedArsenalAsset {
   if (!object(value) || !idString(value.id) || value.src !== `/assets/produced-arsenal/${value.id}.png`
     || !positive(value.width) || !positive(value.height) || !Number.isInteger(value.width) || !Number.isInteger(value.height)
+    || (value.sourceRect !== undefined && (!validUserHunterSourceRectV1(value.sourceRect)
+      || value.sourceRect.imageWidth !== value.width || value.sourceRect.imageHeight !== value.height))
     || !object(value.bounds) || !point(value.bounds) || !positive(value.bounds.width) || !positive(value.bounds.height)
     || value.bounds.x < 0 || value.bounds.y < 0 || value.bounds.x + value.bounds.width > value.width
     || value.bounds.y + value.bounds.height > value.height || !point(value.pivot)
@@ -93,6 +101,8 @@ function validAsset(value: unknown): value is ProducedArsenalAsset {
       || value.muzzle.x > value.width || value.muzzle.y > value.height))
     || value.projectileRotationDegrees!==undefined&&!finite(value.projectileRotationDegrees)
     || !object(value.registration) || !anchors.has(String(value.registration.anchor))
+    || (value.includesHousing !== undefined && (typeof value.includesHousing !== "boolean"
+      || value.registration.anchor !== "wrist-blades"))
     || !point(value.registration.rigPivot) || !positive(value.registration.longSideRigPx)
     || !finite(value.registration.rotationDegrees)
     || (value.registration.flipX !== undefined && typeof value.registration.flipX !== "boolean")
@@ -155,7 +165,10 @@ export function compileProducedArsenalCatalogue(raw: unknown): {
   return { assets: Object.freeze(assets), entries: Object.freeze(entries) };
 }
 
-const compiled = compileProducedArsenalCatalogue(manifest);
+const compiled = compileProducedArsenalCatalogue({ ...manifest,
+  assets: [...manifest.assets, ...spidermanSkinnerArsenalV1.assets],
+  entries: [...manifest.entries, ...spidermanSkinnerArsenalV1.entries],
+});
 export const PRODUCED_ARSENAL = compiled.entries;
 export const PRODUCED_ARSENAL_ASSETS = compiled.assets;
 const byId = new Map(PRODUCED_ARSENAL.map(entry => [entry.id, entry]));
@@ -259,8 +272,10 @@ export function producedArsenalRigPlacement(visual: ProducedArsenalAsset, calibr
   const radians = (calibration.rotationDegrees ?? visual.registration.rotationDegrees) * Math.PI / 180;
   const cos = Math.cos(radians), sin = Math.sin(radians);
   const flipX = (calibration.flipX ?? visual.registration.flipX) ? -1 : 1;
-  const placement = { x: rigPivot.x - sourcePivot.x * scale, y: rigPivot.y - sourcePivot.y * scale,
-    width: visual.width * scale, height: visual.height * scale };
+  const viewport = visual.sourceRect ?? { x: 0, y: 0, width: visual.width, height: visual.height };
+  const placement = { x: rigPivot.x - (sourcePivot.x - viewport.x) * scale,
+    y: rigPivot.y - (sourcePivot.y - viewport.y) * scale,
+    width: viewport.width * scale, height: viewport.height * scale };
   const registration = { a: cos * flipX, b: sin * flipX, c: -sin, d: cos,
     e: rigPivot.x - cos * flipX * rigPivot.x + sin * rigPivot.y,
     f: rigPivot.y - sin * flipX * rigPivot.x - cos * rigPivot.y };
@@ -333,6 +348,12 @@ export function producedArsenalWristbladeBone(visual: ProducedArsenalAsset): "ar
   return visual.registration.wristSide === "left" ? "armFrontLower" : "armBackLower";
 }
 
+/** Articulated housings stay worn; a static full assembly appears only during deployment. */
+export function producedArsenalWristbladeReplacesGauntlet(visual: ProducedArsenalAsset, deployment = 1): boolean {
+  return modularWeaponKit(visual.id)?.includesHousing === true
+    || visual.includesHousing === true && (Number.isFinite(deployment) ? deployment > 0 : true);
+}
+
 /**
  * A left housing seats on the front forearm with its blade axis toward that
  * hand and its top facing outward. Its parts keep the same native scale.
@@ -353,7 +374,7 @@ export function producedArsenalWristbladeRegistration(
       e: GAUNTLET_FRONT_ARM_V145.target.x + (GAUNTLET_FRONT_ARM_V145.shiftXByMorph[bodyMorphId] ?? 0) - a * pivot.x - c * pivot.y,
       f: GAUNTLET_FRONT_ARM_V145.target.y - b * pivot.x - d * pivot.y };
   }
-  if (modularWeaponKit(visual.id)?.includesHousing) return fit;
+  if (modularWeaponKit(visual.id)?.includesHousing || visual.includesHousing === true) return fit;
   const extension = Number.isFinite(deployment) ? Math.min(1, Math.max(0, deployment)) : 1;
   return multiplyAffine(fit, { a: 1, b: 0, c: 0, d: 1, e: -46 * (1 - extension), f: 0 });
 }
