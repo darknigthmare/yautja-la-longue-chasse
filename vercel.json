@@ -1,7 +1,1 @@
-{
-  "git": {
-    "deploymentEnabled": {
-      "archive/gpt-customisation-originals-20261210-lot01": false
-    }
-  }
-}
+{"git":{"deploymentEnabled":false}}
