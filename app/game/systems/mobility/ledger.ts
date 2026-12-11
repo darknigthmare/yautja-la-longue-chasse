@@ -94,6 +94,8 @@ export type MobilityOrder =
   | { type:'paint'; modelId:string; expectedCost:number; paint:VehicleLiveryV20; chassisIdV21?:string }
   | { type:'upgrade'; modelId:string; module:MobilityModule; expectedCost:number; chassisIdV21?:string }
   | { type:'repair'|'recharge'|'care'; modelId:string; expectedCost:number; chassisIdV21?:string }
+  | { type:'maintenance-v266'; modelId:string; expectedCost:number; expectedRepairCost:number;
+      expectedRechargeCost:number; chassisIdV21?:string }
   | { type:'start'; modelId:string; loaned:boolean; route?:MobilityRoute; chassisIdV21?:string }
   | { type:'drive'; runId:number; inputs:MobilityInput[] }
   | { type:'return'; runId:number }
@@ -304,6 +306,20 @@ export function mobilityServiceQuote(state:MobilityLedger,id:string,type:'repair
   if(type==='care')return d.kind==='mount'&&(v.condition<100||v.energy<100)?Math.max(1,Math.ceil((100-v.condition)*1.2+(100-v.energy)*.2)):null;
   const m=MOBILITY_MODULES.find(o=>o.id===module);
   return d.kind==='machine'&&m&&v.upgrades[m.id]<3?m.price*(2**v.upgrades[m.id]):null;
+}
+export interface MobilityMaintenanceQuoteV266 {
+  repairCost:number; rechargeCost:number; total:number;
+}
+/** A complete counter service combines the two existing prices. Zero means
+ * that resource already needs no work; no discount or new ownership is implied.
+ * This remains a read-only quotation, never two successive paid commands. */
+export function mobilityMaintenanceQuoteV266(state:MobilityLedger,id:string,
+  chassisIdV21?:string):MobilityMaintenanceQuoteV266|null {
+  const repair=mobilityServiceQuote(state,id,'repair',undefined,chassisIdV21);
+  const recharge=mobilityServiceQuote(state,id,'recharge',undefined,chassisIdV21);
+  if(repair===null&&recharge===null)return null;
+  const repairCost=repair??0,rechargeCost=recharge??0;
+  return {repairCost,rechargeCost,total:repairCost+rechargeCost};
 }
 export function mobilityCampaignEligible(campaign:Pick<SaveGame,'prologue'>):boolean {return evaluateClanShipAccess(campaign).allowed;}
 
@@ -754,6 +770,17 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
         if(vehicleLiveryMatchesV20(paint,DEFAULT_VEHICLE_LIVERY_V20))delete vehicle.liveryV20;
         else vehicle.liveryV20=paint;
         message='Livrée appliquée au véhicule réellement possédé. Les modules, dégâts et performances sont conservés.';
+      }else if(command.type==='maintenance-v266'){
+        const quote=mobilityMaintenanceQuoteV266(state,d.id,command.chassisIdV21);
+        if(!quote||command.expectedCost!==quote.total||
+           command.expectedRepairCost!==quote.repairCost||
+           command.expectedRechargeCost!==quote.rechargeCost||!pay(quote.total))
+          return refuse('Remise en état non applicable, devis périmé ou marques insuffisantes.');
+        // The native reducer commits one complete ledger with one debit and
+        // revision. Repairs, recharge and their fee can never be split on save.
+        if(quote.repairCost>0){vehicle.condition=100;state.repairCount++;}
+        if(quote.rechargeCost>0)vehicle.energy=100;
+        message='Remise en état complète confirmée : châssis réparé et réserve rechargée. Un seul paiement enregistré.';
       }else{
       const upgradeModule=command.type==='upgrade'?command.module:undefined;
       const cost=mobilityServiceQuote(state,d.id,command.type,upgradeModule,command.chassisIdV21);

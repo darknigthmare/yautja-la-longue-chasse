@@ -128,11 +128,19 @@ export default function UtilityCrewWorkshopV263({ save, suspended, onCommand, on
       {selected && <p>État : {selected.vehicle.condition.toFixed(1)} % · réserve : {selected.vehicle.energy.toFixed(1)} %.</p>}
       <label>Opération<select aria-label="Opération de forge" value={service} disabled={busy || !!pendingView || uncertain || suspended}
         onChange={event => setService(event.target.value as UtilityServiceV263)}>
-        <option value="repair">Réparer</option><option value="recharge">Recharger</option><option value="upgrade">Installer un module</option>
+        <option value="repair">Réparer</option><option value="recharge">Recharger</option>
+        <option value="maintenance-v266">Réparer et recharger</option><option value="upgrade">Installer un module</option>
       </select></label>
       {service === 'upgrade' && <label>Module<select aria-label="Module à installer" value={moduleId} disabled={busy || !!pendingView || uncertain || suspended}
         onChange={event => setModuleId(event.target.value as MobilityModule)}>{MOBILITY_MODULES.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>}
       {frozen ? <p data-utility-current-quote-v263><strong>{busy ? 'Devis accepté : ' : ''}{frozen.label} · {frozen.cost} marque{frozen.cost > 1 ? 's' : ''}</strong></p> : <p>{offer.reason}</p>}
+      {frozen?.maintenanceQuoteV266 && <div data-utility-maintenance-quote-v266>
+        <ul aria-label="Détail de la remise en état">
+          <li>Réparation du châssis : {frozen.maintenanceQuoteV266.repairCost} marques{frozen.maintenanceQuoteV266.repairCost === 0 ? ' · déjà en état' : ''}.</li>
+          <li>Recharge de la réserve : {frozen.maintenanceQuoteV266.rechargeCost} marques{frozen.maintenanceQuoteV266.rechargeCost === 0 ? ' · réserve pleine' : ''}.</li>
+        </ul>
+        <p>Les opérations nécessaires gardent leurs tarifs habituels. Un seul paiement confirme la remise en état complète du véhicule sélectionné.</p>
+      </div>}
       {stale && <p role="alert">Le propriétaire, le solde ou le registre a changé ; ce devis ne peut plus être confirmé.</p>}
       <button type="button" data-utility-confirm-v263 disabled={suspended || !ready || busy || !frozen || stale || uncertain} onClick={confirm}>
         {busy ? 'Contrôle en cours' : pendingView ? 'Réessayer ce devis exact' : `Confirmer au comptoir${frozen ? ` · ${frozen.cost} marques` : ''}`}

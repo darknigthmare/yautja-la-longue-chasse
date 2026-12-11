@@ -1,14 +1,14 @@
 /** Local presentation of existing workshop transactions. Campaign ownership,
  * prices and persistence stay in actMobility and the existing MobilityWriter. */
 import type { SaveGame } from '../types';
-import { actMobility, inspectMobilityLedger, mobilityServiceQuote,
-  type MobilityCommand, type MobilityLedger, type OwnedMobility } from './mobility/ledger';
+import { actMobility, inspectMobilityLedger, mobilityServiceQuote, mobilityMaintenanceQuoteV266,
+  type MobilityCommand, type MobilityLedger, type OwnedMobility, type MobilityMaintenanceQuoteV266 } from './mobility/ledger';
 import { mobilityDefinition, type MobilityModule } from './mobility/catalogue';
 import { ownedChassisV21 } from './mobility/chassisV21';
 import type { MobilityReceipt } from './mobility/controller';
 
 export type UtilityCrewIdV263 = 'mobile_forge' | 'grand_trophy_hauler';
-export type UtilityServiceV263 = 'repair' | 'recharge' | 'upgrade';
+export type UtilityServiceV263 = 'repair' | 'recharge' | 'upgrade' | 'maintenance-v266';
 export type UtilityWorkStageV263 = 'idle' | 'couple' | 'operate' | 'verify' | 'complete';
 export interface UtilityWorkSelectionV263 {
   modelId: string; chassisIdV21?: string; service: UtilityServiceV263; module?: MobilityModule;
@@ -19,6 +19,8 @@ export interface UtilityWorkPlanV263 {
   expectedLedger: MobilityLedger;
   /** Read-only prediction, not a payment receipt. */
   marksBefore: number; marksAfter: number; cost: number; label: string;
+  /** Accepted component prices stay readable throughout the paid gesture. */
+  maintenanceQuoteV266?: MobilityMaintenanceQuoteV266;
 }
 export interface UtilityWorkObservationV263 {
   atCounter: boolean; stationary: boolean; visible: boolean; sourceReady: boolean;
@@ -33,7 +35,8 @@ export interface UtilityWorkStateV263 {
   receiptConfirmed: boolean;
 }
 
-const serviceNames = { repair: 'Réparation du véhicule', recharge: 'Recharge du véhicule', upgrade: 'Pose d’un module' } as const;
+const serviceNames = { repair: 'Réparation du véhicule', recharge: 'Recharge du véhicule', upgrade: 'Pose d’un module',
+  'maintenance-v266': 'Remise en état complète' } as const;
 export function utilityOwnedMachinesV263(state: MobilityLedger | null | undefined): { key: string; modelId: string;
   chassisIdV21?: string; label: string; vehicle: OwnedMobility }[] {
   if (!state) return [];
@@ -56,20 +59,29 @@ export function utilityWorkPlanV263(save: SaveGame, selection: UtilityWorkSelect
   { plan: UtilityWorkPlanV263 | null; reason: string } {
   const inspection = inspectMobilityLedger(save.mobilityV1, save.createdAt), ledger = inspection.state;
   if (inspection.status !== 'valid' || !ledger) return { plan: null, reason: 'Aucun registre de mobilité utilisable à ce comptoir.' };
-  if (!['repair', 'recharge', 'upgrade'].includes(selection.service)) return { plan: null, reason: 'Service absent de cet atelier.' };
+  if (!['repair', 'recharge', 'upgrade', 'maintenance-v266'].includes(selection.service)) return { plan: null, reason: 'Service absent de cet atelier.' };
   const vehicle = ownedChassisV21(ledger, selection.modelId, selection.chassisIdV21);
   if (!vehicle || mobilityDefinition(selection.modelId)?.kind !== 'machine') return { plan: null, reason: 'Présente un véhicule qui t’appartient.' };
-  const cost = mobilityServiceQuote(ledger, selection.modelId, selection.service, selection.module, selection.chassisIdV21);
+  const maintenanceQuote = selection.service === 'maintenance-v266'
+    ? mobilityMaintenanceQuoteV266(ledger, selection.modelId, selection.chassisIdV21) : null;
+  const cost = selection.service === 'maintenance-v266' ? maintenanceQuote?.total ?? null
+    : mobilityServiceQuote(ledger, selection.modelId, selection.service, selection.module, selection.chassisIdV21);
   if (cost === null || selection.service === 'upgrade' && !selection.module)
-    return { plan: null, reason: ledger.active ? 'Termine le trajet avant de travailler sur le véhicule.' : 'Aucune opération nécessaire ou module au niveau maximum.' };
+    return { plan: null, reason: ledger.active ? 'Termine le trajet avant de travailler sur le véhicule.'
+      : selection.service === 'maintenance-v266' ? 'Le châssis et sa réserve sont déjà au maximum.'
+      : 'Aucune opération nécessaire ou module au niveau maximum.' };
   const common = { ownerCreatedAt: save.createdAt, expectedRevision: ledger.revision, modelId: selection.modelId,
     expectedCost: cost, ...(selection.chassisIdV21 ? { chassisIdV21: selection.chassisIdV21 } : {}) };
-  const command: MobilityCommand = selection.service === 'upgrade'
-    ? { ...common, type: 'upgrade', module: selection.module! } : { ...common, type: selection.service };
+  const command: MobilityCommand = selection.service === 'maintenance-v266'
+    ? { ...common, type: 'maintenance-v266', expectedRepairCost: maintenanceQuote!.repairCost,
+      expectedRechargeCost: maintenanceQuote!.rechargeCost }
+    : selection.service === 'upgrade' ? { ...common, type: 'upgrade', module: selection.module! }
+    : { ...common, type: selection.service };
   const predicted = actMobility(save, command);
   if (!predicted.accepted || !predicted.state) return { plan: null, reason: predicted.message };
   return { plan: { selection: { ...selection }, command, expectedLedger: predicted.state,
-    marksBefore: save.profile.clanMarks, marksAfter: predicted.clanMarks, cost, label: serviceNames[selection.service] }, reason: '' };
+    marksBefore: save.profile.clanMarks, marksAfter: predicted.clanMarks, cost, label: serviceNames[selection.service],
+    ...(maintenanceQuote ? { maintenanceQuoteV266: maintenanceQuote } : {}) }, reason: '' };
 }
 
 function canonical(value: unknown): string {

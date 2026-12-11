@@ -232,17 +232,17 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const discoveries = useMemo(() => [...new Set([...knownDiscoveries, ...hud.discovered])], [knownDiscoveries, hud.discovered]);
   const knowledge = useMemo(() => explorationKnowledgeV240(hud, knownDiscoveries), [hud, knownDiscoveries]);
   const [navigationCache, setNavigationCache] = useState(() =>
-    advanceNavigationCacheV263(EMPTY_NAVIGATION_CACHE_V263, initial, intent.target, !!activeInstanceZoneV241(initial), setup.canopyEquipmentVersionV265));
+    advanceNavigationCacheV263(EMPTY_NAVIGATION_CACHE_V263, initial, intent.target, !!activeInstanceZoneV241(initial), setup.canopyEquipmentVersionV265, 266));
   const navigationCacheRef = useRef(navigationCache);
   const navigation = navigationCache.route;
   const updateNavigation = useCallback((state: OpenWorldStateV225, target: TraversalWaypointV231 | null) => {
-    const next = advanceNavigationCacheV263(navigationCacheRef.current, state, target, !!activeInstanceZoneV241(state), setup.canopyEquipmentVersionV265);
+    const next = advanceNavigationCacheV263(navigationCacheRef.current, state, target, !!activeInstanceZoneV241(state), setup.canopyEquipmentVersionV265, 266);
     if (next !== navigationCacheRef.current) {
       navigationCacheRef.current = next; setNavigationCache(next);
     }
   }, [setup.canopyEquipmentVersionV265]);
   const routeProgress = useMemo(() => navigation && (navigation.status === 'ready' || navigation.status === 'arrived')
-    ? navigationProgress(navigation, hud) : null, [navigation, hud]);
+    ? navigationProgress(navigation, hud, navigationCache.canopyRouteV266) : null, [navigation, hud, navigationCache.canopyRouteV266]);
   const summary = useCallback((s: OpenWorldStateV225): OpenWorldExitV225 => {
     const transport = traversalTransportResourcesV238(s);
     return { completedAt: new Date().toISOString(), visited: [...s.visited], delivered: s.convoy?.delivered ? s.convoy.id : null,
@@ -648,6 +648,10 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   const mobilityAction = traversalMobilityActionV238(hud);
   const canopyCarryAction = canopyCarryActionV262(hud);
   const canopyCarryGuidance = canopyCarryGuidanceV265(hud, setup.canopyEquipmentVersionV265);
+  const canopyRouteDiagnostic = navigationCache.canopyRouteV266;
+  const canopyCarryHint = canopyRouteDiagnostic ? routeStatus === 'off-network'
+    ? routeProgress?.nextLabel || 'Ton écart au tracé n’est pas contrôlé avec le Canopy. Rejoins un passage dégagé pour retrouver le guidage.'
+    : canopyRouteDiagnostic.message : canopyCarryGuidance?.message;
   const canopyFlightEnabled = canopyFlightEnabledV262(hud) && !activeZone;
   const canopyAirborne = canopyAirborneV262(hud);
   const canopyLaunchAction = canopyLaunchActionV262(hud);
@@ -674,6 +678,10 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     : routeStatus === 'arrived' ? waypoint?.canopyPickupV265
       ? canopyCarryAction.reason ?? (canopyCarryAction.action === 'lift' ? `Point de portage atteint · utilise « ${canopyCarryAction.label} ».`
         : canopyCarryAction.action === 'cancel' ? `Manipulation en cours · « ${canopyCarryAction.label} » permet de l’interrompre.` : 'Le Canopy n’est plus à ce point de portage.')
+      : canopyRouteDiagnostic?.requiresPlacementAtTarget
+        ? canopyCarryAction.action === 'place' && canopyCarryAction.available
+          ? 'Accès atteint · utilise « Poser le Canopy » dans le passage dégagé avant d’entrer à pied.'
+          : canopyCarryAction.reason ?? 'Termine la manipulation, puis pose le Canopy dehors avant d’entrer à pied.'
       : transferStage ? mobilityAction.reason ?? 'Dépose atteinte · arrête-toi puis utilise F pour continuer à pied'
       : waypoint?.transportId ? 'Transport retrouvé · approche puis utilise F' : 'Destination atteinte · approche puis utilise E'
     : routeStatus === 'off-network' ? routeProgress?.nextLabel || (roadNetworkEnabled ? 'Rejoins un passage cartographié compatible avec ton déplacement pour retrouver le guidage.' : 'Rejoins une route ou une approche dégagée pour retrouver le guidage.')
@@ -705,6 +713,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     data-transport-parked-x={parked?.x ?? ''} data-transport-parked-y={parked?.y ?? ''}
     data-transport-energy={traversalTransportResourcesV238(hud).energy} data-transport-condition={traversalTransportResourcesV238(hud).condition}
     data-canopy-equipment-version={setup.canopyEquipmentVersionV265 ?? ""}
+    data-canopy-route-clearance-v266={canopyRouteDiagnostic?.status ?? ''}
     data-canopy-flight-version={hud.canopyFlightVersion ?? ""}
     data-canopy-flight-v262={hud.canopyFlightV262?.phase ?? ""}
     data-canopy-altitude-v262={canopyGroundClearanceV262(hud).toFixed(2)}
@@ -775,7 +784,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
           Rejoindre le point de portage
         </button>}
       </div>}
-      {canopyCarryGuidance && <p className={styles.mobilityHint} role="status" data-canopy-carry-guidance-v265>{canopyCarryGuidance.message}</p>}
+      {canopyCarryGuidance && <p className={styles.mobilityHint} role="status" data-canopy-carry-guidance-v265>{canopyCarryHint}</p>}
       {activeZone && <div className={styles.roadReadout}><span>{activeZone.kind === 'cave' ? `Galerie souterraine · niveau ${activeZone.level}` : activeZone.kind === 'elite-wilds' ? 'Territoire élite · grande chasse' : 'Accueil du clan'}</span>
         {activeZone.kind === 'elite-wilds' ? <small>{eliteRoadAtV242(eliteZoneV242(activeZone.id)!, hud)?.label ?? 'Hors des pistes · terrain naturel'}</small>
           : (parked || companions.length > 0) && <small>Transport et compagnons attendent à la surface.</small>}

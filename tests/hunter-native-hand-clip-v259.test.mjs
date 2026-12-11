@@ -30,7 +30,9 @@ test('six native hand envelopes preserve every measured hand pixel including alp
     assert.deepEqual(rectangles, [row.rectangle], row.morph);
     const pixels = await countPixels(row.body, rectangles);
     assert.deepEqual(pixels, { kept: row.handPixelsKept, removed: row.bodyPixelsRemoved }, row.morph);
-    assert.equal(hunterBodyPartClipV62(row.morph, 'hand-back'), undefined, 'back hand remains untouched');
+    // V266 adds a measured rear-hand envelope only for Young; its source-alpha
+    // audit preserves the detached thumb. The other five rear hands stay native.
+    assert.equal(hunterBodyPartClipV62(row.morph, 'hand-back') === undefined, row.morph !== 'young');
   }
 });
 
@@ -53,6 +55,6 @@ test('DOM clip polygons and Canvas rectangles cover the same source pixels for e
     for (let y = 0; y < 384; y++) for (let x = 0; x < 256; x++) {
       assert.equal(x + 0.5 >= left && x + 0.5 < right && y + 0.5 >= top && y + 0.5 < bottom, inside(x + 0.5, y + 0.5, rectangles), `${row.morph} ${x},${y}`);
     }
-    assert.equal(hunterBodyPartClipCssV62(row.morph, 'hand-back'), undefined);
+    assert.equal(hunterBodyPartClipCssV62(row.morph, 'hand-back') === undefined, row.morph !== 'young');
   }
 });

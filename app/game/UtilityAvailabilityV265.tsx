@@ -12,7 +12,7 @@ export default function UtilityAvailabilityV265({ modelId, disabled, onOpen }: {
     aria-label={forge ? 'Disponibilité de la Forge mobile' : 'Disponibilité du Grand Trophy Hauler'}>
     <h4>Disponible au comptoir</h4>
     <p>{forge
-      ? 'Les deux artisans peuvent réparer un véhicule que tu possèdes, recharger son énergie ou y installer un module. Tu choisis le châssis et confirmes le prix avant chaque service.'
+      ? 'Les deux artisans peuvent réparer un véhicule que tu possèdes, recharger son énergie ou y installer un module. La remise en état complète réunit réparation et recharge dans un devis détaillé et un seul paiement. Tu choisis le châssis et confirmes le prix avant chaque service.'
       : 'Les deux opérateurs peuvent contrôler les chaînes et les ancrages du Hauler à vide. Cette inspection est gratuite et ne prend aucun trophée en charge.'}</p>
     <button type="button" disabled={disabled} onClick={onOpen} data-open-utility-availability-v265={modelId}>
       {forge ? 'Présenter un véhicule aux artisans' : 'Rejoindre le contrôle du Hauler à vide'}

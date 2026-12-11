@@ -1,0 +1,44 @@
+{
+  "version": 266,
+  "status": "PASS",
+  "startedAtUtc": "2026-12-11T08-42-53.742005+00-00",
+  "elapsedSeconds": 6.089339109000093,
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "tests/canopy-navigation-v266.test.mjs"
+  ],
+  "exitCode": 0,
+  "counts": {
+    "tests": 13,
+    "suites": 0,
+    "pass": 13,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "testFiles": [
+    "tests/canopy-navigation-v266.test.mjs"
+  ],
+  "sourceHashes": {
+    "app/game/HomeworldOpenWorldV225.tsx": "68b1dcbc2e4210585bfe6b74b8cf80b524ca8367f1e14f44e73a249ccdffd6b3",
+    "app/game/UtilityAvailabilityV265.tsx": "2eecaa951636ca6cb49b1e1a0778fcd029b48d3cb960ab9c05467e42c0eeeb55",
+    "app/game/UtilityCrewWorkshopV263.tsx": "8df659bbeec6b446986e81296ab0eed65ed55a0fa671246cfb95fd0775236e65",
+    "app/game/hunterHeadArtV62.ts": "8034fc9c0b4f76f581529056b30b3cd48e236d9b5e50f4fb59290e8b370701ac",
+    "app/game/systems/homeworldCanopyNavigationV266.ts": "a30b98aa5387c5c9a7d13e6691b33458d210f467eaad959679a322b6694a0cdd",
+    "app/game/systems/homeworldNavigationCacheV263.ts": "f74f5f99da67b38c7a659a91f1154fe7c44f79cfedfc195d7af0759e9fd1df56",
+    "app/game/systems/homeworldUtilityWorkV263.ts": "b56772fa6f5700574cd523372f9769af3919988b5722eaef0b9169ea3e3b5b44",
+    "app/game/systems/mobility/ledger.ts": "779ad33f82bce509990620f751971984bb179f9dd17b4cbb246fb98f77acda4d",
+    "tests/canopy-navigation-v266.test.mjs": "c4afa5b21482e7ec4cce245b950d2d645131204b804ab1be31b483e01a98afdd"
+  },
+  "sourcesChangedDuringRun": [],
+  "topLevelSubtests": 13,
+  "distinctTopLevelNames": 13,
+  "duplicateTopLevelNames": [],
+  "output": "production/freeroam-continuation-v266/verification/unit-tests/2026-12-11T08-42-53.742005+00-00/output.tap",
+  "scope": "Selected native regressions and V266 behavior, not a whole-campaign run or full production build."
+}

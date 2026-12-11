@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: native heads preserve their original pixels and alpha, with transparent margins and proportional registration
+ok 1 - native heads preserve their original pixels and alpha, with transparent margins and proportional registration
+  ---
+  duration_ms: 28.418013
+  type: 'test'
+  ...
+# Subtest: all six morphs use a new head; only four distinct families are claimed and legacy files remain intact
+ok 2 - all six morphs use a new head; only four distinct families are claimed and legacy files remain intact
+  ---
+  duration_ms: 1.404244
+  type: 'test'
+  ...
+# Subtest: Super arm clipping removes exactly the detached old jaw island and preserves all1934 arm pixels
+ok 3 - Super arm clipping removes exactly the detached old jaw island and preserves all1934 arm pixels
+  ---
+  duration_ms: 37.748751
+  type: 'test'
+  ...
+# Subtest: six native hand envelopes preserve every measured hand pixel including alpha fringes and the Huntress thumb
+ok 4 - six native hand envelopes preserve every measured hand pixel including alpha fringes and the Huntress thumb
+  ---
+  duration_ms: 94.341283
+  type: 'test'
+  ...
+# Subtest: the net uses each measured hand envelope and removes its detached extension without changing source bytes
+ok 5 - the net uses each measured hand envelope and removes its detached extension without changing source bytes
+  ---
+  duration_ms: 138.159892
+  type: 'test'
+  ...
+# Subtest: DOM clip polygons and Canvas rectangles cover the same source pixels for every native morphology
+ok 6 - DOM clip polygons and Canvas rectangles cover the same source pixels for every native morphology
+  ---
+  duration_ms: 79.204663
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 967.494899

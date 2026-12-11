@@ -7,6 +7,11 @@ fiabilise la préparation et le guidage du portage Canopy, et rend les services
 Forge/Hauler accessibles depuis leurs fiches avec une disponibilité explicite.
 Elle conserve les images existantes et leurs limites de validation artistique.
 
+**Suite livrée :** [V266](freeroam-modular-suite-v266.md) attribue et corrige les
+fragments parasites du Young relevés ci-dessous, contrôle le tracé avec le
+Canopy porté et ajoute le service groupé de réparation/recharge à la Forge.
+Les résultats V265 de cette page restent ceux de leur recette historique.
+
 ## Base de reprise
 
 Le lot part du commit local V264 `f3f7a7cf7d554cc02b07d36b3c4dc004b64c0cf3`,

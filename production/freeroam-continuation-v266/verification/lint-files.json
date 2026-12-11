@@ -1,0 +1,19 @@
+[
+  "app/game/HomeworldOpenWorldV225.tsx",
+  "app/game/UtilityAvailabilityV265.tsx",
+  "app/game/UtilityCrewWorkshopV263.tsx",
+  "app/game/hunterHeadArtV62.ts",
+  "app/game/systems/homeworldCanopyNavigationV266.ts",
+  "app/game/systems/homeworldNavigationCacheV263.ts",
+  "app/game/systems/homeworldUtilityWorkV263.ts",
+  "app/game/systems/mobility/ledger.ts",
+  "scripts/qa-canopy-navigation-v266.mjs",
+  "scripts/qa-utility-maintenance-v266.mjs",
+  "scripts/qa-young-limb-browser-v266.mjs",
+  "tests/browser/canopy-navigation-v266.fixture.tsx",
+  "tests/browser/utility-maintenance-v266.fixture.tsx",
+  "tests/browser/young-limb-clipping-v266.fixture.tsx",
+  "tests/canopy-navigation-v266.test.mjs",
+  "tests/homeworld-utility-maintenance-v266.test.mjs",
+  "tests/hunter-native-hand-clip-v259.test.mjs"
+]
