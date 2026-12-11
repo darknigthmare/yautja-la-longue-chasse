@@ -4,10 +4,9 @@
   "repository": "darknigthmare/yautja-la-longue-chasse",
   "repository_visibility": "public",
   "branch": "archive/gpt-customisation-originals-20261210-lot04",
-  "publication_state": "READY_FOR_APPROVED_PUBLICATION",
-  "complete": false,
-  "remote_verified": false,
-  "originals_in_library_preserved": true,
+  "publication_state": "PUBLISHED_AND_REMOTE_VERIFIED",
+  "complete": true,
+  "remote_verified": true,
   "archive_count": 1,
   "total_archive_bytes": 190384306,
   "chunk_bytes_max": 8388608,
@@ -31,8 +30,8 @@
       "text_entries_scanned": 95,
       "secret_pattern_findings": 0,
       "branch": "archive/gpt-customisation-originals-20261210-lot04",
-      "remote_verified": false,
-      "publication_state": "READY_FOR_APPROVED_PUBLICATION",
+      "remote_verified": true,
+      "publication_state": "PUBLISHED_AND_REMOTE_VERIFIED",
       "chunks": [
         {
           "path": "archives/YAUTJA_CUSTOMISATION_LOT04_20261204.zip/part-0001.bin",
@@ -173,7 +172,17 @@
           "git_blob_sha": "d67231523cea5c08465765d7b4d1743e91c92d67"
         }
       ],
-      "members_manifest": "lot04-validation-public.json"
+      "members_manifest": "lot04-validation-public.json",
+      "verified_payload_commit": "0e00e8b01553ba070e2f087ec35edb616bd32eca"
     }
-  ]
+  ],
+  "verified_payload_commit": "0e00e8b01553ba070e2f087ec35edb616bd32eca",
+  "remote_verification": {
+    "proof": "REMOTE-VERIFICATION.json",
+    "verified_at": "2026-12-11T14:00:31.692845+00:00",
+    "commit": "0e00e8b01553ba070e2f087ec35edb616bd32eca",
+    "bytes_verified": 190384306,
+    "chunks_verified": 23,
+    "members_verified": 165
+  }
 }
