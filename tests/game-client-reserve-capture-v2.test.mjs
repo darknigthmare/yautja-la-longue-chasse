@@ -126,7 +126,7 @@ function client(stage = 'ready') {
     reserveCaptureCheckpointCommandV2: campaign.api.reserveCaptureCheckpointCommandV2,
     reserveCaptureFinishCommandV2: campaign.api.reserveCaptureFinishCommandV2,
   });
-  for (const name of ['activeLifeActivityV2', 'retainUnchangedSaveReferencesV276', 'confirmedMainlineYearV1', 'tribunalBlocksChroniclePromotionV147', 'getChronicleRank',
+  for (const name of ['activeLifeActivityV2', 'activeWarpPrototypeSearchV10', 'retainUnchangedSaveReferencesV276', 'confirmedMainlineYearV1', 'tribunalBlocksChroniclePromotionV147', 'getChronicleRank',
     'createMimicryProfileV276', 'availableMimicryClipsV275', 'mimicryCapturedGoalsV276',
     'temporalHistoricalSaveIntegrityV1', 'temporalDepartureWarningV1', 'temporalConsentMatchesV1', 'temporalWarningFingerprintV1',
     'temporalDeparturePreflightBlockV1', 'inspectSpaceRoutesV159', 'historicalDepartureOnArrivalV1', 'shipReceiptV161',

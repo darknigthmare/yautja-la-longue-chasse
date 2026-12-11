@@ -1,0 +1,16 @@
+.investigation { display: grid; gap: .85rem; min-width: 0; }
+.investigation h3, .investigation h4, .investigation p { margin: 0; }
+.investigation button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 2.75rem; }
+.walkway { min-height: clamp(12.5rem, 24vw, 17rem); }
+.post { top: .65rem; bottom: auto; }
+.entry { position: absolute; top: .65rem; left: 1%; max-width: 9%; padding: .2rem; color: #e8f8fc; background: #101e23; border: 1px solid #6a8c92; border-radius: .3rem; font-size: clamp(.62rem, 1.5vw, .85rem); overflow-wrap: anywhere; text-align: center; }
+.dossier { display: grid; gap: .6rem; padding: .85rem; border: 1px solid #45696b; border-radius: .4rem; background: #0c2024; }
+.dossier ol { margin: 0; padding-left: 1.4rem; display: grid; gap: .65rem; }
+.conclusions { display: grid; gap: .65rem; min-width: 0; padding: .8rem; border: 1px solid #7aa4a6; }
+.conclusions legend { padding: 0 .4rem; max-width: 100%; white-space: normal; }
+.conclusions button { text-align: left; }
+.recovery { display: grid; gap: .65rem; padding: .8rem; border: 1px solid #d5a77c; background: #32271c; }
+.notice { color: #eadfc8; overflow-wrap: anywhere; }
+.provenance { font-size: .88rem; color: #bdd3d4; }
+.provenance summary { cursor: pointer; min-height: 2rem; }
+.provenance p { margin-top: .5rem; }

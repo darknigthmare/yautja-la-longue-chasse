@@ -1,0 +1,30 @@
+✔ missing archives stay absent and reveal no mobile prototype (1.17681ms)
+✔ start needs the real completed OR-7, owner, hull, physical system and available ship (0.567408ms)
+✔ an active council sortie requires current service rights while receipts and historical reports stay readable (1.645402ms)
+✔ native plotting does not move the ship and bounded input packets cannot inject coordinates (0.719556ms)
+✔ braking cancels autopilot and dissipates inertia through a real tick (0.807989ms)
+✔ the false echo and recovered memory are physical observations, not remote menu credits (1.475267ms)
+✔ two distinct intentions use different measured corroboration without creating affiliations (3.392164ms)
+✔ holding requires eight confirmed ticks and a broken approach resets the partial hold (1.816817ms)
+✔ pause and archive inspection never advance the moving source or ship (3.910069ms)
+✔ the complete report requires the physical return and keeps a historical last contact (9.275195ms)
+✔ a physical withdrawal releases the activity and retains static evidence for an explicit new sortie (4.842233ms)
+✔ an exact lost acknowledgement succeeds without repeating motion or report (1.687454ms)
+✔ source binding remains immutable and can validate a historical report away from Oseris (0.774509ms)
+✔ future, foreign, malformed and forged snapshots stay protected (8.734015ms)
+✔ reordered JSON keys preserve the exact native archive (6.053055ms)
+✔ the guard rejects deletion, rollback, skipped commands and changed source witnesses (5.877301ms)
+✔ the content cache rejects in-place mutations and returned copies cannot poison it (2.584065ms)
+✔ cache alternation never transfers the journal or its source between owners (2.509835ms)
+✔ a long idle journal reserves enough native maneuvers for an actual return (871.916139ms)
+ℹ {"scope":"Node inspection only; not browser FPS","events":8060,"bytes":298829,"inspectionMs":[50.295,6.044,6.153]}
+✔ normal-route inspection measurements retain exactly the played report (1.439148ms)
+ℹ {"scope":"Node inspection only; not browser FPS","events":106,"bytes":4712,"inspectionMs":[0.914,0.089,0.081]}
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1880.185596

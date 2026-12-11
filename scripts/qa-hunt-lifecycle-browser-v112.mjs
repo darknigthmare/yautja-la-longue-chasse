@@ -206,6 +206,7 @@ const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-li
     'import {settleTribunalReparationHuntV147} from "./systems/tribunalReparationHuntV147";\n'+
     'import {getChronicleRank} from "./systems/clanChronicle";\n'+
     'import {settleCompanionResidenceMission} from "./systems/companionResidence";\n'+
+    'import {settleApprenticeTrialV5} from "./systems/apprenticeTrialV5";\n'+
     'import {deliverHarvestV112,startConservationV112,workConservationV112,repairFieldToolV112,pauseConservationV112,resumeConservationV112,archiveMountedSpecimenV112} from "./systems/harvestInventoryV112";\n'+
     'export function makeGameClientCallbacksV112(h){\n'+
     'const {saveRef,sessionAliveRef,activeHuntSessionRef,setSave,setScreen,setToast,setSaveFailure,setLastResult,setLastMedicalReturnRunIdV1,clearHuntSession}=h;\n'+

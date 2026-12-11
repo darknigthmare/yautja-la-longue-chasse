@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-10",
+  "scope": "Domain replay, targeted TypeScript and ESLint only. Browser and full campaign qualification are separate.",
+  "tests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "typescript": {
+    "exitCode": 0,
+    "scope": "domain and direct native imports; skipLibCheck"
+  },
+  "eslint": {
+    "exitCode": 0,
+    "files": [
+      "app/game/systems/warpPrototypeSearchV10.ts",
+      "tests/warp-prototype-search-v10.test.mjs"
+    ]
+  },
+  "node": "v24.22.3",
+  "heapLimitMiB": 384,
+  "sources": {
+    "app/game/systems/warpPrototypeSearchV10.ts": "bf670b15b24fdc96eb9891705b2f47b2c16c4ab445b80b5640b52da7079af9e3",
+    "app/game/galaxyFlight.ts": "730979e6d7bdcfde32734a9e8660a0490c156c12aad350e0a4b464e5d57b2bec",
+    "app/game/systems/warpPrototypeLeadV9.ts": "b8a34edcc94cd019ecca21d40fbe4a24babf9dbcdf3fccb7c3e7602835b3f0be",
+    "tests/warp-prototype-search-v10.test.mjs": "dcac314c26ccc076a850e2888af98d46d60dc6c5bd19c7ba80acc127dce549c8"
+  },
+  "measurements": {
+    "scope": "Node inspection, not FPS or GameClient latency",
+    "normal": {
+      "events": 106,
+      "bytes": 4712,
+      "milliseconds": [
+        0.914,
+        0.089,
+        0.081
+      ]
+    },
+    "nearReturnReserve": {
+      "events": 8060,
+      "bytes": 298829,
+      "milliseconds": [
+        50.295,
+        6.044,
+        6.153
+      ]
+    }
+  },
+  "commands": [
+    "NODE_OPTIONS=--max-old-space-size=384 node --test tests/warp-prototype-search-v10.test.mjs",
+    "NODE_OPTIONS=--max-old-space-size=384 ./node_modules/.bin/tsc --noEmit --skipLibCheck --target ES2022 --module ESNext --moduleResolution Bundler app/game/systems/warpPrototypeSearchV10.ts",
+    "NODE_OPTIONS=--max-old-space-size=384 ./node_modules/.bin/eslint app/game/systems/warpPrototypeSearchV10.ts tests/warp-prototype-search-v10.test.mjs"
+  ]
+}

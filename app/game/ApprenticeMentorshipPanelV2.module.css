@@ -68,5 +68,13 @@
 .dpad { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; }
 .dpad button { font-size:22px; }
 .fieldMessage { margin:16px 0!important; padding:12px 15px; background:#24382c; border-left:3px solid #b7ad6c; }
+.fieldStory { margin:18px 0; }
+.storyChapters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; list-style:none; padding:0; margin:18px 0; }
+.storyChapters li { display:flex; flex-direction:column; gap:4px; padding:12px; background:#12211b; border:1px solid #3c5744; border-radius:5px; }
+.storyChapters li[aria-current=step] { border-color:#c8b777; }
+.storyChapters li[data-completed=true] { border-color:#728b68; background:#223724; }
+.storyChapters b { font-size:13px; }
+.storyChapters span,.storyChapters small { color:#b5c5b8; font-size:11px; }
+@media(max-width:600px) { .storyChapters { grid-template-columns:1fr; } }
 @media(max-width:900px) { .roster { grid-template-columns:repeat(3,minmax(0,1fr)); } .fieldLayout { grid-template-columns:1fr; } .orders { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .orders p,.dpad { grid-column:1/-1; } .dossier { grid-template-columns:190px minmax(0,1fr); gap:16px; } .stats { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:600px) { .header { flex-direction:column; gap:10px; } .roster { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; } .candidate img { width:42px; height:84px; } .candidate strong { font-size:12px; } .candidate span { padding:6px; } .candidate i { font-size:9px; } .dossier { grid-template-columns:1fr; } .portrait { min-height:0; max-height:300px; } .portrait img { height:300px; object-position:50% 27%; } .stats { grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; } .stats div { padding:6px 3px; } .stats span { font-size:9px; } .chapters { grid-template-columns:1fr; gap:6px; } .meters { grid-template-columns:repeat(2,minmax(0,1fr)); } .panel { padding:14px; border-radius:7px; } .sectionHeader h3 { font-size:20px; } }

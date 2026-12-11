@@ -1,0 +1,44 @@
+[
+  {
+    "path": "public/game/prologue/v47/arena.png",
+    "gitBlob": "865ad9688e3b35fe24863ffff9508dba26b9d165",
+    "bytes": 2546248,
+    "sha256": "d643b42f6102a1bc693797e96696e8e67b4eb9c275b84c9acad0bfc75bf9f269"
+  },
+  {
+    "path": "public/game/prologue/v47/village.png",
+    "gitBlob": "6bba1a10a7a21c7d43488d0a3abcae3a686e8e2c",
+    "bytes": 2846184,
+    "sha256": "6a5dfbd5de1f93271a0fb4b6670ab177934cd0ad606d19aa099f79bb6b9c5c60"
+  },
+  {
+    "path": "public/game/training/v214/classic-balanced/portrait-right.png",
+    "gitBlob": "2a418faa6ca1b3fb780e26ed5bdb8e932e2826d8",
+    "bytes": 146321,
+    "sha256": "18f9aaacdb14acc5eec58f7170b0c60098a05915bfb5b030f63734a92b5cf802"
+  },
+  {
+    "path": "public/game/training/v214/feral-balanced/portrait-right.png",
+    "gitBlob": "d56c09ef5fbc7415d3e6e24ad093d7ccf2d4cf86",
+    "bytes": 146835,
+    "sha256": "b5c258be14b4a08fbf3440b7161d2f42cb008e995b5b767be29bc9b3023617e7"
+  },
+  {
+    "path": "public/game/training/v214/feral-powerful/portrait-right.png",
+    "gitBlob": "5bf33f234ee260ff35a650cd9060f7b19a042d0f",
+    "bytes": 171980,
+    "sha256": "9031d3c9576f735bcea6c728a21fa1007c5807396a2ea13315a0b0e097eb3759"
+  },
+  {
+    "path": "public/game/training/v214/super-balanced/portrait-right.png",
+    "gitBlob": "bc3377a11f400709c5ee7e7133554e4c280ebb5b",
+    "bytes": 179804,
+    "sha256": "73eead89ffedfb47f521db3bb09d3ffd73ce1beef1586adc9fe2f3eae6dddffb"
+  },
+  {
+    "path": "public/game/training/v214/super-colossal/portrait-right.png",
+    "gitBlob": "1c4cab84b8283f2d025e5b27365315923ab81977",
+    "bytes": 235747,
+    "sha256": "2980b021bd8d7e6988e20bd35d9a45c7b20aa8d594a44680329a66b4fb7cac95"
+  }
+]

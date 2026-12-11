@@ -1,0 +1,138 @@
+TAP version 13
+# Subtest: a played OR-7 report and the native Oseris register admit one search without an installed Warp module
+ok 1 - a played OR-7 report and the native Oseris register admit one search without an installed Warp module
+  ---
+  duration_ms: 8335.21561
+  type: 'test'
+  ...
+# Subtest: normalization and object key order preserve the exact first search command
+ok 2 - normalization and object key order preserve the exact first search command
+  ---
+  duration_ms: 37.814957
+  type: 'test'
+  ...
+# Subtest: council: native flight, observations, stable approach and physical return survive real writes and imports
+ok 3 - council: native flight, observations, stable approach and physical return survive real writes and imports
+  ---
+  duration_ms: 1675.617142
+  type: 'test'
+  ...
+# 106 native campaign commands including the final report
+# Subtest: independent: native flight, observations, stable approach and physical return survive real writes and imports
+ok 4 - independent: native flight, observations, stable approach and physical return survive real writes and imports
+  ---
+  duration_ms: 2001.623076
+  type: 'test'
+  ...
+# 124 native campaign commands including the final report
+# Subtest: withdrawal requires a physical return and report; it releases the campaign and preserves a restartable trail
+ok 5 - withdrawal requires a physical return and report; it releases the campaign and preserves a restartable trail
+  ---
+  duration_ms: 596.873968
+  type: 'test'
+  ...
+# Subtest: start: quota retains the confirmed state and reconciles one exact native command
+ok 6 - start: quota retains the confirmed state and reconciles one exact native command
+  ---
+  duration_ms: 79.26594
+  type: 'test'
+  ...
+# Subtest: start: readback retains the confirmed state and reconciles one exact native command
+ok 7 - start: readback retains the confirmed state and reconciles one exact native command
+  ---
+  duration_ms: 69.339208
+  type: 'test'
+  ...
+# Subtest: report: quota retains the confirmed state and reconciles one exact native command
+ok 8 - report: quota retains the confirmed state and reconciles one exact native command
+  ---
+  duration_ms: 80.153169
+  type: 'test'
+  ...
+# Subtest: report: readback retains the confirmed state and reconciles one exact native command
+ok 9 - report: readback retains the confirmed state and reconciles one exact native command
+  ---
+  duration_ms: 54.617082
+  type: 'test'
+  ...
+# Subtest: a readback attempt cannot reconcile through a copied receipt, another owner or another storage object
+ok 10 - a readback attempt cannot reconcile through a copied receipt, another owner or another storage object
+  ---
+  duration_ms: 28.021349
+  type: 'test'
+  ...
+# Subtest: ordinary writes reject an older search, deletion and a two-command jump
+ok 11 - ordinary writes reject an older search, deletion and a two-command jump
+  ---
+  duration_ms: 59.383101
+  type: 'test'
+  ...
+# Subtest: actual import rejects foreign owner or hull, changed source revision or fingerprint, and an absent or unreported OR-7 source
+ok 12 - actual import rejects foreign owner or hull, changed source revision or fingerprint, and an absent or unreported OR-7 source
+  ---
+  duration_ms: 367.291279
+  type: 'test'
+  ...
+# Subtest: old saves stay absent, future searches stay protected, and explicit restoration remains separate from a stale write
+ok 13 - old saves stay absent, future searches stay protected, and explicit restoration remains separate from a stale write
+  ---
+  duration_ms: 93.407245
+  type: 'test'
+  ...
+# Subtest: a valid search command cannot carry honor, marks, equipment or unrelated campaign changes
+ok 14 - a valid search command cannot carry honor, marks, equipment or unrelated campaign changes
+  ---
+  duration_ms: 83.00475
+  type: 'test'
+  ...
+# Subtest: active search blocks unrelated gameplay writes while permitting settings and playtime
+ok 15 - active search blocks unrelated gameplay writes while permitting settings and playtime
+  ---
+  duration_ms: 51.846042
+  type: 'test'
+  ...
+# Subtest: the native Adjutant career operation excludes Saal in both directions and cannot coexist through import
+ok 16 - the native Adjutant career operation excludes Saal in both directions and cannot coexist through import
+  ---
+  duration_ms: 51.38334
+  type: 'test'
+  ...
+# Subtest: missing location, a real route in flight and its real foreign-system arrival all refuse departure
+ok 17 - missing location, a real route in flight and its real foreign-system arrival all refuse departure
+  ---
+  duration_ms: 84.610275
+  type: 'test'
+  ...
+# Subtest: an active search rejects the real V159 departure that its unchanged route register would otherwise permit
+ok 18 - an active search rejects the real V159 departure that its unchanged route register would otherwise permit
+  ---
+  duration_ms: 22.379809
+  type: 'test'
+  ...
+# Subtest: native V173 travel blocks both the V9 observation start and the V10 physical departure
+ok 19 - native V173 travel blocks both the V9 observation start and the V10 physical departure
+  ---
+  duration_ms: 258.099468
+  type: 'test'
+  ...
+# Subtest: with the same valid source, an early observation, stale revision or oversized flight cannot write a proof
+ok 20 - with the same valid source, an early observation, stale revision or oversized flight cannot write a proof
+  ---
+  duration_ms: 20.02339
+  type: 'test'
+  ...
+# Subtest: a completed native Tantalus return and Echo-8 survive Saal while an empty supported legacy copy migrates atomically
+ok 21 - a completed native Tantalus return and Echo-8 survive Saal while an empty supported legacy copy migrates atomically
+  ---
+  duration_ms: 771.489726
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26642.784855

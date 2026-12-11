@@ -1,0 +1,25 @@
+✔ a genuinely importable appointment and ship start the enquiry without any Warp register (7983.453972ms)
+✔ normalization and key order cannot block the first real command or mutate unrelated campaign facts (31.039478ms)
+✔ every walked position and all three observations survive native writes, reload and export/import (584.015798ms)
+✔ start: quota retains the confirmed scene and reconciles the exact command without duplication (56.453559ms)
+✔ start: readback retains the confirmed scene and reconciles the exact command without duplication (59.747419ms)
+✔ report: quota retains the confirmed scene and reconciles the exact command without duplication (483.663111ms)
+✔ report: readback retains the confirmed scene and reconciles the exact command without duplication (87.301429ms)
+✔ a failed attempt cannot be reconciled by another owner, another disk or an invented receipt (25.546841ms)
+✔ out-of-range observation, stale revision and unsupported conclusions cannot produce a campaign write (25.824537ms)
+✔ ordinary writes reject an old revision, a removed journal and an unplayed two-command jump (99.300974ms)
+✔ wrong-owner, wrong-hull and impossible records fail actual import and cannot be written (37.328528ms)
+✔ a future prototype journal is protected rather than normalized away or replaced (25.302795ms)
+✔ a valid observation command cannot smuggle currency, honor, an equipment upgrade or a Warp branch change (107.268787ms)
+✔ ordinary playtime/settings changes coexist with one command and unrelated writes preserve the journal (58.17498ms)
+✔ explicit same-owner restore remains separate from an ordinary stale journal write (82.588963ms)
+✔ an empty supported Tantalus archive migrates in the same start write, without inventing a voyage or Echo-8 (57.371705ms)
+✔ a real active Tantalus trip blocks the enquiry; its real return and Echo-8 remain unchanged afterwards (137.822347ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22579.917894

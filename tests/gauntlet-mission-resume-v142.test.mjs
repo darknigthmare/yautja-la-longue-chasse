@@ -16,6 +16,8 @@ const {
 const {GAUNTLET_CATALOG_V132,serializeGauntletPreferenceV132}=qa.load("app/game/systems/clanWarGauntletCatalogV132.ts");
 const {readHunterGauntletV133}=qa.load("app/game/systems/useHunterGauntletV133.ts");
 const {normalizeHuntAccessibilityV112}=qa.load("app/game/systems/huntAccessibilityV112.ts");
+const {huntDepartureRunIdV5}=qa.load("app/game/systems/huntDepartureIdentityV5.ts");
+const {inspectApprenticeTrialIntentV5}=qa.load("app/game/systems/apprenticeTrialNativeV5.ts");
 const {createPlanetArrival,requestPlanetArrivalHandoff,completePlanetArrivalHandoff}=qa.load("app/game/systems/planetArrival.ts");
 const {normalizePlanetInsertionPlan,shipSupportsSurfaceInsertion,expeditionTrioReady}=qa.load("app/game/systems/planetInsertion.ts");
 const {evaluateClanShipAccess}=qa.load("app/game/systems/clanShipOperations.ts");
@@ -175,7 +177,7 @@ test("Arrival handoff and first-mount recovery retain the captured gauntlet afte
     expeditionTrioReady,hasShipInsertionDebit,blackGodStatusV162,
     currentSpaceRescueRecoveryR1EH,spaceRescuePlayerPresenceR1EE,activeSpaceRescuePresenceR1EF,
     readCampaignHuntSupportFlightV2,readCampaignFieldSupplyFlightV3,
-    inspectPlayerProstheticsV1,
+    inspectPlayerProstheticsV1,huntDepartureRunIdV5,inspectApprenticeTrialIntentV5,
     setHuntResumePayload(value){environment.huntResumePayload=value;},
     setHuntRuntimeSave(value){environment.huntRuntimeSave=value;},
     setPendingHuntResult(){},setLastResult(){},setLastRewardSummary(){},setSelectedMission(){},

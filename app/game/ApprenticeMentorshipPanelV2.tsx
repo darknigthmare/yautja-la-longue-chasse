@@ -9,6 +9,7 @@ import { APPRENTICE_FIELD_ACTIONS_V2, APPRENTICE_FIELD_LIMIT_V2, getApprenticeMe
 import styles from './ApprenticeMentorshipPanelV2.module.css';
 import { apprenticeFieldDossierV3 } from './systems/apprenticeFieldDossierV3';
 import { MISSION_BY_ID } from './data';
+import ApprenticeTrialPanelV5 from './ApprenticeTrialPanelV5';
 
 export interface ApprenticeMentorshipPanelV2Props {
   save: SaveGame; onAction: (command: ApprenticeMentorshipCommandV2) => boolean;
@@ -92,7 +93,7 @@ export default function ApprenticeMentorshipPanelV2({ save, onAction, disabled =
   const fieldDossier = apprenticeFieldDossierV3(save, profile.id);
   return <section className={styles.panel} aria-labelledby={`${uid}-title`} data-apprentice-panel>
     <header className={styles.header}><div><p className={styles.eyebrow}>Les voix du cercle</p><h2 id={`${uid}-title`}>Vingt apprentis, vingt engagements</h2><p>Rencontrer, choisir une méthode, puis enseigner par les gestes.</p></div>{onClose && <button type="button" onClick={onClose} disabled={!!view.active}>Fermer le dossier</button>}</header>
-    <p className={styles.scope}>Un accord personnel à la fois. Chacun garde son clan, son histoire et ses propres épreuves. Les apprentis de ces camps sont de jeunes adultes Unblooded.</p>
+    <p className={styles.scope}>Un accord personnel à la fois. Chacun garde son clan, son histoire et ses propres épreuves. Ces jeunes adultes commencent Unblooded ; une épreuve personnelle puis un rite avec leur témoin peuvent faire reconnaître leur rang Blooded.</p>
     {view.protectedReason && <p role="alert" className={styles.notice}>{view.protectedReason}</p>}
     {notice && <p role="alert" className={styles.notice}>{notice}</p>}
     {view.reasons.length > 0 && <div className={styles.notice}><strong>Mentorat suspendu</strong>{view.reasons.map(reason => <p key={reason}>{reason}</p>)}</div>}
@@ -118,16 +119,55 @@ export default function ApprenticeMentorshipPanelV2({ save, onAction, disabled =
     <ol className={styles.chapters}>{profile.chapters.map((chapter, i) => <li key={chapter} data-completed={(candidate.record?.lessons.length ?? 0) > i}><b>{i + 1}</b><span>{chapter}</span><small>{(candidate.record?.lessons.length ?? 0) > i ? 'Enseignement consigné' : 'À accomplir'}</small></li>)}</ol>
     {fieldDossier && !view.active && <section className={styles.agreement} data-apprentice-native-dossier={profile.id}>
       <h3>Sa place dans la chasse</h3>
-      <p>Après les trois enseignements, prépare avec {profile.name} une reconnaissance récente, un accord de terrain et son alcôve. Il pourra rejoindre la triade sous ton encadrement avec son apparence et son équipement personnels. Il reste Unblooded.</p>
-      <p><strong>État :</strong> {fieldDossier.protected ? 'Registre à récupérer' : fieldDossier.deployed ? 'Sortie en cours · retour à confirmer'
+      <p>{profile.legacyCadet
+        ? `Rejoins les quartiers de ${profile.name} pour préparer son accord de chasse, sa formation et son alcôve. Ses retours, sa tenue et son état médical suivent ses propres sorties.`
+        : `Après les trois enseignements, prépare avec ${profile.name} une reconnaissance récente, un accord de terrain et son alcôve. Il pourra rejoindre la triade avec son apparence et son équipement personnels.`}</p>
+      <p><strong>Rang personnel :</strong> {fieldDossier.rank}{fieldDossier.trial?.status === 'awaiting-ceremony' ? ' · Épreuve accomplie, cérémonie encore à choisir.' : fieldDossier.trial?.status === 'blooded' ? ' · Épreuve et cérémonie reconnues avec son témoin.' : ' · Sa propre épreuve reste à accomplir.'}</p>
+      <p><strong>État :</strong> {fieldDossier.protected ? 'Registre à récupérer' : fieldDossier.death ? 'Décès enregistré'
+        : fieldDossier.loyalty?.status === 'independent' ? 'Route indépendante · départs dans la triade clos' : fieldDossier.deployed ? 'Sortie en cours · retour à confirmer'
         : ({ camp: 'Au camp', ready: fieldDossier.installed ? 'Installé et disponible' : 'Accord de terrain accepté · alcôve à préparer', recovering: 'Convalescence · soins nécessaires', missing: 'Disparu · rapatriement nécessaire', suspended: 'Accord de bord suspendu', dead: 'Décès enregistré' })[fieldDossier.availability]}.</p>
       <p className={styles.keyHelp}>Santé de terrain : {fieldDossier.profile.health} · Force du coup : {fieldDossier.profile.attack.damage} · Intervalle entre frappes : {fieldDossier.profile.attack.cooldown.toFixed(2)} s. L’endurance, le sang-froid et l’agilité individuels fixent ces valeurs de départ ; les acquis de terrain viennent des retours vérifiés.</p>
       {fieldDossier.gate && <p className={styles.lockReason}>{fieldDossier.gate}</p>}
-      {(fieldDossier.recruited || !fieldDossier.gate) && onOpenCompanions && <button type="button" disabled={blocked || fieldDossier.protected} onClick={onOpenCompanions}>{fieldDossier.recruited ? 'Rejoindre ses quartiers et les soins' : 'Rejoindre son accord et son quartier de terrain'}</button>}
-      {fieldDossier.recruited && !fieldDossier.gate && onPrepareHunt && <div className={styles.prepareHunt}><button type="button" disabled={blocked || fieldDossier.protected || fieldDossier.deployed || fieldDossier.availability !== 'ready'} onClick={() => onPrepareHunt(profile.missionId)}>Ouvrir le briefing de sa route de chasse</button><p className={styles.keyHelp}>Choisis {profile.name} dans l’un des deux emplacements de la triade. L’embarquement vérifie son accord, son alcôve sur cette coque et son état réel.</p></div>}
+      {fieldDossier.death && <p data-apprentice-memorial={profile.id}>Décès constaté pendant {MISSION_BY_ID[fieldDossier.death.missionId].title}, après une exposition à la lave. Sa mémoire demeure auprès des enseignements et des retours qu’il a réellement accomplis.</p>}
+      {(fieldDossier.recruited || !fieldDossier.gate) && onOpenCompanions && <button type="button" disabled={blocked || fieldDossier.protected} onClick={onOpenCompanions}>{fieldDossier.death || fieldDossier.loyalty?.status === 'independent' ? 'Consulter son histoire aux archives' : fieldDossier.recruited ? 'Rejoindre ses quartiers et les soins' : 'Rejoindre son accord et son quartier de terrain'}</button>}
+      {fieldDossier.recruited && !fieldDossier.gate && fieldDossier.loyalty?.status !== 'active' && onPrepareHunt && <div className={styles.prepareHunt}><button type="button" disabled={blocked || fieldDossier.protected || fieldDossier.deployed || fieldDossier.availability !== 'ready'} onClick={() => onPrepareHunt(profile.missionId)}>Ouvrir le briefing de sa route de chasse</button><p className={styles.keyHelp}>Choisis {profile.name} dans l’un des deux emplacements de la triade. L’embarquement vérifie son accord, son alcôve sur cette coque et son état réel.</p></div>}
       <p><strong>Retours vivants vérifiés :</strong> {fieldDossier.mastery.hunts} · Maîtrise de terrain {fieldDossier.mastery.level} · {fieldDossier.mastery.xp} XP propres.</p>
       {fieldDossier.receipts.length === 0 ? <p>Aucune chasse de terrain accomplie et revenue avec cet apprenti n’est encore consignée.</p>
         : <ol>{fieldDossier.receipts.slice(-5).map(receipt => <li key={receipt.runId}>{MISSION_BY_ID[receipt.missionId].title} · rencontre {receipt.encounterRun + 1} · retour du {receipt.completedAt.slice(0, 10)} · {receipt.scans} relevés. Référence : {receipt.runId}.</li>)}</ol>}
+    </section>}
+    {!view.active && <ApprenticeTrialPanelV5 key={`trial-${profile.id}`} save={save} id={profile.id} disabled={blocked}
+      onAction={onAction} onPrepareHunt={onPrepareHunt} onOpenArchives={onOpenCompanions} />}
+    {fieldDossier?.loyaltyContract && !view.active && <section className={`${styles.agreement} ${styles.fieldStory}`} data-apprentice-loyalty-v4={profile.id}>
+      <p className={styles.eyebrow}>Son histoire dans la chasse</p>
+      <h3>{fieldDossier.loyaltyContract.title}</h3>
+      <p>{fieldDossier.loyaltyContract.preface}</p>
+      <p className={styles.scope}>Six nouvelles chasses partagées, chacune suivie d’une conversation aux archives. Les trois enseignements du cercle et la chasse du mentor ne remplacent pas sa présence dans la triade ni son retour vivant. Ce parcours n’attribue pas un rite Blooded.</p>
+      <p><strong>Conversations consignées :</strong> {fieldDossier.loyalty?.chapterIndex ?? 0}/6
+        {fieldDossier.loyalty?.status === 'awaiting-debrief' ? ' · Un retour attend votre conversation.' : ''}</p>
+      <ol className={styles.storyChapters}>{fieldDossier.loyaltyContract.chapters.map((chapter, i) => <li key={chapter.questId}
+        data-completed={(fieldDossier.loyalty?.chapterIndex ?? 0) > i}
+        aria-current={fieldDossier.loyalty && fieldDossier.loyalty.chapterIndex === i ? 'step' : undefined}>
+        <b>{chapter.chapter}. {chapter.title}</b><span>{MISSION_BY_ID[chapter.missionId].planetName}</span>
+        <small>{(fieldDossier.loyalty?.chapterIndex ?? 0) > i ? 'Retour discuté'
+          : fieldDossier.loyalty?.status === 'awaiting-debrief' && fieldDossier.loyalty.chapterIndex === i ? 'Retour confirmé · conversation attendue'
+            : `${chapter.requiredScans} relevés de groupe · score ${chapter.requiredScore}`}</small>
+      </li>)}</ol>
+      {fieldDossier.death ? <p>L’histoire s’arrête aux retours réellement vécus. Les chapitres inachevés restent dans sa mémoire sans nouvelle récompense.</p>
+        : fieldDossier.loyalty?.status === 'independent' ? <p>{profile.name} a choisi de poursuivre hors de la triade. Les six retours et la décision finale restent conservés.</p>
+          : fieldDossier.loyalty?.status === 'pledged' ? <p>{profile.name} a accepté de poursuivre vos chasses ensemble. Son accord de mentorat, son état médical et son installation continuent de compter à chaque départ.</p>
+            : !fieldDossier.loyalty ? <p>{fieldDossier.recruited ? 'Rencontre cet apprenti aux archives pour accepter sa première sortie personnelle.' : 'Son histoire de terrain s’ouvrira après son recrutement et son accord de bord.'}</p>
+              : fieldDossier.loyalty.status === 'awaiting-debrief' ? <>
+                <p>{fieldDossier.loyaltyChapter?.objective}</p>
+                <p className={styles.keyHelp}>Retour du {fieldDossier.loyalty.receipts.at(-1)?.completedAt.slice(0, 10)} · {fieldDossier.loyalty.receipts.at(-1)?.scans} relevés de groupe. Retrouve {profile.name} aux archives pour choisir votre conclusion.</p>
+              </> : fieldDossier.loyaltyChapter && <>
+                <p><strong>Prochaine chasse :</strong> {MISSION_BY_ID[fieldDossier.loyaltyChapter.missionId].title}.</p>
+                <p>{fieldDossier.loyaltyChapter.fieldChallenge}</p>
+                {onPrepareHunt && <button type="button" disabled={blocked || fieldDossier.protected || !!fieldDossier.gate || !fieldDossier.installed || fieldDossier.deployed || fieldDossier.availability !== 'ready' || save.missionProgress[fieldDossier.loyaltyChapter.missionId]?.status === 'locked'}
+                  data-apprentice-loyalty-briefing={profile.id}
+                  onClick={() => onPrepareHunt(fieldDossier.loyaltyChapter!.missionId)}>Préparer cette chasse avec {profile.name}</button>}
+                <p className={styles.keyHelp}>Choisis {profile.name} dans l’un des deux emplacements de la triade. Une ancienne victoire, un départ sans lui ou une extraction qui le laisse sur place ne termine pas le chapitre.</p>
+              </>}
+      {fieldDossier.recruited && onOpenCompanions && <button type="button" className={styles.quiet} disabled={blocked || fieldDossier.protected || fieldDossier.deployed} onClick={onOpenCompanions}>Rejoindre son dossier aux archives</button>}
     </section>}
     {!view.active && !selectedIsActive && <div className={styles.agreement}>
       <label htmlFor={`${uid}-style`}>Méthode proposée</label><select id={`${uid}-style`} value={method} disabled={!!candidate.record || blocked} onChange={event => setStyle(event.target.value as ApprenticeTeachingStyleV2)}>{APPRENTICE_TEACHING_STYLES_V2.map(option => <option key={option} value={option}>{APPRENTICE_STYLE_LABELS_V2[option]}</option>)}</select>

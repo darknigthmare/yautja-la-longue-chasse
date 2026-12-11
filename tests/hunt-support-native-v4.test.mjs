@@ -12,10 +12,16 @@ const [source, clientSource] = await Promise.all([
   readFile(root + "app/game/HuntCanvas.tsx", "utf8"), readFile(root + "app/game/GameClient.tsx", "utf8"),
 ]);
 const nativeMimicryWriter = nativeMimicryWriterModuleV276(clientSource);
+function nativeAnchor(marker, from) {
+  if (typeof marker === "string") return { index: source.indexOf(marker, from), length: marker.length };
+  const match = source.slice(from).match(marker);
+  return { index: match ? from + match.index : -1, length: match?.[0].length ?? 0 };
+}
 function nativeSlice(start, end, from = 0) {
-  const first = source.indexOf(start, from), last = source.indexOf(end, first + start.length);
-  assert.ok(first >= 0 && last > first, `native callback is still identifiable: ${start}`);
-  return source.slice(first, last);
+  const first = nativeAnchor(start, from);
+  const last = nativeAnchor(end, first.index + first.length);
+  assert.ok(first.index >= 0 && last.index > first.index, `native callback is still identifiable: ${start}`);
+  return source.slice(first.index, last.index);
 }
 // Execute the actual component callbacks, including CSS scaling and the early
 // return before melee. Only their React refs/host effects are injected; there is
@@ -29,9 +35,11 @@ const blurCallback = nativeSlice("    const onBlur = () => {", "    pauseForHost
 const stopVocalsDeclaration = source.match(/^    const stopVocals = .*;$/m)?.[0];
 assert.ok(stopVocalsDeclaration, "the real audio, face and mask release remains identifiable");
 const previewLifecycleV277 = nativeSlice("    let publishedMimicryPreviewV277:", "    const stopVocals =");
-const presentationGateComment = source.match(/^    \/\/ (?:A|The) presentation gate never advances/m)?.[0];
+const presentationGateComment = source.match(/^[ \t]*\/\/ (?:A|The) presentation gate never advances/m)?.[0];
 assert.ok(presentationGateComment, "the initialization guard ends at the presentation gate");
-const resumeGuard = nativeSlice("    const invalidResume =", presentationGateComment);
+const apprenticeTrialGuard = nativeSlice(/^[ \t]*(?:const|let)\s+invalidApprenticeTrialV5\s*=/m,
+  /^[ \t]*game\.nativeBoardingV13\s*=/m);
+const resumeGuard = nativeSlice(/^[ \t]*(?:const|let)\s+invalidResume\s*=/m, presentationGateComment);
 const bundle = await build({ stdin: { contents: source.replace("export default function HuntCanvas", "function HuntCanvas") + `
   export {makeGameState, stepGame, updateReconDrone, issueHuntScoutCommandV1, huntScoutWorldV1,
     requestHuntScoutTargetV4, clearHuntScoutTargetV4, refreshHuntScoutTargetV4,
@@ -86,6 +94,12 @@ const bundle = await build({ stdin: { contents: source.replace("export default f
     const restoredRetry = deserializeActiveHuntCheckpoint(resumeRetryCheckpoint);
     const encounterRun = Number(game.huntRites.runId.slice(mission.id.length + 1));
     const frozenReserveCaptureV2 = game.reserveCaptureV2?.config;
+    // This ground-support fixture has no apprentice trial or recorded deaths.
+    // Keep the native trial initializer and companion validation in the slice.
+    const frozenApprenticeTrialV5 = game.insertion.apprenticeTrialV5?.intent;
+    ${apprenticeTrialGuard}
+    const companionDeathCallbacksRefV4 = {current: {known: [], write: undefined}};
+    const retryCompanionDeathRefV4 = {current: null}, inputRef = {current: {pressed: new Set()}};
     let failureCalls = 0;
     const resumeFailureRef = {current: () => { failureCalls++; }};
     // The full resume slice now installs both management callbacks. Bind their

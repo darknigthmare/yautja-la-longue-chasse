@@ -1,0 +1,8 @@
+Targeted TypeScript: 5 changed files; 1546 files in the imported graph.
+Compiler options and ambient declarations come from the project tsconfig. Complete-project CI is a separate gate.
+app/game/HuntCanvas.tsx: 0 diagnostic(s)
+app/game/systems/apprenticeTrialNativeV5.ts: 0 diagnostic(s)
+app/game/systems/apprenticeTrialGuidanceV7.ts: 0 diagnostic(s)
+app/game/ApprenticeTrialFieldHudV7.tsx: 0 diagnostic(s)
+tests/browser/apprentice-guidance-v7.fixture.tsx: 0 diagnostic(s)
+Targeted errors: 0

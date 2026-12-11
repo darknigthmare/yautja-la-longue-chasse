@@ -9,6 +9,7 @@ import { normalizeClanLeaderV212 } from './clanLeaderV212';
 import { activeLifeActivitiesV2 } from './lifeActivitiesV2';
 import { inspectApprenticeMentorshipV2, apprenticeTrustV2 } from './apprenticeMentorshipV2';
 import { apprenticeProfileV2 } from './apprenticeRosterV2';
+import { apprenticeLifeReadoutV8 } from './apprenticeLifeReadoutV8';
 import { birthClanV2 } from './birthClansV2';
 import { LIFE_PATHS_V1, LIFE_PATH_MISSIONS_V1, lifePathMissionV1, type LifePathIdV1, type LifePathMissionV1 } from './lifePathContentV1';
 export { LIFE_PATHS_V1, LIFE_PATH_MISSIONS_V1, LIFE_PATH_IDS_V1, lifePathMissionV1 } from './lifePathContentV1';
@@ -244,6 +245,7 @@ export function getLifePathViewV1(save: SaveGame) {
     : inspection.status === 'invalid-save' ? 'Le journal de vie doit être récupéré avant une nouvelle action.' : null;
   const activeMission = state?.active ? lifePathMissionV1(state.active.missionId) : null;
   const activeRun = state?.active ? replayLifeFieldV1(state.active.missionId, state.active.history) : null;
+  const apprenticeMemory = apprenticeLifeReadoutV8(save, apprentices);
   return { state, revision: state?.revision ?? 0, lockedReason,
     identity: { name: save.profile.hunterName, rank: rank ? CHRONICLE_RANK_LABELS[rank] : 'Reconnaissance à établir',
       origin: originV151(save.originV151?.originId)?.title ?? 'Origine historique conservée',
@@ -258,7 +260,8 @@ export function getLifePathViewV1(save: SaveGame) {
     missions: LIFE_PATH_MISSIONS_V1.map(mission => { const reasons = missionReasons(save, state, mission); return { id: mission.id,
       available: !lockedReason && !reasons.length, reasons: lockedReason ? [lockedReason, ...reasons] : reasons, completed: completed(state, mission.id) }; }),
     active: activeMission && activeRun ? { mission: activeMission, run: activeRun } : null,
-    apprentices, federation, retirement: retirementGate(save, state),
+    apprentices: apprenticeMemory.apprentices, memoryWarning: apprenticeMemory.memoryWarning,
+    federation, retirement: retirementGate(save, state),
     recent: (state?.completed ?? []).slice(-5).reverse().map(r => lifePathMissionV1(r.missionId)!.completionText) };
 }
 

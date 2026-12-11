@@ -735,6 +735,8 @@ export interface MissionResult {
   }[];
   /** Actual companion extraction, bound to the live mission lease. */
   insertionOutcome?: import("./systems/huntInsertion").HuntInsertionOutcome;
+  /** One prepared apprentice's own observed field proof, distinct from group score. */
+  apprenticeTrialV5?: import("./systems/apprenticeTrialNativeV5").ApprenticeTrialEvidenceV5;
   missionId: MissionId;
   difficultyId: DifficultyId;
   outcome: MissionOutcome;
@@ -876,6 +878,8 @@ export interface SaveGame {
   badBloodPredationV2?: import("./systems/badBloodPredationV2").BadBloodPredationStateV2 | null;
   /** Native hosted predation: its own sortie identity, causal justice and exact field resume. */
   badBloodNativeV3?: import("./systems/badBloodNativeV3").BadBloodNativeStateV3 | null;
+  /** Received warrants and a physical interception bound to one exact departure. */
+  enforcerPursuitV5?: import("./systems/enforcerPursuitV5").EnforcerPursuitStateV5 | null;
   pitCareer?: import("./systems/pitCampaignCareerSave").PitCareerProgress;
   /** Medical reconstruction and voluntary implants, bound to this campaign owner. */
   prostheticsV1?: import("./systems/playerProstheticsV1").PlayerProstheticsStateV1 | null;

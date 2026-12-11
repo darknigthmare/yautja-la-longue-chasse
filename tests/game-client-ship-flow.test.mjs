@@ -58,6 +58,11 @@ const dependencies = await build({
     'export { spaceRescuePlayerPresenceR1EE } from "./app/game/systems/spaceRescuePresenceR1EE.ts";',
     'export { activeSpaceRescuePresenceR1EF } from "./app/game/systems/spaceRescuePresenceR1EF.ts";',
     'export { companionDepartureOfferV29 } from "./app/game/systems/companionDepartureV29.ts";',
+    'export { enforcerHuntDepartureV5, enforcerPursuitGateV5, actEnforcerPursuitV5, consumeEnforcerClearanceV5 } from "./app/game/systems/enforcerPursuitV5.ts";',
+    'export { huntDepartureRunIdV5 } from "./app/game/systems/huntDepartureIdentityV5.ts";',
+    'export { apprenticeTrialIntentForHuntV5, apprenticeTrialIntentForResumeV5, settleApprenticeTrialV5 } from "./app/game/systems/apprenticeTrialV5.ts";',
+    'export { inspectApprenticeTrialIntentV5 } from "./app/game/systems/apprenticeTrialNativeV5.ts";',
+    'export { companionDeathResumeAllowedV4 } from "./app/game/systems/companionDeathCampaignV4.ts";',
   ].join('\n'), resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts' },
   bundle: true, write: false, format: 'iife', globalName: 'ShipFlowDependencies', platform: 'node', logLevel: 'silent',
 });
@@ -208,6 +213,7 @@ function fixture() {
   environment.reconcileMimicryAttemptV276 = callback("reconcileMimicryAttemptV276", environment);
   environment.writeCampaignAfterMimicryV276 = callback("writeCampaignAfterMimicryV276", environment);
   environment.persistSocialProgress = callback("persistSocialProgress", environment);
+  environment.checkEnforcerDepartureV5 = callback("checkEnforcerDepartureV5", environment);
   environment.companionBriefingActiveV29 = callback("companionBriefingActiveV29", environment);
   environment.flushHuntSupportServiceV2 = callback("flushHuntSupportServiceV2", environment);
   environment.retireArrivalRecovery = callback("retireArrivalRecovery", environment);

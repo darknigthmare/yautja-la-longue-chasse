@@ -535,6 +535,32 @@ Le Warp n'est plus une invention isolée : il s'appuie sur les bios des figurine
 
 Source : [bios NECA](https://avp.fandom.com/wiki/User_blog:Fox357magnum/NECA_Figures_Biographies). Référence confirmée le 5 novembre 2026 : l'Armored Lost Predator.
 
+### Première enquête jouable — continuation V9 du 10 décembre 2026
+
+Le panneau **Chronique de campagne → Warp · expéditions temporelles** propose désormais **Le relevé du prototype**. Après le rite Blooded, la nomination Adjutant et la remise effective d'une coque personnelle, le joueur entre dans l'Observatoire, rejoint trois postes et compare leurs observations. Il retourne ensuite à la table d'entrée pour déposer sa conclusion. La position, le sens de marche et chaque observation sont conservés dans la sauvegarde de la campagne ; une reprise repart du dernier état confirmé.
+
+La console du signal, le registre du prototype et le relais de départ portent une signature commune, **OR-7**. Ces éléments permettent de rapprocher un passage du prototype et de demander la vérification de son autorisation de sortie. Ils n'établissent ni le pilote ni la position actuelle du vaisseau. Une attribution immédiate à Spiked Tail ou une déclaration de récupération du module est refusée : ces faits n'ont pas été observés. OR-7, les postes et leurs relevés sont des créations de **La Longue Chasse** ; les biographies NECA inspirent l'arc général et ses personnages.
+
+Cette enquête peut être interrompue et reprise. Les chasses, expéditions et trajets engagés doivent d'abord être achevés ; les chroniques closes conservent leur dossier en lecture. La première piste ne remet aucun module, ne choisit aucune affiliation et n'ouvre aucune finale. Le parcours de fabrication du module commun et les époques déjà jouables gardent leurs propres preuves. La continuation jouable dans Saal est détaillée ci-dessous ; les alliances, la trahison et le dénouement restent les étapes suivantes de l'arc proposé ci-dessus.
+
+Le décor de l'Observatoire et le personnage modulaire réutilisent les ressources déjà présentes. Cette tranche ne constitue pas une nouvelle validation artistique des personnages NECA. Voir le [bilan de gameplay V9](../gameplay/life-paths-v9-20261210.md) et la [qualification V9](../qa/life-paths-v9-20261210/qualification.md).
+
+### La signature dans Saal — continuation jouable V10 du 10 décembre 2026
+
+Une fois le rapport OR-7 déposé, le joueur peut rechercher son émetteur dans la **ceinture Saal du système Oseris**, déjà présente sur la carte spatiale. Le registre des routes doit confirmer sa présence dans ce système, avec sa coque personnelle disponible et désamarrée. Une position par défaut de la carte ne suffit pas. Les autres expéditions doivent avoir rendu le personnage ; le premier voyage interstellaire en cours bloque aussi cette sortie et l'enquête de l'Observatoire.
+
+Le joueur choisit de transmettre sa piste au canal du conseil ou de garder une recherche indépendante. Le premier choix apporte une comparaison de signature et demande deux mesures propres ; le second en demande trois. Ce choix d'enquête ne constitue ni une nomination Enforcer ni une entrée chez les Bad Blood. La recherche reste un épisode original de la campagne, construit à partir de la piste OR-7 ; les documents NECA ne décrivent pas cette balise ni cette sortie.
+
+Le canal du conseil exige aussi les droits actuels du clan : un titre Adjutant historique ne rétablit pas ces droits pendant un exil, une déclaration Bad Blood ou une procédure qui les suspend. Une recherche indépendante reste accessible hors détention. La détention bloque tout nouveau départ, mais n'efface pas les rapports déjà remis.
+
+La coque se pilote avec propulsion, inertie et freinage. Tracer un cap engage le pilotage automatique existant ; un geste manuel ou un freinage le coupe. Le premier écho est une réflexion minérale à écarter à faible vitesse. La balise révélée ensuite doit être approchée et récupérée. Sa mémoire relie OR-7 à l'émetteur expérimental ; les mesures du contact mobile permettent de recouper cette empreinte depuis des positions distinctes. Chaque nouvelle mesure exige deux secondes de vol et un déplacement du point d'observation. L'identification concerne l'émission du prototype : aucun visage de pilote n'a été observé.
+
+Après l'identification, maintenir la portée et une vitesse relative faible pendant deux secondes consigne une approche stable. Une rupture de suivi recommence ce maintien. Le joueur doit ensuite piloter jusqu'au point d'entrée, ralentir et déposer le rapport. Un repli suit le même retour physique ; il conserve les indices statiques et permet une nouvelle tentative, avec une nouvelle recherche de la source mobile. Le contact enregistré reste une dernière observation : la suite devra réacquérir la position du prototype avant toute rencontre ou tentative d'abordage.
+
+La campagne enregistre chaque ordre confirmé avec la position, l'inertie, les mesures et le retour. Une pause, un menu ou une fermeture de fenêtre suspend le vol et le déplacement de la source. Recharger demande une reprise explicite, sans rattrapage du temps hors jeu. Tant que la sortie reste engagée, un autre départ ou une autre progression ne peut prendre sa place ; les réglages et le temps de jeu restent disponibles. Un stockage refusé fige le contrôleur sur le dernier état confirmé et propose de réessayer le même ordre.
+
+Cette sortie locale n'ajoute ni arrivée intersystème ni année de campagne. Elle ne remet ni module Warp ni propriété du prototype. L'abordage, les confrontations avec la Rogue Space Tribe et les dénouements restent les étapes suivantes. Le décor d'Oseris et le sprite de la coque possédée sont réutilisés ; le contact non observé visuellement reste un signal de capteur. Voir le [bilan V10](../gameplay/life-paths-v10-20261210.md) et sa [qualification](../qa/life-paths-v10-20261210/qualification.md).
+
 ## Décisions de conception (5 novembre 2026)
 
 Réponses aux 16 questions sur les parties faibles du jeu. Chaque décision est suivie de sa mise en œuvre *(proposée)*.
@@ -999,6 +1025,8 @@ Instrumental 90-second leitmotif for a mercenary alien hunter clan of assassins 
 | BB-E1 Le chef des exilés | vaincre Spiked Tail après sa trahison (fin de l'arc Warp) | le joueur prend la tête de la Rogue Space Tribe ; le prototype devient son navire ; l'épilogue le montre chassant hors de toute loi |
 | BB-E2 La dernière traque | perdre le duel final contre le chef des Enforcers (ou Viper si le Serpent Clan est ennemi) | mort sans réclamation par le Black Warrior ; masque détruit, pas de mausolée |
 | BB-E3 La rédemption tardive | rendre le prototype au conseil et se livrer | jugement par l'Adjudicator ; exil accepté ou fonction de réparation (écho de O4-E3) ; masque gardé aux archives, rayé |
+
+**État d'implémentation au 10 décembre 2026 — V10 :** le relevé OR-7 puis la recherche pilotée dans Saal, l'identification au capteur, l'approche stable et le retour sont jouables. Les trois dénouements de ce tableau restent proposés. **BB-E2 demeure non jouable** : le duel terminal, sa mort persistante et les dispositions effectives de succession doivent encore être réalisés ensemble. La poursuite Enforcer existante, qui permet capture ou reddition, ne vaut pas ce duel. Un testament Elder déjà scellé devra rester une pièce historique distincte de la disposition finale qui interdit de transmettre masque et arme. Les observations OR-7 et Saal n'ajoutent aucun reçu de décès ou d'héritage.
 
 **Musique :** MUS-17 *Exil* pour les trois, avec le motif de la race joué en mineur.
 

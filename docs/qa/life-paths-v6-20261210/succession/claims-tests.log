@@ -1,0 +1,21 @@
+✔ a newly created heir seeds its durable claim and repeated replacements retain it in both slot copies (201.47257ms)
+✔ legacy replacement archives without a receipt index still reserve the actual old inheritance (118.574499ms)
+✔ a backup-only claim joins both primary and backup on the next replacement (162.090918ms)
+✔ ordinary autosave rotation retains a claim formerly present only in the slot backup (183.585934ms)
+✔ a working backup reserves a received legacy even when the readable primary belongs to the ancestor (23.997595ms)
+✔ unreadable or future working backup cannot be ignored while preparing a transmission (30.779269ms)
+✔ an imported different owner cannot receive the same testament as an existing heir (54.612629ms)
+✔ a valid imported heir of a different ancestral testament remains importable (685.480895ms)
+✔ recovery of an invalid workspace keeps a recognizable heritage claim before switching to a readable checkpoint (41.594879ms)
+✔ last-resort recovery carries a recognizable claim into the new slot before a later ancestral reimport (89.759263ms)
+✔ future and damaged recognized replacement archives protect their possible claims (159.801311ms)
+✔ adding a recognized replacement archive after review invalidates its frozen claim inventory (17.046729ms)
+✔ a malformed or duplicated durable claim list blocks a new succession without dropping either document (54.164606ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4704.102884

@@ -1,0 +1,179 @@
+{
+  "format": "source-manifest",
+  "version": 1,
+  "baselineLocalCommit": "5069cf3cd4231191987b3a8e9cf2762e39f55792",
+  "baselineRemoteCommit": "c44faab3ee3f71a1cf2cbdb71aad38fe7d730de2",
+  "scope": "V6 changed application, recipes, tests and workflow at final freeze",
+  "files": [
+    {
+      "path": ".github/workflows/life-paths-v3.yml",
+      "bytes": 38984,
+      "sha256": "af4181434eba724629106e5e596c7f466687051ef0856f424e71545a7f95cee8"
+    },
+    {
+      "path": "app/game/CampaignFrontEnd.tsx",
+      "bytes": 13916,
+      "sha256": "90d3401242db309bbecb09f69c8c167653aef795b9d962891c0549be0f0c809f"
+    },
+    {
+      "path": "app/game/CampaignMainMenu.module.css",
+      "bytes": 15237,
+      "sha256": "49897129672b7b31a472a5e609ce94f2151821f140d1876864018ea176910054"
+    },
+    {
+      "path": "app/game/CampaignMainMenu.tsx",
+      "bytes": 54773,
+      "sha256": "42eccf3fef6bf639f7002d46913cb8cf12b664907db4ff3ab12bf856aa2b4f9d"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "bytes": 65811,
+      "sha256": "b0cde7c71bea5e330e90b7c85f4d29723ac7ad24ba2353c65d18f70e25aafeb0"
+    },
+    {
+      "path": "app/game/InsertionPlanPanel.tsx",
+      "bytes": 13968,
+      "sha256": "35faf9c9d21d0873790d68a69fbc0633aa1c17cfce0244105474fcb00abf8e2e"
+    },
+    {
+      "path": "app/game/LifeMemoryV2.tsx",
+      "bytes": 3804,
+      "sha256": "2b37692f83a783e5411478b7a3dd70544bb45b55865fec278bf10a6a78954f36"
+    },
+    {
+      "path": "app/game/SuccessionReviewPanelV6.module.css",
+      "bytes": 2837,
+      "sha256": "c6c5620cf5c643baacfce66216399f8d718bdd319e41553a9e4a8092e8b9be6d"
+    },
+    {
+      "path": "app/game/SuccessionReviewPanelV6.tsx",
+      "bytes": 6462,
+      "sha256": "091aa2ed7dfab087b9d488c1a05723690d9f4a334c8cbdd865714b1429e46da1"
+    },
+    {
+      "path": "app/game/systems/campaignSlots.ts",
+      "bytes": 89112,
+      "sha256": "d8d15fff15331462c19c5dbe89d0a4af8e8c13b42211c3d1958acd93d919d890"
+    },
+    {
+      "path": "app/game/systems/successionV6.ts",
+      "bytes": 9894,
+      "sha256": "b9a10cd45a2b80d12e9b62ed8678ae349263473f8dcd052591b3c1372d5f35fe"
+    },
+    {
+      "path": "scripts/check-life-paths-v5-types.mjs",
+      "bytes": 3148,
+      "sha256": "e157ceb3376f822d4f5d9d88aa56f4a9ad6f0631bb46feeed762845abdbf9b04"
+    },
+    {
+      "path": "scripts/lib/runtime-sparse-git-v6.mjs",
+      "bytes": 8964,
+      "sha256": "0abe4b53dd943d3d22bb7d8fdfca577f2de69e56c094d0196660b7b89260fbcc"
+    },
+    {
+      "path": "scripts/qa-apprentice-rig-fit-v6.mjs",
+      "bytes": 18401,
+      "sha256": "db2e64dfa890ec931334e92645d28ae721f8d0916ff90a2a6558e7ecb3c83de6"
+    },
+    {
+      "path": "scripts/qa-childhood-chapters-v4.mjs",
+      "bytes": 22205,
+      "sha256": "191b7e0d1d6e51ae7237559089387268399298078ce5dcc3ad89e441f9e31c91"
+    },
+    {
+      "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+      "bytes": 41746,
+      "sha256": "568201746d09f29d4ed688c7d21a5788acf7bf4ef7638aa5f107e6862aeb87df"
+    },
+    {
+      "path": "scripts/qa-succession-v6.mjs",
+      "bytes": 28668,
+      "sha256": "83c237a65783d9be5927737f46c84300618bb7826f69b50f21d84aea48f4fd18"
+    },
+    {
+      "path": "scripts/runtime-v113-inputs.json",
+      "bytes": 250756,
+      "sha256": "10ebcbfccd6b1f3dcc01fb0e0a2be8c21026955f7dfa058b71fc1e04e3cf255a"
+    },
+    {
+      "path": "scripts/snapshot-runtime-v112.mjs",
+      "bytes": 10619,
+      "sha256": "80f6aebd7e10cb24069106e7bc7fac0ebe3bd8688ab7980ef437919885121eab"
+    },
+    {
+      "path": "scripts/snapshot-runtime-v113.mjs",
+      "bytes": 8260,
+      "sha256": "e42efc5873f30406460cfcbf850959938bfdd75905c6d784ef9b396fed5478d2"
+    },
+    {
+      "path": "tests/apprentice-native-v3.test.mjs",
+      "bytes": 17050,
+      "sha256": "1081931ea831b2b10abc57c7f2f0d9411b78701409efdc3d386a2c7a5e38f32f"
+    },
+    {
+      "path": "tests/browser/succession-v6.fixture.tsx",
+      "bytes": 5880,
+      "sha256": "adde707706443e632197c0aad21e521053e9a6babb2b3c800bc4e8b978ea1d7e"
+    },
+    {
+      "path": "tests/game-client-exploration-persistence.test.mjs",
+      "bytes": 21677,
+      "sha256": "d37aae492171ae23288b5741b220360c233b8f95324d3e2f91b033481e053848"
+    },
+    {
+      "path": "tests/game-client-ship-flow.test.mjs",
+      "bytes": 117095,
+      "sha256": "b0da170999bf73a2eea8e7b54519bca15b12e4c7808af775d29c5878b245b6ac"
+    },
+    {
+      "path": "tests/gauntlet-mission-resume-v142.test.mjs",
+      "bytes": 16161,
+      "sha256": "41bba264c3f8956bd7f6bb842d87d003297dbed031c4f995f3484012cad60512"
+    },
+    {
+      "path": "tests/helpers/succession-v6-fixture.mjs",
+      "bytes": 3537,
+      "sha256": "bbe6d5648235442f755114fef38336046e3b546529d500b78a27f53f023f789a"
+    },
+    {
+      "path": "tests/heritage-v152.test.mjs",
+      "bytes": 18911,
+      "sha256": "9b15fe12a6348e77d08b4b007230d58e89947c4c09deb61dbd916e22422dea81"
+    },
+    {
+      "path": "tests/hunt-exploration-save-runtime.test.mjs",
+      "bytes": 21204,
+      "sha256": "33b065e74024896f08b690473e2d89785a99e46ff1983fc1694718cf549b8b74"
+    },
+    {
+      "path": "tests/hunt-opening-v78.test.mjs",
+      "bytes": 7076,
+      "sha256": "182d0a599ac53b83aee05a242a0b0b13b707ff3133a4e6d47de57e9dcd10ba19"
+    },
+    {
+      "path": "tests/player-prosthetics-return-v1.test.mjs",
+      "bytes": 14809,
+      "sha256": "f033d13fb6807e37c818d997b59fa0f61addcc051e6be34363bac77e73e0e96e"
+    },
+    {
+      "path": "tests/runtime-sparse-git-v6.test.mjs",
+      "bytes": 5702,
+      "sha256": "088254861f4369ccccc3c07287c3d6a88c2020fd5189bca146e33db168b2093b"
+    },
+    {
+      "path": "tests/succession-claims-v6.test.mjs",
+      "bytes": 12396,
+      "sha256": "26bbcc4ead8ba23968a9b61ba77ee25517f025459061baae984c7b947ae2df0a"
+    },
+    {
+      "path": "tests/succession-slots-v6.test.mjs",
+      "bytes": 12408,
+      "sha256": "c2dee9d2b6cec4dcef3178507d217eb6959d011754d1d8fc0ef7493a8e2dc36c"
+    },
+    {
+      "path": "tests/succession-v6.test.mjs",
+      "bytes": 10532,
+      "sha256": "3e5becc1fb1c8d1e8de81674fe90063af65134bd9ce2fb4e77b02134568920f2"
+    }
+  ]
+}

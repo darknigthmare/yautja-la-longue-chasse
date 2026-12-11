@@ -212,7 +212,7 @@ export default function LifePathsPanelV1({ save, onAction, onNavigate, onClose, 
 
     <dl className={styles.identity}>
       <div><dt>Origine</dt><dd>{view.identity.origin}{view.identity.birthClan && <small className={styles.birthClan}>{view.identity.birthClan}</small>}</dd></div>
-      <div><dt>Temps de vie</dt><dd>{view.identity.lifeStage}</dd></div>
+      <div><dt>Étape du parcours</dt><dd>{view.identity.lifeStage}</dd></div>
       <div><dt>Rang reconnu</dt><dd>{view.identity.rank}</dd></div>
       <div><dt>Statut</dt><dd>{view.identity.status}</dd></div>
     </dl>
@@ -283,9 +283,13 @@ export default function LifePathsPanelV1({ save, onAction, onNavigate, onClose, 
       </div>
     </div>
 
-    {view.apprentices.length > 0 && <section className={styles.apprentices} aria-labelledby={`${uid}-apprentices`}>
-      <div className={styles.sectionHeading}><h3 id={`${uid}-apprentices`}>Ceux que vous formez</h3><span>{view.apprentices.length} lien{view.apprentices.length > 1 ? "s" : ""} de transmission</span></div>
-      <div className={styles.apprenticeList}>{view.apprentices.map(apprentice => <article key={apprentice.id}><span className={styles.apprenticeMark} aria-hidden="true">◇</span><div><h4>{apprentice.name}</h4><p>{apprentice.stage} · confiance : {apprentice.trust}/100</p>
+    {view.memoryWarning && <p className={styles.notice} role="alert" data-life-memory-warning-v8>{view.memoryWarning}</p>}
+    {view.apprentices.length > 0 && <section className={styles.apprentices} aria-labelledby={`${uid}-apprentices`} data-life-apprentices-v8>
+      <div className={styles.sectionHeading}><h3 id={`${uid}-apprentices`}>Ceux que vous avez accompagnés</h3><span>{view.apprentices.length} lien{view.apprentices.length > 1 ? "s" : ""} de transmission</span></div>
+      <div className={styles.apprenticeList}>{view.apprentices.map(apprentice => <article key={apprentice.id} data-life-apprentice-v8={apprentice.id} data-personal-rite-v8={apprentice.personalRite}><span className={styles.apprenticeMark} aria-hidden="true">◇</span><div><h4>{apprentice.name}</h4><p>{apprentice.stage} · confiance au dernier relevé : {apprentice.trust}/100</p>
+        {apprentice.personalRite === "awaiting-ceremony" && <p>Rang conservé : Unblooded. La reconnaissance aux archives reste à accomplir.</p>}
+        {apprentice.proof && <p data-life-apprentice-proof-v8>{apprentice.proof.mission} · retour personnel enregistré le {apprentice.proof.returnedAt.slice(0, 10)} · témoin : {apprentice.proof.witness}{apprentice.proof.ceremony ? ` · reconnaissance ${apprentice.proof.ceremony === "shared" ? "partagée" : "sobre"}` : ""}.</p>}
+        {apprentice.availability && <p data-life-apprentice-availability-v8>{apprentice.availability}.</p>}
         {apprentice.priorCourse && <p>Cadet de bord : {apprentice.priorCourse.stage} · confiance conservée : {apprentice.priorCourse.trust}/100</p>}
       </div></article>)}</div>
     </section>}
