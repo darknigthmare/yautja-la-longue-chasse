@@ -2293,9 +2293,9 @@
           },
           "joint": {
             "type": "hinge",
-            "closedDegrees": -14,
+            "closedDegrees": -180,
             "openDegrees": 0,
-            "minimum": -14,
+            "minimum": -180,
             "maximum": 0
           },
           "z": 1,
@@ -2321,10 +2321,10 @@
           },
           "joint": {
             "type": "hinge",
-            "closedDegrees": -12,
+            "closedDegrees": 90,
             "openDegrees": 0,
-            "minimum": -12,
-            "maximum": 10
+            "minimum": 0,
+            "maximum": 90
           },
           "z": 2,
           "role": "barrel",

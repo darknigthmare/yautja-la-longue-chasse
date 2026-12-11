@@ -1638,6 +1638,18 @@ Source : [plasmacaster types, AvP Central](https://www.avpcentral.com/predator-s
 | PC-13 PHG shoulder | PHG | vérifié | Smaller, rounder caster based on the classic one. |
 | PC-14 PHG handheld | PHG | vérifié | Pistol-sized handheld caster, no laser sight. |
 
+**Avenant du 11 décembre 2026 — statut d'intégration.** Les statuts « vérifié » de
+cette table qualifient le relevé de référence historique ; ils ne certifient ni
+les sprites, ni les mouvements, ni l'implémentation de chaque configuration. Le
+chantier [Plasmacasters V1](../plasmacasters-articulation-v1.md) raccorde des modèles
+existants, leurs articulations disponibles, pigments et bouches de tir. Wolf y
+reste une instance. La reprise **V2** ajoute deux canons avec états et bouches
+distincts ; les vues inverses de **PC-06 double** et la **conversion PC-07** restent
+ouvertes. Un asset de pistolet ne prouve pas cette conversion. **PC-12 organic** reste une
+créature acide distincte du plasma. La [réconciliation V2](../plasmacasters-articulation-v2.md)
+renvoie aux cellules du catalogue, aux sources et aux preuves datées ; les vues
+manquantes et la fidélité artistique 1:1 restent ouvertes.
+
 ### Armes et accessoires
 
 | ID | Source | Statut | Prompt (à ajouter au gabarit) |

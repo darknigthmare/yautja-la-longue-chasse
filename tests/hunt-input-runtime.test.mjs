@@ -8,7 +8,7 @@ import { stepHuntPlasmaLock } from "../app/game/systems/huntPlasmaTargeting.ts";
 import { huntStructuralBarrierV94 } from "../app/game/systems/huntStructuralBarrierV94.ts";
 import { hunterWeaponChargeRatio, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, sweptProjectileImpactTime } from "../app/game/systems/huntSystems.ts";
 
-const jumpBundle = await build({ stdin: { contents: 'export * from "./app/game/producedArsenal"; export * from "./app/game/userHunterVariants"; export * from "./app/game/hunterRig"; export { interruptPredatorLeap } from "./app/game/systems/predatorLeapHunt"; export { freshJumpAssistState } from "./app/game/systems/jumpAssist"; export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot"; export { DEFAULT_HUNT_GAMEPAD_V112 } from "./app/game/systems/huntAccessibilityV112"; export { houndStickOrderV147 } from "./app/game/systems/huntingHoundsV147"; export { WEAPON_BY_ID } from "./app/game/data"; export { resolveWeaponModelAttack, resolveWeaponModelGameplay, weaponModelChargeRatio } from "./app/game/systems/weaponModelGameplay"; export { effectiveWeaponStats } from "./app/game/systems/arsenal";', resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "cjs", platform: "node" });
+const jumpBundle = await build({ stdin: { contents: 'export * from "./app/game/producedArsenal"; export * from "./app/game/userHunterVariants"; export * from "./app/game/hunterRig"; export * from "./app/game/hunterAssembliesV188"; export * from "./app/game/systems/huntCasterMotionV1"; export { interruptPredatorLeap } from "./app/game/systems/predatorLeapHunt"; export { freshJumpAssistState } from "./app/game/systems/jumpAssist"; export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot"; export { DEFAULT_HUNT_GAMEPAD_V112 } from "./app/game/systems/huntAccessibilityV112"; export { houndStickOrderV147 } from "./app/game/systems/huntingHoundsV147"; export { WEAPON_BY_ID } from "./app/game/data"; export { resolveWeaponModelAttack, resolveWeaponModelGameplay, weaponModelChargeRatio } from "./app/game/systems/weaponModelGameplay"; export { effectiveWeaponStats } from "./app/game/systems/arsenal";', resolveDir: process.cwd(), loader: "ts" }, bundle: true, write: false, format: "cjs", platform: "node" });
 const jumpModule = { exports: {} };
 runInNewContext(jumpBundle.outputFiles[0].text, { module: jumpModule, exports: jumpModule.exports });
 const { freshJumpAssistState, OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID, DEFAULT_HUNT_GAMEPAD_V112, houndStickOrderV147, WEAPON_BY_ID } = jumpModule.exports;
@@ -206,7 +206,9 @@ test("controller aim ignores a stale mouse position while pointer aim remains pr
     resolveWeaponModelAttack: jumpModule.exports.resolveWeaponModelAttack,
     resolveWeaponModelGameplay: jumpModule.exports.resolveWeaponModelGameplay,
     weaponModelChargeRatio: jumpModule.exports.weaponModelChargeRatio,
-    hunterModelUsesWristAimV275, wristCannonAimAngle,
+    hunterModelUsesWristAimV275, wristCannonActionBlocked, wristCannonAimAngle,
+    huntCasterReadyV1: jumpModule.exports.huntCasterReadyV1,
+    stepHuntCasterMotionV1: jumpModule.exports.stepHuntCasterMotionV1,
     WEAPON_BY_ID, hunterWeaponChargeRatio, hunterWeaponUsesHandAim, hunterWeaponUsesWristAim,
     stepHuntPlasmaLock, huntStructuralBarrierV94, sweptProjectileImpactTime,
     hunterWeaponProjectileOrigin, producedArsenalVisualFor: jumpModule.exports.producedArsenalVisualFor,
@@ -214,10 +216,10 @@ test("controller aim ignores a stale mouse position while pointer aim remains pr
   });
   const input = { keyboardHeld: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: { x: 100, y: 100 } };
   const state = { player: { aiming: false, maskOn: true, activeWeaponSlot: 1, weaponCooldown: 0, weaponChargeSeconds: 0, aimPoint: { x: 0, y: 0 }, facing: 1 }, cameraX: 0, cameraY: 0, world: { width: 8400, floorY: 624, missionId: "ice-cryostalker", platforms: [], covers: [] }, boss: { active: false }, enemies: [{ id: "active-prey", x: 600, y: 30, width: 40, height: 40, alive: true, active: true }] };
-  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+  updateAim(state, input, { weaponIds: ["wristblades", "plasma-caster"] }, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.deepEqual(state.player.aimPoint, { x: 100, y: 100 });
   input.keyboardHeld.clear(); input.gamepadHeld.add("aim");
-  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+  updateAim(state, input, { weaponIds: ["wristblades", "plasma-caster"] }, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.deepEqual(state.player.aimPoint, { x: 620, y: 46.8 });
 
   assert.equal(state.plasmaLock.targetId, "active-prey");
@@ -226,20 +228,20 @@ test("controller aim ignores a stale mouse position while pointer aim remains pr
   input.accessibility = { aimInput: "toggle" };
   input.gamepadAimToggleV112 = true;
   input.keyboardHeld.add("aim");
-  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+  updateAim(state, input, { weaponIds: ["wristblades", "plasma-caster"] }, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.deepEqual(state.player.aimPoint, { x: 620, y: 46.8 }, "latched gamepad aim remains independent of the pointer");
   input.gamepadAimToggleV112 = false;
   state.world.missionId = PILOT_MISSION_ID; state.cameraY = -560;
   input.pointerScreen = { x: 100, y: 140 };
-  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+  updateAim(state, input, { weaponIds: ["wristblades", "plasma-caster"] }, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.deepEqual(state.player.aimPoint, { x: 100, y: -420 }, "pointer screen coordinates follow the vertical world camera");
   input.pointerScreen.y = -400;
-  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+  updateAim(state, input, { weaponIds: ["wristblades", "plasma-caster"] }, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.equal(state.player.aimPoint.y, OSERIS_VERTICAL_BOUNDS.minY, "pointer aim remains inside the authored Oseris ceiling");
 
   input.gamepadHeld.add("aim");
   for (let frame = 0; frame < 24; frame += 1) {
-    updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+    updateAim(state, input, { weaponIds: ["wristblades", "plasma-caster"] }, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   }
   assert.equal(state.plasmaLock.progress, 1);
 
@@ -254,20 +256,20 @@ test("controller aim ignores a stale mouse position while pointer aim remains pr
   ]) {
     const restricted = { ...state, player: { ...state.player }, ...blocked };
     restricted.player.aimPoint = { ...state.player.aimPoint };
-    updateAim(restricted, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+    updateAim(restricted, input, { weaponIds: ["wristblades", "plasma-caster"] }, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
     assert.equal(restricted.player.aiming, true, "the aim command remains available to the parry handler");
     assert.equal(restricted.plasmaLock, null);
     assert.equal(restricted.player.weaponChargeSeconds, 0);
   }
 
   state.energyWeaponsLocked = true;
-  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+  updateAim(state, input, { weaponIds: ["wristblades", "plasma-caster"] }, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.equal(state.plasmaLock, null);
   assert.equal(state.player.weaponChargeSeconds, 0);
 
   state.energyWeaponsLocked = false;
   state.player.maskOn = false;
-  updateAim(state, input, {}, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
+  updateAim(state, input, { weaponIds: ["wristblades", "plasma-caster"] }, 1 / 60, { weaponUpgrades: {} }, { biomaskId: "classic" });
   assert.equal(state.plasmaLock, null);
   assert.ok(state.player.weaponChargeSeconds > 0, "a manual shot can still charge with the biomask removed");
 });
