@@ -24,3 +24,9 @@ python3 restore_archives.py --output /chemin/existant/YAUTJA_CUSTOMISATION_LOT05
 La première commande relit tous les blocs sans créer de ZIP. La seconde reconstruit l’original seulement si chaque bloc, sa taille, son SHA-256, l’empreinte Git et l’identité complète du ZIP sont exacts. Aucun fichier existant n’est écrasé. Le script ne décompresse et n’exécute aucun contenu de l’archive.
 
 Le retrait des copies sources nécessite une relecture distante complète et la comparaison de leurs octets avec la sauvegarde publiée.
+
+## Publication vérifiée
+
+La sauvegarde a été intégralement relue depuis GitHub le 2026-12-11T14:02:36.190263+00:00. Les **240142919 octets**, les **29 blocs** et les **236 membres du ZIP** ont été vérifiés. La comparaison de chaque octet avec l’original, des SHA-256, des empreintes Git et des CRC a réussi.
+
+Commit des données relues : `fb1f4cca06975fdbc42380200b63717a77c6d9ed`. La [preuve complète](REMOTE-VERIFICATION.json) décrit les contrôles. `MANIFEST.json` indique désormais `complete: true` et `remote_verified: true`. Le retrait des copies sources est géré séparément et n’est pas attesté par cette branche.
